@@ -1,0 +1,22 @@
+<!--<p>login works!</p>-->
+<!--<pre>-->
+<!--  {{ loadCounter$ | async }}-->
+<!--</pre>-->
+<!--<button (click)="click()">Update counter</button>-->
+
+<div class="container">
+  <div class="form-container">
+    <form class="example-form" [formGroup]=" loginFormGroup">
+      <mat-form-field class="full-width-field">
+        <input matInput placeholder="E-Mail" formControlName="username">
+      </mat-form-field>
+
+      <mat-form-field class="full-width-field">
+        <input matInput placeholder="Password" formControlName="password">
+      </mat-form-field>
+
+      <button mat-raised-button (click)="login()" [disabled]="!loginFormGroup.valid">Login</button>
+    </form>
+  </div>
+</div>
+

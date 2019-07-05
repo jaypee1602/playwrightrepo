@@ -1,0 +1,17 @@
+version: '3.3'
+services:
+    s3-ninja:
+        image: scireum/s3-ninja:4
+        ports:
+            - "9444:80"
+    backend:
+        image: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-backend
+        ports:
+            - "2368:2368"
+    mariadb:
+        image: mariadb:latest
+        environment:
+            MYSQL_ROOT_PASSWORD: $MARIADB_ROOT_PASS
+            MYSQL_DATABASE: $MARIADB_DB
+            MYSQL_USER: $MARIADB_USER
+            MYSQL_PASSWORD: $MARIADB_USER_PASS
