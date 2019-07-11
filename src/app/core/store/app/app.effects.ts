@@ -1,17 +1,24 @@
 import { Injectable } from '@angular/core';
-import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { Actions, createEffect, ofType, ROOT_EFFECTS_INIT } from '@ngrx/effects';
 import * as WorkspaceActions from '../workspace/workspace.actions';
 import * as RefObjectsActions from '../refObjects/refObjects.actions';
 import * as CategoriesActions from '../categories/categories.actions';
-import * as AuthAction from '../auth/auth.actions';
-import { map } from 'rxjs/operators';
+import * as AuthActions from '../auth/auth.actions';
+import { ApiService, StoreService } from '../../services';
+import { map, filter } from 'rxjs/operators';
 
 
 @Injectable()
 export class AppEffects {
+  init$ = createEffect(() => this.actions$.pipe(
+    ofType(ROOT_EFFECTS_INIT),
+    map( () => this.storeService.retrieve() ),
+    filter( token => !!token ),
+    map( token => AuthActions.authSuccess({ token }) )
+  ));
 
   appLoadWorkspace$ = createEffect(() => this.actions$.pipe(
-    ofType(AuthAction.authSuccess),
+    ofType(AuthActions.authSuccess),
     map(() => WorkspaceActions.loadWorkspace()),
   ));
 
@@ -22,15 +29,13 @@ export class AppEffects {
   ));
 
   appLoadCategories$ = createEffect(() => this.actions$.pipe(
-    ofType(AuthAction.authSuccess),
+    ofType(AuthActions.authSuccess),
     map(() => CategoriesActions.loadCategories()),
   ));
 
-  // appReady = createEffect(() => this.actions$.pipe(
-  //   ofType(WorkspaceActions.loadWorkspaceSuccess),
-  //
-  // )
-
-  constructor(private actions$: Actions) {}
+  constructor(
+    private actions$: Actions,
+    private storeService: StoreService
+  ) {}
 
 }

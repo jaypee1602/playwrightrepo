@@ -1,0 +1,11 @@
+<ul>
+    <li *ngFor="let infoUnit of informationUnits">
+      <div
+        [class.selected]="infoUnit === selectedInformationUnit"
+        (click)="onInfoUnitSelect(infoUnit)"
+        (dblclick)="onSetPreviewMode(infoUnit)"
+      >
+        {{ infoUnit.id }}
+      </div>
+    </li>
+  </ul>

@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { Observable } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { State } from '../../core/store';
 import { loginStart } from '../../core/store/auth/auth.actions';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import * as AuthSelectors from '../../core/store/auth/auth.selectors';
 
 @Component({
   selector: 'app-login',
@@ -12,11 +14,13 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 export class LoginComponent implements OnInit {
 
   loginFormGroup: FormGroup;
+  errorMessage$: Observable<string>
 
   constructor(
     private fb: FormBuilder,
     private store: Store<State>
   ) {
+    this.errorMessage$ = store.select(AuthSelectors.errorMessage);
   }
 
   ngOnInit() {

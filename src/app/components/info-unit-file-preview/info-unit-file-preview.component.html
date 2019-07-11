@@ -1,0 +1,9 @@
+<div>
+  <a (click)="previewMode.emit()">back</a>
+  <a (click)="next.emit()">prev</a>
+  <a (click)="previous.emit()">next</a>
+
+  <do-file-preview
+    [url]="previewFileUrl"
+  ></do-file-preview>
+</div>

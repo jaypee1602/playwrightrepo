@@ -11,7 +11,7 @@ export const loginSuccess = createAction(
 );
 
 export const loginFailure = createAction(
-  '[Auth] Login Failure',
+  '[Login Page] Login Failure',
   props<{ error: string }>()
 );
 

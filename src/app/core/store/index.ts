@@ -10,19 +10,25 @@ import * as workspace from './workspace';
 import * as refObjects from './refObjects';
 import * as categories from './categories';
 import * as app from './app';
+import * as informationUnits from './informationUnits';
+import * as unifiedProcessView from './unifiedProcessView';
 
 export interface State {
   auth: auth.AuthState;
   workspace: workspace.WorkspaceState;
   refObjects: refObjects.refObjectsState;
   categories: categories.CategoriesState;
+  informationUnits: informationUnits.InformationUnitsState,
+  unifiedProcessView: unifiedProcessView.UnifiedProcessViewState
 }
 
 export const reducers: ActionReducerMap<State> = {
   auth: auth.reducer,
   workspace: workspace.reducer,
   refObjects: refObjects.reducer,
-  categories: categories.reducer
+  categories: categories.reducer,
+  informationUnits: informationUnits.reducer,
+  unifiedProcessView: unifiedProcessView.reducer
 };
 
 // console.log all actions
@@ -43,5 +49,7 @@ export const effects = [
   auth.AuthEffects,
   workspace.WorkspaceEffects,
   refObjects.RefObjectsEffects,
-  categories.CategoriesEffects
+  categories.CategoriesEffects,
+  informationUnits.InformationUnitsEffects,
+  unifiedProcessView.UnifiedProcessViewEffects
 ];

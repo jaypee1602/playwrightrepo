@@ -3,15 +3,19 @@
 // The list of file replacements can be found in `angular.json`.
 
 const baseUrl = 'http://localhost:2368';
+const apiVersion = 'api/v1';
+const apiUrl = `${baseUrl}/${apiVersion}`;
 
 export const environment = {
   production: false,
   api: {
     baseUrl,
-    tokensApi: `${baseUrl}/api/v1/tokens`,
-    usersApi: `${baseUrl}/api/v1/users`,
-    workspaceApi: `${baseUrl}/api/v1/mandator`,
-    refTreeApi: `${baseUrl}/api/v1/referenceTree`,
+    tokensApi: `${apiUrl}/tokens`,
+    usersApi: `${apiUrl}/users`,
+    workspaceApi: `${apiUrl}/mandator`,
+    refTreeApi: `${apiUrl}/referenceTree`,
+    informationUnitsApi: `${apiUrl}/informationUnits`,
+    filesApi: `${apiUrl}/files`
   }
 };
 

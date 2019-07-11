@@ -11,6 +11,7 @@ import { TokenInterceptor } from './core/interceptors/token.interceptor';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { AuthGuard } from './core/guards/auth.guard';
 import { InboxModule } from './features/inbox/inbox.module';
+import { UnifiedProcessViewModule } from './features/unifiedProcessView/unifiedProcessView.module';
 
 @NgModule({
   declarations: [
@@ -23,7 +24,8 @@ import { InboxModule } from './features/inbox/inbox.module';
     LoginModule,
     InboxModule,
     CoreModule,
-    BrowserAnimationsModule
+    BrowserAnimationsModule,
+    UnifiedProcessViewModule
   ],
   providers: [
     AuthGuard,

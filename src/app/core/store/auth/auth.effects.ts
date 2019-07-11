@@ -18,7 +18,7 @@ export class AuthEffects {
     ofType(AuthActions.loginStart),
     exhaustMap(({username, password}) => {
       return this.apiService.login(username, password).pipe(
-        map((payload => {
+        map(payload => {
           if (payload.token) {
             return AuthActions.loginSuccess(payload);
           }
@@ -27,7 +27,7 @@ export class AuthEffects {
         catchError((error) => {
           return of(AuthActions.loginFailure({error: error.message}));
         })
-      ));
+      );
     })
   ));
 
@@ -42,9 +42,10 @@ export class AuthEffects {
   redirectAfterLoginSuccess$ = createEffect(() => this.actions$.pipe(
     ofType(AuthActions.loginSuccess),
     tap(() => {
-        this.store.pipe(select(selectRedirectUrl)).subscribe(
+        this.store.pipe(
+          select(selectRedirectUrl)).subscribe(
           redirectUrl => {
-            const nextUrl = redirectUrl !== `/${routesList.login}` ? routesList.home : redirectUrl;
+            const nextUrl = !redirectUrl || redirectUrl === `/${routesList.login}` ? routesList.home : redirectUrl;
             this.router.navigate([nextUrl]);
           }
         );
