@@ -7,27 +7,20 @@ import { environment } from '../../../environments/environment';
 
 import * as auth from './auth';
 import * as workspace from './workspace';
-import * as refObjects from './refObjects';
-import * as categories from './categories';
 import * as app from './app';
-import * as informationUnits from './informationUnits';
 import * as unifiedProcessView from './unifiedProcessView';
-
+import {  EntityState, EntityReducer, EntityEffects }  from '@app/core/entities';
 export interface State {
+  entity: EntityState;
   auth: auth.AuthState;
   workspace: workspace.WorkspaceState;
-  refObjects: refObjects.refObjectsState;
-  categories: categories.CategoriesState;
-  informationUnits: informationUnits.InformationUnitsState,
-  unifiedProcessView: unifiedProcessView.UnifiedProcessViewState
+  unifiedProcessView: unifiedProcessView.UnifiedProcessViewState,
 }
 
 export const reducers: ActionReducerMap<State> = {
+  entity: EntityReducer,
   auth: auth.reducer,
   workspace: workspace.reducer,
-  refObjects: refObjects.reducer,
-  categories: categories.reducer,
-  informationUnits: informationUnits.reducer,
   unifiedProcessView: unifiedProcessView.reducer
 };
 
@@ -45,11 +38,9 @@ export const metaReducers: MetaReducer<State>[] = !environment.production
   : [];
 
 export const effects = [
+  ...EntityEffects,
   app.AppEffects,
   auth.AuthEffects,
   workspace.WorkspaceEffects,
-  refObjects.RefObjectsEffects,
-  categories.CategoriesEffects,
-  informationUnits.InformationUnitsEffects,
-  unifiedProcessView.UnifiedProcessViewEffects
+  unifiedProcessView.UnifiedProcessViewEffects,
 ];

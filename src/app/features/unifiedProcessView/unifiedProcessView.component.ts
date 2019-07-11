@@ -6,7 +6,7 @@ import { ApiService } from '@app/core/services/api.service';
 import { InformationUnit } from '@app/core/models/informationUnit.model';
 import * as actions from '@app/core/store/unifiedProcessView/unifiedProcessView.actions';
 import { getInformationUnits, getSelectedInformationUnit } from '@app/core/store/unifiedProcessView/unifiedProcessView.selectors';
-
+import { CategoriesLoad } from '@app/core/entities/categories/categories.actions';
 
 @Component({
   selector: 'app-upv',
@@ -25,11 +25,13 @@ export class UnifiedProcessViewComponent implements OnInit {
   }
 
   ngOnInit() {
+    // this.store.dispatch(CategoriesLoad());
     this.store.dispatch(actions.loadInformationUnits({ min: 0, max: 600 }));
   }
 
   selectInfoUnit(informationUnit: InformationUnit) {
-    //
+    const { id } = informationUnit;
+    this.store.dispatch(actions.selectInformationUnit({ id }));
   }
 
   togglePreviewMode() {
@@ -37,11 +39,11 @@ export class UnifiedProcessViewComponent implements OnInit {
   }
 
   selectNextInfoUnit(){
-    console.log('selectNextInfoUnit');
+    this.store.dispatch(actions.selectNextInformationUnit({ order: 1 }));
   }
 
   selectPrevInfoUnit(){
-    console.log('selectPrevInfoUnit');
+    this.store.dispatch(actions.selectNextInformationUnit({ order: -1 }));
   }
 
 }

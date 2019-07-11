@@ -1,7 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { InformationUnit } from '../../models/informationUnit.model';
 import * as actions from './unifiedProcessView.actions';
-import { findNextItem } from '@app/utils/array';
 
 export interface UnifiedProcessViewState {
   selectedInfoUnitId: string;
@@ -12,18 +11,14 @@ export interface UnifiedProcessViewState {
 export const initialState: UnifiedProcessViewState = {
   selectedInfoUnitId: null,
   previewMode: false,
-  infoUnitsIds: null
+  infoUnitsIds: []
 };
 
 const unifiedProcessViewReducer = createReducer(
   initialState,
-  on(actions.selectInformationUnit, (state, { id }) => ({ ...state, selectedInfoUnitId: id })),
-  on(actions.selectNextInformationUnit, (state, { order=1 }) => {
-    const nextId = findNextItem(state.infoUnitsIds, state.selectedInfoUnitId, order);
-    return { ...state, selectedInfoUnitId: nextId };
-  })
-  // on(InformationUnitsActions.loadInformationUnitsSuccess,
-  //   (state, { informationUnits } ) => ({ ...state, isLoading: false, informationUnits })),
+  on(actions.selectInformationUnit, (state, { id }) => ({ ...state, selectedInfoUnitId: id.toString() })),
+  on(actions.loadInformationUnits, (state) => ({ ...state, isLoading: true })),
+  on(actions.loadInformationUnitsSuccess, (state, { infoUnitsIds }) => ({ ...state, infoUnitsIds, isLoading: false }))
 );
 
 export function reducer(state: UnifiedProcessViewState, action: Action) {

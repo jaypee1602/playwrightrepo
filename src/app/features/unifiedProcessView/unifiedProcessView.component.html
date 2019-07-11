@@ -10,7 +10,7 @@
 
         <do-infounit-file-preview
           *ngIf="!showGrid"
-          [informationUnit]="selectedInformationUnit"
+          [informationUnit]="selectedInformationUnit$ | async"
           (previewMode)="togglePreviewMode()"
           (next)="selectNextInfoUnit()"
           (previous)="selectPrevInfoUnit()"

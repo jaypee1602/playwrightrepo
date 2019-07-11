@@ -8,7 +8,7 @@ export const loadInformationUnits = createAction(
 
 export const loadInformationUnitsSuccess = createAction(
   '[UnifiedProcessView] fetch Info units success ',
-  props<{ ids: string[] }>()
+  props<{ infoUnitsIds: string[] }>()
 );
 
 export const selectInformationUnit = createAction(

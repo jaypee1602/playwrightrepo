@@ -1,19 +1,21 @@
 import { createAction, props } from '@ngrx/store';
-import { RefObject } from '../../models/refObject.model';
+import { RefObject } from '@app/core/models';
 
-export const loadRefObjects = createAction(
+export const RefObjLoad = createAction(
   '[RefObjects API] Load RefObjects',
   props<{ refRootId: string | number }>()
 );
 
-export const loadRefObjectsSuccess = createAction(
+export const RefObjLoadSuccess = createAction(
   '[RefObjects API] Loaded RefObjects Successfully',
   props<{ refObject: RefObject }>()
 );
 
-export const loadRefObjectsFailure = createAction(
+export const RefObjLoadFail = createAction(
   '[RefObjects API] Loaded RefObjects Failed',
   props<{ error: any }>()
 );
 
-
+export const RefObjActions = {
+  RefObjLoad, RefObjLoadSuccess, RefObjLoadFail
+}

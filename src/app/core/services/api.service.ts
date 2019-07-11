@@ -52,6 +52,7 @@ export class ApiService {
   }
 
   getCategories() {
+    console.log('----get cat');
     const locale = this.injector.get(LOCALE_ID);
     const filename: string = LOCALE_CATEGORIES + '_' + locale + '.json';
 
