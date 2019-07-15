@@ -46,9 +46,9 @@ export const getCategiesIds = createSelector(getCategoriesState, getIds);
 export const getCategiesEntities = createSelector(getCategoriesState, getEntities);
 //[WIP] use adapter.getSelectors(getBookEntitiesState);
 export const getCategiesAll = createSelector(
-  getCategiesEntities,
   getCategiesIds,
-  (entities, ids) => ids.map(id => entities[id])
+  getCategiesEntities,
+  (ids, entities) => ids.map(id => entities[id])
 );
 
 
@@ -63,7 +63,7 @@ export const getInfoUnitsIds = createSelector(getInfoUnitsState, getIds);
 export const getInfoUnitsEntities = createSelector(getInfoUnitsState, getEntities);
 
 export const getInfounitsAll = createSelector(
-  getInfoUnitsEntities,
   getInfoUnitsIds,
-  (entities, ids) => ids.map(id => entities[id])
+  getInfoUnitsEntities,
+  (ids, entities) => ids.map(id => entities[id])
 );
