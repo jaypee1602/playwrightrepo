@@ -1,5 +1,5 @@
-import { createAction, props } from '@ngrx/store';
-import { Category } from '@app/core/models';
+import {createAction, props} from '@ngrx/store';
+import {Category} from '@app/core/models';
 
 export const CategoriesLoad = createAction(
   '[Categories API] Load Categories'
@@ -17,4 +17,4 @@ export const CategoriesLoadFail = createAction(
 
 export const CategoriesActions = {
   CategoriesLoad, CategoriesLoadSuccess, CategoriesLoadFail
-}
+};

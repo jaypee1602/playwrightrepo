@@ -1,9 +1,9 @@
-import { Component, EventEmitter, OnInit, Output, Input } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { Category } from '@app/core/models';
-import { getCategiesAll } from '@app/core/entities';
-import { CategoriesState } from '@app/core/entities/categories';
-import { Observable } from 'rxjs';
+import {Component, EventEmitter, OnInit, Output, Input} from '@angular/core';
+import {Store} from '@ngrx/store';
+import {Category} from '@app/core/models';
+import {getCategiesAll} from '@app/core/entities';
+import {CategoriesState} from '@app/core/entities/categories';
+import {Observable} from 'rxjs';
 
 
 @Component({

@@ -1,7 +1,7 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RefObjectTreeComponent } from './ref-object-tree.component';
-import { MatSelectModule } from '@angular/material';
+import {NgModule} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {RefObjectTreeComponent} from './ref-object-tree.component';
+import {MatSelectModule} from '@angular/material';
 
 @NgModule({
   declarations: [
@@ -15,4 +15,5 @@ import { MatSelectModule } from '@angular/material';
     RefObjectTreeComponent
   ]
 })
-export class RefObjectTreeModule { }
+export class RefObjectTreeModule {
+}

@@ -1,4 +1,4 @@
-import { reducer, initialState } from './refObjects.reducer';
+import {reducer, initialState} from './refObjects.reducer';
 
 describe('RefObject Reducer', () => {
   describe('unknown action', () => {

@@ -14,7 +14,8 @@ export class AccountingFormComponent implements OnInit {
   @Input()
   public categoryId: string;
 
-  constructor() { }
+  constructor() {
+  }
 
   ngOnInit() {
   }

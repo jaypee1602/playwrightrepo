@@ -1,7 +1,7 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { CardViewComponent } from './card-view.component';
-import { MatCardModule } from '@angular/material';
+import {NgModule} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {CardViewComponent} from './card-view.component';
+import {MatCardModule} from '@angular/material';
 
 @NgModule({
   declarations: [
@@ -15,4 +15,5 @@ import { MatCardModule } from '@angular/material';
     CardViewComponent
   ]
 })
-export class CardViewModule { }
+export class CardViewModule {
+}

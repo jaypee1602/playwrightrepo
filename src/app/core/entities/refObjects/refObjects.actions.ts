@@ -1,5 +1,5 @@
-import { createAction, props } from '@ngrx/store';
-import { RefObject } from '@app/core/models';
+import {createAction, props} from '@ngrx/store';
+import {RefObject} from '@app/core/models';
 
 export const RefObjLoad = createAction(
   '[RefObjects API] Load RefObjects',
@@ -18,4 +18,4 @@ export const RefObjLoadFail = createAction(
 
 export const RefObjActions = {
   RefObjLoad, RefObjLoadSuccess, RefObjLoadFail
-}
+};

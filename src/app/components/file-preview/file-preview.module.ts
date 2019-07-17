@@ -1,6 +1,6 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FilePreviewComponent } from './file-preview.component';
+import {NgModule} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {FilePreviewComponent} from './file-preview.component';
 
 @NgModule({
   declarations: [
@@ -13,4 +13,5 @@ import { FilePreviewComponent } from './file-preview.component';
     FilePreviewComponent
   ]
 })
-export class FilePreviewModule { }
+export class FilePreviewModule {
+}

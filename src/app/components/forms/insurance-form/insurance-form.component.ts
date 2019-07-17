@@ -1,5 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import {Component, Input, OnInit} from '@angular/core';
+import {FormGroup} from '@angular/forms';
 
 @Component({
   selector: 'do-insurance-form',
@@ -14,7 +14,8 @@ export class InsuranceFormComponent implements OnInit {
   @Input()
   public categoryId: string;
 
-  constructor() { }
+  constructor() {
+  }
 
   ngOnInit() {
   }

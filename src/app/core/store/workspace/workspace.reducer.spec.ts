@@ -1,4 +1,4 @@
-import { reducer, initialState } from './workspace.reducer';
+import {reducer, initialState} from './workspace.reducer';
 
 describe('Workspace Reducer', () => {
   describe('an unknown action', () => {

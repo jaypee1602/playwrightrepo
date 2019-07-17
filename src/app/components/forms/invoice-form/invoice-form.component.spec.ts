@@ -1,6 +1,6 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { InvoiceFormComponent } from './invoice-form.component';
+import {InvoiceFormComponent} from './invoice-form.component';
 
 describe('InvoiceFormComponent', () => {
   let component: InvoiceFormComponent;
@@ -8,9 +8,9 @@ describe('InvoiceFormComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ InvoiceFormComponent ]
+      declarations: [InvoiceFormComponent]
     })
-    .compileComponents();
+      .compileComponents();
   }));
 
   beforeEach(() => {

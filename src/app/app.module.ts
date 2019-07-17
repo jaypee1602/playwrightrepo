@@ -1,17 +1,17 @@
-import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import {BrowserModule} from '@angular/platform-browser';
+import {NgModule} from '@angular/core';
 
-import { AppRoutingModule } from './app-routing.module';
-import { NavigationModule } from '@app/components/navigation/navigation.module';
-import { AppComponent } from './app.component';
-import { CoreModule } from './core/core.module';
-import { LoginModule } from './features/login/login.module';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { TokenInterceptor } from './core/interceptors/token.interceptor';
-import { HTTP_INTERCEPTORS } from '@angular/common/http';
-import { AuthGuard } from './core/guards/auth.guard';
-import { InboxModule } from './features/inbox/inbox.module';
-import { UnifiedProcessViewModule } from './features/unifiedProcessView/unifiedProcessView.module';
+import {AppRoutingModule} from './app-routing.module';
+import {NavigationModule} from '@app/components/navigation/navigation.module';
+import {AppComponent} from './app.component';
+import {CoreModule} from './core/core.module';
+import {LoginModule} from './features/login/login.module';
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {TokenInterceptor} from './core/interceptors/token.interceptor';
+import {HTTP_INTERCEPTORS} from '@angular/common/http';
+import {AuthGuard} from './core/guards/auth.guard';
+import {InboxModule} from './features/inbox/inbox.module';
+import {UnifiedProcessViewModule} from './features/unifiedProcessView/unifiedProcessView.module';
 
 @NgModule({
   declarations: [
@@ -37,4 +37,5 @@ import { UnifiedProcessViewModule } from './features/unifiedProcessView/unifiedP
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {
+}

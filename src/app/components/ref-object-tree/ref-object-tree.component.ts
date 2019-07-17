@@ -1,8 +1,8 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import { getRefObjectsAll } from '@app/core/entities';
-import { Store } from '@ngrx/store';
-import { RefObjectsState } from '@app/core/entities/refObjects';
-import { RefObject } from '@app/core/models';
+import {getRefObjectsAll} from '@app/core/entities';
+import {Store} from '@ngrx/store';
+import {RefObjectsState} from '@app/core/entities/refObjects';
+import {RefObject} from '@app/core/models';
 
 @Component({
   selector: 'do-ref-object-tree',

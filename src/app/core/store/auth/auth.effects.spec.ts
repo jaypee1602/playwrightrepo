@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
-import { provideMockActions } from '@ngrx/effects/testing';
-import { Observable } from 'rxjs';
+import {TestBed} from '@angular/core/testing';
+import {provideMockActions} from '@ngrx/effects/testing';
+import {Observable} from 'rxjs';
 
-import { AuthEffects } from './auth.effects';
+import {AuthEffects} from './auth.effects';
 
 describe('AuthEffects', () => {
   let actions$: Observable<any>;

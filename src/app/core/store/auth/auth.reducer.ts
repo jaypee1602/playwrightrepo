@@ -1,4 +1,4 @@
-import { Action, createReducer, on } from '@ngrx/store';
+import {Action, createReducer, on} from '@ngrx/store';
 import * as AuthActions from './auth.actions';
 
 
@@ -20,11 +20,11 @@ export const initialState: AuthState = {
 
 const authReducer = createReducer(
   initialState,
-  on(AuthActions.loginStart, state => ({ ...state, isLoading: true, errorMessage: null })),
-  on(AuthActions.loginSuccess, (state) => ({ ...state, isLoading: false })),
-  on(AuthActions.loginFailure, state => ({ ...state, isLoading: false, errorMessage: 'Incorrect email and/or password.' })),
-  on(AuthActions.authSuccess, (state, { token }) => ({ ...state, token, isLoggedIn: true })),
-  on(AuthActions.loginRedirect, (state, { redirectUrl }) => ({ ...state, redirectUrl })),
+  on(AuthActions.loginStart, state => ({...state, isLoading: true, errorMessage: null})),
+  on(AuthActions.loginSuccess, (state) => ({...state, isLoading: false})),
+  on(AuthActions.loginFailure, state => ({...state, isLoading: false, errorMessage: 'Incorrect email and/or password.'})),
+  on(AuthActions.authSuccess, (state, {token}) => ({...state, token, isLoggedIn: true})),
+  on(AuthActions.loginRedirect, (state, {redirectUrl}) => ({...state, redirectUrl})),
 );
 
 export function reducer(state: AuthState | undefined, action: Action) {

@@ -1,9 +1,8 @@
-import { NestedTreeControl } from '@angular/cdk/tree';
-import { Component, EventEmitter, OnInit, Output, Input } from '@angular/core';
-import { MatTreeNestedDataSource } from '@angular/material/tree';
+import {NestedTreeControl} from '@angular/cdk/tree';
+import {Component, EventEmitter, OnInit, Output, Input} from '@angular/core';
+import {MatTreeNestedDataSource} from '@angular/material/tree';
 
-import { Category } from '@app/core/models';
-
+import {Category} from '@app/core/models';
 
 
 @Component({
@@ -16,6 +15,7 @@ export class CategoriesTreeComponent implements OnInit {
   dataSource = new MatTreeNestedDataSource<Category>();
 
   @Input() selectedId: string;
+
   @Input() set categories(categories: Category[]) {
     this.dataSource.data = categories;
   }

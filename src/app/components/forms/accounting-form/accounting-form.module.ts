@@ -1,10 +1,10 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { MatInputModule, MatNativeDateModule } from '@angular/material';
-import { ReactiveFormsModule } from '@angular/forms';
-import { MatDatepickerModule } from '@angular/material/datepicker';
+import {NgModule} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {MatInputModule, MatNativeDateModule} from '@angular/material';
+import {ReactiveFormsModule} from '@angular/forms';
+import {MatDatepickerModule} from '@angular/material/datepicker';
 
-import { AccountingFormComponent } from './accounting-form.component';
+import {AccountingFormComponent} from './accounting-form.component';
 
 
 @NgModule({
@@ -22,4 +22,5 @@ import { AccountingFormComponent } from './accounting-form.component';
     AccountingFormComponent
   ]
 })
-export class AccountingFormModule { }
+export class AccountingFormModule {
+}

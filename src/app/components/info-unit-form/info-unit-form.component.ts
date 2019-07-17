@@ -1,6 +1,6 @@
-import { Component, OnInit, Input } from '@angular/core';
-import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
-import { Category, RefObject, InformationUnit } from '@app/core/models';
+import {Component, OnInit, Input} from '@angular/core';
+import {FormGroup, FormBuilder, FormControl, Validators} from '@angular/forms';
+import {Category, RefObject, InformationUnit} from '@app/core/models';
 
 @Component({
   selector: 'do-info-unit-form',
@@ -22,7 +22,8 @@ export class InfoUnitFormComponent implements OnInit {
     }
   }
 
-  constructor(private fb: FormBuilder) { }
+  constructor(private fb: FormBuilder) {
+  }
 
   ngOnInit() {
 

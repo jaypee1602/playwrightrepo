@@ -1,6 +1,6 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import {NgModule} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {RouterModule} from '@angular/router';
 import {LayoutModule} from '@angular/cdk/layout';
 import {MatButtonModule, MatIconModule, MatListModule, MatSidenavModule, MatToolbarModule} from '@angular/material';
 import {NavigationComponent} from './navigation.component';
@@ -23,4 +23,5 @@ import {NavigationComponent} from './navigation.component';
     MatListModule
   ]
 })
-export class NavigationModule { }
+export class NavigationModule {
+}

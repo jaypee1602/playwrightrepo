@@ -1,6 +1,6 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { InfoUnitFormComponent } from './info-unit-form.component';
+import {InfoUnitFormComponent} from './info-unit-form.component';
 
 describe('InfoUnitFormComponent', () => {
   let component: InfoUnitFormComponent;
@@ -8,9 +8,9 @@ describe('InfoUnitFormComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ InfoUnitFormComponent ]
+      declarations: [InfoUnitFormComponent]
     })
-    .compileComponents();
+      .compileComponents();
   }));
 
   beforeEach(() => {

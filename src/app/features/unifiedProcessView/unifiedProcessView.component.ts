@@ -1,12 +1,12 @@
-import { Observable } from 'rxjs';
-import { Component, OnInit } from '@angular/core';
+import {Observable} from 'rxjs';
+import {Component, OnInit} from '@angular/core';
 import {select, Store} from '@ngrx/store';
-import { State } from '@app/core/store/'
-import { ApiService } from '@app/core/services/api.service';
-import { InformationUnit } from '@app/core/models/informationUnit.model';
+import {State} from '@app/core/store/';
+import {ApiService} from '@app/core/services/api.service';
+import {InformationUnit} from '@app/core/models/informationUnit.model';
 import * as actions from '@app/core/store/unifiedProcessView/unifiedProcessView.actions';
-import { getInformationUnits, getSelectedInformationUnit } from '@app/core/store/unifiedProcessView/unifiedProcessView.selectors';
-import { CategoriesLoad } from '@app/core/entities/categories/categories.actions';
+import {getInformationUnits, getSelectedInformationUnit} from '@app/core/store/unifiedProcessView/unifiedProcessView.selectors';
+import {CategoriesLoad} from '@app/core/entities/categories/categories.actions';
 
 @Component({
   selector: 'do-upv',
@@ -26,24 +26,24 @@ export class UnifiedProcessViewComponent implements OnInit {
 
   ngOnInit() {
     // this.store.dispatch(CategoriesLoad());
-    this.store.dispatch(actions.loadInformationUnits({ min: 0, max: 600 }));
+    this.store.dispatch(actions.loadInformationUnits({min: 0, max: 600}));
   }
 
   selectInfoUnit(informationUnit: InformationUnit) {
-    const { id } = informationUnit;
-    this.store.dispatch(actions.selectInformationUnit({ id }));
+    const {id} = informationUnit;
+    this.store.dispatch(actions.selectInformationUnit({id}));
   }
 
   togglePreviewMode() {
     this.showGrid = !this.showGrid;
   }
 
-  selectNextInfoUnit(){
-    this.store.dispatch(actions.selectNextInformationUnit({ order: 1 }));
+  selectNextInfoUnit() {
+    this.store.dispatch(actions.selectNextInformationUnit({order: 1}));
   }
 
-  selectPrevInfoUnit(){
-    this.store.dispatch(actions.selectNextInformationUnit({ order: -1 }));
+  selectPrevInfoUnit() {
+    this.store.dispatch(actions.selectNextInformationUnit({order: -1}));
   }
 
 }

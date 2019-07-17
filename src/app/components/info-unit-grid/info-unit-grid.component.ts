@@ -4,15 +4,15 @@ import {
   Input,
   Output, ViewChild
 } from '@angular/core';
-import { MatPaginator, MatTableDataSource, MatSort } from '@angular/material';
+import {MatPaginator, MatTableDataSource, MatSort} from '@angular/material';
 
-import { InformationUnit } from '@app/core/models/informationUnit.model';
-import { UtilsService } from '@app/core/services';
+import {InformationUnit} from '@app/core/models/informationUnit.model';
+import {UtilsService} from '@app/core/services';
 
 @Component({
-    selector: 'do-infounit-grid',
-    templateUrl: './info-unit-grid.component.html',
-    styleUrls: ['./info-unit-grid.component.scss']
+  selector: 'do-infounit-grid',
+  templateUrl: './info-unit-grid.component.html',
+  styleUrls: ['./info-unit-grid.component.scss']
 })
 export class InfoUnitGridComponent {
 
@@ -39,11 +39,12 @@ export class InfoUnitGridComponent {
 
   }
 
-  onInfoUnitSelect(infoUnit: InformationUnit){
-      this.selectInfoUnit.emit(infoUnit);
+  onInfoUnitSelect(infoUnit: InformationUnit) {
+    this.selectInfoUnit.emit(infoUnit);
   }
-  onSetPreviewMode(infoUnit: InformationUnit){
-      this.previewMode.emit(infoUnit);
+
+  onSetPreviewMode(infoUnit: InformationUnit) {
+    this.previewMode.emit(infoUnit);
   }
 
   initTable(data) {

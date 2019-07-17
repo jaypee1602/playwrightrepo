@@ -8,5 +8,6 @@ export interface Accounting {
   documentDate: any;
   bookingIds: number[];
   processingUserIds: number[];
+
   [propName: string]: any;
 }

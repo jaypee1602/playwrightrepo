@@ -1,4 +1,4 @@
-import { reducer, initialState } from './categories.reducer';
+import {reducer, initialState} from './categories.reducer';
 
 describe('Categories Reducer', () => {
   describe('an unknown action', () => {

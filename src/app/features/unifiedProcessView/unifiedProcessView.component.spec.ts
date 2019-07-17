@@ -1,6 +1,6 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { UnifiedProcessViewComponent } from './unifiedProcessView.component';
+import {UnifiedProcessViewComponent} from './unifiedProcessView.component';
 
 describe('InboxComponent', () => {
   let component: UnifiedProcessViewComponent;
@@ -8,9 +8,9 @@ describe('InboxComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ UnifiedProcessViewComponent ]
+      declarations: [UnifiedProcessViewComponent]
     })
-    .compileComponents();
+      .compileComponents();
   }));
 
   beforeEach(() => {

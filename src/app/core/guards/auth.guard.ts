@@ -1,17 +1,18 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import {
   CanActivate,
   ActivatedRouteSnapshot,
   RouterStateSnapshot
 } from '@angular/router';
-import { Store, select } from '@ngrx/store';
-import { Observable } from 'rxjs';
-import { map, take } from 'rxjs/operators';
+import {Store, select} from '@ngrx/store';
+import {Observable} from 'rxjs';
+import {map, take} from 'rxjs/operators';
 import * as fromAuth from '../store/auth';
 
 @Injectable()
 export class AuthGuard implements CanActivate {
-  constructor(private store: Store<fromAuth.AuthState>) {}
+  constructor(private store: Store<fromAuth.AuthState>) {
+  }
 
   canActivate(
     route: ActivatedRouteSnapshot,
@@ -25,7 +26,7 @@ export class AuthGuard implements CanActivate {
           return true;
         }
 
-        this.store.dispatch(fromAuth.loginRedirect({ redirectUrl: state.url }));
+        this.store.dispatch(fromAuth.loginRedirect({redirectUrl: state.url}));
 
         return false;
       }),

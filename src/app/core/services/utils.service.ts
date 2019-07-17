@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import * as moment from 'moment';
 
 @Injectable({
@@ -6,7 +6,8 @@ import * as moment from 'moment';
 })
 export class UtilsService {
 
-  constructor() { }
+  constructor() {
+  }
 
   /**
    * Converts a date to 'M/d/yy' format

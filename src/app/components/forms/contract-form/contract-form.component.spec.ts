@@ -1,6 +1,6 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { ContractFormComponent } from './contract-form.component';
+import {ContractFormComponent} from './contract-form.component';
 
 describe('ContractFormComponent', () => {
   let component: ContractFormComponent;
@@ -8,9 +8,9 @@ describe('ContractFormComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ContractFormComponent ]
+      declarations: [ContractFormComponent]
     })
-    .compileComponents();
+      .compileComponents();
   }));
 
   beforeEach(() => {

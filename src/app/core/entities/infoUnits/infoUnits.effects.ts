@@ -1,13 +1,12 @@
-import { Store } from '@ngrx/store';
-import { Injectable } from '@angular/core';
-import { of } from 'rxjs';
+import {Store} from '@ngrx/store';
+import {Injectable} from '@angular/core';
+import {of} from 'rxjs';
 import {catchError, exhaustMap, map, tap} from 'rxjs/operators';
-import { Actions, createEffect, ofType } from '@ngrx/effects';
+import {Actions, createEffect, ofType} from '@ngrx/effects';
 
-import { ApiService } from '@app/core/services';
-import { InfoUnitsActions } from './infoUnits.actions';
+import {ApiService} from '@app/core/services';
+import {InfoUnitsActions} from './infoUnits.actions';
 import {EntityActions} from '@app/core/entities';
-
 
 
 @Injectable()
@@ -24,6 +23,7 @@ export class InfoUnitsEffects {
   constructor(
     private actions$: Actions,
     private store: Store<any>
-  ) {}
+  ) {
+  }
 
 }

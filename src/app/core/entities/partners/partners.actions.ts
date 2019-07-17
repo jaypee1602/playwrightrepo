@@ -1,5 +1,5 @@
-import { createAction, props } from '@ngrx/store';
-import { Partner } from '@app/core/models';
+import {createAction, props} from '@ngrx/store';
+import {Partner} from '@app/core/models';
 
 export const PartnersLoad = createAction(
   '[Partners API] Load '

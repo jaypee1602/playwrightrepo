@@ -1,13 +1,13 @@
-import { Injectable, Injector, LOCALE_ID } from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
-import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
+import {Injectable, Injector, LOCALE_ID} from '@angular/core';
+import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
+import {Store} from '@ngrx/store';
+import {State} from '@app/core/store';
+import {Observable} from 'rxjs';
+import {map} from 'rxjs/operators';
 import * as AuthSelectors from '@app/core/store/auth/auth.selectors';
-import { environment } from '../../../environments/environment';
-import { RefObject, Category, InformationUnit, Partner, Workspace } from '@app/core/models';
-import { LOCALE_CATEGORIES, BASE_ASSET_URL } from '../../constants';
+import {environment} from '../../../environments/environment';
+import {RefObject, Category, InformationUnit, Partner, Workspace} from '@app/core/models';
+import {LOCALE_CATEGORIES, BASE_ASSET_URL} from '../../constants';
 
 @Injectable({
   providedIn: 'root'
@@ -33,7 +33,7 @@ export class ApiService {
     return this.http
       .post<any>(
         environment.api.tokensApi,
-        { username, password },
+        {username, password},
         httpOptions
       );
   }
@@ -61,11 +61,11 @@ export class ApiService {
 
   getInformationUnitsForStatusRange(min: number, max: number): Observable<InformationUnit[]> {
     const httpParams = new HttpParams()
-        .set('minStatus', min.toString())
-        .set('maxStatus', max.toString());
+      .set('minStatus', min.toString())
+      .set('maxStatus', max.toString());
 
     const httpOptions = {
-        params: httpParams
+      params: httpParams
     };
     return this.http.get<InformationUnit>(environment.api.informationUnitsApi, httpOptions).pipe(
       map((data: any) => data.informationUnits)

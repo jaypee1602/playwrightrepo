@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import {Component, OnInit} from '@angular/core';
+import {FormControl} from '@angular/forms';
 
 @Component({
   selector: 'do-comment-form',
@@ -10,7 +10,8 @@ export class CommentFormComponent implements OnInit {
 
   note = new FormControl();
 
-  constructor() { }
+  constructor() {
+  }
 
   ngOnInit() {
   }

@@ -1,8 +1,8 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { ContractFormComponent } from './contract-form.component';
-import { MatCardModule, MatInputModule } from '@angular/material';
-import { ReactiveFormsModule } from '@angular/forms';
+import {NgModule} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {ContractFormComponent} from './contract-form.component';
+import {MatCardModule, MatInputModule} from '@angular/material';
+import {ReactiveFormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -18,4 +18,5 @@ import { ReactiveFormsModule } from '@angular/forms';
     ContractFormComponent
   ]
 })
-export class ContractFormModule { }
+export class ContractFormModule {
+}

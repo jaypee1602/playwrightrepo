@@ -1,6 +1,6 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { RefObjectTreeComponent } from './ref-object-tree.component';
+import {RefObjectTreeComponent} from './ref-object-tree.component';
 
 describe('RefObjectTreeComponent', () => {
   let component: RefObjectTreeComponent;
@@ -8,9 +8,9 @@ describe('RefObjectTreeComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ RefObjectTreeComponent ]
+      declarations: [RefObjectTreeComponent]
     })
-    .compileComponents();
+      .compileComponents();
   }));
 
   beforeEach(() => {

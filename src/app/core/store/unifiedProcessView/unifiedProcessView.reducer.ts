@@ -1,5 +1,5 @@
-import { Action, createReducer, on } from '@ngrx/store';
-import { InformationUnit } from '../../models/informationUnit.model';
+import {Action, createReducer, on} from '@ngrx/store';
+import {InformationUnit} from '../../models/informationUnit.model';
 import * as actions from './unifiedProcessView.actions';
 
 export interface UnifiedProcessViewState {
@@ -16,9 +16,9 @@ export const initialState: UnifiedProcessViewState = {
 
 const unifiedProcessViewReducer = createReducer(
   initialState,
-  on(actions.selectInformationUnit, (state, { id }) => ({ ...state, selectedInfoUnitId: id.toString() })),
-  on(actions.loadInformationUnits, (state) => ({ ...state, isLoading: true })),
-  on(actions.loadInformationUnitsSuccess, (state, { infoUnitsIds }) => ({ ...state, infoUnitsIds, isLoading: false }))
+  on(actions.selectInformationUnit, (state, {id}) => ({...state, selectedInfoUnitId: id.toString()})),
+  on(actions.loadInformationUnits, (state) => ({...state, isLoading: true})),
+  on(actions.loadInformationUnitsSuccess, (state, {infoUnitsIds}) => ({...state, infoUnitsIds, isLoading: false}))
 );
 
 export function reducer(state: UnifiedProcessViewState, action: Action) {

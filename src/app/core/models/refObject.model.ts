@@ -7,5 +7,6 @@ export class RefObject {
   note?: string;
   children?: RefObject[];
 
-  constructor() {}
+  constructor() {
+  }
 }

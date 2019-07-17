@@ -10,7 +10,8 @@ export class CardViewComponent implements OnInit {
   @Input()
   public title: string;
 
-  constructor() { }
+  constructor() {
+  }
 
   ngOnInit() {
   }

@@ -1,22 +1,22 @@
-<div class="row max-height">
-    <div class="col-sm-12 col-md-6 col-lg-6 max-height">
-        <do-infounit-grid
-          *ngIf="showGrid"
-          [informationUnits]="informationUnits$ | async"
-          [selectedInformationUnit]="selectedInformationUnit$"
-          (selectInfoUnit)="selectInfoUnit($event)"
-          (previewMode)="togglePreviewMode()"
-        ></do-infounit-grid>
+<div class="row full-height">
+  <div class="col-sm-12 col-md-6 col-lg-6 full-height overflow-auto">
+    <do-infounit-grid
+      (previewMode)="togglePreviewMode()"
+      (selectInfoUnit)="selectInfoUnit($event)"
+      *ngIf="showGrid"
+      [informationUnits]="informationUnits$ | async"
+      [selectedInformationUnit]="selectedInformationUnit$"
+    ></do-infounit-grid>
 
-        <do-infounit-file-preview
-          *ngIf="!showGrid"
-          [informationUnit]="selectedInformationUnit$ | async"
-          (previewMode)="togglePreviewMode()"
-          (next)="selectNextInfoUnit()"
-          (previous)="selectPrevInfoUnit()"
-        ></do-infounit-file-preview>
-    </div>
-    <div class="col-sm-12 col-md-6 col-lg-6 max-height">
-      <do-info-unit-form [informationUnit]="selectedInformationUnit$ | async"></do-info-unit-form>
-    </div>
+    <do-infounit-file-preview
+      (next)="selectNextInfoUnit()"
+      (previewMode)="togglePreviewMode()"
+      (previous)="selectPrevInfoUnit()"
+      *ngIf="!showGrid"
+      [informationUnit]="selectedInformationUnit$ | async"
+    ></do-infounit-file-preview>
+  </div>
+  <div class="col-sm-12 col-md-6 col-lg-6 full-height overflow-auto">
+    <do-info-unit-form [informationUnit]="selectedInformationUnit$ | async"></do-info-unit-form>
+  </div>
 </div>

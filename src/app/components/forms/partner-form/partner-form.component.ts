@@ -1,7 +1,7 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { FormGroup } from '@angular/forms';
-import { startWith, map} from 'rxjs/operators';
-import { ApiService } from '@app/core/services';
+import {Component, Input, OnInit} from '@angular/core';
+import {FormGroup} from '@angular/forms';
+import {startWith, map} from 'rxjs/operators';
+import {ApiService} from '@app/core/services';
 
 @Component({
   selector: 'do-partner-form',

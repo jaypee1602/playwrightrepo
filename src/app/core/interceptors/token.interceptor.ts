@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import {
   HttpEvent,
   HttpInterceptor,
@@ -7,12 +7,12 @@ import {
   HttpResponse,
   HttpErrorResponse
 } from '@angular/common/http';
-import { tap, map, switchMap } from 'rxjs/operators';
-import { select, Store } from '@ngrx/store';
+import {tap, map, switchMap} from 'rxjs/operators';
+import {select, Store} from '@ngrx/store';
 import * as fromAuth from '../store/auth';
-import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment';
-import { selectToken } from '../store/auth/auth.selectors';
+import {Observable} from 'rxjs';
+import {environment} from '../../../environments/environment';
+import {selectToken} from '../store/auth/auth.selectors';
 import * as AuthActions from '../store/auth/auth.actions';
 
 /**

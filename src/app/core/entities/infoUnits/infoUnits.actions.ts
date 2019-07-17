@@ -1,5 +1,5 @@
-import { createAction, props } from '@ngrx/store';
-import { InformationUnit } from '@app/core/models';
+import {createAction, props} from '@ngrx/store';
+import {InformationUnit} from '@app/core/models';
 
 export const InfoUnitsLoad = createAction(
   '[InformationUnits API] Load ',

@@ -15,6 +15,24 @@
   top: 0;
   z-index: 1;
 }
-.active {
+
+.active-link {
   background-color: #e9ecef;
+}
+
+.logo {
+  padding: 0 15px;
+
+  img {
+    max-width: 100%;
+  }
+}
+
+.main-container {
+  height: calc(100% - 64px); // 64px - sidebar height
+  padding: 20px 20px 0;
+}
+
+.mat-list-base {
+  padding-top: 0;
 }

@@ -1,5 +1,5 @@
-import { createAction, props } from '@ngrx/store';
-import { Workspace } from '../../models/workspace.model';
+import {createAction, props} from '@ngrx/store';
+import {Workspace} from '../../models/workspace.model';
 
 export const loadWorkspace = createAction(
   '[Workspace API] Load Workspace'

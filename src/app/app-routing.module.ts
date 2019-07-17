@@ -1,11 +1,11 @@
-import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
-import { routesList } from './constants';
-import { AuthGuard } from './core/guards/auth.guard';
-import { LoginComponent } from './features/login/login.component';
-import { InboxComponent } from './features/inbox/inbox.component';
-import { UnifiedProcessViewComponent } from './features/unifiedProcessView/unifiedProcessView.component';
-import { NavigationComponent } from '@app/components/navigation/navigation.component';
+import {NgModule} from '@angular/core';
+import {Routes, RouterModule} from '@angular/router';
+import {routesList} from './constants';
+import {AuthGuard} from './core/guards/auth.guard';
+import {LoginComponent} from './features/login/login.component';
+import {InboxComponent} from './features/inbox/inbox.component';
+import {UnifiedProcessViewComponent} from './features/unifiedProcessView/unifiedProcessView.component';
+import {NavigationComponent} from '@app/components/navigation/navigation.component';
 
 const routes: Routes = [
   {
@@ -32,11 +32,12 @@ const routes: Routes = [
       },
     ]
   },
-  { path: '**', redirectTo: routesList.login }
+  {path: '**', redirectTo: routesList.login}
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {
+}

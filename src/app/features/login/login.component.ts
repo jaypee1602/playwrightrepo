@@ -1,9 +1,9 @@
-import { Component, OnInit } from '@angular/core';
-import { Observable } from 'rxjs';
-import { Store } from '@ngrx/store';
-import { State } from '../../core/store';
-import { loginStart } from '../../core/store/auth/auth.actions';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import {Component, OnInit} from '@angular/core';
+import {Observable} from 'rxjs';
+import {Store} from '@ngrx/store';
+import {State} from '../../core/store';
+import {loginStart} from '../../core/store/auth/auth.actions';
+import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import * as AuthSelectors from '../../core/store/auth/auth.selectors';
 
 @Component({
@@ -14,7 +14,7 @@ import * as AuthSelectors from '../../core/store/auth/auth.selectors';
 export class LoginComponent implements OnInit {
 
   loginFormGroup: FormGroup;
-  errorMessage$: Observable<string>
+  errorMessage$: Observable<string>;
 
   constructor(
     private fb: FormBuilder,
