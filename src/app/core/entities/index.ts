@@ -4,19 +4,19 @@ import {
   combineReducers,
   Action,
 } from '@ngrx/store';
-import { CategoriesActions, CategoriesReducer, CategoriesState, CategoriesEffects } from './categories';
-import { RefObjActions, RefObjectsReducer, RefObjectsState, RefObjEffects } from './refObjects';
-import { InfoUnitsActions, InfoUnitsReducer, InfoUnitsState, InfoUnitsEffects } from './infoUnits';
+import { CategoriesActions, CategoriesReducer, CategoriesState, CategoriesEffects, CategoriesSelectors } from './categories';
+import { RefObjActions, RefObjectsReducer, RefObjectsState, RefObjEffects, RefObjectsSelectors } from './refObjects';
+import { InfoUnitsActions, InfoUnitsReducer, InfoUnitsState, InfoUnitsEffects, InfoUnitsSelectors } from './infoUnits';
 
 export interface EntityState {
-  category: CategoriesState;
+  categories: CategoriesState;
   refObjects: RefObjectsState;
   infoUnits: InfoUnitsState
 }
 
 export function EntityReducer(state: EntityState, action: Action) {
   return combineReducers({
-    category: CategoriesReducer,
+    categories: CategoriesReducer,
     refObjects: RefObjectsReducer,
     infoUnits: InfoUnitsReducer
   })(state, action);
@@ -34,36 +34,23 @@ export const EntityActions = {
     InfoUnitsActions
 };
 
-export const getEntities = (state) => state.entities;
-export const getIds = (state) => state.ids;
-
 export const getEntityState = createFeatureSelector<EntityState>('entity');
 
 //--- Categories ---
-export const getCategoriesState = createSelector(getEntityState,(state: EntityState) => state.category);
+export const getCategoriesState = createSelector(getEntityState,(state: EntityState) => state.categories);
 
-export const getCategiesIds = createSelector(getCategoriesState, getIds);
-export const getCategiesEntities = createSelector(getCategoriesState, getEntities);
-//[WIP] use adapter.getSelectors(getBookEntitiesState);
-export const getCategiesAll = createSelector(
-  getCategiesIds,
-  getCategiesEntities,
-  (ids, entities) => ids.map(id => entities[id])
-);
+export const getCategiesIds = createSelector(getCategoriesState, CategoriesSelectors.selectIds);
+export const getCategiesEntities = createSelector(getCategoriesState, CategoriesSelectors.selectEntities);
+export const getCategiesAll = createSelector(getCategoriesState, CategoriesSelectors.selectAll);
 
 
 //--- RefObjects ---
 export const getRefObjectsState = createSelector(getEntityState,(state: EntityState) => state.refObjects);
-
+export const getRefObjectsAll = createSelector(getRefObjectsState, RefObjectsSelectors.selectAll);
 
 //--- Infounits ---
 export const getInfoUnitsState = createSelector(getEntityState,(state: EntityState) => state.infoUnits);
 
-export const getInfoUnitsIds = createSelector(getInfoUnitsState, getIds);
-export const getInfoUnitsEntities = createSelector(getInfoUnitsState, getEntities);
-
-export const getInfounitsAll = createSelector(
-  getInfoUnitsIds,
-  getInfoUnitsEntities,
-  (ids, entities) => ids.map(id => entities[id])
-);
+export const getInfoUnitsIds = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectIds);
+export const getInfoUnitsEntities = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectEntities);
+export const getInfounitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
