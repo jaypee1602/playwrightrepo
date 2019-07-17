@@ -12,6 +12,7 @@ import {ContractFormModule} from '@app/components/forms/contract-form/contract-f
 import {InvoiceFormModule} from '@app/components/forms/invoice-form/invoice-form.module';
 import {InsuranceFormModule} from '@app/components/forms/insurance-form/insurance-form.module';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
+import {ButtonModule} from '@app/components/button/button.module';
 
 @NgModule({
   declarations: [
@@ -31,7 +32,8 @@ import {CardViewModule} from '@app/components/card-view/card-view.module';
     MatButtonModule,
     CategoriesTreeModule,
     RefObjectTreeModule,
-    CardViewModule
+    CardViewModule,
+    ButtonModule
   ],
   exports: [
     InfoUnitFormComponent
