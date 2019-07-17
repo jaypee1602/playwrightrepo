@@ -1,0 +1,13 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.preview-controls {
+  display: flex;
+}
+
+.nav-controls {
+  flex: 1;
+  text-align: right;
+}

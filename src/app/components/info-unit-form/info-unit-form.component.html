@@ -1,0 +1,64 @@
+<ng-container *ngIf="_infoUnit">
+  <div class="btns-wrap">
+<!--    <button mat-raised-button color="primary" (click)="submitForm()"><mat-icon>save</mat-icon> Speichern</button>-->
+<!--    <button mat-raised-button color="warn">Abbrechen</button>-->
+<!--    <button mat-raised-button color="accent">Löschen</button>-->
+    <button mat-raised-button color="primary" (click)="submitForm()"><mat-icon>save</mat-icon> Speichern</button>
+    <button mat-raised-button color="warn"><mat-icon>clear</mat-icon> Löschen</button>
+  </div>
+
+  <div class="row">
+    <div class="col-sm-6">
+      <do-card-view [title]="'Kategorie'" class="same-height">
+        <do-categories-tree-container (selectedCategory)="catSelected($event)"
+                                      [selectedId]="formGroup.controls.category.value"></do-categories-tree-container>
+        <br>
+        Selected: {{formGroup.controls.category.value}}
+      </do-card-view>
+    </div>
+    <div class="col-sm-6">
+      <do-card-view [title]="'Referenz'" class="same-height">
+        <do-ref-object-tree (selectedRefObject)="refObjectSelected($event)"
+                            [selectedId]="formGroup.controls.refObjectId.value"></do-ref-object-tree>
+        <br>
+        Selected: {{formGroup.controls.refObjectId.value}}
+      </do-card-view>
+    </div>
+  </div>
+  <form>
+    <do-card-view [title]="'Vertragspartner'">
+      <do-partner-form [formGroup]="formGroup.controls.partner"></do-partner-form>
+    </do-card-view>
+
+    <do-card-view *ngIf="formGroup.controls.rechnungsnummer" [title]="'Rechnung'">
+      <do-invoice-form [formGroup]="formGroup"></do-invoice-form>
+    </do-card-view>
+
+    <do-card-view *ngIf="_infoUnit.category.match('^Versicherung')" [title]="'Versicherung'">
+      <do-insurance-form [categoryId]="_infoUnit.category" [formGroup]="formGroup"></do-insurance-form>
+    </do-card-view>
+
+    <do-card-view *ngIf="_infoUnit.category.match('^Vertraege')" [title]="'Vertrag'">
+      <do-contract-form [formGroup]="formGroup"></do-contract-form>
+    </do-card-view>
+
+    <do-card-view [title]="'Buchhaltung'">
+      <do-accounting-form [formGroup]="formGroup.controls.accounting" [categoryId]="_infoUnit.category">
+      </do-accounting-form>
+    </do-card-view>
+
+    <do-card-view [title]="'Allgemein'">
+      <do-comment-form></do-comment-form>
+    </do-card-view>
+
+    <p>
+      * Pflichtfelder
+    </p>
+  </form>
+</ng-container>
+
+<div *ngIf="!_infoUnit" class="info-text">
+  <h5>
+    Wählen Sie einen Eintrag aus der Tabelle<br> um das entsprechende Dokument zu editieren
+  </h5>
+</div>

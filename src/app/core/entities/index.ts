@@ -7,31 +7,36 @@ import {
 import { CategoriesActions, CategoriesReducer, CategoriesState, CategoriesEffects, CategoriesSelectors } from './categories';
 import { RefObjActions, RefObjectsReducer, RefObjectsState, RefObjEffects, RefObjectsSelectors } from './refObjects';
 import { InfoUnitsActions, InfoUnitsReducer, InfoUnitsState, InfoUnitsEffects, InfoUnitsSelectors } from './infoUnits';
+import { PartnersActions, PartnersReducer, PartnersState, PartnersEffects } from './partners';
 
 export interface EntityState {
   categories: CategoriesState;
   refObjects: RefObjectsState;
-  infoUnits: InfoUnitsState
+  infoUnits: InfoUnitsState;
+  partners: PartnersState
 }
 
 export function EntityReducer(state: EntityState, action: Action) {
   return combineReducers({
     categories: CategoriesReducer,
     refObjects: RefObjectsReducer,
-    infoUnits: InfoUnitsReducer
+    infoUnits: InfoUnitsReducer,
+    partners: PartnersReducer
   })(state, action);
 }
 
 export const EntityEffects = [
     CategoriesEffects,
     RefObjEffects,
-    InfoUnitsEffects
+    InfoUnitsEffects,
+    PartnersEffects
 ];
 
 export const EntityActions = {
     CategoriesActions,
     RefObjActions,
-    InfoUnitsActions
+    InfoUnitsActions,
+    PartnersActions
 };
 
 export const getEntityState = createFeatureSelector<EntityState>('entity');

@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css?family=Lato:300,400,700');
 @import "~@angular/material/prebuilt-themes/indigo-pink.css";
+@import url('https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css');
 @import url('https://fonts.googleapis.com/icon?family=Material+Icons');
 
 body {
@@ -8,4 +9,29 @@ body {
   font-size: 16px;
   font-weight: 400;
   line-height: 1.4;
+}
+
+button:focus {
+  outline: none;
+}
+
+.full-width-field {
+  width: 100%;
+}
+
+.main-container {
+  padding: 0 15px;
+  height: 100vh;
+}
+
+.max-height {
+  height: 100%;
+}
+
+.mat-card {
+  margin-bottom: 30px;
+}
+
+.col-height {
+  min-height: calc(100% - 30px);
 }

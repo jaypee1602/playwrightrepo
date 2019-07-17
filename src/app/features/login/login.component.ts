@@ -7,7 +7,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import * as AuthSelectors from '../../core/store/auth/auth.selectors';
 
 @Component({
-  selector: 'app-login',
+  selector: 'do-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
