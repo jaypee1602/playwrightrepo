@@ -1,5 +1,12 @@
 <ng-container *ngIf="_infoUnit">
-  <div class="btns-wrap">
+  <div class="buttons-wrap">
+    <div class="buttons-icon">
+      <do-button type="save"></do-button>
+      <do-button type="pause"></do-button>
+      <do-button type="forward"></do-button>
+      <do-button type="delete"></do-button>
+    </div>
+
     <button mat-raised-button color="primary" (click)="submitForm()">
       <mat-icon>save</mat-icon>
       Speichern

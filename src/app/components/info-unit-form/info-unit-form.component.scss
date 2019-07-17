@@ -4,13 +4,17 @@
   position: relative;
 }
 
-.btns-wrap {
-  text-align: right;
+.buttons-wrap {
+  display: flex;
   margin-bottom: 30px;
 
-  button {
+  button + button {
     margin-left: 15px;
   }
+}
+
+.buttons-icon {
+  flex: 1;
 }
 
 .info-text {
