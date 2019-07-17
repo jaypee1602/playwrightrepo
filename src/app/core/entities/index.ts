@@ -7,7 +7,7 @@ import {
 import { CategoriesActions, CategoriesReducer, CategoriesState, CategoriesEffects, CategoriesSelectors } from './categories';
 import { RefObjActions, RefObjectsReducer, RefObjectsState, RefObjEffects, RefObjectsSelectors } from './refObjects';
 import { InfoUnitsActions, InfoUnitsReducer, InfoUnitsState, InfoUnitsEffects, InfoUnitsSelectors } from './infoUnits';
-import { PartnersActions, PartnersReducer, PartnersState, PartnersEffects } from './partners';
+import { PartnersActions, PartnersReducer, PartnersState, PartnersEffects, PartnersSelectors } from './partners';
 
 export interface EntityState {
   categories: CategoriesState;
@@ -59,3 +59,7 @@ export const getInfoUnitsState = createSelector(getEntityState,(state: EntitySta
 export const getInfoUnitsIds = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectIds);
 export const getInfoUnitsEntities = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectEntities);
 export const getInfounitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
+
+//--- Partners ---
+export const getPartnersState = createSelector(getEntityState,(state: EntityState) => state.partners);
+export const getPartnersAll = createSelector(getPartnersState, PartnersSelectors.selectAll);

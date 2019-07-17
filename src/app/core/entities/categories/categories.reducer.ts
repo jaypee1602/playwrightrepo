@@ -3,7 +3,7 @@ import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
 import { Category } from '@app/core/models';
 import { CategoriesActions } from './categories.actions';
 
-export interface CategoriesState extends EntityState<Category>{};
+export interface CategoriesState extends EntityState<Category> {};
 export const adapter: EntityAdapter<Category>  = createEntityAdapter<Category>();
 export const initialState: CategoriesState = adapter.getInitialState();
 
