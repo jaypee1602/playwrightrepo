@@ -9,7 +9,7 @@ import { getInformationUnits, getSelectedInformationUnit } from '@app/core/store
 import { CategoriesLoad } from '@app/core/entities/categories/categories.actions';
 
 @Component({
-  selector: 'app-upv',
+  selector: 'do-upv',
   templateUrl: './unifiedProcessView.component.html',
   styleUrls: ['./unifiedProcessView.component.scss']
 })

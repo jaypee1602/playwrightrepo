@@ -7,31 +7,36 @@ import {
 import { CategoriesActions, CategoriesReducer, CategoriesState, CategoriesEffects } from './categories';
 import { RefObjActions, RefObjectsReducer, RefObjectsState, RefObjEffects } from './refObjects';
 import { InfoUnitsActions, InfoUnitsReducer, InfoUnitsState, InfoUnitsEffects } from './infoUnits';
+import { PartnersActions, PartnersReducer, PartnersState, PartnersEffects } from './partners';
 
 export interface EntityState {
   category: CategoriesState;
   refObjects: RefObjectsState;
-  infoUnits: InfoUnitsState
+  infoUnits: InfoUnitsState;
+  partners: PartnersState
 }
 
 export function EntityReducer(state: EntityState, action: Action) {
   return combineReducers({
     category: CategoriesReducer,
     refObjects: RefObjectsReducer,
-    infoUnits: InfoUnitsReducer
+    infoUnits: InfoUnitsReducer,
+    partners: PartnersReducer
   })(state, action);
 }
 
 export const EntityEffects = [
     CategoriesEffects,
     RefObjEffects,
-    InfoUnitsEffects
+    InfoUnitsEffects,
+    PartnersEffects
 ];
 
 export const EntityActions = {
     CategoriesActions,
     RefObjActions,
-    InfoUnitsActions
+    InfoUnitsActions,
+    PartnersActions
 };
 
 export const getEntities = (state) => state.entities;
@@ -54,6 +59,14 @@ export const getCategiesAll = createSelector(
 
 //--- RefObjects ---
 export const getRefObjectsState = createSelector(getEntityState,(state: EntityState) => state.refObjects);
+export const getRefObjectsIds = createSelector(getRefObjectsState, getIds);
+export const getRefObjectsEntities = createSelector(getRefObjectsState, getEntities);
+//[WIP] use adapter.getSelectors(getBookEntitiesState);
+export const getRefObjectsAll = createSelector(
+  getRefObjectsEntities,
+  getRefObjectsIds,
+  (entities, ids) => ids.map(id => entities[id])
+);
 
 
 //--- Infounits ---
@@ -67,3 +80,23 @@ export const getInfounitsAll = createSelector(
   getInfoUnitsIds,
   (entities, ids) => ids.map(id => entities[id])
 );
+
+
+
+//--- Infounits ---
+export const getPartnersState = createSelector(getEntityState,(state: EntityState) => state.partners);
+
+export const getPartnersIds = createSelector(getPartnersState, getIds);
+export const getPartnersEntities = createSelector(getPartnersState, getEntities);
+
+export const getPartner = id => createSelector(
+  getPartnersEntities,
+  entities => entities[id]
+);
+
+export const getPartnersAll = createSelector(
+  getPartnersEntities,
+  getPartnersIds,
+  (entities, ids) => ids.map(id => entities[id])
+);
+

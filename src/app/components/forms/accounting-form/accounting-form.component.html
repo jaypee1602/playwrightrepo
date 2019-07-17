@@ -1,0 +1,46 @@
+<div [formGroup]="formGroup">
+  <mat-form-field class="full-width-field">
+    <input formControlName="partnerAccountingNumber" matInput placeholder="Kennnummer des Vertragspartners*">
+  </mat-form-field>
+
+  <mat-form-field class="full-width-field">
+    <input formControlName="serviceType" matInput placeholder="Leistungsart*">
+  </mat-form-field>
+
+  <mat-form-field class="full-width-field">
+    <input matInput [matDatepicker]="picker1" placeholder="Leistungsdatum" formControlName="serviceDate">
+    <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+    <mat-datepicker #picker1></mat-datepicker>
+  </mat-form-field>
+
+  <mat-form-field class="full-width-field">
+    <input matInput [matDatepicker]="picker2" placeholder="Belegdatum*" formControlName="documentDate">
+    <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+    <mat-datepicker #picker2></mat-datepicker>
+  </mat-form-field>
+
+  <ng-container *ngIf="categoryId?.match('Darlehensvertrag$')">
+    <mat-form-field class="full-width-field">
+      <input formControlName="zinstyp" matInput placeholder="Zinstyp*">
+    </mat-form-field>
+
+    <mat-form-field class="full-width-field">
+      <input formControlName="fixerZins" matInput placeholder="Fixer Zins">
+    </mat-form-field>
+
+    <mat-form-field class="full-width-field">
+      <input formControlName="darlehenshoehe" matInput placeholder="Darlehenshöhe*">
+    </mat-form-field>
+  </ng-container>
+
+  <ng-container *ngIf="categoryId?.match('Leasingsvertrag$')">
+    <mat-form-field class="full-width-field">
+      <input formControlName="leasingart" matInput placeholder="Leasingart*">
+    </mat-form-field>
+
+    <mat-form-field class="full-width-field">
+      <input formControlName="kaufoption" matInput placeholder="Kaufoption">
+    </mat-form-field>
+  </ng-container>
+</div>
+

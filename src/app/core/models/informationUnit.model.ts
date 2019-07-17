@@ -1,6 +1,6 @@
-import { FileData } from "./fileData.model";
-import { Partner } from "./partner.model";
-import { Accounting } from "./accounting.model";
+import { FileData } from './fileData.model';
+import { Partner } from './partner.model';
+import { Accounting } from './accounting.model';
 
 export interface InformationUnit {
   id: string;
@@ -10,7 +10,7 @@ export interface InformationUnit {
   description: string;
   prePaid: boolean;
   refObjectId: number;
-  fileData : FileData;
+  fileData: FileData;
   created: string;
   partner: Partner;
   processingUserIds: number[];

@@ -15,7 +15,8 @@ export const environment = {
     workspaceApi: `${apiUrl}/mandator`,
     refTreeApi: `${apiUrl}/referenceTree`,
     informationUnitsApi: `${apiUrl}/informationUnits`,
-    filesApi: `${apiUrl}/files`
+    filesApi: `${apiUrl}/files`,
+    partyApi: `${apiUrl}/partners`
   }
 };
 

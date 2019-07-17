@@ -3,7 +3,7 @@
         <do-infounit-grid
           *ngIf="showGrid"
           [informationUnits]="informationUnits$ | async"
-          [selectedInformationUnit]="selectedInformationUnit"
+          [selectedInformationUnit]="selectedInformationUnit$"
           (selectInfoUnit)="selectInfoUnit($event)"
           (previewMode)="togglePreviewMode()"
         ></do-infounit-grid>
@@ -17,10 +17,6 @@
         ></do-infounit-file-preview>
     </div>
     <div class="col-sm-12 col-md-6 col-lg-6 max-height">
-        <!-- <do-infounit-form
-                [infoUnit]="selectedInfounit"
-                [targetStatus]="200"
-                (elementSubmitted)="elementSubmitted($event)"
-        ></do-infounit-form> -->
+      <do-info-unit-form [informationUnit]="selectedInformationUnit$ | async"></do-info-unit-form>
     </div>
 </div>

@@ -4,6 +4,7 @@ import { UnifiedProcessViewComponent } from './unifiedProcessView.component';
 import { FilePreviewModule } from '@app/components/file-preview/file-preview.module';
 import { InfoUnitGridModule } from '@app/components/info-unit-grid/info-unit-grid.module';
 import { InfoUnitFilePreviewModule } from '@app/components/info-unit-file-preview/info-unit-file-preview.module';
+import { InfoUnitFormModule } from '@app/components/info-unit-form/info-unit-form.module';
 
 @NgModule({
   declarations: [
@@ -13,7 +14,8 @@ import { InfoUnitFilePreviewModule } from '@app/components/info-unit-file-previe
     CommonModule,
     FilePreviewModule,
     InfoUnitGridModule,
-    InfoUnitFilePreviewModule
+    InfoUnitFilePreviewModule,
+    InfoUnitFormModule
   ]
 })
 export class UnifiedProcessViewModule { }

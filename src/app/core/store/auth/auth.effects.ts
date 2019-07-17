@@ -45,7 +45,7 @@ export class AuthEffects {
         this.store.pipe(
           select(selectRedirectUrl)).subscribe(
           redirectUrl => {
-            const nextUrl = !redirectUrl || redirectUrl === `/${routesList.login}` ? routesList.home : redirectUrl;
+            const nextUrl = !redirectUrl || redirectUrl === `/${routesList.login}` ? '' : redirectUrl;
             this.router.navigate([nextUrl]);
           }
         );

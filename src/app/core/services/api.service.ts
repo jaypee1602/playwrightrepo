@@ -1,16 +1,13 @@
 import { Injectable, Injector, LOCALE_ID } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { select, Store } from '@ngrx/store';
-import { State } from '@app/core/store/index';
-import  * as  AuthSelectors from '@app/core/store/auth/auth.selectors';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
-import { Workspace } from '../models/workspace.model';
+import * as AuthSelectors from '@app/core/store/auth/auth.selectors';
 import { environment } from '../../../environments/environment';
-import { RefObject } from '../models/refObject.model';
+import { RefObject, Category, InformationUnit, Partner, Workspace } from '@app/core/models';
 import { LOCALE_CATEGORIES, BASE_ASSET_URL } from '../../constants';
-import { Category } from '../models/category.model';
-import { InformationUnit } from '../models/informationUnit.model';
 
 @Injectable({
   providedIn: 'root'
@@ -64,8 +61,8 @@ export class ApiService {
 
   getInformationUnitsForStatusRange(min: number, max: number): Observable<InformationUnit[]> {
     const httpParams = new HttpParams()
-        .set("minStatus", min.toString())
-        .set("maxStatus", max.toString());
+        .set('minStatus', min.toString())
+        .set('maxStatus', max.toString());
 
     const httpOptions = {
         params: httpParams
@@ -77,6 +74,11 @@ export class ApiService {
 
   getFileDataStreamUrl(id: string | number) {
     return `${environment.api.filesApi}/${id}/download?auth_token=${this.token}`;
+  }
+
+  getPartners(): Observable<Partner[]> {
+    return this.http.get<Partner[]>(environment.api.partyApi)
+      .pipe(map((data: any) => data.partners));
   }
 }
 

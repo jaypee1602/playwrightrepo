@@ -17,7 +17,7 @@ const reducer = createReducer(
   on(RefObjActions.RefObjLoadSuccess, (state, { refObject } ) => (
     {
       ...state,
-      entities: { [refObject.id]: refObject},
+      entities: arrToMap([refObject]),
       ids: [refObject.id.toString()]
     }
     )),
@@ -25,4 +25,12 @@ const reducer = createReducer(
 
 export function RefObjectsReducer(state: RefObjectsState, action: Action) {
   return reducer(state, action);
+}
+
+//[WIP] use ngrx/entity
+function arrToMap(arr){
+  return arr.reduce((acc, i) => {
+    acc[i.id] = i;
+    return acc;
+  }, {});
 }

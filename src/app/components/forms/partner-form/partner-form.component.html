@@ -1,0 +1,48 @@
+<div [formGroup]="formGroup">
+  <mat-form-field class="full-width-field" [hidden]="true">
+    <input formControlName="id" matInput>
+  </mat-form-field>
+
+  <mat-form-field class="full-width-field">
+    <input formControlName="name" type="text" placeholder="Name/Firma*" aria-label="Number" matInput
+           [matAutocomplete]="auto">
+    <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete"
+                      (optionSelected)="updateForm($event.option.value)" [displayWith]="displayFn">
+      <mat-option *ngFor="let option of filteredPartners | async" [value]="option">
+        {{option.name}}
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+
+  <mat-form-field class="full-width-field">
+    <input formControlName="strasse" matInput placeholder="Straße">
+  </mat-form-field>
+
+  <mat-form-field class="full-width-field">
+    <input formControlName="hausnummer" matInput placeholder="Hausnummer">
+  </mat-form-field>
+
+  <mat-form-field class="full-width-field">
+    <input formControlName="plz" matInput placeholder="PLZ">
+  </mat-form-field>
+
+  <mat-form-field class="full-width-field">
+    <input formControlName="ort" matInput placeholder="Ort">
+  </mat-form-field>
+
+  <mat-form-field class="full-width-field">
+    <input formControlName="telefonnummer" matInput placeholder="Telefonnummer">
+  </mat-form-field>
+
+  <mat-form-field class="full-width-field">
+    <input formControlName="email" matInput placeholder="E-Mail">
+  </mat-form-field>
+
+  <mat-form-field class="full-width-field">
+    <input formControlName="website" matInput placeholder="Website">
+  </mat-form-field>
+
+  <mat-form-field class="full-width-field">
+    <input formControlName="kontaktperson" matInput placeholder="Kontaktperson">
+  </mat-form-field>
+</div>

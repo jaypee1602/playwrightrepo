@@ -2,9 +2,9 @@ import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 
 import { AppRoutingModule } from './app-routing.module';
+import { NavigationModule } from '@app/components/navigation/navigation.module';
 import { AppComponent } from './app.component';
 import { CoreModule } from './core/core.module';
-import { HomeModule } from './features/home/home.module';
 import { LoginModule } from './features/login/login.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { TokenInterceptor } from './core/interceptors/token.interceptor';
@@ -20,7 +20,7 @@ import { UnifiedProcessViewModule } from './features/unifiedProcessView/unifiedP
   imports: [
     BrowserModule,
     AppRoutingModule,
-    HomeModule,
+    NavigationModule,
     LoginModule,
     InboxModule,
     CoreModule,

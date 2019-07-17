@@ -26,7 +26,7 @@ export class UnifiedProcessViewEffects {
       this.store.select(getSelectedInformationUnitId),
       this.store.select(getInformationUnitsIds)
     ),
-    switchMap(( [order, selectedInfoUnitId, allInfoUnitsIds] ) => {
+    map(( [order, selectedInfoUnitId, allInfoUnitsIds] ) => {
       //[WIP] fix this
       const currIndex = allInfoUnitsIds.findIndex(id => id === selectedInfoUnitId);
       const arrLength = allInfoUnitsIds.length;
