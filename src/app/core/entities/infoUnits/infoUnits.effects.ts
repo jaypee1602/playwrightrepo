@@ -1,28 +1,28 @@
 import {Store} from '@ngrx/store';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {catchError, exhaustMap, map, tap} from 'rxjs/operators';
+import {catchError, map, flatMap} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-
 import {ApiService} from '@app/core/services';
+import {State} from '@app/core/store';
 import {InfoUnitsActions} from './infoUnits.actions';
-import {EntityActions} from '@app/core/entities';
-
 
 @Injectable()
 export class InfoUnitsEffects {
 
-  // loadInformationUnits2$ = createEffect(() => this.actions$.pipe(
-  //   ofType(InfoUnitsActions.InfoUnitsLoadSuccess),
-  //   map(({ infoUnits }) => {
-  //     const partners = infoUnits.map(io => io.partner).filter(partner => !!partner);
-  //     return EntityActions.PartnersActions.PartnersLoadSuccess({ partners });
-  //   }),
-  // ));
+  deleteInfoUnit$ = createEffect(() => this.actions$.pipe(
+    ofType(InfoUnitsActions.InfoUnitDelete),
+    map( action => action.id),
+    flatMap((id) => this.apiService.deleteInfoUnit(id).pipe(
+        map(() => InfoUnitsActions.InfoUnitsDeleteSuccess({id})),
+        catchError((error) => of(InfoUnitsActions.InfoUnitsDeleteFail({error: error.message})))
+    ))
+  ));
 
   constructor(
     private actions$: Actions,
-    private store: Store<any>
+    private store: Store<State>,
+    private apiService: ApiService
   ) {
   }
 

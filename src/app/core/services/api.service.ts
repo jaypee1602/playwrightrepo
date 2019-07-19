@@ -80,5 +80,9 @@ export class ApiService {
     return this.http.get<Partner[]>(environment.api.partyApi)
       .pipe(map((data: any) => data.partners));
   }
+
+  deleteInfoUnit(infoUnitId: string) {
+    return this.http.delete(environment.api.informationUnitsApi + '/' + infoUnitId);
+  }
 }
 

@@ -1,6 +1,6 @@
 import {BrowserModule} from '@angular/platform-browser';
 import {NgModule} from '@angular/core';
-
+import 'hammerjs';
 import {AppRoutingModule} from './app-routing.module';
 import {NavigationModule} from '@app/components/navigation/navigation.module';
 import {AppComponent} from './app.component';

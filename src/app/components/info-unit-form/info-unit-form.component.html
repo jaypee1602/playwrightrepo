@@ -4,7 +4,7 @@
       <do-button type="save"></do-button>
       <do-button type="pause"></do-button>
       <do-button type="forward"></do-button>
-      <do-button type="delete"></do-button>
+      <do-button type="delete" (click)="deleteInfoUnit.emit()"></do-button>
     </div>
 
     <button mat-raised-button color="primary" (click)="submitForm()">

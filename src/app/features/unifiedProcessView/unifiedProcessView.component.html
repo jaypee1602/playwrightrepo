@@ -5,7 +5,7 @@
       (selectInfoUnit)="selectInfoUnit($event)"
       *ngIf="showGrid"
       [informationUnits]="informationUnits$ | async"
-      [selectedInformationUnit]="selectedInformationUnit$"
+      [selectedInformationUnit]="selectedInformationUnit$ | async"
     ></do-infounit-grid>
 
     <do-infounit-file-preview
@@ -17,6 +17,9 @@
     ></do-infounit-file-preview>
   </div>
   <div class="col-sm-12 col-md-6 col-lg-6 full-height overflow-auto">
-    <do-info-unit-form [informationUnit]="selectedInformationUnit$ | async"></do-info-unit-form>
+    <do-info-unit-form
+      [informationUnit]="selectedInformationUnit$ | async"
+      (deleteInfoUnit)="deleteInfoUnit()"
+    ></do-info-unit-form>
   </div>
 </div>

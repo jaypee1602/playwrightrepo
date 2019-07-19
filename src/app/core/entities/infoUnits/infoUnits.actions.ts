@@ -2,7 +2,7 @@ import {createAction, props} from '@ngrx/store';
 import {InformationUnit} from '@app/core/models';
 
 export const InfoUnitsLoad = createAction(
-  '[InformationUnits API] Load ',
+  '[InformationUnits API] Load',
   props<{ min: number, max: number }>()
 );
 
@@ -16,6 +16,21 @@ export const InfoUnitsLoadFail = createAction(
   props<{ error: any }>()
 );
 
+export const InfoUnitDelete = createAction(
+  '[InformationUnits] Delete',
+  props<{ id: string }>()
+);
+
+export const InfoUnitsDeleteSuccess = createAction(
+  '[InformationUnits API] Deleted Successfully',
+  props<{ id: string }>()
+);
+
+export const InfoUnitsDeleteFail = createAction(
+  '[InformationUnits API] Deleted Failed',
+  props<{ error: any }>()
+);
+
 export const InfoUnitsActions = {
-  InfoUnitsLoad, InfoUnitsLoadSuccess, InfoUnitsLoadFail
+  InfoUnitsLoad, InfoUnitsLoadSuccess, InfoUnitsLoadFail, InfoUnitDelete, InfoUnitsDeleteSuccess, InfoUnitsDeleteFail
 };

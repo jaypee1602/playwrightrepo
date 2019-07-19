@@ -14,6 +14,8 @@ export class UtilsService {
    * @param dateString
    */
   stringToDateFormatter(dateString: string): string {
-    return moment(dateString, 'YYY-MM-DDTHH:mm:ssZ').toDate().toLocaleDateString();
+    if (dateString) {
+      return moment(dateString, 'YYY-MM-DDTHH:mm:ssZ').toDate().toLocaleDateString();
+    }
   }
 }

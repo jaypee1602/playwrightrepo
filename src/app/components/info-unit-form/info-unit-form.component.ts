@@ -1,6 +1,6 @@
-import {Component, OnInit, Input} from '@angular/core';
+import {Component, OnInit, Input, Output, EventEmitter} from '@angular/core';
 import {FormGroup, FormBuilder, FormControl, Validators} from '@angular/forms';
-import {Category, RefObject, InformationUnit} from '@app/core/models';
+import {InformationUnit} from '@app/core/models';
 
 @Component({
   selector: 'do-info-unit-form',
@@ -21,6 +21,8 @@ export class InfoUnitFormComponent implements OnInit {
       this.formGroup.patchValue(this._infoUnit);
     }
   }
+
+  @Output() deleteInfoUnit = new EventEmitter();
 
   constructor(private fb: FormBuilder) {
   }
@@ -130,5 +132,4 @@ export class InfoUnitFormComponent implements OnInit {
     console.log('this.formGroup.value', this.formGroup.value);
     Object.assign(this._infoUnit, this.formGroup.value);
   }
-
 }

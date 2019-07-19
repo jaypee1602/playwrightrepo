@@ -17,21 +17,17 @@ import {UtilsService} from '@app/core/services';
 export class InfoUnitGridComponent {
 
   dataSource: any;
-  _informationUnits: InformationUnit[];
   displayedColumns: string[];
-
-  // @Input() informationUnits: InformationUnit[];
-  @Input() selectedInformationUnit: InformationUnit;
 
   @Output() selectInfoUnit = new EventEmitter();
   @Output() previewMode = new EventEmitter();
 
+  @Input() selectedInformationUnit: InformationUnit;
+
   @Input() set informationUnits(informationUnits) {
-    console.log('informationUnits', informationUnits);
-    this._informationUnits = informationUnits;
-    if (this._informationUnits) {
+    if (informationUnits) {
       this.displayedColumns = ['status', 'created', 'fileName', 'source', 'category', 'refObject'];
-      this.initTable(this._informationUnits);
+      this.initTable(informationUnits);
     }
   }
 

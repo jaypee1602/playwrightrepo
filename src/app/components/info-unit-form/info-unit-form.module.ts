@@ -13,10 +13,15 @@ import {InvoiceFormModule} from '@app/components/forms/invoice-form/invoice-form
 import {InsuranceFormModule} from '@app/components/forms/insurance-form/insurance-form.module';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {ButtonModule} from '@app/components/button/button.module';
+import {ConfirmDialogComponent} from '@app/components/confirm-dialog/confirm-dialog.component';
+import {ConfirmDialogModule} from '@app/components/confirm-dialog/confirm-dialog.module';
 
 @NgModule({
   declarations: [
     InfoUnitFormComponent
+  ],
+  entryComponents: [
+    ConfirmDialogComponent
   ],
   imports: [
     CommonModule,
@@ -33,7 +38,8 @@ import {ButtonModule} from '@app/components/button/button.module';
     CategoriesTreeModule,
     RefObjectTreeModule,
     CardViewModule,
-    ButtonModule
+    ButtonModule,
+    ConfirmDialogModule
   ],
   exports: [
     InfoUnitFormComponent
