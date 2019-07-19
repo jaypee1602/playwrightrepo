@@ -1,5 +1,4 @@
 import {createAction, props} from '@ngrx/store';
-import {InformationUnit} from '@app/core/models/informationUnit.model';
 
 export const loadInformationUnits = createAction(
   '[UnifiedProcessView] fetch Info units ',
@@ -19,4 +18,13 @@ export const selectInformationUnit = createAction(
 export const selectNextInformationUnit = createAction(
   '[UnifiedProcessView] select next infoUnit ',
   props<{ order: -1 | 1 }>()
+);
+
+export const deleteInformationUnit = createAction(
+  '[UnifiedProcessView] delete infoUnit '
+);
+
+export const deleteInformationUnitSuccess = createAction(
+  '[UnifiedProcessView] delete infoUnit success',
+  props<{ id: string }>()
 );

@@ -39,3 +39,10 @@ button:focus {
 .col-height {
   min-height: calc(100% - 30px);
 }
+
+.dialog-centered {
+  text-align: center;
+  .mat-dialog-actions {
+    justify-content: center;
+  }
+}

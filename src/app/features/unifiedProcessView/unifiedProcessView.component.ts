@@ -46,4 +46,7 @@ export class UnifiedProcessViewComponent implements OnInit {
     this.store.dispatch(actions.selectNextInformationUnit({order: -1}));
   }
 
+  deleteInfoUnit() {
+    this.store.dispatch(actions.deleteInformationUnit());
+  }
 }
