@@ -1,0 +1,5 @@
+<do-ref-object-select
+  [refObjects]="refObjects$ | async"
+  [selectedId]="selectedId"
+  (onSelectRefObject)="onSelectRefObject.emit($event)">
+</do-ref-object-select>

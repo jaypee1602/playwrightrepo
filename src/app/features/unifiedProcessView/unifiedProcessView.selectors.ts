@@ -17,6 +17,16 @@ export const getSelectedInformationUnitId = createSelector(
   state => state.selectedInfoUnitId
 );
 
+export const getLoading = createSelector(
+  getUnifiedProcessViewState,
+  state => state.isLoading
+);
+
+export const getErrorMessage = createSelector(
+  getUnifiedProcessViewState,
+  state => state.errorMessage
+);
+
 export const getSelectedInformationUnit = createSelector(
   getSelectedInformationUnitId,
   getInfoUnitsEntities,

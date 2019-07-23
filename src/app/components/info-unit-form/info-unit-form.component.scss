@@ -4,23 +4,10 @@
   position: relative;
 }
 
-.buttons-wrap {
-  display: flex;
-  margin-bottom: 30px;
-
-  button + button {
-    margin-left: 15px;
-  }
-}
-
-.buttons-icon {
-  flex: 1;
-}
-
 .info-text {
   background-color: #fff;
   position: absolute;
-  top: 0;
+  top: 60px;
   right: 0;
   bottom: 0;
   left: 0;

@@ -28,8 +28,10 @@
     </div>
     <div class="col-sm-6">
       <do-card-view [title]="'Referenz'" class="same-height">
-        <do-ref-object-tree (selectedRefObject)="refObjectSelected($event)"
-                            [selectedId]="formGroup.controls.refObjectId.value"></do-ref-object-tree>
+        <do-ref-object-select-container
+          (onSelectRefObject)="refObjectSelected($event)"
+          [selectedId]="formGroup.controls.refObjectId.value"
+        ></do-ref-object-select-container>
         <br>
         Selected: {{formGroup.controls.refObjectId.value}}
       </do-card-view>
@@ -44,11 +46,11 @@
       <do-invoice-form [formGroup]="formGroup"></do-invoice-form>
     </do-card-view>
 
-    <do-card-view *ngIf="_infoUnit.category.match('^Versicherung')" [title]="'Versicherung'">
+    <do-card-view *ngIf="_infoUnit.category && _infoUnit.category.match('^Versicherung')" [title]="'Versicherung'">
       <do-insurance-form [categoryId]="_infoUnit.category" [formGroup]="formGroup"></do-insurance-form>
     </do-card-view>
 
-    <do-card-view *ngIf="_infoUnit.category.match('^Vertraege')" [title]="'Vertrag'">
+    <do-card-view *ngIf="_infoUnit.category && _infoUnit.category.match('^Vertraege')" [title]="'Vertrag'">
       <do-contract-form [formGroup]="formGroup"></do-contract-form>
     </do-card-view>
 

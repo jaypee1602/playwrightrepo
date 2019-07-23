@@ -18,7 +18,7 @@
       <button mat-raised-button (click)="login()" [disabled]="!loginFormGroup.valid">Login</button>
     </form>
 
-    <p>{{errorMessage$ | async }}</p>
+    <p class="error-msg">{{errorMessage$ | async }}</p>
   </div>
 </div>
 

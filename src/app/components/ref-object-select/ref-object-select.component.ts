@@ -1,0 +1,26 @@
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {RefObject} from '@app/core/models';
+
+@Component({
+  selector: 'do-ref-object-select',
+  templateUrl: './ref-object-select.component.html',
+  styleUrls: ['./ref-object-select.component.scss']
+})
+export class RefObjectSelectComponent implements OnInit {
+
+  @Input() refObjects: RefObject[];
+  @Input() selectedId: number;
+
+  @Output()
+  onSelectRefObject = new EventEmitter<RefObject>();
+
+  constructor() { }
+
+  ngOnInit() {
+  }
+
+  selectRefObject(event) {
+    this.onSelectRefObject.emit(event.value);
+  }
+
+}

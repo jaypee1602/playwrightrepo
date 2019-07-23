@@ -10,7 +10,8 @@ export class ButtonComponent implements OnInit {
     save: 'Speichern',
     forward: 'Weiterleiten',
     pause: 'Pausieren',
-    delete: 'Löschen'
+    delete: 'Löschen',
+    note_add: 'Upload'
   };
 
   @Input() type: string;

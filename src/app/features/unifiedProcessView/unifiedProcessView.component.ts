@@ -1,12 +1,15 @@
 import {Observable} from 'rxjs';
 import {Component, OnInit} from '@angular/core';
-import {select, Store} from '@ngrx/store';
+import {Store} from '@ngrx/store';
 import {State} from '@app/core/store/';
-import {ApiService} from '@app/core/services/api.service';
 import {InformationUnit} from '@app/core/models/informationUnit.model';
-import * as actions from '@app/core/store/unifiedProcessView/unifiedProcessView.actions';
-import {getInformationUnits, getSelectedInformationUnit} from '@app/core/store/unifiedProcessView/unifiedProcessView.selectors';
-import {CategoriesLoad} from '@app/core/entities/categories/categories.actions';
+import * as actions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
+import {
+  getErrorMessage,
+  getInformationUnits,
+  getLoading,
+  getSelectedInformationUnit
+} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
 
 @Component({
   selector: 'do-upv',
@@ -16,17 +19,19 @@ import {CategoriesLoad} from '@app/core/entities/categories/categories.actions';
 export class UnifiedProcessViewComponent implements OnInit {
   informationUnits$: Observable<InformationUnit[]>;
   selectedInformationUnit$: Observable<InformationUnit>;
-  previewFileUrl: string;
   showGrid = true;
+  isLoading$: Observable<boolean>;
+  errorMessage$: Observable<string>;
 
-  constructor(private store: Store<State>, private apiService: ApiService) {
+  constructor(private store: Store<State>) {
     this.informationUnits$ = store.select(getInformationUnits);
     this.selectedInformationUnit$ = store.select(getSelectedInformationUnit);
+    this.isLoading$ = store.select(getLoading);
+    this.errorMessage$ = store.select(getErrorMessage);
   }
 
   ngOnInit() {
-    // this.store.dispatch(CategoriesLoad());
-    this.store.dispatch(actions.loadInformationUnits({min: 0, max: 600}));
+    this.store.dispatch(actions.loadInformationUnits());
   }
 
   selectInfoUnit(informationUnit: InformationUnit) {
@@ -48,5 +53,9 @@ export class UnifiedProcessViewComponent implements OnInit {
 
   deleteInfoUnit() {
     this.store.dispatch(actions.deleteInformationUnit());
+  }
+
+  uploadFiles(uploadData) {
+    this.store.dispatch(actions.uploadFile({uploadData}));
   }
 }

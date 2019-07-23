@@ -1,0 +1,31 @@
+<h1 mat-dialog-title>Upload</h1>
+<div mat-dialog-content class="text-left">
+
+  <do-categories-select-container
+    (onSelectCategory)="onSelectCategory($event)"
+    (onSelectSubCategory)="onSelectSubCategory($event)"
+  ></do-categories-select-container>
+
+  <do-ref-object-select-container
+    (onSelectRefObject)="onSelectRefObject($event)"
+  ></do-ref-object-select-container>
+
+  <div class="upload-block">
+    <button mat-raised-button color="primary" (click)="fileInput.click()">
+      <mat-icon>cloud_upload</mat-icon> Dateien auswählen
+    </button>
+    <input type="file" (change)="onSelectFiles($event)" #fileInput>
+    <div class="file-names" *ngIf="file">{{file[0]?.name}}</div>
+  </div>
+
+  <div class="progress-holder">
+    <mat-progress-bar mode="indeterminate" *ngIf="data.isLoading$ | async"></mat-progress-bar>
+  </div>
+
+  <div class="error-msg">{{data.errorMessage$ | async}}</div>
+
+</div>
+<div mat-dialog-actions>
+  <button mat-stroked-button color="primary" mat-dialog-close>Abbrechen</button>
+  <button mat-stroked-button color="warn" (click)="submitUploadedFiles()" [disabled]="!file || (data.isLoading$ | async)">Upload</button>
+</div>
