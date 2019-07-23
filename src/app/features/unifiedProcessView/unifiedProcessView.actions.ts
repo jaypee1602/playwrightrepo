@@ -1,8 +1,7 @@
 import {createAction, props} from '@ngrx/store';
 
 export const loadInformationUnits = createAction(
-  '[UnifiedProcessView] fetch Info units ',
-  props<{ min: number, max: number }>()
+  '[UnifiedProcessView] fetch Info units '
 );
 
 export const loadInformationUnitsSuccess = createAction(
@@ -27,4 +26,18 @@ export const deleteInformationUnit = createAction(
 export const deleteInformationUnitSuccess = createAction(
   '[UnifiedProcessView] delete infoUnit success',
   props<{ id: string }>()
+);
+
+export const uploadFile = createAction(
+  '[UnifiedProcessView] uploadFile',
+  props<{ uploadData: any }>()
+);
+
+export const uploadFileSuccess = createAction(
+  '[UnifiedProcessView] uploadFile success'
+);
+
+export const uploadFileFail = createAction(
+  '[UnifiedProcessView] uploadFiles fail',
+  props<{ error: any }>()
 );

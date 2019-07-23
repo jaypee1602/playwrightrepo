@@ -84,5 +84,21 @@ export class ApiService {
   deleteInfoUnit(infoUnitId: string) {
     return this.http.delete(environment.api.informationUnitsApi + '/' + infoUnitId);
   }
+
+  uploadFiles(data: any) {
+    const { file, categoryId, refObjectId } = data;
+    const fd = new FormData();
+
+    fd.append('file', file[0], file[0].name);
+    fd.append('source', 'Upload');
+    if (categoryId) {
+      fd.append('category', categoryId);
+    }
+    if (refObjectId) {
+      fd.append('refObjectId', refObjectId.toString());
+    }
+
+    return this.http.post(environment.api.filesApi, fd);
+  }
 }
 

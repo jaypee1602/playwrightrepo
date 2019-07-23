@@ -32,6 +32,10 @@ button:focus {
   overflow: auto;
 }
 
+.text-left {
+  text-align: left;
+}
+
 .mat-card {
   margin-bottom: 30px;
 }
@@ -44,5 +48,30 @@ button:focus {
   text-align: center;
   .mat-dialog-actions {
     justify-content: center;
+    padding: 15px 0;
   }
+}
+
+.buttons-wrap {
+  display: flex;
+  margin-bottom: 20px;
+
+  button + button {
+    margin-left: 15px;
+  }
+}
+
+.buttons-icon {
+  flex: 1;
+}
+
+.mat-dialog-actions {
+  button {
+    margin: 0 7px;
+  }
+}
+
+.error-msg {
+  color: #f44336;
+  font-size: 14px;
 }

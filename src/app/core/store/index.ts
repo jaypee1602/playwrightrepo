@@ -8,7 +8,7 @@ import {environment} from '../../../environments/environment';
 import * as auth from './auth';
 import * as workspace from './workspace';
 import * as app from './app';
-import * as unifiedProcessView from './unifiedProcessView';
+import * as unifiedProcessView from '@app/features/unifiedProcessView';
 import {EntityState, EntityReducer, EntityEffects} from '@app/core/entities';
 
 export interface State {

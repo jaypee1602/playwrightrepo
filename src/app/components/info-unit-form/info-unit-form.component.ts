@@ -61,6 +61,9 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   updateForm() {
+    if (!this._infoUnit.category) {
+      return;
+    }
     const [category, subcategory] = this._infoUnit.category.split('/');
     switch (category) {
       case 'Eingangsrechnung':

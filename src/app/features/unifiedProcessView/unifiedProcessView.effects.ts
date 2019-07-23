@@ -2,20 +2,24 @@ import {Store} from '@ngrx/store';
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import * as actions from './unifiedProcessView.actions';
-import {exhaustMap, map, tap, withLatestFrom, flatMap, filter} from 'rxjs/operators';
+import {map, tap, withLatestFrom, flatMap, filter, switchMap, catchError} from 'rxjs/operators';
 import {MatDialog} from '@angular/material';
 import {ApiService} from '@app/core/services';
 import {EntityActions} from '@app/core/entities';
 import {getSelectedInformationUnitId, getInformationUnitsIds} from './unifiedProcessView.selectors';
 import {ConfirmDialogComponent} from '@app/components/confirm-dialog/confirm-dialog.component';
 import {State} from '@app/core/store';
+import {of} from 'rxjs';
+
+const min = 0;
+const max = 600;
 
 @Injectable()
 export class UnifiedProcessViewEffects {
 
   loadInformationUnits$ = createEffect(() => this.actions$.pipe(
     ofType(actions.loadInformationUnits),
-    exhaustMap(({min, max}) => this.apiService.getInformationUnitsForStatusRange(min, max)),
+    switchMap(() => this.apiService.getInformationUnitsForStatusRange(min, max)),
     tap(infoUnits => this.store.dispatch(EntityActions.InfoUnitsActions.InfoUnitsLoadSuccess({infoUnits}))),
     map((informationUnits) => informationUnits.map(item => item.id.toString())),
     map(infoUnitsIds => actions.loadInformationUnitsSuccess({infoUnitsIds}))
@@ -62,6 +66,20 @@ export class UnifiedProcessViewEffects {
   deleteInformationUnitSuccess$ = createEffect(() => this.actions$.pipe(
     ofType(EntityActions.InfoUnitsActions.InfoUnitsDeleteSuccess),
     map( ({ id }) => actions.deleteInformationUnitSuccess({ id }))
+  ));
+
+  uploadFile$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.uploadFile),
+    map( ({uploadData}) =>  uploadData),
+    flatMap(uploadData => this.apiService.uploadFiles(uploadData).pipe(
+      map(() => actions.uploadFileSuccess()),
+      catchError(error => of(actions.uploadFileFail({error: error.message})))
+    ))
+  ));
+
+  uploadFileSuccess$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.uploadFileSuccess),
+    map(() => actions.loadInformationUnits())
   ));
 
   constructor(

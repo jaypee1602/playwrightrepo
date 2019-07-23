@@ -1,20 +1,20 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
-import {RefObjectTreeComponent} from './ref-object-tree.component';
+import {UploadDialogComponent} from './upload-dialog.component';
 
-describe('RefObjectTreeComponent', () => {
-  let component: RefObjectTreeComponent;
-  let fixture: ComponentFixture<RefObjectTreeComponent>;
+describe('UploadDialogComponent', () => {
+  let component: UploadDialogComponent;
+  let fixture: ComponentFixture<UploadDialogComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [RefObjectTreeComponent]
+      declarations: [UploadDialogComponent]
     })
       .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(RefObjectTreeComponent);
+    fixture = TestBed.createComponent(UploadDialogComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

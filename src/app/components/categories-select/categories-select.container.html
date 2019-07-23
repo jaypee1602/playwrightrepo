@@ -1,0 +1,5 @@
+<do-categories-select
+  [categories]="categories$ | async"
+  (onSelectCategory)="onSelectCategory.emit($event)"
+  (onSelectSubCategory)="onSelectSubCategory.emit($event)"
+></do-categories-select>
