@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormControl} from '@angular/forms';
 
 @Component({
@@ -10,14 +10,14 @@ export class CommentFormComponent implements OnInit {
 
   note = new FormControl();
 
+  @Input() title: string;
+
+  @Output() onCommentChange = new EventEmitter();
+
   constructor() {
   }
 
   ngOnInit() {
-  }
-
-  onCommentChange() {
-    console.log('sdvds');
   }
 
 }

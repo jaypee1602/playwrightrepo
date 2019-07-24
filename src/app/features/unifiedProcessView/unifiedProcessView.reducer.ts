@@ -2,11 +2,11 @@ import {Action, createReducer, on} from '@ngrx/store';
 import * as actions from './unifiedProcessView.actions';
 
 export interface UnifiedProcessViewState {
-  selectedInfoUnitId: string;
+  selectedInfoUnitId: number;
   previewMode: boolean;
   isLoading: boolean;
   errorMessage: string;
-  infoUnitsIds: string[];
+  infoUnitsIds: number[];
 }
 
 export const initialState: UnifiedProcessViewState = {
@@ -19,7 +19,7 @@ export const initialState: UnifiedProcessViewState = {
 
 const unifiedProcessViewReducer = createReducer(
   initialState,
-  on(actions.selectInformationUnit, (state, {id}) => ({...state, selectedInfoUnitId: id.toString()})),
+  on(actions.selectInformationUnit, (state, {id}) => ({...state, selectedInfoUnitId: id})),
   on(actions.loadInformationUnits, actions.uploadFile, (state) => ({...state, errorMessage: null, isLoading: true})),
   on(actions.loadInformationUnitsSuccess, (state, {infoUnitsIds}) => ({...state, infoUnitsIds, isLoading: false})),
   on(actions.deleteInformationUnitSuccess, (state, {id}) => (

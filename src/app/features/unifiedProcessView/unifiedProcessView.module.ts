@@ -6,6 +6,7 @@ import {InfoUnitGridModule} from '@app/components/info-unit-grid/info-unit-grid.
 import {InfoUnitFilePreviewModule} from '@app/components/info-unit-file-preview/info-unit-file-preview.module';
 import {InfoUnitFormModule} from '@app/components/info-unit-form/info-unit-form.module';
 import {FileUploadModule} from '@app/components/file-upload/file-upload.module';
+import {ButtonModule} from '@app/components/button/button.module';
 
 @NgModule({
   declarations: [
@@ -17,7 +18,8 @@ import {FileUploadModule} from '@app/components/file-upload/file-upload.module';
     InfoUnitGridModule,
     InfoUnitFilePreviewModule,
     InfoUnitFormModule,
-    FileUploadModule
+    FileUploadModule,
+    ButtonModule
   ]
 })
 export class UnifiedProcessViewModule {

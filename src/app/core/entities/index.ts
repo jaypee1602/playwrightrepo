@@ -8,12 +8,14 @@ import {CategoriesActions, CategoriesReducer, CategoriesState, CategoriesEffects
 import {RefObjActions, RefObjectsReducer, RefObjectsState, RefObjEffects, RefObjectsSelectors} from './refObjects';
 import {InfoUnitsActions, InfoUnitsReducer, InfoUnitsState, InfoUnitsEffects, InfoUnitsSelectors} from './infoUnits';
 import {PartnersActions, PartnersReducer, PartnersState, PartnersEffects, PartnersSelectors} from './partners';
+import {UsersActions, UsersReducer, UsersState, UsersEffects, UsersSelectors} from './users';
 
 export interface EntityState {
   categories: CategoriesState;
   refObjects: RefObjectsState;
   infoUnits: InfoUnitsState;
-  partners: PartnersState
+  partners: PartnersState;
+  users: UsersState;
 }
 
 export function EntityReducer(state: EntityState, action: Action) {
@@ -21,7 +23,8 @@ export function EntityReducer(state: EntityState, action: Action) {
     categories: CategoriesReducer,
     refObjects: RefObjectsReducer,
     infoUnits: InfoUnitsReducer,
-    partners: PartnersReducer
+    partners: PartnersReducer,
+    users: UsersReducer
   })(state, action);
 }
 
@@ -29,14 +32,16 @@ export const EntityEffects = [
   CategoriesEffects,
   RefObjEffects,
   InfoUnitsEffects,
-  PartnersEffects
+  PartnersEffects,
+  UsersEffects
 ];
 
 export const EntityActions = {
   CategoriesActions,
   RefObjActions,
   InfoUnitsActions,
-  PartnersActions
+  PartnersActions,
+  UsersActions
 };
 
 export const getEntityState = createFeatureSelector<EntityState>('entity');
@@ -62,4 +67,11 @@ export const getInfounitsAll = createSelector(getInfoUnitsState, InfoUnitsSelect
 
 //--- Partners ---
 export const getPartnersState = createSelector(getEntityState, (state: EntityState) => state.partners);
+
 export const getPartnersAll = createSelector(getPartnersState, PartnersSelectors.selectAll);
+
+//--- Users ---
+export const getUsersState = createSelector(getEntityState, (state: EntityState) => state.users);
+
+export const getUsersAll = createSelector(getUsersState, UsersSelectors.selectAll);
+export const getUsersIsLoading = createSelector(getUsersState, state => state.isLoading);

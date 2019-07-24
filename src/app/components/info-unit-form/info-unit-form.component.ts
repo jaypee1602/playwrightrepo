@@ -1,4 +1,4 @@
-import {Component, OnInit, Input, Output, EventEmitter} from '@angular/core';
+import {Component, OnInit, Input} from '@angular/core';
 import {FormGroup, FormBuilder, FormControl, Validators} from '@angular/forms';
 import {InformationUnit} from '@app/core/models';
 
@@ -21,8 +21,6 @@ export class InfoUnitFormComponent implements OnInit {
       this.formGroup.patchValue(this._infoUnit);
     }
   }
-
-  @Output() deleteInfoUnit = new EventEmitter();
 
   constructor(private fb: FormBuilder) {
   }

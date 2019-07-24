@@ -1,4 +1,5 @@
 import {createAction, props} from '@ngrx/store';
+import {InformationUnit} from '@app/core/models';
 
 export const loadInformationUnits = createAction(
   '[UnifiedProcessView] fetch Info units '
@@ -6,12 +7,12 @@ export const loadInformationUnits = createAction(
 
 export const loadInformationUnitsSuccess = createAction(
   '[UnifiedProcessView] fetch Info units success ',
-  props<{ infoUnitsIds: string[] }>()
+  props<{ infoUnitsIds: number[] }>()
 );
 
 export const selectInformationUnit = createAction(
   '[UnifiedProcessView] select infoUnit ',
-  props<{ id: string }>()
+  props<{ id: number }>()
 );
 
 export const selectNextInformationUnit = createAction(
@@ -20,12 +21,13 @@ export const selectNextInformationUnit = createAction(
 );
 
 export const deleteInformationUnit = createAction(
-  '[UnifiedProcessView] delete infoUnit '
+  '[UnifiedProcessView] delete infoUnit ',
+  props<{ infoUnit: InformationUnit}>()
 );
 
 export const deleteInformationUnitSuccess = createAction(
   '[UnifiedProcessView] delete infoUnit success',
-  props<{ id: string }>()
+  props<{ id: number }>()
 );
 
 export const uploadFile = createAction(
@@ -40,4 +42,9 @@ export const uploadFileSuccess = createAction(
 export const uploadFileFail = createAction(
   '[UnifiedProcessView] uploadFiles fail',
   props<{ error: any }>()
+);
+
+export const forwardInfoUnit = createAction(
+  '[UnifiedProcessView] forward infoUnit',
+  props<{ infoUnit: InformationUnit}>()
 );

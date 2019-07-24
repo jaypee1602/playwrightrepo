@@ -3,7 +3,7 @@ import {Partner} from './partner.model';
 import {Accounting} from './accounting.model';
 
 export interface InformationUnit {
-  id: string;
+  id: number;
   status: string;
   category: string;
   subCategory: string;

@@ -1,22 +1,4 @@
 <ng-container *ngIf="_infoUnit">
-  <div class="buttons-wrap">
-    <div class="buttons-icon">
-      <do-button type="save"></do-button>
-      <do-button type="pause"></do-button>
-      <do-button type="forward"></do-button>
-      <do-button type="delete" (click)="deleteInfoUnit.emit()"></do-button>
-    </div>
-
-    <button mat-raised-button color="primary" (click)="submitForm()">
-      <mat-icon>save</mat-icon>
-      Speichern
-    </button>
-    <button mat-raised-button color="warn">
-      <mat-icon>clear</mat-icon>
-      Löschen
-    </button>
-  </div>
-
   <div class="row">
     <div class="col-sm-6">
       <do-card-view [title]="'Kategorie'" class="same-height">
@@ -60,7 +42,7 @@
     </do-card-view>
 
     <do-card-view [title]="'Allgemein'">
-      <do-comment-form></do-comment-form>
+      <do-comment-form title="Kommentar"></do-comment-form>
     </do-card-view>
 
     <p>
