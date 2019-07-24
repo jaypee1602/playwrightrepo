@@ -1,0 +1,14 @@
+<h1 mat-dialog-title>Forward</h1>
+<div mat-dialog-content class="text-left">
+  <do-users-select-container (onSelectUsers)="onSelectUsers($event)"></do-users-select-container>
+  <do-comment-form title="Anmerkung" (onCommentChange)="onCommentChange($event)"></do-comment-form>
+</div>
+<div mat-dialog-actions>
+  <button mat-stroked-button color="primary" [mat-dialog-close]="false" cdkFocusInitial>Abbrechen</button>
+  <button
+    mat-stroked-button
+    color="warn"
+    [mat-dialog-close]="{processingUserIds: userIds, note: note}"
+    [disabled]="!userIds.length"
+  >Weiterleiten</button>
+</div>

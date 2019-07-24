@@ -11,17 +11,19 @@ import {ContractFormModule} from '@app/components/forms/contract-form/contract-f
 import {InvoiceFormModule} from '@app/components/forms/invoice-form/invoice-form.module';
 import {InsuranceFormModule} from '@app/components/forms/insurance-form/insurance-form.module';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
-import {ButtonModule} from '@app/components/button/button.module';
 import {ConfirmDialogComponent} from '@app/components/confirm-dialog/confirm-dialog.component';
 import {ConfirmDialogModule} from '@app/components/confirm-dialog/confirm-dialog.module';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
+import {ForwardDialogComponent} from '@app/components/forward-dialog/forward-dialog.component';
+import {ForwardDialogModule} from '@app/components/forward-dialog/forward-dialog.module';
 
 @NgModule({
   declarations: [
     InfoUnitFormComponent
   ],
   entryComponents: [
-    ConfirmDialogComponent
+    ConfirmDialogComponent,
+    ForwardDialogComponent
   ],
   imports: [
     CommonModule,
@@ -38,8 +40,8 @@ import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-objec
     CategoriesTreeModule,
     RefObjectSelectModule,
     CardViewModule,
-    ButtonModule,
-    ConfirmDialogModule
+    ConfirmDialogModule,
+    ForwardDialogModule
   ],
   exports: [
     InfoUnitFormComponent

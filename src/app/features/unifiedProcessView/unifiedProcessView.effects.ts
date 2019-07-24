@@ -10,6 +10,7 @@ import {getSelectedInformationUnitId, getInformationUnitsIds} from './unifiedPro
 import {ConfirmDialogComponent} from '@app/components/confirm-dialog/confirm-dialog.component';
 import {State} from '@app/core/store';
 import {of} from 'rxjs';
+import {ForwardDialogComponent} from '@app/components/forward-dialog/forward-dialog.component';
 
 const min = 0;
 const max = 600;
@@ -21,7 +22,7 @@ export class UnifiedProcessViewEffects {
     ofType(actions.loadInformationUnits),
     switchMap(() => this.apiService.getInformationUnitsForStatusRange(min, max)),
     tap(infoUnits => this.store.dispatch(EntityActions.InfoUnitsActions.InfoUnitsLoadSuccess({infoUnits}))),
-    map((informationUnits) => informationUnits.map(item => item.id.toString())),
+    map((informationUnits) => informationUnits.map(item => item.id)),
     map(infoUnitsIds => actions.loadInformationUnitsSuccess({infoUnitsIds}))
   ));
 
@@ -45,27 +46,30 @@ export class UnifiedProcessViewEffects {
 
   deleteInformationUnit$ = createEffect(() => this.actions$.pipe(
     ofType(actions.deleteInformationUnit),
-    withLatestFrom( this.store.select(getSelectedInformationUnitId)),
-    flatMap(([action, id]) => {
+    map( ({infoUnit}) => infoUnit.id),
+    flatMap(id => {
       const dialogRef = this.dialog.open(ConfirmDialogComponent, {
         maxWidth: '330px',
-        panelClass: 'dialog-centered',
-        data: id
+        panelClass: 'dialog-centered'
       });
-      return dialogRef.afterClosed();
+      return dialogRef.afterClosed().pipe(
+        filter(result => result),
+        map( () => id )
+      );
     }),
-    filter(result => !!result),
-    map(id => EntityActions.InfoUnitsActions.InfoUnitDelete({ id }))
-  ));
-
-  deleteInformationUnitSuccess2$ = createEffect(() => this.actions$.pipe(
-    ofType(EntityActions.InfoUnitsActions.InfoUnitsDeleteSuccess),
-    map( () => actions.selectNextInformationUnit({order: 1}))
+    map(id => {
+      return EntityActions.InfoUnitsActions.InfoUnitDelete({ id });
+    })
   ));
 
   deleteInformationUnitSuccess$ = createEffect(() => this.actions$.pipe(
     ofType(EntityActions.InfoUnitsActions.InfoUnitsDeleteSuccess),
     map( ({ id }) => actions.deleteInformationUnitSuccess({ id }))
+  ));
+
+  deleteInformationUnitSuccess2$ = createEffect(() => this.actions$.pipe(
+    ofType(EntityActions.InfoUnitsActions.InfoUnitsDeleteSuccess),
+    map( () => actions.selectNextInformationUnit({order: 1}))
   ));
 
   uploadFile$ = createEffect(() => this.actions$.pipe(
@@ -81,6 +85,23 @@ export class UnifiedProcessViewEffects {
     ofType(actions.uploadFileSuccess),
     map(() => actions.loadInformationUnits())
   ));
+
+  forwardInfoUnitOpenDialog$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.forwardInfoUnit),
+    map( action => action.infoUnit),
+    flatMap((infoUnit) => {
+      const dialogRef = this.dialog.open(ForwardDialogComponent, {
+        maxWidth: '450px',
+        panelClass: 'dialog-centered'
+      });
+      return dialogRef.afterClosed().pipe(
+        filter(result => !!result),
+        map( result => ( { id: infoUnit.id, ...result}))
+      );
+    }),
+    map(infoUnit => EntityActions.InfoUnitsActions.InfoUnitUpdate({infoUnit}))
+  ));
+
 
   constructor(
     private actions$: Actions,

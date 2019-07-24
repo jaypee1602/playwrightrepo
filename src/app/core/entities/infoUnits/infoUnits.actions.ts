@@ -17,13 +17,13 @@ export const InfoUnitsLoadFail = createAction(
 );
 
 export const InfoUnitDelete = createAction(
-  '[InformationUnits] Delete',
-  props<{ id: string }>()
+  '[InformationUnits API] Delete',
+  props<{ id: number }>()
 );
 
 export const InfoUnitsDeleteSuccess = createAction(
   '[InformationUnits API] Deleted Successfully',
-  props<{ id: string }>()
+  props<{ id: number }>()
 );
 
 export const InfoUnitsDeleteFail = createAction(
@@ -31,6 +31,24 @@ export const InfoUnitsDeleteFail = createAction(
   props<{ error: any }>()
 );
 
+export const InfoUnitUpdate = createAction(
+  '[InformationUnits API] Update',
+  props<{ infoUnit: Partial<InformationUnit> }>()
+);
+
+export const InfoUnitsUpdateSuccess = createAction(
+  '[InformationUnits API] Update Successfully',
+  props<{ infoUnit: InformationUnit }>()
+);
+
+export const InfoUnitsUpdateFail = createAction(
+  '[InformationUnits API] Update Failed',
+  props<{ error: any }>()
+);
+
+
 export const InfoUnitsActions = {
-  InfoUnitsLoad, InfoUnitsLoadSuccess, InfoUnitsLoadFail, InfoUnitDelete, InfoUnitsDeleteSuccess, InfoUnitsDeleteFail
+  InfoUnitsLoad, InfoUnitsLoadSuccess, InfoUnitsLoadFail,
+  InfoUnitDelete, InfoUnitsDeleteSuccess, InfoUnitsDeleteFail,
+  InfoUnitUpdate, InfoUnitsUpdateSuccess, InfoUnitsUpdateFail
 };

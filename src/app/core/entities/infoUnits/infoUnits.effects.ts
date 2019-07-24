@@ -19,6 +19,15 @@ export class InfoUnitsEffects {
     ))
   ));
 
+  updateInfoUnit$ = createEffect(() => this.actions$.pipe(
+    ofType(InfoUnitsActions.InfoUnitUpdate),
+    map( action => action.infoUnit),
+    flatMap((infoUnitPartial) => this.apiService.updateInfoUnit(infoUnitPartial).pipe(
+      map(infoUnit => InfoUnitsActions.InfoUnitsUpdateSuccess({ infoUnit })),
+      catchError((error) => of(InfoUnitsActions.InfoUnitsUpdateFail({error: error.message})))
+    ))
+  ));
+
   constructor(
     private actions$: Actions,
     private store: Store<State>,

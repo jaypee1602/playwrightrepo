@@ -38,7 +38,7 @@
   </ng-container>
 
 
-  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
   <tr mat-row *matRowDef="let infoUnit; columns: displayedColumns;"
       class="table-row"
       [class.selected]="infoUnit.id === selectedInformationUnit?.id"

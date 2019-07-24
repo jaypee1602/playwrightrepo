@@ -52,13 +52,25 @@ button:focus {
   }
 }
 
-.buttons-wrap {
+.column {
   display: flex;
-  margin-bottom: 20px;
+  flex-direction: column;
+  height: 100%;
+}
 
+.column-head {
+  display: flex;
+  padding: 20px 0;
+  min-height: 80px;
   button + button {
     margin-left: 15px;
   }
+}
+
+.column-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .buttons-icon {

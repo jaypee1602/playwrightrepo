@@ -6,7 +6,7 @@ import {Observable} from 'rxjs';
 import {map} from 'rxjs/operators';
 import * as AuthSelectors from '@app/core/store/auth/auth.selectors';
 import {environment} from '../../../environments/environment';
-import {RefObject, Category, InformationUnit, Partner, Workspace} from '@app/core/models';
+import {RefObject, Category, InformationUnit, Partner, Workspace, User} from '@app/core/models';
 import {LOCALE_CATEGORIES, BASE_ASSET_URL} from '../../constants';
 
 @Injectable({
@@ -81,8 +81,14 @@ export class ApiService {
       .pipe(map((data: any) => data.partners));
   }
 
-  deleteInfoUnit(infoUnitId: string) {
+  deleteInfoUnit(infoUnitId: number) {
     return this.http.delete(environment.api.informationUnitsApi + '/' + infoUnitId);
+  }
+
+  updateInfoUnit(infoUnit: Partial<InformationUnit>): Observable<InformationUnit> {
+    const { id, ...fields } = infoUnit;
+    return this.http.put<InformationUnit>(environment.api.informationUnitsApi + '/' + id, fields)
+      .pipe(map((data: any) => data.informationUnit));
   }
 
   uploadFiles(data: any) {
@@ -99,6 +105,12 @@ export class ApiService {
     }
 
     return this.http.post(environment.api.filesApi, fd);
+  }
+
+  getAllUsers(): Observable<User[]> {
+    return this.http.get<User[]>(environment.api.usersApi).pipe(
+      map((data: any) => data.users)
+    );
   }
 }
 

@@ -17,6 +17,9 @@ const reducer = createReducer(
   on(InfoUnitsActions.InfoUnitsDeleteSuccess, (state, {id}) =>
     adapter.removeOne(id, state)
   ),
+  on(InfoUnitsActions.InfoUnitsUpdateSuccess, (state, {infoUnit}) =>
+    adapter.upsertOne(infoUnit, state)
+  ),
 );
 
 export function InfoUnitsReducer(state: InfoUnitsState, action: Action) {

@@ -23,7 +23,7 @@ export class FileUploadComponent implements OnInit {
 
   openUploadDialog() {
     const dialogRef = this.dialog.open(UploadDialogComponent, {
-      width: '450px',
+      maxWidth: '450px',
       panelClass: 'dialog-centered',
       data: {
         isLoading$: this.isLoading$,
