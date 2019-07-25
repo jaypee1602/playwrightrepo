@@ -50,6 +50,7 @@ export class UnifiedProcessViewEffects {
     flatMap(id => {
       const dialogRef = this.dialog.open(ConfirmDialogComponent, {
         maxWidth: '330px',
+        autoFocus: false,
         panelClass: 'dialog-centered'
       });
       return dialogRef.afterClosed().pipe(
@@ -62,21 +63,21 @@ export class UnifiedProcessViewEffects {
     })
   ));
 
-  deleteInformationUnitSuccess$ = createEffect(() => this.actions$.pipe(
-    ofType(EntityActions.InfoUnitsActions.InfoUnitsDeleteSuccess),
-    map( ({ id }) => actions.deleteInformationUnitSuccess({ id }))
-  ));
-
   deleteInformationUnitSuccess2$ = createEffect(() => this.actions$.pipe(
     ofType(EntityActions.InfoUnitsActions.InfoUnitsDeleteSuccess),
     map( () => actions.selectNextInformationUnit({order: 1}))
+  ));
+
+  deleteInformationUnitSuccess$ = createEffect(() => this.actions$.pipe(
+    ofType(EntityActions.InfoUnitsActions.InfoUnitsDeleteSuccess),
+    map( ({ id }) => actions.deleteInformationUnitSuccess({ id }))
   ));
 
   uploadFile$ = createEffect(() => this.actions$.pipe(
     ofType(actions.uploadFile),
     map( ({uploadData}) =>  uploadData),
     flatMap(uploadData => this.apiService.uploadFiles(uploadData).pipe(
-      map(() => actions.uploadFileSuccess()),
+      map(() => actions.uploadFileSuccess({successMessage: 'File uploaded successfully'})),
       catchError(error => of(actions.uploadFileFail({error: error.message})))
     ))
   ));
@@ -99,6 +100,12 @@ export class UnifiedProcessViewEffects {
         map( result => ( { id: infoUnit.id, ...result}))
       );
     }),
+    map(infoUnit => EntityActions.InfoUnitsActions.InfoUnitUpdate({infoUnit}))
+  ));
+
+  saveInfoUnit$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.saveInfoUnit),
+    map( action => action.infoUnit),
     map(infoUnit => EntityActions.InfoUnitsActions.InfoUnitUpdate({infoUnit}))
   ));
 

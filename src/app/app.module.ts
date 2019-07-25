@@ -12,6 +12,7 @@ import {HTTP_INTERCEPTORS} from '@angular/common/http';
 import {AuthGuard} from './core/guards/auth.guard';
 import {InboxModule} from './features/inbox/inbox.module';
 import {UnifiedProcessViewModule} from './features/unifiedProcessView/unifiedProcessView.module';
+import {MatSnackBarModule} from '@angular/material';
 
 @NgModule({
   declarations: [
@@ -25,7 +26,8 @@ import {UnifiedProcessViewModule} from './features/unifiedProcessView/unifiedPro
     InboxModule,
     CoreModule,
     BrowserAnimationsModule,
-    UnifiedProcessViewModule
+    UnifiedProcessViewModule,
+    MatSnackBarModule
   ],
   providers: [
     AuthGuard,

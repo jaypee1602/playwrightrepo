@@ -87,3 +87,11 @@ button:focus {
   color: #f44336;
   font-size: 14px;
 }
+
+.snackbar-success .mat-simple-snackbar-action  {
+  color: #31cc31;
+}
+
+.snackbar-fail .mat-simple-snackbar-action  {
+  color: #f44336;
+}

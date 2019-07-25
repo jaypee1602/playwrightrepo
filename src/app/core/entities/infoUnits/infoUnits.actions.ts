@@ -23,7 +23,7 @@ export const InfoUnitDelete = createAction(
 
 export const InfoUnitsDeleteSuccess = createAction(
   '[InformationUnits API] Deleted Successfully',
-  props<{ id: number }>()
+  props<{ id: number, successMessage: string }>()
 );
 
 export const InfoUnitsDeleteFail = createAction(
@@ -38,7 +38,7 @@ export const InfoUnitUpdate = createAction(
 
 export const InfoUnitsUpdateSuccess = createAction(
   '[InformationUnits API] Update Successfully',
-  props<{ infoUnit: InformationUnit }>()
+  props<{ infoUnit: InformationUnit, successMessage: string }>()
 );
 
 export const InfoUnitsUpdateFail = createAction(

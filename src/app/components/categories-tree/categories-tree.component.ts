@@ -25,7 +25,7 @@ export class CategoriesTreeComponent implements OnInit {
   hasChild = (_: number, node: Category) => !!node.children && node.children.length > 0;
 
   selectCategory(category) {
-    this.selectedId = category;
+    this.selectedId = category.id;
     this.selectedCategory.emit(category);
   }
 
