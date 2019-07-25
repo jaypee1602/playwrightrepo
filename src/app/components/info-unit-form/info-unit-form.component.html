@@ -11,7 +11,7 @@
     <div class="col-sm-6">
       <do-card-view [title]="'Referenz'" class="same-height">
         <do-ref-object-select-container
-          (onSelectRefObject)="refObjectSelected($event)"
+          (onSelectRefObject)="setValue('refObjectId', $event)"
           [selectedId]="formGroup.controls.refObjectId.value"
         ></do-ref-object-select-container>
         <br>
@@ -28,16 +28,16 @@
       <do-invoice-form [formGroup]="formGroup"></do-invoice-form>
     </do-card-view>
 
-    <do-card-view *ngIf="_infoUnit.category && _infoUnit.category.match('^Versicherung')" [title]="'Versicherung'">
-      <do-insurance-form [categoryId]="_infoUnit.category" [formGroup]="formGroup"></do-insurance-form>
+    <do-card-view *ngIf="getValue('category').match('^Versicherung')" [title]="'Versicherung'">
+      <do-insurance-form [categoryId]="formGroup.controls.category.value" [formGroup]="formGroup"></do-insurance-form>
     </do-card-view>
 
-    <do-card-view *ngIf="_infoUnit.category && _infoUnit.category.match('^Vertraege')" [title]="'Vertrag'">
+    <do-card-view *ngIf="formGroup.controls.category && getValue('category').match('^Vertraege')" [title]="'Vertrag'">
       <do-contract-form [formGroup]="formGroup"></do-contract-form>
     </do-card-view>
 
     <do-card-view [title]="'Buchhaltung'">
-      <do-accounting-form [formGroup]="formGroup.controls.accounting" [categoryId]="_infoUnit.category">
+      <do-accounting-form [formGroup]="formGroup.controls.accounting" [categoryId]="formGroup.controls.category.value">
       </do-accounting-form>
     </do-card-view>
 

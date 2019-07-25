@@ -26,6 +26,6 @@
 
 </div>
 <div mat-dialog-actions>
-  <button mat-stroked-button color="primary" mat-dialog-close>Abbrechen</button>
-  <button mat-stroked-button color="warn" (click)="submitUploadedFiles()" [disabled]="!file || (data.isLoading$ | async)">Upload</button>
+  <button mat-raised-button mat-dialog-close>Abbrechen</button>
+  <button mat-raised-button color="primary" (click)="submitUploadedFiles()" [disabled]="!file || (data.isLoading$ | async)">Upload</button>
 </div>

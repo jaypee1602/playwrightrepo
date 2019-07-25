@@ -13,12 +13,10 @@ export class InfoUnitFormComponent implements OnInit {
 
   @Input()
   set informationUnit(infoUnit: InformationUnit) {
-    this.createForm();
+    this.createInitialForm();
     if (infoUnit) {
       this._infoUnit = infoUnit;
-      this.updateForm();
-      console.log('infoUnit', infoUnit);
-      this.formGroup.patchValue(this._infoUnit);
+      this.updateForm(infoUnit);
     }
   }
 
@@ -26,10 +24,9 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   ngOnInit() {
-
   }
 
-  createForm() {
+  createInitialForm() {
     this.formGroup = this.fb.group({
       id: [''],
       category: [''],
@@ -58,11 +55,11 @@ export class InfoUnitFormComponent implements OnInit {
     });
   }
 
-  updateForm() {
-    if (!this._infoUnit.category) {
+  updateForm(infoUnit) {
+    if (!infoUnit.category) {
       return;
     }
-    const [category, subcategory] = this._infoUnit.category.split('/');
+    const [category, subcategory] = infoUnit.category.split('/');
     switch (category) {
       case 'Eingangsrechnung':
       case 'Ausgangsrechnung':
@@ -102,9 +99,21 @@ export class InfoUnitFormComponent implements OnInit {
           );
         }
         break;
-      default:
-        return null;
     }
+
+    this.formGroup.patchValue(infoUnit);
+  }
+
+  getValue(path) {
+    return this.formGroup.controls[path].value || '';
+  }
+
+  setValue(key, value) {
+    this.formGroup.patchValue({ [key]: value });
+  }
+
+  getFormValues() {
+    return this.formGroup.value;
   }
 
   resetForm() {
@@ -116,13 +125,8 @@ export class InfoUnitFormComponent implements OnInit {
 
   catSelected(category) {
     console.log('category', category);
-    this.createForm();
-    this._infoUnit.category = category.id;
-    this.updateForm();
-  }
-
-  refObjectSelected(refObject) {
-    // this._infoUnit.refObjectId = refObject;
+    this.createInitialForm();
+    this.updateForm({ ...this._infoUnit,  category: category.id });
   }
 
   submitForm() {
@@ -131,6 +135,6 @@ export class InfoUnitFormComponent implements OnInit {
     // }
 
     console.log('this.formGroup.value', this.formGroup.value);
-    Object.assign(this._infoUnit, this.formGroup.value);
+    // Object.assign(this._infoUnit, this.formGroup.value);
   }
 }

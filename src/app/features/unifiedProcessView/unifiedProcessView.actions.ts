@@ -36,7 +36,8 @@ export const uploadFile = createAction(
 );
 
 export const uploadFileSuccess = createAction(
-  '[UnifiedProcessView] uploadFile success'
+  '[UnifiedProcessView] uploadFile success',
+  props<{ successMessage: string }>()
 );
 
 export const uploadFileFail = createAction(
@@ -46,5 +47,10 @@ export const uploadFileFail = createAction(
 
 export const forwardInfoUnit = createAction(
   '[UnifiedProcessView] forward infoUnit',
+  props<{ infoUnit: InformationUnit}>()
+);
+
+export const saveInfoUnit = createAction(
+  '[UnifiedProcessView] save infoUnit',
   props<{ infoUnit: InformationUnit}>()
 );

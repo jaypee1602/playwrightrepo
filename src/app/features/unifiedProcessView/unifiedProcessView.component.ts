@@ -1,5 +1,5 @@
 import {Observable} from 'rxjs';
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store/';
 import {InformationUnit} from '@app/core/models/informationUnit.model';
@@ -10,6 +10,7 @@ import {
   getLoading,
   getSelectedInformationUnit
 } from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
+import {InfoUnitFormComponent} from '@app/components/info-unit-form/info-unit-form.component';
 
 @Component({
   selector: 'do-upv',
@@ -22,6 +23,9 @@ export class UnifiedProcessViewComponent implements OnInit {
   showGrid = true;
   isLoading$: Observable<boolean>;
   errorMessage$: Observable<string>;
+
+  @ViewChild(InfoUnitFormComponent, {static: false})
+  private infoUnitForm: InfoUnitFormComponent;
 
   constructor(private store: Store<State>) {
     this.informationUnits$ = store.select(getInformationUnits);
@@ -57,6 +61,10 @@ export class UnifiedProcessViewComponent implements OnInit {
 
   forwardInfoUnit(infoUnit) {
     this.store.dispatch(actions.forwardInfoUnit({ infoUnit }));
+  }
+
+  saveInfoUnit() {
+    this.store.dispatch(actions.saveInfoUnit({ infoUnit: this.infoUnitForm.getFormValues() }));
   }
 
   uploadFiles(uploadData) {

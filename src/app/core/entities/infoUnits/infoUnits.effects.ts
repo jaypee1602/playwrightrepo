@@ -14,7 +14,7 @@ export class InfoUnitsEffects {
     ofType(InfoUnitsActions.InfoUnitDelete),
     map( action => action.id),
     flatMap((id) => this.apiService.deleteInfoUnit(id).pipe(
-        map(() => InfoUnitsActions.InfoUnitsDeleteSuccess({id})),
+        map(() => InfoUnitsActions.InfoUnitsDeleteSuccess({id, successMessage: 'InfoUnit deleted successfully'})),
         catchError((error) => of(InfoUnitsActions.InfoUnitsDeleteFail({error: error.message})))
     ))
   ));
@@ -23,7 +23,7 @@ export class InfoUnitsEffects {
     ofType(InfoUnitsActions.InfoUnitUpdate),
     map( action => action.infoUnit),
     flatMap((infoUnitPartial) => this.apiService.updateInfoUnit(infoUnitPartial).pipe(
-      map(infoUnit => InfoUnitsActions.InfoUnitsUpdateSuccess({ infoUnit })),
+      map(infoUnit => InfoUnitsActions.InfoUnitsUpdateSuccess({ infoUnit, successMessage: 'InfoUnit updated successfully' })),
       catchError((error) => of(InfoUnitsActions.InfoUnitsUpdateFail({error: error.message})))
     ))
   ));

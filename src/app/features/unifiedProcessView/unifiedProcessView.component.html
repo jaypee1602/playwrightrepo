@@ -29,7 +29,11 @@
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <div class="column-head">
       <div class="buttons-icon" *ngIf="selectedInformationUnit$ | async as selectedInfoUnit">
-        <do-button type="save"></do-button>
+        <do-button type="save"
+                   (click)="saveInfoUnit()"
+                   [disabled]="infoUnitForm?.formGroup.invalid"
+                   [class.disabled]="infoUnitForm?.formGroup.invalid"
+        ></do-button>
         <do-button type="pause"></do-button>
         <do-button type="forward" (click)="forwardInfoUnit(selectedInfoUnit)"></do-button>
         <do-button type="delete" (click)="deleteInfoUnit(selectedInfoUnit)"></do-button>
