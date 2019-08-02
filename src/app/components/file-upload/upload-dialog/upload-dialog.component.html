@@ -14,18 +14,20 @@
     <button mat-raised-button color="primary" (click)="fileInput.click()">
       <mat-icon>cloud_upload</mat-icon> Dateien auswählen
     </button>
-    <input type="file" (change)="onSelectFiles($event)" #fileInput>
-    <div class="file-names" *ngIf="file">{{file[0]?.name}}</div>
+    <input type="file" (change)="onSelectFiles($event)" #fileInput multiple>
+    <div class="file-names">
+      <div *ngFor="let file of files">
+        {{file.name}}
+      </div>
+    </div>
   </div>
 
   <div class="progress-holder">
-    <mat-progress-bar mode="indeterminate" *ngIf="data.isLoading$ | async"></mat-progress-bar>
+    <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
   </div>
-
-  <div class="error-msg">{{data.errorMessage$ | async}}</div>
-
+  <div class="error-msg">{{errorMessage}}</div>
 </div>
 <div mat-dialog-actions>
   <button mat-raised-button mat-dialog-close>Abbrechen</button>
-  <button mat-raised-button color="primary" (click)="submitUploadedFiles()" [disabled]="!file || (data.isLoading$ | async)">Upload</button>
+  <button mat-raised-button color="primary" (click)="uploadFiles()" [disabled]="!files || isLoading">Upload</button>
 </div>

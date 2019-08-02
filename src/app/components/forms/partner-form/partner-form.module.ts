@@ -2,7 +2,10 @@ import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {PartnerFormComponent} from './partner-form.component';
 import {ReactiveFormsModule} from '@angular/forms';
-import {MatAutocompleteModule, MatInputModule} from '@angular/material';
+import {
+  MatAutocompleteModule, MatInputModule, MatProgressSpinnerModule, MatSelectModule, MatExpansionModule,
+  MatButtonModule, MatIconModule, MatTooltipModule
+} from '@angular/material';
 
 @NgModule({
   declarations: [
@@ -12,7 +15,13 @@ import {MatAutocompleteModule, MatInputModule} from '@angular/material';
     CommonModule,
     ReactiveFormsModule,
     MatAutocompleteModule,
-    MatInputModule
+    MatInputModule,
+    MatProgressSpinnerModule,
+    MatSelectModule,
+    MatButtonModule,
+    MatExpansionModule,
+    MatIconModule,
+    MatTooltipModule
   ],
   exports: [
     PartnerFormComponent

@@ -5,7 +5,6 @@ export interface UnifiedProcessViewState {
   selectedInfoUnitId: number;
   previewMode: boolean;
   isLoading: boolean;
-  errorMessage: string;
   infoUnitsIds: number[];
 }
 
@@ -13,14 +12,13 @@ export const initialState: UnifiedProcessViewState = {
   selectedInfoUnitId: null,
   previewMode: false,
   isLoading: false,
-  errorMessage: '',
   infoUnitsIds: []
 };
 
 const unifiedProcessViewReducer = createReducer(
   initialState,
   on(actions.selectInformationUnit, (state, {id}) => ({...state, selectedInfoUnitId: id})),
-  on(actions.loadInformationUnits, actions.uploadFile, (state) => ({...state, errorMessage: null, isLoading: true})),
+  on(actions.loadInformationUnits, (state) => ({...state, errorMessage: null, isLoading: true})),
   on(actions.loadInformationUnitsSuccess, (state, {infoUnitsIds}) => ({...state, infoUnitsIds, isLoading: false})),
   on(actions.deleteInformationUnitSuccess, (state, {id}) => (
     {
@@ -28,8 +26,6 @@ const unifiedProcessViewReducer = createReducer(
       infoUnitsIds: state.infoUnitsIds.filter(infoUnitId => infoUnitId !== id )
     }
   )),
-  on(actions.uploadFileSuccess, (state) => ({...state, errorMessage: null, isLoading: false})),
-  on(actions.uploadFileFail, (state, {error}) => ({...state, errorMessage: error, isLoading: false})),
 );
 
 export function reducer(state: UnifiedProcessViewState, action: Action) {

@@ -8,6 +8,13 @@
 }
 
 .nav-controls {
+  display: flex;
   flex: 1;
+  align-items: center;
   text-align: right;
+}
+
+.name {
+  flex: 1;
+  padding-right: 15px;
 }

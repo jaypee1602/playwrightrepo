@@ -1,6 +1,6 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {FileUploadComponent} from './file-upload.component';
+import {FileUploadContainer} from './file-upload.container';
 import {ButtonModule} from '@app/components/button/button.module';
 import {UploadDialogComponent} from './upload-dialog/upload-dialog.component';
 import {MatButtonModule, MatCheckboxModule, MatDialogModule, MatIconModule} from '@angular/material';
@@ -11,7 +11,7 @@ import {CategoriesSelectModule} from '@app/components/categories-select/categori
 
 @NgModule({
   declarations: [
-    FileUploadComponent,
+    FileUploadContainer,
     UploadDialogComponent
   ],
   entryComponents: [
@@ -30,7 +30,7 @@ import {CategoriesSelectModule} from '@app/components/categories-select/categori
     RefObjectSelectModule
   ],
   exports: [
-    FileUploadComponent
+    FileUploadContainer
   ]
 })
 export class FileUploadModule {

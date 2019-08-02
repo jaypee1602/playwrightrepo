@@ -74,7 +74,7 @@ export class TokenInterceptor implements HttpInterceptor {
               // TODO: refresh token
             } else if (err.status === 403 && err.error.message === 'Token expired') {
               // TODO: refresh token
-              return AuthActions.loginFailure(err.error.message);
+              return this.store.dispatch(AuthActions.loginFailure(err.error.message));
             } else {
               return next.handle(request);
             }

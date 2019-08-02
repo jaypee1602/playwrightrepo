@@ -1,6 +1,6 @@
-import {Component, EventEmitter, Inject, OnInit, Output} from '@angular/core';
-import {MAT_DIALOG_DATA} from '@angular/material';
+import {Component, ElementRef, EventEmitter, OnInit, Output, ViewChild} from '@angular/core';
 import {Category} from '@app/core/models';
+import {ApiService} from '@app/core/services';
 
 @Component({
   selector: 'do-upload-dialog',
@@ -12,11 +12,14 @@ export class UploadDialogComponent implements OnInit {
   selectedCategory: Category;
   selectedSubCategory: Category;
   selectedRefObjectId: number;
-  file: File;
+  files: File[];
+  isLoading = false;
+  errorMessage: string;
 
-  @Output() submitUpload = new EventEmitter<any>();
+  @Output() afterUpload = new EventEmitter<any>();
+  @ViewChild('fileInput', {static: false}) fileInputRef: ElementRef;
 
-  constructor(@Inject(MAT_DIALOG_DATA) public data: any) {
+  constructor(private apiService: ApiService) {
   }
 
   ngOnInit() {
@@ -35,15 +38,32 @@ export class UploadDialogComponent implements OnInit {
   }
 
   onSelectFiles(event) {
-    this.file = event.target.files;
+    this.files = event.target.files;
   }
 
-  submitUploadedFiles() {
+  uploadFiles() {
+    this.errorMessage = '';
+    this.isLoading = true;
     // TODO: how to pass catId and subCatId?
-    this.submitUpload.emit({
+    const upload$ = this.apiService.uploadFiles({
       categoryId: this.selectedCategory && this.selectedCategory.id,
+      subCategoryId: this.selectedSubCategory && this.selectedSubCategory.id,
       refObjectId: this.selectedRefObjectId,
-      file: this.file
+      files: this.files
     });
+
+    upload$.subscribe(
+      () => {
+        this.files = null;
+        this.fileInputRef.nativeElement.value = '';
+        this.afterUpload.emit({success: true});
+        this.isLoading = false;
+      },
+      error => {
+        this.errorMessage = error.message;
+        this.afterUpload.emit({success: false, error});
+        this.isLoading = false;
+      },
+    );
   }
 }

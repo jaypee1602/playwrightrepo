@@ -1,7 +1,16 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {MatButtonModule, MatIconModule} from '@angular/material';
+import {
+  MatButtonModule,
+  MatCheckboxModule,
+  MatDatepickerModule,
+  MatDividerModule,
+  MatExpansionModule,
+  MatIconModule,
+  MatInputModule,
+  MatSelectModule, MatTooltipModule
+} from '@angular/material';
 import {InfoUnitFormComponent} from './info-unit-form.component';
 import {AccountingFormModule} from '@app/components/forms/accounting-form/accounting-form.module';
 import {PartnerFormModule} from '@app/components/forms/partner-form/partner-form.module';
@@ -16,6 +25,8 @@ import {ConfirmDialogModule} from '@app/components/confirm-dialog/confirm-dialog
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {ForwardDialogComponent} from '@app/components/forward-dialog/forward-dialog.component';
 import {ForwardDialogModule} from '@app/components/forward-dialog/forward-dialog.module';
+import {CostCenterSelectModule} from '@app/components/cost-center-select/cost-center-select.module';
+import {CategoriesSelectModule} from '@app/components/categories-select/categories-select.module';
 
 @NgModule({
   declarations: [
@@ -31,7 +42,12 @@ import {ForwardDialogModule} from '@app/components/forward-dialog/forward-dialog
     ReactiveFormsModule,
     MatIconModule,
     AccountingFormModule,
+    MatInputModule,
+    MatDatepickerModule,
     InsuranceFormModule,
+    MatDividerModule,
+    MatSelectModule,
+    MatTooltipModule,
     InvoiceFormModule,
     ContractFormModule,
     PartnerFormModule,
@@ -41,7 +57,11 @@ import {ForwardDialogModule} from '@app/components/forward-dialog/forward-dialog
     RefObjectSelectModule,
     CardViewModule,
     ConfirmDialogModule,
-    ForwardDialogModule
+    ForwardDialogModule,
+    MatExpansionModule,
+    CostCenterSelectModule,
+    CategoriesSelectModule,
+    MatCheckboxModule
   ],
   exports: [
     InfoUnitFormComponent

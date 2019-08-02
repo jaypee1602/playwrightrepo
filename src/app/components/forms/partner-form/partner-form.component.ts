@@ -1,7 +1,10 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {startWith, map} from 'rxjs/operators';
-import {ApiService} from '@app/core/services';
+import {PartnersActions} from '@app/core/entities/partners';
+import {Store} from '@ngrx/store';
+import {State} from '@app/core/store';
+import {getPartnersAll, getPartnersIsLoading} from '@app/core/entities';
+import {Observable} from 'rxjs';
 
 @Component({
   selector: 'do-partner-form',
@@ -9,89 +12,44 @@ import {ApiService} from '@app/core/services';
   styleUrls: ['./partner-form.component.scss']
 })
 export class PartnerFormComponent implements OnInit {
+  partner: any;
+  panelOpenState = false;
 
   @Input()
   public formGroup: FormGroup;
 
-  filteredPartners: any;
+  partners = [];
+  isLoading$: Observable<boolean>;
 
-  partners = [{
-    id: 16,
-    name: 'Mainova',
-    debtorAccount: null,
-    creditorAccount: null,
-    extra: {
-      ort: '',
-      website: '',
-      strasse: '12345678',
-      hausnummer: '',
-      telefonnummer: '',
-      kontaktperson: '',
-      email: '',
-      plz: ''
-    },
-    ort: '',
-    website: '',
-    strasse: '12345678',
-    hausnummer: '',
-    telefonnummer: '',
-    kontaktperson: '',
-    email: '',
-    plz: ''
-  }, {
-    id: 18,
-    name: 'Werbemayer',
-    debtorAccount: null,
-    creditorAccount: null,
-    extra: {
-      ort: 'München',
-      website: 'www.werbemayer.de',
-      strasse: 'Schönbaumallee',
-      hausnummer: '22',
-      telefonnummer: '+49 30 12345678',
-      kontaktperson: 'Michael Mayer',
-      email: 'Michael@werbemayer.de',
-      plz: '80335'
-    },
-    ort: 'München',
-    website: 'www.werbemayer.de',
-    strasse: 'Schönbaumallee',
-    hausnummer: '22',
-    telefonnummer: '+49 30 12345678',
-    kontaktperson: 'Michael Mayer',
-    email: 'Michael@werbemayer.de',
-    plz: '80335'
-  }];
+  constructor(private store: Store<State>) {
+    this.store.dispatch(PartnersActions.PartnersLoad());
 
+    this.store.select(getPartnersAll).subscribe(party => {
+      this.partners = party;
+    });
 
-  constructor(private apiService: ApiService) {
-    // this.partners = this.apiService.getPartners();
+    this.isLoading$ = this.store.select(getPartnersIsLoading);
   }
 
   ngOnInit() {
-    this.filteredPartners = this.formGroup.get('name').valueChanges
-      .pipe(
-        startWith(''),
-        // map(value => value.name),
-        // map(value => this._filter(value))
-        map(value => typeof value === 'string' ? value : value.name),
-        map(name => name ? this._filter(name) : this.partners.slice())
-      );
   }
 
-  private _filter(value: string) {
-    return this.partners.filter(option => option.name.toLowerCase().includes(value.toLowerCase()));
+  selectPartner(partner) {
+    this.panelOpenState = false;
+    if (partner === '') {
+      this.partner = null;
+      this.formGroup.controls.id.patchValue(null);
+    }
+    this.formGroup.patchValue(partner);
   }
 
-  displayFn(option?): string | undefined {
-    return option ? option.name : undefined;
+  editPartner() {
+    this.panelOpenState = !this.panelOpenState;
   }
 
-  updateForm(option) {
-    console.log(option);
-    console.log(this.formGroup);
-    // option.map(item => item.name ==)
-    this.formGroup.patchValue(option);
+  addPartner() {
+    this.panelOpenState = true;
+    this.formGroup.reset();
+    this.partner = null;
   }
-
 }

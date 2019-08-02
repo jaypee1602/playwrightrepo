@@ -1,5 +1,8 @@
 <do-categories-select
   [categories]="categories$ | async"
+  [categoryId]="categoryId"
+  [subCategoryId]="subCategoryId"
   (onSelectCategory)="onSelectCategory.emit($event)"
   (onSelectSubCategory)="onSelectSubCategory.emit($event)"
+  [horizontalFields]="horizontalFields"
 ></do-categories-select>

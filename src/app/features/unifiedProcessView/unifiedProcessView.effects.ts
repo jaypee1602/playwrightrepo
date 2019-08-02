@@ -1,15 +1,15 @@
 import {Store} from '@ngrx/store';
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import * as actions from './unifiedProcessView.actions';
-import {map, tap, withLatestFrom, flatMap, filter, switchMap, catchError} from 'rxjs/operators';
+import {map, tap, withLatestFrom, flatMap, filter, switchMap} from 'rxjs/operators';
 import {MatDialog} from '@angular/material';
 import {ApiService} from '@app/core/services';
 import {EntityActions} from '@app/core/entities';
+import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
+import * as actions from './unifiedProcessView.actions';
 import {getSelectedInformationUnitId, getInformationUnitsIds} from './unifiedProcessView.selectors';
 import {ConfirmDialogComponent} from '@app/components/confirm-dialog/confirm-dialog.component';
 import {State} from '@app/core/store';
-import {of} from 'rxjs';
 import {ForwardDialogComponent} from '@app/components/forward-dialog/forward-dialog.component';
 
 const min = 0;
@@ -73,17 +73,8 @@ export class UnifiedProcessViewEffects {
     map( ({ id }) => actions.deleteInformationUnitSuccess({ id }))
   ));
 
-  uploadFile$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.uploadFile),
-    map( ({uploadData}) =>  uploadData),
-    flatMap(uploadData => this.apiService.uploadFiles(uploadData).pipe(
-      map(() => actions.uploadFileSuccess({successMessage: 'File uploaded successfully'})),
-      catchError(error => of(actions.uploadFileFail({error: error.message})))
-    ))
-  ));
-
   uploadFileSuccess$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.uploadFileSuccess),
+    ofType(FileUploadActions.uploadFilesSuccess),
     map(() => actions.loadInformationUnits())
   ));
 
@@ -105,8 +96,15 @@ export class UnifiedProcessViewEffects {
 
   saveInfoUnit$ = createEffect(() => this.actions$.pipe(
     ofType(actions.saveInfoUnit),
-    map( action => action.infoUnit),
-    map(infoUnit => EntityActions.InfoUnitsActions.InfoUnitUpdate({infoUnit}))
+    map( ({ infoUnit}) => infoUnit),
+    switchMap( infoUnit => {
+      const { partner } = infoUnit;
+      this.store.dispatch(EntityActions.PartnersActions.UpsertPartner({ partner }));
+      return this.actions$.pipe(
+        ofType(EntityActions.PartnersActions.UpsertPartnerSuccess),
+        map(() => infoUnit));
+    }),
+    map( infoUnit => EntityActions.InfoUnitsActions.InfoUnitUpdate( {infoUnit} ))
   ));
 
 

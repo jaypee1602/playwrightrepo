@@ -1,20 +1,20 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
-import {FileUploadComponent} from './file-upload.component';
+import {FileUploadContainer} from './file-upload.container';
 
 describe('FileUploadComponent', () => {
-  let component: FileUploadComponent;
-  let fixture: ComponentFixture<FileUploadComponent>;
+  let component: FileUploadContainer;
+  let fixture: ComponentFixture<FileUploadContainer>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [FileUploadComponent]
+      declarations: [FileUploadContainer]
     })
       .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(FileUploadComponent);
+    fixture = TestBed.createComponent(FileUploadContainer);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

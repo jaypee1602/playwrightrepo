@@ -12,6 +12,9 @@ export class CategoriesSelectComponent implements OnInit {
   subCategories = null;
 
   @Input() categories: Category[];
+  @Input() categoryId: string;
+  @Input() subCategoryId: string;
+  @Input() horizontalFields: boolean;
 
   @Output()
   onSelectCategory = new EventEmitter<Category>();

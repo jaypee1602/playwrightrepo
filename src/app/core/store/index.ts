@@ -15,7 +15,7 @@ export interface State {
   entity: EntityState;
   auth: auth.AuthState;
   workspace: workspace.WorkspaceState;
-  unifiedProcessView: unifiedProcessView.UnifiedProcessViewState,
+  unifiedProcessView: unifiedProcessView.UnifiedProcessViewState;
 }
 
 export const reducers: ActionReducerMap<State> = {
