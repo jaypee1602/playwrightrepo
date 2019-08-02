@@ -2,7 +2,7 @@ import {Injectable, Injector, LOCALE_ID} from '@angular/core';
 import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable} from 'rxjs';
+import {Observable, zip} from 'rxjs';
 import {map} from 'rxjs/operators';
 import * as AuthSelectors from '@app/core/store/auth/auth.selectors';
 import {environment} from '../../../environments/environment';
@@ -49,7 +49,6 @@ export class ApiService {
   }
 
   getCategories() {
-    console.log('----get cat');
     const locale = this.injector.get(LOCALE_ID);
     const filename: string = LOCALE_CATEGORIES + '_' + locale + '.json';
 
@@ -81,6 +80,20 @@ export class ApiService {
       .pipe(map((data: any) => data.partners));
   }
 
+  upsertPartner(partner): Observable<Partner> {
+    return partner.id ? this.updatePartner(partner) : this.createPartner(partner);
+  }
+
+  createPartner(partner): Observable<Partner> {
+    return this.http.post<Partner>(environment.api.partyApi, partner)
+      .pipe(map((data: any) => data.partner));
+  }
+
+  updatePartner(partner): Observable<Partner> {
+    return this.http.put<Partner>(environment.api.partyApi + '/' + partner.id, partner)
+      .pipe(map((data: any) => data.partner));
+  }
+
   deleteInfoUnit(infoUnitId: number) {
     return this.http.delete(environment.api.informationUnitsApi + '/' + infoUnitId);
   }
@@ -91,20 +104,29 @@ export class ApiService {
       .pipe(map((data: any) => data.informationUnit));
   }
 
-  uploadFiles(data: any) {
-    const { file, categoryId, refObjectId } = data;
+  uploadFile(data: any) {
+    const { file, categoryId, refObjectId, subCategoryId } = data;
     const fd = new FormData();
 
-    fd.append('file', file[0], file[0].name);
+    fd.append('file', file, file.name);
     fd.append('source', 'Upload');
     if (categoryId) {
       fd.append('category', categoryId);
+    }
+    if (subCategoryId) {
+      fd.append('subCategory', subCategoryId);
     }
     if (refObjectId) {
       fd.append('refObjectId', refObjectId.toString());
     }
 
     return this.http.post(environment.api.filesApi, fd);
+  }
+
+  uploadFiles(data: any) {
+    const { files, categoryId, refObjectId, subCategoryId } = data;
+    const uploads = [...files].map( file => this.uploadFile({ file, categoryId, refObjectId, subCategoryId }));
+    return zip(...uploads);
   }
 
   getAllUsers(): Observable<User[]> {

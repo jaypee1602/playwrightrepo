@@ -5,7 +5,6 @@ import {FilePreviewModule} from '@app/components/file-preview/file-preview.modul
 import {InfoUnitGridModule} from '@app/components/info-unit-grid/info-unit-grid.module';
 import {InfoUnitFilePreviewModule} from '@app/components/info-unit-file-preview/info-unit-file-preview.module';
 import {InfoUnitFormModule} from '@app/components/info-unit-form/info-unit-form.module';
-import {FileUploadModule} from '@app/components/file-upload/file-upload.module';
 import {ButtonModule} from '@app/components/button/button.module';
 
 @NgModule({
@@ -18,7 +17,6 @@ import {ButtonModule} from '@app/components/button/button.module';
     InfoUnitGridModule,
     InfoUnitFilePreviewModule,
     InfoUnitFormModule,
-    FileUploadModule,
     ButtonModule
   ]
 })

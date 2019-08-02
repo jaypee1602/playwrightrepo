@@ -1,21 +1,27 @@
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {catchError, exhaustMap, map} from 'rxjs/operators';
+import {catchError, map, switchMap} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-
 import {ApiService} from '@app/core/services';
 import {PartnersActions} from './partners.actions';
-
 
 @Injectable()
 export class PartnersEffects {
 
-  // loadInformationUnits$ = createEffect(() => this.actions$.pipe(
-  //   ofType(InfoUnitsActions.InfoUnitsLoad),
-  //   exhaustMap(({ min, max }) => this.apiService.getInformationUnitsForStatusRange(min, max)),
-  //   map(infoUnits => InfoUnitsActions.InfoUnitsLoadSuccess( { infoUnits })),
-  //   catchError(error => of(InfoUnitsActions.InfoUnitsLoadFail({ error })))
-  // ));
+  loadPartners$ = createEffect(() => this.actions$.pipe(
+    ofType(PartnersActions.PartnersLoad),
+    switchMap(() => this.apiService.getPartners()),
+    map((partners) => PartnersActions.PartnersLoadSuccess({ partners })),
+    catchError(error => of(PartnersActions.PartnersLoadFail({error})))
+  ));
+
+  upsertPartner$ = createEffect(() => this.actions$.pipe(
+    ofType(PartnersActions.UpsertPartner),
+    map(({partner}) => partner),
+    switchMap(partner => this.apiService.upsertPartner(partner)),
+    map(partner => PartnersActions.UpsertPartnerSuccess({ partner })),
+    catchError(error => of(PartnersActions.UpsertPartnerFail({error})))
+  ));
 
   constructor(
     private actions$: Actions,

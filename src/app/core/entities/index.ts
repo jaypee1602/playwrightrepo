@@ -69,6 +69,8 @@ export const getInfounitsAll = createSelector(getInfoUnitsState, InfoUnitsSelect
 export const getPartnersState = createSelector(getEntityState, (state: EntityState) => state.partners);
 
 export const getPartnersAll = createSelector(getPartnersState, PartnersSelectors.selectAll);
+export const getPartnersIsLoading = createSelector(getPartnersState, state => state.isLoading);
+
 
 //--- Users ---
 export const getUsersState = createSelector(getEntityState, (state: EntityState) => state.users);

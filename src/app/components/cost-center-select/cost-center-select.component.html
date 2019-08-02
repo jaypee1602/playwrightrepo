@@ -1,0 +1,8 @@
+<mat-form-field *ngIf="costLists" class="full-width-field">
+  <mat-label>{{title}}</mat-label>
+  <mat-select (selectionChange)="selectCost($event)" [(value)]="selectedCostId">
+    <mat-option *ngFor="let cost of costLists" [value]="cost.id">
+      {{cost.name}}
+    </mat-option>
+  </mat-select>
+</mat-form-field>

@@ -4,12 +4,7 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store/';
 import {InformationUnit} from '@app/core/models/informationUnit.model';
 import * as actions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
-import {
-  getErrorMessage,
-  getInformationUnits,
-  getLoading,
-  getSelectedInformationUnit
-} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
+import {getInformationUnits, getSelectedInformationUnit} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/info-unit-form/info-unit-form.component';
 
 @Component({
@@ -21,8 +16,6 @@ export class UnifiedProcessViewComponent implements OnInit {
   informationUnits$: Observable<InformationUnit[]>;
   selectedInformationUnit$: Observable<InformationUnit>;
   showGrid = true;
-  isLoading$: Observable<boolean>;
-  errorMessage$: Observable<string>;
 
   @ViewChild(InfoUnitFormComponent, {static: false})
   private infoUnitForm: InfoUnitFormComponent;
@@ -30,8 +23,6 @@ export class UnifiedProcessViewComponent implements OnInit {
   constructor(private store: Store<State>) {
     this.informationUnits$ = store.select(getInformationUnits);
     this.selectedInformationUnit$ = store.select(getSelectedInformationUnit);
-    this.isLoading$ = store.select(getLoading);
-    this.errorMessage$ = store.select(getErrorMessage);
   }
 
   ngOnInit() {
@@ -65,9 +56,5 @@ export class UnifiedProcessViewComponent implements OnInit {
 
   saveInfoUnit() {
     this.store.dispatch(actions.saveInfoUnit({ infoUnit: this.infoUnitForm.getFormValues() }));
-  }
-
-  uploadFiles(uploadData) {
-    this.store.dispatch(actions.uploadFile({uploadData}));
   }
 }

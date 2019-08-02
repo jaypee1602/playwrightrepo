@@ -71,6 +71,7 @@ button:focus {
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
+  padding: 3px;
 }
 
 .buttons-icon {
@@ -94,4 +95,10 @@ button:focus {
 
 .snackbar-fail .mat-simple-snackbar-action  {
   color: #f44336;
+}
+
+.mat-progress-spinner.spinner {
+  position: absolute;
+  right: 20px;
+  top: 0;
 }

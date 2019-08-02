@@ -11,8 +11,9 @@ import {Category} from '@app/core/models';
 })
 export class CategoriesSelectContainer implements OnInit {
 
-  @Input() selectedCategoryId: string;
-  @Input() selectedSubCategoryId: string;
+  @Input() categoryId: string;
+  @Input() subCategoryId: string;
+  @Input() horizontalFields: boolean;
 
   @Output() onSelectCategory = new EventEmitter<Category>();
   @Output() onSelectSubCategory = new EventEmitter<Category>();

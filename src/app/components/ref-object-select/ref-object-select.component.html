@@ -1,5 +1,5 @@
 <mat-form-field *ngIf="refObjects" class="full-width-field">
-  <mat-label>Bezug wählen</mat-label>
+  <mat-label>Bezugsobjekt</mat-label>
   <mat-select (selectionChange)="selectRefObject($event)" [(value)]="selectedId">
     <mat-option *ngFor="let refObject of refObjects" [value]="refObject.id">
       {{refObject.nodeIdentifier}}

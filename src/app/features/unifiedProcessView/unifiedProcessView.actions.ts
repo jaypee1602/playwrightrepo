@@ -30,21 +30,6 @@ export const deleteInformationUnitSuccess = createAction(
   props<{ id: number }>()
 );
 
-export const uploadFile = createAction(
-  '[UnifiedProcessView] uploadFile',
-  props<{ uploadData: any }>()
-);
-
-export const uploadFileSuccess = createAction(
-  '[UnifiedProcessView] uploadFile success',
-  props<{ successMessage: string }>()
-);
-
-export const uploadFileFail = createAction(
-  '[UnifiedProcessView] uploadFiles fail',
-  props<{ error: any }>()
-);
-
 export const forwardInfoUnit = createAction(
   '[UnifiedProcessView] forward infoUnit',
   props<{ infoUnit: InformationUnit}>()
