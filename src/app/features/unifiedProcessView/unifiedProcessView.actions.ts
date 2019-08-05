@@ -35,6 +35,11 @@ export const forwardInfoUnit = createAction(
   props<{ infoUnit: InformationUnit}>()
 );
 
+export const commentInfoUnit = createAction(
+  '[UnifiedProcessView] comment infoUnit',
+  props<{ infoUnit: InformationUnit}>()
+);
+
 export const saveInfoUnit = createAction(
   '[UnifiedProcessView] save infoUnit',
   props<{ infoUnit: InformationUnit}>()

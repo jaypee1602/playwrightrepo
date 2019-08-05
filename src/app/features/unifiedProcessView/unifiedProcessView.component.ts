@@ -5,7 +5,7 @@ import {State} from '@app/core/store/';
 import {InformationUnit} from '@app/core/models/informationUnit.model';
 import * as actions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import {getInformationUnits, getSelectedInformationUnit} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
-import {InfoUnitFormComponent} from '@app/components/info-unit-form/info-unit-form.component';
+import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 
 @Component({
   selector: 'do-upv',
@@ -48,6 +48,10 @@ export class UnifiedProcessViewComponent implements OnInit {
 
   deleteInfoUnit(infoUnit) {
     this.store.dispatch(actions.deleteInformationUnit({ infoUnit }));
+  }
+
+  commentInfoUnit(infoUnit) {
+    this.store.dispatch(actions.commentInfoUnit({ infoUnit }));
   }
 
   forwardInfoUnit(infoUnit) {

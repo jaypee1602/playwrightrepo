@@ -23,8 +23,7 @@ import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {ConfirmDialogComponent} from '@app/components/confirm-dialog/confirm-dialog.component';
 import {ConfirmDialogModule} from '@app/components/confirm-dialog/confirm-dialog.module';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
-import {ForwardDialogComponent} from '@app/components/forward-dialog/forward-dialog.component';
-import {ForwardDialogModule} from '@app/components/forward-dialog/forward-dialog.module';
+import {InfoUnitForwardModule} from '@app/components/infoUnit/info-unit-forward/info-unit-forward.module';
 import {CostCenterSelectModule} from '@app/components/cost-center-select/cost-center-select.module';
 import {CategoriesSelectModule} from '@app/components/categories-select/categories-select.module';
 
@@ -33,8 +32,7 @@ import {CategoriesSelectModule} from '@app/components/categories-select/categori
     InfoUnitFormComponent
   ],
   entryComponents: [
-    ConfirmDialogComponent,
-    ForwardDialogComponent
+    ConfirmDialogComponent
   ],
   imports: [
     CommonModule,
@@ -57,7 +55,7 @@ import {CategoriesSelectModule} from '@app/components/categories-select/categori
     RefObjectSelectModule,
     CardViewModule,
     ConfirmDialogModule,
-    ForwardDialogModule,
+    InfoUnitForwardModule,
     MatExpansionModule,
     CostCenterSelectModule,
     CategoriesSelectModule,

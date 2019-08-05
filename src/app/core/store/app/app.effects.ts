@@ -6,7 +6,7 @@ import {EntityActions} from '@app/core/entities/';
 import * as AuthActions from '../auth/auth.actions';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
 import {NotificationService, StoreService} from '@app/core/services';
-import {map, filter, tap} from 'rxjs/operators';
+import {map, filter, tap, concatMapTo} from 'rxjs/operators';
 
 
 @Injectable()
@@ -20,18 +20,16 @@ export class AppEffects {
 
   appLoadWorkspace$ = createEffect(() => this.actions$.pipe(
     ofType(AuthActions.authSuccess),
-    map(() => WorkspaceActions.loadWorkspace()),
+    concatMapTo([
+      WorkspaceActions.loadWorkspace(),
+      EntityActions.CategoriesActions.CategoriesLoad()
+    ])
   ));
 
   appLoadRefObject$ = createEffect(() => this.actions$.pipe(
     ofType(WorkspaceActions.loadWorkspaceSuccess),
     map(({workspace}) => workspace.refRootId),
     map(refRootId => EntityActions.RefObjActions.RefObjLoad({refRootId})),
-  ));
-
-  appLoadCategories$ = createEffect(() => this.actions$.pipe(
-    ofType(AuthActions.authSuccess),
-    map(() => EntityActions.CategoriesActions.CategoriesLoad()),
   ));
 
   appSuccessNotifications$ = createEffect(() => this.actions$.pipe(

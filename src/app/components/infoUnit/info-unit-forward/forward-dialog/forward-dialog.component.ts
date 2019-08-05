@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnInit, Output, Input, EventEmitter} from '@angular/core';
 
 @Component({
   selector: 'do-forward-dialog',
@@ -6,8 +6,10 @@ import {Component, OnInit} from '@angular/core';
   styleUrls: ['./forward-dialog.component.scss']
 })
 export class ForwardDialogComponent implements OnInit {
+  @Output() onSaveClick = new EventEmitter<any>();
+  @Input() isLoading: boolean;
 
-  userIds = [];
+  processingUserIds = [];
   note: string;
 
   constructor() {
@@ -17,11 +19,16 @@ export class ForwardDialogComponent implements OnInit {
   }
 
   onSelectUsers(userIds) {
-    this.userIds = userIds;
+    this.processingUserIds = userIds;
   }
 
   onCommentChange(note) {
     this.note = note.target.value;
+  }
+
+  onSave(){
+    const { note, processingUserIds } = this;
+    this.onSaveClick.emit({ note, processingUserIds });
   }
 
 }

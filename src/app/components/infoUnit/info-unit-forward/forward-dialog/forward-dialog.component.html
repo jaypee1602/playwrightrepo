@@ -8,7 +8,7 @@
   <button
     mat-raised-button
     color="primary"
-    [mat-dialog-close]="{processingUserIds: userIds, note: note}"
-    [disabled]="!userIds.length"
+    [disabled]="!processingUserIds.length"
+    (click)="onSave()"
   >Weiterleiten</button>
 </div>

@@ -1,7 +1,7 @@
 import {Store} from '@ngrx/store';
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {map, tap, withLatestFrom, flatMap, filter, switchMap} from 'rxjs/operators';
+import {map, tap, withLatestFrom, flatMap, filter, switchMap, concatMap} from 'rxjs/operators';
 import {MatDialog} from '@angular/material';
 import {ApiService} from '@app/core/services';
 import {EntityActions} from '@app/core/entities';
@@ -10,7 +10,6 @@ import * as actions from './unifiedProcessView.actions';
 import {getSelectedInformationUnitId, getInformationUnitsIds} from './unifiedProcessView.selectors';
 import {ConfirmDialogComponent} from '@app/components/confirm-dialog/confirm-dialog.component';
 import {State} from '@app/core/store';
-import {ForwardDialogComponent} from '@app/components/forward-dialog/forward-dialog.component';
 
 const min = 0;
 const max = 600;
@@ -21,9 +20,10 @@ export class UnifiedProcessViewEffects {
   loadInformationUnits$ = createEffect(() => this.actions$.pipe(
     ofType(actions.loadInformationUnits),
     switchMap(() => this.apiService.getInformationUnitsForStatusRange(min, max)),
-    tap(infoUnits => this.store.dispatch(EntityActions.InfoUnitsActions.InfoUnitsLoadSuccess({infoUnits}))),
-    map((informationUnits) => informationUnits.map(item => item.id)),
-    map(infoUnitsIds => actions.loadInformationUnitsSuccess({infoUnitsIds}))
+    concatMap( infoUnits => [
+      EntityActions.InfoUnitsActions.InfoUnitsLoadSuccess({infoUnits}),
+      actions.loadInformationUnitsSuccess({infoUnitsIds: infoUnits.map(item => item.id)})
+    ])
   ));
 
   selectNextInfoUnit$ = createEffect(() => this.actions$.pipe(
@@ -46,21 +46,9 @@ export class UnifiedProcessViewEffects {
 
   deleteInformationUnit$ = createEffect(() => this.actions$.pipe(
     ofType(actions.deleteInformationUnit),
-    map( ({infoUnit}) => infoUnit.id),
-    flatMap(id => {
-      const dialogRef = this.dialog.open(ConfirmDialogComponent, {
-        maxWidth: '330px',
-        autoFocus: false,
-        panelClass: 'dialog-centered'
-      });
-      return dialogRef.afterClosed().pipe(
-        filter(result => result),
-        map( () => id )
-      );
-    }),
-    map(id => {
-      return EntityActions.InfoUnitsActions.InfoUnitDelete({ id });
-    })
+    map( ({infoUnit}) => infoUnit),
+    flatMap(infoUnit => this.showDialog(ConfirmDialogComponent, infoUnit)),
+    map( ({ id }) => EntityActions.InfoUnitsActions.InfoUnitDelete({ id }))
   ));
 
   deleteInformationUnitSuccess2$ = createEffect(() => this.actions$.pipe(
@@ -78,21 +66,19 @@ export class UnifiedProcessViewEffects {
     map(() => actions.loadInformationUnits())
   ));
 
-  forwardInfoUnitOpenDialog$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.forwardInfoUnit),
-    map( action => action.infoUnit),
-    flatMap((infoUnit) => {
-      const dialogRef = this.dialog.open(ForwardDialogComponent, {
-        maxWidth: '450px',
-        panelClass: 'dialog-centered'
-      });
-      return dialogRef.afterClosed().pipe(
-        filter(result => !!result),
-        map( result => ( { id: infoUnit.id, ...result}))
-      );
-    }),
-    map(infoUnit => EntityActions.InfoUnitsActions.InfoUnitUpdate({infoUnit}))
-  ));
+  // forwardInfoUnitOpenDialog$ = createEffect(() => this.actions$.pipe(
+  //   ofType(actions.forwardInfoUnit),
+  //   map( action => action.infoUnit),
+  //   flatMap(infoUnit => this.showDialog(ForwardDialogComponent, infoUnit)),
+  //   map(infoUnit => EntityActions.InfoUnitsActions.InfoUnitUpdate({infoUnit}))
+  // ));
+
+  // commentInfoUnitOpenDialog$ = createEffect(() => this.actions$.pipe(
+  //   ofType(actions.commentInfoUnit),
+  //   map( action => action.infoUnit),
+  //   flatMap(infoUnit => this.showDialog(CommentDialogComponent, infoUnit)),
+  //   map(infoUnit => EntityActions.InfoUnitsActions.InfoUnitUpdate({infoUnit}))
+  // ));
 
   saveInfoUnit$ = createEffect(() => this.actions$.pipe(
     ofType(actions.saveInfoUnit),
@@ -106,6 +92,17 @@ export class UnifiedProcessViewEffects {
     }),
     map( infoUnit => EntityActions.InfoUnitsActions.InfoUnitUpdate( {infoUnit} ))
   ));
+
+  showDialog = (component, infoUnit) => {
+    const dialogRef = this.dialog.open(component, {
+      maxWidth: '450px',
+      panelClass: 'dialog-centered'
+    });
+    return dialogRef.afterClosed().pipe(
+      filter(result => !!result),
+      map( result => ( { id: infoUnit.id, ...result}))
+    );
+  }
 
 
   constructor(

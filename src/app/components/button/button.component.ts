@@ -15,6 +15,7 @@ export class ButtonComponent implements OnInit {
     add: 'Upload',
     home: 'Dashboard',
     mail: 'Inbox',
+    comment: 'Kommentieren'
   };
 
   @Input() type: string;
