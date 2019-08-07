@@ -32,7 +32,7 @@ export class InfoUnitCommentContainer implements OnInit {
     });
 
     dialogRef.componentInstance.onSaveClick.pipe(
-      switchMap(({ note }) => this.apiService.updateInfoUnit({ ...this.infoUnit, note })),
+      switchMap(({ note }) => this.apiService.commentInfoUnit(this.infoUnit.id, note)),
       tap( infoUnit => this.store.dispatch(
         actions.InfoUnitsUpdateSuccess({ infoUnit, successMessage: 'InfoUnit updated successfully' }))
         )

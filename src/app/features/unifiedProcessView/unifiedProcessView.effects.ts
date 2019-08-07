@@ -66,20 +66,6 @@ export class UnifiedProcessViewEffects {
     map(() => actions.loadInformationUnits())
   ));
 
-  // forwardInfoUnitOpenDialog$ = createEffect(() => this.actions$.pipe(
-  //   ofType(actions.forwardInfoUnit),
-  //   map( action => action.infoUnit),
-  //   flatMap(infoUnit => this.showDialog(ForwardDialogComponent, infoUnit)),
-  //   map(infoUnit => EntityActions.InfoUnitsActions.InfoUnitUpdate({infoUnit}))
-  // ));
-
-  // commentInfoUnitOpenDialog$ = createEffect(() => this.actions$.pipe(
-  //   ofType(actions.commentInfoUnit),
-  //   map( action => action.infoUnit),
-  //   flatMap(infoUnit => this.showDialog(CommentDialogComponent, infoUnit)),
-  //   map(infoUnit => EntityActions.InfoUnitsActions.InfoUnitUpdate({infoUnit}))
-  // ));
-
   saveInfoUnit$ = createEffect(() => this.actions$.pipe(
     ofType(actions.saveInfoUnit),
     map( ({ infoUnit}) => infoUnit),

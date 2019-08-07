@@ -104,6 +104,17 @@ export class ApiService {
       .pipe(map((data: any) => data.informationUnit));
   }
 
+  commentInfoUnit(id: number, note: string): Observable<InformationUnit> {
+    const httpParams = new HttpParams()
+      .set('note', note);
+
+    const httpOptions = {
+      params: httpParams
+    };
+    return this.http.post<InformationUnit>(environment.api.informationUnitsApi + '/' + id, null, httpOptions )
+      .pipe(map((data: any) => data.informationUnit));
+  }
+
   uploadFile(data: any) {
     const { file, categoryId, refObjectId, subCategoryId } = data;
     const fd = new FormData();
