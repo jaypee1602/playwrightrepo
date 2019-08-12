@@ -1,6 +1,7 @@
 <div class="row full-height">
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <div class="column-head">
+      <h4>{{(selectedInformationUnit$ | async)?.fileData.originalFileName}}</h4>
     </div>
 
     <div class="column-body">
@@ -22,7 +23,7 @@
     </div>
   </div>
   <div class="col-sm-12 col-md-6 col-lg-6 column">
-    <div class="column-head">
+    <div class="column-head text-right">
       <div class="buttons-icon" *ngIf="selectedInformationUnit$ | async as selectedInfoUnit">
         <do-button type="save" (click)="saveInfoUnit()"></do-button>
         <do-button type="save"

@@ -14,11 +14,11 @@ export const initialState: UsersState = adapter.getInitialState({
 
 const reducer = createReducer(
   initialState,
-  on(UsersActions.UsersLoad, (state) => ({ ...state, isLoading: true})),
+  on(UsersActions.UsersLoad, (state) => ({...state, isLoading: true})),
   on(UsersActions.UsersLoadSuccess, (state, {users}) =>
-    adapter.upsertMany(users, { ...state, isLoading: false})
+    adapter.upsertMany(users, {...state, isLoading: false})
   ),
-  on(UsersActions.UsersLoadFail, (state) => ({ ...state, isLoading: false}))
+  on(UsersActions.UsersLoadFail, (state) => ({...state, isLoading: false}))
 );
 
 export function UsersReducer(state: UsersState, action: Action) {

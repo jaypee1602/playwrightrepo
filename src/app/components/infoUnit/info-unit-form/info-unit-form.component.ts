@@ -10,20 +10,14 @@ import {InformationUnit} from '@app/core/models';
 export class InfoUnitFormComponent implements OnInit {
   private _infoUnit: InformationUnit;
   formGroup: FormGroup;
-  positions = [ {} ];
-  taxRates = [
-    { rate: 20, label: '20%'},
-    { rate: 5, label: '5%'}
-   ];
-
-  cost1: any;
-  cost2: any;
-  paid = false;
+  cost1 = null;
+  cost2 = null;
 
   @Input()
   set informationUnit(infoUnit: InformationUnit) {
-    this.createInitialForm();
+
     if (infoUnit) {
+      this.createInitialForm();
       this._infoUnit = infoUnit;
       this.updateForm(infoUnit);
     }
@@ -35,32 +29,18 @@ export class InfoUnitFormComponent implements OnInit {
   ngOnInit() {
   }
 
-  removePosition(index) {
-    this.positions.splice(index, 1);
-  }
-
-  addPosition() {
-    this.positions.push({});
-  }
-
-  onSelectCost1(cost) {
-    if (this.positions.length > 1) {
-      return;
-    }
+  onChangeCost1(cost) {
     this.cost1 = cost;
   }
 
-  onSelectCost2(cost) {
-    if (this.positions.length > 1) {
-      return;
-    }
+  onChangeCost2(cost) {
     this.cost2 = cost;
   }
 
   onSelectCategory(category) {
     console.log('category', category);
     this.createInitialForm();
-    this.updateForm({ ...this._infoUnit,  category: category.id });
+    this.updateForm({...this._infoUnit, category: category.id});
   }
 
   onSelectSubCategory(subCategory) {
@@ -72,7 +52,6 @@ export class InfoUnitFormComponent implements OnInit {
       id: [''],
       category: [''],
       refObjectId: [''],
-      comment: [''],
       partner: this.fb.group({
         id: [''],
         name: ['', Validators.required],
@@ -150,7 +129,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   setValue(key, value) {
-    this.formGroup.patchValue({ [key]: value });
+    this.formGroup.patchValue({[key]: value});
   }
 
   getFormValues() {

@@ -11,7 +11,7 @@ export class PartnersEffects {
   loadPartners$ = createEffect(() => this.actions$.pipe(
     ofType(PartnersActions.PartnersLoad),
     switchMap(() => this.apiService.getPartners()),
-    map((partners) => PartnersActions.PartnersLoadSuccess({ partners })),
+    map((partners) => PartnersActions.PartnersLoadSuccess({partners})),
     catchError(error => of(PartnersActions.PartnersLoadFail({error})))
   ));
 
@@ -19,7 +19,7 @@ export class PartnersEffects {
     ofType(PartnersActions.UpsertPartner),
     map(({partner}) => partner),
     switchMap(partner => this.apiService.upsertPartner(partner)),
-    map(partner => PartnersActions.UpsertPartnerSuccess({ partner })),
+    map(partner => PartnersActions.UpsertPartnerSuccess({partner})),
     catchError(error => of(PartnersActions.UpsertPartnerFail({error})))
   ));
 

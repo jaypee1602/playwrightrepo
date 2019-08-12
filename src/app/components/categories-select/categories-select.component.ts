@@ -21,7 +21,8 @@ export class CategoriesSelectComponent implements OnInit {
   @Output()
   onSelectSubCategory = new EventEmitter<Category>();
 
-  constructor() { }
+  constructor() {
+  }
 
   ngOnInit() {
   }

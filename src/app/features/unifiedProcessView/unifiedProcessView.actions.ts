@@ -22,7 +22,7 @@ export const selectNextInformationUnit = createAction(
 
 export const deleteInformationUnit = createAction(
   '[UnifiedProcessView] delete infoUnit ',
-  props<{ infoUnit: InformationUnit}>()
+  props<{ infoUnit: InformationUnit }>()
 );
 
 export const deleteInformationUnitSuccess = createAction(
@@ -32,15 +32,15 @@ export const deleteInformationUnitSuccess = createAction(
 
 export const forwardInfoUnit = createAction(
   '[UnifiedProcessView] forward infoUnit',
-  props<{ infoUnit: InformationUnit}>()
+  props<{ infoUnit: InformationUnit }>()
 );
 
 export const commentInfoUnit = createAction(
   '[UnifiedProcessView] comment infoUnit',
-  props<{ infoUnit: InformationUnit}>()
+  props<{ infoUnit: InformationUnit }>()
 );
 
 export const saveInfoUnit = createAction(
   '[UnifiedProcessView] save infoUnit',
-  props<{ infoUnit: InformationUnit}>()
+  props<{ infoUnit: InformationUnit }>()
 );

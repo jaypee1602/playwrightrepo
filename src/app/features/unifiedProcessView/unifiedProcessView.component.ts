@@ -47,18 +47,18 @@ export class UnifiedProcessViewComponent implements OnInit {
   }
 
   deleteInfoUnit(infoUnit) {
-    this.store.dispatch(actions.deleteInformationUnit({ infoUnit }));
+    this.store.dispatch(actions.deleteInformationUnit({infoUnit}));
   }
 
   commentInfoUnit(infoUnit) {
-    this.store.dispatch(actions.commentInfoUnit({ infoUnit }));
+    this.store.dispatch(actions.commentInfoUnit({infoUnit}));
   }
 
   forwardInfoUnit(infoUnit) {
-    this.store.dispatch(actions.forwardInfoUnit({ infoUnit }));
+    this.store.dispatch(actions.forwardInfoUnit({infoUnit}));
   }
 
   saveInfoUnit() {
-    this.store.dispatch(actions.saveInfoUnit({ infoUnit: this.infoUnitForm.getFormValues() }));
+    this.store.dispatch(actions.saveInfoUnit({infoUnit: this.infoUnitForm.getFormValues()}));
   }
 }

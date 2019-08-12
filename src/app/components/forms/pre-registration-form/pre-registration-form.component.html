@@ -1,0 +1,34 @@
+<div class="row" *ngIf="formGroup">
+  <div class="col-sm-2">
+    <do-ref-object-select-container
+      (onSelectRefObject)="onChangeRefObject.emit($event)"
+      [selectedId]="formGroup.controls.refObjectId.value"
+    ></do-ref-object-select-container>
+  </div>
+  <div class="col-sm-2">
+    <do-cost-center-select-container
+      title="KoSt1"
+      (onSelectCost)="onChangeCost1.emit($event)"
+    ></do-cost-center-select-container>
+  </div>
+  <div class="col-sm-2">
+    <do-cost-center-select-container
+      title="KoSt2"
+      (onSelectCost)="onChangeCost2.emit($event)"
+    ></do-cost-center-select-container>
+  </div>
+  <div class="col-sm-2">
+    <mat-label>nicht bezahlt</mat-label>
+    <div>
+      <mat-checkbox [(ngModel)]="paid">{{paid ? 'ja' : 'nein'}}</mat-checkbox>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <do-categories-select-container
+      [categoryId]="formGroup.controls.category.value"
+      [horizontalFields]="true"
+      (onSelectCategory)="onChangeCategory.emit($event)"
+      (onSelectSubCategory)="onChangeSubCategory.emit($event)"
+    ></do-categories-select-container>
+  </div>
+</div>

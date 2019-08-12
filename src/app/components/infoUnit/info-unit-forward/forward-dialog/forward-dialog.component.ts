@@ -26,9 +26,9 @@ export class ForwardDialogComponent implements OnInit {
     this.note = note.target.value;
   }
 
-  onSave(){
-    const { note, processingUserIds } = this;
-    this.onSaveClick.emit({ note, processingUserIds });
+  onSave() {
+    const {note, processingUserIds} = this;
+    this.onSaveClick.emit({note, processingUserIds});
   }
 
 }

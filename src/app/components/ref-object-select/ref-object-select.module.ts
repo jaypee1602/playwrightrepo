@@ -18,4 +18,5 @@ import {MatSelectModule} from '@angular/material';
     RefObjectSelectContainer
   ]
 })
-export class RefObjectSelectModule { }
+export class RefObjectSelectModule {
+}

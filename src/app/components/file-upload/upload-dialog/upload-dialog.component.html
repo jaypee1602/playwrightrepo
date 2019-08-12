@@ -12,7 +12,8 @@
 
   <div class="upload-block">
     <button mat-raised-button color="primary" (click)="fileInput.click()">
-      <mat-icon>cloud_upload</mat-icon> Dateien auswählen
+      <mat-icon>cloud_upload</mat-icon>
+      Dateien auswählen
     </button>
     <input type="file" (change)="onSelectFiles($event)" #fileInput multiple>
     <div class="file-names">

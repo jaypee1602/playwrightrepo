@@ -20,7 +20,7 @@ export class UnifiedProcessViewEffects {
   loadInformationUnits$ = createEffect(() => this.actions$.pipe(
     ofType(actions.loadInformationUnits),
     switchMap(() => this.apiService.getInformationUnitsForStatusRange(min, max)),
-    concatMap( infoUnits => [
+    concatMap(infoUnits => [
       EntityActions.InfoUnitsActions.InfoUnitsLoadSuccess({infoUnits}),
       actions.loadInformationUnitsSuccess({infoUnitsIds: infoUnits.map(item => item.id)})
     ])
@@ -46,19 +46,19 @@ export class UnifiedProcessViewEffects {
 
   deleteInformationUnit$ = createEffect(() => this.actions$.pipe(
     ofType(actions.deleteInformationUnit),
-    map( ({infoUnit}) => infoUnit),
+    map(({infoUnit}) => infoUnit),
     flatMap(infoUnit => this.showDialog(ConfirmDialogComponent, infoUnit)),
-    map( ({ id }) => EntityActions.InfoUnitsActions.InfoUnitDelete({ id }))
+    map(({id}) => EntityActions.InfoUnitsActions.InfoUnitDelete({id}))
   ));
 
   deleteInformationUnitSuccess2$ = createEffect(() => this.actions$.pipe(
     ofType(EntityActions.InfoUnitsActions.InfoUnitsDeleteSuccess),
-    map( () => actions.selectNextInformationUnit({order: 1}))
+    map(() => actions.selectNextInformationUnit({order: 1}))
   ));
 
   deleteInformationUnitSuccess$ = createEffect(() => this.actions$.pipe(
     ofType(EntityActions.InfoUnitsActions.InfoUnitsDeleteSuccess),
-    map( ({ id }) => actions.deleteInformationUnitSuccess({ id }))
+    map(({id}) => actions.deleteInformationUnitSuccess({id}))
   ));
 
   uploadFileSuccess$ = createEffect(() => this.actions$.pipe(
@@ -68,15 +68,15 @@ export class UnifiedProcessViewEffects {
 
   saveInfoUnit$ = createEffect(() => this.actions$.pipe(
     ofType(actions.saveInfoUnit),
-    map( ({ infoUnit}) => infoUnit),
-    switchMap( infoUnit => {
-      const { partner } = infoUnit;
-      this.store.dispatch(EntityActions.PartnersActions.UpsertPartner({ partner }));
+    map(({infoUnit}) => infoUnit),
+    switchMap(infoUnit => {
+      const {partner} = infoUnit;
+      this.store.dispatch(EntityActions.PartnersActions.UpsertPartner({partner}));
       return this.actions$.pipe(
         ofType(EntityActions.PartnersActions.UpsertPartnerSuccess),
         map(() => infoUnit));
     }),
-    map( infoUnit => EntityActions.InfoUnitsActions.InfoUnitUpdate( {infoUnit} ))
+    map(infoUnit => EntityActions.InfoUnitsActions.InfoUnitUpdate({infoUnit}))
   ));
 
   showDialog = (component, infoUnit) => {
@@ -85,10 +85,10 @@ export class UnifiedProcessViewEffects {
       panelClass: 'dialog-centered'
     });
     return dialogRef.afterClosed().pipe(
-      filter(result => !!result),
-      map( result => ( { id: infoUnit.id, ...result}))
+      filter(result => result),
+      map(result => ({id: infoUnit.id, ...result}))
     );
-  }
+  };
 
 
   constructor(

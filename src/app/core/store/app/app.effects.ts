@@ -34,14 +34,14 @@ export class AppEffects {
 
   appSuccessNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(FileUploadActions.uploadFilesSuccess, InfoUnitsActions.InfoUnitsDeleteSuccess, InfoUnitsActions.InfoUnitsUpdateSuccess),
-    map( ({ successMessage }) => successMessage),
-    tap( successMessage => this.notificationService.open(successMessage))
+    map(({successMessage}) => successMessage),
+    tap(successMessage => this.notificationService.open(successMessage))
   ), {dispatch: false});
 
   appFailNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(FileUploadActions.uploadFilesFail, InfoUnitsActions.InfoUnitsDeleteFail, InfoUnitsActions.InfoUnitsUpdateFail),
-    map( ({ error }) => error),
-    tap( error => this.notificationService.open(error, 'Fail', 'snackbar-fail'))
+    map(({error}) => error),
+    tap(error => this.notificationService.open(error, 'Fail', 'snackbar-fail'))
   ), {dispatch: false});
 
   constructor(

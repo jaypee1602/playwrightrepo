@@ -1,5 +1,6 @@
 .panel-no-style {
   box-shadow: none;
+
   ::ng-deep .mat-expansion-panel-body {
     padding: 0;
   }
@@ -12,6 +13,7 @@
 .field-with-btn {
   display: flex;
   align-items: center;
+
   .full-width-field {
     flex: 1;
     padding-right: 15px;
