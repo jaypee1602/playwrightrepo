@@ -8,9 +8,9 @@ describe('CategoriesSelectComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ CategoriesSelectComponent ]
+      declarations: [CategoriesSelectComponent]
     })
-    .compileComponents();
+      .compileComponents();
   }));
 
   beforeEach(() => {

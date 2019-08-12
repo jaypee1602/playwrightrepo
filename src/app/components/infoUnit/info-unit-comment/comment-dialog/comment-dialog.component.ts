@@ -21,9 +21,9 @@ export class CommentDialogComponent implements OnInit {
     this.note = note.target.value;
   }
 
-  onSave(){
-    const { note } = this;
-    this.onSaveClick.emit({ note });
+  onSave() {
+    const {note} = this;
+    this.onSaveClick.emit({note});
   }
 
 }

@@ -1,6 +1,6 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { RefObjectSelectComponent } from './ref-object-select.component';
+import {RefObjectSelectComponent} from './ref-object-select.component';
 
 describe('RefObjectSelectComponent', () => {
   let component: RefObjectSelectComponent;
@@ -8,9 +8,9 @@ describe('RefObjectSelectComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ RefObjectSelectComponent ]
+      declarations: [RefObjectSelectComponent]
     })
-    .compileComponents();
+      .compileComponents();
   }));
 
   beforeEach(() => {

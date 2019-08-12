@@ -14,13 +14,13 @@ export const initialState: PartnersState = adapter.getInitialState({
 
 const reducer = createReducer(
   initialState,
-  on(PartnersActions.PartnersLoad, (state) => ({ ...state, isLoading: true})),
+  on(PartnersActions.PartnersLoad, (state) => ({...state, isLoading: true})),
   on(PartnersActions.PartnersLoadSuccess, (state, {partners}) =>
-    adapter.upsertMany(partners, { ...state, isLoading: false})
+    adapter.upsertMany(partners, {...state, isLoading: false})
   ),
-  on(PartnersActions.PartnersLoadFail, (state) => ({ ...state, isLoading: false})),
-  on(PartnersActions.UpsertPartnerSuccess, (state, { partner }) =>
-    adapter.upsertOne(partner, { ...state })
+  on(PartnersActions.PartnersLoadFail, (state) => ({...state, isLoading: false})),
+  on(PartnersActions.UpsertPartnerSuccess, (state, {partner}) =>
+    adapter.upsertOne(partner, {...state})
   )
 );
 

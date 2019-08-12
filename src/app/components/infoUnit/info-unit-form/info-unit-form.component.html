@@ -1,229 +1,44 @@
 <ng-container *ngIf="_infoUnit">
 
-  <mat-expansion-panel [expanded]="true">
+  <mat-expansion-panel [expanded]="true" *ngIf="_infoUnit.status < 100">
     <mat-expansion-panel-header>
       <mat-panel-title>
-        <h5>Vorerfasung</h5>
+        <h5>Vorerfassung</h5>
       </mat-panel-title>
     </mat-expansion-panel-header>
-
-    <div class="row">
-      <div class="col-sm-2">
-        <do-ref-object-select-container
-          (onSelectRefObject)="setValue('refObjectId', $event)"
-          [selectedId]="formGroup.controls.refObjectId.value"
-        ></do-ref-object-select-container>
-      </div>
-      <div class="col-sm-2">
-        <do-cost-center-select-container
-          title="KoSt1"
-          (onSelectCost)="onSelectCost1($event)"
-        ></do-cost-center-select-container>
-      </div>
-      <div class="col-sm-2">
-        <do-cost-center-select-container
-          title="KoSt2"
-          (onSelectCost)="onSelectCost2($event)"
-        ></do-cost-center-select-container>
-      </div>
-      <div class="col-sm-2">
-        <mat-label>nicht bezahlt</mat-label>
-        <div>
-          <mat-checkbox [(ngModel)]="paid">{{paid ? 'ja' : 'nein'}}</mat-checkbox>
-        </div>
-      </div>
-      <div class="col-sm-4">
-        <do-categories-select-container
-          [categoryId]="formGroup.controls.category.value"
-          [horizontalFields]="true"
-          (onSelectCategory)="onSelectCategory($event)"
-          (onSelectSubCategory)="onSelectSubCategory($event)"
-        ></do-categories-select-container>
-      </div>
-    </div>
-
+    <do-pre-registration-form
+      [formGroup]="formGroup"
+      (onChangeCost1)="onChangeCost1($event)"
+      (onChangeCost2)="onChangeCost2($event)"
+    ></do-pre-registration-form>
   </mat-expansion-panel>
 
-  <mat-expansion-panel [expanded]="true">
+  <mat-expansion-panel [expanded]="true" *ngIf="_infoUnit.status < 200">
     <mat-expansion-panel-header>
       <mat-panel-title>
         <h5>Detailerfassung</h5>
       </mat-panel-title>
     </mat-expansion-panel-header>
-
-    <div class="row">
-      <div class="col-sm-6">
-        <do-partner-form [formGroup]="formGroup.controls.partner"></do-partner-form>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-sm-6">
-        <mat-form-field class="full-width-field">
-          <mat-label>Rechnungsnummer</mat-label>
-          <input matInput>
-        </mat-form-field>
-        <mat-form-field class="full-width-field">
-          <mat-label>Ust-IdNr.</mat-label>
-          <input matInput>
-        </mat-form-field>
-      </div>
-      <div class="col-sm-6">
-        <mat-form-field class="full-width-field">
-          <input matInput [matDatepicker]="picker1" placeholder="Datum">
-          <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-          <mat-datepicker #picker1></mat-datepicker>
-        </mat-form-field>
-        <div class="row">
-          <div class="col-sm-6">
-            <mat-form-field class="full-width-field">
-              <input matInput [matDatepicker]="picker2" placeholder="von">
-              <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
-              <mat-datepicker #picker2></mat-datepicker>
-            </mat-form-field>
-          </div>
-          <div class="col-sm-6">
-            <mat-form-field class="full-width-field">
-              <input matInput [matDatepicker]="picker3" placeholder="bis">
-              <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
-              <mat-datepicker #picker3></mat-datepicker>
-            </mat-form-field>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <mat-divider></mat-divider>
-
-    <div *ngFor="let position of positions; let i = index" class="position-row">
-      <div class="row">
-        <div class="col-sm-3">
-          <mat-form-field class="full-width-field">
-            <mat-label>Leistungsart</mat-label>
-            <input matInput>
-          </mat-form-field>
-        </div>
-        <div class="col-sm-9">
-          <div class="row">
-            <div class="col-sm-2">
-              <mat-form-field class="full-width-field">
-                <mat-label>netto</mat-label>
-                <input matInput type="number">
-              </mat-form-field>
-            </div>
-            <div class="col-sm-2">
-              <mat-form-field class="full-width-field">
-                <mat-label>USt %</mat-label>
-                <mat-select [(value)]="position.taxRate">
-                  <mat-option *ngFor="let taxRate of taxRates" [value]="taxRate.rate">
-                    {{taxRate.label}}
-                  </mat-option>
-                </mat-select>
-              </mat-form-field>
-            </div>
-            <div class="col-sm-2">
-              <mat-form-field class="full-width-field">
-                <mat-label>USt</mat-label>
-                <input matInput>
-              </mat-form-field>
-            </div>
-            <div class="col-sm-2">
-              <mat-form-field class="full-width-field">
-                <mat-label>Betrag</mat-label>
-                <input matInput>
-              </mat-form-field>
-            </div>
-            <div class="col-sm-2">
-              <do-cost-center-select-container
-                title="KoSt1"
-                [selectedCostId]="cost1"
-              ></do-cost-center-select-container>
-            </div>
-            <div class="col-sm-2">
-              <do-cost-center-select-container
-                title="KoSt2"
-                [selectedCostId]="cost2"
-              ></do-cost-center-select-container>
-            </div>
-          </div>
-        </div>
-        <mat-icon (click)="removePosition(i)" class="icon-btn remove-btn" matTooltip="Remove" *ngIf="positions.length > 1">close</mat-icon>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-sm-6">
-        <mat-icon (click)="addPosition()" class="icon-btn" matTooltip="Add">add</mat-icon>
-      </div>
-      <div class="col-sm-6">
-        <mat-divider></mat-divider>
-        <div class="row">
-          <div class="col-sm-6">
-            Netto
-          </div>
-          <div class="col-sm-6">
-            0 €
-          </div>
-        </div>
-      </div>
-    </div>
-
+    <do-details-registration-form
+      [formGroup]="formGroup.controls.accounting"
+      [defaultCost1]="cost1"
+      [defaultCost2]="cost2"
+    ></do-details-registration-form>
   </mat-expansion-panel>
 
-<!--
-        <div class="row">
-    <div class="col-sm-6">
-      <do-card-view [title]="'Kategorie'" class="same-height">
-        <do-categories-tree-container (selectedCategory)="catSelected($event)"
-                                      [selectedId]="formGroup.controls.category.value"></do-categories-tree-container>
-        <br>
-        Selected: {{formGroup.controls.category.value}}
-      </do-card-view>
+  <mat-card class="mat-card-styled">
+    <div class="row">
+      <div class="col-sm-4">
+        <mat-card-title>
+          Vertragspartner
+        </mat-card-title>
+      </div>
+      <div class="col-sm-8">
+        <mat-card-content>
+          <do-partner-form [formGroup]="formGroup.controls.partner"></do-partner-form>
+        </mat-card-content>
+      </div>
     </div>
-    <div class="col-sm-6">
-      <do-card-view [title]="'Referenz'" class="same-height">
-        <do-ref-object-select-container
-          (onSelectRefObject)="setValue('refObjectId', $event)"
-          [selectedId]="formGroup.controls.refObjectId.value"
-        ></do-ref-object-select-container>
-        <br>
-        Selected: {{formGroup.controls.refObjectId.value}}
-      </do-card-view>
-    </div>
-  </div>
-  <form>
-    <do-card-view [title]="'Vertragspartner'">
-      <do-partner-form [formGroup]="formGroup.controls.partner"></do-partner-form>
-    </do-card-view>
+  </mat-card>
 
-    <do-card-view *ngIf="formGroup.controls.rechnungsnummer" [title]="'Rechnung'">
-      <do-invoice-form [formGroup]="formGroup"></do-invoice-form>
-    </do-card-view>
-
-    <do-card-view *ngIf="getValue('category').match('^Versicherung')" [title]="'Versicherung'">
-      <do-insurance-form [categoryId]="formGroup.controls.category.value" [formGroup]="formGroup"></do-insurance-form>
-    </do-card-view>
-
-    <do-card-view *ngIf="formGroup.controls.category && getValue('category').match('^Vertraege')" [title]="'Vertrag'">
-      <do-contract-form [formGroup]="formGroup"></do-contract-form>
-    </do-card-view>
-
-    <do-card-view [title]="'Buchhaltung'">
-      <do-accounting-form [formGroup]="formGroup.controls.accounting" [categoryId]="formGroup.controls.category.value">
-      </do-accounting-form>
-    </do-card-view>
-
-    <do-card-view [title]="'Allgemein'">
-      <do-comment-form title="Kommentar"></do-comment-form>
-    </do-card-view>
-
-    <p>
-      * Pflichtfelder
-    </p>
-  </form>
 </ng-container>
-
-<div *ngIf="!_infoUnit" class="info-text">
-  <h5>
-    Wählen Sie einen Eintrag aus der Tabelle<br> um das entsprechende Dokument zu editieren
-  </h5>
-</div> -->

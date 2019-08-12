@@ -21,4 +21,5 @@ import {CategoriesSelectContainer} from './categories-select.container';
     CategoriesSelectContainer
   ]
 })
-export class CategoriesSelectModule { }
+export class CategoriesSelectModule {
+}

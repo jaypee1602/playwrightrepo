@@ -12,7 +12,7 @@ export class UsersEffects {
   loadUsers$ = createEffect(() => this.actions$.pipe(
     ofType(UsersActions.UsersLoad),
     switchMap(() => this.apiService.getAllUsers()),
-    map((users) => UsersActions.UsersLoadSuccess({ users })),
+    map((users) => UsersActions.UsersLoadSuccess({users})),
     catchError(error => of(UsersActions.UsersLoadFail({error})))
   ));
 

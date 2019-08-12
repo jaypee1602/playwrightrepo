@@ -23,7 +23,7 @@ const unifiedProcessViewReducer = createReducer(
   on(actions.deleteInformationUnitSuccess, (state, {id}) => (
     {
       ...state,
-      infoUnitsIds: state.infoUnitsIds.filter(infoUnitId => infoUnitId !== id )
+      infoUnitsIds: state.infoUnitsIds.filter(infoUnitId => infoUnitId !== id)
     }
   )),
 );

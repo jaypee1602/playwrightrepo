@@ -2,6 +2,7 @@
   display: block;
   height: 100%;
   position: relative;
+
   .mat-expansion-panel-header,
   ::ng-deep .mat-expansion-panel-body {
     padding-left: 35px;
@@ -38,31 +39,22 @@
   margin-bottom: 25px;
 }
 
-.mat-divider {
-  margin: 20px 0;
-  border-top-width: 2px;
-  border-top-color: #b0b2b5;
-}
-
 .mat-expansion-panel-header-title {
   h5 {
     margin-bottom: 0;
   }
 }
 
-.remove-btn {
-  position: absolute;
-  top: 14px;
-  right: -22px;
-}
+.mat-card-styled {
+  padding-left: 35px;
+  padding-right: 35px;
 
-.icon-btn {
-  font-size: 18px;
-  width: 18px;
-  height: 18px;
-  cursor: pointer;
-}
+  .mat-card-content {
+    margin-bottom: 0;
+  }
 
-.position-row {
-  position: relative;
+  .mat-card-title {
+    font-size: 1.25rem;
+    margin-top: 11px;
+  }
 }

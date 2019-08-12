@@ -14,7 +14,8 @@ export class RefObjectSelectComponent implements OnInit {
   @Output()
   onSelectRefObject = new EventEmitter<RefObject>();
 
-  constructor() { }
+  constructor() {
+  }
 
   ngOnInit() {
   }

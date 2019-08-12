@@ -99,7 +99,7 @@ export class ApiService {
   }
 
   updateInfoUnit(infoUnit: Partial<InformationUnit>): Observable<InformationUnit> {
-    const { id, ...fields } = infoUnit;
+    const {id, ...fields} = infoUnit;
     return this.http.put<InformationUnit>(environment.api.informationUnitsApi + '/' + id, fields)
       .pipe(map((data: any) => data.informationUnit));
   }
@@ -111,12 +111,12 @@ export class ApiService {
     const httpOptions = {
       params: httpParams
     };
-    return this.http.post<InformationUnit>(environment.api.informationUnitsApi + '/' + id, null, httpOptions )
+    return this.http.post<InformationUnit>(environment.api.informationUnitsApi + '/' + id, null, httpOptions)
       .pipe(map((data: any) => data.informationUnit));
   }
 
   uploadFile(data: any) {
-    const { file, categoryId, refObjectId, subCategoryId } = data;
+    const {file, categoryId, refObjectId, subCategoryId} = data;
     const fd = new FormData();
 
     fd.append('file', file, file.name);
@@ -135,8 +135,8 @@ export class ApiService {
   }
 
   uploadFiles(data: any) {
-    const { files, categoryId, refObjectId, subCategoryId } = data;
-    const uploads = [...files].map( file => this.uploadFile({ file, categoryId, refObjectId, subCategoryId }));
+    const {files, categoryId, refObjectId, subCategoryId} = data;
+    const uploads = [...files].map(file => this.uploadFile({file, categoryId, refObjectId, subCategoryId}));
     return zip(...uploads);
   }
 

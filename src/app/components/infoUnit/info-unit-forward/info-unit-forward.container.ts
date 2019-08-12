@@ -1,12 +1,12 @@
 import {Component, OnInit, Input} from '@angular/core';
 import {MatDialog} from '@angular/material';
 import {Store} from '@ngrx/store';
-import { InformationUnit } from '@app/core/models';
+import {InformationUnit} from '@app/core/models';
 import {State} from '@app/core/store';
 import {ApiService} from '@app/core/services';
 import {ForwardDialogComponent} from './forward-dialog/forward-dialog.component';
 import * as actions from '@app/core/entities/infoUnits/infoUnits.actions';
-import { tap, switchMap } from 'rxjs/operators';
+import {tap, switchMap} from 'rxjs/operators';
 
 @Component({
   selector: 'do-infoUnit-forward-container',
@@ -19,7 +19,7 @@ export class InfoUnitForwardContainer implements OnInit {
     private dialog: MatDialog,
     private store: Store<State>,
     private apiService: ApiService
-    ) {
+  ) {
   }
 
   ngOnInit() {
@@ -32,11 +32,11 @@ export class InfoUnitForwardContainer implements OnInit {
     });
 
     dialogRef.componentInstance.onSaveClick.pipe(
-      switchMap(({ note }) => this.apiService.updateInfoUnit({ ...this.infoUnit, note })),
-      tap( infoUnit => this.store.dispatch(
-        actions.InfoUnitsUpdateSuccess({ infoUnit, successMessage: 'InfoUnit updated successfully' }))
-        )
+      switchMap(({note}) => this.apiService.updateInfoUnit({...this.infoUnit, note})),
+      tap(infoUnit => this.store.dispatch(
+        actions.InfoUnitsUpdateSuccess({infoUnit, successMessage: 'InfoUnit updated successfully'}))
+      )
     )
-    .subscribe(() => dialogRef.close());
+      .subscribe(() => dialogRef.close());
   }
 }

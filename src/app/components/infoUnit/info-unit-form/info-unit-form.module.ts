@@ -3,13 +3,15 @@ import {CommonModule} from '@angular/common';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {
   MatButtonModule,
+  MatCardModule,
   MatCheckboxModule,
   MatDatepickerModule,
   MatDividerModule,
   MatExpansionModule,
   MatIconModule,
   MatInputModule,
-  MatSelectModule, MatTooltipModule
+  MatSelectModule,
+  MatTooltipModule
 } from '@angular/material';
 import {InfoUnitFormComponent} from './info-unit-form.component';
 import {AccountingFormModule} from '@app/components/forms/accounting-form/accounting-form.module';
@@ -26,6 +28,8 @@ import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-objec
 import {InfoUnitForwardModule} from '@app/components/infoUnit/info-unit-forward/info-unit-forward.module';
 import {CostCenterSelectModule} from '@app/components/cost-center-select/cost-center-select.module';
 import {CategoriesSelectModule} from '@app/components/categories-select/categories-select.module';
+import {PreRegistrationFormModule} from '@app/components/forms/pre-registration-form/pre-registration-form.module';
+import {DetailsRegistrationFormModule} from '@app/components/forms/details-registration-form/details-registration-form.module';
 
 @NgModule({
   declarations: [
@@ -38,28 +42,15 @@ import {CategoriesSelectModule} from '@app/components/categories-select/categori
     CommonModule,
     FormsModule,
     ReactiveFormsModule,
-    MatIconModule,
-    AccountingFormModule,
-    MatInputModule,
-    MatDatepickerModule,
-    InsuranceFormModule,
-    MatDividerModule,
-    MatSelectModule,
-    MatTooltipModule,
-    InvoiceFormModule,
-    ContractFormModule,
-    PartnerFormModule,
-    CommentFormModule,
     MatButtonModule,
-    CategoriesTreeModule,
-    RefObjectSelectModule,
-    CardViewModule,
-    ConfirmDialogModule,
-    InfoUnitForwardModule,
     MatExpansionModule,
-    CostCenterSelectModule,
-    CategoriesSelectModule,
-    MatCheckboxModule
+    MatCardModule,
+    CardViewModule,
+    InfoUnitForwardModule,
+    PartnerFormModule,
+    PreRegistrationFormModule,
+    DetailsRegistrationFormModule,
+    ConfirmDialogModule
   ],
   exports: [
     InfoUnitFormComponent

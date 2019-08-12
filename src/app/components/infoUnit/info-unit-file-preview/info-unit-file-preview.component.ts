@@ -14,11 +14,9 @@ import {InformationUnit} from '@app/core/models/informationUnit.model';
 })
 export class InfoUnitFilePreviewComponent {
   previewFileUrl: string;
-  fileName: string;
 
   @Input()
   set informationUnit(informationUnit: InformationUnit) {
-    this.fileName = informationUnit.fileData.originalFileName;
     this.previewFileUrl = informationUnit.fileData && this.apiService.getFileDataStreamUrl(informationUnit.fileData.id);
   }
 

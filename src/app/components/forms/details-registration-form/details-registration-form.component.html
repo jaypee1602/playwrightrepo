@@ -1,0 +1,128 @@
+<div class="row">
+  <div class="col-sm-6">
+    <mat-form-field class="full-width-field">
+      <mat-label>Rechnungsnummer</mat-label>
+      <input matInput>
+    </mat-form-field>
+    <mat-form-field class="full-width-field">
+      <mat-label>Ust-IdNr.</mat-label>
+      <input matInput>
+    </mat-form-field>
+  </div>
+  <div class="col-sm-6">
+    <mat-form-field class="full-width-field">
+      <input matInput [matDatepicker]="picker1" placeholder="Datum">
+      <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+      <mat-datepicker #picker1></mat-datepicker>
+    </mat-form-field>
+    <div class="row">
+      <div class="col-sm-6">
+        <mat-form-field class="full-width-field">
+          <input matInput [matDatepicker]="picker2" placeholder="von">
+          <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+          <mat-datepicker #picker2></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="col-sm-6">
+        <mat-form-field class="full-width-field">
+          <input matInput [matDatepicker]="picker3" placeholder="bis">
+          <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
+          <mat-datepicker #picker3></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+</div>
+
+<mat-divider></mat-divider>
+
+<div *ngFor="let position of positions; let i = index" class="position-row">
+  <div class="row">
+    <div class="col-sm-3">
+      <mat-form-field class="full-width-field">
+        <mat-label>Leistungsart</mat-label>
+        <input matInput>
+      </mat-form-field>
+    </div>
+    <div class="col-sm-9">
+      <div class="row">
+        <div class="col-sm-2">
+          <mat-form-field class="full-width-field">
+            <mat-label>netto</mat-label>
+            <input matInput type="number" [(ngModel)]="position.netto" (ngModelChange)="calcSum()">
+          </mat-form-field>
+        </div>
+        <div class="col-sm-2">
+          <mat-form-field class="full-width-field">
+            <mat-label>USt %</mat-label>
+            <mat-select [(value)]="position.taxRate" (selectionChange)="calcSum()">
+              <mat-option *ngFor="let tax of taxList" [value]="tax.rate">
+                {{tax.label}}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-sm-2">
+          <mat-form-field class="full-width-field">
+            <mat-label>USt</mat-label>
+            <input matInput [value]="(position.netto * (0 || position.taxRate)) | currency: 'EUR'">
+          </mat-form-field>
+        </div>
+        <div class="col-sm-2">
+          <mat-form-field class="full-width-field">
+            <mat-label>Betrag</mat-label>
+            <input matInput>
+          </mat-form-field>
+        </div>
+        <div class="col-sm-2">
+          <do-cost-center-select-container
+            title="KoSt1"
+            [selectedCostId]="position.cost1"
+          ></do-cost-center-select-container>
+        </div>
+        <div class="col-sm-2">
+          <do-cost-center-select-container
+            title="KoSt2"
+            [selectedCostId]="position.cost2"
+          ></do-cost-center-select-container>
+        </div>
+      </div>
+    </div>
+    <mat-icon (click)="removePosition(i)" class="icon-btn remove-btn" matTooltip="Remove" *ngIf="positions.length > 1">
+      close
+    </mat-icon>
+  </div>
+</div>
+<div class="row">
+  <div class="col-sm-6">
+    <mat-icon (click)="addPosition()" class="icon-btn" matTooltip="Add">add</mat-icon>
+  </div>
+  <div class="col-sm-6">
+    <mat-divider></mat-divider>
+    <div class="row">
+      <div class="col-sm-6">
+        Netto
+      </div>
+      <div class="col-sm-6">
+        {{summ.netto | currency: 'EUR'}}
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-6">
+        USt
+      </div>
+      <div class="col-sm-6">
+        {{summ.ust | currency: 'EUR'}}
+      </div>
+    </div>
+    <mat-divider></mat-divider>
+    <div class="row">
+      <div class="col-sm-6">
+        Brutto
+      </div>
+      <div class="col-sm-6">
+        {{(summ.netto + summ.ust) | currency: 'EUR'}}
+      </div>
+    </div>
+  </div>
+</div>

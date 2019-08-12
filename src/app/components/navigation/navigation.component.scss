@@ -67,6 +67,7 @@
 
 .header-btn {
   margin-right: 25px;
+
   &:last-child {
     margin-right: 0;
   }
@@ -75,12 +76,15 @@
 .menu {
   display: flex;
   flex: 1;
+
   .mat-button {
     margin: 0 10px;
+
     &:last-of-type {
       margin-right: 0;
     }
   }
+
   .mat-icon {
     font-size: 18px;
     width: 18px;
