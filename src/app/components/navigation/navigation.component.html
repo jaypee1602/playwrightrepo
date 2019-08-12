@@ -30,11 +30,7 @@
         <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
       </button>
       <div class="menu">
-        <button mat-button [matMenuTriggerFor]="dashboard">Dashboard <mat-icon>keyboard_arrow_down</mat-icon></button>
-        <mat-menu #dashboard="matMenu">
-          <button mat-menu-item>Item 1</button>
-          <button mat-menu-item>Item 2</button>
-        </mat-menu>
+        <button mat-button>Dashboard</button>
 
         <button mat-button [matMenuTriggerFor]="tasks">Aufgaben <mat-icon>keyboard_arrow_down</mat-icon></button>
         <mat-menu #tasks="matMenu">

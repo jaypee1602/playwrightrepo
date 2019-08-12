@@ -53,15 +53,7 @@
 
     <div class="row">
       <div class="col-sm-6">
-        <mat-form-field class="full-width-field">
-          <textarea matInput
-                    cdkTextareaAutosize
-                    #autosize="cdkTextareaAutosize"
-                    cdkAutosizeMinRows="1"
-                    cdkAutosizeMaxRows="5"
-                    placeholder="Lieferant"
-          ></textarea>
-        </mat-form-field>
+        <do-partner-form [formGroup]="formGroup.controls.partner"></do-partner-form>
       </div>
     </div>
 
@@ -177,7 +169,7 @@
 
   </mat-expansion-panel>
 
-
+<!--
         <div class="row">
     <div class="col-sm-6">
       <do-card-view [title]="'Kategorie'" class="same-height">
@@ -234,4 +226,4 @@
   <h5>
     Wählen Sie einen Eintrag aus der Tabelle<br> um das entsprechende Dokument zu editieren
   </h5>
-</div>
+</div> -->

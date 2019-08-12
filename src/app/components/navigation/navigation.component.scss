@@ -19,7 +19,7 @@
 .mat-toolbar.mat-primary {
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: 5;
 }
 
 .active-link {
@@ -38,6 +38,8 @@
 .main-container {
   height: calc(100% - 100px); // 100px - sidebar height
   padding: 0 20px;
+  z-index: 1;
+  position: relative;
 }
 
 .mat-list-base {

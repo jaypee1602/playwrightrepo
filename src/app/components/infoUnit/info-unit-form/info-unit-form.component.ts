@@ -59,6 +59,8 @@ export class InfoUnitFormComponent implements OnInit {
 
   onSelectCategory(category) {
     console.log('category', category);
+    this.createInitialForm();
+    this.updateForm({ ...this._infoUnit,  category: category.id });
   }
 
   onSelectSubCategory(subCategory) {
@@ -162,11 +164,11 @@ export class InfoUnitFormComponent implements OnInit {
     }
   }
 
-  catSelected(category) {
-    console.log('category', category);
-    this.createInitialForm();
-    this.updateForm({ ...this._infoUnit,  category: category.id });
-  }
+  // catSelected(category) {
+  //   console.log('category', category);
+  //   this.createInitialForm();
+  //   this.updateForm({ ...this._infoUnit,  category: category.id });
+  // }
 
   submitForm() {
     // if (this.formGroup.invalid) {

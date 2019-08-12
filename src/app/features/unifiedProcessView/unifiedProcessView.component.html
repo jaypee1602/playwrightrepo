@@ -31,9 +31,9 @@
                    [class.disabled]="infoUnitForm?.formGroup.invalid"
         ></do-button>
         <do-button type="pause"></do-button>
-        <do-infoUnit-comment-container [infoUnit]="selectedInformationUnit$ | async"></do-infoUnit-comment-container>
         <do-infoUnit-forward-container [infoUnit]="selectedInformationUnit$ | async"></do-infoUnit-forward-container>
         <do-button type="delete" (click)="deleteInfoUnit(selectedInfoUnit)"></do-button>
+        <do-infoUnit-comment-container [infoUnit]="selectedInformationUnit$ | async"></do-infoUnit-comment-container>
       </div>
     </div>
     <div class="column-body">
