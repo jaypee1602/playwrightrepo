@@ -1,12 +1,18 @@
 const baseUrl = 'http://18.185.136.80:2368';
+const apiVersion = 'api/v1';
+const apiUrl = `${baseUrl}/${apiVersion}`;
+
 
 export const environment = {
-  production: false,
+  production: true,
   api: {
     baseUrl,
-    tokensApi: `${baseUrl}/api/v1/tokens`,
-    usersApi: `${baseUrl}/api/v1/users`,
-    workspaceApi: `${baseUrl}/api/v1/workspace`,
-    refTreeApi: `${baseUrl}/api/v1/referenceTree`,
+    tokensApi: `${apiUrl}/tokens`,
+    usersApi: `${apiUrl}/users`,
+    workspaceApi: `${apiUrl}/mandator`,
+    refTreeApi: `${apiUrl}/referenceTree`,
+    informationUnitsApi: `${apiUrl}/informationUnits`,
+    filesApi: `${apiUrl}/files`,
+    partyApi: `${apiUrl}/partners`
   }
 };
