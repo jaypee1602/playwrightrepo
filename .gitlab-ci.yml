@@ -1,0 +1,53 @@
+image: node:latest
+
+variables:
+  ECR_REPOSITORY_URL: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:latest
+
+stages:
+- test
+- buildNg
+- build
+- trigger
+
+services:
+  - docker:dind
+
+test:
+  stage: test
+  script:
+      - npm install
+      - ./node_modules/@angular/cli/bin/ng test --single-run=true
+  only:
+    - master
+
+build ng:
+  stage: buildNg
+  artifacts:
+    paths:
+      - dist/
+  script:
+    - npm install
+    - ./node_modules/@angular/cli/bin/ng build --build-optimizer --configuration=production-de
+  only:
+    - master
+
+build:
+  stage: build
+  image: docker:latest
+  before_script:
+    - apk add --no-cache curl jq python py-pip
+    - pip install awscli
+  script:
+    - $(aws ecr get-login --no-include-email --region eu-central-1)
+    - docker build -t do24-frontend .
+    - docker tag do24-frontend:latest $ECR_REPOSITORY_URL
+    - docker push $ECR_REPOSITORY_URL
+  only:
+    - master
+
+trigger:
+  stage: trigger
+  script:
+    - curl --request POST --form "token=$CI_JOB_TOKEN" --form ref=master https://gitlab.com/api/v4/projects/11180423/trigger/pipeline
+  only:
+    - master
