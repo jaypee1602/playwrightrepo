@@ -27,7 +27,7 @@ build ng:
       - dist/
   script:
     - npm install
-    - ./node_modules/@angular/cli/bin/ng build --build-optimizer --configuration=production-de
+    - ./node_modules/@angular/cli/bin/ng build --build-optimizer --prod
   only:
     - master
 
