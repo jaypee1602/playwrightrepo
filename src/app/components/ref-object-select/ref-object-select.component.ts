@@ -20,8 +20,9 @@ export class RefObjectSelectComponent implements OnInit {
   ngOnInit() {
   }
 
-  selectRefObject(event) {
-    this.onSelectRefObject.emit(event.value);
+  selectRefObject(id) {
+    const refObject = this.refObjects.find(refObj => refObj.id === id);
+    this.onSelectRefObject.emit(refObject);
   }
 
 }

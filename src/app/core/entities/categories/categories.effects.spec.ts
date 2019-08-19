@@ -3,6 +3,9 @@ import {provideMockActions} from '@ngrx/effects/testing';
 import {Observable} from 'rxjs';
 
 import {CategoriesEffects} from './categories.effects';
+import {HttpClientModule} from '@angular/common/http';
+import {StoreModule} from '@ngrx/store';
+import * as fromStore from '@app/core/store';
 
 describe('CategoriesEffects', () => {
   let actions$: Observable<any>;
@@ -13,6 +16,10 @@ describe('CategoriesEffects', () => {
       providers: [
         CategoriesEffects,
         provideMockActions(() => actions$)
+      ],
+      imports: [
+        HttpClientModule,
+        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
       ]
     });
 

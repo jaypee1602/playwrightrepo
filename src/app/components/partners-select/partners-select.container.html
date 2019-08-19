@@ -1,0 +1,6 @@
+<do-partners-select
+  [selectedPartnerId]="selectedPartnerId"
+  [isLoading]="isLoading$ | async"
+  [partners]="partners$ | async"
+  (onSelect)="onSelect.emit($event)"
+></do-partners-select>

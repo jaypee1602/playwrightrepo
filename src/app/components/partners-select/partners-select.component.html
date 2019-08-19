@@ -1,0 +1,9 @@
+<div class="field-with-btn">
+  <mat-form-field>
+    <mat-label>Bestehenden Partner auswählen</mat-label>
+    <mat-select (selectionChange)="onSelect.emit($event.value)" [disabled]="isLoading" [(value)]="selectedPartner">
+      <mat-option *ngFor="let partner of partnersAll" [value]="partner">{{partner.name}}</mat-option>
+    </mat-select>
+    <mat-spinner *ngIf="isLoading" [diameter]="25" class="spinner"></mat-spinner>
+  </mat-form-field>
+</div>

@@ -94,6 +94,10 @@ export class ApiService {
       .pipe(map((data: any) => data.partner));
   }
 
+  deletePartner(partnerId: number) {
+    return this.http.delete(environment.api.partyApi + '/' + partnerId);
+  }
+
   deleteInfoUnit(infoUnitId: number) {
     return this.http.delete(environment.api.informationUnitsApi + '/' + infoUnitId);
   }
@@ -111,7 +115,7 @@ export class ApiService {
     const httpOptions = {
       params: httpParams
     };
-    return this.http.post<InformationUnit>(environment.api.informationUnitsApi + '/' + id, null, httpOptions)
+    return this.http.put<InformationUnit>(environment.api.informationUnitsApi + '/' + id, null, httpOptions)
       .pipe(map((data: any) => data.informationUnit));
   }
 

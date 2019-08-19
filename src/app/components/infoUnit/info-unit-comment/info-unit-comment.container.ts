@@ -1,12 +1,9 @@
 import {Component, OnInit, Input} from '@angular/core';
-import {MatDialog, MatDialogRef} from '@angular/material';
-import {Store} from '@ngrx/store';
+import {MatDialog} from '@angular/material';
 import {InformationUnit} from '@app/core/models';
-import {State} from '@app/core/store';
-import {ApiService} from '@app/core/services';
+import {InfoUnitService} from '@app/core/services';
 import {CommentDialogComponent} from './comment-dialog/comment-dialog.component';
-import * as actions from '@app/core/entities/infoUnits/infoUnits.actions';
-import {switchMap, tap} from 'rxjs/operators';
+import {switchMap} from 'rxjs/operators';
 
 @Component({
   selector: 'do-infoUnit-comment-container',
@@ -17,8 +14,7 @@ export class InfoUnitCommentContainer implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    private store: Store<State>,
-    private apiService: ApiService
+    private infoUnitService: InfoUnitService
   ) {
   }
 
@@ -32,11 +28,7 @@ export class InfoUnitCommentContainer implements OnInit {
     });
 
     dialogRef.componentInstance.onSaveClick.pipe(
-      switchMap(({note}) => this.apiService.commentInfoUnit(this.infoUnit.id, note)),
-      tap(infoUnit => this.store.dispatch(
-        actions.InfoUnitsUpdateSuccess({infoUnit, successMessage: 'InfoUnit updated successfully'}))
-      )
-    )
-      .subscribe(() => dialogRef.close());
+      switchMap(({note}) => this.infoUnitService.comment(this.infoUnit, note)),
+    ).subscribe(() => dialogRef.close());
   }
 }

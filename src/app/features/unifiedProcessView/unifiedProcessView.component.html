@@ -26,11 +26,6 @@
     <div class="column-head text-right">
       <div class="buttons-icon" *ngIf="selectedInformationUnit$ | async as selectedInfoUnit">
         <do-button type="save" (click)="saveInfoUnit()"></do-button>
-        <do-button type="save"
-                   (click)="saveInfoUnit()"
-                   [disabled]="infoUnitForm?.formGroup.invalid"
-                   [class.disabled]="infoUnitForm?.formGroup.invalid"
-        ></do-button>
         <do-button type="pause"></do-button>
         <do-infoUnit-forward-container [infoUnit]="selectedInformationUnit$ | async"></do-infoUnit-forward-container>
         <do-button type="delete" (click)="deleteInfoUnit(selectedInfoUnit)"></do-button>

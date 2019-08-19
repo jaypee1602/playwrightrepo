@@ -14,10 +14,10 @@ const reducer = createReducer(
   on(InfoUnitsActions.InfoUnitsLoadSuccess, (state, {infoUnits}) =>
     adapter.upsertMany(infoUnits, state)
   ),
-  on(InfoUnitsActions.InfoUnitsDeleteSuccess, (state, {id}) =>
+  on(InfoUnitsActions.InfoUnitDelete, (state, {id}) =>
     adapter.removeOne(id, state)
   ),
-  on(InfoUnitsActions.InfoUnitsUpdateSuccess, (state, {infoUnit}) =>
+  on(InfoUnitsActions.InfoUnitUpdate, (state, {infoUnit}) =>
     adapter.upsertOne(infoUnit, state)
   ),
 );

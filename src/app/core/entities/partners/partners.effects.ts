@@ -1,9 +1,10 @@
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {catchError, map, switchMap} from 'rxjs/operators';
+import {catchError, flatMap, map, switchMap} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {ApiService} from '@app/core/services';
 import {PartnersActions} from './partners.actions';
+import {InfoUnitsActions} from '@app/core/entities/infoUnits';
 
 @Injectable()
 export class PartnersEffects {
@@ -21,6 +22,15 @@ export class PartnersEffects {
     switchMap(partner => this.apiService.upsertPartner(partner)),
     map(partner => PartnersActions.UpsertPartnerSuccess({partner})),
     catchError(error => of(PartnersActions.UpsertPartnerFail({error})))
+  ));
+
+  deletePartner$ = createEffect(() => this.actions$.pipe(
+    ofType(PartnersActions.DeletePartner),
+    map(action => action.id),
+    flatMap((id) => this.apiService.deletePartner(id).pipe(
+      map(() => PartnersActions.DeletePartnerSuccess({id, successMessage: 'Partner removed successfully'})),
+      catchError((error) => of(PartnersActions.DeletePartnerFail({error: error.message})))
+    ))
   ));
 
   constructor(

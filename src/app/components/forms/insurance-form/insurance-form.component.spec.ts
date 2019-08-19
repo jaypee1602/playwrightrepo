@@ -1,6 +1,8 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {InsuranceFormComponent} from './insurance-form.component';
+import {ReactiveFormsModule} from '@angular/forms';
+import {MatInputModule} from '@angular/material';
 
 describe('InsuranceFormComponent', () => {
   let component: InsuranceFormComponent;
@@ -8,7 +10,11 @@ describe('InsuranceFormComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [InsuranceFormComponent]
+      declarations: [InsuranceFormComponent],
+      imports: [
+        ReactiveFormsModule,
+        MatInputModule
+      ]
     })
       .compileComponents();
   }));

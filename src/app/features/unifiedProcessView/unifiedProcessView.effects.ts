@@ -44,20 +44,13 @@ export class UnifiedProcessViewEffects {
     map(id => actions.selectInformationUnit({id}))
   ));
 
-  deleteInformationUnit$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.deleteInformationUnit),
-    map(({infoUnit}) => infoUnit),
-    flatMap(infoUnit => this.showDialog(ConfirmDialogComponent, infoUnit)),
-    map(({id}) => EntityActions.InfoUnitsActions.InfoUnitDelete({id}))
-  ));
-
   deleteInformationUnitSuccess2$ = createEffect(() => this.actions$.pipe(
-    ofType(EntityActions.InfoUnitsActions.InfoUnitsDeleteSuccess),
+    ofType(EntityActions.InfoUnitsActions.InfoUnitDelete), // TODO check if selected infoUnit is deleted
     map(() => actions.selectNextInformationUnit({order: 1}))
   ));
 
   deleteInformationUnitSuccess$ = createEffect(() => this.actions$.pipe(
-    ofType(EntityActions.InfoUnitsActions.InfoUnitsDeleteSuccess),
+    ofType(EntityActions.InfoUnitsActions.InfoUnitDelete),
     map(({id}) => actions.deleteInformationUnitSuccess({id}))
   ));
 
@@ -66,23 +59,24 @@ export class UnifiedProcessViewEffects {
     map(() => actions.loadInformationUnits())
   ));
 
-  saveInfoUnit$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.saveInfoUnit),
-    map(({infoUnit}) => infoUnit),
-    switchMap(infoUnit => {
-      const {partner} = infoUnit;
-      this.store.dispatch(EntityActions.PartnersActions.UpsertPartner({partner}));
-      return this.actions$.pipe(
-        ofType(EntityActions.PartnersActions.UpsertPartnerSuccess),
-        map(() => infoUnit));
-    }),
-    map(infoUnit => EntityActions.InfoUnitsActions.InfoUnitUpdate({infoUnit}))
-  ));
+  // saveInfoUnit$ = createEffect(() => this.actions$.pipe(
+  //   ofType(actions.saveInfoUnit),
+  //   map(({infoUnit}) => infoUnit),
+  //   switchMap(infoUnit => {
+  //     const {partner} = infoUnit;
+  //     this.store.dispatch(EntityActions.PartnersActions.UpsertPartner({partner}));
+  //     return this.actions$.pipe(
+  //       ofType(EntityActions.PartnersActions.UpsertPartnerSuccess),
+  //       map(() => infoUnit));
+  //   }),
+  //   map(infoUnit => EntityActions.InfoUnitsActions.InfoUnitUpdate({infoUnit}))
+  // ));
 
-  showDialog = (component, infoUnit) => {
+  showDialog = (component, infoUnit, title) => {
     const dialogRef = this.dialog.open(component, {
       maxWidth: '450px',
-      panelClass: 'dialog-centered'
+      panelClass: 'dialog-centered',
+      data: title
     });
     return dialogRef.afterClosed().pipe(
       filter(result => result),

@@ -1,7 +1,7 @@
 <div class="row" *ngIf="formGroup">
   <div class="col-sm-2">
     <do-ref-object-select-container
-      (onSelectRefObject)="onChangeRefObject.emit($event)"
+      (onSelectRefObject)="setValue('refObjectId', $event.id)"
       [selectedId]="formGroup.controls.refObjectId.value"
     ></do-ref-object-select-container>
   </div>
@@ -18,7 +18,7 @@
     ></do-cost-center-select-container>
   </div>
   <div class="col-sm-2">
-    <mat-label>nicht bezahlt</mat-label>
+    <mat-label>Ist bezahlt</mat-label>
     <div>
       <mat-checkbox [(ngModel)]="paid">{{paid ? 'ja' : 'nein'}}</mat-checkbox>
     </div>

@@ -1,6 +1,7 @@
 import {Component, OnInit, Input} from '@angular/core';
 import {FormGroup, FormBuilder, FormControl, Validators} from '@angular/forms';
 import {InformationUnit} from '@app/core/models';
+import {InfoUnitService} from '@app/core/services';
 
 @Component({
   selector: 'do-info-unit-form',
@@ -10,6 +11,8 @@ import {InformationUnit} from '@app/core/models';
 export class InfoUnitFormComponent implements OnInit {
   private _infoUnit: InformationUnit;
   formGroup: FormGroup;
+  formGroup100: FormGroup;
+  formGroup150: FormGroup;
   cost1 = null;
   cost2 = null;
 
@@ -23,7 +26,10 @@ export class InfoUnitFormComponent implements OnInit {
     }
   }
 
-  constructor(private fb: FormBuilder) {
+  constructor(
+    private fb: FormBuilder,
+    private infoUnitService: InfoUnitService
+  ) {
   }
 
   ngOnInit() {
@@ -36,22 +42,40 @@ export class InfoUnitFormComponent implements OnInit {
   onChangeCost2(cost) {
     this.cost2 = cost;
   }
-
-  onSelectCategory(category) {
-    console.log('category', category);
-    this.createInitialForm();
-    this.updateForm({...this._infoUnit, category: category.id});
-  }
-
-  onSelectSubCategory(subCategory) {
-    console.log('subCategory', subCategory);
-  }
+  //
+  // onSelectCategory(category) {
+  //   console.log('category', category);
+  //   this.createInitialForm();
+  //   this.updateForm({...this._infoUnit, category: category.id});
+  // }
+  //
+  // onSelectSubCategory(subCategory) {
+  //   console.log('subCategory', subCategory);
+  // }
 
   createInitialForm() {
+    this.formGroup100 = this.fb.group({
+      category: [''],
+      refObjectId: ['', Validators.required]
+    });
+
+    this.formGroup150 = this.fb.group({
+      id: [''],
+      name: ['', Validators.required],
+      strasse: [''],
+      hausnummer: [''],
+      plz: [''],
+      ort: [''],
+      telefonnummer: [''],
+      email: [''],
+      website: [''],
+      kontaktperson: ['']
+    });
+
     this.formGroup = this.fb.group({
       id: [''],
       category: [''],
-      refObjectId: [''],
+      refObjectId: ['', Validators.required],
       partner: this.fb.group({
         id: [''],
         name: ['', Validators.required],
@@ -76,56 +100,60 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   updateForm(infoUnit) {
-    if (!infoUnit.category) {
-      return;
-    }
-    const [category, subcategory] = infoUnit.category.split('/');
-    switch (category) {
-      case 'Eingangsrechnung':
-      case 'Ausgangsrechnung':
-        this.formGroup.addControl('rechnungsnummer', new FormControl(''));
-        break;
-      case 'Versicherungen':
-        this.formGroup.addControl('versicherungsnummer', new FormControl(''));
-        this.formGroup.addControl('kvsteueraufteilung', new FormControl(''));
-        break;
-      case 'Vertraege':
-        this.formGroup.addControl('vertragsnummer', new FormControl(''));
-        this.formGroup.addControl('vertragsgegenstand', new FormControl(''));
-        if (subcategory === 'Darlehensvertrag') {
-          (<FormGroup> this.formGroup.controls.accounting).addControl(
-            'zinstyp',
-            new FormControl('', Validators.required)
-          );
-          // TODO: Dieses Feld wird abhängig von der Auswahl in zinstyp angezeigt.
-          // Deshalb muss required umgangen werden bzw. gesetzt werden wenn aktiv
-          (<FormGroup> this.formGroup.controls.accounting).addControl(
-            'fixerZins',
-            new FormControl('', Validators.required)
-          );
-          (<FormGroup> this.formGroup.controls.accounting).addControl(
-            'darlehenshoehe',
-            new FormControl('', Validators.required)
-          );
-        }
-        if (subcategory === 'Leasingsvertrag') {
-          (<FormGroup> this.formGroup.controls.accounting).addControl(
-            'leasingart',
-            new FormControl('', Validators.required)
-          );
-          (<FormGroup> this.formGroup.controls.accounting).addControl(
-            'kaufoption',
-            new FormControl('', Validators.required)
-          );
-        }
-        break;
+    if (infoUnit.category) {
+      const [category, subcategory] = infoUnit.category.split('/');
+      switch (category) {
+        case 'Eingangsrechnung':
+        case 'Ausgangsrechnung':
+          this.formGroup.addControl('rechnungsnummer', new FormControl(''));
+          break;
+        case 'Versicherungen':
+          this.formGroup.addControl('versicherungsnummer', new FormControl(''));
+          this.formGroup.addControl('kvsteueraufteilung', new FormControl(''));
+          break;
+        case 'Vertraege':
+          this.formGroup.addControl('vertragsnummer', new FormControl(''));
+          this.formGroup.addControl('vertragsgegenstand', new FormControl(''));
+          if (subcategory === 'Darlehensvertrag') {
+            (<FormGroup> this.formGroup.controls.accounting).addControl(
+              'zinstyp',
+              new FormControl('', Validators.required)
+            );
+            // TODO: Dieses Feld wird abhängig von der Auswahl in zinstyp angezeigt.
+            // Deshalb muss required umgangen werden bzw. gesetzt werden wenn aktiv
+            (<FormGroup> this.formGroup.controls.accounting).addControl(
+              'fixerZins',
+              new FormControl('', Validators.required)
+            );
+            (<FormGroup> this.formGroup.controls.accounting).addControl(
+              'darlehenshoehe',
+              new FormControl('', Validators.required)
+            );
+          }
+          if (subcategory === 'Leasingsvertrag') {
+            (<FormGroup> this.formGroup.controls.accounting).addControl(
+              'leasingart',
+              new FormControl('', Validators.required)
+            );
+            (<FormGroup> this.formGroup.controls.accounting).addControl(
+              'kaufoption',
+              new FormControl('', Validators.required)
+            );
+          }
+          break;
+      }
     }
 
     this.formGroup.patchValue(infoUnit);
   }
 
+  addNewPartner() {
+    this.formGroup150.reset();
+    // this.formGroup.controls.partner.setValue('id', '');
+  }
+
   getValue(path) {
-    return this.formGroup.controls[path].value || '';
+    return this.formGroup.get(path).value || '';
   }
 
   setValue(key, value) {
@@ -141,6 +169,14 @@ export class InfoUnitFormComponent implements OnInit {
       this.formGroup.reset();
       this.formGroup.clearValidators();
     }
+  }
+
+  setPartner(partner) {
+    this.formGroup150.patchValue(partner);
+  }
+
+  proceed(status) {
+    this.infoUnitService.proceed(this.getFormValues(), status).subscribe();
   }
 
   // catSelected(category) {

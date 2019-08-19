@@ -1,7 +1,6 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType, ROOT_EFFECTS_INIT} from '@ngrx/effects';
 import * as WorkspaceActions from '../workspace/workspace.actions';
-import * as InfoUnitsActions from '@app/core/entities/infoUnits/infoUnits.actions';
 import {EntityActions} from '@app/core/entities/';
 import * as AuthActions from '../auth/auth.actions';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
@@ -33,15 +32,21 @@ export class AppEffects {
   ));
 
   appSuccessNotifications$ = createEffect(() => this.actions$.pipe(
-    ofType(FileUploadActions.uploadFilesSuccess, InfoUnitsActions.InfoUnitsDeleteSuccess, InfoUnitsActions.InfoUnitsUpdateSuccess),
+    ofType(
+      FileUploadActions.uploadFilesSuccess,
+      EntityActions.PartnersActions.DeletePartnerSuccess
+    ),
     map(({successMessage}) => successMessage),
     tap(successMessage => this.notificationService.open(successMessage))
   ), {dispatch: false});
 
   appFailNotifications$ = createEffect(() => this.actions$.pipe(
-    ofType(FileUploadActions.uploadFilesFail, InfoUnitsActions.InfoUnitsDeleteFail, InfoUnitsActions.InfoUnitsUpdateFail),
+    ofType(
+      FileUploadActions.uploadFilesFail,
+      EntityActions.PartnersActions.UpsertPartnerFail
+    ),
     map(({error}) => error),
-    tap(error => this.notificationService.open(error, 'Fail', 'snackbar-fail'))
+    tap(error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail'))
   ), {dispatch: false});
 
   constructor(

@@ -1,6 +1,8 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {InvoiceFormComponent} from './invoice-form.component';
+import {ReactiveFormsModule} from '@angular/forms';
+import {MatInputModule} from '@angular/material';
 
 describe('InvoiceFormComponent', () => {
   let component: InvoiceFormComponent;
@@ -8,7 +10,11 @@ describe('InvoiceFormComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [InvoiceFormComponent]
+      declarations: [InvoiceFormComponent],
+      imports: [
+        ReactiveFormsModule,
+        MatInputModule
+      ]
     })
       .compileComponents();
   }));

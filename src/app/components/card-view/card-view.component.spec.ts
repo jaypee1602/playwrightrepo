@@ -1,6 +1,7 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {CardViewComponent} from './card-view.component';
+import {MatCardModule} from '@angular/material';
 
 describe('CardViewComponent', () => {
   let component: CardViewComponent;
@@ -8,7 +9,10 @@ describe('CardViewComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [CardViewComponent]
+      declarations: [CardViewComponent],
+      imports: [
+        MatCardModule
+      ]
     })
       .compileComponents();
   }));

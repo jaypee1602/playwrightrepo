@@ -1,6 +1,15 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {InfoUnitFormComponent} from './info-unit-form.component';
+import {InfoUnitStatusStepperModule} from '@app/components/infoUnit/info-unit-status-stepper/info-unit-status-stepper.module';
+import {MatExpansionModule} from '@angular/material';
+import {PreRegistrationFormModule} from '@app/components/forms/pre-registration-form/pre-registration-form.module';
+import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
+import {PartnerFieldsModule} from '@app/components/forms/partner-fields/partner-fields.module';
+import {DetailsRegistrationFormModule} from '@app/components/forms/details-registration-form/details-registration-form.module';
+import {StoreModule} from '@ngrx/store';
+import * as fromStore from '@app/core/store';
+import {HttpClientModule} from '@angular/common/http';
 
 describe('InfoUnitFormComponent', () => {
   let component: InfoUnitFormComponent;
@@ -8,7 +17,17 @@ describe('InfoUnitFormComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [InfoUnitFormComponent]
+      declarations: [InfoUnitFormComponent],
+      imports: [
+        HttpClientModule,
+        MatExpansionModule,
+        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+        InfoUnitStatusStepperModule,
+        PreRegistrationFormModule,
+        DetailsRegistrationFormModule,
+        PartnersSelectModule,
+        PartnerFieldsModule
+      ]
     })
       .compileComponents();
   }));

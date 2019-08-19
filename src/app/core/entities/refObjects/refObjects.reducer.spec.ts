@@ -1,11 +1,11 @@
-import {reducer, initialState} from './refObjects.reducer';
+import {RefObjectsReducer, initialState} from './refObjects.reducer';
 
 describe('RefObject Reducer', () => {
   describe('unknown action', () => {
     it('should return the previous state', () => {
       const action = {} as any;
 
-      const result = reducer(initialState, action);
+      const result = RefObjectsReducer(initialState, action);
 
       expect(result).toBe(initialState);
     });

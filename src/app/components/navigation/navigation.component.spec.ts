@@ -5,11 +5,17 @@ import {
   MatButtonModule,
   MatIconModule,
   MatListModule,
+  MatMenuModule,
   MatSidenavModule,
   MatToolbarModule,
 } from '@angular/material';
 
 import {NavigationComponent} from './navigation.component';
+import {FileUploadModule} from '@app/components/file-upload/file-upload.module';
+import {ButtonModule} from '@app/components/button/button.module';
+import {RouterTestingModule} from '@angular/router/testing';
+import {StoreModule} from '@ngrx/store';
+import * as fromStore from '@app/core/store';
 
 describe('NavigationComponent', () => {
   let component: NavigationComponent;
@@ -20,12 +26,17 @@ describe('NavigationComponent', () => {
       declarations: [NavigationComponent],
       imports: [
         NoopAnimationsModule,
+        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+        RouterTestingModule,
         LayoutModule,
         MatButtonModule,
         MatIconModule,
         MatListModule,
         MatSidenavModule,
         MatToolbarModule,
+        MatMenuModule,
+        FileUploadModule,
+        ButtonModule
       ]
     }).compileComponents();
   }));
