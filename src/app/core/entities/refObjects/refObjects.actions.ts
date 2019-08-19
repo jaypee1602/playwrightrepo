@@ -3,7 +3,7 @@ import {RefObject} from '@app/core/models';
 
 export const RefObjLoad = createAction(
   '[RefObjects API] Load RefObjects',
-  props<{ refRootId: string | number }>()
+  props<{ refRootId: number }>()
 );
 
 export const RefObjLoadSuccess = createAction(
@@ -16,6 +16,11 @@ export const RefObjLoadFail = createAction(
   props<{ error: any }>()
 );
 
+export const RefObjectsUpdate = createAction(
+  '[RefObjects API] Update RefObjects tree',
+  props<{ refObject: RefObject }>()
+);
+
 export const RefObjActions = {
-  RefObjLoad, RefObjLoadSuccess, RefObjLoadFail
+  RefObjLoad, RefObjLoadSuccess, RefObjLoadFail, RefObjectsUpdate
 };

@@ -6,6 +6,7 @@ import {InformationUnit} from '@app/core/models/informationUnit.model';
 import * as actions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import {getInformationUnits, getSelectedInformationUnit} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
+import {ConfirmDialogService, InfoUnitService} from '@app/core/services';
 
 @Component({
   selector: 'do-upv',
@@ -20,7 +21,11 @@ export class UnifiedProcessViewComponent implements OnInit {
   @ViewChild(InfoUnitFormComponent, {static: false})
   private infoUnitForm: InfoUnitFormComponent;
 
-  constructor(private store: Store<State>) {
+  constructor(
+    private store: Store<State>,
+    private infoUnitService: InfoUnitService,
+    private confirmDialogService: ConfirmDialogService
+  ) {
     this.informationUnits$ = store.select(getInformationUnits);
     this.selectedInformationUnit$ = store.select(getSelectedInformationUnit);
   }
@@ -47,18 +52,12 @@ export class UnifiedProcessViewComponent implements OnInit {
   }
 
   deleteInfoUnit(infoUnit) {
-    this.store.dispatch(actions.deleteInformationUnit({infoUnit}));
-  }
-
-  commentInfoUnit(infoUnit) {
-    this.store.dispatch(actions.commentInfoUnit({infoUnit}));
-  }
-
-  forwardInfoUnit(infoUnit) {
-    this.store.dispatch(actions.forwardInfoUnit({infoUnit}));
+    this.confirmDialogService
+      .afterConfirm('Wollen Sie das Dokument wirklich löschen?', () => this.infoUnitService.delete(infoUnit))
+      .subscribe();
   }
 
   saveInfoUnit() {
-    this.store.dispatch(actions.saveInfoUnit({infoUnit: this.infoUnitForm.getFormValues()}));
+    this.infoUnitService.save(this.infoUnitForm.getFormValues());
   }
 }

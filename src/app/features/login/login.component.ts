@@ -1,8 +1,8 @@
 import {Component, OnInit} from '@angular/core';
 import {Observable} from 'rxjs';
 import {Store} from '@ngrx/store';
-import {State} from '../../core/store';
-import {loginStart} from '../../core/store/auth/auth.actions';
+import {State} from '@app/core/store';
+import {loginStart} from '@app/core/store/auth/auth.actions';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import * as AuthSelectors from '../../core/store/auth/auth.selectors';
 

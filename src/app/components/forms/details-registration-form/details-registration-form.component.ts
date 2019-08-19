@@ -14,10 +14,15 @@ export class DetailsRegistrationFormComponent implements OnInit {
     netto: 0,
     ust: 0
   };
-  positions = [{cost1: null, cost2: null, taxRate: null, netto: 0}];
+  positions = [{cost1: null, cost2: null, taxRate: null, netto: 0, konto: null}];
   taxList = [
     {rate: 0.2, label: '20%'},
     {rate: 0.05, label: '5%'}
+  ];
+
+  kontoList = [
+    {value: '7000-7010', label: 'some value', id: 1},
+    {value: '8000-8010', label: 'some value2', id: 2}
   ];
 
   @Input()
@@ -51,7 +56,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
   }
 
   addPosition() {
-    this.positions.push({cost1: this.cost1, cost2: this.cost2, taxRate: null, netto: 0});
+    this.positions.push({cost1: this.cost1, cost2: this.cost2, taxRate: null, netto: 0, konto: null});
   }
 
   calcSum() {

@@ -1,6 +1,8 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {AccountingFormComponent} from './accounting-form.component';
+import {ReactiveFormsModule} from '@angular/forms';
+import {MatDatepickerModule, MatInputModule, MatNativeDateModule} from '@angular/material';
 
 describe('AccountingFormComponent', () => {
   let component: AccountingFormComponent;
@@ -8,7 +10,13 @@ describe('AccountingFormComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [AccountingFormComponent]
+      declarations: [AccountingFormComponent],
+      imports: [
+        ReactiveFormsModule,
+        MatInputModule,
+        MatDatepickerModule,
+        MatNativeDateModule
+      ]
     })
       .compileComponents();
   }));

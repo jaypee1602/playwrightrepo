@@ -13,6 +13,7 @@ import {AuthGuard} from './core/guards/auth.guard';
 import {InboxModule} from './features/inbox/inbox.module';
 import {UnifiedProcessViewModule} from './features/unifiedProcessView/unifiedProcessView.module';
 import {MatSnackBarModule} from '@angular/material';
+import {SettingsModule} from './features/settings/settings.module';
 
 @NgModule({
   declarations: [
@@ -27,7 +28,8 @@ import {MatSnackBarModule} from '@angular/material';
     CoreModule,
     BrowserAnimationsModule,
     UnifiedProcessViewModule,
-    MatSnackBarModule
+    MatSnackBarModule,
+    SettingsModule
   ],
   providers: [
     AuthGuard,

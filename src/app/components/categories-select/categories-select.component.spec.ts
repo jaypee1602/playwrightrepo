@@ -1,6 +1,8 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {CategoriesSelectComponent} from './categories-select.component';
+import {MatSelectModule} from '@angular/material';
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 
 describe('CategoriesSelectComponent', () => {
   let component: CategoriesSelectComponent;
@@ -8,7 +10,11 @@ describe('CategoriesSelectComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [CategoriesSelectComponent]
+      declarations: [CategoriesSelectComponent],
+      imports: [
+        BrowserAnimationsModule,
+        MatSelectModule
+      ]
     })
       .compileComponents();
   }));

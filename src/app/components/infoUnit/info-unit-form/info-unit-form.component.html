@@ -1,21 +1,51 @@
 <ng-container *ngIf="_infoUnit">
 
-  <mat-expansion-panel [expanded]="true" *ngIf="_infoUnit.status < 100">
+  <do-info-unit-status-stepper [status]="_infoUnit.status"></do-info-unit-status-stepper>
+
+  <mat-expansion-panel [expanded]="_infoUnit.status < 100">
     <mat-expansion-panel-header>
-      <mat-panel-title>
+      <mat-panel-title (click)="$event.stopPropagation()">
         <h5>Vorerfassung</h5>
+        <button mat-raised-button
+                (click)="proceed(100)"
+                color="primary">
+          Proceed
+        </button>
       </mat-panel-title>
     </mat-expansion-panel-header>
     <do-pre-registration-form
-      [formGroup]="formGroup"
+      [formGroup]="formGroup100"
       (onChangeCost1)="onChangeCost1($event)"
       (onChangeCost2)="onChangeCost2($event)"
     ></do-pre-registration-form>
   </mat-expansion-panel>
 
-  <mat-expansion-panel [expanded]="true" *ngIf="_infoUnit.status < 200">
+  <mat-expansion-panel [expanded]="false">
     <mat-expansion-panel-header>
-      <mat-panel-title>
+      <mat-panel-title (click)="$event.stopPropagation()">
+        <h5>
+          <span>Vertragspartner</span>
+        </h5>
+        <do-partners-select-container
+          [selectedPartnerId]="formGroup150.controls.id.value"
+          (onSelect)="setPartner($event)"
+        ></do-partners-select-container>
+        <button mat-raised-button (click)="addNewPartner()" color="primary">
+          +
+        </button>
+        <button mat-raised-button
+                (click)="proceed(150)"
+                color="primary">
+          Proceed
+        </button>
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+    <do-partner-fields-container [formGroup]="formGroup.controls.partner"></do-partner-fields-container>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel [expanded]="(100 <= _infoUnit.status) && (_infoUnit.status < 200)">
+    <mat-expansion-panel-header>
+      <mat-panel-title (click)="$event.stopPropagation()">
         <h5>Detailerfassung</h5>
       </mat-panel-title>
     </mat-expansion-panel-header>
@@ -24,21 +54,15 @@
       [defaultCost1]="cost1"
       [defaultCost2]="cost2"
     ></do-details-registration-form>
+    <button mat-raised-button (click)="proceed(200)">
+      Proceed
+    </button>
   </mat-expansion-panel>
 
-  <mat-card class="mat-card-styled">
-    <div class="row">
-      <div class="col-sm-4">
-        <mat-card-title>
-          Vertragspartner
-        </mat-card-title>
-      </div>
-      <div class="col-sm-8">
-        <mat-card-content>
-          <do-partner-form [formGroup]="formGroup.controls.partner"></do-partner-form>
-        </mat-card-content>
-      </div>
-    </div>
-  </mat-card>
-
 </ng-container>
+
+<div *ngIf="!_infoUnit" class="info-text">
+  <h5>
+    Wählen Sie einen Eintrag aus der Tabelle<br> um das entsprechende Dokument zu editieren
+  </h5>
+</div>

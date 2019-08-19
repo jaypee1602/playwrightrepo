@@ -9,6 +9,7 @@ import * as auth from './auth';
 import * as workspace from './workspace';
 import * as app from './app';
 import * as unifiedProcessView from '@app/features/unifiedProcessView';
+import * as partners from '@app/features/settings/partners';
 import {EntityState, EntityReducer, EntityEffects} from '@app/core/entities';
 
 export interface State {
@@ -44,4 +45,5 @@ export const effects = [
   auth.AuthEffects,
   workspace.WorkspaceEffects,
   unifiedProcessView.UnifiedProcessViewEffects,
+  partners.PartnersEffects
 ];

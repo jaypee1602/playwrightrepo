@@ -1,3 +1,10 @@
+export enum NodeTypeIds {
+  RefRoot = 'RefRoot',
+  RefEnterprise = 'RefEnterprise',
+  RefPerson = 'RefPerson',
+  RefEstate = 'RefEstate'
+}
+
 export class RefObject {
   clientId: string;
   id: number;
@@ -8,5 +15,6 @@ export class RefObject {
   children?: RefObject[];
 
   constructor() {
+    this.children = [];
   }
 }

@@ -40,8 +40,14 @@
 }
 
 .mat-expansion-panel-header-title {
+  display: flex;
+  align-items: center;
   h5 {
     margin-bottom: 0;
+    flex: 1;
+    span {
+      padding-right: 15px;
+    }
   }
 }
 

@@ -1,6 +1,7 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {RefObjectSelectComponent} from './ref-object-select.component';
+import {MatSelectModule} from '@angular/material';
 
 describe('RefObjectSelectComponent', () => {
   let component: RefObjectSelectComponent;
@@ -8,7 +9,10 @@ describe('RefObjectSelectComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [RefObjectSelectComponent]
+      declarations: [RefObjectSelectComponent],
+      imports: [
+        MatSelectModule
+      ]
     })
       .compileComponents();
   }));

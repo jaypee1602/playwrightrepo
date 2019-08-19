@@ -1,14 +1,24 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {FileUploadContainer} from './file-upload.container';
+import {ButtonModule} from '@app/components/button/button.module';
+import {MatDialogModule} from '@angular/material';
+import {StoreModule} from '@ngrx/store';
+import * as fromStore from '@app/core/store';
 
 describe('FileUploadComponent', () => {
   let component: FileUploadContainer;
   let fixture: ComponentFixture<FileUploadContainer>;
 
+
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [FileUploadContainer]
+      declarations: [FileUploadContainer],
+      imports: [
+        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+        MatDialogModule,
+        ButtonModule
+      ]
     })
       .compileComponents();
   }));

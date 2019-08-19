@@ -12,10 +12,11 @@ export class ButtonComponent implements OnInit {
     pause: 'Pausieren',
     delete: 'Löschen',
     note_add: 'Upload',
-    add: 'Upload',
+    add: 'Add',
     home: 'Dashboard',
     mail: 'Inbox',
-    comment: 'Kommentieren'
+    comment: 'Kommentieren',
+    settings: 'Settings'
   };
 
   @Input() type: string;

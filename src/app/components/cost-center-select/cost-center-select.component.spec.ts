@@ -1,6 +1,7 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {CostCenterSelectComponent} from './cost-center-select.component';
+import {MatSelectModule} from '@angular/material';
 
 describe('CostCenterSelectComponent', () => {
   let component: CostCenterSelectComponent;
@@ -8,7 +9,10 @@ describe('CostCenterSelectComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [CostCenterSelectComponent]
+      declarations: [CostCenterSelectComponent],
+      imports: [
+        MatSelectModule
+      ]
     })
       .compileComponents();
   }));

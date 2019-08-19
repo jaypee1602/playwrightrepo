@@ -16,9 +16,17 @@ export class PreRegistrationFormComponent implements OnInit {
 
   @Output() onChangeCost1 = new EventEmitter<any>();
   @Output() onChangeCost2 = new EventEmitter<any>();
-  @Output() onChangeRefObject = new EventEmitter<RefObject>();
   @Output() onChangeCategory = new EventEmitter<Category>();
   @Output() onChangeSubCategory = new EventEmitter<Category>();
+
+  // onRefObjSelect(refObj) {
+  //   this.formGroup.controls.refObjectId.setValue(refObj.id);
+  // }
+
+
+  setValue(key, value) {
+    this.formGroup.patchValue({[key]: value});
+  }
 
   constructor() {
   }

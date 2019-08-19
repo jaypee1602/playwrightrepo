@@ -1,14 +1,22 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {CommentDialogComponent} from './comment-dialog.component';
+import {CommentFormModule} from '@app/components/forms/comment-form/comment-form.module';
+import {MatProgressBarModule} from '@angular/material';
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 
-describe('commentDialogComponent', () => {
+describe('CommentDialogComponent', () => {
   let component: CommentDialogComponent;
   let fixture: ComponentFixture<CommentDialogComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [CommentDialogComponent]
+      declarations: [CommentDialogComponent],
+      imports: [
+        BrowserAnimationsModule,
+        CommentFormModule,
+        MatProgressBarModule
+      ]
     })
       .compileComponents();
   }));
