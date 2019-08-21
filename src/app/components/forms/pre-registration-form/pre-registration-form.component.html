@@ -1,8 +1,9 @@
-<div class="row" *ngIf="formGroup">
+<div class="row" *ngIf="formGroup" [formGroup]="formGroup">
   <div class="col-sm-2">
     <do-ref-object-select-container
       (onSelectRefObject)="setValue('refObjectId', $event.id)"
       [selectedId]="formGroup.controls.refObjectId.value"
+      [formGroup]="formGroup"
     ></do-ref-object-select-container>
   </div>
   <div class="col-sm-2">
@@ -20,7 +21,12 @@
   <div class="col-sm-2">
     <mat-label>Ist bezahlt</mat-label>
     <div>
-      <mat-checkbox [(ngModel)]="paid">{{paid ? 'ja' : 'nein'}}</mat-checkbox>
+      <mat-checkbox
+        color="primary"
+        formControlName="prePaid"
+        (change)="setValue('prePaid', $event.checked)">
+        {{formGroup.controls.prePaid.value ? 'ja' : 'nein'}}
+      </mat-checkbox>
     </div>
   </div>
   <div class="col-sm-4">
@@ -29,6 +35,7 @@
       [horizontalFields]="true"
       (onSelectCategory)="onChangeCategory.emit($event)"
       (onSelectSubCategory)="onChangeSubCategory.emit($event)"
+      [formGroup]="formGroup"
     ></do-categories-select-container>
   </div>
 </div>

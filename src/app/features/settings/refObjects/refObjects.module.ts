@@ -1,12 +1,12 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import { SettingsRefObjComponent } from './refObjects.component';
-import { SettingsRefObjectsContainer } from './refObjects.container';
-import { RefObjectNode } from './refObjectNode.component';
-import { ButtonModule} from '@app/components/button/button.module';
-import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {SettingsRefObjComponent} from './refObjects.component';
+import {SettingsRefObjectsContainer} from './refObjects.container';
+import {RefObjectNode} from './refObjectNode.component';
+import {ButtonModule} from '@app/components/button/button.module';
+import {FormsModule} from '@angular/forms';
 import {MatButtonModule, MatCardModule, MatIconModule, MatInputModule, MatSelectModule} from '@angular/material';
-import { NgxGraphModule } from '@swimlane/ngx-graph';
+import {NgxGraphModule} from '@swimlane/ngx-graph';
 
 @NgModule({
   declarations: [

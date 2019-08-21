@@ -16,7 +16,8 @@ export class InfoUnitService {
   constructor(
     private store: Store<State>,
     private apiService: ApiService
-  ) { }
+  ) {
+  }
 
   save(infoUnit) {
     // const {partner} = infoUnit;
@@ -30,11 +31,11 @@ export class InfoUnitService {
   }
 
   proceed(infoUnit, status) {
-    return this.save({...infoUnit, status });
+    return this.save({...infoUnit, status});
   }
 
-  delete({ id }) {
-    const api$ =  this.apiService.deleteInfoUnit(id).pipe(share());
+  delete({id}) {
+    const api$ = this.apiService.deleteInfoUnit(id).pipe(share());
     api$.subscribe(() => this.store.dispatch(InfoUnitsActions.InfoUnitDelete({id})));
 
     return api$;

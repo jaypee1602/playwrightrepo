@@ -1,5 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {Category} from '@app/core/models';
+import {FormGroup} from '@angular/forms';
 
 @Component({
   selector: 'do-categories-select',
@@ -8,13 +9,22 @@ import {Category} from '@app/core/models';
 })
 export class CategoriesSelectComponent implements OnInit {
 
-  selectedCategory: Category;
   subCategories = null;
+  _categoryId: string;
 
   @Input() categories: Category[];
-  @Input() categoryId: string;
+
+  @Input() set categoryId(categoryId: string) {
+    this._categoryId = categoryId;
+    if (categoryId) {
+      const selectedCategory = this.getSelectedCategory(categoryId);
+      this.getSubCategories(selectedCategory);
+    }
+  }
+
   @Input() subCategoryId: string;
   @Input() horizontalFields: boolean;
+  @Input() formGroup: FormGroup;
 
   @Output()
   onSelectCategory = new EventEmitter<Category>();
@@ -27,13 +37,21 @@ export class CategoriesSelectComponent implements OnInit {
   ngOnInit() {
   }
 
-  onSelectCat(category) {
-    this.selectedCategory = category.source.value;
-    this.subCategories = this.selectedCategory.children.length && this.selectedCategory.children;
-    this.onSelectCategory.emit(this.selectedCategory);
+  onSelectCat(categoryId) {
+    const selectedCategory = this.getSelectedCategory(categoryId);
+    this.getSubCategories(selectedCategory);
+    this.onSelectCategory.emit(selectedCategory);
   }
 
   onSelectSubCat(subCategory) {
-    this.onSelectSubCategory.emit(subCategory.source.value);
+    this.onSelectSubCategory.emit(subCategory);
+  }
+
+  getSelectedCategory(categoryId) {
+    return this.categories.find(category => category.id === categoryId);
+  }
+
+  getSubCategories(selectedCategory) {
+    this.subCategories = selectedCategory.children.length && selectedCategory.children;
   }
 }

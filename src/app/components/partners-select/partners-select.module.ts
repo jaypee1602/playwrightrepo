@@ -3,6 +3,7 @@ import {CommonModule} from '@angular/common';
 import {PartnersSelectComponent} from './partners-select.component';
 import {PartnersSelectContainer} from '@app/components/partners-select/partners-select.container';
 import {MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
+import {ReactiveFormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -11,6 +12,7 @@ import {MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
   ],
   imports: [
     CommonModule,
+    ReactiveFormsModule,
     MatSelectModule,
     MatProgressSpinnerModule
   ],

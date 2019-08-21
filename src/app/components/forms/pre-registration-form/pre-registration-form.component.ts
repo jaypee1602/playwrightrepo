@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, Output, OnInit} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {Category, RefObject} from '@app/core/models';
+import {Category} from '@app/core/models';
 
 @Component({
   selector: 'do-pre-registration-form',
@@ -9,8 +9,6 @@ import {Category, RefObject} from '@app/core/models';
 })
 export class PreRegistrationFormComponent implements OnInit {
 
-  paid = false;
-
   @Input()
   public formGroup: FormGroup;
 
@@ -18,10 +16,6 @@ export class PreRegistrationFormComponent implements OnInit {
   @Output() onChangeCost2 = new EventEmitter<any>();
   @Output() onChangeCategory = new EventEmitter<Category>();
   @Output() onChangeSubCategory = new EventEmitter<Category>();
-
-  // onRefObjSelect(refObj) {
-  //   this.formGroup.controls.refObjectId.setValue(refObj.id);
-  // }
 
 
   setValue(key, value) {

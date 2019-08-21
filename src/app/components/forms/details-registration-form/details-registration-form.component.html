@@ -1,100 +1,111 @@
-<div class="row">
-  <div class="col-sm-6">
-    <mat-form-field class="full-width-field">
-      <mat-label>Rechnungsnummer</mat-label>
-      <input matInput>
-    </mat-form-field>
-    <mat-form-field class="full-width-field">
-      <mat-label>Ust-IdNr.</mat-label>
-      <input matInput>
-    </mat-form-field>
-  </div>
-  <div class="col-sm-6">
-    <mat-form-field class="full-width-field">
-      <input matInput [matDatepicker]="picker1" placeholder="Datum">
-      <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-      <mat-datepicker #picker1></mat-datepicker>
-    </mat-form-field>
-    <div class="row">
-      <div class="col-sm-6">
-        <mat-form-field class="full-width-field">
-          <input matInput [matDatepicker]="picker2" placeholder="von">
-          <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
-          <mat-datepicker #picker2></mat-datepicker>
-        </mat-form-field>
-      </div>
-      <div class="col-sm-6">
-        <mat-form-field class="full-width-field">
-          <input matInput [matDatepicker]="picker3" placeholder="bis">
-          <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
-          <mat-datepicker #picker3></mat-datepicker>
-        </mat-form-field>
-      </div>
-    </div>
-  </div>
-</div>
-
-<mat-divider></mat-divider>
-
-<div *ngFor="let position of positions; let i = index" class="position-row">
+<div *ngIf="_formGroup" [formGroup]="_formGroup">
   <div class="row">
-    <div class="col-sm-3">
+    <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <mat-label>Konto</mat-label>
-        <mat-select [(value)]="position.konto">
-          <mat-option *ngFor="let konto of kontoList" [value]="konto.id">
-            {{konto.label}}
-          </mat-option>
-        </mat-select>
+        <mat-label>Rechnungsnummer</mat-label>
+        <input matInput formControlName="billNumber">
+      </mat-form-field>
+      <mat-form-field class="full-width-field">
+        <mat-label>Ust-IdNr.</mat-label>
+        <input matInput>
       </mat-form-field>
     </div>
-    <div class="col-sm-9">
+    <div class="col-sm-6">
+      <mat-form-field class="full-width-field">
+        <input matInput [matDatepicker]="picker1" placeholder="Datum" formControlName="date">
+        <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+        <mat-datepicker #picker1></mat-datepicker>
+      </mat-form-field>
       <div class="row">
-        <div class="col-sm-2">
+        <div class="col-sm-6">
           <mat-form-field class="full-width-field">
-            <mat-label>netto</mat-label>
-            <input matInput type="number" [(ngModel)]="position.netto" (ngModelChange)="calcSum()">
+            <input matInput [matDatepicker]="picker2" placeholder="von">
+            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+            <mat-datepicker #picker2></mat-datepicker>
           </mat-form-field>
         </div>
-        <div class="col-sm-2">
+        <div class="col-sm-6">
           <mat-form-field class="full-width-field">
-            <mat-label>USt %</mat-label>
-            <mat-select [(value)]="position.taxRate" (selectionChange)="calcSum()">
-              <mat-option *ngFor="let tax of taxList" [value]="tax.rate">
-                {{tax.label}}
+            <input matInput [matDatepicker]="picker3" placeholder="bis">
+            <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
+            <mat-datepicker #picker3></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <div formArrayName="positions" *ngFor="let position of _formGroup.get('positions').controls; let i = index;"
+       class="position-row">
+    <div [formGroupName]="i">
+      <div class="row">
+        <div class="col-sm-3">
+          <mat-form-field class="full-width-field">
+            <mat-label>Konto</mat-label>
+            <mat-select [(value)]="position.controls.konto.value" formControlName="konto">
+              <mat-option *ngFor="let konto of kontoList" [value]="konto.id">
+                {{konto.label}}
               </mat-option>
             </mat-select>
           </mat-form-field>
         </div>
-        <div class="col-sm-2">
-          <mat-form-field class="full-width-field">
-            <mat-label>USt</mat-label>
-            <input matInput [value]="(position.netto * (0 || position.taxRate)) | currency: 'EUR'">
-          </mat-form-field>
+        <div class="col-sm-9">
+          <div class="row">
+            <div class="col-sm-2">
+              <mat-form-field class="full-width-field">
+                <mat-label>netto</mat-label>
+                <input matInput type="number" [value]="position.controls.netto.value" formControlName="netto">
+              </mat-form-field>
+            </div>
+            <div class="col-sm-2">
+              <mat-form-field class="full-width-field">
+                <mat-label>USt %</mat-label>
+                <mat-select [(value)]="position.controls.taxRate.value" formControlName="taxRate">
+                  <mat-option *ngFor="let tax of taxList" [value]="tax.rate">
+                    {{tax.label}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col-sm-2">
+              <mat-form-field class="full-width-field">
+                <mat-label>USt</mat-label>
+                <input matInput
+                       [value]="(position.controls.netto.value * (0 || position.controls.taxRate.value)) | currency: 'EUR'">
+              </mat-form-field>
+            </div>
+            <div class="col-sm-2">
+              <mat-form-field class="full-width-field">
+                <mat-label>Betrag</mat-label>
+                <input matInput>
+              </mat-form-field>
+            </div>
+            <div class="col-sm-2">
+              <do-cost-center-select-container
+                title="KoSt1"
+                controlName="cost1"
+                [selectedCostId]="position.controls.cost1.value"
+                [formGroup]="position"
+              ></do-cost-center-select-container>
+            </div>
+            <div class="col-sm-2">
+              <do-cost-center-select-container
+                title="KoSt2"
+                controlName="cost2"
+                [selectedCostId]="position.controls.cost2.value"
+                [formGroup]="position"
+              ></do-cost-center-select-container>
+            </div>
+          </div>
         </div>
-        <div class="col-sm-2">
-          <mat-form-field class="full-width-field">
-            <mat-label>Betrag</mat-label>
-            <input matInput>
-          </mat-form-field>
-        </div>
-        <div class="col-sm-2">
-          <do-cost-center-select-container
-            title="KoSt1"
-            [selectedCostId]="position.cost1"
-          ></do-cost-center-select-container>
-        </div>
-        <div class="col-sm-2">
-          <do-cost-center-select-container
-            title="KoSt2"
-            [selectedCostId]="position.cost2"
-          ></do-cost-center-select-container>
-        </div>
+        <mat-icon (click)="removePosition(i)" class="icon-btn remove-btn" matTooltip="Remove"
+                  *ngIf="_formGroup.get('positions').controls.length > 1">
+          close
+        </mat-icon>
       </div>
     </div>
-    <mat-icon (click)="removePosition(i)" class="icon-btn remove-btn" matTooltip="Remove" *ngIf="positions.length > 1">
-      close
-    </mat-icon>
   </div>
 </div>
 <div class="row">

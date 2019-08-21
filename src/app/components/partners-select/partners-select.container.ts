@@ -5,6 +5,7 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable} from 'rxjs';
 import {Partner} from '@app/core/models';
+import {FormBuilder, FormGroup} from '@angular/forms';
 
 @Component({
   selector: 'do-partners-select-container',
@@ -14,14 +15,27 @@ export class PartnersSelectContainer implements OnInit {
 
   partners$: Observable<Partner[]>;
   isLoading$: Observable<boolean>;
+  _formGroup: FormGroup;
 
   @Input() selectedPartnerId: string;
   @Output() onSelect = new EventEmitter<Partner>();
 
-  constructor(private store: Store<State>) {
+  @Input() set formGroup(formGroup: FormGroup) {
+    if (formGroup) {
+      this._formGroup = formGroup;
+    }
+  }
+
+  constructor(
+    private store: Store<State>,
+    private fb: FormBuilder
+  ) {
     this.store.dispatch(PartnersActions.PartnersLoad());
     this.partners$ = this.store.select(getPartnersAll);
     this.isLoading$ = this.store.select(getPartnersIsLoading);
+    this._formGroup = this.fb.group({
+      partnerId: ['']
+    });
   }
 
   ngOnInit() {

@@ -1,9 +1,10 @@
-<div [ngClass]="{'row': horizontalFields}">
+<div [ngClass]="{'row': horizontalFields}" *ngIf="formGroup" [formGroup]="formGroup">
   <div [ngClass]="{'col-sm-6': horizontalFields}">
     <mat-form-field class="full-width-field">
       <mat-label>Kategorie wählen</mat-label>
-      <mat-select (selectionChange)="onSelectCat($event)" [(value)]="categoryId">
-        <mat-option *ngFor="let category of categories" [value]="category">
+      <mat-select (selectionChange)="onSelectCat($event.source.value)" [(value)]="_categoryId"
+                  formControlName="category">
+        <mat-option *ngFor="let category of categories" [value]="category.id">
           {{category.name}}
         </mat-option>
       </mat-select>
@@ -13,8 +14,8 @@
   <div [ngClass]="{'col-sm-6': horizontalFields}">
     <mat-form-field class="full-width-field" *ngIf="subCategories">
       <mat-label>Unterkategorie wählen</mat-label>
-      <mat-select (selectionChange)="onSelectSubCat($event)">
-        <mat-option *ngFor="let subCategory of subCategories" [value]="subCategory">
+      <mat-select (selectionChange)="onSelectSubCat($event.source.value)" formControlName="subCategory">
+        <mat-option *ngFor="let subCategory of subCategories" [value]="subCategory.id">
           {{subCategory.name}}
         </mat-option>
       </mat-select>

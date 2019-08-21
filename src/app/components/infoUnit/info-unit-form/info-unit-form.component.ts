@@ -1,5 +1,5 @@
 import {Component, OnInit, Input} from '@angular/core';
-import {FormGroup, FormBuilder, FormControl, Validators} from '@angular/forms';
+import {FormGroup, FormBuilder, FormControl, Validators, FormArray} from '@angular/forms';
 import {InformationUnit} from '@app/core/models';
 import {InfoUnitService} from '@app/core/services';
 
@@ -9,20 +9,26 @@ import {InfoUnitService} from '@app/core/services';
   styleUrls: ['./info-unit-form.component.scss']
 })
 export class InfoUnitFormComponent implements OnInit {
+
   private _infoUnit: InformationUnit;
   formGroup: FormGroup;
   formGroup100: FormGroup;
   formGroup150: FormGroup;
+  formGroup200: FormGroup;
   cost1 = null;
   cost2 = null;
 
+  partnerPanelState = false;
+  preRegistrationPanelState = false;
+  detailsRegistrationPanelState = false;
+
   @Input()
   set informationUnit(infoUnit: InformationUnit) {
-
     if (infoUnit) {
       this.createInitialForm();
       this._infoUnit = infoUnit;
       this.updateForm(infoUnit);
+      this.checkInfoUnitStatus(infoUnit.status);
     }
   }
 
@@ -42,34 +48,44 @@ export class InfoUnitFormComponent implements OnInit {
   onChangeCost2(cost) {
     this.cost2 = cost;
   }
-  //
-  // onSelectCategory(category) {
-  //   console.log('category', category);
-  //   this.createInitialForm();
-  //   this.updateForm({...this._infoUnit, category: category.id});
-  // }
-  //
-  // onSelectSubCategory(subCategory) {
-  //   console.log('subCategory', subCategory);
-  // }
 
   createInitialForm() {
     this.formGroup100 = this.fb.group({
-      category: [''],
-      refObjectId: ['', Validators.required]
+      id: [null],
+      category: [null, Validators.required],
+      refObjectId: [null, Validators.required],
+      prePaid: [null, Validators.requiredTrue],
+      subCategory: [null]
     });
 
     this.formGroup150 = this.fb.group({
-      id: [''],
-      name: ['', Validators.required],
-      strasse: [''],
-      hausnummer: [''],
-      plz: [''],
-      ort: [''],
-      telefonnummer: [''],
-      email: [''],
-      website: [''],
-      kontaktperson: ['']
+      partnerId: [null, Validators.required],
+      partner: this.fb.group({
+        id: [null],
+        name: [null, Validators.required],
+        strasse: [null],
+        hausnummer: [null],
+        plz: [null],
+        ort: [null],
+        telefonnummer: [null],
+        email: [null],
+        website: [null],
+        kontaktperson: [null]
+      })
+    });
+
+    this.formGroup200 = this.formGroup = this.fb.group({
+      billNumber: [null, Validators.required],
+      date: [null, Validators.required],
+      positions: this.fb.array([
+        this.fb.group({
+          konto: [null, Validators.required],
+          netto: [null, Validators.required],
+          taxRate: [null, Validators.required],
+          cost1: [null, Validators.required],
+          cost2: [null, Validators.required]
+        })
+      ])
     });
 
     this.formGroup = this.fb.group({
@@ -144,12 +160,32 @@ export class InfoUnitFormComponent implements OnInit {
       }
     }
 
-    this.formGroup.patchValue(infoUnit);
+    this.formGroup100.patchValue(infoUnit);
+    this.formGroup150.patchValue(infoUnit);
+    this.formGroup200.patchValue(infoUnit);
+  }
+
+  checkInfoUnitStatus(status) {
+    if (status < 100) {
+      this.preRegistrationPanelState = true;
+      this.partnerPanelState = false;
+      this.detailsRegistrationPanelState = false;
+    }
+    if ((100 <= status) && (status < 150)) {
+      this.preRegistrationPanelState = false;
+      this.partnerPanelState = true;
+      this.detailsRegistrationPanelState = false;
+    }
+    if ((150 <= status) && (status < 200)) {
+      this.preRegistrationPanelState = false;
+      this.partnerPanelState = false;
+      this.detailsRegistrationPanelState = true;
+    }
   }
 
   addNewPartner() {
     this.formGroup150.reset();
-    // this.formGroup.controls.partner.setValue('id', '');
+    this.partnerPanelState = true;
   }
 
   getValue(path) {
@@ -161,7 +197,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   getFormValues() {
-    return this.formGroup.value;
+    return {...this.formGroup100.value, partner: this.formGroup150.value, accounting: this.formGroup200.value};
   }
 
   resetForm() {
@@ -172,25 +208,68 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   setPartner(partner) {
-    this.formGroup150.patchValue(partner);
+    this.formGroup150.controls.partner.patchValue(partner);
+  }
+
+  validateAllFormFields(formGroup: FormGroup) {
+    Object.keys(formGroup.controls).forEach(field => {
+      const control = formGroup.get(field);
+      if (control instanceof FormArray) {
+        for (const control1 of control.controls) {
+          if (control1 instanceof FormControl) {
+            control1.markAsTouched({onlySelf: true});
+          }
+          if (control1 instanceof FormGroup) {
+            this.validateAllFormFields(control1);
+          }
+        }
+      }
+      if (control instanceof FormControl) {
+        control.markAsTouched({onlySelf: true});
+      }
+      // This if for situation when control is a FormGroup
+      // else if (control instanceof FormGroup) {
+      //   this.validateAllFormFields(control);
+      // }
+    });
   }
 
   proceed(status) {
-    this.infoUnitService.proceed(this.getFormValues(), status).subscribe();
-  }
-
-  // catSelected(category) {
-  //   console.log('category', category);
-  //   this.createInitialForm();
-  //   this.updateForm({ ...this._infoUnit,  category: category.id });
-  // }
-
-  submitForm() {
-    // if (this.formGroup.invalid) {
-    //   return;
-    // }
-
-    console.log('this.formGroup.value', this.formGroup.value);
-    // Object.assign(this._infoUnit, this.formGroup.value);
+    if (status === 100) {
+      if (this.formGroup100.valid) {
+        this.infoUnitService.proceed(this.getFormValues(), status).subscribe();
+      } else {
+        this.preRegistrationPanelState = true;
+        this.validateAllFormFields(this.formGroup100);
+      }
+    } else if (status === 150) {
+      if (this.formGroup100.valid && this.formGroup150.valid) {
+        this.infoUnitService.proceed(this.getFormValues(), status).subscribe();
+      } else {
+        if (this.formGroup100.invalid) {
+          this.preRegistrationPanelState = true;
+          this.validateAllFormFields(this.formGroup100);
+        }
+        if (this.formGroup150.invalid) {
+          this.validateAllFormFields(this.formGroup150);
+        }
+      }
+    } else if (status === 200) {
+      if (this.formGroup100.valid && this.formGroup150.valid && this.formGroup200.valid) {
+        this.infoUnitService.proceed(this.getFormValues(), status).subscribe();
+      } else {
+        if (this.formGroup100.invalid) {
+          this.preRegistrationPanelState = true;
+          this.validateAllFormFields(this.formGroup100);
+        }
+        if (this.formGroup150.invalid) {
+          this.validateAllFormFields(this.formGroup150);
+        }
+        if (this.formGroup200.invalid) {
+          this.detailsRegistrationPanelState = true;
+          this.validateAllFormFields(this.formGroup200);
+        }
+      }
+    }
   }
 }

@@ -5,7 +5,7 @@ import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-objec
 import {CostCenterSelectModule} from '@app/components/cost-center-select/cost-center-select.module';
 import {CategoriesSelectModule} from '@app/components/categories-select/categories-select.module';
 import {MatCheckboxModule, MatInputModule} from '@angular/material';
-import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {ReactiveFormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -13,7 +13,6 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
   ],
   imports: [
     CommonModule,
-    FormsModule,
     ReactiveFormsModule,
     MatCheckboxModule,
     MatInputModule,

@@ -18,7 +18,7 @@ export class RefObjEffects {
 
   updateRefObjects$ = createEffect(() => this.actions$.pipe(
     ofType(RefObjActions.RefObjectsUpdate),
-    map(({ refObject }) => RefObjActions.RefObjLoadSuccess({ refObject }))
+    map(({refObject}) => RefObjActions.RefObjLoadSuccess({refObject}))
   ));
 
   constructor(

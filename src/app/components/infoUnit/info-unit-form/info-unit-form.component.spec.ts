@@ -2,7 +2,7 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {InfoUnitFormComponent} from './info-unit-form.component';
 import {InfoUnitStatusStepperModule} from '@app/components/infoUnit/info-unit-status-stepper/info-unit-status-stepper.module';
-import {MatExpansionModule} from '@angular/material';
+import {MatExpansionModule, MatIconModule} from '@angular/material';
 import {PreRegistrationFormModule} from '@app/components/forms/pre-registration-form/pre-registration-form.module';
 import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
 import {PartnerFieldsModule} from '@app/components/forms/partner-fields/partner-fields.module';
@@ -21,6 +21,7 @@ describe('InfoUnitFormComponent', () => {
       imports: [
         HttpClientModule,
         MatExpansionModule,
+        MatIconModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         InfoUnitStatusStepperModule,
         PreRegistrationFormModule,
