@@ -8,7 +8,8 @@ import {ConfirmDialogComponent} from '@app/components/confirm-dialog/confirm-dia
 })
 export class ConfirmDialogService {
 
-  constructor(private dialog: MatDialog) { }
+  constructor(private dialog: MatDialog) {
+  }
 
   open(title) {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
@@ -21,7 +22,7 @@ export class ConfirmDialogService {
 
   afterConfirm(title, action) {
     return this.open(title).pipe(
-      filter( toDelete => toDelete),
+      filter(toDelete => toDelete),
       switchMap(action)
     );
   }

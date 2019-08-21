@@ -24,7 +24,7 @@ export class PartnerFieldsContainer implements OnInit {
         startWith(this.form.get('id').value)
       )
     ).pipe(
-      switchMap( ([name, id]) => this.store.select(getPartnersNameExists, { name, id} ))
+      switchMap(([name, id]) => this.store.select(getPartnersNameExists, {name, id}))
     );
 
     this.nameExists$.subscribe(result => this.onChangeName.emit(result));

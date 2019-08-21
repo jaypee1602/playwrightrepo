@@ -9,9 +9,9 @@ import {RefObject, NodeTypeIds} from '@app/core/models';
 export class RefObjectNode implements OnInit {
   rootNodeType = NodeTypeIds.RefRoot;
   refObjectTypes = [
-    { label: 'Enterprise', id: NodeTypeIds.RefEnterprise},
-    { label: 'Person', id: NodeTypeIds.RefPerson},
-    { label: 'Estate', id: NodeTypeIds.RefEstate}
+    {label: 'Enterprise', id: NodeTypeIds.RefEnterprise},
+    {label: 'Person', id: NodeTypeIds.RefPerson},
+    {label: 'Estate', id: NodeTypeIds.RefEstate}
   ];
 
 
@@ -28,7 +28,7 @@ export class RefObjectNode implements OnInit {
     if (child.id) {
       child.deleted = true;
     } else {
-      this.refObject.children = this.refObject.children.filter( refObj => refObj !== child);
+      this.refObject.children = this.refObject.children.filter(refObj => refObj !== child);
     }
   }
 }

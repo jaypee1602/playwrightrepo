@@ -9,7 +9,7 @@ import {
   MatNativeDateModule,
   MatSelectModule
 } from '@angular/material';
-import {FormsModule} from '@angular/forms';
+import {ReactiveFormsModule} from '@angular/forms';
 import {CostCenterSelectModule} from '@app/components/cost-center-select/cost-center-select.module';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 
@@ -22,7 +22,7 @@ describe('DetailsRegistrationFormComponent', () => {
       declarations: [DetailsRegistrationFormComponent],
       imports: [
         BrowserAnimationsModule,
-        FormsModule,
+        ReactiveFormsModule,
         MatInputModule,
         MatDatepickerModule,
         MatDividerModule,

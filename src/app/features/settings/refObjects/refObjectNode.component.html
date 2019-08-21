@@ -25,10 +25,10 @@
   <do-button type="add" (click)="addChild()" class="node-btn node-add-btn"></do-button>
 </mat-card>
 <ul class="node-list">
-    <li *ngFor="let child of refObject.children">
-        <do-button type="delete" (click)="removeChild(child)" class="node-btn node-delete-btn"></do-button>
-        <do-refobj-node
-            [refObject]="child"
-        ></do-refobj-node>
-    </li>
+  <li *ngFor="let child of refObject.children">
+    <do-button type="delete" (click)="removeChild(child)" class="node-btn node-delete-btn"></do-button>
+    <do-refobj-node
+      [refObject]="child"
+    ></do-refobj-node>
+  </li>
 </ul>

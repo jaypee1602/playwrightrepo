@@ -1,10 +1,10 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {ReactiveFormsModule} from '@angular/forms';
 import {
   MatButtonModule,
   MatCardModule,
-  MatExpansionModule,
+  MatExpansionModule, MatIconModule, MatTooltipModule,
 } from '@angular/material';
 import {InfoUnitFormComponent} from './info-unit-form.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
@@ -26,11 +26,12 @@ import {InfoUnitStatusStepperModule} from '@app/components/infoUnit/info-unit-st
   ],
   imports: [
     CommonModule,
-    FormsModule,
     ReactiveFormsModule,
     MatButtonModule,
+    MatIconModule,
     MatExpansionModule,
     MatCardModule,
+    MatTooltipModule,
     CardViewModule,
     InfoUnitForwardModule,
     PreRegistrationFormModule,

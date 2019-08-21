@@ -1,5 +1,5 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {FormGroup} from '@angular/forms';
+import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
 
 @Component({
   selector: 'do-details-registration-form',
@@ -7,6 +7,7 @@ import {FormGroup} from '@angular/forms';
   styleUrls: ['./details-registration-form.component.scss']
 })
 export class DetailsRegistrationFormComponent implements OnInit {
+
   cost1;
   cost2;
 
@@ -14,7 +15,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
     netto: 0,
     ust: 0
   };
-  positions = [{cost1: null, cost2: null, taxRate: null, netto: 0, konto: null}];
+
   taxList = [
     {rate: 0.2, label: '20%'},
     {rate: 0.05, label: '5%'}
@@ -25,8 +26,23 @@ export class DetailsRegistrationFormComponent implements OnInit {
     {value: '8000-8010', label: 'some value2', id: 2}
   ];
 
-  @Input()
-  public formGroup: FormGroup;
+  _formGroup: FormGroup;
+
+  @Input() set formGroup(formGroup: FormGroup) {
+    if (formGroup) {
+      this._formGroup = formGroup;
+
+      this._formGroup.get('positions').valueChanges
+        .subscribe(value => {
+          this.summ = value.reduce((summ, {netto, taxRate}) => {
+            return {
+              netto: summ.netto + netto,
+              ust: summ.ust + netto * taxRate
+            };
+          }, {netto: 0, ust: 0});
+        });
+    }
+  }
 
   @Input()
   set defaultCost1(cost: any) {
@@ -39,32 +55,41 @@ export class DetailsRegistrationFormComponent implements OnInit {
   }
 
   setDefaultCost(cost, name) {
+    if (!cost) {
+      return;
+    }
     this[name] = cost;
-    if (this.positions.length === 1) {
-      this.positions[0][name] = cost;
+    if ((this._formGroup.get('positions') as FormArray).length === 1) {
+      this.setValue(name, cost);
     }
   }
 
-  constructor() {
+  constructor(private fb: FormBuilder) {
   }
 
   ngOnInit() {
   }
 
+  setValue(key, value) {
+    (this._formGroup.controls.positions as FormArray).at(0).patchValue({[key]: value});
+  }
+
   removePosition(index) {
-    this.positions.splice(index, 1);
+    (this._formGroup.get('positions') as FormArray).removeAt(index);
   }
 
-  addPosition() {
-    this.positions.push({cost1: this.cost1, cost2: this.cost2, taxRate: null, netto: 0, konto: null});
+  createPosition(): FormGroup {
+    return this.fb.group({
+      konto: [null, Validators.required],
+      netto: [null, Validators.required],
+      taxRate: [null, Validators.required],
+      cost1: [null, Validators.required],
+      cost2: [null, Validators.required]
+    });
   }
 
-  calcSum() {
-    this.summ = this.positions.reduce((summ, {netto, taxRate}) => {
-      summ.netto += netto;
-      summ.ust += netto * taxRate;
-      return summ;
-    }, {netto: 0, ust: 0});
+  addPosition(): void {
+    (this._formGroup.get('positions') as FormArray).push(this.createPosition());
   }
 
 }

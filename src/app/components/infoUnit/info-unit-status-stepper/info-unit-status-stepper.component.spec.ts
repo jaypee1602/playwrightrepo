@@ -1,6 +1,8 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { InfoUnitStatusStepperComponent } from './info-unit-status-stepper.component';
+import {InfoUnitStatusStepperComponent} from './info-unit-status-stepper.component';
+import {MatStepperModule} from '@angular/material';
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 
 describe('InfoUnitStatusStepperComponent', () => {
   let component: InfoUnitStatusStepperComponent;
@@ -8,9 +10,13 @@ describe('InfoUnitStatusStepperComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ InfoUnitStatusStepperComponent ]
+      declarations: [InfoUnitStatusStepperComponent],
+      imports: [
+        BrowserAnimationsModule,
+        MatStepperModule
+      ]
     })
-    .compileComponents();
+      .compileComponents();
   }));
 
   beforeEach(() => {

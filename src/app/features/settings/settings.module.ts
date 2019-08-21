@@ -4,8 +4,7 @@ import {SettingsRefObjModule} from './refObjects/refObjects.module';
 import {PartnersModule} from '@app/features/settings/partners/partners.module';
 
 @NgModule({
-  declarations: [
-  ],
+  declarations: [],
   imports: [
     SettingsRoutingModule,
     SettingsRefObjModule,

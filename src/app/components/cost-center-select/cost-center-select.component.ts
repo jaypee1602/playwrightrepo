@@ -1,4 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {FormGroup} from '@angular/forms';
 
 @Component({
   selector: 'do-cost-center-select',
@@ -10,6 +11,8 @@ export class CostCenterSelectComponent implements OnInit {
   @Input() costLists: any;
   @Input() selectedCostId: number;
   @Input() title: string;
+  @Input() formGroup: FormGroup;
+  @Input() controlName: string;
 
   @Output() onSelectCost = new EventEmitter<number>();
 

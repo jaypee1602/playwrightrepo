@@ -1,5 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {Partner} from '@app/core/models';
+import {FormGroup} from '@angular/forms';
 
 @Component({
   selector: 'do-partners-select',
@@ -15,17 +16,22 @@ export class PartnersSelectComponent implements OnInit {
     this.partnersAll = partners;
     this.setSelectedPartner();
   };
+
   @Input() set selectedPartnerId(id: string) {
     this.selectedId = id;
     this.setSelectedPartner();
   }
+
   @Input() isLoading: boolean;
+
+  @Input() formGroup: FormGroup;
 
   @Output() onSelect = new EventEmitter<Partner>();
 
   setSelectedPartner() {
-    this.selectedPartner =  this.partnersAll.find(partner => partner.id === this.selectedId);
+    this.selectedPartner = this.partnersAll.find(partner => partner.id === this.selectedId);
   }
+
   constructor() {
   }
 

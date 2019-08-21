@@ -3,6 +3,7 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 import {CategoriesSelectComponent} from './categories-select.component';
 import {MatSelectModule} from '@angular/material';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {ReactiveFormsModule} from '@angular/forms';
 
 describe('CategoriesSelectComponent', () => {
   let component: CategoriesSelectComponent;
@@ -13,6 +14,7 @@ describe('CategoriesSelectComponent', () => {
       declarations: [CategoriesSelectComponent],
       imports: [
         BrowserAnimationsModule,
+        ReactiveFormsModule,
         MatSelectModule
       ]
     })

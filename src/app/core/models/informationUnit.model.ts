@@ -4,7 +4,7 @@ import {Accounting} from './accounting.model';
 
 export interface InformationUnit {
   id: number;
-  status: string;
+  status: number;
   category: string;
   subCategory: string;
   description: string;

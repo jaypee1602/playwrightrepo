@@ -2,13 +2,14 @@
 
   <do-info-unit-status-stepper [status]="_infoUnit.status"></do-info-unit-status-stepper>
 
-  <mat-expansion-panel [expanded]="_infoUnit.status < 100">
+  <mat-expansion-panel
+    [expanded]="preRegistrationPanelState"
+    (opened)="preRegistrationPanelState = true"
+    (closed)="preRegistrationPanelState = false">
     <mat-expansion-panel-header>
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5>Vorerfassung</h5>
-        <button mat-raised-button
-                (click)="proceed(100)"
-                color="primary">
+        <button mat-raised-button (click)="proceed(100)" color="primary">
           Proceed
         </button>
       </mat-panel-title>
@@ -20,43 +21,46 @@
     ></do-pre-registration-form>
   </mat-expansion-panel>
 
-  <mat-expansion-panel [expanded]="false">
+  <mat-expansion-panel
+    [expanded]="partnerPanelState"
+    (opened)="partnerPanelState = true"
+    (closed)="partnerPanelState = false">
     <mat-expansion-panel-header>
       <mat-panel-title (click)="$event.stopPropagation()">
-        <h5>
-          <span>Vertragspartner</span>
-        </h5>
-        <do-partners-select-container
-          [selectedPartnerId]="formGroup150.controls.id.value"
-          (onSelect)="setPartner($event)"
+        <h5>Vertragspartner</h5>
+        <do-partners-select-container class="partner-select"
+                                      [selectedPartnerId]="formGroup150.controls.partnerId.value"
+                                      (onSelect)="setPartner($event)"
+                                      [formGroup]="formGroup150"
         ></do-partners-select-container>
-        <button mat-raised-button (click)="addNewPartner()" color="primary">
-          +
+        <button mat-icon-button (click)="addNewPartner()" matTooltip="Add Partner" class="collapse-btn">
+          <mat-icon>add</mat-icon>
         </button>
-        <button mat-raised-button
-                (click)="proceed(150)"
-                color="primary">
+        <button mat-raised-button (click)="proceed(150)" color="primary">
           Proceed
         </button>
       </mat-panel-title>
     </mat-expansion-panel-header>
-    <do-partner-fields-container [formGroup]="formGroup.controls.partner"></do-partner-fields-container>
+    <do-partner-fields-container [formGroup]="formGroup150.controls.partner"></do-partner-fields-container>
   </mat-expansion-panel>
 
-  <mat-expansion-panel [expanded]="(100 <= _infoUnit.status) && (_infoUnit.status < 200)">
+  <mat-expansion-panel
+    [expanded]="detailsRegistrationPanelState"
+    (opened)="detailsRegistrationPanelState = true"
+    (closed)="detailsRegistrationPanelState = false">
     <mat-expansion-panel-header>
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5>Detailerfassung</h5>
+        <button mat-raised-button (click)="proceed(200)" color="primary">
+          Proceed
+        </button>
       </mat-panel-title>
     </mat-expansion-panel-header>
     <do-details-registration-form
-      [formGroup]="formGroup.controls.accounting"
+      [formGroup]="formGroup200"
       [defaultCost1]="cost1"
       [defaultCost2]="cost2"
     ></do-details-registration-form>
-    <button mat-raised-button (click)="proceed(200)">
-      Proceed
-    </button>
   </mat-expansion-panel>
 
 </ng-container>

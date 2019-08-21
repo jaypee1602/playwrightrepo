@@ -5,21 +5,21 @@
 
 <div class="form-buttons">
   <button *ngIf="!formGroup.controls.id.value"
-    mat-raised-button
-    color="primary"
-    (click)="upsertPartner()"
-    [disabled]="!formGroup.valid || isNameExist">
+          mat-raised-button
+          color="primary"
+          (click)="upsertPartner()"
+          [disabled]="!formGroup.valid || isNameExist">
     Add partner
   </button>
   <ng-container *ngIf="formGroup.controls.id.value">
     <button mat-raised-button
-      color="primary"
-      (click)="upsertPartner()"
-      [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist">
+            color="primary"
+            (click)="upsertPartner()"
+            [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist">
       Save
     </button>
     <button mat-raised-button
-      (click)="resetForm()">
+            (click)="resetForm()">
       Cancel
     </button>
   </ng-container>

@@ -1,6 +1,6 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { InfoUnitStatusStepperComponent } from './info-unit-status-stepper.component';
+import {NgModule} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {InfoUnitStatusStepperComponent} from './info-unit-status-stepper.component';
 import {MatStepperModule} from '@angular/material';
 
 @NgModule({
@@ -15,4 +15,5 @@ import {MatStepperModule} from '@angular/material';
     InfoUnitStatusStepperComponent
   ]
 })
-export class InfoUnitStatusStepperModule { }
+export class InfoUnitStatusStepperModule {
+}

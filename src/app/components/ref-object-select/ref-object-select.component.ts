@@ -1,5 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {RefObject} from '@app/core/models';
+import {FormGroup} from '@angular/forms';
 
 @Component({
   selector: 'do-ref-object-select',
@@ -13,6 +14,9 @@ export class RefObjectSelectComponent implements OnInit {
 
   @Output()
   onSelectRefObject = new EventEmitter<RefObject>();
+
+  @Input()
+  public formGroup: FormGroup;
 
   constructor() {
   }

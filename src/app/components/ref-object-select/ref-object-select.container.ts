@@ -4,6 +4,7 @@ import {getRefObjectsAll} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {RefObjectsState} from '@app/core/entities/refObjects';
 import {Observable} from 'rxjs';
+import {FormBuilder, FormGroup} from '@angular/forms';
 
 @Component({
   selector: 'do-ref-object-select-container',
@@ -12,6 +13,7 @@ import {Observable} from 'rxjs';
 export class RefObjectSelectContainer implements OnInit {
 
   refObjects$: Observable<RefObject[]>;
+  _formGroup: FormGroup;
 
   @Input()
   selectedId: number;
@@ -19,8 +21,20 @@ export class RefObjectSelectContainer implements OnInit {
   @Output()
   onSelectRefObject = new EventEmitter<RefObject>();
 
-  constructor(private store: Store<RefObjectsState>) {
+  @Input() set formGroup(formGroup: FormGroup) {
+    if (formGroup) {
+      this._formGroup = formGroup;
+    }
+  }
+
+  constructor(
+    private store: Store<RefObjectsState>,
+    private fb: FormBuilder
+  ) {
     this.refObjects$ = this.store.select(getRefObjectsAll);
+    this._formGroup = this.fb.group({
+      refObjectId: ['']
+    });
   }
 
   ngOnInit() {

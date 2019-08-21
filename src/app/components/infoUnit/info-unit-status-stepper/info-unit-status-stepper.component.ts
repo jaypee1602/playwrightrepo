@@ -1,41 +1,41 @@
 import {Component, Input, OnInit} from '@angular/core';
 
+export enum Steps {
+  PreRegistration = 0,
+  Partners = 1,
+  DetailsRegistration = 2
+}
+
 @Component({
   selector: 'do-info-unit-status-stepper',
   templateUrl: './info-unit-status-stepper.component.html',
   styleUrls: ['./info-unit-status-stepper.component.scss']
 })
 export class InfoUnitStatusStepperComponent implements OnInit {
-  step;
 
-  get status() {
-    return this.step;
-  }
+  isLinear = false;
+  currentStep: number;
 
   @Input() set status(status) {
-    console.log('status', status);
-
-      switch (true) {
-        case status < 100:
-          this.step = 0;
-          break;
-        case status < 150:
-          this.step = 1;
-          break;
-        case status < 200:
-          this.step = 2;
-          break;
-        default: this.step = 0;
-      }
-
-
-    console.log('step', this.step);
+    switch (true) {
+      case status < 100:
+        this.currentStep = Steps.PreRegistration;
+        break;
+      case status < 150:
+        this.currentStep = Steps.Partners;
+        break;
+      case status < 200:
+        this.currentStep = Steps.DetailsRegistration;
+        break;
+      default:
+        this.currentStep = Steps.PreRegistration;
+    }
   }
 
-  constructor() {}
+  constructor() {
+  }
 
   ngOnInit() {
   }
-
 
 }

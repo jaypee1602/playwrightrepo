@@ -2,6 +2,7 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {CostCenterSelectComponent} from './cost-center-select.component';
 import {MatSelectModule} from '@angular/material';
+import {ReactiveFormsModule} from '@angular/forms';
 
 describe('CostCenterSelectComponent', () => {
   let component: CostCenterSelectComponent;
@@ -11,6 +12,7 @@ describe('CostCenterSelectComponent', () => {
     TestBed.configureTestingModule({
       declarations: [CostCenterSelectComponent],
       imports: [
+        ReactiveFormsModule,
         MatSelectModule
       ]
     })

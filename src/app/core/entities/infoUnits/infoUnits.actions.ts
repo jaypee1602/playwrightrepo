@@ -23,7 +23,7 @@ export const InfoUnitDelete = createAction(
 
 export const InfoUnitUpdate = createAction(
   '[InformationUnits Entity] Update',
-  props<{ infoUnit: InformationUnit}>()
+  props<{ infoUnit: InformationUnit }>()
 );
 
 
