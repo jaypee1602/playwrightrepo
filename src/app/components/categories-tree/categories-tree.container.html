@@ -1,0 +1,5 @@
+<do-categories-tree
+  [selectedId]="selectedId"
+  [categories]="categories$ | async"
+  (selectedCategory)="selectedCategory.emit($event)">
+</do-categories-tree>

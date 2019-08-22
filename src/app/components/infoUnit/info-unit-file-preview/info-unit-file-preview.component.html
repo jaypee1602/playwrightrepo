@@ -1,0 +1,17 @@
+<div class="preview-controls">
+  <button mat-icon-button color="primary" (click)="previewMode.emit()">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+  <div class="nav-controls">
+    <button mat-icon-button color="primary" (click)="previous.emit()">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    <button mat-icon-button color="primary" (click)="next.emit()">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+  </div>
+</div>
+
+<do-file-preview
+  [url]="previewFileUrl"
+></do-file-preview>

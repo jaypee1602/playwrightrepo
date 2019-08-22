@@ -1,22 +1,27 @@
-import { Injectable, Injector, LOCALE_ID } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
-import { Workspace } from '../models/workspace.model';
-import { environment } from '../../../environments/environment';
-import { RefObject } from '../models/refObject.model';
-import { LOCALE_CATEGORIES, BASE_ASSET_URL } from '../../constants';
-import { Category } from '../models/category.model';
+import {Injectable, Injector, LOCALE_ID} from '@angular/core';
+import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
+import {Store} from '@ngrx/store';
+import {State} from '@app/core/store';
+import {Observable, zip} from 'rxjs';
+import {map} from 'rxjs/operators';
+import * as AuthSelectors from '@app/core/store/auth/auth.selectors';
+import {environment} from '../../../environments/environment';
+import {RefObject, Category, InformationUnit, Partner, Workspace, User} from '@app/core/models';
+import {LOCALE_CATEGORIES, BASE_ASSET_URL} from '../../constants';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ApiService {
+  token: string;
 
   constructor(
     private http: HttpClient,
-    private injector: Injector
-  ) { }
+    private injector: Injector,
+    private store: Store<State>
+  ) {
+    this.store.select(AuthSelectors.selectToken).subscribe(token => this.token = token);
+  }
 
   login(username: string, password: string) {
     const httpOptions = {
@@ -28,7 +33,7 @@ export class ApiService {
     return this.http
       .post<any>(
         environment.api.tokensApi,
-        { username, password },
+        {username, password},
         httpOptions
       );
   }
@@ -51,6 +56,98 @@ export class ApiService {
       .get<Category[]>(
         `${BASE_ASSET_URL}${locale}/${filename}`
       );
+  }
+
+  getInformationUnitsForStatusRange(min: number, max: number): Observable<InformationUnit[]> {
+    const httpParams = new HttpParams()
+      .set('minStatus', min.toString())
+      .set('maxStatus', max.toString());
+
+    const httpOptions = {
+      params: httpParams
+    };
+    return this.http.get<InformationUnit>(environment.api.informationUnitsApi, httpOptions).pipe(
+      map((data: any) => data.informationUnits)
+    );
+  }
+
+  getFileDataStreamUrl(id: string | number) {
+    return `${environment.api.filesApi}/${id}/download?auth_token=${this.token}`;
+  }
+
+  getPartners(): Observable<Partner[]> {
+    return this.http.get<Partner[]>(environment.api.partyApi)
+      .pipe(map((data: any) => data.partners));
+  }
+
+  upsertPartner(partner): Observable<Partner> {
+    return partner.id ? this.updatePartner(partner) : this.createPartner(partner);
+  }
+
+  createPartner(partner): Observable<Partner> {
+    return this.http.post<Partner>(environment.api.partyApi, partner)
+      .pipe(map((data: any) => data.partner));
+  }
+
+  updatePartner(partner): Observable<Partner> {
+    return this.http.put<Partner>(environment.api.partyApi + '/' + partner.id, partner)
+      .pipe(map((data: any) => data.partner));
+  }
+
+  deletePartner(partnerId: number) {
+    return this.http.delete(environment.api.partyApi + '/' + partnerId);
+  }
+
+  deleteInfoUnit(infoUnitId: number) {
+    return this.http.delete(environment.api.informationUnitsApi + '/' + infoUnitId);
+  }
+
+  updateInfoUnit(infoUnit: Partial<InformationUnit>): Observable<InformationUnit> {
+    const {id, ...fields} = infoUnit;
+    return this.http.put<InformationUnit>(environment.api.informationUnitsApi + '/' + id, fields)
+      .pipe(map((data: any) => data.informationUnit));
+  }
+
+  commentInfoUnit(id: number, note: string): Observable<InformationUnit> {
+    const httpParams = new HttpParams()
+      .set('note', note);
+
+    const httpOptions = {
+      params: httpParams
+    };
+    return this.http.put<InformationUnit>(environment.api.informationUnitsApi + '/' + id, null, httpOptions)
+      .pipe(map((data: any) => data.informationUnit));
+  }
+
+  uploadFile(data: any) {
+    const {file, categoryId, refObjectId, subCategoryId} = data;
+    const fd = new FormData();
+
+    fd.append('file', file, file.name);
+    fd.append('source', 'Upload');
+    if (categoryId) {
+      fd.append('category', categoryId);
+    }
+    if (subCategoryId) {
+      fd.append('subCategory', subCategoryId);
+    }
+    if (refObjectId) {
+      fd.append('refObjectId', refObjectId.toString());
+    }
+
+    return this.http.post(environment.api.filesApi, fd);
+  }
+
+  uploadFiles(data: any) {
+    const {files, categoryId, refObjectId, subCategoryId} = data;
+    const uploads = [...files].map(file => this.uploadFile({file, categoryId, refObjectId, subCategoryId}));
+    return zip(...uploads);
+  }
+
+  getAllUsers(): Observable<User[]> {
+    return this.http.get<User[]>(environment.api.usersApi).pipe(
+      map((data: any) => data.users)
+    );
   }
 }
 

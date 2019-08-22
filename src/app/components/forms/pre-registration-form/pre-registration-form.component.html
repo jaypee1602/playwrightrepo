@@ -1,0 +1,41 @@
+<div class="row" *ngIf="formGroup" [formGroup]="formGroup">
+  <div class="col-sm-2">
+    <do-ref-object-select-container
+      (onSelectRefObject)="setValue('refObjectId', $event.id)"
+      [selectedId]="formGroup.controls.refObjectId.value"
+      [formGroup]="formGroup"
+    ></do-ref-object-select-container>
+  </div>
+  <div class="col-sm-2">
+    <do-cost-center-select-container
+      title="KoSt1"
+      (onSelectCost)="onChangeCost1.emit($event)"
+    ></do-cost-center-select-container>
+  </div>
+  <div class="col-sm-2">
+    <do-cost-center-select-container
+      title="KoSt2"
+      (onSelectCost)="onChangeCost2.emit($event)"
+    ></do-cost-center-select-container>
+  </div>
+  <div class="col-sm-2">
+    <mat-label>Ist bezahlt</mat-label>
+    <div>
+      <mat-checkbox
+        color="primary"
+        formControlName="prePaid"
+        (change)="setValue('prePaid', $event.checked)">
+        {{formGroup.controls.prePaid.value ? 'ja' : 'nein'}}
+      </mat-checkbox>
+    </div>
+  </div>
+  <div class="col-sm-4">
+    <do-categories-select-container
+      [categoryId]="formGroup.controls.category.value"
+      [horizontalFields]="true"
+      (onSelectCategory)="onChangeCategory.emit($event)"
+      (onSelectSubCategory)="onChangeSubCategory.emit($event)"
+      [formGroup]="formGroup"
+    ></do-categories-select-container>
+  </div>
+</div>

@@ -1,14 +1,14 @@
-import { Injectable } from '@angular/core';
-import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { map, catchError, exhaustMap, tap } from 'rxjs/operators';
-import { ApiService, StoreService } from '../../services';
+import {Injectable} from '@angular/core';
+import {Actions, createEffect, ofType} from '@ngrx/effects';
+import {map, catchError, exhaustMap, tap} from 'rxjs/operators';
+import {ApiService, StoreService} from '../../services';
 import * as AuthActions from './auth.actions';
-import { of } from 'rxjs';
-import { Router } from '@angular/router';
-import { select, Store } from '@ngrx/store';
-import { State } from '../index';
-import { selectRedirectUrl } from './auth.selectors';
-import { routesList } from '../../../constants';
+import {of} from 'rxjs';
+import {Router} from '@angular/router';
+import {select, Store} from '@ngrx/store';
+import {State} from '../index';
+import {selectRedirectUrl} from './auth.selectors';
+import {routesList} from '../../../constants';
 
 
 @Injectable()
@@ -18,7 +18,7 @@ export class AuthEffects {
     ofType(AuthActions.loginStart),
     exhaustMap(({username, password}) => {
       return this.apiService.login(username, password).pipe(
-        map((payload => {
+        map(payload => {
           if (payload.token) {
             return AuthActions.loginSuccess(payload);
           }
@@ -27,7 +27,7 @@ export class AuthEffects {
         catchError((error) => {
           return of(AuthActions.loginFailure({error: error.message}));
         })
-      ));
+      );
     })
   ));
 
@@ -42,28 +42,29 @@ export class AuthEffects {
   redirectAfterLoginSuccess$ = createEffect(() => this.actions$.pipe(
     ofType(AuthActions.loginSuccess),
     tap(() => {
-        this.store.pipe(select(selectRedirectUrl)).subscribe(
+        this.store.pipe(
+          select(selectRedirectUrl)).subscribe(
           redirectUrl => {
-            const nextUrl = redirectUrl !== `/${routesList.login}` ? routesList.home : redirectUrl;
+            const nextUrl = !redirectUrl || redirectUrl === `/${routesList.login}` ? '' : redirectUrl;
             this.router.navigate([nextUrl]);
           }
         );
       }
-    )), { dispatch: false });
+    )), {dispatch: false});
 
   loginFailure$ = createEffect(() => this.actions$.pipe(
     ofType(AuthActions.loginFailure),
     tap(() => {
       this.router.navigate([routesList.login]);
     })
-  ),  { dispatch: false });
+  ), {dispatch: false});
 
   loginRedirect$ = createEffect(() => this.actions$.pipe(
     ofType(AuthActions.loginRedirect),
     tap(() => {
       this.router.navigate([routesList.login]);
     })
-  ),  { dispatch: false });
+  ), {dispatch: false});
 
 
   constructor(
@@ -72,6 +73,7 @@ export class AuthEffects {
     private store: Store<State>,
     private storeService: StoreService,
     private apiService: ApiService,
-  ) {}
+  ) {
+  }
 
 }

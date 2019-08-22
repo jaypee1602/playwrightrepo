@@ -1,0 +1,76 @@
+<ng-container *ngIf="_infoUnit">
+
+  <do-info-unit-status-stepper [status]="_infoUnit.status"></do-info-unit-status-stepper>
+
+  <mat-expansion-panel
+    [expanded]="preRegistrationPanelState"
+    (opened)="preRegistrationPanelState = true"
+    (closed)="preRegistrationPanelState = false">
+    <mat-expansion-panel-header>
+      <mat-panel-title (click)="$event.stopPropagation()">
+        <h5>Vorerfassung</h5>
+        <button mat-raised-button (click)="proceed(100)" color="primary">
+          Proceed
+        </button>
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+    <do-pre-registration-form
+      [formGroup]="formGroup100"
+      (onChangeCost1)="onChangeCost1($event)"
+      (onChangeCost2)="onChangeCost2($event)"
+    ></do-pre-registration-form>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel
+    [expanded]="partnerPanelState"
+    (opened)="partnerPanelState = true"
+    (closed)="partnerPanelState = false">
+    <mat-expansion-panel-header>
+      <mat-panel-title (click)="$event.stopPropagation()">
+        <h5>Vertragspartner</h5>
+        <do-partners-select-container
+          class="partner-select"
+          [selectedPartnerId]="formGroup150.controls.partnerId.value"
+          (onSelect)="setPartner($event)"
+          [formGroup]="formGroup150"
+        ></do-partners-select-container>
+        <button mat-icon-button (click)="addNewPartner()" matTooltip="Add Partner" class="collapse-btn">
+          <mat-icon>add</mat-icon>
+        </button>
+        <button mat-raised-button (click)="proceed(150)" color="primary">
+          Proceed
+        </button>
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+    <do-partner-fields-container
+      [formGroup]="formGroup150.controls.partner"
+      (onChangeName)="onChangePartnerName.emit($event)">
+    </do-partner-fields-container>
+  </mat-expansion-panel>
+
+  <mat-expansion-panel
+    [expanded]="detailsRegistrationPanelState"
+    (opened)="detailsRegistrationPanelState = true"
+    (closed)="detailsRegistrationPanelState = false">
+    <mat-expansion-panel-header>
+      <mat-panel-title (click)="$event.stopPropagation()">
+        <h5>Detailerfassung</h5>
+        <button mat-raised-button (click)="proceed(200)" color="primary">
+          Proceed
+        </button>
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+    <do-details-registration-form
+      [formGroup]="formGroup200"
+      [defaultCost1]="cost1"
+      [defaultCost2]="cost2"
+    ></do-details-registration-form>
+  </mat-expansion-panel>
+
+</ng-container>
+
+<div *ngIf="!_infoUnit" class="info-text">
+  <h5>
+    Wählen Sie einen Eintrag aus der Tabelle<br> um das entsprechende Dokument zu editieren
+  </h5>
+</div>

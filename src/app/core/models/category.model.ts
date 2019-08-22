@@ -1,5 +1,5 @@
 export interface Category {
-  name: string;
   id: string;
+  name: string;
   children: Category[];
 }
