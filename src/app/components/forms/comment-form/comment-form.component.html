@@ -1,0 +1,11 @@
+<mat-form-field class="full-width-field">
+  <mat-label>{{title}}</mat-label>
+  <textarea matInput
+            cdkTextareaAutosize
+            #autosize="cdkTextareaAutosize"
+            cdkAutosizeMinRows="1"
+            cdkAutosizeMaxRows="5"
+            [formControl]="note"
+            (change)="onCommentChange.emit($event)">
+  </textarea>
+</mat-form-field>

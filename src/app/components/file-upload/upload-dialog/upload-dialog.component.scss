@@ -1,0 +1,19 @@
+.upload-block {
+  margin: 10px 0 15px;
+  display: flex;
+  align-items: center;
+
+  input[type="file"] {
+    display: none;
+  }
+}
+
+.file-names {
+  flex: 1;
+  font-size: 14px;
+  padding-left: 15px;
+}
+
+.progress-holder {
+  min-height: 4px;
+}

@@ -1,0 +1,92 @@
+import {
+  createSelector,
+  createFeatureSelector,
+  combineReducers,
+  Action,
+} from '@ngrx/store';
+import {CategoriesActions, CategoriesReducer, CategoriesState, CategoriesEffects, CategoriesSelectors} from './categories';
+import {RefObjActions, RefObjectsReducer, RefObjectsState, RefObjEffects, RefObjectsSelectors} from './refObjects';
+import {InfoUnitsActions, InfoUnitsReducer, InfoUnitsState, InfoUnitsEffects, InfoUnitsSelectors} from './infoUnits';
+import {PartnersActions, PartnersReducer, PartnersState, PartnersEffects, PartnersSelectors} from './partners';
+import {UsersActions, UsersReducer, UsersState, UsersEffects, UsersSelectors} from './users';
+
+export interface EntityState {
+  categories: CategoriesState;
+  refObjects: RefObjectsState;
+  infoUnits: InfoUnitsState;
+  partners: PartnersState;
+  users: UsersState;
+}
+
+export function EntityReducer(state: EntityState, action: Action) {
+  return combineReducers({
+    categories: CategoriesReducer,
+    refObjects: RefObjectsReducer,
+    infoUnits: InfoUnitsReducer,
+    partners: PartnersReducer,
+    users: UsersReducer
+  })(state, action);
+}
+
+export const EntityEffects = [
+  CategoriesEffects,
+  RefObjEffects,
+  InfoUnitsEffects,
+  PartnersEffects,
+  UsersEffects
+];
+
+export const EntityActions = {
+  CategoriesActions,
+  RefObjActions,
+  InfoUnitsActions,
+  PartnersActions,
+  UsersActions
+};
+
+export const getEntityState = createFeatureSelector<EntityState>('entity');
+
+//--- Categories ---
+export const getCategoriesState = createSelector(getEntityState, (state: EntityState) => state.categories);
+
+export const getCategiesIds = createSelector(getCategoriesState, CategoriesSelectors.selectIds);
+export const getCategiesEntities = createSelector(getCategoriesState, CategoriesSelectors.selectEntities);
+export const getCategiesAll = createSelector(getCategoriesState, CategoriesSelectors.selectAll);
+
+
+//--- RefObjects ---
+export const getRefObjectsState = createSelector(getEntityState, (state: EntityState) => state.refObjects);
+export const getRefObjectsRootId = createSelector(getRefObjectsState, state => state.rootId);
+export const getRefObjectsAll = createSelector(getRefObjectsState, RefObjectsSelectors.selectAll);
+export const getRefObjectsTree = createSelector(getRefObjectsState, getRefObjectsRootId,
+  (state, rootId) => tree(state.entities, rootId)
+);
+
+function tree(entities, id) {
+  const node = entities[id];
+  return node && {...node, children: node.children.map(id => tree(entities, id))};
+}
+
+//--- Infounits ---
+export const getInfoUnitsState = createSelector(getEntityState, (state: EntityState) => state.infoUnits);
+
+export const getInfoUnitsIds = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectIds);
+export const getInfoUnitsEntities = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectEntities);
+export const getInfounitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
+
+//--- Partners ---
+export const getPartnersState = createSelector(getEntityState, (state: EntityState) => state.partners);
+
+export const getPartnersAll = createSelector(getPartnersState, PartnersSelectors.selectAll);
+export const getPartnersIsLoading = createSelector(getPartnersState, state => state.isLoading);
+export const getPartnersNameAll = createSelector(getPartnersAll, partners => partners.map(partner => partner.name));
+export const getPartnersNameExists = createSelector(getPartnersAll,
+  (partners, {name, id}) => !!partners.find(partner => partner.name === name && partner.id !== id)
+);
+
+
+//--- Users ---
+export const getUsersState = createSelector(getEntityState, (state: EntityState) => state.users);
+
+export const getUsersAll = createSelector(getUsersState, UsersSelectors.selectAll);
+export const getUsersIsLoading = createSelector(getUsersState, state => state.isLoading);
