@@ -1,0 +1,29 @@
+import {createFeatureSelector, createSelector} from '@ngrx/store';
+import {UnifiedProcessViewState} from './unifiedProcessView.reducer';
+import {getInfoUnitsEntities} from '@app/core/entities';
+
+export const getUnifiedProcessViewState = createFeatureSelector<UnifiedProcessViewState>(
+  'unifiedProcessView'
+);
+
+export const getInformationUnitsIds = createSelector(
+  getUnifiedProcessViewState,
+  state => state.infoUnitsIds
+);
+
+export const getSelectedInformationUnitId = createSelector(
+  getUnifiedProcessViewState,
+  state => state.selectedInfoUnitId
+);
+
+export const getSelectedInformationUnit = createSelector(
+  getSelectedInformationUnitId,
+  getInfoUnitsEntities,
+  (selectedId, entities) => entities[selectedId]
+);
+
+export const getInformationUnits = createSelector(
+  getInformationUnitsIds,
+  getInfoUnitsEntities,
+  (ids, entities) => ids.map(id => entities[id])
+);

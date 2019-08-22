@@ -1,22 +1,26 @@
-import { Component, OnInit } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { State } from '../../core/store';
-import { loginStart } from '../../core/store/auth/auth.actions';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import {Component, OnInit} from '@angular/core';
+import {Observable} from 'rxjs';
+import {Store} from '@ngrx/store';
+import {State} from '@app/core/store';
+import {loginStart} from '@app/core/store/auth/auth.actions';
+import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import * as AuthSelectors from '../../core/store/auth/auth.selectors';
 
 @Component({
-  selector: 'app-login',
+  selector: 'do-login',
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit {
 
   loginFormGroup: FormGroup;
+  errorMessage$: Observable<string>;
 
   constructor(
     private fb: FormBuilder,
     private store: Store<State>
   ) {
+    this.errorMessage$ = store.select(AuthSelectors.errorMessage);
   }
 
   ngOnInit() {

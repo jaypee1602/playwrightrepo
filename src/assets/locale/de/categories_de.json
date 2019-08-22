@@ -3,10 +3,22 @@
     "name": "Wichtige Dokumente und Information",
     "id": "Dokumente",
     "children": [
-      { "name": "Urkunden", "id": "Dokumente/Urkunden" },
-      { "name": "Führerschein", "id": "Dokumente/Fuehrerschein" },
-      { "name": "Pass und Reisepass", "id": "Dokumente/Pass" },
-      { "name": "Sonstige Dokumente", "id": "Dokumente/SonstigeDokumente" }
+      {
+        "name": "Urkunden",
+        "id": "Dokumente/Urkunden"
+      },
+      {
+        "name": "Führerschein",
+        "id": "Dokumente/Fuehrerschein"
+      },
+      {
+        "name": "Pass und Reisepass",
+        "id": "Dokumente/Pass"
+      },
+      {
+        "name": "Sonstige Dokumente",
+        "id": "Dokumente/SonstigeDokumente"
+      }
     ]
   },
   {
@@ -23,24 +35,48 @@
     "name": "Lohn und Gehalt (Beruf)",
     "id": "Lohn",
     "children": [
-      { "name": "Gehaltsabrechnung", "id": "Lohn/Gehaltsabrechnung" },
+      {
+        "name": "Gehaltsabrechnung",
+        "id": "Lohn/Gehaltsabrechnung"
+      },
       {
         "name": "Sozialversicherungsabrechnungen",
         "id": "Lohn/Sozialversicherungsabrechnungen"
       },
-      { "name": "Urkunden", "id": "Lohn/Urkunden" },
-      { "name": "Sonstiges", "id": "Lohn/Sonstiges" }
+      {
+        "name": "Urkunden",
+        "id": "Lohn/Urkunden"
+      },
+      {
+        "name": "Sonstiges",
+        "id": "Lohn/Sonstiges"
+      }
     ]
   },
   {
     "name": "Finanzen",
     "id": "Finanzen",
     "children": [
-      { "name": "Kasse", "id": "Finanzen/Kasse" },
-      { "name": "Kreditkarte", "id": "Finanzen/Kreditkarte" },
-      { "name": "Depot", "id": "Finanzen/Depot" },
-      { "name": "Banken", "id": "Finanzen/Banken" },
-      { "name": "Sonstige Finanzen", "id": "Finanzen/SonstigeFinanzen" }
+      {
+        "name": "Kasse",
+        "id": "Finanzen/Kasse"
+      },
+      {
+        "name": "Kreditkarte",
+        "id": "Finanzen/Kreditkarte"
+      },
+      {
+        "name": "Depot",
+        "id": "Finanzen/Depot"
+      },
+      {
+        "name": "Banken",
+        "id": "Finanzen/Banken"
+      },
+      {
+        "name": "Sonstige Finanzen",
+        "id": "Finanzen/SonstigeFinanzen"
+      }
     ]
   },
   {
@@ -101,10 +137,22 @@
     "name": "Steuern/Finanzamt",
     "id": "Steuern",
     "children": [
-      { "name": "Einkommenssteuer", "id": "Steuern/Einkommenssteuer" },
-      { "name": "Körperschaftssteuer", "id": "Steuern/Koerperschaftssteuer" },
-      { "name": "Gewerbesteuer", "id": "Steuern/Gewerbesteuer" },
-      { "name": "Sonstige", "id": "Steuern/Sonstige" }
+      {
+        "name": "Einkommenssteuer",
+        "id": "Steuern/Einkommenssteuer"
+      },
+      {
+        "name": "Körperschaftssteuer",
+        "id": "Steuern/Koerperschaftssteuer"
+      },
+      {
+        "name": "Gewerbesteuer",
+        "id": "Steuern/Gewerbesteuer"
+      },
+      {
+        "name": "Sonstige",
+        "id": "Steuern/Sonstige"
+      }
     ]
   },
   {
@@ -145,20 +193,44 @@
     "name": "Haushalt",
     "id": "Haushalt",
     "children": [
-      { "name": "Miete", "id": "Haushalt/Miete" },
-      { "name": "Strom/Gas/Wasser", "id": "Haushalt/StromWasserGas" },
-      { "name": "Mobilfunk", "id": "Haushalt/Mobilfunk" }
+      {
+        "name": "Miete",
+        "id": "Haushalt/Miete"
+      },
+      {
+        "name": "Strom/Gas/Wasser",
+        "id": "Haushalt/StromWasserGas"
+      },
+      {
+        "name": "Mobilfunk",
+        "id": "Haushalt/Mobilfunk"
+      }
     ]
   },
   {
     "name": "Sonstiges",
     "id": "Sonstiges",
     "children": [
-      { "name": "Hobby", "id": "Sonstiges/Hobby" },
-      { "name": "Verein", "id": "Sonstiges/Verein" },
-      { "name": "KfZ", "id": "Sonstiges/KfZ" },
-      { "name": "Lizenzschlüssel", "id": "Sonstiges/Lizenzschluessel" },
-      { "name": "Passwörter", "id": "Sonstiges/Passwoerter" }
+      {
+        "name": "Hobby",
+        "id": "Sonstiges/Hobby"
+      },
+      {
+        "name": "Verein",
+        "id": "Sonstiges/Verein"
+      },
+      {
+        "name": "KfZ",
+        "id": "Sonstiges/KfZ"
+      },
+      {
+        "name": "Lizenzschlüssel",
+        "id": "Sonstiges/Lizenzschluessel"
+      },
+      {
+        "name": "Passwörter",
+        "id": "Sonstiges/Passwoerter"
+      }
     ]
   }
 ]

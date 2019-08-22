@@ -1,0 +1,9 @@
+<div *ngIf="formGroup" [formGroup]="formGroup">
+  <mat-form-field class="full-width-field">
+    <input formControlName="versicherungsnummer" matInput placeholder="Versicherungsnummer">
+  </mat-form-field>
+
+  <mat-form-field class="full-width-field" *ngIf="categoryId === 'Versicherungen/KrankPflegeversicherung'">
+    <input formControlName="kvsteueraufteilung" matInput placeholder="Steuerliche Aufteilung der Krankenversicherung">
+  </mat-form-field>
+</div>

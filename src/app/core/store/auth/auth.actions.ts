@@ -1,4 +1,4 @@
-import { createAction, props } from '@ngrx/store';
+import {createAction, props} from '@ngrx/store';
 
 export const loginStart = createAction(
   '[Login Page] Login Start',
@@ -11,7 +11,7 @@ export const loginSuccess = createAction(
 );
 
 export const loginFailure = createAction(
-  '[Auth] Login Failure',
+  '[Login Page] Login Failure',
   props<{ error: string }>()
 );
 

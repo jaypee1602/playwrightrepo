@@ -1,5 +1,5 @@
-import { Action, createReducer, on } from '@ngrx/store';
-import { Workspace } from '../../models/workspace.model';
+import {Action, createReducer, on} from '@ngrx/store';
+import {Workspace} from '../../models/workspace.model';
 import * as WorkspaceActions from './workspace.actions';
 
 export interface WorkspaceState {
@@ -14,8 +14,8 @@ export const initialState: WorkspaceState = {
 
 const workspaceReducer = createReducer(
   initialState,
-  on(WorkspaceActions.loadWorkspace, state => ({ ...state, isLoading: true })),
-  on(WorkspaceActions.loadWorkspaceSuccess, (state, { workspace } ) => ({ ...state, isLoading: false, workspace })),
+  on(WorkspaceActions.loadWorkspace, state => ({...state, isLoading: true})),
+  on(WorkspaceActions.loadWorkspaceSuccess, (state, {workspace}) => ({...state, isLoading: false, workspace})),
 );
 
 export function reducer(state: WorkspaceState | undefined, action: Action) {

@@ -1,8 +1,11 @@
-import { TestBed } from '@angular/core/testing';
-import { provideMockActions } from '@ngrx/effects/testing';
-import { Observable } from 'rxjs';
+import {TestBed} from '@angular/core/testing';
+import {provideMockActions} from '@ngrx/effects/testing';
+import {Observable} from 'rxjs';
 
-import { WorkspaceEffects } from './workspace.effects';
+import {WorkspaceEffects} from './workspace.effects';
+import {HttpClientModule} from '@angular/common/http';
+import {StoreModule} from '@ngrx/store';
+import * as fromStore from '@app/core/store';
 
 describe('WorkspaceEffects', () => {
   let actions$: Observable<any>;
@@ -13,6 +16,10 @@ describe('WorkspaceEffects', () => {
       providers: [
         WorkspaceEffects,
         provideMockActions(() => actions$)
+      ],
+      imports: [
+        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+        HttpClientModule
       ]
     });
 
