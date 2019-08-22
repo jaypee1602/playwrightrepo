@@ -10,6 +10,7 @@ import {InfoUnitCommentModule} from '@app/components/infoUnit/info-unit-comment/
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {HttpClientModule} from '@angular/common/http';
+import {MatSnackBarModule} from '@angular/material';
 
 describe('UnifiedProcessViewComponent', () => {
   let component: UnifiedProcessViewComponent;
@@ -26,7 +27,8 @@ describe('UnifiedProcessViewComponent', () => {
         InfoUnitGridModule,
         InfoUnitForwardModule,
         InfoUnitCommentModule,
-        ButtonModule
+        ButtonModule,
+        MatSnackBarModule
       ]
     })
       .compileComponents();
