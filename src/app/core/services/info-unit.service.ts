@@ -2,11 +2,9 @@ import {Injectable} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {ApiService} from '@app/core/services/api.service';
-import {EntityActions} from '@app/core/entities';
-import {ofType} from '@ngrx/effects';
-import {catchError, flatMap, share, tap} from 'rxjs/operators';
+import {share} from 'rxjs/operators';
 import {InfoUnitsActions} from '@app/core/entities/infoUnits';
-import {of} from 'rxjs';
+import {PartnersActions} from '@app/core/entities/partners/partners.actions';
 
 @Injectable({
   providedIn: 'root'
@@ -20,14 +18,23 @@ export class InfoUnitService {
   }
 
   save(infoUnit) {
-    // const {partner} = infoUnit;
-
-    // use partner service
-    // this.store.dispatch(EntityActions.PartnersActions.UpsertPartner({partner}));
-
     const api$ = this.apiService.updateInfoUnit(infoUnit).pipe(share());
     api$.subscribe(response => this.store.dispatch(InfoUnitsActions.InfoUnitUpdate({infoUnit: response})));
     return api$;
+  }
+
+  saveWithPartner(infoUnit, isPartnerNameExist) {
+    const {partner} = infoUnit;
+    if (partner.name && !partner.id && !isPartnerNameExist) {
+      this.apiService.createPartner(partner).subscribe(result => {
+        if (result) {
+          this.store.dispatch(PartnersActions.UpsertPartnerSuccess({partner: result}));
+          return this.save({...infoUnit, partnerId: result.id});
+        }
+      });
+    } else {
+      return this.save(infoUnit);
+    }
   }
 
   proceed(infoUnit, status) {
@@ -37,14 +44,12 @@ export class InfoUnitService {
   delete({id}) {
     const api$ = this.apiService.deleteInfoUnit(id).pipe(share());
     api$.subscribe(() => this.store.dispatch(InfoUnitsActions.InfoUnitDelete({id})));
-
     return api$;
   }
 
   comment({id}, note) {
     const api$ = this.apiService.commentInfoUnit(id, note).pipe(share());
     api$.subscribe(response => this.store.dispatch(InfoUnitsActions.InfoUnitUpdate({infoUnit: response})));
-
     return api$;
   }
 

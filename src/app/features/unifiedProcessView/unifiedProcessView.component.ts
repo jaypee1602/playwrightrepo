@@ -6,7 +6,7 @@ import {InformationUnit} from '@app/core/models/informationUnit.model';
 import * as actions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import {getInformationUnits, getSelectedInformationUnit} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
-import {ConfirmDialogService, InfoUnitService} from '@app/core/services';
+import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
 
 @Component({
   selector: 'do-upv',
@@ -17,6 +17,7 @@ export class UnifiedProcessViewComponent implements OnInit {
   informationUnits$: Observable<InformationUnit[]>;
   selectedInformationUnit$: Observable<InformationUnit>;
   showGrid = true;
+  isPartnerNameExist = false;
 
   @ViewChild(InfoUnitFormComponent, {static: false})
   private infoUnitForm: InfoUnitFormComponent;
@@ -24,7 +25,8 @@ export class UnifiedProcessViewComponent implements OnInit {
   constructor(
     private store: Store<State>,
     private infoUnitService: InfoUnitService,
-    private confirmDialogService: ConfirmDialogService
+    private confirmDialogService: ConfirmDialogService,
+    private notificationService: NotificationService
   ) {
     this.informationUnits$ = store.select(getInformationUnits);
     this.selectedInformationUnit$ = store.select(getSelectedInformationUnit);
@@ -54,10 +56,21 @@ export class UnifiedProcessViewComponent implements OnInit {
   deleteInfoUnit(infoUnit) {
     this.confirmDialogService
       .afterConfirm('Wollen Sie das Dokument wirklich löschen?', () => this.infoUnitService.delete(infoUnit))
-      .subscribe();
+      .subscribe(
+        () => this.notificationService.open('Information unit deleted successfully'),
+        error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
+      );
   }
 
   saveInfoUnit() {
-    this.infoUnitService.save(this.infoUnitForm.getFormValues());
+    this.infoUnitService.saveWithPartner(this.infoUnitForm.getFormValues(), this.isPartnerNameExist)
+      .subscribe(
+        () => this.notificationService.open('Information unit saved successfully'),
+        error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
+      );
+  }
+
+  onChangePartnerName(isExist) {
+    this.isPartnerNameExist = isExist;
   }
 }

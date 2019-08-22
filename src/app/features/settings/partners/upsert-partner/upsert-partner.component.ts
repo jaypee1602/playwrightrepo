@@ -1,4 +1,4 @@
-import {Component, EventEmitter, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Partner} from '@app/core/models';
 
@@ -12,6 +12,14 @@ export class UpsertPartnerComponent implements OnInit {
 
   formGroup: FormGroup;
   isNameExist = false;
+
+  @Input() set partner(partner: Partner) {
+    if (!partner) {
+      this.formGroup.reset();
+    } else {
+      this.formGroup.patchValue(partner);
+    }
+  }
 
   @Output() onUpsertPartner = new EventEmitter<Partner>();
   @Output() onResetForm = new EventEmitter<Partner>();

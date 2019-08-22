@@ -35,6 +35,7 @@
     <div class="column-body">
       <do-info-unit-form
         [informationUnit]="selectedInformationUnit$ | async"
+        (onChangePartnerName)="onChangePartnerName($event)"
       ></do-info-unit-form>
     </div>
   </div>

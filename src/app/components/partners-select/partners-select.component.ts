@@ -15,7 +15,7 @@ export class PartnersSelectComponent implements OnInit {
   @Input() set partners(partners: Partner[]) {
     this.partnersAll = partners;
     this.setSelectedPartner();
-  };
+  }
 
   @Input() set selectedPartnerId(id: string) {
     this.selectedId = id;

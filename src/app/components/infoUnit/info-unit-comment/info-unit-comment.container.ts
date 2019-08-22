@@ -1,9 +1,8 @@
 import {Component, OnInit, Input} from '@angular/core';
 import {MatDialog} from '@angular/material';
 import {InformationUnit} from '@app/core/models';
-import {InfoUnitService} from '@app/core/services';
+import {InfoUnitService, NotificationService} from '@app/core/services';
 import {CommentDialogComponent} from './comment-dialog/comment-dialog.component';
-import {switchMap} from 'rxjs/operators';
 
 @Component({
   selector: 'do-infoUnit-comment-container',
@@ -14,7 +13,8 @@ export class InfoUnitCommentContainer implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    private infoUnitService: InfoUnitService
+    private infoUnitService: InfoUnitService,
+    private notificationService: NotificationService
   ) {
   }
 
@@ -27,8 +27,17 @@ export class InfoUnitCommentContainer implements OnInit {
       panelClass: 'dialog-centered'
     });
 
-    dialogRef.componentInstance.onSaveClick.pipe(
-      switchMap(({note}) => this.infoUnitService.comment(this.infoUnit, note)),
-    ).subscribe(() => dialogRef.close());
+    // Used nesting subscription for handling next action after request with error
+    dialogRef.componentInstance.onSaveClick.subscribe(
+      ({note}) => {
+        this.infoUnitService.comment(this.infoUnit, note).subscribe(
+          () => {
+            dialogRef.componentInstance.onSaveClick.unsubscribe();
+            return dialogRef.close();
+          },
+          error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
+        );
+      },
+    );
   }
 }

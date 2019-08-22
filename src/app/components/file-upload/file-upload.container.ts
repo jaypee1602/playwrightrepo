@@ -25,7 +25,7 @@ export class FileUploadContainer implements OnInit {
 
     dialogRef.componentInstance.afterUpload.subscribe(({success, error}) => {
       if (success) {
-        this.store.dispatch(actions.uploadFilesSuccess({successMessage: 'Uploaded Successfully'}));
+        this.store.dispatch(actions.uploadFilesSuccess({successMessage: 'Uploaded successfully'}));
       } else {
         this.store.dispatch(actions.uploadFilesFail({error: error.message}));
       }
