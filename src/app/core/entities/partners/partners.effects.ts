@@ -4,7 +4,6 @@ import {catchError, flatMap, map, switchMap} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {ApiService} from '@app/core/services';
 import {PartnersActions} from './partners.actions';
-import {InfoUnitsActions} from '@app/core/entities/infoUnits';
 
 @Injectable()
 export class PartnersEffects {

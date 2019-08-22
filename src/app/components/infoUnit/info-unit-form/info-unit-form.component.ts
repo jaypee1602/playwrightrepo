@@ -1,4 +1,4 @@
-import {Component, OnInit, Input} from '@angular/core';
+import {Component, OnInit, Input, Output, EventEmitter} from '@angular/core';
 import {FormGroup, FormBuilder, FormControl, Validators, FormArray} from '@angular/forms';
 import {InformationUnit} from '@app/core/models';
 import {InfoUnitService} from '@app/core/services';
@@ -31,6 +31,8 @@ export class InfoUnitFormComponent implements OnInit {
       this.checkInfoUnitStatus(infoUnit.status);
     }
   }
+
+  @Output() onChangePartnerName = new EventEmitter<boolean>();
 
   constructor(
     private fb: FormBuilder,
@@ -197,7 +199,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   getFormValues() {
-    return {...this.formGroup100.value, partner: this.formGroup150.value, accounting: this.formGroup200.value};
+    return {...this.formGroup100.value, partner: this.formGroup150.controls.partner.value, accounting: this.formGroup200.value};
   }
 
   resetForm() {

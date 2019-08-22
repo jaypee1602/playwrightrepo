@@ -33,8 +33,7 @@ export class AppEffects {
 
   appSuccessNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(
-      FileUploadActions.uploadFilesSuccess,
-      EntityActions.PartnersActions.DeletePartnerSuccess
+      FileUploadActions.uploadFilesSuccess, EntityActions.PartnersActions.DeletePartnerSuccess
     ),
     map(({successMessage}) => successMessage),
     tap(successMessage => this.notificationService.open(successMessage))
@@ -42,8 +41,7 @@ export class AppEffects {
 
   appFailNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(
-      FileUploadActions.uploadFilesFail,
-      EntityActions.PartnersActions.UpsertPartnerFail
+      FileUploadActions.uploadFilesFail, EntityActions.PartnersActions.UpsertPartnerFail
     ),
     map(({error}) => error),
     tap(error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail'))

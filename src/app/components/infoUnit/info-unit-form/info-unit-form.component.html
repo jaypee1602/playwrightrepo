@@ -28,10 +28,11 @@
     <mat-expansion-panel-header>
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5>Vertragspartner</h5>
-        <do-partners-select-container class="partner-select"
-                                      [selectedPartnerId]="formGroup150.controls.partnerId.value"
-                                      (onSelect)="setPartner($event)"
-                                      [formGroup]="formGroup150"
+        <do-partners-select-container
+          class="partner-select"
+          [selectedPartnerId]="formGroup150.controls.partnerId.value"
+          (onSelect)="setPartner($event)"
+          [formGroup]="formGroup150"
         ></do-partners-select-container>
         <button mat-icon-button (click)="addNewPartner()" matTooltip="Add Partner" class="collapse-btn">
           <mat-icon>add</mat-icon>
@@ -41,7 +42,10 @@
         </button>
       </mat-panel-title>
     </mat-expansion-panel-header>
-    <do-partner-fields-container [formGroup]="formGroup150.controls.partner"></do-partner-fields-container>
+    <do-partner-fields-container
+      [formGroup]="formGroup150.controls.partner"
+      (onChangeName)="onChangePartnerName.emit($event)">
+    </do-partner-fields-container>
   </mat-expansion-panel>
 
   <mat-expansion-panel
