@@ -1,4 +1,4 @@
-image: schliflo/docker-puppeteer:latest
+image: nitrojs/node-karma
 
 variables:
   ECR_REPOSITORY_URL: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:latest
