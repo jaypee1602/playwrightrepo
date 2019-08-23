@@ -1,4 +1,4 @@
-image: weltn24/up-docker-node-chrome-headless:latest
+image: schliflo/docker-puppeteer:latest
 
 variables:
   ECR_REPOSITORY_URL: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:latest
