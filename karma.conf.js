@@ -26,14 +26,16 @@ module.exports = function (config) {
     logLevel: config.LOG_INFO,
     autoWatch: true,
     browsers: ['ChromeHeadlessNoSandbox'],
-    ChromeHeadlessNoSandbox:{  
-      base:"ChromeHeadless",
-      flags:[  
-         "--no-sandbox",
-         // required to run without privileges in Docker 
-          "--disable-web-security",
-         "--disable-gpu"
-      ]
+    customLaunchers:{  
+      ChromeHeadlessNoSandbox:{  
+        base:"ChromeHeadless",
+        flags:[  
+           "--no-sandbox",
+           // required to run without privileges in Docker 
+            "--disable-web-security",
+           "--disable-gpu"
+        ]
+      }
     },
     singleRun: false,
     restartOnFileChange: true
