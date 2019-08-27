@@ -10,7 +10,7 @@ import {InfoUnitService} from '@app/core/services';
 })
 export class InfoUnitFormComponent implements OnInit {
 
-  private _infoUnit: InformationUnit;
+  _infoUnit: InformationUnit;
   formGroup: FormGroup;
   formGroup100: FormGroup;
   formGroup150: FormGroup;
