@@ -15,7 +15,7 @@ export class RefObjectNode implements OnInit {
   ];
 
 
-  @Input() refObject: RefObject;
+  @Input() refObject: any;
 
   ngOnInit() {
   }
