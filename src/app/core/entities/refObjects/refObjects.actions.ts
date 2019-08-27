@@ -8,7 +8,8 @@ export const RefObjLoad = createAction(
 
 export const RefObjLoadSuccess = createAction(
   '[RefObjects API] Loaded RefObjects Successfully',
-  props<{ refObject: RefObject }>()
+  // props<{ refObject: RefObject }>()
+  props<{ refObjects: RefObject[] }>()
 );
 
 export const RefObjLoadFail = createAction(
@@ -21,6 +22,22 @@ export const RefObjectsUpdate = createAction(
   props<{ refObject: RefObject }>()
 );
 
+export const CreateRefObj = createAction(
+  '[RefObjects API] Create RefObject',
+  props<{ refObject: RefObject }>()
+);
+
+export const CreateRefObjSuccess = createAction(
+  '[RefObjects API] Created RefObject Successfully',
+  props<{ refObject: RefObject }>()
+);
+
+export const CreateRefObjFail = createAction(
+  '[RefObjects API] Created RefObject Failed',
+  props<{ error: any }>()
+);
+
 export const RefObjActions = {
-  RefObjLoad, RefObjLoadSuccess, RefObjLoadFail, RefObjectsUpdate
+  RefObjLoad, RefObjLoadSuccess, RefObjLoadFail, RefObjectsUpdate,
+  CreateRefObj, CreateRefObjSuccess, CreateRefObjFail
 };

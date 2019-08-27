@@ -13,25 +13,29 @@ export const initialState: RefObjectsState = adapter.getInitialState({
 
 const reducer = createReducer(
   initialState,
-  on(RefObjActions.RefObjLoad, (state, {refRootId}) => ({...state, rootId: refRootId})),
-  on(RefObjActions.RefObjLoadSuccess, (state, {refObject}) => {
-    const refObjects = [];
-    flat(refObject, refObjects);
-    console.log(refObjects);
-    return adapter.upsertMany(refObjects, state);
-  })
+  // on(RefObjActions.RefObjLoad, (state, {refRootId}) => ({...state, rootId: refRootId})),
+  // on(RefObjActions.RefObjLoadSuccess, (state, {refObject}) => {
+  //   const refObjects = [];
+  //   flat(refObject, refObjects);
+  //   console.log(refObjects);
+  //   return adapter.upsertMany(refObjects, state);
+  // })
+  on(RefObjActions.RefObjLoad, (state) => ({...state, isLoading: true})),
+  on(RefObjActions.RefObjLoadSuccess, (state, {refObjects}) =>
+    adapter.upsertMany(refObjects, {...state, isLoading: false})
+  ),
 );
 
-function flat(refObj, arr) {
-  // Mock API;
-  refObj.id = refObj.id || Math.random() * 1000 >>> 0;
-  arr.push({
-      ...refObj,
-      children: refObj.children.map(child => flat(child, arr))
-    }
-  );
-  return refObj.id;
-}
+// function flat(refObj, arr) {
+//   // Mock API;
+//   refObj.id = refObj.id || Math.random() * 1000 >>> 0;
+//   arr.push({
+//       ...refObj,
+//       children: refObj.children.map(child => flat(child, arr))
+//     }
+//   );
+//   return refObj.id;
+// }
 
 export function RefObjectsReducer(state: RefObjectsState, action: Action) {
   return reducer(state, action);

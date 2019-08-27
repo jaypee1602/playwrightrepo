@@ -9,6 +9,7 @@ import {ForwardDialogComponent} from './forward-dialog/forward-dialog.component'
   templateUrl: './info-unit-forward.container.html'
 })
 export class InfoUnitForwardContainer implements OnInit {
+
   @Input() infoUnit: InformationUnit;
 
   constructor(
@@ -27,7 +28,7 @@ export class InfoUnitForwardContainer implements OnInit {
       panelClass: 'dialog-centered'
     });
 
-    // Used nesting subscription for handling next action after request with error
+    // Used nesting subscription for handling next action after error request
     dialogRef.componentInstance.onSaveClick.subscribe(
       ({note}) => {
         this.infoUnitService.save({...this.infoUnit, note}).subscribe(

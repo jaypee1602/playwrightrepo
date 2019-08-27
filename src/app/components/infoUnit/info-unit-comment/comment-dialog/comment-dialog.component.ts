@@ -6,10 +6,10 @@ import {Component, OnInit, Output, Input, EventEmitter} from '@angular/core';
   styleUrls: ['./comment-dialog.component.scss']
 })
 export class CommentDialogComponent implements OnInit {
-  @Output() onSaveClick = new EventEmitter<any>();
-  @Input() isLoading: boolean;
 
   note: string = '';
+
+  @Output() onSaveClick = new EventEmitter<any>();
 
   constructor() {
   }

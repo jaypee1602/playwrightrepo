@@ -1,61 +1,29 @@
 <div class="row full-height">
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <div class="column-head">
-      <h4>RefObject tree</h4>
+      <h4>Reference Objects</h4>
     </div>
-
     <div class="column-body">
-      <do-settings-refobjects
-        [refObject]="refObject$ | async"
-        (onSave)="onSave($event)"
-      ></do-settings-refobjects>
+      <div *ngFor="let refObject of refObjects">
+        <do-card-view class="ref-object" [ngClass]="{'ref-object-padd': refObject.id}">
+          <do-ref-object
+            [refObjectTypes]="refObjectTypes"
+            [refObjects]="refObjects"
+            [refObject]="refObject"
+          ></do-ref-object>
+        </do-card-view>
+      </div>
+      <do-button type="add" (click)="addRefObject()"></do-button>
+      <do-button type="create" (click)="createRefObject()"></do-button>
     </div>
   </div>
 
   <div class="col-sm-12 col-md-6 col-lg-6 column">
-    <ngx-graph
-      class="chart-container"
-      [view]="[500, 550]"
-      [links]="refLinks"
-      [nodes]="refNodes"
-      layout="dagreCluster"
-    >
-      <ng-template #defsTemplate>
-        <svg:marker id="arrow" viewBox="0 -5 10 10" refX="8" refY="0" markerWidth="4" markerHeight="4" orient="auto">
-          <svg:path d="M0,-5L10,0L0,5" class="arrow-head"/>
-        </svg:marker>
-      </ng-template>
-
-      <ng-template #nodeTemplate let-node>
-        <svg:g class="node">
-          <svg:rect
-            [attr.width]="node.dimension.width"
-            [attr.height]="node.dimension.height"
-            [attr.fill]="node.data.color"
-          />
-          <svg:text alignment-baseline="central" [attr.x]="10" [attr.y]="node.dimension.height / 2">
-            {{node.label}}
-          </svg:text>
-        </svg:g>
-      </ng-template>
-
-      <ng-template #linkTemplate let-link>
-        <svg:g class="edge">
-          <svg:path class="line" stroke-width="2" marker-end="url(#arrow)"></svg:path>
-          <svg:text class="edge-label" text-anchor="middle">
-            <textPath
-              class="text-path"
-              [attr.href]="'#' + link.id"
-              [style.dominant-baseline]="link.dominantBaseline"
-              startOffset="50%"
-            >
-              {{link.label}}
-            </textPath>
-          </svg:text>
-        </svg:g>
-      </ng-template>
-
-    </ngx-graph>
-
+    <div class="column-head">
+      <h4>Reference Tree</h4>
+    </div>
+    <div class="column-body">
+      <do-chart [chartData]="chartData"></do-chart>
+    </div>
   </div>
 </div>
