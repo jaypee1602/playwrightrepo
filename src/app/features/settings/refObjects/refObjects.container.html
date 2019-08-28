@@ -4,17 +4,19 @@
       <h4>Reference Objects</h4>
     </div>
     <div class="column-body">
-      <div *ngFor="let refObject of refObjects">
-        <do-card-view class="ref-object" [ngClass]="{'ref-object-padd': refObject.id}">
+      <div class="ref-objects-list">
+        <do-card-view class="ref-object" *ngFor="let refObject of refObjects" [ngClass]="{'ref-object-padd': refObject.id}">
           <do-ref-object
             [refObjectTypes]="refObjectTypes"
             [refObjects]="refObjects"
             [refObject]="refObject"
+            (onCreate)="onCreateRefObject($event)"
+            (onUpdate)="onUpdateRefObject($event)"
+            (onDelete)="onDeleteRefObject($event)"
           ></do-ref-object>
         </do-card-view>
       </div>
-      <do-button type="add" (click)="addRefObject()"></do-button>
-      <do-button type="create" (click)="createRefObject()"></do-button>
+      <do-button type="add" (click)="addRefObject()" class="add-ref-object"></do-button>
     </div>
   </div>
 

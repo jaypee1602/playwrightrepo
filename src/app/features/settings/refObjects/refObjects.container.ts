@@ -26,76 +26,8 @@ export class SettingsRefObjectsContainer implements OnInit {
     {label: 'Person', id: NodeTypeIds.RefPerson},
     {label: 'Estate', id: NodeTypeIds.RefEstate}
   ];
-  refObjects;
 
-  // refObjects: any = [
-  //   {
-  //     nodeType: 'refPerson',
-  //     id: 1,
-  //     nodeIdentifier: 'REF_PERSON',
-  //     parentIds: [],
-  //     childrenIds: [2, 3],
-  //     firstName: 'firstName',
-  //     lastName: 'lastName'
-  //   },
-  //   {
-  //     nodeType: 'refPerson',
-  //     id: 4,
-  //     nodeIdentifier: 'REF_PERSON',
-  //     parentIds: [],
-  //     childrenIds: [2],
-  //     firstName: 'firstName2',
-  //     lastName: 'lastName2'
-  //   },
-  //   {
-  //     nodeType: 'refEstate',
-  //     id: 2,
-  //     nodeIdentifier: 'REF_ESTATE',
-  //     parentIds: [1, 4],
-  //     childrenIds: [8],
-  //     name: 'name1',
-  //   },
-  //   {
-  //     nodeType: 'refEnterprise',
-  //     id: 3,
-  //     nodeIdentifier: 'REF_ENTERPRISE',
-  //     parentIds: [1],
-  //     childrenIds: [5, 6],
-  //     name: 'name2',
-  //   },
-  //   {
-  //     nodeType: 'refEnterprise',
-  //     id: 5,
-  //     nodeIdentifier: 'REF_ENTERPRISE',
-  //     parentIds: [3],
-  //     childrenIds: [7],
-  //     name: 'name3',
-  //   },
-  //   {
-  //     nodeType: 'refEnterprise',
-  //     id: 6,
-  //     nodeIdentifier: 'REF_ENTERPRISE',
-  //     parentIds: [3],
-  //     childrenIds: [],
-  //     name: 'name4',
-  //   },
-  //   {
-  //     nodeType: 'refEnterprise',
-  //     id: 7,
-  //     nodeIdentifier: 'REF_ENTERPRISE',
-  //     parentIds: [5],
-  //     childrenIds: [],
-  //     name: 'name5',
-  //   },
-  //   {
-  //     nodeType: 'refEnterprise',
-  //     id: 8,
-  //     nodeIdentifier: 'REF_ENTERPRISE',
-  //     parentIds: [2],
-  //     childrenIds: [],
-  //     name: 'name6',
-  //   }
-  // ];
+  refObjects: any;
 
   constructor(
     private store: Store<State>,
@@ -159,7 +91,7 @@ export class SettingsRefObjectsContainer implements OnInit {
 
     this.refObjects.forEach((refObject: any) => {
       nodes.push(this.getNodes(refObject));
-      if (refObject.childrenIds.length) {
+      if (refObject.childrenIds && refObject.childrenIds.length) {
         links = [...links, ...this.getLinks(refObject)];
       }
     });
@@ -170,7 +102,15 @@ export class SettingsRefObjectsContainer implements OnInit {
     };
   }
 
-  createRefObject() {
-    // this.store.dispatch(RefObjActions.CreateRefObj({refObject}));
+  onCreateRefObject(refObject) {
+    this.store.dispatch(RefObjActions.CreateRefObject({refObject}));
+  }
+
+  onUpdateRefObject(refObject) {
+    this.store.dispatch(RefObjActions.UpdateRefObject({refObject}));
+  }
+
+  onDeleteRefObject(refObject) {
+    this.store.dispatch(RefObjActions.DeleteRefObject({id: refObject.id}));
   }
 }

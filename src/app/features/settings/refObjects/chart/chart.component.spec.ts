@@ -1,6 +1,7 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {ChartComponent} from './chart.component';
+import {NgxGraphModule} from '@swimlane/ngx-graph';
 
 describe('ChartComponent', () => {
   let component: ChartComponent;
@@ -8,7 +9,10 @@ describe('ChartComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ChartComponent]
+      declarations: [ChartComponent],
+      imports: [
+        NgxGraphModule
+      ]
     })
       .compileComponents();
   }));

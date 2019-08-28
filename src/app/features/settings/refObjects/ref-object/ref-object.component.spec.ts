@@ -1,6 +1,8 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {RefObjectComponent} from './ref-object.component';
+import {ReactiveFormsModule} from '@angular/forms';
+import {MatIconModule, MatInputModule, MatSelectModule} from '@angular/material';
 
 describe('RefObjectComponent', () => {
   let component: RefObjectComponent;
@@ -8,7 +10,13 @@ describe('RefObjectComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [RefObjectComponent]
+      declarations: [RefObjectComponent],
+      imports: [
+        ReactiveFormsModule,
+        MatInputModule,
+        MatSelectModule,
+        MatIconModule
+      ]
     })
       .compileComponents();
   }));

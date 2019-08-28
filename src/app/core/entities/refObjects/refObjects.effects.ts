@@ -15,17 +15,18 @@ export class RefObjEffects {
       id: 1,
       nodeIdentifier: 'REF_PERSON',
       parentIds: [],
-      childrenIds: [2, 3],
-      firstName: 'firstName',
-      lastName: 'lastName'
+      childrenIds: [4, 3],
+      firstName: 'firstName1',
+      lastName: 'lastName1'
     },
     {
-      nodeType: 'refEstate',
+      nodeType: 'refPerson',
       id: 2,
-      nodeIdentifier: 'REF_ESTATE',
-      parentIds: [1, 4],
-      childrenIds: [8],
-      name: 'name1',
+      nodeIdentifier: 'REF_PERSON',
+      parentIds: [],
+      childrenIds: [4],
+      firstName: 'firstName2',
+      lastName: 'lastName2'
     },
     {
       nodeType: 'refEnterprise',
@@ -33,16 +34,15 @@ export class RefObjEffects {
       nodeIdentifier: 'REF_ENTERPRISE',
       parentIds: [1],
       childrenIds: [5, 6],
-      name: 'name2',
+      name: 'name3',
     },
     {
-      nodeType: 'refPerson',
+      nodeType: 'refEstate',
       id: 4,
-      nodeIdentifier: 'REF_PERSON',
-      parentIds: [],
-      childrenIds: [2],
-      firstName: 'firstName2',
-      lastName: 'lastName2'
+      nodeIdentifier: 'REF_ESTATE',
+      parentIds: [1, 4],
+      childrenIds: [8],
+      name: 'name4',
     },
     {
       nodeType: 'refEnterprise',
@@ -50,7 +50,7 @@ export class RefObjEffects {
       nodeIdentifier: 'REF_ENTERPRISE',
       parentIds: [3],
       childrenIds: [7],
-      name: 'name3',
+      name: 'name5',
     },
     {
       nodeType: 'refEnterprise',
@@ -58,23 +58,23 @@ export class RefObjEffects {
       nodeIdentifier: 'REF_ENTERPRISE',
       parentIds: [3],
       childrenIds: [],
-      name: 'name4',
+      name: 'name6',
     },
     {
       nodeType: 'refEnterprise',
       id: 7,
       nodeIdentifier: 'REF_ENTERPRISE',
-      parentIds: [5],
+      parentIds: [2],
       childrenIds: [],
-      name: 'name5',
+      name: 'name8',
     },
     {
       nodeType: 'refEnterprise',
       id: 8,
       nodeIdentifier: 'REF_ENTERPRISE',
-      parentIds: [2],
+      parentIds: [5],
       childrenIds: [],
-      name: 'name6',
+      name: 'name7',
     }
   ];
 
@@ -95,6 +95,12 @@ export class RefObjEffects {
     exhaustMap(({refRootId}) => this.apiService.getRefObject(refRootId)),
     map(refObjects => RefObjActions.RefObjLoadSuccess({refObjects: this.refObjects})),
     catchError(error => of(RefObjActions.RefObjLoadFail({error})))
+  ));
+
+  createRefObject$ = createEffect(() => this.actions$.pipe(
+    ofType(RefObjActions.CreateRefObject),
+    map(({refObject}) => RefObjActions.CreateRefObjectSuccess({refObject})),
+    catchError(error => of(RefObjActions.CreateRefObjectFail({error})))
   ));
 
   constructor(

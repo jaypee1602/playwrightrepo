@@ -61,6 +61,9 @@ export const getRefObjectsAll = createSelector(getRefObjectsState, RefObjectsSel
 export const getRefObjectsTree = createSelector(getRefObjectsState, getRefObjectsRootId,
   (state, rootId) => tree(state.entities, rootId)
 );
+export const getRefObjectById = createSelector(getRefObjectsAll,
+  (refObjects, {id}) => refObjects.find( refObject => refObject.id = id)
+);
 
 function tree(entities, id) {
   const node = entities[id];
@@ -79,7 +82,6 @@ export const getPartnersState = createSelector(getEntityState, (state: EntitySta
 
 export const getPartnersAll = createSelector(getPartnersState, PartnersSelectors.selectAll);
 export const getPartnersIsLoading = createSelector(getPartnersState, state => state.isLoading);
-export const getPartnersNameAll = createSelector(getPartnersAll, partners => partners.map(partner => partner.name));
 export const getPartnersNameExists = createSelector(getPartnersAll,
   (partners, {name, id}) => !!partners.find(partner => partner.name === name && partner.id !== id)
 );

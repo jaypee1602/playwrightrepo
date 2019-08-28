@@ -24,6 +24,15 @@ const reducer = createReducer(
   on(RefObjActions.RefObjLoadSuccess, (state, {refObjects}) =>
     adapter.upsertMany(refObjects, {...state, isLoading: false})
   ),
+  on(RefObjActions.CreateRefObjectSuccess, (state, {refObject}) =>
+    adapter.upsertOne(refObject, {...state})
+  ),
+  on(RefObjActions.UpdateRefObjectSuccess, (state, {refObject}) =>
+    adapter.upsertOne(refObject, {...state})
+  ),
+  on(RefObjActions.DeleteRefObjectSuccess, (state, {id}) =>
+    adapter.removeOne(id, state)
+  ),
 );
 
 // function flat(refObj, arr) {

@@ -1,4 +1,4 @@
-<h1 mat-dialog-title>Kommentieren</h1>
+<h1 mat-dialog-title>Pause</h1>
 <div mat-dialog-content class="text-left">
   <do-comment-form title="Anmerkung" (onCommentChange)="onCommentChange($event)"></do-comment-form>
 </div>
@@ -9,6 +9,6 @@
     color="primary"
     (click)="onSave()"
     [disabled]="!note.length"
-  >Kommentieren
+  >Bestätigen
   </button>
 </div>
