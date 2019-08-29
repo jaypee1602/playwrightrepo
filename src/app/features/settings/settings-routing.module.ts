@@ -3,6 +3,7 @@ import {Routes, RouterModule} from '@angular/router';
 import {AuthGuard} from '@app/core/guards/auth.guard';
 import {SettingsRefObjectsContainer} from './refObjects/refObjects.container';
 import {PartnersComponent} from './partners/partners.component';
+import {PaymentsComponent} from './payments/payments.component';
 
 const routes: Routes = [
   {
@@ -16,6 +17,10 @@ const routes: Routes = [
       {
         path: 'partners',
         component: PartnersComponent
+      },
+      {
+        path: 'payments',
+        component: PaymentsComponent
       }
     ]
   }

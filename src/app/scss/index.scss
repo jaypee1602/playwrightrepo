@@ -142,3 +142,27 @@ th.mat-header-cell {
   text-align: right;
   margin-top: 20px;
 }
+
+.table-row td {
+  border-bottom-width: 0;
+}
+
+.mat-table{
+  .mat-column-deleteColumn,
+  .mat-column-editColumn {
+    text-align: center;
+
+    .mat-icon-button {
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+    }
+
+    .mat-icon {
+      font-size: 19px;
+      line-height: 19px;
+      width: 19px;
+      height: 19px;
+    }
+  }
+}

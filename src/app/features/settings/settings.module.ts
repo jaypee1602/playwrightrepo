@@ -2,13 +2,15 @@ import {NgModule} from '@angular/core';
 import {SettingsRoutingModule} from './settings-routing.module';
 import {SettingsRefObjModule} from './refObjects/refObjects.module';
 import {PartnersModule} from '@app/features/settings/partners/partners.module';
+import {PaymentsModule} from '@app/features/settings/payments/payments.module';
 
 @NgModule({
   declarations: [],
   imports: [
     SettingsRoutingModule,
     SettingsRefObjModule,
-    PartnersModule
+    PartnersModule,
+    PaymentsModule
   ]
 })
 export class SettingsModule {
