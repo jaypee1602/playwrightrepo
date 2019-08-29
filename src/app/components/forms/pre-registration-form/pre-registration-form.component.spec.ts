@@ -6,6 +6,7 @@ import {CostCenterSelectModule} from '@app/components/cost-center-select/cost-ce
 import {MatCheckboxModule, MatInputModule} from '@angular/material';
 import {ReactiveFormsModule} from '@angular/forms';
 import {CategoriesSelectModule} from '@app/components/categories-select/categories-select.module';
+import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
 
 describe('PreRegistrationFormComponent', () => {
   let component: PreRegistrationFormComponent;
@@ -20,7 +21,8 @@ describe('PreRegistrationFormComponent', () => {
         MatCheckboxModule,
         CostCenterSelectModule,
         RefObjectSelectModule,
-        CategoriesSelectModule
+        CategoriesSelectModule,
+        PaymentMethodSelectModule
       ]
     })
       .compileComponents();

@@ -9,8 +9,9 @@ import {FormGroup} from '@angular/forms';
 })
 export class CategoriesSelectComponent implements OnInit {
 
-  subCategories = null;
+  subCategories = [];
   _categoryId: string;
+  _formGroup: FormGroup;
 
   @Input() categories: Category[];
 
@@ -24,7 +25,11 @@ export class CategoriesSelectComponent implements OnInit {
 
   @Input() subCategoryId: string;
   @Input() horizontalFields: boolean;
-  @Input() formGroup: FormGroup;
+
+  @Input() set formGroup(formGroup: FormGroup) {
+    this._formGroup = formGroup;
+    this.setSubCategoryState('disable');
+  }
 
   @Output()
   onSelectCategory = new EventEmitter<Category>();
@@ -52,6 +57,18 @@ export class CategoriesSelectComponent implements OnInit {
   }
 
   getSubCategories(selectedCategory) {
-    this.subCategories = selectedCategory.children.length && selectedCategory.children;
+    if (selectedCategory.children.length) {
+      this.subCategories = selectedCategory.children;
+      this.setSubCategoryState('enable');
+
+    } else {
+      this.subCategories = [];
+      this.setSubCategoryState('disable');
+    }
+  }
+
+  setSubCategoryState(state) {
+    // setTimeout is used, because the validation of reactive forms occurs synchronously
+    setTimeout(() => this._formGroup.controls.subCategory[state](), 10);
   }
 }

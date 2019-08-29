@@ -1,5 +1,5 @@
 import {Component, ElementRef, EventEmitter, OnInit, Output, ViewChild} from '@angular/core';
-import {Category} from '@app/core/models';
+import {Category, RefObject} from '@app/core/models';
 import {ApiService} from '@app/core/services';
 
 @Component({
@@ -11,7 +11,7 @@ export class UploadDialogComponent implements OnInit {
 
   selectedCategory: Category;
   selectedSubCategory: Category;
-  selectedRefObjectId: number;
+  selectedRefObject: RefObject;
   files: File[];
   isLoading = false;
   errorMessage: string;
@@ -25,8 +25,8 @@ export class UploadDialogComponent implements OnInit {
   ngOnInit() {
   }
 
-  onSelectRefObject(refObjectId) {
-    this.selectedRefObjectId = refObjectId;
+  onSelectRefObject(refObject) {
+    this.selectedRefObject = refObject;
   }
 
   onSelectCategory(category) {
@@ -48,7 +48,7 @@ export class UploadDialogComponent implements OnInit {
     const upload$ = this.apiService.uploadFiles({
       categoryId: this.selectedCategory && this.selectedCategory.id,
       subCategoryId: this.selectedSubCategory && this.selectedSubCategory.id,
-      refObjectId: this.selectedRefObjectId,
+      refObjectId: this.selectedRefObject && this.selectedRefObject.id,
       files: this.files
     });
 

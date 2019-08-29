@@ -17,7 +17,6 @@ import {CategoriesSelectContainer} from './categories-select.container';
     MatSelectModule
   ],
   exports: [
-    CategoriesSelectComponent,
     CategoriesSelectContainer
   ]
 })
