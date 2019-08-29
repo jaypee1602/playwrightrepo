@@ -1,5 +1,6 @@
 export const routesList = {
   login: 'login',
+  dashboard: 'dashboard',
   inbox: 'inbox',
   unifiedProcessView: 'upv',
   partners: 'partners',
