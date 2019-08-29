@@ -83,8 +83,8 @@ export class DetailsRegistrationFormComponent implements OnInit {
       konto: [null, Validators.required],
       netto: [null, Validators.required],
       taxRate: [null, Validators.required],
-      cost1: [null, Validators.required],
-      cost2: [null, Validators.required]
+      cost1: [null],
+      cost2: [null]
     });
   }
 
