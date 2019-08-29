@@ -2,7 +2,7 @@ import {Injectable} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {ApiService} from '@app/core/services/api.service';
-import {share} from 'rxjs/operators';
+import {share, switchMap} from 'rxjs/operators';
 import {InfoUnitsActions} from '@app/core/entities/infoUnits';
 import {PartnersActions} from '@app/core/entities/partners/partners.actions';
 
@@ -26,12 +26,13 @@ export class InfoUnitService {
   saveWithPartner(infoUnit, isPartnerNameExist) {
     const {partner} = infoUnit;
     if (partner.name && !partner.id && !isPartnerNameExist) {
-      this.apiService.createPartner(partner).subscribe(result => {
-        if (result) {
-          this.store.dispatch(PartnersActions.UpsertPartnerSuccess({partner: result}));
-          return this.save({...infoUnit, partnerId: result.id});
-        }
-      });
+      return this.apiService.createPartner(partner).pipe(
+        switchMap(result => {
+            this.store.dispatch(PartnersActions.UpsertPartnerSuccess({partner: result}));
+            return this.save({...infoUnit, partnerId: result.id});
+          }
+        )
+      );
     } else {
       return this.save(infoUnit);
     }

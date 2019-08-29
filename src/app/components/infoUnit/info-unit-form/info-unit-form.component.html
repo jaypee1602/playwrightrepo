@@ -34,9 +34,18 @@
           (onSelect)="setPartner($event)"
           [formGroup]="formGroup150"
         ></do-partners-select-container>
-        <button mat-icon-button (click)="addNewPartner()" matTooltip="Add Partner" class="collapse-btn">
-          <mat-icon>add</mat-icon>
-        </button>
+        <div class="collapse-buttons">
+          <button
+            mat-icon-button
+            [disabled]="!formGroup150.controls.partnerId.value || !formGroup150.controls.partner"
+            (click)="partnerPanelState = true"
+            matTooltip="Edit Partner">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button (click)="addNewPartner()" matTooltip="Add Partner">
+            <mat-icon>add</mat-icon>
+          </button>
+        </div>
         <button mat-raised-button (click)="proceed(150)" color="primary">
           Proceed
         </button>
