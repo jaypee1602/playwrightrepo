@@ -6,6 +6,7 @@ import {NavigationComponent} from '@app/components/navigation/navigation.compone
 import {UnifiedProcessViewComponent} from './features/unifiedProcessView/unifiedProcessView.component';
 import {LoginComponent} from './features/login/login.component';
 import {InboxComponent} from './features/inbox/inbox.component';
+import {DashboardComponent} from './features/dashboard/dashboard.component';
 
 const routes: Routes = [
   {
@@ -25,6 +26,10 @@ const routes: Routes = [
       {
         path: routesList.inbox,
         component: InboxComponent
+      },
+      {
+        path: routesList.dashboard,
+        component: DashboardComponent
       },
       {
         path: routesList.unifiedProcessView,
