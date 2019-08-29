@@ -57,6 +57,7 @@ export class InfoUnitFormComponent implements OnInit {
       category: [null, Validators.required],
       refObjectId: [null, Validators.required],
       prePaid: [null, Validators.requiredTrue],
+      paymentMethodId: [null, Validators.required],
       subCategory: [null]
     });
 

@@ -1,0 +1,52 @@
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {FormGroup} from '@angular/forms';
+
+@Component({
+  selector: 'do-payment-method-select',
+  templateUrl: './payment-method-select.component.html',
+  styleUrls: ['./payment-method-select.component.scss']
+})
+export class PaymentMethodSelectComponent implements OnInit {
+
+  @Input() paymentMethods: any[];
+
+  @Input() selectedId: number;
+
+  _disabled: boolean;
+  _formGroup: FormGroup;
+
+  @Input() set disabled(disabled: boolean) {
+    this._disabled = disabled;
+    if (!disabled && this._formGroup) {
+      this.clearSelect();
+    }
+    const action = !disabled ? 'disable' : 'enable';
+    // setTimeout is used, because the validation of reactive forms occurs synchronously
+    setTimeout(() => this._formGroup.controls.paymentMethodId[action](), 10);
+  }
+
+  @Input() set formGroup(formGroup: FormGroup) {
+    this._formGroup = formGroup;
+    if (!this._disabled) {
+      this.clearSelect();
+    }
+  }
+
+  @Output() onSelectPaymentMethod = new EventEmitter<any>();
+
+  constructor() {
+  }
+
+  ngOnInit() {
+  }
+
+  selectPaymentMethod(id) {
+    const paymentMethod = this.paymentMethods.find(method => method.id === id);
+    this.onSelectPaymentMethod.emit(paymentMethod);
+  }
+
+  clearSelect() {
+    this._formGroup.controls.paymentMethodId.patchValue(null);
+  }
+
+}
