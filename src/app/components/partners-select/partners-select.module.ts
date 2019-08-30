@@ -17,7 +17,6 @@ import {ReactiveFormsModule} from '@angular/forms';
     MatProgressSpinnerModule
   ],
   exports: [
-    PartnersSelectComponent,
     PartnersSelectContainer
   ]
 })

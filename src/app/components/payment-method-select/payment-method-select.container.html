@@ -1,0 +1,7 @@
+<do-payment-method-select
+  [paymentMethods]="paymentMethods"
+  [selectedId]="selectedId"
+  (onSelectPaymentMethod)="onSelectPaymentMethod.emit($event)"
+  [formGroup]="_formGroup"
+  [disabled]="disabled">
+</do-payment-method-select>
