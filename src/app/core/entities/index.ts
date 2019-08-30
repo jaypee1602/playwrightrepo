@@ -9,6 +9,7 @@ import {RefObjActions, RefObjectsReducer, RefObjectsState, RefObjEffects, RefObj
 import {InfoUnitsActions, InfoUnitsReducer, InfoUnitsState, InfoUnitsEffects, InfoUnitsSelectors} from './infoUnits';
 import {PartnersActions, PartnersReducer, PartnersState, PartnersEffects, PartnersSelectors} from './partners';
 import {UsersActions, UsersReducer, UsersState, UsersEffects, UsersSelectors} from './users';
+import {PaymentsActions, PaymentsReducer, PaymentsState, PaymentsEffects, PaymentsSelectors} from './payments';
 
 export interface EntityState {
   categories: CategoriesState;
@@ -16,6 +17,7 @@ export interface EntityState {
   infoUnits: InfoUnitsState;
   partners: PartnersState;
   users: UsersState;
+  payments: PaymentsState;
 }
 
 export function EntityReducer(state: EntityState, action: Action) {
@@ -24,7 +26,8 @@ export function EntityReducer(state: EntityState, action: Action) {
     refObjects: RefObjectsReducer,
     infoUnits: InfoUnitsReducer,
     partners: PartnersReducer,
-    users: UsersReducer
+    users: UsersReducer,
+    payments: PaymentsReducer
   })(state, action);
 }
 
@@ -33,7 +36,8 @@ export const EntityEffects = [
   RefObjEffects,
   InfoUnitsEffects,
   PartnersEffects,
-  UsersEffects
+  UsersEffects,
+  PaymentsEffects
 ];
 
 export const EntityActions = {
@@ -41,12 +45,13 @@ export const EntityActions = {
   RefObjActions,
   InfoUnitsActions,
   PartnersActions,
-  UsersActions
+  UsersActions,
+  PaymentsActions
 };
 
 export const getEntityState = createFeatureSelector<EntityState>('entity');
 
-//--- Categories ---
+// --- Categories ---
 export const getCategoriesState = createSelector(getEntityState, (state: EntityState) => state.categories);
 
 export const getCategiesIds = createSelector(getCategoriesState, CategoriesSelectors.selectIds);
@@ -54,12 +59,15 @@ export const getCategiesEntities = createSelector(getCategoriesState, Categories
 export const getCategiesAll = createSelector(getCategoriesState, CategoriesSelectors.selectAll);
 
 
-//--- RefObjects ---
+// --- RefObjects ---
 export const getRefObjectsState = createSelector(getEntityState, (state: EntityState) => state.refObjects);
 export const getRefObjectsRootId = createSelector(getRefObjectsState, state => state.rootId);
 export const getRefObjectsAll = createSelector(getRefObjectsState, RefObjectsSelectors.selectAll);
 export const getRefObjectsTree = createSelector(getRefObjectsState, getRefObjectsRootId,
   (state, rootId) => tree(state.entities, rootId)
+);
+export const getRefObjectById = createSelector(getRefObjectsAll,
+  (refObjects, {id}) => refObjects.find( refObject => refObject.id = id)
 );
 
 function tree(entities, id) {
@@ -67,26 +75,35 @@ function tree(entities, id) {
   return node && {...node, children: node.children.map(id => tree(entities, id))};
 }
 
-//--- Infounits ---
+// --- Infounits ---
 export const getInfoUnitsState = createSelector(getEntityState, (state: EntityState) => state.infoUnits);
 
 export const getInfoUnitsIds = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectIds);
 export const getInfoUnitsEntities = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectEntities);
 export const getInfounitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
 
-//--- Partners ---
+// --- Partners ---
 export const getPartnersState = createSelector(getEntityState, (state: EntityState) => state.partners);
 
 export const getPartnersAll = createSelector(getPartnersState, PartnersSelectors.selectAll);
 export const getPartnersIsLoading = createSelector(getPartnersState, state => state.isLoading);
-export const getPartnersNameAll = createSelector(getPartnersAll, partners => partners.map(partner => partner.name));
 export const getPartnersNameExists = createSelector(getPartnersAll,
   (partners, {name, id}) => !!partners.find(partner => partner.name === name && partner.id !== id)
 );
 
 
-//--- Users ---
+// --- Users ---
 export const getUsersState = createSelector(getEntityState, (state: EntityState) => state.users);
 
 export const getUsersAll = createSelector(getUsersState, UsersSelectors.selectAll);
 export const getUsersIsLoading = createSelector(getUsersState, state => state.isLoading);
+
+
+// --- Payments ---
+export const getPaymentsState = createSelector(getEntityState, (state: EntityState) => state.payments);
+
+export const getPaymentsAll = createSelector(getPaymentsState, PaymentsSelectors.selectAll);
+export const getPaymentsIsLoading = createSelector(getPaymentsState, state => state.isLoading);
+export const getPaymentsNameExists = createSelector(getPaymentsAll,
+  (payments, {name, id}) => !!payments.find(payment => payment.name === name && payment.id !== id)
+);

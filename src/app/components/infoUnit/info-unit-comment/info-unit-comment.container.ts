@@ -9,6 +9,7 @@ import {CommentDialogComponent} from './comment-dialog/comment-dialog.component'
   templateUrl: './info-unit-comment.container.html'
 })
 export class InfoUnitCommentContainer implements OnInit {
+
   @Input() infoUnit: InformationUnit;
 
   constructor(
@@ -27,7 +28,7 @@ export class InfoUnitCommentContainer implements OnInit {
       panelClass: 'dialog-centered'
     });
 
-    // Used nesting subscription for handling next action after request with error
+    // Used nesting subscription for handling next action after error request
     dialogRef.componentInstance.onSaveClick.subscribe(
       ({note}) => {
         this.infoUnitService.comment(this.infoUnit, note).subscribe(

@@ -1,0 +1,39 @@
+<div *ngIf="formGroup" [formGroup]="formGroup">
+  <div class="row">
+    <div class="col-sm-6">
+      <mat-form-field class="full-width-field">
+        <input formControlName="name" matInput placeholder="Name*">
+      </mat-form-field>
+
+      <mat-form-field class="full-width-field">
+        <input formControlName="accountNumber" matInput placeholder="Account number*">
+      </mat-form-field>
+
+      <div class="checkbox-field">
+        <mat-label>Set as default account:</mat-label>
+        <mat-checkbox
+          color="primary"
+          formControlName="default"
+          (change)="setValue('dafault', $event.checked)">
+          {{formGroup.get('default') && formGroup.get('default').value ? 'yes' : 'no'}}
+        </mat-checkbox>
+      </div>
+    </div>
+
+    <div class="col-sm-6">
+      <mat-form-field class="full-width-field">
+        <input formControlName="bankName" matInput placeholder="Bank name">
+      </mat-form-field>
+
+      <mat-form-field class="full-width-field">
+        <input formControlName="iban" matInput placeholder="IBAN">
+      </mat-form-field>
+    </div>
+  </div>
+</div>
+
+
+<div class="error-msg" *ngIf="isNameExist">
+  {{errorMsg}}
+</div>
+
