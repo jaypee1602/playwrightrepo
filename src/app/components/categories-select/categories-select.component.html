@@ -1,4 +1,4 @@
-<div [ngClass]="{'row': horizontalFields}" *ngIf="formGroup" [formGroup]="formGroup">
+<div [ngClass]="{'row': horizontalFields}" *ngIf="_formGroup" [formGroup]="_formGroup">
   <div [ngClass]="{'col-sm-6': horizontalFields}">
     <mat-form-field class="full-width-field">
       <mat-label>Kategorie wählen</mat-label>
@@ -12,7 +12,7 @@
   </div>
 
   <div [ngClass]="{'col-sm-6': horizontalFields}">
-    <mat-form-field class="full-width-field" *ngIf="subCategories">
+    <mat-form-field class="full-width-field">
       <mat-label>Unterkategorie wählen</mat-label>
       <mat-select (selectionChange)="onSelectSubCat($event.source.value)" formControlName="subCategory">
         <mat-option *ngFor="let subCategory of subCategories" [value]="subCategory.id">
