@@ -17,7 +17,6 @@ import {UsersSelectContainer} from './users-select.container';
     MatProgressSpinnerModule
   ],
   exports: [
-    UsersSelectComponent,
     UsersSelectContainer
   ]
 })

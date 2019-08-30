@@ -9,8 +9,7 @@ import {Category} from '@app/core/models';
 })
 export class PreRegistrationFormComponent implements OnInit {
 
-  @Input()
-  public formGroup: FormGroup;
+  @Input() formGroup: FormGroup;
 
   @Output() onChangeCost1 = new EventEmitter<any>();
   @Output() onChangeCost2 = new EventEmitter<any>();

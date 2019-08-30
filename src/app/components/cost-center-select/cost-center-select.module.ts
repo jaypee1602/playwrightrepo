@@ -16,7 +16,6 @@ import {ReactiveFormsModule} from '@angular/forms';
     MatSelectModule
   ],
   exports: [
-    CostCenterSelectComponent,
     CostCenterSelectContainer
   ]
 })

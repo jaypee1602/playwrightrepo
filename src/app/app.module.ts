@@ -14,6 +14,7 @@ import {InboxModule} from './features/inbox/inbox.module';
 import {UnifiedProcessViewModule} from './features/unifiedProcessView/unifiedProcessView.module';
 import {MatSnackBarModule} from '@angular/material';
 import {SettingsModule} from './features/settings/settings.module';
+import {DashboardModule} from './features/dashboard/dashboard.module';
 
 @NgModule({
   declarations: [
@@ -25,6 +26,7 @@ import {SettingsModule} from './features/settings/settings.module';
     NavigationModule,
     LoginModule,
     InboxModule,
+    DashboardModule,
     CoreModule,
     BrowserAnimationsModule,
     UnifiedProcessViewModule,
