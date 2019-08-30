@@ -20,6 +20,7 @@ export class ButtonComponent implements OnInit {
   };
 
   @Input() type: string;
+  @Input() color: string = 'primary';
   @Input() disabled: boolean;
 
   constructor() {
