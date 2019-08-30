@@ -62,20 +62,20 @@ export class RefObjEffects {
     },
     {
       nodeType: 'refEnterprise',
+      id: 8,
+      nodeIdentifier: 'REF_ENTERPRISE',
+      parentIds: [5],
+      childrenIds: [],
+      name: 'name7',
+    },
+    {
+      nodeType: 'refEnterprise',
       id: 7,
       nodeIdentifier: 'REF_ENTERPRISE',
       parentIds: [2],
       childrenIds: [],
       name: 'name8',
     },
-    {
-      nodeType: 'refEnterprise',
-      id: 8,
-      nodeIdentifier: 'REF_ENTERPRISE',
-      parentIds: [5],
-      childrenIds: [],
-      name: 'name7',
-    }
   ];
 
   // loadRefObjects$ = createEffect(() => this.actions$.pipe(
