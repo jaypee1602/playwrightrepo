@@ -27,4 +27,10 @@ export class PreRegistrationFormComponent implements OnInit {
   ngOnInit() {
   }
 
+  onSelectPaymentMethod(method) {
+    if (method) {
+      this.setValue('paymentMethodId', method.id);
+    }
+  }
+
 }

@@ -1,4 +1,17 @@
-.chart-container {
-  height: 400px;
-  width: 300px;
+.ref-objects-list {
+  .ref-object:last-of-type {
+    ::ng-deep .mat-card {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.add-ref-object {
+  margin: 10px 0;
+  display: inline-block;
+}
+
+.ref-object {
+  position: relative;
+  margin-right: 60px;
 }

@@ -7,7 +7,6 @@ import {Component, OnInit, Output, Input, EventEmitter} from '@angular/core';
 })
 export class ForwardDialogComponent implements OnInit {
   @Output() onSaveClick = new EventEmitter<any>();
-  @Input() isLoading: boolean;
 
   processingUserIds = [];
   note: string;

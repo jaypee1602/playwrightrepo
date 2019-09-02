@@ -2,16 +2,13 @@
 <div mat-dialog-content class="text-left">
   <do-comment-form title="Anmerkung" (onCommentChange)="onCommentChange($event)"></do-comment-form>
 </div>
-<div class="progress-holder">
-  <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
-</div>
 <div mat-dialog-actions>
   <button mat-raised-button mat-dialog-close>Abbrechen</button>
   <button
     mat-raised-button
     color="primary"
     (click)="onSave()"
-    [disabled]="isLoading || !note.length"
+    [disabled]="!note.length"
   >Kommentieren
   </button>
 </div>

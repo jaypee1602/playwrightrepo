@@ -4,5 +4,6 @@ export const routesList = {
   inbox: 'inbox',
   unifiedProcessView: 'upv',
   partners: 'partners',
-  settings: 'settings'
+  settings: 'settings',
+  bankAccounting: 'bank-accounting'
 };
