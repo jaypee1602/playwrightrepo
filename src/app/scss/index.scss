@@ -166,3 +166,19 @@ th.mat-header-cell {
     }
   }
 }
+
+.filter {
+  margin-bottom: 10px;
+  >span {
+    margin-right: 15px;
+  }
+}
+
+.inline-select {
+  display: inline-flex;
+}
+
+.empty-table-msg {
+  margin-top: 20px;
+  padding: 0 24px;
+}

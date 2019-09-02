@@ -94,12 +94,19 @@
           <button mat-menu-item>Item 2</button>
         </mat-menu>
 
-        <button mat-button [matMenuTriggerFor]="archive">Archiv
+<!--        <button mat-button [matMenuTriggerFor]="archive">Archiv-->
+<!--          <mat-icon>keyboard_arrow_down</mat-icon>-->
+<!--        </button>-->
+<!--        <mat-menu #archive="matMenu">-->
+<!--          <button mat-menu-item>Item 1</button>-->
+<!--          <button mat-menu-item>Item 2</button>-->
+<!--        </mat-menu>-->
+
+        <button mat-button [matMenuTriggerFor]="bankAccounting">Bankbuchhaltung
           <mat-icon>keyboard_arrow_down</mat-icon>
         </button>
-        <mat-menu #archive="matMenu">
-          <button mat-menu-item>Item 1</button>
-          <button mat-menu-item>Item 2</button>
+        <mat-menu #bankAccounting="matMenu">
+          <a mat-menu-item routerLink="/bank-accounting/transactions" routerLinkActive="active-link">Transaktionen</a>
         </mat-menu>
 
         <button mat-button [matMenuTriggerFor]="settings">Einstellungen

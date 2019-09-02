@@ -10,6 +10,7 @@ import {InfoUnitsActions, InfoUnitsReducer, InfoUnitsState, InfoUnitsEffects, In
 import {PartnersActions, PartnersReducer, PartnersState, PartnersEffects, PartnersSelectors} from './partners';
 import {UsersActions, UsersReducer, UsersState, UsersEffects, UsersSelectors} from './users';
 import {PaymentsActions, PaymentsReducer, PaymentsState, PaymentsEffects, PaymentsSelectors} from './payments';
+import {TransactionsActions, TransactionsReducer, TransactionsState, TransactionsEffects, TransactionsSelectors} from './transactions';
 
 export interface EntityState {
   categories: CategoriesState;
@@ -18,6 +19,7 @@ export interface EntityState {
   partners: PartnersState;
   users: UsersState;
   payments: PaymentsState;
+  transactions: TransactionsState;
 }
 
 export function EntityReducer(state: EntityState, action: Action) {
@@ -28,6 +30,9 @@ export function EntityReducer(state: EntityState, action: Action) {
     partners: PartnersReducer,
     users: UsersReducer,
     payments: PaymentsReducer
+    users: UsersReducer,
+    payments: PaymentsReducer,
+    transactions: TransactionsReducer
   })(state, action);
 }
 
@@ -37,7 +42,8 @@ export const EntityEffects = [
   InfoUnitsEffects,
   PartnersEffects,
   UsersEffects,
-  PaymentsEffects
+  PaymentsEffects,
+  TransactionsEffects
 ];
 
 export const EntityActions = {
@@ -46,7 +52,8 @@ export const EntityActions = {
   InfoUnitsActions,
   PartnersActions,
   UsersActions,
-  PaymentsActions
+  PaymentsActions,
+  TransactionsActions
 };
 
 export const getEntityState = createFeatureSelector<EntityState>('entity');
@@ -107,3 +114,9 @@ export const getPaymentsIsLoading = createSelector(getPaymentsState, state => st
 export const getPaymentsNameExists = createSelector(getPaymentsAll,
   (payments, {name, id}) => !!payments.find(payment => payment.name === name && payment.id !== id)
 );
+
+// --- Transactions ---
+export const getTransactionsState = createSelector(getEntityState, (state: EntityState) => state.transactions);
+
+export const getTransactionsAll = createSelector(getTransactionsState, TransactionsSelectors.selectAll);
+export const getTransactionsIsLoading = createSelector(getTransactionsState, state => state.isLoading);
