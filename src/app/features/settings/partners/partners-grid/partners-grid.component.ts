@@ -1,7 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {animate, state, style, transition, trigger} from '@angular/animations';
 import {MatTableDataSource} from '@angular/material';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Partner} from '@app/core/models';
 
 @Component({
@@ -13,7 +11,6 @@ export class PartnersGridComponent implements OnInit {
 
   dataSource: any;
   displayedColumns: string[];
-  formGroup: FormGroup;
   selectedRowIndex = -1;
 
   @Input() set partners(partners) {

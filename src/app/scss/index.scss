@@ -142,3 +142,43 @@ th.mat-header-cell {
   text-align: right;
   margin-top: 20px;
 }
+
+.table-row td {
+  border-bottom-width: 0;
+}
+
+.mat-table{
+  .mat-column-deleteColumn,
+  .mat-column-editColumn {
+    text-align: center;
+
+    .mat-icon-button {
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+    }
+
+    .mat-icon {
+      font-size: 19px;
+      line-height: 19px;
+      width: 19px;
+      height: 19px;
+    }
+  }
+}
+
+.filter {
+  margin-bottom: 10px;
+  >span {
+    margin-right: 15px;
+  }
+}
+
+.inline-select {
+  display: inline-flex;
+}
+
+.empty-table-msg {
+  margin-top: 20px;
+  padding: 0 24px;
+}

@@ -13,6 +13,7 @@ export const environment = {
     refTreeApi: `${apiUrl}/referenceTree`,
     informationUnitsApi: `${apiUrl}/informationUnits`,
     filesApi: `${apiUrl}/files`,
-    partyApi: `${apiUrl}/partners`
+    partyApi: `${apiUrl}/partners`,
+    refObjectsApi: `${apiUrl}/referenceObjects`,
   }
 };

@@ -38,6 +38,10 @@ const routes: Routes = [
       {
         path: routesList.settings,
         loadChildren: './features/settings/settings.module#SettingsModule'
+      },
+      {
+        path: routesList.bankAccounting,
+        loadChildren: './features/bank-accounting/bank-accounting.module#BankAccountingModule'
       }
     ]
   },

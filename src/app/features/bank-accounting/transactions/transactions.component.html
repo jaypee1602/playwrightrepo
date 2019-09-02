@@ -1,0 +1,21 @@
+<div class="row full-height">
+  <div class="col-sm-12 col-md-6 col-lg-6 column">
+    <div class="column-head">
+      <h4>Transactions list</h4>
+    </div>
+    <div class="column-body">
+      <div class="filter text-right">
+        <span>Filter transactions by payment method: </span>
+        <do-payment-method-select-container class="inline-select"
+          (onSelectPaymentMethod)="onSelectPaymentMethod($event)">
+        </do-payment-method-select-container>
+      </div>
+      <do-transactions-grid
+        *ngIf="!(isLoading$ | async)"
+        [transactions]="transactions$ | async"
+        [filter]="filterValue">
+      </do-transactions-grid>
+      <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+    </div>
+  </div>
+</div>

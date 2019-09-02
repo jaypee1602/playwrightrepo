@@ -8,14 +8,11 @@ import {FormGroup} from '@angular/forms';
 })
 export class PartnerFieldsComponent implements OnInit {
 
-  form: FormGroup;
   errorMsg = 'A partner with that name already exists';
 
   @Input() public isNameExist: boolean;
 
-  @Input() set formGroup(formGroup: FormGroup) {
-    this.form = formGroup;
-  }
+  @Input() formGroup: FormGroup;
 
   constructor() {
   }
