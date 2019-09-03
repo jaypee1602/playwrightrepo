@@ -60,7 +60,7 @@ export class SettingsRefObjectsContainer implements OnInit {
   }
 
   getNodes(refObject) {
-    return ({id: `${refObject.id}`, label: refObject.name || `${refObject.firstName} ${refObject.lastName}`})
+    return ({id: `${refObject.id}`, label: refObject.name || `${refObject.firstName} ${refObject.lastName}`});
   }
 
   ngOnInit() {

@@ -5,7 +5,8 @@
     </div>
     <div class="column-body">
       <div class="ref-objects-list">
-        <do-card-view class="ref-object" *ngFor="let refObject of refObjects" [ngClass]="{'ref-object-padd': refObject.id}">
+        <do-card-view class="ref-object" *ngFor="let refObject of refObjects"
+                      [ngClass]="{'ref-object-padd': refObject.id}">
           <do-ref-object
             [refObjectTypes]="refObjectTypes"
             [refObjects]="refObjects"

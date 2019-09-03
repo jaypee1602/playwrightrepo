@@ -10,7 +10,6 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {TokenInterceptor} from './core/interceptors/token.interceptor';
 import {HTTP_INTERCEPTORS} from '@angular/common/http';
 import {AuthGuard} from './core/guards/auth.guard';
-import {InboxModule} from './features/inbox/inbox.module';
 import {UnifiedProcessViewModule} from './features/unifiedProcessView/unifiedProcessView.module';
 import {MatSnackBarModule} from '@angular/material';
 import {SettingsModule} from './features/settings/settings.module';
@@ -25,7 +24,6 @@ import {DashboardModule} from './features/dashboard/dashboard.module';
     AppRoutingModule,
     NavigationModule,
     LoginModule,
-    InboxModule,
     DashboardModule,
     CoreModule,
     BrowserAnimationsModule,

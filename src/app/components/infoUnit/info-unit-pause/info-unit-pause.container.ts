@@ -34,7 +34,8 @@ export class InfoUnitPauseContainer implements OnInit {
 
     if (this.isPaused) {
       this.infoUnitService.save({...this._infoUnit, isPaused: false}).subscribe(
-        () => {},
+        () => {
+        },
         error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
       );
       return;

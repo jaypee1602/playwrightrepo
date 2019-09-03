@@ -36,15 +36,19 @@
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
         <mat-label>Parents</mat-label>
-        <mat-select [(value)]="_refObject.parentIds" (selectionChange)="selectParents($event.value)" multiple formControlName="parentIds">
-          <mat-option *ngFor="let parent of parentsList" [value]="parent.id">{{parent.name || parent.firstName + ' ' + parent.lastName}}</mat-option>
+        <mat-select [(value)]="_refObject.parentIds" (selectionChange)="selectParents($event.value)" multiple
+                    formControlName="parentIds">
+          <mat-option *ngFor="let parent of parentsList"
+                      [value]="parent.id">{{parent.name || parent.firstName + ' ' + parent.lastName}}</mat-option>
         </mat-select>
       </mat-form-field>
 
       <mat-form-field class="full-width-field" *ngIf="_refObject.childrenIds">
         <mat-label>Children</mat-label>
-        <mat-select [(value)]="_refObject.childrenIds" (selectionChange)="selectChildren($event.value)" multiple formControlName="childrenIds">
-          <mat-option *ngFor="let child of childrenList" [value]="child.id">{{child.name || child.firstName + ' ' + child.lastName}}</mat-option>
+        <mat-select [(value)]="_refObject.childrenIds" (selectionChange)="selectChildren($event.value)" multiple
+                    formControlName="childrenIds">
+          <mat-option *ngFor="let child of childrenList"
+                      [value]="child.id">{{child.name || child.firstName + ' ' + child.lastName}}</mat-option>
         </mat-select>
       </mat-form-field>
     </div>
