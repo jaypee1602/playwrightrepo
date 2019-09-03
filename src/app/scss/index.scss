@@ -147,7 +147,7 @@ th.mat-header-cell {
   border-bottom-width: 0;
 }
 
-.mat-table{
+.mat-table {
   .mat-column-deleteColumn,
   .mat-column-editColumn {
     text-align: center;
@@ -169,7 +169,8 @@ th.mat-header-cell {
 
 .filter {
   margin-bottom: 10px;
-  >span {
+
+  > span {
     margin-right: 15px;
   }
 }

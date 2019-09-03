@@ -1,4 +1,5 @@
-<do-payment-fields-container [formGroup]="formGroup" (onChangeName)="isPaymentNameExist($event)"></do-payment-fields-container>
+<do-payment-fields-container [formGroup]="formGroup"
+                             (onChangeName)="isPaymentNameExist($event)"></do-payment-fields-container>
 
 <div class="form-buttons">
   <button *ngIf="!formGroup.controls.id.value"
