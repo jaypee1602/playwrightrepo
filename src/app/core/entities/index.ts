@@ -29,8 +29,6 @@ export function EntityReducer(state: EntityState, action: Action) {
     infoUnits: InfoUnitsReducer,
     partners: PartnersReducer,
     users: UsersReducer,
-    payments: PaymentsReducer
-    users: UsersReducer,
     payments: PaymentsReducer,
     transactions: TransactionsReducer
   })(state, action);
