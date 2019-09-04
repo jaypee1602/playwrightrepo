@@ -14,7 +14,7 @@ export class TransactionsComponent implements OnInit {
 
   transactions$: Observable<any[]>;
   isLoading$: Observable<boolean>;
-  filterValue;
+  filterValue: string;
 
   constructor(
     private store: Store<State>
@@ -29,8 +29,7 @@ export class TransactionsComponent implements OnInit {
   }
 
   onSelectPaymentMethod(payment) {
-    console.log('payment', payment);
-    this.filterValue = payment && payment.id.toString();
+    this.filterValue = payment && payment.id;
   }
 
 }

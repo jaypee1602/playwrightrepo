@@ -2,7 +2,12 @@ import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {TransactionsComponent} from './transactions.component';
 import {TransactionsGridComponent} from './transactions-grid/transactions-grid.component';
-import {MatIconModule, MatProgressSpinnerModule, MatTableModule} from '@angular/material';
+import {
+  MatIconModule,
+  MatProgressSpinnerModule,
+  MatTableModule,
+  MatCheckboxModule, MatSelectModule, MatInputModule
+} from '@angular/material';
 import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
 
 @NgModule({
@@ -14,11 +19,15 @@ import {PaymentMethodSelectModule} from '@app/components/payment-method-select/p
     CommonModule,
     MatTableModule,
     MatIconModule,
+    MatCheckboxModule,
     MatProgressSpinnerModule,
-    PaymentMethodSelectModule
+    PaymentMethodSelectModule,
+    MatSelectModule,
+    MatInputModule
   ],
   exports: [
-    TransactionsComponent
+    TransactionsComponent,
+    TransactionsGridComponent
   ]
 })
 export class TransactionsModule {

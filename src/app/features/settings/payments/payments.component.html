@@ -3,8 +3,9 @@
     <div class="column-head">
       <h4>Payments list</h4>
     </div>
-    <div class="column-body">
+    <div class="column-body has-table">
       <do-payment-grid
+        class="table-component"
         *ngIf="!(isLoading$ | async)"
         [payments]="payments$ | async"
         (onSelectPaymentForEdit)="onSelectPaymentForEdit($event)"

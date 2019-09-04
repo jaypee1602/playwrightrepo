@@ -80,12 +80,12 @@ function tree(entities, id) {
   return node && {...node, children: node.children.map(id => tree(entities, id))};
 }
 
-// --- Infounits ---
+// --- InfoUnits ---
 export const getInfoUnitsState = createSelector(getEntityState, (state: EntityState) => state.infoUnits);
 
 export const getInfoUnitsIds = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectIds);
 export const getInfoUnitsEntities = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectEntities);
-export const getInfounitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
+export const getInfoUnitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
 
 // --- Partners ---
 export const getPartnersState = createSelector(getEntityState, (state: EntityState) => state.partners);

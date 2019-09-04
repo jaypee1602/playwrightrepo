@@ -1,10 +1,10 @@
 import {Observable} from 'rxjs';
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {Store} from '@ngrx/store';
-import {State} from '@app/core/store/';
+import {State} from '@app/core/store';
 import {InformationUnit} from '@app/core/models/informationUnit.model';
-import * as actions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
-import {getInformationUnits, getSelectedInformationUnit} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
+import * as actions from './unifiedProcessView.actions';
+import {getInformationUnits, getSelectedInformationUnit} from './unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
 
