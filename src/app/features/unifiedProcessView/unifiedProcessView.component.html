@@ -4,8 +4,9 @@
       <h4>{{(selectedInformationUnit$ | async)?.fileData.originalFileName}}</h4>
     </div>
 
-    <div class="column-body">
+    <div class="column-body has-table">
       <do-infounit-grid
+        class="table-component"
         (previewMode)="togglePreviewMode()"
         (selectInfoUnit)="selectInfoUnit($event)"
         *ngIf="showGrid"

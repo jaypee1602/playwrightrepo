@@ -1,7 +1,7 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {TransactionsGridComponent} from './transactions-grid.component';
-import {MatTableModule} from '@angular/material';
+import {MatCheckboxModule, MatSelectModule, MatTableModule} from '@angular/material';
 
 describe('TransactionsGridComponent', () => {
   let component: TransactionsGridComponent;
@@ -11,7 +11,9 @@ describe('TransactionsGridComponent', () => {
     TestBed.configureTestingModule({
       declarations: [TransactionsGridComponent],
       imports: [
-        MatTableModule
+        MatTableModule,
+        MatCheckboxModule,
+        MatSelectModule,
       ]
     })
       .compileComponents();

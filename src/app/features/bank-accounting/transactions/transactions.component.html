@@ -3,14 +3,15 @@
     <div class="column-head">
       <h4>Transactions list</h4>
     </div>
-    <div class="column-body">
-      <div class="filter text-right">
-        <span>Filter transactions by payment method: </span>
+    <div class="column-body has-table">
+      <div class="filter">
+        <span class="filter-label">Filter transactions by payment method: </span>
         <do-payment-method-select-container class="inline-select"
                                             (onSelectPaymentMethod)="onSelectPaymentMethod($event)">
         </do-payment-method-select-container>
       </div>
       <do-transactions-grid
+        class="table-component"
         *ngIf="!(isLoading$ | async)"
         [transactions]="transactions$ | async"
         [filter]="filterValue">

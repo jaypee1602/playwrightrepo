@@ -4,6 +4,7 @@ import {AuthGuard} from '@app/core/guards/auth.guard';
 import {SettingsRefObjectsContainer} from './refObjects/refObjects.container';
 import {PartnersComponent} from './partners/partners.component';
 import {PaymentsComponent} from './payments/payments.component';
+import {routesList} from '@app/constants';
 
 const routes: Routes = [
   {
@@ -11,15 +12,15 @@ const routes: Routes = [
     canActivate: [AuthGuard],
     children: [
       {
-        path: 'refobjects',
+        path: routesList.refObjects,
         component: SettingsRefObjectsContainer
       },
       {
-        path: 'partners',
+        path: routesList.partners,
         component: PartnersComponent
       },
       {
-        path: 'payments',
+        path: routesList.payments,
         component: PaymentsComponent
       }
     ]
