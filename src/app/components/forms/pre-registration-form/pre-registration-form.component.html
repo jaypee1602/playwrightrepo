@@ -10,6 +10,7 @@
     <div class="col-sm-8">
       <do-categories-select-container
         [categoryId]="formGroup.controls.category.value"
+        [subCategoryId]="formGroup.controls.subCategory.value"
         [horizontalFields]="true"
         (onSelectCategory)="onChangeCategory.emit($event)"
         (onSelectSubCategory)="onChangeSubCategory.emit($event)"

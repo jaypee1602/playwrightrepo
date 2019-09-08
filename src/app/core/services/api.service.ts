@@ -40,7 +40,7 @@ export class ApiService {
 
   getWorkspace(): Observable<Workspace> {
     return this.http.get<Workspace>(environment.api.workspaceApi).pipe(
-      map((data: any) => data.mandator)
+      map((data: any) => data.workspace)
     );
   }
 

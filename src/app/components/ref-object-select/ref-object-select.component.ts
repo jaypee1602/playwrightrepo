@@ -10,13 +10,12 @@ import {FormGroup} from '@angular/forms';
 export class RefObjectSelectComponent implements OnInit {
 
   @Input() refObjects: RefObject[];
+
   @Input() selectedId: number;
 
-  @Output()
-  onSelectRefObject = new EventEmitter<RefObject>();
+  @Input() formGroup: FormGroup;
 
-  @Input()
-  public formGroup: FormGroup;
+  @Output() onSelectRefObject = new EventEmitter<RefObject>();
 
   constructor() {
   }

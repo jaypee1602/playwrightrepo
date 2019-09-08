@@ -47,7 +47,7 @@ export class UploadDialogComponent implements OnInit {
     // TODO: how to pass catId and subCatId?
     const upload$ = this.apiService.uploadFiles({
       categoryId: this.selectedCategory && this.selectedCategory.id,
-      subCategoryId: this.selectedSubCategory && this.selectedSubCategory.id,
+      subCategoryId: this.selectedSubCategory,
       refObjectId: this.selectedRefObject && this.selectedRefObject.id,
       files: this.files
     });
