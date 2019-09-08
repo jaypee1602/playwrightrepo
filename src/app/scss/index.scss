@@ -202,3 +202,12 @@ button:focus {
 .link {
   font-size: 12px;
 }
+
+.centered-row {
+  display: flex;
+  align-items: center;
+}
+
+.fake-label {
+  color: rgba(0, 0, 0, .54);
+}

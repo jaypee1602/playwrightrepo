@@ -16,19 +16,34 @@
         <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
         <mat-datepicker #picker1></mat-datepicker>
       </mat-form-field>
-      <div class="row">
-        <div class="col-sm-6">
+      <div class="row centered-row">
+        <div class="col-sm-4">
+          <span class="fake-label">Leistungsdatum</span>
+        </div>
+        <div class="col-sm-4">
           <mat-form-field class="full-width-field">
-            <input matInput [matDatepicker]="picker2" placeholder="von">
-            <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
-            <mat-datepicker #picker2></mat-datepicker>
+            <input
+              matInput
+              [matDatepicker]="serviceDateStartPicker"
+              (dateChange)="minDate = $event.value"
+              [max]="maxDate"
+              placeholder="von"
+              formControlName="serviceDateStart">
+            <mat-datepicker-toggle matSuffix [for]="serviceDateStartPicker"></mat-datepicker-toggle>
+            <mat-datepicker #serviceDateStartPicker></mat-datepicker>
           </mat-form-field>
         </div>
-        <div class="col-sm-6">
+        <div class="col-sm-4">
           <mat-form-field class="full-width-field">
-            <input matInput [matDatepicker]="picker3" placeholder="bis">
-            <mat-datepicker-toggle matSuffix [for]="picker3"></mat-datepicker-toggle>
-            <mat-datepicker #picker3></mat-datepicker>
+            <input
+              matInput
+              [matDatepicker]="serviceDateEndPicker"
+              (dateChange)="maxDate = $event.value"
+              [min]="minDate"
+              placeholder="bis"
+              formControlName="serviceDateEnd">
+            <mat-datepicker-toggle matSuffix [for]="serviceDateEndPicker"></mat-datepicker-toggle>
+            <mat-datepicker #serviceDateEndPicker></mat-datepicker>
           </mat-form-field>
         </div>
       </div>
