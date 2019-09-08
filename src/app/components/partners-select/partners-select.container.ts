@@ -17,7 +17,7 @@ export class PartnersSelectContainer implements OnInit {
   isLoading$: Observable<boolean>;
   _formGroup: FormGroup;
 
-  @Input() selectedPartnerId: string;
+  @Input() selectedId: string;
   @Output() onSelect = new EventEmitter<Partner>();
 
   @Input() set formGroup(formGroup: FormGroup) {

@@ -11,6 +11,7 @@ export class CategoriesSelectComponent implements OnInit {
 
   subCategories = [];
   _categoryId: string;
+  _subCategoryId: string;
   _formGroup: FormGroup;
 
   @Input() categories: Category[];
@@ -23,12 +24,14 @@ export class CategoriesSelectComponent implements OnInit {
     }
   }
 
-  @Input() subCategoryId: string;
+  @Input() set subCategoryId(subCategoryId: string) {
+    this._subCategoryId = subCategoryId;
+  }
+
   @Input() horizontalFields: boolean;
 
   @Input() set formGroup(formGroup: FormGroup) {
     this._formGroup = formGroup;
-    this.setSubCategoryState('disable');
   }
 
   @Output()

@@ -1,7 +1,9 @@
 <div *ngIf="_formGroup" [formGroup]="_formGroup">
   <mat-form-field *ngIf="paymentMethods" class="full-width-field">
     <mat-label>Payment method</mat-label>
-    <mat-select (selectionChange)="selectPaymentMethod($event.value)" [(value)]="selectedId" formControlName="paymentMethodId">
+    <mat-select (selectionChange)="selectPaymentMethod($event.value)" [(value)]="selectedId"
+                formControlName="paymentMethodId">
+      <mat-option>None</mat-option>
       <mat-option *ngFor="let method of paymentMethods" [value]="method.id">
         {{method.name}}
       </mat-option>

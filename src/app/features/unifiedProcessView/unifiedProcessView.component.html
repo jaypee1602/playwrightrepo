@@ -4,8 +4,9 @@
       <h4>{{(selectedInformationUnit$ | async)?.fileData.originalFileName}}</h4>
     </div>
 
-    <div class="column-body">
+    <div class="column-body has-table">
       <do-infounit-grid
+        class="table-component"
         (previewMode)="togglePreviewMode()"
         (selectInfoUnit)="selectInfoUnit($event)"
         *ngIf="showGrid"
@@ -26,7 +27,7 @@
     <div class="column-head text-right">
       <div class="buttons-icon" *ngIf="selectedInformationUnit$ | async as selectedInfoUnit">
         <do-button type="save" (click)="saveInfoUnit()"></do-button>
-        <do-button type="pause"></do-button>
+        <do-infoUnit-pause-container [infoUnit]="selectedInformationUnit$ | async"></do-infoUnit-pause-container>
         <do-infoUnit-forward-container [infoUnit]="selectedInformationUnit$ | async"></do-infoUnit-forward-container>
         <do-button type="delete" (click)="deleteInfoUnit(selectedInfoUnit)"></do-button>
         <do-infoUnit-comment-container [infoUnit]="selectedInformationUnit$ | async"></do-infoUnit-comment-container>

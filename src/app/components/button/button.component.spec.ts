@@ -1,7 +1,7 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {ButtonComponent} from './button.component';
-import {MatIconModule, MatTooltipModule} from '@angular/material';
+import {MatButtonModule, MatIconModule, MatTooltipModule} from '@angular/material';
 
 describe('ButtonComponent', () => {
   let component: ButtonComponent;
@@ -12,6 +12,7 @@ describe('ButtonComponent', () => {
       declarations: [ButtonComponent],
       imports: [
         MatTooltipModule,
+        MatButtonModule,
         MatIconModule
       ]
     })

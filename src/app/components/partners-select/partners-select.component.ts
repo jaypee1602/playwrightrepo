@@ -8,18 +8,24 @@ import {FormGroup} from '@angular/forms';
   styleUrls: ['./partners-select.component.scss']
 })
 export class PartnersSelectComponent implements OnInit {
-  selectedPartner: Partner;
-  partnersAll: Partner[] = [];
-  selectedId: string;
+
+  _selectedId: string;
+  _partners: Partner[];
 
   @Input() set partners(partners: Partner[]) {
-    this.partnersAll = partners;
-    this.setSelectedPartner();
+    this._partners = partners;
+    if (partners) {
+      // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
+      setTimeout(() => this.selectPartner(this._selectedId), 10);
+    }
   }
 
-  @Input() set selectedPartnerId(id: string) {
-    this.selectedId = id;
-    this.setSelectedPartner();
+  @Input() set selectedId(selectedId: string) {
+    this._selectedId = selectedId;
+    if (selectedId) {
+      // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
+      setTimeout(() => this.selectPartner(this._selectedId), 10);
+    }
   }
 
   @Input() isLoading: boolean;
@@ -28,14 +34,15 @@ export class PartnersSelectComponent implements OnInit {
 
   @Output() onSelect = new EventEmitter<Partner>();
 
-  setSelectedPartner() {
-    this.selectedPartner = this.partnersAll.find(partner => partner.id === this.selectedId);
-  }
-
   constructor() {
   }
 
   ngOnInit() {
+  }
+
+  selectPartner(id) {
+    const selectedPartner = this._partners.find(partner => partner.id === id);
+    this.onSelect.emit(selectedPartner);
   }
 
 }

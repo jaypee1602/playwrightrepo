@@ -9,10 +9,11 @@ export const environment = {
     baseUrl,
     tokensApi: `${apiUrl}/tokens`,
     usersApi: `${apiUrl}/users`,
-    workspaceApi: `${apiUrl}/mandator`,
-    refTreeApi: `${apiUrl}/referenceTree`,
+    workspaceApi: `${apiUrl}/workspace`,
+    refTreeApi: `${apiUrl}/referenceObjects`,
     informationUnitsApi: `${apiUrl}/informationUnits`,
     filesApi: `${apiUrl}/files`,
-    partyApi: `${apiUrl}/partners`
+    partyApi: `${apiUrl}/partners`,
+    refObjectsApi: `${apiUrl}/referenceObjects`,
   }
 };

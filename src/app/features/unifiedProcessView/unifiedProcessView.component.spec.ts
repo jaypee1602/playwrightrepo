@@ -11,6 +11,7 @@ import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {HttpClientModule} from '@angular/common/http';
 import {MatSnackBarModule} from '@angular/material';
+import {InfoUnitPauseModule} from '@app/components/infoUnit/info-unit-pause/info-unit-pause.module';
 
 describe('UnifiedProcessViewComponent', () => {
   let component: UnifiedProcessViewComponent;
@@ -27,6 +28,7 @@ describe('UnifiedProcessViewComponent', () => {
         InfoUnitGridModule,
         InfoUnitForwardModule,
         InfoUnitCommentModule,
+        InfoUnitPauseModule,
         ButtonModule,
         MatSnackBarModule
       ]

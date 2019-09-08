@@ -1,8 +1,12 @@
 export const routesList = {
   login: 'login',
   dashboard: 'dashboard',
-  inbox: 'inbox',
   unifiedProcessView: 'upv',
+  settings: 'settings',
+  bankAccounting: 'bank-accounting',
   partners: 'partners',
-  settings: 'settings'
+  payments: 'payments',
+  refObjects: 'refobjects',
+  transactions: 'transactions',
+  matching: 'matching',
 };

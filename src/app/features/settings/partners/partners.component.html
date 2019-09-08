@@ -3,9 +3,10 @@
     <div class="column-head">
       <h4>Partners list</h4>
     </div>
-    <div class="column-body">
+    <div class="column-body has-table">
       <do-partners-grid
-        *ngIf="!(isLoading$ | async)"
+        class="table-component"
+        *ngIf="!(isLoading$ | async) && (partners$ | async).length"
         [partners]="partners$ | async"
         (onSelectPartnerForEdit)="onSelectPartnerForEdit($event)"
         (onDeletePartner)="onDeletePartner($event)">
@@ -24,7 +25,8 @@
         <do-upsert-partner
           [partner]="selectedPartner"
           (onUpsertPartner)="onUpsertPartner($event)"
-          (onResetForm)="onResetForm()"></do-upsert-partner>
+          (onResetForm)="onResetForm()">
+        </do-upsert-partner>
       </do-card-view>
     </div>
   </div>

@@ -2,12 +2,13 @@ import {
   Component,
   EventEmitter,
   Input,
-  Output, ViewChild
+  Output,
 } from '@angular/core';
-import {MatPaginator, MatTableDataSource, MatSort} from '@angular/material';
+import {MatTableDataSource} from '@angular/material';
 
 import {InformationUnit} from '@app/core/models/informationUnit.model';
 import {UtilsService} from '@app/core/services';
+import {SelectionModel} from '@angular/cdk/collections';
 
 @Component({
   selector: 'do-infounit-grid',
@@ -17,7 +18,9 @@ import {UtilsService} from '@app/core/services';
 export class InfoUnitGridComponent {
 
   dataSource: any;
-  displayedColumns: string[];
+  displayedColumns = ['status', 'created', 'fileName', 'source', 'category', 'refObject'];
+  selection = new SelectionModel<any>(true, []);
+  _isSelection = false;
 
   @Output() selectInfoUnit = new EventEmitter();
   @Output() previewMode = new EventEmitter();
@@ -26,8 +29,24 @@ export class InfoUnitGridComponent {
 
   @Input() set informationUnits(informationUnits) {
     if (informationUnits) {
-      this.displayedColumns = ['status', 'created', 'fileName', 'source', 'category', 'refObject'];
       this.initTable(informationUnits);
+    }
+  }
+
+  @Input() set filter(filterValues) {
+    if (filterValues) {
+      this.dataSource.filter = filterValues;
+    } else {
+      if (this.dataSource) {
+        this.dataSource.filter = '';
+      }
+    }
+  }
+
+  @Input() set isSelection(isSelection: boolean) {
+    if (isSelection) {
+      this._isSelection = true;
+      this.displayedColumns = ['select', 'status', 'created', 'fileName', 'source', 'category', 'refObject'];
     }
   }
 
@@ -45,6 +64,10 @@ export class InfoUnitGridComponent {
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource.filterPredicate = (infoUnits, filter) => {
+      return infoUnits.refObjectId && infoUnits.refObjectId === filter.refObjectId
+        || infoUnits.category && infoUnits.category === filter.categoryName;
+    };
   }
 
   statusRenderer(status) {
@@ -70,5 +93,33 @@ export class InfoUnitGridComponent {
 
   stringToDateFormatter(dateString: string): string {
     return this.utilsService.stringToDateFormatter(dateString);
+  }
+
+  /** Whether the number of selected elements matches the total number of rows. */
+  isAllSelected() {
+    if (!this.dataSource) {
+      return;
+    }
+    const numSelected = this.selection.selected.length;
+    const numRows = this.dataSource.data.length;
+    return numSelected === numRows;
+  }
+
+  /** Selects all rows if they are not all selected; otherwise clear selection. */
+  masterToggle() {
+    if (!this.dataSource) {
+      return;
+    }
+    this.isAllSelected() ?
+      this.selection.clear() :
+      this.dataSource.data.forEach(row => this.selection.select(row));
+  }
+
+  /** The label for the checkbox on the passed row */
+  checkboxLabel(row?): string {
+    if (!row) {
+      return `${this.isAllSelected() ? 'select' : 'deselect'} all`;
+    }
+    return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${row.position + 1}`;
   }
 }

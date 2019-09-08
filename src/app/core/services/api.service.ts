@@ -40,7 +40,7 @@ export class ApiService {
 
   getWorkspace(): Observable<Workspace> {
     return this.http.get<Workspace>(environment.api.workspaceApi).pipe(
-      map((data: any) => data.mandator)
+      map((data: any) => data.workspace)
     );
   }
 
@@ -148,6 +148,31 @@ export class ApiService {
     return this.http.get<User[]>(environment.api.usersApi).pipe(
       map((data: any) => data.users)
     );
+  }
+
+  // TODO: fixed model
+  createRefObject(refOblect): Observable<any> {
+    return this.http.post<any>(environment.api.refObjectsApi, refOblect);
+  }
+
+  getReferenceObject(refObjectId: number): Observable<any> {
+    return this.http.get<any>(environment.api.refObjectsApi + '/' + refObjectId);
+  }
+
+  getAllRefObjects(): Observable<any> {
+    return this.http.get<any>(environment.api.refObjectsApi);
+  }
+
+  updateRefObject(refObject): Observable<any> {
+    return this.http.put<any>(environment.api.refObjectsApi + '/' + refObject.id, refObject);
+  }
+
+  deleteRefObject(refObjectId: number) {
+    return this.http.delete(environment.api.refObjectsApi + '/' + refObjectId);
+  }
+
+  getNodeTypes() {
+    return this.http.get(environment.api.refObjectsApi + '/nodeTypes');
   }
 }
 

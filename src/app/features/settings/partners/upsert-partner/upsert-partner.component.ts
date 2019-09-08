@@ -14,9 +14,8 @@ export class UpsertPartnerComponent implements OnInit {
   isNameExist = false;
 
   @Input() set partner(partner: Partner) {
-    if (!partner) {
-      this.formGroup.reset();
-    } else {
+    this.formGroup.reset();
+    if (partner) {
       this.formGroup.patchValue(partner);
     }
   }

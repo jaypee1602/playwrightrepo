@@ -1,0 +1,14 @@
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+
+  mat-label {
+    margin-right: 15px;
+    color: rgba(0, 0, 0, .54);
+  }
+
+  ::ng-deep .mat-checkbox-layout {
+    margin-bottom: 0;
+  }
+}
