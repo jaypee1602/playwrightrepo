@@ -78,8 +78,10 @@ export class InfoUnitFormComponent implements OnInit {
     });
 
     this.formGroup200 = this.formGroup = this.fb.group({
-      billNumber: [null, Validators.required],
-      date: [null, Validators.required],
+      billNumber: [null],
+      date: [null],
+      serviceDateStart: [null, Validators.required],
+      serviceDateEnd: [null],
       positions: this.fb.array([
         this.fb.group({
           konto: [null, Validators.required],
@@ -89,32 +91,6 @@ export class InfoUnitFormComponent implements OnInit {
           cost2: [null]
         })
       ])
-    });
-
-    this.formGroup = this.fb.group({
-      id: [''],
-      category: [''],
-      refObjectId: ['', Validators.required],
-      partner: this.fb.group({
-        id: [''],
-        name: ['', Validators.required],
-        strasse: [''],
-        hausnummer: [''],
-        plz: [''],
-        ort: [''],
-        telefonnummer: [''],
-        email: [''],
-        website: [''],
-        kontaktperson: ['']
-      }),
-      accounting: this.fb.group({
-        id: [''],
-        partnerAccountingNumber: ['', Validators.required],
-        serviceType: ['', Validators.required],
-        serviceDate: [''],
-        documentDate: ['', Validators.required],
-        accountingRecords: this.fb.array([])
-      })
     });
   }
 

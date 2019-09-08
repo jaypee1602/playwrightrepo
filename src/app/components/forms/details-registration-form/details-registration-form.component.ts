@@ -11,6 +11,9 @@ export class DetailsRegistrationFormComponent implements OnInit {
   cost1;
   cost2;
 
+  minDate: Date;
+  maxDate: Date;
+
   summ = {
     netto: 0,
     ust: 0
