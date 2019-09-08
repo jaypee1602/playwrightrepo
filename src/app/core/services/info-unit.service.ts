@@ -34,7 +34,7 @@ export class InfoUnitService {
         )
       );
     } else {
-      return this.save(infoUnit);
+      return this.save({...infoUnit, partnerId: partner.id});
     }
   }
 

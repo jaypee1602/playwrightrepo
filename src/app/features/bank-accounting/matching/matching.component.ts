@@ -27,11 +27,9 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   infoUnitSubscription: Subscription;
 
-  @ViewChild(TransactionsGridComponent, {static: false})
-  private transactionsGridComponent: TransactionsGridComponent;
+  @ViewChild(TransactionsGridComponent, {static: false}) transactionsGridComponent: TransactionsGridComponent;
 
-  @ViewChild(InfoUnitGridComponent, {static: false})
-  private infoUnitGridComponent: InfoUnitGridComponent;
+  @ViewChild(InfoUnitGridComponent, {static: false}) infoUnitGridComponent: InfoUnitGridComponent;
 
 
   constructor(private store: Store<State>) {

@@ -56,8 +56,8 @@ export class InfoUnitFormComponent implements OnInit {
       id: [null],
       category: [null, Validators.required],
       refObjectId: [null, Validators.required],
-      prePaid: [null, Validators.requiredTrue],
-      paymentMethodId: [null, Validators.required],
+      prePaid: [null],
+      paymentMethodId: [null],
       subCategory: [null]
     });
 
@@ -208,7 +208,9 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   setPartner(partner) {
-    this.formGroup150.controls.partner.patchValue(partner);
+    if (partner) {
+      this.formGroup150.controls.partner.patchValue(partner);
+    }
   }
 
   validateAllFormFields(formGroup: FormGroup) {

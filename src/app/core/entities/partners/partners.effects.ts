@@ -28,7 +28,7 @@ export class PartnersEffects {
     map(action => action.id),
     flatMap((id) => this.apiService.deletePartner(id).pipe(
       map(() => PartnersActions.DeletePartnerSuccess({id, successMessage: 'Partner removed successfully'})),
-      catchError((error) => of(PartnersActions.DeletePartnerFail({error: error.message})))
+      catchError(data => of(PartnersActions.DeletePartnerFail({error: data.error})))
     ))
   ));
 
