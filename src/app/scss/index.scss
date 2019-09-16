@@ -211,3 +211,8 @@ button:focus {
 .fake-label {
   color: rgba(0, 0, 0, .54);
 }
+
+::ng-deep .mat-menu-item {
+  height: 42px;
+  line-height: 42px;
+}

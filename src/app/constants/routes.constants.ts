@@ -9,4 +9,5 @@ export const routesList = {
   refObjects: 'refobjects',
   transactions: 'transactions',
   matching: 'matching',
+  users: 'users',
 };
