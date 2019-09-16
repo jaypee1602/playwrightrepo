@@ -1,7 +1,7 @@
 import {Component, OnInit, Input, Output, EventEmitter} from '@angular/core';
 import {FormGroup, FormBuilder, FormControl, Validators, FormArray} from '@angular/forms';
 import {InformationUnit} from '@app/core/models';
-import {InfoUnitService} from '@app/core/services';
+import {InfoUnitService, UtilsService} from '@app/core/services';
 
 @Component({
   selector: 'do-info-unit-form',
@@ -15,8 +15,10 @@ export class InfoUnitFormComponent implements OnInit {
   formGroup100: FormGroup;
   formGroup150: FormGroup;
   formGroup200: FormGroup;
+  _journalEntries;
   cost1 = null;
   cost2 = null;
+  isPartnerNameExist = false;
 
   partnerPanelState = false;
   preRegistrationPanelState = false;
@@ -32,11 +34,19 @@ export class InfoUnitFormComponent implements OnInit {
     }
   }
 
+  @Input() set journalEntries(journalEntries: any) {
+    if (journalEntries) {
+      this._journalEntries = journalEntries;
+      this.setAccountingData(journalEntries);
+    }
+  }
+
   @Output() onChangePartnerName = new EventEmitter<boolean>();
 
   constructor(
     private fb: FormBuilder,
-    private infoUnitService: InfoUnitService
+    private infoUnitService: InfoUnitService,
+    private utilsService: UtilsService
   ) {
   }
 
@@ -58,7 +68,9 @@ export class InfoUnitFormComponent implements OnInit {
       refObjectId: [null, Validators.required],
       prePaid: [null],
       paymentMethodId: [null],
-      subCategory: [null]
+      subCategory: [null],
+      status: [null],
+      accounting: [null]
     });
 
     this.formGroup150 = this.fb.group({
@@ -79,66 +91,31 @@ export class InfoUnitFormComponent implements OnInit {
 
     this.formGroup200 = this.formGroup = this.fb.group({
       billNumber: [null],
-      date: [null],
+      ustId: [null],
+      bookingDate: [null],
       serviceDateStart: [null, Validators.required],
       serviceDateEnd: [null],
       positions: this.fb.array([
-        this.fb.group({
-          konto: [null, Validators.required],
-          netto: [null, Validators.required],
-          taxRate: [null, Validators.required],
-          cost1: [null],
-          cost2: [null]
-        })
+        this.positions
       ])
     });
   }
 
-  updateForm(infoUnit) {
-    if (infoUnit.category) {
-      const [category, subcategory] = infoUnit.category.split('/');
-      switch (category) {
-        case 'Eingangsrechnung':
-        case 'Ausgangsrechnung':
-          this.formGroup.addControl('rechnungsnummer', new FormControl(''));
-          break;
-        case 'Versicherungen':
-          this.formGroup.addControl('versicherungsnummer', new FormControl(''));
-          this.formGroup.addControl('kvsteueraufteilung', new FormControl(''));
-          break;
-        case 'Vertraege':
-          this.formGroup.addControl('vertragsnummer', new FormControl(''));
-          this.formGroup.addControl('vertragsgegenstand', new FormControl(''));
-          if (subcategory === 'Darlehensvertrag') {
-            (<FormGroup> this.formGroup.controls.accounting).addControl(
-              'zinstyp',
-              new FormControl('', Validators.required)
-            );
-            // TODO: Dieses Feld wird abhängig von der Auswahl in zinstyp angezeigt.
-            // Deshalb muss required umgangen werden bzw. gesetzt werden wenn aktiv
-            (<FormGroup> this.formGroup.controls.accounting).addControl(
-              'fixerZins',
-              new FormControl('', Validators.required)
-            );
-            (<FormGroup> this.formGroup.controls.accounting).addControl(
-              'darlehenshoehe',
-              new FormControl('', Validators.required)
-            );
-          }
-          if (subcategory === 'Leasingsvertrag') {
-            (<FormGroup> this.formGroup.controls.accounting).addControl(
-              'leasingart',
-              new FormControl('', Validators.required)
-            );
-            (<FormGroup> this.formGroup.controls.accounting).addControl(
-              'kaufoption',
-              new FormControl('', Validators.required)
-            );
-          }
-          break;
-      }
-    }
+  get positions() {
+    return this.fb.group({
+      id: [null],
+      konto: [null, Validators.required],
+      netto: [null, Validators.required],
+      taxRate: [null],
+      costCenterId1: [null],
+      costCenterId2: [null],
+      ust: [null],
+      betrag: [null],
+      currency: ['EUR', Validators.required]
+    });
+  }
 
+  updateForm(infoUnit) {
     this.formGroup100.patchValue(infoUnit);
     this.formGroup150.patchValue(infoUnit);
     this.formGroup200.patchValue(infoUnit);
@@ -164,23 +141,90 @@ export class InfoUnitFormComponent implements OnInit {
     this.partnerPanelState = true;
   }
 
-  getValue(path) {
-    return this.formGroup.get(path).value || '';
-  }
-
-  setValue(key, value) {
-    this.formGroup.patchValue({[key]: value});
-  }
-
   getFormValues() {
-    return {...this.formGroup100.value, partner: this.formGroup150.controls.partner.value, accounting: this.formGroup200.value};
+    return {...this.formGroup100.value};
   }
 
-  resetForm() {
-    if (this.formGroup) {
-      this.formGroup.reset();
-      this.formGroup.clearValidators();
-    }
+  getJournalEntries() {
+    const partnerId = this.formGroup150.get('partnerId').value;
+    return {
+      value: this.getAccountingData(this.formGroup200.value, partnerId),
+      isFormChangedAndValid: this.formGroup200.dirty && this.formGroup200.valid,
+    };
+  }
+
+  getPartner() {
+    return {
+      isFormChanged: this.formGroup150.dirty,
+      value: this.formGroup150.controls.partner.value
+    };
+  }
+
+  setAccountingData(journalEntries) {
+    const linesFormArray = this.formGroup200.get('positions') as FormArray;
+    linesFormArray.controls = [];
+    journalEntries.forEach((item, i) => {
+      linesFormArray.push(this.positions);
+      linesFormArray.at(i).patchValue({
+        id: item.id,
+        netto: item.debitPositions[0].amount,
+        betrag: item.creditPositions[0].amount,
+        currency: item.currency
+      });
+    });
+  }
+
+  getAccountingData(form, partnerAccount) {
+    const {serviceDateStart, serviceDateEnd, positions} = form;
+
+    const journalEntries = [];
+    positions.forEach(item => {
+      const currency = item.currency;
+      const creditPositions = [{
+        amount: item.betrag,
+        account: partnerAccount,
+        costCenterId1: item.costCenterId1,
+        costCenterId2: item.costCenterId2,
+        serviceDateStart: serviceDateStart && serviceDateStart.format('YYYY-MM-DD'),
+        serviceDateEnd: serviceDateEnd && serviceDateEnd.format('YYYY-MM-DD')
+      }];
+
+      let debitPositions;
+      const debitPositionLeft = {
+        amount: item.netto,
+        account: item.konto,
+        costCenterId1: item.costCenterId1,
+        costCenterId2: item.costCenterId2,
+        serviceDateStart: serviceDateStart && serviceDateStart.format('YYYY-MM-DD'),
+        serviceDateEnd: serviceDateEnd && serviceDateEnd.format('YYYY-MM-DD')
+      };
+
+      if (item.taxRate) {
+        const debitPositionRight = {
+          amount: item.ust,
+          account: item.taxRate.id,
+          costCenterId1: item.costCenterId1,
+          costCenterId2: item.costCenterId2,
+          serviceDateStart: serviceDateStart && serviceDateStart.format('YYYY-MM-DD'),
+          serviceDateEnd: serviceDateEnd && serviceDateEnd.format('YYYY-MM-DD')
+        };
+        debitPositions = [debitPositionLeft, debitPositionRight];
+      } else {
+        debitPositions = [debitPositionLeft];
+      }
+
+      journalEntries.push({
+        debitPositions,
+        creditPositions,
+        currency
+      });
+    });
+
+    return journalEntries;
+  }
+
+  onDeleteJournalEntry(entryId) {
+    this.infoUnitService.deleteJournalEntry(this._infoUnit.id, entryId);
   }
 
   setPartner(partner) {
@@ -204,25 +248,23 @@ export class InfoUnitFormComponent implements OnInit {
       }
       if (control instanceof FormControl) {
         control.markAsTouched({onlySelf: true});
+      } else if (control instanceof FormGroup) {
+        this.validateAllFormFields(control);
       }
-      // This if for situation when control is a FormGroup
-      // else if (control instanceof FormGroup) {
-      //   this.validateAllFormFields(control);
-      // }
     });
   }
 
   proceed(status) {
     if (status === 100) {
       if (this.formGroup100.valid) {
-        this.infoUnitService.proceed(this.getFormValues(), status).subscribe();
+        this.infoUnitService.proceed(this.getFormValues(), this.getPartner(), this.isPartnerNameExist, status).subscribe();
       } else {
         this.preRegistrationPanelState = true;
         this.validateAllFormFields(this.formGroup100);
       }
     } else if (status === 150) {
-      if (this.formGroup100.valid && this.formGroup150.valid) {
-        this.infoUnitService.proceed(this.getFormValues(), status).subscribe();
+      if (this.formGroup100.valid && this.formGroup150.controls.partner.get('name').valid) {
+        this.infoUnitService.proceed(this.getFormValues(), this.getPartner(), this.isPartnerNameExist, status).subscribe();
       } else {
         if (this.formGroup100.invalid) {
           this.preRegistrationPanelState = true;
@@ -234,7 +276,7 @@ export class InfoUnitFormComponent implements OnInit {
       }
     } else if (status === 200) {
       if (this.formGroup100.valid && this.formGroup150.valid && this.formGroup200.valid) {
-        this.infoUnitService.proceed(this.getFormValues(), status).subscribe();
+        this.infoUnitService.proceed(this.getFormValues(), this.getPartner(), this.isPartnerNameExist, status).subscribe();
       } else {
         if (this.formGroup100.invalid) {
           this.preRegistrationPanelState = true;
@@ -249,5 +291,10 @@ export class InfoUnitFormComponent implements OnInit {
         }
       }
     }
+  }
+
+  changePartnerName(isExist) {
+    this.onChangePartnerName.emit(isExist)
+    this.isPartnerNameExist = isExist;
   }
 }

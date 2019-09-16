@@ -11,7 +11,7 @@ export const initialState: InfoUnitsState = adapter.getInitialState();
 
 const reducer = createReducer(
   initialState,
-  on(InfoUnitsActions.InfoUnitsLoadSuccess, (state, {infoUnits}) =>
+  on(InfoUnitsActions.InfoUnitsLoad, (state, {infoUnits}) =>
     adapter.upsertMany(infoUnits, state)
   ),
   on(InfoUnitsActions.InfoUnitDelete, (state, {id}) =>

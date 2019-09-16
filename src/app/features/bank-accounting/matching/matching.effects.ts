@@ -16,7 +16,7 @@ export class MatchingEffects {
     switchMap(() => this.apiService.getInformationUnitsForStatusRange(min, max)),
     take(1),
     concatMap(infoUnits => [
-      EntityActions.InfoUnitsActions.InfoUnitsLoadSuccess({infoUnits}),
+      EntityActions.InfoUnitsActions.InfoUnitsLoad({infoUnits}),
       actions.loadInformationUnitsSuccess({infoUnitsIds: infoUnits.map(item => item.id)})
     ])
   ));

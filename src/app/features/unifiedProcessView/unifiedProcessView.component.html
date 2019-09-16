@@ -1,7 +1,7 @@
 <div class="row full-height">
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <div class="column-head">
-      <h4>{{(selectedInformationUnit$ | async)?.fileData.originalFileName}}</h4>
+      <h4>{{selectedInfoUnit?.fileData.originalFileName}}</h4>
     </div>
 
     <div class="column-body has-table">
@@ -11,7 +11,7 @@
         (selectInfoUnit)="selectInfoUnit($event)"
         *ngIf="showGrid"
         [informationUnits]="informationUnits$ | async"
-        [selectedInformationUnit]="selectedInformationUnit$ | async"
+        [selectedInformationUnit]="selectedInfoUnit"
       ></do-infounit-grid>
 
       <do-infounit-file-preview
@@ -19,23 +19,24 @@
         (previewMode)="togglePreviewMode()"
         (previous)="selectPrevInfoUnit()"
         *ngIf="!showGrid"
-        [informationUnit]="selectedInformationUnit$ | async"
+        [informationUnit]="selectedInfoUnit"
       ></do-infounit-file-preview>
     </div>
   </div>
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <div class="column-head text-right">
-      <div class="buttons-icon" *ngIf="selectedInformationUnit$ | async as selectedInfoUnit">
+      <div class="buttons-icon" *ngIf="selectedInfoUnit as _selectedInfoUnit">
         <do-button type="save" (click)="saveInfoUnit()"></do-button>
-        <do-infoUnit-pause-container [infoUnit]="selectedInformationUnit$ | async"></do-infoUnit-pause-container>
-        <do-infoUnit-forward-container [infoUnit]="selectedInformationUnit$ | async"></do-infoUnit-forward-container>
-        <do-button type="delete" (click)="deleteInfoUnit(selectedInfoUnit)"></do-button>
-        <do-infoUnit-comment-container [infoUnit]="selectedInformationUnit$ | async"></do-infoUnit-comment-container>
+        <do-infoUnit-pause-container [infoUnit]="selectedInfoUnit"></do-infoUnit-pause-container>
+        <do-infoUnit-forward-container [infoUnit]="selectedInfoUnit"></do-infoUnit-forward-container>
+        <do-button type="delete" (click)="deleteInfoUnit(_selectedInfoUnit)"></do-button>
+        <do-infoUnit-comment-container [infoUnit]="selectedInfoUnit"></do-infoUnit-comment-container>
       </div>
     </div>
     <div class="column-body">
       <do-info-unit-form
-        [informationUnit]="selectedInformationUnit$ | async"
+        [informationUnit]="selectedInfoUnit"
+        [journalEntries]="journalEntries$ | async"
         (onChangePartnerName)="onChangePartnerName($event)"
       ></do-info-unit-form>
     </div>

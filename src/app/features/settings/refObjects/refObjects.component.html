@@ -1,10 +1,31 @@
-<do-refobj-node *ngIf="refObject"
-                [refObject]="refObject"
-></do-refobj-node>
+<div class="row full-height">
+  <div class="col-sm-12 col-md-6 col-lg-6 column">
+    <div class="column-head">
+      <h4>Reference Objects</h4>
+    </div>
+    <div class="column-body">
+      <div class="ref-objects-list">
+        <do-card-view class="ref-object" *ngFor="let refObject of refObjects">
+          <do-ref-object
+            [refObjectTypes]="refObjectTypes"
+            [refObjects]="refObjects"
+            [refObject]="refObject"
+            (onCreate)="onCreateRefObject($event)"
+            (onUpdate)="onUpdateRefObject($event)"
+            (onDelete)="onDeleteRefObject($event)"
+          ></do-ref-object>
+        </do-card-view>
+      </div>
+      <do-button type="add" (click)="addRefObject()" class="add-ref-object"></do-button>
+    </div>
+  </div>
 
-<!--<do-button (click)="onSaveClick()" type="save"></do-button>-->
-<div class="btn-wrap-right">
-  <button mat-raised-button (click)="onSaveClick()" color="primary">Save</button>
+  <div class="col-sm-12 col-md-6 col-lg-6 column">
+    <div class="column-head">
+      <h4>Reference Objects Tree</h4>
+    </div>
+    <div class="column-body">
+      <do-chart [chartData]="chartData"></do-chart>
+    </div>
+  </div>
 </div>
-
-

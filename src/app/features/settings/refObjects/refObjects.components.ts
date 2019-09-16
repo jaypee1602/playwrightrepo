@@ -5,14 +5,13 @@ import {State} from '@app/core/store';
 import {NodeTypeIds, RefObject} from '@app/core/models';
 import {getRefObjectsTree, getRefObjectsAll} from '@app/core/entities';
 import {RefObjActions} from '@app/core/entities/refObjects';
-import {ApiService} from '@app/core/services';
 
 @Component({
-  selector: 'do-settings-refObjects-container',
-  templateUrl: './refObjects.container.html',
-  styleUrls: ['./refObjects.container.scss']
+  selector: 'do-refObjects',
+  templateUrl: './refObjects.component.html',
+  styleUrls: ['./refObjects.component.scss']
 })
-export class SettingsRefObjectsContainer implements OnInit {
+export class RefObjectsComponent implements OnInit {
 
   refObject$: Observable<RefObject>;
   chartData: any;
@@ -30,21 +29,12 @@ export class SettingsRefObjectsContainer implements OnInit {
   refObjects: any;
 
   constructor(
-    private store: Store<State>,
-    private apiService: ApiService
+    private store: Store<State>
   ) {
     this.refObject$ = this.store.select(getRefObjectsTree);
     this.store.select(getRefObjectsAll).subscribe(refList => {
       console.log('refList', refList);
       this.refObjects = refList;
-      // this.refNodes = refList.map(a => (
-      //   {id: `${a.id}`, label: a.note}
-      // ));
-      // const root = refList[0];
-      // this.refLinks = refList.reduce((acc, node) => {
-      //   acc = [...acc, ...this.getChildrenLinks(node)];
-      //   return acc;
-      // }, []);
       this.showGraph();
     });
   }
@@ -64,24 +54,16 @@ export class SettingsRefObjectsContainer implements OnInit {
   }
 
   ngOnInit() {
-    // this.apiService.getAllRefObjects().subscribe(data => {
-    //     console.log('data', data);
-    //   }
-    // );
-  }
-
-  onSave(refObject) {
-    console.log('onSave ', refObject);
-    this.store.dispatch(RefObjActions.RefObjectsUpdate({refObject}));
   }
 
   addRefObject() {
     this.refObjects.push({
-      nodeType: 'refEstate',
-      id: null,
-      nodeIdentifier: 'REF_ESTATE',
+      nodeType: 'refPerson',
+      nodeIdentifier: 'REF_PERSON',
       parentIds: [],
-      name: '',
+      childrenIds: [],
+      firstName: '',
+      lastName: '',
     });
   }
 

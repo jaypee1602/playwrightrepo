@@ -2,8 +2,7 @@ import {createAction, props} from '@ngrx/store';
 import {RefObject} from '@app/core/models';
 
 export const RefObjLoad = createAction(
-  '[RefObjects API] Load RefObjects',
-  props<{ refRootId: number }>()
+  '[RefObjects API] Load RefObjects'
 );
 
 export const RefObjLoadSuccess = createAction(

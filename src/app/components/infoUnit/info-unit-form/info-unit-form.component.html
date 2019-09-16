@@ -53,7 +53,7 @@
     </mat-expansion-panel-header>
     <do-partner-fields-container
       [formGroup]="formGroup150.controls.partner"
-      (onChangeName)="onChangePartnerName.emit($event)">
+      (onChangeName)="changePartnerName($event)">
     </do-partner-fields-container>
   </mat-expansion-panel>
 
@@ -73,6 +73,7 @@
       [formGroup]="formGroup200"
       [defaultCost1]="cost1"
       [defaultCost2]="cost2"
+      (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
     ></do-details-registration-form>
   </mat-expansion-panel>
 
