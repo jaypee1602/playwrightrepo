@@ -43,7 +43,7 @@
         </mat-select>
       </mat-form-field>
 
-      <mat-form-field class="full-width-field" *ngIf="_refObject.childrenIds">
+      <mat-form-field class="full-width-field" *ngIf="isCreated">
         <mat-label>Children</mat-label>
         <mat-select [(value)]="_refObject.childrenIds" (selectionChange)="selectChildren($event.value)" multiple
                     formControlName="childrenIds">
@@ -54,14 +54,16 @@
     </div>
   </div>
   <div class="panel-control-btn">
-    <button mat-icon-button *ngIf="!isCreated" (click)="createInfoUnit()" matTooltip="Create">
+    <button mat-icon-button *ngIf="!isCreated" (click)="createRefObject()" matTooltip="Create">
       <mat-icon>save</mat-icon>
     </button>
     <ng-container *ngIf="isCreated">
-      <button mat-icon-button (click)="deleteInfoUnit()" matTooltip="Delete">
-        <mat-icon>delete</mat-icon>
-      </button>
-      <button mat-icon-button (click)="updateInfoUnit()" matTooltip="Save">
+      <span [matTooltip]="isBooked ? 'Cannot delete booked reference object': 'Delete'">
+        <button mat-icon-button (click)="deleteRefObject()" [disabled]="isBooked">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </span>
+      <button mat-icon-button (click)="updateRefObject()" matTooltip="Save">
         <mat-icon>create</mat-icon>
       </button>
     </ng-container>

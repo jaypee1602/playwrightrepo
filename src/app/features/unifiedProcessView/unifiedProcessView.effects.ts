@@ -1,13 +1,14 @@
 import {Store} from '@ngrx/store';
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {map, withLatestFrom, switchMap, concatMap} from 'rxjs/operators';
+import {map, withLatestFrom, switchMap, concatMap, catchError} from 'rxjs/operators';
 import {ApiService} from '@app/core/services';
 import {EntityActions} from '@app/core/entities';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
 import * as actions from './unifiedProcessView.actions';
 import {getSelectedInformationUnitId, getInformationUnitsIds} from './unifiedProcessView.selectors';
 import {State} from '@app/core/store';
+import {of} from 'rxjs';
 
 const min = 0;
 const max = 600;
@@ -19,7 +20,7 @@ export class UnifiedProcessViewEffects {
     ofType(actions.loadInformationUnits),
     switchMap(() => this.apiService.getInformationUnitsForStatusRange(min, max)),
     concatMap(infoUnits => [
-      EntityActions.InfoUnitsActions.InfoUnitsLoadSuccess({infoUnits}),
+      EntityActions.InfoUnitsActions.InfoUnitsLoad({infoUnits}),
       actions.loadInformationUnitsSuccess({infoUnitsIds: infoUnits.map(item => item.id)})
     ])
   ));
@@ -55,6 +56,18 @@ export class UnifiedProcessViewEffects {
   uploadFileSuccess$ = createEffect(() => this.actions$.pipe(
     ofType(FileUploadActions.uploadFilesSuccess),
     map(() => actions.loadInformationUnits())
+  ));
+
+  loadJournalEntries$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.loadJournalEntries),
+    switchMap(({infoUnitId}) => this.apiService.getAllJournalEntries(infoUnitId)),
+    map(journalEntries => actions.loadJournalEntriesSuccess({journalEntries})),
+    catchError(error => of(actions.loadJournalEntriesFail({error})))
+  ));
+
+  deleteJournalEntry$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.deleteJournalEntry),
+    map(({infoUnitId}) => actions.loadJournalEntries({infoUnitId}))
   ));
 
 

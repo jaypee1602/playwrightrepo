@@ -1,8 +1,6 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {SettingsRefObjComponent} from './refObjects.component';
-import {SettingsRefObjectsContainer} from './refObjects.container';
-import {RefObjectNode} from './refObjectNode.component';
+import {RefObjectsComponent} from './refObjects.components';
 import {ButtonModule} from '@app/components/button/button.module';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {MatButtonModule, MatCardModule, MatIconModule, MatInputModule, MatSelectModule, MatTooltipModule} from '@angular/material';
@@ -13,9 +11,7 @@ import {ChartComponent} from './chart/chart.component';
 
 @NgModule({
   declarations: [
-    SettingsRefObjComponent,
-    SettingsRefObjectsContainer,
-    RefObjectNode,
+    RefObjectsComponent,
     RefObjectComponent,
     ChartComponent
   ],
@@ -34,7 +30,7 @@ import {ChartComponent} from './chart/chart.component';
     MatTooltipModule
   ],
   exports: [
-    SettingsRefObjectsContainer
+    RefObjectsComponent
   ]
 })
 export class SettingsRefObjModule {

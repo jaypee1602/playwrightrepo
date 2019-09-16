@@ -28,7 +28,7 @@ export class InfoUnitStatusStepperComponent implements OnInit {
         this.currentStep = Steps.DetailsRegistration;
         break;
       default:
-        this.currentStep = Steps.PreRegistration;
+        this.currentStep = Steps.DetailsRegistration;
     }
   }
 
