@@ -3,6 +3,7 @@ import {SettingsRoutingModule} from './settings-routing.module';
 import {SettingsRefObjModule} from './refObjects/refObjects.module';
 import {PartnersModule} from '@app/features/settings/partners/partners.module';
 import {PaymentsModule} from '@app/features/settings/payments/payments.module';
+import {UsersModule} from '@app/features/settings/users/users.module';
 
 @NgModule({
   declarations: [],
@@ -10,7 +11,8 @@ import {PaymentsModule} from '@app/features/settings/payments/payments.module';
     SettingsRoutingModule,
     SettingsRefObjModule,
     PartnersModule,
-    PaymentsModule
+    PaymentsModule,
+    UsersModule
   ]
 })
 export class SettingsModule {

@@ -1,0 +1,70 @@
+<div class="row full-height">
+  <div class="col-sm-12 col-md-8 col-lg-8 offset-2 column">
+    <div class="column-head">
+      <h4>Manage the users rights</h4>
+    </div>
+    <div class="column-body">
+
+      <div class="grid stufig-grid">
+        <div class="grid-row flex">
+          <div class="th">
+            <div>Categories</div>
+            <small>Process/Prüfung</small>
+          </div>
+          <div class="th" *ngFor="let stufig of stufigs">
+            <div>{{stufig.name}}</div>
+          </div>
+        </div>
+        <div class="grid-row" *ngFor="let category of categories">
+          <div class="th">
+            <div>{{category.name}}</div>
+          </div>
+          <div class="td flex-h-center" *ngFor="let stufig of stufigs">
+            <mat-radio-button [checked]="stufig.id === category.stufigId" [name]="category.name" color="primary"></mat-radio-button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="grid-row flex">
+          <div class="th" *ngFor="let proc of process">
+            <div>{{proc.name}}</div>
+          </div>
+        </div>
+
+        <div class="grid-row" *ngFor="let category of categories">
+          <ng-container *ngIf="category.stufigId === 1; else notOneMan">
+            <div class="td">
+              <div class="td-content">
+                {{category.user}}
+                <div class="select-holder">
+                  <button mat-icon-button (click)=select.open()>
+                    <mat-icon>more_vert</mat-icon>
+                    <mat-select #select class="icon-select">
+                      <mat-option *ngFor="let user of users" [value]="user.name">{{user.name}}</mat-option>
+                    </mat-select>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+          <ng-template #notOneMan>
+            <div class="td" *ngFor="let proc of process" [ngClass]="{'double': category.stufigId === 3 && (proc.id === 3 || proc.id == 4)}">
+              <div class="td-content">
+                {{getUser(proc.id, category.id)?.name}}
+                <div class="select-holder">
+                  <button mat-icon-button (click)=select.open()>
+                    <mat-icon>more_vert</mat-icon>
+                    <mat-select #select class="icon-select">
+                      <mat-option *ngFor="let user of users" [value]="user.name">{{user.name}}</mat-option>
+                    </mat-select>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

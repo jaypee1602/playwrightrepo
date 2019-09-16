@@ -4,6 +4,7 @@ import {AuthGuard} from '@app/core/guards/auth.guard';
 import {RefObjectsComponent} from './refObjects/refObjects.components';
 import {PartnersComponent} from './partners/partners.component';
 import {PaymentsComponent} from './payments/payments.component';
+import {UsersComponent} from './users/users.component';
 import {routesList} from '@app/constants';
 
 const routes: Routes = [
@@ -22,6 +23,10 @@ const routes: Routes = [
       {
         path: routesList.payments,
         component: PaymentsComponent
+      },
+      {
+        path: routesList.users,
+        component: UsersComponent
       }
     ]
   }
