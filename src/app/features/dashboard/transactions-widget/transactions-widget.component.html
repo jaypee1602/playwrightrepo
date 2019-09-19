@@ -1,0 +1,24 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>Bankbewegungen</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <div class="column-body has-table">
+      <!--
+      <div class="filter">
+      <span class="filter-label">Filter transactions by payment method: </span>
+      <do-payment-method-select-container class="inline-select"
+                                          (onSelectPaymentMethod)="onSelectPaymentMethod($event)">
+      </do-payment-method-select-container>
+      </div>
+      -->
+      <do-transactions-list
+        class="table-component"
+        *ngIf="!(isLoading$ | async)"
+        [transactions]="transactions$ | async"
+        [filter]="filterValue">
+      </do-transactions-list>
+      <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+    </div>
+  </mat-card-content>
+</mat-card>

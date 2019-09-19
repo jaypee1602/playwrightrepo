@@ -1,7 +1,60 @@
 <div class="row full-height">
-  <div class="col-sm-12 col-md-6 col-lg-6 column">
+  <div class="col-sm-12 col-md-12 col-lg-12 column">
     <div class="column-head">
       <h4>Dashboard</h4>
     </div>
+    <div class="row">
+
+      <div class="col-sm-12 col-md-3 col-lg-3 column">
+        <mat-card>
+          <mat-card-header>
+            <mat-card-title>Task Manager</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <strong>Nachrichten</strong>
+            <ul>
+              <li>Bitte Zahlungen freigeben <small>Musterfrau <span class="decent-gray">05.09.2019</span></small></li>
+              <li>Beleg fehlend für Axe Cap <small>Mustermann <span class="decent-gray">05.09.2019</span></small></li>
+            </ul>
+
+            <strong>Aufgaben</strong>
+            <ul>
+              <li><a href="">Rechnungs-Freigabe Axe Cap</a> <span class="inline-badge">19</span></li>
+              <li><a href="">Zahlungs-Freigabe Axe Cap</a> <span class="inline-badge">2</span></li>
+            </ul>
+
+            <strong>Aufgaben pro Nutzer</strong>
+            <ul>
+              <li>Mustermann, Max<span class="inline-badge">9</span></li>
+              <li>Stein, Rebecca <span class="inline-badge">23</span></li>
+              <li>Ebner, Maria <span class="inline-badge">1</span></li>
+            </ul>
+          </mat-card-content>
+        </mat-card>
+
+        <do-organigram></do-organigram>
+      </div>
+
+      <div class="col-sm-12 col-md-6 col-lg-6 column">
+        <do-overview-chart></do-overview-chart>
+
+        <div class="row">
+          <div class="col-sm-12 col-md-6 col-lg-6 column">
+            <do-open-positions></do-open-positions>
+          </div>
+          <div class="col-sm-12 col-md-6 col-lg-6 column">
+            <do-guv></do-guv>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-sm-12 col-md-3 col-lg-3 column">
+        <do-transactions-widget>
+        </do-transactions-widget>
+      </div>
+
+    </div>
   </div>
 </div>
+
+<script src="node_modules/chart.js/src/chart.js"></script>

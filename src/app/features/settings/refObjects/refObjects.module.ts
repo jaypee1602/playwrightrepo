@@ -30,7 +30,8 @@ import {ChartComponent} from './chart/chart.component';
     MatTooltipModule
   ],
   exports: [
-    RefObjectsComponent
+    RefObjectsComponent,
+    ChartComponent
   ]
 })
 export class SettingsRefObjModule {
