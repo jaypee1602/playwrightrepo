@@ -2,9 +2,9 @@
 // `ng build --prod` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
-const baseUrl = 'http://localhost:2368';
-const apiVersion = 'api/v1';
-const apiUrl = `${baseUrl}/${apiVersion}`;
+const baseUrl = env.BASE_URL || 'http://localhost:2368';
+const apiVersion = env.API_VERSION || 'api/v1';
+const apiUrl = env.API_URL || `${baseUrl}/${apiVersion}`;
 
 export const environment = {
   production: false,
