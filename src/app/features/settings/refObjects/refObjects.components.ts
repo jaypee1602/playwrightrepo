@@ -50,7 +50,7 @@ export class RefObjectsComponent implements OnInit {
   }
 
   getNodes(refObject) {
-    return ({id: `${refObject.id}`, label: refObject.name || `${refObject.firstName} ${refObject.lastName}`});
+    return ({id: `${refObject.id}`, label: refObject.name || `${refObject.firstName} ${refObject.lastName}`, type: refObject.nodeType});
   }
 
   ngOnInit() {

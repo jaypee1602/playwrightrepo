@@ -17,6 +17,10 @@ export class ChartComponent implements OnInit {
   zoomToFit$: Subject<boolean> = new Subject();
   center$: Subject<boolean> = new Subject();
 
+  draggingEnabled = false;
+  panningEnabled = false;
+  enableZoom = false;
+
   @Input() set chartData(chartData: any) {
     if (chartData) {
       console.log('chartData', chartData);
