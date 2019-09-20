@@ -10,7 +10,7 @@
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5>Vorerfassung</h5>
         <button mat-raised-button (click)="proceed(100)" color="primary">
-          Proceed
+          Weiter
         </button>
       </mat-panel-title>
     </mat-expansion-panel-header>
@@ -39,21 +39,21 @@
             mat-icon-button
             [disabled]="!formGroup150.controls.partnerId.value || !formGroup150.controls.partner"
             (click)="partnerPanelState = true"
-            matTooltip="Edit Partner">
+            matTooltip="Bearbeiten">
             <mat-icon>edit</mat-icon>
           </button>
-          <button mat-icon-button (click)="addNewPartner()" matTooltip="Add Partner">
+          <button mat-icon-button (click)="addNewPartner()" matTooltip="Neu hinzufügen">
             <mat-icon>add</mat-icon>
           </button>
         </div>
         <button mat-raised-button (click)="proceed(150)" color="primary">
-          Proceed
+          Weiter
         </button>
       </mat-panel-title>
     </mat-expansion-panel-header>
     <do-partner-fields-container
       [formGroup]="formGroup150.controls.partner"
-      (onChangeName)="onChangePartnerName.emit($event)">
+      (onChangeName)="changePartnerName($event)">
     </do-partner-fields-container>
   </mat-expansion-panel>
 
@@ -65,7 +65,7 @@
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5>Detailerfassung</h5>
         <button mat-raised-button (click)="proceed(200)" color="primary">
-          Proceed
+          Weiter
         </button>
       </mat-panel-title>
     </mat-expansion-panel-header>
@@ -73,6 +73,7 @@
       [formGroup]="formGroup200"
       [defaultCost1]="cost1"
       [defaultCost2]="cost2"
+      (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
     ></do-details-registration-form>
   </mat-expansion-panel>
 

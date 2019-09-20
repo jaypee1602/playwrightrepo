@@ -1,0 +1,107 @@
+:host {
+  ::ng-deep {
+    .mat-radio-label-content {
+      display: none;
+    }
+    .mat-radio-label {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.grid {
+  font-weight: 300;
+  margin: 0 -12px;
+  display: flex;
+
+  .grid-row {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    flex: 1;
+    &.flex {
+      .th {
+        flex: 1;
+        width: 100%;
+      }
+    }
+  }
+
+  .th, .td {
+    padding: 12px;
+  }
+
+  .th {
+    font-weight: 500;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .td {
+    display: flex;
+    align-self: normal;
+    flex: 1;
+    &.double {
+      flex: 3;
+    }
+  }
+
+  .td-content {
+    border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: 5px;
+    padding: 8px 14px;
+    background-color: rgba(0, 0, 0, .02);
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-height: 40px;
+    .mat-icon {
+      font-size: 20px;
+      height: 20px;
+      line-height: 20px;
+    }
+  }
+}
+
+.select-holder {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  .mat-icon-button {
+    width: 34px;
+    height: 34px;
+    line-height: 34px;
+  }
+}
+
+::ng-deep {
+  .icon-select div.mat-select-arrow-wrapper {
+    display: none;
+  }
+  .icon-select.mat-select {
+    display: inline;
+  }
+  .mat-radio-label-content {
+    display: none;
+  }
+}
+
+.stufig-grid {
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+
+  .grid-row:not(.flex) .th {
+    min-height: 63px;
+  }
+}
+
+.flex-h-center {
+  justify-content: center;
+}
+
+.double + .double {
+  display: none;
+}

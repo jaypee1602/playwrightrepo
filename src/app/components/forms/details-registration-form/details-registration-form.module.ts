@@ -1,7 +1,7 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {DetailsRegistrationFormComponent} from './details-registration-form.component';
-import {ReactiveFormsModule} from '@angular/forms';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {
   MatDatepickerModule,
   MatDividerModule,
@@ -20,6 +20,7 @@ import {CostCenterSelectModule} from '@app/components/cost-center-select/cost-ce
   imports: [
     CommonModule,
     ReactiveFormsModule,
+    FormsModule,
     MatDividerModule,
     MatTooltipModule,
     MatDatepickerModule,

@@ -6,13 +6,15 @@ export interface UnifiedProcessViewState {
   previewMode: boolean;
   isLoading: boolean;
   infoUnitsIds: number[];
+  journalEntries: any[] | null;
 }
 
 export const initialState: UnifiedProcessViewState = {
   selectedInfoUnitId: null,
   previewMode: false,
   isLoading: false,
-  infoUnitsIds: []
+  infoUnitsIds: [],
+  journalEntries: null
 };
 
 const unifiedProcessViewReducer = createReducer(
@@ -26,6 +28,12 @@ const unifiedProcessViewReducer = createReducer(
       infoUnitsIds: state.infoUnitsIds.filter(infoUnitId => infoUnitId !== id)
     }
   )),
+  on(actions.loadJournalEntriesSuccess, (state, {journalEntries}) => ({...state, journalEntries})),
+  on(actions.clearJournalEntries, (state) => ({...state, journalEntries: null })),
+  // on(actions.deleteJournalEntry, (state, {entryId}) => (
+  //   {...state,
+  //     journalEntries: state.journalEntries.filter(entry => entry.id !== entryId)
+  //   })),
 );
 
 export function reducer(state: UnifiedProcessViewState, action: Action) {

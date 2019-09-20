@@ -6,7 +6,7 @@ import {Observable, zip} from 'rxjs';
 import {map} from 'rxjs/operators';
 import * as AuthSelectors from '@app/core/store/auth/auth.selectors';
 import {environment} from '../../../environments/environment';
-import {RefObject, Category, InformationUnit, Partner, Workspace, User} from '@app/core/models';
+import {RefObject, Category, InformationUnit, Partner, Workspace, User, NodeTypeIds} from '@app/core/models';
 import {LOCALE_CATEGORIES, BASE_ASSET_URL} from '../../constants';
 
 @Injectable({
@@ -150,9 +150,11 @@ export class ApiService {
     );
   }
 
-  // TODO: fixed model
-  createRefObject(refOblect): Observable<any> {
-    return this.http.post<any>(environment.api.refObjectsApi, refOblect);
+  // TODO: fix model
+  createRefObject(refObject): Observable<any> {
+    return this.http.post<any>(environment.api.refObjectsApi, refObject).pipe(
+      map((data: any) => data.refObject)
+    );
   }
 
   getReferenceObject(refObjectId: number): Observable<any> {
@@ -160,7 +162,9 @@ export class ApiService {
   }
 
   getAllRefObjects(): Observable<any> {
-    return this.http.get<any>(environment.api.refObjectsApi);
+    return this.http.get<any>(environment.api.refObjectsApi).pipe(
+      map((data: any) => data.refObjects.filter(refObject => refObject.nodeIdentifier !== NodeTypeIds.RefRoot))
+    );
   }
 
   updateRefObject(refObject): Observable<any> {
@@ -173,6 +177,36 @@ export class ApiService {
 
   getNodeTypes() {
     return this.http.get(environment.api.refObjectsApi + '/nodeTypes');
+  }
+
+  getAllJournalEntries(infoUnitId) {
+    return this.http.get<any>(environment.api.informationUnitsApi + '/' + infoUnitId + '/journalEntries').pipe(
+      map((data: any) => data.journalEntries)
+    );
+  }
+
+  deleteJournalEntry(infoUnitId, entryId) {
+    return this.http.delete<any>(environment.api.informationUnitsApi + '/' + infoUnitId + '/journalEntries/' + entryId);
+  }
+
+  deleteJournalEntries(infoUnitId, entryIds) {
+    const ids = [...entryIds].map(entryId => this.deleteJournalEntry(infoUnitId, entryId));
+    // const ids = [...entryIds].map(entry => this.getAllUsers());
+    return zip(...ids);
+  }
+
+  createJournalEntry(infoUnitId, journalEntry) {
+    return this.http.post<any>(environment.api.informationUnitsApi + '/' + infoUnitId + '/journalEntries', journalEntry);
+  }
+
+  createJournalEntries(infoUnitId, journalEntries) {
+    const entries = [...journalEntries].map(entry => this.createJournalEntry(infoUnitId, entry));
+    // const entries = [...journalEntries].map(entry => this.getAllRefObjects());
+    return zip(...entries);
+
+    // return this.http.post<any>(environment.api.refObjectsApi + '/16/accountingSystem', {accountNumber: 5, name: 'Booking Account5'});
+    // return this.http.get<any>(environment.api.refObjectsApi + '/50/accountingSystem');
+    // return this.getAllJournalEntries(infoUnitId);
   }
 }
 

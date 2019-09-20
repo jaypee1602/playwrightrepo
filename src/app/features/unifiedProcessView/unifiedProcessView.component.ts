@@ -4,7 +4,7 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {InformationUnit} from '@app/core/models/informationUnit.model';
 import * as actions from './unifiedProcessView.actions';
-import {getInformationUnits, getSelectedInformationUnit} from './unifiedProcessView.selectors';
+import {getInformationUnits, getJournalEntries, getSelectedInformationUnit} from './unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
 
@@ -15,9 +15,10 @@ import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/c
 })
 export class UnifiedProcessViewComponent implements OnInit {
   informationUnits$: Observable<InformationUnit[]>;
-  selectedInformationUnit$: Observable<InformationUnit>;
+  selectedInfoUnit: InformationUnit;
   showGrid = true;
   isPartnerNameExist = false;
+  journalEntries$: Observable<any>;
 
   @ViewChild(InfoUnitFormComponent, {static: false})
   private infoUnitForm: InfoUnitFormComponent;
@@ -29,7 +30,17 @@ export class UnifiedProcessViewComponent implements OnInit {
     private notificationService: NotificationService
   ) {
     this.informationUnits$ = store.select(getInformationUnits);
-    this.selectedInformationUnit$ = store.select(getSelectedInformationUnit);
+    store.select(getSelectedInformationUnit).subscribe(selectedInfoUnit => {
+      if (selectedInfoUnit) {
+        this.selectedInfoUnit = selectedInfoUnit;
+        if (selectedInfoUnit.accounting.bookingIds.length) {
+          this.store.dispatch(actions.loadJournalEntries({infoUnitId: selectedInfoUnit.id}));
+        } else {
+          this.store.dispatch(actions.clearJournalEntries());
+        }
+      }
+    });
+    this.journalEntries$ = store.select(getJournalEntries);
   }
 
   ngOnInit() {
@@ -63,7 +74,7 @@ export class UnifiedProcessViewComponent implements OnInit {
   }
 
   saveInfoUnit() {
-    this.infoUnitService.saveWithPartner(this.infoUnitForm.getFormValues(), this.isPartnerNameExist)
+    this.infoUnitService.saveWithPartner(this.infoUnitForm.getFormValues(), this.infoUnitForm.getJournalEntries(), this.infoUnitForm.getPartner(), this.isPartnerNameExist)
       .subscribe(
         () => this.notificationService.open('Information unit saved successfully'),
         error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')

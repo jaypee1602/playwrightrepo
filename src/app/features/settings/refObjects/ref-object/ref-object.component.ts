@@ -12,8 +12,9 @@ export class RefObjectComponent implements OnInit {
 
   formGroup: FormGroup;
   _refObject: any;
-  _refObjects;
+  _refObjects: any[];
   isCreated: boolean;
+  isBooked: boolean;
   NodeTypeIds = NodeTypeIds;
 
   parentsList = [];
@@ -32,6 +33,7 @@ export class RefObjectComponent implements OnInit {
     if (refObject) {
       this._refObject = refObject;
       this.isCreated = !!refObject.id;
+      this.isBooked = !!(refObject.accountingSystem && refObject.accountingSystem.accountIds.length);
       this.createInitialForm();
       this.updateForm(refObject);
       this.getInitRefObjectsList();
@@ -50,13 +52,19 @@ export class RefObjectComponent implements OnInit {
 
   getInitRefObjectsList() {
     if (this._refObject && this._refObjects) {
-      this.parentsList = this._refObjects.filter(refObject => refObject.id !== this._refObject.id);
-      this.childrenList = this._refObjects.filter(refObject => refObject.id !== this._refObject.id);
+      this.parentsList = this._refObjects
+        .filter(refObject => refObject.id !== this._refObject.id)
+        .filter(refObject => refObject.nodeIdentifier !== NodeTypeIds.RefEstate);
+      this.childrenList = this._refObjects
+        .filter(refObject => refObject.id !== this._refObject.id)
+        .filter(refObject => refObject.nodeIdentifier !== NodeTypeIds.RefEstate);
     }
   }
 
   createInitialForm() {
     this.formGroup = this.fb.group({
+      id: [null],
+      nodeType: [null],
       nodeIdentifier: [null, Validators.required],
       firstName: [null],
       lastName: [null],
@@ -66,58 +74,55 @@ export class RefObjectComponent implements OnInit {
     });
   }
 
+  setValue(key, value) {
+    this.formGroup.patchValue({[key]: value});
+  }
+
   updateForm(refObject) {
     this.formGroup.patchValue(refObject);
   }
 
-  selectRefObjectType(id) {
-    console.log('id', id);
+  selectRefObjectType(NodeTypeId) {
+    console.log('NodeTypeId', NodeTypeId);
+    switch (NodeTypeId) {
+      case NodeTypeIds.RefEnterprise:
+        this.setValue('nodeType', 'refEnterprise');
+        break;
+      case NodeTypeIds.RefPerson:
+        this.setValue('nodeType', 'refPerson');
+        break;
+      case NodeTypeIds.RefEstate:
+        this.setValue('nodeType', 'refEstate');
+        break;
+    }
   }
 
-  createInfoUnit() {
+  createRefObject() {
     const refObject = this.getRefObjectData();
     this.onCreate.emit(refObject);
-    console.log('refObject', refObject);
   }
 
-  updateInfoUnit() {
+  updateRefObject() {
     const refObject = this.getRefObjectData();
     this.onUpdate.emit(refObject);
-    console.log('refObject', refObject);
   }
 
-  deleteInfoUnit() {
+  deleteRefObject() {
     const refObject = this.getRefObjectData();
     this.onDelete.emit(refObject);
-    console.log('refObject', refObject);
   }
 
   getRefObjectData() {
-    const {nodeIdentifier, firstName, lastName, name, parentIds} = this.formGroup.value;
-    const refObject = {nodeIdentifier} as newRefObject;
+    const {nodeIdentifier, firstName, lastName, name, parentIds, id, nodeType, childrenIds} = this.formGroup.value;
+    const refObject = {nodeIdentifier, id, nodeType, childrenIds} as newRefObject;
     if (nodeIdentifier === NodeTypeIds.RefPerson) {
-      return {...refObject, parentIds, firstName, lastName};
+      return {...refObject, parentIds, childrenIds, firstName, lastName};
     }
-    return {...refObject, parentIds, name};
+    return {...refObject, parentIds, childrenIds, name};
   }
 
   selectParents(ids) {
     console.log('parent ids', ids);
-    // this.getInitRefObjectsList();
-    //
-    // const selectedRefObjects = this._refObjects.filter(el => {
-    //   return ids.indexOf(el.id) !== -1;
-    // });
-    // console.log('selectedRefObjects', selectedRefObjects);
-    //
-    // const notAllowedRefObjects = [];
-    // selectedRefObjects.forEach(item => notAllowedRefObjects.push(...item.parentIds, ...item.childrenIds));
-    // console.log('notAllowedRefObjects', notAllowedRefObjects);
-    //
-    // this.parentsList = this.parentsList.filter(el => {
-    //   return notAllowedRefObjects.indexOf(el.id) === -1;
-    // });
-    // console.log('this.parentsList', this.parentsList);
   }
 
   selectChildren(ids) {

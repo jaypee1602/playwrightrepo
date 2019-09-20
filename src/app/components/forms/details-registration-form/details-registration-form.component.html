@@ -7,14 +7,14 @@
       </mat-form-field>
       <mat-form-field class="full-width-field">
         <mat-label>Ust-IdNr.</mat-label>
-        <input matInput>
+        <input matInput formControlName="ustId">
       </mat-form-field>
     </div>
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <input matInput [matDatepicker]="picker1" placeholder="Datum" formControlName="date">
-        <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-        <mat-datepicker #picker1></mat-datepicker>
+        <input matInput [matDatepicker]="bookingDatePicker" placeholder="Rechnungsdatum" formControlName="bookingDate">
+        <mat-datepicker-toggle matSuffix [for]="bookingDatePicker"></mat-datepicker-toggle>
+        <mat-datepicker #bookingDatePicker></mat-datepicker>
       </mat-form-field>
       <div class="row centered-row">
         <div class="col-sm-4">
@@ -27,7 +27,7 @@
               [matDatepicker]="serviceDateStartPicker"
               (dateChange)="minDate = $event.value"
               [max]="maxDate"
-              placeholder="von"
+              placeholder="von*"
               formControlName="serviceDateStart">
             <mat-datepicker-toggle matSuffix [for]="serviceDateStartPicker"></mat-datepicker-toggle>
             <mat-datepicker #serviceDateStartPicker></mat-datepicker>
@@ -57,29 +57,44 @@
     <div [formGroupName]="i">
       <div class="row">
         <div class="col-sm-3">
-          <mat-form-field class="full-width-field">
-            <mat-label>Konto</mat-label>
-            <mat-select [(value)]="position.controls.konto.value" formControlName="konto">
-              <mat-option *ngFor="let konto of kontoList" [value]="konto.id">
-                {{konto.label}}
-              </mat-option>
-            </mat-select>
-          </mat-form-field>
+          <div class="row">
+            <div class="col-sm-6">
+              <mat-form-field class="full-width-field">
+                <mat-label>Konto*</mat-label>
+                <mat-select [(value)]="position.controls.konto.value" formControlName="konto">
+                  <mat-option *ngFor="let konto of kontoList" [value]="konto.id">
+                    {{konto.name}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+            <div class="col-sm-6">
+              <mat-form-field class="full-width-field">
+                <mat-label>Währung*</mat-label>
+                <mat-select [(value)]="position.controls.currency.value" formControlName="currency">
+                  <mat-option *ngFor="let currency of currencyList" [value]="currency.name">
+                    {{currency.name}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
         </div>
         <div class="col-sm-9">
           <div class="row">
             <div class="col-sm-2">
               <mat-form-field class="full-width-field">
-                <mat-label>netto</mat-label>
-                <input matInput type="number" [value]="position.controls.netto.value" formControlName="netto">
+                <mat-label>netto*</mat-label>
+                <input matInput type="number" [value]="position.controls.netto.value" formControlName="netto" (input)="changeNetto($event.target.value, i)">
               </mat-form-field>
             </div>
             <div class="col-sm-2">
               <mat-form-field class="full-width-field">
                 <mat-label>USt %</mat-label>
-                <mat-select [(value)]="position.controls.taxRate.value" formControlName="taxRate">
-                  <mat-option *ngFor="let tax of taxList" [value]="tax.rate">
-                    {{tax.label}}
+                <mat-select (selectionChange)="changeTaxRate($event.source.value, i)" [(value)]="position.controls.taxRate.value" formControlName="taxRate">
+                  <mat-option>None</mat-option>
+                  <mat-option *ngFor="let tax of taxList" [value]="tax">
+                    {{tax.name}}
                   </mat-option>
                 </mat-select>
               </mat-form-field>
@@ -87,35 +102,34 @@
             <div class="col-sm-2">
               <mat-form-field class="full-width-field">
                 <mat-label>USt</mat-label>
-                <input matInput
-                       [value]="(position.controls.netto.value * (0 || position.controls.taxRate.value)) | currency: 'EUR'">
+                <input matInput type="number" [value]="position.controls.ust.value" (input)="changeUst($event.target.value, i)" formControlName="ust">
               </mat-form-field>
             </div>
             <div class="col-sm-2">
               <mat-form-field class="full-width-field">
                 <mat-label>Betrag</mat-label>
-                <input matInput>
+                <input matInput [value]="position.controls.betrag.value" readonly formControlName="betrag">
               </mat-form-field>
             </div>
             <div class="col-sm-2">
               <do-cost-center-select-container
                 title="KoSt1"
-                controlName="cost1"
-                [selectedCostId]="position.controls.cost1.value"
+                controlName="costCenterId1"
+                [selectedCostId]="position.controls.costCenterId1.value"
                 [formGroup]="position"
               ></do-cost-center-select-container>
             </div>
             <div class="col-sm-2">
               <do-cost-center-select-container
                 title="KoSt2"
-                controlName="cost2"
-                [selectedCostId]="position.controls.cost2.value"
+                controlName="costCenterId2"
+                [selectedCostId]="position.controls.costCenterId2.value"
                 [formGroup]="position"
               ></do-cost-center-select-container>
             </div>
           </div>
         </div>
-        <mat-icon (click)="removePosition(i)" class="icon-btn remove-btn" matTooltip="Remove"
+        <mat-icon (click)="removePosition(position, i)" class="icon-btn remove-btn" matTooltip="Remove"
                   *ngIf="_formGroup.get('positions').controls.length > 1">
           close
         </mat-icon>

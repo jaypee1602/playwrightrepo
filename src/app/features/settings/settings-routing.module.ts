@@ -1,9 +1,10 @@
 import {NgModule} from '@angular/core';
 import {Routes, RouterModule} from '@angular/router';
 import {AuthGuard} from '@app/core/guards/auth.guard';
-import {SettingsRefObjectsContainer} from './refObjects/refObjects.container';
+import {RefObjectsComponent} from './refObjects/refObjects.components';
 import {PartnersComponent} from './partners/partners.component';
 import {PaymentsComponent} from './payments/payments.component';
+import {UsersComponent} from './users/users.component';
 import {routesList} from '@app/constants';
 
 const routes: Routes = [
@@ -13,7 +14,7 @@ const routes: Routes = [
     children: [
       {
         path: routesList.refObjects,
-        component: SettingsRefObjectsContainer
+        component: RefObjectsComponent
       },
       {
         path: routesList.partners,
@@ -22,6 +23,10 @@ const routes: Routes = [
       {
         path: routesList.payments,
         component: PaymentsComponent
+      },
+      {
+        path: routesList.users,
+        component: UsersComponent
       }
     ]
   }
