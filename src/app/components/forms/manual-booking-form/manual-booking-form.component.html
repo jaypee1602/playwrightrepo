@@ -1,0 +1,172 @@
+<mat-card>
+  <mat-card-content>
+
+  <div *ngIf="bookingFormGroup" [formGroup]="bookingFormGroup" class="position-row">
+    <div class="row">
+      <div class="col-sm-1">
+        <mat-form-field class="full-width-field">
+          <mat-label>WKZ</mat-label>
+          <mat-select [(value)]="bookingFormGroup.controls.currency.value" formControlName="currency">
+            <mat-option *ngFor="let currency of currencyList" [value]="currency.value">
+              {{currency.label}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-sm-2">
+        <mat-form-field class="full-width-field">
+          <input matInput [matDatepicker]="picker1" placeholder="Datum" formControlName="date">
+          <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+          <mat-datepicker #picker1></mat-datepicker>
+        </mat-form-field>
+      </div>
+      <div class="col-sm-5">
+        <div class="row centered-row">
+          <div class="col-sm-3">
+            <span class="fake-label">Leistungsdatum</span>
+          </div>
+          <div class="col-sm-4">
+            <mat-form-field class="full-width-field">
+              <input
+                matInput
+                [matDatepicker]="serviceDateStartPicker"
+                (dateChange)="minDate = $event.value"
+                [max]="maxDate"
+                placeholder="von*"
+                formControlName="serviceDateStart">
+              <mat-datepicker-toggle matSuffix [for]="serviceDateStartPicker"></mat-datepicker-toggle>
+              <mat-datepicker #serviceDateStartPicker></mat-datepicker>
+            </mat-form-field>
+          </div>
+          <div class="col-sm-4">
+            <mat-form-field class="full-width-field">
+              <input
+                matInput
+                [matDatepicker]="serviceDateEndPicker"
+                (dateChange)="maxDate = $event.value"
+                [min]="minDate"
+                placeholder="bis"
+                formControlName="serviceDateEnd">
+              <mat-datepicker-toggle matSuffix [for]="serviceDateEndPicker"></mat-datepicker-toggle>
+              <mat-datepicker #serviceDateEndPicker></mat-datepicker>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-4">
+          <mat-form-field class="full-width-field">
+            <mat-label>Buchungtext</mat-label>
+            <input matInput [(value)]="bookingFormGroup.controls.bookingNote1.value" formControlName="bookingNote1">
+          </mat-form-field>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-2">
+        <mat-form-field class="full-width-field">
+          <mat-label>Konto*</mat-label>
+          <mat-select [(value)]="bookingFormGroup.controls.konto.value" formControlName="konto">
+            <mat-option *ngFor="let konto of kontoList" [value]="konto.accountNumber">
+              {{konto.name}}
+            </mat-option>
+          </mat-select>
+          <mat-spinner *ngIf="isLoading" [diameter]="20" class="spinner"></mat-spinner>
+        </mat-form-field>
+      </div>
+      <div class="col-sm-1">
+        <div class="form-switch">
+          <mat-label class="before-label">S</mat-label>
+          <mat-slide-toggle [(checked)]="bookingFormGroup.controls.credit.value" formControlName="credit">
+            <mat-label>H</mat-label>
+          </mat-slide-toggle>
+        </div>
+      </div>
+      <div class="col-sm-2">
+        <mat-form-field class="full-width-field">
+          <mat-label>netto*</mat-label>
+          <input matInput type="number" [value]="bookingFormGroup.controls.netto.value" formControlName="netto">
+        </mat-form-field>
+      </div>
+      <div class="col-sm-1">
+        <mat-form-field class="full-width-field">
+          <mat-label>USt %</mat-label>
+          <mat-select [(value)]="bookingFormGroup.controls.taxRate.value" formControlName="taxRate">
+            <mat-option *ngFor="let tax of taxList" [value]="tax.rate">
+              {{tax.label}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+      <div class="col-sm-2">
+        <mat-form-field class="full-width-field">
+          <mat-label>Gegenkonto*</mat-label>
+          <mat-select [(value)]="bookingFormGroup.controls.gegenKonto.value" formControlName="gegenKonto">
+            <mat-option *ngFor="let konto of kontoList" [value]="konto.accountNumber">
+              {{konto.name}}
+            </mat-option>
+          </mat-select>
+          <mat-spinner *ngIf="isLoading" [diameter]="20" class="spinner"></mat-spinner>
+        </mat-form-field>
+      </div>
+      <div class="col-sm-2">
+        <do-cost-center-select-container
+          title="KoSt1"
+          controlName="cost1"
+          [selectedCostId]="bookingFormGroup.controls.cost1.value"
+          [formGroup]="bookingFormGroup"
+        ></do-cost-center-select-container>
+      </div>
+      <div class="col-sm-2">
+        <do-cost-center-select-container
+          title="KoSt2"
+          controlName="cost2"
+          [selectedCostId]="bookingFormGroup.controls.cost2.value"
+          [formGroup]="bookingFormGroup"
+        ></do-cost-center-select-container>
+      </div>
+  </div>
+</div>
+<mat-divider></mat-divider>
+<div class="row">
+  <div class="col-sm-6">
+    <div *ngIf="bookingFormGroup.controls.taxRate.value" class="row">
+      <div class="col-sm-6">
+        NET amount
+      </div>
+      <div class="col-sm-6">
+        {{summ.netto | currency: 'EUR'}}
+      </div>
+      <div class="col-sm-6">
+        VAT amount
+      </div>
+      <div class="col-sm-6">
+        {{summ.ust | currency: 'EUR'}}
+      </div>
+    </div>
+    <mat-divider *ngIf="bookingFormGroup.controls.taxRate.value"></mat-divider>
+    <div class="row">
+      <div class="col-sm-6">
+        Total
+      </div>
+      <div class="col-sm-6">
+        {{(summ.netto + summ.ust) | currency: 'EUR'}}
+      </div>
+    </div>
+  </div>
+</div>
+</mat-card-content>
+
+<mat-divider></mat-divider>
+<mat-card-actions>
+    <button mat-raised-button
+      color="primary"
+      (click)="createBooking()"
+      [disabled]="!bookingFormGroup.dirty || !bookingFormGroup.valid"
+    >
+      Create
+    </button>
+    <button mat-raised-button (click)="resetForm()">
+      Reset
+    </button>
+  </mat-card-actions>
+</mat-card>
+
