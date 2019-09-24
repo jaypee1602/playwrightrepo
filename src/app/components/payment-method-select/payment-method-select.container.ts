@@ -1,6 +1,11 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {RefObject} from '@app/core/models';
 import {FormBuilder, FormGroup} from '@angular/forms';
+import {getPaymentsAll} from '@app/core/entities';
+import {Store} from '@ngrx/store';
+import {State} from '@app/core/store';
+import {PaymentsActions} from '@app/core/entities/payments';
+import {Observable} from 'rxjs';
 
 @Component({
   selector: 'do-payment-method-select-container',
@@ -8,30 +13,8 @@ import {FormBuilder, FormGroup} from '@angular/forms';
 })
 export class PaymentMethodSelectContainer implements OnInit {
 
-  paymentMethods = [
-    {
-      id: 1,
-      name: 'Visa and MasterCard cards'
-    },
-    {
-      id: 2,
-      name: 'Maestro cards'
-    },
-    {
-      id: 3,
-      name: 'PayPal'
-    },
-    {
-      id: 4,
-      name: 'American Express cards'
-    },
-    {
-      id: 5,
-      name: 'Bank transfer'
-    }
-  ];
-
   _formGroup: FormGroup;
+  paymentMethods$: Observable<any>;
 
   @Input() selectedId: number;
 
@@ -46,8 +29,11 @@ export class PaymentMethodSelectContainer implements OnInit {
   }
 
   constructor(
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    private store: Store<State>
   ) {
+    this.store.dispatch(PaymentsActions.PaymentsLoad());
+    this.paymentMethods$ = this.store.select(getPaymentsAll);
     this._formGroup = this.fb.group({
       paymentMethodId: ['']
     });

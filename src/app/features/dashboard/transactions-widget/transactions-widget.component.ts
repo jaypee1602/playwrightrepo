@@ -1,17 +1,14 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Observable} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {TransactionsActions} from '@app/core/entities/transactions';
 import {getTransactionsAll, getTransactionsIsLoading} from '@app/core/entities';
-import {UtilsService} from '@app/core/services';
-import {SelectionModel} from '@angular/cdk/collections';
-import {MatTableDataSource} from '@angular/material';
 
 @Component({
   selector: 'do-transactions-widget',
   templateUrl: './transactions-widget.component.html',
-  styleUrls: ['./transactions-widget.component.css']
+  styleUrls: ['./transactions-widget.component.scss']
 })
 export class TransactionsWidgetComponent implements OnInit {
 
@@ -22,7 +19,7 @@ export class TransactionsWidgetComponent implements OnInit {
   constructor(
     private store: Store<State>
   ) {
-    this.store.dispatch(TransactionsActions.TransactionsLoad());
+    this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: null}));
     this.transactions$ = this.store.select(getTransactionsAll);
     this.isLoading$ = this.store.select(getTransactionsIsLoading);
   }

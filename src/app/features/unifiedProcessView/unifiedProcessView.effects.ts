@@ -65,10 +65,10 @@ export class UnifiedProcessViewEffects {
     catchError(error => of(actions.loadJournalEntriesFail({error})))
   ));
 
-  deleteJournalEntry$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.deleteJournalEntry),
-    map(({infoUnitId}) => actions.loadJournalEntries({infoUnitId}))
-  ));
+  // deleteJournalEntry$ = createEffect(() => this.actions$.pipe(
+  //   ofType(actions.deleteJournalEntry),
+  //   map(({infoUnitId}) => actions.loadJournalEntries({infoUnitId}))
+  // ));
 
 
   constructor(

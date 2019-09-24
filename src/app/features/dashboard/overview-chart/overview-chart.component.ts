@@ -5,7 +5,7 @@ import {BaseChartDirective, Label} from 'ng2-charts';
 @Component({
   selector: 'do-overview-chart',
   templateUrl: './overview-chart.component.html',
-  styleUrls: ['./overview-chart.component.css']
+  styleUrls: ['./overview-chart.component.scss']
 })
 export class OverviewChartComponent implements OnInit {
   public lineChartData: ChartDataSets[] = [

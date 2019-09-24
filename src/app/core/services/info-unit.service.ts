@@ -98,9 +98,9 @@ export class InfoUnitService {
     return api$;
   }
 
-  deleteJournalEntry(infoUnitId, entryId) {
-    const api$ = this.apiService.deleteJournalEntry(infoUnitId, entryId);
-    api$.subscribe(() => this.store.dispatch(unifiedProcessViewActions.deleteJournalEntry({infoUnitId, entryId})));
+  deleteJournalEntry(entryId) {
+    const api$ = this.apiService.deleteJournalEntry(entryId);
+    api$.subscribe(() => this.store.dispatch(unifiedProcessViewActions.deleteJournalEntry({entryId})));
     return api$;
   }
 

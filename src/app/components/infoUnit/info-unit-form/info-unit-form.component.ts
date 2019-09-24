@@ -95,6 +95,7 @@ export class InfoUnitFormComponent implements OnInit {
       bookingDate: [null],
       serviceDateStart: [null, Validators.required],
       serviceDateEnd: [null],
+      currency: ['EUR', Validators.required],
       positions: this.fb.array([
         this.positions
       ])
@@ -111,7 +112,6 @@ export class InfoUnitFormComponent implements OnInit {
       costCenterId2: [null],
       ust: [null],
       betrag: [null],
-      currency: ['EUR', Validators.required]
     });
   }
 
@@ -175,11 +175,10 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   getAccountingData(form, partnerAccount) {
-    const {serviceDateStart, serviceDateEnd, positions} = form;
+    const {serviceDateStart, serviceDateEnd, currency, positions} = form;
 
     const journalEntries = [];
     positions.forEach(item => {
-      const currency = item.currency;
       const creditPositions = [{
         amount: item.betrag,
         account: partnerAccount,
@@ -224,7 +223,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   onDeleteJournalEntry(entryId) {
-    this.infoUnitService.deleteJournalEntry(this._infoUnit.id, entryId);
+    this.infoUnitService.deleteJournalEntry(entryId);
   }
 
   setPartner(partner) {
@@ -275,7 +274,7 @@ export class InfoUnitFormComponent implements OnInit {
         }
       }
     } else if (status === 200) {
-      if (this.formGroup100.valid && this.formGroup150.valid && this.formGroup200.valid) {
+      if (this.formGroup100.valid && this.formGroup150.controls.partner.get('name').valid && this.formGroup200.valid) {
         this.infoUnitService.proceed(this.getFormValues(), this.getPartner(), this.isPartnerNameExist, status).subscribe();
       } else {
         if (this.formGroup100.invalid) {

@@ -1,8 +1,6 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {MatchingComponent} from './matching.component';
-import {InfoUnitGridModule} from '@app/components/infoUnit/info-unit-grid/info-unit-grid.module';
-import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
+import {RouterModule} from '@angular/router';
 import {
   MatBadgeModule,
   MatButtonModule,
@@ -11,6 +9,9 @@ import {
 } from '@angular/material';
 import {TransactionsModule} from '@app/features/bank-accounting/transactions/transactions.module';
 import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
+import {MatchingComponent} from './matching.component';
+import {InfoUnitGridModule} from '@app/components/infoUnit/info-unit-grid/info-unit-grid.module';
+import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 
 @NgModule({
   declarations: [
@@ -26,6 +27,7 @@ import {PaymentMethodSelectModule} from '@app/components/payment-method-select/p
     MatButtonModule,
     TransactionsModule,
     PaymentMethodSelectModule,
+    RouterModule
   ],
   exports: [
     MatchingComponent

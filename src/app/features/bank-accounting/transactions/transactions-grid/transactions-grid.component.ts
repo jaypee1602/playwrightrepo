@@ -11,7 +11,7 @@ import {SelectionModel} from '@angular/cdk/collections';
 export class TransactionsGridComponent implements OnInit {
 
   dataSource: any;
-  displayedColumns = ['name', 'amount', 'purpose', 'bookingDate', 'assign'];
+  displayedColumns = ['name', 'purpose', 'amount', 'assign'];
   selection = new SelectionModel<any>(true, []);
   _isSelection = false;
 
@@ -55,7 +55,7 @@ export class TransactionsGridComponent implements OnInit {
   @Input() set isSelection(isSelection: boolean) {
     if (isSelection) {
       this._isSelection = true;
-      this.displayedColumns = ['select', 'name', 'amount', 'purpose', 'bookingDate', 'assign'];
+      this.displayedColumns = ['select', 'name', 'purpose', 'amount', 'assign'];
     }
   }
 

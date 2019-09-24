@@ -1,33 +1,45 @@
 <div class="row full-height">
-  <div class="col-sm-12 col-md-6 col-lg-6 column">
-    <div class="column-head">
-      <h4>Payments list</h4>
+  <div class="col-sm-12 col-md-6 col-lg-12 column">
+    <div class="column-head flex-h-center">
+      <do-ref-object-select-container
+        (onSelectRefObject)="onSelectRefObject($event)">
+      </do-ref-object-select-container>
+      <button mat-raised-button (click)="importBank()" style="margin-left: 15px" [disabled]="!refObjectId || loadingBankData">Import Bank</button>
     </div>
-    <div class="column-body has-table">
-      <do-payment-grid
-        class="table-component"
-        *ngIf="!(isLoading$ | async)"
-        [payments]="payments$ | async"
-        (onSelectPaymentForEdit)="onSelectPaymentForEdit($event)"
-        (onDeletePayment)="onDeletePayment($event)">
-      </do-payment-grid>
-      <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
-    </div>
-  </div>
+    <mat-spinner *ngIf="loadingBankData" [diameter]="40" class="centered-spinner"></mat-spinner>
 
-  <div class="col-sm-12 col-md-6 col-lg-6 column">
-    <div class="column-head">
-      <h4 *ngIf="paymentName">Update payment '{{paymentName}}'</h4>
-      <h4 *ngIf="!paymentName">Add new payment</h4>
-    </div>
-    <div class="column-body">
-      <do-card-view>
-        <do-upsert-payment
-          [payment]="selectedPayment"
-          (onUpsertPayment)="onUpsertPayment($event)"
-          (onResetForm)="onResetForm()">
-        </do-upsert-payment>
-      </do-card-view>
+    <div class="column-body has-table" *ngIf="(payments$ | async)">
+      <div class="row">
+        <div class="col-sm-6">
+          <div class="column-head flex-h-center">
+            <h4>Payment accounts list</h4>
+          </div>
+          <div class="column-body"></div>
+          <do-payment-grid
+            class="table-component"
+            *ngIf="!(isLoading$ | async)"
+            [payments]="payments$ | async"
+            (onSelectPaymentForEdit)="onSelectPaymentForEdit($event)"
+            (onDeletePayment)="onDeletePayment($event)">
+          </do-payment-grid>
+          <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+        </div>
+        <div class="col-sm-6">
+          <div class="column-head">
+            <h4 *ngIf="paymentName">Update account '{{paymentName}}'</h4>
+            <h4 *ngIf="!paymentName">Add new payment</h4>
+          </div>
+          <div class="column-body">
+            <do-card-view *ngIf="!(isLoading$ | async)">
+              <do-upsert-payment
+                [payment]="selectedPayment"
+                (onUpsertPayment)="onUpsertPayment($event)"
+                (onResetForm)="onResetForm()">
+              </do-upsert-payment>
+            </do-card-view>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>

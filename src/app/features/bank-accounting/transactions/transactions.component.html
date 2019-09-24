@@ -5,18 +5,24 @@
     </div>
     <div class="column-body has-table">
       <div class="filter">
-        <span class="filter-label">Filter transactions by payment method: </span>
+        <span class="filter-label">Select payment account to display transactions: </span>
         <do-payment-method-select-container class="inline-select"
                                             (onSelectPaymentMethod)="onSelectPaymentMethod($event)">
         </do-payment-method-select-container>
       </div>
-      <do-transactions-grid
-        class="table-component"
-        *ngIf="!(isLoading$ | async)"
-        [transactions]="transactions$ | async"
-        [filter]="filterValue">
-      </do-transactions-grid>
-      <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+      <ng-container *ngIf="isPayments">
+        <ng-container *ngIf="transactions">
+          <do-transactions-grid
+            class="table-component"
+            *ngIf="!(isLoading$ | async)"
+            [transactions]="transactions">
+          </do-transactions-grid>
+          <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+        </ng-container>
+      </ng-container>
+      <div *ngIf="!isPayments">
+        Go to the <a routerLink="/settings/payments" class="link">payments</a> page for choosing payment accounts!
+      </div>
     </div>
   </div>
 </div>

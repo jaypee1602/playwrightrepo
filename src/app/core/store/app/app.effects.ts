@@ -4,6 +4,7 @@ import * as WorkspaceActions from '../workspace/workspace.actions';
 import {EntityActions} from '@app/core/entities/';
 import * as AuthActions from '../auth/auth.actions';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
+import * as MatchingActions from '@app/features/bank-accounting/matching/matching.actions';
 import {NotificationService, StoreService} from '@app/core/services';
 import {map, filter, tap, concatMapTo} from 'rxjs/operators';
 
@@ -39,10 +40,11 @@ export class AppEffects {
 
   appFailNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(
-      FileUploadActions.uploadFilesFail, EntityActions.PartnersActions.UpsertPartnerFail, EntityActions.PartnersActions.DeletePartnerFail
+      FileUploadActions.uploadFilesFail, EntityActions.PartnersActions.UpsertPartnerFail, EntityActions.PartnersActions.DeletePartnerFail,
+      MatchingActions.createMatchingFail
     ),
     map(({error}) => error),
-    tap(error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail'))
+    tap(errorData => this.notificationService.open(errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail'))
   ), {dispatch: false});
 
   constructor(

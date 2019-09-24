@@ -1,15 +1,14 @@
 import {Component, OnInit} from '@angular/core';
 import {Observable} from 'rxjs';
-import {NodeTypeIds, RefObject} from '@app/core/models';
+import {RefObject} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {getRefObjectsAll, getRefObjectsTree} from '@app/core/entities';
-import {ChartComponent} from '@app/features/settings/refObjects/chart/chart.component';
 
 @Component({
   selector: 'do-organigram',
   templateUrl: './organigram.component.html',
-  styleUrls: ['./organigram.component.css']
+  styleUrls: ['./organigram.component.scss']
 })
 export class OrganigramComponent implements OnInit {
 

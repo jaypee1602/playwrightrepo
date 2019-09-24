@@ -1,5 +1,6 @@
 <do-ref-object-select
   [refObjects]="refObjects$ | async"
+  [isLoading]="isLoading$ | async"
   [selectedId]="selectedId"
   (onSelectRefObject)="onSelectRefObject.emit($event)"
   [formGroup]="_formGroup">
