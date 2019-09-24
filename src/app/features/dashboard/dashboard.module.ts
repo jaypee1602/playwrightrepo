@@ -12,9 +12,11 @@ import {PaymentMethodSelectModule} from '@app/components/payment-method-select/p
 import {TransactionsModule} from '@app/features/bank-accounting/transactions/transactions.module';
 import {TransactionsListComponent} from './transactions-widget/transactions-list/transactions-list.component';
 import {SettingsRefObjModule} from '@app/features/settings/refObjects/refObjects.module';
+import { BankBalanceComponent } from './bank-balance/bank-balance.component';
+import { LiquidityComponent } from './liquidity/liquidity.component';
 
 @NgModule({
-  declarations: [DashboardComponent, OrganigramComponent, OpenPositionsComponent, OverviewChartComponent, GuvComponent, TransactionsWidgetComponent, TransactionsListComponent],
+  declarations: [DashboardComponent, OrganigramComponent, OpenPositionsComponent, OverviewChartComponent, GuvComponent, TransactionsWidgetComponent, TransactionsListComponent, BankBalanceComponent, LiquidityComponent],
   imports: [
     CommonModule,
     MatCardModule,

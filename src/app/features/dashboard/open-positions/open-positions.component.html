@@ -3,6 +3,16 @@
     <mat-card-title>Offene Posten</mat-card-title>
   </mat-card-header>
   <mat-card-content>
+    <div>
+      <div class="float-left">
+        <p><strong>Forderungen: </strong> 1,200.00€</p>
+      </div>
+
+      <div class="float-right">
+        <p><strong>Verbindlichkeiten: </strong> 1,200.00€</p>
+      </div>
+    </div>
+
     <canvas baseChart
             [data]="doughnutChartData"
             [labels]="doughnutChartLabels"
