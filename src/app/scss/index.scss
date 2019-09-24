@@ -199,10 +199,6 @@ button:focus {
   padding: 20px 0;
 }
 
-.link {
-  font-size: 12px;
-}
-
 .centered-row {
   display: flex;
   align-items: center;
@@ -215,4 +211,16 @@ button:focus {
 ::ng-deep .mat-menu-item {
   height: 42px;
   line-height: 42px;
+}
+
+.flex-h-center {
+  justify-content: center;
+}
+
+.centered-spinner {
+  margin: 0 auto;
+}
+
+.link {
+  display: inline-block;
 }

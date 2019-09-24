@@ -1,0 +1,8 @@
+:host {
+  display: block;
+  height: 100%;
+  ::ng-deep .cursor-default .panning-rect {
+    cursor: default;
+  }
+}
+

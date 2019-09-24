@@ -16,6 +16,7 @@ export class UpsertPaymentComponent implements OnInit {
     if (payment) {
       this.formGroup.patchValue(payment);
       this.formGroup.controls.iban.disable();
+      this.formGroup.controls.accountType.disable();
     }
   }
 
@@ -26,10 +27,9 @@ export class UpsertPaymentComponent implements OnInit {
     this.formGroup = this.fb.group({
       id: [''],
       name: ['', Validators.required],
-      bankName: [''],
+      accountType: [''],
       accountNumber: ['', Validators.required],
-      iban: [''],
-      default: ['']
+      iban: ['']
     });
   }
 

@@ -1,7 +1,7 @@
 <ng-container *ngIf="_chartData">
   <ngx-graph
     class="chart-container"
-    [view]="[900, 550]"
+    [ngClass]="{'cursor-default': !enableZoom}"
     [links]="_chartData.links"
     [nodes]="_chartData.nodes"
     [layoutSettings]="layoutSettings"
@@ -9,6 +9,8 @@
     [panningEnabled]="panningEnabled"
     [draggingEnabled]="draggingEnabled"
     [enableZoom]="enableZoom"
+    [autoCenter]="autoCenter"
+    [autoZoom]="autoZoom"
     layout="dagreCluster">
     <ng-template #defsTemplate>
       <svg:marker id="arrow" viewBox="0 -5 10 10" refX="8" refY="0" markerWidth="4" markerHeight="4" orient="auto">
@@ -43,7 +45,7 @@
           </svg>
         </svg>
         <svg:text alignment-baseline="central" [attr.x]="30"
-                  [attr.y]="(node.dimension.height / 2) + 5">
+                  [attr.y]="10">
           {{node.label}}
         </svg:text>
       </svg:g>

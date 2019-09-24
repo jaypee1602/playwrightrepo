@@ -15,6 +15,7 @@ import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {UpsertPaymentComponent} from './upsert-payment/upsert-payment.component';
 import {PaymentFieldsComponent} from './payment-fields/payment-fields.component';
 import {PaymentFieldsContainer} from './payment-fields/payment-fields.container';
+import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 
 @NgModule({
   declarations: [
@@ -33,7 +34,8 @@ import {PaymentFieldsContainer} from './payment-fields/payment-fields.container'
     MatIconModule,
     MatProgressSpinnerModule,
     CardViewModule,
-    MatCheckboxModule
+    MatCheckboxModule,
+    RefObjectSelectModule
   ],
   exports: [
     PaymentsComponent

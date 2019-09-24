@@ -18,6 +18,9 @@ import {UpsertPaymentComponent} from '@app/features/settings/payments/upsert-pay
 import {ReactiveFormsModule} from '@angular/forms';
 import {PaymentFieldsContainer} from '@app/features/settings/payments/payment-fields/payment-fields.container';
 import {PaymentFieldsComponent} from '@app/features/settings/payments/payment-fields/payment-fields.component';
+import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
+import {HttpClientModule} from '@angular/common/http';
+import {RouterModule} from '@angular/router';
 
 describe('PaymentComponent', () => {
   let component: PaymentsComponent;
@@ -42,7 +45,10 @@ describe('PaymentComponent', () => {
         MatCheckboxModule,
         MatProgressSpinnerModule,
         CardViewModule,
-        MatInputModule
+        MatInputModule,
+        RefObjectSelectModule,
+        HttpClientModule,
+        RouterModule.forRoot([])
       ]
     })
       .compileComponents();

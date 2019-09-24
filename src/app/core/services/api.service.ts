@@ -44,8 +44,8 @@ export class ApiService {
     );
   }
 
-  getRefObject(refRootId): Observable<RefObject> {
-    return this.http.get<RefObject>(environment.api.refTreeApi + '/' + refRootId);
+  getRefObject(refObjectId): Observable<RefObject> {
+    return this.http.get<RefObject>(environment.api.refTreeApi + '/' + refObjectId);
   }
 
   getCategories() {
@@ -168,7 +168,9 @@ export class ApiService {
   }
 
   updateRefObject(refObject): Observable<any> {
-    return this.http.put<any>(environment.api.refObjectsApi + '/' + refObject.id, refObject);
+    return this.http.put<any>(environment.api.refObjectsApi + '/' + refObject.id, refObject).pipe(
+      map((data: any) => data.refObject)
+    );
   }
 
   deleteRefObject(refObjectId: number) {
@@ -180,33 +182,45 @@ export class ApiService {
   }
 
   getAllJournalEntries(infoUnitId) {
-    return this.http.get<any>(environment.api.informationUnitsApi + '/' + infoUnitId + '/journalEntries').pipe(
+    return this.http.get<any>(environment.api.journalEntriesApi).pipe(
       map((data: any) => data.journalEntries)
     );
   }
 
-  deleteJournalEntry(infoUnitId, entryId) {
-    return this.http.delete<any>(environment.api.informationUnitsApi + '/' + infoUnitId + '/journalEntries/' + entryId);
+  updateJournalEntry(journalEntry): Observable<any> {
+    return this.http.put<any>(environment.api.journalEntriesApi + '/' + journalEntry.id, journalEntry);
+  }
+
+  deleteJournalEntry(entryId) {
+    return this.http.delete<any>(environment.api.journalEntriesApi + '/' + entryId);
   }
 
   deleteJournalEntries(infoUnitId, entryIds) {
-    const ids = [...entryIds].map(entryId => this.deleteJournalEntry(infoUnitId, entryId));
+    const ids = [...entryIds].map(entryId => this.deleteJournalEntry(entryId));
     // const ids = [...entryIds].map(entry => this.getAllUsers());
     return zip(...ids);
   }
 
-  createJournalEntry(infoUnitId, journalEntry) {
-    return this.http.post<any>(environment.api.informationUnitsApi + '/' + infoUnitId + '/journalEntries', journalEntry);
+  createJournalEntryByInfoUnit(infoUnitId, journalEntry) {
+    const httpParams = new HttpParams().set('informationUnitId', infoUnitId);
+    const httpOptions = {params: httpParams};
+    return this.http.post<any>(environment.api.journalEntriesApi, journalEntry, httpOptions);
+  }
+
+  createJournalEntryByRefObject(refObjectId, journalEntry) {
+    const httpParams = new HttpParams().set('refObjectId', refObjectId);
+    const httpOptions = {params: httpParams};
+    return this.http.post<any>(environment.api.journalEntriesApi, journalEntry, httpOptions);
   }
 
   createJournalEntryByRefObjectId(refObjectId: number, journalEntry: JournalEntry) {
     const params = new HttpParams().set('refObjectId', refObjectId + '');
-    return this.http.post<any>(environment.api.journalEntries, journalEntry, { params });
+    return this.http.post<any>(environment.api.journalEntriesApi, journalEntry, { params });
   }
 
   getJournalEntriesByRefObjectId(refObjectId: number) {
     const params = new HttpParams().set('refObjectId', refObjectId + '');
-    return this.http.get(environment.api.journalEntries, { params }).pipe(
+    return this.http.get(environment.api.journalEntriesApi, { params }).pipe(
       map((data: { journalEntries: JournalEntry[] }) => data)
     );
   }
@@ -218,13 +232,43 @@ export class ApiService {
   }
 
   createJournalEntries(infoUnitId, journalEntries) {
-    const entries = [...journalEntries].map(entry => this.createJournalEntry(infoUnitId, entry));
+    const entries = [...journalEntries].map(entry => this.createJournalEntryByInfoUnit(infoUnitId, entry));
     // const entries = [...journalEntries].map(entry => this.getAllRefObjects());
     return zip(...entries);
 
-    // return this.http.post<any>(environment.api.refObjectsApi + '/16/accountingSystem', {accountNumber: 5, name: 'Booking Account5'});
+    // return this.http.get<any>(environment.api.refObjectsApi + '/21610/accountingSystem');
     // return this.http.get<any>(environment.api.refObjectsApi + '/50/accountingSystem');
     // return this.getAllJournalEntries(infoUnitId);
+  }
+
+  getAllAccounts(refObjectId) {
+    return this.http.get<any>(environment.api.refObjectsApi + refObjectId + '/accountingSystem');
+  }
+
+  getPaymentAccounts() {
+    return this.http.get<any>(environment.api.paymentAccountsApi).pipe(
+      map((data: any) => data.paymentAccounts)
+    );
+  }
+
+  getTransactions(paymentAccountId) {
+    return this.http.get<any>(environment.api.paymentAccountsApi + '/' + paymentAccountId + '/transactions').pipe(
+      map((data: any) => data.transactions)
+    );
+  }
+
+  importBank(refObjectId, bankId) {
+    console.log('refObjectId', refObjectId);
+    console.log('bankId', bankId);
+    return this.http.post<any>(environment.api.banksApi + '/import', {refObjectId, bankId});
+  }
+
+  getBankData(id) {
+    return this.http.get<any>(environment.api.banksApi + '/callback/' + id);
+  }
+
+  createMatching(matchObj) {
+    return this.http.post<any>(environment.api.matchingApi, matchObj);
   }
 }
 

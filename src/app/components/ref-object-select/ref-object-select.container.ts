@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {RefObject} from '@app/core/models';
-import {getRefObjectsAll} from '@app/core/entities';
+import {getRefObjectsAll, getRefObjectsLoading} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {RefObjectsState} from '@app/core/entities/refObjects';
 import {Observable} from 'rxjs';
@@ -13,6 +13,7 @@ import {FormBuilder, FormGroup} from '@angular/forms';
 export class RefObjectSelectContainer implements OnInit {
 
   refObjects$: Observable<RefObject[]>;
+  isLoading$: Observable<boolean>;
   _formGroup: FormGroup;
 
   @Input()
@@ -32,6 +33,7 @@ export class RefObjectSelectContainer implements OnInit {
     private fb: FormBuilder
   ) {
     this.refObjects$ = this.store.select(getRefObjectsAll);
+    this.isLoading$ = this.store.select(getRefObjectsLoading);
     this._formGroup = this.fb.group({
       refObjectId: ['']
     });

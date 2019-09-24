@@ -13,6 +13,8 @@ export class RefObjectSelectComponent implements OnInit {
 
   @Input() selectedId: number;
 
+  @Input() isLoading: boolean;
+
   @Input() formGroup: FormGroup;
 
   @Output() onSelectRefObject = new EventEmitter<RefObject>();

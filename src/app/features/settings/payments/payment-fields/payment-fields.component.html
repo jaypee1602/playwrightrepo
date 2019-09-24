@@ -9,20 +9,20 @@
         <input formControlName="accountNumber" matInput placeholder="Account number*">
       </mat-form-field>
 
-      <div class="checkbox-field">
-        <mat-label>Set as default account:</mat-label>
-        <mat-checkbox
-          color="primary"
-          formControlName="default"
-          (change)="setValue('dafault', $event.checked)">
-          {{formGroup.get('default') && formGroup.get('default').value ? 'yes' : 'no'}}
-        </mat-checkbox>
-      </div>
+<!--      <div class="checkbox-field">-->
+<!--        <mat-label>Set as default account:</mat-label>-->
+<!--        <mat-checkbox-->
+<!--          color="primary"-->
+<!--          formControlName="default"-->
+<!--          (change)="setValue('dafault', $event.checked)">-->
+<!--          {{formGroup.get('default') && formGroup.get('default').value ? 'yes' : 'no'}}-->
+<!--        </mat-checkbox>-->
+<!--      </div>-->
     </div>
 
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <input formControlName="bankName" matInput placeholder="Bank name">
+        <input formControlName="accountType" matInput placeholder="Account type">
       </mat-form-field>
 
       <mat-form-field class="full-width-field">
