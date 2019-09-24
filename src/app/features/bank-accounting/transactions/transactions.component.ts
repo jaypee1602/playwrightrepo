@@ -1,8 +1,8 @@
 import {Component, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {getTransactionsAll, getTransactionsIsLoading} from '@app/core/entities';
 import {Observable} from 'rxjs';
+import {getPaymentsAll, getTransactionsAll, getTransactionsIsLoading} from '@app/core/entities';
 import {TransactionsActions} from '@app/core/entities/transactions';
 
 @Component({
@@ -12,24 +12,33 @@ import {TransactionsActions} from '@app/core/entities/transactions';
 })
 export class TransactionsComponent implements OnInit {
 
-  transactions$: Observable<any[]>;
+  transactions: any[];
   isLoading$: Observable<boolean>;
-  filterValue: string;
+  paymentId: number;
+  isPayments = true;
 
   constructor(
     private store: Store<State>
   ) {
-    this.store.dispatch(TransactionsActions.TransactionsLoad());
-    this.transactions$ = this.store.select(getTransactionsAll);
-    this.isLoading$ = this.store.select(getTransactionsIsLoading);
+    this.store.select(getPaymentsAll).subscribe((
+      payments => this.isPayments = !!(payments && payments.length)
+    ));
   }
-
 
   ngOnInit() {
   }
 
   onSelectPaymentMethod(payment) {
-    this.filterValue = payment && payment.id;
+    if (payment && payment.id) {
+      if (this.paymentId !== payment.id) {
+        this.paymentId = payment.id;
+        this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId}));
+        this.store.select(getTransactionsAll).subscribe(
+          // TODO: remove slicing when will be real transactions data
+          transactions =>  this.transactions = transactions.slice(0, 100)
+        );
+        this.isLoading$ = this.store.select(getTransactionsIsLoading);
+      }
+    }
   }
-
 }

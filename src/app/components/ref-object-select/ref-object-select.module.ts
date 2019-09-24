@@ -1,9 +1,9 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
+import {MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
+import {ReactiveFormsModule} from '@angular/forms';
 import {RefObjectSelectComponent} from './ref-object-select.component';
 import {RefObjectSelectContainer} from './ref-object-select.container';
-import {MatSelectModule} from '@angular/material';
-import {ReactiveFormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -13,7 +13,8 @@ import {ReactiveFormsModule} from '@angular/forms';
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    MatSelectModule
+    MatSelectModule,
+    MatProgressSpinnerModule
   ],
   exports: [
     RefObjectSelectContainer

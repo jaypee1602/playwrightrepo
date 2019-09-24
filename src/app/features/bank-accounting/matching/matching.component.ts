@@ -2,7 +2,7 @@ import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {InformationUnit} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {getInfoUnitsAll, getTransactionsAll, getTransactionsIsLoading} from '@app/core/entities';
+import {getInfoUnitsAll, getPaymentsAll, getTransactionsAll, getTransactionsIsLoading} from '@app/core/entities';
 import * as actions from './matching.actions';
 import {Observable, Subscription} from 'rxjs';
 import {TransactionsActions} from '@app/core/entities/transactions';
@@ -18,14 +18,16 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   informationUnits: InformationUnit[];
   categoriesFilterList = [];
-  transactions$: Observable<any[]>;
+  transactions: any[];
   isLoadingTransaction$: Observable<boolean>;
 
   filterInfoUnitsValues: object;
   filterTransactionsValue: number;
   selectedFilterCategory = '';
+  paymentId: number;
+  isPayments = true;
 
-  infoUnitSubscription: Subscription;
+  private subscription: Subscription = new Subscription();
 
   @ViewChild(TransactionsGridComponent, {static: false}) transactionsGridComponent: TransactionsGridComponent;
 
@@ -34,15 +36,16 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   constructor(private store: Store<State>) {
     this.store.dispatch(actions.loadInformationUnits());
-    this.infoUnitSubscription = this.store.select(getInfoUnitsAll).subscribe(infoUnits => {
+    const infoUnitSubscription = this.store.select(getInfoUnitsAll).subscribe(infoUnits => {
       if (infoUnits.length) {
         this.informationUnits = infoUnits;
         this.getCategoriesList(infoUnits);
       }
     });
-    this.store.dispatch(TransactionsActions.TransactionsLoad());
-    this.transactions$ = this.store.select(getTransactionsAll);
-    this.isLoadingTransaction$ = this.store.select(getTransactionsIsLoading);
+    this.store.select(getPaymentsAll).subscribe((
+      payments => this.isPayments = !!(payments && payments.length)
+    ));
+    this.subscription.add(infoUnitSubscription);
   }
 
   ngOnInit() {
@@ -71,23 +74,40 @@ export class MatchingComponent implements OnInit, OnDestroy {
   }
 
   onSelectPaymentMethod(payment) {
-    this.filterTransactionsValue = payment && payment.id;
+    if (payment && payment.id) {
+      if (this.paymentId !== payment.id) {
+        this.paymentId = payment.id;
+        this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId}));
+        const transactionsSubscription = this.store.select(getTransactionsAll).subscribe(
+          // TODO: remove slicing when will be real transactions data
+          transactions =>  this.transactions = transactions.slice(0, 100)
+        );
+        this.subscription.add(transactionsSubscription);
+        this.isLoadingTransaction$ = this.store.select(getTransactionsIsLoading);
+      }
+    }
   }
 
-  match() {
+  createMatching() {
     const infoUnitsSelected = this.infoUnitGridComponent.selection.selected;
     const transactionsSelected = this.transactionsGridComponent.selection.selected;
-    const infoUnitsFilter = this.infoUnitGridComponent.dataSource.filteredData;
-    const transactionsFilter = this.transactionsGridComponent.dataSource.filteredData;
+    const infoUnitsFiltered = this.infoUnitGridComponent.dataSource.filteredData;
+    const transactionsFiltered = this.transactionsGridComponent.dataSource.filteredData;
 
-    const matchObj = {
-      infoUnitIds: this.filterArraybyArray(infoUnitsSelected, infoUnitsFilter).map(item => item.id),
-      transactionIds: this.filterArraybyArray(transactionsSelected, transactionsFilter).map(item => item.id),
+    const informationUnitIds = this.filterArrayByArray(infoUnitsSelected, infoUnitsFiltered).map(item => item.id);
+    const transactionIds = this.filterArrayByArray(transactionsSelected, transactionsFiltered).map(item => item.id);
+
+    const matchingObj = {
+      informationUnitIds,
+      transactionIds
     };
-    console.log(matchObj);
+
+    console.log(matchingObj);
+    this.store.dispatch(actions.createMatching(matchingObj));
+    this.clearSelections();
   }
 
-  filterArraybyArray(arr, arrFilter) {
+  filterArrayByArray(arr, arrFilter) {
     return arr.filter(el => arrFilter.some(item => item.id === el.id));
   }
 
@@ -96,8 +116,13 @@ export class MatchingComponent implements OnInit, OnDestroy {
     this.infoUnitGridComponent.dataSource.filter = '';
   }
 
+  clearSelections() {
+    this.infoUnitGridComponent.selection.clear();
+    this.transactionsGridComponent.selection.clear()
+  }
+
   ngOnDestroy() {
-    this.infoUnitSubscription.unsubscribe();
+    this.subscription.unsubscribe();
   }
 
 }

@@ -5,10 +5,12 @@ import {RefObjActions} from './refObjects.actions';
 
 export interface RefObjectsState extends EntityState<RefObject> {
   rootId: number;
-};
+  isLoading: boolean;
+}
 export const adapter: EntityAdapter<RefObject> = createEntityAdapter<RefObject>();
 export const initialState: RefObjectsState = adapter.getInitialState({
-  rootId: null
+  rootId: null,
+  isLoading: false
 });
 
 const reducer = createReducer(

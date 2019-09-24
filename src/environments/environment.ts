@@ -18,7 +18,10 @@ export const environment = {
     filesApi: `${apiUrl}/files`,
     partyApi: `${apiUrl}/partners`,
     refObjectsApi: `${apiUrl}/referenceObjects`,
-    journalEntries: `${apiUrl}/journalEntries`
+    banksApi: `${apiUrl}/banks`,
+    paymentAccountsApi: `${apiUrl}/paymentAccounts`,
+    matchingApi: `${apiUrl}/txMatchings`,
+    journalEntriesApi: `${apiUrl}/journalEntries`
   }
 };
 

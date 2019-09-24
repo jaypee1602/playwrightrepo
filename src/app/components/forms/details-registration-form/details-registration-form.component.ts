@@ -27,9 +27,6 @@ export const DATE_FORMATS = {
 })
 export class DetailsRegistrationFormComponent implements OnInit {
 
-  cost1;
-  cost2;
-
   minDate: Date;
   maxDate: Date;
 
@@ -120,8 +117,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
       costCenterId1: [null],
       costCenterId2: [null],
       ust: [null],
-      betrag: [null],
-      currency: ['EUR', Validators.required]
+      betrag: [null]
     });
   }
 

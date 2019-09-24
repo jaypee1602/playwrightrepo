@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {catchError, tap, map} from 'rxjs/operators';
+import {catchError, tap, map, switchMap} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {ApiService} from '@app/core/services';
 import {PaymentsActions} from './payments.actions';
@@ -40,7 +40,7 @@ export class PaymentsEffects {
 
   loadPayments$ = createEffect(() => this.actions$.pipe(
     ofType(PaymentsActions.PaymentsLoad),
-    map(() => this.payments),
+    switchMap(() => this.apiService.getPaymentAccounts()),
     map(payments => PaymentsActions.PaymentsLoadSuccess({payments})),
     catchError(error => of(PaymentsActions.PaymentsLoadFail({error})))
   ));

@@ -20,10 +20,11 @@ export class ChartComponent implements OnInit {
   draggingEnabled = false;
   panningEnabled = false;
   enableZoom = false;
+  autoCenter = true;
+  autoZoom = true;
 
   @Input() set chartData(chartData: any) {
     if (chartData) {
-      console.log('chartData', chartData);
       this.zoomToFit$.next(true);
       this.center$.next(true);
       this._chartData = chartData;
