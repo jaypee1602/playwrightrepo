@@ -8,6 +8,8 @@ export const routesList = {
   payments: 'payments',
   refObjects: 'refobjects',
   transactions: 'transactions',
+  manualBooking: 'manual-booking',
+  accounting: 'accounting',
   matching: 'matching',
   users: 'users',
 };

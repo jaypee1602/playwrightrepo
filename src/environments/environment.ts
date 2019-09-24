@@ -17,7 +17,8 @@ export const environment = {
     informationUnitsApi: `${apiUrl}/informationUnits`,
     filesApi: `${apiUrl}/files`,
     partyApi: `${apiUrl}/partners`,
-    refObjectsApi: `${apiUrl}/referenceObjects`
+    refObjectsApi: `${apiUrl}/referenceObjects`,
+    journalEntries: `${apiUrl}/journalEntries`
   }
 };
 

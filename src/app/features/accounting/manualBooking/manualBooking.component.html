@@ -1,0 +1,22 @@
+<div class="col-sm-12">
+  <div class="column-head">
+    <h4>Manuelle Buchung</h4>
+  </div>
+  <div class="row">
+    <div class="col-sm-4">
+      <do-ref-object-select-container
+        (onSelectRefObject)="handleSelectRefObject($event.id)"
+        [selectedId]="selectedRefObjectId"
+      ></do-ref-object-select-container>
+    </div>
+  </div>
+  <div *ngIf="selectedRefObjectId" class="row full-height">
+      <div class="col-sm-12">
+        <do-manual-booking-form
+          [accountsList]="accounts$ | async"
+          (addJournalEntry)="handleAddJournalEntry($event)"
+          [isLoading]="isLoadingAccounts$ | async"
+        ></do-manual-booking-form>
+      </div>
+  </div>
+</div>
