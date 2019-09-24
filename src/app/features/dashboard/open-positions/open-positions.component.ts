@@ -8,7 +8,7 @@ import { Component, OnInit } from '@angular/core';
 export class OpenPositionsComponent implements OnInit {
 
   public doughnutChartLabels = ['Forderungen', 'Verbindlichkeiten'];
-  public doughnutChartData = [120, 150];
+  public doughnutChartData = [1200, 1500];
   public doughnutChartType = 'doughnut';
 
   constructor() { }
