@@ -6,7 +6,7 @@ import {Observable, zip} from 'rxjs';
 import {map} from 'rxjs/operators';
 import * as AuthSelectors from '@app/core/store/auth/auth.selectors';
 import {environment} from '../../../environments/environment';
-import {RefObject, Category, InformationUnit, Partner, Workspace, User, NodeTypeIds} from '@app/core/models';
+import {RefObject, Category, InformationUnit, Partner, Workspace, User, NodeTypeIds, JournalEntry, Account } from '@app/core/models';
 import {LOCALE_CATEGORIES, BASE_ASSET_URL} from '../../constants';
 
 @Injectable({
@@ -197,6 +197,24 @@ export class ApiService {
 
   createJournalEntry(infoUnitId, journalEntry) {
     return this.http.post<any>(environment.api.informationUnitsApi + '/' + infoUnitId + '/journalEntries', journalEntry);
+  }
+
+  createJournalEntryByRefObjectId(refObjectId: number, journalEntry: JournalEntry) {
+    const params = new HttpParams().set('refObjectId', refObjectId + '');
+    return this.http.post<any>(environment.api.journalEntries, journalEntry, { params });
+  }
+
+  getJournalEntriesByRefObjectId(refObjectId: number) {
+    const params = new HttpParams().set('refObjectId', refObjectId + '');
+    return this.http.get(environment.api.journalEntries, { params }).pipe(
+      map((data: { journalEntries: JournalEntry[] }) => data)
+    );
+  }
+
+  getAccountsByRefObjectId(refObjectId: number) {
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem`).pipe(
+      map((data: { accounts: Account[] }) => data)
+    );
   }
 
   createJournalEntries(infoUnitId, journalEntries) {
