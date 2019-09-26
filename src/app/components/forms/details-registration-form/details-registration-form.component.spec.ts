@@ -7,6 +7,7 @@ import {
   MatIconModule,
   MatInputModule,
   MatNativeDateModule,
+  MatProgressSpinnerModule,
   MatSelectModule
 } from '@angular/material';
 import {ReactiveFormsModule} from '@angular/forms';
@@ -30,7 +31,8 @@ describe('DetailsRegistrationFormComponent', () => {
         MatIconModule,
         MatDatepickerModule,
         MatNativeDateModule,
-        CostCenterSelectModule
+        CostCenterSelectModule,
+        MatProgressSpinnerModule
       ]
     })
       .compileComponents();

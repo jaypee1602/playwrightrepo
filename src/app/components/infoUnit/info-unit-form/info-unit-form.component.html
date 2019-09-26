@@ -18,6 +18,7 @@
       [formGroup]="formGroup100"
       (onChangeCost1)="onChangeCost1($event)"
       (onChangeCost2)="onChangeCost2($event)"
+      (onSelectRefObject)="onSelectRefObject.emit($event)"
     ></do-pre-registration-form>
   </mat-expansion-panel>
 
@@ -74,6 +75,8 @@
       [defaultCost1]="cost1"
       [defaultCost2]="cost2"
       (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
+      [accounts]="accounts"
+      [isLoading]="isLoading"
     ></do-details-registration-form>
   </mat-expansion-panel>
 

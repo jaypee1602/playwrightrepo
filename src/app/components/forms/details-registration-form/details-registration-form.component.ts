@@ -2,6 +2,7 @@ import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
+import {Account} from '@app/core/models';
 
 
 export const DATE_FORMATS = {
@@ -40,12 +41,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
     {id: 1401, value: 0.07, name: '7% '}
   ];
 
-  kontoList = [
-    {id: 1, name: 'Miete'},
-    {id: 2, name: 'Heizung'},
-    {id: 3, name: 'Versicherungen'},
-    {id: 4, name: 'Werbekosten'}
-  ];
+  kontoList: Account[] = [];
 
   currencyList = [
     { id: 1, name: 'EUR'}
@@ -71,13 +67,21 @@ export class DetailsRegistrationFormComponent implements OnInit {
 
   @Input()
   set defaultCost1(cost: any) {
-    this.setDefaultCost(cost, 'costCenterId1');
+    this.setDefaultCost(cost, 'costCenter1');
   }
 
   @Input()
   set defaultCost2(cost: any) {
-    this.setDefaultCost(cost, 'costCenterId2');
+    this.setDefaultCost(cost, 'costCenter2');
   }
+
+  @Input() set accounts(list: Account[]) {
+    if (list) {
+      this.kontoList = list;
+    }
+  }
+
+  @Input() isLoading: boolean;
 
   @Output() onDeleteJournalEntry = new EventEmitter<any>();
 
@@ -114,8 +118,8 @@ export class DetailsRegistrationFormComponent implements OnInit {
       konto: [null, Validators.required],
       netto: [null, Validators.required],
       taxRate: [null],
-      costCenterId1: [null],
-      costCenterId2: [null],
+      costCenter1: [null],
+      costCenter2: [null],
       ust: [null],
       betrag: [null]
     });

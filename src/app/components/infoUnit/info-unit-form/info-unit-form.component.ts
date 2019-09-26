@@ -1,6 +1,6 @@
 import {Component, OnInit, Input, Output, EventEmitter} from '@angular/core';
 import {FormGroup, FormBuilder, FormControl, Validators, FormArray} from '@angular/forms';
-import {InformationUnit} from '@app/core/models';
+import {Account, InformationUnit, RefObject} from '@app/core/models';
 import {InfoUnitService, UtilsService} from '@app/core/services';
 
 @Component({
@@ -41,7 +41,11 @@ export class InfoUnitFormComponent implements OnInit {
     }
   }
 
+  @Input() accounts: Account[];
+  @Input() isLoading: boolean;
+
   @Output() onChangePartnerName = new EventEmitter<boolean>();
+  @Output() onSelectRefObject = new EventEmitter<RefObject>();
 
   constructor(
     private fb: FormBuilder,
@@ -108,8 +112,8 @@ export class InfoUnitFormComponent implements OnInit {
       konto: [null, Validators.required],
       netto: [null, Validators.required],
       taxRate: [null],
-      costCenterId1: [null],
-      costCenterId2: [null],
+      costCenter1: [null],
+      costCenter2: [null],
       ust: [null],
       betrag: [null],
     });
@@ -161,51 +165,60 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   setAccountingData(journalEntries) {
+    const serviceDateStart = journalEntries[0].creditPositions[0].serviceDateStart;
+    const serviceDateEnd = journalEntries[0].creditPositions[0].serviceDateEnd;
+    const bookingDate = journalEntries[0].bookingDate;
+    this.formGroup200.patchValue({serviceDateStart, serviceDateEnd, bookingDate});
     const linesFormArray = this.formGroup200.get('positions') as FormArray;
     linesFormArray.controls = [];
     journalEntries.forEach((item, i) => {
       linesFormArray.push(this.positions);
       linesFormArray.at(i).patchValue({
         id: item.id,
+        konto: item.debitPositions[0].account.accountNumber,
         netto: item.debitPositions[0].amount,
         betrag: item.creditPositions[0].amount,
+        costCenter1: item.debitPositions[0].costCenter1,
+        costCenter2: item.debitPositions[0].costCenter2,
         currency: item.currency
       });
     });
   }
 
   getAccountingData(form, partnerAccount) {
-    const {serviceDateStart, serviceDateEnd, currency, positions} = form;
-
+    const {bookingDate, serviceDateStart, serviceDateEnd, currency, positions} = form;
     const journalEntries = [];
     positions.forEach(item => {
       const creditPositions = [{
         amount: item.betrag,
         account: partnerAccount,
-        costCenterId1: item.costCenterId1,
-        costCenterId2: item.costCenterId2,
-        serviceDateStart: serviceDateStart && serviceDateStart.format('YYYY-MM-DD'),
-        serviceDateEnd: serviceDateEnd && serviceDateEnd.format('YYYY-MM-DD')
+        costCenter1: item.costCenter1,
+        costCenter2: item.costCenter2,
+        bookingDate: this.formatDate(bookingDate),
+        serviceDateStart: this.formatDate(serviceDateStart),
+        serviceDateEnd: this.formatDate(serviceDateEnd)
       }];
 
       let debitPositions;
       const debitPositionLeft = {
         amount: item.netto,
         account: item.konto,
-        costCenterId1: item.costCenterId1,
-        costCenterId2: item.costCenterId2,
-        serviceDateStart: serviceDateStart && serviceDateStart.format('YYYY-MM-DD'),
-        serviceDateEnd: serviceDateEnd && serviceDateEnd.format('YYYY-MM-DD')
+        costCenter1: item.costCenter1,
+        costCenter2: item.costCenter2,
+        bookingDate: this.formatDate(bookingDate),
+        serviceDateStart: this.formatDate(serviceDateStart),
+        serviceDateEnd: this.formatDate(serviceDateEnd)
       };
 
       if (item.taxRate) {
         const debitPositionRight = {
           amount: item.ust,
           account: item.taxRate.id,
-          costCenterId1: item.costCenterId1,
-          costCenterId2: item.costCenterId2,
-          serviceDateStart: serviceDateStart && serviceDateStart.format('YYYY-MM-DD'),
-          serviceDateEnd: serviceDateEnd && serviceDateEnd.format('YYYY-MM-DD')
+          costCenter1: item.costCenter1,
+          costCenter2: item.costCenter2,
+          bookingDate: this.formatDate(bookingDate),
+          serviceDateStart: this.formatDate(serviceDateStart),
+          serviceDateEnd: this.formatDate(serviceDateEnd)
         };
         debitPositions = [debitPositionLeft, debitPositionRight];
       } else {
@@ -213,6 +226,7 @@ export class InfoUnitFormComponent implements OnInit {
       }
 
       journalEntries.push({
+        bookingDate,
         debitPositions,
         creditPositions,
         currency
@@ -220,6 +234,12 @@ export class InfoUnitFormComponent implements OnInit {
     });
 
     return journalEntries;
+  }
+
+  formatDate(data) {
+    if (data) {
+      return typeof data === 'string' ? data : data.format('YYYY-MM-DD');
+    }
   }
 
   onDeleteJournalEntry(entryId) {
@@ -256,14 +276,26 @@ export class InfoUnitFormComponent implements OnInit {
   proceed(status) {
     if (status === 100) {
       if (this.formGroup100.valid) {
-        this.infoUnitService.proceed(this.getFormValues(), this.getPartner(), this.isPartnerNameExist, status).subscribe();
+        this.infoUnitService.saveInfoUnit(
+          this.getFormValues(),
+          this.getJournalEntries(),
+          this.getPartner(),
+          this.isPartnerNameExist,
+          status
+        ).subscribe();
       } else {
         this.preRegistrationPanelState = true;
         this.validateAllFormFields(this.formGroup100);
       }
     } else if (status === 150) {
       if (this.formGroup100.valid && this.formGroup150.controls.partner.get('name').valid) {
-        this.infoUnitService.proceed(this.getFormValues(), this.getPartner(), this.isPartnerNameExist, status).subscribe();
+        this.infoUnitService.saveInfoUnit(
+          this.getFormValues(),
+          this.getJournalEntries(),
+          this.getPartner(),
+          this.isPartnerNameExist,
+          status
+        ).subscribe();
       } else {
         if (this.formGroup100.invalid) {
           this.preRegistrationPanelState = true;
@@ -275,7 +307,13 @@ export class InfoUnitFormComponent implements OnInit {
       }
     } else if (status === 200) {
       if (this.formGroup100.valid && this.formGroup150.controls.partner.get('name').valid && this.formGroup200.valid) {
-        this.infoUnitService.proceed(this.getFormValues(), this.getPartner(), this.isPartnerNameExist, status).subscribe();
+        this.infoUnitService.saveInfoUnit(
+          this.getFormValues(),
+          this.getJournalEntries(),
+          this.getPartner(),
+          this.isPartnerNameExist,
+          status
+        ).subscribe();
       } else {
         if (this.formGroup100.invalid) {
           this.preRegistrationPanelState = true;
@@ -293,7 +331,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   changePartnerName(isExist) {
-    this.onChangePartnerName.emit(isExist)
+    this.onChangePartnerName.emit(isExist);
     this.isPartnerNameExist = isExist;
   }
 }
