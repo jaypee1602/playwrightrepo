@@ -10,4 +10,6 @@ export interface JournalEntry {
     everyNRecurringUnit?: number;
     recurringUnit?: string;
     bookingDate?: string;
+    uuid?: string;
+    id?: number;
 }

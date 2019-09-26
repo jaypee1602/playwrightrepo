@@ -1,0 +1,44 @@
+<table mat-table [dataSource]="dataSource" multiTemplateDataRows>
+    <!-- Currency -->
+    <ng-container matColumnDef="currency">
+      <th mat-header-cell *matHeaderCellDef>Currency</th>
+      <td mat-cell *matCellDef="let entry">{{entry?.currency}}</td>
+    </ng-container>
+
+    <!-- Debit Column -->
+    <ng-container matColumnDef="debit">
+      <th mat-header-cell *matHeaderCellDef>Debit positions</th>
+      <td mat-cell class="allign-top" *matCellDef="let entry">
+          <do-positions-grid [positions]="entry?.debitPositions"></do-positions-grid>
+      </td>
+    </ng-container>
+
+    <!-- Credit Column -->
+    <ng-container matColumnDef="credit">
+      <th mat-header-cell *matHeaderCellDef>Credit positions</th>
+      <td mat-cell class="allign-top" *matCellDef="let entry">
+          <do-positions-grid [positions]="entry?.creditPositions"></do-positions-grid>
+      </td>
+    </ng-container>
+
+    <!-- Delete Column -->
+    <ng-container matColumnDef="deleteColumn">
+      <th mat-header-cell *matHeaderCellDef>Remove</th>
+      <td mat-cell *matCellDef="let journalEntrie">
+        <button mat-icon-button (click)="deleteEntry(journalEntrie)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let journalEntrie; columns: displayedColumns"
+        class="table-row"></tr>
+</table>
+<mat-card *ngIf="!dataSource?.filteredData.length">
+    <mat-card-content class="cenetred">
+      Nothing to display
+    </mat-card-content>
+</mat-card>
+
+

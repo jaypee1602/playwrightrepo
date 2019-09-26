@@ -19,4 +19,14 @@
         ></do-manual-booking-form>
       </div>
   </div>
+  <div *ngIf="selectedRefObjectId" class="row full-height">
+      <div class="col-sm-12">
+        <do-journal-entries-grid
+          [journalEntries]="journalEntries$ | async"
+          (entryDeleted)="handleJournalEntrieDelete($event)"
+          [isLoading]="isLoadingAccounts$ | async"
+        ></do-journal-entries-grid>
+      </div>
+  </div>
+
 </div>

@@ -1,14 +1,6 @@
 import { createAction, props } from '@ngrx/store';
 import { JournalEntry, Account } from '@app/core/models';
 
-export const loadInformationUnits = createAction(
-  '[manualBooking] fetch Info units '
-);
-
-export const loadInformationUnitsSuccess = createAction(
-  '[manualBooking] fetch Info units success ',
-  props<{ infoUnitsIds: number[] }>()
-);
 
 export const addManualBooking = createAction(
   '[manualBooking] add manual booking entry',
@@ -21,6 +13,21 @@ export const addManualBookingSuccess = createAction(
 
 export const addManualBookingError = createAction(
   '[manualBooking] add manual booking entry error',
+  props<{ error: any }>()
+);
+
+export const deleteJournalEntryById = createAction(
+  '[manualBooking] delete journal entry by entry id',
+  props<{ entryId: number, resolve: (success: boolean) => void }>()
+);
+
+export const deleteJournalEntryByIdSuccess = createAction(
+  '[manualBooking] delete journal entry by entry id success',
+  props<{ entryId: number }>()
+);
+
+export const deleteJournalEntryByIdError = createAction(
+  '[manualBooking] delete journal entry by entry id error',
   props<{ error: any }>()
 );
 

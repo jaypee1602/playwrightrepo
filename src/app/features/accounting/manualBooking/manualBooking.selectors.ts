@@ -32,6 +32,11 @@ export const getErrorMessage = createSelector(
   state => state.errorMessage
 );
 
+export const getJournalEntries = createSelector(
+  getManualBookingState,
+  state => state.journalEntries
+);
+
 // export const getInformationUnitsIds = createSelector(
 //   getManualBookingState,
 //   state => state.infoUnitsIds
