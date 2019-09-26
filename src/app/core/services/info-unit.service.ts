@@ -24,12 +24,12 @@ export class InfoUnitService {
     return api$;
   }
 
-  saveWithPartner(infoUnit, journalEntries, partner, isPartnerNameExist) {
+  saveInfoUnit(infoUnit, journalEntries, partner, isPartnerNameExist, status) {
     if (partner.value.name && !partner.value.id && !isPartnerNameExist) {
       return this.apiService.createPartner(partner.value).pipe(
         concatMap(result => {
             this.store.dispatch(PartnersActions.UpsertPartnerSuccess({partner: result}));
-            return this.handleJournalEntries(infoUnit, journalEntries, result.id);
+            return this.handleJournalEntries(infoUnit, journalEntries, result.id, status);
           }
         )
       );
@@ -37,52 +37,30 @@ export class InfoUnitService {
       return this.apiService.updatePartner(partner.value).pipe(
         concatMap(result => {
             this.store.dispatch(PartnersActions.UpsertPartnerSuccess({partner: result}));
-            return this.handleJournalEntries(infoUnit, journalEntries, partner.value.id);
+            return this.handleJournalEntries(infoUnit, journalEntries, partner.value.id, status);
           }
         )
       );
     } else {
-      return this.handleJournalEntries(infoUnit, journalEntries, partner.value.id);
+      return this.handleJournalEntries(infoUnit, journalEntries, partner.value.id, status);
     }
   }
 
-  handleJournalEntries(infoUnit, journalEntries, partnerId) {
-    if (infoUnit.status === 200 && journalEntries.isFormChangedAndValid) {
+  handleJournalEntries(infoUnit, journalEntries, partnerId, status) {
+    if (status === 200 && journalEntries.isFormChangedAndValid) {
       if (infoUnit.accounting.bookingIds && infoUnit.accounting.bookingIds.length) {
         return this.deleteJournalEntries(infoUnit.id, infoUnit.accounting.bookingIds).pipe(
           concatMap(() => this.createJournalEntries(infoUnit.id, journalEntries.value).pipe(
-            concatMap(() => this.save({...infoUnit}))
+            concatMap(() => this.save({...infoUnit, status}))
           ))
         );
       } else {
         return this.createJournalEntries(infoUnit.id, journalEntries.value).pipe(
-          concatMap(() => this.save({...infoUnit}))
+          concatMap(() => this.save({...infoUnit, status}))
         );
       }
     } else {
-      return this.save({...infoUnit, partnerId});
-    }
-  }
-
-  proceed(infoUnit, partner, isPartnerNameExist, status) {
-    if (partner.value.name && !partner.value.id && !isPartnerNameExist) {
-      return this.apiService.createPartner(partner.value).pipe(
-        concatMap(result => {
-            this.store.dispatch(PartnersActions.UpsertPartnerSuccess({partner: result}));
-            return this.save({...infoUnit, partnerId: result.id, status});
-          }
-        )
-      );
-    } else if (partner.value.id && partner.isFormChanged) {
-      return this.apiService.updatePartner(partner.value).pipe(
-        concatMap(result => {
-            this.store.dispatch(PartnersActions.UpsertPartnerSuccess({partner: result}));
-            return this.save({...infoUnit, status});
-          }
-        )
-      );
-    } else {
-      return this.save({...infoUnit, status});
+      return this.save({...infoUnit, partnerId, status});
     }
   }
 
@@ -109,25 +87,6 @@ export class InfoUnitService {
   }
 
   createJournalEntries(id, journalEntries) {
-    console.log('journalEntries', journalEntries);
-
-    const aa = {
-      debitPositions: [
-          {amount: 100, account: 70005, serviceDateStart: '2019-08-30'},
-          {amount: 19, account: 1406, serviceDateStart: '2019-08-30'}
-        ],
-      creditPositions: [
-          {amount: 119, account: 70015, serviceDateStart: '2019-08-30'}
-        ],
-      currency: 'EUR'
-    };
-
-    const c = {
-      debitPositions: [{amount: 132, account: 1, serviceDateStart: '2019-08-30'}],
-      creditPositions: [{amount: 132, account: 2, serviceDateStart: '2019-08-30'}],
-      currency: 'EUR'
-    };
-
     return this.apiService.createJournalEntries(id, journalEntries);
   }
 
