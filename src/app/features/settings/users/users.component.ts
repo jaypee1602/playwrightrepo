@@ -18,23 +18,23 @@ export class UsersComponent implements OnInit {
 
   categories = [
     {id: 1, name: 'Alles', user: null, stufigId: 2},
-    {id: 2, name: 'Eingangs RE', user: null, stufigId: 2},
-    {id: 3, name: 'Ausgangs RE', user: null, stufigId: 3},
-    {id: 4, name: 'Vertäge', user: 'Peter', stufigId: 1},
+    {id: 2, name: 'Eingangs-RE', user: null, stufigId: 2},
+    {id: 3, name: 'Ausgangs-RE', user: null, stufigId: 3},
+    {id: 4, name: 'Verträge', user: 'Peter', stufigId: 1},
     {id: 5, name: 'Versicherungen', user: null, stufigId: 2},
     {id: 6, name: 'Kasse', user: null, stufigId: 2},
   ];
 
   stufigs = [
     {id: 1, name: 'One man', categoryIds: [4]},
-    {id: 2, name: '2 stufig', categoryIds: [1, 2, 5, 6]},
-    {id: 3, name: '1 stufig', categoryIds: [3]},
+    {id: 2, name: '2-stufig', categoryIds: [1, 2, 5, 6]},
+    {id: 3, name: '1-stufig', categoryIds: [3]},
   ];
 
   process = [
     {id: 1, name: 'Vorerfassung'},
-    {id: 2, name: 'Detaierfassung'},
-    {id: 3, name: 'Re Prüfung'},
+    {id: 2, name: 'Detailerfassung'},
+    {id: 3, name: 'RE-Prüfung'},
     {id: 4, name: 'Freigabe'},
     {id: 5, name: 'Zahlung'},
     {id: 6, name: 'Auswertung'},
