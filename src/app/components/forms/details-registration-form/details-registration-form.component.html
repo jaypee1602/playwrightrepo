@@ -74,10 +74,11 @@
           <mat-form-field class="full-width-field">
             <mat-label>Konto*</mat-label>
             <mat-select [(value)]="position.controls.konto.value" formControlName="konto">
-              <mat-option *ngFor="let konto of kontoList" [value]="konto.id">
+              <mat-option *ngFor="let konto of kontoList" [value]="konto.accountNumber">
                 {{konto.name}}
               </mat-option>
             </mat-select>
+            <mat-spinner *ngIf="isLoading" [diameter]="20" class="spinner"></mat-spinner>
           </mat-form-field>
         </div>
         <div class="col-sm-9">
@@ -114,16 +115,16 @@
             <div class="col-sm-2">
               <do-cost-center-select-container
                 title="KoSt1"
-                controlName="costCenterId1"
-                [selectedCostId]="position.controls.costCenterId1.value"
+                controlName="costCenter1"
+                [selectedCostId]="position.controls.costCenter1.value"
                 [formGroup]="position"
               ></do-cost-center-select-container>
             </div>
             <div class="col-sm-2">
               <do-cost-center-select-container
                 title="KoSt2"
-                controlName="costCenterId2"
-                [selectedCostId]="position.controls.costCenterId2.value"
+                controlName="costCenter2"
+                [selectedCostId]="position.controls.costCenter2.value"
                 [formGroup]="position"
               ></do-cost-center-select-container>
             </div>

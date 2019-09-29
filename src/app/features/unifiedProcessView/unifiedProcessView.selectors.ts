@@ -32,3 +32,13 @@ export const getJournalEntries = createSelector(
   getUnifiedProcessViewState,
   state => state.journalEntries
 );
+
+export const getAccounts = createSelector(
+  getUnifiedProcessViewState,
+  state => state.accounts
+);
+
+export const getIsLoadingAccounts = createSelector(
+  getUnifiedProcessViewState,
+  state => state.isLoadingAccounts
+);

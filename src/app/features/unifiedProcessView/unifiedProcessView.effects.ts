@@ -60,15 +60,17 @@ export class UnifiedProcessViewEffects {
 
   loadJournalEntries$ = createEffect(() => this.actions$.pipe(
     ofType(actions.loadJournalEntries),
-    switchMap(({infoUnitId}) => this.apiService.getAllJournalEntries(infoUnitId)),
+    switchMap(({infoUnitId}) => this.apiService.getAllJournalEntriesByInfoUnitId(infoUnitId)),
     map(journalEntries => actions.loadJournalEntriesSuccess({journalEntries})),
     catchError(error => of(actions.loadJournalEntriesFail({error})))
   ));
 
-  // deleteJournalEntry$ = createEffect(() => this.actions$.pipe(
-  //   ofType(actions.deleteJournalEntry),
-  //   map(({infoUnitId}) => actions.loadJournalEntries({infoUnitId}))
-  // ));
+  getAccountsByRefObject$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.loadAccounts),
+    switchMap(({refObjectId}) => this.apiService.getAccountsByRefObjectId(refObjectId)),
+    map(data => actions.loadAccountsSuccess(data)),
+    catchError(error => of(actions.loadAccountsFail({error})))
+  ));
 
 
   constructor(

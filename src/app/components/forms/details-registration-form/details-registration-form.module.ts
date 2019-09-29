@@ -8,6 +8,7 @@ import {
   MatIconModule,
   MatInputModule,
   MatNativeDateModule,
+  MatProgressSpinnerModule,
   MatSelectModule,
   MatTooltipModule
 } from '@angular/material';
@@ -28,7 +29,8 @@ import {CostCenterSelectModule} from '@app/components/cost-center-select/cost-ce
     MatInputModule,
     MatSelectModule,
     MatIconModule,
-    CostCenterSelectModule
+    CostCenterSelectModule,
+    MatProgressSpinnerModule
   ],
   exports: [
     DetailsRegistrationFormComponent

@@ -181,8 +181,10 @@ export class ApiService {
     return this.http.get(environment.api.refObjectsApi + '/nodeTypes');
   }
 
-  getAllJournalEntries(infoUnitId) {
-    return this.http.get<any>(environment.api.journalEntriesApi).pipe(
+  getAllJournalEntriesByInfoUnitId(infoUnitId) {
+    const httpParams = new HttpParams().set('informationUnitId', infoUnitId);
+    const httpOptions = {params: httpParams};
+    return this.http.get<any>(environment.api.journalEntriesApi, httpOptions).pipe(
       map((data: any) => data.journalEntries)
     );
   }
@@ -197,18 +199,11 @@ export class ApiService {
 
   deleteJournalEntries(infoUnitId, entryIds) {
     const ids = [...entryIds].map(entryId => this.deleteJournalEntry(entryId));
-    // const ids = [...entryIds].map(entry => this.getAllUsers());
     return zip(...ids);
   }
 
-  createJournalEntryByInfoUnit(infoUnitId, journalEntry) {
+  createJournalEntryByInfoUnitId(infoUnitId, journalEntry) {
     const httpParams = new HttpParams().set('informationUnitId', infoUnitId);
-    const httpOptions = {params: httpParams};
-    return this.http.post<any>(environment.api.journalEntriesApi, journalEntry, httpOptions);
-  }
-
-  createJournalEntryByRefObject(refObjectId, journalEntry) {
-    const httpParams = new HttpParams().set('refObjectId', refObjectId);
     const httpOptions = {params: httpParams};
     return this.http.post<any>(environment.api.journalEntriesApi, journalEntry, httpOptions);
   }
@@ -232,13 +227,8 @@ export class ApiService {
   }
 
   createJournalEntries(infoUnitId, journalEntries) {
-    const entries = [...journalEntries].map(entry => this.createJournalEntryByInfoUnit(infoUnitId, entry));
-    // const entries = [...journalEntries].map(entry => this.getAllRefObjects());
+    const entries = [...journalEntries].map(entry => this.createJournalEntryByInfoUnitId(infoUnitId, entry));
     return zip(...entries);
-
-    // return this.http.get<any>(environment.api.refObjectsApi + '/21610/accountingSystem');
-    // return this.http.get<any>(environment.api.refObjectsApi + '/50/accountingSystem');
-    // return this.getAllJournalEntries(infoUnitId);
   }
 
   getAllAccounts(refObjectId) {
@@ -258,8 +248,6 @@ export class ApiService {
   }
 
   importBank(refObjectId, bankId) {
-    console.log('refObjectId', refObjectId);
-    console.log('bankId', bankId);
     return this.http.post<any>(environment.api.banksApi + '/import', {refObjectId, bankId});
   }
 

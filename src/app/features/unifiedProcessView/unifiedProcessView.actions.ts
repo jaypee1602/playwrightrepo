@@ -1,5 +1,5 @@
 import {createAction, props} from '@ngrx/store';
-import {InformationUnit} from '@app/core/models';
+import {Account, InformationUnit} from '@app/core/models';
 
 export const loadInformationUnits = createAction(
   '[UnifiedProcessView] fetch Info units '
@@ -49,11 +49,21 @@ export const deleteJournalEntry = createAction(
   props<{ entryId: number }>()
 );
 
-export const deleteJournalEntrySuccess = createAction(
-  '[UnifiedProcessView] Delete Journal Entries Successfully'
+export const loadAccounts = createAction(
+  '[UnifiedProcessView] Fetch Accounts',
+  props<{ refObjectId: number }>()
 );
 
-export const deleteJournalEntryFail = createAction(
-  '[UnifiedProcessView] Delete Journal Entries Failed',
+export const loadAccountsSuccess = createAction(
+  '[UnifiedProcessView] Fetch Accounts Successfully',
+  props<{ accounts: Account[] }>()
+);
+
+export const loadAccountsFail = createAction(
+  '[UnifiedProcessView] Fetch Accounts Failed',
   props<{ error: any }>()
+);
+
+export const clearAccounts = createAction(
+  '[UnifiedProcessView] Clear Accounts'
 );

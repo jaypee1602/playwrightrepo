@@ -38,7 +38,10 @@
         [informationUnit]="selectedInfoUnit"
         [journalEntries]="journalEntries$ | async"
         (onChangePartnerName)="onChangePartnerName($event)"
-      ></do-info-unit-form>
+        (onSelectRefObject)="onSelectRefObject($event)"
+        [accounts]="accounts"
+        [isLoading]="isLoadingAccounts$ | async">
+      </do-info-unit-form>
     </div>
   </div>
 </div>
