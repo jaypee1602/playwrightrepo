@@ -1,13 +1,13 @@
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
-import {InformationUnit} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {getInfoUnitsAll, getPaymentsAll, getTransactionsAll, getTransactionsIsLoading} from '@app/core/entities';
-import * as actions from './matching.actions';
 import {Observable, Subscription} from 'rxjs';
+import {getInfoUnitsAll, getPaging, getPaymentsAll, getTransactionsAll, getTransactionsIsLoading} from '@app/core/entities';
+import * as actions from './matching.actions';
 import {TransactionsActions} from '@app/core/entities/transactions';
 import {TransactionsGridComponent} from '../transactions/transactions-grid/transactions-grid.component';
 import {InfoUnitGridComponent} from '@app/components/infoUnit/info-unit-grid/info-unit-grid.component';
+import {InformationUnit, Paging} from '@app/core/models';
 
 @Component({
   selector: 'do-matching',
@@ -19,6 +19,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
   informationUnits: InformationUnit[];
   categoriesFilterList = [];
   transactions: any[];
+  paging: Paging;
   isLoadingTransaction$: Observable<boolean>;
 
   filterInfoUnitsValues: object;
@@ -26,6 +27,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
   selectedFilterCategory = '';
   paymentId: number;
   isPayments = true;
+  selectedId: string;
 
   private subscription: Subscription = new Subscription();
 
@@ -77,11 +79,11 @@ export class MatchingComponent implements OnInit, OnDestroy {
     if (payment && payment.id) {
       if (this.paymentId !== payment.id) {
         this.paymentId = payment.id;
-        this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId}));
+        this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page: null, size: null}));
         const transactionsSubscription = this.store.select(getTransactionsAll).subscribe(
-          // TODO: remove slicing when will be real transactions data
-          transactions =>  this.transactions = transactions.slice(0, 100)
+          transactions => this.transactions = transactions
         );
+        this.store.select(getPaging).subscribe( paging => this.paging = paging);
         this.subscription.add(transactionsSubscription);
         this.isLoadingTransaction$ = this.store.select(getTransactionsIsLoading);
       }
@@ -90,19 +92,17 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   createMatching() {
     const infoUnitsSelected = this.infoUnitGridComponent.selection.selected;
-    const transactionsSelected = this.transactionsGridComponent.selection.selected;
     const infoUnitsFiltered = this.infoUnitGridComponent.dataSource.filteredData;
-    const transactionsFiltered = this.transactionsGridComponent.dataSource.filteredData;
+    const transactionsSelected = this.transactionsGridComponent.selection.selected.filter(item => item.checked);
 
     const informationUnitIds = this.filterArrayByArray(infoUnitsSelected, infoUnitsFiltered).map(item => item.id);
-    const transactionIds = this.filterArrayByArray(transactionsSelected, transactionsFiltered).map(item => item.id);
+    const transactionIds = transactionsSelected.map(item => item.id);
 
     const matchingObj = {
       informationUnitIds,
       transactionIds
     };
 
-    console.log(matchingObj);
     this.store.dispatch(actions.createMatching(matchingObj));
     this.clearSelections();
   }
@@ -114,11 +114,18 @@ export class MatchingComponent implements OnInit, OnDestroy {
   clearFilters(event) {
     event.preventDefault();
     this.infoUnitGridComponent.dataSource.filter = '';
+    this.selectedFilterCategory = '';
+    this.selectedId = '';
   }
 
   clearSelections() {
     this.infoUnitGridComponent.selection.clear();
-    this.transactionsGridComponent.selection.clear()
+    this.transactionsGridComponent.uncheckRows();
+  }
+
+  onPaginate({page, size}) {
+    this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page, size}));
+    this.transactionsGridComponent.selection.clear();
   }
 
   ngOnDestroy() {

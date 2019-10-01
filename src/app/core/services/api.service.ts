@@ -231,20 +231,22 @@ export class ApiService {
     return zip(...entries);
   }
 
-  getAllAccounts(refObjectId) {
-    return this.http.get<any>(environment.api.refObjectsApi + refObjectId + '/accountingSystem');
-  }
-
   getPaymentAccounts() {
     return this.http.get<any>(environment.api.paymentAccountsApi).pipe(
       map((data: any) => data.paymentAccounts)
     );
   }
 
-  getTransactions(paymentAccountId) {
-    return this.http.get<any>(environment.api.paymentAccountsApi + '/' + paymentAccountId + '/transactions').pipe(
-      map((data: any) => data.transactions)
-    );
+  getTransactions(paymentAccountId, page?, size?) {
+    let httpParams = new HttpParams();
+    if (page) {
+      httpParams = httpParams.append('page', page.toString());
+    }
+    if (size) {
+      httpParams = httpParams.append('size', size.toString());
+    }
+    const httpOptions = {params: httpParams};
+    return this.http.get<any>(environment.api.paymentAccountsApi + '/' + paymentAccountId + '/transactions', httpOptions);
   }
 
   importBank(refObjectId, bankId) {

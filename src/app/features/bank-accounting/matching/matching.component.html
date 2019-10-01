@@ -9,6 +9,7 @@
           <span class="filter-label">Filter Information units by Reference object or Category:</span>
           <do-ref-object-select-container
             class="inline-select"
+            [selectedId]="selectedId"
             (onSelectRefObject)="onSelectRefObject($event)">
           </do-ref-object-select-container>
         </div>
@@ -28,11 +29,15 @@
             </span>
           </mat-chip-list>
         </div>
-        <div class="text-right">
+        <div class="text-right" *ngIf="informationUnits">
           <small><a href (click)="clearFilters($event)">Clear filters</a></small>
+        </div>
+        <div *ngIf="!informationUnits">
+          Please add Information Unit!
         </div>
       </div>
       <do-infounit-grid
+        *ngIf="informationUnits"
         class="table-component"
         [informationUnits]="informationUnits"
         [filter]="filterInfoUnitsValues"
@@ -45,7 +50,7 @@
       <h4>Transaktionen</h4>
     </div>
     <div class="column-body has-table">
-      <div class="filter" style="min-height: 178px;">
+      <div class="filter">
         <span class="filter-label">Select payment account to display transactions: </span>
         <do-payment-method-select-container class="inline-select"
                                             (onSelectPaymentMethod)="onSelectPaymentMethod($event)">
@@ -55,16 +60,19 @@
         </div>
       </div>
       <ng-container *ngIf="isPayments">
-        <ng-container *ngIf="transactions">
+        <div *ngIf="transactions" class="grid-holder">
           <do-transactions-grid
             class="table-component"
-            *ngIf="!(isLoadingTransaction$ | async)"
             [transactions]="transactions"
             [filter]="filterTransactionsValue"
-            [isSelection]="true">
+            [isSelection]="true"
+            [paging]="paging"
+            (onPaginate)="onPaginate($event)">
           </do-transactions-grid>
-          <mat-spinner *ngIf="isLoadingTransaction$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
-        </ng-container>
+          <div class="loading-shade" *ngIf="isLoadingTransaction$ | async">
+            <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
+          </div>
+        </div>
       </ng-container>
     </div>
   </div>
@@ -74,7 +82,7 @@
     mat-raised-button
     (click)="createMatching()"
     color="primary"
-    [disabled]="!(!!this.infoUnitGridComponent?.selection.selected.length && !!this.transactionsGridComponent?.selection.selected.length)">
+    [disabled]="!(!!this.infoUnitGridComponent?.selection.selected.length && !!this.transactionsGridComponent?.hasValue())">
     Create Matching
   </button>
 </div>

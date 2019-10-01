@@ -8,37 +8,10 @@ import {TransactionsActions} from './transactions.actions';
 @Injectable()
 export class TransactionsEffects {
 
-  // transactions: any[] = [
-  //   {
-  //     id: 1,
-  //     name: 'Transaction1',
-  //     amount: '888',
-  //     purpose: 'Invoice',
-  //     bookingDate: '2019-08-28T03:35:28Z',
-  //     paymentId: 1
-  //   },
-  //   {
-  //     id: 2,
-  //     name: 'Transaction2',
-  //     amount: '999',
-  //     purpose: 'Invoice',
-  //     bookingDate: '2019-08-29T03:35:28Z',
-  //     paymentId: 2
-  //   },
-  //   {
-  //     id: 3,
-  //     name: 'Transaction3',
-  //     amount: '777',
-  //     purpose: 'Invoice',
-  //     bookingDate: '2019-08-30T03:35:28Z',
-  //     paymentId: 3
-  //   },
-  // ];
-
   loadTransactions$ = createEffect(() => this.actions$.pipe(
     ofType(TransactionsActions.TransactionsLoad),
-    switchMap(({paymentId}) => this.apiService.getTransactions(paymentId)),
-    map(payments => TransactionsActions.TransactionsLoadSuccess({payments})),
+    switchMap(({paymentId, page, size}) => this.apiService.getTransactions(paymentId, page, size)),
+    map(({transactions, page}) => TransactionsActions.TransactionsLoadSuccess({transactions, paging: page})),
     catchError(error => of(TransactionsActions.TransactionsLoadFail({error})))
   ));
 

@@ -95,3 +95,29 @@
 .header-btns-middle {
   flex: 1;
 }
+
+// Media queries
+// Large devices (desktops, less than 1600px)
+@media (max-width: 1599.98px) {
+  .mat-toolbar-single-row {
+    overflow-y: auto;
+  }
+
+  .menu {
+    .mat-button {
+      margin: 0 5px;
+      padding: 0 9px;
+      font-size: 13px;
+    }
+  }
+}
+
+// Medium devices (desktops, less than 1200px)
+@media (max-width: 1199.98px) {
+  .menu {
+    .mat-button {
+      padding: 0 5px;
+      font-size: 12px;
+    }
+  }
+}
