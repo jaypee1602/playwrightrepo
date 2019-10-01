@@ -19,7 +19,7 @@ export class TransactionsWidgetComponent implements OnInit {
   constructor(
     private store: Store<State>
   ) {
-    this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: null}));
+    this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: null, page: null, size: null}));
     this.transactions$ = this.store.select(getTransactionsAll);
     this.isLoading$ = this.store.select(getTransactionsIsLoading);
   }

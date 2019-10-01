@@ -1,7 +1,8 @@
-import {Component, Input, OnInit} from '@angular/core';
-import {MatTableDataSource} from '@angular/material';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {MatTableDataSource, PageEvent} from '@angular/material';
 import {UtilsService} from '@app/core/services';
 import {SelectionModel} from '@angular/cdk/collections';
+import {Paging} from '@app/core/models';
 
 @Component({
   selector: 'do-transactions-grid',
@@ -14,6 +15,12 @@ export class TransactionsGridComponent implements OnInit {
   displayedColumns = ['name', 'purpose', 'amount', 'assign'];
   selection = new SelectionModel<any>(true, []);
   _isSelection = false;
+
+  pageEvent: PageEvent;
+  length: number;
+  pageSize: number;
+  pageIndex: number;
+  pageSizeOptions: number[] = [5, 10, 20, 50, 100];
 
   assignList = [
     {
@@ -44,6 +51,12 @@ export class TransactionsGridComponent implements OnInit {
     }
   }
 
+  @Input() set paging(paging: Paging) {
+    if (paging) {
+      this.setPagination(1800, paging.currentPageNumber, paging.pageSize);
+    }
+  }
+
   @Input() set filter(filterValue) {
     if (filterValue) {
       this.dataSource.filter = filterValue;
@@ -59,6 +72,7 @@ export class TransactionsGridComponent implements OnInit {
     }
   }
 
+  @Output() onPaginate = new EventEmitter<any>();
 
   constructor(private utilsService: UtilsService) {
   }
@@ -75,13 +89,29 @@ export class TransactionsGridComponent implements OnInit {
     return this.utilsService.stringToDateFormatter(dateString);
   }
 
+  setPagination(length, startIndex, pageSize) {
+    this.length = length;
+    this.pageIndex = startIndex;
+    this.pageSize = pageSize;
+  }
+
+  onPaginationChange(event) {
+    this.pageIndex = event.pageIndex;
+    this.pageSize = event.pageSize;
+    this.onPaginate.emit({page: this.pageIndex, size: this.pageSize});
+    return event;
+  }
+
   /** Whether the number of selected elements matches the total number of rows. */
   isAllSelected() {
     if (!this.dataSource) {
       return;
     }
-    const numSelected = this.selection.selected.length;
+    let numSelected = this.selection.selected.filter(item => item.checked).length;
     const numRows = this.dataSource.data.length;
+    if (numSelected > numRows) {
+      numSelected = numRows;
+    }
     return numSelected === numRows;
   }
 
@@ -91,8 +121,11 @@ export class TransactionsGridComponent implements OnInit {
       return;
     }
     this.isAllSelected() ?
-      this.selection.clear() :
-      this.dataSource.data.forEach(row => this.selection.select(row));
+      this.uncheckRows() :
+      this.dataSource.data.forEach(row => {
+        this.selection.select(row);
+        this.checkRows();
+      });
   }
 
   /** The label for the checkbox on the passed row */
@@ -103,4 +136,50 @@ export class TransactionsGridComponent implements OnInit {
     return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${row.position + 1}`;
   }
 
+  uncheckRows() {
+    this.selection.selected.forEach(item => item.checked = false);
+  }
+
+  checkRows() {
+    this.selection.selected.forEach(item => item.checked = true);
+  }
+
+  hasValue() {
+    return this.selection.selected.some(item => item.checked);
+  }
+
+  checked(row) {
+    this.selection.select(row);
+    const found = this.findById(row);
+    if (found) {
+      found.checked = true;
+    }
+  }
+
+  unchecked(row) {
+    const found = this.findById(row);
+    if (found) {
+      found.checked = false;
+    }
+    this.selection.deselect(found);
+  }
+
+  isChecked(row) {
+    const found = this.findById(row);
+    if (found) {
+      return found.checked;
+    }
+  }
+
+  findById(row) {
+    return this.selection.selected.find(x => x.id === row.id);
+  }
+
+  toggle(row) {
+    if (row.checked) {
+      this.unchecked(row);
+    } else {
+      this.checked(row);
+    }
+  }
 }
