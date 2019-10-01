@@ -5,7 +5,7 @@ import {
   MatIconModule,
   MatProgressSpinnerModule,
   MatTableModule,
-  MatCheckboxModule, MatSelectModule, MatInputModule
+  MatCheckboxModule, MatSelectModule, MatInputModule, MatPaginatorModule
 } from '@angular/material';
 import {TransactionsComponent} from './transactions.component';
 import {TransactionsGridComponent} from './transactions-grid/transactions-grid.component';
@@ -25,6 +25,7 @@ import {PaymentMethodSelectModule} from '@app/components/payment-method-select/p
     PaymentMethodSelectModule,
     MatSelectModule,
     MatInputModule,
+    MatPaginatorModule,
     RouterModule
   ],
   exports: [

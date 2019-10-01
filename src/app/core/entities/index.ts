@@ -119,3 +119,4 @@ export const getTransactionsState = createSelector(getEntityState, (state: Entit
 
 export const getTransactionsAll = createSelector(getTransactionsState, TransactionsSelectors.selectAll);
 export const getTransactionsIsLoading = createSelector(getTransactionsState, state => state.isLoading);
+export const getPaging = createSelector(getTransactionsState, state => state.paging);

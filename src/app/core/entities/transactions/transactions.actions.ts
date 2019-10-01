@@ -1,13 +1,14 @@
 import {createAction, props} from '@ngrx/store';
+import {Paging} from '@app/core/models';
 
 export const TransactionsLoad = createAction(
   '[Transactions API] Load Transactions',
-  props<{ paymentId: number }>()
+  props<{ paymentId: number, page: number, size: number }>()
 );
 
 export const TransactionsLoadSuccess = createAction(
   '[Transactions API] Loaded Transactions Successfully',
-  props<{ payments: any[] }>()
+  props<{ transactions: any[], paging: Paging }>()
 );
 
 export const TransactionsLoadFail = createAction(

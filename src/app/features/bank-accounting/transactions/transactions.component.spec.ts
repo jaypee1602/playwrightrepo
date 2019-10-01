@@ -6,6 +6,7 @@ import {
   MatCheckboxModule,
   MatIconModule,
   MatInputModule,
+  MatPaginatorModule,
   MatProgressSpinnerModule,
   MatSelectModule,
   MatTableModule
@@ -34,7 +35,8 @@ describe('TransactionsComponent', () => {
         PaymentMethodSelectModule,
         MatCheckboxModule,
         MatInputModule,
-        MatSelectModule
+        MatSelectModule,
+        MatPaginatorModule
       ]
     })
       .compileComponents();

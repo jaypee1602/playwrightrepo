@@ -11,14 +11,17 @@
         </do-payment-method-select-container>
       </div>
       <ng-container *ngIf="isPayments">
-        <ng-container *ngIf="transactions">
+        <div *ngIf="transactions" class="grid-holder">
           <do-transactions-grid
             class="table-component"
-            *ngIf="!(isLoading$ | async)"
-            [transactions]="transactions">
+            [transactions]="transactions"
+            [paging]="paging"
+            (onPaginate)="onPaginate($event)">
           </do-transactions-grid>
-          <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
-        </ng-container>
+          <div class="loading-shade" *ngIf="isLoading$ | async">
+            <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
+          </div>
+        </div>
       </ng-container>
       <div *ngIf="!isPayments">
         Go to the <a routerLink="/settings/payments" class="link">payments</a> page for choosing payment accounts!
