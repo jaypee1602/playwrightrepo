@@ -46,7 +46,7 @@ export const clearJournalEntries = createAction(
 
 export const deleteJournalEntry = createAction(
   '[UnifiedProcessView] Delete Journal Entry',
-  props<{ entryId: number }>()
+  props<{ entryId: number, infoUnitId: number }>()
 );
 
 export const loadAccounts = createAction(

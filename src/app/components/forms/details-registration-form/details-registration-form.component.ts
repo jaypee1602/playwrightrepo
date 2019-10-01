@@ -106,7 +106,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
   }
 
   removePosition(position, index) {
-    if (position.controls.id) {
+    if (position.controls.id && position.controls.id.value) {
       this.onDeleteJournalEntry.emit(position.controls.id.value);
     } else {
       (this._formGroup.get('positions') as FormArray).removeAt(index);
