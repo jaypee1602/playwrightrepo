@@ -15,7 +15,6 @@ export class InfoUnitFormComponent implements OnInit {
   formGroup100: FormGroup;
   formGroup150: FormGroup;
   formGroup200: FormGroup;
-  _journalEntries;
   cost1 = null;
   cost2 = null;
   isPartnerNameExist = false;
@@ -36,7 +35,6 @@ export class InfoUnitFormComponent implements OnInit {
 
   @Input() set journalEntries(journalEntries: any) {
     if (journalEntries) {
-      this._journalEntries = journalEntries;
       this.setAccountingData(journalEntries);
     }
   }
@@ -100,6 +98,7 @@ export class InfoUnitFormComponent implements OnInit {
       serviceDateStart: [null, Validators.required],
       serviceDateEnd: [null],
       currency: ['EUR', Validators.required],
+      refObjectId: [null],
       positions: this.fb.array([
         this.positions
       ])
@@ -165,11 +164,17 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   setAccountingData(journalEntries) {
+    const linesFormArray = this.formGroup200.get('positions') as FormArray;
+    if (!(journalEntries && journalEntries.length)) {
+      linesFormArray.controls = [];
+      linesFormArray.push(this.positions);
+      return;
+    }
     const serviceDateStart = journalEntries[0].creditPositions[0].serviceDateStart;
     const serviceDateEnd = journalEntries[0].creditPositions[0].serviceDateEnd;
     const bookingDate = journalEntries[0].bookingDate;
-    this.formGroup200.patchValue({serviceDateStart, serviceDateEnd, bookingDate});
-    const linesFormArray = this.formGroup200.get('positions') as FormArray;
+    const refObjectId = journalEntries[0].refObjectId;
+    this.formGroup200.patchValue({serviceDateStart, serviceDateEnd, bookingDate, refObjectId});
     linesFormArray.controls = [];
     journalEntries.forEach((item, i) => {
       linesFormArray.push(this.positions);
@@ -186,7 +191,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   getAccountingData(form, partnerAccount) {
-    const {bookingDate, serviceDateStart, serviceDateEnd, currency, positions} = form;
+    const {bookingDate, serviceDateStart, serviceDateEnd, currency, refObjectId, positions} = form;
     const journalEntries = [];
     positions.forEach(item => {
       const creditPositions = [{
@@ -229,7 +234,9 @@ export class InfoUnitFormComponent implements OnInit {
         bookingDate,
         debitPositions,
         creditPositions,
-        currency
+        currency,
+        refObjectId,
+        id: item.id
       });
     });
 
@@ -243,7 +250,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   onDeleteJournalEntry(entryId) {
-    this.infoUnitService.deleteJournalEntry(entryId);
+    this.infoUnitService.deleteJournalEntry(entryId, this._infoUnit.id);
   }
 
   setPartner(partner) {
