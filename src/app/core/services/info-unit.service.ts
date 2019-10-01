@@ -47,9 +47,10 @@ export class InfoUnitService {
   }
 
   handleJournalEntries(infoUnit, journalEntries, partnerId, status) {
-    if (status === 200 && journalEntries.isFormChangedAndValid) {
-      if (infoUnit.accounting.bookingIds && infoUnit.accounting.bookingIds.length) {
-        return this.deleteJournalEntries(infoUnit.id, infoUnit.accounting.bookingIds).pipe(
+    if (status === 200 && (journalEntries.isFormChangedAndValid || (infoUnit.refObjectId !== journalEntries.value[0].refObjectId))) {
+      const journalEntryIds = journalEntries.value.filter(item => item.id).map(item => item.id);
+      if (journalEntryIds && journalEntryIds.length) {
+        return this.deleteJournalEntries(infoUnit.id, journalEntryIds).pipe(
           concatMap(() => this.createJournalEntries(infoUnit.id, journalEntries.value).pipe(
             concatMap(() => this.save({...infoUnit, status}))
           ))
@@ -76,9 +77,9 @@ export class InfoUnitService {
     return api$;
   }
 
-  deleteJournalEntry(entryId) {
+  deleteJournalEntry(entryId, infoUnitId?) {
     const api$ = this.apiService.deleteJournalEntry(entryId);
-    api$.subscribe(() => this.store.dispatch(unifiedProcessViewActions.deleteJournalEntry({entryId})));
+    api$.subscribe(() => this.store.dispatch(unifiedProcessViewActions.deleteJournalEntry({infoUnitId, entryId})));
     return api$;
   }
 

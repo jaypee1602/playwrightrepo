@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {catchError, flatMap, map, switchMap} from 'rxjs/operators';
+import {catchError, concatMap, flatMap, map, switchMap} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 
 import {ApiService} from '@app/core/services';
@@ -11,7 +11,7 @@ export class RefObjEffects {
 
   loadRefObjects$ = createEffect(() => this.actions$.pipe(
     ofType(RefObjActions.RefObjLoad),
-    switchMap(() => this.apiService.getAllRefObjects()),
+    concatMap(() => this.apiService.getAllRefObjects()),
     map(refObjects => RefObjActions.RefObjLoadSuccess({refObjects})),
     catchError(error => of(RefObjActions.RefObjLoadFail({error})))
   ));
