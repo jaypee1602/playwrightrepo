@@ -24,18 +24,16 @@ export class AuthEffects {
           }
           throw new Error('unexpected condition: token not received');
         }),
-        catchError((error) => {
-          return of(AuthActions.loginFailure({error: error.message}));
-        })
+        catchError(error => of(AuthActions.loginFailure({error: error.message})))
       );
     })
   ));
 
   loginSuccess$ = createEffect(() => this.actions$.pipe(
     ofType(AuthActions.loginSuccess),
-    map(payload => {
-      this.storeService.store(payload.token);
-      return AuthActions.authSuccess({token: payload.token});
+    map(({token}) => {
+      this.storeService.store(token);
+      return AuthActions.authSuccess({token});
     }))
   );
 
@@ -52,16 +50,15 @@ export class AuthEffects {
       }
     )), {dispatch: false});
 
-  loginFailure$ = createEffect(() => this.actions$.pipe(
-    ofType(AuthActions.loginFailure),
-    tap(() => {
-      this.router.navigate([routesList.login]);
-    })
+  loginRedirect$ = createEffect(() => this.actions$.pipe(
+    ofType(AuthActions.loginFailure, AuthActions.loginRedirect),
+    tap(() => this.router.navigate([routesList.login]))
   ), {dispatch: false});
 
-  loginRedirect$ = createEffect(() => this.actions$.pipe(
-    ofType(AuthActions.loginRedirect),
+  logout$ = createEffect(() => this.actions$.pipe(
+    ofType(AuthActions.logout),
     tap(() => {
+      this.storeService.remove();
       this.router.navigate([routesList.login]);
     })
   ), {dispatch: false});

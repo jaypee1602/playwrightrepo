@@ -15,10 +15,10 @@ export class StoreService {
   }
 
   retrieve() {
-    const storedToken: string = localStorage.getItem(this.tokenKey);
-    if (!storedToken) {
-      throw new Error('no token found');
-    }
-    return storedToken;
+    return localStorage.getItem(this.tokenKey);;
+  }
+
+  remove() {
+    localStorage.removeItem(this.tokenKey);
   }
 }
