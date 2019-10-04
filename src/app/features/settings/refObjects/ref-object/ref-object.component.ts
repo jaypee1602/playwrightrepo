@@ -33,7 +33,7 @@ export class RefObjectComponent implements OnInit {
     if (refObject) {
       this._refObject = refObject;
       this.isCreated = !!refObject.id;
-      this.isBooked = !!(refObject.accountingSystem && refObject.accountingSystem.accountIds.length);
+      this.isBooked = !!(refObject.bookingIds && refObject.bookingIds.length);
       this.createInitialForm();
       this.updateForm(refObject);
       this.getInitRefObjectsList();

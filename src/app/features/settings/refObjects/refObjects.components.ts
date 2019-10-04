@@ -16,10 +16,6 @@ export class RefObjectsComponent implements OnInit {
   refObject$: Observable<RefObject>;
   chartData: any;
 
-  // refObjectTypes = {
-  //   nodeTypes: [ 'REF_PERSON', 'REF_ENTERPRISE', 'REF_ESTATE' ]
-  // };
-
   refObjectTypes = [
     {label: 'Enterprise', id: NodeTypeIds.RefEnterprise},
     {label: 'Person', id: NodeTypeIds.RefPerson},
@@ -33,7 +29,6 @@ export class RefObjectsComponent implements OnInit {
   ) {
     this.refObject$ = this.store.select(getRefObjectsTree);
     this.store.select(getRefObjectsAll).subscribe(refList => {
-      console.log('refList', refList);
       this.refObjects = refList;
       this.showGraph();
     });
