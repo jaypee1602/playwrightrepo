@@ -24,7 +24,7 @@ export class ManualBookingEffects {
     ofType(actions.getAccountsByRefObject),
     tap((data) => this.store.dispatch(actions.getJournalEntriesByRefObject(data))),
     switchMap((payload) =>
-      this.apiService.getAccountsByRefObjectId(payload.refObjectId).pipe(
+      this.apiService.getAccountsByRefObjectId(payload.refObjectId, { size: 10000 }).pipe(
         map((data) => actions.getAccountsByRefObjectSuccess(data)),
         catchError((error) => of(actions.getAccountsByRefObjectError({ error: error && error.error ? error.error.message : error })))
       )
