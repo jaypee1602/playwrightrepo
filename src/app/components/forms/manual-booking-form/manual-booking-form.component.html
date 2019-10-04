@@ -62,15 +62,14 @@
     </div>
     <div class="row">
       <div class="col-sm-2">
-        <mat-form-field class="full-width-field">
-          <mat-label>Konto*</mat-label>
-          <mat-select [(value)]="bookingFormGroup.controls.konto.value" formControlName="konto">
-            <mat-option *ngFor="let konto of kontoList" [value]="konto.accountNumber">
-              {{konto.name}}
-            </mat-option>
-          </mat-select>
-          <mat-spinner *ngIf="isLoading" [diameter]="20" class="spinner"></mat-spinner>
-        </mat-form-field>
+        <do-accounts-select
+          [formGroup]="bookingFormGroup"
+          [isLoading]="isLoading"
+          [accounts]="kontoList"
+          fieldName="konto"
+          label="Konto*"
+        >
+        </do-accounts-select>
       </div>
       <div class="col-sm-1">
         <div class="form-switch">
@@ -97,15 +96,14 @@
         </mat-form-field>
       </div>
       <div class="col-sm-2">
-        <mat-form-field class="full-width-field">
-          <mat-label>Gegenkonto*</mat-label>
-          <mat-select [(value)]="bookingFormGroup.controls.gegenKonto.value" formControlName="gegenKonto">
-            <mat-option *ngFor="let konto of kontoList" [value]="konto.accountNumber">
-              {{konto.name}}
-            </mat-option>
-          </mat-select>
-          <mat-spinner *ngIf="isLoading" [diameter]="20" class="spinner"></mat-spinner>
-        </mat-form-field>
+        <do-accounts-select
+          [formGroup]="bookingFormGroup"
+          [isLoading]="isLoading"
+          [accounts]="kontoList"
+          fieldName="gegenKonto"
+          label="Gegenkonto*"
+        >
+        </do-accounts-select>
       </div>
       <div class="col-sm-2">
         <do-cost-center-select-container

@@ -15,6 +15,7 @@ import {
 import { ReactiveFormsModule } from '@angular/forms';
 import { CostCenterSelectModule } from '@app/components/cost-center-select/cost-center-select.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { AccountsSelectModule } from '../../accounts-select/accounts-select.module';
 
 describe('ManualBookingFormComponent', () => {
   let component: ManualBookingFormComponent;
@@ -36,7 +37,8 @@ describe('ManualBookingFormComponent', () => {
         MatSlideToggleModule,
         MatCardModule,
         MatProgressSpinnerModule,
-        CostCenterSelectModule
+        CostCenterSelectModule,
+        AccountsSelectModule
       ]
     })
       .compileComponents();

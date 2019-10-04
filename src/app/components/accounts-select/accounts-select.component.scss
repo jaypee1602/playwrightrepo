@@ -1,0 +1,34 @@
+
+.mat-option-text {
+  .account-options-wrapper {
+    display: flex !important;
+    min-width: 480px;
+    max-width: 800px;
+
+    .option-account-name {
+      width: 80%;
+      max-width: 80%;
+      flex-shrink: 1;
+      overflow: auto;
+      text-overflow: ellipsis;
+      line-break: normal;
+    }
+
+    .option-account-number {
+      padding-left: 2em;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 1.1em;
+      color: #555;
+
+      &:before {
+        content: '';
+        display: block;
+        height: 100%;
+        width: 1px;
+        background-color: rgba(120, 120, 120, .2);
+        position: absolute;
+        margin-left: -1.5em;
+      }
+    }
+  }
+}
