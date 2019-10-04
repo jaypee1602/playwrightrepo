@@ -25,6 +25,9 @@ export const loginRedirect = createAction(
   props<{ redirectUrl: string }>()
 );
 
+export const logout = createAction(
+  '[Auth] Logout'
+);
 
 
 

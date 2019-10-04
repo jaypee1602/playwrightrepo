@@ -21,10 +21,11 @@ export const initialState: AuthState = {
 const authReducer = createReducer(
   initialState,
   on(AuthActions.loginStart, state => ({...state, isLoading: true, errorMessage: null})),
-  on(AuthActions.loginSuccess, (state) => ({...state, isLoading: false})),
+  on(AuthActions.loginSuccess, state => ({...state, isLoading: false})),
   on(AuthActions.loginFailure, state => ({...state, isLoading: false, errorMessage: 'Incorrect email and/or password.'})),
   on(AuthActions.authSuccess, (state, {token}) => ({...state, token, isLoggedIn: true})),
   on(AuthActions.loginRedirect, (state, {redirectUrl}) => ({...state, redirectUrl})),
+  on(AuthActions.logout, state => ({...state, token: null, isLoggedIn: false}))
 );
 
 export function reducer(state: AuthState | undefined, action: Action) {
