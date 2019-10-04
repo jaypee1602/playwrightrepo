@@ -72,7 +72,7 @@ export class UnifiedProcessViewEffects {
 
   getAccountsByRefObject$ = createEffect(() => this.actions$.pipe(
     ofType(actions.loadAccounts),
-    switchMap(({refObjectId}) => this.apiService.getAccountsByRefObjectId(refObjectId)),
+    switchMap(({refObjectId}) => this.apiService.getAccountsByRefObjectId(refObjectId, {size: 10000})),
     map(data => actions.loadAccountsSuccess(data)),
     catchError(error => of(actions.loadAccountsFail({error})))
   ));
