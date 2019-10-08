@@ -143,14 +143,18 @@ export class InfoUnitFormComponent implements OnInit {
   checkInfoUnitStatus(status) {
     if (status < 100) {
       this.preRegistrationPanelState = true;
+      this.partnerPanelState = false;
       this.detailsRegistrationPanelState = false;
     }
     if ((100 <= status) && (status < 150)) {
+      // here we don't set 'partnerPanelState' to 'true',
+      // because we can select partner from dropdown without collapsing panel
       this.preRegistrationPanelState = false;
       this.detailsRegistrationPanelState = false;
     }
-    if ((150 <= status) && (status < 200)) {
+    if ((150 <= status) && (status <= 200)) {
       this.preRegistrationPanelState = false;
+      this.partnerPanelState = false;
       this.detailsRegistrationPanelState = true;
     }
   }
