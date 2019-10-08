@@ -9,7 +9,7 @@
         class="table-component"
         (previewMode)="togglePreviewMode()"
         (selectInfoUnit)="selectInfoUnit($event)"
-        *ngIf="showGrid"
+        *ngIf="showGrid || !selectedInfoUnit"
         [informationUnits]="informationUnits$ | async"
         [selectedInformationUnit]="selectedInfoUnit"
       ></do-infounit-grid>
@@ -18,7 +18,7 @@
         (next)="selectNextInfoUnit()"
         (previewMode)="togglePreviewMode()"
         (previous)="selectPrevInfoUnit()"
-        *ngIf="!showGrid"
+        *ngIf="!showGrid && selectedInfoUnit"
         [informationUnit]="selectedInfoUnit"
       ></do-infounit-file-preview>
     </div>
@@ -33,8 +33,9 @@
         <do-infoUnit-comment-container [infoUnit]="selectedInfoUnit"></do-infoUnit-comment-container>
       </div>
     </div>
-    <div class="column-body">
+    <div class="column-body relative">
       <do-info-unit-form
+        *ngIf="selectedInfoUnit"
         [informationUnit]="selectedInfoUnit"
         [journalEntries]="journalEntries$ | async"
         (onChangePartnerName)="onChangePartnerName($event)"
@@ -42,6 +43,11 @@
         [accounts]="accounts"
         [isLoading]="isLoadingAccounts$ | async">
       </do-info-unit-form>
+      <div *ngIf="!selectedInfoUnit || !(informationUnits$ | async)" class="info-text">
+        <h5>
+          Wählen Sie einen Eintrag aus der Tabelle<br> um das entsprechende Dokument zu editieren
+        </h5>
+      </div>
     </div>
   </div>
 </div>
