@@ -19,7 +19,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
   informationUnits: InformationUnit[];
   categoriesFilterList = [];
   transactions: any[];
-  paging: Paging;
+  paging$: Observable<Paging>;
   isLoadingTransaction$: Observable<boolean>;
 
   filterInfoUnitsValues: object;
@@ -83,7 +83,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
         const transactionsSubscription = this.store.select(getTransactionsAll).subscribe(
           transactions => this.transactions = transactions
         );
-        this.store.select(getPaging).subscribe( paging => this.paging = paging);
+        this.paging$ = this.store.select(getPaging);
         this.subscription.add(transactionsSubscription);
         this.isLoadingTransaction$ = this.store.select(getTransactionsIsLoading);
       }

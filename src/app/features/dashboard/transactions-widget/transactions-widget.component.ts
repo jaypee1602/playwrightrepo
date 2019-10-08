@@ -3,7 +3,9 @@ import {Observable} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {TransactionsActions} from '@app/core/entities/transactions';
-import {getTransactionsAll, getTransactionsIsLoading} from '@app/core/entities';
+import {getPaging, getPaymentsAll, getTransactionsAll, getTransactionsIsLoading} from '@app/core/entities';
+import {PaymentsActions} from '@app/core/entities/payments';
+import {Paging} from '@app/core/models';
 
 @Component({
   selector: 'do-transactions-widget',
@@ -14,22 +16,30 @@ export class TransactionsWidgetComponent implements OnInit {
 
   transactions$: Observable<any[]>;
   isLoading$: Observable<boolean>;
-  filterValue: string;
+  paging$: Observable<Paging>;
+  paymentId: number;
 
   constructor(
     private store: Store<State>
   ) {
-    this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: null, page: null, size: null}));
+    this.store.dispatch(PaymentsActions.PaymentsLoad());
+    this.store.select(getPaymentsAll).subscribe(payments => {
+      if (payments && payments.length) {
+        this.paymentId = payments[0].id;
+        this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page: null, size: 5}));
+      }
+    });
+
     this.transactions$ = this.store.select(getTransactionsAll);
     this.isLoading$ = this.store.select(getTransactionsIsLoading);
+    this.paging$ = this.store.select(getPaging);
   }
-
 
   ngOnInit() {
   }
 
-  onSelectPaymentMethod(payment) {
-    this.filterValue = payment && payment.id;
+  onPaginate({page, size}) {
+    this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page, size}));
   }
 
 }

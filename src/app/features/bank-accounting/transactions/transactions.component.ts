@@ -14,7 +14,7 @@ import {Paging} from '@app/core/models';
 export class TransactionsComponent implements OnInit {
 
   transactions: any[];
-  paging: Paging;
+  paging$: Observable<Paging>;
   isLoading$: Observable<boolean>;
   paymentId: number;
   isPayments = true;
@@ -36,7 +36,7 @@ export class TransactionsComponent implements OnInit {
         this.paymentId = payment.id;
         this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page: null, size: null}));
         this.store.select(getTransactionsAll).subscribe( transactions => this.transactions = transactions);
-        this.store.select(getPaging).subscribe( paging => this.paging = paging);
+        this.paging$ = this.store.select(getPaging);
         this.isLoading$ = this.store.select(getTransactionsIsLoading);
       }
     }
