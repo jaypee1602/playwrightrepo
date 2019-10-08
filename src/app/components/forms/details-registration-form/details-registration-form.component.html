@@ -76,8 +76,7 @@
             [isLoading]="isLoading"
             [accounts]="kontoList"
             fieldName="konto"
-            label="Konto*"
-          >
+            label="Konto*">
           </do-accounts-select>
         </div>
         <div class="col-sm-9">
@@ -88,12 +87,12 @@
                 <input matInput type="number" [value]="position.controls.netto.value" formControlName="netto" (input)="changeNetto($event.target.value, i)">
               </mat-form-field>
             </div>
-            <div class="col-sm-2">
+            <div class="col-sm-2" [formGroup]="position.controls.taxRate">
               <mat-form-field class="full-width-field">
                 <mat-label>USt %</mat-label>
-                <mat-select (selectionChange)="changeTaxRate($event.source.value, i)" [(value)]="position.controls.taxRate.value" formControlName="taxRate">
+                <mat-select (selectionChange)="changeTaxRate($event.source.value, i)" [(value)]="position.controls.taxRate.get('id').value" formControlName="id">
                   <mat-option>None</mat-option>
-                  <mat-option *ngFor="let tax of taxList" [value]="tax">
+                  <mat-option *ngFor="let tax of taxList" [value]="tax.id">
                     {{tax.name}}
                   </mat-option>
                 </mat-select>
@@ -114,17 +113,15 @@
             <div class="col-sm-2">
               <do-cost-center-select-container
                 title="KoSt1"
-                controlName="costCenter1"
-                [selectedCostId]="position.controls.costCenter1.value"
-                [formGroup]="position"
+                [selectedCostId]="position.controls.costCenter1.get('id').value"
+                [formGroup]="position.controls.costCenter1"
               ></do-cost-center-select-container>
             </div>
             <div class="col-sm-2">
               <do-cost-center-select-container
                 title="KoSt2"
-                controlName="costCenter2"
-                [selectedCostId]="position.controls.costCenter2.value"
-                [formGroup]="position"
+                [selectedCostId]="position.controls.costCenter2.get('id').value"
+                [formGroup]="position.controls.costCenter2"
               ></do-cost-center-select-container>
             </div>
           </div>

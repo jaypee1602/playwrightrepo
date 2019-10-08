@@ -77,6 +77,7 @@ export class AccountsSelectComponent implements OnInit {
   selectAccount(account: Account) {
     if (account) {
       this.selectAccountByNumber(account.accountNumber, false);
+      this.setAccountName(account);
       this.onSelect.emit(account);
     }
   }
@@ -105,6 +106,7 @@ export class AccountsSelectComponent implements OnInit {
       const selectedAccount = this._accounts.find(acc => acc.accountNumber === accountNumber);
       if (selectedAccount) {
         this.searchString = selectedAccount;
+        this.setAccountName(selectedAccount);
         this.onSelect.emit(selectedAccount);
       }
     }
@@ -123,5 +125,10 @@ export class AccountsSelectComponent implements OnInit {
       this.searchString = selectedAccount;
       this.onSelect.emit(selectedAccount);
     }
+  }
+
+  setAccountName(account) {
+    // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
+    setTimeout(() => this._formGroup.patchValue({kontoName: account.name}), 0);
   }
 }

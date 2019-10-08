@@ -108,17 +108,15 @@
       <div class="col-sm-2">
         <do-cost-center-select-container
           title="KoSt1"
-          controlName="cost1"
-          [selectedCostId]="bookingFormGroup.controls.cost1.value"
-          [formGroup]="bookingFormGroup"
+          [selectedCostId]="bookingFormGroup.controls.cost1.get('id').value"
+          [formGroup]="bookingFormGroup.controls.cost1"
         ></do-cost-center-select-container>
       </div>
       <div class="col-sm-2">
         <do-cost-center-select-container
           title="KoSt2"
-          controlName="cost2"
-          [selectedCostId]="bookingFormGroup.controls.cost2.value"
-          [formGroup]="bookingFormGroup"
+          [selectedCostId]="bookingFormGroup.controls.cost2.get('id').value"
+          [formGroup]="bookingFormGroup.controls.cost2"
         ></do-cost-center-select-container>
       </div>
   </div>

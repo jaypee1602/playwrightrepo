@@ -116,10 +116,20 @@ export class DetailsRegistrationFormComponent implements OnInit {
   get position() {
     return this.fb.group({
       konto: [null, Validators.required],
+      kontoName: [null],
       netto: [null, Validators.required],
-      taxRate: [null],
-      costCenter1: [null],
-      costCenter2: [null],
+      taxRate: this.fb.group({
+        id: [null],
+        name: [null]
+      }),
+      costCenter1: this.fb.group({
+        id: [null],
+        name: [null]
+      }),
+      costCenter2: this.fb.group({
+        id: [null],
+        name: [null]
+      }),
       ust: [null],
       betrag: [null]
     });
@@ -142,10 +152,12 @@ export class DetailsRegistrationFormComponent implements OnInit {
   }
 
   changeTaxRate(tax, index) {
-    const taxRate = tax && tax.value;
+    const taxRate = tax && this.taxList.find(rate => rate.id === tax);
+    const taxRateValue = taxRate.value;
+    this.setValue('taxRate', {name: taxRate.name}, index);
     const netto = (this._formGroup.controls.positions as FormArray).at(index).get('netto').value;
     if (netto) {
-      const ust = +(netto * (taxRate || 0)).toFixed(2);
+      const ust = +(netto * (taxRateValue || 0)).toFixed(2);
       this.setValue('ust', ust, index);
       this.setValue('betrag', netto + ust, index);
     }
