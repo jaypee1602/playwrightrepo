@@ -41,8 +41,8 @@ export class UnifiedProcessViewComponent implements OnInit {
     this.informationUnits$ = store.select(getInformationUnits);
     store.select(getAccounts).subscribe(accounts => this.accounts = accounts);
     store.select(getSelectedInformationUnit).subscribe(selectedInfoUnit => {
-      if (selectedInfoUnit) {
-        this.selectedInfoUnit = selectedInfoUnit;
+      this.selectedInfoUnit = selectedInfoUnit;
+      if (this.selectedInfoUnit) {
         this.handleInitJournalEntries(selectedInfoUnit);
         this.handleInitAccounts(selectedInfoUnit);
       }
