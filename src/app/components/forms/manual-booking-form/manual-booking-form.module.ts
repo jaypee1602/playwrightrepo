@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ManualBookingFormComponent } from './manual-booking-form.component';
+import { AccountsSelectModule } from '../../accounts-select/accounts-select.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import {
   MatDatepickerModule,
@@ -31,7 +32,8 @@ import { CostCenterSelectModule } from '@app/components/cost-center-select/cost-
     MatSlideToggleModule,
     MatButtonModule,
     MatProgressSpinnerModule,
-    CostCenterSelectModule
+    CostCenterSelectModule,
+    AccountsSelectModule
   ],
   exports: [
     ManualBookingFormComponent

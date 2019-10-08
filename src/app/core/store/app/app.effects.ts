@@ -28,7 +28,7 @@ export class AppEffects {
   ));
 
   appLoadRefObject$ = createEffect(() => this.actions$.pipe(
-    ofType(WorkspaceActions.loadWorkspaceSuccess, WorkspaceActions.loadWorkspaceFailure),
+    ofType(WorkspaceActions.loadWorkspaceSuccess),
     map(() => EntityActions.RefObjActions.RefObjLoad())));
 
   appSuccessNotifications$ = createEffect(() => this.actions$.pipe(

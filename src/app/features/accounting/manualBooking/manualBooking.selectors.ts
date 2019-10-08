@@ -36,25 +36,3 @@ export const getJournalEntries = createSelector(
   getManualBookingState,
   state => state.journalEntries
 );
-
-// export const getInformationUnitsIds = createSelector(
-//   getManualBookingState,
-//   state => state.infoUnitsIds
-// );
-
-// export const getSelectedInformationUnitId = createSelector(
-//   getManualBookingState,
-//   state => state.selectedInfoUnitId
-// );
-
-// export const getSelectedInformationUnit = createSelector(
-//   getSelectedInformationUnitId,
-//   getInfoUnitsEntities,
-//   (selectedId, entities) => entities[selectedId]
-// );
-
-// export const getInformationUnits = createSelector(
-//   getInformationUnitsIds,
-//   getInfoUnitsEntities,
-//   (ids, entities) => ids.map(id => entities[id])
-// );

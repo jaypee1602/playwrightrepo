@@ -1,11 +1,30 @@
 import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { JournalEntry, Position, Account } from '@app/core/models';
+import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material';
+
+
+export const DATE_FORMATS = {
+  parse: {
+    dateInput: 'DD.MM.YYYY',
+  },
+  display: {
+    dateInput: 'DD.MM.YYYY',
+    monthYearLabel: 'MMM YYYY',
+    dateA11yLabel: 'LL',
+    monthYearA11yLabel: 'MMMM YYYY',
+  },
+};
 
 @Component({
   selector: 'do-manual-booking-form',
   templateUrl: './manual-booking-form.component.html',
-  styleUrls: ['./manual-booking-form.component.scss']
+  styleUrls: ['./manual-booking-form.component.scss'],
+  providers: [
+    {provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE]},
+    {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
+  ]
 })
 export class ManualBookingFormComponent implements OnInit {
 
@@ -77,8 +96,14 @@ export class ManualBookingFormComponent implements OnInit {
       taxRate: [null],
       date: [null],
       credit: [false],
-      cost1: [null],
-      cost2: [null]
+      cost1: this.fb.group({
+        id: [null],
+        name: [null]
+      }),
+      cost2: this.fb.group({
+        id: [null],
+        name: [null]
+      }),
     });
   }
 
@@ -114,8 +139,8 @@ export class ManualBookingFormComponent implements OnInit {
         serviceDateStart: serviceDateStart.toISOString(),
         serviceDateEnd: serviceDateEnd ? serviceDateEnd.toISOString() : null,
         bookingDate: date ? date.toISOString() : null,
-        costCenterId1: cost1,
-        costCenterId2: cost2,
+        costCenterId1: cost1.id,
+        costCenterId2: cost2.id,
         bookingNote1
     };
 

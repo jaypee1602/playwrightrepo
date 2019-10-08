@@ -15,7 +15,7 @@
           <do-transactions-grid
             class="table-component"
             [transactions]="transactions"
-            [paging]="paging"
+            [paging]="paging$ | async"
             (onPaginate)="onPaginate($event)">
           </do-transactions-grid>
           <div class="loading-shade" *ngIf="isLoading$ | async">

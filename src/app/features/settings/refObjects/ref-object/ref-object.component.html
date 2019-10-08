@@ -58,8 +58,8 @@
       <mat-icon>save</mat-icon>
     </button>
     <ng-container *ngIf="isCreated">
-      <span [matTooltip]="'Delete'">
-        <button mat-icon-button (click)="deleteRefObject()">
+      <span [matTooltip]="isBooked ? 'Cannot delete booked reference object': 'Delete'">
+        <button mat-icon-button (click)="deleteRefObject()" [disabled]="isBooked">
           <mat-icon>delete</mat-icon>
         </button>
       </span>

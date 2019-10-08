@@ -13,6 +13,7 @@ import {
   MatTooltipModule
 } from '@angular/material';
 import {CostCenterSelectModule} from '@app/components/cost-center-select/cost-center-select.module';
+import {AccountsSelectModule} from '@app/components/accounts-select/accounts-select.module';
 
 @NgModule({
   declarations: [
@@ -30,7 +31,8 @@ import {CostCenterSelectModule} from '@app/components/cost-center-select/cost-ce
     MatSelectModule,
     MatIconModule,
     CostCenterSelectModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    AccountsSelectModule
   ],
   exports: [
     DetailsRegistrationFormComponent

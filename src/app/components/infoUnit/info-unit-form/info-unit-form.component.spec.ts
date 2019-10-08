@@ -10,6 +10,7 @@ import {DetailsRegistrationFormModule} from '@app/components/forms/details-regis
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {HttpClientModule} from '@angular/common/http';
+import {ReactiveFormsModule} from '@angular/forms';
 
 describe('InfoUnitFormComponent', () => {
   let component: InfoUnitFormComponent;
@@ -19,6 +20,7 @@ describe('InfoUnitFormComponent', () => {
     TestBed.configureTestingModule({
       declarations: [InfoUnitFormComponent],
       imports: [
+        ReactiveFormsModule,
         HttpClientModule,
         MatExpansionModule,
         MatIconModule,

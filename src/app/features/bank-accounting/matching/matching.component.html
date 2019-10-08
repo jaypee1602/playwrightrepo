@@ -66,7 +66,7 @@
             [transactions]="transactions"
             [filter]="filterTransactionsValue"
             [isSelection]="true"
-            [paging]="paging"
+            [paging]="paging$ | async"
             (onPaginate)="onPaginate($event)">
           </do-transactions-grid>
           <div class="loading-shade" *ngIf="isLoadingTransaction$ | async">

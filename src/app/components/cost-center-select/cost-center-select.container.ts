@@ -30,8 +30,6 @@ export class CostCenterSelectContainer implements OnInit {
     }
   }
 
-  @Input() controlName: string;
-
   @Input() selectedCostId: number;
 
   @Input() title: string;
@@ -40,7 +38,7 @@ export class CostCenterSelectContainer implements OnInit {
 
   constructor(private fb: FormBuilder) {
     this._formGroup = this.fb.group({
-      [this.controlName]: ['']
+      id: ['']
     });
   }
 

@@ -4,21 +4,20 @@
   </mat-card-header>
   <mat-card-content>
     <div class="column-body has-table">
-      <!--
-      <div class="filter">
-      <span class="filter-label">Filter transactions by payment method: </span>
-      <do-payment-method-select-container class="inline-select"
-                                          (onSelectPaymentMethod)="onSelectPaymentMethod($event)">
-      </do-payment-method-select-container>
+      <div *ngIf="transactions$ | async" class="grid-holder">
+        <do-transactions-list
+          class="table-component"
+          [transactions]="transactions$ | async"
+          [paging]="paging$ | async"
+          (onPaginate)="onPaginate($event)">
+        </do-transactions-list>
+        <div class="loading-shade" *ngIf="isLoading$ | async">
+          <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
+        </div>
       </div>
-      -->
-      <do-transactions-list
-        class="table-component"
-        *ngIf="!(isLoading$ | async)"
-        [transactions]="transactions$ | async"
-        [filter]="filterValue">
-      </do-transactions-list>
-      <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+      <div *ngIf="!(transactions$ | async)">
+        Go to the <a routerLink="/settings/payments" class="link">payments</a> page for importing bank!
+      </div>
     </div>
   </mat-card-content>
 </mat-card>

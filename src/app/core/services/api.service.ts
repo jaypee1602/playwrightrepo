@@ -217,11 +217,18 @@ export class ApiService {
     const params = new HttpParams().set('refObjectId', refObjectId + '');
     return this.http.get(environment.api.journalEntriesApi, { params }).pipe(
       map((data: { journalEntries: JournalEntry[] }) => data)
-    );
-  }
+      );
+    }
 
-  getAccountsByRefObjectId(refObjectId: number) {
-    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem`).pipe(
+  getAccountsByRefObjectId(refObjectId: number, pageConfig: { size?: number, page?: number } = {}) {
+    let params = new HttpParams();
+    if (pageConfig.size !== undefined) {
+      params = params.set('size', pageConfig.size + '');
+    }
+    if (pageConfig.page !== undefined) {
+      params = params.set('page', pageConfig.page + '');
+    }
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem`, { params }).pipe(
       map((data: { accounts: Account[] }) => data)
     );
   }

@@ -43,6 +43,7 @@ export class UpsertPartnerComponent implements OnInit {
 
   upsertPartner() {
     this.onUpsertPartner.emit(this.formGroup.value);
+    this.resetForm();
   }
 
   resetForm() {

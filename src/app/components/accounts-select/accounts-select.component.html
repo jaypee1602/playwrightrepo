@@ -1,0 +1,24 @@
+<div *ngIf="_formGroup">
+  <mat-form-field class="full-width-field">
+    <mat-label>{{label}}</mat-label>
+    <input
+      matInput
+      type="text"
+      autocomplete="off"
+      placeholder="Pick one"
+      [(ngModel)]="searchString"
+      (ngModelChange)="filter()"
+      [matAutocomplete]="auto"
+    >
+    <mat-autocomplete [displayWith]="displayFn" panelWidth="30" (optionSelected)="selectAccount($event.option.value)" #auto="matAutocomplete">
+      <mat-option *ngFor="let account of filteredOptions" [value]="account">
+        <div class="account-options-wrapper">
+          <div class="option-account-name">{{account.name}}</div>
+          <div class="option-account-number">{{account.accountNumber}}</div>
+        </div>
+      </mat-option>
+    </mat-autocomplete>
+    <mat-spinner *ngIf="isLoading" [diameter]="20" class="spinner"></mat-spinner>
+  </mat-form-field>
+</div>
+

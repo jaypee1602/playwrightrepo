@@ -18,10 +18,16 @@ export class InfoUnitFormComponent implements OnInit {
   cost1 = null;
   cost2 = null;
   isPartnerNameExist = false;
+  refObjectName = '';
 
   partnerPanelState = false;
   preRegistrationPanelState = false;
   detailsRegistrationPanelState = false;
+
+  taxList = [
+    {id: 1406, value: 0.19, name: '19%'},
+    {id: 1401, value: 0.07, name: '7% '}
+  ];
 
   @Input()
   set informationUnit(infoUnit: InformationUnit) {
@@ -91,7 +97,7 @@ export class InfoUnitFormComponent implements OnInit {
       })
     });
 
-    this.formGroup200 = this.formGroup = this.fb.group({
+    this.formGroup200 = this.fb.group({
       billNumber: [null],
       ustId: [null],
       bookingDate: [null],
@@ -109,10 +115,20 @@ export class InfoUnitFormComponent implements OnInit {
     return this.fb.group({
       id: [null],
       konto: [null, Validators.required],
+      kontoName: [null],
       netto: [null, Validators.required],
-      taxRate: [null],
-      costCenter1: [null],
-      costCenter2: [null],
+      taxRate: this.fb.group({
+        id: [null],
+        name: [null]
+      }),
+      costCenter1: this.fb.group({
+        id: [null],
+        name: [null]
+      }),
+      costCenter2: this.fb.group({
+        id: [null],
+        name: [null]
+      }),
       ust: [null],
       betrag: [null],
     });
@@ -127,14 +143,18 @@ export class InfoUnitFormComponent implements OnInit {
   checkInfoUnitStatus(status) {
     if (status < 100) {
       this.preRegistrationPanelState = true;
+      this.partnerPanelState = false;
       this.detailsRegistrationPanelState = false;
     }
     if ((100 <= status) && (status < 150)) {
+      // here we don't set 'partnerPanelState' to 'true',
+      // because we can select partner from dropdown without collapsing panel
       this.preRegistrationPanelState = false;
       this.detailsRegistrationPanelState = false;
     }
-    if ((150 <= status) && (status < 200)) {
+    if ((150 <= status) && (status <= 200)) {
       this.preRegistrationPanelState = false;
+      this.partnerPanelState = false;
       this.detailsRegistrationPanelState = true;
     }
   }
@@ -183,8 +203,17 @@ export class InfoUnitFormComponent implements OnInit {
         konto: item.debitPositions[0].account.accountNumber,
         netto: item.debitPositions[0].amount,
         betrag: item.creditPositions[0].amount,
-        costCenter1: item.debitPositions[0].costCenter1,
-        costCenter2: item.debitPositions[0].costCenter2,
+        costCenter1: {
+          id: item.debitPositions[0].costCenter1,
+        },
+        costCenter2: {
+          id: item.debitPositions[0].costCenter2,
+        },
+        taxRate: {
+          id: item.debitPositions[1] ? item.debitPositions[1].account.accountNumber : null,
+          name: item.debitPositions[1] ? this.taxList.find(tax => tax.id === item.debitPositions[1].account.accountNumber).name : null
+        },
+        ust: item.debitPositions[1] && item.debitPositions[1].amount || null,
         currency: item.currency
       });
     });
@@ -197,8 +226,8 @@ export class InfoUnitFormComponent implements OnInit {
       const creditPositions = [{
         amount: item.betrag,
         account: partnerAccount,
-        costCenter1: item.costCenter1,
-        costCenter2: item.costCenter2,
+        costCenter1: item.costCenter1.id,
+        costCenter2: item.costCenter2.id,
         bookingDate: this.formatDate(bookingDate),
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd)
@@ -208,19 +237,19 @@ export class InfoUnitFormComponent implements OnInit {
       const debitPositionLeft = {
         amount: item.netto,
         account: item.konto,
-        costCenter1: item.costCenter1,
-        costCenter2: item.costCenter2,
+        costCenter1: item.costCenter1.id,
+        costCenter2: item.costCenter2.id,
         bookingDate: this.formatDate(bookingDate),
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd)
       };
 
-      if (item.taxRate) {
+      if (item.taxRate && item.taxRate.id) {
         const debitPositionRight = {
           amount: item.ust,
           account: item.taxRate.id,
-          costCenter1: item.costCenter1,
-          costCenter2: item.costCenter2,
+          costCenter1: item.costCenter1.id,
+          costCenter2: item.costCenter2.id,
           bookingDate: this.formatDate(bookingDate),
           serviceDateStart: this.formatDate(serviceDateStart),
           serviceDateEnd: this.formatDate(serviceDateEnd)
@@ -340,5 +369,10 @@ export class InfoUnitFormComponent implements OnInit {
   changePartnerName(isExist) {
     this.onChangePartnerName.emit(isExist);
     this.isPartnerNameExist = isExist;
+  }
+
+  selectRefObject(refObject) {
+    this.refObjectName = refObject.name || refObject.firstName + ' ' + refObject.lastName;
+    this.onSelectRefObject.emit(refObject.id);
   }
 }
