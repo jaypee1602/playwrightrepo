@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {Observable} from 'rxjs';
-import {NodeTypeIds, RefObject} from '@app/core/models';
+import {RefObject} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {getRefObjectsAll, getRefObjectsTree} from '@app/core/entities';
@@ -14,17 +14,6 @@ export class DashboardComponent implements OnInit {
 
   refObject$: Observable<RefObject>;
   chartData: any;
-
-  // refObjectTypes = {
-  //   nodeTypes: [ 'REF_PERSON', 'REF_ENTERPRISE', 'REF_ESTATE' ]
-  // };
-
-  refObjectTypes = [
-    {label: 'Enterprise', id: NodeTypeIds.RefEnterprise},
-    {label: 'Person', id: NodeTypeIds.RefPerson},
-    {label: 'Estate', id: NodeTypeIds.RefEstate}
-  ];
-
   refObjects: any;
 
   constructor(
@@ -32,7 +21,6 @@ export class DashboardComponent implements OnInit {
   ) {
     this.refObject$ = this.store.select(getRefObjectsTree);
     this.store.select(getRefObjectsAll).subscribe(refList => {
-      console.log('refList', refList);
       this.refObjects = refList;
       this.showGraph();
     });
@@ -53,17 +41,6 @@ export class DashboardComponent implements OnInit {
   }
 
   ngOnInit() {
-  }
-
-  addRefObject() {
-    this.refObjects.push({
-      nodeType: 'refPerson',
-      nodeIdentifier: 'REF_PERSON',
-      parentIds: [],
-      childrenIds: [],
-      firstName: '',
-      lastName: '',
-    });
   }
 
   showGraph() {

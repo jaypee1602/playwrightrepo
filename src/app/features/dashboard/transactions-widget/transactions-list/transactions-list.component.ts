@@ -1,17 +1,22 @@
-import {Component, Input, OnInit} from '@angular/core';
-import {SelectionModel} from '@angular/cdk/collections';
-import {UtilsService} from '@app/core/services';
-import {MatTableDataSource} from '@angular/material';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {MatTableDataSource, PageEvent} from '@angular/material';
+import {Paging} from '@app/core/models';
 
 @Component({
   selector: 'do-transactions-list',
   templateUrl: './transactions-list.component.html',
-  styleUrls: ['./transactions-list.component.css']
+  styleUrls: ['./transactions-list.component.scss']
 })
 export class TransactionsListComponent implements OnInit {
 
   dataSource: any;
-  displayedColumns = ['bookingDate', 'purpose', 'amount'];
+  displayedColumns = ['name', 'purpose', 'amount'];
+
+  pageEvent: PageEvent;
+  length: number;
+  pageSize: number;
+  pageIndex: number;
+  pageSizeOptions: number[] = [5, 10, 20];
 
   @Input() set transactions(transactions) {
     if (transactions) {
@@ -19,15 +24,15 @@ export class TransactionsListComponent implements OnInit {
     }
   }
 
-  @Input() set filter(filterValue) {
-    if (filterValue) {
-      this.dataSource.filter = filterValue;
-    } else {
-      this.dataSource.filter = '';
+  @Input() set paging(paging: Paging) {
+    if (paging) {
+      this.setPagination(1800, paging.currentPageNumber, paging.pageSize);
     }
   }
 
-  constructor(private utilsService: UtilsService) {
+  @Output() onPaginate = new EventEmitter<any>();
+
+  constructor() {
   }
 
   ngOnInit() {
@@ -35,11 +40,19 @@ export class TransactionsListComponent implements OnInit {
 
   initTable(transactions) {
     this.dataSource = new MatTableDataSource<any>(transactions);
-    this.dataSource.filterPredicate = (transaction, filter) => transaction.paymentId === filter;
   }
 
-  stringToDateFormatter(dateString: string): string {
-    return this.utilsService.stringToDateFormatter(dateString);
+  setPagination(length, startIndex, pageSize) {
+    this.length = length;
+    this.pageIndex = startIndex;
+    this.pageSize = pageSize;
+  }
+
+  onPaginationChange(event) {
+    this.pageIndex = event.pageIndex;
+    this.pageSize = event.pageSize;
+    this.onPaginate.emit({page: this.pageIndex, size: this.pageSize});
+    return event;
   }
 
 }

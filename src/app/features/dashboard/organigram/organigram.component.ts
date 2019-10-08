@@ -22,7 +22,6 @@ export class OrganigramComponent implements OnInit {
   ) {
     this.refObject$ = this.store.select(getRefObjectsTree);
     this.store.select(getRefObjectsAll).subscribe(refList => {
-      console.log('refList', refList);
       this.refObjects = refList;
       this.showGraph();
     });
