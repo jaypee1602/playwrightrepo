@@ -1,12 +1,11 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewEncapsulation } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Account } from '@app/core/models';
 import { FormBuilder, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'do-accounts-select',
   templateUrl: './accounts-select.component.html',
-  styleUrls: ['./accounts-select.component.scss'],
-  encapsulation: ViewEncapsulation.None
+  styleUrls: ['./accounts-select.component.scss']
 })
 export class AccountsSelectComponent implements OnInit {
 
@@ -91,7 +90,7 @@ export class AccountsSelectComponent implements OnInit {
       const filterValue = this.searchString.toLowerCase();
 
       this.filteredOptions = this._accounts.filter(option =>
-        option.name.toLowerCase().includes(filterValue)
+        (option.name || '').toLowerCase().includes(filterValue)
         || (option.accountNumber + '').toLowerCase().includes(filterValue));
     } else {
       this.filteredOptions = [this.searchString];
@@ -110,7 +109,6 @@ export class AccountsSelectComponent implements OnInit {
         this.onSelect.emit(selectedAccount);
       }
     }
-
   }
 
   private selectAccountByNumber(accountNumber: number, emit = true) {

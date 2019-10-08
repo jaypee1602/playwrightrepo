@@ -7,10 +7,10 @@ import {Account} from '@app/core/models';
 
 export const DATE_FORMATS = {
   parse: {
-    dateInput: 'YYYY-MM-DD',
+    dateInput: 'DD.MM.YYYY',
   },
   display: {
-    dateInput: 'YYYY-MM-DD',
+    dateInput: 'DD.MM.YYYY',
     monthYearLabel: 'MMM YYYY',
     dateA11yLabel: 'LL',
     monthYearA11yLabel: 'MMMM YYYY',
