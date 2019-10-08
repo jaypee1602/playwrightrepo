@@ -2,7 +2,7 @@
   <div class="row">
     <div class="col-sm-4">
       <do-ref-object-select-container
-        (onSelectRefObject)="selectRefObject($event.id)"
+        (onSelectRefObject)="selectRefObject($event)"
         [selectedId]="formGroup.controls.refObjectId.value"
         [formGroup]="formGroup"
       ></do-ref-object-select-container>

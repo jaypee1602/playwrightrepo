@@ -12,7 +12,6 @@ export class CostCenterSelectComponent implements OnInit {
   @Input() selectedCostId: number;
   @Input() title: string;
   @Input() formGroup: FormGroup;
-  @Input() controlName: string;
 
   @Output() onSelectCost = new EventEmitter<number>();
 
@@ -22,8 +21,10 @@ export class CostCenterSelectComponent implements OnInit {
   ngOnInit() {
   }
 
-  selectCost(event) {
-    this.onSelectCost.emit(event.value);
+  selectCost(id) {
+    const costCenter = this.costLists.find(cost => cost.id === id);
+    this.formGroup.patchValue({name: costCenter.name});
+    this.onSelectCost.emit(costCenter);
   }
 
 }

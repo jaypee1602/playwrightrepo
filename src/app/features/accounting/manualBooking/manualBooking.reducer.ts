@@ -3,23 +3,19 @@ import * as actions from './manualBooking.actions';
 import { Account, JournalEntry } from '@app/core/models';
 
 export interface ManualBookingState {
-  previewMode: boolean;
   isLoading: boolean;
   isLoadingAccounts: boolean;
   isCreating: boolean;
   errorMessage: any;
-  infoUnitsIds: number[];
   accounts: Account[];
   journalEntries: JournalEntry[];
 }
 
 export const initialState: ManualBookingState = {
-  previewMode: false,
   isLoading: false,
   isLoadingAccounts: false,
   isCreating: false,
   errorMessage: null,
-  infoUnitsIds: [],
   accounts: [],
   journalEntries: [],
 };

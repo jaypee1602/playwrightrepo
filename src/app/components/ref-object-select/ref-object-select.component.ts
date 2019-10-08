@@ -9,9 +9,17 @@ import {FormGroup} from '@angular/forms';
 })
 export class RefObjectSelectComponent implements OnInit {
 
+  _selectedId: number;
+
   @Input() refObjects: RefObject[];
 
-  @Input() selectedId: number;
+  @Input() set selectedId(id: number) {
+    if (id) {
+      this._selectedId = id;
+      // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
+      setTimeout(() => this.selectRefObject(this._selectedId), 10);
+    }
+  }
 
   @Input() isLoading: boolean;
 

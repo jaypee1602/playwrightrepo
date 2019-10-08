@@ -77,8 +77,14 @@ export class ManualBookingFormComponent implements OnInit {
       taxRate: [null],
       date: [null],
       credit: [false],
-      cost1: [null],
-      cost2: [null]
+      cost1: this.fb.group({
+        id: [null],
+        name: [null]
+      }),
+      cost2: this.fb.group({
+        id: [null],
+        name: [null]
+      }),
     });
   }
 
@@ -114,8 +120,8 @@ export class ManualBookingFormComponent implements OnInit {
         serviceDateStart: serviceDateStart.toISOString(),
         serviceDateEnd: serviceDateEnd ? serviceDateEnd.toISOString() : null,
         bookingDate: date ? date.toISOString() : null,
-        costCenterId1: cost1,
-        costCenterId2: cost2,
+        costCenterId1: cost1.id,
+        costCenterId2: cost2.id,
         bookingNote1
     };
 
