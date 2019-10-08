@@ -15,13 +15,13 @@
   <!-- Name Column -->
   <ng-container matColumnDef="serviceDateStart">
     <th mat-header-cell *matHeaderCellDef>Von</th>
-    <td mat-cell class="date-cell" *matCellDef="let position"> {{position?.serviceDateStart}} </td>
+    <td mat-cell class="date-cell" *matCellDef="let position"> {{position?.serviceDateStart | date}} </td>
   </ng-container>
 
   <!-- Name Column -->
   <ng-container matColumnDef="serviceDateEnd">
     <th mat-header-cell *matHeaderCellDef>Bis</th>
-    <td mat-cell class="date-cell" *matCellDef="let position"> {{position?.serviceDateEnd}} </td>
+    <td mat-cell class="date-cell" *matCellDef="let position"> {{position?.serviceDateEnd | date}} </td>
   </ng-container>
 
   <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
