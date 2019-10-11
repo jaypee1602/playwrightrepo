@@ -78,7 +78,8 @@ export class InfoUnitFormComponent implements OnInit {
       paymentMethodId: [null],
       subCategory: [null],
       status: [null],
-      accounting: [null]
+      accounting: [null],
+      description: [null]
     });
 
     this.formGroup150 = this.fb.group({
