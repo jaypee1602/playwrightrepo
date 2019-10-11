@@ -60,7 +60,7 @@ export class PaymentsComponent implements OnInit, OnDestroy {
 
   onDeletePayment(id) {
     const dialogSubscription = this.confirmDialogService
-      .open('Wollen Sie das Payment wirklich löschen?')
+      .open('Wollen Sie die Bankverbindung wirklich löschen?')
       .subscribe(result => {
         if (result) {
           this.store.dispatch(EntityActions.PaymentsActions.DeletePayment({id}));
