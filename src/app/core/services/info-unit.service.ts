@@ -6,16 +6,20 @@ import {share, concatMap} from 'rxjs/operators';
 import {InfoUnitsActions} from '@app/core/entities/infoUnits';
 import {PartnersActions} from '@app/core/entities/partners/partners.actions';
 import * as unifiedProcessViewActions from '@app//features/unifiedProcessView/unifiedProcessView.actions';
+import {getCopyDetailsForm} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
 
 @Injectable({
   providedIn: 'root'
 })
 export class InfoUnitService {
 
+  _copyDetailsForm: any;
+
   constructor(
     private store: Store<State>,
     private apiService: ApiService
   ) {
+    store.select(getCopyDetailsForm).subscribe(form => this._copyDetailsForm = form);
   }
 
   save(infoUnit) {
@@ -90,6 +94,14 @@ export class InfoUnitService {
 
   createJournalEntries(id, journalEntries) {
     return this.apiService.createJournalEntries(id, journalEntries);
+  }
+
+  setCopyDetailsForm(detailsForm) {
+    this.store.dispatch(unifiedProcessViewActions.setCopyDetailsForm({detailsForm}));
+  }
+
+  get copyDetailsForm() {
+    return this._copyDetailsForm;
   }
 
 }

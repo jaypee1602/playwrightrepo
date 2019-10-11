@@ -55,7 +55,9 @@ export class InfoUnitGridComponent {
   }
 
   onInfoUnitSelect(infoUnit: InformationUnit) {
-    this.selectInfoUnit.emit(infoUnit);
+    if (infoUnit.id !== (this.selectedInformationUnit && this.selectedInformationUnit.id)) {
+      this.selectInfoUnit.emit(infoUnit);
+    }
   }
 
   onSetPreviewMode(infoUnit: InformationUnit) {
