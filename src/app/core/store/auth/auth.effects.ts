@@ -57,11 +57,19 @@ export class AuthEffects {
 
   logout$ = createEffect(() => this.actions$.pipe(
     ofType(AuthActions.logout),
-    tap(() => {
-      this.storeService.remove();
-      this.router.navigate([routesList.login]);
-    })
+    tap(this.handleLogut)
   ), {dispatch: false});
+
+  logoutFailure$ = createEffect(() => this.actions$.pipe(
+    ofType(AuthActions.loginFailure),
+    tap(this.handleLogut)
+  ), {dispatch: false});
+
+
+  private handleLogut = () => {
+    this.storeService.remove();
+    this.router.navigate([routesList.login]);
+  }
 
 
   constructor(

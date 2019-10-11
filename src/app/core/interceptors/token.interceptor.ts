@@ -70,12 +70,9 @@ export class TokenInterceptor implements HttpInterceptor {
             console.error(err);
 
             // FIXME: handle expired tokens?
-            if (err.status === 401) {
+            if (err.status === 401 || (err.status === 403 && err.error.message === 'Token expired')) {
               return this.store.dispatch(AuthActions.loginFailure(err.error.message));
               // TODO: refresh token
-            } else if (err.status === 403 && err.error.message === 'Token expired') {
-              // TODO: refresh token
-              return this.store.dispatch(AuthActions.loginFailure(err.error.message));
             } else {
               return next.handle(request);
             }
