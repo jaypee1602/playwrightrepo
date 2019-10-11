@@ -153,8 +153,8 @@ export class DetailsRegistrationFormComponent implements OnInit {
 
   changeTaxRate(tax, index) {
     const taxRate = tax && this.taxList.find(rate => rate.id === tax);
-    const taxRateValue = taxRate.value;
-    this.setValue('taxRate', {name: taxRate.name}, index);
+    const taxRateValue = taxRate && taxRate.value;
+    this.setValue('taxRate', {name: taxRate && taxRate.name}, index);
     const netto = (this._formGroup.controls.positions as FormArray).at(index).get('netto').value;
     if (netto) {
       const ust = +(netto * (taxRateValue || 0)).toFixed(2);

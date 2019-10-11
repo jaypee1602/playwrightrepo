@@ -42,3 +42,8 @@ export const getIsLoadingAccounts = createSelector(
   getUnifiedProcessViewState,
   state => state.isLoadingAccounts
 );
+
+export const getCopyDetailsForm = createSelector(
+  getUnifiedProcessViewState,
+  state => state.detailsForm
+);

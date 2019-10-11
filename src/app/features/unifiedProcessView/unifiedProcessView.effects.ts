@@ -1,12 +1,12 @@
 import {Store} from '@ngrx/store';
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {map, withLatestFrom, switchMap, concatMap, catchError, flatMap} from 'rxjs/operators';
+import {map, withLatestFrom, switchMap, concatMap, catchError, flatMap, filter, take} from 'rxjs/operators';
 import {ApiService} from '@app/core/services';
 import {EntityActions} from '@app/core/entities';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
 import * as actions from './unifiedProcessView.actions';
-import {getSelectedInformationUnitId, getInformationUnitsIds} from './unifiedProcessView.selectors';
+import {getSelectedInformationUnitId, getInformationUnitsIds, getCopyDetailsForm} from './unifiedProcessView.selectors';
 import {State} from '@app/core/store';
 import {of} from 'rxjs';
 
@@ -41,6 +41,15 @@ export class UnifiedProcessViewEffects {
       return nextId;
     }),
     map(id => actions.selectInformationUnit({id}))
+  ));
+
+  clearCopyFormWhenSelectNextInfoUnit$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.selectNextInformationUnit),
+    switchMap(() => this.store.select(getCopyDetailsForm).pipe(
+      take(1),
+      filter(form => !!form),
+      map(() => actions.clearCopyDetailsForm())
+    ))
   ));
 
   deleteInformationUnitSuccess$ = createEffect(() => this.actions$.pipe(
