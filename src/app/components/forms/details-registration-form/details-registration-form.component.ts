@@ -148,7 +148,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
     const taxRate = (this._formGroup.controls.positions as FormArray).at(index).get('taxRate').value;
     const ust = +(netto * (taxRate && taxRate.value || 0)).toFixed(2);
     this.setValue('ust', ust, index);
-    this.setValue('betrag', (+netto + (ust || 0)), index);
+    this.setValue('betrag', ((+netto || 0) + (ust || 0)), index);
   }
 
   changeTaxRate(tax, index) {

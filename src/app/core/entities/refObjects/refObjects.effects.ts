@@ -41,8 +41,11 @@ export class RefObjEffects {
 
   loadRefObjectAfterAction$ = createEffect(() => this.actions$.pipe(
     ofType(RefObjActions.CreateRefObjectSuccess, RefObjActions.DeleteRefObjectSuccess, RefObjActions.UpdateRefObjectSuccess),
-    map(() => RefObjActions.RefObjLoad())
-  ));
+    switchMap(() => this.apiService.getAllRefObjects()),
+    map(refObjects => RefObjActions.RefObjLoadSuccess({refObjects})),
+    catchError(error => of(RefObjActions.RefObjLoadFail({error}))))
+  );
+
 
   constructor(
     private actions$: Actions,

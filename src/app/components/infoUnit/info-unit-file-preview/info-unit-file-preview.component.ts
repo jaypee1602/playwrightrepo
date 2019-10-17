@@ -5,7 +5,7 @@ import {
   Output
 } from '@angular/core';
 import {ApiService} from '@app/core/services/api.service';
-import {InformationUnit} from '@app/core/models/informationUnit.model';
+import {InformationUnit} from '@app/core/models';
 
 @Component({
   selector: 'do-infounit-file-preview',

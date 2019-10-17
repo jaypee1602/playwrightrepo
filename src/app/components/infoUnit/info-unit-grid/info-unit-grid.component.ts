@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 import {MatTableDataSource} from '@angular/material';
 
-import {InformationUnit} from '@app/core/models/informationUnit.model';
+import {InformationUnit, RefObject} from '@app/core/models';
 import {UtilsService} from '@app/core/services';
 import {SelectionModel} from '@angular/cdk/collections';
 
@@ -26,6 +26,8 @@ export class InfoUnitGridComponent {
   @Output() previewMode = new EventEmitter();
 
   @Input() selectedInformationUnit: InformationUnit;
+
+  @Input() refObjects: RefObject[];
 
   @Input() set informationUnits(informationUnits) {
     if (informationUnits) {
@@ -90,6 +92,13 @@ export class InfoUnitGridComponent {
         return 'attach_money';
       default:
         return '';
+    }
+  }
+
+  getRefObjectName(id) {
+    if (id) {
+      const refObject = this.refObjects && this.refObjects.find(item => item.id === id);
+      return refObject ? refObject.name ? refObject.name : refObject.firstName + ' ' + refObject.lastName : null;
     }
   }
 

@@ -51,25 +51,17 @@ export class AuthEffects {
     )), {dispatch: false});
 
   loginRedirect$ = createEffect(() => this.actions$.pipe(
-    ofType(AuthActions.loginFailure, AuthActions.loginRedirect),
+    ofType(AuthActions.loginRedirect),
     tap(() => this.router.navigate([routesList.login]))
   ), {dispatch: false});
 
-  logout$ = createEffect(() => this.actions$.pipe(
-    ofType(AuthActions.logout),
-    tap(this.handleLogut)
-  ), {dispatch: false});
-
   logoutFailure$ = createEffect(() => this.actions$.pipe(
-    ofType(AuthActions.loginFailure),
-    tap(this.handleLogut)
+    ofType(AuthActions.loginFailure, AuthActions.logout),
+    tap(() => {
+      this.storeService.remove();
+      this.router.navigate([routesList.login]);
+    })
   ), {dispatch: false});
-
-
-  private handleLogut = () => {
-    this.storeService.remove();
-    this.router.navigate([routesList.login]);
-  }
 
 
   constructor(

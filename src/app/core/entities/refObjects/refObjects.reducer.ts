@@ -1,6 +1,6 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {EntityState, createEntityAdapter, EntityAdapter} from '@ngrx/entity';
-import {RefObject} from '@app/core/models/refObject.model';
+import {RefObject} from '@app/core/models';
 import {RefObjActions} from './refObjects.actions';
 
 export interface RefObjectsState extends EntityState<RefObject> {

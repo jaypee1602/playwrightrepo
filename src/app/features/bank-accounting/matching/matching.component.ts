@@ -2,12 +2,19 @@ import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
-import {getInfoUnitsAll, getPaging, getPaymentsAll, getTransactionsAll, getTransactionsIsLoading} from '@app/core/entities';
+import {
+  getInfoUnitsAll,
+  getPaging,
+  getPaymentsAll,
+  getRefObjectsAll,
+  getTransactionsAll,
+  getTransactionsIsLoading
+} from '@app/core/entities';
 import * as actions from './matching.actions';
 import {TransactionsActions} from '@app/core/entities/transactions';
 import {TransactionsGridComponent} from '../transactions/transactions-grid/transactions-grid.component';
 import {InfoUnitGridComponent} from '@app/components/infoUnit/info-unit-grid/info-unit-grid.component';
-import {InformationUnit, Paging} from '@app/core/models';
+import {InformationUnit, Paging, RefObject} from '@app/core/models';
 
 @Component({
   selector: 'do-matching',
@@ -17,6 +24,7 @@ import {InformationUnit, Paging} from '@app/core/models';
 export class MatchingComponent implements OnInit, OnDestroy {
 
   informationUnits: InformationUnit[];
+  refObjects$: Observable<RefObject[]>;
   categoriesFilterList = [];
   transactions: any[];
   paging$: Observable<Paging>;
@@ -38,6 +46,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   constructor(private store: Store<State>) {
     this.store.dispatch(actions.loadInformationUnits());
+    this.refObjects$ = this.store.select(getRefObjectsAll);
     const infoUnitSubscription = this.store.select(getInfoUnitsAll).subscribe(infoUnits => {
       if (infoUnits.length) {
         this.informationUnits = infoUnits;
