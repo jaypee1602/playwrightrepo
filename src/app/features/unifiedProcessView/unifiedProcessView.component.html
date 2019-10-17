@@ -12,6 +12,7 @@
         *ngIf="showGrid || !selectedInfoUnit"
         [informationUnits]="informationUnits$ | async"
         [selectedInformationUnit]="selectedInfoUnit"
+        [refObjects]="refObjects$ | async"
       ></do-infounit-grid>
 
       <do-infounit-file-preview

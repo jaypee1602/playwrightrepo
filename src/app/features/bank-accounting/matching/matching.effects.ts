@@ -25,7 +25,7 @@ export class MatchingEffects {
   createMatching = createEffect(() => this.actions$.pipe(
     ofType(actions.createMatching),
     switchMap(({informationUnitIds, transactionIds}) => this.apiService.createMatching({informationUnitIds, transactionIds})),
-    map(journalEntries => actions.createMatchingSuccess()),
+    map(() => actions.createMatchingSuccess()),
     catchError(error => of(actions.createMatchingFail({error})))
   ));
 

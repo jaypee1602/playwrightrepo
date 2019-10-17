@@ -10,8 +10,17 @@ import {FormGroup} from '@angular/forms';
 export class RefObjectSelectComponent implements OnInit {
 
   _selectedId: number;
+  _refObjects: RefObject[] = [];
 
-  @Input() refObjects: RefObject[];
+  @Input() set refObjects(refObjects: RefObject[]) {
+    if (refObjects) {
+      this._refObjects = refObjects;
+      if (this._selectedId) {
+        // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
+        setTimeout(() => this.selectRefObject(this._selectedId), 10);
+      }
+    }
+  }
 
   @Input() set selectedId(id: number) {
     if (id) {
@@ -34,7 +43,7 @@ export class RefObjectSelectComponent implements OnInit {
   }
 
   selectRefObject(id) {
-    const refObject = this.refObjects.find(refObj => refObj.id === id);
+    const refObject = this._refObjects.find(refObj => refObj.id === id);
     this.onSelectRefObject.emit(refObject);
   }
 

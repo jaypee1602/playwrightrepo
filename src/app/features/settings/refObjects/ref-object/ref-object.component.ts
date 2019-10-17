@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {newRefObject, NodeTypeIds} from '@app/core/models';
+import {NodeTypeIds, RefObject} from '@app/core/models';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 
 
@@ -114,7 +114,7 @@ export class RefObjectComponent implements OnInit {
 
   getRefObjectData() {
     const {nodeIdentifier, firstName, lastName, name, parentIds, id, nodeType, childrenIds} = this.formGroup.value;
-    const refObject = {nodeIdentifier, id, nodeType, childrenIds} as newRefObject;
+    const refObject = {nodeIdentifier, id, nodeType, childrenIds} as RefObject;
     if (nodeIdentifier === NodeTypeIds.RefPerson) {
       return {...refObject, parentIds, childrenIds, firstName, lastName};
     }
