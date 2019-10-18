@@ -85,7 +85,12 @@
               <mat-form-field class="full-width-field">
                 <mat-label>netto*</mat-label>
                 <input matInput type="number" [value]="position.controls.netto.value" formControlName="netto" (input)="changeNetto($event.target.value, i)">
+<!--                <input matInput type="text" inputmode="decimal" [value]="position.controls.netto.value" formControlName="netto" doCommaToDecimal decimal="true" (input)="changeNetto($event.target.value, i)">-->
               </mat-form-field>
+<!--              <input type="number" [value]="position.controls.netto.value" [formNoValidate]="false" pattern="[0-9]+([\.,][0-9]+)?">-->
+<!--              <input value="12,4" type="text" inputmode="numeric" pattern="[0-9]*">-->
+
+
             </div>
             <div class="col-sm-2" [formGroup]="position.controls.taxRate">
               <mat-form-field class="full-width-field">

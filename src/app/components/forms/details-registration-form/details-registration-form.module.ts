@@ -14,10 +14,12 @@ import {
 } from '@angular/material';
 import {CostCenterSelectModule} from '@app/components/cost-center-select/cost-center-select.module';
 import {AccountsSelectModule} from '@app/components/accounts-select/accounts-select.module';
+import {CommaToDecimalDirective} from '@app/core/directives/comma-to-decimal.directive';
 
 @NgModule({
   declarations: [
-    DetailsRegistrationFormComponent
+    DetailsRegistrationFormComponent,
+    CommaToDecimalDirective
   ],
   imports: [
     CommonModule,
