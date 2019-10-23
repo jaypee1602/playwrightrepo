@@ -33,18 +33,19 @@ export class AppEffects {
 
   appSuccessNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(
-      FileUploadActions.uploadFilesSuccess, EntityActions.PartnersActions.DeletePartnerSuccess
+      FileUploadActions.uploadFilesSuccess, EntityActions.PartnersActions.DeletePartnerSuccess,
+      EntityActions.RefObjActions.DeleteRefObjectSuccess
     ),
-    map(({successMessage}) => successMessage),
+    map(({successMessage}: any) => successMessage),
     tap(successMessage => this.notificationService.open(successMessage))
   ), {dispatch: false});
 
   appFailNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(
       FileUploadActions.uploadFilesFail, EntityActions.PartnersActions.UpsertPartnerFail, EntityActions.PartnersActions.DeletePartnerFail,
-      MatchingActions.createMatchingFail, UnifiedProcessViewActions.loadAccountsFail
+      MatchingActions.createMatchingFail, UnifiedProcessViewActions.loadAccountsFail, EntityActions.RefObjActions.DeleteRefObjectFail
     ),
-    map(({error}) => error),
+    map(({error}: any) => error),
     tap(errorData => this.notificationService.open(
       errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail'))
   ), {dispatch: false});
