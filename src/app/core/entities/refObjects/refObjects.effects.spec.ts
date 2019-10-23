@@ -6,6 +6,7 @@ import {RefObjEffects} from './refObjects.effects';
 import {HttpClientModule} from '@angular/common/http';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
+import {MatDialogModule} from '@angular/material';
 
 describe('RefObjEffects', () => {
   let actions$: Observable<any>;
@@ -19,7 +20,8 @@ describe('RefObjEffects', () => {
       ],
       imports: [
         HttpClientModule,
-        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
+        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+        MatDialogModule
       ]
     });
 
