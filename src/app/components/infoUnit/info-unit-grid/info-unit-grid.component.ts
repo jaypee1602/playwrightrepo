@@ -18,7 +18,7 @@ import {SelectionModel} from '@angular/cdk/collections';
 export class InfoUnitGridComponent {
 
   dataSource: any;
-  displayedColumns = ['status', 'created', 'fileName', 'source', 'category', 'refObject'];
+  displayedColumns = ['status', 'previewColumn', 'created', 'fileName', 'source', 'category', 'refObject'];
   selection = new SelectionModel<any>(true, []);
   _isSelection = false;
 
