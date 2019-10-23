@@ -43,6 +43,7 @@
       <do-info-unit-form
         *ngIf="selectedInfoUnit"
         [informationUnit]="selectedInfoUnit"
+        [partners]="partners$ | async"
         [journalEntries]="journalEntries$ | async"
         (onChangePartnerName)="onChangePartnerName($event)"
         (onSelectRefObject)="onSelectRefObject($event)"
