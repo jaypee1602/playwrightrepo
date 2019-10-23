@@ -14,6 +14,7 @@ import {FormBuilder, FormGroup} from '@angular/forms';
 export class PartnersSelectContainer implements OnInit {
 
   partners$: Observable<Partner[]>;
+  partners: Partner[];
   isLoading$: Observable<boolean>;
   _formGroup: FormGroup;
 
@@ -30,8 +31,11 @@ export class PartnersSelectContainer implements OnInit {
     private store: Store<State>,
     private fb: FormBuilder
   ) {
-    this.store.dispatch(PartnersActions.PartnersLoad());
     this.partners$ = this.store.select(getPartnersAll);
+    this.partners$.subscribe(partners => this.partners = partners);
+    if (!this.partners.length) {
+      this.store.dispatch(PartnersActions.PartnersLoad());
+    }
     this.isLoading$ = this.store.select(getPartnersIsLoading);
     this._formGroup = this.fb.group({
       partnerId: ['']
