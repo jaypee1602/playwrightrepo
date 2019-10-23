@@ -1,0 +1,9 @@
+<do-generic-type-ahead-select
+  #genericTypeahead
+  [items]="banks"
+  [displayFn]="displayFn"
+  [isLoading]="isLoading"
+  [label]="label"
+  (selectedItemChange)="handleBankSelect($event)"
+  (searchTextChange)="handleSearchTextChange($event)"
+></do-generic-type-ahead-select>
