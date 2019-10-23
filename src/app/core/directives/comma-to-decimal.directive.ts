@@ -38,7 +38,7 @@ export class CommaToDecimalDirective {
       (e.key === 'c' && e.metaKey === true) || // Allow: Cmd+C (Mac)
       (e.key === 'v' && e.metaKey === true) || // Allow: Cmd+V (Mac)
       (e.key === 'x' && e.metaKey === true) || // Allow: Cmd+X (Mac)
-      (this.decimal && e.key === '.' && this.decimalCounter < 1)  // Allow: only one decimal point
+      (this.decimal && e.key === '.' && this.isPointInsertPossible())  // Allow: only one decimal point
     ) {
       // let it happen, don't do anything
       return;
@@ -47,24 +47,21 @@ export class CommaToDecimalDirective {
     if (e.key === ' ' || isNaN(Number(e.key))) {
       e.preventDefault();
     }
-    if (e.key === ',' && this.decimalCounter < 1) {
-      const value = this.el.nativeElement.value;
-      // this.el.nativeElement.value = value + '.0';
+    if (this.decimal && e.key === ',' && this.isPointInsertPossible()) {
+      const value = this.inputElement.value;
+      // this.inputElement.value = value + '.0';
       if (value) {
-        const selectionStart = this.el.nativeElement.selectionStart;
-        const selectionEnd = this.el.nativeElement.selectionEnd;
-        this.el.nativeElement.value = value.substr(0, selectionStart) + '.' + value.substr(selectionEnd);
-        this.el.nativeElement.setSelectionRange(selectionStart + 1, selectionStart + 1);
+        document.execCommand('insertText', false, '.');
       }
     }
   }
 
-  @HostListener('keyup', ['$event'])
-  onKeyUp(e: KeyboardEvent) {
+  @HostListener('keyup')
+  onKeyUp() {
     if (!this.decimal) {
       return;
     } else {
-      this.decimalCounter = this.el.nativeElement.value.split('.').length - 1;
+      this.decimalCounter = this.inputElement.value.split('.').length - 1;
     }
   }
 
@@ -72,11 +69,11 @@ export class CommaToDecimalDirective {
   onPaste(event: ClipboardEvent) {
     const pastedInput: string = event.clipboardData.getData('text/plain');
     let pasted = false;
-    if (this.isValidDecimal(pastedInput)) {
+    if (this.isValidDecimal(pastedInput) && this.isPointInsertPossible()) {
       pasted = document.execCommand(
         'insertText',
         false,
-        pastedInput.replace(/[^0-9.,]/g, '').replace(',', '.')
+        pastedInput.replace(/[,]/g, '.').replace(/[^0-9.]/g, '')
       );
     } else {
       pasted = document.execCommand(
@@ -95,17 +92,25 @@ export class CommaToDecimalDirective {
     }
   }
 
+  @HostListener('blur')
+  onBlur() {
+    const val = this.inputElement.value;
+    if (/^.*[.]$/g.test(val)) {
+      this.inputElement.value = val.replace(/[.]/g, '');
+    }
+  }
+
   @HostListener('drop', ['$event'])
   onDrop(event: DragEvent) {
     const textData = event.dataTransfer.getData('text');
     this.inputElement.focus();
 
     let pasted = false;
-    if (this.isValidDecimal(textData)) {
+    if (this.isValidDecimal(textData) && this.isPointInsertPossible()) {
       pasted = document.execCommand(
         'insertText',
         false,
-        textData.replace(/[^0-9.,]/g, '').replace(',', '.')
+        textData.replace(/[,]/g, '.').replace(/[^0-9.]/g, '')
       );
     } else {
       pasted = document.execCommand(
@@ -122,9 +127,24 @@ export class CommaToDecimalDirective {
         document.execCommand('paste');
       }
     }
+    this.onKeyUp();
   }
 
   isValidDecimal(val: string): boolean {
-    return val.split('.').length <= 2 && val.split(',').length <= 2 && !(val.split('.').length > 1 && val.split(',').length > 1);
+    return val.replace(/[,]/g, '.').split('.').length <= 2;
+  }
+
+  private isPointInsertPossible(): boolean {
+    return (this.decimalCounter < 1 || this.isSelectionContainsDot());
+  }
+
+  private isSelectionContainsDot(): boolean {
+    const value = this.inputElement.value;
+    if (!value) {
+      return false;
+    }
+    const selectionStart = this.inputElement.selectionStart;
+    const selectionEnd = this.inputElement.selectionEnd;
+    return value.substr(selectionStart, selectionEnd).includes('.');
   }
 }
