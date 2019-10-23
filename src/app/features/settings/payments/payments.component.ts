@@ -6,6 +6,9 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {PaymentsActions} from '@app/core/entities/payments';
 import {EntityActions, getPaymentsAll, getPaymentsIsLoading} from '@app/core/entities';
 import {ApiService, ConfirmDialogService} from '@app/core/services';
+import * as actions from './payments.actions';
+import { Bank } from '@app/core/models';
+import { getBanks, getIsLoadingBanks } from './payments.selectors';
 
 interface CallbackData {
   uri: string;
@@ -22,11 +25,26 @@ export class PaymentsComponent implements OnInit, OnDestroy {
 
   payments$: Observable<any[]> = null;
   isLoading$: Observable<boolean>;
+  banks$: Observable<Bank[]>;
+  isBanksLoading$: Observable<boolean>;
+  accountTypes: Array<{ id: number; name: string; }> = [
+    { id: 1, name: 'Checking' },
+    { id: 2, name: 'Savings' },
+    { id: 3, name: 'CreditCard' },
+    { id: 4, name: 'Security' },
+    { id: 5, name: 'Loan' },
+    { id: 7, name: 'Membership' },
+    { id: 8, name: 'Bausparen' }
+  ];
+  selectedAccountTypes: number[] = [3];
+
   paymentName: string;
   selectedPayment: any;
   refObjectId: number;
+  selectedBankId: number;
   callbackData: CallbackData;
   loadingBankData = false;
+  searchText = '';
 
   private subscription: Subscription = new Subscription();
 
@@ -44,10 +62,11 @@ export class PaymentsComponent implements OnInit, OnDestroy {
       }
     });
     this.subscription.add(routeSubscription);
+    this.banks$ = store.select(getBanks);
+    this.isBanksLoading$ = store.select(getIsLoadingBanks);
   }
 
-  ngOnInit() {
-  }
+  ngOnInit() {}
 
   onSelectPaymentForEdit(payment) {
     this.selectedPayment = payment;
@@ -85,9 +104,17 @@ export class PaymentsComponent implements OnInit, OnDestroy {
     this.refObjectId = refObject.id;
   }
 
+  handleSearchTextChange(searchText: string) {
+    this.searchText = searchText;
+    this.store.dispatch(actions.searchBanks({ searchText }));
+  }
+
+  handleBankSelect(bankId: number) {
+    this.selectedBankId = bankId;
+  }
+
   importBank() {
-    const bankId = 277672; // test bank id
-    const importBankSubscription = this.apiService.importBank(this.refObjectId, bankId).subscribe(
+    const importBankSubscription = this.apiService.importBank(this.refObjectId, this.selectedBankId, this.selectedAccountTypes).subscribe(
       res => console.log('res', res),
       errorData => {
         if (errorData.status === 418) {
