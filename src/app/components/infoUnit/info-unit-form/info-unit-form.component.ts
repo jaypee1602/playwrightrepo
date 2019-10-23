@@ -1,7 +1,7 @@
 import {Component, OnInit, Input, Output, EventEmitter} from '@angular/core';
 import {FormGroup, FormBuilder, FormControl, Validators, FormArray} from '@angular/forms';
-import {Account, InformationUnit, RefObject} from '@app/core/models';
-import {InfoUnitService, UtilsService} from '@app/core/services';
+import {Account, InformationUnit, Partner, RefObject} from '@app/core/models';
+import {InfoUnitService} from '@app/core/services';
 
 @Component({
   selector: 'do-info-unit-form',
@@ -19,6 +19,7 @@ export class InfoUnitFormComponent implements OnInit {
   cost2 = null;
   isPartnerNameExist = false;
   refObjectName = '';
+  isPartners = true;
 
   partnerPanelState = false;
   preRegistrationPanelState = false;
@@ -36,12 +37,25 @@ export class InfoUnitFormComponent implements OnInit {
       this._infoUnit = infoUnit;
       this.updateForm(infoUnit);
       this.checkInfoUnitStatus(infoUnit.status);
+      if (!this.isPartners) {
+        this.handleEmptyPartnerSelect();
+      }
     }
   }
 
   @Input() set journalEntries(journalEntries: any) {
     if (journalEntries) {
       this.setAccountingData(journalEntries);
+    }
+  }
+
+  @Input() set partners(partners: Partner[]) {
+    if (!partners.length) {
+      this.partnerPanelState = true;
+      this.isPartners = false;
+      this.handleEmptyPartnerSelect();
+    } else {
+      this.isPartners = true;
     }
   }
 
@@ -53,8 +67,7 @@ export class InfoUnitFormComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private infoUnitService: InfoUnitService,
-    private utilsService: UtilsService
+    private infoUnitService: InfoUnitService
   ) {
   }
 
@@ -147,7 +160,7 @@ export class InfoUnitFormComponent implements OnInit {
   checkInfoUnitStatus(status) {
     if (status < 100) {
       this.preRegistrationPanelState = true;
-      this.partnerPanelState = false;
+      this.partnerPanelState = !this.isPartners;
       this.detailsRegistrationPanelState = false;
     }
     if ((100 <= status) && (status < 150)) {
@@ -158,7 +171,7 @@ export class InfoUnitFormComponent implements OnInit {
     }
     if ((150 <= status) && (status <= 200)) {
       this.preRegistrationPanelState = false;
-      this.partnerPanelState = false;
+      this.partnerPanelState = !this.isPartners;
       this.detailsRegistrationPanelState = true;
     }
   }
@@ -366,6 +379,7 @@ export class InfoUnitFormComponent implements OnInit {
         }
         if (this.formGroup150.invalid) {
           this.validateAllFormFields(this.formGroup150);
+          this.checkPartnerSelectStatus();
         }
       }
     } else if (status === 200) {
@@ -384,6 +398,7 @@ export class InfoUnitFormComponent implements OnInit {
         }
         if (this.formGroup150.invalid) {
           this.validateAllFormFields(this.formGroup150);
+          this.checkPartnerSelectStatus();
         }
         if (this.formGroup200.invalid) {
           this.detailsRegistrationPanelState = true;
@@ -391,6 +406,17 @@ export class InfoUnitFormComponent implements OnInit {
         }
       }
     }
+  }
+
+  checkPartnerSelectStatus() {
+    if (this.formGroup150.controls.partnerId.disabled) {
+      this.partnerPanelState = true;
+    }
+  }
+
+  handleEmptyPartnerSelect() {
+    this.formGroup150.controls.partnerId.setValidators(null);
+    this.formGroup150.controls.partnerId.disable();
   }
 
   changePartnerName(isExist) {

@@ -2,7 +2,7 @@ import {Observable} from 'rxjs';
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {InformationUnit} from '@app/core/models';
+import {InformationUnit, Partner} from '@app/core/models';
 import * as actions from './unifiedProcessView.actions';
 import {
   getInformationUnits,
@@ -16,7 +16,8 @@ import {
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
 import {Account, RefObject} from '@app/core/models';
-import {getRefObjectsAll} from '@app/core/entities';
+import {getPartnersAll, getRefObjectsAll} from '@app/core/entities';
+import {PartnersActions} from '@app/core/entities/partners';
 
 @Component({
   selector: 'do-upv',
@@ -34,6 +35,7 @@ export class UnifiedProcessViewComponent implements OnInit {
   isLoading$: Observable<boolean>;
   isLoadingAccounts$: Observable<boolean>;
   copyDetailsForm: any;
+  partners$: Observable<Partner[]>;
 
   @ViewChild(InfoUnitFormComponent, {static: false})
   private infoUnitForm: InfoUnitFormComponent;
@@ -47,6 +49,8 @@ export class UnifiedProcessViewComponent implements OnInit {
     this.informationUnits$ = store.select(getInformationUnits);
     this.isLoading$ = store.select(getIsLoading);
     this.refObjects$ = this.store.select(getRefObjectsAll);
+    this.partners$ = this.store.select(getPartnersAll);
+    store.dispatch(PartnersActions.PartnersLoad());
     store.select(getAccounts).subscribe(accounts => this.accounts = accounts);
     store.select(getCopyDetailsForm).subscribe(copyDetailsForm => this.copyDetailsForm = copyDetailsForm);
     store.select(getSelectedInformationUnit).subscribe(selectedInfoUnit => {
