@@ -1,8 +1,8 @@
 <div *ngIf="formGroup" [formGroup]="formGroup">
-  <mat-form-field *ngIf="refObjects" class="full-width-field">
+  <mat-form-field *ngIf="_refObjects" class="full-width-field">
     <mat-label>Bezugsobjekt</mat-label>
     <mat-select (selectionChange)="selectRefObject($event.value)" [(value)]="_selectedId" formControlName="refObjectId">
-      <mat-option *ngFor="let refObject of refObjects" [value]="refObject.id">
+      <mat-option *ngFor="let refObject of _refObjects" [value]="refObject.id">
         {{refObject.name || refObject.firstName + ' ' + refObject.lastName }}
       </mat-option>
     </mat-select>

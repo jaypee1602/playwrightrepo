@@ -13,7 +13,9 @@ import * as fromAuth from '../store/auth';
 import {Observable} from 'rxjs';
 import {environment} from '../../../environments/environment';
 import {selectToken} from '../store/auth/auth.selectors';
-import * as AuthActions from '../store/auth/auth.actions';
+import {routesList} from '@app/constants';
+import {Router} from '@angular/router';
+import {StoreService} from '@app/core/services';
 
 /**
  * This class implements an interceptor for API calls providing authorization. It
@@ -24,7 +26,9 @@ import * as AuthActions from '../store/auth/auth.actions';
 export class TokenInterceptor implements HttpInterceptor {
 
   constructor(
-    public store: Store<fromAuth.AuthState>
+    public store: Store<fromAuth.AuthState>,
+    private router: Router,
+    private storeService: StoreService,
   ) {
   }
 
@@ -70,12 +74,10 @@ export class TokenInterceptor implements HttpInterceptor {
             console.error(err);
 
             // FIXME: handle expired tokens?
-            if (err.status === 401) {
-              return this.store.dispatch(AuthActions.loginFailure(err.error.message));
+            if (err.status === 401 || (err.status === 403 && err.error.message === 'Token expired')) {
+              this.storeService.remove();
+              this.router.navigate([routesList.login]).then(() => window.location.reload());
               // TODO: refresh token
-            } else if (err.status === 403 && err.error.message === 'Token expired') {
-              // TODO: refresh token
-              return this.store.dispatch(AuthActions.loginFailure(err.error.message));
             } else {
               return next.handle(request);
             }

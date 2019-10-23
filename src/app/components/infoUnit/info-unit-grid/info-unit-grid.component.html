@@ -28,6 +28,16 @@
     </td>
   </ng-container>
 
+  <!-- Edit Column -->
+  <ng-container matColumnDef="previewColumn">
+    <th mat-header-cell *matHeaderCellDef> Vorschau</th>
+    <td mat-cell *matCellDef="let infoUnit">
+      <button mat-icon-button (click)="onInfoUnitSelect(infoUnit); onSetPreviewMode(infoUnit);">
+        <mat-icon>remove_red_eye</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
   <!-- Created Column -->
   <ng-container matColumnDef="created">
     <th mat-header-cell *matHeaderCellDef> Datum</th>
@@ -55,7 +65,7 @@
   <!-- RefObject Column -->
   <ng-container matColumnDef="refObject">
     <th mat-header-cell *matHeaderCellDef> Bezug</th>
-    <td mat-cell *matCellDef="let element"> {{element?.refObjectId}} </td>
+    <td mat-cell *matCellDef="let element" class="column-width"> {{ getRefObjectName(element?.refObjectId)}}</td>
   </ng-container>
 
 

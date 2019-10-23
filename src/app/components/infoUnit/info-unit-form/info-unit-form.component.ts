@@ -78,7 +78,8 @@ export class InfoUnitFormComponent implements OnInit {
       paymentMethodId: [null],
       subCategory: [null],
       status: [null],
-      accounting: [null]
+      accounting: [null],
+      description: [null]
     });
 
     this.formGroup150 = this.fb.group({
@@ -104,7 +105,6 @@ export class InfoUnitFormComponent implements OnInit {
       serviceDateStart: [null, Validators.required],
       serviceDateEnd: [null],
       currency: ['EUR', Validators.required],
-      refObjectId: [null],
       positions: this.fb.array([
         this.positions
       ])
@@ -137,7 +137,11 @@ export class InfoUnitFormComponent implements OnInit {
   updateForm(infoUnit) {
     this.formGroup100.patchValue(infoUnit);
     this.formGroup150.patchValue(infoUnit);
-    this.formGroup200.patchValue(infoUnit);
+    if (infoUnit.status <= 150 && this.infoUnitService.copyDetailsForm) {
+      this.setCopyDetailsForm(this.infoUnitService.copyDetailsForm);
+    } else {
+      this.formGroup200.patchValue(infoUnit);
+    }
   }
 
   checkInfoUnitStatus(status) {
@@ -183,6 +187,27 @@ export class InfoUnitFormComponent implements OnInit {
     };
   }
 
+  setCopyDetailsForm(form) {
+    this.formGroup200.patchValue(form);
+    if (!form.positions) {
+      return;
+    }
+    const linesFormArray = this.formGroup200.get('positions') as FormArray;
+    linesFormArray.controls = [];
+    form.positions.forEach((item, i) => {
+      linesFormArray.push(this.positions);
+      linesFormArray.at(i).patchValue({
+        konto: item.konto,
+        netto: item.netto,
+        betrag: item.betrag,
+        costCenter1: item.costCenter1,
+        costCenter2: item.costCenter2,
+        taxRate: item.taxRate,
+        ust: item.ust
+      });
+    });
+  }
+
   setAccountingData(journalEntries) {
     const linesFormArray = this.formGroup200.get('positions') as FormArray;
     if (!(journalEntries && journalEntries.length)) {
@@ -193,8 +218,7 @@ export class InfoUnitFormComponent implements OnInit {
     const serviceDateStart = journalEntries[0].creditPositions[0].serviceDateStart;
     const serviceDateEnd = journalEntries[0].creditPositions[0].serviceDateEnd;
     const bookingDate = journalEntries[0].bookingDate;
-    const refObjectId = journalEntries[0].refObjectId;
-    this.formGroup200.patchValue({serviceDateStart, serviceDateEnd, bookingDate, refObjectId});
+    this.formGroup200.patchValue({serviceDateStart, serviceDateEnd, bookingDate});
     linesFormArray.controls = [];
     journalEntries.forEach((item, i) => {
       linesFormArray.push(this.positions);
@@ -325,6 +349,9 @@ export class InfoUnitFormComponent implements OnInit {
       }
     } else if (status === 150) {
       if (this.formGroup100.valid && this.formGroup150.controls.partner.get('name').valid) {
+        if (this.formGroup200.dirty) {
+          this.infoUnitService.setCopyDetailsForm(this.formGroup200.value);
+        }
         this.infoUnitService.saveInfoUnit(
           this.getFormValues(),
           this.getJournalEntries(),

@@ -67,3 +67,12 @@ export const loadAccountsFail = createAction(
 export const clearAccounts = createAction(
   '[UnifiedProcessView] Clear Accounts'
 );
+
+export const setCopyDetailsForm = createAction(
+  '[UnifiedProcessView] Set Copy Details Form',
+  props<{ detailsForm: any }>()
+);
+
+export const clearCopyDetailsForm = createAction(
+  '[UnifiedProcessView] Clear Copy Details Form'
+);

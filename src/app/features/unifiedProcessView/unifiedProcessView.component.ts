@@ -2,18 +2,21 @@ import {Observable} from 'rxjs';
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {InformationUnit} from '@app/core/models/informationUnit.model';
+import {InformationUnit} from '@app/core/models';
 import * as actions from './unifiedProcessView.actions';
 import {
   getInformationUnits,
   getJournalEntries,
   getSelectedInformationUnit,
   getAccounts,
-  getIsLoadingAccounts
+  getIsLoadingAccounts,
+  getCopyDetailsForm,
+  getIsLoading
 } from './unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
-import {Account} from '@app/core/models';
+import {Account, RefObject} from '@app/core/models';
+import {getRefObjectsAll} from '@app/core/entities';
 
 @Component({
   selector: 'do-upv',
@@ -22,12 +25,15 @@ import {Account} from '@app/core/models';
 })
 export class UnifiedProcessViewComponent implements OnInit {
   informationUnits$: Observable<InformationUnit[]>;
+  refObjects$: Observable<RefObject[]>;
   selectedInfoUnit: InformationUnit;
   showGrid = true;
   isPartnerNameExist = false;
   journalEntries$: Observable<any>;
   accounts: Account[];
+  isLoading$: Observable<boolean>;
   isLoadingAccounts$: Observable<boolean>;
+  copyDetailsForm: any;
 
   @ViewChild(InfoUnitFormComponent, {static: false})
   private infoUnitForm: InfoUnitFormComponent;
@@ -39,7 +45,10 @@ export class UnifiedProcessViewComponent implements OnInit {
     private notificationService: NotificationService
   ) {
     this.informationUnits$ = store.select(getInformationUnits);
+    this.isLoading$ = store.select(getIsLoading);
+    this.refObjects$ = this.store.select(getRefObjectsAll);
     store.select(getAccounts).subscribe(accounts => this.accounts = accounts);
+    store.select(getCopyDetailsForm).subscribe(copyDetailsForm => this.copyDetailsForm = copyDetailsForm);
     store.select(getSelectedInformationUnit).subscribe(selectedInfoUnit => {
       this.selectedInfoUnit = selectedInfoUnit;
       if (this.selectedInfoUnit) {
@@ -73,6 +82,9 @@ export class UnifiedProcessViewComponent implements OnInit {
   selectInfoUnit(informationUnit: InformationUnit) {
     const {id} = informationUnit;
     this.store.dispatch(actions.selectInformationUnit({id}));
+    if (this.copyDetailsForm) {
+      this.store.dispatch(actions.clearCopyDetailsForm());
+    }
   }
 
   togglePreviewMode() {

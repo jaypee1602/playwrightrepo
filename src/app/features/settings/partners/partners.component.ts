@@ -43,7 +43,7 @@ export class PartnersComponent implements OnInit {
 
   onDeletePartner(id) {
     this.confirmDialogService
-      .open('Wollen Sie das Vertragspartner wirklich löschen?')
+      .open('Wollen Sie den Vertragspartner wirklich löschen?')
       .subscribe(result => {
         if (result) {
           this.store.dispatch(EntityActions.PartnersActions.DeletePartner({id}));

@@ -15,7 +15,7 @@ export class StoreService {
   }
 
   retrieve() {
-    return localStorage.getItem(this.tokenKey);;
+    return localStorage.getItem(this.tokenKey);
   }
 
   remove() {

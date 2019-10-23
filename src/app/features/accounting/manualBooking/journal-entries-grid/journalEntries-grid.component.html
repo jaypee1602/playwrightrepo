@@ -8,7 +8,7 @@
     <!-- Debit Column -->
     <ng-container matColumnDef="debit">
       <th mat-header-cell *matHeaderCellDef>Debit positions</th>
-      <td mat-cell class="allign-top" *matCellDef="let entry">
+      <td mat-cell *matCellDef="let entry">
           <do-positions-grid [positions]="entry?.debitPositions"></do-positions-grid>
       </td>
     </ng-container>
@@ -16,7 +16,7 @@
     <!-- Credit Column -->
     <ng-container matColumnDef="credit">
       <th mat-header-cell *matHeaderCellDef>Credit positions</th>
-      <td mat-cell class="allign-top" *matCellDef="let entry">
+      <td mat-cell *matCellDef="let entry">
           <do-positions-grid [positions]="entry?.creditPositions"></do-positions-grid>
       </td>
     </ng-container>
@@ -35,8 +35,8 @@
     <tr mat-row *matRowDef="let journalEntrie; columns: displayedColumns"
         class="table-row"></tr>
 </table>
-<mat-card *ngIf="!dataSource?.filteredData.length">
-    <mat-card-content class="centered">
+<mat-card *ngIf="!dataSource?.data.length">
+    <mat-card-content class="text-center">
       Nothing to display
     </mat-card-content>
 </mat-card>

@@ -5,14 +5,20 @@
     </div>
 
     <div class="column-body has-table">
+      <div *ngIf="!(isLoading$ | async) && !(informationUnits$ | async).length" class="text-center">
+        Please upload files to display Information Units <do-file-upload-container></do-file-upload-container>
+      </div>
+
       <do-infounit-grid
         class="table-component"
         (previewMode)="togglePreviewMode()"
         (selectInfoUnit)="selectInfoUnit($event)"
-        *ngIf="showGrid || !selectedInfoUnit"
+        *ngIf="!(isLoading$ | async) && (informationUnits$ | async).length && showGrid"
         [informationUnits]="informationUnits$ | async"
         [selectedInformationUnit]="selectedInfoUnit"
+        [refObjects]="refObjects$ | async"
       ></do-infounit-grid>
+      <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
 
       <do-infounit-file-preview
         (next)="selectNextInfoUnit()"
