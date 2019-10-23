@@ -10,7 +10,8 @@ import {
   getSelectedInformationUnit,
   getAccounts,
   getIsLoadingAccounts,
-  getCopyDetailsForm
+  getCopyDetailsForm,
+  getIsLoading
 } from './unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
@@ -30,6 +31,7 @@ export class UnifiedProcessViewComponent implements OnInit {
   isPartnerNameExist = false;
   journalEntries$: Observable<any>;
   accounts: Account[];
+  isLoading$: Observable<boolean>;
   isLoadingAccounts$: Observable<boolean>;
   copyDetailsForm: any;
 
@@ -43,6 +45,7 @@ export class UnifiedProcessViewComponent implements OnInit {
     private notificationService: NotificationService
   ) {
     this.informationUnits$ = store.select(getInformationUnits);
+    this.isLoading$ = store.select(getIsLoading);
     this.refObjects$ = this.store.select(getRefObjectsAll);
     store.select(getAccounts).subscribe(accounts => this.accounts = accounts);
     store.select(getCopyDetailsForm).subscribe(copyDetailsForm => this.copyDetailsForm = copyDetailsForm);

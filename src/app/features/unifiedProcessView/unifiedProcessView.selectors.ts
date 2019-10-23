@@ -28,6 +28,11 @@ export const getInformationUnits = createSelector(
   (ids, entities) => ids.map(id => entities[id])
 );
 
+export const getIsLoading = createSelector(
+  getUnifiedProcessViewState,
+  state => state.isLoading
+);
+
 export const getJournalEntries = createSelector(
   getUnifiedProcessViewState,
   state => state.journalEntries
