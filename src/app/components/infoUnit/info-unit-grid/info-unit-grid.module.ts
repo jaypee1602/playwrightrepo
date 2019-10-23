@@ -1,7 +1,7 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {InfoUnitGridComponent} from './info-unit-grid.component';
-import {MatCheckboxModule, MatInputModule, MatTableModule} from '@angular/material';
+import {MatButtonModule, MatCheckboxModule, MatIconModule, MatInputModule, MatTableModule} from '@angular/material';
 
 @NgModule({
   declarations: [
@@ -11,7 +11,9 @@ import {MatCheckboxModule, MatInputModule, MatTableModule} from '@angular/materi
     CommonModule,
     MatTableModule,
     MatInputModule,
-    MatCheckboxModule
+    MatCheckboxModule,
+    MatButtonModule,
+    MatIconModule
   ],
   exports: [
     InfoUnitGridComponent
