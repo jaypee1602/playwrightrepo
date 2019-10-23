@@ -35,7 +35,7 @@
     <div *ngIf="formGroup100.get('category').value" class="summary-item" matTooltip="Kategorie">
       <mat-icon>category</mat-icon>{{formGroup100.get('category').value}}
     </div>
-    <div *ngIf="formGroup100.get('category').value" class="summary-item" matTooltip="Ist bezahlt">
+    <div class="summary-item" matTooltip="Bezahlt">
       <mat-icon>money</mat-icon>{{formGroup100.get('prePaid').value ? 'bezahlt' : 'nicht bezahlt'}}
     </div>
     <div class="summary-title fake-label">Summary:</div>
@@ -127,7 +127,7 @@
               - {{position.controls.netto.value}} {{formGroup200.get('currency').value}}
             </div>
             <div *ngIf="position.controls.taxRate.get('name').value">
-              <span class="fake-label">USt</span> - {{position.controls.taxRate.get('name').value}}
+              <span class="fake-label">USt %</span> - {{position.controls.taxRate.get('name').value}}
             </div>
             <div *ngIf="position.controls.betrag.value">
               <span class="fake-label">betrag</span>
