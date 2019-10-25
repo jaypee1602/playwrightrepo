@@ -58,8 +58,9 @@ export class NumberInputComponent implements ControlValueAccessor, MatFormFieldC
   set value(val) {
     this._value = val;
   }
-  @Input()
-  get required(): boolean {return this._required; }
+  get required(): boolean {
+    return this._required;
+  }
   set required(value: boolean) {
     this._required = coerceBooleanProperty(value);
     this.stateChanges.next();
@@ -73,8 +74,8 @@ export class NumberInputComponent implements ControlValueAccessor, MatFormFieldC
     this.stateChanges.next();
   }
 
-  onChanged: any = () => { };
-  onTouched: any = () => { };
+  onTouched: () => void = () => {};
+  onChanged: (_: any) => void = (_: any) => {};
 
   // FormFieldControl methods
   writeValue(val) {
@@ -107,6 +108,9 @@ export class NumberInputComponent implements ControlValueAccessor, MatFormFieldC
     _focusMonitor.monitor(_elementRef, true).subscribe(origin => {
       this.focused = !!origin;
       this.stateChanges.next();
+      if (!origin && !this._value && this._value !== 0) {
+        this._value = null;
+      }
     });
 
     if (this.ngControl != null) {
