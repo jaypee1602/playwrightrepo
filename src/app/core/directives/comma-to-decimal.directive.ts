@@ -37,8 +37,7 @@ export class CommaToDecimalDirective {
       (e.key === 'a' && e.metaKey === true) || // Allow: Cmd+A (Mac)
       (e.key === 'c' && e.metaKey === true) || // Allow: Cmd+C (Mac)
       (e.key === 'v' && e.metaKey === true) || // Allow: Cmd+V (Mac)
-      (e.key === 'x' && e.metaKey === true) || // Allow: Cmd+X (Mac)
-      (this.decimal && e.key === '.' && this.isPointInsertPossible())  // Allow: only one decimal point
+      (e.key === 'x' && e.metaKey === true)    // Allow: Cmd+X (Mac)
     ) {
       // let it happen, don't do anything
       return;
@@ -47,10 +46,10 @@ export class CommaToDecimalDirective {
     if (e.key === ' ' || isNaN(Number(e.key))) {
       e.preventDefault();
     }
-    if (this.decimal && e.key === ',' && this.isPointInsertPossible()) {
+    if (this.decimal && (e.key === ',' || e.key === '.') && this.isPointInsertPossible()) {
       const value = this.inputElement.value;
       // this.inputElement.value = value + '.0';
-      if (value) {
+      if (value && !this.isAllValueSelected()) {
         document.execCommand('insertText', false, '.');
       }
     }
@@ -146,5 +145,15 @@ export class CommaToDecimalDirective {
     const selectionStart = this.inputElement.selectionStart;
     const selectionEnd = this.inputElement.selectionEnd;
     return value.substr(selectionStart, selectionEnd).includes('.');
+  }
+
+  private isAllValueSelected(): boolean {
+    const value = this.inputElement.value;
+    if (!value) {
+      return false;
+    }
+    const selectionStart = this.inputElement.selectionStart;
+    const selectionEnd = this.inputElement.selectionEnd;
+    return value.substr(selectionStart, selectionEnd).length === value.length;
   }
 }
