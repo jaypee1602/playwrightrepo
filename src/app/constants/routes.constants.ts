@@ -12,4 +12,5 @@ export const routesList = {
   accounting: 'accounting',
   matching: 'matching',
   users: 'users',
+  payInfoUnit: 'pay-info-unit'
 };

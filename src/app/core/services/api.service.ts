@@ -82,6 +82,11 @@ export class ApiService {
     );
   }
 
+  getInformationUnitById(id) {
+    return this.http.get<InformationUnit>(environment.api.informationUnitsApi + '/' + id)
+      .pipe(map((data: any) => data.informationUnit));
+  }
+
   getFileDataStreamUrl(id: string | number) {
     return `${environment.api.filesApi}/${id}/download?auth_token=${this.token}`;
   }

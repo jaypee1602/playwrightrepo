@@ -11,6 +11,7 @@ import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {HttpClientModule} from '@angular/common/http';
 import {ReactiveFormsModule} from '@angular/forms';
+import {RouterModule} from '@angular/router';
 
 describe('InfoUnitFormComponent', () => {
   let component: InfoUnitFormComponent;
@@ -22,6 +23,7 @@ describe('InfoUnitFormComponent', () => {
       imports: [
         ReactiveFormsModule,
         HttpClientModule,
+        RouterModule.forRoot([]),
         MatExpansionModule,
         MatIconModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),

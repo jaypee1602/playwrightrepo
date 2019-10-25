@@ -10,7 +10,7 @@ export class RefObject {
   uuid: string;
   nodeType: string;
   created: string;
-  updated: null;
+  updated: string;
   nodeIdentifier: string;
   accountingSystem: {
     accountIds: string[]

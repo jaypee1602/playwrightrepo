@@ -11,7 +11,7 @@ import * as app from './app';
 import * as unifiedProcessView from '@app/features/unifiedProcessView';
 import * as manualBooking from '@app/features/accounting/manualBooking';
 import * as payments from '@app/features/settings/payments';
-import * as matching from '@app/features/bank-accounting/matching';
+import * as bankAccounting from '@app/features/bank-accounting';
 import {EntityState, EntityReducer, EntityEffects} from '@app/core/entities';
 
 export interface State {
@@ -21,6 +21,7 @@ export interface State {
   unifiedProcessView: unifiedProcessView.UnifiedProcessViewState;
   manualBooking: manualBooking.ManualBookingState;
   payments: payments.PaymentsState;
+  bankAccounting: bankAccounting.BankAccountingState;
 }
 
 export const reducers: ActionReducerMap<State> = {
@@ -29,7 +30,8 @@ export const reducers: ActionReducerMap<State> = {
   workspace: workspace.reducer,
   unifiedProcessView: unifiedProcessView.reducer,
   manualBooking: manualBooking.reducer,
-  payments: payments.reducer
+  payments: payments.reducer,
+  bankAccounting: bankAccounting.reducer
 };
 
 // console.log all actions
@@ -53,5 +55,5 @@ export const effects = [
   unifiedProcessView.UnifiedProcessViewEffects,
   manualBooking.ManualBookingEffects,
   payments.PaymentsEffects,
-  matching.MatchingEffects
+  bankAccounting.BankAccountingEffects
 ];

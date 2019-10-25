@@ -16,6 +16,7 @@ import {DetailsRegistrationFormModule} from '@app/components/forms/details-regis
 import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
 import {PartnerFieldsModule} from '@app/components/forms/partner-fields/partner-fields.module';
 import {InfoUnitStatusStepperModule} from '@app/components/infoUnit/info-unit-status-stepper/info-unit-status-stepper.module';
+import {RouterModule} from '@angular/router';
 
 @NgModule({
   declarations: [
@@ -26,6 +27,7 @@ import {InfoUnitStatusStepperModule} from '@app/components/infoUnit/info-unit-st
   ],
   imports: [
     CommonModule,
+    RouterModule,
     ReactiveFormsModule,
     MatButtonModule,
     MatIconModule,

@@ -18,7 +18,8 @@
       [formGroup]="formGroup100"
       (onChangeCost1)="onChangeCost1($event)"
       (onChangeCost2)="onChangeCost2($event)"
-      (onSelectRefObject)="selectRefObject($event)">
+      (onSelectRefObject)="selectRefObject($event)"
+      (onSelectPaymentMethod)="selectPaymentMethod($event)">
     </do-pre-registration-form>
   </mat-expansion-panel>
 
@@ -97,6 +98,7 @@
       (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
       [accounts]="accounts"
       [isLoading]="isLoading"
+      (onChangeNetto)="getTotalNetto($event)"
     ></do-details-registration-form>
   </mat-expansion-panel>
 
@@ -145,6 +147,23 @@
     </div>
     <div class="summary-title fake-label">Summary:</div>
   </div>
+
+  <mat-expansion-panel [hideToggle]="true" class="panel-no-toggle">
+    <mat-expansion-panel-header>
+      <mat-panel-title (click)="$event.stopPropagation()">
+        <h5>Bankdaten</h5>
+        <div class="panel-info">
+          <div>Net: {{totalNetto}}</div>
+          <div>IBAN: {{paymentMethod?.iban}}</div>
+          <div>BIC:</div>
+        </div>
+        <button mat-raised-button color="primary" [disabled]="_infoUnit.status < 200"
+                routerLink="/bank-accounting/pay-info-unit" [queryParams]="{id: _infoUnit.id}">
+          Zur Zahlung
+        </button>
+      </mat-panel-title>
+    </mat-expansion-panel-header>
+  </mat-expansion-panel>
 
 </ng-container>
 

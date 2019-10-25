@@ -21,6 +21,7 @@ export class InfoUnitGridComponent {
   displayedColumns = ['status', 'previewColumn', 'created', 'fileName', 'source', 'category', 'refObject'];
   selection = new SelectionModel<any>(true, []);
   _isSelection = false;
+  _isPreview = true;
 
   @Output() selectInfoUnit = new EventEmitter();
   @Output() previewMode = new EventEmitter();
@@ -49,6 +50,13 @@ export class InfoUnitGridComponent {
     if (isSelection) {
       this._isSelection = true;
       this.displayedColumns = ['select', 'status', 'created', 'fileName', 'source', 'category', 'refObject'];
+    }
+  }
+
+  @Input() set isPreview(isPreview: boolean) {
+    if (!isPreview) {
+      this._isPreview = false;
+      this.displayedColumns = ['status', 'created', 'fileName', 'source', 'category', 'refObject'];
     }
   }
 
