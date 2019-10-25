@@ -61,7 +61,7 @@
     </div>
     <div class="col-sm-3">
       <do-payment-method-select-container
-        (onSelectPaymentMethod)="onSelectPaymentMethod($event)"
+        (onSelectPaymentMethod)="selectPaymentMethod($event)"
         [formGroup]="formGroup"
         [disabled]="formGroup.controls.prePaid.value"
       ></do-payment-method-select-container>

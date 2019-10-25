@@ -29,7 +29,7 @@
   </ng-container>
 
   <!-- Edit Column -->
-  <ng-container matColumnDef="previewColumn">
+  <ng-container matColumnDef="previewColumn" *ngIf="_isPreview">
     <th mat-header-cell *matHeaderCellDef> Vorschau</th>
     <td mat-cell *matCellDef="let infoUnit">
       <button mat-icon-button (click)="onInfoUnitSelect(infoUnit); onSetPreviewMode(infoUnit);">

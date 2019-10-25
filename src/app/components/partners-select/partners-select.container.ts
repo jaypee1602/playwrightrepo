@@ -32,7 +32,10 @@ export class PartnersSelectContainer implements OnInit {
     private fb: FormBuilder
   ) {
     this.partners$ = this.store.select(getPartnersAll);
-    this.partners$.subscribe(partners => this.partners = partners);
+    this.partners$.subscribe(partners => {
+      // console.log('______partners', partners);
+      this.partners = partners;
+    });
     if (!this.partners.length) {
       this.store.dispatch(PartnersActions.PartnersLoad());
     }

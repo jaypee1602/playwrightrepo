@@ -1,6 +1,6 @@
 import {Component, OnInit, Input, Output, EventEmitter} from '@angular/core';
 import {FormGroup, FormBuilder, FormControl, Validators, FormArray} from '@angular/forms';
-import {Account, InformationUnit, Partner, RefObject} from '@app/core/models';
+import {Account, InformationUnit, PaymentAccount, Partner, RefObject} from '@app/core/models';
 import {InfoUnitService} from '@app/core/services';
 
 @Component({
@@ -19,6 +19,8 @@ export class InfoUnitFormComponent implements OnInit {
   cost2 = null;
   isPartnerNameExist = false;
   refObjectName = '';
+  paymentMethod: PaymentAccount;
+  totalNetto: number | null;
   isPartners = true;
 
   partnerPanelState = false;
@@ -37,9 +39,7 @@ export class InfoUnitFormComponent implements OnInit {
       this._infoUnit = infoUnit;
       this.updateForm(infoUnit);
       this.checkInfoUnitStatus(infoUnit.status);
-      if (!this.isPartners) {
-        this.handleEmptyPartnerSelect();
-      }
+      this.totalNetto = null;
     }
   }
 
@@ -53,10 +53,10 @@ export class InfoUnitFormComponent implements OnInit {
     if (!partners.length) {
       this.partnerPanelState = true;
       this.isPartners = false;
-      this.handleEmptyPartnerSelect();
     } else {
       this.isPartners = true;
     }
+    this.handleEmptyPartnerSelect();
   }
 
   @Input() accounts: Account[];
@@ -155,6 +155,7 @@ export class InfoUnitFormComponent implements OnInit {
     } else {
       this.formGroup200.patchValue(infoUnit);
     }
+    this.handleEmptyPartnerSelect();
   }
 
   checkInfoUnitStatus(status) {
@@ -415,8 +416,14 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   handleEmptyPartnerSelect() {
-    this.formGroup150.controls.partnerId.setValidators(null);
-    this.formGroup150.controls.partnerId.disable();
+    if (this.isPartners) {
+      if (this.formGroup150.controls.partnerId.disabled) {
+        this.formGroup150.controls.partnerId.enable();
+      }
+    } else {
+      this.formGroup150.controls.partnerId.setValidators(null);
+      this.formGroup150.controls.partnerId.disable();
+    }
   }
 
   changePartnerName(isExist) {
@@ -427,5 +434,13 @@ export class InfoUnitFormComponent implements OnInit {
   selectRefObject(refObject) {
     this.refObjectName = refObject.name || refObject.firstName + ' ' + refObject.lastName;
     this.onSelectRefObject.emit(refObject.id);
+  }
+
+  selectPaymentMethod(method) {
+    this.paymentMethod = method;
+  }
+
+  getTotalNetto(netto) {
+    this.totalNetto = netto;
   }
 }

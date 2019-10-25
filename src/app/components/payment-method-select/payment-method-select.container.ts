@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {RefObject} from '@app/core/models';
+import {PaymentAccount} from '@app/core/models';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {getPaymentsAll} from '@app/core/entities';
 import {Store} from '@ngrx/store';
@@ -20,7 +20,7 @@ export class PaymentMethodSelectContainer implements OnInit {
 
   @Input() disabled: boolean;
 
-  @Output() onSelectPaymentMethod = new EventEmitter<RefObject>();
+  @Output() onSelectPaymentMethod = new EventEmitter<PaymentAccount>();
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
