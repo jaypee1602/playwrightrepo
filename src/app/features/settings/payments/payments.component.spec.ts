@@ -10,17 +10,19 @@ import {
   MatIconModule,
   MatInputModule,
   MatProgressSpinnerModule,
-  MatTableModule
+  MatTableModule,
+  MatSelectModule
 } from '@angular/material';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {PaymentsGridComponent} from '@app/features/settings/payments/payments-grid/payments-grid.component';
 import {UpsertPaymentComponent} from '@app/features/settings/payments/upsert-payment/upsert-payment.component';
-import {ReactiveFormsModule} from '@angular/forms';
+import {ReactiveFormsModule, FormsModule} from '@angular/forms';
 import {PaymentFieldsContainer} from '@app/features/settings/payments/payment-fields/payment-fields.container';
 import {PaymentFieldsComponent} from '@app/features/settings/payments/payment-fields/payment-fields.component';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {HttpClientModule} from '@angular/common/http';
 import {RouterModule} from '@angular/router';
+import {BankSearchSelectModule} from '@app/components/bank-search/bank-search-select.module';
 
 describe('PaymentComponent', () => {
   let component: PaymentsComponent;
@@ -48,6 +50,9 @@ describe('PaymentComponent', () => {
         MatInputModule,
         RefObjectSelectModule,
         HttpClientModule,
+        BankSearchSelectModule,
+        MatSelectModule,
+        FormsModule,
         RouterModule.forRoot([])
       ]
     })

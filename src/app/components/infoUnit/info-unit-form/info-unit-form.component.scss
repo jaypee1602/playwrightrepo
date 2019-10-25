@@ -150,3 +150,21 @@
     padding: 0 10px 5px;
   }
 }
+
+.panel-no-toggle {
+  .mat-expansion-panel-header-title {
+    .mat-raised-button {
+      margin-right: 3px;
+    }
+    h5 {
+      flex: none;
+    }
+  }
+}
+
+.panel-info {
+  display: flex;
+  flex: 1;
+  padding: 0 20px;
+  justify-content: space-around;
+}

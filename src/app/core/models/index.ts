@@ -9,3 +9,5 @@ export * from './journalEntry.model';
 export * from './balanceSheet.model';
 export * from './account.model';
 export * from './paging.model';
+export * from './paymentAccount.model';
+export * from './bank.model';

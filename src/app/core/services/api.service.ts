@@ -6,7 +6,18 @@ import {Observable, zip} from 'rxjs';
 import {map} from 'rxjs/operators';
 import * as AuthSelectors from '@app/core/store/auth/auth.selectors';
 import {environment} from '../../../environments/environment';
-import {RefObject, Category, InformationUnit, Partner, Workspace, User, NodeTypeIds, JournalEntry, Account } from '@app/core/models';
+import {
+  RefObject,
+  Category,
+  InformationUnit,
+  Partner,
+  Workspace,
+  User,
+  NodeTypeIds,
+  JournalEntry,
+  Account,
+  Bank
+} from '@app/core/models';
 import {LOCALE_CATEGORIES, BASE_ASSET_URL} from '../../constants';
 
 @Injectable({
@@ -69,6 +80,11 @@ export class ApiService {
     return this.http.get<InformationUnit>(environment.api.informationUnitsApi, httpOptions).pipe(
       map((data: any) => data.informationUnits)
     );
+  }
+
+  getInformationUnitById(id) {
+    return this.http.get<InformationUnit>(environment.api.informationUnitsApi + '/' + id)
+      .pipe(map((data: any) => data.informationUnit));
   }
 
   getFileDataStreamUrl(id: string | number) {
@@ -256,12 +272,19 @@ export class ApiService {
     return this.http.get<any>(environment.api.paymentAccountsApi + '/' + paymentAccountId + '/transactions', httpOptions);
   }
 
-  importBank(refObjectId, bankId) {
-    return this.http.post<any>(environment.api.banksApi + '/import', {refObjectId, bankId});
+  importBank(refObjectId: number, bankId: number, accountTypeIds: number[]) {
+    return this.http.post<any>(environment.api.banksApi + '/import', {refObjectId, bankId, accountTypeIds});
   }
 
   getBankData(id) {
     return this.http.get<any>(environment.api.banksApi + '/callback/' + id);
+  }
+
+  searchBanks(searchText: string) {
+    const params = new HttpParams().append('searchText', searchText);
+    return this.http.get<{results: Bank[]}>(environment.api.banksApi + '/search', { params }).pipe(
+      map(data => data.results)
+    );
   }
 
   createMatching(matchObj) {

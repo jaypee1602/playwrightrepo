@@ -14,6 +14,7 @@ import {ReactiveFormsModule} from '@angular/forms';
 import {CostCenterSelectModule} from '@app/components/cost-center-select/cost-center-select.module';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {AccountsSelectModule} from '@app/components/accounts-select/accounts-select.module';
+import {NumberInputModule} from '@app/components/number-input/number-input.module';
 
 describe('DetailsRegistrationFormComponent', () => {
   let component: DetailsRegistrationFormComponent;
@@ -34,7 +35,8 @@ describe('DetailsRegistrationFormComponent', () => {
         MatNativeDateModule,
         CostCenterSelectModule,
         MatProgressSpinnerModule,
-        AccountsSelectModule
+        AccountsSelectModule,
+        NumberInputModule
       ]
     })
       .compileComponents();

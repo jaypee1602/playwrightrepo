@@ -5,7 +5,7 @@ import { JournalEntriesGridComponent } from './journal-entries-grid/journalEntri
 import { PositionsGridComponent } from './positions-grid/positions-grid.component';
 import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { ManualBookingFormModule } from '@app/components/forms/manual-booking-form/manual-booking-form.module';
-import { MatIconModule, MatTableModule, MatCardModule } from '@angular/material';
+import { MatIconModule, MatTableModule, MatCardModule, MatButtonModule } from '@angular/material';
 
 @NgModule({
   declarations: [
@@ -19,7 +19,8 @@ import { MatIconModule, MatTableModule, MatCardModule } from '@angular/material'
     ManualBookingFormModule,
     MatIconModule,
     MatTableModule,
-    MatCardModule
+    MatCardModule,
+    MatButtonModule
   ]
 })
 export class ManualBookingModule { }

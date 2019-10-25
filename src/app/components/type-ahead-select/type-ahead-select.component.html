@@ -1,0 +1,21 @@
+<div *ngIf="_formGroup">
+  <mat-form-field class="full-width-field">
+    <mat-label>{{label}}</mat-label>
+    <input
+      matInput
+      type="text"
+      autocomplete="off"
+      [placeholder]="placeholder"
+      [(ngModel)]="searchString"
+      (ngModelChange)="handleSearchChange()"
+      [matAutocomplete]="auto"
+    >
+    <mat-autocomplete [displayWith]="displayFn" panelWidth="30" (optionSelected)="selectItem($event.option.value)" #auto="matAutocomplete">
+      <mat-option *ngFor="let item of _items" [value]="item">
+        <div class="option-item-name">{{displayFn(item)}}</div>
+      </mat-option>
+    </mat-autocomplete>
+    <mat-spinner *ngIf="isLoading" [diameter]="20" class="spinner"></mat-spinner>
+  </mat-form-field>
+</div>
+

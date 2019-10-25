@@ -46,6 +46,7 @@ export class UnifiedProcessViewComponent implements OnInit {
     private confirmDialogService: ConfirmDialogService,
     private notificationService: NotificationService
   ) {
+    this.store.dispatch(actions.loadInformationUnits());
     this.informationUnits$ = store.select(getInformationUnits);
     this.isLoading$ = store.select(getIsLoading);
     this.refObjects$ = this.store.select(getRefObjectsAll);
@@ -64,7 +65,6 @@ export class UnifiedProcessViewComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.store.dispatch(actions.loadInformationUnits());
   }
 
   handleInitJournalEntries(selectedInfoUnit) {

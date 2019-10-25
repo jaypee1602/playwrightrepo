@@ -10,7 +10,7 @@ import {
   getTransactionsAll,
   getTransactionsIsLoading
 } from '@app/core/entities';
-import * as actions from './matching.actions';
+import * as actions from '../bank-accounting.actions';
 import {TransactionsActions} from '@app/core/entities/transactions';
 import {TransactionsGridComponent} from '../transactions/transactions-grid/transactions-grid.component';
 import {InfoUnitGridComponent} from '@app/components/infoUnit/info-unit-grid/info-unit-grid.component';

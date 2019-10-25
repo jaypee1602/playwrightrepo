@@ -32,8 +32,7 @@
     </ng-container>
 
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let journalEntrie; columns: displayedColumns"
-        class="table-row"></tr>
+    <tr mat-row *matRowDef="let journalEntrie; columns: displayedColumns"></tr>
 </table>
 <mat-card *ngIf="!dataSource?.data.length">
     <mat-card-content class="text-center">

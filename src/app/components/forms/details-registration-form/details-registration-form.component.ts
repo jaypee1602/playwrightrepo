@@ -55,11 +55,13 @@ export class DetailsRegistrationFormComponent implements OnInit {
 
       this._formGroup.get('positions').valueChanges
         .subscribe(value => {
-          this.summ = value.reduce((summ, {netto, ust}) => {
-            return {
-              netto: summ.netto + netto,
-              ust: summ.ust + ust
+          this.summ = value.reduce((initSumm, {netto, ust}) => {
+            const summ = {
+              netto: initSumm.netto + netto,
+              ust: initSumm.ust + ust
             };
+            this.onChangeNetto.emit(summ.netto);
+            return summ;
           }, {netto: 0, ust: 0});
         });
     }
@@ -83,7 +85,8 @@ export class DetailsRegistrationFormComponent implements OnInit {
 
   @Input() isLoading: boolean;
 
-  @Output() onDeleteJournalEntry = new EventEmitter<any>();
+  @Output() onDeleteJournalEntry = new EventEmitter<number>();
+  @Output() onChangeNetto = new EventEmitter<number>();
 
   setDefaultCost(cost, name) {
     if (!cost) {

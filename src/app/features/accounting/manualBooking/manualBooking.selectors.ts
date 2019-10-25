@@ -1,7 +1,5 @@
-import { errorMessage } from './../../../core/store/auth/auth.selectors';
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 import { ManualBookingState } from './manualBooking.reducer';
-import { getInfoUnitsEntities } from '@app/core/entities';
 
 export const getManualBookingState = createFeatureSelector<ManualBookingState>(
   'manualBooking'
