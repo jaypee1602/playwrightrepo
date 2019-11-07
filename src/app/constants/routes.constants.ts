@@ -6,6 +6,8 @@ export const routesList = {
   bankAccounting: 'bank-accounting',
   partners: 'partners',
   payments: 'payments',
+  cashBooks: 'cashbooks',
+  cashBookDetails: 'cashbook-details',
   refObjects: 'refobjects',
   transactions: 'transactions',
   manualBooking: 'manual-booking',

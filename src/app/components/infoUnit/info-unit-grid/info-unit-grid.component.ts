@@ -7,31 +7,12 @@ import {
 import {InformationUnit, RefObject} from '@app/core/models';
 import {UtilsService} from '@app/core/services';
 import {SelectionModel} from '@angular/cdk/collections';
-
-import { MomentDateAdapter } from '@angular/material-moment-adapter';
-import { MatTableDataSource, DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material';
-
-
-export const DATE_FORMATS = {
-  parse: {
-    dateInput: 'DD.MM.YYYY',
-  },
-  display: {
-    dateInput: 'DD.MM.YYYY',
-    monthYearLabel: 'MMM YYYY',
-    dateA11yLabel: 'LL',
-    monthYearA11yLabel: 'MMMM YYYY',
-  },
-};
+import {MatTableDataSource} from '@angular/material';
 
 @Component({
   selector: 'do-infounit-grid',
   templateUrl: './info-unit-grid.component.html',
   styleUrls: ['./info-unit-grid.component.scss'],
-  providers: [
-    {provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE]},
-    {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
-  ]
 })
 export class InfoUnitGridComponent {
 
@@ -122,14 +103,11 @@ export class InfoUnitGridComponent {
   }
 
   getRefObjectName(id) {
-    if (id) {
-      const refObject = this.refObjects && this.refObjects.find(item => item.id === id);
-      return refObject ? refObject.name ? refObject.name : refObject.firstName + ' ' + refObject.lastName : null;
-    }
+    return this.utilsService.getRefObjectName(id, this.refObjects);
   }
 
-  stringToDateFormatter(dateString: string): string {
-    return this.utilsService.stringToDateFormatter(dateString);
+  stringToDateFormatter(date: string): string {
+    return this.utilsService.stringToDateFormatter(date);
   }
 
   /** Whether the number of selected elements matches the total number of rows. */

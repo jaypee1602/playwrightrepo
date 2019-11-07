@@ -1,5 +1,5 @@
-import {Observable} from 'rxjs';
-import {Component, OnInit, ViewChild} from '@angular/core';
+import {Observable, Subscription} from 'rxjs';
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {InformationUnit, Partner} from '@app/core/models';
@@ -24,7 +24,7 @@ import {PartnersActions} from '@app/core/entities/partners';
   templateUrl: './unifiedProcessView.component.html',
   styleUrls: ['./unifiedProcessView.component.scss']
 })
-export class UnifiedProcessViewComponent implements OnInit {
+export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   informationUnits$: Observable<InformationUnit[]>;
   refObjects$: Observable<RefObject[]>;
   selectedInfoUnit: InformationUnit;
@@ -36,6 +36,8 @@ export class UnifiedProcessViewComponent implements OnInit {
   isLoadingAccounts$: Observable<boolean>;
   copyDetailsForm: any;
   partners$: Observable<Partner[]>;
+
+  private subscription: Subscription = new Subscription();
 
   @ViewChild(InfoUnitFormComponent, {static: false})
   private infoUnitForm: InfoUnitFormComponent;
@@ -52,9 +54,9 @@ export class UnifiedProcessViewComponent implements OnInit {
     this.refObjects$ = this.store.select(getRefObjectsAll);
     this.partners$ = this.store.select(getPartnersAll);
     store.dispatch(PartnersActions.PartnersLoad());
-    store.select(getAccounts).subscribe(accounts => this.accounts = accounts);
-    store.select(getCopyDetailsForm).subscribe(copyDetailsForm => this.copyDetailsForm = copyDetailsForm);
-    store.select(getSelectedInformationUnit).subscribe(selectedInfoUnit => {
+    const accountsSubscription = store.select(getAccounts).subscribe(accounts => this.accounts = accounts);
+    const copyDetailsFormSubscription = store.select(getCopyDetailsForm).subscribe(copyDetailsForm => this.copyDetailsForm = copyDetailsForm);
+    const selectedInfoUnitSubscription = store.select(getSelectedInformationUnit).subscribe(selectedInfoUnit => {
       this.selectedInfoUnit = selectedInfoUnit;
       if (this.selectedInfoUnit) {
         this.handleInitJournalEntries(selectedInfoUnit);
@@ -62,6 +64,7 @@ export class UnifiedProcessViewComponent implements OnInit {
       }
     });
     this.journalEntries$ = store.select(getJournalEntries);
+    this.subscription.add(selectedInfoUnitSubscription).add(accountsSubscription).add(copyDetailsFormSubscription);
   }
 
   ngOnInit() {
@@ -133,5 +136,10 @@ export class UnifiedProcessViewComponent implements OnInit {
   onSelectRefObject(refObjectId) {
     this.store.dispatch(actions.loadAccounts({refObjectId}));
     this.isLoadingAccounts$ = this.store.select(getIsLoadingAccounts);
+  }
+
+  ngOnDestroy() {
+    this.store.dispatch(actions.selectInformationUnit({id: null}));
+    this.subscription.unsubscribe();
   }
 }

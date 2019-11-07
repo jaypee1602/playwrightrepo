@@ -9,7 +9,7 @@ import {FormGroup} from '@angular/forms';
 })
 export class RefObjectSelectComponent implements OnInit {
 
-  _selectedId: number;
+  _selectedId: number | string;
   _refObjects: RefObject[] = [];
 
   @Input() set refObjects(refObjects: RefObject[]) {
@@ -22,9 +22,9 @@ export class RefObjectSelectComponent implements OnInit {
     }
   }
 
-  @Input() set selectedId(id: number) {
+  @Input() set selectedId(id: number | string) {
+    this._selectedId = id;
     if (id) {
-      this._selectedId = id;
       // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
       setTimeout(() => this.selectRefObject(this._selectedId), 10);
     }

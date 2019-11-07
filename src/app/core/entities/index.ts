@@ -11,6 +11,7 @@ import {PartnersActions, PartnersReducer, PartnersState, PartnersEffects, Partne
 import {UsersActions, UsersReducer, UsersState, UsersEffects, UsersSelectors} from './users';
 import {PaymentsActions, PaymentsReducer, PaymentsState, PaymentsEffects, PaymentsSelectors} from './payments';
 import {TransactionsActions, TransactionsReducer, TransactionsState, TransactionsEffects, TransactionsSelectors} from './transactions';
+import {CashBooksActions, CashBooksReducer, CashBooksState, CashBooksEffects, CashBooksSelectors} from './cashBooks';
 
 export interface EntityState {
   categories: CategoriesState;
@@ -20,6 +21,7 @@ export interface EntityState {
   users: UsersState;
   payments: PaymentsState;
   transactions: TransactionsState;
+  cashBooks: CashBooksState;
 }
 
 export function EntityReducer(state: EntityState, action: Action) {
@@ -30,7 +32,8 @@ export function EntityReducer(state: EntityState, action: Action) {
     partners: PartnersReducer,
     users: UsersReducer,
     payments: PaymentsReducer,
-    transactions: TransactionsReducer
+    transactions: TransactionsReducer,
+    cashBooks: CashBooksReducer
   })(state, action);
 }
 
@@ -41,7 +44,8 @@ export const EntityEffects = [
   PartnersEffects,
   UsersEffects,
   PaymentsEffects,
-  TransactionsEffects
+  TransactionsEffects,
+  CashBooksEffects
 ];
 
 export const EntityActions = {
@@ -51,7 +55,8 @@ export const EntityActions = {
   PartnersActions,
   UsersActions,
   PaymentsActions,
-  TransactionsActions
+  TransactionsActions,
+  CashBooksActions
 };
 
 export const getEntityState = createFeatureSelector<EntityState>('entity');
@@ -120,3 +125,9 @@ export const getTransactionsState = createSelector(getEntityState, (state: Entit
 export const getTransactionsAll = createSelector(getTransactionsState, TransactionsSelectors.selectAll);
 export const getTransactionsIsLoading = createSelector(getTransactionsState, state => state.isLoading);
 export const getPaging = createSelector(getTransactionsState, state => state.paging);
+
+// --- Users ---
+export const getCashBooksState = createSelector(getEntityState, (state: EntityState) => state.cashBooks);
+
+export const getCashBooksAll = createSelector(getCashBooksState, CashBooksSelectors.selectAll);
+export const getCashBooksIsLoading = createSelector(getCashBooksState, state => state.isLoading);

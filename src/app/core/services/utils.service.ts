@@ -19,6 +19,13 @@ export class UtilsService {
     }
   }
 
+  getRefObjectName(id, refObjects) {
+    if (id) {
+      const refObject = refObjects && refObjects.find(item => item.id === id);
+      return refObject ? refObject.name ? refObject.name : refObject.firstName + ' ' + refObject.lastName : null;
+    }
+  }
+
   compareObjects(value, other) {
     // Get the value type
     const type = Object.prototype.toString.call(value);

@@ -1,0 +1,37 @@
+<div *ngIf="formGroup" [formGroup]="formGroup">
+  <div class="row">
+    <div class="col-sm-6" *ngIf="cashBooks && cashBooks.length">
+      <mat-form-field class="full-width-field">
+        <mat-label>Kassenbücher</mat-label>
+        <mat-select (selectionChange)="onSelectCashBook.emit($event.value)" formControlName="cashBookId">
+          <mat-option *ngFor="let cashBook of cashBooks" [value]="cashBook.id">
+            {{cashBook.name}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="col-sm-6">
+      <mat-form-field class="full-width-field">
+        <mat-label>Buchungtext</mat-label>
+        <input matInput formControlName="bookingText">
+      </mat-form-field>
+    </div>
+    <div class="col-sm-3">
+      <mat-form-field class="full-width-field">
+        <mat-label>Betrag</mat-label>
+        <do-number-input
+          decimal="true"
+          formControlName="amount"
+        ></do-number-input>
+      </mat-form-field>
+    </div>
+    <div class="col-sm-3">
+      <mat-form-field class="full-width-field">
+        <input matInput [matDatepicker]="datePicker" placeholder="Datum" formControlName="date">
+        <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
+        <mat-datepicker #datePicker></mat-datepicker>
+      </mat-form-field>
+    </div>
+  </div>
+</div>
+

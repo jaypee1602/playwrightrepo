@@ -5,6 +5,7 @@ import {
 } from '@ngrx/store';
 import {environment} from '../../../environments/environment';
 
+import * as AuthActions from './auth/auth.actions';
 import * as auth from './auth';
 import * as workspace from './workspace';
 import * as app from './app';
@@ -39,6 +40,9 @@ export function debug(reducer: ActionReducer<any>): ActionReducer<any> {
   return (state: State, action: any) => {
     console.log('state', state);
     console.log('action', action);
+    if (action.type === AuthActions.logout.type) {
+      state = undefined;
+    }
     return reducer(state, action);
   };
 }

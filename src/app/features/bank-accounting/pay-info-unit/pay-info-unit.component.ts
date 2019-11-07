@@ -25,7 +25,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute
   ) {
     this.refObjects$ = this.store.select(getRefObjectsAll);
-    this.isLoading$ = store.select(getIsLoadingInfoUnit)
+    this.isLoading$ = store.select(getIsLoadingInfoUnit);
     store.select(getInfoUnitForPay).subscribe(infoUnit => this.infoUnit = infoUnit);
     const routeSubscription = this.route.queryParams.subscribe( params => {
       if (params.id) {

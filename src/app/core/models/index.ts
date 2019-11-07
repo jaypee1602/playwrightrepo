@@ -11,3 +11,5 @@ export * from './account.model';
 export * from './paging.model';
 export * from './paymentAccount.model';
 export * from './bank.model';
+export * from './cashBook.model';
+export * from './cashBookTransaction.model';
