@@ -122,6 +122,7 @@ button:focus {
 .mat-table {
   width: 100%;
   border-collapse: separate;
+  .mat-column-cancelColumn,
   .mat-column-deleteColumn,
   .mat-column-editColumn {
     text-align: center;
@@ -129,12 +130,12 @@ button:focus {
     .mat-icon-button {
       width: 30px;
       height: 30px;
-      line-height: 30px;
+      line-height: 0;
     }
 
     .mat-icon {
       font-size: 19px;
-      line-height: 19px;
+      line-height: 1;
       width: 19px;
       height: 19px;
     }

@@ -21,12 +21,13 @@
       <h4>Transaktionen</h4>
     </div>
     <div class="column-body has-table">
-      <do-transactions-grid
+      <do-cashbook-transactions-grid
         class="table-component"
         *ngIf="!(isLoading$ | async)"
         [transactions]="transactions$ | async"
-        [cashBooks]="cashBooks$ | async">
-      </do-transactions-grid>
+        [cashBooks]="cashBooks$ | async"
+        (onCancelTransaction)="cancelTransaction($event)">
+      </do-cashbook-transactions-grid>
       <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
     </div>
   </div>
