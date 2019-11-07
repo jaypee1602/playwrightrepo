@@ -5,8 +5,8 @@ import {ButtonModule} from '@app/components/button/button.module';
 import {ForwardDialogComponent} from './forward-dialog/forward-dialog.component';
 import {MatButtonModule, MatDialogModule} from '@angular/material';
 import {ReactiveFormsModule} from '@angular/forms';
-import {CommentFormModule} from '@app/components/forms/comment-form/comment-form.module';
 import {UsersSelectModule} from '@app/components/users-select/users-select.module';
+import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
 
 @NgModule({
   declarations: [
@@ -22,7 +22,7 @@ import {UsersSelectModule} from '@app/components/users-select/users-select.modul
     MatDialogModule,
     MatButtonModule,
     ButtonModule,
-    CommentFormModule,
+    TextareaFieldModule,
     UsersSelectModule
   ],
   exports: [

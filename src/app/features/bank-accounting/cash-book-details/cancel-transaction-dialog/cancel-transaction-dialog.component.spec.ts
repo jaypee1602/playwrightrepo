@@ -1,8 +1,8 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {CancelTransactionDialogComponent} from './cancel-transaction-dialog.component';
-import {CommentFormModule} from '@app/components/forms/comment-form/comment-form.module';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
 
 describe('CancelTransactionDialogComponent', () => {
   let component: CancelTransactionDialogComponent;
@@ -13,7 +13,7 @@ describe('CancelTransactionDialogComponent', () => {
       declarations: [CancelTransactionDialogComponent],
       imports: [
         BrowserAnimationsModule,
-        CommentFormModule
+        TextareaFieldModule
       ]
     })
       .compileComponents();
