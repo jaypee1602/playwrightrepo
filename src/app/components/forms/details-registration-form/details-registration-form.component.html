@@ -95,9 +95,8 @@
             <div class="col-sm-2" [formGroup]="position.controls.taxRate">
               <mat-form-field class="full-width-field">
                 <mat-label>USt %</mat-label>
-                <mat-select (selectionChange)="changeTaxRate($event.source.value, i)" [(value)]="position.controls.taxRate.get('id').value" formControlName="id">
-                  <mat-option>None</mat-option>
-                  <mat-option *ngFor="let tax of taxList" [value]="tax.id">
+                <mat-select (selectionChange)="changeTaxRate($event.source.value, i)" [(value)]="position.controls.taxRate.get('account').value" formControlName="account">
+                  <mat-option *ngFor="let tax of taxList" [value]="tax.account">
                     {{tax.name}}
                   </mat-option>
                 </mat-select>

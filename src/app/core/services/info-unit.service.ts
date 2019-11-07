@@ -51,17 +51,22 @@ export class InfoUnitService {
   }
 
   handleJournalEntries(infoUnit, journalEntries, partnerId, status) {
-    if (status === 200 && (journalEntries.isFormChangedAndValid || (infoUnit.refObjectId !== journalEntries.value[0].refObjectId))) {
-      journalEntries.value.forEach(item => item.creditPositions[0].account = partnerId);
-      const journalEntryIds = journalEntries.value.filter(item => item.id).map(item => item.id);
+    if (status === 200 && ((journalEntries.isFormChanged && (infoUnit.refObjectId === journalEntries.value[0].refObjectId)) ||
+      (infoUnit.refObjectId !== journalEntries.value[0].refObjectId))) {
+      const filteredJournalEntries = journalEntries.value.filter(item => item.debitPositions[0].account && item.debitPositions[0].amount);
+      filteredJournalEntries.forEach(item => {
+        item.creditPositions[0].account = partnerId;
+        item.refObjectId = infoUnit.refObjectId;
+      });
+      const journalEntryIds = filteredJournalEntries.filter(item => item.id).map(item => item.id);
       if (journalEntryIds && journalEntryIds.length) {
         return this.deleteJournalEntries(infoUnit.id, journalEntryIds).pipe(
-          concatMap(() => this.createJournalEntries(infoUnit.id, journalEntries.value).pipe(
+          concatMap(() => this.createJournalEntries(infoUnit.id, filteredJournalEntries).pipe(
             concatMap(() => this.save({...infoUnit, partnerId, status}))
           ))
         );
       } else {
-        return this.createJournalEntries(infoUnit.id, journalEntries.value).pipe(
+        return this.createJournalEntries(infoUnit.id, filteredJournalEntries).pipe(
           concatMap(() => this.save({...infoUnit, partnerId, status}))
         );
       }
