@@ -1,0 +1,49 @@
+:host {
+  .comments-container {
+    list-style: none;
+    padding: 0;
+    max-height: 55vh;
+    overflow: scroll;
+    li {
+      display: flex;
+      flex-flow: column;
+      padding: .5em;
+      position: relative;
+      background-color: none;
+      &:not(:last-child)::after {
+        border-bottom: 1px dotted rgba(80, 80, 80, .3);
+        content: '';
+        display: block;
+        position: absolute;
+        height: 2px;
+        width: 100%;
+        bottom: 0px;
+        right: 0;
+        left: 0;
+      }
+      .remove-btn {
+        display: none;
+        font-size: 1.2em;
+        width: 1.2em;
+        opacity: .7;
+        transition: opacity .5s;
+        &:hover {
+          opacity: 1;
+        }
+      }
+      &:hover {
+        .remove-btn {
+          display: block;
+          position: absolute;
+          cursor: pointer;
+          top: 5px;
+          right: 5px;
+        }
+      }
+    }
+    .username {
+      font-size: .8em;
+      color: #555;
+    }
+  }
+}

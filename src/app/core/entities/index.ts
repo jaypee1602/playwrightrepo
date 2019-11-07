@@ -108,6 +108,8 @@ export const getUsersState = createSelector(getEntityState, (state: EntityState)
 
 export const getUsersAll = createSelector(getUsersState, UsersSelectors.selectAll);
 export const getUsersIsLoading = createSelector(getUsersState, state => state.isLoading);
+export const getMyUserIsLoading = createSelector(getUsersState, state => state.myUserIsLoading);
+export const getMyUser = createSelector(getUsersState, state => state.myUser);
 
 
 // --- Payments ---

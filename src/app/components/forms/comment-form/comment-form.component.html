@@ -5,7 +5,15 @@
             #autosize="cdkTextareaAutosize"
             cdkAutosizeMinRows="1"
             cdkAutosizeMaxRows="5"
-            [formControl]="note"
-            (input)="onCommentChange.emit($event)">
+            [disabled]="isSending"
+            [(ngModel)]="note">
   </textarea>
+  <button
+    mat-icon-button
+    matSuffix
+    [disabled]="!note || isSending"
+    (click)="send()"
+    [attr.aria-label]="'Send'">
+      <mat-icon>send</mat-icon>
+  </button>
 </mat-form-field>

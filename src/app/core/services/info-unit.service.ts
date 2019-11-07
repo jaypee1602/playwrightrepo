@@ -81,12 +81,6 @@ export class InfoUnitService {
     return api$;
   }
 
-  comment({id}, note) {
-    const api$ = this.apiService.commentInfoUnit(id, note).pipe(share());
-    api$.subscribe(response => this.store.dispatch(InfoUnitsActions.InfoUnitUpdate({infoUnit: response})));
-    return api$;
-  }
-
   deleteJournalEntry(entryId, infoUnitId?) {
     const api$ = this.apiService.deleteJournalEntry(entryId);
     api$.subscribe(() => this.store.dispatch(unifiedProcessViewActions.deleteJournalEntry({infoUnitId, entryId})));

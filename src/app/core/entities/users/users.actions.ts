@@ -15,6 +15,25 @@ export const UsersLoadFail = createAction(
   props<{ error: any }>()
 );
 
+export const MyUserLoad = createAction(
+  '[My User API] Load '
+);
+
+export const MyUserLoadSuccess = createAction(
+  '[My User API] Loaded Successfully',
+  props<{ user: User }>()
+);
+
+export const MyUserLoadFail = createAction(
+  '[My User API] Loaded Failed',
+  props<{ error: any }>()
+);
+
 export const UsersActions = {
-  UsersLoad, UsersLoadSuccess, UsersLoadFail
+  UsersLoad,
+  UsersLoadSuccess,
+  UsersLoadFail,
+  MyUserLoad,
+  MyUserLoadSuccess,
+  MyUserLoadFail
 };
