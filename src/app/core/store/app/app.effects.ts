@@ -43,7 +43,8 @@ export class AppEffects {
   appFailNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(
       FileUploadActions.uploadFilesFail, EntityActions.PartnersActions.UpsertPartnerFail, EntityActions.PartnersActions.DeletePartnerFail,
-      BankAccountingActions.createMatchingFail, UnifiedProcessViewActions.loadAccountsFail, EntityActions.RefObjActions.DeleteRefObjectFail
+      BankAccountingActions.createMatchingFail, UnifiedProcessViewActions.loadAccountsFail, EntityActions.RefObjActions.DeleteRefObjectFail,
+      EntityActions.CashBooksActions.UpsertCashBookFail
     ),
     map(({error}: any) => error),
     tap(errorData => this.notificationService.open(

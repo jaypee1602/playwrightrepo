@@ -1,0 +1,48 @@
+<table mat-table [dataSource]="dataSource" multiTemplateDataRows>
+
+  <!-- Name Column -->
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef>Name</th>
+    <td mat-cell *matCellDef="let element"> {{element?.name}} </td>
+  </ng-container>
+
+  <!-- Currency Column -->
+  <ng-container matColumnDef="currency">
+    <th mat-header-cell *matHeaderCellDef>Währung</th>
+    <td mat-cell *matCellDef="let element"> {{element?.currency}} </td>
+  </ng-container>
+
+  <!-- RefObject Column -->
+  <ng-container matColumnDef="refObjectId">
+    <th mat-header-cell *matHeaderCellDef>Bezug</th>
+    <td mat-cell *matCellDef="let element" class="column-width"> {{getRefObjectName(element?.refObjectId)}} </td>
+  </ng-container>
+
+  <!-- View Column -->
+  <ng-container matColumnDef="viewColumn">
+    <th mat-header-cell *matHeaderCellDef>Aussicht</th>
+    <td mat-cell *matCellDef="let cashBook">
+      <button mat-icon-button routerLink="/bank-accounting/cashbook-details" [queryParams]="{id: cashBook.id}">
+        <mat-icon>remove_red_eye</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <!-- Edit Column -->
+  <ng-container matColumnDef="editColumn">
+    <th mat-header-cell *matHeaderCellDef>Edit</th>
+    <td mat-cell *matCellDef="let cashBook">
+      <button mat-icon-button (click)="onSelectCashBook(cashBook)">
+        <mat-icon>edit</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+  <tr mat-row *matRowDef="let cashBook; columns: displayedColumns"
+      class="table-row"
+      [class.selected]="cashBook.id === selectedRowIndex"></tr>
+</table>
+<div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length">
+  No Records Found!
+</div>

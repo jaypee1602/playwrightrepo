@@ -16,7 +16,9 @@ import {
   NodeTypeIds,
   JournalEntry,
   Account,
-  Bank
+  Bank,
+  CashBook,
+  CashBookTransaction
 } from '@app/core/models';
 import {LOCALE_CATEGORIES, BASE_ASSET_URL} from '../../constants';
 
@@ -269,7 +271,7 @@ export class ApiService {
       httpParams = httpParams.append('size', size.toString());
     }
     const httpOptions = {params: httpParams};
-    return this.http.get<any>(environment.api.paymentAccountsApi + '/' + paymentAccountId + '/transactions', httpOptions);
+    return this.http.get<any>(environment.api.paymentAccountsApi + '/bankAccount/' + paymentAccountId + '/transactions', httpOptions);
   }
 
   importBank(refObjectId: number, bankId: number, accountTypeIds: number[]) {
@@ -289,6 +291,36 @@ export class ApiService {
 
   createMatching(matchObj) {
     return this.http.post<any>(environment.api.matchingApi, matchObj);
+  }
+
+  getCashBooks() {
+    return this.http.get<CashBook[]>(environment.api.paymentAccountsApi + '/cashbooks')
+      .pipe(map((data: any) => data.paymentAccounts));
+  }
+
+  upsertCashBook(cashBook): Observable<CashBook> {
+    return cashBook.id ? this.updateCashBook(cashBook) : this.createCashBook(cashBook);
+  }
+
+  createCashBook(cashBook): Observable<CashBook> {
+    return this.http.post<CashBook>(environment.api.paymentAccountsApi + '/cashbooks', cashBook)
+      .pipe(map((data: any) => data.paymentAccount));
+  }
+
+  updateCashBook(cashBook) {
+    return this.http.put<CashBook>(environment.api.paymentAccountsApi + '/cashbooks/' + cashBook.id, cashBook)
+      .pipe(map((data: any) => data.paymentAccount));
+  }
+
+  createCashBookTransaction(transaction, cashBookId) {
+    return this.http.post<CashBookTransaction>
+    (environment.api.paymentAccountsApi + '/cashbooks/' + cashBookId + '/transactions', transaction)
+      .pipe(map((data: any) => data.transaction));
+  }
+
+  getCashBookTransactions(cashBookId) {
+    return this.http.get<any>(environment.api.paymentAccountsApi + '/cashbooks/' + cashBookId + '/transactions')
+      .pipe(map((data: any) => data.transactions));
   }
 }
 

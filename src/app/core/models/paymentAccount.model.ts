@@ -18,5 +18,5 @@ export interface PaymentAccount {
   overdraftLimit: number;
   availableFunds: number;
   new: boolean;
-  bic?: number;
+  bic: number;
 }

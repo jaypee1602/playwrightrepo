@@ -1,0 +1,58 @@
+<div class="row full-height">
+  <div class="col-sm-12 col-md-6 col-lg-12 column">
+    <div class="column-head flex-h-center" [formGroup]="formGroup">
+      <do-cash-book-fields [formGroup]="formGroup" class="col-sm-9"></do-cash-book-fields>
+      <button mat-raised-button (click)="createCashBook()" class="button-ml" [disabled]="formGroup.invalid">
+        Create Cash Book
+      </button>
+    </div>
+
+    <div class="column-body" *ngIf="(cashBooks$ | async).length">
+      <div class="row full-height overflow-hidden">
+        <div class="col-sm-6 full-height col-flex">
+          <div class="column-head flex-h-center">
+            <h4>CashBooks list</h4>
+          </div>
+          <div class="column-body has-table">
+            <div class="filter">
+              <div>
+                <span class="filter-label">Filter cash books by reference object:</span>
+                <do-ref-object-select-container
+                  class="inline-select"
+                  [selectedId]="selectedId"
+                  (onSelectRefObject)="onSelectRefObjectFilter($event)">
+                </do-ref-object-select-container>
+              </div>
+              <div class="text-right">
+                <small><a href (click)="clearFilters($event)">Clear filters</a></small>
+              </div>
+            </div>
+            <do-cash-books-grid
+              class="table-component"
+              *ngIf="!(isLoading$ | async)"
+              [cashBooks]="cashBooks$ | async"
+              [refObjects]="refObjects$ | async"
+              [filter]="filterCashBooksValue"
+              (onSelectCashBookForEdit)="onSelectCashBookForEdit($event)">
+            </do-cash-books-grid>
+            <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+          </div>
+        </div>
+        <div class="col-sm-6" *ngIf="selectedCashBook">
+          <div class="column-head">
+            <h4>Bearbeiten</h4>
+          </div>
+          <div class="column-body">
+            <div class="filter"></div>
+            <do-card-view *ngIf="!(isLoading$ | async)">
+              <do-upsert-cash-book
+                [cashBook]="selectedCashBook"
+                (onUpsertCashBook)="onUpsertCashBook($event)">
+              </do-upsert-cash-book>
+            </do-card-view>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
