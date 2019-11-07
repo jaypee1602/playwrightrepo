@@ -33,7 +33,7 @@ export class InfoUnitPauseContainer implements OnInit {
   openDialog() {
 
     if (this.isPaused) {
-      this.infoUnitService.save({...this._infoUnit, isPaused: false}).subscribe(
+      this.infoUnitService.save({id: this._infoUnit.id, isPaused: false}).subscribe(
         () => {
         },
         error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
@@ -49,7 +49,7 @@ export class InfoUnitPauseContainer implements OnInit {
     // Used nesting subscription for handling next action after error request
     dialogRef.componentInstance.onSaveClick.subscribe(
       ({note}) => {
-        this.infoUnitService.save({...this._infoUnit, note, isPaused: true}).subscribe(
+        this.infoUnitService.save({id: this._infoUnit.id, note, isPaused: true}).subscribe(
           () => {
             dialogRef.componentInstance.onSaveClick.unsubscribe();
             return dialogRef.close();

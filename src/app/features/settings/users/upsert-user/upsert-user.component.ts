@@ -37,6 +37,7 @@ export class UpsertUserComponent implements OnInit, OnDestroy {
   @Input() set users(users) {
     if (users) {
       this._users = users;
+      this.filteredUsers = this._user ? this.filteredUsers : this._users;
     }
   }
 
