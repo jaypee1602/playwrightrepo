@@ -1,5 +1,7 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
+import { BrowserModule } from '@angular/platform-browser';
+import { DndModule } from 'ngx-drag-drop';
 import {DashboardComponent} from './dashboard.component';
 import {MatBadgeModule, MatCardModule, MatPaginatorModule, MatProgressSpinnerModule, MatTableModule} from '@angular/material';
 import {ChartsModule} from 'ng2-charts';
@@ -14,7 +16,10 @@ import {TransactionsListComponent} from './transactions-widget/transactions-list
 import {SettingsRefObjModule} from '@app/features/settings/refObjects/refObjects.module';
 import {BankBalanceComponent} from './bank-balance/bank-balance.component';
 import {LiquidityComponent} from './liquidity/liquidity.component';
+import {WidgetsSelectorComponent} from './widgets-selector/widgets-selector.component';
+import {TaskManagerComponent} from './task-manager/task-manager.component';
 import {RouterModule} from '@angular/router';
+import {ButtonModule} from '@app/components/button/button.module';
 
 @NgModule({
   declarations: [
@@ -26,7 +31,10 @@ import {RouterModule} from '@angular/router';
     TransactionsWidgetComponent,
     TransactionsListComponent,
     BankBalanceComponent,
-    LiquidityComponent],
+    LiquidityComponent,
+    TaskManagerComponent,
+    WidgetsSelectorComponent
+  ],
   imports: [
     CommonModule,
     MatCardModule,
@@ -38,7 +46,10 @@ import {RouterModule} from '@angular/router';
     TransactionsModule,
     SettingsRefObjModule,
     MatPaginatorModule,
-    RouterModule
+    RouterModule,
+    BrowserModule,
+    ButtonModule,
+    DndModule
   ]
 })
 export class DashboardModule {
