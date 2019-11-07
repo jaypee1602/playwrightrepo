@@ -15,6 +15,8 @@ export class UsersSelectContainer implements OnInit {
   isLoading$: Observable<boolean>;
 
   @Input() selectedUsersId: number[];
+  @Input() label: string;
+  @Input() multiple: boolean;
 
   @Output() onSelectUsers = new EventEmitter<User>();
 

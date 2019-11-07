@@ -1,7 +1,23 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {UsersComponent} from './users.component';
-import {MatButtonModule, MatIconModule, MatMenuModule, MatRadioModule, MatSelectModule} from '@angular/material';
+import {UsersGridComponent} from './users-grid/users-grid.component';
+import {UpsertUserComponent} from './upsert-user/upsert-user.component';
+import {ReactiveFormsModule} from '@angular/forms';
+import {
+  MatButtonModule,
+  MatCheckboxModule,
+  MatDialogModule,
+  MatIconModule,
+  MatInputModule,
+  MatProgressSpinnerModule,
+  MatSelectModule,
+  MatTableModule
+} from '@angular/material';
+import {CardViewModule} from '@app/components/card-view/card-view.module';
+import {StoreModule} from '@ngrx/store';
+import * as fromStore from '@app/core/store';
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 
 describe('UsersComponent', () => {
   let component: UsersComponent;
@@ -9,13 +25,24 @@ describe('UsersComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [UsersComponent],
+      declarations: [
+        UsersComponent,
+        UsersGridComponent,
+        UpsertUserComponent
+      ],
       imports: [
-        MatMenuModule,
-        MatIconModule,
+        BrowserAnimationsModule,
+        ReactiveFormsModule,
+        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+        MatTableModule,
+        MatInputModule,
         MatButtonModule,
-        MatSelectModule,
-        MatRadioModule
+        MatIconModule,
+        MatProgressSpinnerModule,
+        CardViewModule,
+        MatCheckboxModule,
+        MatDialogModule,
+        MatSelectModule
       ]
     })
       .compileComponents();

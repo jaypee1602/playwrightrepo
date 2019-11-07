@@ -5,6 +5,7 @@ import {map} from 'rxjs/operators';
 import {logout} from '@app/core/store/auth/auth.actions';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+import {routesList} from '@app/constants';
 
 @Component({
   selector: 'do-navigation',
@@ -12,6 +13,8 @@ import {State} from '@app/core/store';
   styleUrls: ['./navigation.component.scss']
 })
 export class NavigationComponent {
+
+  routesList: any;
 
   isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset)
     .pipe(
@@ -22,6 +25,7 @@ export class NavigationComponent {
     private breakpointObserver: BreakpointObserver,
     private store: Store<State>
   ) {
+    this.routesList = routesList;
   }
 
   logout() {

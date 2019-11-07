@@ -1,0 +1,30 @@
+import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+
+import {UsersGridComponent} from './users-grid.component';
+import {MatIconModule, MatTableModule} from '@angular/material';
+
+describe('UsersGridComponent', () => {
+  let component: UsersGridComponent;
+  let fixture: ComponentFixture<UsersGridComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [UsersGridComponent],
+      imports: [
+        MatTableModule,
+        MatIconModule
+      ]
+    })
+      .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(UsersGridComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

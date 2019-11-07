@@ -34,7 +34,7 @@ export class AppEffects {
   appSuccessNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(
       FileUploadActions.uploadFilesSuccess, EntityActions.PartnersActions.DeletePartnerSuccess,
-      EntityActions.RefObjActions.DeleteRefObjectSuccess
+      EntityActions.RefObjActions.DeleteRefObjectSuccess, EntityActions.UsersActions.DeleteUserSuccess
     ),
     map(({successMessage}: any) => successMessage),
     tap(successMessage => this.notificationService.open(successMessage))
@@ -49,7 +49,9 @@ export class AppEffects {
       UnifiedProcessViewActions.loadAccountsFail,
       InfoUnitCommentActions.infoUnitCommentAddError,
       EntityActions.RefObjActions.DeleteRefObjectFail,
-      EntityActions.CashBooksActions.UpsertCashBookFail
+      EntityActions.CashBooksActions.UpsertCashBookFail,
+      EntityActions.UsersActions.UpsertUserFail,
+      EntityActions.UsersActions.DeleteUserFail
     ),
     map(({error, errorMessage}: any) => error || errorMessage),
     tap(errorData => this.notificationService.open(
