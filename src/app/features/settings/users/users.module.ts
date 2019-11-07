@@ -1,19 +1,37 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {UsersComponent} from './users.component';
-import {MatButtonModule, MatIconModule, MatMenuModule, MatRadioModule, MatSelectModule} from '@angular/material';
+import {UsersGridComponent} from './users-grid/users-grid.component';
+import {ReactiveFormsModule} from '@angular/forms';
+import {
+  MatButtonModule,
+  MatCheckboxModule,
+  MatIconModule,
+  MatInputModule,
+  MatProgressSpinnerModule,
+  MatSelectModule,
+  MatTableModule
+} from '@angular/material';
+import {CardViewModule} from '@app/components/card-view/card-view.module';
+import {UpsertUserComponent} from './upsert-user/upsert-user.component';
 
 @NgModule({
   declarations: [
-    UsersComponent
+    UsersComponent,
+    UsersGridComponent,
+    UpsertUserComponent
   ],
   imports: [
     CommonModule,
-    MatMenuModule,
-    MatIconModule,
+    ReactiveFormsModule,
+    MatTableModule,
+    MatInputModule,
     MatButtonModule,
+    MatIconModule,
+    MatProgressSpinnerModule,
+    MatCheckboxModule,
     MatSelectModule,
-    MatRadioModule
+    CardViewModule
   ],
   exports: [
     UsersComponent

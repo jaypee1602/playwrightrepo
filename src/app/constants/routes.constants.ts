@@ -13,6 +13,7 @@ export const routesList = {
   manualBooking: 'manual-booking',
   accounting: 'accounting',
   matching: 'matching',
+  usersRights: 'users-rights',
   users: 'users',
   payInfoUnit: 'pay-info-unit'
 };

@@ -11,9 +11,10 @@ export class UsersSelectComponent implements OnInit {
   @Input() users: User[];
   @Input() isLoading: boolean;
   @Input() selectedUsersId: number[];
+  @Input() label: string;
+  @Input() multiple: boolean;
 
-  @Output()
-  onSelectUsers = new EventEmitter<User>();
+  @Output() onSelectUsers = new EventEmitter<User>();
 
   constructor() {
   }

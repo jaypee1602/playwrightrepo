@@ -23,6 +23,12 @@ const reducer = createReducer(
     adapter.upsertMany(users, {...state, isLoading: false})
   ),
   on(UsersActions.UsersLoadFail, (state) => ({...state, isLoading: false})),
+  on(UsersActions.UpsertUserSuccess, (state, {user}) =>
+    adapter.upsertOne(user, {...state})
+  ),
+  on(UsersActions.DeleteUserSuccess, (state, {id}) =>
+    adapter.removeOne(id, state)
+  ),
   on(UsersActions.MyUserLoad, (state) => ({...state, myUserIsLoading: true})),
   on(UsersActions.MyUserLoadSuccess, (state, {user}) =>
     ({...state, myUser: user, myUserIsLoading: true})

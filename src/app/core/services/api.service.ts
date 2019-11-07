@@ -173,14 +173,31 @@ export class ApiService {
     );
   }
 
+  upsertUser(user): Observable<User> {
+    return user.id ? this.updateUser(user) : this.createUser(user);
+  }
+
+  createUser(user): Observable<User> {
+    return this.http.post<User>(environment.api.usersApi, user)
+      .pipe(map((data: any) => data.user));
+  }
+
+  updateUser(user): Observable<User> {
+    return this.http.put<User>(environment.api.usersApi + '/' + user.id, user)
+      .pipe(map((data: any) => data.user));
+  }
+
+  deleteUser(userId: number) {
+    return this.http.delete(environment.api.usersApi + '/' + userId);
+  }
+
   getMyUser(): Observable<User> {
     return this.http.get<User>(`${environment.api.usersApi}/me`).pipe(
       map((data: any) => data.user)
     );
   }
 
-  // TODO: fix model
-  createRefObject(refObject): Observable<any> {
+  createRefObject(refObject): Observable<RefObject> {
     return this.http.post<any>(environment.api.refObjectsApi, refObject).pipe(
       map((data: any) => data.refObject)
     );
