@@ -16,6 +16,12 @@ export class UsersEffects {
     catchError(error => of(UsersActions.UsersLoadFail({error})))
   ));
 
+  loadMyUser$ = createEffect(() => this.actions$.pipe(
+    ofType(UsersActions.MyUserLoad),
+    switchMap(() => this.apiService.getMyUser()),
+    map(user => UsersActions.MyUserLoadSuccess({user})),
+    catchError(error => of(UsersActions.MyUserLoadFail({error})))
+  ));
 
   constructor(
     private actions$: Actions,

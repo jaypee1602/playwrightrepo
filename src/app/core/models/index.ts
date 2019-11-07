@@ -13,3 +13,4 @@ export * from './paymentAccount.model';
 export * from './bank.model';
 export * from './cashBook.model';
 export * from './cashBookTransaction.model';
+export * from './infoUnitComment.model';

@@ -6,10 +6,14 @@ import {UsersActions} from './users.actions';
 
 export interface UsersState extends EntityState<User> {
   isLoading: boolean;
-};
+  myUserIsLoading: boolean;
+  myUser: User;
+}
 export const adapter: EntityAdapter<User> = createEntityAdapter<User>();
 export const initialState: UsersState = adapter.getInitialState({
-  isLoading: false
+  isLoading: false,
+  myUserIsLoading: false,
+  myUser: null,
 });
 
 const reducer = createReducer(
@@ -18,7 +22,12 @@ const reducer = createReducer(
   on(UsersActions.UsersLoadSuccess, (state, {users}) =>
     adapter.upsertMany(users, {...state, isLoading: false})
   ),
-  on(UsersActions.UsersLoadFail, (state) => ({...state, isLoading: false}))
+  on(UsersActions.UsersLoadFail, (state) => ({...state, isLoading: false})),
+  on(UsersActions.MyUserLoad, (state) => ({...state, myUserIsLoading: true})),
+  on(UsersActions.MyUserLoadSuccess, (state, {user}) =>
+    ({...state, myUser: user, myUserIsLoading: true})
+  ),
+  on(UsersActions.MyUserLoadFail, (state) => ({...state, myUserIsLoading: false}))
 );
 
 export function UsersReducer(state: UsersState, action: Action) {

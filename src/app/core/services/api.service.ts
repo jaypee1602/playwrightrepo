@@ -18,7 +18,8 @@ import {
   Account,
   Bank,
   CashBook,
-  CashBookTransaction
+  CashBookTransaction,
+  InformationUnitComment
 } from '@app/core/models';
 import {LOCALE_CATEGORIES, BASE_ASSET_URL} from '../../constants';
 
@@ -126,15 +127,19 @@ export class ApiService {
       .pipe(map((data: any) => data.informationUnit));
   }
 
-  commentInfoUnit(id: number, note: string): Observable<InformationUnit> {
-    const httpParams = new HttpParams()
-      .set('note', note);
+  commentInfoUnit(infoUnitId: number, comment: string): Observable<InformationUnitComment> {
+    return this.http.post<{ comment: InformationUnitComment}>(`${environment.api.informationUnitsApi}/${infoUnitId}/comments`, { comment })
+      .pipe(map((data: { comment: InformationUnitComment}) => data.comment));
+  }
 
-    const httpOptions = {
-      params: httpParams
-    };
-    return this.http.put<InformationUnit>(environment.api.informationUnitsApi + '/' + id, null, httpOptions)
-      .pipe(map((data: any) => data.informationUnit));
+  deleteInfoUnitComment(infoUnitId: number, commentId: number): Observable<InformationUnitComment> {
+    return this.http.delete<InformationUnitComment>(`${environment.api.informationUnitsApi}/${infoUnitId}/comments/${commentId}`)
+      .pipe(map((data: InformationUnitComment) => data));
+  }
+
+  getInfoUnitComments(infoUnitId: number): Observable<InformationUnitComment[]> {
+    return this.http.get<{ comments: InformationUnitComment[] }>(`${environment.api.informationUnitsApi}/${infoUnitId}/comments`)
+      .pipe(map((data: { comments: InformationUnitComment[] }) => data.comments));
   }
 
   uploadFile(data: any) {
@@ -165,6 +170,12 @@ export class ApiService {
   getAllUsers(): Observable<User[]> {
     return this.http.get<User[]>(environment.api.usersApi).pipe(
       map((data: any) => data.users)
+    );
+  }
+
+  getMyUser(): Observable<User> {
+    return this.http.get<User>(`${environment.api.usersApi}/me`).pipe(
+      map((data: any) => data.user)
     );
   }
 
