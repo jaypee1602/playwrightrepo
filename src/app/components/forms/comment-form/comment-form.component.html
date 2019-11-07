@@ -6,6 +6,6 @@
             cdkAutosizeMinRows="1"
             cdkAutosizeMaxRows="5"
             [formControl]="note"
-            (change)="onCommentChange.emit($event)">
+            (input)="onCommentChange.emit($event)">
   </textarea>
 </mat-form-field>

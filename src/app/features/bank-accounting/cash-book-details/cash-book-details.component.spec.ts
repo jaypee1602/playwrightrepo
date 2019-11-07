@@ -2,9 +2,16 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {CashBookDetailsComponent} from './cash-book-details.component';
 import {TransactionFieldsComponent} from './transaction-fields/transaction-fields.component';
-import {TransactionsGridComponent} from './transactions-grid/transactions-grid.component';
+import {CashbookTransactionsGridComponent} from './cashbook-transactions-grid/cashbook-transactions-grid.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
-import {MatDatepickerModule, MatInputModule, MatProgressSpinnerModule, MatSelectModule, MatTableModule} from '@angular/material';
+import {
+  MatDatepickerModule,
+  MatIconModule,
+  MatInputModule,
+  MatProgressSpinnerModule,
+  MatSelectModule,
+  MatTableModule
+} from '@angular/material';
 import {ReactiveFormsModule} from '@angular/forms';
 import {NumberInputModule} from '@app/components/number-input/number-input.module';
 import {RouterModule} from '@angular/router';
@@ -21,7 +28,7 @@ describe('CashBookDetailsComponent', () => {
       declarations: [
         CashBookDetailsComponent,
         TransactionFieldsComponent,
-        TransactionsGridComponent,
+        CashbookTransactionsGridComponent,
       ],
       imports: [
         BrowserAnimationsModule,
@@ -31,6 +38,7 @@ describe('CashBookDetailsComponent', () => {
         MatProgressSpinnerModule,
         MatSelectModule,
         MatDatepickerModule,
+        MatIconModule,
         MatTableModule,
         CardViewModule,
         NumberInputModule,

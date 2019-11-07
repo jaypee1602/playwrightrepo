@@ -5,6 +5,7 @@ import {TransactionFieldsComponent} from './transaction-fields/transaction-field
 import {
   MatButtonModule,
   MatDatepickerModule,
+  MatDialogModule,
   MatIconModule,
   MatInputModule,
   MatProgressSpinnerModule,
@@ -14,13 +15,19 @@ import {
 import {ReactiveFormsModule} from '@angular/forms';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {NumberInputModule} from '@app/components/number-input/number-input.module';
-import {TransactionsGridComponent} from './transactions-grid/transactions-grid.component';
+import {CashbookTransactionsGridComponent} from './cashbook-transactions-grid/cashbook-transactions-grid.component';
+import {CancelTransactionDialogComponent} from './cancel-transaction-dialog/cancel-transaction-dialog.component';
+import {CommentFormModule} from '@app/components/forms/comment-form/comment-form.module';
 
 @NgModule({
   declarations: [
     CashBookDetailsComponent,
     TransactionFieldsComponent,
-    TransactionsGridComponent,
+    CashbookTransactionsGridComponent,
+    CancelTransactionDialogComponent
+  ],
+  entryComponents: [
+    CancelTransactionDialogComponent
   ],
   imports: [
     CommonModule,
@@ -32,8 +39,10 @@ import {TransactionsGridComponent} from './transactions-grid/transactions-grid.c
     MatIconModule,
     MatDatepickerModule,
     MatSelectModule,
+    MatDialogModule,
     CardViewModule,
-    NumberInputModule
+    NumberInputModule,
+    CommentFormModule
   ],
   exports: [
     CashBookDetailsComponent
