@@ -4,11 +4,11 @@ import * as WorkspaceActions from '../workspace/workspace.actions';
 import {EntityActions} from '@app/core/entities/';
 import * as AuthActions from '../auth/auth.actions';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
+import * as InfoUnitCommentActions from '@app/components/infoUnit/info-unit-comment/info-unit-comment.actions';
 import * as BankAccountingActions from '@app/features/bank-accounting/bank-accounting.actions';
 import * as UnifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import {NotificationService, StoreService} from '@app/core/services';
 import {map, filter, tap, concatMapTo} from 'rxjs/operators';
-
 
 @Injectable()
 export class AppEffects {
@@ -34,7 +34,7 @@ export class AppEffects {
   appSuccessNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(
       FileUploadActions.uploadFilesSuccess, EntityActions.PartnersActions.DeletePartnerSuccess,
-      EntityActions.RefObjActions.DeleteRefObjectSuccess
+      EntityActions.RefObjActions.DeleteRefObjectSuccess, EntityActions.UsersActions.DeleteUserSuccess
     ),
     map(({successMessage}: any) => successMessage),
     tap(successMessage => this.notificationService.open(successMessage))
@@ -42,10 +42,18 @@ export class AppEffects {
 
   appFailNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(
-      FileUploadActions.uploadFilesFail, EntityActions.PartnersActions.UpsertPartnerFail, EntityActions.PartnersActions.DeletePartnerFail,
-      BankAccountingActions.createMatchingFail, UnifiedProcessViewActions.loadAccountsFail, EntityActions.RefObjActions.DeleteRefObjectFail
+      FileUploadActions.uploadFilesFail,
+      EntityActions.PartnersActions.UpsertPartnerFail,
+      EntityActions.PartnersActions.DeletePartnerFail,
+      BankAccountingActions.createMatchingFail,
+      UnifiedProcessViewActions.loadAccountsFail,
+      InfoUnitCommentActions.infoUnitCommentAddError,
+      EntityActions.RefObjActions.DeleteRefObjectFail,
+      EntityActions.CashBooksActions.UpsertCashBookFail,
+      EntityActions.UsersActions.UpsertUserFail,
+      EntityActions.UsersActions.DeleteUserFail
     ),
-    map(({error}: any) => error),
+    map(({error, errorMessage}: any) => error || errorMessage),
     tap(errorData => this.notificationService.open(
       errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail'))
   ), {dispatch: false});

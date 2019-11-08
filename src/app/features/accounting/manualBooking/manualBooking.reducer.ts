@@ -26,7 +26,11 @@ const manualBookingReducer = createReducer(
   on(actions.addManualBookingSuccess, (state) => ({...state, errorMessage: null, isCreating: false})),
   on(actions.addManualBookingError, (state, { error }) => ({...state, errorMessage: error, isCreating: false})),
   on(actions.getAccountsByRefObject, (state) => ({...state, errorMessage: null, accounts: [], isLoadingAccounts: true})),
-  on(actions.getAccountsByRefObjectSuccess, (state, { accounts }) => ({...state, accounts, isLoadingAccounts: false})),
+  on(actions.getAccountsByRefObjectSuccess, (state, { accounts }) => ({
+    ...state,
+    accounts: accounts.filter(account => !!account.upvAccount),
+    isLoadingAccounts: false
+  })),
   on(actions.getAccountsByRefObjectError, (state, { error }) => ({...state, errorMessage: error, isLoadingAccounts: false})),
   on(actions.getJournalEntriesByRefObjectSuccess, (state, { journalEntries }) => ({...state, journalEntries, isLoading: false})),
   on(actions.deleteJournalEntryByIdSuccess, (state, { entryId }) => ({

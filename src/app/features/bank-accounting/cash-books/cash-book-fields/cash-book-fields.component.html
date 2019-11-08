@@ -1,0 +1,25 @@
+<div *ngIf="formGroup" [formGroup]="formGroup">
+  <div class="row">
+    <div class="col-sm-4">
+      <mat-form-field class="full-width-field">
+        <input formControlName="name" matInput placeholder="Name*">
+      </mat-form-field>
+    </div>
+    <div class="col-sm-4">
+      <mat-form-field class="full-width-field">
+        <mat-label>Währung*</mat-label>
+        <mat-select [value]="formGroup.controls.currency.value" formControlName="currency">
+          <mat-option *ngFor="let currency of currencyList" [value]="currency.value">
+            {{currency.name}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="col-sm-4">
+      <do-ref-object-select-container
+        [formGroup]="formGroup">
+      </do-ref-object-select-container>
+    </div>
+  </div>
+</div>
+

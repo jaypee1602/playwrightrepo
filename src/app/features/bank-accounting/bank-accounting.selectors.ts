@@ -12,5 +12,15 @@ export const getInfoUnitForPay = createSelector(
 
 export const getIsLoadingInfoUnit = createSelector(
   getBankAccountingState,
-  state => state.isLoading
+  state => state.isLoadingInfoUnit
+);
+
+export const getCashBookTransactions = createSelector(
+  getBankAccountingState,
+  state => state.cashBookTransactions
+);
+
+export const getIsLoadingTransactions = createSelector(
+  getBankAccountingState,
+  state => state.isLoadingTransactions
 );

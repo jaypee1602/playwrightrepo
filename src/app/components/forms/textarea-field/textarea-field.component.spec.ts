@@ -1,0 +1,33 @@
+import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+
+import {TextareaFieldComponent} from './textarea-field.component';
+import {MatInputModule} from '@angular/material';
+import {ReactiveFormsModule} from '@angular/forms';
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+
+describe('CommentFormComponent', () => {
+  let component: TextareaFieldComponent;
+  let fixture: ComponentFixture<TextareaFieldComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [TextareaFieldComponent],
+      imports: [
+        BrowserAnimationsModule,
+        ReactiveFormsModule,
+        MatInputModule
+      ]
+    })
+      .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(TextareaFieldComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

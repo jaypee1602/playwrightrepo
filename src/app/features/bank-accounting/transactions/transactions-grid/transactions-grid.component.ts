@@ -61,7 +61,9 @@ export class TransactionsGridComponent implements OnInit {
     if (filterValue) {
       this.dataSource.filter = filterValue;
     } else {
-      this.dataSource.filter = '';
+      if (this.dataSource) {
+        this.dataSource.filter = '';
+      }
     }
   }
 

@@ -17,7 +17,6 @@ export class PartnersComponent implements OnInit {
 
   partners$: Observable<Partner[]>;
   isLoading$: Observable<boolean>;
-  partnerName: string;
   selectedPartner: Partner;
 
   constructor(
@@ -34,7 +33,6 @@ export class PartnersComponent implements OnInit {
 
   onSelectPartnerForEdit(partner) {
     this.selectedPartner = partner;
-    this.partnerName = partner.name;
   }
 
   onUpsertPartner(partner) {
@@ -55,12 +53,11 @@ export class PartnersComponent implements OnInit {
   checkDeletedPartner(partnerId) {
     if (this.selectedPartner && this.selectedPartner.id === partnerId) {
       this.selectedPartner = null;
-      this.partnerName = null;
     }
   }
 
   onResetForm() {
-    this.partnerName = null;
+    this.selectedPartner = null;
   }
 
 }

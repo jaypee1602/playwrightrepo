@@ -16,7 +16,10 @@ import {
   NodeTypeIds,
   JournalEntry,
   Account,
-  Bank
+  Bank,
+  CashBook,
+  CashBookTransaction,
+  InformationUnitComment
 } from '@app/core/models';
 import {LOCALE_CATEGORIES, BASE_ASSET_URL} from '../../constants';
 
@@ -124,15 +127,19 @@ export class ApiService {
       .pipe(map((data: any) => data.informationUnit));
   }
 
-  commentInfoUnit(id: number, note: string): Observable<InformationUnit> {
-    const httpParams = new HttpParams()
-      .set('note', note);
+  commentInfoUnit(infoUnitId: number, comment: string): Observable<InformationUnitComment> {
+    return this.http.post<{ comment: InformationUnitComment}>(`${environment.api.informationUnitsApi}/${infoUnitId}/comments`, { comment })
+      .pipe(map((data: { comment: InformationUnitComment}) => data.comment));
+  }
 
-    const httpOptions = {
-      params: httpParams
-    };
-    return this.http.put<InformationUnit>(environment.api.informationUnitsApi + '/' + id, null, httpOptions)
-      .pipe(map((data: any) => data.informationUnit));
+  deleteInfoUnitComment(infoUnitId: number, commentId: number): Observable<InformationUnitComment> {
+    return this.http.delete<InformationUnitComment>(`${environment.api.informationUnitsApi}/${infoUnitId}/comments/${commentId}`)
+      .pipe(map((data: InformationUnitComment) => data));
+  }
+
+  getInfoUnitComments(infoUnitId: number): Observable<InformationUnitComment[]> {
+    return this.http.get<{ comments: InformationUnitComment[] }>(`${environment.api.informationUnitsApi}/${infoUnitId}/comments`)
+      .pipe(map((data: { comments: InformationUnitComment[] }) => data.comments));
   }
 
   uploadFile(data: any) {
@@ -166,8 +173,31 @@ export class ApiService {
     );
   }
 
-  // TODO: fix model
-  createRefObject(refObject): Observable<any> {
+  upsertUser(user): Observable<User> {
+    return user.id ? this.updateUser(user) : this.createUser(user);
+  }
+
+  createUser(user): Observable<User> {
+    return this.http.post<User>(environment.api.usersApi, user)
+      .pipe(map((data: any) => data.user));
+  }
+
+  updateUser(user): Observable<User> {
+    return this.http.put<User>(environment.api.usersApi + '/' + user.id, user)
+      .pipe(map((data: any) => data.user));
+  }
+
+  deleteUser(userId: number) {
+    return this.http.delete(environment.api.usersApi + '/' + userId);
+  }
+
+  getMyUser(): Observable<User> {
+    return this.http.get<User>(`${environment.api.usersApi}/me`).pipe(
+      map((data: any) => data.user)
+    );
+  }
+
+  createRefObject(refObject): Observable<RefObject> {
     return this.http.post<any>(environment.api.refObjectsApi, refObject).pipe(
       map((data: any) => data.refObject)
     );
@@ -269,7 +299,7 @@ export class ApiService {
       httpParams = httpParams.append('size', size.toString());
     }
     const httpOptions = {params: httpParams};
-    return this.http.get<any>(environment.api.paymentAccountsApi + '/' + paymentAccountId + '/transactions', httpOptions);
+    return this.http.get<any>(environment.api.paymentAccountsApi + '/bankAccount/' + paymentAccountId + '/transactions', httpOptions);
   }
 
   importBank(refObjectId: number, bankId: number, accountTypeIds: number[]) {
@@ -289,6 +319,36 @@ export class ApiService {
 
   createMatching(matchObj) {
     return this.http.post<any>(environment.api.matchingApi, matchObj);
+  }
+
+  getCashBooks() {
+    return this.http.get<CashBook[]>(environment.api.paymentAccountsApi + '/cashbooks')
+      .pipe(map((data: any) => data.paymentAccounts));
+  }
+
+  upsertCashBook(cashBook): Observable<CashBook> {
+    return cashBook.id ? this.updateCashBook(cashBook) : this.createCashBook(cashBook);
+  }
+
+  createCashBook(cashBook): Observable<CashBook> {
+    return this.http.post<CashBook>(environment.api.paymentAccountsApi + '/cashbooks', cashBook)
+      .pipe(map((data: any) => data.paymentAccount));
+  }
+
+  updateCashBook(cashBook) {
+    return this.http.put<CashBook>(environment.api.paymentAccountsApi + '/cashbooks/' + cashBook.id, cashBook)
+      .pipe(map((data: any) => data.paymentAccount));
+  }
+
+  createCashBookTransaction(transaction, cashBookId) {
+    return this.http.post<CashBookTransaction>
+    (environment.api.paymentAccountsApi + '/cashbooks/' + cashBookId + '/transactions', transaction)
+      .pipe(map((data: any) => data.transaction));
+  }
+
+  getCashBookTransactions(cashBookId) {
+    return this.http.get<any>(environment.api.paymentAccountsApi + '/cashbooks/' + cashBookId + '/transactions')
+      .pipe(map((data: any) => data.transactions));
   }
 }
 

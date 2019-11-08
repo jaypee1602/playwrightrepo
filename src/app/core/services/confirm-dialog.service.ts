@@ -11,11 +11,11 @@ export class ConfirmDialogService {
   constructor(private dialog: MatDialog) {
   }
 
-  open(title) {
+  open(title, confirmButtonLabel?, cancelButtonLabel?) {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       maxWidth: '450px',
       panelClass: 'dialog-centered',
-      data: title
+      data: { text: title, confirmButtonLabel, cancelButtonLabel }
     });
     return dialogRef.afterClosed();
   }

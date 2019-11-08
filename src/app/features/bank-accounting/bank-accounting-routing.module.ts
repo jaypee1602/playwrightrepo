@@ -4,6 +4,8 @@ import {AuthGuard} from '@app/core/guards/auth.guard';
 import {TransactionsComponent} from './transactions/transactions.component';
 import {MatchingComponent} from './matching/matching.component';
 import {PayInfoUnitComponent} from './pay-info-unit/pay-info-unit.component';
+import {CashBooksComponent} from './cash-books/cash-books.component';
+import {CashBookDetailsComponent} from './cash-book-details/cash-book-details.component';
 import {routesList} from '@app/constants';
 
 const routes: Routes = [
@@ -22,6 +24,14 @@ const routes: Routes = [
       {
         path: routesList.payInfoUnit,
         component: PayInfoUnitComponent
+      },
+      {
+        path: routesList.cashBooks,
+        component: CashBooksComponent
+      },
+      {
+        path: routesList.cashBookDetails,
+        component: CashBookDetailsComponent
       }
     ]
   }

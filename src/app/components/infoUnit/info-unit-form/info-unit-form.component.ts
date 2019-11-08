@@ -28,8 +28,10 @@ export class InfoUnitFormComponent implements OnInit {
   detailsRegistrationPanelState = false;
 
   taxList = [
-    {id: 1406, value: 0.19, name: '19%'},
-    {id: 1401, value: 0.07, name: '7% '}
+    {account: null, value: null, name: 'keine'},
+    {account: 1400, value: null, name: 'eigene'},
+    {account: 1406, value: 0.19, name: '19%'},
+    {account: 1401, value: 0.07, name: '7% '}
   ];
 
   @Input()
@@ -117,21 +119,22 @@ export class InfoUnitFormComponent implements OnInit {
       bookingDate: [null],
       serviceDateStart: [null, Validators.required],
       serviceDateEnd: [null],
+      refObjectId: [null],
       currency: ['EUR', Validators.required],
       positions: this.fb.array([
-        this.positions
+        this.position
       ])
     });
   }
 
-  get positions() {
+  get position() {
     return this.fb.group({
       id: [null],
       konto: [null, Validators.required],
       kontoName: [null],
       netto: [null, Validators.required],
       taxRate: this.fb.group({
-        id: [null],
+        account: [null],
         name: [null]
       }),
       costCenter1: this.fb.group({
@@ -142,8 +145,8 @@ export class InfoUnitFormComponent implements OnInit {
         id: [null],
         name: [null]
       }),
-      ust: [null],
-      betrag: [null],
+      ust: [{value: null, disabled: true}],
+      betrag: [null]
     });
   }
 
@@ -190,14 +193,14 @@ export class InfoUnitFormComponent implements OnInit {
     const partnerId = this.formGroup150.get('partnerId').value;
     return {
       value: this.getAccountingData(this.formGroup200.value, partnerId),
-      isFormChangedAndValid: this.formGroup200.dirty && this.formGroup200.valid,
+      isFormChanged: this.formGroup200.dirty,
     };
   }
 
   getPartner() {
     return {
-      isFormChanged: this.formGroup150.dirty,
-      value: this.formGroup150.controls.partner.value
+      value: this.formGroup150.controls.partner.value,
+      isFormChanged: this.formGroup150.dirty
     };
   }
 
@@ -209,7 +212,7 @@ export class InfoUnitFormComponent implements OnInit {
     const linesFormArray = this.formGroup200.get('positions') as FormArray;
     linesFormArray.controls = [];
     form.positions.forEach((item, i) => {
-      linesFormArray.push(this.positions);
+      linesFormArray.push(this.position);
       linesFormArray.at(i).patchValue({
         konto: item.konto,
         netto: item.netto,
@@ -226,16 +229,17 @@ export class InfoUnitFormComponent implements OnInit {
     const linesFormArray = this.formGroup200.get('positions') as FormArray;
     if (!(journalEntries && journalEntries.length)) {
       linesFormArray.controls = [];
-      linesFormArray.push(this.positions);
+      linesFormArray.push(this.position);
       return;
     }
     const serviceDateStart = journalEntries[0].creditPositions[0].serviceDateStart;
     const serviceDateEnd = journalEntries[0].creditPositions[0].serviceDateEnd;
     const bookingDate = journalEntries[0].bookingDate;
-    this.formGroup200.patchValue({serviceDateStart, serviceDateEnd, bookingDate});
+    const refObjectId = journalEntries[0].refObjectId;
+    this.formGroup200.patchValue({serviceDateStart, serviceDateEnd, bookingDate, refObjectId});
     linesFormArray.controls = [];
     journalEntries.forEach((item, i) => {
-      linesFormArray.push(this.positions);
+      linesFormArray.push(this.position);
       linesFormArray.at(i).patchValue({
         id: item.id,
         konto: item.debitPositions[0].account.accountNumber,
@@ -248,12 +252,15 @@ export class InfoUnitFormComponent implements OnInit {
           id: item.debitPositions[0].costCenter2,
         },
         taxRate: {
-          id: item.debitPositions[1] ? item.debitPositions[1].account.accountNumber : null,
-          name: item.debitPositions[1] ? this.taxList.find(tax => tax.id === item.debitPositions[1].account.accountNumber).name : null
+          account: item.debitPositions[1] ? item.debitPositions[1].account.accountNumber : null,
+          name: item.debitPositions[1] ? this.taxList.find(tax => tax.account === item.debitPositions[1].account.accountNumber).name : null
         },
         ust: item.debitPositions[1] && item.debitPositions[1].amount || null,
         currency: item.currency
       });
+      if (item.debitPositions[1] && item.debitPositions[1].account.accountNumber) {
+        linesFormArray.at(i).get('ust').enable();
+      }
     });
   }
 
@@ -281,11 +288,10 @@ export class InfoUnitFormComponent implements OnInit {
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd)
       };
-
-      if (item.taxRate && item.taxRate.id) {
+      if (item.taxRate && item.taxRate.account) {
         const debitPositionRight = {
           amount: item.ust,
-          account: item.taxRate.id,
+          account: item.taxRate.account,
           costCenter1: item.costCenter1.id,
           costCenter2: item.costCenter2.id,
           bookingDate: this.formatDate(bookingDate),

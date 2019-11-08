@@ -16,11 +16,9 @@ export class RefObjectSelectContainer implements OnInit {
   isLoading$: Observable<boolean>;
   _formGroup: FormGroup;
 
-  @Input()
-  selectedId: number;
+  @Input() selectedId: number | string;
 
-  @Output()
-  onSelectRefObject = new EventEmitter<RefObject>();
+  @Output() onSelectRefObject = new EventEmitter<RefObject>();
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {

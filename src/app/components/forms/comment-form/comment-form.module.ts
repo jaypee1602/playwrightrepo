@@ -1,8 +1,8 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {CommentFormComponent} from './comment-form.component';
-import {MatInputModule} from '@angular/material';
-import {ReactiveFormsModule} from '@angular/forms';
+import {MatInputModule, MatButtonModule, MatIconModule} from '@angular/material';
+import {FormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -10,8 +10,10 @@ import {ReactiveFormsModule} from '@angular/forms';
   ],
   imports: [
     CommonModule,
-    ReactiveFormsModule,
-    MatInputModule
+    FormsModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule
   ],
   exports: [
     CommentFormComponent

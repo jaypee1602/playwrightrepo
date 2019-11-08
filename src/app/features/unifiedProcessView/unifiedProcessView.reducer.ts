@@ -42,7 +42,11 @@ const unifiedProcessViewReducer = createReducer(
       journalEntries: state.journalEntries.filter(entry => entry.id !== entryId)
     })),
   on(actions.loadAccounts, state => ({...state, accounts: [], isLoadingAccounts: true})),
-  on(actions.loadAccountsSuccess, (state, { accounts }) => ({...state, accounts, isLoadingAccounts: false})),
+  on(actions.loadAccountsSuccess, (state, { accounts }) => ({
+    ...state,
+    accounts: accounts.filter(account => !!account.upvAccount),
+    isLoadingAccounts: false
+  })),
   on(actions.clearAccounts, state => ({...state, accounts: [], isLoadingAccounts: false})),
   on(actions.setCopyDetailsForm, (state, {detailsForm}) => ({...state, detailsForm})),
   on(actions.clearCopyDetailsForm, state => ({...state, detailsForm: null})),

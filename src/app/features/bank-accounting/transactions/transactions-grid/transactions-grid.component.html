@@ -54,7 +54,7 @@
   <tr mat-row *matRowDef="let row; columns: displayedColumns" (click)="toggle(row)" class="table-row">
   </tr>
 </table>
-<div class="empty-table-msg" *ngIf="dataSource?.filteredData.length === 0">
+<div class="empty-table-msg" *ngIf="!dataSource?.filteredData.length">
   No Records Found!
 </div>
 <mat-paginator [length]="length" [pageSizeOptions]="pageSizeOptions" [pageSize]="pageSize" showFirstLastButtons

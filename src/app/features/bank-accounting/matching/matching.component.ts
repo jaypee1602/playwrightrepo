@@ -122,9 +122,10 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   clearFilters(event) {
     event.preventDefault();
-    this.infoUnitGridComponent.dataSource.filter = '';
+    this.filterInfoUnitsValues = null;
     this.selectedFilterCategory = '';
-    this.selectedId = '';
+    // Triggering input change in the reference object select value
+    this.selectedId = this.selectedId === '' ? null : '';
   }
 
   clearSelections() {
