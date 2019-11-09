@@ -38,7 +38,7 @@ export class UsersRightsComponent implements OnInit {
     {id: 4, name: 'Freigabe'},
     {id: 5, name: 'Zahlung'},
     {id: 6, name: 'Auswertung'},
-    {id: 7, name: 'Auswertung'},
+    {id: 7, name: 'BuHa-Review'},
   ];
 
   constructor() {
