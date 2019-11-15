@@ -270,6 +270,10 @@ button.button-ml {
   overflow: hidden;
 }
 
+.no-wrap {
+  white-space: nowrap;
+}
+
 .col-flex {
   display: flex;
   flex-direction: column;

@@ -6,6 +6,10 @@
   .mat-expansion-panel-header {
     padding: 0;
     margin: 10px 35px;
+    cursor: default;
+    &:hover {
+      background: transparent !important;
+    }
   }
 
   ::ng-deep {
@@ -24,16 +28,22 @@
 
     .mat-expansion-panel-header .mat-content {
       height: inherit;
+      padding-right: 10px;
+      flex-direction: column;
     }
   }
+}
 
-  .mat-expansion-panel-header {
-    cursor: default;
+.panel-header-outher {
+  align-items: center;
+  display: flex;
+  height: 100%;
+}
 
-    &:hover {
-      background: transparent !important;
-    }
-  }
+.panel-header-inner {
+  flex: 1;
+  height: 100%;
+  padding-top: 5px;
 }
 
 .same-height {
@@ -45,17 +55,13 @@
 }
 
 .mat-expansion-panel {
-  margin-bottom: 50px;
-  &.small-padd {
-    margin-bottom: 25px;
-  }
+  margin-bottom: 25px;
 }
 
 .mat-expansion-panel-header-title {
   display: flex;
   align-items: center;
   margin-right: 0;
-  padding-right: 10px;
 
   h5 {
     margin-bottom: 0;
@@ -98,45 +104,30 @@
 }
 
 .summary {
-  font-size: 12px;
+  font-size: 11px;
   display: flex;
-  margin: -40px -10px 15px;
+  margin: 12px -10px 0;
   flex-wrap: wrap;
-  padding-left: 75px;
-  position: relative;
   .mat-icon {
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
-    margin-right: 5px;
-  }
-  div + .summary-title {
-    display: block;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    margin-right: 4px;
   }
 }
 
-.summary-item,
-.summary-title {
-  padding: 0 10px 5px;
+.summary-item {
+  padding: 0 10px 4px;
   display: flex;
   align-items: center;
-}
-
-.summary-item.wide {
-  flex: 0 0 100%;
-  align-items: start;
-  margin-top: 5px;
-  .mat-icon {
-    margin-top: -2px;
+  &.wide {
+    flex: 0 0 100%;
+    align-items: start;
+    margin-top: 5px;
+    .mat-icon {
+      margin-top: -2px;
+    }
   }
-}
-
-.summary-title {
-  font-weight: bold;
-  position: absolute;
-  top: 2px;
-  left: 0;
-  display: none;
 }
 
 .positions-holder {
@@ -167,4 +158,8 @@
   flex: 1;
   padding: 0 20px;
   justify-content: space-around;
+}
+
+.spinner-inline {
+  margin: -2px 0 0 15px;
 }

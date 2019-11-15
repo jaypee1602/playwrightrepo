@@ -6,13 +6,36 @@
     [expanded]="preRegistrationPanelState"
     (opened)="preRegistrationPanelState = true"
     (closed)="preRegistrationPanelState = false">
-    <mat-expansion-panel-header>
-      <mat-panel-title (click)="$event.stopPropagation()">
-        <h5>Vorerfassung</h5>
+    <mat-expansion-panel-header collapsedHeight="*" expandedHeight="40px">
+      <div class="panel-header-outher" (click)="$event.stopPropagation()">
+        <div class="panel-header-inner">
+          <mat-panel-title>
+            <h5>Vorerfassung</h5>
+          </mat-panel-title>
+          <div class="summary">
+            <div *ngIf="formGroup100.get('refObjectId').value && refObjectName" class="summary-item" matTooltip="Bezugsobjekt">
+              <mat-icon>account_tree</mat-icon>{{refObjectName}}
+            </div>
+            <div *ngIf="cost1?.name" class="summary-item" matTooltip="Kost1">
+              <mat-icon>monetization_on</mat-icon>{{cost1?.name}}
+            </div>
+            <div *ngIf="cost2?.name" class="summary-item" matTooltip="Kost2">
+              <mat-icon>monetization_on</mat-icon>{{cost2?.name}}
+            </div>
+            <div *ngIf="formGroup100.get('category').value" class="summary-item" matTooltip="Kategorie">
+              <mat-icon>category</mat-icon>{{formGroup100.get('category').value}}
+            </div>
+            <div class="summary-item" matTooltip="Bezahlt">
+              <mat-icon>money</mat-icon>{{formGroup100.get('prePaid').value ? 'bezahlt' : 'nicht bezahlt'}}
+            </div>
+          </div>
+        </div>
         <button mat-raised-button (click)="proceed(100)" color="primary">
           Weiter
         </button>
-      </mat-panel-title>
+      </div>
+
+
     </mat-expansion-panel-header>
     <do-pre-registration-form
       [formGroup]="formGroup100"
@@ -23,27 +46,7 @@
     </do-pre-registration-form>
   </mat-expansion-panel>
 
-  <div class="summary" *ngIf="!preRegistrationPanelState">
-    <div *ngIf="formGroup100.get('refObjectId').value && refObjectName" class="summary-item" matTooltip="Bezugsobjekt">
-      <mat-icon>account_tree</mat-icon>{{refObjectName}}
-    </div>
-    <div *ngIf="cost1?.name" class="summary-item" matTooltip="Kost1">
-      <mat-icon>monetization_on</mat-icon>{{cost1?.name}}
-    </div>
-    <div *ngIf="cost2?.name" class="summary-item" matTooltip="Kost2">
-      <mat-icon>monetization_on</mat-icon>{{cost2?.name}}
-    </div>
-    <div *ngIf="formGroup100.get('category').value" class="summary-item" matTooltip="Kategorie">
-      <mat-icon>category</mat-icon>{{formGroup100.get('category').value}}
-    </div>
-    <div class="summary-item" matTooltip="Bezahlt">
-      <mat-icon>money</mat-icon>{{formGroup100.get('prePaid').value ? 'bezahlt' : 'nicht bezahlt'}}
-    </div>
-    <div class="summary-title fake-label">Summary:</div>
-  </div>
-
   <mat-expansion-panel
-    class="small-padd"
     [expanded]="partnerPanelState"
     (opened)="partnerPanelState = true"
     (closed)="partnerPanelState = false">
@@ -83,13 +86,63 @@
     [expanded]="detailsRegistrationPanelState"
     (opened)="detailsRegistrationPanelState = true"
     (closed)="detailsRegistrationPanelState = false">
-    <mat-expansion-panel-header>
-      <mat-panel-title (click)="$event.stopPropagation()">
-        <h5>Detailerfassung</h5>
+    <mat-expansion-panel-header collapsedHeight="*" expandedHeight="40px">
+      <div class="panel-header-outher" (click)="$event.stopPropagation()">
+        <div class="panel-header-inner">
+          <mat-panel-title >
+            <h5>Detailerfassung</h5>
+          </mat-panel-title>
+          <div class="summary">
+            <div *ngIf="formGroup200.get('serviceDateStart').value" class="summary-item" matTooltip="Leistungsdatum">
+              <mat-icon>date_range</mat-icon>{{formatDate(formGroup200.get('serviceDateStart').value)}}
+              <ng-container *ngIf="formGroup200.get('serviceDateEnd').value">
+                &mdash; {{formatDate(formGroup200.get('serviceDateStart').value)}}
+              </ng-container>
+            </div>
+            <div *ngIf="formGroup200.get('bookingDate').value" class="summary-item" matTooltip="Rechnungsdatum">
+              <mat-icon>today</mat-icon>{{formatDate(formGroup200.get('bookingDate').value)}}
+            </div>
+            <div *ngIf="formGroup200.get('billNumber').value" class="summary-item" matTooltip="Rechnungsnummer">
+              <mat-icon>looks_one</mat-icon>{{formGroup200.get('billNumber').value}}
+            </div>
+            <div *ngIf="formGroup200.get('positions').controls[0].get('konto').value" class="summary-item wide">
+              <mat-icon matTooltip="Positions">format_list_numbered</mat-icon>
+              <div [formGroup]="formGroup200" class="positions-holder">
+                <div formArrayName="positions" *ngFor="let position of formGroup200.get('positions').controls; let i = index;">
+                  <div [formGroupName]="i" class="position-item">
+                    <div *ngIf="position.controls.kontoName.value && !isLoading">
+                      <span class="fake-label">konto</span>
+                      - {{position.controls.kontoName.value}} / {{position.controls.konto.value}}
+                    </div>
+                    <mat-spinner *ngIf="isLoading" [diameter]="18" class="spinner-inline"></mat-spinner>
+
+                    <div *ngIf="position.controls.netto.value">
+                      <span class="fake-label">netto - </span>
+                      <span class="no-wrap">{{position.controls.netto.value}} {{formGroup200.get('currency').value}}</span>
+                    </div>
+                    <div *ngIf="position.controls.taxRate.get('name').value">
+                      <span class="fake-label">USt %</span> - {{position.controls.taxRate.get('name').value}}
+                    </div>
+                    <div *ngIf="position.controls.betrag.value">
+                      <span class="fake-label">betrag - </span>
+                      <span class="no-wrap">{{position.controls.betrag.value}} {{formGroup200.get('currency').value}}</span>
+                    </div>
+                    <div *ngIf="position.controls.costCenter1.get('name').value">
+                      <span class="fake-label">Kost1 - </span>{{position.controls.costCenter1.get('name').value}}
+                    </div>
+                    <div *ngIf="position.controls.costCenter2.get('name').value">
+                      <span class="fake-label">Kost2 - </span>{{position.controls.costCenter2.get('name').value}}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
         <button mat-raised-button (click)="proceed(200)" color="primary">
           Weiter
         </button>
-      </mat-panel-title>
+      </div>
     </mat-expansion-panel-header>
     <do-details-registration-form
       [formGroup]="formGroup200"
@@ -101,52 +154,6 @@
       (onChangeNetto)="getTotalNetto($event)"
     ></do-details-registration-form>
   </mat-expansion-panel>
-
-  <div class="summary" *ngIf="!detailsRegistrationPanelState && !isLoading">
-    <div *ngIf="formGroup200.get('serviceDateStart').value" class="summary-item" matTooltip="Leistungsdatum">
-      <mat-icon>date_range</mat-icon>{{formatDate(formGroup200.get('serviceDateStart').value)}}
-      <ng-container *ngIf="formGroup200.get('serviceDateEnd').value">
-        &mdash; {{formatDate(formGroup200.get('serviceDateStart').value)}}
-      </ng-container>
-    </div>
-    <div *ngIf="formGroup200.get('bookingDate').value" class="summary-item" matTooltip="Rechnungsdatum">
-      <mat-icon>today</mat-icon>{{formatDate(formGroup200.get('bookingDate').value)}}
-    </div>
-    <div *ngIf="formGroup200.get('billNumber').value" class="summary-item" matTooltip="Rechnungsnummer">
-      <mat-icon>looks_one</mat-icon>{{formGroup200.get('billNumber').value}}
-    </div>
-    <div *ngIf="formGroup200.get('positions').controls[0].get('konto').value" class="summary-item wide">
-      <mat-icon matTooltip="Positions">format_list_numbered</mat-icon>
-      <div [formGroup]="formGroup200" class="positions-holder">
-        <div formArrayName="positions" *ngFor="let position of formGroup200.get('positions').controls; let i = index;">
-          <div [formGroupName]="i" class="position-item">
-            <div *ngIf="position.controls.kontoName.value">
-              <span class="fake-label">konto</span>
-              - {{position.controls.kontoName.value}} / {{position.controls.konto.value}}
-            </div>
-            <div *ngIf="position.controls.netto.value">
-              <span class="fake-label">netto</span>
-              - {{position.controls.netto.value}} {{formGroup200.get('currency').value}}
-            </div>
-            <div *ngIf="position.controls.taxRate.get('name').value">
-              <span class="fake-label">USt %</span> - {{position.controls.taxRate.get('name').value}}
-            </div>
-            <div *ngIf="position.controls.betrag.value">
-              <span class="fake-label">betrag</span>
-              - {{position.controls.betrag.value}} {{formGroup200.get('currency').value}}
-            </div>
-            <div *ngIf="position.controls.costCenter1.get('name').value">
-              <span class="fake-label">Kost1</span> - {{position.controls.costCenter1.get('name').value}}
-            </div>
-            <div *ngIf="position.controls.costCenter2.get('name').value">
-              <span class="fake-label">Kost2</span> - {{position.controls.costCenter2.get('name').value}}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="summary-title fake-label">Summary:</div>
-  </div>
 
   <mat-expansion-panel [hideToggle]="true" class="panel-no-toggle">
     <mat-expansion-panel-header>
