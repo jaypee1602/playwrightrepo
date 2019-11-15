@@ -28,11 +28,31 @@
         (dndLinked)="onDragged(item)"
         (dndMoved)="onDragged(item)"
         [ngClass]="{
+          'widget-wrapper': true,
+          'col-sm-12 col-md-9 col-lg-9': item.size === 3,
           'col-sm-12 col-md-6 col-lg-6': item.size === 2,
           'ccol-sm-12 col-md-3 col-lg-3': item.size === 1
         }"
+        mwlResizable
+        [enableGhostResize]="false"
+        [validateResize]="makeValidateResize(item.type)"
+        [resizeSnapGrid]="{ left: 50, right: 50 }"
+        (resizeEnd)="onResizeEnd($event)"
       >
-          <do-widgets-selector [type]="item.type"></do-widgets-selector>
+        <do-widgets-selector [type]="item.type">
+          <ng-container *ngIf="draggingIsAllowed">
+            <div
+              class="resize-handle-left resize-handle"
+              mwlResizeHandle
+              [resizeEdges]="{left: true}"
+            ></div>
+            <div
+              class="resize-handle-right resize-handle"
+              mwlResizeHandle
+              [resizeEdges]="{right: true}"
+            ></div>
+          </ng-container>
+        </do-widgets-selector>
       </div>
     </div>
   </div>

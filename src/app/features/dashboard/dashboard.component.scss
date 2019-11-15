@@ -1,5 +1,29 @@
 :host {
-   @keyframes rotation {
+  .resize-handle {
+    position: absolute;
+    width: 4px;
+    top: 0;
+    height: 100%;
+    background-color: #aaa;
+    opacity: .2;
+    cursor: col-resize;
+    transition: opacity, width .2s ease-in;
+    &:hover {
+      transition: opacity, width .2s ease-in;
+      width: 10px;
+      opacity: .35;
+    }
+  }
+  .resize-handle-right {
+    right: -9px;
+    border-radius: 0 50% 50% 0;
+  }
+  .resize-handle-left {
+    left: -9px;
+    border-radius: 50% 0 0 50%;
+  }
+
+  @keyframes rotation {
     35% {
       transform: rotate(1deg);
     }
@@ -20,12 +44,12 @@
   }
 
   .dropzone {
-      &.animation-ends div {
+      &.animation-ends .widget-wrapper {
         -webkit-animation: rotation .5s ease-in;
         -moz-animation: rotation .5s ease-in;
         animation: rotation .5s ease-in;
       }
-      div {
+      .widget-wrapper {
         opacity: 1;
         transition: opacity .5s ease-in;
       }
@@ -44,10 +68,14 @@
       }
       .dndDragging {
         opacity: .4;
+        cursor: move;
       }
     }
   .dropzone:not(.dndDropzoneDisabled):not(.dndDragover) {
-      div {
+      do-widgets-selector:hover {
+        cursor: grab;
+      }
+      .widget-wrapper {
         -webkit-animation: rotation .28s ease-in-out infinite;
         -moz-animation: rotation .28s ease-in-out infinite;
         animation: rotation .28s ease-in-out infinite;

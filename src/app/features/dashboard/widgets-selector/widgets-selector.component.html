@@ -1,4 +1,4 @@
-<div [ngSwitch]="type">
+<div class="widget-wrapper" [ngSwitch]="type">
   <do-task-manager *ngSwitchCase="'taskManager'"></do-task-manager>
   <do-organigram *ngSwitchCase="'organigram'"></do-organigram>
   <do-overview-chart *ngSwitchCase="'overviewChart'"></do-overview-chart>
@@ -8,4 +8,5 @@
   <do-transactions-widget *ngSwitchCase="'transactionsWidget'"></do-transactions-widget>
   <do-liquidity *ngSwitchCase="'liquidity'"></do-liquidity>
   <div *ngSwitchDefault>Type is not supported</div>
+  <ng-content></ng-content>
 </div>
