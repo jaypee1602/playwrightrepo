@@ -1,7 +1,7 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {PaymentAccount} from '@app/core/models';
 import {FormBuilder, FormGroup} from '@angular/forms';
-import {getPaymentsAll} from '@app/core/entities';
+import {getPaymentsAll, getPaymentsByAccountType} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {PaymentsActions} from '@app/core/entities/payments';
@@ -14,17 +14,23 @@ import {Observable} from 'rxjs';
 export class PaymentMethodSelectContainer implements OnInit {
 
   _formGroup: FormGroup;
-  paymentMethods$: Observable<any>;
+  paymentAccounts$: Observable<any>;
 
   @Input() selectedId: number;
 
   @Input() disabled: boolean;
 
-  @Output() onSelectPaymentMethod = new EventEmitter<PaymentAccount>();
+  @Output() onSelectPaymentAccount = new EventEmitter<PaymentAccount>();
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
       this._formGroup = formGroup;
+    }
+  }
+
+  @Input() set filterByAccountType(accountType: string) {
+    if (accountType) {
+      this.paymentAccounts$ = this.store.select(getPaymentsByAccountType, {accountType});
     }
   }
 
@@ -33,9 +39,9 @@ export class PaymentMethodSelectContainer implements OnInit {
     private store: Store<State>
   ) {
     this.store.dispatch(PaymentsActions.PaymentsLoad());
-    this.paymentMethods$ = this.store.select(getPaymentsAll);
+    this.paymentAccounts$ = this.store.select(getPaymentsAll);
     this._formGroup = this.fb.group({
-      paymentMethodId: ['']
+      paymentAccountId: ['']
     });
   }
 

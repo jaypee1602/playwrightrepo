@@ -8,6 +8,7 @@ import {MatProgressBarModule} from '@angular/material/progress-bar';
 import {ReactiveFormsModule} from '@angular/forms';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {CategoriesSelectModule} from '@app/components/categories-select/categories-select.module';
+import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
 
 @NgModule({
   declarations: [
@@ -27,7 +28,8 @@ import {CategoriesSelectModule} from '@app/components/categories-select/categori
     MatProgressBarModule,
     ButtonModule,
     CategoriesSelectModule,
-    RefObjectSelectModule
+    RefObjectSelectModule,
+    PaymentMethodSelectModule
   ],
   exports: [
     FileUploadContainer

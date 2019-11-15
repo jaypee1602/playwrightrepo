@@ -14,6 +14,7 @@ import {InfoUnitGridModule} from '@app/components/infoUnit/info-unit-grid/info-u
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {CashBookDetailsModule} from '@app/features/bank-accounting/cash-book-details/cash-book-details.module';
 
 describe('MatchingComponent', () => {
   let component: MatchingComponent;
@@ -34,7 +35,8 @@ describe('MatchingComponent', () => {
         TransactionsModule,
         PaymentMethodSelectModule,
         InfoUnitGridModule,
-        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
+        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+        CashBookDetailsModule
       ]
     })
       .compileComponents();

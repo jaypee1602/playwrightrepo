@@ -143,27 +143,33 @@ export class ApiService {
   }
 
   uploadFile(data: any) {
-    const {file, categoryId, refObjectId, subCategoryId} = data;
+    const {file, category, refObjectId, subCategory, prePaid, paymentAccountId} = data;
     const fd = new FormData();
 
     fd.append('file', file, file.name);
     fd.append('source', 'Upload');
-    if (categoryId) {
-      fd.append('category', categoryId);
+    if (category) {
+      fd.append('category', category);
     }
-    if (subCategoryId) {
-      fd.append('subCategory', subCategoryId);
+    if (subCategory) {
+      fd.append('subCategory', subCategory);
     }
     if (refObjectId) {
-      fd.append('refObjectId', refObjectId.toString());
+      fd.append('refObjectId', refObjectId);
+    }
+    if (prePaid) {
+      fd.append('prePaid', prePaid);
+    }
+    if (paymentAccountId) {
+      fd.append('paymentAccountId', paymentAccountId);
     }
 
     return this.http.post(environment.api.filesApi, fd);
   }
 
   uploadFiles(data: any) {
-    const {files, categoryId, refObjectId, subCategoryId} = data;
-    const uploads = [...files].map(file => this.uploadFile({file, categoryId, refObjectId, subCategoryId}));
+    const {files} = data;
+    const uploads = [...files].map(file => this.uploadFile({file, ...data}));
     return zip(...uploads);
   }
 

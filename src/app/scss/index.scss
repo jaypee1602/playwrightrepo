@@ -249,13 +249,20 @@ button:focus {
   position: absolute;
   top: 3px;
   left: 3px;
-  bottom: 59px;
+  bottom: 3px;
   right: 3px;
   background: rgba(0, 0, 0, 0.15);
   z-index: 101;
   display: flex;
   align-items: center;
   justify-content: center;
+  .mat-spinner.mat-progress-spinner {
+    margin-top: 0;
+  }
+}
+
+.loading-shade-offset {
+  bottom: 59px
 }
 
 .no-label-mt {

@@ -1,7 +1,7 @@
 <do-payment-method-select
-  [paymentMethods]="paymentMethods$ | async"
+  [paymentAccounts]="paymentAccounts$ | async"
   [selectedId]="selectedId"
-  (onSelectPaymentMethod)="onSelectPaymentMethod.emit($event)"
+  (onSelectPaymentAccount)="onSelectPaymentAccount.emit($event)"
   [formGroup]="_formGroup"
   [disabled]="disabled">
 </do-payment-method-select>
