@@ -9,7 +9,7 @@ import {PaymentAccount} from '@app/core/models';
 })
 export class PaymentMethodSelectComponent implements OnInit {
 
-  @Input() paymentMethods: PaymentAccount[];
+  @Input() paymentAccounts: PaymentAccount[];
 
   @Input() selectedId: number;
 
@@ -23,7 +23,7 @@ export class PaymentMethodSelectComponent implements OnInit {
     }
     const action = !disabled && disabled !== undefined ? 'disable' : 'enable';
     // setTimeout is used, because the validation of reactive forms occurs synchronously
-    setTimeout(() => this._formGroup.controls.paymentMethodId[action](), 10);
+    setTimeout(() => this._formGroup.controls.paymentAccountId[action](), 10);
   }
 
   @Input() set formGroup(formGroup: FormGroup) {
@@ -33,7 +33,7 @@ export class PaymentMethodSelectComponent implements OnInit {
     }
   }
 
-  @Output() onSelectPaymentMethod = new EventEmitter<any>();
+  @Output() onSelectPaymentAccount = new EventEmitter<any>();
 
   constructor() {
   }
@@ -42,12 +42,12 @@ export class PaymentMethodSelectComponent implements OnInit {
   }
 
   selectPaymentMethod(id) {
-    const paymentMethod = this.paymentMethods.find(method => method.id === id);
-    this.onSelectPaymentMethod.emit(paymentMethod);
+    const paymentAccount = this.paymentAccounts.find(account => account.id === id);
+    this.onSelectPaymentAccount.emit(paymentAccount);
   }
 
   clearSelect() {
-    this._formGroup.controls.paymentMethodId.patchValue(null);
+    this._formGroup.controls.paymentAccountId.patchValue(null);
   }
 
 }

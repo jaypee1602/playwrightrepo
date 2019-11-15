@@ -54,17 +54,18 @@
       <div class="filter">
         <span class="filter-label">Select payment account to display transactions: </span>
         <do-payment-method-select-container class="inline-select"
-                                            (onSelectPaymentMethod)="onSelectPaymentMethod($event)">
+                                            [filterByAccountType]="accountType"
+                                            (onSelectPaymentAccount)="onSelectPaymentAccount($event)">
         </do-payment-method-select-container>
         <div *ngIf="!isPayments">
           Go to the <a routerLink="/settings/payments" class="link">payments</a> page for choosing payment accounts!
         </div>
       </div>
       <ng-container *ngIf="isPayments">
-        <div *ngIf="transactions" class="grid-holder">
+        <div *ngIf="transactions$ | async" class="grid-holder">
           <do-transactions-grid
             class="table-component"
-            [transactions]="transactions"
+            [transactions]="transactions$ | async"
             [filter]="filterTransactionsValue"
             [isSelection]="true"
             [paging]="paging$ | async"
@@ -83,7 +84,7 @@
     mat-raised-button
     (click)="createMatching()"
     color="primary"
-    [disabled]="!(!!this.infoUnitGridComponent?.selection.selected.length && !!this.transactionsGridComponent?.hasValue())">
+    [disabled]="!(!!infoUnitGridComponent?.selection.selected.length && (!!transactionsGridComponent?.hasValue() || cashbookTransactionsGridComponent?.selection.selected.length))">
     Create Matching
   </button>
 </div>

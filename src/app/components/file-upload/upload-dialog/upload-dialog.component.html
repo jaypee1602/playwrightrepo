@@ -10,6 +10,19 @@
     (onSelectRefObject)="onSelectRefObject($event)"
   ></do-ref-object-select-container>
 
+  <div class="no-label-mt">
+    <mat-checkbox
+      color="primary"
+      (change)="changePrePaid($event.checked)">
+      bezahlt
+    </mat-checkbox>
+  </div>
+
+  <do-payment-method-select-container
+    (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
+    [disabled]="prePaid"
+  ></do-payment-method-select-container>
+
   <div class="upload-block">
     <button mat-raised-button color="primary" (click)="fileInput.click()">
       <mat-icon>cloud_upload</mat-icon>

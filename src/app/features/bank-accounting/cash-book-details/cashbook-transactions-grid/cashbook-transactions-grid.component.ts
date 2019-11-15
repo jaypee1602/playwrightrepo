@@ -1,6 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {MatTableDataSource} from '@angular/material';
-import {CashBook} from '@app/core/models';
 import {UtilsService} from '@app/core/services';
 
 @Component({
@@ -12,16 +11,21 @@ export class CashbookTransactionsGridComponent implements OnInit {
 
 
   dataSource: any;
-  displayedColumns: string[];
+  displayedColumns = ['amount', 'valueDate', 'bookingText'];
+  _isCanceling = false;
 
   @Input() set transactions(transactions) {
     if (transactions) {
-      this.displayedColumns = ['amount', 'valueDate', 'bookingText', 'cancelColumn'];
       this.initTable(transactions);
     }
   }
 
-  @Input() cashBooks: CashBook[];
+  @Input() set isCanceling(isCanceling: boolean) {
+    if (isCanceling) {
+      this._isCanceling = true;
+      this.displayedColumns = ['amount', 'valueDate', 'bookingText', 'cancelColumn'];
+    }
+  }
 
   @Output() onCancelTransaction = new EventEmitter<any>();
 
@@ -35,9 +39,6 @@ export class CashbookTransactionsGridComponent implements OnInit {
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
-    this.dataSource.filterPredicate = (cashBooks, filter) => {
-      return cashBooks.refObjectId && cashBooks.refObjectId === filter.refObjectId;
-    };
   }
 
   stringToDateFormatter(dateString: string): string {

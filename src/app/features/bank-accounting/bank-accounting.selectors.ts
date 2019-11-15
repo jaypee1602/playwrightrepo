@@ -20,7 +20,7 @@ export const getCashBookTransactions = createSelector(
   state => state.cashBookTransactions
 );
 
-export const getIsLoadingTransactions = createSelector(
+export const getCashBookTransactionsIsLoading = createSelector(
   getBankAccountingState,
   state => state.isLoadingTransactions
 );

@@ -15,6 +15,7 @@ import {TransactionsGridComponent} from '@app/features/bank-accounting/transacti
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {CashBookDetailsModule} from '@app/features/bank-accounting/cash-book-details/cash-book-details.module';
 
 describe('TransactionsComponent', () => {
   let component: TransactionsComponent;
@@ -36,7 +37,8 @@ describe('TransactionsComponent', () => {
         MatCheckboxModule,
         MatInputModule,
         MatSelectModule,
-        MatPaginatorModule
+        MatPaginatorModule,
+        CashBookDetailsModule
       ]
     })
       .compileComponents();

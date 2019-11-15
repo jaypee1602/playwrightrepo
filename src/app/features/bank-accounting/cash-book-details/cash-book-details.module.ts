@@ -45,7 +45,8 @@ import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea
     TextareaFieldModule
   ],
   exports: [
-    CashBookDetailsComponent
+    CashBookDetailsComponent,
+    CashbookTransactionsGridComponent
   ]
 })
 export class CashBookDetailsModule {

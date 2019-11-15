@@ -5,7 +5,7 @@ import {Observable, Subscription} from 'rxjs';
 import {
   getInfoUnitsAll,
   getPaging,
-  getPaymentsAll,
+  getPaymentsByAccountType,
   getRefObjectsAll,
   getTransactionsAll,
   getTransactionsIsLoading
@@ -26,7 +26,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
   informationUnits: InformationUnit[];
   refObjects$: Observable<RefObject[]>;
   categoriesFilterList = [];
-  transactions: any[];
+  transactions$: Observable<any[]>;
   paging$: Observable<Paging>;
   isLoadingTransaction$: Observable<boolean>;
 
@@ -36,6 +36,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
   paymentId: number;
   isPayments = true;
   selectedId: string;
+  accountType = 'cashBook';
 
   private subscription: Subscription = new Subscription();
 
@@ -53,7 +54,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
         this.getCategoriesList(infoUnits);
       }
     });
-    this.store.select(getPaymentsAll).subscribe((
+    this.store.select(getPaymentsByAccountType, {accountType: this.accountType}).subscribe((
       payments => this.isPayments = !!(payments && payments.length)
     ));
     this.subscription.add(infoUnitSubscription);
@@ -84,19 +85,18 @@ export class MatchingComponent implements OnInit, OnDestroy {
     this.selectedFilterCategory = '';
   }
 
-  onSelectPaymentMethod(payment) {
-    if (payment && payment.id) {
-      if (this.paymentId !== payment.id) {
-        this.paymentId = payment.id;
-        this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page: null, size: null}));
-        const transactionsSubscription = this.store.select(getTransactionsAll).subscribe(
-          transactions => this.transactions = transactions
-        );
-        this.paging$ = this.store.select(getPaging);
-        this.subscription.add(transactionsSubscription);
-        this.isLoadingTransaction$ = this.store.select(getTransactionsIsLoading);
-      }
+  onSelectPaymentAccount(payment) {
+    if (payment && payment.id && this.paymentId !== payment.id) {
+      this.paymentId = payment.id;
+      this.handleBankAccountTransactions();
     }
+  }
+
+  handleBankAccountTransactions() {
+    this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page: null, size: null}));
+    this.transactions$ = this.store.select(getTransactionsAll);
+    this.paging$ = this.store.select(getPaging);
+    this.isLoadingTransaction$ = this.store.select(getTransactionsIsLoading);
   }
 
   createMatching() {
