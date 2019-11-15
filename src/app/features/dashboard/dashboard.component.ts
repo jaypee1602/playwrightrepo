@@ -4,11 +4,13 @@ import {RefObject} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {getRefObjectsAll, getRefObjectsTree} from '@app/core/entities';
-import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
+import { DndDropEvent } from 'ngx-drag-drop';
+import { ResizeEvent } from 'angular-resizable-element';
 
 import { polyfill } from 'mobile-drag-drop';
 // optional import of scroll behaviour
 import { scrollBehaviourDragImageTranslateOverride } from 'mobile-drag-drop/scroll-behaviour';
+import { enableDebugTools } from '@angular/platform-browser';
 
 declare interface WidgetDescriptor {
   type: string;
@@ -28,14 +30,14 @@ export class DashboardComponent implements OnInit {
   refObjects: any;
 
   widgetsList = [
-    { type: 'taskManager', size: 1 },
-    { type: 'organigram', size: 1 },
-    { type: 'overviewChart', size: 2 },
-    { type: 'openPositions', size: 1 },
-    { type: 'guv', size: 1 },
-    { type: 'bankBalance', size: 1 },
-    { type: 'transactionsWidget', size: 1 },
-    { type: 'liquidity', size: 1 },
+    { size: 1, type: 'taskManager' },
+    { size: 1, type: 'organigram' },
+    { size: 2, type: 'overviewChart' },
+    { size: 1, type: 'openPositions' },
+    { size: 1, type: 'guv' },
+    { size: 1, type: 'bankBalance' },
+    { size: 1, type: 'transactionsWidget' },
+    { size: 1, type: 'liquidity' },
   ];
 
   layout = {
@@ -46,6 +48,7 @@ export class DashboardComponent implements OnInit {
 
   draggingIsAllowed = false;
   animationEnds = false;
+  lastResizeDifference = 0;
 
   constructor(
     private store: Store<State>
@@ -107,7 +110,41 @@ export class DashboardComponent implements OnInit {
       nodes,
       links
     };
+  }
 
+  private calculateDifference(event: ResizeEvent): number {
+    const base = event.edges.right !== undefined ? Number(event.edges.right) : -event.edges.left;
+    if (!base) {
+      return 0;
+    }
+    return this.lastResizeDifference > -1
+        ? base > -1 ? base - this.lastResizeDifference : base
+        : base > -1 ? base : base - this.lastResizeDifference;
+  }
+
+  validateResize(event: ResizeEvent, type: string): boolean {
+    const listElement = this.widgetsList.find(item => item.type === type);
+    const difference = this.calculateDifference(event);
+
+    if (difference > 50 && listElement.size < 3) {
+      listElement.size = listElement.size + 1;
+      this.lastResizeDifference = Number(difference);
+
+    } else if (difference < -49 && listElement.size > 1) {
+      listElement.size = listElement.size - 1;
+      this.lastResizeDifference = Number(difference);
+
+    }
+    return false;
+  }
+
+  onResizeEnd(event: ResizeEvent): void {
+    console.log('Element was resized', event);
+    this.lastResizeDifference = 0;
+  }
+
+  makeValidateResize = (type: string) => {
+    return (event: ResizeEvent) => this.validateResize(event, type);
   }
   // DnD section
   onDragged(item: any) {

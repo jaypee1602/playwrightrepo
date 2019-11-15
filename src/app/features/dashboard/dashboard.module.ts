@@ -16,10 +16,11 @@ import {TransactionsListComponent} from './transactions-widget/transactions-list
 import {SettingsRefObjModule} from '@app/features/settings/refObjects/refObjects.module';
 import {BankBalanceComponent} from './bank-balance/bank-balance.component';
 import {LiquidityComponent} from './liquidity/liquidity.component';
+import {RouterModule} from '@angular/router';
 import {WidgetsSelectorComponent} from './widgets-selector/widgets-selector.component';
 import {TaskManagerComponent} from './task-manager/task-manager.component';
-import {RouterModule} from '@angular/router';
 import {ButtonModule} from '@app/components/button/button.module';
+import { ResizableModule } from 'angular-resizable-element';
 
 @NgModule({
   declarations: [
@@ -49,7 +50,8 @@ import {ButtonModule} from '@app/components/button/button.module';
     RouterModule,
     BrowserModule,
     ButtonModule,
-    DndModule
+    DndModule,
+    ResizableModule
   ]
 })
 export class DashboardModule {
