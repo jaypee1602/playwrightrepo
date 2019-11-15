@@ -54,9 +54,12 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.refObjects$ = this.store.select(getRefObjectsAll);
     this.partners$ = this.store.select(getPartnersAll);
     store.dispatch(PartnersActions.PartnersLoad());
-    const accountsSubscription = store.select(getAccounts).subscribe(accounts => this.accounts = accounts);
-    const copyDetailsFormSubscription = store.select(getCopyDetailsForm).subscribe(copyDetailsForm => this.copyDetailsForm = copyDetailsForm);
-    const selectedInfoUnitSubscription = store.select(getSelectedInformationUnit).subscribe(selectedInfoUnit => {
+    const accountsSubscription = store.select(getAccounts)
+      .subscribe(accounts => this.accounts = accounts.filter(account => account.accountNumber >= 5000));
+    const copyDetailsFormSubscription = store.select(getCopyDetailsForm)
+      .subscribe(copyDetailsForm => this.copyDetailsForm = copyDetailsForm);
+    const selectedInfoUnitSubscription = store.select(getSelectedInformationUnit)
+      .subscribe(selectedInfoUnit => {
       this.selectedInfoUnit = selectedInfoUnit;
       if (this.selectedInfoUnit) {
         this.handleInitJournalEntries(selectedInfoUnit);
