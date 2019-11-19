@@ -19,7 +19,7 @@ const routes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: routesList.unifiedProcessView,
+        redirectTo: routesList.dashboard,
         pathMatch: 'full'
       },
       {
