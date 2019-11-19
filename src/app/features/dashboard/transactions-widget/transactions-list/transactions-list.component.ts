@@ -4,8 +4,7 @@ import {Paging} from '@app/core/models';
 
 @Component({
   selector: 'do-transactions-list',
-  templateUrl: './transactions-list.component.html',
-  styleUrls: ['./transactions-list.component.scss']
+  templateUrl: './transactions-list.component.html'
 })
 export class TransactionsListComponent implements OnInit {
 

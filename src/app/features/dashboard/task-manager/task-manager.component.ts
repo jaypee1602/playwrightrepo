@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, EventEmitter, OnInit, Output} from '@angular/core';
 
 @Component({
   selector: 'do-task-manager',
@@ -7,7 +7,10 @@ import { Component, OnInit } from '@angular/core';
 })
 export class TaskManagerComponent implements OnInit {
 
-  constructor() { }
+  @Output() onRemoveWidget = new EventEmitter();
+
+  constructor() {
+  }
 
   ngOnInit() {
   }

@@ -1,21 +1,18 @@
-<mat-card>
-  <mat-card-header>
-    <mat-card-title>Offene Posten</mat-card-title>
-  </mat-card-header>
-  <mat-card-content>
-    <div>
-      <div class="float-left">
-        <p><strong>Forderungen: </strong> 1,200.00€</p>
-      </div>
-
-      <div class="float-right">
-        <p><strong>Verbindlichkeiten: </strong> 1,200.00€</p>
-      </div>
+<do-card-view title="Offene Posten" [showButton]="true" (onRemoveWidget)="onRemoveWidget.emit()">
+  <div>
+    <div class="float-left">
+      <p><strong>Forderungen: </strong> 1,200.00€</p>
     </div>
 
-    <canvas baseChart
-            [data]="doughnutChartData"
-            [labels]="doughnutChartLabels"
-            [chartType]="doughnutChartType"></canvas>
-  </mat-card-content>
-</mat-card>
+    <div class="float-right">
+      <p><strong>Verbindlichkeiten: </strong> 1,200.00€</p>
+    </div>
+  </div>
+
+  <canvas baseChart
+          [data]="doughnutChartData"
+          [labels]="doughnutChartLabels"
+          [chartType]="doughnutChartType">
+  </canvas>
+</do-card-view>
+
