@@ -285,3 +285,8 @@ button.button-ml {
   display: flex;
   flex-direction: column;
 }
+
+.action-snackbar.mat-snack-bar-container {
+  overflow: hidden;
+  padding-bottom: 10px;
+}

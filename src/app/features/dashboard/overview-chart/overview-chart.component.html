@@ -1,13 +1,9 @@
-<mat-card>
-  <mat-card-header>
-    <mat-card-title>Übersicht</mat-card-title>
-  </mat-card-header>
-  <mat-card-content>
-    <canvas baseChart height="100"
-            [datasets]="lineChartData"
-            [labels]="lineChartLabels"
-            [legend]="lineChartLegend"
-            [options]="lineChartOptions"
-            [chartType]="lineChartType"></canvas>
-  </mat-card-content>
-</mat-card>
+<do-card-view title="Übersicht" [showButton]="true" (onRemoveWidget)="onRemoveWidget.emit()">
+  <canvas baseChart height="100"
+          [datasets]="lineChartData"
+          [labels]="lineChartLabels"
+          [legend]="lineChartLegend"
+          [options]="lineChartOptions"
+          [chartType]="lineChartType">
+  </canvas>
+</do-card-view>

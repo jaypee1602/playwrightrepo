@@ -18,6 +18,7 @@ export class ButtonComponent implements OnInit {
     comment: 'Kommentieren',
     settings: 'Settings',
     notInited: 'Bezugsobjekt wird eingerichtet',
+    star: 'Remove widget',
   };
 
   signsByType = {

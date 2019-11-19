@@ -1,0 +1,36 @@
+:host {
+  font-weight: 300;
+  ::ng-deep .mat-progress-bar {
+    .mat-progress-bar-buffer {
+      background-color: #323232;
+    }
+    .mat-progress-bar-fill::after {
+      background-color: #ff4081;
+    }
+  }
+}
+
+.notification-title {
+  font-size: 19px;
+  margin-bottom: 0;
+  color: #fff;
+  font-weight: inherit;
+}
+
+.notification-content {
+  display: flex;
+  align-items: center;
+}
+
+.notification-text {
+  flex: 1;
+  span {
+    color: #ff4081;
+  }
+}
+
+.bottom-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}

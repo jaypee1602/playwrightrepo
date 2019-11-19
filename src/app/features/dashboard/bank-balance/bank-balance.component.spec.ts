@@ -1,12 +1,13 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { BankBalanceComponent } from './bank-balance.component';
+import {BankBalanceComponent} from './bank-balance.component';
 import {CommonModule} from '@angular/common';
-import {MatBadgeModule, MatCardModule, MatProgressSpinnerModule, MatTableModule} from '@angular/material';
+import {MatBadgeModule, MatProgressSpinnerModule, MatTableModule} from '@angular/material';
 import {ChartsModule} from 'ng2-charts';
 import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
 import {TransactionsModule} from '@app/features/bank-accounting/transactions/transactions.module';
 import {SettingsRefObjModule} from '@app/features/settings/refObjects/refObjects.module';
+import {CardViewModule} from '@app/components/card-view/card-view.module';
 
 describe('BankBalanceComponent', () => {
   let component: BankBalanceComponent;
@@ -14,20 +15,20 @@ describe('BankBalanceComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ BankBalanceComponent ],
+      declarations: [BankBalanceComponent],
       imports: [
         CommonModule,
-        MatCardModule,
         MatBadgeModule,
         ChartsModule,
         MatTableModule,
         PaymentMethodSelectModule,
         MatProgressSpinnerModule,
         TransactionsModule,
-        SettingsRefObjModule
+        SettingsRefObjModule,
+        CardViewModule
       ]
     })
-    .compileComponents();
+      .compileComponents();
   }));
 
   beforeEach(() => {

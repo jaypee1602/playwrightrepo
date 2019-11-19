@@ -1,7 +1,8 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { TaskManagerComponent } from './task-manager.component';
-import {MatCardModule} from '@angular/material';
+import {TaskManagerComponent} from './task-manager.component';
+import {MatSnackBarModule} from '@angular/material';
+import {CardViewModule} from '@app/components/card-view/card-view.module';
 
 describe('TaskManagerComponent', () => {
   let component: TaskManagerComponent;
@@ -9,12 +10,13 @@ describe('TaskManagerComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ TaskManagerComponent ],
+      declarations: [TaskManagerComponent],
       imports: [
-        MatCardModule
+        CardViewModule,
+        MatSnackBarModule,
       ]
     })
-    .compileComponents();
+      .compileComponents();
   }));
 
   beforeEach(() => {

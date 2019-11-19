@@ -1,25 +1,24 @@
-<mat-card>
-  <mat-card-header>
-    <mat-card-title>Task Manager</mat-card-title>
-  </mat-card-header>
-  <mat-card-content>
-    <strong>Nachrichten</strong>
-    <ul>
-      <li>Bitte Zahlungen freigeben <small>Musterfrau <span class="decent-gray">05.09.2019</span></small></li>
-      <li>Beleg fehlend für Axe Cap <small>Mustermann <span class="decent-gray">05.09.2019</span></small></li>
-    </ul>
+<do-card-view title="Task Manager" [showButton]="true" (onRemoveWidget)="onRemoveWidget.emit()">
+  <strong>Nachrichten</strong>
+  <ul>
+    <li>Bitte Zahlungen freigeben
+      <small>Musterfrau <span class="decent-gray">05.09.2019</span></small>
+    </li>
+    <li>Beleg fehlend für Axe Cap
+      <small>Mustermann <span class="decent-gray">05.09.2019</span></small>
+    </li>
+  </ul>
 
-    <strong>Aufgaben</strong>
-    <ul>
-      <li><a href="">Rechnungs-Freigabe Axe Cap</a> <span class="inline-badge">19</span></li>
-      <li><a href="">Zahlungs-Freigabe Axe Cap</a> <span class="inline-badge">2</span></li>
-    </ul>
+  <strong>Aufgaben</strong>
+  <ul>
+    <li><a href="">Rechnungs-Freigabe Axe Cap</a> <span class="inline-badge">19</span></li>
+    <li><a href="">Zahlungs-Freigabe Axe Cap</a> <span class="inline-badge">2</span></li>
+  </ul>
 
-    <strong>Aufgaben pro Nutzer</strong>
-    <ul>
-      <li>Mustermann, Max<span class="inline-badge">9</span></li>
-      <li>Stein, Rebecca <span class="inline-badge">23</span></li>
-      <li>Ebner, Maria <span class="inline-badge">1</span></li>
-    </ul>
-  </mat-card-content>
-</mat-card>
+  <strong>Aufgaben pro Nutzer</strong>
+  <ul>
+    <li>Mustermann, Max<span class="inline-badge">9</span></li>
+    <li>Stein, Rebecca <span class="inline-badge">23</span></li>
+    <li>Ebner, Maria <span class="inline-badge">1</span></li>
+  </ul>
+</do-card-view>

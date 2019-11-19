@@ -2,8 +2,9 @@
   <div class="col-sm-12 col-md-12 col-lg-12 column">
     <div class="column-head">
       <h4>Dashboard</h4>
-      <do-button *ngIf="!draggingIsAllowed" color="none"  type="edit" (click)="draggingIsAllowed = !draggingIsAllowed"></do-button>
-      <do-button *ngIf="draggingIsAllowed"  color="none" type="save" (click)="saveLayout()"></do-button>
+      <do-button *ngIf="!draggingIsAllowed" color="none" type="edit"
+                 (click)="draggingIsAllowed = !draggingIsAllowed"></do-button>
+      <do-button *ngIf="draggingIsAllowed" color="none" type="save" (click)="saveLayout()"></do-button>
     </div>
     <div class="row dropzone"
       [ngClass]="{
@@ -20,7 +21,7 @@
     <div dndPlaceholderRef class="dnd-placeholder">
     </div>
 
-      <div *ngFor="let item of widgetsList"
+      <div *ngFor="let item of widgetsList; let i = index"
         dndEffectAllowed="move"
         [dndDraggable]="item"
         [dndDisableDragIf]="!draggingIsAllowed"
@@ -39,7 +40,7 @@
         [resizeSnapGrid]="{ left: 50, right: 50 }"
         (resizeEnd)="onResizeEnd($event)"
       >
-        <do-widgets-selector [type]="item.type">
+        <do-widgets-selector [type]="item.type" (onRemoveWidget)="onRemoveWidget(item.type, item.size, i)">
           <ng-container *ngIf="draggingIsAllowed">
             <div
               class="resize-handle-left resize-handle"

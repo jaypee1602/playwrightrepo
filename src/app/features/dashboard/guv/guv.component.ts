@@ -1,13 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, EventEmitter, OnInit, Output} from '@angular/core';
 
 @Component({
   selector: 'do-guv',
-  templateUrl: './guv.component.html',
-  styleUrls: ['./guv.component.scss']
+  templateUrl: './guv.component.html'
 })
 export class GuvComponent implements OnInit {
 
-  constructor() { }
+  @Output() onRemoveWidget = new EventEmitter();
+
+  constructor() {
+  }
 
   ngOnInit() {
   }

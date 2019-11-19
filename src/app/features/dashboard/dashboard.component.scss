@@ -8,16 +8,19 @@
     opacity: .2;
     cursor: col-resize;
     transition: opacity, width .2s ease-in;
+
     &:hover {
       transition: opacity, width .2s ease-in;
       width: 10px;
       opacity: .35;
     }
   }
+
   .resize-handle-right {
     right: -9px;
     border-radius: 0 50% 50% 0;
   }
+
   .resize-handle-left {
     left: -9px;
     border-radius: 50% 0 0 50%;
@@ -44,46 +47,51 @@
   }
 
   .dropzone {
-      &.animation-ends .widget-wrapper {
-        -webkit-animation: rotation .5s ease-in;
-        -moz-animation: rotation .5s ease-in;
-        animation: rotation .5s ease-in;
-      }
-      .widget-wrapper {
-        opacity: 1;
-        transition: opacity .5s ease-in;
-      }
-
-      .dnd-placeholder {
-        background: rgba(220, 220, 220, .5);
-        border-radius: 5%;
-        border: 1px dashed #888;
-        height: 300px;
-        display: block;
-        width: 10px;
-        opacity: .35;
-        padding: 0;
-        margin-left: -5px;
-        margin-right: -5px;
-      }
-      .dndDragging {
-        opacity: .4;
-        cursor: move;
-      }
+    &.animation-ends .widget-wrapper {
+      -webkit-animation: rotation .5s ease-in;
+      -moz-animation: rotation .5s ease-in;
+      animation: rotation .5s ease-in;
     }
+
+    .widget-wrapper {
+      opacity: 1;
+      transition: opacity .5s ease-in;
+    }
+
+    .dnd-placeholder {
+      background: rgba(220, 220, 220, .5);
+      border-radius: 5%;
+      border: 1px dashed #888;
+      height: 300px;
+      display: block;
+      width: 10px;
+      opacity: .35;
+      padding: 0;
+      margin-left: -5px;
+      margin-right: -5px;
+    }
+
+    .dndDragging {
+      opacity: .4;
+      cursor: move;
+    }
+  }
+
   .dropzone:not(.dndDropzoneDisabled):not(.dndDragover) {
-      do-widgets-selector:hover {
-        cursor: grab;
-      }
-      .widget-wrapper {
-        -webkit-animation: rotation .28s ease-in-out infinite;
-        -moz-animation: rotation .28s ease-in-out infinite;
-        animation: rotation .28s ease-in-out infinite;
-        &:nth-child(even) {
-          -webkit-animation: rotation2 .23s ease-in-out infinite;
-          -moz-animation: rotation2 .23s ease-in-out infinite;
-          animation: rotation2 .23s ease-in-out infinite;
-        }
+    do-widgets-selector:hover {
+      cursor: grab;
+    }
+
+    .widget-wrapper {
+      -webkit-animation: rotation .28s ease-in-out infinite;
+      -moz-animation: rotation .28s ease-in-out infinite;
+      animation: rotation .28s ease-in-out infinite;
+
+      &:nth-child(even) {
+        -webkit-animation: rotation2 .23s ease-in-out infinite;
+        -moz-animation: rotation2 .23s ease-in-out infinite;
+        animation: rotation2 .23s ease-in-out infinite;
       }
     }
   }
+}

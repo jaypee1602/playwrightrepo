@@ -1,12 +1,13 @@
 <div class="widget-wrapper" [ngSwitch]="type">
-  <do-task-manager *ngSwitchCase="'taskManager'"></do-task-manager>
-  <do-organigram *ngSwitchCase="'organigram'"></do-organigram>
-  <do-overview-chart *ngSwitchCase="'overviewChart'"></do-overview-chart>
-  <do-open-positions *ngSwitchCase="'openPositions'"></do-open-positions>
-  <do-guv *ngSwitchCase="'guv'"></do-guv>
-  <do-bank-balance *ngSwitchCase="'bankBalance'"></do-bank-balance>
-  <do-transactions-widget *ngSwitchCase="'transactionsWidget'"></do-transactions-widget>
-  <do-liquidity *ngSwitchCase="'liquidity'"></do-liquidity>
+  <do-task-manager *ngSwitchCase="'taskManager'" (onRemoveWidget)="onRemoveWidget.emit()"></do-task-manager>
+  <do-organigram *ngSwitchCase="'organigram'" (onRemoveWidget)="onRemoveWidget.emit()"></do-organigram>
+  <do-overview-chart *ngSwitchCase="'overviewChart'" (onRemoveWidget)="onRemoveWidget.emit()"></do-overview-chart>
+  <do-open-positions *ngSwitchCase="'openPositions'" (onRemoveWidget)="onRemoveWidget.emit()"></do-open-positions>
+  <do-guv *ngSwitchCase="'guv'" (onRemoveWidget)="onRemoveWidget.emit()"></do-guv>
+  <do-bank-balance *ngSwitchCase="'bankBalance'" (onRemoveWidget)="onRemoveWidget.emit()"></do-bank-balance>
+  <do-transactions-widget *ngSwitchCase="'transactionsWidget'"
+                          (onRemoveWidget)="onRemoveWidget.emit()"></do-transactions-widget>
+  <do-liquidity *ngSwitchCase="'liquidity'" (onRemoveWidget)="onRemoveWidget.emit()"></do-liquidity>
   <div *ngSwitchDefault>Type is not supported</div>
   <ng-content></ng-content>
 </div>

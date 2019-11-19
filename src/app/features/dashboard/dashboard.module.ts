@@ -1,7 +1,7 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import { BrowserModule } from '@angular/platform-browser';
-import { DndModule } from 'ngx-drag-drop';
+import {BrowserModule} from '@angular/platform-browser';
+import {DndModule} from 'ngx-drag-drop';
 import {DashboardComponent} from './dashboard.component';
 import {MatBadgeModule, MatCardModule, MatPaginatorModule, MatProgressSpinnerModule, MatTableModule} from '@angular/material';
 import {ChartsModule} from 'ng2-charts';
@@ -20,7 +20,9 @@ import {RouterModule} from '@angular/router';
 import {WidgetsSelectorComponent} from './widgets-selector/widgets-selector.component';
 import {TaskManagerComponent} from './task-manager/task-manager.component';
 import {ButtonModule} from '@app/components/button/button.module';
-import { ResizableModule } from 'angular-resizable-element';
+import {ResizableModule} from 'angular-resizable-element';
+import {CardViewModule} from '@app/components/card-view/card-view.module';
+import {NotificationModule} from '@app/components/notification/notification.module';
 
 @NgModule({
   declarations: [
@@ -51,7 +53,9 @@ import { ResizableModule } from 'angular-resizable-element';
     BrowserModule,
     ButtonModule,
     DndModule,
-    ResizableModule
+    ResizableModule,
+    CardViewModule,
+    NotificationModule
   ]
 })
 export class DashboardModule {
