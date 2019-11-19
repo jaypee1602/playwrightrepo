@@ -308,8 +308,8 @@ export class ApiService {
     return this.http.get<any>(environment.api.paymentAccountsApi + '/bankAccount/' + paymentAccountId + '/transactions', httpOptions);
   }
 
-  importBank(refObjectId: number, bankId: number, accountTypeIds: number[]) {
-    return this.http.post<any>(environment.api.banksApi + '/import', {refObjectId, bankId, accountTypeIds});
+  importBank(refObjectId: number, bankId: number) {
+    return this.http.post<any>(environment.api.banksApi + '/import', {refObjectId, bankId});
   }
 
   getBankData(id) {
