@@ -15,6 +15,7 @@ export class RefObjectSelectContainer implements OnInit {
   refObjects$: Observable<RefObject[]>;
   isLoading$: Observable<boolean>;
   _formGroup: FormGroup;
+  @Input() allowUnInited = false;
 
   @Input() selectedId: number | string;
 

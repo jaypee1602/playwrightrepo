@@ -20,7 +20,9 @@
       </div>
       <div class="col-sm-3 col-md-2 col-lg-3">
         <do-ref-object-select-container
-          (onSelectRefObject)="onSelectRefObject($event)">
+          (onSelectRefObject)="onSelectRefObject($event)"
+          allowUnInited="true"
+        >
         </do-ref-object-select-container>
       </div>
       <button mat-raised-button (click)="importBank()" style="margin-left: 15px" [disabled]="!refObjectId || !selectedBankId || loadingBankData">Import Bank</button>

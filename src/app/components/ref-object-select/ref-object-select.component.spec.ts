@@ -3,6 +3,9 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 import {RefObjectSelectComponent} from './ref-object-select.component';
 import {MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
 import {ReactiveFormsModule} from '@angular/forms';
+import {ButtonModule} from '@app/components/button/button.module';
+import {ConfirmDialogService} from '@app/core/services';
+import {MatDialogModule} from '@angular/material';
 
 describe('RefObjectSelectComponent', () => {
   let component: RefObjectSelectComponent;
@@ -14,8 +17,11 @@ describe('RefObjectSelectComponent', () => {
       imports: [
         ReactiveFormsModule,
         MatSelectModule,
-        MatProgressSpinnerModule
-      ]
+        MatProgressSpinnerModule,
+        ButtonModule,
+        MatDialogModule
+      ],
+      providers: [ConfirmDialogService]
     })
       .compileComponents();
   }));

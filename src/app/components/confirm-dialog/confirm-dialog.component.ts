@@ -5,6 +5,7 @@ declare interface DialogData {
   text: string;
   confirmButtonLabel?: string;
   cancelButtonLabel?: string;
+  infoMode?: boolean;
 }
 
 @Component({
@@ -17,9 +18,11 @@ export class ConfirmDialogComponent implements OnInit {
   data = '';
   confirmButtonLabel = 'Bestätigen';
   cancelButtonLabel = 'Abbrechen';
+  infoMode: boolean;
 
   constructor(@Inject(MAT_DIALOG_DATA) public dialogData: DialogData) {
     this.data = dialogData.text;
+    this.infoMode = dialogData.infoMode;
     this.confirmButtonLabel = dialogData.confirmButtonLabel ? dialogData.confirmButtonLabel : this.confirmButtonLabel;
     this.cancelButtonLabel = dialogData.cancelButtonLabel ? dialogData.cancelButtonLabel : this.cancelButtonLabel;
   }

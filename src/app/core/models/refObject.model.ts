@@ -5,6 +5,15 @@ export enum NodeTypeIds {
   RefEstate = 'REF_ESTATE'
 }
 
+export interface Adress {
+  addressLine1: string;
+  addressLine2: string;
+  city: string;
+  zip: string;
+  county: string;
+  country: string;
+}
+
 export class RefObject {
   id: number;
   uuid: string;
@@ -16,17 +25,11 @@ export class RefObject {
     accountIds: string[]
   };
   description: string;
+  initialized?: boolean;
   name?: string;
   firstName?: string;
   lastName?: string;
-  address: {
-    addressLine1: string;
-    addressLine2: string;
-    city: string;
-    zip: string;
-    county: string;
-    country: string;
-  };
+  address: Adress;
   parentIds: string[];
   childrenIds: string[];
   workspaceId: number;

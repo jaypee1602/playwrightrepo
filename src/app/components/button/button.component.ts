@@ -16,11 +16,16 @@ export class ButtonComponent implements OnInit {
     home: 'Dashboard',
     mail: 'Inbox',
     comment: 'Kommentieren',
-    settings: 'Settings'
+    settings: 'Settings',
+    notInited: 'Bezugsobjekt wird eingerichtet',
+  };
+
+  signsByType = {
+    notInited: 'help',
   };
 
   @Input() type: string;
-  @Input() color: string = 'primary';
+  @Input() color = 'primary';
   @Input() disabled: boolean;
 
   constructor() {
