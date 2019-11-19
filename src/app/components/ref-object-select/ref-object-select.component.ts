@@ -1,6 +1,7 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {RefObject} from '@app/core/models';
 import {FormGroup} from '@angular/forms';
+import {ConfirmDialogService} from '@app/core/services';
 
 @Component({
   selector: 'do-ref-object-select',
@@ -11,6 +12,8 @@ export class RefObjectSelectComponent implements OnInit {
 
   _selectedId: number | string;
   _refObjects: RefObject[] = [];
+
+  @Input() allowUnInited = false;
 
   @Input() set refObjects(refObjects: RefObject[]) {
     if (refObjects) {
@@ -36,10 +39,20 @@ export class RefObjectSelectComponent implements OnInit {
 
   @Output() onSelectRefObject = new EventEmitter<RefObject>();
 
-  constructor() {
+
+  constructor(private confirmDialogService: ConfirmDialogService) {
   }
 
   ngOnInit() {
+  }
+
+  openInfoDialog() {
+    const dialogRef = this.confirmDialogService.info('Bezugsobjekt wird eingerichtet', 'Ok');
+
+    dialogRef.subscribe(({success, error}) => {
+      console.log('ururu');
+
+    });
   }
 
   selectRefObject(id) {

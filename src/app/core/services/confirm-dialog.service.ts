@@ -20,6 +20,15 @@ export class ConfirmDialogService {
     return dialogRef.afterClosed();
   }
 
+  info(title, confirmButtonLabel?) {
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+      maxWidth: '450px',
+      panelClass: 'dialog-centered',
+      data: { text: title, confirmButtonLabel, infoMode: true }
+    });
+    return dialogRef.afterClosed();
+  }
+
   afterConfirm(title, action) {
     return this.open(title).pipe(
       filter(toDelete => toDelete),
