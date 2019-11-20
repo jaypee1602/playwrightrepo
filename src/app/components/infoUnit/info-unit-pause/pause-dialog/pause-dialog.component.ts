@@ -7,7 +7,7 @@ import {Component, EventEmitter, OnInit, Output} from '@angular/core';
 })
 export class PauseDialogComponent implements OnInit {
 
-  note: string = '';
+  note = '';
 
   @Output() onSaveClick = new EventEmitter<any>();
 

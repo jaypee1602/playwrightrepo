@@ -49,20 +49,20 @@ export class InfoUnitCommentContainer implements OnInit {
       }
     });
 
-    const subscribtionClick = dialogRef.componentInstance.saveClick.subscribe(
+    const subscriptionClick = dialogRef.componentInstance.saveClick.subscribe(
       (commentText) => {
         this.store.dispatch(actions.infoUnitCommentAdd({ infoUnitId, commentText }));
       },
     );
-    const subscribtionDelete = dialogRef.componentInstance.deleteClick.subscribe(
+    const subscriptionDelete = dialogRef.componentInstance.deleteClick.subscribe(
       (commentId) => {
         this.store.dispatch(actions.infoUnitCommentDelete({ infoUnitId, commentId }));
       }
     );
-    const subscribtionClose = dialogRef.afterClosed().subscribe(() => {
-      subscribtionClick.unsubscribe();
-      subscribtionDelete.unsubscribe();
-      subscribtionClose.unsubscribe();
+    const subscriptionClose = dialogRef.afterClosed().subscribe(() => {
+      subscriptionClick.unsubscribe();
+      subscriptionDelete.unsubscribe();
+      subscriptionClose.unsubscribe();
     });
   }
 }
