@@ -79,12 +79,14 @@ export class DetailsRegistrationFormComponent implements OnInit {
   @Output() onChangeNetto = new EventEmitter<number>();
 
   setDefaultCost(cost, name) {
-    if (!cost) {
-      return;
-    }
-    this[name] = cost;
-    if ((this._formGroup.get('positions') as FormArray).length === 1) {
-      this.setValue(name, cost, 0);
+    const position = (this._formGroup.get('positions') as FormArray).length;
+    if (position === 1) {
+      if (cost) {
+        this[name] = cost;
+        this.setValue(name, cost, 0);
+      } else {
+        this.resetValue(name, 0);
+      }
     }
   }
 
@@ -96,6 +98,10 @@ export class DetailsRegistrationFormComponent implements OnInit {
 
   setValue(key, value, index) {
     (this._formGroup.controls.positions as FormArray).at(index).patchValue({[key]: value});
+  }
+
+  resetValue(key, index) {
+    (this._formGroup.controls.positions as FormArray).at(index).get(key).reset();
   }
 
   removePosition(position, index) {

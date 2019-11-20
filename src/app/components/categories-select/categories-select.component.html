@@ -4,6 +4,7 @@
       <mat-label>Kategorie wählen</mat-label>
       <mat-select (selectionChange)="onSelectCat($event.source.value)" [(value)]="_categoryId"
                   formControlName="category">
+        <mat-option>Keine Auswahl</mat-option>
         <mat-option *ngFor="let category of categories" [value]="category.id">
           {{category.name}}
         </mat-option>

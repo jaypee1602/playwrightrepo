@@ -21,6 +21,8 @@ export class CategoriesSelectComponent implements OnInit {
     if (categoryId) {
       const selectedCategory = this.getSelectedCategory(categoryId);
       this.getSubCategories(selectedCategory);
+    } else {
+      this.setSubCategoryState('disable');
     }
   }
 
@@ -60,13 +62,13 @@ export class CategoriesSelectComponent implements OnInit {
   }
 
   getSubCategories(selectedCategory) {
-    if (selectedCategory.children.length) {
+    if (selectedCategory && selectedCategory.children.length) {
       this.subCategories = selectedCategory.children;
       this.setSubCategoryState('enable');
-
     } else {
       this.subCategories = [];
       this.setSubCategoryState('disable');
+      this.onSelectSubCat(null);
     }
   }
 
