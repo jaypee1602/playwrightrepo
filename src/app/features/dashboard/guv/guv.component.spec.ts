@@ -1,7 +1,7 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { GuvComponent } from './guv.component';
-import {MatCardModule} from '@angular/material';
+import {GuvComponent} from './guv.component';
+import {CardViewModule} from '@app/components/card-view/card-view.module';
 
 describe('GuvComponent', () => {
   let component: GuvComponent;
@@ -9,12 +9,12 @@ describe('GuvComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ GuvComponent ],
+      declarations: [GuvComponent],
       imports: [
-        MatCardModule
+        CardViewModule
       ]
     })
-    .compileComponents();
+      .compileComponents();
   }));
 
   beforeEach(() => {

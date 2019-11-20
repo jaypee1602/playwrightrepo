@@ -1,14 +1,17 @@
-import {Component, OnInit} from '@angular/core';
-import {Observable} from 'rxjs';
+import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Observable, Subscription} from 'rxjs';
 import {RefObject} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {getRefObjectsAll, getRefObjectsTree} from '@app/core/entities';
-import { DndDropEvent, DropEffect } from 'ngx-drag-drop';
+import {DndDropEvent} from 'ngx-drag-drop';
+import {ResizeEvent} from 'angular-resizable-element';
 
-import { polyfill } from 'mobile-drag-drop';
+import {polyfill} from 'mobile-drag-drop';
 // optional import of scroll behaviour
-import { scrollBehaviourDragImageTranslateOverride } from 'mobile-drag-drop/scroll-behaviour';
+import {scrollBehaviourDragImageTranslateOverride} from 'mobile-drag-drop/scroll-behaviour';
+import {enableDebugTools} from '@angular/platform-browser';
+import {NotificationService} from '@app/core/services';
 
 declare interface WidgetDescriptor {
   type: string;
@@ -21,21 +24,21 @@ declare interface WidgetDescriptor {
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
 })
-export class DashboardComponent implements OnInit {
+export class DashboardComponent implements OnInit, OnDestroy {
 
   refObject$: Observable<RefObject>;
   chartData: any;
   refObjects: any;
 
   widgetsList = [
-    { type: 'taskManager', size: 1 },
-    { type: 'organigram', size: 1 },
-    { type: 'overviewChart', size: 2 },
-    { type: 'openPositions', size: 1 },
-    { type: 'guv', size: 1 },
-    { type: 'bankBalance', size: 1 },
-    { type: 'transactionsWidget', size: 1 },
-    { type: 'liquidity', size: 1 },
+    {size: 1, type: 'taskManager'},
+    {size: 1, type: 'organigram'},
+    {size: 2, type: 'overviewChart'},
+    {size: 1, type: 'openPositions'},
+    {size: 1, type: 'guv'},
+    {size: 1, type: 'bankBalance'},
+    {size: 1, type: 'transactionsWidget'},
+    {size: 1, type: 'liquidity'},
   ];
 
   layout = {
@@ -46,9 +49,13 @@ export class DashboardComponent implements OnInit {
 
   draggingIsAllowed = false;
   animationEnds = false;
+  lastResizeDifference = 0;
+
+  private subscription: Subscription = new Subscription();
 
   constructor(
-    private store: Store<State>
+    private store: Store<State>,
+    private notificationService: NotificationService
   ) {
     this.refObject$ = this.store.select(getRefObjectsTree);
     this.store.select(getRefObjectsAll).subscribe(refList => {
@@ -57,15 +64,17 @@ export class DashboardComponent implements OnInit {
     });
 
     // DnD mobile support
-    polyfill( {
+    polyfill({
       // use this to make use of the scroll behaviour
       dragImageTranslateOverride: scrollBehaviourDragImageTranslateOverride
-    } );
+    });
 
     // workaround to make scroll prevent work in iOS Safari > 10
     try {
-      window.addEventListener('touchmove', () => { }, { passive: false } );
-    } catch (e) { }
+      window.addEventListener('touchmove', () => {
+      }, {passive: false});
+    } catch (e) {
+    }
   }
 
 
@@ -107,16 +116,73 @@ export class DashboardComponent implements OnInit {
       nodes,
       links
     };
-
   }
+
+  private calculateDifference(event: ResizeEvent): number {
+    const base = event.edges.right !== undefined ? Number(event.edges.right) : -event.edges.left;
+    if (!base) {
+      return 0;
+    }
+    return this.lastResizeDifference > -1
+      ? base > -1 ? base - this.lastResizeDifference : base
+      : base > -1 ? base : base - this.lastResizeDifference;
+  }
+
+  validateResize(event: ResizeEvent, type: string): boolean {
+    const listElement = this.widgetsList.find(item => item.type === type);
+    const difference = this.calculateDifference(event);
+
+    if (difference > 50 && listElement.size < 3) {
+      listElement.size = listElement.size + 1;
+      this.lastResizeDifference = Number(difference);
+
+    } else if (difference < -49 && listElement.size > 1) {
+      listElement.size = listElement.size - 1;
+      this.lastResizeDifference = Number(difference);
+
+    }
+    return false;
+  }
+
+  onResizeEnd(event: ResizeEvent): void {
+    console.log('Element was resized', event);
+    this.lastResizeDifference = 0;
+  }
+
+  makeValidateResize = (type: string) => {
+    return (event: ResizeEvent) => this.validateResize(event, type);
+  };
+
   // DnD section
   onDragged(item: any) {
-    const index = this.widgetsList.indexOf( item );
-    this.widgetsList.splice( index, 1 );
+    const index = this.widgetsList.indexOf(item);
+    this.widgetsList.splice(index, 1);
   }
 
   onDrop(event: DndDropEvent) {
     const index = event.index > -1 ? event.index : this.widgetsList.length;
-    this.widgetsList.splice( index, 0, event.data );
+    this.widgetsList.splice(index, 0, event.data);
+  }
+
+  onRemoveWidget(type, size, index) {
+    this.removeWidget(type);
+    const notificationSubscription = this.notificationService.openWidgetSnackBar('Widget entfernen').subscribe(({dismissedByAction}) => {
+      if (dismissedByAction) {
+        this.restoreWidget(type, size, index);
+      }
+    });
+    this.subscription.add(notificationSubscription);
+  }
+
+  removeWidget(type) {
+    this.widgetsList = this.widgetsList.filter(item => item.type !== type);
+  }
+
+  restoreWidget(type, size, index) {
+    this.widgetsList.splice(index, 0, {size, type});
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 }

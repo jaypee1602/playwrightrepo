@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, EventEmitter, OnInit, Output} from '@angular/core';
 import {Observable} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
@@ -9,8 +9,7 @@ import {Paging} from '@app/core/models';
 
 @Component({
   selector: 'do-transactions-widget',
-  templateUrl: './transactions-widget.component.html',
-  styleUrls: ['./transactions-widget.component.scss']
+  templateUrl: './transactions-widget.component.html'
 })
 export class TransactionsWidgetComponent implements OnInit {
 
@@ -18,6 +17,8 @@ export class TransactionsWidgetComponent implements OnInit {
   isLoading$: Observable<boolean>;
   paging$: Observable<Paging>;
   paymentId: number;
+
+  @Output() onRemoveWidget = new EventEmitter();
 
   constructor(
     private store: Store<State>

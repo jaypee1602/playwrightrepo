@@ -1,13 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, EventEmitter, OnInit, Output} from '@angular/core';
 
 @Component({
   selector: 'do-liquidity',
-  templateUrl: './liquidity.component.html',
-  styleUrls: ['./liquidity.component.css']
+  templateUrl: './liquidity.component.html'
 })
 export class LiquidityComponent implements OnInit {
 
-  constructor() { }
+  @Output() onRemoveWidget = new EventEmitter();
+
+  constructor() {
+  }
 
   ngOnInit() {
   }

@@ -15,14 +15,14 @@ export const getIsCreating = createSelector(
   state => state.isCreating
 );
 
-export const getIsDeleating = createSelector(
+export const getIsDeleting = createSelector(
   getInfoUnitCommentsState,
   state => state.isDeleting
 );
 
 export const getIsBusy = createSelector(
-  [getIsLoading, getIsCreating, getIsDeleating],
-  (isLoading, isCreating, isDeleating) => isLoading || isCreating || isDeleating
+  [getIsLoading, getIsCreating, getIsDeleting],
+  (isLoading, isCreating, isDeleting) => isLoading || isCreating || isDeleting
 );
 
 export const getComments = createSelector(

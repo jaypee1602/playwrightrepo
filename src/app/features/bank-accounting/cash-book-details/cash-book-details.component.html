@@ -25,7 +25,7 @@
         class="table-component"
         *ngIf="!(isLoading$ | async)"
         [transactions]="transactions$ | async"
-        [cashBooks]="cashBooks$ | async"
+        [isCanceling]="true"
         (onCancelTransaction)="cancelTransaction($event)">
       </do-cashbook-transactions-grid>
       <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>

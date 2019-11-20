@@ -1,5 +1,5 @@
 <h1 mat-dialog-title>{{data}}</h1>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>{{cancelButtonLabel}}</button>
-  <button mat-raised-button color="warn" [mat-dialog-close]="true">{{confirmButtonLabel}}</button>
+  <button *ngIf="!infoMode" mat-raised-button mat-dialog-close>{{cancelButtonLabel}}</button>
+  <button mat-raised-button [color]="infoMode ? 'primary' : 'warn'" [mat-dialog-close]="true">{{confirmButtonLabel}}</button>
 </div>

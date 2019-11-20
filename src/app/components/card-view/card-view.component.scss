@@ -1,4 +1,17 @@
 :host {
   display: flex;
   flex-direction: column;
+  ::ng-deep .mat-card-header-text {
+    margin: 0;
+    flex: 1;
+  }
+}
+
+.mat-card-title {
+  display: flex;
+  align-items: center;
+}
+
+.title-text {
+  flex: 1;
 }

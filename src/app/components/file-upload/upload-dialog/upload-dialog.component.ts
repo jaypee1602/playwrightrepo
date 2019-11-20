@@ -15,6 +15,8 @@ export class UploadDialogComponent implements OnInit {
   files: File[];
   isLoading = false;
   errorMessage: string;
+  prePaid = false;
+  paymentAccountId: number;
 
   @Output() afterUpload = new EventEmitter<any>();
   @ViewChild('fileInput', {static: false}) fileInputRef: ElementRef;
@@ -41,14 +43,26 @@ export class UploadDialogComponent implements OnInit {
     this.files = event.target.files;
   }
 
+  changePrePaid(prePaid) {
+    this.prePaid = prePaid;
+  }
+
+  onSelectPaymentAccount(account) {
+    if (account) {
+      this.paymentAccountId = account.id;
+    }
+  }
+
   uploadFiles() {
     this.errorMessage = '';
     this.isLoading = true;
     // TODO: how to pass catId and subCatId?
     const upload$ = this.apiService.uploadFiles({
-      categoryId: this.selectedCategory && this.selectedCategory.id,
-      subCategoryId: this.selectedSubCategory,
+      category: this.selectedCategory && this.selectedCategory.id,
+      subCategory: this.selectedSubCategory,
       refObjectId: this.selectedRefObject && this.selectedRefObject.id,
+      prePaid: this.prePaid,
+      paymentAccountId: this.paymentAccountId,
       files: this.files
     });
 

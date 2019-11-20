@@ -22,9 +22,13 @@ export class CostCenterSelectComponent implements OnInit {
   }
 
   selectCost(id) {
-    const costCenter = this.costLists.find(cost => cost.id === id);
-    this.formGroup.patchValue({name: costCenter.name});
-    this.onSelectCost.emit(costCenter);
+    if (id) {
+      const costCenter = this.costLists.find(cost => cost.id === id);
+      this.formGroup.patchValue({name: costCenter.name});
+      this.onSelectCost.emit(costCenter);
+    } else {
+      this.onSelectCost.emit(null);
+    }
   }
 
 }

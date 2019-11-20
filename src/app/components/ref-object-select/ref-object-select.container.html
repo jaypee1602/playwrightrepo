@@ -2,6 +2,7 @@
   [refObjects]="refObjects$ | async"
   [isLoading]="isLoading$ | async"
   [selectedId]="selectedId"
+  [allowUnInited]="allowUnInited"
   (onSelectRefObject)="onSelectRefObject.emit($event)"
   [formGroup]="_formGroup">
 </do-ref-object-select>

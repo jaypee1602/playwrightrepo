@@ -1,4 +1,4 @@
-<div *ngIf="formGroup" [formGroup]="formGroup">
+<div *ngIf="formGroup" [formGroup]="formGroup" class="grid-sm">
   <div class="row">
     <div class="col-sm-3">
       <do-ref-object-select-container
@@ -61,7 +61,7 @@
     </div>
     <div class="col-sm-3">
       <do-payment-method-select-container
-        (onSelectPaymentMethod)="selectPaymentMethod($event)"
+        (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
         [formGroup]="formGroup"
         [disabled]="formGroup.controls.prePaid.value"
       ></do-payment-method-select-container>

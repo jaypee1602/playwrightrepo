@@ -4,7 +4,10 @@ import {ReactiveFormsModule} from '@angular/forms';
 import {
   MatButtonModule,
   MatCardModule,
-  MatExpansionModule, MatIconModule, MatTooltipModule,
+  MatExpansionModule,
+  MatIconModule,
+  MatProgressSpinnerModule,
+  MatTooltipModule,
 } from '@angular/material';
 import {InfoUnitFormComponent} from './info-unit-form.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
@@ -34,6 +37,7 @@ import {RouterModule} from '@angular/router';
     MatExpansionModule,
     MatCardModule,
     MatTooltipModule,
+    MatProgressSpinnerModule,
     CardViewModule,
     InfoUnitForwardModule,
     PreRegistrationFormModule,

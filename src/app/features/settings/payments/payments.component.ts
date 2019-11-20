@@ -27,16 +27,6 @@ export class PaymentsComponent implements OnInit, OnDestroy {
   isLoading$: Observable<boolean>;
   banks$: Observable<Bank[]>;
   isBanksLoading$: Observable<boolean>;
-  accountTypes: Array<{ id: number; name: string; }> = [
-    { id: 1, name: 'Checking' },
-    { id: 2, name: 'Savings' },
-    { id: 3, name: 'CreditCard' },
-    { id: 4, name: 'Security' },
-    { id: 5, name: 'Loan' },
-    { id: 7, name: 'Membership' },
-    { id: 8, name: 'Bausparen' }
-  ];
-  selectedAccountTypes: number[] = [3];
 
   paymentName: string;
   selectedPayment: any;
@@ -114,7 +104,7 @@ export class PaymentsComponent implements OnInit, OnDestroy {
   }
 
   importBank() {
-    const importBankSubscription = this.apiService.importBank(this.refObjectId, this.selectedBankId, this.selectedAccountTypes).subscribe(
+    const importBankSubscription = this.apiService.importBank(this.refObjectId, this.selectedBankId).subscribe(
       res => console.log('res', res),
       errorData => {
         if (errorData.status === 418) {

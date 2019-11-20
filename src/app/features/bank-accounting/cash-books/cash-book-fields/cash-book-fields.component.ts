@@ -13,6 +13,8 @@ export class CashBookFieldsComponent implements OnInit {
     {value: 'USD', name: 'USD'}
   ];
 
+  @Input() horizontalFields: boolean;
+
   @Input() formGroup: FormGroup;
 
   constructor() {

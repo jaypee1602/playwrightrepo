@@ -3,11 +3,6 @@
   height: 100%;
   position: relative;
 
-  .mat-expansion-panel-header {
-    padding: 0;
-    margin: 10px 35px;
-  }
-
   ::ng-deep {
     .mat-expansion-panel-body {
       padding-left: 35px;
@@ -24,16 +19,32 @@
 
     .mat-expansion-panel-header .mat-content {
       height: inherit;
+      padding-right: 10px;
+      flex-direction: column;
     }
   }
+}
 
-  .mat-expansion-panel-header {
-    cursor: default;
-
-    &:hover {
-      background: transparent !important;
-    }
+.mat-expansion-panel-header {
+  padding: 0;
+  margin: 10px 35px;
+  cursor: default;
+  &:hover {
+    background: transparent !important;
   }
+}
+
+.panel-header-outher {
+  align-items: center;
+  display: flex;
+  height: 100%;
+}
+
+.panel-header-inner {
+  flex: 1;
+  height: 100%;
+  padding-top: 5px;
+  cursor: default;
 }
 
 .same-height {
@@ -45,18 +56,14 @@
 }
 
 .mat-expansion-panel {
-  margin-bottom: 50px;
-  &.small-padd {
-    margin-bottom: 25px;
-  }
+  margin-bottom: 25px;
 }
 
 .mat-expansion-panel-header-title {
   display: flex;
   align-items: center;
   margin-right: 0;
-  padding-right: 10px;
-
+  cursor: default;
   h5 {
     margin-bottom: 0;
     flex: 1;
@@ -98,45 +105,30 @@
 }
 
 .summary {
-  font-size: 12px;
+  font-size: 11px;
   display: flex;
-  margin: -40px -10px 15px;
+  margin: 12px -10px 0;
   flex-wrap: wrap;
-  padding-left: 75px;
-  position: relative;
   .mat-icon {
-    font-size: 20px;
-    width: 20px;
-    height: 20px;
-    margin-right: 5px;
-  }
-  div + .summary-title {
-    display: block;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    margin-right: 4px;
   }
 }
 
-.summary-item,
-.summary-title {
-  padding: 0 10px 5px;
+.summary-item {
+  padding: 0 10px 4px;
   display: flex;
   align-items: center;
-}
-
-.summary-item.wide {
-  flex: 0 0 100%;
-  align-items: start;
-  margin-top: 5px;
-  .mat-icon {
-    margin-top: -2px;
+  &.wide {
+    flex: 0 0 100%;
+    align-items: start;
+    margin-top: 5px;
+    .mat-icon {
+      margin-top: -2px;
+    }
   }
-}
-
-.summary-title {
-  font-weight: bold;
-  position: absolute;
-  top: 2px;
-  left: 0;
-  display: none;
 }
 
 .positions-holder {
@@ -167,4 +159,56 @@
   flex: 1;
   padding: 0 20px;
   justify-content: space-around;
+}
+
+.spinner-inline {
+  margin: -2px 0 0 15px;
+}
+
+// Media queries
+// Large devices (desktops, less than 1600px)
+@media (max-width: 1599.98px) {
+  .panel-info {
+    font-size: 13px;
+  }
+}
+// Large devices (desktops, less than 1400px)
+@media (max-width: 1399.98px) {
+  :host {
+    ::ng-deep {
+      .mat-expansion-panel-body {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .mat-select-arrow {
+        margin: 0;
+      }
+    }
+  }
+  .mat-expansion-panel-header {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+  .collapse-buttons {
+    margin: 0 5px;
+    .mat-icon-button {
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+    }
+    .mat-icon {
+      font-size: 22px;
+      line-height: 22px;
+    }
+  }
+  .mat-expansion-panel-header-title h5 {
+    font-size: 1.15rem;
+  }
+}
+
+// Large devices (desktops, less than 1200px)
+@media (max-width: 1199.98px) {
+  :host {
+    height: auto;
+  }
 }

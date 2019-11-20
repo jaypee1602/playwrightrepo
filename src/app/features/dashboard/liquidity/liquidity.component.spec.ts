@@ -2,7 +2,7 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {LiquidityComponent} from './liquidity.component';
 import {CommonModule} from '@angular/common';
-import {MatCardModule} from '@angular/material';
+import {CardViewModule} from '@app/components/card-view/card-view.module';
 
 describe('LiquidityComponent', () => {
   let component: LiquidityComponent;
@@ -13,7 +13,7 @@ describe('LiquidityComponent', () => {
       declarations: [LiquidityComponent],
       imports: [
         CommonModule,
-        MatCardModule
+        CardViewModule
       ]
     })
       .compileComponents();

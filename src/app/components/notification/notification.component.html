@@ -1,0 +1,16 @@
+<div class="notification-head">
+  <h5 class="notification-title">Aktion Rückgängig machen</h5>
+</div>
+<div class="notification-content">
+  <div class="notification-text">
+    <span>Undo</span>
+    <ng-container *ngIf="action"> '{{action}}'</ng-container>
+  </div>
+  <do-button color="accent" type="close" (click)="dismissWithAction()"></do-button>
+</div>
+<mat-progress-bar
+  class="bottom-progress"
+  color="accent"
+  mode="determinate"
+  [value]="value">
+</mat-progress-bar>

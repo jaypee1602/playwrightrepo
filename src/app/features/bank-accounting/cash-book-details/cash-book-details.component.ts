@@ -7,7 +7,7 @@ import {State} from '@app/core/store';
 import * as actions from '../bank-accounting.actions';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatDialog} from '@angular/material';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
-import {getCashBookTransactions, getIsLoadingTransactions} from '../bank-accounting.selectors';
+import {getCashBookTransactions, getCashBookTransactionsIsLoading} from '../bank-accounting.selectors';
 import {CashBook, CashBookTransaction} from '@app/core/models';
 import {getCashBooksAll} from '@app/core/entities';
 import {CashBooksActions} from '@app/core/entities/cashBooks';
@@ -46,11 +46,11 @@ export class CashBookDetailsComponent implements OnInit, OnDestroy {
     });
     const routeSubscription = this.route.queryParams.subscribe(params => {
       this.transactions$ = this.store.select(getCashBookTransactions);
-      this.isLoading$ = this.store.select(getIsLoadingTransactions);
+      this.isLoading$ = this.store.select(getCashBookTransactionsIsLoading);
       if (params.id) {
-        this.handleIdPresent(params.id);
+        this.handleIsId(params.id);
       } else {
-        this.handleIdIsNotPresent();
+        this.handleNoId();
       }
     });
     this.subscription.add(routeSubscription);
@@ -59,12 +59,12 @@ export class CashBookDetailsComponent implements OnInit, OnDestroy {
   ngOnInit() {
   }
 
-  handleIdPresent(id) {
+  handleIsId(id) {
     this.cashBookId = id;
     this.store.dispatch(actions.loadCashBookTransactions({cashBookId: this.cashBookId}));
   }
 
-  handleIdIsNotPresent() {
+  handleNoId() {
     this.cashBookId = null;
     this.formGroup.addControl('cashBookId', this.fb.control('', Validators.required));
     this.store.dispatch(CashBooksActions.CashBooksLoad());

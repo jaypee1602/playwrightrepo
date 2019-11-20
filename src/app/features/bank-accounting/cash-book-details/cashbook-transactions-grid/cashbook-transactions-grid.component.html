@@ -19,7 +19,7 @@
   </ng-container>
 
   <!-- Cancel Column -->
-  <ng-container matColumnDef="cancelColumn">
+  <ng-container matColumnDef="cancelColumn" *ngIf="_isCanceling">
     <th mat-header-cell *matHeaderCellDef>Storno</th>
     <td mat-cell *matCellDef="let transaction">
       <button mat-icon-button (click)="cancelTransaction(transaction)">

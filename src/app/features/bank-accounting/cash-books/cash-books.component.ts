@@ -1,20 +1,20 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {CashBooksActions} from '@app/core/entities/cashBooks';
 import {getCashBooksAll, getCashBooksIsLoading, getRefObjectsAll} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable} from 'rxjs';
+import {Observable, Subscription} from 'rxjs';
 import {CashBook, RefObject} from '@app/core/models';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {MatDialog} from '@angular/material';
+import {CreateCashBookDialogComponent} from './create-cash-book-dialog/create-cash-book-dialog.component';
 
 @Component({
   selector: 'do-cash-books',
   templateUrl: './cash-books.component.html',
   styleUrls: ['./cash-books.component.scss']
 })
-export class CashBooksComponent implements OnInit {
+export class CashBooksComponent implements OnInit, OnDestroy {
 
-  formGroup: FormGroup;
   cashBooks$: Observable<CashBook[]>;
   isLoading$: Observable<boolean>;
   refObjects$: Observable<RefObject[]>;
@@ -22,15 +22,12 @@ export class CashBooksComponent implements OnInit {
   selectedId: string;
   selectedCashBook: CashBook;
 
+  private subscription: Subscription = new Subscription();
+
   constructor(
-    private fb: FormBuilder,
-    private store: Store<State>
+    private store: Store<State>,
+    private dialog: MatDialog
   ) {
-    this.formGroup = this.fb.group({
-      name: [null, Validators.required],
-      currency: [null, Validators.required],
-      refObjectId: [null, Validators.required]
-    });
   }
 
   ngOnInit() {
@@ -38,11 +35,6 @@ export class CashBooksComponent implements OnInit {
     this.cashBooks$ = this.store.select(getCashBooksAll);
     this.isLoading$ = this.store.select(getCashBooksIsLoading);
     this.refObjects$ = this.store.select(getRefObjectsAll);
-  }
-
-  createCashBook() {
-    this.store.dispatch(CashBooksActions.UpsertCashBook({cashBook: this.formGroup.value}));
-    this.clearRefObjectSelect();
   }
 
   onSelectCashBookForEdit(cashBook) {
@@ -66,6 +58,23 @@ export class CashBooksComponent implements OnInit {
 
   onUpsertCashBook(cashBook) {
     this.store.dispatch(CashBooksActions.UpsertCashBook({cashBook}));
+  }
+
+  openDialog() {
+    const dialogRef = this.dialog.open(CreateCashBookDialogComponent, {
+      width: '450px',
+      panelClass: 'dialog-centered'
+    });
+
+    const dialogSubscription = dialogRef.componentInstance.onCreateCashBook.subscribe(cashBook => {
+      this.store.dispatch(CashBooksActions.UpsertCashBook({cashBook}));
+      this.clearRefObjectSelect();
+    });
+    this.subscription.add(dialogSubscription);
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 
 }

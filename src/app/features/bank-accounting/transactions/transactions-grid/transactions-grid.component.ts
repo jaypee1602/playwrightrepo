@@ -1,6 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {MatTableDataSource, PageEvent} from '@angular/material';
-import {UtilsService} from '@app/core/services';
 import {SelectionModel} from '@angular/cdk/collections';
 import {Paging} from '@app/core/models';
 
@@ -76,7 +75,7 @@ export class TransactionsGridComponent implements OnInit {
 
   @Output() onPaginate = new EventEmitter<any>();
 
-  constructor(private utilsService: UtilsService) {
+  constructor() {
   }
 
   ngOnInit() {
@@ -85,10 +84,6 @@ export class TransactionsGridComponent implements OnInit {
   initTable(transactions) {
     this.dataSource = new MatTableDataSource<any>(transactions);
     this.dataSource.filterPredicate = (transaction, filter) => transaction.paymentId === filter;
-  }
-
-  stringToDateFormatter(dateString: string): string {
-    return this.utilsService.stringToDateFormatter(dateString);
   }
 
   setPagination(length, startIndex, pageSize) {

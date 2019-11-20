@@ -1,11 +1,11 @@
-import {Component, OnInit, Output, Input, EventEmitter} from '@angular/core';
+import {Component, OnInit, Output, EventEmitter} from '@angular/core';
 
 @Component({
   selector: 'do-forward-dialog',
-  templateUrl: './forward-dialog.component.html',
-  styleUrls: ['./forward-dialog.component.scss']
+  templateUrl: './forward-dialog.component.html'
 })
 export class ForwardDialogComponent implements OnInit {
+
   @Output() onSaveClick = new EventEmitter<any>();
 
   processingUserIds = [];

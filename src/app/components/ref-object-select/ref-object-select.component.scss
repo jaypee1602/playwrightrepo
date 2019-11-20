@@ -1,0 +1,24 @@
+
+::ng-deep {
+  .mat-option {
+    do-button {
+      .mat-icon {
+        margin: 0;
+        font-size: 20px;
+        height: 20px;
+        line-height: 20px;
+        text-align: center;
+      }
+      .mat-icon-button {
+        width: 26px;
+        height: 26px;
+        line-height: 20px;
+        padding: 0;
+      }
+      &:first-child {
+        margin-left: 5px;
+      }
+    }
+  }
+}
+
