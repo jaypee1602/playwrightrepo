@@ -217,6 +217,7 @@ button:focus {
 
 .fake-label {
   color: rgba(0, 0, 0, .54);
+  font-size: inherit;
 }
 
 ::ng-deep .mat-menu-item {
@@ -289,4 +290,19 @@ button.button-ml {
 .action-snackbar.mat-snack-bar-container {
   overflow: hidden;
   padding-bottom: 10px;
+}
+
+.grid-sm {
+  .row {
+    margin-left: -10px;
+    margin-right: -10px;
+  }
+  [class*='col-'] {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+.column-min-height {
+  min-height: 190px;
 }

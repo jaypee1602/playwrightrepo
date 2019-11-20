@@ -1,0 +1,59 @@
+// Large devices (desktops, less than 1600px)
+@media (max-width: 1599.98px) {
+  .form-responsive {
+    .no-label-mt,
+    .centered-row,
+    .mat-form-field {
+      font-size: 13px;
+    }
+    .no-label-mt {
+      margin-top: 16px;
+    }
+  }
+  .mat-cell,
+  .mat-footer-cell {
+    font-size: 13px;
+  }
+}
+
+// Large devices (desktops, less than 1400px)
+@media (max-width: 1399.98px) {
+  .form-responsive {
+    .no-label-mt,
+    .centered-row,
+    .mat-form-field {
+      font-size: 12px;
+    }
+    .no-label-mt {
+      margin-top: 14px;
+    }
+  }
+  .grid-sm {
+    .row {
+      margin-left: -7px;
+      margin-right: -7px;
+    }
+    [class*='col-'] {
+      padding-left: 7px;
+      padding-right: 7px;
+    }
+  }
+  .mat-cell,
+  .mat-footer-cell {
+    font-size: 12px;
+  }
+}
+
+// Large devices (desktops, less than 1200px)
+@media (max-width: 1199.98px) {
+  .full-height,
+  .column {
+    height: auto;
+  }
+  .file-preview {
+    min-height: 500px;
+  }
+  .column-head {
+    min-height: 0;
+  }
+}
