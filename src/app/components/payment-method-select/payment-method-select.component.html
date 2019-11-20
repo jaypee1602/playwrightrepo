@@ -3,7 +3,7 @@
     <mat-label>Payment accounts</mat-label>
     <mat-select (selectionChange)="selectPaymentMethod($event.value)" [(value)]="selectedId"
                 formControlName="paymentAccountId">
-      <mat-option>None</mat-option>
+      <mat-option>Keine Auswahl</mat-option>
       <mat-option *ngFor="let account of paymentAccounts" [value]="account.id">
         {{account.name}}
       </mat-option>
