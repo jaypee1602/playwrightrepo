@@ -11,7 +11,10 @@ import * as actions from '@app/core/store/file-upload/file-upload.actions';
 })
 export class FileUploadContainer implements OnInit {
 
-  constructor(private dialog: MatDialog, private store: Store<State>) {
+  constructor(
+    private dialog: MatDialog,
+    private store: Store<State>
+  ) {
   }
 
   ngOnInit() {

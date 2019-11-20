@@ -1,20 +1,13 @@
 <div class="row full-height">
   <div class="col-sm-12 col-md-6 col-lg-12 column">
-    <div class="column-head flex-h-center" [formGroup]="formGroup">
-      <do-cash-book-fields [formGroup]="formGroup" class="col-sm-9"></do-cash-book-fields>
-      <button mat-raised-button (click)="createCashBook()" class="button-ml" [disabled]="formGroup.invalid">
-        Create Cash Book
-      </button>
-    </div>
-
-    <div class="column-body" *ngIf="(cashBooks$ | async).length">
+    <div class="column-body">
       <div class="row full-height overflow-hidden">
         <div class="col-sm-6 full-height col-flex">
           <div class="column-head flex-h-center">
             <h4>CashBooks list</h4>
           </div>
           <div class="column-body has-table">
-            <div class="filter">
+            <div class="filter" *ngIf="(cashBooks$ | async).length">
               <div>
                 <span class="filter-label">Filter cash books by reference object:</span>
                 <do-ref-object-select-container
@@ -36,6 +29,11 @@
               (onSelectCashBookForEdit)="onSelectCashBookForEdit($event)">
             </do-cash-books-grid>
             <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+            <div class="table-buttons">
+              <button mat-raised-button color="primary" (click)="openDialog()">
+                Create Cash Book
+              </button>
+            </div>
           </div>
         </div>
         <div class="col-sm-6" *ngIf="selectedCashBook">
