@@ -2,15 +2,16 @@
   <div class="column-head">
     <h4>Manuelle Buchung</h4>
   </div>
-  <div class="row">
-    <div class="col-sm-4">
-      <do-ref-object-select-container
-        (onSelectRefObject)="handleSelectRefObject($event.id)"
-        [selectedId]="selectedRefObjectId"
-      ></do-ref-object-select-container>
+  <div class="column-body">
+    <div class="row">
+      <div class="col-sm-3">
+        <do-ref-object-select-container
+          (onSelectRefObject)="handleSelectRefObject($event.id)"
+          [selectedId]="selectedRefObjectId"
+        ></do-ref-object-select-container>
+      </div>
     </div>
-  </div>
-  <div *ngIf="selectedRefObjectId" class="row full-height">
+    <div *ngIf="selectedRefObjectId" class="row full-height">
       <div class="col-sm-12">
         <do-manual-booking-form
           [accountsList]="accounts$ | async"
@@ -18,8 +19,8 @@
           [isLoading]="isLoadingAccounts$ | async"
         ></do-manual-booking-form>
       </div>
-  </div>
-  <div *ngIf="selectedRefObjectId" class="row full-height">
+    </div>
+    <div *ngIf="selectedRefObjectId" class="row full-height">
       <div class="col-sm-12">
         <do-journal-entries-grid
           [journalEntries]="journalEntries$ | async"
@@ -27,6 +28,6 @@
           [isLoading]="isLoadingAccounts$ | async"
         ></do-journal-entries-grid>
       </div>
+    </div>
   </div>
-
 </div>

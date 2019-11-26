@@ -1,8 +1,8 @@
-import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { JournalEntry, Position, Account } from '@app/core/models';
-import { MomentDateAdapter } from '@angular/material-moment-adapter';
-import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material';
+import {Component, Input, OnInit, EventEmitter, Output} from '@angular/core';
+import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {JournalEntry, Position, Account} from '@app/core/models';
+import {MomentDateAdapter} from '@angular/material-moment-adapter';
+import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {DATE_FORMATS} from '@app/constants';
 
 @Component({
@@ -16,10 +16,8 @@ import {DATE_FORMATS} from '@app/constants';
 })
 export class ManualBookingFormComponent implements OnInit {
 
-  cost1 = null;
-  cost2 = null;
-
-  isDebit = false;
+  minDate: Date;
+  maxDate: Date;
 
   summ = {
     netto: 0,
@@ -66,10 +64,6 @@ export class ManualBookingFormComponent implements OnInit {
             };
           }
         });
-  }
-
-  setValue(key, value) {
-    this.bookingFormGroup.patchValue({[key]: value});
   }
 
   createInitialForm() {

@@ -26,11 +26,9 @@ export class JournalEntriesGridComponent implements OnInit {
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
-    console.log(this.dataSource);
-
   }
 
-  deleteEntry(journalEntrie) {
-    this.entryDeleted.emit(journalEntrie.id);
+  deleteEntry(journalEntry) {
+    this.entryDeleted.emit(journalEntry.id);
   }
 }
