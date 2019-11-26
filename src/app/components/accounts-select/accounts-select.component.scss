@@ -1,9 +1,8 @@
-
 ::ng-deep .mat-option-text {
   .account-options-wrapper {
     display: flex !important;
-    min-width: 480px;
-    max-width: 800px;
+    min-width: 400px;
+    max-width: 660px;
 
     .option-account-name {
       width: 80%;
@@ -29,6 +28,20 @@
         position: absolute;
         margin-left: -1.5em;
       }
+    }
+  }
+}
+
+
+// Media queries
+// Large devices (desktops, less than 1600px)
+@media (max-width: 1599.98px) {
+  ::ng-deep .account-panel.mat-autocomplete-panel {
+    max-width: 480px;
+    .mat-option {
+      height: 44px;
+      line-height: 44px;
+      font-size: 14px;
     }
   }
 }

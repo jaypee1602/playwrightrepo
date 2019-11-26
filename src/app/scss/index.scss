@@ -280,6 +280,13 @@ button.button-ml {
 
 .no-wrap {
   white-space: nowrap;
+  .mat-form-field-label-wrapper,
+  .mat-form-field-label {
+    overflow: visible
+  }
+  .mat-form-field-label {
+    text-overflow: clip;
+  }
 }
 
 .col-flex {
@@ -297,12 +304,22 @@ button.button-ml {
     margin-left: -10px;
     margin-right: -10px;
   }
-  [class*='col-'] {
+  [class*='col-']:not([class*='padding-']):not(.no-padding) {
     padding-left: 10px;
     padding-right: 10px;
+  }
+  .padding-left {
+    padding-left: 20px;
+  }
+  .padding-right {
+    padding-right: 20px;
   }
 }
 
 .column-min-height {
   min-height: 190px;
+}
+
+.no-padding {
+  padding: 0;
 }
