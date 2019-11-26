@@ -84,7 +84,7 @@
     mat-raised-button
     (click)="createMatching()"
     color="primary"
-    [disabled]="!(!!infoUnitGridComponent?.selection.selected.length && (!!transactionsGridComponent?.hasValue() || cashbookTransactionsGridComponent?.selection.selected.length))">
+    [disabled]="!(!!infoUnitGridComponent?.selection.selected.length && !!transactionsGridComponent?.hasValue())">
     Create Matching
   </button>
 </div>

@@ -7,7 +7,7 @@
             <div class="col-sm-2">
               <mat-form-field class="full-width-field">
                 <mat-label>WKZ</mat-label>
-                <mat-select [(value)]="bookingFormGroup.controls.currency.value" formControlName="currency">
+                <mat-select formControlName="currency">
                   <mat-option *ngFor="let currency of currencyList" [value]="currency.value">
                     {{currency.label}}
                   </mat-option>
@@ -70,7 +70,7 @@
             <div class="col-sm-1 no-padding">
               <div class="form-switch">
                 <mat-label class="before-label">S</mat-label>
-                <mat-slide-toggle [(checked)]="bookingFormGroup.controls.credit.value" formControlName="credit">
+                <mat-slide-toggle formControlName="credit">
                   <mat-label>H</mat-label>
                 </mat-slide-toggle>
               </div>
@@ -97,7 +97,7 @@
             <div class="col-sm-2">
               <mat-form-field class="full-width-field">
                 <mat-label>USt %</mat-label>
-                <mat-select [(value)]="bookingFormGroup.controls.taxRate.value" formControlName="taxRate">
+                <mat-select formControlName="taxRate">
                   <mat-option *ngFor="let tax of taxList" [value]="tax.rate">
                     {{tax.label}}
                   </mat-option>
@@ -127,7 +127,7 @@
             <div class="col-sm-6">
             <mat-form-field class="full-width-field">
               <mat-label>Buchungtext</mat-label>
-              <input matInput [(value)]="bookingFormGroup.controls.bookingNote1.value" formControlName="bookingNote1">
+              <input matInput formControlName="bookingNote1">
             </mat-form-field>
           </div>
           </div>

@@ -117,6 +117,9 @@ export class ManualBookingFormComponent implements OnInit {
     const debitPositions: Position[] = [];
     const creditPositions: Position[] = [];
 
+    console.log(credit);
+
+
     const baseObject = {
         serviceDateStart: serviceDateStart.toISOString(),
         serviceDateEnd: serviceDateEnd ? serviceDateEnd.toISOString() : null,
