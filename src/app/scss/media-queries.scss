@@ -10,9 +10,24 @@
       margin-top: 16px;
     }
   }
+  .form-switch,
   .mat-cell,
   .mat-footer-cell {
     font-size: 13px;
+  }
+  .grid-sm {
+    .row {
+      margin-left: -6px;
+      margin-right: -6px;
+    }
+    [class*='col-']:not([class*='padding-']):not(.no-padding) {
+      padding-left: 6px;
+      padding-right: 6px;
+    }
+  }
+  .mat-cell,
+  .mat-footer-cell {
+    font-size: 12px;
   }
 }
 
@@ -27,20 +42,6 @@
     .no-label-mt {
       margin-top: 14px;
     }
-  }
-  .grid-sm {
-    .row {
-      margin-left: -7px;
-      margin-right: -7px;
-    }
-    [class*='col-'] {
-      padding-left: 7px;
-      padding-right: 7px;
-    }
-  }
-  .mat-cell,
-  .mat-footer-cell {
-    font-size: 12px;
   }
 }
 

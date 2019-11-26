@@ -12,7 +12,9 @@
 
   .form-switch {
     position: relative;
-    display: inline-block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding-top: 1.2em;
   }
 

@@ -54,14 +54,8 @@ export class InfoUnitCommentContainer implements OnInit {
         this.store.dispatch(actions.infoUnitCommentAdd({ infoUnitId, commentText }));
       },
     );
-    const subscriptionDelete = dialogRef.componentInstance.deleteClick.subscribe(
-      (commentId) => {
-        this.store.dispatch(actions.infoUnitCommentDelete({ infoUnitId, commentId }));
-      }
-    );
     const subscriptionClose = dialogRef.afterClosed().subscribe(() => {
       subscriptionClick.unsubscribe();
-      subscriptionDelete.unsubscribe();
       subscriptionClose.unsubscribe();
     });
   }

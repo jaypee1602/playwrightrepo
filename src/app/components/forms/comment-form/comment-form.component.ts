@@ -15,7 +15,7 @@ export class CommentFormComponent {
 
   @HostListener('keydown', ['$event'])
   onKeyDown(e: KeyboardEvent) {
-    // handlig send by Ctr+Enter and Cmd+Enter
+    // handling send by Ctr+Enter and Cmd+Enter
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
       this.send();
     }

@@ -9,7 +9,6 @@
       flex-flow: column;
       padding: .5em;
       position: relative;
-      background-color: none;
       &:not(:last-child)::after {
         border-bottom: 1px dotted rgba(80, 80, 80, .3);
         content: '';
@@ -17,33 +16,26 @@
         position: absolute;
         height: 2px;
         width: 100%;
-        bottom: 0px;
+        bottom: 0;
         right: 0;
         left: 0;
       }
-      .remove-btn {
-        display: none;
-        font-size: 1.2em;
-        width: 1.2em;
-        opacity: .7;
-        transition: opacity .5s;
-        &:hover {
-          opacity: 1;
-        }
-      }
-      &:hover {
-        .remove-btn {
-          display: block;
-          position: absolute;
-          cursor: pointer;
-          top: 5px;
-          right: 5px;
-        }
-      }
-    }
-    .username {
-      font-size: .8em;
-      color: #555;
     }
   }
+}
+
+.comment-details {
+  display: flex;
+  font-size: 0.8em;
+  color: #555;
+}
+
+.username {
+  flex: 1;
+  padding-right: 15px;
+  word-break: break-all;
+}
+
+.date {
+  font-size: 0.9em;
 }
