@@ -4,7 +4,6 @@ import {Observable, Subscription} from 'rxjs';
 import {InformationUnitComment, User} from '@app/core/models';
 import {CommentFormComponent} from '@app/components/forms/comment-form/comment-form.component'
 import Debounce from 'debounce-decorator';
-import {ConfirmDialogService} from '@app/core/services';
 
 declare interface DialogData {
   comments$: Observable<InformationUnitComment[]>;
@@ -38,11 +37,9 @@ export class CommentDialogComponent implements OnDestroy {
   @ViewChild('inner', { static: false }) innerContainer: ElementRef;
 
   @Output() saveClick = new EventEmitter<string>();
-  @Output() deleteClick = new EventEmitter<number>();
 
   constructor(
-    @Inject(MAT_DIALOG_DATA) public data: DialogData,
-    private confirmDialogService: ConfirmDialogService
+    @Inject(MAT_DIALOG_DATA) public data: DialogData
   ) {
     this.subscriptions = [
 
@@ -91,17 +88,6 @@ export class CommentDialogComponent implements OnDestroy {
     this.saveClick.emit(note);
   }
 
-  onDelete(id) {
-    this.confirmDialogService
-    .open('Soll das Kommentar wirklich gelöscht werden?', 'Ja')
-    .subscribe(result => {
-      if (result) {
-        this.preventScroll = true;
-        this.deleteClick.emit(id);
-      }
-    });
-  }
-
   @Debounce(200)
   scrollIntoView() {
     if (this.comments.length && this.innerContainer.nativeElement && !this.preventScroll) {
@@ -109,9 +95,5 @@ export class CommentDialogComponent implements OnDestroy {
       lastLi.scrollIntoView({ behavior: 'smooth' });
     }
     this.preventScroll = false;
-  }
-
-  isMyUser(user: User): boolean {
-    return this.myUser ? user.id === this.myUser.id : false;
   }
 }

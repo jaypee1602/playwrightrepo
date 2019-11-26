@@ -2,16 +2,11 @@
 <div #inner mat-dialog-content class="text-left">
   <ul *ngIf="users.length && myUser" class="comments-container">
     <li *ngFor="let comment of comments">
-      <div class="username">{{usersById[comment.userId].username}}</div>
-      <mat-icon
-        (click)="onDelete(comment.id)"
-        class="icon-btn remove-btn"
-        matTooltip="Remove"
-        *ngIf="isMyUser(usersById[comment.userId])"
-      >
-        close
-      </mat-icon>
-      <div class="comment text">{{comment.comment}}</div>
+      <div class="comment-details">
+        <div class="username">{{usersById[comment.userId].username}}</div>
+        <span class="date">{{comment.created | date:'dd.MM.yyyy HH:mm'}}</span>
+      </div>
+      <div>{{comment.comment}}</div>
     </li>
   </ul>
   <do-comment-form
