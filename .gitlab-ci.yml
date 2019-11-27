@@ -16,7 +16,7 @@ test:
   stage: test
   script:
       - npm install
-      - ./node_modules/@angular/cli/bin/ng test --watch=false
+      - npm run test:ci
 
 build ng:
   stage: buildNg

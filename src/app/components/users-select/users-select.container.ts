@@ -21,11 +21,11 @@ export class UsersSelectContainer implements OnInit {
   @Output() onSelectUsers = new EventEmitter<User>();
 
   constructor(private store: Store<UsersState>) {
-    this.store.dispatch(UsersActions.UsersLoad());
     this.users$ = this.store.select(getUsersAll);
     this.isLoading$ = this.store.select(getUsersIsLoading);
   }
 
   ngOnInit() {
+    this.store.dispatch(UsersActions.UsersLoad());
   }
 }
