@@ -12,6 +12,7 @@ import * as fromStore from '@app/core/store';
 import {HttpClientModule} from '@angular/common/http';
 import {ReactiveFormsModule} from '@angular/forms';
 import {RouterModule} from '@angular/router';
+import {APP_BASE_HREF} from '@angular/common';
 
 describe('InfoUnitFormComponent', () => {
   let component: InfoUnitFormComponent;
@@ -33,7 +34,8 @@ describe('InfoUnitFormComponent', () => {
         DetailsRegistrationFormModule,
         PartnersSelectModule,
         PartnerFieldsModule
-      ]
+      ],
+      providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })
       .compileComponents();
   }));

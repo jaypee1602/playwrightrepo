@@ -12,6 +12,7 @@ import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {RouterModule} from '@angular/router';
+import {APP_BASE_HREF} from '@angular/common';
 
 describe('CashBooksComponent', () => {
   let component: CashBooksComponent;
@@ -38,7 +39,8 @@ describe('CashBooksComponent', () => {
         RefObjectSelectModule,
         CardViewModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
-      ]
+      ],
+      providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })
       .compileComponents();
   }));

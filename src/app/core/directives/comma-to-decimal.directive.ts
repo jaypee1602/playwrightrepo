@@ -65,7 +65,7 @@ export class CommaToDecimalDirective {
   }
 
   @HostListener('paste', ['$event'])
-  onPaste(event: ClipboardEvent) {
+  onPaste(event) {
     const pastedInput: string = event.clipboardData.getData('text/plain');
     let pasted = false;
     if (this.isValidDecimal(pastedInput) && this.isPointInsertPossible()) {
@@ -100,7 +100,7 @@ export class CommaToDecimalDirective {
   }
 
   @HostListener('drop', ['$event'])
-  onDrop(event: DragEvent) {
+  onDrop(event) {
     const textData = event.dataTransfer.getData('text');
     this.inputElement.focus();
 

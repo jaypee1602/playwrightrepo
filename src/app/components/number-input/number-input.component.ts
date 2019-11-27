@@ -8,7 +8,6 @@ import { coerceBooleanProperty } from '@angular/cdk/coercion';
 @Component({
   selector: 'do-number-input',
   templateUrl: './number-input.component.html',
-  styleUrls: ['./number-input.component.css'],
   providers: [
     { provide: MatFormFieldControl, useExisting: NumberInputComponent }
   ]
