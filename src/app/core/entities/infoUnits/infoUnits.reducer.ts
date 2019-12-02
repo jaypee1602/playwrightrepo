@@ -17,6 +17,9 @@ const reducer = createReducer(
   on(InfoUnitsActions.InfoUnitDelete, (state, {id}) =>
     adapter.removeOne(id, state)
   ),
+  on(InfoUnitsActions.InfoUnitStatusBumped, (state, {infoUnit}) =>
+    adapter.removeOne(infoUnit.id, state)
+  ),
   on(InfoUnitsActions.InfoUnitUpdate, (state, {infoUnit}) =>
     adapter.upsertOne(infoUnit, state)
   ),
