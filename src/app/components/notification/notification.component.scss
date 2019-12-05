@@ -1,4 +1,5 @@
 :host {
+  cursor: default;
   font-weight: 300;
   ::ng-deep .mat-progress-bar {
     .mat-progress-bar-buffer {
@@ -24,6 +25,8 @@
 
 .notification-text {
   flex: 1;
+  padding-right: 13px;
+  cursor: pointer;
   span {
     color: #ff4081;
   }
