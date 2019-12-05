@@ -356,6 +356,9 @@ export class InfoUnitFormComponent implements OnInit {
   proceed(status) {
     if (status === 100) {
       if (this.formGroup100.valid) {
+        if (this.formGroup200.dirty) {
+          this.infoUnitService.setCopyDetailsForm(this.formGroup200.value);
+        }
         this.infoUnitService.saveInfoUnit(
           this.getFormValues(),
           this.getJournalEntries(),
