@@ -20,6 +20,8 @@ export class PaymentMethodSelectContainer implements OnInit {
 
   @Input() disabled: boolean;
 
+  @Input() tooltip: string;
+
   @Output() onSelectPaymentAccount = new EventEmitter<PaymentAccount>();
 
   @Input() set formGroup(formGroup: FormGroup) {
