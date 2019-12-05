@@ -3,7 +3,7 @@ import {CommonModule} from '@angular/common';
 import {PaymentMethodSelectComponent} from './payment-method-select.component';
 import {PaymentMethodSelectContainer} from './payment-method-select.container';
 import {ReactiveFormsModule} from '@angular/forms';
-import {MatSelectModule} from '@angular/material';
+import {MatSelectModule, MatTooltipModule} from '@angular/material';
 
 @NgModule({
   declarations: [
@@ -13,7 +13,8 @@ import {MatSelectModule} from '@angular/material';
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    MatSelectModule
+    MatSelectModule,
+    MatTooltipModule
   ],
   exports: [
     PaymentMethodSelectContainer
