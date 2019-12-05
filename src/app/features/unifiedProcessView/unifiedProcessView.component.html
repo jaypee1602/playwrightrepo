@@ -1,62 +1,71 @@
 <div class="row full-height">
-  <div class="col-lg-12 col-xl-6 column">
-    <div class="column-head">
-      <h4>{{selectedInfoUnit?.fileData?.originalFileName}}</h4>
-    </div>
-
-    <div class="column-body has-table">
-      <div *ngIf="!(isLoading$ | async) && !(informationUnits$ | async).length" class="text-center">
+  <div class="col-sm-12 col-md-6 col-lg-12 column" *ngIf="!(isLoading$ | async) && !(informationUnits$ | async).length">
+    <div class="column-head flex-h-center">
+      <div class="jumbotron text-center">
         Please upload files to display Information Units <do-file-upload-container></do-file-upload-container>
       </div>
-
-      <do-infounit-grid
-        class="table-component"
-        (previewMode)="togglePreviewMode()"
-        (selectInfoUnit)="selectInfoUnit($event)"
-        *ngIf="!(isLoading$ | async) && (informationUnits$ | async).length && showGrid"
-        [informationUnits]="informationUnits$ | async"
-        [selectedInformationUnit]="selectedInfoUnit"
-        [refObjects]="refObjects$ | async"
-      ></do-infounit-grid>
-      <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
-
-      <do-infounit-file-preview
-        class="file-preview"
-        (next)="selectNextInfoUnit()"
-        (previewMode)="togglePreviewMode()"
-        (previous)="selectPrevInfoUnit()"
-        *ngIf="!showGrid && selectedInfoUnit"
-        [informationUnit]="selectedInfoUnit"
-      ></do-infounit-file-preview>
     </div>
   </div>
-  <div class="col-lg-12 col-xl-6 column column-min-height">
-    <div class="column-head text-right">
-      <div class="buttons-icon" *ngIf="selectedInfoUnit as _selectedInfoUnit">
-        <do-button type="save" (click)="saveInfoUnit()"></do-button>
-        <do-infoUnit-pause-container [infoUnit]="selectedInfoUnit"></do-infoUnit-pause-container>
-        <do-infoUnit-forward-container [infoUnit]="selectedInfoUnit"></do-infoUnit-forward-container>
-        <do-button type="delete" (click)="deleteInfoUnit(_selectedInfoUnit)"></do-button>
-        <do-infoUnit-comment-container [infoUnit]="selectedInfoUnit"></do-infoUnit-comment-container>
+  <ng-container *ngIf="!(isLoading$ | async) && (informationUnits$ | async).length">
+    <div class="col-lg-12 col-xl-6 column">
+      <div class="column-head">
+        <h4>{{selectedInfoUnit?.fileData?.originalFileName}}</h4>
+      </div>
+
+      <div class="column-body has-table">
+        <!--      <div *ngIf="!(isLoading$ | async) && !(informationUnits$ | async).length" class="text-center">-->
+        <!--        Please upload files to display Information Units <do-file-upload-container></do-file-upload-container>-->
+        <!--      </div>-->
+
+        <do-infounit-grid
+          class="table-component"
+          (previewMode)="togglePreviewMode()"
+          (selectInfoUnit)="selectInfoUnit($event)"
+          *ngIf="!(isLoading$ | async) && (informationUnits$ | async).length && showGrid"
+          [informationUnits]="informationUnits$ | async"
+          [selectedInformationUnit]="selectedInfoUnit"
+          [refObjects]="refObjects$ | async"
+        ></do-infounit-grid>
+        <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+
+        <do-infounit-file-preview
+          class="file-preview"
+          (next)="selectNextInfoUnit()"
+          (previewMode)="togglePreviewMode()"
+          (previous)="selectPrevInfoUnit()"
+          *ngIf="!showGrid && selectedInfoUnit"
+          [informationUnit]="selectedInfoUnit"
+        ></do-infounit-file-preview>
       </div>
     </div>
-    <div class="column-body relative">
-      <do-info-unit-form
-        class="form-responsive"
-        *ngIf="selectedInfoUnit"
-        [informationUnit]="selectedInfoUnit"
-        [partners]="partners$ | async"
-        [journalEntries]="journalEntries$ | async"
-        (onChangePartnerName)="onChangePartnerName($event)"
-        (onSelectRefObject)="onSelectRefObject($event)"
-        [accounts]="accounts"
-        [isLoading]="isLoadingAccounts$ | async">
-      </do-info-unit-form>
-      <div *ngIf="!selectedInfoUnit || !(informationUnits$ | async)" class="info-text">
-        <h5>
-          Wählen Sie einen Eintrag aus der Tabelle<br> um das entsprechende Dokument zu editieren
-        </h5>
+    <div class="col-lg-12 col-xl-6 column column-min-height">
+      <div class="column-head text-right">
+        <div class="buttons-icon" *ngIf="selectedInfoUnit as _selectedInfoUnit">
+          <do-button type="save" (click)="saveInfoUnit()"></do-button>
+          <do-infoUnit-pause-container [infoUnit]="selectedInfoUnit"></do-infoUnit-pause-container>
+          <do-infoUnit-forward-container [infoUnit]="selectedInfoUnit"></do-infoUnit-forward-container>
+          <do-button type="delete" (click)="deleteInfoUnit(_selectedInfoUnit)"></do-button>
+          <do-infoUnit-comment-container [infoUnit]="selectedInfoUnit"></do-infoUnit-comment-container>
+        </div>
+      </div>
+      <div class="column-body relative">
+        <do-info-unit-form
+          class="form-responsive"
+          *ngIf="selectedInfoUnit"
+          [informationUnit]="selectedInfoUnit"
+          [partners]="partners$ | async"
+          [journalEntries]="journalEntries$ | async"
+          (onChangePartnerName)="onChangePartnerName($event)"
+          (onSelectRefObject)="onSelectRefObject($event)"
+          [accounts]="accounts"
+          [isLoading]="isLoadingAccounts$ | async">
+        </do-info-unit-form>
+        <div *ngIf="!selectedInfoUnit && (informationUnits$ | async).length" class="info-text">
+          <h5>
+            Wählen Sie einen Eintrag aus der Tabelle<br> um das entsprechende Dokument zu editieren
+          </h5>
+        </div>
       </div>
     </div>
-  </div>
+  </ng-container>
 </div>
