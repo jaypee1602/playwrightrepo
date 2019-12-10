@@ -19,14 +19,15 @@ const reducer = createReducer(
   on(RefObjActions.RefObjLoadSuccess, (state, {refObjects}) =>
     adapter.upsertMany(refObjects, {...state, isLoading: false})
   ),
+  on(RefObjActions.CreateRefObject, RefObjActions.UpdateRefObject, RefObjActions.DeleteRefObject, state => ({...state, isLoading: true})),
   on(RefObjActions.CreateRefObjectSuccess, (state, {refObject}) =>
-    adapter.addOne(refObject, {...state})
+    adapter.addOne(refObject, {...state, isLoading: false})
   ),
   on(RefObjActions.UpdateRefObjectSuccess, (state, {refObject}) =>
-    adapter.upsertOne(refObject, {...state})
+    adapter.upsertOne(refObject, {...state, isLoading: false})
   ),
   on(RefObjActions.DeleteRefObjectSuccess, (state, {id}) =>
-    adapter.removeOne(id, state)
+    adapter.removeOne(id, {...state, isLoading: false})
   ),
 );
 
