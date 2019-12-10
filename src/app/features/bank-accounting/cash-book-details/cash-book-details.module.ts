@@ -18,6 +18,7 @@ import {NumberInputModule} from '@app/components/number-input/number-input.modul
 import {CashbookTransactionsGridComponent} from './cashbook-transactions-grid/cashbook-transactions-grid.component';
 import {CancelTransactionDialogComponent} from './cancel-transaction-dialog/cancel-transaction-dialog.component';
 import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
+import {DirectivesModule} from '@app/core/directives/directives.module';
 
 @NgModule({
   declarations: [
@@ -42,7 +43,8 @@ import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea
     MatDialogModule,
     CardViewModule,
     NumberInputModule,
-    TextareaFieldModule
+    TextareaFieldModule,
+    DirectivesModule
   ],
   exports: [
     CashBookDetailsComponent,
