@@ -16,6 +16,7 @@ import {
 } from '@angular/material';
 import { CostCenterSelectModule } from '@app/components/cost-center-select/cost-center-select.module';
 import { NumberInputModule } from '@app/components/number-input/number-input.module';
+import { DirectivesModule } from '@app/core/directives/directives.module';
 
 @NgModule({
   declarations: [
@@ -35,7 +36,8 @@ import { NumberInputModule } from '@app/components/number-input/number-input.mod
     MatProgressSpinnerModule,
     CostCenterSelectModule,
     AccountsSelectModule,
-    NumberInputModule
+    NumberInputModule,
+    DirectivesModule
   ],
   exports: [
     ManualBookingFormComponent

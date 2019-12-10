@@ -15,6 +15,7 @@ import {
 import {CostCenterSelectModule} from '@app/components/cost-center-select/cost-center-select.module';
 import {AccountsSelectModule} from '@app/components/accounts-select/accounts-select.module';
 import {NumberInputModule} from '@app/components/number-input/number-input.module';
+import {DirectivesModule} from '@app/core/directives/directives.module';
 
 @NgModule({
   declarations: [
@@ -34,7 +35,8 @@ import {NumberInputModule} from '@app/components/number-input/number-input.modul
     CostCenterSelectModule,
     MatProgressSpinnerModule,
     AccountsSelectModule,
-    NumberInputModule
+    NumberInputModule,
+    DirectivesModule
   ],
   exports: [
     DetailsRegistrationFormComponent
