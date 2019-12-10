@@ -1,7 +1,7 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable} from 'rxjs';
+import {Observable, Subscription} from 'rxjs';
 import {getPaymentsAll, getTransactionsAll, getTransactionsIsLoading, getPaging} from '@app/core/entities';
 import {TransactionsActions} from '@app/core/entities/transactions';
 import * as BankAccountingActions from '@app/features/bank-accounting/bank-accounting.actions';
@@ -14,7 +14,7 @@ import {Paging} from '@app/core/models';
   templateUrl: './transactions.component.html',
   styleUrls: ['./transactions.component.scss']
 })
-export class TransactionsComponent implements OnInit {
+export class TransactionsComponent implements OnInit, OnDestroy {
 
   transactions$: Observable<any[]>;
   paging$: Observable<Paging>;
@@ -23,12 +23,15 @@ export class TransactionsComponent implements OnInit {
   isPayments = true;
   isBankTransactions: boolean;
 
+  private subscription: Subscription = new Subscription();
+
   constructor(
     private store: Store<State>
   ) {
-    this.store.select(getPaymentsAll).subscribe((
+    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((
       payments => this.isPayments = !!(payments && payments.length)
     ));
+    this.subscription.add(paymentsSubscription);
   }
 
   ngOnInit() {
@@ -62,5 +65,9 @@ export class TransactionsComponent implements OnInit {
 
   onPaginate({page, size}) {
     this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page, size}));
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 }

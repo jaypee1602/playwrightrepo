@@ -5,7 +5,7 @@ import {Observable, Subscription} from 'rxjs';
 import {
   getInfoUnitsAll,
   getPaging,
-  getPaymentsByAccountType,
+  getPaymentsAll,
   getRefObjectsAll,
   getTransactionsAll,
   getTransactionsIsLoading
@@ -54,10 +54,12 @@ export class MatchingComponent implements OnInit, OnDestroy {
         this.getCategoriesList(infoUnits);
       }
     });
-    this.store.select(getPaymentsByAccountType, {accountType: this.accountType}).subscribe((
-      payments => this.isPayments = !!(payments && payments.length)
+    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => {
+      const filteredPayments = payments.filter(account => account.accountType !== this.accountType);
+      this.isPayments = !!(filteredPayments && filteredPayments.length);
+      }
     ));
-    this.subscription.add(infoUnitSubscription);
+    this.subscription.add(infoUnitSubscription).add(paymentsSubscription);
   }
 
   ngOnInit() {
