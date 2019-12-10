@@ -2,7 +2,7 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {RefObjectComponent} from './ref-object.component';
 import {ReactiveFormsModule} from '@angular/forms';
-import {MatIconModule, MatInputModule, MatSelectModule, MatTooltipModule} from '@angular/material';
+import {MatIconModule, MatInputModule, MatProgressSpinnerModule, MatSelectModule, MatTooltipModule} from '@angular/material';
 
 describe('RefObjectComponent', () => {
   let component: RefObjectComponent;
@@ -16,7 +16,8 @@ describe('RefObjectComponent', () => {
         MatInputModule,
         MatSelectModule,
         MatIconModule,
-        MatTooltipModule
+        MatTooltipModule,
+        MatProgressSpinnerModule
       ]
     })
       .compileComponents();

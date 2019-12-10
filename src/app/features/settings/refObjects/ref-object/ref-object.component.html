@@ -1,4 +1,4 @@
-<div *ngIf="_refObject" class="ref-object-inner" [formGroup]="formGroup">
+<div *ngIf="_refObject" [formGroup]="formGroup">
   <div class="row">
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
@@ -36,8 +36,7 @@
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
         <mat-label>Parents</mat-label>
-        <mat-select [(value)]="_refObject.parentIds" (selectionChange)="selectParents($event.value)" multiple
-                    formControlName="parentIds">
+        <mat-select [(value)]="_refObject.parentIds" multiple formControlName="parentIds">
           <mat-option *ngFor="let parent of parentsList"
                       [value]="parent.id">{{parent.name || parent.firstName + ' ' + parent.lastName}}</mat-option>
         </mat-select>
@@ -45,8 +44,7 @@
 
       <mat-form-field class="full-width-field" *ngIf="isCreated">
         <mat-label>Children</mat-label>
-        <mat-select [(value)]="_refObject.childrenIds" (selectionChange)="selectChildren($event.value)" multiple
-                    formControlName="childrenIds">
+        <mat-select [(value)]="_refObject.childrenIds" multiple formControlName="childrenIds">
           <mat-option *ngFor="let child of childrenList"
                       [value]="child.id">{{child.name || child.firstName + ' ' + child.lastName}}</mat-option>
         </mat-select>
@@ -54,18 +52,19 @@
     </div>
   </div>
   <div class="panel-control-btn">
-    <button mat-icon-button *ngIf="!isCreated" (click)="createRefObject()" matTooltip="Create">
+    <button mat-icon-button *ngIf="!isCreated" (click)="createRefObject()" matTooltip="Create" [disabled]="isLoading">
       <mat-icon>save</mat-icon>
     </button>
     <ng-container *ngIf="isCreated">
       <span [matTooltip]="isBooked ? 'Cannot delete booked reference object': 'Delete'">
-        <button mat-icon-button (click)="deleteRefObject()" [disabled]="isBooked">
+        <button mat-icon-button (click)="deleteRefObject()" [disabled]="isLoading || isBooked">
           <mat-icon>delete</mat-icon>
         </button>
       </span>
-      <button mat-icon-button (click)="updateRefObject()" matTooltip="Save">
+      <button mat-icon-button (click)="updateRefObject()" matTooltip="Save" [disabled]="isLoading">
         <mat-icon>create</mat-icon>
       </button>
     </ng-container>
   </div>
+  <mat-spinner *ngIf="isLoading && isAction" [diameter]="22" class="top-right-spinner"></mat-spinner>
 </div>
