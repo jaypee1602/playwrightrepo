@@ -173,10 +173,13 @@ export class InfoUnitFormComponent implements OnInit {
       this.preRegistrationPanelState = false;
       this.detailsRegistrationPanelState = false;
     }
-    if ((150 <= status) && (status <= 200)) {
+    if ((150 <= status) && (status < 200)) {
       this.preRegistrationPanelState = false;
       this.partnerPanelState = !this.isPartners;
       this.detailsRegistrationPanelState = true;
+    }
+    if (status >= 200) {
+      this.detailsRegistrationPanelState = false;
     }
   }
 
