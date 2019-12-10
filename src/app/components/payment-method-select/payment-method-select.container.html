@@ -1,5 +1,5 @@
 <do-payment-method-select
-  [paymentAccounts]="paymentAccounts$ | async"
+  [paymentAccounts]="paymentAccounts"
   [selectedId]="selectedId"
   (onSelectPaymentAccount)="onSelectPaymentAccount.emit($event)"
   [formGroup]="_formGroup"

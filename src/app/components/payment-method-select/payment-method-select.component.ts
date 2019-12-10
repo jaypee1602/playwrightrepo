@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {PaymentAccount} from '@app/core/models';
+import {CashBook, PaymentAccount} from '@app/core/models';
 
 @Component({
   selector: 'do-payment-method-select',
@@ -12,7 +12,7 @@ export class PaymentMethodSelectComponent implements OnInit {
   _disabled: boolean;
   _formGroup: FormGroup;
 
-  @Input() paymentAccounts: PaymentAccount[];
+  @Input() paymentAccounts: PaymentAccount[] | CashBook[];
 
   @Input() selectedId: number;
 
