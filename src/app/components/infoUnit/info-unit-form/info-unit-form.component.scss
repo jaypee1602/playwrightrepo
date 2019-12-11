@@ -34,16 +34,18 @@
   }
 }
 
-.panel-header-outher {
+.panel-header-outer {
   align-items: center;
   display: flex;
   height: 100%;
 }
 
 .panel-header-inner {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   height: 100%;
-  padding-top: 5px;
+  padding-top: 10px;
   cursor: default;
 }
 
@@ -107,7 +109,7 @@
 .summary {
   font-size: 11px;
   display: flex;
-  margin: 12px -10px 0;
+  margin: 10px -10px 0;
   flex-wrap: wrap;
   .mat-icon {
     font-size: 18px;

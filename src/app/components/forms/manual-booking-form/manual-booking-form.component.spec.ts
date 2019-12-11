@@ -18,7 +18,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AccountsSelectModule } from '../../accounts-select/accounts-select.module';
 import { NumberInputModule } from '@app/components/number-input/number-input.module';
 
-describe('ManualBookingFormComponent', () => {
+xdescribe('ManualBookingFormComponent', () => {
   let component: ManualBookingFormComponent;
   let fixture: ComponentFixture<ManualBookingFormComponent>;
 

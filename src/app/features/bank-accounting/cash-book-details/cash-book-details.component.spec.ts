@@ -18,8 +18,9 @@ import {RouterModule} from '@angular/router';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {APP_BASE_HREF} from '@angular/common';
 
-describe('CashBookDetailsComponent', () => {
+xdescribe('CashBookDetailsComponent', () => {
   let component: CashBookDetailsComponent;
   let fixture: ComponentFixture<CashBookDetailsComponent>;
 
@@ -43,7 +44,8 @@ describe('CashBookDetailsComponent', () => {
         CardViewModule,
         NumberInputModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
-      ]
+      ],
+      providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })
       .compileComponents();
   }));

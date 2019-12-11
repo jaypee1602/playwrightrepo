@@ -1,19 +1,21 @@
-import {Component, OnInit} from '@angular/core';
-import {Observable} from 'rxjs';
+import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Observable, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {NodeTypeIds, RefObject} from '@app/core/models';
-import {getRefObjectsTree, getRefObjectsAll} from '@app/core/entities';
+import {getRefObjectsTree, getRefObjectsAll, getRefObjectsLoading} from '@app/core/entities';
 import {RefObjActions} from '@app/core/entities/refObjects';
+import {ConfirmDialogService} from '@app/core/services';
 
 @Component({
   selector: 'do-refObjects',
   templateUrl: './refObjects.component.html',
   styleUrls: ['./refObjects.component.scss']
 })
-export class RefObjectsComponent implements OnInit {
+export class RefObjectsComponent implements OnInit, OnDestroy {
 
   refObject$: Observable<RefObject>;
+  isLoading$: Observable<boolean>;
   chartData: any;
 
   refObjectTypes = [
@@ -24,10 +26,14 @@ export class RefObjectsComponent implements OnInit {
 
   refObjects: any;
 
+  private subscription: Subscription = new Subscription();
+
   constructor(
-    private store: Store<State>
+    private store: Store<State>,
+    private confirmDialogService: ConfirmDialogService
   ) {
     this.refObject$ = this.store.select(getRefObjectsTree);
+    this.isLoading$ = this.store.select(getRefObjectsLoading);
     this.store.select(getRefObjectsAll).subscribe(refList => {
       this.refObjects = refList;
       this.showGraph();
@@ -88,6 +94,17 @@ export class RefObjectsComponent implements OnInit {
   }
 
   onDeleteRefObject(refObject) {
-    this.store.dispatch(RefObjActions.DeleteRefObject({id: refObject.id}));
+    const dialogSubscription = this.confirmDialogService
+      .open('Wollen Sie das Bezugsobjekte wirklich löschen?')
+      .subscribe(result => {
+        if (result) {
+          this.store.dispatch(RefObjActions.DeleteRefObject({id: refObject.id}));
+        }
+      });
+    this.subscription.add(dialogSubscription);
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 }

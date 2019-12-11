@@ -23,6 +23,7 @@ import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-objec
 import {HttpClientModule} from '@angular/common/http';
 import {RouterModule} from '@angular/router';
 import {BankSearchSelectModule} from '@app/components/bank-search/bank-search-select.module';
+import {APP_BASE_HREF} from '@angular/common';
 
 describe('PaymentComponent', () => {
   let component: PaymentsComponent;
@@ -54,7 +55,8 @@ describe('PaymentComponent', () => {
         MatSelectModule,
         FormsModule,
         RouterModule.forRoot([])
-      ]
+      ],
+      providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })
       .compileComponents();
   }));

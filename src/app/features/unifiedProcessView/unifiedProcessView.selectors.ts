@@ -25,7 +25,7 @@ export const getSelectedInformationUnit = createSelector(
 export const getInformationUnits = createSelector(
   getInformationUnitsIds,
   getInfoUnitsEntities,
-  (ids, entities) => ids.map(id => entities[id])
+  (ids, entities) => ids.map(id => entities[id]).filter(item => !!item)
 );
 
 export const getIsLoading = createSelector(

@@ -1,24 +1,28 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {PaymentAccount} from '@app/core/models';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {CashBook, PaymentAccount} from '@app/core/models';
 import {FormBuilder, FormGroup} from '@angular/forms';
-import {getPaymentsAll, getPaymentsByAccountType} from '@app/core/entities';
+import {getPaymentsAll} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {PaymentsActions} from '@app/core/entities/payments';
-import {Observable} from 'rxjs';
+import {Subscription} from 'rxjs';
 
 @Component({
   selector: 'do-payment-method-select-container',
   templateUrl: './payment-method-select.container.html'
 })
-export class PaymentMethodSelectContainer implements OnInit {
+export class PaymentMethodSelectContainer implements OnInit, OnDestroy {
 
   _formGroup: FormGroup;
-  paymentAccounts$: Observable<any>;
+  paymentAccounts: PaymentAccount[] | CashBook[];
+
+  private subscription: Subscription = new Subscription();
 
   @Input() selectedId: number;
 
   @Input() disabled: boolean;
+
+  @Input() tooltip: string;
 
   @Output() onSelectPaymentAccount = new EventEmitter<PaymentAccount>();
 
@@ -30,7 +34,10 @@ export class PaymentMethodSelectContainer implements OnInit {
 
   @Input() set filterByAccountType(accountType: string) {
     if (accountType) {
-      this.paymentAccounts$ = this.store.select(getPaymentsByAccountType, {accountType});
+      const paymentsSubscription = this.store.select(getPaymentsAll).subscribe(data => {
+        this.paymentAccounts = data.filter(account => account.accountType !== accountType);
+      });
+      this.subscription.add(paymentsSubscription);
     }
   }
 
@@ -38,14 +45,19 @@ export class PaymentMethodSelectContainer implements OnInit {
     private fb: FormBuilder,
     private store: Store<State>
   ) {
-    this.store.dispatch(PaymentsActions.PaymentsLoad());
-    this.paymentAccounts$ = this.store.select(getPaymentsAll);
+    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe(data => this.paymentAccounts = data);
+    this.subscription.add(paymentsSubscription);
     this._formGroup = this.fb.group({
       paymentAccountId: ['']
     });
   }
 
   ngOnInit() {
+    this.store.dispatch(PaymentsActions.PaymentsLoad());
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 
 }

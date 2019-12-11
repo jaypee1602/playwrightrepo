@@ -2,7 +2,7 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {PaymentMethodSelectComponent} from './payment-method-select.component';
 import {ReactiveFormsModule} from '@angular/forms';
-import {MatSelectModule} from '@angular/material';
+import {MatSelectModule, MatTooltipModule} from '@angular/material';
 
 describe('PaymentMethodSelectComponent', () => {
   let component: PaymentMethodSelectComponent;
@@ -13,7 +13,8 @@ describe('PaymentMethodSelectComponent', () => {
       declarations: [PaymentMethodSelectComponent],
       imports: [
         ReactiveFormsModule,
-        MatSelectModule
+        MatSelectModule,
+        MatTooltipModule
       ]
     })
       .compileComponents();

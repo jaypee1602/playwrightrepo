@@ -21,7 +21,8 @@
 
   <do-payment-method-select-container
     (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
-    [disabled]="prePaid"
+    [disabled]="prePaid && !!selectedRefObject"
+    tooltip="Um es zu aktivieren, wähle 'Bezugsobject' und aktiviere das 'bezahlt'"
   ></do-payment-method-select-container>
 
   <div class="upload-block">

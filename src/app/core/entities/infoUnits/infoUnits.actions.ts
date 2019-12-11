@@ -1,5 +1,5 @@
 import {createAction, props} from '@ngrx/store';
-import {InformationUnit} from '@app/core/models';
+import {InformationUnit} from '../../models';
 
 export const InfoUnitsLoad = createAction(
   '[InformationUnits API] Loaded Successfully',
@@ -16,9 +16,15 @@ export const InfoUnitUpdate = createAction(
   props<{ infoUnit: InformationUnit }>()
 );
 
+export const InfoUnitStatusBumped = createAction(
+  '[InformationUnits Entity] Status Bumped',
+  props<{ infoUnit: InformationUnit }>()
+);
+
 
 export const InfoUnitsActions = {
   InfoUnitsLoad,
   InfoUnitDelete,
   InfoUnitUpdate,
+  InfoUnitStatusBumped,
 };

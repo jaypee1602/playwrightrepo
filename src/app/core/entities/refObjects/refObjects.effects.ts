@@ -2,10 +2,8 @@ import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {catchError, concatMap, map, switchMap} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-
 import {ApiService} from '@app/core/services/api.service';
 import {RefObjActions} from './refObjects.actions';
-import {ConfirmDialogService} from '@app/core/services/confirm-dialog.service';
 
 @Injectable()
 export class RefObjEffects {
@@ -26,13 +24,10 @@ export class RefObjEffects {
 
   deleteRefObject$ = createEffect(() => this.actions$.pipe(
     ofType(RefObjActions.DeleteRefObject),
-    map(({id}) => id),
-    switchMap(id => this.confirmDialogService
-      .afterConfirm('Wollen Sie das Bezugsobjekte wirklich löschen?', () => this.apiService.deleteRefObject(id)).pipe(
-        map(() => RefObjActions.DeleteRefObjectSuccess({id, successMessage: 'Reference Object removed successfully'})),
-        catchError(data => of(RefObjActions.DeleteRefObjectFail({error: data.error})))
-      )
-    ),
+    switchMap(({id}) => this.apiService.deleteRefObject(id).pipe(
+      map(() => RefObjActions.DeleteRefObjectSuccess({id, successMessage: 'Reference Object removed successfully'})),
+      catchError(data => of(RefObjActions.DeleteRefObjectFail({error: data.error})))
+    ))
   ));
 
   updateRefObject$ = createEffect(() => this.actions$.pipe(
@@ -49,11 +44,9 @@ export class RefObjEffects {
     catchError(error => of(RefObjActions.RefObjLoadFail({error}))))
   );
 
-
   constructor(
     private actions$: Actions,
-    private apiService: ApiService,
-    private confirmDialogService: ConfirmDialogService
+    private apiService: ApiService
   ) {
   }
 

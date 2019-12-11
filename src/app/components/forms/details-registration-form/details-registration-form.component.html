@@ -26,7 +26,7 @@
     </div>
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <input matInput [matDatepicker]="bookingDatePicker" placeholder="Rechnungsdatum" formControlName="bookingDate">
+        <input matInput doMaskDate [matDatepicker]="bookingDatePicker" placeholder="Rechnungsdatum" formControlName="bookingDate">
         <mat-datepicker-toggle matSuffix [for]="bookingDatePicker"></mat-datepicker-toggle>
         <mat-datepicker [startAt]="_formGroup.controls.bookingDate.value" #bookingDatePicker></mat-datepicker>
       </mat-form-field>
@@ -38,6 +38,7 @@
           <mat-form-field class="full-width-field">
             <input
               matInput
+              doMaskDate
               [matDatepicker]="serviceDateStartPicker"
               (dateChange)="minDate = $event.value"
               [max]="maxDate"
@@ -51,6 +52,7 @@
           <mat-form-field class="full-width-field">
             <input
               matInput
+              doMaskDate
               [matDatepicker]="serviceDateEndPicker"
               (dateChange)="maxDate = $event.value"
               [min]="minDate"

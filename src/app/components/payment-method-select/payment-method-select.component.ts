@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {PaymentAccount} from '@app/core/models';
+import {CashBook, PaymentAccount} from '@app/core/models';
 
 @Component({
   selector: 'do-payment-method-select',
@@ -9,12 +9,14 @@ import {PaymentAccount} from '@app/core/models';
 })
 export class PaymentMethodSelectComponent implements OnInit {
 
-  @Input() paymentAccounts: PaymentAccount[];
+  _disabled: boolean;
+  _formGroup: FormGroup;
+
+  @Input() paymentAccounts: PaymentAccount[] | CashBook[];
 
   @Input() selectedId: number;
 
-  _disabled: boolean;
-  _formGroup: FormGroup;
+  @Input() tooltip: string;
 
   @Input() set disabled(disabled: boolean) {
     this._disabled = disabled;

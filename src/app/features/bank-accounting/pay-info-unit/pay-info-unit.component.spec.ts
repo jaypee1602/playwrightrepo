@@ -6,6 +6,7 @@ import {MatProgressSpinnerModule} from '@angular/material';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {RouterModule} from '@angular/router';
+import {APP_BASE_HREF} from '@angular/common';
 
 describe('PayInfoUnitComponent', () => {
   let component: PayInfoUnitComponent;
@@ -19,7 +20,8 @@ describe('PayInfoUnitComponent', () => {
         MatProgressSpinnerModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         InfoUnitGridModule,
-      ]
+      ],
+      providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })
       .compileComponents();
   }));

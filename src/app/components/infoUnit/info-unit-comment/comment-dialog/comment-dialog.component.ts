@@ -1,4 +1,4 @@
-import {Component, OnDestroy, Output, Inject, EventEmitter, ViewChild, ElementRef} from '@angular/core';
+import {Component, OnDestroy, Output, Inject, EventEmitter, ViewChild, ElementRef, Optional} from '@angular/core';
 import {MAT_DIALOG_DATA} from '@angular/material/dialog';
 import {Observable, Subscription} from 'rxjs';
 import {InformationUnitComment, User} from '@app/core/models';
@@ -39,44 +39,46 @@ export class CommentDialogComponent implements OnDestroy {
   @Output() saveClick = new EventEmitter<string>();
 
   constructor(
-    @Inject(MAT_DIALOG_DATA) public data: DialogData
+    @Optional() @Inject(MAT_DIALOG_DATA) public data: DialogData
   ) {
-    this.subscriptions = [
+    if (data) {
+      this.subscriptions = [
 
-      data.comments$.subscribe(comments => {
-        this.comments = comments;
-        this.scrollIntoView();
-      }),
+        data.comments$.subscribe(comments => {
+          this.comments = comments;
+          this.scrollIntoView();
+        }),
 
-      data.isBusy$.subscribe(isBusy => {
-        this.isBusy = isBusy;
-      }),
+        data.isBusy$.subscribe(isBusy => {
+          this.isBusy = isBusy;
+        }),
 
-      data.isCreating$.subscribe(isSending => {
-        if (this.isSending && !isSending) {
-          this.input.reset();
-          this.isSending = false;
-        }
-      }),
+        data.isCreating$.subscribe(isSending => {
+          if (this.isSending && !isSending) {
+            this.input.reset();
+            this.isSending = false;
+          }
+        }),
 
-      data.isUsersLoading$.subscribe(isUsersLoading => {
-        this.isUsersLoading = isUsersLoading;
-      }),
+        data.isUsersLoading$.subscribe(isUsersLoading => {
+          this.isUsersLoading = isUsersLoading;
+        }),
 
-      data.users$.subscribe(users => {
-        this.scrollIntoView();
-        this.users = users;
-        this.usersById = users.reduce((acc, user: User) => {
-          acc[user.id] = user;
-          return acc;
-        }, {});
-      }),
+        data.users$.subscribe(users => {
+          this.scrollIntoView();
+          this.users = users;
+          this.usersById = users.reduce((acc, user: User) => {
+            acc[user.id] = user;
+            return acc;
+          }, {});
+        }),
 
-      data.myUser$.subscribe(user => {
-        this.myUser = user;
-        this.scrollIntoView();
-      }),
-    ];
+        data.myUser$.subscribe(user => {
+          this.myUser = user;
+          this.scrollIntoView();
+        }),
+      ];
+    }
   }
 
   ngOnDestroy() {

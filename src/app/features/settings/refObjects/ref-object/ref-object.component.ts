@@ -2,7 +2,6 @@ import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {NodeTypeIds, RefObject} from '@app/core/models';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 
-
 @Component({
   selector: 'do-ref-object',
   templateUrl: './ref-object.component.html',
@@ -15,10 +14,28 @@ export class RefObjectComponent implements OnInit {
   _refObjects: any[];
   isCreated: boolean;
   isBooked: boolean;
+  isAction = false;
+  _isLoading: boolean;
   NodeTypeIds = NodeTypeIds;
 
   parentsList = [];
   childrenList = [];
+
+  @Input() set isLoading(isLoading: boolean) {
+    this._isLoading = isLoading;
+    if (!this.formGroup) {
+      return;
+    }
+    if (isLoading && this.isAction) {
+      this.formGroup.disable();
+    } else {
+      this.formGroup.enable();
+    }
+  }
+
+  get isLoading() {
+    return this._isLoading;
+  }
 
   @Input() refObjectTypes: any;
 
@@ -98,16 +115,19 @@ export class RefObjectComponent implements OnInit {
   }
 
   createRefObject() {
+    this.isAction = true;
     const refObject = this.getRefObjectData();
     this.onCreate.emit(refObject);
   }
 
   updateRefObject() {
+    this.isAction = true;
     const refObject = this.getRefObjectData();
     this.onUpdate.emit(refObject);
   }
 
   deleteRefObject() {
+    this.isAction = true;
     const refObject = this.getRefObjectData();
     this.onDelete.emit(refObject);
   }
@@ -119,14 +139,6 @@ export class RefObjectComponent implements OnInit {
       return {...refObject, parentIds, childrenIds, firstName, lastName};
     }
     return {...refObject, parentIds, childrenIds, name};
-  }
-
-  selectParents(ids) {
-    console.log('parent ids', ids);
-  }
-
-  selectChildren(ids) {
-    console.log('children ids', ids);
   }
 
 }

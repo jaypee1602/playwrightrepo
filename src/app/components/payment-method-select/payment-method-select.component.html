@@ -1,7 +1,8 @@
 <div *ngIf="_formGroup" [formGroup]="_formGroup">
   <mat-form-field *ngIf="paymentAccounts" class="full-width-field">
     <mat-label>Payment accounts</mat-label>
-    <mat-select (selectionChange)="selectPaymentMethod($event.value)" [(value)]="selectedId"
+    <mat-select (selectionChange)="selectPaymentMethod($event.value)" matTooltipPosition="above"
+                [matTooltip]="_disabled ? null : tooltip" [(value)]="selectedId"
                 formControlName="paymentAccountId">
       <mat-option>Keine Auswahl</mat-option>
       <mat-option *ngFor="let account of paymentAccounts" [value]="account.id">

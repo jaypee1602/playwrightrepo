@@ -20,3 +20,24 @@
     line-height: inherit;
   }
 }
+
+.jumbotron {
+  margin-top: 2rem;
+  font-size: 20px;
+
+  ::ng-deep {
+    .mat-icon-button {
+      height: 48px;
+      width: 48px;
+      line-height: 48px;
+      position: relative;
+      top: -2px;
+    }
+    .mat-icon {
+      height: 28px;
+      width: 28px;
+      line-height: 28px;
+      font-size: 28px;
+    }
+  }
+}
