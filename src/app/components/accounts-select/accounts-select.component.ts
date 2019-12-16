@@ -92,8 +92,15 @@ export class AccountsSelectComponent implements OnInit {
       this.filteredOptions = this._accounts.filter(option =>
         (option.name || '').toLowerCase().includes(filterValue)
         || (option.accountNumber + '').toLowerCase().includes(filterValue));
+      this.clearValue(this.searchString);
     } else {
       this.filteredOptions = [this.searchString];
+    }
+  }
+
+  clearValue(value: string) {
+    if (!value.length) {
+      this._formGroup.patchValue({ [this.fieldName]: null });
     }
   }
 

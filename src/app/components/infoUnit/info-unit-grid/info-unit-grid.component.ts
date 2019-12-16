@@ -92,11 +92,9 @@ export class InfoUnitGridComponent {
       case 200:
         return 'panorama_fish_eye';
       case 300:
-        return 'visibility';
-      case 350:
-        return 'check_box';
+        return 'stars';
       case 400:
-        return 'attach_money';
+        return 'verified_user';
       default:
         return '';
     }

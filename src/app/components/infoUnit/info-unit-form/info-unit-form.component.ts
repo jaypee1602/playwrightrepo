@@ -22,6 +22,8 @@ export class InfoUnitFormComponent implements OnInit {
   paymentMethod: PaymentAccount;
   totalNetto: number | null;
   isPartners = true;
+  isBookingIds = false;
+  isJournalEntries = false;
 
   partnerPanelState = false;
   preRegistrationPanelState = false;
@@ -42,12 +44,17 @@ export class InfoUnitFormComponent implements OnInit {
       this.updateForm(infoUnit);
       this.checkInfoUnitStatus(infoUnit.status);
       this.totalNetto = null;
+      this.isBookingIds = !!infoUnit.accounting.bookingIds.length;
+      this.isJournalEntries = false;
     }
   }
 
   @Input() set journalEntries(journalEntries: any) {
     if (journalEntries) {
       this.setAccountingData(journalEntries);
+      this.isJournalEntries = true;
+    } else {
+      this.isJournalEntries = false;
     }
   }
 
@@ -132,7 +139,7 @@ export class InfoUnitFormComponent implements OnInit {
       id: [null],
       konto: [null, Validators.required],
       kontoName: [null],
-      netto: [null, Validators.required],
+      netto: [null, [Validators.required, Validators.min(0.1)]],
       taxRate: this.fb.group({
         account: [null],
         name: [null]
@@ -418,6 +425,14 @@ export class InfoUnitFormComponent implements OnInit {
           this.validateAllFormFields(this.formGroup200);
         }
       }
+    } else {
+      this.infoUnitService.saveInfoUnit(
+        this.getFormValues(),
+        this.getJournalEntries(),
+        this.getPartner(),
+        this.isPartnerNameExist,
+        status
+      ).subscribe();
     }
   }
 
@@ -453,6 +468,24 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   getTotalNetto(netto) {
+    if (netto === 0) {
+      return;
+    }
     this.totalNetto = netto;
+  }
+
+  checkValidation(form) {
+    if (this.isBookingIds) {
+      if (form.controls.partnerId) {
+        return !(this.isJournalEntries && (this.formGroup150.controls.partnerId.value ||
+          this.formGroup150.controls.partner.get('name').valid));
+      }
+      return !(this.isJournalEntries && form.valid);
+    } else {
+      if (form.controls.partnerId) {
+        return !(this.formGroup150.controls.partnerId.value || this.formGroup150.controls.partner.get('name').valid);
+      }
+      return form.invalid;
+    }
   }
 }

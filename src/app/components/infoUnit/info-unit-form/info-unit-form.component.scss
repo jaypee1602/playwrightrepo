@@ -25,13 +25,19 @@
   }
 }
 
+.proceed-buttons {
+  text-align: right;
+  margin-top: 30px;
+  button + button {
+    margin-left: 15px;
+  }
+}
+
 .mat-expansion-panel-header {
   padding: 0;
   margin: 10px 35px;
   cursor: default;
-  &:hover {
-    background: transparent !important;
-  }
+  background: transparent !important;
 }
 
 .panel-header-outer {
