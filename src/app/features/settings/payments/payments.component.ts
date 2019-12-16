@@ -1,14 +1,16 @@
-import {Component, ElementRef, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
 import {ActivatedRoute, Router} from '@angular/router';
+import {MatDialog} from '@angular/material';
 import {PaymentsActions} from '@app/core/entities/payments';
+import * as BankSearchActions from './payments.actions';
 import {EntityActions, getPaymentsAll, getPaymentsIsLoading} from '@app/core/entities';
 import {ApiService, ConfirmDialogService} from '@app/core/services';
-import * as actions from './payments.actions';
-import { Bank } from '@app/core/models';
-import { getBanks, getIsLoadingBanks } from './payments.selectors';
+import {ImportBankDialogComponent} from './import-bank-dialog/import-bank-dialog.component';
+import {EditAccountDialogComponent} from './edit-account-dialog/edit-account-dialog.component';
+import {PaymentAccount} from '@app/core/models';
 
 interface CallbackData {
   uri: string;
@@ -23,28 +25,23 @@ interface CallbackData {
 })
 export class PaymentsComponent implements OnInit, OnDestroy {
 
-  payments$: Observable<any[]> = null;
+  payments: PaymentAccount[] = [];
   isLoading$: Observable<boolean>;
-  banks$: Observable<Bank[]>;
-  isBanksLoading$: Observable<boolean>;
-
-  paymentName: string;
-  selectedPayment: any;
-  refObjectId: number;
-  selectedBankId: number;
+  selectedPayment: PaymentAccount;
   callbackData: CallbackData;
+  refObjectId: number;
   loadingBankData = false;
-  searchText = '';
+  accountType = 'cashBook';
 
   private subscription: Subscription = new Subscription();
 
   constructor(
-    private elementRef: ElementRef,
     private store: Store<State>,
     private confirmDialogService: ConfirmDialogService,
     private apiService: ApiService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private dialog: MatDialog
   ) {
     const routeSubscription = this.route.queryParams.subscribe( params => {
       if (params.id) {
@@ -52,18 +49,34 @@ export class PaymentsComponent implements OnInit, OnDestroy {
       }
     });
     this.subscription.add(routeSubscription);
-    this.banks$ = store.select(getBanks);
-    this.isBanksLoading$ = store.select(getIsLoadingBanks);
+    this.isLoading$ = this.store.select(getPaymentsIsLoading);
   }
 
-  ngOnInit() {}
+  ngOnInit() {
+    this.store.dispatch(PaymentsActions.PaymentsLoad());
+    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => {
+        this.payments = payments.filter(account => account.accountType !== this.accountType);
+      })
+    );
+    this.subscription.add(paymentsSubscription);
+  }
 
   onSelectPaymentForEdit(payment) {
     this.selectedPayment = payment;
-    this.paymentName = payment.name;
+
+    const dialogRef = this.dialog.open(EditAccountDialogComponent, {
+      width: '450px',
+      panelClass: 'dialog-centered',
+      data: payment
+    });
+
+    const dialogSubscription = dialogRef.componentInstance.onUpdatePayment.subscribe(paymentAccount => {
+      this.onUpdatePayment(paymentAccount);
+    });
+    this.subscription.add(dialogSubscription);
   }
 
-  onUpsertPayment(payment) {
+  onUpdatePayment(payment) {
     this.store.dispatch(EntityActions.PaymentsActions.UpsertPayment({payment}));
   }
 
@@ -82,29 +95,15 @@ export class PaymentsComponent implements OnInit, OnDestroy {
   checkDeletedPayment(paymentId) {
     if (this.selectedPayment && this.selectedPayment.id === paymentId) {
       this.selectedPayment = null;
-      this.paymentName = null;
     }
-  }
-
-  onResetForm() {
-    this.paymentName = null;
   }
 
   onSelectRefObject(refObject) {
     this.refObjectId = refObject.id;
   }
 
-  handleSearchTextChange(searchText: string) {
-    this.searchText = searchText;
-    this.store.dispatch(actions.searchBanks({ searchText }));
-  }
-
-  handleBankSelect(bankId: number) {
-    this.selectedBankId = bankId;
-  }
-
-  importBank() {
-    const importBankSubscription = this.apiService.importBank(this.refObjectId, this.selectedBankId).subscribe(
+  importBank(bankId) {
+    const importBankSubscription = this.apiService.importBank(this.refObjectId, bankId).subscribe(
       res => console.log('res', res),
       errorData => {
         if (errorData.status === 418) {
@@ -125,10 +124,23 @@ export class PaymentsComponent implements OnInit, OnDestroy {
       () => {
         this.loadingBankData = false;
         this.store.dispatch(PaymentsActions.PaymentsLoad());
-        this.payments$ = this.store.select(getPaymentsAll);
-        this.isLoading$ = this.store.select(getPaymentsIsLoading);
       }
     );
+  }
+
+  openDialog() {
+    const dialogRef = this.dialog.open(ImportBankDialogComponent, {
+      width: '450px',
+      panelClass: 'dialog-centered'
+    });
+
+    const dialogSubscription = dialogRef.componentInstance.onImportBank.subscribe(bankId => this.importBank(bankId));
+    const dialogSubscriptionClose = dialogRef.afterClosed().subscribe(result => {
+      if (!result) {
+        this.store.dispatch(BankSearchActions.clearSearch());
+      }
+    });
+    this.subscription.add(dialogSubscription).add(dialogSubscriptionClose);
   }
 
   ngOnDestroy() {

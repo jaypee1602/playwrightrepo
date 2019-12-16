@@ -14,7 +14,7 @@ export class PaymentsGridComponent implements OnInit {
 
   @Input() set payments(payments) {
     if (payments) {
-      this.displayedColumns = ['name', 'accountType', 'accountNumber', 'balance', 'editColumn', 'deleteColumn'];
+      this.displayedColumns = ['name', 'type', 'accountType', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance'];
       this.initTable(payments);
     }
   }

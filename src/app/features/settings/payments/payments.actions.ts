@@ -16,3 +16,7 @@ export const searchBanksError = createAction(
   '[payments] search banks by string error',
   props<{ error: any }>()
 );
+
+export const clearSearch = createAction(
+  '[payments] clear search'
+);

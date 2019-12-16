@@ -8,24 +8,30 @@ import {
   MatInputModule,
   MatProgressSpinnerModule,
   MatTableModule,
-  MatSelectModule
+  MatSelectModule, MatDialogModule
 } from '@angular/material';
 import {PaymentsComponent} from './payments.component';
 import {PaymentsGridComponent} from './payments-grid/payments-grid.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
-import {UpsertPaymentComponent} from './upsert-payment/upsert-payment.component';
 import {PaymentFieldsComponent} from './payment-fields/payment-fields.component';
 import {PaymentFieldsContainer} from './payment-fields/payment-fields.container';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {BankSearchSelectModule} from '@app/components/bank-search/bank-search-select.module';
+import {ImportBankDialogComponent} from './import-bank-dialog/import-bank-dialog.component';
+import {EditAccountDialogComponent} from './edit-account-dialog/edit-account-dialog.component';
 
 @NgModule({
   declarations: [
     PaymentsComponent,
     PaymentsGridComponent,
-    UpsertPaymentComponent,
     PaymentFieldsContainer,
-    PaymentFieldsComponent
+    PaymentFieldsComponent,
+    ImportBankDialogComponent,
+    EditAccountDialogComponent
+  ],
+  entryComponents: [
+    ImportBankDialogComponent,
+    EditAccountDialogComponent
   ],
   imports: [
     CommonModule,
@@ -40,7 +46,8 @@ import {BankSearchSelectModule} from '@app/components/bank-search/bank-search-se
     RefObjectSelectModule,
     MatSelectModule,
     FormsModule,
-    BankSearchSelectModule
+    MatDialogModule,
+    BankSearchSelectModule,
   ],
   exports: [
     PaymentsComponent
