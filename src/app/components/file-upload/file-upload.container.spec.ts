@@ -5,8 +5,9 @@ import {ButtonModule} from '@app/components/button/button.module';
 import {MatDialogModule} from '@angular/material';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
+import {HttpClientModule} from '@angular/common/http';
 
-describe('FileUploadComponent', () => {
+describe('FileUploadContainer', () => {
   let component: FileUploadContainer;
   let fixture: ComponentFixture<FileUploadContainer>;
 
@@ -15,6 +16,7 @@ describe('FileUploadComponent', () => {
     TestBed.configureTestingModule({
       declarations: [FileUploadContainer],
       imports: [
+        HttpClientModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         MatDialogModule,
         ButtonModule

@@ -16,6 +16,7 @@ import {ButtonModule} from '@app/components/button/button.module';
 import {RouterTestingModule} from '@angular/router/testing';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
+import {HttpClientModule} from '@angular/common/http';
 
 describe('NavigationComponent', () => {
   let component: NavigationComponent;
@@ -26,6 +27,7 @@ describe('NavigationComponent', () => {
       declarations: [NavigationComponent],
       imports: [
         NoopAnimationsModule,
+        HttpClientModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         RouterTestingModule,
         LayoutModule,
