@@ -16,7 +16,8 @@ export const initialState: PaymentsState = {
 
 const paymentsReducer = createReducer(
   initialState,
-  on(actions.searchBanks, (state) => ({ ...state, errorMessage: null, banks: [], isSearchingBanks: true })),
+  on(actions.searchBanks, state => ({ ...state, errorMessage: null, banks: [], isSearchingBanks: true })),
+  on(actions.clearSearch, state => ({ ...state, isSearchingBanks: false })),
   on(actions.searchBanksSuccess, (state, { banks }) => ({ ...state, banks, isSearchingBanks: false })),
   on(actions.searchBanksError, (state, { error }) => ({ ...state, errorMessage: error, isSearchingBanks: false })),
 );
