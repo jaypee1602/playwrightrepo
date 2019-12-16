@@ -12,7 +12,7 @@ import {select, Store} from '@ngrx/store';
 import * as fromAuth from '../store/auth';
 import {Observable} from 'rxjs';
 import {environment} from '../../../environments/environment';
-import {selectToken} from '../store/auth/auth.selectors';
+import {selectToken} from '@app/core/store/auth/auth.selectors';
 import {routesList} from '@app/constants';
 import {Router} from '@angular/router';
 import {StoreService} from '@app/core/services';
@@ -34,8 +34,6 @@ export class TokenInterceptor implements HttpInterceptor {
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     // attach token to all requests but requests to the auth token endpoint.
-    console.log(request.method + ': ' + request.urlWithParams);
-
     // don't inject token into external requests or the token retrieval endpoint
     if (request.url.startsWith(environment.api.baseUrl)
       && !(request.method === 'POST' && request.url.includes(environment.api.tokensApi))) {

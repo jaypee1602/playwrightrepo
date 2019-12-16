@@ -6,7 +6,7 @@
       </div>
     </div>
   </div>
-  <ng-container *ngIf="!(isLoading$ | async) && (informationUnits$ | async).length">
+  <ng-container *ngIf="(informationUnits$ | async).length">
     <div class="col-lg-12 col-xl-6 column">
       <div class="column-head">
         <h4>{{selectedInfoUnit?.fileData?.originalFileName}}</h4>
