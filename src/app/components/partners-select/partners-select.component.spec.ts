@@ -1,34 +1,80 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
-
+import {ConfirmDialogService} from '@app/core/services';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import {PartnersSelectComponent} from './partners-select.component';
-import {MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {ReactiveFormsModule} from '@angular/forms';
+
+import {PartnersSelectModule} from './partners-select.module';
+import {FormBuilder, FormGroup} from '@angular/forms';
+import { By } from '@angular/platform-browser';
+
+const fb = new FormBuilder();
+const formGroup: FormGroup = fb.group({
+  partnerId: null
+});
 
 describe('PartnersSelectComponent', () => {
-  let component: PartnersSelectComponent;
-  let fixture: ComponentFixture<PartnersSelectComponent>;
+  const createComponent = createComponentFactory({
+    component: PartnersSelectComponent,
+    imports: [PartnersSelectModule],
+    mocks: [ConfirmDialogService],
+    declareComponent: false,
+  });
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [PartnersSelectComponent],
-      imports: [
-        BrowserAnimationsModule,
-        ReactiveFormsModule,
-        MatSelectModule,
-        MatProgressSpinnerModule
-      ]
-    })
-      .compileComponents();
+  let spectator: Spectator<PartnersSelectComponent>;
+
+  beforeEach(() => spectator = createComponent({
+    detectChanges: false, // skip initial change detection
+    props: {formGroup}
   }));
 
-  beforeEach(() => {
-    fixture = TestBed.createComponent(PartnersSelectComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  it('should create the app', () => {
+    const app = spectator.component;
+    expect(app).toBeTruthy();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should match snapshot without params', () => {
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+
+  it('should match snapshot with isLoading=true', () => {
+    spectator.setInput({
+      isLoading: true
+    });
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+
+  it('should see select options', async () => {
+    spyOn(spectator.component.onSelect, 'emit');
+    const partner = {
+      id: '123',
+      name: 'name',
+      strasse: 'strasse',
+      hausnummer: 'hausnummer',
+      plz: 'plz',
+      ort: 'ort',
+      telefonnummer: 'telefonnummer',
+      email: 'email',
+      website: 'website',
+      kontaktperson: 'kontaktperson',
+    }
+    spectator.setInput('partners', [partner]);
+
+    const debugElement = spectator.fixture.debugElement;
+    spectator.detectChanges();
+    const matSelect = debugElement.query(By.css('.mat-select-trigger')).nativeElement;
+    matSelect.click();
+    spectator.detectChanges();
+    await spectator.fixture.whenStable();
+
+    const matOptions = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
+    expect(matOptions.length).toEqual(1);
+
+    const optionToClick = matOptions[0].nativeElement;
+    optionToClick.click();
+    spectator.detectChanges();
+    await spectator.fixture.whenStable();
+    expect(spectator.component.onSelect.emit).toHaveBeenCalledTimes(1);
+
+    expect(spectator.fixture).toMatchSnapshot();
   });
 });
+

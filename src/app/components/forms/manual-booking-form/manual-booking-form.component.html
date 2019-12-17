@@ -86,7 +86,7 @@
                 label="Gegenkonto*">
               </do-accounts-select>
             </div>
-            <div class="col-sm-3">
+            <div *ngIf="!isTesting"  class="col-sm-3">
               <mat-form-field class="full-width-field">
                 <mat-label>netto*</mat-label>
                 <do-number-input

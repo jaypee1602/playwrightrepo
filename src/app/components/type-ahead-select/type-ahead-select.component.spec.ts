@@ -1,37 +1,65 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { GenericTypeAheadSelectComponent } from './type-ahead-select.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatProgressSpinnerModule, MatSelectModule, MatAutocompleteModule, MatInputModule } from '@angular/material';
-import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import {ReactiveFormsModule, FormsModule, FormGroup, FormControl} from '@angular/forms';
+import {By} from '@angular/platform-browser';
+import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 
-describe('AccountsSelectComponent', () => {
-  let component: GenericTypeAheadSelectComponent<any>;
-  let fixture: ComponentFixture<GenericTypeAheadSelectComponent<any>>;
-
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [GenericTypeAheadSelectComponent],
-      imports: [
-        BrowserAnimationsModule,
-        ReactiveFormsModule,
-        MatSelectModule,
-        MatProgressSpinnerModule,
-        MatAutocompleteModule,
-        MatInputModule,
-        FormsModule
-      ]
-    })
-      .compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(GenericTypeAheadSelectComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+describe('GenericTypeAheadSelectComponent', () => {
+  const createComponent = createComponentFactory({
+    component: GenericTypeAheadSelectComponent,
+    imports: [
+      BrowserAnimationsModule,
+      ReactiveFormsModule,
+      MatSelectModule,
+      MatProgressSpinnerModule,
+      MatAutocompleteModule,
+      MatInputModule,
+      FormsModule
+    ],
   });
 
+  let spectator: Spectator<GenericTypeAheadSelectComponent<any>>;
+  beforeEach(() => spectator = createComponent());
+
   it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(spectator.component).toBeTruthy();
+  });
+
+  it('should match snapshot with label and placeholder', () => {
+    spectator.setInput('isLoading', false);
+    spectator.setInput('label', 'test label');
+    spectator.setInput('placeholder', 'test placeholder');
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+
+  it('should match snapshot when isLoading=true', () => {
+    spectator.setInput('isLoading', true);
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+
+  it('should see items and emit select event', async () => {
+    spyOn(spectator.component.selectedItemChange, 'emit');
+    spectator.setInput('displayFn', (item) => item.name);
+    const items = [{name: 'item1'}, {name: 'item2'}];
+    spectator.setInput('formGroup', new FormGroup({
+      name: new FormControl(),
+    }));
+    spectator.setInput('items', items);
+
+    const fixture = spectator.fixture;
+    const inputElement = fixture.debugElement.query(By.css('input'));
+    inputElement.nativeElement.dispatchEvent(new Event('focusin'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const matOptions = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
+    expect(matOptions.length).toEqual(2);
+
+    const optionToClick = matOptions[0].nativeElement;
+    optionToClick.click();
+    spectator.detectChanges();
+    await spectator.fixture.whenStable();
+    expect(spectator.component.selectedItemChange.emit).toHaveBeenCalledTimes(1);
   });
 });
