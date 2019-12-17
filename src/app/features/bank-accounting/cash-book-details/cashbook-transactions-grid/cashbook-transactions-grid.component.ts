@@ -14,6 +14,8 @@ export class CashbookTransactionsGridComponent implements OnInit {
   displayedColumns = ['amount', 'valueDate', 'bookingText'];
   _isCanceling = false;
 
+  @Input() currency: string;
+
   @Input() set transactions(transactions) {
     if (transactions) {
       this.initTable(transactions);
@@ -39,10 +41,6 @@ export class CashbookTransactionsGridComponent implements OnInit {
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
-  }
-
-  stringToDateFormatter(dateString: string): string {
-    return this.utilsService.stringToDateFormatter(dateString);
   }
 
   cancelTransaction(transaction) {

@@ -134,4 +134,7 @@ export const getPaging = createSelector(getTransactionsState, state => state.pag
 export const getCashBooksState = createSelector(getEntityState, (state: EntityState) => state.cashBooks);
 
 export const getCashBooksAll = createSelector(getCashBooksState, CashBooksSelectors.selectAll);
+export const getCashBookById = createSelector(getCashBooksAll,
+  (cashBooks, id) => cashBooks.find(cashBook => cashBook.id === id)
+);
 export const getCashBooksIsLoading = createSelector(getCashBooksState, state => state.isLoading);

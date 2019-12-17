@@ -9,7 +9,7 @@ import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatDialog} from '@angula
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {getCashBookTransactions, getCashBookTransactionsIsLoading} from '../bank-accounting.selectors';
 import {CashBook, CashBookTransaction} from '@app/core/models';
-import {getCashBooksAll} from '@app/core/entities';
+import {getCashBookById, getCashBooksAll} from '@app/core/entities';
 import {CashBooksActions} from '@app/core/entities/cashBooks';
 import {CancelTransactionDialogComponent} from './cancel-transaction-dialog/cancel-transaction-dialog.component';
 import {DATE_FORMATS} from '@app/constants';
@@ -29,6 +29,7 @@ export class CashBookDetailsComponent implements OnInit, OnDestroy {
   transactions$: Observable<CashBookTransaction[]>;
   cashBooks$: Observable<CashBook[]>;
   isLoading$: Observable<boolean>;
+  currency: string;
   cashBookId: number;
 
   private subscription: Subscription = new Subscription();
@@ -61,6 +62,11 @@ export class CashBookDetailsComponent implements OnInit, OnDestroy {
 
   handleIsId(id) {
     this.cashBookId = id;
+    this.store.dispatch(CashBooksActions.CashBooksLoad());
+    const subscription = this.store.select(getCashBookById, Number(id)).subscribe(data => {
+      this.currency = data.currency;
+    });
+    subscription.unsubscribe();
     this.store.dispatch(actions.loadCashBookTransactions({cashBookId: this.cashBookId}));
   }
 
@@ -77,6 +83,11 @@ export class CashBookDetailsComponent implements OnInit, OnDestroy {
 
   onSelectCashBook(cashBookId) {
     this.cashBookId = cashBookId;
+    this.store.dispatch(CashBooksActions.CashBooksLoad());
+    const subscription = this.store.select(getCashBookById, Number(cashBookId)).subscribe(data => {
+      this.currency = data.currency;
+    });
+    subscription.unsubscribe();
     this.store.dispatch(actions.loadCashBookTransactions({cashBookId}));
   }
 

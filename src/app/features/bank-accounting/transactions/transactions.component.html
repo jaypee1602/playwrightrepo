@@ -1,5 +1,5 @@
 <div class="row full-height">
-  <div class="col-sm-12 col-md-6 col-lg-6 column">
+  <div class="col-sm-12 col-md-12 col-lg-12 column">
     <div class="column-head">
       <h4>Transaktionen</h4>
     </div>
@@ -22,6 +22,7 @@
           <do-cashbook-transactions-grid
             class="table-component"
             *ngIf="!isBankTransactions"
+            [currency]="currency"
             [transactions]="transactions$ | async">
           </do-cashbook-transactions-grid>
           <div class="loading-shade" [ngClass]="{'loading-shade-offset': isBankTransactions}" *ngIf="isLoading$ | async">
