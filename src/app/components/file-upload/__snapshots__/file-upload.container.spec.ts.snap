@@ -1,0 +1,47 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`FileUploadContainer should match snapshot without params 1`] = `
+<do-file-upload-container
+  dialog={[Function MatDialog]}
+  infoUnitService={[Function InfoUnitService]}
+  store={[Function Store]}
+  subscription={[Function Subscription]}
+>
+  <do-button
+    ng-reflect-type="note_add"
+    type="note_add"
+  >
+    <button
+      aria-describedby="cdk-describedby-message-1"
+      cdk-describedby-host=""
+      class="mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
+      mat-icon-button=""
+      ng-reflect-color="primary"
+      ng-reflect-message="Upload"
+      style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
+    >
+      <span
+        class="mat-button-wrapper"
+      >
+        <mat-icon
+          aria-hidden="true"
+          class="mat-icon notranslate material-icons mat-icon-no-color"
+          role="img"
+        >
+          note_add
+        </mat-icon>
+      </span>
+      <div
+        class="mat-button-ripple mat-ripple mat-button-ripple-round"
+        matripple=""
+        ng-reflect-centered="true"
+        ng-reflect-disabled="false"
+        ng-reflect-trigger="[object HTMLButtonElement]"
+      />
+      <div
+        class="mat-button-focus-overlay"
+      />
+    </button>
+  </do-button>
+</do-file-upload-container>
+`;

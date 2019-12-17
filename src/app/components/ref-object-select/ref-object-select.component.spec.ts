@@ -1,38 +1,96 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
-
 import {RefObjectSelectComponent} from './ref-object-select.component';
-import {MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
-import {ReactiveFormsModule} from '@angular/forms';
-import {ButtonModule} from '@app/components/button/button.module';
 import {ConfirmDialogService} from '@app/core/services';
-import {MatDialogModule} from '@angular/material';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+
+import {RefObjectSelectModule} from './ref-object-select.module';
+import {refObjectsMocksArray} from '@app/mocks';
+import {FormBuilder, FormGroup} from '@angular/forms';
+import { By } from '@angular/platform-browser';
+
+const fb = new FormBuilder();
+const formGroup: FormGroup = fb.group({
+  refObjectId: ['']
+});
 
 describe('RefObjectSelectComponent', () => {
-  let component: RefObjectSelectComponent;
-  let fixture: ComponentFixture<RefObjectSelectComponent>;
+  const createComponent = createComponentFactory({
+    component: RefObjectSelectComponent,
+    imports: [RefObjectSelectModule],
+    mocks: [ConfirmDialogService],
+    declareComponent: false,
+  });
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [RefObjectSelectComponent],
-      imports: [
-        ReactiveFormsModule,
-        MatSelectModule,
-        MatProgressSpinnerModule,
-        ButtonModule,
-        MatDialogModule
-      ],
-      providers: [ConfirmDialogService]
-    })
-      .compileComponents();
+  let spectator: Spectator<RefObjectSelectComponent>;
+
+  beforeEach(() => spectator = createComponent({
+    detectChanges: false, // skip initial change detection
+    props: {formGroup}
   }));
 
-  beforeEach(() => {
-    fixture = TestBed.createComponent(RefObjectSelectComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  it('should create the app', () => {
+    const app = spectator.component;
+    expect(app).toBeTruthy();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should match snapshot without params', () => {
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+
+  it('should match snapshot with known type', () => {
+    spectator = createComponent({
+      props: {
+        formGroup,
+        refObjects: refObjectsMocksArray
+      }
+    });
+    expect(spectator.query('#testSelect')).toMatchSnapshot();
+  });
+
+  it('should see select options', async () => {
+    spyOn(spectator.component.onSelectRefObject, 'emit');
+    const refObjects = [{
+      id: 123,
+      uuid: 'uuid-123',
+      nodeType: 'nodeType',
+      created: '2019-01-01 00:00:00',
+      updated: '2019-01-01 00:00:00',
+      nodeIdentifier: 'nodeIdentifier',
+      accountingSystem: {
+        accountIds: []
+      },
+      description: 'description',
+      address: {
+        addressLine1: 'addressLine1',
+        addressLine2: 'addressLine2',
+        city: 'city',
+        zip: 'zip',
+        county: 'county',
+        country: 'country',
+      },
+      parentIds: [],
+      childrenIds: [],
+      workspaceId: 444,
+    }];
+    spectator.setInput('refObjects', refObjects);
+    spectator.setInput('formGroup', formGroup);
+    spectator.setInput('allowUnInited', true);
+
+    const debugElement = spectator.fixture.debugElement;
+    const matSelect = debugElement.query(By.css('.mat-select-trigger')).nativeElement;
+    matSelect.click();
+    spectator.detectChanges();
+    await spectator.fixture.whenStable();
+
+    const matOptions = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
+    expect(matOptions.length).toEqual(1);
+
+    const optionToClick = matOptions[0].nativeElement;
+    optionToClick.click();
+    spectator.detectChanges();
+    await spectator.fixture.whenStable();
+    expect(spectator.component.onSelectRefObject.emit).toHaveBeenCalledTimes(1);
+
+    expect(spectator.fixture).toMatchSnapshot();
   });
 });
+

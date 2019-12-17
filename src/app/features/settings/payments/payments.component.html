@@ -1,56 +1,31 @@
 <div class="row full-height">
-  <div class="col-sm-12 col-md-6 col-lg-12 column">
-    <div class="column-head flex-h-center">
-      <div class="col-sm-3 col-md-2 col-lg-3">
-        <do-bank-search-select
-          label="Banks search"
-          [banks]="banks$ | async"
-          [isLoading]="isBanksLoading$ | async"
-          (searchTextChange)="handleSearchTextChange($event)"
-          (bankSelect)="handleBankSelect($event)">
-        </do-bank-search-select>
-      </div>
-      <div class="col-sm-3 col-md-2 col-lg-3">
+  <div class="col-sm-12 column">
+    <div class="column-head row">
+      <div class="col-sm-3">
         <do-ref-object-select-container
           (onSelectRefObject)="onSelectRefObject($event)"
-          allowUnInited="true"
-        >
+          allowUnInited="true">
         </do-ref-object-select-container>
       </div>
-      <button mat-raised-button (click)="importBank()" style="margin-left: 15px" [disabled]="!refObjectId || !selectedBankId || loadingBankData">Import Bank</button>
+      <button mat-raised-button class="button-ml" (click)="openDialog()" [disabled]="!refObjectId || loadingBankData">
+        Import Bank
+      </button>
     </div>
-    <mat-spinner *ngIf="loadingBankData" [diameter]="40" class="centered-spinner"></mat-spinner>
-
-    <div class="column-body has-table" *ngIf="(payments$ | async)">
-      <div class="row">
-        <div class="col-sm-6">
-          <div class="column-head flex-h-center">
-            <h4>Payment accounts list</h4>
-          </div>
-          <div class="column-body"></div>
-          <do-payment-grid
-            class="table-component"
-            *ngIf="!(isLoading$ | async)"
-            [payments]="payments$ | async"
-            (onSelectPaymentForEdit)="onSelectPaymentForEdit($event)"
-            (onDeletePayment)="onDeletePayment($event)">
-          </do-payment-grid>
-          <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
-        </div>
-        <div class="col-sm-6">
-          <div class="column-head">
-            <h4 *ngIf="paymentName">Update account '{{paymentName}}'</h4>
-            <h4 *ngIf="!paymentName">Add new payment</h4>
-          </div>
-          <div class="column-body">
-            <do-card-view *ngIf="!(isLoading$ | async)">
-              <do-upsert-payment
-                [payment]="selectedPayment"
-                (onUpsertPayment)="onUpsertPayment($event)"
-                (onResetForm)="onResetForm()">
-              </do-upsert-payment>
-            </do-card-view>
-          </div>
+    <div class="column-body has-table">
+      <div class="column-head flex-h-center">
+        <h4>Payment accounts list</h4>
+      </div>
+      <div class="column-body has-table">
+        <do-payment-grid
+          class="table-component"
+          *ngIf="!(isLoading$ | async) && payments.length && !loadingBankData"
+          [payments]="payments"
+          (onSelectPaymentForEdit)="onSelectPaymentForEdit($event)"
+          (onDeletePayment)="onDeletePayment($event)">
+        </do-payment-grid>
+        <mat-spinner *ngIf="(isLoading$ | async) || loadingBankData" [diameter]="40" class="centered-spinner"></mat-spinner>
+        <div *ngIf="!(isLoading$ | async) && !payments.length && !loadingBankData">
+          Please import bank to display payment accounts!
         </div>
       </div>
     </div>

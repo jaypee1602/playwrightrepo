@@ -1,5 +1,4 @@
 import {LayoutModule} from '@angular/cdk/layout';
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 import {NoopAnimationsModule} from '@angular/platform-browser/animations';
 import {
   MatButtonModule,
@@ -16,38 +15,38 @@ import {ButtonModule} from '@app/components/button/button.module';
 import {RouterTestingModule} from '@angular/router/testing';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
+import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import {HttpClientModule} from '@angular/common/http';
 
 describe('NavigationComponent', () => {
-  let component: NavigationComponent;
-  let fixture: ComponentFixture<NavigationComponent>;
-
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [NavigationComponent],
-      imports: [
-        NoopAnimationsModule,
-        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
-        RouterTestingModule,
-        LayoutModule,
-        MatButtonModule,
-        MatIconModule,
-        MatListModule,
-        MatSidenavModule,
-        MatToolbarModule,
-        MatMenuModule,
-        FileUploadModule,
-        ButtonModule
-      ]
-    }).compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(NavigationComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  const createComponent = createComponentFactory({
+    component: NavigationComponent,
+    imports: [
+      NoopAnimationsModule,
+      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      RouterTestingModule,
+      LayoutModule,
+      MatButtonModule,
+      MatIconModule,
+      MatListModule,
+      MatSidenavModule,
+      MatToolbarModule,
+      MatMenuModule,
+      FileUploadModule,
+      ButtonModule,
+      HttpClientModule
+    ],
   });
 
-  it('should compile', () => {
-    expect(component).toBeTruthy();
+  let spectator: Spectator<NavigationComponent>;
+
+  beforeEach(() => spectator = createComponent());
+
+  it('should create', () => {
+    expect(spectator.component).toBeTruthy();
+  });
+
+  it('should match snapshot without params', async () => {
+    expect(spectator.fixture).toMatchSnapshot();
   });
 });

@@ -1,0 +1,497 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`CategoriesSelectComponent should match snapshot with horizontalFields=false 1`] = `
+<do-categories-select
+  _categoryId={[Function String]}
+  _formGroup={[Function FormGroup]}
+  categories={[Function Array]}
+  horizontalFields="false"
+  onSelectCategory={[Function EventEmitter]}
+  onSelectSubCategory={[Function EventEmitter]}
+  subCategories={[Function Array]}
+>
+  <div
+    class="ng-untouched ng-pristine ng-valid ng-star-inserted"
+    ng-reflect-form="[object Object]"
+    ng-reflect-ng-class="[object Object]"
+  >
+    <div
+      ng-reflect-ng-class="[object Object]"
+    >
+      <mat-form-field
+        class="full-width-field mat-form-field ng-tns-c7-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label ng-untouched ng-pristine ng-valid _mat-animation-noopable mat-form-field-should-float"
+      >
+        <div
+          class="mat-form-field-wrapper"
+        >
+          <div
+            class="mat-form-field-flex"
+          >
+            
+            
+            <div
+              class="mat-form-field-infix"
+            >
+              <mat-select
+                aria-disabled="false"
+                aria-invalid="false"
+                aria-labelledby="mat-form-field-label-5"
+                aria-multiselectable="false"
+                aria-required="false"
+                class="mat-select ng-tns-c8-1 ng-untouched ng-pristine ng-valid ng-star-inserted"
+                formcontrolname="category"
+                id="mat-select-2"
+                ng-reflect-name="category"
+                ng-reflect-value="1"
+                role="listbox"
+                tabindex="0"
+              >
+                <div
+                  aria-hidden="true"
+                  cdk-overlay-origin=""
+                  class="mat-select-trigger"
+                >
+                  <div
+                    class="mat-select-value"
+                    ng-reflect-ng-switch="false"
+                  >
+                    
+                    
+                    <span
+                      class="mat-select-value-text ng-tns-c8-1 ng-star-inserted"
+                      ng-reflect-ng-switch="false"
+                    >
+                      
+                      <span
+                        class="ng-tns-c8-1 ng-star-inserted"
+                      >
+                        test name
+                      </span>
+                      
+                    </span>
+                  </div>
+                  <div
+                    class="mat-select-arrow-wrapper"
+                  >
+                    <div
+                      class="mat-select-arrow"
+                    />
+                  </div>
+                </div>
+                
+              </mat-select>
+              <span
+                class="mat-form-field-label-wrapper"
+              >
+                
+                <label
+                  aria-owns="mat-select-2"
+                  class="mat-form-field-label ng-tns-c7-0 ng-star-inserted"
+                  for="mat-select-2"
+                  id="mat-form-field-label-5"
+                  ng-reflect-disabled="true"
+                  ng-reflect-ng-switch="true"
+                >
+                  
+                  
+                  <mat-label
+                    class="ng-star-inserted"
+                  >
+                    Kategorie wählen
+                  </mat-label>
+                  
+                  
+                </label>
+              </span>
+            </div>
+            
+          </div>
+          
+          <div
+            class="mat-form-field-underline ng-tns-c7-0 ng-star-inserted"
+          >
+            <span
+              class="mat-form-field-ripple"
+            />
+          </div>
+          <div
+            class="mat-form-field-subscript-wrapper"
+            ng-reflect-ng-switch="hint"
+          >
+            
+            
+            <div
+              class="mat-form-field-hint-wrapper ng-tns-c7-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+              style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+            >
+              
+              <div
+                class="mat-form-field-hint-spacer"
+              />
+            </div>
+          </div>
+        </div>
+      </mat-form-field>
+    </div>
+    <div
+      ng-reflect-ng-class="[object Object]"
+    >
+      <mat-form-field
+        class="full-width-field mat-form-field ng-tns-c7-2 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+      >
+        <div
+          class="mat-form-field-wrapper"
+        >
+          <div
+            class="mat-form-field-flex"
+          >
+            
+            
+            <div
+              class="mat-form-field-infix"
+            >
+              <mat-select
+                aria-disabled="false"
+                aria-invalid="false"
+                aria-labelledby="mat-form-field-label-7"
+                aria-multiselectable="false"
+                aria-required="false"
+                class="mat-select ng-tns-c8-3 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                formcontrolname="subCategory"
+                id="mat-select-3"
+                ng-reflect-name="subCategory"
+                role="listbox"
+                tabindex="0"
+              >
+                <div
+                  aria-hidden="true"
+                  cdk-overlay-origin=""
+                  class="mat-select-trigger"
+                >
+                  <div
+                    class="mat-select-value"
+                    ng-reflect-ng-switch="true"
+                  >
+                    
+                    <span
+                      class="mat-select-placeholder ng-tns-c8-3 ng-star-inserted"
+                    >
+                       
+                    </span>
+                    
+                  </div>
+                  <div
+                    class="mat-select-arrow-wrapper"
+                  >
+                    <div
+                      class="mat-select-arrow"
+                    />
+                  </div>
+                </div>
+                
+              </mat-select>
+              <span
+                class="mat-form-field-label-wrapper"
+              >
+                
+                <label
+                  aria-owns="mat-select-3"
+                  class="mat-form-field-label ng-tns-c7-2 mat-empty mat-form-field-empty ng-star-inserted"
+                  for="mat-select-3"
+                  id="mat-form-field-label-7"
+                  ng-reflect-disabled="true"
+                  ng-reflect-ng-switch="true"
+                >
+                  
+                  
+                  <mat-label
+                    class="ng-star-inserted"
+                  >
+                    Unterkategorie wählen
+                  </mat-label>
+                  
+                  
+                </label>
+              </span>
+            </div>
+            
+          </div>
+          
+          <div
+            class="mat-form-field-underline ng-tns-c7-2 ng-star-inserted"
+          >
+            <span
+              class="mat-form-field-ripple"
+            />
+          </div>
+          <div
+            class="mat-form-field-subscript-wrapper"
+            ng-reflect-ng-switch="hint"
+          >
+            
+            
+            <div
+              class="mat-form-field-hint-wrapper ng-tns-c7-2 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+              style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+            >
+              
+              <div
+                class="mat-form-field-hint-spacer"
+              />
+            </div>
+          </div>
+        </div>
+      </mat-form-field>
+    </div>
+  </div>
+</do-categories-select>
+`;
+
+exports[`CategoriesSelectComponent should match snapshot with horizontalFields=true 1`] = `
+<do-categories-select
+  _categoryId={[Function String]}
+  _formGroup={[Function FormGroup]}
+  categories={[Function Array]}
+  horizontalFields={[Function Boolean]}
+  onSelectCategory={[Function EventEmitter]}
+  onSelectSubCategory={[Function EventEmitter]}
+  subCategories={[Function Array]}
+>
+  <div
+    class="ng-untouched ng-pristine ng-valid ng-star-inserted row"
+    ng-reflect-form="[object Object]"
+    ng-reflect-ng-class="[object Object]"
+  >
+    <div
+      class="col-sm-6"
+      ng-reflect-ng-class="[object Object]"
+    >
+      <mat-form-field
+        class="full-width-field mat-form-field ng-tns-c3-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label ng-untouched ng-pristine ng-valid _mat-animation-noopable mat-form-field-should-float"
+      >
+        <div
+          class="mat-form-field-wrapper"
+        >
+          <div
+            class="mat-form-field-flex"
+          >
+            
+            
+            <div
+              class="mat-form-field-infix"
+            >
+              <mat-select
+                aria-disabled="false"
+                aria-invalid="false"
+                aria-labelledby="mat-form-field-label-1"
+                aria-multiselectable="false"
+                aria-required="false"
+                class="mat-select ng-tns-c4-1 ng-untouched ng-pristine ng-valid ng-star-inserted"
+                formcontrolname="category"
+                id="mat-select-0"
+                ng-reflect-name="category"
+                ng-reflect-value="1"
+                role="listbox"
+                tabindex="0"
+              >
+                <div
+                  aria-hidden="true"
+                  cdk-overlay-origin=""
+                  class="mat-select-trigger"
+                >
+                  <div
+                    class="mat-select-value"
+                    ng-reflect-ng-switch="false"
+                  >
+                    
+                    
+                    <span
+                      class="mat-select-value-text ng-tns-c4-1 ng-star-inserted"
+                      ng-reflect-ng-switch="false"
+                    >
+                      
+                      <span
+                        class="ng-tns-c4-1 ng-star-inserted"
+                      >
+                        test name
+                      </span>
+                      
+                    </span>
+                  </div>
+                  <div
+                    class="mat-select-arrow-wrapper"
+                  >
+                    <div
+                      class="mat-select-arrow"
+                    />
+                  </div>
+                </div>
+                
+              </mat-select>
+              <span
+                class="mat-form-field-label-wrapper"
+              >
+                
+                <label
+                  aria-owns="mat-select-0"
+                  class="mat-form-field-label ng-tns-c3-0 ng-star-inserted"
+                  for="mat-select-0"
+                  id="mat-form-field-label-1"
+                  ng-reflect-disabled="true"
+                  ng-reflect-ng-switch="true"
+                >
+                  
+                  
+                  <mat-label
+                    class="ng-star-inserted"
+                  >
+                    Kategorie wählen
+                  </mat-label>
+                  
+                  
+                </label>
+              </span>
+            </div>
+            
+          </div>
+          
+          <div
+            class="mat-form-field-underline ng-tns-c3-0 ng-star-inserted"
+          >
+            <span
+              class="mat-form-field-ripple"
+            />
+          </div>
+          <div
+            class="mat-form-field-subscript-wrapper"
+            ng-reflect-ng-switch="hint"
+          >
+            
+            
+            <div
+              class="mat-form-field-hint-wrapper ng-tns-c3-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+              style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+            >
+              
+              <div
+                class="mat-form-field-hint-spacer"
+              />
+            </div>
+          </div>
+        </div>
+      </mat-form-field>
+    </div>
+    <div
+      class="col-sm-6"
+      ng-reflect-ng-class="[object Object]"
+    >
+      <mat-form-field
+        class="full-width-field mat-form-field ng-tns-c3-2 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+      >
+        <div
+          class="mat-form-field-wrapper"
+        >
+          <div
+            class="mat-form-field-flex"
+          >
+            
+            
+            <div
+              class="mat-form-field-infix"
+            >
+              <mat-select
+                aria-disabled="false"
+                aria-invalid="false"
+                aria-labelledby="mat-form-field-label-3"
+                aria-multiselectable="false"
+                aria-required="false"
+                class="mat-select ng-tns-c4-3 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                formcontrolname="subCategory"
+                id="mat-select-1"
+                ng-reflect-name="subCategory"
+                role="listbox"
+                tabindex="0"
+              >
+                <div
+                  aria-hidden="true"
+                  cdk-overlay-origin=""
+                  class="mat-select-trigger"
+                >
+                  <div
+                    class="mat-select-value"
+                    ng-reflect-ng-switch="true"
+                  >
+                    
+                    <span
+                      class="mat-select-placeholder ng-tns-c4-3 ng-star-inserted"
+                    >
+                       
+                    </span>
+                    
+                  </div>
+                  <div
+                    class="mat-select-arrow-wrapper"
+                  >
+                    <div
+                      class="mat-select-arrow"
+                    />
+                  </div>
+                </div>
+                
+              </mat-select>
+              <span
+                class="mat-form-field-label-wrapper"
+              >
+                
+                <label
+                  aria-owns="mat-select-1"
+                  class="mat-form-field-label ng-tns-c3-2 mat-empty mat-form-field-empty ng-star-inserted"
+                  for="mat-select-1"
+                  id="mat-form-field-label-3"
+                  ng-reflect-disabled="true"
+                  ng-reflect-ng-switch="true"
+                >
+                  
+                  
+                  <mat-label
+                    class="ng-star-inserted"
+                  >
+                    Unterkategorie wählen
+                  </mat-label>
+                  
+                  
+                </label>
+              </span>
+            </div>
+            
+          </div>
+          
+          <div
+            class="mat-form-field-underline ng-tns-c3-2 ng-star-inserted"
+          >
+            <span
+              class="mat-form-field-ripple"
+            />
+          </div>
+          <div
+            class="mat-form-field-subscript-wrapper"
+            ng-reflect-ng-switch="hint"
+          >
+            
+            
+            <div
+              class="mat-form-field-hint-wrapper ng-tns-c3-2 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+              style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+            >
+              
+              <div
+                class="mat-form-field-hint-spacer"
+              />
+            </div>
+          </div>
+        </div>
+      </mat-form-field>
+    </div>
+  </div>
+</do-categories-select>
+`;

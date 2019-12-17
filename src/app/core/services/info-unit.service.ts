@@ -7,6 +7,7 @@ import {InfoUnitsActions} from '@app/core/entities/infoUnits';
 import {PartnersActions} from '@app/core/entities/partners/partners.actions';
 import * as unifiedProcessViewActions from '@app//features/unifiedProcessView/unifiedProcessView.actions';
 import {getCopyDetailsForm} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
+import {zip} from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -23,7 +24,11 @@ export class InfoUnitService {
   }
 
   save(infoUnit) {
-    const api$ = this.apiService.updateInfoUnit(infoUnit).pipe(share());
+    const iu = infoUnit;
+    if (iu.accounting) {
+      iu.accounting.bookingIds = [];
+    }
+    const api$ = this.apiService.updateInfoUnit(iu).pipe(share());
     api$.subscribe(response => this.store.dispatch(InfoUnitsActions.InfoUnitUpdate({infoUnit: response})));
     return api$;
   }
@@ -89,6 +94,11 @@ export class InfoUnitService {
 
   deleteJournalEntries(infoUnitId, entryIds) {
     return this.apiService.deleteJournalEntries(infoUnitId, entryIds);
+  }
+
+  saveInfoUnits(infoUnitIds, fields) {
+    const ids = [...infoUnitIds].map(id => this.save({id, ...fields}));
+    return zip(...ids);
   }
 
   createJournalEntries(id, journalEntries) {

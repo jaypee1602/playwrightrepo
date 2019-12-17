@@ -1,0 +1,39 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`NumberInputComponent should match snapshot with inputs 1`] = `
+<do-number-input
+  _elementRef={[Function ElementRef]}
+  _focusMonitor={[Function FocusMonitor]}
+  _placeholder={[Function String]}
+  _required="false"
+  _value={[Function Number]}
+  controlType={[Function String]}
+  decimal={[Function Boolean]}
+  describedBy=""
+  disabled="false"
+  errorState="false"
+  focused="false"
+  id={[Function String]}
+  ngControl="null"
+  onChanged={[Function Function]}
+  onTouched={[Function Function]}
+  stateChanges={[Function Subject]}
+>
+  <input
+    aria-invalid="false"
+    aria-required="false"
+    class="mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-untouched ng-pristine ng-valid"
+    docommatodecimal=""
+    id="mat-input-1"
+    inputmode="decimal"
+    matinput=""
+    ng-reflect-decimal="true"
+    ng-reflect-disabled="false"
+    ng-reflect-is-disabled="false"
+    ng-reflect-model="555"
+    ng-reflect-required="false"
+    ng-reflect-type="text"
+    type="text"
+  />
+</do-number-input>
+`;

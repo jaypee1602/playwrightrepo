@@ -41,8 +41,6 @@ export const reducers: ActionReducerMap<State> = {
 // console.log all actions
 export function debug(reducer: ActionReducer<any>): ActionReducer<any> {
   return (state: State, action: any) => {
-    console.log('state', state);
-    console.log('action', action);
     if (action.type === AuthActions.logout.type) {
       state = undefined;
     }

@@ -1,38 +1,54 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
-
 import {NotificationComponent} from './notification.component';
 import {ButtonModule} from '@app/components/button/button.module';
 import {MAT_SNACK_BAR_DATA, MatProgressBarModule, MatSnackBarRef} from '@angular/material';
+import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 
 describe('NotificationComponent', () => {
-  let component: NotificationComponent;
-  let fixture: ComponentFixture<NotificationComponent>;
-
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [NotificationComponent],
-      imports: [
-        ButtonModule,
-        MatProgressBarModule
-      ],
-      providers: [{
-        provide: MatSnackBarRef,
-        useValue: {}
-      }, {
-        provide: MAT_SNACK_BAR_DATA,
-        useValue: {}
-      }]
-    })
-      .compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(NotificationComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  const createComponent = createComponentFactory({
+    component: NotificationComponent,
+    imports: [
+      ButtonModule,
+      MatProgressBarModule
+    ],
+    providers: [{
+      provide: MatSnackBarRef,
+      useValue: {}
+    }, {
+      provide: MAT_SNACK_BAR_DATA,
+      useValue: {}
+    }]
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  let spectator: Spectator<NotificationComponent>;
+
+  beforeEach(() => spectator = createComponent());
+
+  it('should match snapshot without params', async () => {
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+});
+
+describe('NotificationComponent', () => {
+  const createComponent = createComponentFactory({
+    component: NotificationComponent,
+    imports: [
+      ButtonModule,
+      MatProgressBarModule
+    ],
+    providers: [{
+      provide: MatSnackBarRef,
+      useValue: {}
+    }, {
+      provide: MAT_SNACK_BAR_DATA,
+      useValue: {action: 'action name'}
+    }]
+  });
+
+  let spectator: Spectator<NotificationComponent>;
+
+  beforeEach(() => spectator = createComponent());
+
+  it('should match snapshot with action name', async () => {
+    expect(spectator.fixture).toMatchSnapshot();
   });
 });

@@ -56,21 +56,20 @@ export class UploadDialogComponent implements OnInit {
   uploadFiles() {
     this.errorMessage = '';
     this.isLoading = true;
-    // TODO: how to pass catId and subCatId?
     const upload$ = this.apiService.uploadFiles({
       category: this.selectedCategory && this.selectedCategory.id,
       subCategory: this.selectedSubCategory,
       refObjectId: this.selectedRefObject && this.selectedRefObject.id,
-      prePaid: this.prePaid,
-      paymentAccountId: this.paymentAccountId,
       files: this.files
     });
 
     upload$.subscribe(
-      () => {
+      result => {
+        const infoUnitIds = result.map((item: any) => item.file.informationUnitId);
+        const updateData = {prePaid: this.prePaid, paymentAccountId: this.paymentAccountId, infoUnitIds};
         this.files = null;
         this.fileInputRef.nativeElement.value = '';
-        this.afterUpload.emit({success: true});
+        this.afterUpload.emit({success: true, updateData});
         this.isLoading = false;
       },
       error => {

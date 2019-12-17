@@ -1,0 +1,185 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`ConfirmDialogComponent should match snapshot with dialogData.infoMode = false 1`] = `
+<do-confirm-dialog
+  cancelButtonLabel={[Function String]}
+  confirmButtonLabel={[Function String]}
+  data={[Function String]}
+  dialogData={[Function Object]}
+  infoMode="false"
+>
+  <h1
+    class="mat-dialog-title"
+    id="mat-dialog-title-2"
+    mat-dialog-title=""
+  >
+    test text
+  </h1><div
+    class="mat-dialog-actions"
+    mat-dialog-actions=""
+  >
+    
+    <button
+      class="mat-raised-button mat-button-base _mat-animation-noopable"
+      mat-dialog-close=""
+      mat-raised-button=""
+      ng-reflect-dialog-result=""
+      type="button"
+    >
+      <span
+        class="mat-button-wrapper"
+      >
+        cancel button label
+      </span>
+      <div
+        class="mat-button-ripple mat-ripple"
+        matripple=""
+        ng-reflect-centered="false"
+        ng-reflect-disabled="false"
+        ng-reflect-trigger="[object HTMLButtonElement]"
+      />
+      <div
+        class="mat-button-focus-overlay"
+      />
+    </button>
+    <button
+      class="mat-raised-button mat-button-base mat-warn _mat-animation-noopable"
+      mat-raised-button=""
+      ng-reflect-color="warn"
+      ng-reflect-dialog-result="true"
+      type="button"
+    >
+      <span
+        class="mat-button-wrapper"
+      >
+        confirm button label
+      </span>
+      <div
+        class="mat-button-ripple mat-ripple"
+        matripple=""
+        ng-reflect-centered="false"
+        ng-reflect-disabled="false"
+        ng-reflect-trigger="[object HTMLButtonElement]"
+      />
+      <div
+        class="mat-button-focus-overlay"
+      />
+    </button>
+  </div>
+</do-confirm-dialog>
+`;
+
+exports[`ConfirmDialogComponent should match snapshot with dialogData.infoMode = true 1`] = `
+<do-confirm-dialog
+  cancelButtonLabel={[Function String]}
+  confirmButtonLabel={[Function String]}
+  data={[Function String]}
+  dialogData={[Function Object]}
+  infoMode={[Function Boolean]}
+>
+  <h1
+    class="mat-dialog-title"
+    id="mat-dialog-title-1"
+    mat-dialog-title=""
+  >
+    test text
+  </h1><div
+    class="mat-dialog-actions"
+    mat-dialog-actions=""
+  >
+    
+    <button
+      class="mat-raised-button mat-button-base mat-primary _mat-animation-noopable"
+      mat-raised-button=""
+      ng-reflect-color="primary"
+      ng-reflect-dialog-result="true"
+      type="button"
+    >
+      <span
+        class="mat-button-wrapper"
+      >
+        confirm button label
+      </span>
+      <div
+        class="mat-button-ripple mat-ripple"
+        matripple=""
+        ng-reflect-centered="false"
+        ng-reflect-disabled="false"
+        ng-reflect-trigger="[object HTMLButtonElement]"
+      />
+      <div
+        class="mat-button-focus-overlay"
+      />
+    </button>
+  </div>
+</do-confirm-dialog>
+`;
+
+exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
+<do-confirm-dialog
+  cancelButtonLabel={[Function String]}
+  confirmButtonLabel={[Function String]}
+  data="undefined"
+  dialogData={[Function Object]}
+  infoMode="undefined"
+>
+  <h1
+    class="mat-dialog-title"
+    id="mat-dialog-title-0"
+    mat-dialog-title=""
+  >
+    
+  </h1><div
+    class="mat-dialog-actions"
+    mat-dialog-actions=""
+  >
+    
+    <button
+      class="mat-raised-button mat-button-base _mat-animation-noopable"
+      mat-dialog-close=""
+      mat-raised-button=""
+      ng-reflect-dialog-result=""
+      type="button"
+    >
+      <span
+        class="mat-button-wrapper"
+      >
+        Abbrechen
+      </span>
+      <div
+        class="mat-button-ripple mat-ripple"
+        matripple=""
+        ng-reflect-centered="false"
+        ng-reflect-disabled="false"
+        ng-reflect-trigger="[object HTMLButtonElement]"
+      />
+      <div
+        class="mat-button-focus-overlay"
+      />
+    </button>
+    <button
+      class="mat-raised-button mat-button-base mat-warn _mat-animation-noopable"
+      mat-raised-button=""
+      ng-reflect-color="warn"
+      ng-reflect-dialog-result="true"
+      type="button"
+    >
+      <span
+        class="mat-button-wrapper"
+      >
+        Bestätigen
+      </span>
+      <div
+        class="mat-button-ripple mat-ripple"
+        matripple=""
+        ng-reflect-centered="false"
+        ng-reflect-disabled="false"
+        ng-reflect-trigger="[object HTMLButtonElement]"
+      />
+      <div
+        class="mat-button-focus-overlay"
+      />
+    </button>
+  </div>
+</do-confirm-dialog>
+`;
