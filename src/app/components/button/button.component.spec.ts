@@ -1,31 +1,45 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
-
 import {ButtonComponent} from './button.component';
-import {MatButtonModule, MatIconModule, MatTooltipModule} from '@angular/material';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import {ButtonModule} from './button.module';
 
 describe('ButtonComponent', () => {
-  let component: ButtonComponent;
-  let fixture: ComponentFixture<ButtonComponent>;
-
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ButtonComponent],
-      imports: [
-        MatTooltipModule,
-        MatButtonModule,
-        MatIconModule
-      ]
-    })
-      .compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(ButtonComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  const createComponent = createComponentFactory({
+    component: ButtonComponent,
+    imports: [ButtonModule],
+    declareComponent: false,
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  let spectator: Spectator<ButtonComponent>;
+
+  beforeEach(() => spectator = createComponent());
+
+  it('should create the app', () => {
+    const app = spectator.component;
+    expect(app).toBeTruthy();
+  });
+
+  it('should match snapshot with known type', () => {
+    spectator.setInput('type', 'comment');
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+
+  it('should match snapshot with type from hashMap', () => {
+    spectator.setInput('type', 'notInited');
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+
+  it('should match snapshot when disabled', () => {
+    spectator.setInput('disabled', true);
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+
+  it('should contain disabled button when disabled', () => {
+    spectator.setInput('disabled', true);
+    expect('button').toBeDisabled();
+  });
+
+  it('should match snapshot color param passed', () => {
+    spectator.setInput('color', 'accent');
+    expect(spectator.fixture).toMatchSnapshot();
   });
 });

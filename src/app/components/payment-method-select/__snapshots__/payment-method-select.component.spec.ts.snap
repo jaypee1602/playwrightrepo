@@ -1,0 +1,33 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1`] = `
+<do-payment-method-select
+  _disabled={[Function Boolean]}
+  onSelectPaymentAccount={[Function EventEmitter]}
+>
+  
+</do-payment-method-select>
+`;
+
+exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
+<do-payment-method-select
+  _formGroup={[Function FormGroup]}
+  onSelectPaymentAccount={[Function EventEmitter]}
+  tooltip={[Function String]}
+>
+  <div
+    class="ng-untouched ng-pristine ng-valid"
+    ng-reflect-form="[object Object]"
+  >
+    
+  </div>
+</do-payment-method-select>
+`;
+
+exports[`PaymentMethodSelectComponent should match snapshot without params 1`] = `
+<do-payment-method-select
+  onSelectPaymentAccount={[Function EventEmitter]}
+>
+  
+</do-payment-method-select>
+`;

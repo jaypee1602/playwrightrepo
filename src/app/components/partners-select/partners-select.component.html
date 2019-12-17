@@ -1,7 +1,7 @@
 <div class="panel-select" *ngIf="formGroup" [formGroup]="formGroup">
   <mat-form-field class="full-width-field" floatLabel="never">
     <mat-label>Bestehenden Partner auswählen</mat-label>
-    <mat-select (selectionChange)="selectPartner($event.value)" [(value)]="_selectedId"
+    <mat-select #testSelectControl (selectionChange)="selectPartner($event.value)" [(value)]="_selectedId"
                 formControlName="partnerId">
       <mat-option *ngFor="let partner of _partners" [value]="partner.id">{{partner.name}}</mat-option>
     </mat-select>

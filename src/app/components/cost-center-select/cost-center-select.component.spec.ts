@@ -1,31 +1,44 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
-
 import {CostCenterSelectComponent} from './cost-center-select.component';
 import {MatSelectModule} from '@angular/material';
-import {ReactiveFormsModule} from '@angular/forms';
+import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import {CommonModule} from '@angular/common';
+import {inject} from '@angular/core/testing';
 
 describe('CostCenterSelectComponent', () => {
-  let component: CostCenterSelectComponent;
-  let fixture: ComponentFixture<CostCenterSelectComponent>;
-
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [CostCenterSelectComponent],
-      imports: [
-        ReactiveFormsModule,
-        MatSelectModule
-      ]
-    })
-      .compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(CostCenterSelectComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  const createComponent = createComponentFactory({
+    component: CostCenterSelectComponent,
+    imports: [
+      CommonModule,
+      ReactiveFormsModule,
+      MatSelectModule
+    ],
   });
 
+  let spectator: Spectator<CostCenterSelectComponent>;
+  let fb: FormBuilder;
+
+  beforeEach(inject([FormBuilder], (service) => {
+    fb = service;
+    spectator = createComponent();
+  }))
+
   it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(spectator.component).toBeTruthy();
+  });
+
+  it('should match snapshot without params', () => {
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+
+  it('should match snapshot with params', () => {
+    spectator.setInput('formGroup', new FormGroup({
+      id: new FormControl(),
+    }));
+    spectator.setInput('title', 'test title');
+    const costList = [{id: 1, name: 'Item1'}, {id: 2, name: 'Item2'}, {id: 3, name: 'Item3'}];
+    spectator.setInput('costLists', costList);
+    spectator.setInput('selectedCostId', 2);
+    expect(spectator.fixture).toMatchSnapshot();
   });
 });

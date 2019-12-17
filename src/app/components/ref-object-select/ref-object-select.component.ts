@@ -48,11 +48,7 @@ export class RefObjectSelectComponent implements OnInit {
 
   openInfoDialog() {
     const dialogRef = this.confirmDialogService.info('Bezugsobjekt wird eingerichtet', 'Ok');
-
-    dialogRef.subscribe(({success, error}) => {
-      console.log('ururu');
-
-    });
+    dialogRef.subscribe(() => {});
   }
 
   selectRefObject(id) {

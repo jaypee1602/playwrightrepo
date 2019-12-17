@@ -1,0 +1,647 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`NavigationComponent should match snapshot without params 1`] = `
+<do-navigation
+  breakpointObserver={[Function BreakpointObserver]}
+  isHandset$={[Function Observable]}
+  routesList={[Function Object]}
+  store={[Function Store]}
+>
+  <mat-sidenav-container
+    class="sidenav-container mat-drawer-container mat-sidenav-container"
+  >
+    
+    <div
+      class="mat-drawer-backdrop ng-star-inserted"
+    />
+    <div
+      aria-hidden="true"
+      class="cdk-visually-hidden cdk-focus-trap-anchor"
+    />
+    <mat-sidenav
+      class="sidenav mat-drawer mat-sidenav ng-tns-c9-0 ng-trigger ng-trigger-transform mat-drawer-over mat-sidenav-fixed ng-star-inserted"
+      fixedinviewport=""
+      ng-reflect-fixed-in-viewport=""
+      style="top:0px;bottom:0px;box-shadow:none;visibility:hidden;0:top;1:bottom;2:box-shadow;3:visibility;"
+      tabindex="-1"
+    >
+      <div
+        class="mat-drawer-inner-container"
+      >
+        <mat-toolbar
+          class="mat-toolbar mat-toolbar-single-row"
+        >
+          <div
+            class="logo"
+          >
+            <img
+              alt="DigitalOffice24"
+              src="assets/images/logo.png"
+            />
+          </div>
+        </mat-toolbar>
+        <mat-nav-list
+          class="mat-nav-list mat-list-base"
+          role="navigation"
+        >
+          <a
+            class="mat-list-item"
+            href="/upv"
+            mat-list-item=""
+            ng-reflect-router-link="/upv"
+            ng-reflect-router-link-active="active-link"
+            routerlinkactive="active-link"
+          >
+            <div
+              class="mat-list-item-content"
+            >
+              <div
+                class="mat-list-item-ripple mat-ripple"
+                mat-ripple=""
+                ng-reflect-disabled="false"
+                ng-reflect-trigger="http://localhost/upv"
+              />
+              <div
+                class="mat-list-text"
+              />
+              UnifiedProcessView
+            </div>
+          </a>
+          <a
+            class="mat-list-item"
+            href="/login"
+            mat-list-item=""
+            ng-reflect-router-link="/login"
+            ng-reflect-router-link-active="active-link"
+            routerlinkactive="active-link"
+          >
+            <div
+              class="mat-list-item-content"
+            >
+              <div
+                class="mat-list-item-ripple mat-ripple"
+                mat-ripple=""
+                ng-reflect-disabled="false"
+                ng-reflect-trigger="http://localhost/login"
+              />
+              <div
+                class="mat-list-text"
+              />
+              Login
+            </div>
+          </a>
+        </mat-nav-list>
+      </div>
+    </mat-sidenav>
+    <div
+      aria-hidden="true"
+      class="cdk-visually-hidden cdk-focus-trap-anchor"
+    />
+    <mat-sidenav-content
+      class="mat-drawer-content mat-sidenav-content"
+    >
+      <header
+        class="header"
+      >
+        <div
+          class="logo"
+        >
+          <img
+            alt="DigitalOffice24"
+            src="assets/images/logo.png"
+          />
+        </div>
+        <div
+          class="header-btns-middle"
+        >
+          <span
+            class="divider"
+          />
+          <do-file-upload-container
+            class="header-btn"
+          >
+            <do-button
+              ng-reflect-type="note_add"
+              type="note_add"
+            >
+              <button
+                aria-describedby="cdk-describedby-message-2"
+                cdk-describedby-host=""
+                class="mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
+                mat-icon-button=""
+                ng-reflect-color="primary"
+                ng-reflect-message="Upload"
+                style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
+              >
+                <span
+                  class="mat-button-wrapper"
+                >
+                  <mat-icon
+                    aria-hidden="true"
+                    class="mat-icon notranslate material-icons mat-icon-no-color"
+                    role="img"
+                  >
+                    note_add
+                  </mat-icon>
+                </span>
+                <div
+                  class="mat-button-ripple mat-ripple mat-button-ripple-round"
+                  matripple=""
+                  ng-reflect-centered="true"
+                  ng-reflect-disabled="false"
+                  ng-reflect-trigger="[object HTMLButtonElement]"
+                />
+                <div
+                  class="mat-button-focus-overlay"
+                />
+              </button>
+            </do-button>
+          </do-file-upload-container>
+          <a
+            aria-disabled="false"
+            class="header-btn mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
+            color="primary"
+            href="/upv"
+            mat-icon-button=""
+            ng-reflect-color="primary"
+            ng-reflect-router-link="/upv"
+            ng-reflect-router-link-active="active-link"
+            routerlinkactive="active-link"
+            tabindex="0"
+          >
+            <span
+              class="mat-button-wrapper"
+            >
+              <mat-icon
+                aria-hidden="true"
+                class="mat-icon notranslate material-icons mat-icon-no-color"
+                role="img"
+              >
+                home
+              </mat-icon>
+            </span>
+            <div
+              class="mat-button-ripple mat-ripple mat-button-ripple-round"
+              matripple=""
+              ng-reflect-centered="true"
+              ng-reflect-disabled="false"
+              ng-reflect-trigger="http://localhost/upv"
+            />
+            <div
+              class="mat-button-focus-overlay"
+            />
+          </a>
+          <do-button
+            class="header-btn"
+            ng-reflect-type="mail"
+            type="mail"
+          >
+            <button
+              aria-describedby="cdk-describedby-message-3"
+              cdk-describedby-host=""
+              class="mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
+              mat-icon-button=""
+              ng-reflect-color="primary"
+              ng-reflect-message="Inbox"
+              style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
+            >
+              <span
+                class="mat-button-wrapper"
+              >
+                <mat-icon
+                  aria-hidden="true"
+                  class="mat-icon notranslate material-icons mat-icon-no-color"
+                  role="img"
+                >
+                  mail
+                </mat-icon>
+              </span>
+              <div
+                class="mat-button-ripple mat-ripple mat-button-ripple-round"
+                matripple=""
+                ng-reflect-centered="true"
+                ng-reflect-disabled="false"
+                ng-reflect-trigger="[object HTMLButtonElement]"
+              />
+              <div
+                class="mat-button-focus-overlay"
+              />
+            </button>
+          </do-button>
+        </div>
+        <div
+          class="header-btns-right"
+        >
+          <do-button
+            class="header-btn"
+            ng-reflect-type="logout"
+            type="logout"
+          >
+            <button
+              class="mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
+              mat-icon-button=""
+              ng-reflect-color="primary"
+              style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
+            >
+              <span
+                class="mat-button-wrapper"
+              >
+                <mat-icon
+                  aria-hidden="true"
+                  class="mat-icon notranslate material-icons mat-icon-no-color"
+                  role="img"
+                >
+                  logout
+                </mat-icon>
+              </span>
+              <div
+                class="mat-button-ripple mat-ripple mat-button-ripple-round"
+                matripple=""
+                ng-reflect-centered="true"
+                ng-reflect-disabled="false"
+                ng-reflect-trigger="[object HTMLButtonElement]"
+              />
+              <div
+                class="mat-button-focus-overlay"
+              />
+            </button>
+          </do-button>
+        </div>
+      </header>
+      <mat-toolbar
+        class="mat-toolbar mat-primary mat-toolbar-single-row"
+        color="primary"
+        ng-reflect-color="primary"
+      >
+        <button
+          aria-label="Toggle sidenav"
+          class="mat-icon-button mat-button-base _mat-animation-noopable"
+          mat-icon-button=""
+          type="button"
+        >
+          <span
+            class="mat-button-wrapper"
+          >
+            <mat-icon
+              aria-hidden="true"
+              aria-label="Side nav toggle icon"
+              class="mat-icon notranslate material-icons mat-icon-no-color"
+              role="img"
+            >
+              menu
+            </mat-icon>
+          </span>
+          <div
+            class="mat-button-ripple mat-ripple mat-button-ripple-round"
+            matripple=""
+            ng-reflect-centered="true"
+            ng-reflect-disabled="false"
+            ng-reflect-trigger="[object HTMLButtonElement]"
+          />
+          <div
+            class="mat-button-focus-overlay"
+          />
+        </button>
+        <div
+          class="menu"
+        >
+          <button
+            class="mat-button mat-button-base _mat-animation-noopable"
+            mat-button=""
+            ng-reflect-router-link="/dashboard"
+            tabindex="0"
+          >
+            <span
+              class="mat-button-wrapper"
+            >
+              Dashboard
+            </span>
+            <div
+              class="mat-button-ripple mat-ripple"
+              matripple=""
+              ng-reflect-centered="false"
+              ng-reflect-disabled="false"
+              ng-reflect-trigger="[object HTMLButtonElement]"
+            />
+            <div
+              class="mat-button-focus-overlay"
+            />
+          </button>
+          <button
+            aria-haspopup="true"
+            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
+            mat-button=""
+            ng-reflect-menu="[object Object]"
+          >
+            <span
+              class="mat-button-wrapper"
+            >
+              Aufgaben 
+              <mat-icon
+                aria-hidden="true"
+                class="mat-icon notranslate material-icons mat-icon-no-color"
+                role="img"
+              >
+                keyboard_arrow_down
+              </mat-icon>
+            </span>
+            <div
+              class="mat-button-ripple mat-ripple"
+              matripple=""
+              ng-reflect-centered="false"
+              ng-reflect-disabled="false"
+              ng-reflect-trigger="[object HTMLButtonElement]"
+            />
+            <div
+              class="mat-button-focus-overlay"
+            />
+          </button>
+          <mat-menu
+            class="ng-tns-c15-1"
+          >
+            
+          </mat-menu>
+          <button
+            aria-haspopup="true"
+            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
+            mat-button=""
+            ng-reflect-menu="[object Object]"
+          >
+            <span
+              class="mat-button-wrapper"
+            >
+              Workflow 
+              <mat-icon
+                aria-hidden="true"
+                class="mat-icon notranslate material-icons mat-icon-no-color"
+                role="img"
+              >
+                keyboard_arrow_down
+              </mat-icon>
+            </span>
+            <div
+              class="mat-button-ripple mat-ripple"
+              matripple=""
+              ng-reflect-centered="false"
+              ng-reflect-disabled="false"
+              ng-reflect-trigger="[object HTMLButtonElement]"
+            />
+            <div
+              class="mat-button-focus-overlay"
+            />
+          </button>
+          <mat-menu
+            class="ng-tns-c15-2"
+          >
+            
+          </mat-menu>
+          <button
+            aria-haspopup="true"
+            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
+            mat-button=""
+            ng-reflect-menu="[object Object]"
+          >
+            <span
+              class="mat-button-wrapper"
+            >
+              Kunden 
+              <mat-icon
+                aria-hidden="true"
+                class="mat-icon notranslate material-icons mat-icon-no-color"
+                role="img"
+              >
+                keyboard_arrow_down
+              </mat-icon>
+            </span>
+            <div
+              class="mat-button-ripple mat-ripple"
+              matripple=""
+              ng-reflect-centered="false"
+              ng-reflect-disabled="false"
+              ng-reflect-trigger="[object HTMLButtonElement]"
+            />
+            <div
+              class="mat-button-focus-overlay"
+            />
+          </button>
+          <mat-menu
+            class="ng-tns-c15-3"
+          >
+            
+          </mat-menu>
+          <button
+            aria-haspopup="true"
+            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
+            mat-button=""
+            ng-reflect-menu="[object Object]"
+          >
+            <span
+              class="mat-button-wrapper"
+            >
+              Lieferanten 
+              <mat-icon
+                aria-hidden="true"
+                class="mat-icon notranslate material-icons mat-icon-no-color"
+                role="img"
+              >
+                keyboard_arrow_down
+              </mat-icon>
+            </span>
+            <div
+              class="mat-button-ripple mat-ripple"
+              matripple=""
+              ng-reflect-centered="false"
+              ng-reflect-disabled="false"
+              ng-reflect-trigger="[object HTMLButtonElement]"
+            />
+            <div
+              class="mat-button-focus-overlay"
+            />
+          </button>
+          <mat-menu
+            class="ng-tns-c15-4"
+          >
+            
+          </mat-menu>
+          <button
+            aria-haspopup="true"
+            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
+            mat-button=""
+            ng-reflect-menu="[object Object]"
+          >
+            <span
+              class="mat-button-wrapper"
+            >
+              Finanzen 
+              <mat-icon
+                aria-hidden="true"
+                class="mat-icon notranslate material-icons mat-icon-no-color"
+                role="img"
+              >
+                keyboard_arrow_down
+              </mat-icon>
+            </span>
+            <div
+              class="mat-button-ripple mat-ripple"
+              matripple=""
+              ng-reflect-centered="false"
+              ng-reflect-disabled="false"
+              ng-reflect-trigger="[object HTMLButtonElement]"
+            />
+            <div
+              class="mat-button-focus-overlay"
+            />
+          </button>
+          <mat-menu
+            class="ng-tns-c15-5"
+          >
+            
+          </mat-menu>
+          <button
+            aria-haspopup="true"
+            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
+            mat-button=""
+            ng-reflect-menu="[object Object]"
+          >
+            <span
+              class="mat-button-wrapper"
+            >
+              Buchhaltung 
+              <mat-icon
+                aria-hidden="true"
+                class="mat-icon notranslate material-icons mat-icon-no-color"
+                role="img"
+              >
+                keyboard_arrow_down
+              </mat-icon>
+            </span>
+            <div
+              class="mat-button-ripple mat-ripple"
+              matripple=""
+              ng-reflect-centered="false"
+              ng-reflect-disabled="false"
+              ng-reflect-trigger="[object HTMLButtonElement]"
+            />
+            <div
+              class="mat-button-focus-overlay"
+            />
+          </button>
+          <mat-menu
+            class="ng-tns-c15-6"
+          >
+            
+          </mat-menu>
+          <button
+            aria-haspopup="true"
+            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
+            mat-button=""
+            ng-reflect-menu="[object Object]"
+          >
+            <span
+              class="mat-button-wrapper"
+            >
+              Reports 
+              <mat-icon
+                aria-hidden="true"
+                class="mat-icon notranslate material-icons mat-icon-no-color"
+                role="img"
+              >
+                keyboard_arrow_down
+              </mat-icon>
+            </span>
+            <div
+              class="mat-button-ripple mat-ripple"
+              matripple=""
+              ng-reflect-centered="false"
+              ng-reflect-disabled="false"
+              ng-reflect-trigger="[object HTMLButtonElement]"
+            />
+            <div
+              class="mat-button-focus-overlay"
+            />
+          </button>
+          <mat-menu
+            class="ng-tns-c15-7"
+          >
+            
+          </mat-menu>
+          <button
+            aria-haspopup="true"
+            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
+            mat-button=""
+            ng-reflect-menu="[object Object]"
+          >
+            <span
+              class="mat-button-wrapper"
+            >
+              Bankbuchhaltung 
+              <mat-icon
+                aria-hidden="true"
+                class="mat-icon notranslate material-icons mat-icon-no-color"
+                role="img"
+              >
+                keyboard_arrow_down
+              </mat-icon>
+            </span>
+            <div
+              class="mat-button-ripple mat-ripple"
+              matripple=""
+              ng-reflect-centered="false"
+              ng-reflect-disabled="false"
+              ng-reflect-trigger="[object HTMLButtonElement]"
+            />
+            <div
+              class="mat-button-focus-overlay"
+            />
+          </button>
+          <mat-menu
+            class="ng-tns-c15-8"
+          >
+            
+          </mat-menu>
+          <button
+            aria-haspopup="true"
+            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
+            mat-button=""
+            ng-reflect-menu="[object Object]"
+          >
+            <span
+              class="mat-button-wrapper"
+            >
+              Einstellungen 
+              <mat-icon
+                aria-hidden="true"
+                class="mat-icon notranslate material-icons mat-icon-no-color"
+                role="img"
+              >
+                keyboard_arrow_down
+              </mat-icon>
+            </span>
+            <div
+              class="mat-button-ripple mat-ripple"
+              matripple=""
+              ng-reflect-centered="false"
+              ng-reflect-disabled="false"
+              ng-reflect-trigger="[object HTMLButtonElement]"
+            />
+            <div
+              class="mat-button-focus-overlay"
+            />
+          </button>
+          <mat-menu
+            class="ng-tns-c15-9"
+          >
+            
+          </mat-menu>
+        </div>
+      </mat-toolbar>
+      <div
+        class="main-container"
+      >
+        <router-outlet />
+      </div>
+    </mat-sidenav-content>
+    
+  </mat-sidenav-container>
+</do-navigation>
+`;

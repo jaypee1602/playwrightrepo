@@ -14,7 +14,7 @@ export interface Adress {
   country: string;
 }
 
-export class RefObject {
+export interface RefObject {
   id: number;
   uuid: string;
   nodeType: string;

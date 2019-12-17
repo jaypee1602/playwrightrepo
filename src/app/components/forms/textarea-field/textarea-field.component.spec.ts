@@ -1,33 +1,40 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 
 import {TextareaFieldComponent} from './textarea-field.component';
-import {MatInputModule} from '@angular/material';
-import {ReactiveFormsModule} from '@angular/forms';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {TextareaFieldModule} from './textarea-field.module';
 
-describe('CommentFormComponent', () => {
-  let component: TextareaFieldComponent;
-  let fixture: ComponentFixture<TextareaFieldComponent>;
-
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [TextareaFieldComponent],
-      imports: [
-        BrowserAnimationsModule,
-        ReactiveFormsModule,
-        MatInputModule
-      ]
-    })
-      .compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(TextareaFieldComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+describe('TextareaFieldComponent', () => {
+  const createComponent = createComponentFactory({
+    component: TextareaFieldComponent,
+    imports: [TextareaFieldModule],
+    declareComponent: false,
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  let spectator: Spectator<TextareaFieldComponent>;
+
+  beforeEach(() => spectator = createComponent());
+
+  it('should create the app', () => {
+    const app = spectator.component;
+    expect(app).toBeTruthy();
+  });
+
+  it('should match snapshot without params', () => {
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+
+  it('should contain label according title that was set', () => {
+    spectator.setInput({
+      title: 'Test Title'
+    });
+    expect(spectator.query('mat-label')).toHaveText('Test Title');
+  });
+
+  it('should contain label according title that was set', () => {
+    let output;
+    spectator.output('onCommentChange')
+      .subscribe((result: { target: { value: string }}) => (output = result.target.value));
+    spectator.typeInElement('Foo bar baz', spectator.query('textarea'));
+    expect(output).toContain('Foo bar baz');
   });
 });

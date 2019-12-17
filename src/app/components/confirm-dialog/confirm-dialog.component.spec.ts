@@ -1,34 +1,73 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
-
 import {ConfirmDialogComponent} from './confirm-dialog.component';
-import {MatDialogModule, MAT_DIALOG_DATA, MatDialogRef, MatButtonModule} from '@angular/material';
+import {MatDialogModule, MatButtonModule, MAT_DIALOG_DATA} from '@angular/material';
+import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import {CommonModule} from '@angular/common';
 
 describe('ConfirmDialogComponent', () => {
-  let component: ConfirmDialogComponent;
-  let fixture: ComponentFixture<ConfirmDialogComponent>;
-
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      providers: [
-        {provide: MAT_DIALOG_DATA, useValue: {}},
-        {provide: MatDialogRef, useValue: {}}
-      ],
-      declarations: [ConfirmDialogComponent],
-      imports: [
-        MatDialogModule,
-        MatButtonModule
-      ]
-    })
-      .compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(ConfirmDialogComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  const createComponent = createComponentFactory({
+    component: ConfirmDialogComponent,
+    imports: [
+      CommonModule,
+      MatDialogModule,
+      MatButtonModule
+    ],
+    providers: [
+      { provide: MAT_DIALOG_DATA, useValue: {}},
+    ],
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('should match snapshot without dialogData', () => {
+    const spectator = createComponent();
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+});
+
+describe('ConfirmDialogComponent', () => {
+  const dialogData = {
+    text: 'test text',
+    confirmButtonLabel: 'confirm button label',
+    cancelButtonLabel: 'cancel button label',
+    infoMode: true,
+  };
+  const createComponent = createComponentFactory({
+    component: ConfirmDialogComponent,
+    imports: [
+      CommonModule,
+      MatDialogModule,
+      MatButtonModule
+    ],
+    providers: [
+      { provide: MAT_DIALOG_DATA, useValue: dialogData},
+    ],
+  });
+
+  it('should match snapshot with dialogData.infoMode = true', () => {
+    const spectator = createComponent();
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+});
+
+describe('ConfirmDialogComponent', () => {
+  const dialogData = {
+    text: 'test text',
+    confirmButtonLabel: 'confirm button label',
+    cancelButtonLabel: 'cancel button label',
+    infoMode: false,
+  };
+  const createComponent = createComponentFactory({
+    component: ConfirmDialogComponent,
+    imports: [
+      CommonModule,
+      MatDialogModule,
+      MatButtonModule
+    ],
+    providers: [
+      { provide: MAT_DIALOG_DATA, useValue: dialogData},
+    ],
+  });
+
+  it('should match snapshot with dialogData.infoMode = false', () => {
+    const spectator = createComponent();
+    expect(spectator.fixture).toMatchSnapshot();
   });
 });

@@ -1,0 +1,255 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=true 1`] = `
+<do-generic-type-ahead-select
+  _formGroup={[Function FormGroup]}
+  _items={[Function Array]}
+  fb={[Function FormBuilder]}
+  fieldName={[Function String]}
+  isLoading={[Function Boolean]}
+  placeholder={[Function String]}
+  searchLengthLimit={[Function Number]}
+  searchString=""
+  searchTextChange={[Function EventEmitter]}
+  selectedItemChange={[Function EventEmitter]}
+>
+  <div
+    class="ng-star-inserted"
+  >
+    <mat-form-field
+      class="full-width-field mat-form-field ng-tns-c8-0 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+    >
+      <div
+        class="mat-form-field-wrapper"
+      >
+        <div
+          class="mat-form-field-flex"
+        >
+          
+          
+          <div
+            class="mat-form-field-infix"
+          >
+            <input
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-invalid="false"
+              aria-required="false"
+              autocomplete="off"
+              class="mat-autocomplete-trigger mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-untouched ng-pristine ng-valid"
+              id="mat-input-2"
+              matinput=""
+              ng-reflect-autocomplete="[object Object]"
+              ng-reflect-autocomplete-attribute="off"
+              ng-reflect-model=""
+              ng-reflect-placeholder="Enter at least 3 chracters to "
+              ng-reflect-type="text"
+              placeholder="Enter at least 3 chracters to see the list"
+              role="combobox"
+              type="text"
+            />
+            <mat-autocomplete
+              class=""
+              ng-reflect-class-list="banks-panel"
+              ng-reflect-panel-width="30"
+              panelwidth="30"
+            >
+              
+            </mat-autocomplete>
+            
+            <mat-spinner
+              class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation ng-star-inserted"
+              mode="indeterminate"
+              ng-reflect-diameter="20"
+              role="progressbar"
+              style="width: 20px; height: 20px;"
+            >
+              <svg
+                focusable="false"
+                ng-reflect-ng-switch="true"
+                preserveAspectRatio="xMidYMid meet"
+                style="width: 20px; height: 20px;"
+                viewBox="0 0 12 12"
+              >
+                
+                <circle
+                  class="ng-star-inserted"
+                  cx="50%"
+                  cy="50%"
+                  r="5"
+                  style="animation-name: mat-progress-spinner-stroke-rotate-20; stroke-dasharray: 31.41592653589793px; stroke-width: 10%;"
+                />
+                
+              </svg>
+            </mat-spinner>
+            <span
+              class="mat-form-field-label-wrapper"
+            >
+              
+              <label
+                aria-owns="mat-input-2"
+                class="mat-form-field-label ng-tns-c8-0 mat-empty mat-form-field-empty ng-star-inserted"
+                for="mat-input-2"
+                id="mat-form-field-label-5"
+                ng-reflect-disabled="true"
+                ng-reflect-ng-switch="true"
+              >
+                
+                
+                <mat-label
+                  class="ng-star-inserted"
+                >
+                  
+                </mat-label>
+                
+                
+              </label>
+            </span>
+          </div>
+          
+        </div>
+        
+        <div
+          class="mat-form-field-underline ng-tns-c8-0 ng-star-inserted"
+        >
+          <span
+            class="mat-form-field-ripple"
+          />
+        </div>
+        <div
+          class="mat-form-field-subscript-wrapper"
+          ng-reflect-ng-switch="hint"
+        >
+          
+          
+          <div
+            class="mat-form-field-hint-wrapper ng-tns-c8-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+            style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+          >
+            
+            <div
+              class="mat-form-field-hint-spacer"
+            />
+          </div>
+        </div>
+      </div>
+    </mat-form-field>
+  </div>
+</do-generic-type-ahead-select>
+`;
+
+exports[`GenericTypeAheadSelectComponent should match snapshot with label and placeholder 1`] = `
+<do-generic-type-ahead-select
+  _formGroup={[Function FormGroup]}
+  _items={[Function Array]}
+  fb={[Function FormBuilder]}
+  fieldName={[Function String]}
+  isLoading="false"
+  label={[Function String]}
+  placeholder={[Function String]}
+  searchLengthLimit={[Function Number]}
+  searchString=""
+  searchTextChange={[Function EventEmitter]}
+  selectedItemChange={[Function EventEmitter]}
+>
+  <div
+    class="ng-star-inserted"
+  >
+    <mat-form-field
+      class="full-width-field mat-form-field ng-tns-c4-0 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+    >
+      <div
+        class="mat-form-field-wrapper"
+      >
+        <div
+          class="mat-form-field-flex"
+        >
+          
+          
+          <div
+            class="mat-form-field-infix"
+          >
+            <input
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-invalid="false"
+              aria-required="false"
+              autocomplete="off"
+              class="mat-autocomplete-trigger mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-untouched ng-pristine ng-valid"
+              id="mat-input-1"
+              matinput=""
+              ng-reflect-autocomplete="[object Object]"
+              ng-reflect-autocomplete-attribute="off"
+              ng-reflect-model=""
+              ng-reflect-placeholder="test placeholder"
+              ng-reflect-type="text"
+              placeholder="test placeholder"
+              role="combobox"
+              type="text"
+            />
+            <mat-autocomplete
+              class=""
+              ng-reflect-class-list="banks-panel"
+              ng-reflect-panel-width="30"
+              panelwidth="30"
+            >
+              
+            </mat-autocomplete>
+            
+            <span
+              class="mat-form-field-label-wrapper"
+            >
+              
+              <label
+                aria-owns="mat-input-1"
+                class="mat-form-field-label ng-tns-c4-0 mat-empty mat-form-field-empty ng-star-inserted"
+                for="mat-input-1"
+                id="mat-form-field-label-3"
+                ng-reflect-disabled="true"
+                ng-reflect-ng-switch="true"
+              >
+                
+                
+                <mat-label
+                  class="ng-star-inserted"
+                >
+                  test label
+                </mat-label>
+                
+                
+              </label>
+            </span>
+          </div>
+          
+        </div>
+        
+        <div
+          class="mat-form-field-underline ng-tns-c4-0 ng-star-inserted"
+        >
+          <span
+            class="mat-form-field-ripple"
+          />
+        </div>
+        <div
+          class="mat-form-field-subscript-wrapper"
+          ng-reflect-ng-switch="hint"
+        >
+          
+          
+          <div
+            class="mat-form-field-hint-wrapper ng-tns-c4-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+            style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+          >
+            
+            <div
+              class="mat-form-field-hint-spacer"
+            />
+          </div>
+        </div>
+      </div>
+    </mat-form-field>
+  </div>
+</do-generic-type-ahead-select>
+`;
