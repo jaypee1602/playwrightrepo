@@ -11,14 +11,13 @@ export class CashBooksEffects {
   loadCashBooks$ = createEffect(() => this.actions$.pipe(
     ofType(CashBooksActions.CashBooksLoad),
     switchMap(() => this.apiService.getCashBooks()),
-    map((cashBooks) => CashBooksActions.CashBooksLoadSuccess({cashBooks})),
+    map(cashBooks => CashBooksActions.CashBooksLoadSuccess({cashBooks})),
     catchError(error => of(CashBooksActions.CashBooksLoadFail({error})))
   ));
 
   upsertCashBook$ = createEffect(() => this.actions$.pipe(
     ofType(CashBooksActions.UpsertCashBook),
-    map(({cashBook}) => cashBook),
-    switchMap(cashBook => this.apiService.upsertCashBook(cashBook)),
+    switchMap(({cashBook}) => this.apiService.upsertCashBook(cashBook)),
     map(cashBook => CashBooksActions.UpsertCashBookSuccess({cashBook})),
     catchError(error => of(CashBooksActions.UpsertCashBookFail({error})))
   ));

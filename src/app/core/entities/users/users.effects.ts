@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {catchError, flatMap, map, switchMap} from 'rxjs/operators';
+import {catchError, map, switchMap} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {ApiService} from '@app/core/services/api.service';
 import {UsersActions} from './users.actions';
@@ -11,7 +11,7 @@ export class UsersEffects {
   loadUsers$ = createEffect(() => this.actions$.pipe(
     ofType(UsersActions.UsersLoad),
     switchMap(() => this.apiService.getAllUsers()),
-    map((users) => UsersActions.UsersLoadSuccess({users})),
+    map(users => UsersActions.UsersLoadSuccess({users})),
     catchError(error => of(UsersActions.UsersLoadFail({error})))
   ));
 
@@ -26,7 +26,7 @@ export class UsersEffects {
     ofType(UsersActions.DeleteUser),
     switchMap(({id}) => this.apiService.deleteUser(id).pipe(
       map(() => UsersActions.DeleteUserSuccess({id, successMessage: 'User removed successfully'})),
-      catchError(data => of(UsersActions.DeleteUserFail({error: data.error})))
+      catchError(error => of(UsersActions.DeleteUserFail({error})))
     ))
   ));
 

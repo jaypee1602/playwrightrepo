@@ -3,6 +3,8 @@ import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule} from '@angular
 import {MatSelectModule, MatTooltipModule} from '@angular/material';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {By} from '@angular/platform-browser';
+import {fakeAsync, tick} from '@angular/core/testing';
+import {generateMockPaymentAccount, PaymentAccount} from '@app/core/models/paymentAccount.model';
 
 describe('PaymentMethodSelectComponent', () => {
   const createComponent = createComponentFactory({
@@ -75,4 +77,64 @@ describe('PaymentMethodSelectComponent', () => {
       expect(inquiryOptions.length).toEqual(2);
     });
   });
+
+  it('should call selectPaymentMethod function on select', () => {
+    const payment: PaymentAccount = generateMockPaymentAccount();
+    const fixture = spectator.fixture;
+    const component = spectator.component;
+
+    spectator.setInput('paymentAccounts', []);
+    spectator.setInput('formGroup', new FormGroup({
+      paymentAccountId: new FormControl(),
+    }));
+
+    const selectEl = fixture.debugElement.query(By.css('mat-select'));
+
+    spyOn(component.onSelectPaymentAccount, 'emit');
+    component.selectPaymentMethod = jest.fn();
+    selectEl.triggerEventHandler('selectionChange', {value: payment.id});
+
+    expect(spectator.component.selectPaymentMethod).toHaveBeenCalledWith(payment.id);
+  });
+
+  it('should set to null paymentAccountId when disabled property is set to false', () => {
+    const component = spectator.component;
+
+    spectator.setInput('formGroup', new FormGroup({
+      paymentAccountId: new FormControl(),
+    }));
+    spectator.setInput('disabled', false);
+
+    expect(component._formGroup.get('paymentAccountId').value).toBeNull();
+  });
+
+  it('should disable select when disabled property is set to true', fakeAsync(() => {
+    const fixture = spectator.fixture;
+    const component = spectator.component;
+
+    spectator.setInput('formGroup', new FormGroup({
+      paymentAccountId: new FormControl(),
+    }));
+    spectator.setInput('disabled', true);
+
+    tick(11);
+    fixture.detectChanges();
+
+    expect(component._formGroup.get('paymentAccountId').disabled).toBeTruthy();
+  }));
+
+  it('should enable select when disabled property is set to false', fakeAsync(() => {
+    const fixture = spectator.fixture;
+    const component = spectator.component;
+
+    spectator.setInput('formGroup', new FormGroup({
+      paymentAccountId: new FormControl(),
+    }));
+    spectator.setInput('disabled', false);
+
+    spectator.tick(11);
+    fixture.detectChanges();
+
+    expect(component._formGroup.get('paymentAccountId').disabled).toBeFalsy();
+  }));
 });

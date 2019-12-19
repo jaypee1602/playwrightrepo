@@ -45,6 +45,7 @@ export class PaymentsEffects {
     catchError(error => of(PaymentsActions.PaymentsLoadFail({error})))
   ));
 
+  // TODO: do we need updating payments?
   upsertPayment$ = createEffect(() => this.actions$.pipe(
     ofType(PaymentsActions.UpsertPayment),
     map(({payment}) => payment),
@@ -68,10 +69,10 @@ export class PaymentsEffects {
     }),
   ), {dispatch: false});
 
+  // TODO: do we need deleting payments?
   deletePayment$ = createEffect(() => this.actions$.pipe(
     ofType(PaymentsActions.DeletePayment),
-    map(action => action.id),
-    map((id) => PaymentsActions.DeletePaymentSuccess({id, successMessage: 'Payment removed successfully'})),
+    map(({id}) => PaymentsActions.DeletePaymentSuccess({id, successMessage: 'Payment removed successfully'})),
     catchError((error) => of(PaymentsActions.DeletePaymentFail({error: error.message})))
   ));
 

@@ -10,7 +10,7 @@ export const loadWorkspaceSuccess = createAction(
   props<{ workspace: Workspace }>()
 );
 
-export const loadWorkspaceFailure = createAction(
+export const loadWorkspaceFail = createAction(
   '[Workspace API] Loaded Workspace Failed',
   props<{ error: any }>()
 );

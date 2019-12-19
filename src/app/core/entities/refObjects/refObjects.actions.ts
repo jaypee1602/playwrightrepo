@@ -7,8 +7,7 @@ export const RefObjLoad = createAction(
 
 export const RefObjLoadSuccess = createAction(
   '[RefObjects API] Loaded RefObjects Successfully',
-  // props<{ refObject: RefObject }>()
-  props<{ refObjects: any[] }>()
+  props<{ refObjects: RefObject[] }>()
 );
 
 export const RefObjLoadFail = createAction(
@@ -18,17 +17,17 @@ export const RefObjLoadFail = createAction(
 
 export const RefObjectsUpdate = createAction(
   '[RefObjects API] Update RefObjects tree',
-  props<{ refObject: any }>()
+  props<{ refObject: RefObject }>()
 );
 
 export const CreateRefObject = createAction(
   '[RefObjects API] Create RefObject',
-  props<{ refObject: any }>()
+  props<{ refObject: RefObject }>()
 );
 
 export const CreateRefObjectSuccess = createAction(
   '[RefObjects API] Created RefObject Successfully',
-  props<{ refObject: any }>()
+  props<{ refObject: RefObject }>()
 );
 
 export const CreateRefObjectFail = createAction(
@@ -38,12 +37,12 @@ export const CreateRefObjectFail = createAction(
 
 export const UpdateRefObject = createAction(
   '[RefObjects API] Update RefObject',
-  props<{ refObject: any }>()
+  props<{ refObject: RefObject }>()
 );
 
 export const UpdateRefObjectSuccess = createAction(
   '[RefObjects API] Updated RefObject Successfully',
-  props<{ refObject: any }>()
+  props<{ refObject: RefObject }>()
 );
 
 export const UpdateRefObjectFail = createAction(

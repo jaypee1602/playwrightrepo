@@ -14,3 +14,4 @@ export * from './bank.model';
 export * from './cashBook.model';
 export * from './cashBookTransaction.model';
 export * from './infoUnitComment.model';
+export * from './transaction.model';

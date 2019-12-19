@@ -13,7 +13,7 @@ export class WorkspaceEffects {
     ofType(WorkspaceActions.loadWorkspace),
     exhaustMap(() => this.apiService.getWorkspace()),
     map(workspace => WorkspaceActions.loadWorkspaceSuccess({workspace})),
-    catchError(error => of(WorkspaceActions.loadWorkspaceFailure({error})))
+    catchError(error => of(WorkspaceActions.loadWorkspaceFail({error})))
   ));
 
   constructor(

@@ -1,5 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
-
+import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {CashBookDetailsComponent} from './cash-book-details.component';
 import {TransactionFieldsComponent} from './transaction-fields/transaction-fields.component';
 import {CashbookTransactionsGridComponent} from './cashbook-transactions-grid/cashbook-transactions-grid.component';
@@ -20,43 +19,40 @@ import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {APP_BASE_HREF} from '@angular/common';
 
-xdescribe('CashBookDetailsComponent', () => {
-  let component: CashBookDetailsComponent;
-  let fixture: ComponentFixture<CashBookDetailsComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [
-        CashBookDetailsComponent,
-        TransactionFieldsComponent,
-        CashbookTransactionsGridComponent,
-      ],
-      imports: [
-        BrowserAnimationsModule,
-        ReactiveFormsModule,
-        RouterModule.forRoot([]),
-        MatInputModule,
-        MatProgressSpinnerModule,
-        MatSelectModule,
-        MatDatepickerModule,
-        MatIconModule,
-        MatTableModule,
-        CardViewModule,
-        NumberInputModule,
-        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
-      ],
-      providers: [{provide: APP_BASE_HREF, useValue : '/' }]
-    })
-      .compileComponents();
-  }));
+describe('CashBookDetailsComponent', () => {
 
-  beforeEach(() => {
-    fixture = TestBed.createComponent(CashBookDetailsComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  const createComponent = createComponentFactory({
+    component: CashBookDetailsComponent,
+    imports: [
+      BrowserAnimationsModule,
+      ReactiveFormsModule,
+      RouterModule.forRoot([]),
+      MatInputModule,
+      MatSelectModule,
+      MatProgressSpinnerModule,
+      MatSelectModule,
+      MatDatepickerModule,
+      MatIconModule,
+      MatTableModule,
+      CardViewModule,
+      NumberInputModule,
+      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
+    ],
+    providers: [{provide: APP_BASE_HREF, useValue : '/' }],
+    declarations: [
+      CashBookDetailsComponent,
+      TransactionFieldsComponent,
+      CashbookTransactionsGridComponent,
+    ],
   });
 
+  let spectator: Spectator<CashBookDetailsComponent>;
+
+  beforeEach(() => spectator = createComponent());
+
   it('should create', () => {
-    expect(component).toBeTruthy();
+    const app = spectator.component;
+    expect(app).toBeTruthy();
   });
 });

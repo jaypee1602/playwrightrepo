@@ -16,7 +16,7 @@ const workspaceReducer = createReducer(
   initialState,
   on(WorkspaceActions.loadWorkspace, state => ({...state, isLoading: true})),
   on(WorkspaceActions.loadWorkspaceSuccess, (state, {workspace}) => ({...state, isLoading: false, workspace})),
-  on(WorkspaceActions.loadWorkspaceFailure, state => ({...state, isLoading: false, workspace: null})),
+  on(WorkspaceActions.loadWorkspaceFail, state => ({...state, isLoading: false, workspace: null})),
 );
 
 export function reducer(state: WorkspaceState | undefined, action: Action) {
