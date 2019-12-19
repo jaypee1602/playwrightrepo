@@ -24,6 +24,7 @@
       <do-cashbook-transactions-grid
         class="table-component"
         *ngIf="!(isLoading$ | async)"
+        [currency]="currency"
         [transactions]="transactions$ | async"
         [isCanceling]="true"
         (onCancelTransaction)="cancelTransaction($event)">
