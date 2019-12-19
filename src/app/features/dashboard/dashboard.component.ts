@@ -34,6 +34,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     {size: 1, type: 'taskManager'},
     {size: 1, type: 'organigram'},
     {size: 2, type: 'overviewChart'},
+    {size: 1, type: 'paymentAccountsSum'},
     {size: 1, type: 'openPositions'},
     {size: 1, type: 'guv'},
     {size: 1, type: 'bankBalance'},
