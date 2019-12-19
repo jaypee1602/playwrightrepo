@@ -92,6 +92,7 @@ export const getInfoUnitsState = createSelector(getEntityState, (state: EntitySt
 export const getInfoUnitsIds = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectIds);
 export const getInfoUnitsEntities = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectEntities);
 export const getInfoUnitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
+export const getInfoUnitIsBumped = createSelector(getInfoUnitsState, state => state.isBumped);
 
 // --- Partners ---
 export const getPartnersState = createSelector(getEntityState, (state: EntityState) => state.partners);

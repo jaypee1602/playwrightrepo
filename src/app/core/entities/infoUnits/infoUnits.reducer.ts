@@ -5,9 +5,12 @@ import {InfoUnitsActions} from './infoUnits.actions';
 
 
 export interface InfoUnitsState extends EntityState<InformationUnit> {
-};
+  isBumped: boolean;
+}
 export const adapter: EntityAdapter<InformationUnit> = createEntityAdapter<InformationUnit>();
-export const initialState: InfoUnitsState = adapter.getInitialState();
+export const initialState: InfoUnitsState = adapter.getInitialState({
+  isBumped: false
+});
 
 const reducer = createReducer(
   initialState,
@@ -15,13 +18,13 @@ const reducer = createReducer(
     adapter.upsertMany(infoUnits, state)
   ),
   on(InfoUnitsActions.InfoUnitDelete, (state, {id}) =>
-    adapter.removeOne(id, state)
+    adapter.removeOne(id, {...state, isBumped: false})
   ),
   on(InfoUnitsActions.InfoUnitStatusBumped, (state, {infoUnit}) =>
-    adapter.removeOne(infoUnit.id, state)
+    adapter.removeOne(infoUnit.id, {...state, isBumped: true})
   ),
   on(InfoUnitsActions.InfoUnitUpdate, (state, {infoUnit}) =>
-    adapter.upsertOne(infoUnit, state)
+    adapter.upsertOne(infoUnit, {...state, isBumped: false})
   ),
 );
 
