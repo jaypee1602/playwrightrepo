@@ -30,8 +30,8 @@ export class InfoUnitForwardContainer implements OnInit {
 
     // Used nesting subscription for handling next action after error request
     dialogRef.componentInstance.onSaveClick.subscribe(
-      ({note}) => {
-        this.infoUnitService.save({id: this.infoUnit.id, note}).subscribe(
+      ({note, processingUserIds}) => {
+        this.infoUnitService.save({id: this.infoUnit.id, note, processingUserIds}).subscribe(
           () => {
             dialogRef.componentInstance.onSaveClick.unsubscribe();
             return dialogRef.close();

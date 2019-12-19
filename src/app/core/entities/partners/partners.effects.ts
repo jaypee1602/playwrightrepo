@@ -11,24 +11,22 @@ export class PartnersEffects {
   loadPartners$ = createEffect(() => this.actions$.pipe(
     ofType(PartnersActions.PartnersLoad),
     switchMap(() => this.apiService.getPartners()),
-    map((partners) => PartnersActions.PartnersLoadSuccess({partners})),
+    map(partners => PartnersActions.PartnersLoadSuccess({partners})),
     catchError(error => of(PartnersActions.PartnersLoadFail({error})))
   ));
 
   upsertPartner$ = createEffect(() => this.actions$.pipe(
     ofType(PartnersActions.UpsertPartner),
-    map(({partner}) => partner),
-    switchMap(partner => this.apiService.upsertPartner(partner)),
+    switchMap(({partner}) => this.apiService.upsertPartner(partner)),
     map(partner => PartnersActions.UpsertPartnerSuccess({partner})),
     catchError(error => of(PartnersActions.UpsertPartnerFail({error})))
   ));
 
   deletePartner$ = createEffect(() => this.actions$.pipe(
     ofType(PartnersActions.DeletePartner),
-    map(action => action.id),
-    flatMap((id) => this.apiService.deletePartner(id).pipe(
+    flatMap(({id}) => this.apiService.deletePartner(id).pipe(
       map(() => PartnersActions.DeletePartnerSuccess({id, successMessage: 'Partner removed successfully'})),
-      catchError(data => of(PartnersActions.DeletePartnerFail({error: data.error})))
+      catchError(error => of(PartnersActions.DeletePartnerFail({error})))
     ))
   ));
 

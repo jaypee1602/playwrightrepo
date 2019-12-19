@@ -26,7 +26,7 @@ export class RefObjEffects {
     ofType(RefObjActions.DeleteRefObject),
     switchMap(({id}) => this.apiService.deleteRefObject(id).pipe(
       map(() => RefObjActions.DeleteRefObjectSuccess({id, successMessage: 'Reference Object removed successfully'})),
-      catchError(data => of(RefObjActions.DeleteRefObjectFail({error: data.error})))
+      catchError(error => of(RefObjActions.DeleteRefObjectFail({error})))
     ))
   ));
 

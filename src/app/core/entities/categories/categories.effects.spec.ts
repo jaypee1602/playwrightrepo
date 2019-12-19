@@ -1,32 +1,62 @@
 import {TestBed} from '@angular/core/testing';
 import {provideMockActions} from '@ngrx/effects/testing';
+import {cold, hot} from 'jest-marbles';
 import {Observable} from 'rxjs';
-
 import {CategoriesEffects} from './categories.effects';
-import {HttpClientModule} from '@angular/common/http';
-import {StoreModule} from '@ngrx/store';
-import * as fromStore from '@app/core/store';
+import {ApiService} from '@app/core/services';
+import {CategoriesLoad, CategoriesLoadSuccess, CategoriesLoadFail} from '@app/core/entities/categories';
+import {Category, generateMockCategories} from '@app/core/models/category.model';
+
 
 describe('CategoriesEffects', () => {
+  let apiService: ApiService;
   let actions$: Observable<any>;
   let effects: CategoriesEffects;
+
+  const error = new Error('some error') as any;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
         CategoriesEffects,
+        {
+          provide: ApiService,
+          useValue: {
+            getCategories: jest.fn()
+          }
+        },
         provideMockActions(() => actions$)
-      ],
-      imports: [
-        HttpClientModule,
-        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
       ]
     });
 
+    apiService = TestBed.get(ApiService);
     effects = TestBed.get(CategoriesEffects);
   });
 
-  it('should be created', () => {
-    expect(effects).toBeTruthy();
+  describe('CategoriesLoad', () => {
+    it('should return an CategoriesLoadSuccess action, with the categories, on success', () => {
+      const categories: Category[] = generateMockCategories();
+      const action = CategoriesLoad();
+      const outcome = CategoriesLoadSuccess({categories});
+
+      actions$ = hot('-a', {a: action});
+      const response = cold('-a|', {a: categories});
+      const expected = cold('--b', {b: outcome});
+      apiService.getCategories = jest.fn(() => response);
+
+      expect(effects.loadCategories$).toBeObservable(expected);
+    });
+
+    it('should return an CategoriesLoadFail action, with an error, on failure', () => {
+      const action = CategoriesLoad();
+      const outcome = CategoriesLoadFail({error});
+
+      actions$ = hot('-a', {a: action});
+      const response = cold('-#|', {}, error);
+      const expected = cold('--(b|)', {b: outcome});
+      apiService.getCategories = jest.fn(() => response);
+
+      expect(effects.loadCategories$).toBeObservable(expected);
+    });
   });
 });

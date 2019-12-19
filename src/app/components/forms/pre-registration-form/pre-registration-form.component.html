@@ -63,7 +63,7 @@
       <do-payment-method-select-container
         (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
         [formGroup]="formGroup"
-        [disabled]="formGroup.controls.prePaid.value"
+        [disabled]="!formGroup.controls.prePaid.value"
       ></do-payment-method-select-container>
     </div>
   </div>

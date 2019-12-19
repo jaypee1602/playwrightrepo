@@ -20,17 +20,17 @@ export class PaymentMethodSelectComponent implements OnInit {
 
   @Input() set disabled(disabled: boolean) {
     this._disabled = disabled;
-    if (!disabled && this._formGroup) {
+    if (disabled && this._formGroup) {
       this.clearSelect();
     }
-    const action = !disabled && disabled !== undefined ? 'disable' : 'enable';
+    const action = !disabled && disabled !== undefined ? 'enable' : 'disable';
     // setTimeout is used, because the validation of reactive forms occurs synchronously
-    setTimeout(() => this._formGroup.controls.paymentAccountId[action](), 10);
+    setTimeout(() => this._formGroup && this._formGroup.controls.paymentAccountId[action](), 10);
   }
 
   @Input() set formGroup(formGroup: FormGroup) {
     this._formGroup = formGroup;
-    if (!this._disabled) {
+    if (this._disabled) {
       this.clearSelect();
     }
   }
