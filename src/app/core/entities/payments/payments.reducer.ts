@@ -19,7 +19,6 @@ const reducer = createReducer(
   ),
   on(PaymentsActions.PaymentsLoadFail, (state) => ({...state, isLoading: false})),
   on(PaymentsActions.UpsertPaymentSuccess, (state, {payment}) => {
-      payment.id = payment.id || Math.random() * 1000 >>> 0;
       return adapter.upsertOne(payment, {...state});
     }
   ),

@@ -1,32 +1,42 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
-
-import {UsersSelectComponent} from './users-select.component';
-import {MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import {MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
+import {By} from '@angular/platform-browser';
+import {UsersSelectComponent} from './users-select.component';
+import {generateMockUser, User} from '@app/core/models';
 
 describe('UsersSelectComponent', () => {
-  let component: UsersSelectComponent;
-  let fixture: ComponentFixture<UsersSelectComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [UsersSelectComponent],
-      imports: [
-        BrowserAnimationsModule,
-        MatSelectModule,
-        MatProgressSpinnerModule
-      ]
-    })
-      .compileComponents();
-  }));
+  const createComponent = createComponentFactory({
+    component: UsersSelectComponent,
+    imports: [
+      BrowserAnimationsModule,
+      MatSelectModule,
+      MatProgressSpinnerModule
+    ],
+  });
+
+  let spectator: Spectator<UsersSelectComponent>;
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(UsersSelectComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+    spectator = createComponent();
   });
 
   it('should create', () => {
+    const component = spectator.component;
     expect(component).toBeTruthy();
+  });
+
+  it('should emit onSelectUsers event on select', () => {
+    const fixture = spectator.fixture;
+    const user: User = generateMockUser();
+    const selectEl = fixture.debugElement.query(By.css('mat-select'));
+
+    spyOn(spectator.component.onSelectUsers, 'emit');
+
+    selectEl.triggerEventHandler('selectionChange', { value: user });
+
+    expect(spectator.component.onSelectUsers.emit).toHaveBeenCalledTimes(1);
+    expect(spectator.component.onSelectUsers.emit).toHaveBeenCalledWith(user);
   });
 });

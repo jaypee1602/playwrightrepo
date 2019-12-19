@@ -1,5 +1,6 @@
 <div class="widget-wrapper" [ngSwitch]="type">
   <do-task-manager *ngSwitchCase="'taskManager'" (onRemoveWidget)="onRemoveWidget.emit()"></do-task-manager>
+  <do-payment-accounts-sum *ngSwitchCase="'paymentAccountsSum'" (onRemoveWidget)="onRemoveWidget.emit()"></do-payment-accounts-sum>
   <do-organigram *ngSwitchCase="'organigram'" (onRemoveWidget)="onRemoveWidget.emit()"></do-organigram>
   <do-overview-chart *ngSwitchCase="'overviewChart'" (onRemoveWidget)="onRemoveWidget.emit()"></do-overview-chart>
   <do-open-positions *ngSwitchCase="'openPositions'" (onRemoveWidget)="onRemoveWidget.emit()"></do-open-positions>

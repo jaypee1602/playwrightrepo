@@ -23,7 +23,7 @@ export class UsersSelectComponent implements OnInit {
   }
 
   selectUsers(users) {
-    this.onSelectUsers.emit(users.value);
+    this.onSelectUsers.emit(users);
   }
 
 }

@@ -33,7 +33,6 @@ export class PartnersSelectContainer implements OnInit {
   ) {
     this.partners$ = this.store.select(getPartnersAll);
     this.partners$.subscribe(partners => {
-      // console.log('______partners', partners);
       this.partners = partners;
     });
     if (!this.partners.length) {

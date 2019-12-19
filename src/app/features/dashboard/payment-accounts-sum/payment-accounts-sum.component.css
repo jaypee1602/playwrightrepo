@@ -1,0 +1,25 @@
+.ref-object-name {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+.payment-acc-name {
+  font-size: 14px;
+}
+
+.list {
+  padding: 0;
+}
+
+.list p {
+  margin-bottom: 5px;
+}
+
+.list .ng-star-inserted {
+  display: flex;
+  justify-content: space-between;
+}
+
+:host ::ng-deep .mat-card{
+  max-height: 330px;
+  overflow-y: auto;
+}

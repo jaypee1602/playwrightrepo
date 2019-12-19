@@ -2,7 +2,12 @@
   <div class="col-sm-12 column" *ngIf="!(isLoading$ | async) && !(informationUnits$ | async).length">
     <div class="column-head flex-h-center">
       <div class="jumbotron text-center">
-        Please upload files to display Information Units <do-file-upload-container></do-file-upload-container>
+        <ng-container *ngIf="isBumped$ | async; else uploadText" class="text-center">
+          <a href>Neuen Sachbearbeiter kontaktieren</a>
+        </ng-container>
+        <ng-template #uploadText>
+          Please upload files to display Information Units <do-file-upload-container></do-file-upload-container>
+        </ng-template>
       </div>
     </div>
   </div>
@@ -58,7 +63,12 @@
         </do-info-unit-form>
         <div *ngIf="!selectedInfoUnit && (informationUnits$ | async).length" class="info-text">
           <h5>
-            Wählen Sie einen Eintrag aus der Tabelle<br> um das entsprechende Dokument zu editieren
+            <ng-container *ngIf="isBumped$ | async; else selectText" class="text-center">
+              <a href>Neuen Sachbearbeiter kontaktieren</a>
+            </ng-container>
+            <ng-template #selectText>
+              Wählen Sie einen Eintrag aus der Tabelle<br> um das entsprechende Dokument zu editieren
+            </ng-template>
           </h5>
         </div>
       </div>

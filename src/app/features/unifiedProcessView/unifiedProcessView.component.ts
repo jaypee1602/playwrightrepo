@@ -16,7 +16,7 @@ import {
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
 import {Account, RefObject} from '@app/core/models';
-import {getPartnersAll, getRefObjectsAll} from '@app/core/entities';
+import {getInfoUnitIsBumped, getPartnersAll, getRefObjectsAll} from '@app/core/entities';
 import {PartnersActions} from '@app/core/entities/partners';
 
 @Component({
@@ -33,6 +33,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   journalEntries$: Observable<any>;
   accounts: Account[];
   isLoading$: Observable<boolean>;
+  isBumped$: Observable<boolean>;
   isLoadingAccounts$: Observable<boolean>;
   copyDetailsForm: any;
   partners$: Observable<Partner[]>;
@@ -53,6 +54,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.isLoading$ = store.select(getIsLoading);
     this.refObjects$ = this.store.select(getRefObjectsAll);
     this.partners$ = this.store.select(getPartnersAll);
+    this.isBumped$ = store.select(getInfoUnitIsBumped);
     store.dispatch(PartnersActions.PartnersLoad());
     const accountsSubscription = store.select(getAccounts)
       .subscribe(accounts => this.accounts = accounts.filter(account => account.accountNumber >= 5000));

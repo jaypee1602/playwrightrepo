@@ -20,6 +20,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   paging$: Observable<Paging>;
   isLoading$: Observable<boolean>;
   paymentId: number;
+  currency: string;
   isPayments = true;
   isBankTransactions: boolean;
 
@@ -40,6 +41,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   onSelectPaymentAccount(payment) {
     if (payment && payment.id && this.paymentId !== payment.id) {
       this.paymentId = payment.id;
+      this.currency = payment.currency;
       if (payment.accountType === 'bankAccount') {
         this.handleBankAccountTransactions();
       } else if (payment.accountType === 'cashBook') {
