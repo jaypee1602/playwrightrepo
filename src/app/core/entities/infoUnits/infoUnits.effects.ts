@@ -1,11 +1,9 @@
 import {Injectable} from '@angular/core';
-import {NotificationService} from '../../services/notification.service';
+import {NotificationService} from '@app/core/services/notification.service';
 import {map, filter} from 'rxjs/operators';
 import {Actions, createEffect, Effect, ofType} from '@ngrx/effects';
 import {InfoUnitsActions} from './infoUnits.actions';
 import {InformationUnit} from '../../models';
-import {Store} from '@ngrx/store';
-import {State} from '../../../core/store';
 import {of} from 'rxjs';
 
 
@@ -15,7 +13,6 @@ export class InfoUnitsEffects {
   constructor(
     private notificationService: NotificationService,
     private actions$: Actions,
-    private store: Store<State>,
   ) {
   }
 
