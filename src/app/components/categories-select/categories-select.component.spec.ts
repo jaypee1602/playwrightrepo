@@ -3,6 +3,7 @@ import {MatSelectModule} from '@angular/material';
 import {FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {CommonModule} from '@angular/common';
+import {By} from '@angular/platform-browser';
 
 describe('CategoriesSelectComponent', () => {
   const createComponent = createComponentFactory({
@@ -16,17 +17,19 @@ describe('CategoriesSelectComponent', () => {
 
   let spectator: Spectator<CategoriesSelectComponent>;
 
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => {
+    spectator = createComponent();
+    spectator.setInput('formGroup', new FormGroup({
+      category: new FormControl(),
+      subCategory: new FormControl(),
+    }));
+  });
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();
   });
 
   it('should match snapshot with horizontalFields=true', () => {
-    spectator.setInput('formGroup', new FormGroup({
-      category: new FormControl(),
-      subCategory: new FormControl(),
-    }));
     spectator.setInput('horizontalFields', true);
     const categories = [{id: '1', name: 'test name', children: []}];
     spectator.setInput('categories', categories);
@@ -35,14 +38,50 @@ describe('CategoriesSelectComponent', () => {
   });
 
   it('should match snapshot with horizontalFields=false', () => {
-    spectator.setInput('formGroup', new FormGroup({
-      category: new FormControl(),
-      subCategory: new FormControl(),
-    }));
     spectator.setInput('horizontalFields', false);
     const categories = [{id: '1', name: 'test name', children: []}];
     spectator.setInput('categories', categories);
     spectator.setInput('categoryId', '1');
     expect(spectator.fixture).toMatchSnapshot();
+  });
+
+  it('should react to category and subCategory selection', async () => {
+    spyOn(spectator.component.onSelectCategory, 'emit');
+    spyOn(spectator.component.onSelectSubCategory, 'emit');
+
+    spectator.setInput('horizontalFields', false);
+    const cat1 = {id: '1', name: 'test name', children: []};
+    const cat2 = {id: '2', name: 'another name', children: [cat1]};
+    const categories = [cat2];
+    spectator.setInput('categories', categories);
+
+    const debugElement = spectator.fixture.debugElement;
+    const categorySelect = debugElement.query(By.css('[formcontrolname=category] .mat-select-trigger')).nativeElement;
+    categorySelect.click();
+    spectator.detectChanges();
+    await spectator.fixture.whenStable();
+
+    const categoryOptions = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
+    expect(categoryOptions.length).toEqual(2);
+
+    let optionToClick = categoryOptions[1].nativeElement;
+    optionToClick.click();
+    spectator.detectChanges();
+    await spectator.fixture.whenStable();
+    expect(spectator.component.onSelectCategory.emit).toHaveBeenCalledTimes(1);
+
+    const subCategorySelect = debugElement.query(By.css('[formcontrolname=subCategory] .mat-select-trigger')).nativeElement;
+    subCategorySelect.click();
+    spectator.detectChanges();
+    await spectator.fixture.whenStable();
+
+    const optionsWithSubCategory = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
+    expect(optionsWithSubCategory.length).toEqual(3);
+
+    optionToClick = optionsWithSubCategory[2].nativeElement;
+    optionToClick.click();
+    spectator.detectChanges();
+    await spectator.fixture.whenStable();
+    expect(spectator.component.onSelectSubCategory.emit).toHaveBeenCalledTimes(1);
   });
 });
