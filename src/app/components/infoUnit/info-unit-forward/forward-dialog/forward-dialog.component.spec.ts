@@ -1,36 +1,52 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
-
 import {ForwardDialogComponent} from './forward-dialog.component';
 import {UsersSelectModule} from '@app/components/users-select/users-select.module';
+import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
+import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import {ReactiveFormsModule} from '@angular/forms';
+import {MatFormFieldModule, MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
+import {By} from '@angular/platform-browser';
 
 describe('ForwardDialogComponent', () => {
-  let component: ForwardDialogComponent;
-  let fixture: ComponentFixture<ForwardDialogComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ForwardDialogComponent],
-      imports: [
-        BrowserAnimationsModule,
-        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
-        UsersSelectModule,
-        TextareaFieldModule
-      ]
-    })
-      .compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(ForwardDialogComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  const createComponent = createComponentFactory({
+    component: ForwardDialogComponent,
+    imports: [
+      ReactiveFormsModule,
+      MatFormFieldModule,
+      MatProgressSpinnerModule,
+      MatSelectModule,
+      TextareaFieldModule,
+      UsersSelectModule,
+      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+    ],
+    declarations: [ForwardDialogComponent],
   });
 
+  let spectator: Spectator<ForwardDialogComponent>;
+
+  beforeEach(() => spectator = createComponent());
+
   it('should create', () => {
-    expect(component).toBeTruthy();
+    const app = spectator.component;
+    expect(app).toBeTruthy();
+  });
+
+  it('should match snapshot', () => {
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+
+  it('should call onSelectUsers', () => {
+    const component = spectator.component;
+    const fixture = spectator.fixture;
+
+    component.onSave = jest.fn();
+    spyOn(spectator.component.onSaveClick, 'emit');
+
+    const btnElement = fixture.debugElement.query(By.css('.save-btn'));
+    btnElement.triggerEventHandler('click', null);
+
+    expect(component.onSave).toHaveBeenCalledTimes(1);
   });
 });

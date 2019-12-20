@@ -24,17 +24,6 @@ describe('ManualBookingFormComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should match snapshot without params', () => {
-    expect(spectator.fixture).toMatchSnapshot();
-  });
-
-  it('should match snapshot when isLoading=true', () => {
-    spectator.setInput({
-      isLoading: true
-    });
-    expect(spectator.fixture).toMatchSnapshot();
-  });
-
   // it('should match snapshot when tytle is set', () => {
   //   let output;
   //   spectator.output('commentSubmit').subscribe(result => output = result);

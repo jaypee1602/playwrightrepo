@@ -1,7 +1,7 @@
 <do-partners-select
   [selectedId]="selectedId"
   [isLoading]="isLoading$ | async"
-  [partners]="partners$ | async"
+  [partners]="partners"
   (onSelect)="onSelect.emit($event)"
   [formGroup]="_formGroup">
 </do-partners-select>
