@@ -9,7 +9,7 @@ export class UsersRightsComponent implements OnInit {
 
   users = [
     {id: 1, name: 'Lisa', categoryIds: [1, 2, 3, 4, 5, 6], processIds: [1]},
-    {id: 2, name: 'Melanie', categoryIds: [1, 2, 3, 4, 5, 6], processIds: [2]},
+    {id: 2, name: 'Melanie', categoryIds: [1, 2, 3, 4, 5, 6], processIds: [2, 8]},
     {id: 3, name: 'Peter', categoryIds: [1, 2, 3, 4], processIds: [3]},
     {id: 4, name: 'Alexander', categoryIds: [1, 2, 3, 4], processIds: [4]},
     {id: 5, name: 'Max', categoryIds: [1, 2, 3, 4], processIds: [5, 7]},
@@ -32,6 +32,7 @@ export class UsersRightsComponent implements OnInit {
   ];
 
   process = [
+    {id: 8, name: 'Lesezugriff'},
     {id: 1, name: 'Vorerfassung'},
     {id: 2, name: 'Detailerfassung'},
     {id: 3, name: 'RE-Prüfung'},
