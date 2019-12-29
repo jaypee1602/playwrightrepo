@@ -8,7 +8,7 @@ import {Router} from '@angular/router';
 import {select, Store} from '@ngrx/store';
 import {State} from '../index';
 import {selectRedirectUrl} from './auth.selectors';
-import {routesList} from '../../../constants';
+import {routesList} from '@app/constants';
 
 
 @Injectable()
@@ -24,7 +24,7 @@ export class AuthEffects {
           }
           throw new Error('unexpected condition: token not received');
         }),
-        catchError(error => of(AuthActions.loginFailure({error: error.message})))
+        catchError(error => of(AuthActions.loginFailure({error})))
       );
     })
   ));
@@ -55,7 +55,7 @@ export class AuthEffects {
     tap(() => this.router.navigate([routesList.login]))
   ), {dispatch: false});
 
-  logoutFailure$ = createEffect(() => this.actions$.pipe(
+  clearStoreAndRedirect$ = createEffect(() => this.actions$.pipe(
     ofType(AuthActions.loginFailure, AuthActions.logout),
     tap(() => {
       this.storeService.remove();
