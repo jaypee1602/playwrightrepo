@@ -38,71 +38,14 @@
       <div class="menu">
         <button mat-button routerLink="/{{routesList.dashboard}}">Dashboard</button>
 
-        <button mat-button [matMenuTriggerFor]="tasks">Aufgaben
-          <mat-icon>keyboard_arrow_down</mat-icon>
-        </button>
-        <mat-menu #tasks="matMenu">
-          <button mat-menu-item>Item 1</button>
-          <button mat-menu-item>Item 2</button>
-        </mat-menu>
-
-        <button mat-button [matMenuTriggerFor]="workflow">Workflow
-          <mat-icon>keyboard_arrow_down</mat-icon>
-        </button>
-        <mat-menu #workflow="matMenu">
-          <button mat-menu-item>Item 1</button>
-          <button mat-menu-item>Item 2</button>
-        </mat-menu>
-
-        <button mat-button [matMenuTriggerFor]="customer">Kunden
-          <mat-icon>keyboard_arrow_down</mat-icon>
-        </button>
-        <mat-menu #customer="matMenu">
-          <button mat-menu-item>Item 1</button>
-          <button mat-menu-item>Item 2</button>
-        </mat-menu>
-
-        <button mat-button [matMenuTriggerFor]="suppliers">Lieferanten
-          <mat-icon>keyboard_arrow_down</mat-icon>
-        </button>
-        <mat-menu #suppliers="matMenu">
-          <button mat-menu-item>Item 1</button>
-          <button mat-menu-item>Item 2</button>
-        </mat-menu>
-
-        <button mat-button [matMenuTriggerFor]="finances">Finanzen
-          <mat-icon>keyboard_arrow_down</mat-icon>
-        </button>
-        <mat-menu #finances="matMenu">
-          <button mat-menu-item>Item 1</button>
-          <button mat-menu-item>Item 2</button>
-        </mat-menu>
-
         <button mat-button [matMenuTriggerFor]="accounting">Buchhaltung
           <mat-icon>keyboard_arrow_down</mat-icon>
         </button>
         <mat-menu #accounting="matMenu">
           <a mat-menu-item routerLink="/accounting/{{routesList.manualBooking}}" routerLinkActive="active-link">Manuelle Buchung</a>
-          <button mat-menu-item>Item 2</button>
         </mat-menu>
 
-        <button mat-button [matMenuTriggerFor]="reports">Reports
-          <mat-icon>keyboard_arrow_down</mat-icon>
-        </button>
-        <mat-menu #reports="matMenu">
-          <button mat-menu-item>Item 1</button>
-          <button mat-menu-item>Item 2</button>
-        </mat-menu>
-
-        <!--        <button mat-button [matMenuTriggerFor]="archive">Archiv-->
-        <!--          <mat-icon>keyboard_arrow_down</mat-icon>-->
-        <!--        </button>-->
-        <!--        <mat-menu #archive="matMenu">-->
-        <!--          <button mat-menu-item>Item 1</button>-->
-        <!--          <button mat-menu-item>Item 2</button>-->
-        <!--        </mat-menu>-->
-
-        <button mat-button [matMenuTriggerFor]="bankAccounting">Bankbuchhaltung
+        <button mat-button [matMenuTriggerFor]="bankAccounting">Finanzen
           <mat-icon>keyboard_arrow_down</mat-icon>
         </button>
         <mat-menu #bankAccounting="matMenu">
