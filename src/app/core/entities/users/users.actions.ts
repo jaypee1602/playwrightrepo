@@ -46,7 +46,7 @@ export const DeleteUserFail = createAction(
 );
 
 export const MyUserLoad = createAction(
-  '[My User API] Load '
+  '[My User API] Load'
 );
 
 export const MyUserLoadSuccess = createAction(

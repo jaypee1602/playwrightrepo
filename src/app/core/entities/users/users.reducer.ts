@@ -18,22 +18,22 @@ export const initialState: UsersState = adapter.getInitialState({
 
 const reducer = createReducer(
   initialState,
-  on(UsersActions.UsersLoad, (state) => ({...state, isLoading: true})),
+  on(UsersActions.UsersLoad, state => ({...state, isLoading: true})),
   on(UsersActions.UsersLoadSuccess, (state, {users}) =>
     adapter.upsertMany(users, {...state, isLoading: false})
   ),
-  on(UsersActions.UsersLoadFail, (state) => ({...state, isLoading: false})),
+  on(UsersActions.UsersLoadFail, state => ({...state, isLoading: false})),
   on(UsersActions.UpsertUserSuccess, (state, {user}) =>
     adapter.upsertOne(user, {...state})
   ),
   on(UsersActions.DeleteUserSuccess, (state, {id}) =>
     adapter.removeOne(id, state)
   ),
-  on(UsersActions.MyUserLoad, (state) => ({...state, myUserIsLoading: true})),
+  on(UsersActions.MyUserLoad, state => ({...state, myUserIsLoading: true})),
   on(UsersActions.MyUserLoadSuccess, (state, {user}) =>
-    ({...state, myUser: user, myUserIsLoading: true})
+    ({...state, myUser: user, myUserIsLoading: false})
   ),
-  on(UsersActions.MyUserLoadFail, (state) => ({...state, myUserIsLoading: false}))
+  on(UsersActions.MyUserLoadFail, state => ({...state, myUserIsLoading: false}))
 );
 
 export function UsersReducer(state: UsersState, action: Action) {

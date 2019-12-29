@@ -68,7 +68,7 @@ interface Label {
   updated: string;
 }
 
-interface TxInfoUnitMatchings {
+export interface TxInfoUnitMatchings {
   informationUnitIds: number[];
   transactionIds: number[];
   id: number;
