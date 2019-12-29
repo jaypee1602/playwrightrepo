@@ -27,7 +27,8 @@
     </div>
     <div class="col-sm-3">
       <mat-form-field class="full-width-field">
-        <input matInput doMaskDate [matDatepicker]="datePicker" placeholder="Datum" formControlName="valueDate">
+        <mat-label>Datum</mat-label>
+        <input matInput doMaskDate [matDatepicker]="datePicker" placeholder="dd.mm.yyyy" formControlName="valueDate">
         <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
         <mat-datepicker #datePicker></mat-datepicker>
       </mat-form-field>
