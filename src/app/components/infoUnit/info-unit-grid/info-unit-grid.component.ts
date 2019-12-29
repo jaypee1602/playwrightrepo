@@ -1,26 +1,29 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-} from '@angular/core';
-import {InformationUnit, RefObject} from '@app/core/models';
-import {UtilsService} from '@app/core/services';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
 import {MatTableDataSource} from '@angular/material';
+import {getPartnersAll} from '@app/core/entities';
+import {Subscription} from 'rxjs';
+import {Store} from '@ngrx/store';
+import {State} from '@app/core/store';
+import {UtilsService} from '@app/core/services';
+import {PartnersActions} from '@app/core/entities/partners';
+import {InformationUnit, Partner, RefObject} from '@app/core/models';
 
 @Component({
   selector: 'do-infounit-grid',
   templateUrl: './info-unit-grid.component.html',
   styleUrls: ['./info-unit-grid.component.scss'],
 })
-export class InfoUnitGridComponent {
+export class InfoUnitGridComponent implements OnInit, OnDestroy {
 
   dataSource: any;
-  displayedColumns = ['status', 'previewColumn', 'created', 'fileName', 'source', 'category', 'refObject'];
+  displayedColumns = ['status', 'previewColumn', 'created', 'partner', 'category', 'refObject'];
   selection = new SelectionModel<any>(true, []);
   _isSelection = false;
   _isPreview = true;
+  partners: Partner[];
+
+  private subscription: Subscription = new Subscription();
 
   @Output() selectInfoUnit = new EventEmitter();
   @Output() previewMode = new EventEmitter();
@@ -48,19 +51,31 @@ export class InfoUnitGridComponent {
   @Input() set isSelection(isSelection: boolean) {
     if (isSelection) {
       this._isSelection = true;
-      this.displayedColumns = ['select', 'status', 'created', 'fileName', 'source', 'category', 'refObject'];
+      this.displayedColumns = ['select', 'status', 'created', 'partner', 'category', 'refObject'];
     }
   }
 
   @Input() set isPreview(isPreview: boolean) {
     if (!isPreview) {
       this._isPreview = false;
-      this.displayedColumns = ['status', 'created', 'fileName', 'source', 'category', 'refObject'];
+      this.displayedColumns = ['status', 'created', 'partner', 'category', 'refObject'];
     }
   }
 
-  constructor(private utilsService: UtilsService) {
+  constructor(
+    private utilsService: UtilsService,
+    private store: Store<State>
+  ) {
+    const partnersSubscription = this.store.select(getPartnersAll).subscribe(partners => {
+      this.partners = partners;
+    });
+    this.subscription.add(partnersSubscription);
+  }
 
+  ngOnInit() {
+    if (!this.partners.length) {
+      this.store.dispatch(PartnersActions.PartnersLoad());
+    }
   }
 
   onInfoUnitSelect(infoUnit: InformationUnit) {
@@ -104,6 +119,10 @@ export class InfoUnitGridComponent {
     return this.utilsService.getRefObjectName(id, this.refObjects);
   }
 
+  getPartnerName(id) {
+    return this.utilsService.getPartnerName(id, this.partners);
+  }
+
   stringToDateFormatter(date: string): string {
     return this.utilsService.stringToDateFormatter(date);
   }
@@ -135,4 +154,9 @@ export class InfoUnitGridComponent {
     }
     return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${row.position + 1}`;
   }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
+  }
+
 }

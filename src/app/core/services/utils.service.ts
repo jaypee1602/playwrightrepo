@@ -26,6 +26,13 @@ export class UtilsService {
     }
   }
 
+  getPartnerName(id, partners) {
+    if (id) {
+      const partner = partners && partners.find(item => item.id === id);
+      return partner ? partner.name : null;
+    }
+  }
+
   compareObjects(value, other) {
     // Get the value type
     const type = Object.prototype.toString.call(value);
