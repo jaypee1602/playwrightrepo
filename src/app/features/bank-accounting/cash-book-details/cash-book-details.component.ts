@@ -64,7 +64,7 @@ export class CashBookDetailsComponent implements OnInit, OnDestroy {
     this.cashBookId = id;
     this.store.dispatch(CashBooksActions.CashBooksLoad());
     const subscription = this.store.select(getCashBookById, Number(id)).subscribe(data => {
-      this.currency = data.currency;
+      this.currency = data && data.currency;
     });
     subscription.unsubscribe();
     this.store.dispatch(actions.loadCashBookTransactions({cashBookId: this.cashBookId}));
@@ -85,7 +85,7 @@ export class CashBookDetailsComponent implements OnInit, OnDestroy {
     this.cashBookId = cashBookId;
     this.store.dispatch(CashBooksActions.CashBooksLoad());
     const subscription = this.store.select(getCashBookById, Number(cashBookId)).subscribe(data => {
-      this.currency = data.currency;
+      this.currency = data && data.currency;
     });
     subscription.unsubscribe();
     this.store.dispatch(actions.loadCashBookTransactions({cashBookId}));
