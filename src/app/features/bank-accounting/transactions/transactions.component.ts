@@ -24,9 +24,9 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   currency: string;
   isPayments = true;
   isBankTransactions: boolean;
+  selectedId: number;
 
   private subscription: Subscription = new Subscription();
-  private selectedId: number;
 
   constructor(
     private store: Store<State>,
