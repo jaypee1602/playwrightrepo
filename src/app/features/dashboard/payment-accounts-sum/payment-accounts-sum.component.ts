@@ -4,6 +4,8 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {getPaymentsAll, getRefObjectsAll} from '@app/core/entities';
 import {PaymentAccount} from '@app/core/models';
+import { Router } from '@angular/router';
+import {routesList} from '@app/constants';
 
 interface PaymentAccountsSum {
   refObjectName: string;
@@ -20,10 +22,12 @@ export class PaymentAccountsSumComponent implements OnInit, OnDestroy {
   private subscription: Subscription = new Subscription();
 
   public paymentAccountsSumArray: PaymentAccountsSum[];
+  public routesList: any;
 
   @Output() removeWidget = new EventEmitter();
 
-  constructor(private store: Store<State>) {
+  constructor(private store: Store<State>, private router: Router) {
+    this.routesList = routesList;
     this.paymentAccountsSumArray = [];
     const refObjSubscription = this.store.select(getRefObjectsAll).subscribe(refList => {
       refList.forEach((refObject) => {

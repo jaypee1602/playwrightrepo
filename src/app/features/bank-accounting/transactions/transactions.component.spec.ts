@@ -16,6 +16,8 @@ import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {CashBookDetailsModule} from '@app/features/bank-accounting/cash-book-details/cash-book-details.module';
+import {RouterModule} from '@angular/router';
+import {APP_BASE_HREF} from '@angular/common';
 
 describe('TransactionsComponent', () => {
   let component: TransactionsComponent;
@@ -28,6 +30,7 @@ describe('TransactionsComponent', () => {
         TransactionsGridComponent
       ],
       imports: [
+        RouterModule.forRoot([]),
         BrowserAnimationsModule,
         MatIconModule,
         MatTableModule,
@@ -39,7 +42,8 @@ describe('TransactionsComponent', () => {
         MatSelectModule,
         MatPaginatorModule,
         CashBookDetailsModule
-      ]
+      ],
+      providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })
       .compileComponents();
   }));

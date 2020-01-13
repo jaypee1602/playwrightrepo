@@ -8,6 +8,7 @@ import * as BankAccountingActions from '@app/features/bank-accounting/bank-accou
 import {getCashBookTransactions} from '@app/features/bank-accounting/bank-accounting.selectors';
 import {getCashBookTransactionsIsLoading} from '@app/features/bank-accounting/bank-accounting.selectors';
 import {Paging} from '@app/core/models';
+import {ActivatedRoute} from '@angular/router';
 
 @Component({
   selector: 'do-transactions',
@@ -25,14 +26,19 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   isBankTransactions: boolean;
 
   private subscription: Subscription = new Subscription();
+  private selectedId: number;
 
   constructor(
-    private store: Store<State>
+    private store: Store<State>,
+    private route: ActivatedRoute
   ) {
     const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((
       payments => this.isPayments = !!(payments && payments.length)
     ));
     this.subscription.add(paymentsSubscription);
+    this.route.queryParams.subscribe(params => {
+      this.selectedId = +params.accId;
+    });
   }
 
   ngOnInit() {
