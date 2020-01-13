@@ -326,8 +326,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
                   matinput=""
                   ng-reflect-mat-datepicker="[object Object]"
                   ng-reflect-name="bookingDate"
-                  ng-reflect-placeholder="Rechnungsdatum"
-                  placeholder="Rechnungsdatum"
+                  ng-reflect-placeholder="dd.mm.yyyy"
+                  placeholder="dd.mm.yyyy"
                 />
                 <mat-datepicker />
                 <span
@@ -340,15 +340,15 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
                     for="mat-input-17"
                     id="mat-form-field-label-43"
                     ng-reflect-disabled="true"
-                    ng-reflect-ng-switch="false"
+                    ng-reflect-ng-switch="true"
                   >
                     
                     
-                    <span
-                      class="ng-tns-c24-4 ng-star-inserted"
+                    <mat-label
+                      class="ng-star-inserted"
                     >
                       Rechnungsdatum
-                    </span>
+                    </mat-label>
                     
                     
                   </label>
@@ -470,8 +470,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
                       matinput=""
                       ng-reflect-mat-datepicker="[object Object]"
                       ng-reflect-name="serviceDateStart"
-                      ng-reflect-placeholder="von*"
-                      placeholder="von*"
+                      ng-reflect-placeholder="dd.mm.yyyy"
+                      placeholder="dd.mm.yyyy"
                     />
                     <mat-datepicker />
                     <span
@@ -484,15 +484,15 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
                         for="mat-input-18"
                         id="mat-form-field-label-45"
                         ng-reflect-disabled="true"
-                        ng-reflect-ng-switch="false"
+                        ng-reflect-ng-switch="true"
                       >
                         
                         
-                        <span
-                          class="ng-tns-c24-5 ng-star-inserted"
+                        <mat-label
+                          class="ng-star-inserted"
                         >
                           von*
-                        </span>
+                        </mat-label>
                         
                         
                       </label>
@@ -603,8 +603,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
                       matinput=""
                       ng-reflect-mat-datepicker="[object Object]"
                       ng-reflect-name="serviceDateEnd"
-                      ng-reflect-placeholder="bis"
-                      placeholder="bis"
+                      ng-reflect-placeholder="dd.mm.yyyy"
+                      placeholder="dd.mm.yyyy"
                     />
                     <mat-datepicker />
                     <span
@@ -617,15 +617,15 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
                         for="mat-input-19"
                         id="mat-form-field-label-47"
                         ng-reflect-disabled="true"
-                        ng-reflect-ng-switch="false"
+                        ng-reflect-ng-switch="true"
                       >
                         
                         
-                        <span
-                          class="ng-tns-c24-6 ng-star-inserted"
+                        <mat-label
+                          class="ng-star-inserted"
                         >
                           bis
-                        </span>
+                        </mat-label>
                         
                         
                       </label>
@@ -1124,8 +1124,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
                   matinput=""
                   ng-reflect-mat-datepicker="[object Object]"
                   ng-reflect-name="bookingDate"
-                  ng-reflect-placeholder="Rechnungsdatum"
-                  placeholder="Rechnungsdatum"
+                  ng-reflect-placeholder="dd.mm.yyyy"
+                  placeholder="dd.mm.yyyy"
                 />
                 <mat-datepicker />
                 <span
@@ -1138,15 +1138,15 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
                     for="mat-input-12"
                     id="mat-form-field-label-31"
                     ng-reflect-disabled="true"
-                    ng-reflect-ng-switch="false"
+                    ng-reflect-ng-switch="true"
                   >
                     
                     
-                    <span
-                      class="ng-tns-c16-4 ng-star-inserted"
+                    <mat-label
+                      class="ng-star-inserted"
                     >
                       Rechnungsdatum
-                    </span>
+                    </mat-label>
                     
                     
                   </label>
@@ -1268,8 +1268,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
                       matinput=""
                       ng-reflect-mat-datepicker="[object Object]"
                       ng-reflect-name="serviceDateStart"
-                      ng-reflect-placeholder="von*"
-                      placeholder="von*"
+                      ng-reflect-placeholder="dd.mm.yyyy"
+                      placeholder="dd.mm.yyyy"
                     />
                     <mat-datepicker />
                     <span
@@ -1282,15 +1282,15 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
                         for="mat-input-13"
                         id="mat-form-field-label-33"
                         ng-reflect-disabled="true"
-                        ng-reflect-ng-switch="false"
+                        ng-reflect-ng-switch="true"
                       >
                         
                         
-                        <span
-                          class="ng-tns-c16-5 ng-star-inserted"
+                        <mat-label
+                          class="ng-star-inserted"
                         >
                           von*
-                        </span>
+                        </mat-label>
                         
                         
                       </label>
@@ -1401,8 +1401,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
                       matinput=""
                       ng-reflect-mat-datepicker="[object Object]"
                       ng-reflect-name="serviceDateEnd"
-                      ng-reflect-placeholder="bis"
-                      placeholder="bis"
+                      ng-reflect-placeholder="dd.mm.yyyy"
+                      placeholder="dd.mm.yyyy"
                     />
                     <mat-datepicker />
                     <span
@@ -1415,15 +1415,15 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
                         for="mat-input-14"
                         id="mat-form-field-label-35"
                         ng-reflect-disabled="true"
-                        ng-reflect-ng-switch="false"
+                        ng-reflect-ng-switch="true"
                       >
                         
                         
-                        <span
-                          class="ng-tns-c16-6 ng-star-inserted"
+                        <mat-label
+                          class="ng-star-inserted"
                         >
                           bis
-                        </span>
+                        </mat-label>
                         
                         
                       </label>
@@ -1914,8 +1914,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
                   matinput=""
                   ng-reflect-mat-datepicker="[object Object]"
                   ng-reflect-name="bookingDate"
-                  ng-reflect-placeholder="Rechnungsdatum"
-                  placeholder="Rechnungsdatum"
+                  ng-reflect-placeholder="dd.mm.yyyy"
+                  placeholder="dd.mm.yyyy"
                 />
                 <mat-datepicker />
                 <span
@@ -1928,15 +1928,15 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
                     for="mat-input-7"
                     id="mat-form-field-label-19"
                     ng-reflect-disabled="true"
-                    ng-reflect-ng-switch="false"
+                    ng-reflect-ng-switch="true"
                   >
                     
                     
-                    <span
-                      class="ng-tns-c8-4 ng-star-inserted"
+                    <mat-label
+                      class="ng-star-inserted"
                     >
                       Rechnungsdatum
-                    </span>
+                    </mat-label>
                     
                     
                   </label>
@@ -2058,8 +2058,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
                       matinput=""
                       ng-reflect-mat-datepicker="[object Object]"
                       ng-reflect-name="serviceDateStart"
-                      ng-reflect-placeholder="von*"
-                      placeholder="von*"
+                      ng-reflect-placeholder="dd.mm.yyyy"
+                      placeholder="dd.mm.yyyy"
                     />
                     <mat-datepicker />
                     <span
@@ -2072,15 +2072,15 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
                         for="mat-input-8"
                         id="mat-form-field-label-21"
                         ng-reflect-disabled="true"
-                        ng-reflect-ng-switch="false"
+                        ng-reflect-ng-switch="true"
                       >
                         
                         
-                        <span
-                          class="ng-tns-c8-5 ng-star-inserted"
+                        <mat-label
+                          class="ng-star-inserted"
                         >
                           von*
-                        </span>
+                        </mat-label>
                         
                         
                       </label>
@@ -2191,8 +2191,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
                       matinput=""
                       ng-reflect-mat-datepicker="[object Object]"
                       ng-reflect-name="serviceDateEnd"
-                      ng-reflect-placeholder="bis"
-                      placeholder="bis"
+                      ng-reflect-placeholder="dd.mm.yyyy"
+                      placeholder="dd.mm.yyyy"
                     />
                     <mat-datepicker />
                     <span
@@ -2205,15 +2205,15 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
                         for="mat-input-9"
                         id="mat-form-field-label-23"
                         ng-reflect-disabled="true"
-                        ng-reflect-ng-switch="false"
+                        ng-reflect-ng-switch="true"
                       >
                         
                         
-                        <span
-                          class="ng-tns-c8-6 ng-star-inserted"
+                        <mat-label
+                          class="ng-star-inserted"
                         >
                           bis
-                        </span>
+                        </mat-label>
                         
                         
                       </label>

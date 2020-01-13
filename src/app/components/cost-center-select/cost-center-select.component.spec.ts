@@ -4,6 +4,7 @@ import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} fr
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {CommonModule} from '@angular/common';
 import {inject} from '@angular/core/testing';
+import {By} from '@angular/platform-browser';
 
 describe('CostCenterSelectComponent', () => {
   const createComponent = createComponentFactory({
@@ -18,10 +19,13 @@ describe('CostCenterSelectComponent', () => {
   let spectator: Spectator<CostCenterSelectComponent>;
   let fb: FormBuilder;
 
+  const costList = [{id: 1, name: 'Item1'}, {id: 2, name: 'Item2'}, {id: 3, name: 'Item3'}];
+  const cost = {id: 1, name: 'Item1'};
+
   beforeEach(inject([FormBuilder], (service) => {
     fb = service;
     spectator = createComponent();
-  }))
+  }));
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();
@@ -36,9 +40,40 @@ describe('CostCenterSelectComponent', () => {
       id: new FormControl(),
     }));
     spectator.setInput('title', 'test title');
-    const costList = [{id: 1, name: 'Item1'}, {id: 2, name: 'Item2'}, {id: 3, name: 'Item3'}];
     spectator.setInput('costLists', costList);
     spectator.setInput('selectedCostId', 2);
     expect(spectator.fixture).toMatchSnapshot();
+  });
+
+  it('should emit onSelectCost event, with cost, on select cost', () => {
+    const fixture = spectator.fixture;
+    spectator.setInput('formGroup', new FormGroup({
+      id: new FormControl(),
+    }));
+    spectator.setInput('costLists', costList);
+
+    spyOn(spectator.component.onSelectCost, 'emit');
+
+    const selectEl = fixture.debugElement.query(By.css('mat-select'));
+    selectEl.triggerEventHandler('selectionChange', { value: cost.id });
+
+    expect(spectator.component.onSelectCost.emit).toHaveBeenCalledTimes(1);
+    expect(spectator.component.onSelectCost.emit).toHaveBeenCalledWith(cost);
+  });
+
+  it('should emit onSelectCost event, with null, on clear select', () => {
+    const fixture = spectator.fixture;
+    spectator.setInput('formGroup', new FormGroup({
+      id: new FormControl(),
+    }));
+    spectator.setInput('costLists', costList);
+
+    spyOn(spectator.component.onSelectCost, 'emit');
+
+    const selectEl = fixture.debugElement.query(By.css('mat-select'));
+    selectEl.triggerEventHandler('selectionChange', { value: null });
+
+    expect(spectator.component.onSelectCost.emit).toHaveBeenCalledTimes(1);
+    expect(spectator.component.onSelectCost.emit).toHaveBeenCalledWith(null);
   });
 });

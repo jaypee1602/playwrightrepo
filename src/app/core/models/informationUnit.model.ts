@@ -1,9 +1,12 @@
 import {FileData} from './fileData.model';
-import {Partner} from './partner.model';
 import {Accounting} from './accounting.model';
+import {TxInfoUnitMatchings} from './transaction.model';
 
 export interface InformationUnit {
   id: number;
+  workspaceId: number;
+  created: string;
+  updated: string;
   status: number;
   category: string;
   subCategory: string;
@@ -11,10 +14,142 @@ export interface InformationUnit {
   prePaid: boolean;
   refObjectId: number;
   fileData: FileData;
-  created: string;
-  partner: Partner;
   processingUserIds: number[];
   accounting: Accounting;
+  relevantForTaxes: boolean;
+  invoiceNumber: string;
+  partnerId: number;
+  txInfoUnitMatchings: TxInfoUnitMatchings[];
+  paymentAccountId: number;
+  statusChanges?: any[];
 
   [propName: string]: any;
+}
+
+export function generateMockInfoUnits(): InformationUnit[] {
+  return [{
+    id: 236,
+    workspaceId: 233,
+    created: '2019-10-28T11:36:04+01',
+    updated: null,
+    fileData: null,
+    description: null,
+    category: null,
+    subCategory: null,
+    refObjectId: null,
+    accounting: {
+      partnerAccountingNumber: null,
+      serviceType: null,
+      serviceDateStart: null,
+      serviceDateEnd: null,
+      dateOfPayment: null,
+      documentDate: null,
+      bookingIds: []
+    },
+    status: 300,
+    prePaid: false,
+    relevantForTaxes: false,
+    invoiceNumber: null,
+    partnerId: null,
+    txInfoUnitMatchings: [],
+    paymentAccountId: null,
+    statusChanges: [{
+      id: 237,
+      uuid: 'f133a11a-ceca-402b-9f58-0e1dcea5711d',
+      created: '2019-10-28T10:36:04Z',
+      updated: null,
+      executed: null,
+      executingUser: 234,
+      changedBySystemEvent: true,
+      oldStatus: null,
+      newStatus: 300,
+      note: 'FILE_CREATED',
+      informationUnitId: 236
+    }],
+    processingUserIds: []
+  }, {
+    id: 1,
+    workspaceId: 233,
+    created: '2019-10-28T11:36:04+01',
+    updated: null,
+    fileData: null,
+    description: null,
+    category: null,
+    subCategory: null,
+    refObjectId: null,
+    accounting: {
+      partnerAccountingNumber: null,
+      serviceType: null,
+      serviceDateStart: null,
+      serviceDateEnd: null,
+      dateOfPayment: null,
+      documentDate: null,
+      bookingIds: []
+    },
+    status: 300,
+    prePaid: false,
+    relevantForTaxes: false,
+    invoiceNumber: null,
+    partnerId: null,
+    txInfoUnitMatchings: [],
+    paymentAccountId: null,
+    statusChanges: [{
+      id: 237,
+      uuid: 'f133a11a-ceca-402b-9f58-0e1dcea5711d',
+      created: '2019-10-28T10:36:04Z',
+      updated: null,
+      executed: null,
+      executingUser: 234,
+      changedBySystemEvent: true,
+      oldStatus: null,
+      newStatus: 300,
+      note: 'FILE_CREATED',
+      informationUnitId: 236
+    }],
+    processingUserIds: []
+  }];
+}
+
+export function generateMockInfoUnit(): InformationUnit {
+  return {
+    id: 236,
+    workspaceId: 233,
+    created: '2019-10-28T11:36:04+01',
+    updated: null,
+    fileData: null,
+    description: null,
+    category: null,
+    subCategory: null,
+    refObjectId: null,
+    accounting: {
+      partnerAccountingNumber: null,
+      serviceType: null,
+      serviceDateStart: null,
+      serviceDateEnd: null,
+      dateOfPayment: null,
+      documentDate: null,
+      bookingIds: []
+    },
+    status: 300,
+    prePaid: false,
+    relevantForTaxes: false,
+    invoiceNumber: null,
+    partnerId: null,
+    txInfoUnitMatchings: [],
+    paymentAccountId: null,
+    statusChanges: [{
+      id: 237,
+      uuid: 'f133a11a-ceca-402b-9f58-0e1dcea5711d',
+      created: '2019-10-28T10:36:04Z',
+      updated: null,
+      executed: null,
+      executingUser: 234,
+      changedBySystemEvent: true,
+      oldStatus: null,
+      newStatus: 300,
+      note: 'FILE_CREATED',
+      informationUnitId: 236
+    }],
+    processingUserIds: []
+  };
 }

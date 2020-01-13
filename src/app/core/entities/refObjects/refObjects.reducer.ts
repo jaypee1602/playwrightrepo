@@ -15,7 +15,7 @@ export const initialState: RefObjectsState = adapter.getInitialState({
 
 const reducer = createReducer(
   initialState,
-  on(RefObjActions.RefObjLoad, (state) => ({...state, isLoading: true})),
+  on(RefObjActions.RefObjLoad, state => ({...state, isLoading: true})),
   on(RefObjActions.RefObjLoadSuccess, (state, {refObjects}) =>
     adapter.upsertMany(refObjects, {...state, isLoading: false})
   ),

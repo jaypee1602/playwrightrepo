@@ -30,7 +30,8 @@
             </div>
           </div>
         </div>
-        <button mat-raised-button (click)="proceed(100)" color="primary" [disabled]="checkValidation(formGroup100)">
+        <button mat-raised-button (click)="proceed(100)" color="primary"
+                [disabled]="_infoUnit.status >= 100 || checkValidation(formGroup100)">
           Weiter
         </button>
       </div>
@@ -69,7 +70,8 @@
             <mat-icon>add</mat-icon>
           </button>
         </div>
-        <button mat-raised-button (click)="proceed(150)" color="primary" [disabled]="checkValidation(formGroup150)">
+        <button mat-raised-button (click)="proceed(150)" color="primary"
+                [disabled]="_infoUnit.status >= 150 || checkValidation(formGroup150)">
           Weiter
         </button>
       </mat-panel-title>
@@ -137,7 +139,8 @@
             </div>
           </div>
         </div>
-        <button mat-raised-button (click)="proceed(200)" color="primary" [disabled]="checkValidation(formGroup200)">
+        <button mat-raised-button (click)="proceed(200)" color="primary"
+                [disabled]="_infoUnit.status >= 200 || checkValidation(formGroup200)">
           Weiter
         </button>
       </div>

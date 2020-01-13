@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
 import {FormGroup} from '@angular/forms';
 import {CashBook, PaymentAccount} from '@app/core/models';
 
@@ -7,7 +7,7 @@ import {CashBook, PaymentAccount} from '@app/core/models';
   templateUrl: './payment-method-select.component.html',
   styleUrls: ['./payment-method-select.component.scss']
 })
-export class PaymentMethodSelectComponent implements OnInit {
+export class PaymentMethodSelectComponent implements OnInit, OnChanges {
 
   _disabled: boolean;
   _formGroup: FormGroup;
@@ -23,7 +23,7 @@ export class PaymentMethodSelectComponent implements OnInit {
     if (disabled && this._formGroup) {
       this.clearSelect();
     }
-    const action = !disabled && disabled !== undefined ? 'enable' : 'disable';
+    const action = disabled ? 'disable' : 'enable';
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => this._formGroup && this._formGroup.controls.paymentAccountId[action](), 10);
   }
@@ -43,9 +43,21 @@ export class PaymentMethodSelectComponent implements OnInit {
   ngOnInit() {
   }
 
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes.paymentAccounts && changes.paymentAccounts.currentValue.length > 0) {
+      const id = changes.selectedId ? changes.selectedId.currentValue : this.selectedId;
+      if (id) {
+        this.selectPaymentMethod(id);
+      }
+    }
+  }
+
   selectPaymentMethod(id) {
     const paymentAccount = this.paymentAccounts.find(account => account.id === id);
     this.onSelectPaymentAccount.emit(paymentAccount);
+    if (paymentAccount) {
+      this._formGroup.controls.paymentAccountId.patchValue(paymentAccount.id);
+    }
   }
 
   clearSelect() {

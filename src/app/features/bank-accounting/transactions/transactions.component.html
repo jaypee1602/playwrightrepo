@@ -6,8 +6,10 @@
     <div class="column-body has-table">
       <div class="filter">
         <span class="filter-label">Select payment account to display transactions: </span>
-        <do-payment-method-select-container class="inline-select"
-                                            (onSelectPaymentAccount)="onSelectPaymentAccount($event)">
+        <do-payment-method-select-container
+          class="inline-select"
+          [selectedId]="selectedId"
+          (onSelectPaymentAccount)="onSelectPaymentAccount($event)">
         </do-payment-method-select-container>
       </div>
       <ng-container *ngIf="isPayments">
@@ -31,7 +33,7 @@
         </div>
       </ng-container>
       <div *ngIf="!isPayments">
-        Go to the <a routerLink="/settings/payments" class="link">payments</a> page for choosing payment accounts!
+        Go to the <a routerLink="/settings/payment-methods" class="link">payment methods</a> page for choosing payment accounts!
       </div>
     </div>
   </div>

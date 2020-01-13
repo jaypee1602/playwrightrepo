@@ -26,33 +26,7 @@
     border-radius: 50% 0 0 50%;
   }
 
-  @keyframes rotation {
-    35% {
-      transform: rotate(1deg);
-    }
-
-    70% {
-      transform: rotate(-1deg);
-    }
-  }
-
-  @keyframes rotation2 {
-    35% {
-      transform: rotate(-.6deg);
-    }
-
-    70% {
-      transform: rotate(.6deg);
-    }
-  }
-
   .dropzone {
-    &.animation-ends .widget-wrapper {
-      -webkit-animation: rotation .5s ease-in;
-      -moz-animation: rotation .5s ease-in;
-      animation: rotation .5s ease-in;
-    }
-
     .widget-wrapper {
       opacity: 1;
       transition: opacity .5s ease-in;
@@ -80,18 +54,6 @@
   .dropzone:not(.dndDropzoneDisabled):not(.dndDragover) {
     do-widgets-selector:hover {
       cursor: grab;
-    }
-
-    .widget-wrapper {
-      -webkit-animation: rotation .28s ease-in-out infinite;
-      -moz-animation: rotation .28s ease-in-out infinite;
-      animation: rotation .28s ease-in-out infinite;
-
-      &:nth-child(even) {
-        -webkit-animation: rotation2 .23s ease-in-out infinite;
-        -moz-animation: rotation2 .23s ease-in-out infinite;
-        animation: rotation2 .23s ease-in-out infinite;
-      }
     }
   }
 }

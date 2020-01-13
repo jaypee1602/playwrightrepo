@@ -5,7 +5,7 @@ import {PaymentsActions} from './payments.actions';
 
 export interface PaymentsState extends EntityState<any> {
   isLoading: boolean;
-};
+}
 export const adapter: EntityAdapter<any> = createEntityAdapter<any>();
 export const initialState: PaymentsState = adapter.getInitialState({
   isLoading: false
@@ -13,14 +13,13 @@ export const initialState: PaymentsState = adapter.getInitialState({
 
 const reducer = createReducer(
   initialState,
-  on(PaymentsActions.PaymentsLoad, (state) => ({...state, isLoading: true})),
+  on(PaymentsActions.PaymentsLoad, state => ({...state, isLoading: true})),
   on(PaymentsActions.PaymentsLoadSuccess, (state, {payments}) =>
     adapter.upsertMany(payments, {...state, isLoading: false})
   ),
-  on(PaymentsActions.PaymentsLoadFail, (state) => ({...state, isLoading: false})),
-  on(PaymentsActions.UpsertPaymentSuccess, (state, {payment}) => {
-      return adapter.upsertOne(payment, {...state});
-    }
+  on(PaymentsActions.PaymentsLoadFail, state => ({...state, isLoading: false})),
+  on(PaymentsActions.UpsertPaymentSuccess, (state, {payment}) =>
+    adapter.upsertOne(payment, {...state})
   ),
   on(PaymentsActions.DeletePaymentSuccess, (state, {id}) =>
     adapter.removeOne(id, state)

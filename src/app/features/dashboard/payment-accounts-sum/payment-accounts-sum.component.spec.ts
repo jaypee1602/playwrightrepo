@@ -4,6 +4,8 @@ import { PaymentAccountsSumComponent } from './payment-accounts-sum.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
+import {RouterModule} from '@angular/router';
+import {APP_BASE_HREF} from '@angular/common';
 
 describe('PaymentAccountsSumComponent', () => {
   let component: PaymentAccountsSumComponent;
@@ -13,9 +15,11 @@ describe('PaymentAccountsSumComponent', () => {
     TestBed.configureTestingModule({
       declarations: [ PaymentAccountsSumComponent ],
       imports: [
+        RouterModule.forRoot([]),
         CardViewModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
-      ]
+      ],
+      providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })
     .compileComponents();
   }));

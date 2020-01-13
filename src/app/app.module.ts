@@ -14,6 +14,7 @@ import {UnifiedProcessViewModule} from './features/unifiedProcessView/unifiedPro
 import {MatSnackBarModule} from '@angular/material';
 import {SettingsModule} from './features/settings/settings.module';
 import {DashboardModule} from './features/dashboard/dashboard.module';
+import {ErrorsInterceptor} from '@app/core/interceptors/errors.interceptor';
 
 @NgModule({
   declarations: [
@@ -36,6 +37,11 @@ import {DashboardModule} from './features/dashboard/dashboard.module';
     {
       provide: HTTP_INTERCEPTORS,
       useClass: TokenInterceptor,
+      multi: true
+    },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: ErrorsInterceptor,
       multi: true
     }
   ],

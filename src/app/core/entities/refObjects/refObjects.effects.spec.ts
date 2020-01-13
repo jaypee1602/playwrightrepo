@@ -1,7 +1,7 @@
 import {TestBed} from '@angular/core/testing';
 import {provideMockActions} from '@ngrx/effects/testing';
 import {cold, hot} from 'jest-marbles';
-import {Observable} from 'rxjs';
+import {Observable, of} from 'rxjs';
 import {MatDialogModule} from '@angular/material';
 import {RefObjEffects} from './refObjects.effects';
 import {ApiService, ConfirmDialogService} from '@app/core/services';
@@ -20,7 +20,6 @@ import {
   UpdateRefObjectFail
 } from './refObjects.actions';
 import {RefObject, generateMockRefObjects, generateMockRefObject} from '@app/core/models/refObject.model';
-import {of} from 'rxjs';
 
 
 describe('RefObjEffects', () => {

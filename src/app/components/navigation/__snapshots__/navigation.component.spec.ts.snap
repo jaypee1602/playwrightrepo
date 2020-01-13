@@ -3,7 +3,6 @@
 exports[`NavigationComponent should match snapshot without params 1`] = `
 <do-navigation
   breakpointObserver={[Function BreakpointObserver]}
-  isHandset$={[Function Observable]}
   routesList={[Function Object]}
   store={[Function Store]}
 >
@@ -336,7 +335,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <span
               class="mat-button-wrapper"
             >
-              Aufgaben 
+              Buchhaltung 
               <mat-icon
                 aria-hidden="true"
                 class="mat-icon notranslate material-icons mat-icon-no-color"
@@ -370,7 +369,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <span
               class="mat-button-wrapper"
             >
-              Workflow 
+              Finanzen 
               <mat-icon
                 aria-hidden="true"
                 class="mat-icon notranslate material-icons mat-icon-no-color"
@@ -404,210 +403,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <span
               class="mat-button-wrapper"
             >
-              Kunden 
-              <mat-icon
-                aria-hidden="true"
-                class="mat-icon notranslate material-icons mat-icon-no-color"
-                role="img"
-              >
-                keyboard_arrow_down
-              </mat-icon>
-            </span>
-            <div
-              class="mat-button-ripple mat-ripple"
-              matripple=""
-              ng-reflect-centered="false"
-              ng-reflect-disabled="false"
-              ng-reflect-trigger="[object HTMLButtonElement]"
-            />
-            <div
-              class="mat-button-focus-overlay"
-            />
-          </button>
-          <mat-menu
-            class="ng-tns-c15-3"
-          >
-            
-          </mat-menu>
-          <button
-            aria-haspopup="true"
-            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
-            mat-button=""
-            ng-reflect-menu="[object Object]"
-          >
-            <span
-              class="mat-button-wrapper"
-            >
-              Lieferanten 
-              <mat-icon
-                aria-hidden="true"
-                class="mat-icon notranslate material-icons mat-icon-no-color"
-                role="img"
-              >
-                keyboard_arrow_down
-              </mat-icon>
-            </span>
-            <div
-              class="mat-button-ripple mat-ripple"
-              matripple=""
-              ng-reflect-centered="false"
-              ng-reflect-disabled="false"
-              ng-reflect-trigger="[object HTMLButtonElement]"
-            />
-            <div
-              class="mat-button-focus-overlay"
-            />
-          </button>
-          <mat-menu
-            class="ng-tns-c15-4"
-          >
-            
-          </mat-menu>
-          <button
-            aria-haspopup="true"
-            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
-            mat-button=""
-            ng-reflect-menu="[object Object]"
-          >
-            <span
-              class="mat-button-wrapper"
-            >
-              Finanzen 
-              <mat-icon
-                aria-hidden="true"
-                class="mat-icon notranslate material-icons mat-icon-no-color"
-                role="img"
-              >
-                keyboard_arrow_down
-              </mat-icon>
-            </span>
-            <div
-              class="mat-button-ripple mat-ripple"
-              matripple=""
-              ng-reflect-centered="false"
-              ng-reflect-disabled="false"
-              ng-reflect-trigger="[object HTMLButtonElement]"
-            />
-            <div
-              class="mat-button-focus-overlay"
-            />
-          </button>
-          <mat-menu
-            class="ng-tns-c15-5"
-          >
-            
-          </mat-menu>
-          <button
-            aria-haspopup="true"
-            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
-            mat-button=""
-            ng-reflect-menu="[object Object]"
-          >
-            <span
-              class="mat-button-wrapper"
-            >
-              Buchhaltung 
-              <mat-icon
-                aria-hidden="true"
-                class="mat-icon notranslate material-icons mat-icon-no-color"
-                role="img"
-              >
-                keyboard_arrow_down
-              </mat-icon>
-            </span>
-            <div
-              class="mat-button-ripple mat-ripple"
-              matripple=""
-              ng-reflect-centered="false"
-              ng-reflect-disabled="false"
-              ng-reflect-trigger="[object HTMLButtonElement]"
-            />
-            <div
-              class="mat-button-focus-overlay"
-            />
-          </button>
-          <mat-menu
-            class="ng-tns-c15-6"
-          >
-            
-          </mat-menu>
-          <button
-            aria-haspopup="true"
-            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
-            mat-button=""
-            ng-reflect-menu="[object Object]"
-          >
-            <span
-              class="mat-button-wrapper"
-            >
-              Reports 
-              <mat-icon
-                aria-hidden="true"
-                class="mat-icon notranslate material-icons mat-icon-no-color"
-                role="img"
-              >
-                keyboard_arrow_down
-              </mat-icon>
-            </span>
-            <div
-              class="mat-button-ripple mat-ripple"
-              matripple=""
-              ng-reflect-centered="false"
-              ng-reflect-disabled="false"
-              ng-reflect-trigger="[object HTMLButtonElement]"
-            />
-            <div
-              class="mat-button-focus-overlay"
-            />
-          </button>
-          <mat-menu
-            class="ng-tns-c15-7"
-          >
-            
-          </mat-menu>
-          <button
-            aria-haspopup="true"
-            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
-            mat-button=""
-            ng-reflect-menu="[object Object]"
-          >
-            <span
-              class="mat-button-wrapper"
-            >
-              Bankbuchhaltung 
-              <mat-icon
-                aria-hidden="true"
-                class="mat-icon notranslate material-icons mat-icon-no-color"
-                role="img"
-              >
-                keyboard_arrow_down
-              </mat-icon>
-            </span>
-            <div
-              class="mat-button-ripple mat-ripple"
-              matripple=""
-              ng-reflect-centered="false"
-              ng-reflect-disabled="false"
-              ng-reflect-trigger="[object HTMLButtonElement]"
-            />
-            <div
-              class="mat-button-focus-overlay"
-            />
-          </button>
-          <mat-menu
-            class="ng-tns-c15-8"
-          >
-            
-          </mat-menu>
-          <button
-            aria-haspopup="true"
-            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
-            mat-button=""
-            ng-reflect-menu="[object Object]"
-          >
-            <span
-              class="mat-button-wrapper"
-            >
               Einstellungen 
               <mat-icon
                 aria-hidden="true"
@@ -629,7 +424,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             />
           </button>
           <mat-menu
-            class="ng-tns-c15-9"
+            class="ng-tns-c15-3"
           >
             
           </mat-menu>

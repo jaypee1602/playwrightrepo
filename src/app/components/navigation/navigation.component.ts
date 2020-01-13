@@ -1,7 +1,5 @@
 import {Component} from '@angular/core';
-import {BreakpointObserver, Breakpoints} from '@angular/cdk/layout';
-import {Observable} from 'rxjs';
-import {map} from 'rxjs/operators';
+import {BreakpointObserver} from '@angular/cdk/layout';
 import {logout} from '@app/core/store/auth/auth.actions';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
@@ -15,11 +13,6 @@ import {routesList} from '@app/constants';
 export class NavigationComponent {
 
   routesList: any;
-
-  isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset)
-    .pipe(
-      map(result => result.matches)
-    );
 
   constructor(
     private breakpointObserver: BreakpointObserver,

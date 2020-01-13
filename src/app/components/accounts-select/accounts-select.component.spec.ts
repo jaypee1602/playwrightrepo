@@ -35,20 +35,6 @@ describe('AccountsSelectComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should match snapshot without params', () => {
-    expect(spectator.fixture).toMatchSnapshot();
-  });
-
-  it('should match snapshot with label', () => {
-    spectator.setInput('label', 'test label');
-    expect(spectator.fixture).toMatchSnapshot();
-  });
-
-  it('should match snapshot when isLoading=true', () => {
-    spectator.setInput('isLoading', true);
-    expect(spectator.fixture).toMatchSnapshot();
-  });
-
   it('should see filtered accounts in select', async () => {
     spyOn(spectator.component.onSelect, 'emit');
     const accounts = [{

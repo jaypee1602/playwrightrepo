@@ -17,17 +17,18 @@
       </mat-form-field>
     </div>
     <div class="col-sm-3">
-<!--      <mat-form-field class="full-width-field">-->
-<!--        <mat-label>Betrag</mat-label>-->
-<!--        <do-number-input-->
-<!--          decimal="true"-->
-<!--          formControlName="amount"-->
-<!--        ></do-number-input>-->
-<!--      </mat-form-field>-->
+      <mat-form-field class="full-width-field">
+        <mat-label>Betrag</mat-label>
+        <do-number-input
+          decimal="true"
+          formControlName="amount"
+        ></do-number-input>
+      </mat-form-field>
     </div>
     <div class="col-sm-3">
       <mat-form-field class="full-width-field">
-        <input matInput doMaskDate [matDatepicker]="datePicker" placeholder="Datum" formControlName="valueDate">
+        <mat-label>Datum</mat-label>
+        <input matInput doMaskDate [matDatepicker]="datePicker" placeholder="dd.mm.yyyy" formControlName="valueDate">
         <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
         <mat-datepicker #datePicker></mat-datepicker>
       </mat-form-field>

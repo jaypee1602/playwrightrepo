@@ -6,7 +6,7 @@ import {PartnersActions} from './partners.actions';
 
 export interface PartnersState extends EntityState<Partner> {
   isLoading: boolean;
-};
+}
 export const adapter: EntityAdapter<Partner> = createEntityAdapter<Partner>();
 export const initialState: PartnersState = adapter.getInitialState({
   isLoading: false
@@ -14,11 +14,11 @@ export const initialState: PartnersState = adapter.getInitialState({
 
 const reducer = createReducer(
   initialState,
-  on(PartnersActions.PartnersLoad, (state) => ({...state, isLoading: true})),
+  on(PartnersActions.PartnersLoad, state => ({...state, isLoading: true})),
   on(PartnersActions.PartnersLoadSuccess, (state, {partners}) =>
     adapter.upsertMany(partners, {...state, isLoading: false})
   ),
-  on(PartnersActions.PartnersLoadFail, (state) => ({...state, isLoading: false})),
+  on(PartnersActions.PartnersLoadFail, state => ({...state, isLoading: false})),
   on(PartnersActions.UpsertPartnerSuccess, (state, {partner}) =>
     adapter.upsertOne(partner, {...state})
   ),
