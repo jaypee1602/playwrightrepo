@@ -128,7 +128,7 @@ describe('RefObject Reducer', () => {
 
       const result = RefObjectsReducer(state, action);
       expect(result).toEqual({
-        ...initialState,
+        ...state,
         entities: {},
         ids: [],
         isLoading: false
