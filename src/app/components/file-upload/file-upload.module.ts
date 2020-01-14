@@ -9,6 +9,7 @@ import {ReactiveFormsModule} from '@angular/forms';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {CategoriesSelectModule} from '@app/components/categories-select/categories-select.module';
 import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
+import {DirectivesModule} from '@app/core/directives/directives.module';
 
 @NgModule({
   declarations: [
@@ -29,6 +30,7 @@ import {PaymentMethodSelectModule} from '@app/components/payment-method-select/p
     ButtonModule,
     CategoriesSelectModule,
     RefObjectSelectModule,
+    DirectivesModule,
     PaymentMethodSelectModule
   ],
   exports: [

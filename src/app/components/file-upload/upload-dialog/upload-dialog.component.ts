@@ -39,8 +39,10 @@ export class UploadDialogComponent implements OnInit {
     this.selectedSubCategory = subCategory;
   }
 
-  onSelectFiles(event) {
-    this.files = event.target.files;
+  onSelectFiles(files) {
+    if (files && files.length > 0) {
+      this.files = files;
+    }
   }
 
   changePrePaid(prePaid) {

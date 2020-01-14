@@ -1,5 +1,5 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
-import {MatDialog} from '@angular/material';
+import {Component, Input, OnDestroy, OnInit} from '@angular/core';
+import {MatDialog, MatDialogRef} from '@angular/material';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {UploadDialogComponent} from './upload-dialog/upload-dialog.component';
@@ -9,14 +9,18 @@ import {Subscription} from 'rxjs';
 
 @Component({
   selector: 'do-file-upload-container',
-  templateUrl: './file-upload.container.html'
+  templateUrl: './file-upload.container.html',
+  styleUrls: ['./file-upload.container.scss']
 })
 export class FileUploadContainer implements OnInit, OnDestroy {
 
   private subscription: Subscription = new Subscription();
+  private dialogRef: MatDialogRef<UploadDialogComponent>;
+
+  @Input() hasDropzone = false;
 
   constructor(
-    private dialog: MatDialog,
+    private dialogService: MatDialog,
     private store: Store<State>,
     private infoUnitService: InfoUnitService
   ) {
@@ -25,13 +29,23 @@ export class FileUploadContainer implements OnInit, OnDestroy {
   ngOnInit() {
   }
 
+  fileDropped(event) {
+    if (this.hasDropzone) {
+      this.openUploadDialog();
+      const files = event.dataTransfer.files;
+      if (files.length > 0) {
+        this.dialogRef.componentInstance.onSelectFiles(files);
+      }
+    }
+  }
+
   openUploadDialog() {
-    const dialogRef = this.dialog.open(UploadDialogComponent, {
+    this.dialogRef = this.dialogService.open(UploadDialogComponent, {
       width: '450px',
       panelClass: 'dialog-centered'
     });
 
-    dialogRef.componentInstance.afterUpload.subscribe(({success, updateData, error}) => {
+    this.dialogRef.componentInstance.afterUpload.subscribe(({success, updateData, error}) => {
       if (success) {
         if (updateData.prePaid || updateData.paymentAccountId) {
           const {infoUnitIds, prePaid, paymentAccountId} = updateData;
@@ -45,6 +59,8 @@ export class FileUploadContainer implements OnInit, OnDestroy {
       } else {
         this.store.dispatch(actions.uploadFilesFail({error: error.message}));
       }
+
+      this.dialogRef.close();
     });
   }
 
