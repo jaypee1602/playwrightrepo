@@ -50,7 +50,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
     this.refObjects$ = this.store.select(getRefObjectsAll);
     const infoUnitSubscription = this.store.select(getInfoUnitsAll).subscribe(infoUnits => {
       if (infoUnits.length) {
-        this.informationUnits = infoUnits;
+        this.informationUnits = infoUnits.filter(infoUnit => !infoUnit.txInfoUnitMatchings.length);
         this.getCategoriesList(infoUnits);
       }
     });

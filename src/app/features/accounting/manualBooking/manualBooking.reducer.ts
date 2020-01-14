@@ -22,10 +22,10 @@ export const initialState: ManualBookingState = {
 
 const manualBookingReducer = createReducer(
   initialState,
-  on(actions.addManualBooking, (state) => ({...state, errorMessage: null, isCreating: true})),
-  on(actions.addManualBookingSuccess, (state) => ({...state, errorMessage: null, isCreating: false})),
+  on(actions.addManualBooking, state => ({...state, errorMessage: null, isCreating: true})),
+  on(actions.addManualBookingSuccess, state => ({...state, errorMessage: null, isCreating: false})),
   on(actions.addManualBookingError, (state, { error }) => ({...state, errorMessage: error, isCreating: false})),
-  on(actions.getAccountsByRefObject, (state) => ({...state, errorMessage: null, accounts: [], isLoadingAccounts: true})),
+  on(actions.getAccountsByRefObject, state => ({...state, errorMessage: null, accounts: [], isLoadingAccounts: true})),
   on(actions.getAccountsByRefObjectSuccess, (state, { accounts }) => ({
     ...state,
     accounts: accounts.filter(account => !!account.upvAccount),

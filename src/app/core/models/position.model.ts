@@ -1,5 +1,4 @@
 export interface Position {
-  account: number;
   amount: number;
   serviceDateStart: string;
   serviceDateEnd?: string;
@@ -10,4 +9,11 @@ export interface Position {
   costCenterId2?: number;
   credit?: boolean;
   id?: number;
+  account?: any;
+  uuid?: string;
+  created?: string;
+  updated?: string;
+  costCenter1: number;
+  costCenter2: number;
+  value: number;
 }

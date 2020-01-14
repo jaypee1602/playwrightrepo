@@ -11,45 +11,45 @@ import { State } from '@app/core/store';
 export class ManualBookingEffects {
   addManualBooking$ = createEffect(() => this.actions$.pipe(
     ofType(actions.addManualBooking),
-    switchMap((payload) => {
+    switchMap(payload => {
       return this.apiService.createJournalEntryByRefObjectId(payload.refObjectId, payload.entry).pipe(
         map(() => actions.addManualBookingSuccess()),
         tap(() => this.store.dispatch(actions.getJournalEntriesByRefObject(payload))),
-        catchError((error) => of(actions.addManualBookingError({ error: error && error.error ? error.error.message : error })))
+        catchError(error => of(actions.addManualBookingError({ error: error && error.error ? error.error.message : error })))
       );
     })
   ));
 
   getDataOnRefObjectSelect$ = createEffect(() => this.actions$.pipe(
     ofType(actions.getAccountsByRefObject),
-    tap((data) => this.store.dispatch(actions.getJournalEntriesByRefObject(data))),
-    switchMap((payload) =>
+    tap(data => this.store.dispatch(actions.getJournalEntriesByRefObject(data))),
+    switchMap(payload =>
       this.apiService.getAccountsByRefObjectId(payload.refObjectId, { size: 2000 }).pipe(
-        map((data) => actions.getAccountsByRefObjectSuccess(data)),
-        catchError((error) => of(actions.getAccountsByRefObjectError({ error: error && error.error ? error.error.message : error })))
+        map(data => actions.getAccountsByRefObjectSuccess(data)),
+        catchError(error => of(actions.getAccountsByRefObjectError({ error: error && error.error ? error.error.message : error })))
       )
     )
   ));
 
   getJournalEntriesOnRefObjectSelect$ = createEffect(() => this.actions$.pipe(
     ofType(actions.getJournalEntriesByRefObject),
-    switchMap((payload) => {
+    switchMap(payload => {
       return this.apiService.getJournalEntriesByRefObjectId(payload.refObjectId).pipe(
-        map((data) => actions.getJournalEntriesByRefObjectSuccess(data)),
-        catchError((error) => of(actions.getJournalEntriesByRefObjectError({ error: error && error.error ? error.error.message : error })))
+        map(data => actions.getJournalEntriesByRefObjectSuccess(data)),
+        catchError(error => of(actions.getJournalEntriesByRefObjectError({ error: error && error.error ? error.error.message : error })))
       );
     })
   ));
 
   deleteJournalEntryById$ = createEffect(() => this.actions$.pipe(
     ofType(actions.deleteJournalEntryById),
-    switchMap((payload) => {
+    switchMap(payload => {
       return this.apiService.deleteJournalEntry(payload.entryId).pipe(
         map(() => {
           payload.resolve(true);
           return actions.deleteJournalEntryByIdSuccess({ entryId: payload.entryId });
         }),
-        catchError((error) => {
+        catchError(error => {
           payload.resolve(false);
           return of(actions.deleteJournalEntryByIdError({ error: error && error.error ? error.error.message : error }));
         })

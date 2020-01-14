@@ -1,4 +1,4 @@
-import {Store} from '@ngrx/store';
+import {Store, select} from '@ngrx/store';
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {map, withLatestFrom, switchMap, concatMap, catchError, flatMap, filter, take} from 'rxjs/operators';
@@ -21,7 +21,7 @@ export class UnifiedProcessViewEffects {
     flatMap(() => this.apiService.getInformationUnitsForStatusRange(min, max)),
     concatMap(infoUnits => [
       EntityActions.InfoUnitsActions.InfoUnitsLoad({infoUnits}),
-      actions.loadInformationUnitsSuccess({infoUnitsIds: infoUnits.map(item => item.id)})
+      actions.loadInformationUnitsSuccess({infoUnitsIds: infoUnits && infoUnits.map(item => item.id)})
     ])
   ));
 
@@ -69,9 +69,10 @@ export class UnifiedProcessViewEffects {
 
   loadJournalEntries$ = createEffect(() => this.actions$.pipe(
     ofType(actions.loadJournalEntries),
-    switchMap(({infoUnitId}) => this.apiService.getAllJournalEntriesByInfoUnitId(infoUnitId)),
-    map(journalEntries => actions.loadJournalEntriesSuccess({journalEntries})),
-    catchError(error => of(actions.loadJournalEntriesFail({error})))
+    switchMap(({infoUnitId}) => this.apiService.getAllJournalEntriesByInfoUnitId(infoUnitId).pipe(
+      map(journalEntries => actions.loadJournalEntriesSuccess({journalEntries})),
+      catchError(error => of(actions.loadJournalEntriesFail({error})))
+    ))
   ));
 
   deleteJournalEntry$ = createEffect(() => this.actions$.pipe(
@@ -81,9 +82,10 @@ export class UnifiedProcessViewEffects {
 
   getAccountsByRefObject$ = createEffect(() => this.actions$.pipe(
     ofType(actions.loadAccounts),
-    switchMap(({refObjectId}) => this.apiService.getAccountsByRefObjectId(refObjectId, {size: 2000})),
-    map(({accounts}) => actions.loadAccountsSuccess({accounts})),
-    catchError(error => of(actions.loadAccountsFail({error})))
+    switchMap(({refObjectId}) => this.apiService.getAccountsByRefObjectId(refObjectId, {size: 2000}).pipe(
+      map(({accounts}) => actions.loadAccountsSuccess({accounts})),
+      catchError(error => of(actions.loadAccountsFail({error})))
+    ))
   ));
 
 

@@ -2,7 +2,8 @@
 
 exports[`FileUploadContainer should match snapshot without params 1`] = `
 <do-file-upload-container
-  dialog={[Function MatDialog]}
+  dialogService={[Function MatDialog]}
+  hasDropzone="false"
   infoUnitService={[Function InfoUnitService]}
   store={[Function Store]}
   subscription={[Function Subscription]}

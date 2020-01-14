@@ -1,1 +1,9 @@
 <do-button type="note_add" (click)="openUploadDialog()"></do-button>
+<div
+  *ngIf="hasDropzone"
+  class="dropzone"
+  (click)="openUploadDialog()"
+  doAppDragDrop
+  (onFileDropped)="fileDropped($event)">
+  <span>Drop here or click to choose file</span>
+</div>

@@ -30,7 +30,7 @@
       <mat-icon>cloud_upload</mat-icon>
       Dateien auswählen
     </button>
-    <input type="file" (change)="onSelectFiles($event)" #fileInput multiple>
+    <input type="file" (change)="onSelectFiles($event.target.files)" #fileInput multiple>
     <div class="file-names">
       <div *ngFor="let file of files">
         {{file.name}}

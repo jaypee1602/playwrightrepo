@@ -1,8 +1,9 @@
-
 export interface BalanceSheetItem {
   name: string;
   accounts: number[];
   refObjectId: number;
-  updated?: boolean;
+  created?: string;
+  updated?: string;
   uuid?: string;
+  id: number;
 }

@@ -155,6 +155,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 />
               </button>
             </do-button>
+            
           </do-file-upload-container>
           <a
             aria-disabled="false"

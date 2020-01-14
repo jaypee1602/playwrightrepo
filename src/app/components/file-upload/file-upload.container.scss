@@ -1,0 +1,19 @@
+.dropzone {
+  height: 300px;
+  margin: 40px 20px 0 20px;
+  border: 2px dashed #1C8ADB;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropzone:hover {
+  cursor: pointer;
+  background-color: #b9dffa !important;
+  opacity: 0.8;
+}
+
+.dropzone span {
+  color: #1C8ADB;
+}
