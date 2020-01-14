@@ -1,5 +1,6 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType, ROOT_EFFECTS_INIT} from '@ngrx/effects';
+import {map, filter, tap, concatMapTo} from 'rxjs/operators';
 import * as WorkspaceActions from '../workspace/workspace.actions';
 import {EntityActions} from '@app/core/entities/';
 import * as AuthActions from '../auth/auth.actions';
@@ -8,7 +9,6 @@ import * as InfoUnitCommentActions from '@app/components/infoUnit/info-unit-comm
 import * as BankAccountingActions from '@app/features/bank-accounting/bank-accounting.actions';
 import * as UnifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import {NotificationService, StoreService} from '@app/core/services';
-import {map, filter, tap, concatMapTo} from 'rxjs/operators';
 
 @Injectable()
 export class AppEffects {

@@ -1,8 +1,8 @@
 import {createAction, props} from '@ngrx/store';
-import {Account, InformationUnit} from '@app/core/models';
+import {Account} from '@app/core/models';
 
 export const loadInformationUnits = createAction(
-  '[UnifiedProcessView] fetch Info units '
+  '[UnifiedProcessView] fetch Info units'
 );
 
 export const loadInformationUnitsSuccess = createAction(
