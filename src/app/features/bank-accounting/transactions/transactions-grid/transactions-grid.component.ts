@@ -1,5 +1,5 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {MatTableDataSource, PageEvent} from '@angular/material';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {MatPaginator, MatTableDataSource, PageEvent} from '@angular/material';
 import {SelectionModel} from '@angular/cdk/collections';
 import {Paging} from '@app/core/models';
 
@@ -44,8 +44,10 @@ export class TransactionsGridComponent implements OnInit {
     }
   ];
 
+  @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
+
   @Input() set transactions(transactions) {
-    if (transactions) {
+    if (transactions && transactions.length) {
       this.initTable(transactions);
     }
   }
@@ -83,7 +85,11 @@ export class TransactionsGridComponent implements OnInit {
 
   initTable(transactions) {
     this.dataSource = new MatTableDataSource<any>(transactions);
-    this.dataSource.filterPredicate = (transaction, filter) => transaction.paymentId === filter;
+    this.dataSource.filterPredicate = (transaction, filter) => {
+      return transaction.account.id && transaction.account.id === filter.paymentId ||
+        transaction.account.refObjectId && transaction.account.refObjectId === filter.refObjectId;
+    };
+    this.dataSource.paginator = this.paginator;
   }
 
   setPagination(length, startIndex, pageSize) {

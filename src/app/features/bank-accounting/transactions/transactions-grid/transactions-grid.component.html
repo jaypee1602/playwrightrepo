@@ -57,5 +57,6 @@
 <div class="empty-table-msg" *ngIf="!dataSource?.filteredData.length">
   No Records Found!
 </div>
-<mat-paginator [length]="length" [pageSizeOptions]="pageSizeOptions" [pageSize]="pageSize" showFirstLastButtons
-               (page)="pageEvent = onPaginationChange($event)"></mat-paginator>
+<mat-paginator [pageSizeOptions]="pageSizeOptions" showFirstLastButtons class="mat-paginator-sticky"></mat-paginator>
+<!--<mat-paginator [length]="length" [pageSizeOptions]="pageSizeOptions" [pageSize]="pageSize" showFirstLastButtons-->
+<!--               (page)="pageEvent = onPaginationChange($event)"></mat-paginator>-->

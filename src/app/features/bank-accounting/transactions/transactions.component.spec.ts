@@ -18,6 +18,8 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {CashBookDetailsModule} from '@app/features/bank-accounting/cash-book-details/cash-book-details.module';
 import {RouterModule} from '@angular/router';
 import {APP_BASE_HREF} from '@angular/common';
+import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
+import {HttpClientModule} from '@angular/common/http';
 
 describe('TransactionsComponent', () => {
   let component: TransactionsComponent;
@@ -30,6 +32,7 @@ describe('TransactionsComponent', () => {
         TransactionsGridComponent
       ],
       imports: [
+        HttpClientModule,
         RouterModule.forRoot([]),
         BrowserAnimationsModule,
         MatIconModule,
@@ -41,7 +44,8 @@ describe('TransactionsComponent', () => {
         MatInputModule,
         MatSelectModule,
         MatPaginatorModule,
-        CashBookDetailsModule
+        CashBookDetailsModule,
+        RefObjectSelectModule
       ],
       providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })

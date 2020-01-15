@@ -5,32 +5,35 @@
     </div>
     <div class="column-body has-table">
       <div class="filter">
-        <span class="filter-label">Select payment account to display transactions: </span>
+        <span>Filter transactions by </span>
         <do-payment-method-select-container
           class="inline-select"
           [selectedId]="selectedId"
+          [filterByAccountType]="accountType"
           (onSelectPaymentAccount)="onSelectPaymentAccount($event)">
         </do-payment-method-select-container>
+        or
+        <do-ref-object-select-container
+          class="inline-select"
+          [selectedId]="selectedRefObjectId"
+          (onSelectRefObject)="onSelectRefObject($event)">
+        </do-ref-object-select-container>
+        <div class="text-right" *ngIf="!isLoading && transactions?.length">
+          <small><a href (click)="clearFilters($event)">Clear filters</a></small>
+        </div>
       </div>
       <ng-container *ngIf="isPayments">
-        <div *ngIf="transactions$ | async" class="grid-holder">
+        <div class="grid-holder">
           <do-transactions-grid
             class="table-component"
-            *ngIf="isBankTransactions"
-            [transactions]="transactions$ | async"
+            *ngIf="!isLoading && transactions?.length"
+            [transactions]="transactions"
+            [filter]="filterTransactionsValues"
             [paging]="paging$ | async"
             (onPaginate)="onPaginate($event)">
           </do-transactions-grid>
-          <do-cashbook-transactions-grid
-            class="table-component"
-            *ngIf="!isBankTransactions"
-            [currency]="currency"
-            [transactions]="transactions$ | async">
-          </do-cashbook-transactions-grid>
-          <div class="loading-shade" [ngClass]="{'loading-shade-offset': isBankTransactions}" *ngIf="isLoading$ | async">
-            <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
-          </div>
         </div>
+        <mat-spinner *ngIf="isLoading" [diameter]="40" class="centered-spinner"></mat-spinner>
       </ng-container>
       <div *ngIf="!isPayments">
         Go to the <a routerLink="/settings/payment-methods" class="link">payment methods</a> page for choosing payment accounts!
