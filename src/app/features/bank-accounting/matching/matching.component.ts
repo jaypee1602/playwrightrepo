@@ -36,7 +36,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
   paymentId: number;
   isPayments = true;
   selectedId: string;
-  accountType = 'cashBook';
+  accountType = 'bankAccount';
 
   private subscription: Subscription = new Subscription();
 
@@ -55,7 +55,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
       }
     });
     const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => {
-      const filteredPayments = payments.filter(account => account.accountType !== this.accountType);
+      const filteredPayments = payments.filter(account => account.accountType === this.accountType);
       this.isPayments = !!(filteredPayments && filteredPayments.length);
       }
     ));
@@ -80,6 +80,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
   selectCategory(categoryName) {
     this.filterInfoUnitsValues = {...{categoryName}};
     this.selectedFilterCategory = categoryName;
+    this.selectedId = this.selectedId === '' ? null : '';
   }
 
   onSelectRefObject(refObject) {

@@ -1,4 +1,4 @@
-<div class="row full-height">
+<div class="row height-no-button">
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <div class="column-head">
       <h4>Belege</h4>
@@ -6,7 +6,7 @@
     <div class="column-body has-table">
       <div class="filter">
         <div>
-          <span class="filter-label">Filter Information units by Reference object or Category:</span>
+          <span class="filter-label">Filter Information units by Reference object <span *ngIf="categoriesFilterList.length">or Category</span>:</span>
           <do-ref-object-select-container
             class="inline-select"
             [selectedId]="selectedId"

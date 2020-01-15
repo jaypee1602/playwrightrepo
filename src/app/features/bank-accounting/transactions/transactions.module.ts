@@ -11,6 +11,7 @@ import {TransactionsComponent} from './transactions.component';
 import {TransactionsGridComponent} from './transactions-grid/transactions-grid.component';
 import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
 import {CashBookDetailsModule} from '@app/features/bank-accounting/cash-book-details/cash-book-details.module';
+import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 
 @NgModule({
   declarations: [
@@ -28,7 +29,8 @@ import {CashBookDetailsModule} from '@app/features/bank-accounting/cash-book-det
     MatInputModule,
     MatPaginatorModule,
     RouterModule,
-    CashBookDetailsModule
+    CashBookDetailsModule,
+    RefObjectSelectModule
   ],
   exports: [
     TransactionsComponent,

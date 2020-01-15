@@ -323,3 +323,18 @@ button.button-ml {
 .no-padding {
   padding: 0;
 }
+
+.mat-paginator-sticky {
+  bottom: 0;
+  position: sticky;
+  z-index: 10;
+  &:before {
+    content: '';
+    height: 1px;
+    width: 100%;
+    background-color: rgba(0, 0, 0, .12);
+    position: absolute;
+    left: 0;
+    top: -1px;
+  }
+}
