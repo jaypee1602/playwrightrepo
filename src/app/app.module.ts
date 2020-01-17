@@ -36,12 +36,12 @@ import {ErrorsInterceptor} from '@app/core/interceptors/errors.interceptor';
     AuthGuard,
     {
       provide: HTTP_INTERCEPTORS,
-      useClass: TokenInterceptor,
+      useClass: ErrorsInterceptor,
       multi: true
     },
     {
       provide: HTTP_INTERCEPTORS,
-      useClass: ErrorsInterceptor,
+      useClass: TokenInterceptor,
       multi: true
     }
   ],
