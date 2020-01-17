@@ -19,7 +19,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
     return next.handle(req)
       .pipe(
         catchError((err: any) => {
-          if (err instanceof HttpErrorResponse) {
+          if (err instanceof HttpErrorResponse && err.status !== 418) {
             try {
               this.notificationService.open(
                 err.error && err.error.message || err.message, 'Fail', 'snackbar-fail'
@@ -28,7 +28,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
               this.notificationService.open('An error occurred', 'Fail', 'snackbar-fail');
             }
           }
-          return of(err);
+          throw err;
         })
       );
   }
