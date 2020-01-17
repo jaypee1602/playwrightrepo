@@ -33,6 +33,10 @@ export class UtilsService {
     }
   }
 
+  filterArrayByArray(arr, arrFilter) {
+    return arr.filter(el => arrFilter.some(item => item.id === el.id));
+  }
+
   compareObjects(value, other) {
     // Get the value type
     const type = Object.prototype.toString.call(value);

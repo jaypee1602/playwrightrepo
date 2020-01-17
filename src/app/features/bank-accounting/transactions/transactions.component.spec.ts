@@ -3,6 +3,7 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 import {TransactionsComponent} from './transactions.component';
 import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
 import {
+  MatButtonModule,
   MatCheckboxModule,
   MatIconModule,
   MatInputModule,
@@ -36,6 +37,7 @@ describe('TransactionsComponent', () => {
         RouterModule.forRoot([]),
         BrowserAnimationsModule,
         MatIconModule,
+        MatButtonModule,
         MatTableModule,
         MatProgressSpinnerModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),

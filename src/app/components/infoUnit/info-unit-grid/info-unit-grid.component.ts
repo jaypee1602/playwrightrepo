@@ -2,7 +2,7 @@ import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angula
 import {SelectionModel} from '@angular/cdk/collections';
 import {MatTableDataSource} from '@angular/material';
 import {getPartnersAll} from '@app/core/entities';
-import {Subscription} from 'rxjs';
+import {Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {UtilsService} from '@app/core/services';
@@ -20,13 +20,12 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   displayedColumns = ['status', 'previewColumn', 'created', 'partner', 'category', 'refObject'];
   selection = new SelectionModel<any>(true, []);
   _isSelection = false;
+  _isDeletable = false;
   _isPreview = true;
   partners: Partner[];
+  selectedRowIndex = -1;
 
   private subscription: Subscription = new Subscription();
-
-  @Output() selectInfoUnit = new EventEmitter();
-  @Output() previewMode = new EventEmitter();
 
   @Input() selectedInformationUnit: InformationUnit;
 
@@ -46,6 +45,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
         this.dataSource.filter = '';
       }
     }
+    this.emitInfoUnits();
   }
 
   @Input() set isSelection(isSelection: boolean) {
@@ -55,12 +55,29 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     }
   }
 
+  @Input() set clearSelection(clearSelection: Subject<any>) {
+    if (clearSelection) {
+      clearSelection.subscribe(() => this.selection.clear());
+    }
+  }
+
   @Input() set isPreview(isPreview: boolean) {
     if (!isPreview) {
       this._isPreview = false;
       this.displayedColumns = ['status', 'created', 'partner', 'category', 'refObject'];
     }
   }
+
+  @Input() set isDeletable(isDeletable: boolean) {
+    if (isDeletable) {
+      this._isDeletable = true;
+      this.displayedColumns = ['status', 'created', 'partner', 'category', 'refObject', 'deleteColumn'];
+    }
+  }
+
+  @Output() selectInfoUnit = new EventEmitter();
+  @Output() previewMode = new EventEmitter();
+  @Output() onSelectInfoUnits = new EventEmitter();
 
   constructor(
     private utilsService: UtilsService,
@@ -82,6 +99,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     if (infoUnit.id !== (this.selectedInformationUnit && this.selectedInformationUnit.id)) {
       this.selectInfoUnit.emit(infoUnit);
     }
+    this.selectedRowIndex = infoUnit.id;
   }
 
   onSetPreviewMode(infoUnit: InformationUnit) {
@@ -145,6 +163,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     this.isAllSelected() ?
       this.selection.clear() :
       this.dataSource.data.forEach(row => this.selection.select(row));
+    this.emitInfoUnits();
   }
 
   /** The label for the checkbox on the passed row */
@@ -153,6 +172,21 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
       return `${this.isAllSelected() ? 'select' : 'deselect'} all`;
     }
     return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${row.position + 1}`;
+  }
+
+  toggle(row) {
+    this.selection.toggle(row);
+    this.emitInfoUnits();
+  }
+
+  deleteInfoUnit(infoUnit) {
+  }
+
+  emitInfoUnits() {
+    const infoUnitsSelected = this.selection.selected;
+    const infoUnitsFiltered = this.dataSource.filteredData;
+    const infoUnitIds = this.utilsService.filterArrayByArray(infoUnitsSelected, infoUnitsFiltered).map(item => item.id);
+    this.onSelectInfoUnits.emit(infoUnitIds);
   }
 
   ngOnDestroy() {

@@ -179,6 +179,13 @@ button:focus {
 
 .filter {
   margin-bottom: 10px;
+  position: relative;
+  padding-bottom: 22px;
+  .clear-filters {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
 }
 
 .filter-label {
@@ -337,4 +344,12 @@ button.button-ml {
     left: 0;
     top: -1px;
   }
+}
+
+.select-margin {
+  margin: 0 15px;
+}
+
+.transaction-list .filter {
+  min-height: 178px;
 }

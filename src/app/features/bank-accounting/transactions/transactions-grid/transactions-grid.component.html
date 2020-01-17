@@ -4,16 +4,16 @@
   <ng-container matColumnDef="select" *ngIf="_isSelection">
     <th mat-header-cell *matHeaderCellDef>
       <mat-checkbox (change)="$event ? masterToggle() : null"
-                    [checked]="hasValue() && isAllSelected()"
-                    [indeterminate]="hasValue() && !isAllSelected()"
+                    [checked]="selection.hasValue() && isAllSelected()"
+                    [indeterminate]="selection.hasValue() && !isAllSelected()"
                     [aria-label]="checkboxLabel()"
                     color="primary">
       </mat-checkbox>
     </th>
     <td mat-cell *matCellDef="let row">
       <mat-checkbox (click)="$event.stopPropagation()"
-                    (change) ="$event.checked ? checked(row) : unchecked(row)"
-                    [checked] ="isChecked(row)"
+                    (change)="$event ? toggle(row) : null"
+                    [checked]="selection.isSelected(row)"
                     [aria-label]="checkboxLabel(row)"
                     color="primary">
       </mat-checkbox>
@@ -47,6 +47,16 @@
           <mat-option *ngFor="let assign of assignList" [value]="assign.id">{{assign.name}}</mat-option>
         </mat-select>
       </mat-form-field>
+    </td>
+  </ng-container>
+
+  <!-- Delete Column -->
+  <ng-container matColumnDef="deleteColumn" *ngIf="_isDeletable">
+    <th mat-header-cell *matHeaderCellDef>Remove</th>
+    <td mat-cell *matCellDef="let transaction">
+      <button mat-icon-button (click)="deleteTransaction(transaction)">
+        <mat-icon>delete</mat-icon>
+      </button>
     </td>
   </ng-container>
 

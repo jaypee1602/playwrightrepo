@@ -1,7 +1,7 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable, Subscription} from 'rxjs';
+import {Observable, Subject, Subscription} from 'rxjs';
 import {getPaymentsAll} from '@app/core/entities';
 import {Paging, Transaction} from '@app/core/models';
 import {PaymentsService} from '@app/core/services';
@@ -34,6 +34,10 @@ export class TransactionsComponent implements OnInit, OnDestroy {
 
   private subscription: Subscription = new Subscription();
 
+  @Input() isSelection: boolean;
+  @Input() clearSelection: Subject<any>;
+  @Output() onSelectTransactions = new EventEmitter<any>();
+
   constructor(
     private store: Store<State>,
     private paymentsService: PaymentsService,
@@ -42,8 +46,9 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((
       payments => {
         if (payments && payments.length) {
-          this.getTransactions(payments);
-          this.isPayments = !!payments;
+          const bankPayments = payments.filter(account => account.accountType === this.accountType);
+          this.getTransactions(bankPayments);
+          this.isPayments = !!bankPayments;
         }
       }
     ));
@@ -58,12 +63,15 @@ export class TransactionsComponent implements OnInit, OnDestroy {
 
   getTransactions(payments) {
     this.isLoading = true;
-    const paymentIds = payments.filter(payment => payment.accountType === 'bankAccount').map(payment => payment.id);
+    const paymentIds = payments.map(payment => payment.id);
     const transactionsSubscription = this.paymentsService.getTransactions(paymentIds).subscribe(
       data => {
         this.isLoading = false;
         const transactionsArrays = data.map(item => item.transactions);
         this.transactions = [].concat.apply([], transactionsArrays);
+        // TODO: remove this two lines when import bank API will work correct
+        this.transactions[0].account.id = 1;
+        this.transactions[2].account.refObjectId = 1;
         this.store.dispatch(TransactionsActions.TransactionsLoadSuccess({transactions: this.transactions, paging: null}));
       }
     );
