@@ -1,7 +1,9 @@
-.mat-progress-spinner {
-  margin-top: 20px;
+:host {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
-.inline-select {
-  margin: 0 15px;
+.mat-progress-spinner {
+  margin-top: 20px;
 }

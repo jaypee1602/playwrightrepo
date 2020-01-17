@@ -5,8 +5,9 @@ import {
   MatIconModule,
   MatProgressSpinnerModule,
   MatTableModule,
-  MatCheckboxModule, MatSelectModule, MatInputModule, MatPaginatorModule
+  MatCheckboxModule, MatSelectModule, MatInputModule, MatPaginatorModule, MatButtonModule
 } from '@angular/material';
+import {TransactionsContainer} from './transactions.container';
 import {TransactionsComponent} from './transactions.component';
 import {TransactionsGridComponent} from './transactions-grid/transactions-grid.component';
 import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
@@ -15,6 +16,7 @@ import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-objec
 
 @NgModule({
   declarations: [
+    TransactionsContainer,
     TransactionsComponent,
     TransactionsGridComponent
   ],
@@ -22,6 +24,7 @@ import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-objec
     CommonModule,
     MatTableModule,
     MatIconModule,
+    MatButtonModule,
     MatCheckboxModule,
     MatProgressSpinnerModule,
     PaymentMethodSelectModule,

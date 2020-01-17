@@ -1,43 +1,37 @@
-<div class="row full-height">
-  <div class="col-sm-12 col-md-12 col-lg-12 column">
-    <div class="column-head">
-      <h4>Transaktionen</h4>
-    </div>
-    <div class="column-body has-table">
-      <div class="filter">
-        <span>Filter transactions by </span>
-        <do-payment-method-select-container
-          class="inline-select"
-          [selectedId]="selectedId"
-          [filterByAccountType]="accountType"
-          (onSelectPaymentAccount)="onSelectPaymentAccount($event)">
-        </do-payment-method-select-container>
-        or
-        <do-ref-object-select-container
-          class="inline-select"
-          [selectedId]="selectedRefObjectId"
-          (onSelectRefObject)="onSelectRefObject($event)">
-        </do-ref-object-select-container>
-        <div class="text-right" *ngIf="!isLoading && transactions?.length">
-          <small><a href (click)="clearFilters($event)">Clear filters</a></small>
-        </div>
-      </div>
-      <ng-container *ngIf="isPayments">
-        <div class="grid-holder">
-          <do-transactions-grid
-            class="table-component"
-            *ngIf="!isLoading && transactions?.length"
-            [transactions]="transactions"
-            [filter]="filterTransactionsValues"
-            [paging]="paging$ | async"
-            (onPaginate)="onPaginate($event)">
-          </do-transactions-grid>
-        </div>
-        <mat-spinner *ngIf="isLoading" [diameter]="40" class="centered-spinner"></mat-spinner>
-      </ng-container>
-      <div *ngIf="!isPayments">
-        Go to the <a routerLink="/settings/payment-methods" class="link">payment methods</a> page for choosing payment accounts!
-      </div>
-    </div>
+<div class="filter">
+  <span>Filter transactions by </span>
+  <do-payment-method-select-container
+    class="inline-select select-margin"
+    [selectedId]="selectedId"
+    [filterByAccountType]="accountType"
+    (onSelectPaymentAccount)="onSelectPaymentAccount($event)">
+  </do-payment-method-select-container>
+  or
+  <do-ref-object-select-container
+    class="inline-select select-margin"
+    [selectedId]="selectedRefObjectId"
+    (onSelectRefObject)="onSelectRefObject($event)">
+  </do-ref-object-select-container>
+  <div class="text-right clear-filters" *ngIf="!isLoading && transactions?.length">
+    <small><a href (click)="clearFilters($event)">Clear filters</a></small>
   </div>
+</div>
+<ng-container *ngIf="isPayments">
+  <div class="grid-holder">
+    <do-transactions-grid
+      class="table-component"
+      *ngIf="!isLoading && transactions?.length"
+      [transactions]="transactions"
+      [isSelection]="isSelection"
+      [filter]="filterTransactionsValues"
+      [paging]="paging$ | async"
+      [clearSelection]="clearSelection"
+      (onPaginate)="onPaginate($event)"
+      (onSelectTransactions)="onSelectTransactions.emit($event)">
+    </do-transactions-grid>
+  </div>
+  <mat-spinner *ngIf="isLoading" [diameter]="40" class="centered-spinner"></mat-spinner>
+</ng-container>
+<div *ngIf="!isPayments">
+  Go to the <a routerLink="/settings/payment-methods" class="link">payment methods</a> page for choosing payment accounts!
 </div>

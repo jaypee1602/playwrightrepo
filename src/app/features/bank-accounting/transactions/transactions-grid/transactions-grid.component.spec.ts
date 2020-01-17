@@ -1,7 +1,7 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {TransactionsGridComponent} from './transactions-grid.component';
-import {MatCheckboxModule, MatPaginatorModule, MatSelectModule, MatTableModule} from '@angular/material';
+import {MatCheckboxModule, MatIconModule, MatPaginatorModule, MatSelectModule, MatTableModule} from '@angular/material';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 
 describe('TransactionsGridComponent', () => {
@@ -14,6 +14,7 @@ describe('TransactionsGridComponent', () => {
       imports: [
         BrowserAnimationsModule,
         MatTableModule,
+        MatIconModule,
         MatCheckboxModule,
         MatSelectModule,
         MatPaginatorModule

@@ -19,11 +19,13 @@
     </mat-checkbox>
   </div>
 
-  <do-payment-method-select-container
-    (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
-    [disabled]="!(prePaid && !!selectedRefObject)"
-    tooltip="Um es zu aktivieren, wähle 'Bezugsobject' und aktiviere das 'bezahlt'"
-  ></do-payment-method-select-container>
+  <div [matTooltip]="!(prePaid && !!selectedRefObject) ? 'Um es zu aktivieren, wähle \'Bezugsobject\' und aktiviere das \'bezahlt': ''">
+    <do-payment-method-select-container
+      (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
+      [disabled]="!(prePaid && !!selectedRefObject)"
+    ></do-payment-method-select-container>
+  </div>
+
 
   <div class="upload-block">
     <button mat-raised-button color="primary" (click)="fileInput.click()">

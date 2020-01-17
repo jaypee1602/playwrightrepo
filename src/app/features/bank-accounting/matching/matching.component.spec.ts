@@ -15,6 +15,9 @@ import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {CashBookDetailsModule} from '@app/features/bank-accounting/cash-book-details/cash-book-details.module';
+import {HttpClientModule} from '@angular/common/http';
+import {RouterModule} from '@angular/router';
+import {APP_BASE_HREF} from '@angular/common';
 
 describe('MatchingComponent', () => {
   let component: MatchingComponent;
@@ -26,6 +29,8 @@ describe('MatchingComponent', () => {
         MatchingComponent
       ],
       imports: [
+        HttpClientModule,
+        RouterModule.forRoot([]),
         BrowserAnimationsModule,
         MatChipsModule,
         MatBadgeModule,
@@ -37,7 +42,8 @@ describe('MatchingComponent', () => {
         InfoUnitGridModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         CashBookDetailsModule
-      ]
+      ],
+      providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })
       .compileComponents();
   }));
