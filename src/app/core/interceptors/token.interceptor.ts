@@ -72,7 +72,10 @@ export class TokenInterceptor implements HttpInterceptor {
             console.error(err);
 
             // FIXME: handle expired tokens?
-            if (err.status === 401 || (err.status === 403 && err.error.message === 'Token expired')) {
+            if (
+              err.status === 401 ||
+              (err.status === 403 && (err.error.message === 'Token expired' || err.error.message === 'No such token'))
+            ) {
               this.storeService.remove();
               this.router.navigate([routesList.login]).then(() => window.location.reload());
               // TODO: refresh token
