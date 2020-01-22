@@ -1,5 +1,5 @@
 ## `v0.2.0`
-- Vasyl  10:42 AM
+
 - Removed editing shake animation on dashboard
 - Updated infoUnits table columns in 'upv' page
 - Disable "Weiter" buttons depending on status
@@ -18,6 +18,7 @@
 
 
 ## `v0.1.0`
+
 - Added a Spectator for unit tests
 - Added basic snapshots testing for components
 - Added saving for 'Detailerfassung' fields on 'Vorerfassung' button click
