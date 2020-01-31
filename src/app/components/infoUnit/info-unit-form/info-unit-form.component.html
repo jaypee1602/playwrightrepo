@@ -1,9 +1,9 @@
-<ng-container *ngIf="_infoUnit">
+<ng-container *ngIf="_infoUnit || isMultipleForm">
 
-  <do-info-unit-status-stepper [status]="_infoUnit.status"></do-info-unit-status-stepper>
+  <do-info-unit-status-stepper *ngIf="!isMultipleForm" [status]="_infoUnit.status"></do-info-unit-status-stepper>
 
   <mat-expansion-panel
-    [expanded]="preRegistrationPanelState"
+    [expanded]="preRegistrationPanelState || isMultipleForm"
     (opened)="preRegistrationPanelState = true"
     (closed)="preRegistrationPanelState = false">
     <mat-expansion-panel-header collapsedHeight="*" expandedHeight="40px">
@@ -30,8 +30,10 @@
             </div>
           </div>
         </div>
-        <button mat-raised-button (click)="proceed(100)" color="primary"
-                [disabled]="_infoUnit.status >= 100 || checkValidation(formGroup100)">
+        <button
+          *ngIf="!isMultipleForm"
+          mat-raised-button (click)="proceed(100)" color="primary"
+          [disabled]="_infoUnit.status >= 100 || checkValidation(formGroup100)">
           Weiter
         </button>
       </div>
@@ -46,7 +48,7 @@
   </mat-expansion-panel>
 
   <mat-expansion-panel
-    [expanded]="partnerPanelState"
+    [expanded]="partnerPanelState || isMultipleForm"
     (opened)="partnerPanelState = true"
     (closed)="partnerPanelState = false">
     <mat-expansion-panel-header>
@@ -70,8 +72,10 @@
             <mat-icon>add</mat-icon>
           </button>
         </div>
-        <button mat-raised-button (click)="proceed(150)" color="primary"
-                [disabled]="_infoUnit.status >= 150 || checkValidation(formGroup150)">
+        <button
+          *ngIf="!isMultipleForm"
+          mat-raised-button (click)="proceed(150)" color="primary"
+          [disabled]="_infoUnit.status >= 150 || checkValidation(formGroup150)">
           Weiter
         </button>
       </mat-panel-title>
@@ -83,7 +87,7 @@
   </mat-expansion-panel>
 
   <mat-expansion-panel
-    [expanded]="detailsRegistrationPanelState"
+    [expanded]="detailsRegistrationPanelState || isMultipleForm"
     (opened)="detailsRegistrationPanelState = true"
     (closed)="detailsRegistrationPanelState = false">
     <mat-expansion-panel-header collapsedHeight="*" expandedHeight="40px">
@@ -139,8 +143,10 @@
             </div>
           </div>
         </div>
-        <button mat-raised-button (click)="proceed(200)" color="primary"
-                [disabled]="_infoUnit.status >= 200 || checkValidation(formGroup200)">
+        <button
+          *ngIf="!isMultipleForm"
+          mat-raised-button (click)="proceed(200)" color="primary"
+          [disabled]="_infoUnit.status >= 200 || checkValidation(formGroup200)">
           Weiter
         </button>
       </div>
@@ -165,7 +171,7 @@
     </div>
   </mat-expansion-panel>
 
-  <mat-expansion-panel [hideToggle]="true" class="panel-no-toggle">
+  <mat-expansion-panel *ngIf="!isMultipleForm" [hideToggle]="true" class="panel-no-toggle">
     <mat-expansion-panel-header>
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5>Bankdaten</h5>

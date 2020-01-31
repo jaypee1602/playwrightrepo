@@ -10,14 +10,14 @@ import {InformationUnit} from '@app/core/models';
 })
 export class InfoUnitPauseContainer implements OnInit {
 
-  _infoUnit: InformationUnit;
-  isPaused: boolean;
+  _infoUnits: InformationUnit[] = [];
+  isPaused = false;
 
-  @Input() set infoUnit(infoUnit: InformationUnit) {
-    if (infoUnit) {
-      this._infoUnit = infoUnit;
-      this.isPaused = infoUnit.isPaused;
+  @Input() set infoUnits(infoUnits: InformationUnit[]) {
+    if (infoUnits.length === 1) {
+      this.isPaused = infoUnits[0].isPaused;
     }
+    this._infoUnits = infoUnits;
   }
 
   constructor(
@@ -33,7 +33,7 @@ export class InfoUnitPauseContainer implements OnInit {
   openDialog() {
 
     if (this.isPaused) {
-      this.infoUnitService.save({id: this._infoUnit.id, isPaused: false}).subscribe(
+      this.infoUnitService.save({id: this._infoUnits[0].id, isPaused: false}).subscribe(
         () => {
         },
         error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
@@ -49,13 +49,15 @@ export class InfoUnitPauseContainer implements OnInit {
     // Used nesting subscription for handling next action after error request
     dialogRef.componentInstance.onSaveClick.subscribe(
       ({note}) => {
-        this.infoUnitService.save({id: this._infoUnit.id, note, isPaused: true}).subscribe(
-          () => {
-            dialogRef.componentInstance.onSaveClick.unsubscribe();
-            return dialogRef.close();
-          },
-          error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
-        );
+        this._infoUnits.forEach((infoUnit) => {
+          this.infoUnitService.save({id: infoUnit.id, note, isPaused: true}).subscribe(
+            () => {
+              dialogRef.componentInstance.onSaveClick.unsubscribe();
+              return dialogRef.close();
+            },
+            error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
+          );
+        });
       },
     );
   }

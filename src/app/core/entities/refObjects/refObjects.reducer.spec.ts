@@ -1,6 +1,6 @@
 import {RefObjectsReducer, initialState} from './refObjects.reducer';
-import {RefObjActions} from './refObjects.actions';
-import {generateMockRefObject, generateMockRefObjects, RefObject} from '@app/core/models';
+import {loadBookingAccounts, loadBookingAccountsSuccess, RefObjActions} from './refObjects.actions';
+import {generateMockAccounts, generateMockRefObject, generateMockRefObjects, RefObject} from '@app/core/models';
 
 describe('RefObject Reducer', () => {
 
@@ -12,6 +12,7 @@ describe('RefObject Reducer', () => {
     lastName: 'lastName'
   };
   const id = refObject.id;
+  const accounts = generateMockAccounts();
 
   describe('unknown action', () => {
     it('should return the previous state', () => {
@@ -132,6 +133,42 @@ describe('RefObject Reducer', () => {
         entities: {},
         ids: [],
         isLoading: false
+      });
+    });
+  });
+
+  describe('[RefObjects API] Fetch Booking Accounts', () => {
+    it('should toggle bookingAccountsLoading in state', () => {
+      const state = RefObjectsReducer(initialState, RefObjActions.CreateRefObjectSuccess({refObject}));
+      const action = loadBookingAccounts({refObjectId: 1});
+      const result = RefObjectsReducer(state, action);
+
+      expect(result).toEqual({
+        ...initialState,
+        entities: {
+          [refObject.id]: refObject
+        },
+        ids: [refObject.id],
+        bookingAccountsLoading: true
+      });
+    });
+  });
+
+  describe('[RefObjects API] Fetch Booking Accounts Successfully', () => {
+    it('should add accounts to state', () => {
+      const action = loadBookingAccountsSuccess({refObjectId: 11565, accounts});
+      const state = RefObjectsReducer(initialState, RefObjActions.CreateRefObjectSuccess({refObject}));
+      const result = RefObjectsReducer(state, action);
+      const newRefObj = {...refObject};
+      newRefObj.bookingAccounts = accounts;
+
+      expect(result).toEqual({
+        ...initialState,
+        entities: {
+          [refObject.id]: newRefObj
+        },
+        ids: [refObject.id],
+        bookingAccountsLoading: false
       });
     });
   });

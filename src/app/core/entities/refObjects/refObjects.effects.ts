@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {catchError, concatMap, map, switchMap} from 'rxjs/operators';
+import {catchError, concatMap, map, mergeMap, switchMap} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {ApiService} from '@app/core/services/api.service';
 import {RefObjActions} from './refObjects.actions';
@@ -43,6 +43,14 @@ export class RefObjEffects {
     map(refObjects => RefObjActions.RefObjLoadSuccess({refObjects})),
     catchError(error => of(RefObjActions.RefObjLoadFail({error}))))
   );
+
+  getBookingAccountsByRefObjectId$ = createEffect(() => this.actions$.pipe(
+    ofType(RefObjActions.loadBookingAccounts),
+    mergeMap(({refObjectId}) => this.apiService.getAccountsByRefObjectId(refObjectId, {size: 2000}).pipe(
+      map(({accounts}) => RefObjActions.loadBookingAccountsSuccess({refObjectId, accounts})),
+      catchError(error => of(RefObjActions.loadBookingAccountsFail({error})))
+    ))
+  ));
 
   constructor(
     private actions$: Actions,

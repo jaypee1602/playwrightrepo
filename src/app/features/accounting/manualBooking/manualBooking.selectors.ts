@@ -1,5 +1,6 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 import { ManualBookingState } from './manualBooking.reducer';
+import {getRefObjectById} from '@app/core/entities';
 
 export const getManualBookingState = createFeatureSelector<ManualBookingState>(
   'manualBooking'
@@ -15,14 +16,9 @@ export const getIsCreating = createSelector(
   state => state.isCreating
 );
 
-export const getIsLoadingAccounts = createSelector(
-  getManualBookingState,
-  state => state.isLoadingAccounts
-);
-
-export const getAccounts = createSelector(
-  getManualBookingState,
-  state => state.accounts
+export const getBookingAccounts = createSelector(
+  (state, {id}) => getRefObjectById(state, {id}),
+  state => state.bookingAccounts && state.bookingAccounts.filter(account => !!account.upvAccount)
 );
 
 export const getErrorMessage = createSelector(

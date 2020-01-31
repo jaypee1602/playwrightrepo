@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType, ROOT_EFFECTS_INIT} from '@ngrx/effects';
-import {map, filter, tap, concatMapTo} from 'rxjs/operators';
+import {map, filter, tap, concatMapTo, concatMap} from 'rxjs/operators';
 import * as WorkspaceActions from '../workspace/workspace.actions';
 import {EntityActions} from '@app/core/entities/';
 import * as AuthActions from '../auth/auth.actions';
@@ -9,6 +9,7 @@ import * as InfoUnitCommentActions from '@app/components/infoUnit/info-unit-comm
 import * as BankAccountingActions from '@app/features/bank-accounting/bank-accounting.actions';
 import * as UnifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import {NotificationService, StoreService} from '@app/core/services';
+import {RefObjActions} from '@app/core/entities/refObjects';
 
 @Injectable()
 export class AppEffects {
@@ -31,6 +32,13 @@ export class AppEffects {
     ofType(WorkspaceActions.loadWorkspaceSuccess),
     map(() => EntityActions.RefObjActions.RefObjLoad())));
 
+  appLoadBookingAccounts$ = createEffect(() => this.actions$.pipe(
+    ofType(RefObjActions.RefObjLoadSuccess),
+    concatMap(({refObjects}) => refObjects.map(
+      refObject => EntityActions.RefObjActions.loadBookingAccounts({refObjectId: refObject.id}))
+    )
+  ));
+
   appSuccessNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(
       FileUploadActions.uploadFilesSuccess, EntityActions.PartnersActions.DeletePartnerSuccess,
@@ -46,7 +54,6 @@ export class AppEffects {
       EntityActions.PartnersActions.UpsertPartnerFail,
       EntityActions.PartnersActions.DeletePartnerFail,
       BankAccountingActions.createMatchingFail,
-      UnifiedProcessViewActions.loadAccountsFail,
       InfoUnitCommentActions.infoUnitCommentAddError,
       EntityActions.RefObjActions.DeleteRefObjectFail,
       EntityActions.CashBooksActions.UpsertCashBookFail,

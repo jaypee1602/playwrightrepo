@@ -4,19 +4,15 @@ import { Account, JournalEntry } from '@app/core/models';
 
 export interface ManualBookingState {
   isLoading: boolean;
-  isLoadingAccounts: boolean;
   isCreating: boolean;
   errorMessage: any;
-  accounts: Account[];
   journalEntries: JournalEntry[];
 }
 
 export const initialState: ManualBookingState = {
   isLoading: false,
-  isLoadingAccounts: false,
   isCreating: false,
   errorMessage: null,
-  accounts: [],
   journalEntries: [],
 };
 
@@ -25,13 +21,6 @@ const manualBookingReducer = createReducer(
   on(actions.addManualBooking, state => ({...state, errorMessage: null, isCreating: true})),
   on(actions.addManualBookingSuccess, state => ({...state, errorMessage: null, isCreating: false})),
   on(actions.addManualBookingError, (state, { error }) => ({...state, errorMessage: error, isCreating: false})),
-  on(actions.getAccountsByRefObject, state => ({...state, errorMessage: null, accounts: [], isLoadingAccounts: true})),
-  on(actions.getAccountsByRefObjectSuccess, (state, { accounts }) => ({
-    ...state,
-    accounts: accounts.filter(account => !!account.upvAccount),
-    isLoadingAccounts: false
-  })),
-  on(actions.getAccountsByRefObjectError, (state, { error }) => ({...state, errorMessage: error, isLoadingAccounts: false})),
   on(actions.getJournalEntriesByRefObjectSuccess, (state, { journalEntries }) => ({...state, journalEntries, isLoading: false})),
   on(actions.deleteJournalEntryByIdSuccess, (state, { entryId }) => ({
     ...state,

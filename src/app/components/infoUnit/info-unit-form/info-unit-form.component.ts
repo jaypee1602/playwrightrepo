@@ -11,6 +11,7 @@ import {InfoUnitService} from '@app/core/services';
 export class InfoUnitFormComponent implements OnInit {
 
   _infoUnit: InformationUnit;
+  isMultipleForm = false;
   formGroup: FormGroup;
   formGroup100: FormGroup;
   formGroup150: FormGroup;
@@ -37,20 +38,24 @@ export class InfoUnitFormComponent implements OnInit {
   ];
 
   @Input()
-  set informationUnit(infoUnit: InformationUnit) {
-    if (infoUnit) {
+  set informationUnits(infoUnits: InformationUnit[]) {
+    if (infoUnits.length > 1) {
+      this.isMultipleForm = true;
       this.createInitialForm();
-      this._infoUnit = infoUnit;
-      this.updateForm(infoUnit);
-      this.checkInfoUnitStatus(infoUnit.status);
+    } else {
+      this.isMultipleForm = false;
+      this.createInitialForm();
+      this._infoUnit = infoUnits[0];
+      this.updateForm(infoUnits[0]);
+      this.checkInfoUnitStatus(infoUnits[0].status);
       this.totalNetto = null;
-      this.isBookingIds = !!infoUnit.accounting.bookingIds.length;
+      this.isBookingIds = !!infoUnits[0].accounting.bookingIds.length;
       this.isJournalEntries = false;
     }
   }
 
   @Input() set journalEntries(journalEntries: any) {
-    if (journalEntries) {
+    if (journalEntries && this.isMultipleForm === false) {
       this.setAccountingData(journalEntries);
       this.isJournalEntries = true;
     } else {
@@ -200,6 +205,17 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   getJournalEntries() {
+    if (this.isMultipleForm && this.formGroup200.dirty) {
+      this.validateAllFormFields(this.formGroup150);
+      if (this.formGroup150.valid) {
+        return this.getJournalEntriesFormData();
+      }
+    } else {
+      return this.getJournalEntriesFormData();
+    }
+  }
+
+  getJournalEntriesFormData() {
     const partnerId = this.formGroup150.get('partnerId').value;
     return {
       value: this.getAccountingData(this.formGroup200.value, partnerId),

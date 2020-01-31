@@ -17,9 +17,10 @@ import {
   DeleteRefObjectFail,
   UpdateRefObject,
   UpdateRefObjectSuccess,
-  UpdateRefObjectFail
+  UpdateRefObjectFail, loadBookingAccounts, loadBookingAccountsSuccess, loadBookingAccountsFail
 } from './refObjects.actions';
 import {RefObject, generateMockRefObjects, generateMockRefObject} from '@app/core/models/refObject.model';
+import {generateMockAccounts} from '@app/core/models';
 
 
 describe('RefObjEffects', () => {
@@ -29,6 +30,7 @@ describe('RefObjEffects', () => {
   let effects: RefObjEffects;
 
   const error = new Error('some error') as any;
+  const accounts = generateMockAccounts();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -190,6 +192,32 @@ describe('RefObjEffects', () => {
       apiService.getAllRefObjects = jest.fn(() => response);
 
       expect(effects.loadRefObjectAfterAction$).toBeObservable(expected);
+    });
+  });
+
+  describe('getBookingAccountsByRefObjectId', () => {
+    it('should return an loadBookingAccountsSuccess action, with accounts, on success', () => {
+      const action = loadBookingAccounts({refObjectId: 1});
+      const outcome = loadBookingAccountsSuccess({refObjectId: 1, accounts});
+
+      actions$ = hot('-a---', {a: action});
+      const response = cold('-a|', {a: {accounts}});
+      const expected = cold('--b', {b: outcome});
+      apiService.getAccountsByRefObjectId = jest.fn(() => response);
+
+      expect(effects.getBookingAccountsByRefObjectId$).toBeObservable(expected);
+    });
+
+    it('should return an loadBookingAccountsFail action, with an error, on failure', () => {
+      const action = loadBookingAccounts({refObjectId: 1});
+      const outcome = loadBookingAccountsFail({error});
+
+      actions$ = hot('-a', {a: action});
+      const response = cold('-#|', {}, error);
+      const expected = cold('--b', {b: outcome});
+      apiService.getAccountsByRefObjectId = jest.fn(() => response);
+
+      expect(effects.getBookingAccountsByRefObjectId$).toBeObservable(expected);
     });
   });
 });

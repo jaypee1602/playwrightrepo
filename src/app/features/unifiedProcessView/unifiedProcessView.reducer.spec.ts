@@ -7,9 +7,6 @@ import {
   loadJournalEntriesSuccess,
   clearJournalEntries,
   deleteJournalEntry,
-  loadAccounts,
-  loadAccountsSuccess,
-  clearAccounts,
   setCopyDetailsForm,
   clearCopyDetailsForm
 } from './unifiedProcessView.actions';
@@ -91,7 +88,7 @@ describe('unifiedProcessView Reducer', () => {
 
   describe('[UnifiedProcessView] Fetch Journal Entries Successfully', () => {
     it('should add journalEntries to state', () => {
-      const action = loadJournalEntriesSuccess({journalEntries});
+      const action = loadJournalEntriesSuccess({infoUnitId: 1, journalEntries});
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
@@ -116,7 +113,7 @@ describe('unifiedProcessView Reducer', () => {
   describe('[UnifiedProcessView] Delete Journal Entry', () => {
     it('should remove id from state', () => {
       const action = deleteJournalEntry({entryId, infoUnitId: 1});
-      const state = reducer(initialState, loadJournalEntriesSuccess({journalEntries}));
+      const state = reducer(initialState, loadJournalEntriesSuccess({infoUnitId: 1, journalEntries}));
       expect(state).toEqual({
         ...initialState,
         journalEntries
@@ -126,45 +123,6 @@ describe('unifiedProcessView Reducer', () => {
       expect(result).toEqual({
         ...state,
         journalEntries: state.journalEntries.filter(entry => entry.id !== entryId)
-      });
-    });
-  });
-
-  describe('[UnifiedProcessView] Fetch Accounts', () => {
-    it('should toggle isLoadingAccounts in state', () => {
-      const action = loadAccounts({refObjectId: 1});
-      const result = reducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        accounts: [],
-        isLoadingAccounts: true
-      });
-    });
-  });
-
-  describe('[UnifiedProcessView] Fetch Accounts Successfully', () => {
-    it('should add accounts to state', () => {
-      const action = loadAccountsSuccess({accounts});
-      const result = reducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        accounts: accounts.filter(account => !!account.upvAccount),
-        isLoadingAccounts: false
-      });
-    });
-  });
-
-  describe('[UnifiedProcessView] Clear Accounts', () => {
-    it('should clear accounts in state', () => {
-      const action = clearAccounts();
-      const result = reducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        accounts: [],
-        isLoadingAccounts: false
       });
     });
   });

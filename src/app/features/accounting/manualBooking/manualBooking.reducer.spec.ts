@@ -3,9 +3,6 @@ import {
   addManualBooking,
   addManualBookingSuccess,
   addManualBookingError,
-  getAccountsByRefObject,
-  getAccountsByRefObjectSuccess,
-  getAccountsByRefObjectError,
   getJournalEntriesByRefObjectSuccess,
   deleteJournalEntryByIdSuccess,
   getJournalEntriesByRefObjectError
@@ -66,46 +63,6 @@ describe('ManualBooking Reducer', () => {
         ...initialState,
         errorMessage: error,
         isCreating: false
-      });
-    });
-  });
-
-  describe('[manualBooking] get accounts on ref object select', () => {
-    it('should toggle isLoadingAccounts in state, clear accounts', () => {
-      const action = getAccountsByRefObject({refObjectId});
-      const result = reducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        errorMessage: null,
-        accounts: [],
-        isLoadingAccounts: true
-      });
-    });
-  });
-
-  describe('[manualBooking] get accounts on ref object select success', () => {
-    it('should toggle isLoadingAccounts in state, add accounts', () => {
-      const action = getAccountsByRefObjectSuccess({accounts});
-      const result = reducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        accounts: accounts.filter(account => !!account.upvAccount),
-        isLoadingAccounts: false
-      });
-    });
-  });
-
-  describe('[manualBooking] get accounts on ref object select error', () => {
-    it('should toggle isLoadingAccounts in state', () => {
-      const action = getAccountsByRefObjectError({error});
-      const result = reducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        errorMessage: error,
-        isLoadingAccounts: false
       });
     });
   });

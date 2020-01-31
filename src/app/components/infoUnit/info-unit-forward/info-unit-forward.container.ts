@@ -10,7 +10,7 @@ import {ForwardDialogComponent} from './forward-dialog/forward-dialog.component'
 })
 export class InfoUnitForwardContainer implements OnInit {
 
-  @Input() infoUnit: InformationUnit;
+  @Input() infoUnits: InformationUnit[];
 
   constructor(
     private dialog: MatDialog,
@@ -31,13 +31,15 @@ export class InfoUnitForwardContainer implements OnInit {
     // Used nesting subscription for handling next action after error request
     dialogRef.componentInstance.onSaveClick.subscribe(
       ({note, processingUserIds}) => {
-        this.infoUnitService.save({id: this.infoUnit.id, note, processingUserIds}).subscribe(
-          () => {
-            dialogRef.componentInstance.onSaveClick.unsubscribe();
-            return dialogRef.close();
-          },
-          error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
-        );
+        this.infoUnits.forEach((infoUnit) => {
+          this.infoUnitService.save({id: infoUnit.id, note, processingUserIds}).subscribe(
+            () => {
+              dialogRef.componentInstance.onSaveClick.unsubscribe();
+              return dialogRef.close();
+            },
+            error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
+          );
+        });
       },
     );
   }

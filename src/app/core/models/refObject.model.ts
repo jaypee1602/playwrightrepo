@@ -1,3 +1,5 @@
+import {Account} from '@app/core/models/account.model';
+
 export enum NodeTypeIds {
   RefRoot = 'REF_ROOT',
   RefEnterprise = 'REF_ENTERPRISE',
@@ -42,6 +44,7 @@ export interface RefObject {
   registeredOffice?: string;
   formOfOrganisation?: string;
   deductibleInputVAT?: boolean;
+  bookingAccounts?: Account[];
 }
 
 export function generateMockRefObjects(): RefObject[] {

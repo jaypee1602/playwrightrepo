@@ -45,18 +45,3 @@ export const getJournalEntriesByRefObjectError = createAction(
   '[manualBooking] get journal entries on ref object select error',
   props<{ error: any }>()
 );
-
-export const getAccountsByRefObject = createAction(
-  '[manualBooking] get accounts on ref object select',
-  props<{ refObjectId: number }>()
-);
-
-export const getAccountsByRefObjectSuccess = createAction(
-  '[manualBooking] get accounts on ref object select success',
-  props<{ accounts: Account[] }>()
-);
-
-export const getAccountsByRefObjectError = createAction(
-  '[manualBooking] get accounts on ref object select error',
-  props<{ error: any }>()
-);

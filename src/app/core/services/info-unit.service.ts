@@ -65,25 +65,35 @@ export class InfoUnitService {
       });
       const journalEntryIds = filteredJournalEntries.filter(item => item.id).map(item => item.id);
       if (journalEntryIds && journalEntryIds.length) {
-        return this.deleteJournalEntries(infoUnit.id, journalEntryIds).pipe(
+        return this.deleteJournalEntries(journalEntryIds).pipe(
           concatMap(() => this.createJournalEntries(infoUnit.id, filteredJournalEntries).pipe(
-            concatMap(() => this.save({...infoUnit, partnerId, status}))
+            concatMap(() => {
+              return this.save({...infoUnit, partnerId, status});
+            })
           ))
         );
       } else {
-        return this.createJournalEntries(infoUnit.id, filteredJournalEntries).pipe(
-          concatMap(() => this.save({...infoUnit, partnerId, status}))
-        );
+        if (filteredJournalEntries && filteredJournalEntries.length > 0) {
+          return this.createJournalEntries(infoUnit.id, filteredJournalEntries).pipe(
+            concatMap(() => {
+              return this.save({...infoUnit, partnerId, status});
+            })
+          );
+        } else {
+          return this.save({...infoUnit, partnerId, status});
+        }
       }
     } else {
       return this.save({...infoUnit, partnerId, status});
     }
   }
 
-  delete({id}) {
-    const api$ = this.apiService.deleteInfoUnit(id).pipe(share());
-    api$.subscribe(() => this.store.dispatch(InfoUnitsActions.InfoUnitDelete({id})));
-    return api$;
+  deleteMultiple(infoUnits) {
+    infoUnits.forEach((infoUnit) => {
+      const api$ = this.apiService.deleteInfoUnit(infoUnit.id).pipe(share());
+      api$.subscribe(() => this.store.dispatch(InfoUnitsActions.InfoUnitDelete({id: infoUnit.id})));
+      return api$;
+    });
   }
 
   deleteJournalEntry(entryId, infoUnitId?) {
@@ -92,8 +102,8 @@ export class InfoUnitService {
     return api$;
   }
 
-  deleteJournalEntries(infoUnitId, entryIds) {
-    return this.apiService.deleteJournalEntries(infoUnitId, entryIds);
+  deleteJournalEntries(entryIds) {
+    return this.apiService.deleteJournalEntries(entryIds);
   }
 
   saveInfoUnits(infoUnitIds, fields) {
