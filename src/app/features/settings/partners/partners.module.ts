@@ -4,7 +4,7 @@ import {
   MatButtonModule,
   MatIconModule,
   MatInputModule,
-  MatProgressSpinnerModule,
+  MatProgressSpinnerModule, MatSortModule,
   MatTableModule
 } from '@angular/material';
 import {PartnersComponent} from './partners.component';
@@ -29,7 +29,8 @@ import {ReactiveFormsModule} from '@angular/forms';
     MatIconModule,
     MatProgressSpinnerModule,
     CardViewModule,
-    PartnerFieldsModule
+    PartnerFieldsModule,
+    MatSortModule
   ],
   exports: [
     PartnersComponent

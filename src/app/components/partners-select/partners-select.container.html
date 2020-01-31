@@ -2,6 +2,10 @@
   [selectedId]="selectedId"
   [isLoading]="isLoading$ | async"
   [partners]="partners"
+  [title]="title"
+  [isEmptyValue]="isEmptyValue"
+  [multiple]="multiple"
   (onSelect)="onSelect.emit($event)"
+  [openChanges]="openChanges"
   [formGroup]="_formGroup">
 </do-partners-select>

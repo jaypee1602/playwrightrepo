@@ -1,5 +1,5 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {MatTableDataSource} from '@angular/material';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {MatSort, MatTableDataSource} from '@angular/material';
 
 @Component({
   selector: 'do-payment-grid',
@@ -19,8 +19,20 @@ export class PaymentsGridComponent implements OnInit {
     }
   }
 
+  @Input() set filter(filterValue) {
+    if (filterValue) {
+      this.dataSource.filter = filterValue;
+    } else {
+      if (this.dataSource) {
+        this.dataSource.filter = '';
+      }
+    }
+  }
+
   @Output() onSelectPaymentForEdit = new EventEmitter<any>();
   @Output() onDeletePayment = new EventEmitter<any>();
+
+  @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor() {
   }
@@ -30,6 +42,10 @@ export class PaymentsGridComponent implements OnInit {
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource.filterPredicate = (payments, filter) => {
+      return payments.refObjectId && payments.refObjectId === filter.refObjectId;
+    };
+    this.dataSource.sort = this.sort;
   }
 
   onSelectPayment(payment) {

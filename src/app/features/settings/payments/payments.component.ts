@@ -32,6 +32,7 @@ export class PaymentsComponent implements OnInit, OnDestroy {
   refObjectId: number;
   loadingBankData = false;
   accountType = 'bankAccount';
+  filterPaymentsValue: object;
 
   private subscription: Subscription = new Subscription();
 
@@ -141,6 +142,14 @@ export class PaymentsComponent implements OnInit, OnDestroy {
       }
     });
     this.subscription.add(dialogSubscription).add(dialogSubscriptionClose);
+  }
+
+  onFilterRefObject(refObject) {
+    if (refObject) {
+      this.filterPaymentsValue = {refObjectId: refObject.id};
+    } else {
+      this.filterPaymentsValue = null;
+    }
   }
 
   ngOnDestroy() {

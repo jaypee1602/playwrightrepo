@@ -1,4 +1,4 @@
-<table mat-table [dataSource]="dataSource">
+<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows>
 
   <!-- Checkbox Column -->
   <ng-container matColumnDef="select" *ngIf="_isSelection">
@@ -22,7 +22,7 @@
 
   <!-- Status Column -->
   <ng-container matColumnDef="status">
-    <th mat-header-cell *matHeaderCellDef>Status</th>
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
     <td mat-cell *matCellDef="let element">
       <i class="material-icons">{{statusRenderer(element?.status)}}</i>
     </td>
@@ -40,26 +40,80 @@
 
   <!-- Created Column -->
   <ng-container matColumnDef="created">
-    <th mat-header-cell *matHeaderCellDef>Datum</th>
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Datum</th>
     <td mat-cell *matCellDef="let element">{{stringToDateFormatter(element?.created) | date}} </td>
   </ng-container>
 
   <!-- Partner Column -->
-  <ng-container matColumnDef="partner">
-    <th mat-header-cell *matHeaderCellDef>Partner</th>
-    <td mat-cell *matCellDef="let element" class="column-width">{{getPartnerName(element?.partnerId)}}</td>
+  <ng-container matColumnDef="partnerId">
+    <th mat-header-cell *matHeaderCellDef>
+      <div class="filter-head">
+        <div mat-sort-header class="sort-text">Partner</div>
+        <do-button
+          [class.filtering]="filterValues[filterNames.partnerId].length"
+          [color]="filterValues[filterNames.partnerId].length ? 'primary' : null"
+          type="filter_list"
+          (click)="openSelect(filterSelectNames.partner)">
+        </do-button>
+        <do-partners-select-container
+          class="filter-select hidden-select"
+          [title]="'Filter by partner'"
+          [isEmptyValue]="true"
+          [multiple]="true"
+          [openChanges]="openChanges"
+          (onSelect)="handleFilter($event, filterNames.partnerId)">
+        </do-partners-select-container>
+      </div>
+    </th>
+    <td mat-cell *matCellDef="let element">{{getPartnerName(element?.partnerId)}}</td>
   </ng-container>
 
   <!-- Category Column -->
   <ng-container matColumnDef="category">
-    <th mat-header-cell *matHeaderCellDef>Kategorie</th>
+    <th mat-header-cell *matHeaderCellDef>
+      <div class="filter-head">
+        <div mat-sort-header class="sort-text">Kategorie</div>
+        <do-button
+          [class.filtering]="filterValues[filterNames.category].length"
+          [color]="filterValues[filterNames.category].length ? 'primary' : null"
+          type="filter_list"
+          (click)="openSelect(filterSelectNames.category)">
+        </do-button>
+        <do-categories-select-container
+          class="filter-select hidden-select"
+          [title]="'Filter by category'"
+          [onlyCategory]="true"
+          [multiple]="true"
+          [openChanges]="openChanges"
+          (onSelectCategory)="handleFilter($event, filterNames.category)">
+        </do-categories-select-container>
+      </div>
+    </th>
     <td mat-cell *matCellDef="let element">{{element?.category?.split('/')[0]}} </td>
   </ng-container>
 
   <!-- RefObject Column -->
-  <ng-container matColumnDef="refObject">
-    <th mat-header-cell *matHeaderCellDef>Bezug</th>
-    <td mat-cell *matCellDef="let element" class="column-width">{{getRefObjectName(element?.refObjectId)}}</td>
+  <ng-container matColumnDef="refObjectId">
+    <th mat-header-cell *matHeaderCellDef>
+      <div class="filter-head">
+        <div mat-sort-header class="sort-text">Bezug</div>
+        <do-button
+          [class.filtering]="filterValues[filterNames.refObjectId].length"
+          [color]="filterValues[filterNames.refObjectId].length ? 'primary' : null"
+          type="filter_list"
+          (click)="openSelect(filterSelectNames.refObject)">
+        </do-button>
+        <do-ref-object-select-container
+          class="filter-select hidden-select"
+          [title]="'Filter by refObject'"
+          [isEmptyValue]="true"
+          [multiple]="true"
+          [openChanges]="openChanges"
+          (onSelectRefObject)="handleFilter($event, filterNames.refObjectId)">
+        </do-ref-object-select-container>
+      </div>
+    </th>
+    <td mat-cell *matCellDef="let element">{{getRefObjectName(element?.refObjectId)}}</td>
   </ng-container>
 
   <!-- Delete Column -->

@@ -1,19 +1,19 @@
-<div class="filter">
-  <span>Filter transactions by </span>
-  <do-payment-method-select-container
-    class="inline-select select-margin"
-    [selectedId]="selectedId"
-    [filterByAccountType]="accountType"
-    (onSelectPaymentAccount)="onSelectPaymentAccount($event)">
-  </do-payment-method-select-container>
-  or
-  <do-ref-object-select-container
-    class="inline-select select-margin"
-    [selectedId]="selectedRefObjectId"
-    (onSelectRefObject)="onSelectRefObject($event)">
-  </do-ref-object-select-container>
-  <div class="text-right clear-filters" *ngIf="!isLoading && transactions?.length">
-    <small><a href (click)="clearFilters($event)">Clear filters</a></small>
+<div class="filter d-flex">
+  <div class="filter-select-holder">
+    <span>Filter by </span>
+    <do-payment-method-select-container
+      class="inline-select select-margin"
+      [selectedId]="selectedId"
+      [filterByAccountType]="accountType"
+      (onSelectPaymentAccount)="onSelectPaymentAccount($event)">
+    </do-payment-method-select-container>
+    or
+    <do-ref-object-select-container
+      class="inline-select select-margin"
+      [isEmptyValue]="true"
+      [selectedId]="selectedRefObjectId"
+      (onSelectRefObject)="onSelectRefObject($event)">
+    </do-ref-object-select-container>
   </div>
 </div>
 <ng-container *ngIf="isPayments">

@@ -3,7 +3,14 @@ import {CommonModule} from '@angular/common';
 import {BrowserModule} from '@angular/platform-browser';
 import {DndModule} from 'ngx-drag-drop';
 import {DashboardComponent} from './dashboard.component';
-import {MatBadgeModule, MatCardModule, MatPaginatorModule, MatProgressSpinnerModule, MatTableModule} from '@angular/material';
+import {
+  MatBadgeModule,
+  MatCardModule,
+  MatPaginatorModule,
+  MatProgressSpinnerModule,
+  MatSortModule,
+  MatTableModule
+} from '@angular/material';
 import {ChartsModule} from 'ng2-charts';
 import {OrganigramComponent} from './organigram/organigram.component';
 import {OpenPositionsComponent} from './open-positions/open-positions.component';
@@ -57,7 +64,8 @@ import { PaymentAccountsSumComponent } from './payment-accounts-sum/payment-acco
     DndModule,
     ResizableModule,
     CardViewModule,
-    NotificationModule
+    NotificationModule,
+    MatSortModule
   ]
 })
 export class DashboardModule {

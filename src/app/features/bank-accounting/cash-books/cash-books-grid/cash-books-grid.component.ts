@@ -1,5 +1,5 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {MatTableDataSource} from '@angular/material';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {MatSort, MatTableDataSource} from '@angular/material';
 import {RefObject} from '@app/core/models';
 import {UtilsService} from '@app/core/services';
 
@@ -24,7 +24,7 @@ export class CashBooksGridComponent implements OnInit {
   @Input() refObjects: RefObject[];
 
   @Input() set filter(filterValue) {
-    if (filterValue) {
+    if (filterValue.search || filterValue.refObjectId) {
       this.dataSource.filter = filterValue;
     } else {
       if (this.dataSource) {
@@ -35,6 +35,8 @@ export class CashBooksGridComponent implements OnInit {
 
   @Output() onSelectCashBookForEdit = new EventEmitter<any>();
 
+  @ViewChild(MatSort, {static: true}) sort: MatSort;
+
   constructor(private utilsService: UtilsService) {
   }
 
@@ -43,9 +45,8 @@ export class CashBooksGridComponent implements OnInit {
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
-    this.dataSource.filterPredicate = (cashBooks, filter) => {
-      return cashBooks.refObjectId && cashBooks.refObjectId === filter.refObjectId;
-    };
+    this.dataSource.filterPredicate = this.customFilterPredicate();
+    this.dataSource.sort = this.sort;
   }
 
   onSelectCashBook(cashBook) {
@@ -55,5 +56,21 @@ export class CashBooksGridComponent implements OnInit {
 
   getRefObjectName(id) {
     return this.utilsService.getRefObjectName(id, this.refObjects);
+  }
+
+  customFilterPredicate() {
+    // TODO: temporary core! Find another option for compatible filter
+    const filterPredicate = (cashBooks, filter) => {
+      if (filter.search && !filter.refObjectId) {
+        return cashBooks.name.indexOf(filter.search) !== -1;
+      } else if (!filter.search && filter.refObjectId) {
+        return cashBooks.refObjectId === filter.refObjectId;
+      } else if (filter.search && filter.refObjectId) {
+        return cashBooks.refObjectId === filter.refObjectId && cashBooks.name.indexOf(filter.search) !== -1;
+      } else {
+        return;
+      }
+    };
+    return filterPredicate;
   }
 }

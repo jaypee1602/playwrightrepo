@@ -1,6 +1,7 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {Partner} from '@app/core/models';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {FormGroup} from '@angular/forms';
+import {Subject} from 'rxjs';
+import {FilterSelectNames, Partner} from '@app/core/models';
 
 @Component({
   selector: 'do-partners-select',
@@ -11,6 +12,7 @@ export class PartnersSelectComponent implements OnInit {
 
   _selectedId: string;
   _partners: Partner[];
+  filterSelectNames = FilterSelectNames;
 
   @Input() set partners(partners: Partner[]) {
     this._partners = partners;
@@ -28,11 +30,25 @@ export class PartnersSelectComponent implements OnInit {
     }
   }
 
-  @Input() isLoading: boolean;
+  @Input() set openChanges(openChanges: Subject<any>) {
+    if (openChanges) {
+      openChanges.subscribe(name => {
+        if (name === this.filterSelectNames.partner) {
+          this.select.open();
+        }
+      });
+    }
+  }
 
+  @Input() isLoading: boolean;
+  @Input() isEmptyValue: boolean;
+  @Input() multiple: boolean;
+  @Input() title: string;
   @Input() formGroup: FormGroup;
 
-  @Output() onSelect = new EventEmitter<Partner>();
+  @Output() onSelect = new EventEmitter<Partner | Partner[]>();
+
+  @ViewChild('select', {static: false}) select;
 
   constructor() {
   }
@@ -40,9 +56,20 @@ export class PartnersSelectComponent implements OnInit {
   ngOnInit() {
   }
 
-  selectPartner(id) {
-    const selectedPartner = this._partners.find(partner => partner.id === id);
-    this.onSelect.emit(selectedPartner);
+  selectPartner(partnerId) {
+    if (partnerId) {
+      const selectedPartner = this.getSelectedPartner(partnerId);
+      this.onSelect.emit(selectedPartner);
+    }
   }
 
+  getSelectedPartner(partnerId) {
+    if (this.multiple) {
+      return this._partners.filter(item => {
+        return partnerId.indexOf(item.id) !== -1;
+      });
+    } else {
+      return this._partners.find(partner => partner.id === partnerId)
+    }
+  }
 }

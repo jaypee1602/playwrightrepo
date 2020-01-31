@@ -1,6 +1,6 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {Partner} from '@app/core/models';
-import {MatTableDataSource} from '@angular/material';
+import {MatSort, MatTableDataSource} from '@angular/material';
 
 @Component({
   selector: 'do-users-grid',
@@ -19,8 +19,20 @@ export class UsersGridComponent implements OnInit {
     }
   }
 
+  @Input() set filter(filterValue) {
+    if (filterValue) {
+      this.dataSource.filter = filterValue;
+    } else {
+      if (this.dataSource) {
+        this.dataSource.filter = '';
+      }
+    }
+  }
+
   @Output() onSelectUserForEdit = new EventEmitter<Partner>();
   @Output() onDeleteUser = new EventEmitter<Partner>();
+
+  @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor() {
   }
@@ -30,6 +42,7 @@ export class UsersGridComponent implements OnInit {
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource.sort = this.sort;
   }
 
   onSelectUser(user) {

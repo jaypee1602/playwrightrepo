@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {MatPaginator, MatTableDataSource, PageEvent} from '@angular/material';
+import {MatPaginator, MatSort, MatTableDataSource, PageEvent} from '@angular/material';
 import {SelectionModel} from '@angular/cdk/collections';
 import {Paging} from '@app/core/models';
 import {UtilsService} from '@app/core/services';
@@ -48,6 +48,7 @@ export class TransactionsGridComponent implements OnInit {
   ];
 
   @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
+  @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   @Input() set transactions(transactions) {
     if (transactions && transactions.length) {
@@ -109,6 +110,14 @@ export class TransactionsGridComponent implements OnInit {
         transaction.account.refObjectId && transaction.account.refObjectId === filter.refObjectId;
     };
     this.dataSource.paginator = this.paginator;
+    this.dataSource.sortingDataAccessor = (item, property) => {
+      if (property === 'name') {
+        return item.counterpart.name;
+      } else {
+        return item[property];
+      }
+    };
+    this.dataSource.sort = this.sort;
   }
 
   setPagination(length, startIndex, pageSize) {
