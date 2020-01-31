@@ -204,6 +204,17 @@ export class InfoUnitFormComponent implements OnInit {
     return {...this.formGroup100.value};
   }
 
+  getCurrentFormStatus() {
+    if (this.formGroup100.touched && this.formGroup150.touched && this.formGroup200.touched) {
+      return 200;
+    }
+    if (this.formGroup100.touched && this.formGroup150.touched) {
+      return 150;
+    }
+    return 100;
+  }
+
+
   getJournalEntries() {
     if (this.isMultipleForm && this.formGroup200.dirty) {
       this.validateAllFormFields(this.formGroup150);
