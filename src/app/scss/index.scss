@@ -178,7 +178,17 @@ button:focus {
 }
 
 .filter {
+  min-height: 66px;
   margin-bottom: 10px;
+  position: relative;
+  &.has-btn {
+    padding-bottom: 22px;
+  }
+  .clear-filters {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
 }
 
 .filter-label {
@@ -322,4 +332,84 @@ button.button-ml {
 
 .no-padding {
   padding: 0;
+}
+
+.mat-paginator-sticky {
+  bottom: 0;
+  position: sticky;
+  z-index: 10;
+  &:before {
+    content: '';
+    height: 1px;
+    width: 100%;
+    background-color: rgba(0, 0, 0, .12);
+    position: absolute;
+    left: 0;
+    top: -1px;
+  }
+}
+
+.select-margin {
+  margin: 0 12px;
+}
+
+// important used to rewrite js styles
+.filter-select {
+  display: block;
+  margin: -7px 0 -15px 0;
+  max-width: 150px;
+  min-width: 150px;
+  .panel-select {
+    margin: 0 !important;
+  }
+  .mat-progress-spinner svg,
+  .mat-progress-spinner {
+    width: 18px !important;
+    height: 18px !important;
+  }
+  .mat-form-field-infix {
+    width: 100%;
+  }
+}
+
+.filter-head {
+  display: flex;
+  align-items: center;
+  padding-right: 10px;
+  .mat-icon-button {
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    margin-left: 5px;
+  }
+  .mat-icon {
+    font-size: 20px;
+  }
+}
+
+.hidden-select {
+  visibility: hidden;
+  width: 0;
+  height: 0;
+  min-width: 0;
+  position: relative;
+  top: 12px;
+  pointer-events: none;
+}
+
+.mat-sort-header-arrow {
+  margin-left: 10px;
+}
+
+.filtering .mat-primary .mat-button-ripple {
+  opacity: .1;
+  background-color: rgb(63, 81, 181);
+}
+
+.filter-select-holder {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  justify-content: flex-end;
+  padding-left: 15px;
 }

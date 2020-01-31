@@ -1,5 +1,5 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {MatTableDataSource} from '@angular/material';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {MatSort, MatTableDataSource} from '@angular/material';
 import {Partner} from '@app/core/models';
 
 @Component({
@@ -22,6 +22,7 @@ export class PartnersGridComponent implements OnInit {
 
   @Output() onSelectPartnerForEdit = new EventEmitter<Partner>();
   @Output() onDeletePartner = new EventEmitter<Partner>();
+  @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor() {
   }
@@ -31,6 +32,7 @@ export class PartnersGridComponent implements OnInit {
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource.sort = this.sort;
   }
 
   onSelectPartner(partner) {

@@ -10,6 +10,7 @@ import {
   MatInputModule,
   MatProgressSpinnerModule,
   MatSelectModule,
+  MatSortModule,
   MatTableModule
 } from '@angular/material';
 import {ReactiveFormsModule} from '@angular/forms';
@@ -41,6 +42,7 @@ import {DirectivesModule} from '@app/core/directives/directives.module';
     MatDatepickerModule,
     MatSelectModule,
     MatDialogModule,
+    MatSortModule,
     CardViewModule,
     NumberInputModule,
     TextareaFieldModule,

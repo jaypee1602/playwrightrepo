@@ -1,5 +1,5 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {MatTableDataSource, PageEvent} from '@angular/material';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {MatSort, MatTableDataSource, PageEvent} from '@angular/material';
 import {Paging} from '@app/core/models';
 
 @Component({
@@ -30,6 +30,7 @@ export class TransactionsListComponent implements OnInit {
   }
 
   @Output() onPaginate = new EventEmitter<any>();
+  @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor() {
   }
@@ -39,6 +40,7 @@ export class TransactionsListComponent implements OnInit {
 
   initTable(transactions) {
     this.dataSource = new MatTableDataSource<any>(transactions);
+    this.dataSource.sort = this.sort;
   }
 
   setPagination(length, startIndex, pageSize) {

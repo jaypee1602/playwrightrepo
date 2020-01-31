@@ -10,7 +10,7 @@
           [cashBooks]="cashBooks$ | async"
           (onSelectCashBook)="onSelectCashBook($event)">
         </do-transaction-fields>
-        <button mat-raised-button (click)="createTransaction()" [disabled]="formGroup.invalid">
+        <button mat-raised-button color="primary" (click)="createTransaction()" [disabled]="formGroup.invalid">
           Transaktion erstellen
         </button>
       </do-card-view>

@@ -2,21 +2,21 @@ import {Observable, Subscription} from 'rxjs';
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {InformationUnit, Partner} from '@app/core/models';
+import {InformationUnit, JournalEntry, Partner} from '@app/core/models';
 import * as actions from './unifiedProcessView.actions';
 import {
   getInformationUnits,
   getJournalEntries,
   getSelectedInformationUnit,
-  getAccounts,
-  getIsLoadingAccounts,
+  getBookingAccounts,
   getCopyDetailsForm,
-  getIsLoading
+  getIsLoading,
+  getSelectedMultipleInformationUnits
 } from './unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
 import {Account, RefObject} from '@app/core/models';
-import {getInfoUnitIsBumped, getPartnersAll, getRefObjectsAll} from '@app/core/entities';
+import {getInfoUnitIsBumped, getPartnersAll, getRefObjectsAccountsLoading, getRefObjectsAll} from '@app/core/entities';
 import {PartnersActions} from '@app/core/entities/partners';
 
 @Component({
@@ -28,9 +28,10 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   informationUnits$: Observable<InformationUnit[]>;
   refObjects$: Observable<RefObject[]>;
   selectedInfoUnit: InformationUnit;
+  selectedMultipleInfoUnits: InformationUnit[] = [];
   showGrid = true;
   isPartnerNameExist = false;
-  journalEntries$: Observable<any>;
+  journalEntries: JournalEntry[] = [];
   accounts: Account[];
   isLoading$: Observable<boolean>;
   isBumped$: Observable<boolean>;
@@ -52,12 +53,11 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.store.dispatch(actions.loadInformationUnits());
     this.informationUnits$ = store.select(getInformationUnits);
     this.isLoading$ = store.select(getIsLoading);
+    this.isLoadingAccounts$ = this.store.select(getRefObjectsAccountsLoading);
     this.refObjects$ = this.store.select(getRefObjectsAll);
     this.partners$ = this.store.select(getPartnersAll);
     this.isBumped$ = store.select(getInfoUnitIsBumped);
     store.dispatch(PartnersActions.PartnersLoad());
-    const accountsSubscription = store.select(getAccounts)
-      .subscribe(accounts => this.accounts = accounts.filter(account => account.accountNumber >= 5000));
     const copyDetailsFormSubscription = store.select(getCopyDetailsForm)
       .subscribe(copyDetailsForm => this.copyDetailsForm = copyDetailsForm);
     const selectedInfoUnitSubscription = store.select(getSelectedInformationUnit)
@@ -68,8 +68,24 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         this.handleInitAccounts(selectedInfoUnit);
       }
     });
-    this.journalEntries$ = store.select(getJournalEntries);
-    this.subscription.add(selectedInfoUnitSubscription).add(accountsSubscription).add(copyDetailsFormSubscription);
+    const selectedMultipleInfoUnitsSubscription = store.select(getSelectedMultipleInformationUnits)
+      .subscribe(selectedMultipleInfoUnits => {
+      this.selectedMultipleInfoUnits = selectedMultipleInfoUnits;
+      if (this.selectedMultipleInfoUnits.length > 0) {
+        this.selectedMultipleInfoUnits.forEach((infoUnit) => {
+          this.handleInitJournalEntries(infoUnit);
+        });
+      }
+    });
+    const journalEntriesSubscription = store.select(getJournalEntries)
+      .subscribe(journalEntries => {
+        this.journalEntries = journalEntries;
+      });
+    this.subscription
+      .add(selectedInfoUnitSubscription)
+      .add(copyDetailsFormSubscription)
+      .add(selectedMultipleInfoUnitsSubscription)
+      .add(journalEntriesSubscription);
   }
 
   ngOnInit() {
@@ -86,14 +102,20 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   handleInitAccounts(selectedInfoUnit) {
     if (selectedInfoUnit.refObjectId) {
       this.onSelectRefObject(selectedInfoUnit.refObjectId);
-    } else {
-      this.store.dispatch(actions.clearAccounts());
     }
   }
 
   selectInfoUnit(informationUnit: InformationUnit) {
     const {id} = informationUnit;
     this.store.dispatch(actions.selectInformationUnit({id}));
+    if (this.copyDetailsForm) {
+      this.store.dispatch(actions.clearCopyDetailsForm());
+    }
+  }
+
+  selectMultipleInfoUnits(informationUnit: InformationUnit) {
+    const {id} = informationUnit;
+    this.store.dispatch(actions.selectMultipleInformationUnits({id}));
     if (this.copyDetailsForm) {
       this.store.dispatch(actions.clearCopyDetailsForm());
     }
@@ -111,9 +133,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.store.dispatch(actions.selectNextInformationUnit({order: -1}));
   }
 
-  deleteInfoUnit(infoUnit) {
+  deleteInfoUnits(infoUnits) {
     this.confirmDialogService
-      .afterConfirm('Wollen Sie das Dokument wirklich löschen?', () => this.infoUnitService.delete(infoUnit))
+      .afterConfirm('Wollen Sie das Dokument wirklich löschen?', () => this.infoUnitService.deleteMultiple(infoUnits))
       .subscribe(
         () => this.notificationService.open('Information unit deleted successfully'),
         error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
@@ -121,17 +143,46 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   saveInfoUnit() {
-    this.infoUnitService.saveInfoUnit(
-      this.infoUnitForm.getFormValues(),
-      this.infoUnitForm.getJournalEntries(),
-      this.infoUnitForm.getPartner(),
-      this.isPartnerNameExist,
-      this.infoUnitForm.getFormValues().status
-    ).subscribe(
-      () => this.notificationService.open('Information unit saved successfully'),
-      errorData => this.notificationService.open(
-        errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail')
-    );
+    if (this.selectedMultipleInfoUnits.length > 1) {
+      const saveDialogSubscription = this.confirmDialogService
+        .open('Any changes will be applied to all selected infoUnits. Existing data will be overridden. Do you want to continue?')
+        .subscribe(result => {
+          if (result) {
+            if (this.infoUnitForm.getJournalEntries().isFormChanged && this.journalEntries && this.journalEntries.length > 0) {
+              const deleteJournalEntriesSub =
+                this.infoUnitService.deleteJournalEntries(this.journalEntries.map(journalEntry => journalEntry.id))
+                .subscribe(() => {});
+              this.subscription.add(deleteJournalEntriesSub);
+            }
+            this.selectedMultipleInfoUnits.forEach(infoUnit => {
+              this.infoUnitService.saveInfoUnit(
+                {...this.infoUnitForm.getFormValues(), id: infoUnit.id},
+                this.infoUnitForm.getJournalEntries(),
+                this.infoUnitForm.getPartner(),
+                this.infoUnitForm.isPartnerNameExist,
+                200
+              ).subscribe(
+                () => this.notificationService.open('Information units are saved successfully'),
+                errorData => this.notificationService.open(
+                  errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail')
+              );
+            });
+          }
+        });
+      this.subscription.add(saveDialogSubscription);
+    } else {
+      this.infoUnitService.saveInfoUnit(
+        this.infoUnitForm.getFormValues(),
+        this.infoUnitForm.getJournalEntries(),
+        this.infoUnitForm.getPartner(),
+        this.isPartnerNameExist,
+        this.infoUnitForm.getFormValues().status
+      ).subscribe(
+        () => this.notificationService.open('Information unit saved successfully'),
+        errorData => this.notificationService.open(
+          errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail')
+      );
+    }
   }
 
   onChangePartnerName(isExist) {
@@ -139,8 +190,13 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   onSelectRefObject(refObjectId) {
-    this.store.dispatch(actions.loadAccounts({refObjectId}));
-    this.isLoadingAccounts$ = this.store.select(getIsLoadingAccounts);
+    const accountsSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
+      .subscribe(accounts => {
+        if (accounts && accounts.length > 0) {
+          this.accounts = accounts.filter(account => !!account.upvAccount && account.accountNumber >= 5000);
+        }
+      });
+    this.subscription.add(accountsSubscription);
   }
 
   ngOnDestroy() {

@@ -1,10 +1,11 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {Store} from '@ngrx/store';
-import {Observable} from 'rxjs';
+import {Observable, Subject} from 'rxjs';
 import {State} from '@app/core/store';
 import {getCategiesAll} from '@app/core/entities';
 import {Category} from '@app/core/models';
 import {FormBuilder, FormGroup} from '@angular/forms';
+import {FloatLabelType} from '@angular/material';
 
 @Component({
   selector: 'do-categories-select-container',
@@ -17,6 +18,11 @@ export class CategoriesSelectContainer implements OnInit {
   @Input() categoryId: string;
   @Input() subCategoryId: string;
   @Input() horizontalFields: boolean;
+  @Input() onlyCategory: boolean;
+  @Input() floatLabel: FloatLabelType;
+  @Input() title: string;
+  @Input() multiple: boolean;
+  @Input() openChanges: Subject<any>;
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
@@ -24,7 +30,7 @@ export class CategoriesSelectContainer implements OnInit {
     }
   }
 
-  @Output() onSelectCategory = new EventEmitter<Category>();
+  @Output() onSelectCategory = new EventEmitter<Category[]>();
   @Output() onSelectSubCategory = new EventEmitter<Category>();
 
   categories$: Observable<Category[]>;

@@ -7,6 +7,7 @@ exports[`RefObjectSelectComponent should match snapshot without params 1`] = `
   _refObjects={[Function Array]}
   allowUnInited="false"
   confirmDialogService={[Function Object]}
+  filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
   onSelectRefObject={[Function EventEmitter]}
 >
@@ -20,8 +21,10 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
   _selectedId={[Function Number]}
   allowUnInited={[Function Boolean]}
   confirmDialogService={[Function Object]}
+  filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
   onSelectRefObject={[Function EventEmitter]}
+  select={[Function MatSelect]}
 >
   <div
     class="ng-valid ng-star-inserted ng-touched ng-dirty"

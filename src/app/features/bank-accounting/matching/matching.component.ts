@@ -1,20 +1,15 @@
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable, Subscription} from 'rxjs';
+import {Observable, Subject, Subscription} from 'rxjs';
 import {
   getInfoUnitsAll,
-  getPaging,
   getPaymentsAll,
   getRefObjectsAll,
-  getTransactionsAll,
-  getTransactionsIsLoading
+  getTransactionsAll
 } from '@app/core/entities';
 import * as actions from '../bank-accounting.actions';
-import {TransactionsActions} from '@app/core/entities/transactions';
-import {TransactionsGridComponent} from '../transactions/transactions-grid/transactions-grid.component';
-import {InfoUnitGridComponent} from '@app/components/infoUnit/info-unit-grid/info-unit-grid.component';
-import {InformationUnit, Paging, RefObject} from '@app/core/models';
+import {InformationUnit, RefObject, Transaction} from '@app/core/models';
 
 @Component({
   selector: 'do-matching',
@@ -24,42 +19,45 @@ import {InformationUnit, Paging, RefObject} from '@app/core/models';
 export class MatchingComponent implements OnInit, OnDestroy {
 
   informationUnits: InformationUnit[];
+  filteredInformationUnits: InformationUnit[];
   refObjects$: Observable<RefObject[]>;
   categoriesFilterList = [];
-  transactions$: Observable<any[]>;
-  paging$: Observable<Paging>;
-  isLoadingTransaction$: Observable<boolean>;
-
   filterInfoUnitsValues: object;
-  filterTransactionsValue: number;
   selectedFilterCategory = '';
-  paymentId: number;
   isPayments = true;
   selectedId: string;
-  accountType = 'cashBook';
+  accountType = 'bankAccount';
+  transactionIds: number[] = [];
+  infoUnitIds: number[] = [];
+  transactions: Transaction[];
+  selectedTransactions: Transaction[];
+  clearSelection: Subject<any> = new Subject();
 
   private subscription: Subscription = new Subscription();
 
-  @ViewChild(TransactionsGridComponent, {static: false}) transactionsGridComponent: TransactionsGridComponent;
-
-  @ViewChild(InfoUnitGridComponent, {static: false}) infoUnitGridComponent: InfoUnitGridComponent;
-
-
-  constructor(private store: Store<State>) {
+  constructor(
+    private store: Store<State>
+  ) {
     this.store.dispatch(actions.loadInformationUnits());
     this.refObjects$ = this.store.select(getRefObjectsAll);
     const infoUnitSubscription = this.store.select(getInfoUnitsAll).subscribe(infoUnits => {
       if (infoUnits.length) {
         this.informationUnits = infoUnits.filter(infoUnit => !infoUnit.txInfoUnitMatchings.length);
+        this.filteredInformationUnits = infoUnits.filter(infoUnit => infoUnit.txInfoUnitMatchings.length);
         this.getCategoriesList(infoUnits);
       }
     });
     const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => {
-      const filteredPayments = payments.filter(account => account.accountType !== this.accountType);
-      this.isPayments = !!(filteredPayments && filteredPayments.length);
+        if (payments && payments.length) {
+          const filteredPayments = payments.filter(account => account.accountType === this.accountType);
+          this.isPayments = !!filteredPayments;
+        }
       }
     ));
-    this.subscription.add(infoUnitSubscription).add(paymentsSubscription);
+    const transactionSubscription = this.store.select(getTransactionsAll).subscribe(transactions =>
+      this.transactions = transactions
+    );
+    this.subscription.add(infoUnitSubscription).add(paymentsSubscription).add(transactionSubscription);
   }
 
   ngOnInit() {
@@ -77,9 +75,10 @@ export class MatchingComponent implements OnInit, OnDestroy {
     }
   }
 
-  selectCategory(categoryName) {
-    this.filterInfoUnitsValues = {...{categoryName}};
-    this.selectedFilterCategory = categoryName;
+  selectCategory(category) {
+    this.filterInfoUnitsValues = {...{category}};
+    this.selectedFilterCategory = category;
+    this.selectedId = this.selectedId === '' ? null : '';
   }
 
   onSelectRefObject(refObject) {
@@ -87,39 +86,14 @@ export class MatchingComponent implements OnInit, OnDestroy {
     this.selectedFilterCategory = '';
   }
 
-  onSelectPaymentAccount(payment) {
-    if (payment && payment.id && this.paymentId !== payment.id) {
-      this.paymentId = payment.id;
-      this.handleBankAccountTransactions();
-    }
-  }
-
-  handleBankAccountTransactions() {
-    this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page: null, size: null}));
-    this.transactions$ = this.store.select(getTransactionsAll);
-    this.paging$ = this.store.select(getPaging);
-    this.isLoadingTransaction$ = this.store.select(getTransactionsIsLoading);
-  }
-
   createMatching() {
-    const infoUnitsSelected = this.infoUnitGridComponent.selection.selected;
-    const infoUnitsFiltered = this.infoUnitGridComponent.dataSource.filteredData;
-    const transactionsSelected = this.transactionsGridComponent.selection.selected.filter(item => item.checked);
-
-    const informationUnitIds = this.filterArrayByArray(infoUnitsSelected, infoUnitsFiltered).map(item => item.id);
-    const transactionIds = transactionsSelected.map(item => item.id);
-
     const matchingObj = {
-      informationUnitIds,
-      transactionIds
+      informationUnitIds: this.infoUnitIds,
+      transactionIds: this.transactionIds
     };
-
+    console.log('matchingObj', matchingObj);
     this.store.dispatch(actions.createMatching(matchingObj));
     this.clearSelections();
-  }
-
-  filterArrayByArray(arr, arrFilter) {
-    return arr.filter(el => arrFilter.some(item => item.id === el.id));
   }
 
   clearFilters(event) {
@@ -131,13 +105,25 @@ export class MatchingComponent implements OnInit, OnDestroy {
   }
 
   clearSelections() {
-    this.infoUnitGridComponent.selection.clear();
-    this.transactionsGridComponent.uncheckRows();
+    this.clearSelection.next();
   }
 
-  onPaginate({page, size}) {
-    this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page, size}));
-    this.transactionsGridComponent.selection.clear();
+  onSelectTransactions(transactionIds) {
+    // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
+    setTimeout(() => this.transactionIds = transactionIds, 10);
+  }
+
+  onSelectInfoUnits(infoUnitIds) {
+    // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
+    setTimeout(() => this.infoUnitIds = infoUnitIds, 10);
+  }
+
+  selectMatchedInfoUnit(infoUnit) {
+    const transactionIdsArrays = infoUnit.txInfoUnitMatchings.map(item => item.transactionIds);
+    const transactionIds = [].concat.apply([], transactionIdsArrays);
+    this.selectedTransactions = this.transactions.filter((item) => {
+      return transactionIds.indexOf(item.id) !== -1;
+    });
   }
 
   ngOnDestroy() {

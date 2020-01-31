@@ -38,10 +38,12 @@ export class PaymentAccountsSumComponent implements OnInit, OnDestroy {
               paymentAccount.refObjectId === refObject.id
           );
           if (accounts) {
-            this.paymentAccountsSumArray.push({
-              refObjectName: refObjName,
-              paymentAccounts: accounts,
-            });
+            if (!this.paymentAccountsSumArray.find(paymentAccountsSum => paymentAccountsSum.refObjectName === refObjName)) {
+              this.paymentAccountsSumArray.push({
+                refObjectName: refObjName,
+                paymentAccounts: accounts,
+              });
+            }
           }
         });
 

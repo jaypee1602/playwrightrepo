@@ -20,17 +20,6 @@ export class ManualBookingEffects {
     })
   ));
 
-  getDataOnRefObjectSelect$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.getAccountsByRefObject),
-    tap(data => this.store.dispatch(actions.getJournalEntriesByRefObject(data))),
-    switchMap(payload =>
-      this.apiService.getAccountsByRefObjectId(payload.refObjectId, { size: 2000 }).pipe(
-        map(data => actions.getAccountsByRefObjectSuccess(data)),
-        catchError(error => of(actions.getAccountsByRefObjectError({ error: error && error.error ? error.error.message : error })))
-      )
-    )
-  ));
-
   getJournalEntriesOnRefObjectSelect$ = createEffect(() => this.actions$.pipe(
     ofType(actions.getJournalEntriesByRefObject),
     switchMap(payload => {

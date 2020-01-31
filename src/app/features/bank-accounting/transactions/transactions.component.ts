@@ -1,14 +1,17 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable, Subscription} from 'rxjs';
-import {getPaymentsAll, getTransactionsAll, getTransactionsIsLoading, getPaging} from '@app/core/entities';
-import {TransactionsActions} from '@app/core/entities/transactions';
-import * as BankAccountingActions from '@app/features/bank-accounting/bank-accounting.actions';
-import {getCashBookTransactions} from '@app/features/bank-accounting/bank-accounting.selectors';
-import {getCashBookTransactionsIsLoading} from '@app/features/bank-accounting/bank-accounting.selectors';
-import {Paging} from '@app/core/models';
+import {Observable, Subject, Subscription} from 'rxjs';
+import {getPaymentsAll} from '@app/core/entities';
+import {Paging, Transaction} from '@app/core/models';
+import {PaymentsService} from '@app/core/services';
 import {ActivatedRoute} from '@angular/router';
+import {TransactionsActions} from '@app/core/entities/transactions';
+
+declare interface FilterValues {
+  paymentId?: number;
+  refObjectId?: number;
+}
 
 @Component({
   selector: 'do-transactions',
@@ -17,23 +20,37 @@ import {ActivatedRoute} from '@angular/router';
 })
 export class TransactionsComponent implements OnInit, OnDestroy {
 
-  transactions$: Observable<any[]>;
+  transactions: Transaction[];
   paging$: Observable<Paging>;
-  isLoading$: Observable<boolean>;
   paymentId: number;
+  refObjectId: number;
   currency: string;
   isPayments = true;
-  isBankTransactions: boolean;
-  selectedId: number;
+  selectedId: any;
+  selectedRefObjectId: string;
+  filterTransactionsValues: FilterValues;
+  accountType = 'bankAccount';
+  isLoading = false;
 
   private subscription: Subscription = new Subscription();
 
+  @Input() isSelection: boolean;
+  @Input() clearSelection: Subject<any>;
+  @Output() onSelectTransactions = new EventEmitter<any>();
+
   constructor(
     private store: Store<State>,
+    private paymentsService: PaymentsService,
     private route: ActivatedRoute
   ) {
     const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((
-      payments => this.isPayments = !!(payments && payments.length)
+      payments => {
+        if (payments && payments.length) {
+          const bankPayments = payments.filter(account => account.accountType === this.accountType);
+          this.getTransactions(bankPayments);
+          this.isPayments = !!bankPayments;
+        }
+      }
     ));
     this.subscription.add(paymentsSubscription);
     this.route.queryParams.subscribe(params => {
@@ -44,35 +61,57 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   ngOnInit() {
   }
 
-  onSelectPaymentAccount(payment) {
-    if (payment && payment.id && this.paymentId !== payment.id) {
-      this.paymentId = payment.id;
-      this.currency = payment.currency;
-      if (payment.accountType === 'bankAccount') {
-        this.handleBankAccountTransactions();
-      } else if (payment.accountType === 'cashBook') {
-        this.handleCashbookTransactions();
+  getTransactions(payments) {
+    this.isLoading = true;
+    const paymentIds = payments.map(payment => payment.id);
+    const transactionsSubscription = this.paymentsService.getTransactions(paymentIds).subscribe(
+      data => {
+        this.isLoading = false;
+        const transactionsArrays = data.map(item => item.transactions);
+        this.transactions = [].concat.apply([], transactionsArrays);
+        // TODO: remove this two lines when import bank API will work correct
+        this.transactions[0].account.id = 1;
+        this.transactions[2].account.refObjectId = 1;
+        this.store.dispatch(TransactionsActions.TransactionsLoadSuccess({transactions: this.transactions, paging: null}));
       }
+    );
+    this.subscription.add(transactionsSubscription);
+  }
+
+  onSelectPaymentAccount(payment) {
+    if (payment && payment.id) {
+      this.paymentId = payment.id;
+      this.filterTransactionsValues = {...{paymentId: payment.id}};
+      if (this.refObjectId) {
+        this.selectedRefObjectId = this.selectedRefObjectId === '' ? null : '';
+      }
+    } else {
+      this.filterTransactionsValues = null;
     }
   }
 
-  handleBankAccountTransactions() {
-    this.isBankTransactions = true;
-    this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page: null, size: null}));
-    this.transactions$ = this.store.select(getTransactionsAll);
-    this.paging$ = this.store.select(getPaging);
-    this.isLoading$ = this.store.select(getTransactionsIsLoading);
-  }
-
-  handleCashbookTransactions() {
-    this.isBankTransactions = false;
-    this.store.dispatch(BankAccountingActions.loadCashBookTransactions({cashBookId: this.paymentId}));
-    this.transactions$ = this.store.select(getCashBookTransactions);
-    this.isLoading$ = this.store.select(getCashBookTransactionsIsLoading);
+  onSelectRefObject(refObject) {
+    if (refObject && refObject.id) {
+      this.refObjectId = refObject.id;
+      this.filterTransactionsValues = {...{refObjectId: refObject.id}};
+      if (this.paymentId) {
+        this.selectedId = this.selectedId === '' ? null : '';
+      }
+    } else {
+      this.filterTransactionsValues = null;
+    }
   }
 
   onPaginate({page, size}) {
-    this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page, size}));
+    // this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page, size}));
+  }
+
+  clearFilters(event) {
+    event.preventDefault();
+    this.filterTransactionsValues = null;
+    // Triggering input change in selects value
+    this.selectedRefObjectId = this.selectedRefObjectId === '' ? null : '';
+    this.selectedId = this.selectedId === '' ? null : '';
   }
 
   ngOnDestroy() {

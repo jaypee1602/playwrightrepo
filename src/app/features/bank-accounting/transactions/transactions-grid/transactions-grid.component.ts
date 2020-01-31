@@ -1,7 +1,9 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {MatTableDataSource, PageEvent} from '@angular/material';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {MatPaginator, MatSort, MatTableDataSource, PageEvent} from '@angular/material';
 import {SelectionModel} from '@angular/cdk/collections';
 import {Paging} from '@app/core/models';
+import {UtilsService} from '@app/core/services';
+import {Subject} from 'rxjs';
 
 @Component({
   selector: 'do-transactions-grid',
@@ -14,6 +16,7 @@ export class TransactionsGridComponent implements OnInit {
   displayedColumns = ['name', 'purpose', 'amount', 'assign'];
   selection = new SelectionModel<any>(true, []);
   _isSelection = false;
+  _isDeletable = false;
 
   pageEvent: PageEvent;
   length: number;
@@ -44,8 +47,11 @@ export class TransactionsGridComponent implements OnInit {
     }
   ];
 
+  @ViewChild(MatPaginator, {static: true}) paginator: MatPaginator;
+  @ViewChild(MatSort, {static: true}) sort: MatSort;
+
   @Input() set transactions(transactions) {
-    if (transactions) {
+    if (transactions && transactions.length) {
       this.initTable(transactions);
     }
   }
@@ -64,6 +70,7 @@ export class TransactionsGridComponent implements OnInit {
         this.dataSource.filter = '';
       }
     }
+    this.emitTransactions();
   }
 
   @Input() set isSelection(isSelection: boolean) {
@@ -73,9 +80,24 @@ export class TransactionsGridComponent implements OnInit {
     }
   }
 
+  @Input() set isDeletable(isDeletable: boolean) {
+    if (isDeletable) {
+      this._isDeletable = true;
+      this.displayedColumns = ['name', 'purpose', 'amount', 'assign', 'deleteColumn' ];
+    }
+  }
+
+  @Input() set clearSelection(clearSelection: Subject<any>) {
+    if (clearSelection) {
+      clearSelection.subscribe(() => this.selection.clear());
+    }
+  }
+
   @Output() onPaginate = new EventEmitter<any>();
 
-  constructor() {
+  @Output() onSelectTransactions = new EventEmitter<any>();
+
+  constructor(private utilsService: UtilsService) {
   }
 
   ngOnInit() {
@@ -83,7 +105,19 @@ export class TransactionsGridComponent implements OnInit {
 
   initTable(transactions) {
     this.dataSource = new MatTableDataSource<any>(transactions);
-    this.dataSource.filterPredicate = (transaction, filter) => transaction.paymentId === filter;
+    this.dataSource.filterPredicate = (transaction, filter) => {
+      return transaction.account.id && transaction.account.id === filter.paymentId ||
+        transaction.account.refObjectId && transaction.account.refObjectId === filter.refObjectId;
+    };
+    this.dataSource.paginator = this.paginator;
+    this.dataSource.sortingDataAccessor = (item, property) => {
+      if (property === 'name') {
+        return item.counterpart.name;
+      } else {
+        return item[property];
+      }
+    };
+    this.dataSource.sort = this.sort;
   }
 
   setPagination(length, startIndex, pageSize) {
@@ -99,16 +133,28 @@ export class TransactionsGridComponent implements OnInit {
     return event;
   }
 
+  toggle(row) {
+    this.selection.toggle(row);
+    this.emitTransactions();
+  }
+
+  emitTransactions() {
+    const transactionsSelected = this.selection.selected;
+    const transactionsFiltered = this.dataSource.filteredData;
+    const transactionIds = this.utilsService.filterArrayByArray(transactionsSelected, transactionsFiltered).map(item => item.id);
+    this.onSelectTransactions.emit(transactionIds);
+  }
+
+  deleteTransaction(transaction) {
+  }
+
   /** Whether the number of selected elements matches the total number of rows. */
   isAllSelected() {
     if (!this.dataSource) {
       return;
     }
-    let numSelected = this.selection.selected.filter(item => item.checked).length;
+    const numSelected = this.selection.selected.length;
     const numRows = this.dataSource.data.length;
-    if (numSelected > numRows) {
-      numSelected = numRows;
-    }
     return numSelected === numRows;
   }
 
@@ -118,11 +164,9 @@ export class TransactionsGridComponent implements OnInit {
       return;
     }
     this.isAllSelected() ?
-      this.uncheckRows() :
-      this.dataSource.data.forEach(row => {
-        this.selection.select(row);
-        this.checkRows();
-      });
+      this.selection.clear() :
+      this.dataSource.data.forEach(row => this.selection.select(row));
+    this.emitTransactions();
   }
 
   /** The label for the checkbox on the passed row */
@@ -131,52 +175,5 @@ export class TransactionsGridComponent implements OnInit {
       return `${this.isAllSelected() ? 'select' : 'deselect'} all`;
     }
     return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${row.position + 1}`;
-  }
-
-  uncheckRows() {
-    this.selection.selected.forEach(item => item.checked = false);
-  }
-
-  checkRows() {
-    this.selection.selected.forEach(item => item.checked = true);
-  }
-
-  hasValue() {
-    return this.selection.selected.some(item => item.checked);
-  }
-
-  checked(row) {
-    this.selection.select(row);
-    const found = this.findById(row);
-    if (found) {
-      found.checked = true;
-    }
-  }
-
-  unchecked(row) {
-    const found = this.findById(row);
-    if (found) {
-      found.checked = false;
-    }
-    this.selection.deselect(found);
-  }
-
-  isChecked(row) {
-    const found = this.findById(row);
-    if (found) {
-      return found.checked;
-    }
-  }
-
-  findById(row) {
-    return this.selection.selected.find(x => x.id === row.id);
-  }
-
-  toggle(row) {
-    if (row.checked) {
-      this.unchecked(row);
-    } else {
-      this.checked(row);
-    }
   }
 }

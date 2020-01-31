@@ -31,7 +31,8 @@ export class PaymentsComponent implements OnInit, OnDestroy {
   callbackData: CallbackData;
   refObjectId: number;
   loadingBankData = false;
-  accountType = 'cashBook';
+  accountType = 'bankAccount';
+  filterPaymentsValue: object;
 
   private subscription: Subscription = new Subscription();
 
@@ -55,7 +56,7 @@ export class PaymentsComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.store.dispatch(PaymentsActions.PaymentsLoad());
     const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => {
-        this.payments = payments.filter(account => account.accountType !== this.accountType);
+        this.payments = payments.filter(account => account.accountType === this.accountType);
       })
     );
     this.subscription.add(paymentsSubscription);
@@ -141,6 +142,14 @@ export class PaymentsComponent implements OnInit, OnDestroy {
       }
     });
     this.subscription.add(dialogSubscription).add(dialogSubscriptionClose);
+  }
+
+  onFilterRefObject(refObject) {
+    if (refObject) {
+      this.filterPaymentsValue = {refObjectId: refObject.id};
+    } else {
+      this.filterPaymentsValue = null;
+    }
   }
 
   ngOnDestroy() {

@@ -1,19 +1,19 @@
-<table mat-table [dataSource]="dataSource" multiTemplateDataRows>
+<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows>
 
   <!-- Checkbox Column -->
   <ng-container matColumnDef="select" *ngIf="_isSelection">
     <th mat-header-cell *matHeaderCellDef>
       <mat-checkbox (change)="$event ? masterToggle() : null"
-                    [checked]="hasValue() && isAllSelected()"
-                    [indeterminate]="hasValue() && !isAllSelected()"
+                    [checked]="selection.hasValue() && isAllSelected()"
+                    [indeterminate]="selection.hasValue() && !isAllSelected()"
                     [aria-label]="checkboxLabel()"
                     color="primary">
       </mat-checkbox>
     </th>
     <td mat-cell *matCellDef="let row">
       <mat-checkbox (click)="$event.stopPropagation()"
-                    (change) ="$event.checked ? checked(row) : unchecked(row)"
-                    [checked] ="isChecked(row)"
+                    (change)="$event ? toggle(row) : null"
+                    [checked]="selection.isSelected(row)"
                     [aria-label]="checkboxLabel(row)"
                     color="primary">
       </mat-checkbox>
@@ -22,19 +22,19 @@
 
   <!-- Name Column -->
   <ng-container matColumnDef="name">
-    <th mat-header-cell *matHeaderCellDef>Name</th>
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
     <td mat-cell *matCellDef="let element"> {{element?.counterpart?.name}} </td>
   </ng-container>
 
   <!-- purpose Column -->
   <ng-container matColumnDef="purpose">
-    <th mat-header-cell *matHeaderCellDef>Verweis</th>
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Verweis</th>
     <td mat-cell *matCellDef="let element"> {{element?.purpose}} </td>
   </ng-container>
 
   <!-- amount Column -->
   <ng-container matColumnDef="amount">
-    <th mat-header-cell *matHeaderCellDef>Betrag</th>
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Betrag</th>
     <td mat-cell *matCellDef="let element"> {{element?.amount}} </td>
   </ng-container>
 
@@ -50,6 +50,16 @@
     </td>
   </ng-container>
 
+  <!-- Delete Column -->
+  <ng-container matColumnDef="deleteColumn" *ngIf="_isDeletable">
+    <th mat-header-cell *matHeaderCellDef>Remove</th>
+    <td mat-cell *matCellDef="let transaction">
+      <button mat-icon-button (click)="deleteTransaction(transaction)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
   <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
   <tr mat-row *matRowDef="let row; columns: displayedColumns" (click)="toggle(row)" class="table-row">
   </tr>
@@ -57,5 +67,6 @@
 <div class="empty-table-msg" *ngIf="!dataSource?.filteredData.length">
   No Records Found!
 </div>
-<mat-paginator [length]="length" [pageSizeOptions]="pageSizeOptions" [pageSize]="pageSize" showFirstLastButtons
-               (page)="pageEvent = onPaginationChange($event)"></mat-paginator>
+<mat-paginator [pageSizeOptions]="pageSizeOptions" showFirstLastButtons class="mat-paginator-sticky"></mat-paginator>
+<!--<mat-paginator [length]="length" [pageSizeOptions]="pageSizeOptions" [pageSize]="pageSize" showFirstLastButtons-->
+<!--               (page)="pageEvent = onPaginationChange($event)"></mat-paginator>-->

@@ -69,12 +69,12 @@ interface Label {
 }
 
 export interface TxInfoUnitMatchings {
-  informationUnitIds: number[];
-  transactionIds: number[];
-  id: number;
-  uuid: string;
-  created: string;
-  updated: string;
+  informationUnitIds?: number[];
+  transactionIds?: number[];
+  id?: number;
+  uuid?: string;
+  created?: string;
+  updated?: string;
 }
 
 export function generateMockTransactions() {

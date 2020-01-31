@@ -1,40 +1,37 @@
-<div class="row full-height">
-  <div class="col-sm-12 col-md-12 col-lg-12 column">
-    <div class="column-head">
-      <h4>Transaktionen</h4>
-    </div>
-    <div class="column-body has-table">
-      <div class="filter">
-        <span class="filter-label">Select payment account to display transactions: </span>
-        <do-payment-method-select-container
-          class="inline-select"
-          [selectedId]="selectedId"
-          (onSelectPaymentAccount)="onSelectPaymentAccount($event)">
-        </do-payment-method-select-container>
-      </div>
-      <ng-container *ngIf="isPayments">
-        <div *ngIf="transactions$ | async" class="grid-holder">
-          <do-transactions-grid
-            class="table-component"
-            *ngIf="isBankTransactions"
-            [transactions]="transactions$ | async"
-            [paging]="paging$ | async"
-            (onPaginate)="onPaginate($event)">
-          </do-transactions-grid>
-          <do-cashbook-transactions-grid
-            class="table-component"
-            *ngIf="!isBankTransactions"
-            [currency]="currency"
-            [transactions]="transactions$ | async">
-          </do-cashbook-transactions-grid>
-          <div class="loading-shade" [ngClass]="{'loading-shade-offset': isBankTransactions}" *ngIf="isLoading$ | async">
-            <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
-          </div>
-        </div>
-      </ng-container>
-      <div *ngIf="!isPayments">
-        Go to the <a routerLink="/settings/payment-methods" class="link">payment methods</a> page for choosing payment accounts!
-      </div>
-    </div>
+<div class="filter d-flex">
+  <div class="filter-select-holder">
+    <span>Filter by </span>
+    <do-payment-method-select-container
+      class="inline-select select-margin"
+      [selectedId]="selectedId"
+      [filterByAccountType]="accountType"
+      (onSelectPaymentAccount)="onSelectPaymentAccount($event)">
+    </do-payment-method-select-container>
+    or
+    <do-ref-object-select-container
+      class="inline-select select-margin"
+      [isEmptyValue]="true"
+      [selectedId]="selectedRefObjectId"
+      (onSelectRefObject)="onSelectRefObject($event)">
+    </do-ref-object-select-container>
   </div>
+</div>
+<ng-container *ngIf="isPayments">
+  <div class="grid-holder">
+    <do-transactions-grid
+      class="table-component"
+      *ngIf="!isLoading && transactions?.length"
+      [transactions]="transactions"
+      [isSelection]="isSelection"
+      [filter]="filterTransactionsValues"
+      [paging]="paging$ | async"
+      [clearSelection]="clearSelection"
+      (onPaginate)="onPaginate($event)"
+      (onSelectTransactions)="onSelectTransactions.emit($event)">
+    </do-transactions-grid>
+  </div>
+  <mat-spinner *ngIf="isLoading" [diameter]="40" class="centered-spinner"></mat-spinner>
+</ng-container>
+<div *ngIf="!isPayments">
+  Go to the <a routerLink="/settings/payment-methods" class="link">payment methods</a> page for choosing payment accounts!
 </div>

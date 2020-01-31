@@ -16,10 +16,19 @@
         <h4>Payment accounts list</h4>
       </div>
       <div class="column-body has-table">
+        <div class="filter">
+          <span>Filter by</span>
+          <do-ref-object-select-container
+            class="inline-select select-margin"
+            [isEmptyValue]="true"
+            (onSelectRefObject)="onFilterRefObject($event)">
+          </do-ref-object-select-container>
+        </div>
         <do-payment-grid
           class="table-component"
           *ngIf="!(isLoading$ | async) && payments.length && !loadingBankData"
           [payments]="payments"
+          [filter]="filterPaymentsValue"
           (onSelectPaymentForEdit)="onSelectPaymentForEdit($event)"
           (onDeletePayment)="onDeletePayment($event)">
         </do-payment-grid>

@@ -8,7 +8,7 @@ import {
   MatInputModule,
   MatProgressSpinnerModule,
   MatTableModule,
-  MatSelectModule, MatDialogModule
+  MatSelectModule, MatDialogModule, MatSortModule
 } from '@angular/material';
 import {PaymentsComponent} from './payments.component';
 import {PaymentsGridComponent} from './payments-grid/payments-grid.component';
@@ -48,6 +48,7 @@ import {EditAccountDialogComponent} from './edit-account-dialog/edit-account-dia
     FormsModule,
     MatDialogModule,
     BankSearchSelectModule,
+    MatSortModule,
   ],
   exports: [
     PaymentsComponent

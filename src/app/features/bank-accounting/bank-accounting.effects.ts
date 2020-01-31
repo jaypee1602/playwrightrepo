@@ -17,7 +17,14 @@ export class BankAccountingEffects {
     switchMap(() => this.apiService.getInformationUnitsForStatusRange(min, max)),
     take(1),
     concatMap(infoUnits => [
-      EntityActions.InfoUnitsActions.InfoUnitsLoad({infoUnits}),
+      // TODO: remove map when matching API will work correct
+      EntityActions.InfoUnitsActions.InfoUnitsLoad({infoUnits: infoUnits.map((item, i, arr) => {
+          arr[0].txInfoUnitMatchings = [{
+            transactionIds: [1319, 1321]
+          }];
+          return item;
+        })
+      }),
       actions.loadInformationUnitsSuccess({infoUnitsIds: infoUnits.map(item => item.id)})
     ])
   ));

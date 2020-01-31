@@ -1,12 +1,12 @@
 import {NgModule} from '@angular/core';
 import {Routes, RouterModule} from '@angular/router';
 import {AuthGuard} from '@app/core/guards/auth.guard';
-import {TransactionsComponent} from './transactions/transactions.component';
 import {MatchingComponent} from './matching/matching.component';
 import {PayInfoUnitComponent} from './pay-info-unit/pay-info-unit.component';
 import {CashBooksComponent} from './cash-books/cash-books.component';
 import {CashBookDetailsComponent} from './cash-book-details/cash-book-details.component';
 import {routesList} from '@app/constants';
+import {TransactionsContainer} from './transactions/transactions.container';
 
 const routes: Routes = [
   {
@@ -15,7 +15,7 @@ const routes: Routes = [
     children: [
       {
         path: routesList.transactions,
-        component: TransactionsComponent
+        component: TransactionsContainer
       },
       {
         path: routesList.matching,

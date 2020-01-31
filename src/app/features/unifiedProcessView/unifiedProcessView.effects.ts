@@ -1,7 +1,7 @@
 import {Store, select} from '@ngrx/store';
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {map, withLatestFrom, switchMap, concatMap, catchError, flatMap, filter, take} from 'rxjs/operators';
+import {map, withLatestFrom, switchMap, concatMap, catchError, flatMap, filter, take, mergeMap} from 'rxjs/operators';
 import {ApiService} from '@app/core/services';
 import {EntityActions} from '@app/core/entities';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
@@ -20,7 +20,14 @@ export class UnifiedProcessViewEffects {
     ofType(actions.loadInformationUnits),
     flatMap(() => this.apiService.getInformationUnitsForStatusRange(min, max)),
     concatMap(infoUnits => [
-      EntityActions.InfoUnitsActions.InfoUnitsLoad({infoUnits}),
+      // TODO: remove map when matching API will work correct
+      EntityActions.InfoUnitsActions.InfoUnitsLoad({infoUnits: infoUnits.map((item, i, arr) => {
+          arr[0].txInfoUnitMatchings = [{
+            transactionIds: [1319, 1321]
+          }];
+          return item;
+        })
+      }),
       actions.loadInformationUnitsSuccess({infoUnitsIds: infoUnits && infoUnits.map(item => item.id)})
     ])
   ));
@@ -69,8 +76,8 @@ export class UnifiedProcessViewEffects {
 
   loadJournalEntries$ = createEffect(() => this.actions$.pipe(
     ofType(actions.loadJournalEntries),
-    switchMap(({infoUnitId}) => this.apiService.getAllJournalEntriesByInfoUnitId(infoUnitId).pipe(
-      map(journalEntries => actions.loadJournalEntriesSuccess({journalEntries})),
+    mergeMap(({infoUnitId}) => this.apiService.getAllJournalEntriesByInfoUnitId(infoUnitId).pipe(
+      map(journalEntries => actions.loadJournalEntriesSuccess({infoUnitId, journalEntries})),
       catchError(error => of(actions.loadJournalEntriesFail({error})))
     ))
   ));
@@ -79,15 +86,6 @@ export class UnifiedProcessViewEffects {
     ofType(actions.deleteJournalEntry),
     map(({infoUnitId}) => actions.loadJournalEntries({infoUnitId}))
   ));
-
-  getAccountsByRefObject$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.loadAccounts),
-    switchMap(({refObjectId}) => this.apiService.getAccountsByRefObjectId(refObjectId, {size: 2000}).pipe(
-      map(({accounts}) => actions.loadAccountsSuccess({accounts})),
-      catchError(error => of(actions.loadAccountsFail({error})))
-    ))
-  ));
-
 
   constructor(
     private actions$: Actions,

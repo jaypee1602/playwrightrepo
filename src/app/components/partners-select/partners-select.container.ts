@@ -1,11 +1,11 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
-import {PartnersActions} from '@app/core/entities/partners';
-import {getPartnersAll, getPartnersIsLoading} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable, Subscription} from 'rxjs';
-import {Partner} from '@app/core/models';
+import {Observable, Subject, Subscription} from 'rxjs';
 import {FormBuilder, FormGroup} from '@angular/forms';
+import {getPartnersAll, getPartnersIsLoading} from '@app/core/entities';
+import {PartnersActions} from '@app/core/entities/partners';
+import {Partner} from '@app/core/models';
 
 @Component({
   selector: 'do-partners-select-container',
@@ -20,6 +20,11 @@ export class PartnersSelectContainer implements OnInit, OnDestroy {
   private subscription: Subscription = new Subscription();
 
   @Input() selectedId: string;
+  @Input() isEmptyValue: boolean;
+  @Input() multiple: boolean;
+  @Input() title: string;
+  @Input() openChanges: Subject<any>;
+
   @Output() onSelect = new EventEmitter<Partner>();
 
   @Input() set formGroup(formGroup: FormGroup) {

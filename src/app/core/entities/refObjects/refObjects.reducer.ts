@@ -1,16 +1,20 @@
 import {Action, createReducer, on} from '@ngrx/store';
-import {EntityState, createEntityAdapter, EntityAdapter} from '@ngrx/entity';
-import {RefObject} from '@app/core/models';
+import {EntityState, createEntityAdapter, EntityAdapter, Dictionary} from '@ngrx/entity';
+import {Account, RefObject} from '@app/core/models';
 import {RefObjActions} from './refObjects.actions';
 
 export interface RefObjectsState extends EntityState<RefObject> {
   rootId: number;
   isLoading: boolean;
+  bookingAccountsLoading: boolean;
+  entities: Dictionary<RefObject>;
 }
 export const adapter: EntityAdapter<RefObject> = createEntityAdapter<RefObject>();
 export const initialState: RefObjectsState = adapter.getInitialState({
   rootId: null,
-  isLoading: false
+  isLoading: false,
+  bookingAccountsLoading: false,
+  entities: [],
 });
 
 const reducer = createReducer(
@@ -29,6 +33,18 @@ const reducer = createReducer(
   on(RefObjActions.DeleteRefObjectSuccess, (state, {id}) =>
     adapter.removeOne(id, {...state, isLoading: false})
   ),
+  on(RefObjActions.loadBookingAccounts, state => ({...state, bookingAccountsLoading: true})),
+  on(RefObjActions.loadBookingAccountsSuccess, (state, { refObjectId, accounts }) => {
+    const entities = {...state.entities};
+    if (entities[refObjectId]) {
+      entities[refObjectId].bookingAccounts = accounts;
+    }
+    return {
+      ...state,
+      entities,
+      bookingAccountsLoading: false
+    };
+  })
 );
 
 export function RefObjectsReducer(state: RefObjectsState, action: Action) {

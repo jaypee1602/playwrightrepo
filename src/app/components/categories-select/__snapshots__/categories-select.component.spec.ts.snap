@@ -5,9 +5,11 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
   _categoryId={[Function String]}
   _formGroup={[Function FormGroup]}
   categories={[Function Array]}
+  filterSelectNames={[Function Object]}
   horizontalFields="false"
   onSelectCategory={[Function EventEmitter]}
   onSelectSubCategory={[Function EventEmitter]}
+  select={[Function MatSelect]}
   subCategories={[Function Array]}
 >
   <div
@@ -133,7 +135,9 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
         </div>
       </mat-form-field>
     </div>
+    
     <div
+      class="ng-star-inserted"
       ng-reflect-ng-class="[object Object]"
     >
       <mat-form-field
@@ -252,9 +256,11 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
   _categoryId={[Function String]}
   _formGroup={[Function FormGroup]}
   categories={[Function Array]}
+  filterSelectNames={[Function Object]}
   horizontalFields={[Function Boolean]}
   onSelectCategory={[Function EventEmitter]}
   onSelectSubCategory={[Function EventEmitter]}
+  select={[Function MatSelect]}
   subCategories={[Function Array]}
 >
   <div
@@ -381,8 +387,9 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
         </div>
       </mat-form-field>
     </div>
+    
     <div
-      class="col-sm-6"
+      class="ng-star-inserted col-sm-6"
       ng-reflect-ng-class="[object Object]"
     >
       <mat-form-field

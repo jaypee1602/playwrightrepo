@@ -4,13 +4,18 @@
       <h4>Nutzer</h4>
     </div>
     <div class="column-body has-table">
-      <do-users-grid
-        class="table-component"
-        *ngIf="!(isLoading$ | async) && (users$ | async).length"
-        [users]="users$ | async"
-        (onSelectUserForEdit)="onSelectUserForEdit($event)"
-        (onDeleteUser)="onDeleteUser($event)">
-      </do-users-grid>
+      <ng-container *ngIf="!(isLoading$ | async) && (users$ | async).length">
+        <mat-form-field class="align-self-start">
+          <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Suche">
+        </mat-form-field>
+        <do-users-grid
+          class="table-component"
+          [users]="users$ | async"
+          [filter]="filterUsersValue"
+          (onSelectUserForEdit)="onSelectUserForEdit($event)"
+          (onDeleteUser)="onDeleteUser($event)">
+        </do-users-grid>
+      </ng-container>
       <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
     </div>
   </div>

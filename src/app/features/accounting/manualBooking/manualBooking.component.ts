@@ -8,9 +8,9 @@ import {
   getIsCreating,
   getIsLoading,
   getErrorMessage,
-  getAccounts,
-  getIsLoadingAccounts,
-  getJournalEntries } from './manualBooking.selectors';
+  getJournalEntries,
+  getBookingAccounts,
+} from './manualBooking.selectors';
 import { ManualBookingFormComponent } from '@app/components/forms/manual-booking-form/manual-booking-form.component';
 import { ConfirmDialogService, NotificationService } from '@app/core/services';
 
@@ -47,9 +47,9 @@ export class ManualBookingComponent implements OnInit {
     this.errorMessage$ = store.select(getErrorMessage);
     this.isCreating$ = store.select(getIsCreating);
     this.isLoading$ = store.select(getIsLoading);
-    this.isLoadingAccounts$ = store.select(getIsLoadingAccounts);
-    this.accounts$ = store.select(getAccounts);
+    // this.isLoadingAccounts$ = this.store.select(getRefObjectsAccountsLoading);
     this.journalEntries$ = store.select(getJournalEntries);
+    this.isLoadingAccounts$ = Observable.create([false]);
 
     this.errorMessage$.subscribe(errorMessage => this.errorMessage = errorMessage);
     this.isCreating$.subscribe(isCreating => {
@@ -77,8 +77,11 @@ export class ManualBookingComponent implements OnInit {
   }
 
   handleSelectRefObject(id) {
-    this.selectedRefObjectId = id;
-    this.store.dispatch(actions.getAccountsByRefObject({ refObjectId: id }));
+    if (this.selectedRefObjectId !== id) {
+      this.selectedRefObjectId = id;
+      this.store.dispatch(actions.getJournalEntriesByRefObject({ refObjectId: id }));
+      this.accounts$ = this.store.select(getBookingAccounts, {id});
+    }
   }
 
   handleJournalEntrieDelete(entryId) {
