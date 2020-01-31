@@ -1,6 +1,6 @@
 import {createFeatureSelector, createSelector} from '@ngrx/store';
 import {UnifiedProcessViewState} from './unifiedProcessView.reducer';
-import {getInfoUnitsEntities} from '@app/core/entities';
+import {getInfoUnitsEntities, getRefObjectById} from '@app/core/entities';
 
 export const getUnifiedProcessViewState = createFeatureSelector<UnifiedProcessViewState>(
   'unifiedProcessView'
@@ -22,6 +22,25 @@ export const getSelectedInformationUnit = createSelector(
   (selectedId, entities) => entities[selectedId]
 );
 
+const getSelectedMultipleInformationUnitIds = createSelector(
+  getUnifiedProcessViewState,
+  state => state.selectedMultipleInfoUnitIds
+);
+
+export const getSelectedMultipleInformationUnits = createSelector(
+  getSelectedMultipleInformationUnitIds,
+  getInfoUnitsEntities,
+  (selectedIds, entities) => {
+    const result = [];
+    selectedIds.forEach(selectedId => {
+      if (entities[selectedId]) {
+        result.push(entities[selectedId]);
+      }
+    });
+    return result;
+  }
+);
+
 export const getInformationUnits = createSelector(
   getInformationUnitsIds,
   getInfoUnitsEntities,
@@ -38,17 +57,12 @@ export const getJournalEntries = createSelector(
   state => state.journalEntries
 );
 
-export const getAccounts = createSelector(
-  getUnifiedProcessViewState,
-  state => state.accounts
-);
-
-export const getIsLoadingAccounts = createSelector(
-  getUnifiedProcessViewState,
-  state => state.isLoadingAccounts
-);
-
 export const getCopyDetailsForm = createSelector(
   getUnifiedProcessViewState,
   state => state.detailsForm
+);
+
+export const getBookingAccounts = createSelector(
+  (state, {id}) => getRefObjectById(state, {id}),
+  state => state.bookingAccounts
 );

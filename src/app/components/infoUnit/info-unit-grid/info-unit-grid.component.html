@@ -75,8 +75,8 @@
   <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
   <tr mat-row *matRowDef="let infoUnit; columns: displayedColumns;"
       class="table-row"
-      [class.selected]="infoUnit.id === selectedInformationUnit?.id || infoUnit.id === selectedRowIndex"
-      (click)="onInfoUnitSelect(infoUnit); toggle(infoUnit)"
+      [class.selected]="infoUnit.id === selectedInformationUnit?.id || (selectedRowIndexes.indexOf(infoUnit.id) > -1)"
+      (click)="onInfoUnitClickHandler($event, infoUnit)"
       (dblclick)="onSetPreviewMode(infoUnit)"></tr>
 </table>
 <div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length">

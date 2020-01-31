@@ -8,9 +8,6 @@ import {
   addManualBooking,
   addManualBookingSuccess,
   addManualBookingError,
-  getAccountsByRefObject,
-  getAccountsByRefObjectSuccess,
-  getAccountsByRefObjectError,
   getJournalEntriesByRefObject,
   getJournalEntriesByRefObjectSuccess,
   getJournalEntriesByRefObjectError,
@@ -44,7 +41,6 @@ describe('RefObjEffects', () => {
           provide: ApiService,
           useValue: {
             createJournalEntryByRefObjectId: jest.fn(),
-            getAccountsByRefObjectId: jest.fn(),
             getJournalEntriesByRefObjectId: jest.fn(),
             deleteJournalEntry: jest.fn()
           },
@@ -87,32 +83,6 @@ describe('RefObjEffects', () => {
       apiService.createJournalEntryByRefObjectId = jest.fn(() => response);
 
       expect(effects.addManualBooking$).toBeObservable(expected);
-    });
-  });
-
-  describe('getDataOnRefObjectSelect', () => {
-    it('should return an getAccountsByRefObjectSuccess action, with accounts, on success', () => {
-      const action = getAccountsByRefObject({refObjectId});
-      const outcome = getAccountsByRefObjectSuccess({accounts});
-
-      actions$ = hot('-a---', {a: action});
-      const response = cold('-a|', {a: {accounts}});
-      const expected = cold('--b', {b: outcome});
-      apiService.getAccountsByRefObjectId = jest.fn(() => response);
-
-      expect(effects.getDataOnRefObjectSelect$).toBeObservable(expected);
-    });
-
-    it('should return an getAccountsByRefObjectError action, with an error, on failure', () => {
-      const action = getAccountsByRefObject({refObjectId});
-      const outcome = getAccountsByRefObjectError({error});
-
-      actions$ = hot('-a', {a: action});
-      const response = cold('-#|', {}, error);
-      const expected = cold('--b', {b: outcome});
-      apiService.getAccountsByRefObjectId = jest.fn(() => response);
-
-      expect(effects.getDataOnRefObjectSelect$).toBeObservable(expected);
     });
   });
 

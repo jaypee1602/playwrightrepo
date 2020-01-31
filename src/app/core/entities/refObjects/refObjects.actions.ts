@@ -1,5 +1,5 @@
 import {createAction, props} from '@ngrx/store';
-import {RefObject} from '@app/core/models';
+import {Account, RefObject} from '@app/core/models';
 
 export const RefObjLoad = createAction(
   '[RefObjects API] Load RefObjects'
@@ -65,7 +65,23 @@ export const DeleteRefObjectFail = createAction(
   props<{ error: any }>()
 );
 
+export const loadBookingAccounts = createAction(
+  '[RefObjects API] Fetch Booking Accounts',
+  props<{ refObjectId: number }>()
+);
+
+export const loadBookingAccountsSuccess = createAction(
+  '[RefObjects API] Fetch Booking Accounts Successfully',
+  props<{ refObjectId: number, accounts: Account[]  }>()
+);
+
+export const loadBookingAccountsFail = createAction(
+  '[RefObjects API] Fetch Booking Accounts Failed',
+  props<{ error: any }>()
+);
+
 export const RefObjActions = {
+  loadBookingAccounts, loadBookingAccountsSuccess, loadBookingAccountsFail,
   RefObjLoad, RefObjLoadSuccess, RefObjLoadFail, RefObjectsUpdate,
   CreateRefObject, CreateRefObjectSuccess, CreateRefObjectFail,
   UpdateRefObject, UpdateRefObjectSuccess, UpdateRefObjectFail,

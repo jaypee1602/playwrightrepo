@@ -13,12 +13,9 @@ import {
   loadJournalEntries,
   loadJournalEntriesSuccess,
   loadJournalEntriesFail,
-  loadAccounts,
-  loadAccountsSuccess,
-  loadAccountsFail
 } from './unifiedProcessView.actions';
 import {EntityActions} from '@app/core/entities';
-import {generateMockAccounts, generateMockJournalEntries} from '@app/core/models';
+import {generateMockJournalEntries} from '@app/core/models';
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
 
@@ -30,7 +27,6 @@ describe('UnifiedProcessViewEffects', () => {
   let store: MockStore<{detailsForm: any}>;
 
   const journalEntries = generateMockJournalEntries();
-  const accounts = generateMockAccounts();
   const error = new Error('some error') as any;
 
   beforeEach(() => {
@@ -110,7 +106,7 @@ describe('UnifiedProcessViewEffects', () => {
   describe('loadJournalEntries', () => {
     it('should return an loadJournalEntriesSuccess action, with journalEntries, on success', () => {
       const action = loadJournalEntries({infoUnitId: 1});
-      const outcome = loadJournalEntriesSuccess({journalEntries});
+      const outcome = loadJournalEntriesSuccess({infoUnitId: 1, journalEntries});
 
       actions$ = hot('-a---', {a: action});
       const response = cold('-a|', {a: journalEntries});
@@ -144,33 +140,6 @@ describe('UnifiedProcessViewEffects', () => {
       expect(effects.deleteJournalEntry$).toBeObservable(expected);
     });
   });
-
-  describe('getAccountsByRefObject', () => {
-    it('should return an loadAccountsSuccess action, with accounts, on success', () => {
-      const action = loadAccounts({refObjectId: 1});
-      const outcome = loadAccountsSuccess({accounts});
-
-      actions$ = hot('-a---', {a: action});
-      const response = cold('-a|', {a: {accounts}});
-      const expected = cold('--b', {b: outcome});
-      apiService.getAccountsByRefObjectId = jest.fn(() => response);
-
-      expect(effects.getAccountsByRefObject$).toBeObservable(expected);
-    });
-
-    it('should return an loadAccountsFail action, with an error, on failure', () => {
-      const action = loadAccounts({refObjectId: 1});
-      const outcome = loadAccountsFail({error});
-
-      actions$ = hot('-a', {a: action});
-      const response = cold('-#|', {}, error);
-      const expected = cold('--b', {b: outcome});
-      apiService.getAccountsByRefObjectId = jest.fn(() => response);
-
-      expect(effects.getAccountsByRefObject$).toBeObservable(expected);
-    });
-  });
-
 
 });
 

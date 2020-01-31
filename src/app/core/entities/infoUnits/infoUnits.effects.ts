@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
 import {NotificationService} from '@app/core/services/notification.service';
-import {map, filter} from 'rxjs/operators';
+import {map, filter, switchMap} from 'rxjs/operators';
 import {Actions, createEffect, Effect, ofType} from '@ngrx/effects';
 import {InfoUnitsActions} from './infoUnits.actions';
 import {InformationUnit} from '../../models';
@@ -30,7 +30,7 @@ export class InfoUnitsEffects {
   @Effect({dispatch: false})
   infoUnitStatusBumped$ = this.actions$.pipe(
     ofType(InfoUnitsActions.InfoUnitStatusBumped),
-    map(() => {
+    switchMap(() => {
       this.notificationService.celebrate('Congratulations, you have ended your job with Info Unit');
       return of({});
     })

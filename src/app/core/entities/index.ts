@@ -74,6 +74,7 @@ export const getRefObjectsState = createSelector(getEntityState, (state: EntityS
 export const getRefObjectsRootId = createSelector(getRefObjectsState, state => state.rootId);
 export const getRefObjectsAll = createSelector(getRefObjectsState, RefObjectsSelectors.selectAll);
 export const getRefObjectsLoading = createSelector(getRefObjectsState, state => state.isLoading);
+export const getRefObjectsAccountsLoading = createSelector(getRefObjectsState, state => state.bookingAccountsLoading);
 export const getRefObjectsTree = createSelector(getRefObjectsState, getRefObjectsRootId,
   (state, rootId) => tree(state.entities, rootId)
 );

@@ -249,7 +249,7 @@ export class ApiService {
     return this.http.delete<any>(environment.api.journalEntriesApi + '/' + entryId);
   }
 
-  deleteJournalEntries(infoUnitId, entryIds) {
+  deleteJournalEntries(entryIds) {
     const ids = [...entryIds].map(entryId => this.deleteJournalEntry(entryId));
     return zip(...ids);
   }

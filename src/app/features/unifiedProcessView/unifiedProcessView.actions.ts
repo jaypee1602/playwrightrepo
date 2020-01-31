@@ -15,6 +15,11 @@ export const selectInformationUnit = createAction(
   props<{ id: number }>()
 );
 
+export const selectMultipleInformationUnits = createAction(
+  '[UnifiedProcessView] select multiple infoUnits',
+  props<{ id: number }>()
+);
+
 export const selectNextInformationUnit = createAction(
   '[UnifiedProcessView] select next infoUnit',
   props<{ order: -1 | 1 }>()
@@ -32,7 +37,7 @@ export const loadJournalEntries = createAction(
 
 export const loadJournalEntriesSuccess = createAction(
   '[UnifiedProcessView] Fetch Journal Entries Successfully',
-  props<{ journalEntries: any[] }>()
+  props<{ infoUnitId: number, journalEntries: any[] }>()
 );
 
 export const loadJournalEntriesFail = createAction(
@@ -47,25 +52,6 @@ export const clearJournalEntries = createAction(
 export const deleteJournalEntry = createAction(
   '[UnifiedProcessView] Delete Journal Entry',
   props<{ entryId: number, infoUnitId: number }>()
-);
-
-export const loadAccounts = createAction(
-  '[UnifiedProcessView] Fetch Accounts',
-  props<{ refObjectId: number }>()
-);
-
-export const loadAccountsSuccess = createAction(
-  '[UnifiedProcessView] Fetch Accounts Successfully',
-  props<{ accounts: Account[] }>()
-);
-
-export const loadAccountsFail = createAction(
-  '[UnifiedProcessView] Fetch Accounts Failed',
-  props<{ error: any }>()
-);
-
-export const clearAccounts = createAction(
-  '[UnifiedProcessView] Clear Accounts'
 );
 
 export const setCopyDetailsForm = createAction(

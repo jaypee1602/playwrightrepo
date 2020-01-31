@@ -23,7 +23,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   _isDeletable = false;
   _isPreview = true;
   partners: Partner[];
-  selectedRowIndex = -1;
+  selectedRowIndexes = [];
 
   private subscription: Subscription = new Subscription();
 
@@ -76,6 +76,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   }
 
   @Output() selectInfoUnit = new EventEmitter();
+  @Output() selectMultipleInfoUnits = new EventEmitter();
   @Output() previewMode = new EventEmitter();
   @Output() onSelectInfoUnits = new EventEmitter();
 
@@ -95,11 +96,29 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     }
   }
 
+  onInfoUnitClickHandler(event, infoUnit: InformationUnit) {
+    if (event.shiftKey && this.selectedInformationUnit && !this.selectedRowIndexes.includes(infoUnit.id)) {
+      this.onMultipleInfoUnitsSelect(infoUnit);
+      this.onMultipleInfoUnitsSelect(this.selectedInformationUnit);
+      this.selectedRowIndexes.push(infoUnit.id);
+    } else {
+      this.onInfoUnitSelect(infoUnit);
+      this.toggle(infoUnit);
+      this.selectedRowIndexes = [infoUnit.id];
+    }
+  }
+
+  onMultipleInfoUnitsSelect(infoUnit: InformationUnit) {
+    this.selectMultipleInfoUnits.emit(infoUnit);
+  }
+
   onInfoUnitSelect(infoUnit: InformationUnit) {
-    if (infoUnit.id !== (this.selectedInformationUnit && this.selectedInformationUnit.id)) {
+    if (
+      infoUnit.id !== (this.selectedInformationUnit && this.selectedInformationUnit.id)
+      || this.selectedRowIndexes.length > 1
+    ) {
       this.selectInfoUnit.emit(infoUnit);
     }
-    this.selectedRowIndex = infoUnit.id;
   }
 
   onSetPreviewMode(infoUnit: InformationUnit) {
