@@ -14,7 +14,7 @@ export const initialState: RefObjectsState = adapter.getInitialState({
   rootId: null,
   isLoading: false,
   bookingAccountsLoading: false,
-  entities: [],
+  entities: {}
 });
 
 const reducer = createReducer(
