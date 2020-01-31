@@ -5,7 +5,7 @@ import {
   MatIconModule,
   MatProgressSpinnerModule,
   MatTableModule,
-  MatCheckboxModule, MatSelectModule, MatInputModule, MatPaginatorModule, MatButtonModule
+  MatCheckboxModule, MatSelectModule, MatInputModule, MatPaginatorModule, MatButtonModule, MatSortModule
 } from '@angular/material';
 import {TransactionsContainer} from './transactions.container';
 import {TransactionsComponent} from './transactions.component';
@@ -31,6 +31,7 @@ import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-objec
     MatSelectModule,
     MatInputModule,
     MatPaginatorModule,
+    MatSortModule,
     RouterModule,
     CashBookDetailsModule,
     RefObjectSelectModule

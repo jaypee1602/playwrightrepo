@@ -10,6 +10,7 @@ import {
   MatInputModule,
   MatProgressSpinnerModule,
   MatSelectModule,
+  MatSortModule,
   MatTableModule
 } from '@angular/material';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
@@ -31,6 +32,7 @@ import {UpsertUserComponent} from './upsert-user/upsert-user.component';
     MatProgressSpinnerModule,
     MatCheckboxModule,
     MatSelectModule,
+    MatSortModule,
     CardViewModule
   ],
   exports: [

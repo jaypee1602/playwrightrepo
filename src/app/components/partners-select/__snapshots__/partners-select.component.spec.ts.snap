@@ -2,9 +2,11 @@
 
 exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] = `
 <do-partners-select
+  filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
   isLoading={[Function Boolean]}
   onSelect={[Function EventEmitter]}
+  select={[Function MatSelect]}
 >
   <div
     class="panel-select ng-untouched ng-pristine ng-valid ng-star-inserted"
@@ -150,6 +152,7 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
 
 exports[`PartnersSelectComponent should match snapshot without params 1`] = `
 <do-partners-select
+  filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
   onSelect={[Function EventEmitter]}
 >
@@ -161,8 +164,10 @@ exports[`PartnersSelectComponent should see select options 1`] = `
 <do-partners-select
   _partners={[Function Array]}
   _selectedId={[Function String]}
+  filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
   onSelect={[Function EventEmitter]}
+  select={[Function MatSelect]}
 >
   <div
     class="panel-select ng-valid ng-star-inserted ng-touched ng-dirty"

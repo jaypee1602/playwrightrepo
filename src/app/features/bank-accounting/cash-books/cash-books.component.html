@@ -7,17 +7,18 @@
             <h4>CashBooks list</h4>
           </div>
           <div class="column-body has-table">
-            <div class="filter" *ngIf="(cashBooks$ | async).length">
-              <div>
-                <span class="filter-label">Filter cash books by reference object:</span>
+            <div class="filter d-flex" *ngIf="(cashBooks$ | async).length">
+              <mat-form-field>
+                <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Suche">
+              </mat-form-field>
+              <div class="filter-select-holder">
+                <span class="filter-label">Filter by:</span>
                 <do-ref-object-select-container
                   class="inline-select"
+                  [isEmptyValue]="true"
                   [selectedId]="selectedId"
                   (onSelectRefObject)="onSelectRefObjectFilter($event)">
                 </do-ref-object-select-container>
-              </div>
-              <div class="text-right clear-filters">
-                <small><a href (click)="clearFilters($event)">Clear filters</a></small>
               </div>
             </div>
             <do-cash-books-grid

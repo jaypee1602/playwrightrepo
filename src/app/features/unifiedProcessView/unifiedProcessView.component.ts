@@ -10,7 +10,8 @@ import {
   getSelectedInformationUnit,
   getBookingAccounts,
   getCopyDetailsForm,
-  getIsLoading, getSelectedMultipleInformationUnits
+  getIsLoading,
+  getSelectedMultipleInformationUnits
 } from './unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';

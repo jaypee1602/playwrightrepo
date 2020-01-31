@@ -1,6 +1,5 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {MatTableDataSource} from '@angular/material';
-import {UtilsService} from '@app/core/services';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {MatSort, MatTableDataSource} from '@angular/material';
 
 @Component({
   selector: 'do-cashbook-transactions-grid',
@@ -30,10 +29,9 @@ export class CashbookTransactionsGridComponent implements OnInit {
   }
 
   @Output() onCancelTransaction = new EventEmitter<any>();
+  @ViewChild(MatSort, {static: true}) sort: MatSort;
 
-  constructor(
-    private utilsService: UtilsService
-  ) {
+  constructor() {
   }
 
   ngOnInit() {
@@ -41,6 +39,7 @@ export class CashbookTransactionsGridComponent implements OnInit {
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource.sort = this.sort;
   }
 
   cancelTransaction(transaction) {

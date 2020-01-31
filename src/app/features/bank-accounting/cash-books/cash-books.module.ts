@@ -9,6 +9,7 @@ import {
   MatInputModule,
   MatProgressSpinnerModule,
   MatSelectModule,
+  MatSortModule,
   MatTableModule
 } from '@angular/material';
 import {ReactiveFormsModule} from '@angular/forms';
@@ -41,6 +42,7 @@ import {CreateCashBookDialogComponent} from './create-cash-book-dialog/create-ca
     MatTableModule,
     MatIconModule,
     MatDialogModule,
+    MatSortModule,
     RefObjectSelectModule,
     CardViewModule
   ],

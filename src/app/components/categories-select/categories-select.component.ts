@@ -1,6 +1,8 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {Category} from '@app/core/models';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {Category, FilterSelectNames} from '@app/core/models';
 import {FormGroup} from '@angular/forms';
+import {Subject} from 'rxjs';
+import {FloatLabelType} from '@angular/material';
 
 @Component({
   selector: 'do-categories-select',
@@ -13,6 +15,7 @@ export class CategoriesSelectComponent implements OnInit {
   _categoryId: string;
   _subCategoryId: string;
   _formGroup: FormGroup;
+  filterSelectNames = FilterSelectNames;
 
   @Input() categories: Category[];
 
@@ -30,16 +33,30 @@ export class CategoriesSelectComponent implements OnInit {
     this._subCategoryId = subCategoryId;
   }
 
-  @Input() horizontalFields: boolean;
-
   @Input() set formGroup(formGroup: FormGroup) {
     this._formGroup = formGroup;
   }
 
-  @Output()
-  onSelectCategory = new EventEmitter<Category>();
-  @Output()
-  onSelectSubCategory = new EventEmitter<Category>();
+  @Input() set openChanges(openChanges: Subject<any>) {
+    if (openChanges) {
+      openChanges.subscribe(name => {
+        if (name === this.filterSelectNames.category) {
+          this.select.open();
+        }
+      });
+    }
+  }
+
+  @Input() horizontalFields: boolean;
+  @Input() onlyCategory: boolean;
+  @Input() floatLabel: FloatLabelType;
+  @Input() multiple: boolean;
+  @Input() title: string;
+
+  @Output() onSelectCategory = new EventEmitter<Category | Category[]>();
+  @Output() onSelectSubCategory = new EventEmitter<Category>();
+
+  @ViewChild('categorySelect', {static: false}) select;
 
   constructor() {
   }
@@ -58,11 +75,17 @@ export class CategoriesSelectComponent implements OnInit {
   }
 
   getSelectedCategory(categoryId) {
-    return this.categories.find(category => category.id === categoryId);
+    if (this.multiple) {
+      return this.categories.filter(item => {
+        return categoryId.indexOf(item.id) !== -1;
+      });
+    } else {
+      return this.categories.find(category => category.id === categoryId);
+    }
   }
 
   getSubCategories(selectedCategory) {
-    if (selectedCategory && selectedCategory.children.length) {
+    if (selectedCategory && selectedCategory.children && selectedCategory.children.length) {
       this.subCategories = selectedCategory.children;
       this.setSubCategoryState('enable');
     } else {

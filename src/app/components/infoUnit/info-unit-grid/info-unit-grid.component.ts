@@ -1,13 +1,20 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
 import {MatTableDataSource} from '@angular/material';
-import {getPartnersAll} from '@app/core/entities';
 import {Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+import {MatSort} from '@angular/material/sort';
+import {getPartnersAll} from '@app/core/entities';
 import {UtilsService} from '@app/core/services';
 import {PartnersActions} from '@app/core/entities/partners';
-import {InformationUnit, Partner, RefObject} from '@app/core/models';
+import {InformationUnit, Partner, RefObject, FilterSelectNames} from '@app/core/models';
+
+enum filterNames {
+  partnerId = 'partnerId',
+  category = 'category',
+  refObjectId = 'refObjectId'
+}
 
 @Component({
   selector: 'do-infounit-grid',
@@ -17,13 +24,22 @@ import {InformationUnit, Partner, RefObject} from '@app/core/models';
 export class InfoUnitGridComponent implements OnInit, OnDestroy {
 
   dataSource: any;
-  displayedColumns = ['status', 'previewColumn', 'created', 'partner', 'category', 'refObject'];
+  displayedColumns = ['status', 'previewColumn', 'created', 'partnerId', 'category', 'refObjectId'];
   selection = new SelectionModel<any>(true, []);
   _isSelection = false;
   _isDeletable = false;
   _isPreview = true;
   partners: Partner[];
   selectedRowIndexes = [];
+  filterSelectNames = FilterSelectNames;
+  openChanges: Subject<any> = new Subject();
+  filterNames = filterNames;
+
+  filterValues = {
+    [filterNames.category]: [],
+    [filterNames.partnerId]: [],
+    [filterNames.refObjectId]: []
+  };
 
   private subscription: Subscription = new Subscription();
 
@@ -51,7 +67,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   @Input() set isSelection(isSelection: boolean) {
     if (isSelection) {
       this._isSelection = true;
-      this.displayedColumns = ['select', 'status', 'created', 'partner', 'category', 'refObject'];
+      this.displayedColumns = ['select', 'status', 'created', 'partnerId', 'category', 'refObjectId'];
     }
   }
 
@@ -64,14 +80,14 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   @Input() set isPreview(isPreview: boolean) {
     if (!isPreview) {
       this._isPreview = false;
-      this.displayedColumns = ['status', 'created', 'partner', 'category', 'refObject'];
+      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId'];
     }
   }
 
   @Input() set isDeletable(isDeletable: boolean) {
     if (isDeletable) {
       this._isDeletable = true;
-      this.displayedColumns = ['status', 'created', 'partner', 'category', 'refObject', 'deleteColumn'];
+      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'deleteColumn'];
     }
   }
 
@@ -79,6 +95,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   @Output() selectMultipleInfoUnits = new EventEmitter();
   @Output() previewMode = new EventEmitter();
   @Output() onSelectInfoUnits = new EventEmitter();
+  @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor(
     private utilsService: UtilsService,
@@ -127,10 +144,12 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
-    this.dataSource.filterPredicate = (infoUnits, filter) => {
-      return infoUnits.refObjectId && infoUnits.refObjectId === filter.refObjectId
-        || infoUnits.category && infoUnits.category === filter.categoryName;
+    this.dataSource.filterPredicate = (infoUnit, filter) => {
+      return filter.refObjectId && filter.refObjectId.indexOf(infoUnit.refObjectId) !== -1
+        || filter.category && filter.category.indexOf(infoUnit.category) !== -1
+        || filter.partnerId && filter.partnerId.indexOf(infoUnit.partnerId) !== -1;
     };
+    this.dataSource.sort = this.sort;
   }
 
   statusRenderer(status) {
@@ -206,6 +225,21 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     const infoUnitsFiltered = this.dataSource.filteredData;
     const infoUnitIds = this.utilsService.filterArrayByArray(infoUnitsSelected, infoUnitsFiltered).map(item => item.id);
     this.onSelectInfoUnits.emit(infoUnitIds);
+  }
+
+  handleFilter(filterValue, filterName) {
+    this.filterValues[filterName] = filterValue.map(item => item.id);
+    this.dataSource.filter = this.filterValues;
+    if (filterValue && !filterValue.length) {
+      const isLength = Object.values(this.filterValues).some(item => !!item.length);
+      if (!isLength) {
+        this.dataSource.filter = '';
+      }
+    }
+  }
+
+  openSelect(name) {
+    this.openChanges.next(name);
   }
 
   ngOnDestroy() {

@@ -16,6 +16,7 @@ export class UsersComponent implements OnInit {
   users$: Observable<User[]>;
   isLoading$: Observable<boolean>;
   selectedUser: User;
+  filterUsersValue: object;
 
   constructor(
     private store: Store<State>,
@@ -56,6 +57,10 @@ export class UsersComponent implements OnInit {
 
   onResetForm() {
     this.selectedUser = null;
+  }
+
+  applyFilter(filterValue) {
+    this.filterUsersValue = filterValue.trim().toLowerCase();
   }
 
 }

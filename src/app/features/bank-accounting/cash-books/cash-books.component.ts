@@ -18,9 +18,13 @@ export class CashBooksComponent implements OnInit, OnDestroy {
   cashBooks$: Observable<CashBook[]>;
   isLoading$: Observable<boolean>;
   refObjects$: Observable<RefObject[]>;
-  filterCashBooksValue: object;
   selectedId: string;
   selectedCashBook: CashBook;
+
+  filterCashBooksValue = {
+    search: '',
+    refObjectId: ''
+  };
 
   private subscription: Subscription = new Subscription();
 
@@ -42,13 +46,12 @@ export class CashBooksComponent implements OnInit, OnDestroy {
   }
 
   onSelectRefObjectFilter(refObject) {
-    this.filterCashBooksValue = {...{refObjectId: refObject && refObject.id}};
-  }
-
-  clearFilters(event) {
-    event.preventDefault();
-    this.filterCashBooksValue = null;
-    this.clearRefObjectSelect();
+    const search = this.filterCashBooksValue && this.filterCashBooksValue.search || '';
+    if (refObject) {
+      this.filterCashBooksValue = {...{search, refObjectId: refObject.id}};
+    } else {
+      this.filterCashBooksValue = {...{search, refObjectId: ''}};
+    }
   }
 
   clearRefObjectSelect() {
@@ -71,6 +74,11 @@ export class CashBooksComponent implements OnInit, OnDestroy {
       this.clearRefObjectSelect();
     });
     this.subscription.add(dialogSubscription);
+  }
+
+  applyFilter(filterValue) {
+    const refObjectId = this.filterCashBooksValue && this.filterCashBooksValue.refObjectId || '';
+    this.filterCashBooksValue = {...{search: filterValue.trim().toLowerCase(), refObjectId}};
   }
 
   ngOnDestroy() {

@@ -75,9 +75,9 @@ export class MatchingComponent implements OnInit, OnDestroy {
     }
   }
 
-  selectCategory(categoryName) {
-    this.filterInfoUnitsValues = {...{categoryName}};
-    this.selectedFilterCategory = categoryName;
+  selectCategory(category) {
+    this.filterInfoUnitsValues = {...{category}};
+    this.selectedFilterCategory = category;
     this.selectedId = this.selectedId === '' ? null : '';
   }
 
