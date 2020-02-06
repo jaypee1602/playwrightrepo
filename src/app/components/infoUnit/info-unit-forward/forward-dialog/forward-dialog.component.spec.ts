@@ -41,12 +41,20 @@ describe('ForwardDialogComponent', () => {
     const component = spectator.component;
     const fixture = spectator.fixture;
 
-    component.onSave = jest.fn();
     spyOn(spectator.component.onSaveClick, 'emit');
 
     const btnElement = fixture.debugElement.query(By.css('.save-btn'));
     btnElement.triggerEventHandler('click', null);
 
-    expect(component.onSave).toHaveBeenCalledTimes(1);
+    expect(component.onSaveClick.emit).toHaveBeenCalledTimes(1);
+  });
+
+  it('should change note value', () => {
+    const component = spectator.component;
+    const note = 'note';
+
+    spectator.typeInElement(note, spectator.query('textarea'));
+
+    expect(component.note).toContain(note);
   });
 });

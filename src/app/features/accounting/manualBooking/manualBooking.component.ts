@@ -84,7 +84,7 @@ export class ManualBookingComponent implements OnInit {
     }
   }
 
-  handleJournalEntrieDelete(entryId) {
+  handleDeleteJournalEntry(entryId) {
     this.confirmDialogService.afterConfirm('Wollen Sie die Buchung wirklich löschen?', () =>
       new Promise((resolve) => this.store.dispatch(actions.deleteJournalEntryById({ entryId, resolve })))
         .then(success => {

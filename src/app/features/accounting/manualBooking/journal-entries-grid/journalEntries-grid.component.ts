@@ -13,7 +13,7 @@ export class JournalEntriesGridComponent implements OnInit {
 
   @Input() isLoading = false;
   @Input() set journalEntries(journalEntries) {
-    if (journalEntries) {
+    if (journalEntries && journalEntries.length) {
       this.displayedColumns = ['currency', 'debit', 'credit', 'deleteColumn'];
       this.initTable(journalEntries);
     }

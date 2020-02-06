@@ -2,6 +2,7 @@
 
 <div class="form-buttons">
   <button mat-raised-button
+          class="update-btn"
           color="primary"
           (click)="upsertCashBook()"
           [disabled]="!formGroup.dirty || !formGroup.valid">
