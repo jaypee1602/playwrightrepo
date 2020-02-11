@@ -81,6 +81,10 @@ export const getRefObjectsTree = createSelector(getRefObjectsState, getRefObject
 export const getRefObjectById = createSelector(getRefObjectsAll,
   (refObjects, {id}) => refObjects.find(refObject => refObject.id === id)
 );
+export const getBookingAccounts = createSelector(
+  (state, {id}) => getRefObjectById(state, {id}),
+  state => state.bookingAccounts ? state.bookingAccounts : []
+);
 
 function tree(entities, id) {
   const node = entities[id];

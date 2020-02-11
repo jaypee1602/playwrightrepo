@@ -39,12 +39,22 @@ const reducer = createReducer(
     if (entities[refObjectId]) {
       entities[refObjectId].bookingAccounts = accounts;
     }
-    return {
-      ...state,
-      entities,
-      bookingAccountsLoading: false
-    };
-  })
+    if (
+      Object.entries(entities)
+      .every(entrie => entrie[1].hasOwnProperty('bookingAccounts'))
+    ) {
+      return {
+        ...state,
+        entities,
+        bookingAccountsLoading: false,
+      };
+    } else {
+      return {
+        ...state,
+        entities
+      };
+    }
+  }),
 );
 
 export function RefObjectsReducer(state: RefObjectsState, action: Action) {

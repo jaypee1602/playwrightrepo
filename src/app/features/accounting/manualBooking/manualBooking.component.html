@@ -14,9 +14,9 @@
     <div *ngIf="selectedRefObjectId" class="row full-height">
       <div class="col-sm-12">
         <do-manual-booking-form
-          [accountsList]="accounts$ | async"
+          [accountsList]="accounts"
           (addJournalEntry)="handleAddJournalEntry($event)"
-          [isLoading]="isLoadingAccounts$ | async"
+          [isLoading]="isLoadingAccounts"
         ></do-manual-booking-form>
       </div>
     </div>
@@ -25,7 +25,7 @@
         <do-journal-entries-grid
           [journalEntries]="journalEntries$ | async"
           (entryDeleted)="handleDeleteJournalEntry($event)"
-          [isLoading]="isLoadingAccounts$ | async"
+          [isLoading]="false"
         ></do-journal-entries-grid>
       </div>
     </div>
