@@ -1,5 +1,5 @@
-import { Observable } from 'rxjs';
-import { Component, OnInit, ViewChild } from '@angular/core';
+import {Observable, Subscription} from 'rxjs';
+import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { JournalEntry, Account } from '@app/core/models';
@@ -9,17 +9,18 @@ import {
   getIsLoading,
   getErrorMessage,
   getJournalEntries,
-  getBookingAccounts,
 } from './manualBooking.selectors';
 import { ManualBookingFormComponent } from '@app/components/forms/manual-booking-form/manual-booking-form.component';
 import { ConfirmDialogService, NotificationService } from '@app/core/services';
+import {getBookingAccounts, getRefObjectsAccountsLoading} from '@app/core/entities';
 
 @Component({
   selector: 'do-manual-booking',
   templateUrl: './manualBooking.component.html',
   styleUrls: ['./manualBooking.component.scss']
 })
-export class ManualBookingComponent implements OnInit {
+export class ManualBookingComponent implements OnInit, OnDestroy {
+  private subscription: Subscription = new Subscription();
 
   selectedRefObjectId: number;
   bookingFormResetNeeded = false;
@@ -27,9 +28,9 @@ export class ManualBookingComponent implements OnInit {
   isLoading = false;
   accountsIsLoading = false;
   errorMessage: string;
+  isLoadingAccounts = false;
 
-  isLoadingAccounts$: Observable<boolean>;
-  accounts$: Observable<Account[]>;
+  accounts: Account[] = [];
   journalEntries$: Observable<JournalEntry[]>;
 
   private isCreating$: Observable<boolean>;
@@ -47,9 +48,14 @@ export class ManualBookingComponent implements OnInit {
     this.errorMessage$ = store.select(getErrorMessage);
     this.isCreating$ = store.select(getIsCreating);
     this.isLoading$ = store.select(getIsLoading);
-    // this.isLoadingAccounts$ = this.store.select(getRefObjectsAccountsLoading);
+    const accountsLoadingSubscription = this.store.select(getRefObjectsAccountsLoading)
+      .subscribe(isLoading => {
+        if (!isLoading && !!this.selectedRefObjectId) {
+          this.subscribeToBookingAccounts();
+        }
+        this.isLoadingAccounts = isLoading;
+      });
     this.journalEntries$ = store.select(getJournalEntries);
-    this.isLoadingAccounts$ = Observable.create([false]);
 
     this.errorMessage$.subscribe(errorMessage => this.errorMessage = errorMessage);
     this.isCreating$.subscribe(isCreating => {
@@ -59,6 +65,8 @@ export class ManualBookingComponent implements OnInit {
       this.isCreating = isCreating;
     });
     this.isLoading$.subscribe(isLoading => this.isLoading = isLoading);
+
+    this.subscription.add(accountsLoadingSubscription);
   }
 
   ngOnInit() { }
@@ -79,9 +87,17 @@ export class ManualBookingComponent implements OnInit {
   handleSelectRefObject(id) {
     if (this.selectedRefObjectId !== id) {
       this.selectedRefObjectId = id;
+      this.subscribeToBookingAccounts();
       this.store.dispatch(actions.getJournalEntriesByRefObject({ refObjectId: id }));
-      this.accounts$ = this.store.select(getBookingAccounts, {id});
     }
+  }
+
+  subscribeToBookingAccounts() {
+    const accountsSubscription = this.store.select(getBookingAccounts, {id: this.selectedRefObjectId})
+      .subscribe(accounts => {
+        this.accounts = accounts.filter(account => !!account.upvAccount);
+      });
+    this.subscription.add(accountsSubscription);
   }
 
   handleDeleteJournalEntry(entryId) {
@@ -96,5 +112,9 @@ export class ManualBookingComponent implements OnInit {
           }
         )
     ).subscribe(() => null);
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 }
