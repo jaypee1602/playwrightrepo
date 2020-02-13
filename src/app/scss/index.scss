@@ -88,6 +88,9 @@ button:focus {
     display: flex;
     flex-direction: column;
   }
+  &.no-hidden {
+    flex: none;
+  }
 }
 
 .buttons-icon {
@@ -384,7 +387,16 @@ button.button-ml {
   }
   .mat-icon {
     font-size: 20px;
+    line-height: 20px;
   }
+}
+
+.hidden {
+  visibility: hidden;
+  width: 0;
+  height: 0;
+  min-width: 0;
+  pointer-events: none;
 }
 
 .hidden-select {
@@ -412,4 +424,8 @@ button.button-ml {
   align-items: baseline;
   justify-content: flex-end;
   padding-left: 15px;
+}
+
+.divider {
+  margin-left: 5px;
 }

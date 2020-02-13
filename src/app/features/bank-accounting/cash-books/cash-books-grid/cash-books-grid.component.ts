@@ -45,7 +45,10 @@ export class CashBooksGridComponent implements OnInit {
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
-    this.dataSource.filterPredicate = this.customFilterPredicate();
+    this.dataSource.filterPredicate = (cashBooks, filter) => {
+      return (!filter.refObjectId || cashBooks.refObjectId === filter.refObjectId)
+        && (!filter.search || cashBooks.name.indexOf(filter.search) > -1);
+    };
     this.dataSource.sort = this.sort;
   }
 
@@ -56,21 +59,5 @@ export class CashBooksGridComponent implements OnInit {
 
   getRefObjectName(id) {
     return this.utilsService.getRefObjectName(id, this.refObjects);
-  }
-
-  customFilterPredicate() {
-    // TODO: temporary core! Find another option for compatible filter
-    const filterPredicate = (cashBooks, filter) => {
-      if (filter.search && !filter.refObjectId) {
-        return cashBooks.name.indexOf(filter.search) !== -1;
-      } else if (!filter.search && filter.refObjectId) {
-        return cashBooks.refObjectId === filter.refObjectId;
-      } else if (filter.search && filter.refObjectId) {
-        return cashBooks.refObjectId === filter.refObjectId && cashBooks.name.indexOf(filter.search) !== -1;
-      } else {
-        return;
-      }
-    };
-    return filterPredicate;
   }
 }
