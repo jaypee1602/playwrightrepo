@@ -145,9 +145,9 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
     this.dataSource.filterPredicate = (infoUnit, filter) => {
-      return filter.refObjectId && filter.refObjectId.indexOf(infoUnit.refObjectId) !== -1
-        || filter.category && filter.category.indexOf(infoUnit.category) !== -1
-        || filter.partnerId && filter.partnerId.indexOf(infoUnit.partnerId) !== -1;
+      return (!!filter.refObjectId && (!filter.refObjectId.length || filter.refObjectId.indexOf(infoUnit.refObjectId) > -1))
+        && (!!filter.category && (!filter.category.length || filter.category.indexOf(infoUnit.category) > -1))
+        && (!!filter.partnerId && (!filter.partnerId.length || filter.partnerId.indexOf(infoUnit.partnerId) > -1));
     };
     this.dataSource.sort = this.sort;
   }

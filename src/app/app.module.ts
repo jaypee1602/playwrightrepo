@@ -15,6 +15,7 @@ import {MatSnackBarModule} from '@angular/material';
 import {SettingsModule} from './features/settings/settings.module';
 import {DashboardModule} from './features/dashboard/dashboard.module';
 import {ErrorsInterceptor} from '@app/core/interceptors/errors.interceptor';
+import {DocumentsModule} from '@app/features/documents/documents.module';
 
 @NgModule({
   declarations: [
@@ -26,6 +27,7 @@ import {ErrorsInterceptor} from '@app/core/interceptors/errors.interceptor';
     NavigationModule,
     LoginModule,
     DashboardModule,
+    DocumentsModule,
     CoreModule,
     BrowserAnimationsModule,
     UnifiedProcessViewModule,

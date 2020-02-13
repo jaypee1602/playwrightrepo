@@ -1,0 +1,50 @@
+<div class="row full-height">
+  <div class="col-sm-12 col-md-12 col-lg-12 column">
+
+    <div class="column-head" >
+      <h4>Categories list</h4>
+    </div>
+    <div class="column-body no-hidden" *ngIf="!(isLoading$ | async)">
+      <p>Select category to display documents</p>
+      <div class="stacks-list">
+        <div class="stack"
+           matRipple
+           *ngFor="let category of categories"
+           [ngClass]="{disabled: category.id === allCatName ? !informationUnits.length : !category.count, selected: category.id === selectedCategory?.id}"
+           (click)="selectCategory(category)">
+          <div class="stack-img">
+            <mat-icon>{{getIconName(category.id)}}</mat-icon>
+          </div>
+          <div class="stack-text">
+            <div class="stack-title">
+              {{category.name}}
+            </div>
+            <ng-container *ngIf="category.id !== allCatName; else allCatItem">
+              <small>
+                {{category.count ? category.count === 1 ? '1 document' : category.count + ' documents' : '0 documents'}}
+              </small>
+            </ng-container>
+            <ng-template #allCatItem>
+              <small>{{informationUnits.length === 1 ? '1 document' : informationUnits.length + ' documents'}}</small>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+    </div>
+    <mat-spinner *ngIf="(isLoading$ | async)" [diameter]="40" class="centered-spinner"></mat-spinner>
+
+    <ng-container *ngIf="filteredInfoUnits?.length">
+      <div class="column-head">
+        <h4>Documents list - {{selectedCategory?.name}}</h4>
+      </div>
+      <div class="column-body no-hidden has-table">
+        <do-documents-grid
+          *ngIf="!(isLoading$ | async) && filteredInfoUnits.length"
+          [informationUnits]="filteredInfoUnits"
+          [refObjects]="refObjects$ | async">
+        </do-documents-grid>
+      </div>
+    </ng-container>
+
+  </div>
+</div>

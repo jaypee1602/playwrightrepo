@@ -64,9 +64,9 @@ export const getEntityState = createFeatureSelector<EntityState>('entity');
 // --- Categories ---
 export const getCategoriesState = createSelector(getEntityState, (state: EntityState) => state.categories);
 
-export const getCategiesIds = createSelector(getCategoriesState, CategoriesSelectors.selectIds);
-export const getCategiesEntities = createSelector(getCategoriesState, CategoriesSelectors.selectEntities);
-export const getCategiesAll = createSelector(getCategoriesState, CategoriesSelectors.selectAll);
+export const getCategoriesIds = createSelector(getCategoriesState, CategoriesSelectors.selectIds);
+export const getCategoriesEntities = createSelector(getCategoriesState, CategoriesSelectors.selectEntities);
+export const getCategoriesAll = createSelector(getCategoriesState, CategoriesSelectors.selectAll);
 
 
 // --- RefObjects ---
