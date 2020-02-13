@@ -2,7 +2,7 @@ import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {Observable, Subject} from 'rxjs';
 import {State} from '@app/core/store';
-import {getCategiesAll} from '@app/core/entities';
+import {getCategoriesAll} from '@app/core/entities';
 import {Category} from '@app/core/models';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {FloatLabelType} from '@angular/material';
@@ -39,7 +39,7 @@ export class CategoriesSelectContainer implements OnInit {
     private store: Store<State>,
     private fb: FormBuilder
   ) {
-    this.categories$ = store.select(getCategiesAll);
+    this.categories$ = store.select(getCategoriesAll);
     this._formGroup = this.fb.group({
       category: [''],
       subCategory: ['']

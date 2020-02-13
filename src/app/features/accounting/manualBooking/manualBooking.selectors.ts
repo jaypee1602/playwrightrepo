@@ -16,11 +16,6 @@ export const getIsCreating = createSelector(
   state => state.isCreating
 );
 
-export const getBookingAccounts = createSelector(
-  (state, {id}) => getRefObjectById(state, {id}),
-  state => state.bookingAccounts && state.bookingAccounts.filter(account => !!account.upvAccount)
-);
-
 export const getErrorMessage = createSelector(
   getManualBookingState,
   state => state.errorMessage

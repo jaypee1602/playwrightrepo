@@ -64,9 +64,9 @@ export const getEntityState = createFeatureSelector<EntityState>('entity');
 // --- Categories ---
 export const getCategoriesState = createSelector(getEntityState, (state: EntityState) => state.categories);
 
-export const getCategiesIds = createSelector(getCategoriesState, CategoriesSelectors.selectIds);
-export const getCategiesEntities = createSelector(getCategoriesState, CategoriesSelectors.selectEntities);
-export const getCategiesAll = createSelector(getCategoriesState, CategoriesSelectors.selectAll);
+export const getCategoriesIds = createSelector(getCategoriesState, CategoriesSelectors.selectIds);
+export const getCategoriesEntities = createSelector(getCategoriesState, CategoriesSelectors.selectEntities);
+export const getCategoriesAll = createSelector(getCategoriesState, CategoriesSelectors.selectAll);
 
 
 // --- RefObjects ---
@@ -79,7 +79,11 @@ export const getRefObjectsTree = createSelector(getRefObjectsState, getRefObject
   (state, rootId) => tree(state.entities, rootId)
 );
 export const getRefObjectById = createSelector(getRefObjectsAll,
-  (refObjects, {id}) => refObjects.find(refObject => refObject.id = id)
+  (refObjects, {id}) => refObjects.find(refObject => refObject.id === id)
+);
+export const getBookingAccounts = createSelector(
+  (state, {id}) => getRefObjectById(state, {id}),
+  state => state.bookingAccounts ? state.bookingAccounts : []
 );
 
 function tree(entities, id) {

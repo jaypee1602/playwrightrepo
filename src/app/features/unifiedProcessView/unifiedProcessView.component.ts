@@ -8,7 +8,6 @@ import {
   getInformationUnits,
   getJournalEntries,
   getSelectedInformationUnit,
-  getBookingAccounts,
   getCopyDetailsForm,
   getIsLoading,
   getSelectedMultipleInformationUnits
@@ -16,7 +15,7 @@ import {
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
 import {Account, RefObject} from '@app/core/models';
-import {getInfoUnitIsBumped, getPartnersAll, getRefObjectsAccountsLoading, getRefObjectsAll} from '@app/core/entities';
+import {getBookingAccounts, getInfoUnitIsBumped, getPartnersAll, getRefObjectsAccountsLoading, getRefObjectsAll} from '@app/core/entities';
 import {PartnersActions} from '@app/core/entities/partners';
 
 @Component({
@@ -160,7 +159,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
                 this.infoUnitForm.getJournalEntries(),
                 this.infoUnitForm.getPartner(),
                 this.infoUnitForm.isPartnerNameExist,
-                200
+                this.infoUnitForm.getCurrentFormStatus() > infoUnit.status ? this.infoUnitForm.getCurrentFormStatus() : infoUnit.status
               ).subscribe(
                 () => this.notificationService.open('Information units are saved successfully'),
                 errorData => this.notificationService.open(

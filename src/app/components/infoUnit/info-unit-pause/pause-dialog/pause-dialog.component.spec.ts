@@ -1,31 +1,44 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
-
 import {PauseDialogComponent} from './pause-dialog.component';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
+import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import {By} from '@angular/platform-browser';
 
 describe('PauseDialogComponent', () => {
-  let component: PauseDialogComponent;
-  let fixture: ComponentFixture<PauseDialogComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [PauseDialogComponent],
-      imports: [
-        BrowserAnimationsModule,
-        TextareaFieldModule
-      ]
-    })
-      .compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(PauseDialogComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  const createComponent = createComponentFactory({
+    component: PauseDialogComponent,
+    declarations: [PauseDialogComponent],
+    imports: [
+      BrowserAnimationsModule,
+      TextareaFieldModule
+    ]
   });
 
+  let spectator: Spectator<PauseDialogComponent>;
+
+  beforeEach(() => spectator = createComponent());
+
   it('should create', () => {
+    const component = spectator.component;
     expect(component).toBeTruthy();
+  });
+
+  it('should emit onSaveClick event, with note, on click button', () => {
+    const component = spectator.component;
+    const fixture = spectator.fixture;
+
+    const inputValue = 'Foo bar baz';
+
+    spectator.typeInElement(inputValue, spectator.query('textarea'));
+
+    spyOn(component.onSaveClick, 'emit');
+
+    const btnElement = fixture.debugElement.query(By.css('.save-btn'));
+    btnElement.triggerEventHandler('click', null);
+
+    expect(component.note).toContain(inputValue);
+    expect(component.onSaveClick.emit).toHaveBeenCalledTimes(1);
+    expect(component.onSaveClick.emit).toHaveBeenCalledWith({note: inputValue});
   });
 });

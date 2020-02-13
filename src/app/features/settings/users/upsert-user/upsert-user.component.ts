@@ -30,7 +30,7 @@ export class UpsertUserComponent implements OnInit, OnDestroy {
     this._user = user;
     if (user) {
       this.formGroup.patchValue(user);
-      this.filteredUsers = this._users.filter(item => item.id !== this._user.id);
+      this.filteredUsers = this._users && this._users.filter(item => item.id !== this._user.id);
     }
   }
 

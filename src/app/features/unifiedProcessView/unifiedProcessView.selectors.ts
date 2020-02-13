@@ -1,6 +1,6 @@
 import {createFeatureSelector, createSelector} from '@ngrx/store';
 import {UnifiedProcessViewState} from './unifiedProcessView.reducer';
-import {getInfoUnitsEntities, getRefObjectById} from '@app/core/entities';
+import {getInfoUnitsEntities} from '@app/core/entities';
 
 export const getUnifiedProcessViewState = createFeatureSelector<UnifiedProcessViewState>(
   'unifiedProcessView'
@@ -60,9 +60,4 @@ export const getJournalEntries = createSelector(
 export const getCopyDetailsForm = createSelector(
   getUnifiedProcessViewState,
   state => state.detailsForm
-);
-
-export const getBookingAccounts = createSelector(
-  (state, {id}) => getRefObjectById(state, {id}),
-  state => state.bookingAccounts
 );

@@ -6,7 +6,7 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {FormBuilder} from '@angular/forms';
 import {CategoriesSelectContainer} from './categories-select.container';
 import {CategoriesSelectComponent} from './categories-select.component';
-import {getCategiesAll} from '@app/core/entities';
+import {getCategoriesAll} from '@app/core/entities';
 
 
 describe('CategoriesSelectContainer', () => {
@@ -29,7 +29,7 @@ describe('CategoriesSelectContainer', () => {
       providers: [
         provideMockStore({
           selectors: [
-            {selector: getCategiesAll, value: []}
+            {selector: getCategoriesAll, value: []}
           ],
         }),
         {provide: FormBuilder, useValue: formBuilder}

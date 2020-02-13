@@ -6,6 +6,7 @@
 <div class="form-buttons">
   <button *ngIf="!formGroup.controls.id.value"
           mat-raised-button
+          class="add-partner"
           color="primary"
           (click)="upsertPartner()"
           [disabled]="!formGroup.valid || isNameExist">
