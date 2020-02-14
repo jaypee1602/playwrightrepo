@@ -20,7 +20,7 @@ export class DocumentsComponent implements OnInit, OnDestroy {
   filteredInfoUnits: InformationUnit[];
   isLoading$: Observable<boolean>;
   selectedCategory: Category;
-  allCatName = 'All documents';
+  allCatName = 'Alle Dokumente';
 
   private subscription: Subscription = new Subscription();
 
