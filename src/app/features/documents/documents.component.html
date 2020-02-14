@@ -2,10 +2,9 @@
   <div class="col-sm-12 col-md-12 col-lg-12 column">
 
     <div class="column-head" >
-      <h4>Categories list</h4>
+      <h4>Meine Dokumente</h4>
     </div>
     <div class="column-body no-hidden" *ngIf="!(isLoading$ | async)">
-      <p>Select category to display documents</p>
       <div class="stacks-list">
         <div class="stack"
            matRipple
@@ -21,11 +20,11 @@
             </div>
             <ng-container *ngIf="category.id !== allCatName; else allCatItem">
               <small>
-                {{category.count ? category.count === 1 ? '1 document' : category.count + ' documents' : '0 documents'}}
+                {{category.count ? category.count === 1 ? '1 Dokument' : category.count + ' Dokumente' : '0 Dokumente'}}
               </small>
             </ng-container>
             <ng-template #allCatItem>
-              <small>{{informationUnits.length === 1 ? '1 document' : informationUnits.length + ' documents'}}</small>
+              <small>{{informationUnits.length === 1 ? '1 Dokument' : informationUnits.length + ' Dokumente'}}</small>
             </ng-template>
           </div>
         </div>
@@ -35,7 +34,7 @@
 
     <ng-container *ngIf="filteredInfoUnits?.length">
       <div class="column-head">
-        <h4>Documents list - {{selectedCategory?.name}}</h4>
+        <h4>{{selectedCategory?.name}}</h4>
       </div>
       <div class="column-body no-hidden has-table">
         <do-documents-grid
