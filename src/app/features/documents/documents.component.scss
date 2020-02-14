@@ -23,6 +23,11 @@
   &.disabled {
     user-select: none;
     pointer-events: none;
+    opacity: .65;
+    background-color: transparent;
+    .stack-img {
+      background-color: transparent;
+    }
   }
   small {
     color: rgba(0,0,0,.5);
