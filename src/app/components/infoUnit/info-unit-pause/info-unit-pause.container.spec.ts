@@ -1,0 +1,53 @@
+import {
+  MAT_SNACK_BAR_DATA,
+  MatButtonModule,
+  MatDialogModule, MatSnackBar,
+} from '@angular/material';
+import {CommonModule} from '@angular/common';
+import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import {ButtonModule} from '@app/components/button/button.module';
+import {StoreModule} from '@ngrx/store';
+import * as fromStore from '@app/core/store';
+import {generateMockInfoUnits} from '@app/core/models';
+import {InfoUnitPauseContainer} from '@app/components/infoUnit/info-unit-pause/info-unit-pause.container';
+import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
+import {HttpClientModule} from '@angular/common/http';
+
+describe('InfoUnitPauseContainer', () => {
+  const createComponent = createComponentFactory({
+    component: InfoUnitPauseContainer,
+    imports: [
+      HttpClientModule,
+      CommonModule,
+      MatDialogModule,
+      MatButtonModule,
+      ButtonModule,
+      TextareaFieldModule,
+      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+    ],
+    providers: [{
+      provide: MatSnackBar,
+      useValue: {}
+    }, {
+      provide: MAT_SNACK_BAR_DATA,
+      useValue: {}
+    }],
+  });
+
+  let spectator: Spectator<InfoUnitPauseContainer>;
+  beforeEach(() => spectator = createComponent());
+
+  it('should create', () => {
+    expect(spectator.component).toBeTruthy();
+  });
+
+  it('should match snapshot without params', () => {
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+
+  it('should match snapshot with refObjects', () => {
+    spectator.setInput('infoUnits', generateMockInfoUnits());
+
+    expect(spectator.fixture).toMatchSnapshot();
+  });
+});
