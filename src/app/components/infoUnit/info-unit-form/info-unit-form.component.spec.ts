@@ -1,8 +1,6 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
-
 import {InfoUnitFormComponent} from './info-unit-form.component';
 import {InfoUnitStatusStepperModule} from '@app/components/infoUnit/info-unit-status-stepper/info-unit-status-stepper.module';
-import {MatExpansionModule, MatIconModule, MatProgressSpinnerModule} from '@angular/material';
+import {MatExpansionModule, MatIconModule, MatInputModule, MatProgressSpinnerModule} from '@angular/material';
 import {PreRegistrationFormModule} from '@app/components/forms/pre-registration-form/pre-registration-form.module';
 import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
 import {PartnerFieldsModule} from '@app/components/forms/partner-fields/partner-fields.module';
@@ -10,43 +8,43 @@ import {DetailsRegistrationFormModule} from '@app/components/forms/details-regis
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {HttpClientModule} from '@angular/common/http';
-import {ReactiveFormsModule} from '@angular/forms';
+import {FormBuilder, ReactiveFormsModule} from '@angular/forms';
 import {RouterModule} from '@angular/router';
 import {APP_BASE_HREF} from '@angular/common';
+import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 
 describe('InfoUnitFormComponent', () => {
-  let component: InfoUnitFormComponent;
-  let fixture: ComponentFixture<InfoUnitFormComponent>;
-
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [InfoUnitFormComponent],
-      imports: [
-        ReactiveFormsModule,
-        HttpClientModule,
-        RouterModule.forRoot([]),
-        MatExpansionModule,
-        MatIconModule,
-        MatProgressSpinnerModule,
-        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
-        InfoUnitStatusStepperModule,
-        PreRegistrationFormModule,
-        DetailsRegistrationFormModule,
-        PartnersSelectModule,
-        PartnerFieldsModule
-      ],
-      providers: [{provide: APP_BASE_HREF, useValue : '/' }]
-    })
-      .compileComponents();
-  }));
-
-  beforeEach(() => {
-    fixture = TestBed.createComponent(InfoUnitFormComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  const createComponent = createComponentFactory({
+    component: InfoUnitFormComponent,
+    imports: [
+      InfoUnitStatusStepperModule,
+      MatExpansionModule,
+      MatIconModule,
+      MatInputModule,
+      MatProgressSpinnerModule,
+      PartnerFieldsModule,
+      DetailsRegistrationFormModule,
+      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      HttpClientModule,
+      RouterModule.forRoot([]),
+      PreRegistrationFormModule,
+      PartnersSelectModule,
+      ReactiveFormsModule
+    ],
+    providers: [
+      FormBuilder,
+      {provide: APP_BASE_HREF, useValue : '/' }
+    ],
   });
 
+  let spectator: Spectator<InfoUnitFormComponent>;
+  beforeEach(() => spectator = createComponent());
+
   it('should create', () => {
-    expect(component).toBeTruthy();
+    expect(spectator.component).toBeTruthy();
+  });
+
+  it('should match snapshot without params', () => {
+    expect(spectator.fixture).toMatchSnapshot();
   });
 });
