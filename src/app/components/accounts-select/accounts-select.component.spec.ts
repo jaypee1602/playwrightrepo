@@ -82,6 +82,6 @@ describe('AccountsSelectComponent', () => {
     optionToClick.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();
-    expect(spectator.component.onSelect.emit).toHaveBeenCalledTimes(2);
+    expect(spectator.component.onSelect.emit).toHaveBeenCalled();
   });
 });

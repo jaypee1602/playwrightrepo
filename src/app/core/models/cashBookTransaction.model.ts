@@ -6,6 +6,6 @@ export interface CashBookTransaction {
   amount?: number;
   valueDate?: string;
   bookingText?: string;
-  userId: number;
+  userId?: number;
   cashBookId?: number;
 }
