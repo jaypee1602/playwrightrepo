@@ -37,7 +37,7 @@ export class ApiService {
     this.store.select(AuthSelectors.selectToken).subscribe(token => this.token = token);
   }
 
-  login(username: string, password: string) {
+  login(email: string, password: string) {
     const httpOptions = {
       headers: new HttpHeaders({
         Authorization: 'Bearer ' + btoa('do24:do24eingang')
@@ -47,7 +47,7 @@ export class ApiService {
     return this.http
       .post<any>(
         environment.api.tokensApi,
-        {username, password},
+        {email, password},
         httpOptions
       );
   }

@@ -25,14 +25,14 @@ export class LoginComponent implements OnInit {
 
   ngOnInit() {
     this.loginFormGroup = this.fb.group({
-      username: ['', Validators.required],
+      email: ['', Validators.required],
       password: ['', Validators.required]
     });
   }
 
   login() {
     this.store.dispatch(loginStart({
-      username: this.loginFormGroup.get('username').value,
+      email: this.loginFormGroup.get('email').value,
       password: this.loginFormGroup.get('password').value
     }));
   }

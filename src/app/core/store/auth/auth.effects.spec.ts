@@ -24,7 +24,7 @@ describe('AuthEffects', () => {
   let redirectUrlStore: MemoizedSelector<fromAuth.AuthState, string>;
   let actions$: Observable<any>;
 
-  const username = 'name';
+  const email = 'name@email.com';
   const password = 'password';
   const token = 'token: "v2.local.vJIjS3V3Oto8Pq44Kr_vNUaTWt4muBnWP6dczR25ET2WgiSL0o0rS62Be9SAgjyEWdLv5YzcECcZlZpyQR-StOaG9N3kT8aS5uuX' +
     '-Oh5mNfvcAh9YxvCrvAOhvqK5Fura6pTezhIX_BiW2HyyIVJ7Gz2LcFaliW8PSnGk0FeH7NnvqI7hGjQY8KRxQEcLjIpGtlujhhDci1itA"';
@@ -76,7 +76,7 @@ describe('AuthEffects', () => {
 
   describe('login', () => {
     it('should return an loginSuccess action, with user information, on success', () => {
-      const action = loginStart({ username, password });
+      const action = loginStart({ email, password });
       const outcome = loginSuccess({token, userUuid, workspaceUuid});
 
       actions$ = hot('-a---', { a: action });
@@ -88,7 +88,7 @@ describe('AuthEffects', () => {
     });
 
     it('should throws error when token not received', () => {
-      const action = loginStart({ username, password });
+      const action = loginStart({ email, password });
       const outcome = loginFailure({error: new Error('unexpected condition: token not received')});
 
       actions$ = hot('-a---', { a: action });
@@ -100,7 +100,7 @@ describe('AuthEffects', () => {
     });
 
     it('should return a new loginFailure action, with an error, on failure', () => {
-      const action = loginStart({ username, password });
+      const action = loginStart({ email, password });
       const outcome = loginFailure({error: 'Invalid username or password'});
 
       actions$ = hot('-a---', { a: action });
