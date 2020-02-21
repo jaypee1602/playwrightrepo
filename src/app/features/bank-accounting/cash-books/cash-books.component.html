@@ -4,7 +4,7 @@
       <div class="row full-height overflow-hidden">
         <div class="col-sm-6 full-height col-flex">
           <div class="column-head flex-h-center">
-            <h4>CashBooks list</h4>
+            <h4>Kassenbücher</h4>
           </div>
           <div class="column-body has-table">
             <div class="filter d-flex" *ngIf="(cashBooks$ | async).length">
@@ -12,7 +12,7 @@
                 <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Suche">
               </mat-form-field>
               <div class="filter-select-holder">
-                <span class="filter-label">Filter by:</span>
+                <span class="filter-label">Bezugsobjekt:</span>
                 <do-ref-object-select-container
                   class="inline-select"
                   [isEmptyValue]="true"
@@ -32,7 +32,7 @@
             <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
             <div class="table-buttons">
               <button mat-raised-button color="primary" (click)="openDialog()">
-                Create Cash Book
+                Neues Kassenbuch erstellen
               </button>
             </div>
           </div>
