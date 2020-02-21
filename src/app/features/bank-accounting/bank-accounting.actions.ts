@@ -66,5 +66,5 @@ export const loadCashBookTransactionsSuccess = createAction(
 
 export const loadCashBookTransactionsFail = createAction(
   '[CashBook API] fetch CashBook Transaction fail',
-  props<{ error: number }>()
+  props<{ error: any }>()
 );

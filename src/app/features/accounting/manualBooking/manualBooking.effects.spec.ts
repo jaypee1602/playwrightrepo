@@ -18,7 +18,6 @@ import {
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {generateMockJournalEntry, generateMockJournalEntries} from '@app/core/models/journalEntry.model';
-import {generateMockAccounts} from '@app/core/models/account.model';
 
 
 describe('RefObjEffects', () => {
@@ -30,7 +29,6 @@ describe('RefObjEffects', () => {
   const journalEntries = generateMockJournalEntries();
   const refObjectId = 1;
   const entryId = 2;
-  const accounts = generateMockAccounts();
   const error = new Error('some error') as any;
 
   beforeEach(() => {
