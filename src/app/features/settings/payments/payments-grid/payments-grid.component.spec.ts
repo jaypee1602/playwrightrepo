@@ -1,5 +1,5 @@
 import {PaymentsGridComponent} from './payments-grid.component';
-import {MatIconModule, MatInputModule, MatTableModule} from '@angular/material';
+import {MatCheckboxModule, MatIconModule, MatInputModule, MatTableModule} from '@angular/material';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {generateMockPaymentAccounts, PaymentAccount} from '@app/core/models';
 
@@ -10,7 +10,8 @@ describe('PaymentGridComponent', () => {
     imports: [
       MatTableModule,
       MatInputModule,
-      MatIconModule
+      MatIconModule,
+      MatCheckboxModule
     ]
   });
 
@@ -30,7 +31,6 @@ describe('PaymentGridComponent', () => {
 
     spectator.setInput('payments', payments);
 
-    expect(component.displayedColumns).not.toBeUndefined();
     expect(component.dataSource.data).toBe(payments);
   });
 
@@ -39,7 +39,6 @@ describe('PaymentGridComponent', () => {
 
     spectator.setInput('payments', null);
 
-    expect(component.displayedColumns).toBeUndefined();
     expect(component.dataSource).toBeUndefined();
   });
 

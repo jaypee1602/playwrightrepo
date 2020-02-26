@@ -97,6 +97,9 @@ export const getInfoUnitsState = createSelector(getEntityState, (state: EntitySt
 export const getInfoUnitsIds = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectIds);
 export const getInfoUnitsEntities = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectEntities);
 export const getInfoUnitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
+export const getInfoUnitsByStatusRange = createSelector(getInfoUnitsAll,
+  (infoUnits, range) => infoUnits.filter(cashBook => cashBook.status >= range.min && cashBook.status <= range.max)
+);
 export const getInfoUnitIsBumped = createSelector(getInfoUnitsState, state => state.isBumped);
 
 // --- Partners ---
