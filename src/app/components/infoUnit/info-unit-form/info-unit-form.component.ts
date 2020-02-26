@@ -114,6 +114,7 @@ export class InfoUnitFormComponent implements OnInit {
       partner: this.fb.group({
         id: [null],
         name: [null, Validators.required],
+        ustId: [null],
         strasse: [null],
         hausnummer: [null],
         plz: [null],
@@ -127,7 +128,6 @@ export class InfoUnitFormComponent implements OnInit {
 
     this.formGroup200 = this.fb.group({
       billNumber: [null],
-      ustId: [null],
       bookingDate: [null],
       serviceDateStart: [null, Validators.required],
       serviceDateEnd: [null],

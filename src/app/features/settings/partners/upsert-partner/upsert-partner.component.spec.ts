@@ -6,12 +6,13 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {By} from '@angular/platform-browser';
 import {FormBuilder, FormGroup} from '@angular/forms';
-import {generateMockPartner, Partner} from '@app/core/models';
+import {Partner} from '@app/core/models';
 
 const fb = new FormBuilder();
 const formGroup: FormGroup = fb.group({
   id: [''],
   name: ['name'],
+  ustId: [''],
   strasse: [''],
   hausnummer: [''],
   plz: [''],
@@ -65,6 +66,7 @@ describe('UpsertPartnerComponent', () => {
     const partner = {
       id: '123',
       name: 'name',
+      ustId: '1',
       strasse: 'strasse',
       hausnummer: 'hausnummer',
       plz: 'plz',

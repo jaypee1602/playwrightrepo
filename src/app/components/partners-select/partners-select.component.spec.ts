@@ -25,6 +25,7 @@ describe('PartnersSelectComponent', () => {
   const partner = {
     id: '123',
     name: 'name',
+    ustId: '1',
     strasse: 'strasse',
     hausnummer: 'hausnummer',
     plz: 'plz',
