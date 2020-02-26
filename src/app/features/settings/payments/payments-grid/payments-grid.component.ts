@@ -1,5 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {MatSort, MatTableDataSource} from '@angular/material';
+import {SelectionModel} from '@angular/cdk/collections';
 
 @Component({
   selector: 'do-payment-grid',
@@ -9,12 +10,13 @@ import {MatSort, MatTableDataSource} from '@angular/material';
 export class PaymentsGridComponent implements OnInit {
 
   dataSource: any;
-  displayedColumns: string[];
+  displayedColumns = ['name', 'type', 'accountType', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance'];
   selectedRowIndex = -1;
+  selection = new SelectionModel<any>(false, []);
+  _isSelection = false;
 
   @Input() set payments(payments) {
     if (payments) {
-      this.displayedColumns = ['name', 'type', 'accountType', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance'];
       this.initTable(payments);
     }
   }
@@ -29,7 +31,15 @@ export class PaymentsGridComponent implements OnInit {
     }
   }
 
+  @Input() set isSelection(isSelection: boolean) {
+    if (isSelection) {
+      this._isSelection = true;
+      this.displayedColumns.unshift('select');
+    }
+  }
+
   @Output() onSelectPaymentForEdit = new EventEmitter<any>();
+  @Output() onSelectPayment = new EventEmitter();
   @Output() onDeletePayment = new EventEmitter<any>();
 
   @ViewChild(MatSort, {static: true}) sort: MatSort;
@@ -48,7 +58,12 @@ export class PaymentsGridComponent implements OnInit {
     this.dataSource.sort = this.sort;
   }
 
-  onSelectPayment(payment) {
+  toggle(row) {
+    this.selection.toggle(row);
+    this.onSelectPayment.emit(this.selection.selected);
+  }
+
+  onSelect(payment) {
     this.onSelectPaymentForEdit.emit(payment);
     this.selectedRowIndex = payment.id;
   }

@@ -7,6 +7,10 @@ import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {RouterModule} from '@angular/router';
 import {APP_BASE_HREF} from '@angular/common';
+import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
+import {PaymentsModule} from '@app/features/settings/payments/payments.module';
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {HttpClientModule} from '@angular/common/http';
 
 describe('PayInfoUnitComponent', () => {
   let component: PayInfoUnitComponent;
@@ -16,10 +20,14 @@ describe('PayInfoUnitComponent', () => {
     TestBed.configureTestingModule({
       declarations: [PayInfoUnitComponent],
       imports: [
+        HttpClientModule,
+        BrowserAnimationsModule,
         RouterModule.forRoot([]),
         MatProgressSpinnerModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         InfoUnitGridModule,
+        PaymentsModule,
+        RefObjectSelectModule
       ],
       providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })

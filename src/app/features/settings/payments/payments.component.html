@@ -16,7 +16,7 @@
         <h4>Payment accounts list</h4>
       </div>
       <div class="column-body has-table">
-        <div class="filter">
+        <div class="filter" *ngIf="!(isLoading$ | async) && payments.length && !loadingBankData">
           <span>Filter by</span>
           <do-ref-object-select-container
             class="inline-select select-margin"

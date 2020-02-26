@@ -65,14 +65,16 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     this.isLoading = true;
     const paymentIds = payments.map(payment => payment.id);
     const transactionsSubscription = this.paymentsService.getTransactions(paymentIds).subscribe(
-      data => {
+      (data: any) => {
         this.isLoading = false;
         const transactionsArrays = data.map(item => item.transactions);
-        this.transactions = [].concat.apply([], transactionsArrays);
-        // TODO: remove this two lines when import bank API will work correct
-        this.transactions[0].account.id = 1;
-        this.transactions[2].account.refObjectId = 1;
-        this.store.dispatch(TransactionsActions.TransactionsLoadSuccess({transactions: this.transactions, paging: null}));
+        if (transactionsArrays && transactionsArrays.length) {
+          this.transactions = [].concat.apply([], transactionsArrays);
+          // TODO: remove this two lines when import bank API will work correct
+          this.transactions[0].account.id = 1;
+          this.transactions[2].account.refObjectId = 1;
+          this.store.dispatch(TransactionsActions.TransactionsLoadSuccess({transactions: this.transactions, paging: null}));
+        }
       }
     );
     this.subscription.add(transactionsSubscription);

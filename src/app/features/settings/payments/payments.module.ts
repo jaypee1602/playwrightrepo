@@ -51,7 +51,8 @@ import {EditAccountDialogComponent} from './edit-account-dialog/edit-account-dia
     MatSortModule,
   ],
   exports: [
-    PaymentsComponent
+    PaymentsComponent,
+    PaymentsGridComponent
   ]
 })
 export class PaymentsModule {

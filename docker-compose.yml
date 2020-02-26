@@ -5,7 +5,7 @@ services:
         ports:
             - "9444:80"
     backend:
-        image: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-backend@sha256:d2bcb7c9a3857b4767b9d4ce664196e5d4fc4492fdb0b70b20d142a8f4030992
+        image: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-backend:latest
         ports:
             - "2368:2368"
     mariadb:

@@ -429,3 +429,21 @@ button.button-ml {
 .divider {
   margin-left: 5px;
 }
+
+.table-row-pointer {
+  .table-row {
+    cursor: pointer;
+  }
+}
+
+.heading {
+  min-height: 66px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.spinner-mr {
+  margin-right: 10px;
+}
