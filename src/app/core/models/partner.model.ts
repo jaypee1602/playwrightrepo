@@ -1,6 +1,7 @@
 export interface Partner {
   id: string;
   name: string;
+  ustId: string,
   strasse: string;
   hausnummer: string;
   plz: string;

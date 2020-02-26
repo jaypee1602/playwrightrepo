@@ -8,7 +8,6 @@ const fb = new FormBuilder();
 
 const formGroup: FormGroup = fb.group({
   billNumber: [null],
-  ustId: [null],
   bookingDate: [null],
   serviceDateStart: [null, Validators.required],
   serviceDateEnd: [null],

@@ -27,6 +27,7 @@ export class UpsertPartnerComponent implements OnInit {
     this.formGroup = this.fb.group({
       id: [''],
       name: ['', Validators.required],
+      ustId: [''],
       strasse: [''],
       hausnummer: [''],
       plz: [''],
