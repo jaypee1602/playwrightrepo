@@ -1,4 +1,4 @@
-<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows>
+<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows [ngClass]="{'table-row-pointer': _isSelection}">
 
   <!-- Checkbox Column -->
   <ng-container matColumnDef="select" *ngIf="_isSelection">

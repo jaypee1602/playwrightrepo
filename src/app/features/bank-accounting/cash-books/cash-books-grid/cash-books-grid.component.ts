@@ -24,7 +24,7 @@ export class CashBooksGridComponent implements OnInit {
   @Input() refObjects: RefObject[];
 
   @Input() set filter(filterValue) {
-    if (filterValue.search || filterValue.refObjectId) {
+    if (filterValue && (filterValue.search || filterValue.refObjectId)) {
       this.dataSource.filter = filterValue;
     } else {
       if (this.dataSource) {

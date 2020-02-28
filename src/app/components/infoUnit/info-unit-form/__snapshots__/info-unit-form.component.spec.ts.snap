@@ -1,0 +1,24 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
+<do-info-unit-form
+  cost1="null"
+  cost2="null"
+  detailsRegistrationPanelState="false"
+  fb={[Function FormBuilder]}
+  infoUnitService={[Function InfoUnitService]}
+  isBookingIds="false"
+  isJournalEntries="false"
+  isMultipleForm="false"
+  isPartnerNameExist="false"
+  isPartners={[Function Boolean]}
+  onChangePartnerName={[Function EventEmitter]}
+  onSelectRefObject={[Function EventEmitter]}
+  partnerPanelState="false"
+  preRegistrationPanelState="false"
+  refObjectName=""
+  taxList={[Function Array]}
+>
+  
+</do-info-unit-form>
+`;

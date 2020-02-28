@@ -16,8 +16,8 @@ export class AuthEffects {
 
   login$ = createEffect(() => this.actions$.pipe(
     ofType(AuthActions.loginStart),
-    exhaustMap(({username, password}) => {
-      return this.apiService.login(username, password).pipe(
+    exhaustMap(({email, password}) => {
+      return this.apiService.login(email, password).pipe(
         map(payload => {
           if (payload.token) {
             return AuthActions.loginSuccess(payload);

@@ -2,7 +2,7 @@ import {createAction, props} from '@ngrx/store';
 
 export const loginStart = createAction(
   '[Login Page] Login Start',
-  props<{ username: string; password: string }>()
+  props<{ email: string; password: string }>()
 );
 
 export const loginSuccess = createAction(

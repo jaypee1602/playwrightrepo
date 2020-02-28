@@ -10,16 +10,15 @@ import {
   setCopyDetailsForm,
   clearCopyDetailsForm
 } from './unifiedProcessView.actions';
-import {generateMockAccounts, generateMockJournalEntries} from '@app/core/models';
+import {generateMockJournalEntries} from '@app/core/models';
 
 describe('unifiedProcessView Reducer', () => {
 
   const id = 1;
   const entryId = 1;
   const infoUnitsIds = [1, 2];
-  const detailsForm = {property: 1}
+  const detailsForm = {property: 1};
   const journalEntries = generateMockJournalEntries();
-  const accounts = generateMockAccounts();
 
   describe('unknown action', () => {
     it('should return the previous state', () => {

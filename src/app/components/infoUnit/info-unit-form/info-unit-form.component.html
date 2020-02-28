@@ -181,8 +181,11 @@
           <div>BIC:</div>
         </div>
         <button mat-raised-button color="primary" [disabled]="_infoUnit.status < 200"
-                routerLink="/bank-accounting/pay-info-unit" [queryParams]="{id: _infoUnit.id}">
+                routerLink="/bank-accounting/pay-info-unit">
           Zur Zahlung
+        </button>
+        <button mat-raised-button color="primary" (click)="proceed(600)" [disabled]="_infoUnit.status < 200" style="margin-left: 10px;">
+          Freigeben
         </button>
       </mat-panel-title>
     </mat-expansion-panel-header>

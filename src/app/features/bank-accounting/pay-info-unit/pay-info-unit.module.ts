@@ -2,7 +2,9 @@ import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {PayInfoUnitComponent} from './pay-info-unit.component';
 import {InfoUnitGridModule} from '@app/components/infoUnit/info-unit-grid/info-unit-grid.module';
-import {MatProgressSpinnerModule} from '@angular/material';
+import {MatButtonModule, MatProgressSpinnerModule} from '@angular/material';
+import {PaymentsModule} from '@app/features/settings/payments/payments.module';
+import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 
 @NgModule({
   declarations: [
@@ -11,7 +13,10 @@ import {MatProgressSpinnerModule} from '@angular/material';
   imports: [
     CommonModule,
     InfoUnitGridModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MatButtonModule,
+    PaymentsModule,
+    RefObjectSelectModule
   ],
   exports: [
     PayInfoUnitComponent

@@ -34,6 +34,8 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   filterSelectNames = FilterSelectNames;
   openChanges: Subject<any> = new Subject();
   filterNames = filterNames;
+  _infoUnits: InformationUnit[];
+  selectedId: number;
 
   filterValues = {
     [filterNames.category]: [],
@@ -47,15 +49,21 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
 
   @Input() refObjects: RefObject[];
 
+  @Input() noTableFilter: boolean;
+
   @Input() set informationUnits(informationUnits) {
     if (informationUnits) {
+      this._infoUnits = informationUnits;
       this.initTable(informationUnits);
+      if (this.selectedId) {
+        this.setSelection();
+      }
     }
   }
 
-  @Input() set filter(filterValues) {
-    if (filterValues) {
-      this.dataSource.filter = filterValues;
+  @Input() set filter(filter) {
+    if (filter) {
+      this.handleFilter(filter.value, filter.name);
     } else {
       if (this.dataSource) {
         this.dataSource.filter = '';
@@ -68,6 +76,15 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     if (isSelection) {
       this._isSelection = true;
       this.displayedColumns = ['select', 'status', 'created', 'partnerId', 'category', 'refObjectId'];
+    }
+  }
+
+  @Input() set selected(selectedId) {
+    if (selectedId) {
+      this.selectedId = selectedId;
+      if (this._infoUnits && this._infoUnits.length) {
+        this.setSelection();
+      }
     }
   }
 
@@ -166,6 +183,8 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
         return 'stars';
       case 400:
         return 'verified_user';
+      case 600:
+        return 'attach_money';
       default:
         return '';
     }
@@ -240,6 +259,12 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
 
   openSelect(name) {
     this.openChanges.next(name);
+  }
+
+  setSelection() {
+    const selectedInfoUnit = this._infoUnits.find(item => item.id === this.selectedId);
+    this.selection = new SelectionModel<any>(true, [selectedInfoUnit]);
+    this.onSelectInfoUnits.emit([this.selectedId]);
   }
 
   ngOnDestroy() {

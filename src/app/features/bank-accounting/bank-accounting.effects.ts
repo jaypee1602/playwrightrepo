@@ -50,7 +50,6 @@ export class BankAccountingEffects {
     catchError(error => of(actions.createTransactionFail({error})))
   ));
 
-
   loadCashBookTransactions$ = createEffect(() => this.actions$.pipe(
     ofType(actions.loadCashBookTransactions),
     switchMap(({cashBookId}) => this.apiService.getCashBookTransactions(cashBookId)),

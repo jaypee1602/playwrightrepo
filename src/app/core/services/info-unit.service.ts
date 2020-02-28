@@ -111,6 +111,11 @@ export class InfoUnitService {
     return zip(...ids);
   }
 
+  getJournalEntries(infoUnitIds) {
+    const ids = [...infoUnitIds].map(entryId => this.apiService.getAllJournalEntriesByInfoUnitId(entryId));
+    return zip(...ids);
+  }
+
   createJournalEntries(id, journalEntries) {
     return this.apiService.createJournalEntries(id, journalEntries);
   }

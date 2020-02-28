@@ -1,0 +1,1712 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
+<do-infounit-grid
+  _isDeletable="false"
+  _isPreview={[Function Boolean]}
+  _isSelection="false"
+  displayedColumns={[Function Array]}
+  filterNames={[Function Object]}
+  filterSelectNames={[Function Object]}
+  filterValues={[Function Object]}
+  onSelectInfoUnits={[Function EventEmitter]}
+  openChanges={[Function Subject]}
+  partners={[Function Array]}
+  previewMode={[Function EventEmitter]}
+  refObjects={[Function Array]}
+  selectInfoUnit={[Function EventEmitter]}
+  selectMultipleInfoUnits={[Function EventEmitter]}
+  selectedRowIndexes={[Function Array]}
+  selection={[Function SelectionModel]}
+  sort="undefined"
+  store={[Function Store]}
+  subscription={[Function Subscription]}
+  utilsService={[Function UtilsService]}
+>
+  <table
+    class="mat-table"
+    mat-table=""
+    matsort=""
+    multitemplatedatarows=""
+    ng-reflect-multi-template-data-rows=""
+    role="grid"
+  >
+    <thead
+      role="rowgroup"
+    >
+      
+      <tr
+        class="mat-header-row ng-star-inserted"
+        mat-header-row=""
+        role="row"
+      >
+        
+        <th
+          class="mat-header-cell ng-tns-c20-0 cdk-column-status mat-column-status mat-table-sticky ng-star-inserted"
+          mat-header-cell=""
+          mat-sort-header=""
+          ng-reflect-id=""
+          role="columnheader"
+          style="top: 0px; position: sticky; z-index: 100;"
+        >
+          <div
+            class="mat-sort-header-container"
+          >
+            <button
+              aria-label="Change sorting for status"
+              class="mat-sort-header-button"
+              type="button"
+            >
+              Status
+            </button>
+            
+            <div
+              class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c20-0 ng-star-inserted"
+              style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
+            >
+              <div
+                class="mat-sort-header-stem"
+              />
+              <div
+                class="mat-sort-header-indicator ng-trigger ng-trigger-indicator"
+                style="transform:translateY(0px);0:transform;"
+              >
+                <div
+                  class="mat-sort-header-pointer-left ng-trigger ng-trigger-leftPointer"
+                  style="transform:rotate(-45deg);0:transform;"
+                />
+                <div
+                  class="mat-sort-header-pointer-right ng-trigger ng-trigger-rightPointer"
+                  style="transform:rotate(45deg);0:transform;"
+                />
+                <div
+                  class="mat-sort-header-pointer-middle"
+                />
+              </div>
+            </div>
+          </div>
+        </th>
+        <th
+          class="mat-header-cell cdk-column-previewColumn mat-column-previewColumn mat-table-sticky ng-star-inserted"
+          mat-header-cell=""
+          role="columnheader"
+          style="top: 0px; position: sticky; z-index: 100;"
+        >
+          Vorschau
+        </th>
+        <th
+          class="mat-header-cell ng-tns-c20-1 cdk-column-created mat-column-created mat-table-sticky ng-star-inserted"
+          mat-header-cell=""
+          mat-sort-header=""
+          ng-reflect-id=""
+          role="columnheader"
+          style="top: 0px; position: sticky; z-index: 100;"
+        >
+          <div
+            class="mat-sort-header-container"
+          >
+            <button
+              aria-label="Change sorting for created"
+              class="mat-sort-header-button"
+              type="button"
+            >
+              Datum
+            </button>
+            
+            <div
+              class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c20-1 ng-star-inserted"
+              style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
+            >
+              <div
+                class="mat-sort-header-stem"
+              />
+              <div
+                class="mat-sort-header-indicator ng-trigger ng-trigger-indicator"
+                style="transform:translateY(0px);0:transform;"
+              >
+                <div
+                  class="mat-sort-header-pointer-left ng-trigger ng-trigger-leftPointer"
+                  style="transform:rotate(-45deg);0:transform;"
+                />
+                <div
+                  class="mat-sort-header-pointer-right ng-trigger ng-trigger-rightPointer"
+                  style="transform:rotate(45deg);0:transform;"
+                />
+                <div
+                  class="mat-sort-header-pointer-middle"
+                />
+              </div>
+            </div>
+          </div>
+        </th>
+        <th
+          class="mat-header-cell cdk-column-partnerId mat-column-partnerId mat-table-sticky ng-star-inserted"
+          mat-header-cell=""
+          role="columnheader"
+          style="top: 0px; position: sticky; z-index: 100;"
+        >
+          <div
+            class="filter-head"
+          >
+            <div
+              class="sort-text ng-tns-c20-2"
+              mat-sort-header=""
+              ng-reflect-id=""
+            >
+              <div
+                class="mat-sort-header-container"
+              >
+                <button
+                  aria-label="Change sorting for partnerId"
+                  class="mat-sort-header-button"
+                  type="button"
+                >
+                  Partner
+                </button>
+                
+                <div
+                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c20-2 ng-star-inserted"
+                  style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
+                >
+                  <div
+                    class="mat-sort-header-stem"
+                  />
+                  <div
+                    class="mat-sort-header-indicator ng-trigger ng-trigger-indicator"
+                    style="transform:translateY(0px);0:transform;"
+                  >
+                    <div
+                      class="mat-sort-header-pointer-left ng-trigger ng-trigger-leftPointer"
+                      style="transform:rotate(-45deg);0:transform;"
+                    />
+                    <div
+                      class="mat-sort-header-pointer-right ng-trigger ng-trigger-rightPointer"
+                      style="transform:rotate(45deg);0:transform;"
+                    />
+                    <div
+                      class="mat-sort-header-pointer-middle"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            
+            <do-button
+              class="ng-star-inserted"
+              ng-reflect-type="filter_list"
+              type="filter_list"
+            >
+              <button
+                class="mat-icon-button mat-button-base _mat-animation-noopable"
+                mat-icon-button=""
+                style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
+              >
+                <span
+                  class="mat-button-wrapper"
+                >
+                  <mat-icon
+                    aria-hidden="true"
+                    class="mat-icon notranslate material-icons mat-icon-no-color"
+                    role="img"
+                  >
+                    filter_list
+                  </mat-icon>
+                </span>
+                <div
+                  class="mat-button-ripple mat-ripple mat-button-ripple-round"
+                  matripple=""
+                  ng-reflect-centered="true"
+                  ng-reflect-disabled="false"
+                  ng-reflect-trigger="[object HTMLButtonElement]"
+                />
+                <div
+                  class="mat-button-focus-overlay"
+                />
+              </button>
+            </do-button>
+            <do-partners-select-container
+              class="filter-select hidden-select ng-star-inserted"
+              ng-reflect-is-empty-value="true"
+              ng-reflect-multiple="true"
+              ng-reflect-open-changes="[object Object]"
+              ng-reflect-title="Filter by partner"
+            >
+              <do-partners-select
+                class="ng-untouched ng-pristine ng-valid"
+                ng-reflect-form="[object Object]"
+                ng-reflect-form-group="[object Object]"
+                ng-reflect-is-empty-value="true"
+                ng-reflect-is-loading="true"
+                ng-reflect-multiple="true"
+                ng-reflect-open-changes="[object Object]"
+                ng-reflect-partners=""
+                ng-reflect-title="Filter by partner"
+              >
+                
+                <div
+                  class="panel-select ng-untouched ng-pristine ng-valid ng-star-inserted"
+                  ng-reflect-form="[object Object]"
+                >
+                  <mat-form-field
+                    class="full-width-field mat-form-field ng-tns-c23-5 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+                    floatlabel="never"
+                    ng-reflect-float-label="never"
+                  >
+                    <div
+                      class="mat-form-field-wrapper"
+                    >
+                      <div
+                        class="mat-form-field-flex"
+                      >
+                        
+                        
+                        <div
+                          class="mat-form-field-infix"
+                        >
+                          <mat-select
+                            aria-disabled="false"
+                            aria-invalid="false"
+                            aria-labelledby="mat-form-field-label-13"
+                            aria-multiselectable="true"
+                            aria-required="false"
+                            class="mat-select ng-tns-c24-6 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                            formcontrolname="partnerId"
+                            id="mat-select-6"
+                            ng-reflect-multiple="true"
+                            ng-reflect-name="partnerId"
+                            role="listbox"
+                            tabindex="0"
+                          >
+                            <div
+                              aria-hidden="true"
+                              cdk-overlay-origin=""
+                              class="mat-select-trigger"
+                            >
+                              <div
+                                class="mat-select-value"
+                                ng-reflect-ng-switch="true"
+                              >
+                                
+                                <span
+                                  class="mat-select-placeholder ng-tns-c24-6 ng-star-inserted"
+                                >
+                                   
+                                </span>
+                                
+                              </div>
+                              <div
+                                class="mat-select-arrow-wrapper"
+                              >
+                                <div
+                                  class="mat-select-arrow"
+                                />
+                              </div>
+                            </div>
+                            
+                          </mat-select>
+                          
+                          <mat-spinner
+                            class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation _mat-animation-noopable ng-star-inserted"
+                            mode="indeterminate"
+                            ng-reflect-diameter="25"
+                            role="progressbar"
+                            style="width: 25px; height: 25px;"
+                          >
+                            <svg
+                              focusable="false"
+                              ng-reflect-ng-switch="true"
+                              preserveAspectRatio="xMidYMid meet"
+                              style="width: 25px; height: 25px;"
+                              viewBox="0 0 17.5 17.5"
+                            >
+                              
+                              <circle
+                                class="ng-star-inserted"
+                                cx="50%"
+                                cy="50%"
+                                r="7.5"
+                                style="animation-name: mat-progress-spinner-stroke-rotate-25; stroke-dasharray: 47.12388980384689px; stroke-width: 10%;"
+                              />
+                              
+                            </svg>
+                          </mat-spinner>
+                          <span
+                            class="mat-form-field-label-wrapper"
+                          >
+                            
+                            <label
+                              aria-owns="mat-select-6"
+                              class="mat-form-field-label ng-tns-c23-5 mat-empty mat-form-field-empty ng-star-inserted"
+                              for="mat-select-6"
+                              id="mat-form-field-label-13"
+                              ng-reflect-disabled="true"
+                              ng-reflect-ng-switch="true"
+                            >
+                              
+                              
+                              <mat-label
+                                class="ng-star-inserted"
+                              >
+                                Filter by partner
+                              </mat-label>
+                              
+                              
+                            </label>
+                          </span>
+                        </div>
+                        
+                      </div>
+                      
+                      <div
+                        class="mat-form-field-underline ng-tns-c23-5 ng-star-inserted"
+                      >
+                        <span
+                          class="mat-form-field-ripple"
+                        />
+                      </div>
+                      <div
+                        class="mat-form-field-subscript-wrapper"
+                        ng-reflect-ng-switch="hint"
+                      >
+                        
+                        
+                        <div
+                          class="mat-form-field-hint-wrapper ng-tns-c23-5 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                          style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+                        >
+                          
+                          <div
+                            class="mat-form-field-hint-spacer"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </mat-form-field>
+                </div>
+              </do-partners-select>
+            </do-partners-select-container>
+          </div>
+        </th>
+        <th
+          class="mat-header-cell cdk-column-category mat-column-category mat-table-sticky ng-star-inserted"
+          mat-header-cell=""
+          role="columnheader"
+          style="top: 0px; position: sticky; z-index: 100;"
+        >
+          <div
+            class="filter-head"
+          >
+            <div
+              class="sort-text ng-tns-c20-3"
+              mat-sort-header=""
+              ng-reflect-id=""
+            >
+              <div
+                class="mat-sort-header-container"
+              >
+                <button
+                  aria-label="Change sorting for category"
+                  class="mat-sort-header-button"
+                  type="button"
+                >
+                  Kategorie
+                </button>
+                
+                <div
+                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c20-3 ng-star-inserted"
+                  style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
+                >
+                  <div
+                    class="mat-sort-header-stem"
+                  />
+                  <div
+                    class="mat-sort-header-indicator ng-trigger ng-trigger-indicator"
+                    style="transform:translateY(0px);0:transform;"
+                  >
+                    <div
+                      class="mat-sort-header-pointer-left ng-trigger ng-trigger-leftPointer"
+                      style="transform:rotate(-45deg);0:transform;"
+                    />
+                    <div
+                      class="mat-sort-header-pointer-right ng-trigger ng-trigger-rightPointer"
+                      style="transform:rotate(45deg);0:transform;"
+                    />
+                    <div
+                      class="mat-sort-header-pointer-middle"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            
+            <do-button
+              class="ng-star-inserted"
+              ng-reflect-type="filter_list"
+              type="filter_list"
+            >
+              <button
+                class="mat-icon-button mat-button-base _mat-animation-noopable"
+                mat-icon-button=""
+                style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
+              >
+                <span
+                  class="mat-button-wrapper"
+                >
+                  <mat-icon
+                    aria-hidden="true"
+                    class="mat-icon notranslate material-icons mat-icon-no-color"
+                    role="img"
+                  >
+                    filter_list
+                  </mat-icon>
+                </span>
+                <div
+                  class="mat-button-ripple mat-ripple mat-button-ripple-round"
+                  matripple=""
+                  ng-reflect-centered="true"
+                  ng-reflect-disabled="false"
+                  ng-reflect-trigger="[object HTMLButtonElement]"
+                />
+                <div
+                  class="mat-button-focus-overlay"
+                />
+              </button>
+            </do-button>
+            <do-categories-select-container
+              class="filter-select hidden-select ng-star-inserted"
+              ng-reflect-multiple="true"
+              ng-reflect-only-category="true"
+              ng-reflect-open-changes="[object Object]"
+              ng-reflect-title="Filter by category"
+            >
+              <do-categories-select
+                class="ng-untouched ng-pristine ng-valid"
+                ng-reflect-categories=""
+                ng-reflect-form="[object Object]"
+                ng-reflect-form-group="[object Object]"
+                ng-reflect-multiple="true"
+                ng-reflect-only-category="true"
+                ng-reflect-open-changes="[object Object]"
+                ng-reflect-title="Filter by category"
+              >
+                
+                <div
+                  class="ng-untouched ng-pristine ng-valid ng-star-inserted"
+                  ng-reflect-form="[object Object]"
+                  ng-reflect-ng-class="[object Object]"
+                >
+                  <div
+                    ng-reflect-ng-class="[object Object]"
+                  >
+                    <mat-form-field
+                      class="full-width-field mat-form-field ng-tns-c23-7 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+                    >
+                      <div
+                        class="mat-form-field-wrapper"
+                      >
+                        <div
+                          class="mat-form-field-flex"
+                        >
+                          
+                          
+                          <div
+                            class="mat-form-field-infix"
+                          >
+                            <mat-select
+                              aria-disabled="false"
+                              aria-invalid="false"
+                              aria-labelledby="mat-form-field-label-15"
+                              aria-multiselectable="true"
+                              aria-required="false"
+                              class="mat-select ng-tns-c24-8 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                              formcontrolname="category"
+                              id="mat-select-7"
+                              ng-reflect-multiple="true"
+                              ng-reflect-name="category"
+                              role="listbox"
+                              tabindex="0"
+                            >
+                              <div
+                                aria-hidden="true"
+                                cdk-overlay-origin=""
+                                class="mat-select-trigger"
+                              >
+                                <div
+                                  class="mat-select-value"
+                                  ng-reflect-ng-switch="true"
+                                >
+                                  
+                                  <span
+                                    class="mat-select-placeholder ng-tns-c24-8 ng-star-inserted"
+                                  >
+                                     
+                                  </span>
+                                  
+                                </div>
+                                <div
+                                  class="mat-select-arrow-wrapper"
+                                >
+                                  <div
+                                    class="mat-select-arrow"
+                                  />
+                                </div>
+                              </div>
+                              
+                            </mat-select>
+                            <span
+                              class="mat-form-field-label-wrapper"
+                            >
+                              
+                              <label
+                                aria-owns="mat-select-7"
+                                class="mat-form-field-label ng-tns-c23-7 mat-empty mat-form-field-empty ng-star-inserted"
+                                for="mat-select-7"
+                                id="mat-form-field-label-15"
+                                ng-reflect-disabled="true"
+                                ng-reflect-ng-switch="true"
+                              >
+                                
+                                
+                                <mat-label
+                                  class="ng-star-inserted"
+                                >
+                                  Filter by category
+                                </mat-label>
+                                
+                                
+                              </label>
+                            </span>
+                          </div>
+                          
+                        </div>
+                        
+                        <div
+                          class="mat-form-field-underline ng-tns-c23-7 ng-star-inserted"
+                        >
+                          <span
+                            class="mat-form-field-ripple"
+                          />
+                        </div>
+                        <div
+                          class="mat-form-field-subscript-wrapper"
+                          ng-reflect-ng-switch="hint"
+                        >
+                          
+                          
+                          <div
+                            class="mat-form-field-hint-wrapper ng-tns-c23-7 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                            style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+                          >
+                            
+                            <div
+                              class="mat-form-field-hint-spacer"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </mat-form-field>
+                  </div>
+                  
+                </div>
+              </do-categories-select>
+            </do-categories-select-container>
+          </div>
+        </th>
+        <th
+          class="mat-header-cell cdk-column-refObjectId mat-column-refObjectId mat-table-sticky ng-star-inserted"
+          mat-header-cell=""
+          role="columnheader"
+          style="top: 0px; position: sticky; z-index: 100;"
+        >
+          <div
+            class="filter-head"
+          >
+            <div
+              class="sort-text ng-tns-c20-4"
+              mat-sort-header=""
+              ng-reflect-id=""
+            >
+              <div
+                class="mat-sort-header-container"
+              >
+                <button
+                  aria-label="Change sorting for refObjectId"
+                  class="mat-sort-header-button"
+                  type="button"
+                >
+                  Bezug
+                </button>
+                
+                <div
+                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c20-4 ng-star-inserted"
+                  style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
+                >
+                  <div
+                    class="mat-sort-header-stem"
+                  />
+                  <div
+                    class="mat-sort-header-indicator ng-trigger ng-trigger-indicator"
+                    style="transform:translateY(0px);0:transform;"
+                  >
+                    <div
+                      class="mat-sort-header-pointer-left ng-trigger ng-trigger-leftPointer"
+                      style="transform:rotate(-45deg);0:transform;"
+                    />
+                    <div
+                      class="mat-sort-header-pointer-right ng-trigger ng-trigger-rightPointer"
+                      style="transform:rotate(45deg);0:transform;"
+                    />
+                    <div
+                      class="mat-sort-header-pointer-middle"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            
+            <do-button
+              class="ng-star-inserted"
+              ng-reflect-type="filter_list"
+              type="filter_list"
+            >
+              <button
+                class="mat-icon-button mat-button-base _mat-animation-noopable"
+                mat-icon-button=""
+                style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
+              >
+                <span
+                  class="mat-button-wrapper"
+                >
+                  <mat-icon
+                    aria-hidden="true"
+                    class="mat-icon notranslate material-icons mat-icon-no-color"
+                    role="img"
+                  >
+                    filter_list
+                  </mat-icon>
+                </span>
+                <div
+                  class="mat-button-ripple mat-ripple mat-button-ripple-round"
+                  matripple=""
+                  ng-reflect-centered="true"
+                  ng-reflect-disabled="false"
+                  ng-reflect-trigger="[object HTMLButtonElement]"
+                />
+                <div
+                  class="mat-button-focus-overlay"
+                />
+              </button>
+            </do-button>
+            <do-ref-object-select-container
+              class="filter-select hidden-select ng-star-inserted"
+              ng-reflect-is-empty-value="true"
+              ng-reflect-multiple="true"
+              ng-reflect-open-changes="[object Object]"
+              ng-reflect-title="Filter by refObject"
+            >
+              <do-ref-object-select
+                class="ng-untouched ng-pristine ng-valid"
+                ng-reflect-allow-un-inited="false"
+                ng-reflect-form="[object Object]"
+                ng-reflect-form-group="[object Object]"
+                ng-reflect-is-empty-value="true"
+                ng-reflect-is-loading="false"
+                ng-reflect-multiple="true"
+                ng-reflect-open-changes="[object Object]"
+                ng-reflect-ref-objects=""
+                ng-reflect-title="Filter by refObject"
+              >
+                
+                <div
+                  class="ng-untouched ng-pristine ng-valid ng-star-inserted"
+                  ng-reflect-form="[object Object]"
+                >
+                  
+                  <mat-form-field
+                    class="full-width-field mat-form-field ng-tns-c23-9 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable ng-star-inserted"
+                  >
+                    <div
+                      class="mat-form-field-wrapper"
+                    >
+                      <div
+                        class="mat-form-field-flex"
+                      >
+                        
+                        
+                        <div
+                          class="mat-form-field-infix"
+                        >
+                          <mat-select
+                            aria-disabled="false"
+                            aria-invalid="false"
+                            aria-labelledby="mat-form-field-label-17"
+                            aria-multiselectable="true"
+                            aria-required="false"
+                            class="mat-select ng-tns-c24-10 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                            formcontrolname="refObjectId"
+                            id="mat-select-8"
+                            ng-reflect-multiple="true"
+                            ng-reflect-name="refObjectId"
+                            role="listbox"
+                            tabindex="0"
+                          >
+                            <div
+                              aria-hidden="true"
+                              cdk-overlay-origin=""
+                              class="mat-select-trigger"
+                            >
+                              <div
+                                class="mat-select-value"
+                                ng-reflect-ng-switch="true"
+                              >
+                                
+                                <span
+                                  class="mat-select-placeholder ng-tns-c24-10 ng-star-inserted"
+                                >
+                                   
+                                </span>
+                                
+                              </div>
+                              <div
+                                class="mat-select-arrow-wrapper"
+                              >
+                                <div
+                                  class="mat-select-arrow"
+                                />
+                              </div>
+                            </div>
+                            
+                          </mat-select>
+                          
+                          <span
+                            class="mat-form-field-label-wrapper"
+                          >
+                            
+                            <label
+                              aria-owns="mat-select-8"
+                              class="mat-form-field-label ng-tns-c23-9 mat-empty mat-form-field-empty ng-star-inserted"
+                              for="mat-select-8"
+                              id="mat-form-field-label-17"
+                              ng-reflect-disabled="true"
+                              ng-reflect-ng-switch="true"
+                            >
+                              
+                              
+                              <mat-label
+                                class="ng-star-inserted"
+                              >
+                                Filter by refObject
+                              </mat-label>
+                              
+                              
+                            </label>
+                          </span>
+                        </div>
+                        
+                      </div>
+                      
+                      <div
+                        class="mat-form-field-underline ng-tns-c23-9 ng-star-inserted"
+                      >
+                        <span
+                          class="mat-form-field-ripple"
+                        />
+                      </div>
+                      <div
+                        class="mat-form-field-subscript-wrapper"
+                        ng-reflect-ng-switch="hint"
+                      >
+                        
+                        
+                        <div
+                          class="mat-form-field-hint-wrapper ng-tns-c23-9 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                          style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+                        >
+                          
+                          <div
+                            class="mat-form-field-hint-spacer"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </mat-form-field>
+                </div>
+              </do-ref-object-select>
+            </do-ref-object-select-container>
+          </div>
+        </th>
+      </tr>
+    </thead>
+    <tbody
+      role="rowgroup"
+    >
+      
+    </tbody>
+    <tfoot
+      class="mat-table-sticky"
+      role="rowgroup"
+      style="display: none; bottom: 0px; position: sticky; z-index: 10;"
+    >
+      
+    </tfoot>
+  </table>
+</do-infounit-grid>
+`;
+
+exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
+<do-infounit-grid
+  _isDeletable="false"
+  _isPreview={[Function Boolean]}
+  _isSelection="false"
+  displayedColumns={[Function Array]}
+  filterNames={[Function Object]}
+  filterSelectNames={[Function Object]}
+  filterValues={[Function Object]}
+  onSelectInfoUnits={[Function EventEmitter]}
+  openChanges={[Function Subject]}
+  partners={[Function Array]}
+  previewMode={[Function EventEmitter]}
+  selectInfoUnit={[Function EventEmitter]}
+  selectMultipleInfoUnits={[Function EventEmitter]}
+  selectedRowIndexes={[Function Array]}
+  selection={[Function SelectionModel]}
+  sort="undefined"
+  store={[Function Store]}
+  subscription={[Function Subscription]}
+  utilsService={[Function UtilsService]}
+>
+  <table
+    class="mat-table"
+    mat-table=""
+    matsort=""
+    multitemplatedatarows=""
+    ng-reflect-multi-template-data-rows=""
+    role="grid"
+  >
+    <thead
+      role="rowgroup"
+    >
+      
+      <tr
+        class="mat-header-row ng-star-inserted"
+        mat-header-row=""
+        role="row"
+      >
+        
+        <th
+          class="mat-header-cell ng-tns-c11-0 cdk-column-status mat-column-status mat-table-sticky ng-star-inserted"
+          mat-header-cell=""
+          mat-sort-header=""
+          ng-reflect-id=""
+          role="columnheader"
+          style="top: 0px; position: sticky; z-index: 100;"
+        >
+          <div
+            class="mat-sort-header-container"
+          >
+            <button
+              aria-label="Change sorting for status"
+              class="mat-sort-header-button"
+              type="button"
+            >
+              Status
+            </button>
+            
+            <div
+              class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c11-0 ng-star-inserted"
+              style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
+            >
+              <div
+                class="mat-sort-header-stem"
+              />
+              <div
+                class="mat-sort-header-indicator ng-trigger ng-trigger-indicator"
+                style="transform:translateY(0px);0:transform;"
+              >
+                <div
+                  class="mat-sort-header-pointer-left ng-trigger ng-trigger-leftPointer"
+                  style="transform:rotate(-45deg);0:transform;"
+                />
+                <div
+                  class="mat-sort-header-pointer-right ng-trigger ng-trigger-rightPointer"
+                  style="transform:rotate(45deg);0:transform;"
+                />
+                <div
+                  class="mat-sort-header-pointer-middle"
+                />
+              </div>
+            </div>
+          </div>
+        </th>
+        <th
+          class="mat-header-cell cdk-column-previewColumn mat-column-previewColumn mat-table-sticky ng-star-inserted"
+          mat-header-cell=""
+          role="columnheader"
+          style="top: 0px; position: sticky; z-index: 100;"
+        >
+          Vorschau
+        </th>
+        <th
+          class="mat-header-cell ng-tns-c11-1 cdk-column-created mat-column-created mat-table-sticky ng-star-inserted"
+          mat-header-cell=""
+          mat-sort-header=""
+          ng-reflect-id=""
+          role="columnheader"
+          style="top: 0px; position: sticky; z-index: 100;"
+        >
+          <div
+            class="mat-sort-header-container"
+          >
+            <button
+              aria-label="Change sorting for created"
+              class="mat-sort-header-button"
+              type="button"
+            >
+              Datum
+            </button>
+            
+            <div
+              class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c11-1 ng-star-inserted"
+              style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
+            >
+              <div
+                class="mat-sort-header-stem"
+              />
+              <div
+                class="mat-sort-header-indicator ng-trigger ng-trigger-indicator"
+                style="transform:translateY(0px);0:transform;"
+              >
+                <div
+                  class="mat-sort-header-pointer-left ng-trigger ng-trigger-leftPointer"
+                  style="transform:rotate(-45deg);0:transform;"
+                />
+                <div
+                  class="mat-sort-header-pointer-right ng-trigger ng-trigger-rightPointer"
+                  style="transform:rotate(45deg);0:transform;"
+                />
+                <div
+                  class="mat-sort-header-pointer-middle"
+                />
+              </div>
+            </div>
+          </div>
+        </th>
+        <th
+          class="mat-header-cell cdk-column-partnerId mat-column-partnerId mat-table-sticky ng-star-inserted"
+          mat-header-cell=""
+          role="columnheader"
+          style="top: 0px; position: sticky; z-index: 100;"
+        >
+          <div
+            class="filter-head"
+          >
+            <div
+              class="sort-text ng-tns-c11-2"
+              mat-sort-header=""
+              ng-reflect-id=""
+            >
+              <div
+                class="mat-sort-header-container"
+              >
+                <button
+                  aria-label="Change sorting for partnerId"
+                  class="mat-sort-header-button"
+                  type="button"
+                >
+                  Partner
+                </button>
+                
+                <div
+                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c11-2 ng-star-inserted"
+                  style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
+                >
+                  <div
+                    class="mat-sort-header-stem"
+                  />
+                  <div
+                    class="mat-sort-header-indicator ng-trigger ng-trigger-indicator"
+                    style="transform:translateY(0px);0:transform;"
+                  >
+                    <div
+                      class="mat-sort-header-pointer-left ng-trigger ng-trigger-leftPointer"
+                      style="transform:rotate(-45deg);0:transform;"
+                    />
+                    <div
+                      class="mat-sort-header-pointer-right ng-trigger ng-trigger-rightPointer"
+                      style="transform:rotate(45deg);0:transform;"
+                    />
+                    <div
+                      class="mat-sort-header-pointer-middle"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            
+            <do-button
+              class="ng-star-inserted"
+              ng-reflect-type="filter_list"
+              type="filter_list"
+            >
+              <button
+                class="mat-icon-button mat-button-base _mat-animation-noopable"
+                mat-icon-button=""
+                style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
+              >
+                <span
+                  class="mat-button-wrapper"
+                >
+                  <mat-icon
+                    aria-hidden="true"
+                    class="mat-icon notranslate material-icons mat-icon-no-color"
+                    role="img"
+                  >
+                    filter_list
+                  </mat-icon>
+                </span>
+                <div
+                  class="mat-button-ripple mat-ripple mat-button-ripple-round"
+                  matripple=""
+                  ng-reflect-centered="true"
+                  ng-reflect-disabled="false"
+                  ng-reflect-trigger="[object HTMLButtonElement]"
+                />
+                <div
+                  class="mat-button-focus-overlay"
+                />
+              </button>
+            </do-button>
+            <do-partners-select-container
+              class="filter-select hidden-select ng-star-inserted"
+              ng-reflect-is-empty-value="true"
+              ng-reflect-multiple="true"
+              ng-reflect-open-changes="[object Object]"
+              ng-reflect-title="Filter by partner"
+            >
+              <do-partners-select
+                class="ng-untouched ng-pristine ng-valid"
+                ng-reflect-form="[object Object]"
+                ng-reflect-form-group="[object Object]"
+                ng-reflect-is-empty-value="true"
+                ng-reflect-is-loading="true"
+                ng-reflect-multiple="true"
+                ng-reflect-open-changes="[object Object]"
+                ng-reflect-partners=""
+                ng-reflect-title="Filter by partner"
+              >
+                
+                <div
+                  class="panel-select ng-untouched ng-pristine ng-valid ng-star-inserted"
+                  ng-reflect-form="[object Object]"
+                >
+                  <mat-form-field
+                    class="full-width-field mat-form-field ng-tns-c14-5 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+                    floatlabel="never"
+                    ng-reflect-float-label="never"
+                  >
+                    <div
+                      class="mat-form-field-wrapper"
+                    >
+                      <div
+                        class="mat-form-field-flex"
+                      >
+                        
+                        
+                        <div
+                          class="mat-form-field-infix"
+                        >
+                          <mat-select
+                            aria-disabled="false"
+                            aria-invalid="false"
+                            aria-labelledby="mat-form-field-label-7"
+                            aria-multiselectable="true"
+                            aria-required="false"
+                            class="mat-select ng-tns-c15-6 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                            formcontrolname="partnerId"
+                            id="mat-select-3"
+                            ng-reflect-multiple="true"
+                            ng-reflect-name="partnerId"
+                            role="listbox"
+                            tabindex="0"
+                          >
+                            <div
+                              aria-hidden="true"
+                              cdk-overlay-origin=""
+                              class="mat-select-trigger"
+                            >
+                              <div
+                                class="mat-select-value"
+                                ng-reflect-ng-switch="true"
+                              >
+                                
+                                <span
+                                  class="mat-select-placeholder ng-tns-c15-6 ng-star-inserted"
+                                >
+                                   
+                                </span>
+                                
+                              </div>
+                              <div
+                                class="mat-select-arrow-wrapper"
+                              >
+                                <div
+                                  class="mat-select-arrow"
+                                />
+                              </div>
+                            </div>
+                            
+                          </mat-select>
+                          
+                          <mat-spinner
+                            class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation _mat-animation-noopable ng-star-inserted"
+                            mode="indeterminate"
+                            ng-reflect-diameter="25"
+                            role="progressbar"
+                            style="width: 25px; height: 25px;"
+                          >
+                            <svg
+                              focusable="false"
+                              ng-reflect-ng-switch="true"
+                              preserveAspectRatio="xMidYMid meet"
+                              style="width: 25px; height: 25px;"
+                              viewBox="0 0 17.5 17.5"
+                            >
+                              
+                              <circle
+                                class="ng-star-inserted"
+                                cx="50%"
+                                cy="50%"
+                                r="7.5"
+                                style="animation-name: mat-progress-spinner-stroke-rotate-25; stroke-dasharray: 47.12388980384689px; stroke-width: 10%;"
+                              />
+                              
+                            </svg>
+                          </mat-spinner>
+                          <span
+                            class="mat-form-field-label-wrapper"
+                          >
+                            
+                            <label
+                              aria-owns="mat-select-3"
+                              class="mat-form-field-label ng-tns-c14-5 mat-empty mat-form-field-empty ng-star-inserted"
+                              for="mat-select-3"
+                              id="mat-form-field-label-7"
+                              ng-reflect-disabled="true"
+                              ng-reflect-ng-switch="true"
+                            >
+                              
+                              
+                              <mat-label
+                                class="ng-star-inserted"
+                              >
+                                Filter by partner
+                              </mat-label>
+                              
+                              
+                            </label>
+                          </span>
+                        </div>
+                        
+                      </div>
+                      
+                      <div
+                        class="mat-form-field-underline ng-tns-c14-5 ng-star-inserted"
+                      >
+                        <span
+                          class="mat-form-field-ripple"
+                        />
+                      </div>
+                      <div
+                        class="mat-form-field-subscript-wrapper"
+                        ng-reflect-ng-switch="hint"
+                      >
+                        
+                        
+                        <div
+                          class="mat-form-field-hint-wrapper ng-tns-c14-5 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                          style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+                        >
+                          
+                          <div
+                            class="mat-form-field-hint-spacer"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </mat-form-field>
+                </div>
+              </do-partners-select>
+            </do-partners-select-container>
+          </div>
+        </th>
+        <th
+          class="mat-header-cell cdk-column-category mat-column-category mat-table-sticky ng-star-inserted"
+          mat-header-cell=""
+          role="columnheader"
+          style="top: 0px; position: sticky; z-index: 100;"
+        >
+          <div
+            class="filter-head"
+          >
+            <div
+              class="sort-text ng-tns-c11-3"
+              mat-sort-header=""
+              ng-reflect-id=""
+            >
+              <div
+                class="mat-sort-header-container"
+              >
+                <button
+                  aria-label="Change sorting for category"
+                  class="mat-sort-header-button"
+                  type="button"
+                >
+                  Kategorie
+                </button>
+                
+                <div
+                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c11-3 ng-star-inserted"
+                  style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
+                >
+                  <div
+                    class="mat-sort-header-stem"
+                  />
+                  <div
+                    class="mat-sort-header-indicator ng-trigger ng-trigger-indicator"
+                    style="transform:translateY(0px);0:transform;"
+                  >
+                    <div
+                      class="mat-sort-header-pointer-left ng-trigger ng-trigger-leftPointer"
+                      style="transform:rotate(-45deg);0:transform;"
+                    />
+                    <div
+                      class="mat-sort-header-pointer-right ng-trigger ng-trigger-rightPointer"
+                      style="transform:rotate(45deg);0:transform;"
+                    />
+                    <div
+                      class="mat-sort-header-pointer-middle"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            
+            <do-button
+              class="ng-star-inserted"
+              ng-reflect-type="filter_list"
+              type="filter_list"
+            >
+              <button
+                class="mat-icon-button mat-button-base _mat-animation-noopable"
+                mat-icon-button=""
+                style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
+              >
+                <span
+                  class="mat-button-wrapper"
+                >
+                  <mat-icon
+                    aria-hidden="true"
+                    class="mat-icon notranslate material-icons mat-icon-no-color"
+                    role="img"
+                  >
+                    filter_list
+                  </mat-icon>
+                </span>
+                <div
+                  class="mat-button-ripple mat-ripple mat-button-ripple-round"
+                  matripple=""
+                  ng-reflect-centered="true"
+                  ng-reflect-disabled="false"
+                  ng-reflect-trigger="[object HTMLButtonElement]"
+                />
+                <div
+                  class="mat-button-focus-overlay"
+                />
+              </button>
+            </do-button>
+            <do-categories-select-container
+              class="filter-select hidden-select ng-star-inserted"
+              ng-reflect-multiple="true"
+              ng-reflect-only-category="true"
+              ng-reflect-open-changes="[object Object]"
+              ng-reflect-title="Filter by category"
+            >
+              <do-categories-select
+                class="ng-untouched ng-pristine ng-valid"
+                ng-reflect-categories=""
+                ng-reflect-form="[object Object]"
+                ng-reflect-form-group="[object Object]"
+                ng-reflect-multiple="true"
+                ng-reflect-only-category="true"
+                ng-reflect-open-changes="[object Object]"
+                ng-reflect-title="Filter by category"
+              >
+                
+                <div
+                  class="ng-untouched ng-pristine ng-valid ng-star-inserted"
+                  ng-reflect-form="[object Object]"
+                  ng-reflect-ng-class="[object Object]"
+                >
+                  <div
+                    ng-reflect-ng-class="[object Object]"
+                  >
+                    <mat-form-field
+                      class="full-width-field mat-form-field ng-tns-c14-7 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+                    >
+                      <div
+                        class="mat-form-field-wrapper"
+                      >
+                        <div
+                          class="mat-form-field-flex"
+                        >
+                          
+                          
+                          <div
+                            class="mat-form-field-infix"
+                          >
+                            <mat-select
+                              aria-disabled="false"
+                              aria-invalid="false"
+                              aria-labelledby="mat-form-field-label-9"
+                              aria-multiselectable="true"
+                              aria-required="false"
+                              class="mat-select ng-tns-c15-8 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                              formcontrolname="category"
+                              id="mat-select-4"
+                              ng-reflect-multiple="true"
+                              ng-reflect-name="category"
+                              role="listbox"
+                              tabindex="0"
+                            >
+                              <div
+                                aria-hidden="true"
+                                cdk-overlay-origin=""
+                                class="mat-select-trigger"
+                              >
+                                <div
+                                  class="mat-select-value"
+                                  ng-reflect-ng-switch="true"
+                                >
+                                  
+                                  <span
+                                    class="mat-select-placeholder ng-tns-c15-8 ng-star-inserted"
+                                  >
+                                     
+                                  </span>
+                                  
+                                </div>
+                                <div
+                                  class="mat-select-arrow-wrapper"
+                                >
+                                  <div
+                                    class="mat-select-arrow"
+                                  />
+                                </div>
+                              </div>
+                              
+                            </mat-select>
+                            <span
+                              class="mat-form-field-label-wrapper"
+                            >
+                              
+                              <label
+                                aria-owns="mat-select-4"
+                                class="mat-form-field-label ng-tns-c14-7 mat-empty mat-form-field-empty ng-star-inserted"
+                                for="mat-select-4"
+                                id="mat-form-field-label-9"
+                                ng-reflect-disabled="true"
+                                ng-reflect-ng-switch="true"
+                              >
+                                
+                                
+                                <mat-label
+                                  class="ng-star-inserted"
+                                >
+                                  Filter by category
+                                </mat-label>
+                                
+                                
+                              </label>
+                            </span>
+                          </div>
+                          
+                        </div>
+                        
+                        <div
+                          class="mat-form-field-underline ng-tns-c14-7 ng-star-inserted"
+                        >
+                          <span
+                            class="mat-form-field-ripple"
+                          />
+                        </div>
+                        <div
+                          class="mat-form-field-subscript-wrapper"
+                          ng-reflect-ng-switch="hint"
+                        >
+                          
+                          
+                          <div
+                            class="mat-form-field-hint-wrapper ng-tns-c14-7 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                            style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+                          >
+                            
+                            <div
+                              class="mat-form-field-hint-spacer"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </mat-form-field>
+                  </div>
+                  
+                </div>
+              </do-categories-select>
+            </do-categories-select-container>
+          </div>
+        </th>
+        <th
+          class="mat-header-cell cdk-column-refObjectId mat-column-refObjectId mat-table-sticky ng-star-inserted"
+          mat-header-cell=""
+          role="columnheader"
+          style="top: 0px; position: sticky; z-index: 100;"
+        >
+          <div
+            class="filter-head"
+          >
+            <div
+              class="sort-text ng-tns-c11-4"
+              mat-sort-header=""
+              ng-reflect-id=""
+            >
+              <div
+                class="mat-sort-header-container"
+              >
+                <button
+                  aria-label="Change sorting for refObjectId"
+                  class="mat-sort-header-button"
+                  type="button"
+                >
+                  Bezug
+                </button>
+                
+                <div
+                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c11-4 ng-star-inserted"
+                  style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
+                >
+                  <div
+                    class="mat-sort-header-stem"
+                  />
+                  <div
+                    class="mat-sort-header-indicator ng-trigger ng-trigger-indicator"
+                    style="transform:translateY(0px);0:transform;"
+                  >
+                    <div
+                      class="mat-sort-header-pointer-left ng-trigger ng-trigger-leftPointer"
+                      style="transform:rotate(-45deg);0:transform;"
+                    />
+                    <div
+                      class="mat-sort-header-pointer-right ng-trigger ng-trigger-rightPointer"
+                      style="transform:rotate(45deg);0:transform;"
+                    />
+                    <div
+                      class="mat-sort-header-pointer-middle"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            
+            <do-button
+              class="ng-star-inserted"
+              ng-reflect-type="filter_list"
+              type="filter_list"
+            >
+              <button
+                class="mat-icon-button mat-button-base _mat-animation-noopable"
+                mat-icon-button=""
+                style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
+              >
+                <span
+                  class="mat-button-wrapper"
+                >
+                  <mat-icon
+                    aria-hidden="true"
+                    class="mat-icon notranslate material-icons mat-icon-no-color"
+                    role="img"
+                  >
+                    filter_list
+                  </mat-icon>
+                </span>
+                <div
+                  class="mat-button-ripple mat-ripple mat-button-ripple-round"
+                  matripple=""
+                  ng-reflect-centered="true"
+                  ng-reflect-disabled="false"
+                  ng-reflect-trigger="[object HTMLButtonElement]"
+                />
+                <div
+                  class="mat-button-focus-overlay"
+                />
+              </button>
+            </do-button>
+            <do-ref-object-select-container
+              class="filter-select hidden-select ng-star-inserted"
+              ng-reflect-is-empty-value="true"
+              ng-reflect-multiple="true"
+              ng-reflect-open-changes="[object Object]"
+              ng-reflect-title="Filter by refObject"
+            >
+              <do-ref-object-select
+                class="ng-untouched ng-pristine ng-valid"
+                ng-reflect-allow-un-inited="false"
+                ng-reflect-form="[object Object]"
+                ng-reflect-form-group="[object Object]"
+                ng-reflect-is-empty-value="true"
+                ng-reflect-is-loading="false"
+                ng-reflect-multiple="true"
+                ng-reflect-open-changes="[object Object]"
+                ng-reflect-ref-objects=""
+                ng-reflect-title="Filter by refObject"
+              >
+                
+                <div
+                  class="ng-untouched ng-pristine ng-valid ng-star-inserted"
+                  ng-reflect-form="[object Object]"
+                >
+                  
+                  <mat-form-field
+                    class="full-width-field mat-form-field ng-tns-c14-9 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable ng-star-inserted"
+                  >
+                    <div
+                      class="mat-form-field-wrapper"
+                    >
+                      <div
+                        class="mat-form-field-flex"
+                      >
+                        
+                        
+                        <div
+                          class="mat-form-field-infix"
+                        >
+                          <mat-select
+                            aria-disabled="false"
+                            aria-invalid="false"
+                            aria-labelledby="mat-form-field-label-11"
+                            aria-multiselectable="true"
+                            aria-required="false"
+                            class="mat-select ng-tns-c15-10 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                            formcontrolname="refObjectId"
+                            id="mat-select-5"
+                            ng-reflect-multiple="true"
+                            ng-reflect-name="refObjectId"
+                            role="listbox"
+                            tabindex="0"
+                          >
+                            <div
+                              aria-hidden="true"
+                              cdk-overlay-origin=""
+                              class="mat-select-trigger"
+                            >
+                              <div
+                                class="mat-select-value"
+                                ng-reflect-ng-switch="true"
+                              >
+                                
+                                <span
+                                  class="mat-select-placeholder ng-tns-c15-10 ng-star-inserted"
+                                >
+                                   
+                                </span>
+                                
+                              </div>
+                              <div
+                                class="mat-select-arrow-wrapper"
+                              >
+                                <div
+                                  class="mat-select-arrow"
+                                />
+                              </div>
+                            </div>
+                            
+                          </mat-select>
+                          
+                          <span
+                            class="mat-form-field-label-wrapper"
+                          >
+                            
+                            <label
+                              aria-owns="mat-select-5"
+                              class="mat-form-field-label ng-tns-c14-9 mat-empty mat-form-field-empty ng-star-inserted"
+                              for="mat-select-5"
+                              id="mat-form-field-label-11"
+                              ng-reflect-disabled="true"
+                              ng-reflect-ng-switch="true"
+                            >
+                              
+                              
+                              <mat-label
+                                class="ng-star-inserted"
+                              >
+                                Filter by refObject
+                              </mat-label>
+                              
+                              
+                            </label>
+                          </span>
+                        </div>
+                        
+                      </div>
+                      
+                      <div
+                        class="mat-form-field-underline ng-tns-c14-9 ng-star-inserted"
+                      >
+                        <span
+                          class="mat-form-field-ripple"
+                        />
+                      </div>
+                      <div
+                        class="mat-form-field-subscript-wrapper"
+                        ng-reflect-ng-switch="hint"
+                      >
+                        
+                        
+                        <div
+                          class="mat-form-field-hint-wrapper ng-tns-c14-9 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                          style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+                        >
+                          
+                          <div
+                            class="mat-form-field-hint-spacer"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </mat-form-field>
+                </div>
+              </do-ref-object-select>
+            </do-ref-object-select-container>
+          </div>
+        </th>
+      </tr>
+    </thead>
+    <tbody
+      role="rowgroup"
+    >
+      
+    </tbody>
+    <tfoot
+      class="mat-table-sticky"
+      role="rowgroup"
+      style="display: none; bottom: 0px; position: sticky; z-index: 10;"
+    >
+      
+    </tfoot>
+  </table>
+</do-infounit-grid>
+`;

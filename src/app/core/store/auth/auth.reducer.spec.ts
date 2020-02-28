@@ -3,7 +3,7 @@ import {loginStart, loginSuccess, loginFailure, authSuccess, loginRedirect, logo
 
 describe('Auth Reducer', () => {
 
-  const username = 'name';
+  const email = 'name@email.com';
   const password = 'password';
   const token = 'token: "v2.local.vJIjS3V3Oto8Pq44Kr_vNUaTWt4muBnWP6dczR25ET2WgiSL0o0rS62Be9SAgjyEWdLv5YzcECcZlZpyQR-StOaG9N3kT8aS5uuX' +
     '-Oh5mNfvcAh9YxvCrvAOhvqK5Fura6pTezhIX_BiW2HyyIVJ7Gz2LcFaliW8PSnGk0FeH7NnvqI7hGjQY8KRxQEcLjIpGtlujhhDci1itA"';
@@ -24,7 +24,7 @@ describe('Auth Reducer', () => {
 
   describe('[Login Page] Login Start', () => {
     it('should toggle isLoading in state', () => {
-      const action = loginStart({username, password});
+      const action = loginStart({email, password});
       const result = reducer(initialState, action);
 
       expect(result).toEqual({

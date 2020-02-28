@@ -32,7 +32,7 @@ export class PaymentsComponent implements OnInit, OnDestroy {
   refObjectId: number;
   loadingBankData = false;
   accountType = 'bankAccount';
-  filterPaymentsValue: object;
+  filterPaymentsValue: {refObjectId: number};
 
   private subscription: Subscription = new Subscription();
 
