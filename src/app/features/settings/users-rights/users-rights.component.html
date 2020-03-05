@@ -4,67 +4,104 @@
       <h4>Nutzerrechteverwaltung</h4>
     </div>
     <div class="column-body">
+      <div class="first-row-container">
+        <do-ref-object-select-container
+          class="inline-select select-margin"
+          [isEmptyValue]="true"
+          [selectedId]="selectedRefObjectId"
+          (onSelectRefObject)="onSelectRefObject($event)">
+        </do-ref-object-select-container>
+        <do-payment-method-select-container
+          class="inline-select select-margin"
+          [selectedId]="selectedPaymentAccountId"
+          (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
+        ></do-payment-method-select-container>
 
-      <div class="grid stufig-grid">
-        <div class="grid-row flex">
-          <div class="th">
-            <div>Categories</div>
-            <small>Prozess</small>
-          </div>
-          <div class="th" *ngFor="let stufig of stufigs">
-            <div>{{stufig.name}}</div>
-          </div>
-        </div>
-        <div class="grid-row" *ngFor="let category of categories">
-          <div class="th">
-            <div>{{category.name}}</div>
-          </div>
-          <div class="td flex-h-center" *ngFor="let stufig of stufigs">
-            <mat-radio-button [checked]="stufig.id === category.stufigId" [name]="category.name" color="primary"></mat-radio-button>
-          </div>
-        </div>
+        <button
+          [disabled]="!arePermissionsChanged"
+          [className]="!selectedRefObjectId && !selectedPaymentAccountId
+          ? 'hidden' : 'save-btn mat-raised-button mat-button-base mat-primary'"
+          mat-raised-button
+          color="primary"
+          (click)="onSave()"
+        >Speichern
+        </button>
       </div>
 
-      <div class="grid">
-        <div class="grid-row flex">
-          <div class="th" *ngFor="let proc of process">
-            <div>{{proc.name}}</div>
+      <div class="grid" *ngIf="selectedRefObjectId">
+        <div *ngIf="isRightsLoading; then loadingBlock else contentBlock"></div>
+        <ng-template #loadingBlock>
+          <div class="loading-spinner">
+            <mat-spinner [strokeWidth]="6" [diameter]="120" class="spinner"></mat-spinner>
           </div>
-        </div>
+        </ng-template>
 
-        <div class="grid-row" *ngFor="let category of categories">
-          <ng-container *ngIf="category.stufigId === 1; else notOneMan">
-            <div class="td">
-              <div class="td-content">
-                {{category.user}}
-                <div class="select-holder">
-                  <button mat-icon-button (click)=select.open()>
-                    <mat-icon>more_vert</mat-icon>
-                    <mat-select #select class="icon-select">
-                      <mat-option *ngFor="let user of users" [value]="user.name">{{user.name}}</mat-option>
-                    </mat-select>
-                  </button>
-                </div>
-              </div>
+        <ng-template #contentBlock>
+          <div class="grid-row flex">
+            <div class="th" *ngFor="let permission of refObjectPermissionsList">
+
+              <div class="permission-name">{{permission.name}}</div>
+
+              <tag-input
+                class="tag-input"
+                placeholder="+ User"
+                secondaryPlaceholder="Add users"
+                [identifyBy]="'id'"
+                [displayBy]="'username'"
+                [ngModel]="formattedUsersRights.refObjectRights[selectedRefObjectId] &&
+                  formattedUsersRights.refObjectRights[selectedRefObjectId][permission.id]"
+                (ngModelChange)="onPermissionChange($event, permission.id)"
+                [onlyFromAutocomplete]="true">
+                <tag-input-dropdown
+                  [identifyBy]="'id'"
+                  [displayBy]="'username'"
+                  [showDropdownIfEmpty]="true"
+                  [autocompleteItems]="users">
+                </tag-input-dropdown>
+              </tag-input>
+
             </div>
-          </ng-container>
-          <ng-template #notOneMan>
-            <div class="td" *ngFor="let proc of process" [ngClass]="{'double': category.stufigId === 3 && (proc.id === 3 || proc.id == 4)}">
-              <div class="td-content">
-                {{getUser(proc.id, category.id)?.name}}
-                <div class="select-holder">
-                  <button mat-icon-button (click)=select.open()>
-                    <mat-icon>more_vert</mat-icon>
-                    <mat-select #select class="icon-select">
-                      <mat-option *ngFor="let user of users" [value]="user.name">{{user.name}}</mat-option>
-                    </mat-select>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </ng-template>
-        </div>
+          </div>
+        </ng-template>
       </div>
+
+      <div class="grid" *ngIf="selectedPaymentAccountId">
+        <div *ngIf="isRightsLoading; then loadingBlock else contentBlock"></div>
+        <ng-template #loadingBlock>
+          <div class="loading-spinner">
+            <mat-spinner [strokeWidth]="6" [diameter]="120" class="spinner"></mat-spinner>
+          </div>
+        </ng-template>
+
+        <ng-template #contentBlock>
+          <div class="grid-row flex">
+            <div class="th" *ngFor="let permission of permissionsList">
+
+              <div class="permission-name">{{permission.name}}</div>
+
+              <tag-input
+                class="tag-input"
+                placeholder="+ User"
+                secondaryPlaceholder="Add users"
+                [identifyBy]="'id'"
+                [displayBy]="'username'"
+                [ngModel]="formattedUsersRights.paymentAccountRights[selectedPaymentAccountId] &&
+                  formattedUsersRights.paymentAccountRights[selectedPaymentAccountId][permission.id]"
+                (ngModelChange)="onPermissionChange($event, permission.id)"
+                [onlyFromAutocomplete]="true">
+                <tag-input-dropdown
+                  [identifyBy]="'id'"
+                  [displayBy]="'username'"
+                  [showDropdownIfEmpty]="true"
+                  [autocompleteItems]="users">
+                </tag-input-dropdown>
+              </tag-input>
+
+            </div>
+          </div>
+        </ng-template>
+      </div>
+
     </div>
   </div>
 </div>

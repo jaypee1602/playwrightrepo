@@ -2,7 +2,7 @@ import {Injectable, Injector, LOCALE_ID} from '@angular/core';
 import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable, zip} from 'rxjs';
+import {combineLatest, Observable, zip} from 'rxjs';
 import {map} from 'rxjs/operators';
 import * as AuthSelectors from '@app/core/store/auth/auth.selectors';
 import {environment} from '../../../environments/environment';
@@ -22,6 +22,7 @@ import {
   InformationUnitComment
 } from '@app/core/models';
 import {LOCALE_CATEGORIES, BASE_ASSET_URL} from '../../constants';
+import {UserRights} from '@app/core/models/userRights.model';
 
 @Injectable({
   providedIn: 'root'
@@ -177,6 +178,29 @@ export class ApiService {
     return this.http.get<User[]>(environment.api.usersApi).pipe(
       map((data: any) => data.users)
     );
+  }
+
+  getBatchUsersRights(users: User[]): Observable<UserRights[]> {
+    const requests = [];
+
+    users.forEach(user => {
+      requests.push(
+        this.http.get<UserRights>(environment.api.userRightsApi + '/' + user.id)
+      );
+    });
+
+    return combineLatest<UserRights[]>(requests);
+  }
+
+  updateBatchUsersRights(usersRights: UserRights[]): Observable<UserRights[]> {
+    const requests = [];
+    usersRights.forEach(userRights => {
+      requests.push(
+        this.http.put<UserRights>(environment.api.userRightsApi + '/' + userRights.userId, userRights)
+      );
+    });
+
+    return combineLatest<UserRights[]>(requests);
   }
 
   upsertUser(user): Observable<User> {
