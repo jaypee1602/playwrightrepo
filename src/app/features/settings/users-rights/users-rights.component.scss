@@ -9,6 +9,20 @@
   }
 }
 
+.save-btn {
+  margin-top: -30px;
+}
+.save-btn.hidden {
+  opacity: 0;
+}
+
+.first-row-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
 .grid {
   font-weight: 300;
   margin: 0 -12px;
@@ -34,8 +48,15 @@
   .th {
     font-weight: 500;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .permission-name {
+    min-width: 150px;
+    max-width: 150px;
+    margin-right: 25px;
   }
 
   .td {
@@ -76,6 +97,21 @@
   }
 }
 
+.loading-spinner {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  mat-spinner {
+    position: static !important;
+  }
+}
+
 ::ng-deep {
   .icon-select div.mat-select-arrow-wrapper {
     display: none;
@@ -85,6 +121,18 @@
   }
   .mat-radio-label-content {
     display: none;
+  }
+  .tag-input input {
+    background-color: #fafafa;
+  }
+  .tag-input .ng2-tag-input--focused {
+    border-bottom: 2px solid #3f51b5 !important;
+  }
+  .tag-input tag:focus {
+    background-color: #3f51b5 !important;
+  }
+  .tag-input tag:active {
+    background-color: #3f51b5 !important;
   }
 }
 

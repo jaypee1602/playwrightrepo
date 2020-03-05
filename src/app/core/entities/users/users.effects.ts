@@ -3,7 +3,7 @@ import {of} from 'rxjs';
 import {catchError, map, switchMap} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {ApiService} from '@app/core/services/api.service';
-import {UsersActions} from './users.actions';
+import {BatchUsersRightsUpdateSuccess, UsersActions} from './users.actions';
 
 @Injectable()
 export class UsersEffects {
@@ -13,6 +13,20 @@ export class UsersEffects {
     switchMap(() => this.apiService.getAllUsers()),
     map(users => UsersActions.UsersLoadSuccess({users})),
     catchError(error => of(UsersActions.UsersLoadFail({error})))
+  ));
+
+  loadUsersRights$ = createEffect(() => this.actions$.pipe(
+    ofType(UsersActions.BatchUsersRightsLoad),
+    switchMap((payload) => this.apiService.getBatchUsersRights(payload.users)),
+    map(rightsForUsers => UsersActions.BatchUsersRightsLoadSuccess({rightsForUsers})),
+    catchError(error => of(UsersActions.BatchUsersRightsLoadFail({error})))
+  ));
+
+  updateUsersRights$ = createEffect(() => this.actions$.pipe(
+    ofType(UsersActions.BatchUsersRightsUpdate),
+    switchMap((payload) => this.apiService.updateBatchUsersRights(payload.rightsForUsers)),
+    map(rightsForUsers => UsersActions.BatchUsersRightsUpdateSuccess({rightsForUsers})),
+    catchError(error => of(UsersActions.BatchUsersRightsUpdateFail({error})))
   ));
 
   upsertUser$ = createEffect(() => this.actions$.pipe(

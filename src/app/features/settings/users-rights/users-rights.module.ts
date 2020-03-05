@@ -1,7 +1,12 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {UsersRightsComponent} from './users-rights.component';
-import {MatButtonModule, MatIconModule, MatMenuModule, MatRadioModule, MatSelectModule} from '@angular/material';
+import {MatButtonModule, MatIconModule, MatProgressSpinnerModule, MatMenuModule, MatRadioModule, MatSelectModule} from '@angular/material';
+import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
+import {TagInputModule} from 'ngx-chips';
+import {FormsModule} from '@angular/forms';
+import {ButtonModule} from '@app/components/button/button.module';
+import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
 
 @NgModule({
   declarations: [
@@ -13,7 +18,13 @@ import {MatButtonModule, MatIconModule, MatMenuModule, MatRadioModule, MatSelect
     MatIconModule,
     MatButtonModule,
     MatSelectModule,
-    MatRadioModule
+    MatProgressSpinnerModule,
+    MatRadioModule,
+    RefObjectSelectModule,
+    PaymentMethodSelectModule,
+    TagInputModule,
+    FormsModule,
+    ButtonModule
   ],
   exports: [
     UsersRightsComponent
