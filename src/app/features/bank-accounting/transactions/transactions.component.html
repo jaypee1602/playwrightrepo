@@ -9,10 +9,10 @@
     </do-payment-method-select-container>
     or
     <do-ref-object-select-container
-      class="inline-select select-margin"
+      (onSelectRefObject)="onSelectRefObject($event)"
       [isEmptyValue]="true"
       [selectedId]="selectedRefObjectId"
-      (onSelectRefObject)="onSelectRefObject($event)">
+      class="inline-select select-margin">
     </do-ref-object-select-container>
   </div>
 </div>
