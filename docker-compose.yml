@@ -1,4 +1,4 @@
-version: '3.3'
+version: '2.1'
 services:
     s3-ninja:
         image: scireum/s3-ninja:4
@@ -8,6 +8,9 @@ services:
         image: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-backend:latest
         ports:
             - "2368:2368"
+        depends_on:
+            mariadb:
+              condition: service_healthy
     mariadb:
         image: mariadb:latest
         environment:
@@ -15,3 +18,8 @@ services:
             MYSQL_DATABASE: $MARIADB_DB
             MYSQL_USER: $MARIADB_USER
             MYSQL_PASSWORD: $MARIADB_USER_PASS
+        healthcheck:
+            test: ["CMD-SHELL", "mysqladmin -h 'localhost' --user=$MARIADB_USER --password=$MARIADB_USER_PASS ping"]
+            interval: 30s
+            timeout: 30s
+            retries: 3
