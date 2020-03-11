@@ -3,15 +3,15 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
 import {Store} from '@ngrx/store';
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
-import * as fromPartners from '@app/core/entities/partners';
-import {getPartnersAll, getPartnersIsLoading} from '@app/core/entities';
+import {getCreditorsAll, getCreditorsIsLoading, getDebtorsAll, getDebtorsIsLoading} from '@app/core/entities';
 import {PartnersSelectContainer} from './partners-select.container';
 import {PartnersSelectComponent} from './partners-select.component';
 import {FormBuilder, ReactiveFormsModule} from '@angular/forms';
+import * as fromCreditors from '@app/core/entities/creditors';
 
 describe('PartnersSelectContainer', () => {
   let fixture: ComponentFixture<PartnersSelectContainer>;
-  let store: MockStore<fromPartners.PartnersState>;
+  let storeCreditors: MockStore<fromCreditors.CreditorsState>;
   let instance: PartnersSelectContainer;
   const formBuilder: FormBuilder = new FormBuilder();
 
@@ -30,8 +30,10 @@ describe('PartnersSelectContainer', () => {
       providers: [
         provideMockStore({
           selectors: [
-            {selector: getPartnersAll, value: []},
-            {selector: getPartnersIsLoading, value: false},
+            {selector: getCreditorsAll, value: []},
+            {selector: getDebtorsAll, value: []},
+            {selector: getCreditorsIsLoading, value: false},
+            {selector: getDebtorsIsLoading, value: false},
           ],
         }),
         {provide: FormBuilder, useValue: formBuilder}
@@ -40,24 +42,26 @@ describe('PartnersSelectContainer', () => {
 
     fixture = TestBed.createComponent(PartnersSelectContainer);
     instance = fixture.componentInstance;
-    store = TestBed.get(Store);
+    storeCreditors = TestBed.get(Store);
 
     instance.formGroup = formBuilder.group({
       partnerId: ['']
     });
 
-    spyOn(store, 'dispatch');
+    spyOn(storeCreditors, 'dispatch');
   }));
 
   it('should create', () => {
     expect(instance).toBeTruthy();
   });
 
-  it('should dispatch a partners load on init', () => {
-    const action = fromPartners.PartnersActions.PartnersLoad();
+  it('should dispatch creditors load on init', () => {
+    const action = fromCreditors.CreditorsActions.CreditorsLoad();
+
+    instance.creditors = [];
 
     fixture.detectChanges();
 
-    expect(store.dispatch).toHaveBeenCalledWith(action);
+    expect(storeCreditors.dispatch).toHaveBeenCalledWith(action);
   });
 });

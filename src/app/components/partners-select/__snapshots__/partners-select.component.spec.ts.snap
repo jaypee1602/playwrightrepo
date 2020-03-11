@@ -163,7 +163,7 @@ exports[`PartnersSelectComponent should match snapshot without params 1`] = `
 exports[`PartnersSelectComponent should see select options 1`] = `
 <do-partners-select
   _partners={[Function Array]}
-  _selectedId={[Function String]}
+  _selectedId={[Function Number]}
   filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
   onSelect={[Function EventEmitter]}
@@ -199,7 +199,7 @@ exports[`PartnersSelectComponent should see select options 1`] = `
               formcontrolname="partnerId"
               id="mat-select-1"
               ng-reflect-name="partnerId"
-              ng-reflect-value="123"
+              ng-reflect-value="10003"
               role="listbox"
               tabindex="0"
             >
@@ -222,7 +222,7 @@ exports[`PartnersSelectComponent should see select options 1`] = `
                     <span
                       class="ng-tns-c13-1 ng-star-inserted"
                     >
-                      name
+                      Jürgen
                     </span>
                     
                   </span>

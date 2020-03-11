@@ -9,7 +9,8 @@ export interface Workspace {
   finApiUserToken: string;
   name: string;
   userIds: number[];
-  partnerIds: number[];
+  creditorIds: number[];
+  debtorIds: number[];
   informationUnitIds: number[];
   refObjectIds: number[];
   refRootId: number;
@@ -28,7 +29,8 @@ export function generateMockWorkspace(): Workspace {
     finApiUserToken: 'NrEP1UlQpa2NINCwMapd1V53pyzS0rSY0SSridszgX3sTyEjMhSGao68YFhHMUx6U0c5eDzyij6fKuacP9z61Rm7Pdk2WWIKp3pvPtFyDnha5',
     name: 'Name',
     userIds: [1, 2],
-    partnerIds: [3, 4],
+    creditorIds: [3, 4],
+    debtorIds: [1, 2],
     informationUnitIds: [1001, 1002],
     refObjectIds: [1003, 1004],
     refRootId: 1,

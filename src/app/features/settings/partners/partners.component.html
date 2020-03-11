@@ -3,20 +3,48 @@
     <div class="column-head">
       <h4>Kreditoren/Debitoren</h4>
     </div>
-    <div class="column-body has-table">
-      <do-partners-grid
-        class="table-component"
-        *ngIf="!(isLoading$ | async) && (partners$ | async).length"
-        [partners]="partners$ | async"
-        (onSelectPartnerForEdit)="onSelectPartnerForEdit($event)"
-        (onDeletePartner)="onDeletePartner($event)">
-      </do-partners-grid>
-      <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+    <div class="column-body has-table no-hidden">
+      <mat-radio-group
+        [(ngModel)]="selectedPartnerType"
+        (change)="onResetForm()"
+        aria-label="Select an option"
+        color="primary">
+        <mat-radio-button value="creditors">Kreditoren</mat-radio-button>
+        <mat-radio-button value="debtors">Debitoren</mat-radio-button>
+      </mat-radio-group>
+
+      <ng-container *ngIf="!((isLoadingCreditors$ | async) && (isLoadingDebtors$ | async))">
+        <do-partners-grid
+          class="table-component"
+          *ngIf="(creditors$ | async).length && selectedPartnerType == partnerType.creditors"
+          [partners]="creditors$ | async"
+          (onSelectPartnerForEdit)="onSelectPartnerForEdit($event)"
+          (onDeletePartner)="onDeletePartner($event)">
+        </do-partners-grid>
+
+        <do-partners-grid
+          class="table-component"
+          *ngIf="(debtors$ | async).length && selectedPartnerType == partnerType.debtors"
+          [partners]="debtors$ | async"
+          (onSelectPartnerForEdit)="onSelectPartnerForEdit($event)"
+          (onDeletePartner)="onDeletePartner($event)">
+        </do-partners-grid>
+
+        <div *ngIf="!(creditors$ | async).length && selectedPartnerType == partnerType.creditors ||
+          !(debtors$ | async).length && selectedPartnerType == partnerType.debtors">
+          No data to display
+        </div>
+      </ng-container>
+      <mat-spinner
+        *ngIf="(isLoadingCreditors$ | async) && (isLoadingDebtors$ | async)"
+        [diameter]="40"
+        class="centered-spinner">
+      </mat-spinner>
     </div>
   </div>
 
   <div class="col-sm-12 col-md-6 col-lg-6 column">
-    <div class="column-head">
+    <div class="column-head column-head-mb">
       <h4 *ngIf="selectedPartner">Bearbeiten</h4>
       <h4 *ngIf="!selectedPartner">Neu hinzufügen</h4>
     </div>
@@ -24,6 +52,7 @@
       <do-card-view>
         <do-upsert-partner
           [partner]="selectedPartner"
+          [partnerType]="selectedPartnerType"
           (onUpsertPartner)="onUpsertPartner($event)"
           (onResetForm)="onResetForm()">
         </do-upsert-partner>

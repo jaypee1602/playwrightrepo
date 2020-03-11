@@ -1,6 +1,6 @@
 import {Component, OnInit, Input, Output, EventEmitter} from '@angular/core';
 import {FormGroup, FormBuilder, FormControl, Validators, FormArray} from '@angular/forms';
-import {Account, InformationUnit, PaymentAccount, Partner, RefObject} from '@app/core/models';
+import {Account, InformationUnit, PaymentAccount, Partner, RefObject, PartnerType} from '@app/core/models';
 import {InfoUnitService} from '@app/core/services';
 
 @Component({
@@ -25,6 +25,7 @@ export class InfoUnitFormComponent implements OnInit {
   isPartners = true;
   isBookingIds = false;
   isJournalEntries = false;
+  partnerType = PartnerType;
 
   partnerPanelState = false;
   preRegistrationPanelState = false;
@@ -111,18 +112,22 @@ export class InfoUnitFormComponent implements OnInit {
 
     this.formGroup150 = this.fb.group({
       partnerId: [null, Validators.required],
+      creditorId: [null, Validators.required],
+      debtorId: [null, Validators.required],
       partner: this.fb.group({
         id: [null],
         name: [null, Validators.required],
-        ustId: [null],
-        strasse: [null],
-        hausnummer: [null],
-        plz: [null],
-        ort: [null],
-        telefonnummer: [null],
-        email: [null],
-        website: [null],
-        kontaktperson: [null]
+        companyName: [null],
+        vatId: [null],
+        taxId: [null],
+        address: this.fb.group({
+          addressLine1: [null],
+          addressLine2: [null],
+          city: [null],
+          zip: [null],
+          county: [null],
+          country: [null]
+        }),
       })
     });
 
@@ -162,7 +167,9 @@ export class InfoUnitFormComponent implements OnInit {
     });
   }
 
-  updateForm(infoUnit) {
+  updateForm(iu) {
+    const infoUnit = iu;
+    infoUnit.partnerId = infoUnit.creditorId ? infoUnit.creditorId : infoUnit.debtorId;
     this.formGroup100.patchValue(infoUnit);
     this.formGroup150.patchValue(infoUnit);
     if (infoUnit.status <= 150 && this.infoUnitService.copyDetailsForm) {
@@ -214,7 +221,6 @@ export class InfoUnitFormComponent implements OnInit {
     return 100;
   }
 
-
   getJournalEntries() {
     if (this.isMultipleForm && this.formGroup200.dirty) {
       this.validateAllFormFields(this.formGroup150);
@@ -237,7 +243,8 @@ export class InfoUnitFormComponent implements OnInit {
   getPartner() {
     return {
       value: this.formGroup150.controls.partner.value,
-      isFormChanged: this.formGroup150.dirty
+      isFormChanged: this.formGroup150.dirty,
+      isDebtor: this.checkCategory(this.formGroup100.controls.category.value)
     };
   }
 
@@ -365,7 +372,10 @@ export class InfoUnitFormComponent implements OnInit {
 
   setPartner(partner) {
     if (partner) {
-      this.formGroup150.controls.partner.patchValue(partner);
+      this.formGroup150.controls.partner.patchValue({
+        ...partner,
+        address: partner.address || {}
+      });
     }
   }
 
@@ -515,4 +525,13 @@ export class InfoUnitFormComponent implements OnInit {
       return form.invalid;
     }
   }
+
+  checkCategory(category) {
+    return category && category === 'Ausgangsrechnung/Ausgangsrechnung';
+  }
+
+  checkCreditor(category, debtor) {
+    return (!category && !debtor) || !this.checkCategory(category);
+  }
+
 }

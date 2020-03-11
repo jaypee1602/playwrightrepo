@@ -5,22 +5,24 @@ import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {By} from '@angular/platform-browser';
-import {FormBuilder, FormGroup} from '@angular/forms';
-import {Partner} from '@app/core/models';
+import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {generateMockPartner, Partner} from '@app/core/models';
 
 const fb = new FormBuilder();
 const formGroup: FormGroup = fb.group({
-  id: [''],
-  name: ['name'],
-  ustId: [''],
-  strasse: [''],
-  hausnummer: [''],
-  plz: [''],
-  ort: [''],
-  telefonnummer: [''],
-  email: [''],
-  website: [''],
-  kontaktperson: ['']
+  id: [null],
+  name: [null, Validators.required],
+  companyName: [null],
+  vatId: [null],
+  taxId: [null],
+  address: fb.group({
+    addressLine1: [null],
+    addressLine2: [null],
+    city: [null],
+    zip: [null],
+    county: [null],
+    country: [null]
+  }),
 });
 
 describe('UpsertPartnerComponent', () => {
@@ -63,19 +65,7 @@ describe('UpsertPartnerComponent', () => {
   it('should patch partner value, when partner input is set', async () => {
     const component = spectator.component;
 
-    const partner = {
-      id: '123',
-      name: 'name',
-      ustId: '1',
-      strasse: 'strasse',
-      hausnummer: 'hausnummer',
-      plz: 'plz',
-      ort: 'ort',
-      telefonnummer: 'telefonnummer',
-      email: 'email',
-      website: 'website',
-      kontaktperson: 'kontaktperson',
-    } as Partner;
+    const partner: Partner = generateMockPartner();
 
     spectator.setInput('partner', partner);
 

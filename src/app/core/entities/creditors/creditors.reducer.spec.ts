@@ -1,12 +1,12 @@
-import {PartnersReducer, initialState} from './partners.reducer';
-import {PartnersActions} from './partners.actions';
+import {CreditorsReducer, initialState} from './creditors.reducer';
+import {CreditorsActions} from './creditors.actions';
 import {generateMockPartner, generateMockPartners} from '@app/core/models';
 
-describe('Partners Reducer', () => {
+describe('Creditors Reducer', () => {
 
   const partners = generateMockPartners() as any;
   const partner = generateMockPartner() as any;
-  const updatedPartner = {
+  const updatedCreditor = {
     ...partner,
     name: 'name'
   } as any;
@@ -17,16 +17,16 @@ describe('Partners Reducer', () => {
     it('should return the previous state', () => {
       const action = {} as any;
 
-      const result = PartnersReducer(initialState, action);
+      const result = CreditorsReducer(initialState, action);
 
       expect(result).toBe(initialState);
     });
   });
 
-  describe('[Partners API] Load Partners', () => {
+  describe('[Creditors API] Load Creditors', () => {
     it('should toggle isLoading in state', () => {
-      const action = PartnersActions.PartnersLoad();
-      const result = PartnersReducer(initialState, action);
+      const action = CreditorsActions.CreditorsLoad();
+      const result = CreditorsReducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
@@ -35,10 +35,10 @@ describe('Partners Reducer', () => {
     });
   });
 
-  describe('[Partners API] Loaded Partners Successfully', () => {
+  describe('[Creditors API] Loaded Creditors Successfully', () => {
     it('should load partners to state', () => {
-      const action = PartnersActions.PartnersLoadSuccess({partners});
-      const result = PartnersReducer(initialState, action);
+      const action = CreditorsActions.CreditorsLoadSuccess({partners});
+      const result = CreditorsReducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
@@ -55,10 +55,10 @@ describe('Partners Reducer', () => {
     });
   });
 
-  describe('[Partners API] Loaded Partners Failed', () => {
+  describe('[Creditors API] Loaded Creditors Failed', () => {
     it('should toggle isLoading in state on error', () => {
-      const action = PartnersActions.PartnersLoadFail({error});
-      const result = PartnersReducer(initialState, action);
+      const action = CreditorsActions.CreditorsLoadFail({error});
+      const result = CreditorsReducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
@@ -67,11 +67,11 @@ describe('Partners Reducer', () => {
     });
   });
 
-  describe('[Partners API] Create/Update Partner Successfully', () => {
+  describe('[Creditors API] Create/Update Creditor Successfully', () => {
     it('should update partner in state', () => {
-      const action = PartnersActions.UpsertPartnerSuccess({partner: updatedPartner});
+      const action = CreditorsActions.UpsertCreditorSuccess({partner: updatedCreditor});
 
-      const state = PartnersReducer(initialState, PartnersActions.UpsertPartnerSuccess({partner}));
+      const state = CreditorsReducer(initialState, CreditorsActions.UpsertCreditorSuccess({partner}));
       expect(state).toEqual({
         ...initialState,
         entities: {
@@ -80,23 +80,23 @@ describe('Partners Reducer', () => {
         ids: [partner.id]
       });
 
-      const result = PartnersReducer(state, action);
+      const result = CreditorsReducer(state, action);
       expect(result).toEqual({
         ...state,
         entities: {
           ...state.entities,
-          [updatedPartner.id]: updatedPartner
+          [updatedCreditor.id]: updatedCreditor
         },
         ids: [...state.ids]
       });
     });
   });
 
-  describe('[Partners API] Deleted Successfully', () => {
+  describe('[Creditors API] Deleted Successfully', () => {
     it('should remove partner from state', () => {
-      const action = PartnersActions.DeletePartnerSuccess({id, successMessage: 'Partner removed successfully'});
+      const action = CreditorsActions.DeleteCreditorSuccess({id, successMessage: 'Creditor removed successfully'});
 
-      const state = PartnersReducer(initialState, PartnersActions.UpsertPartnerSuccess({partner}));
+      const state = CreditorsReducer(initialState, CreditorsActions.UpsertCreditorSuccess({partner}));
       expect(state).toEqual({
         ...initialState,
         entities: {
@@ -105,7 +105,7 @@ describe('Partners Reducer', () => {
         ids: [partner.id]
       });
 
-      const result = PartnersReducer(state, action);
+      const result = CreditorsReducer(state, action);
       expect(result).toEqual({
         ...initialState,
         entities: {},

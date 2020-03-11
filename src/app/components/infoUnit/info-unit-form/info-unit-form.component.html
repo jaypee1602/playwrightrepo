@@ -56,7 +56,17 @@
         <h5>Vertragspartner</h5>
         <do-partners-select-container
           class="partner-select"
-          [selectedId]="formGroup150.controls.partnerId.value"
+          *ngIf="checkCreditor(formGroup100.controls.category.value, formGroup150.controls.debtorId.value)"
+          [selectedId]="formGroup150.controls.creditorId.value"
+          [partnerType]="partnerType.creditors"
+          (onSelect)="setPartner($event)"
+          [formGroup]="formGroup150">
+        </do-partners-select-container>
+        <do-partners-select-container
+          class="partner-select"
+          *ngIf="checkCategory(formGroup100.controls.category.value)"
+          [selectedId]="formGroup150.controls.debtorId.value"
+          [partnerType]="partnerType.debtors"
           (onSelect)="setPartner($event)"
           [formGroup]="formGroup150">
         </do-partners-select-container>
@@ -75,13 +85,14 @@
         <button
           *ngIf="!isMultipleForm"
           mat-raised-button (click)="proceed(150)" color="primary"
-          [disabled]="_infoUnit.status >= 150 || checkValidation(formGroup150)">
+          [disabled]="formGroup100.invalid || _infoUnit.status >= 150 || checkValidation(formGroup150)">
           Weiter
         </button>
       </mat-panel-title>
     </mat-expansion-panel-header>
     <do-partner-fields-container
       [formGroup]="formGroup150.controls.partner"
+      [partnerType]="checkCategory(formGroup100.controls.category.value) ? partnerType.debtors : partnerType.creditors"
       (onChangeName)="changePartnerName($event)">
     </do-partner-fields-container>
   </mat-expansion-panel>
@@ -146,7 +157,7 @@
         <button
           *ngIf="!isMultipleForm"
           mat-raised-button (click)="proceed(200)" color="primary"
-          [disabled]="_infoUnit.status >= 200 || checkValidation(formGroup200)">
+          [disabled]="formGroup150.invalid || _infoUnit.status >= 200 || checkValidation(formGroup200)">
           Weiter
         </button>
       </div>
