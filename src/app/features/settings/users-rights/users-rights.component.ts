@@ -24,7 +24,7 @@ export class UsersRightsComponent implements OnInit {
   isUsersLoading = false;
   isRightsLoading = false;
   private subscription: Subscription = new Subscription();
-  private arePermissionsChanged = false;
+  arePermissionsChanged = false;
 
   formattedUsersRights: FormattedUsersRights = {
     refObjectRights: {},
