@@ -8,6 +8,7 @@ export const environment = {
     baseUrl,
     tokensApi: `${apiUrl}/tokens`,
     usersApi: `${apiUrl}/users`,
+    userRightsApi: `${apiUrl}/userRights`,
     workspaceApi: `${apiUrl}/workspace`,
     refTreeApi: `${apiUrl}/referenceObjects`,
     informationUnitsApi: `${apiUrl}/informationUnits`,
