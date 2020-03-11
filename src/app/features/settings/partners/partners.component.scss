@@ -1,5 +1,14 @@
 :host {
+  display: block;
   ::ng-deep .mat-card {
     padding: 9px 24px 30px;
   }
+}
+
+.mat-radio-group {
+  margin: 10px 0 20px;
+}
+
+.mat-radio-button {
+  margin-right: 33px;
 }

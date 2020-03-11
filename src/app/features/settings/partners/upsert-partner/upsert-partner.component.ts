@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {Partner} from '@app/core/models';
+import {Partner, PartnerType} from '@app/core/models';
 
 @Component({
   selector: 'do-upsert-partner',
@@ -16,26 +16,33 @@ export class UpsertPartnerComponent implements OnInit {
   @Input() set partner(partner: Partner) {
     this.formGroup.reset();
     if (partner) {
-      this.formGroup.patchValue(partner);
+      this.formGroup.patchValue({
+        ...partner,
+        address: partner.address || {}
+      });
     }
   }
+
+  @Input() partnerType: PartnerType;
 
   @Output() onUpsertPartner = new EventEmitter<Partner>();
   @Output() onResetForm = new EventEmitter<Partner>();
 
   constructor(private fb: FormBuilder) {
     this.formGroup = this.fb.group({
-      id: [''],
-      name: ['', Validators.required],
-      ustId: [''],
-      strasse: [''],
-      hausnummer: [''],
-      plz: [''],
-      ort: [''],
-      telefonnummer: [''],
-      email: [''],
-      website: [''],
-      kontaktperson: ['']
+      id: [null],
+      name: [null, Validators.required],
+      companyName: [null],
+      vatId: [null],
+      taxId: [null],
+      address: this.fb.group({
+        addressLine1: [null],
+        addressLine2: [null],
+        city: [null],
+        zip: [null],
+        county: [null],
+        country: [null]
+      }),
     });
   }
 
