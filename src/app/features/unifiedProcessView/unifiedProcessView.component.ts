@@ -1,4 +1,4 @@
-import {Observable, Subscription} from 'rxjs';
+import {combineLatest, Observable, Subscription} from 'rxjs';
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
@@ -15,8 +15,15 @@ import {
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
 import {Account, RefObject} from '@app/core/models';
-import {getBookingAccounts, getInfoUnitIsBumped, getPartnersAll, getRefObjectsAccountsLoading, getRefObjectsAll} from '@app/core/entities';
-import {PartnersActions} from '@app/core/entities/partners';
+import {
+  getBookingAccounts,
+  getCreditorsAll, getDebtorsAll,
+  getInfoUnitIsBumped,
+  getRefObjectsAccountsLoading,
+  getRefObjectsAll
+} from '@app/core/entities';
+import {CreditorsActions} from '@app/core/entities/creditors';
+import {DebtorsActions} from '@app/core/entities/debtors';
 
 @Component({
   selector: 'do-upv',
@@ -36,7 +43,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   isBumped$: Observable<boolean>;
   isLoadingAccounts$: Observable<boolean>;
   copyDetailsForm: any;
-  partners$: Observable<Partner[]>;
+  partners: Partner[] = [];
 
   private subscription: Subscription = new Subscription();
 
@@ -54,9 +61,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.isLoading$ = store.select(getIsLoading);
     this.isLoadingAccounts$ = this.store.select(getRefObjectsAccountsLoading);
     this.refObjects$ = this.store.select(getRefObjectsAll);
-    this.partners$ = this.store.select(getPartnersAll);
     this.isBumped$ = store.select(getInfoUnitIsBumped);
-    store.dispatch(PartnersActions.PartnersLoad());
     const copyDetailsFormSubscription = store.select(getCopyDetailsForm)
       .subscribe(copyDetailsForm => this.copyDetailsForm = copyDetailsForm);
     const selectedInfoUnitSubscription = store.select(getSelectedInformationUnit)
@@ -76,6 +81,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         });
       }
     });
+    const partnersSubscription  = combineLatest([this.store.select(getCreditorsAll), this.store.select(getDebtorsAll)])
+      .subscribe((results: any) => this.partners = [...results[0], ...results[1]]);
+    this.subscription.add(partnersSubscription);
     const journalEntriesSubscription = store.select(getJournalEntries)
       .subscribe(journalEntries => {
         this.journalEntries = journalEntries;
@@ -84,10 +92,13 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .add(selectedInfoUnitSubscription)
       .add(copyDetailsFormSubscription)
       .add(selectedMultipleInfoUnitsSubscription)
-      .add(journalEntriesSubscription);
+      .add(journalEntriesSubscription)
+      .add(partnersSubscription);
   }
 
   ngOnInit() {
+    this.store.dispatch(CreditorsActions.CreditorsLoad());
+    this.store.dispatch(DebtorsActions.DebtorsLoad());
   }
 
   handleInitJournalEntries(selectedInfoUnit) {

@@ -5,13 +5,15 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
   _isDeletable="false"
   _isPreview={[Function Boolean]}
   _isSelection="false"
+  creditors={[Function Array]}
+  debtors={[Function Array]}
   displayedColumns={[Function Array]}
   filterNames={[Function Object]}
   filterSelectNames={[Function Object]}
   filterValues={[Function Object]}
   onSelectInfoUnits={[Function EventEmitter]}
   openChanges={[Function Subject]}
-  partners={[Function Array]}
+  partnerType={[Function Object]}
   previewMode={[Function EventEmitter]}
   refObjects={[Function Array]}
   selectInfoUnit={[Function EventEmitter]}
@@ -161,7 +163,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                   class="mat-sort-header-button"
                   type="button"
                 >
-                  Partner
+                  Kreditoren/Debitoren
                 </button>
                 
                 <div
@@ -230,6 +232,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
               ng-reflect-is-empty-value="true"
               ng-reflect-multiple="true"
               ng-reflect-open-changes="[object Object]"
+              ng-reflect-partner-type="partners"
               ng-reflect-title="Filter by partner"
             >
               <do-partners-select
@@ -237,7 +240,6 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                 ng-reflect-form="[object Object]"
                 ng-reflect-form-group="[object Object]"
                 ng-reflect-is-empty-value="true"
-                ng-reflect-is-loading="true"
                 ng-reflect-multiple="true"
                 ng-reflect-open-changes="[object Object]"
                 ng-reflect-partners=""
@@ -306,31 +308,6 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                             
                           </mat-select>
                           
-                          <mat-spinner
-                            class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation _mat-animation-noopable ng-star-inserted"
-                            mode="indeterminate"
-                            ng-reflect-diameter="25"
-                            role="progressbar"
-                            style="width: 25px; height: 25px;"
-                          >
-                            <svg
-                              focusable="false"
-                              ng-reflect-ng-switch="true"
-                              preserveAspectRatio="xMidYMid meet"
-                              style="width: 25px; height: 25px;"
-                              viewBox="0 0 17.5 17.5"
-                            >
-                              
-                              <circle
-                                class="ng-star-inserted"
-                                cx="50%"
-                                cy="50%"
-                                r="7.5"
-                                style="animation-name: mat-progress-spinner-stroke-rotate-25; stroke-dasharray: 47.12388980384689px; stroke-width: 10%;"
-                              />
-                              
-                            </svg>
-                          </mat-spinner>
                           <span
                             class="mat-form-field-label-wrapper"
                           >
@@ -861,13 +838,15 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   _isDeletable="false"
   _isPreview={[Function Boolean]}
   _isSelection="false"
+  creditors={[Function Array]}
+  debtors={[Function Array]}
   displayedColumns={[Function Array]}
   filterNames={[Function Object]}
   filterSelectNames={[Function Object]}
   filterValues={[Function Object]}
   onSelectInfoUnits={[Function EventEmitter]}
   openChanges={[Function Subject]}
-  partners={[Function Array]}
+  partnerType={[Function Object]}
   previewMode={[Function EventEmitter]}
   selectInfoUnit={[Function EventEmitter]}
   selectMultipleInfoUnits={[Function EventEmitter]}
@@ -1016,7 +995,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                   class="mat-sort-header-button"
                   type="button"
                 >
-                  Partner
+                  Kreditoren/Debitoren
                 </button>
                 
                 <div
@@ -1085,6 +1064,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               ng-reflect-is-empty-value="true"
               ng-reflect-multiple="true"
               ng-reflect-open-changes="[object Object]"
+              ng-reflect-partner-type="partners"
               ng-reflect-title="Filter by partner"
             >
               <do-partners-select
@@ -1092,7 +1072,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 ng-reflect-form="[object Object]"
                 ng-reflect-form-group="[object Object]"
                 ng-reflect-is-empty-value="true"
-                ng-reflect-is-loading="true"
                 ng-reflect-multiple="true"
                 ng-reflect-open-changes="[object Object]"
                 ng-reflect-partners=""
@@ -1161,31 +1140,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                             
                           </mat-select>
                           
-                          <mat-spinner
-                            class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation _mat-animation-noopable ng-star-inserted"
-                            mode="indeterminate"
-                            ng-reflect-diameter="25"
-                            role="progressbar"
-                            style="width: 25px; height: 25px;"
-                          >
-                            <svg
-                              focusable="false"
-                              ng-reflect-ng-switch="true"
-                              preserveAspectRatio="xMidYMid meet"
-                              style="width: 25px; height: 25px;"
-                              viewBox="0 0 17.5 17.5"
-                            >
-                              
-                              <circle
-                                class="ng-star-inserted"
-                                cx="50%"
-                                cy="50%"
-                                r="7.5"
-                                style="animation-name: mat-progress-spinner-stroke-rotate-25; stroke-dasharray: 47.12388980384689px; stroke-width: 10%;"
-                              />
-                              
-                            </svg>
-                          </mat-spinner>
                           <span
                             class="mat-form-field-label-wrapper"
                           >

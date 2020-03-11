@@ -15,6 +15,7 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   onChangePartnerName={[Function EventEmitter]}
   onSelectRefObject={[Function EventEmitter]}
   partnerPanelState="false"
+  partnerType={[Function Object]}
   preRegistrationPanelState="false"
   refObjectName=""
   taxList={[Function Array]}

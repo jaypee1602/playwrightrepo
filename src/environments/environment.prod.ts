@@ -17,6 +17,8 @@ export const environment = {
     banksApi: `${apiUrl}/banks`,
     paymentAccountsApi: `${apiUrl}/paymentAccounts`,
     matchingApi: `${apiUrl}/txMatchings`,
-    journalEntriesApi: `${apiUrl}/journalEntries`
+    journalEntriesApi: `${apiUrl}/journalEntries`,
+    creditorsApi: `${apiUrl}/creditors`,
+    debtorsApi: `${apiUrl}/debtors`,
   }
 };

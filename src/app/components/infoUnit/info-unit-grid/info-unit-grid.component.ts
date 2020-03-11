@@ -5,16 +5,9 @@ import {Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {MatSort} from '@angular/material/sort';
-import {getPartnersAll} from '@app/core/entities';
+import {getCreditorsAll, getDebtorsAll} from '@app/core/entities';
 import {UtilsService} from '@app/core/services';
-import {PartnersActions} from '@app/core/entities/partners';
-import {InformationUnit, Partner, RefObject, FilterSelectNames} from '@app/core/models';
-
-enum filterNames {
-  partnerId = 'partnerId',
-  category = 'category',
-  refObjectId = 'refObjectId'
-}
+import {InformationUnit, Partner, RefObject, FilterSelectNames, FilterNames, PartnerType} from '@app/core/models';
 
 @Component({
   selector: 'do-infounit-grid',
@@ -29,18 +22,20 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   _isSelection = false;
   _isDeletable = false;
   _isPreview = true;
-  partners: Partner[];
+  creditors: Partner[] = [];
+  debtors: Partner[] = [];
   selectedRowIndexes = [];
   filterSelectNames = FilterSelectNames;
   openChanges: Subject<any> = new Subject();
-  filterNames = filterNames;
+  filterNames = FilterNames;
+  partnerType = PartnerType;
   _infoUnits: InformationUnit[];
   selectedId: number;
 
   filterValues = {
-    [filterNames.category]: [],
-    [filterNames.partnerId]: [],
-    [filterNames.refObjectId]: []
+    [FilterNames.category]: [],
+    [FilterNames.partnerId]: [],
+    [FilterNames.refObjectId]: []
   };
 
   private subscription: Subscription = new Subscription();
@@ -118,16 +113,16 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     private utilsService: UtilsService,
     private store: Store<State>
   ) {
-    const partnersSubscription = this.store.select(getPartnersAll).subscribe(partners => {
-      this.partners = partners;
+    const creditorsSubscription = this.store.select(getCreditorsAll).subscribe(creditors => {
+      this.creditors = creditors;
     });
-    this.subscription.add(partnersSubscription);
+    const debtorsSubscription = this.store.select(getDebtorsAll).subscribe(debtors => {
+      this.debtors = debtors;
+    });
+    this.subscription.add(creditorsSubscription).add(debtorsSubscription);
   }
 
   ngOnInit() {
-    if (!this.partners.length) {
-      this.store.dispatch(PartnersActions.PartnersLoad());
-    }
   }
 
   onInfoUnitClickHandler(event, infoUnit: InformationUnit) {
@@ -162,9 +157,10 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
     this.dataSource.filterPredicate = (infoUnit, filter) => {
-      return (!!filter.refObjectId && (!filter.refObjectId.length || filter.refObjectId.indexOf(infoUnit.refObjectId) > -1))
-        && (!!filter.category && (!filter.category.length || filter.category.indexOf(infoUnit.category) > -1))
-        && (!!filter.partnerId && (!filter.partnerId.length || filter.partnerId.indexOf(infoUnit.partnerId) > -1));
+      return (!!filter.refObjectId && (!filter.refObjectId.length || filter.refObjectId.includes(infoUnit.refObjectId)))
+        && (!!filter.category && (!filter.category.length || filter.category.includes(infoUnit.category)))
+        && (!!filter.partnerId && (!filter.partnerId.length || filter.partnerId.includes(infoUnit.creditorId) ||
+          filter.partnerId.includes(infoUnit.debtorId)));
     };
     this.dataSource.sort = this.sort;
   }
@@ -194,8 +190,9 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     return this.utilsService.getRefObjectName(id, this.refObjects);
   }
 
-  getPartnerName(id) {
-    return this.utilsService.getPartnerName(id, this.partners);
+  getPartnerName(id, partnerType) {
+    return partnerType === PartnerType.creditors ?
+      this.utilsService.getPartnerName(id, this.creditors) : this.utilsService.getPartnerName(id, this.debtors);
   }
 
   stringToDateFormatter(date: string): string {

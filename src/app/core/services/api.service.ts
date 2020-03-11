@@ -95,27 +95,50 @@ export class ApiService {
     return `${environment.api.filesApi}/${id}/download?auth_token=${this.token}`;
   }
 
-  getPartners(): Observable<Partner[]> {
-    return this.http.get<Partner[]>(environment.api.partyApi)
-      .pipe(map((data: any) => data.partners));
+  getCreditors(): Observable<Partner[]> {
+    return this.http.get<Partner[]>(environment.api.creditorsApi)
+      .pipe(map((data: any) => data.creditors));
   }
 
-  upsertPartner(partner): Observable<Partner> {
-    return partner.id ? this.updatePartner(partner) : this.createPartner(partner);
+  upsertCreditor(partner): Observable<Partner> {
+    return partner.id ? this.updateCreditor(partner) : this.createCreditor(partner);
   }
 
-  createPartner(partner): Observable<Partner> {
-    return this.http.post<Partner>(environment.api.partyApi, partner)
-      .pipe(map((data: any) => data.partner));
+  createCreditor(partner): Observable<Partner> {
+    return this.http.post<Partner>(environment.api.creditorsApi, partner)
+      .pipe(map((data: any) => data.creditor));
   }
 
-  updatePartner(partner): Observable<Partner> {
-    return this.http.put<Partner>(environment.api.partyApi + '/' + partner.id, partner)
-      .pipe(map((data: any) => data.partner));
+  updateCreditor(partner): Observable<Partner> {
+    return this.http.put<Partner>(environment.api.creditorsApi + '/' + partner.id, partner)
+      .pipe(map((data: any) => data.creditor));
   }
 
-  deletePartner(partnerId: number) {
-    return this.http.delete(environment.api.partyApi + '/' + partnerId);
+  deleteCreditor(partnerId: number) {
+    return this.http.delete(environment.api.creditorsApi + '/' + partnerId);
+  }
+
+  getDebtors(): Observable<Partner[]> {
+    return this.http.get<Partner[]>(environment.api.debtorsApi)
+      .pipe(map((data: any) => data.debtors));
+  }
+
+  upsertDebtor(partner): Observable<Partner> {
+    return partner.id ? this.updateDebtor(partner) : this.createDebtor(partner);
+  }
+
+  createDebtor(partner): Observable<Partner> {
+    return this.http.post<Partner>(environment.api.debtorsApi, partner)
+      .pipe(map((data: any) => data.debtor));
+  }
+
+  updateDebtor(partner): Observable<Partner> {
+    return this.http.put<Partner>(environment.api.debtorsApi + '/' + partner.id, partner)
+      .pipe(map((data: any) => data.debtor));
+  }
+
+  deleteDebtor(partnerId: number) {
+    return this.http.delete(environment.api.debtorsApi + '/' + partnerId);
   }
 
   deleteInfoUnit(infoUnitId: number) {

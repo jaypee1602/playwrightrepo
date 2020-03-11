@@ -65,11 +65,9 @@ export class PartnersSelectComponent implements OnInit {
 
   getSelectedPartner(partnerId) {
     if (this.multiple) {
-      return this._partners.filter(item => {
-        return partnerId.indexOf(item.id) !== -1;
-      });
+      return this._partners.filter(item => partnerId.includes(item.id));
     } else {
-      return this._partners.find(partner => partner.id === partnerId)
+      return this._partners.find(partner => partner.id === partnerId);
     }
   }
 }

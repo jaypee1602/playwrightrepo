@@ -61,7 +61,7 @@
           class="form-responsive"
           *ngIf="selectedInfoUnit"
           [informationUnits]="selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]"
-          [partners]="partners$ | async"
+          [partners]="partners"
           [journalEntries]="journalEntries"
           (onChangePartnerName)="onChangePartnerName($event)"
           (onSelectRefObject)="onSelectRefObject($event)"
