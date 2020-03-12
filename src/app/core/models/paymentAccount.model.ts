@@ -1,18 +1,20 @@
-export interface PaymentAccount {
+export interface PaymentAccountInterface {
   id: number;
   uuid: string;
   created: string;
   updated: string;
-  accountType: string;
-  workspaceId: number;
-  refObjectId: number;
-  finApiId: number;
+  currency: string;
   name: string;
+  accountType: string;
+  refObjectId: number;
+}
+export interface PaymentAccount extends PaymentAccountInterface {
+  workspaceId: number;
+  finApiId: number;
   accountNumber: string;
   subNumber: string;
   iban: string;
   bic: string;
-  currency: string;
   type: string;
   balance: number;
   overdraft: number;

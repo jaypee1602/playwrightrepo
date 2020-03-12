@@ -19,7 +19,7 @@ import {
   Bank,
   CashBook,
   CashBookTransaction,
-  InformationUnitComment
+  InformationUnitComment, PaymentAccount
 } from '@app/core/models';
 import {LOCALE_CATEGORIES, BASE_ASSET_URL} from '../../constants';
 import {UserRights} from '@app/core/models/userRights.model';
@@ -129,8 +129,8 @@ export class ApiService {
   }
 
   commentInfoUnit(infoUnitId: number, comment: string): Observable<InformationUnitComment> {
-    return this.http.post<{ comment: InformationUnitComment}>(`${environment.api.informationUnitsApi}/${infoUnitId}/comments`, { comment })
-      .pipe(map((data: { comment: InformationUnitComment}) => data.comment));
+    return this.http.post<{ comment: InformationUnitComment }>(`${environment.api.informationUnitsApi}/${infoUnitId}/comments`, {comment})
+      .pipe(map((data: { comment: InformationUnitComment }) => data.comment));
   }
 
   deleteInfoUnitComment(infoUnitId: number, commentId: number): Observable<InformationUnitComment> {
@@ -286,15 +286,15 @@ export class ApiService {
 
   createJournalEntryByRefObjectId(refObjectId: number, journalEntry: JournalEntry) {
     const params = new HttpParams().set('refObjectId', refObjectId + '');
-    return this.http.post<any>(environment.api.journalEntriesApi, journalEntry, { params });
+    return this.http.post<any>(environment.api.journalEntriesApi, journalEntry, {params});
   }
 
   getJournalEntriesByRefObjectId(refObjectId: number) {
     const params = new HttpParams().set('refObjectId', refObjectId + '');
-    return this.http.get(environment.api.journalEntriesApi, { params }).pipe(
+    return this.http.get(environment.api.journalEntriesApi, {params}).pipe(
       map((data: { journalEntries: JournalEntry[] }) => data)
-      );
-    }
+    );
+  }
 
   getAccountsByRefObjectId(refObjectId: number, pageConfig: { size?: number, page?: number } = {}) {
     let params = new HttpParams();
@@ -304,7 +304,7 @@ export class ApiService {
     if (pageConfig.page !== undefined) {
       params = params.set('page', pageConfig.page + '');
     }
-    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem`, { params }).pipe(
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem`, {params}).pipe(
       map((data: { accounts: Account[] }) => data)
     );
   }
@@ -342,7 +342,7 @@ export class ApiService {
 
   searchBanks(searchText: string) {
     const params = new HttpParams().append('searchText', searchText);
-    return this.http.get<{results: Bank[]}>(environment.api.banksApi + '/search', { params }).pipe(
+    return this.http.get<{ results: Bank[] }>(environment.api.banksApi + '/search', {params}).pipe(
       map(data => data.results)
     );
   }
@@ -351,9 +351,11 @@ export class ApiService {
     return this.http.post<any>(environment.api.matchingApi, matchObj);
   }
 
-  getCashBooks() {
-    return this.http.get<CashBook[]>(environment.api.paymentAccountsApi + '/cashbooks')
-      .pipe(map((data: any) => data.paymentAccounts));
+  getCashBooks(): Observable<CashBook[]> {
+    return this.http.get<{ paymentAccounts?: CashBook[] }>(environment.api.paymentAccountsApi)
+      .pipe(map((data) => {
+        return data.paymentAccounts ? data.paymentAccounts.filter(account => account.accountType === 'cashBook') : [];
+      }));
   }
 
   upsertCashBook(cashBook): Observable<CashBook> {
