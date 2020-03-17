@@ -5,17 +5,14 @@
     </div>
     <div class="column-body">
       <div class="first-row-container">
+        <div class="grid">
         <do-ref-object-select-container
           class="inline-select select-margin"
           [isEmptyValue]="true"
           [selectedId]="selectedRefObjectId"
           (onSelectRefObject)="onSelectRefObject($event)">
         </do-ref-object-select-container>
-        <do-payment-method-select-container
-          class="inline-select select-margin"
-          [selectedId]="selectedPaymentAccountId"
-          (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
-        ></do-payment-method-select-container>
+        </div>
 
         <button
           [disabled]="!arePermissionsChanged"
@@ -26,6 +23,13 @@
           (click)="onSave()"
         >Speichern
         </button>
+      </div>
+      <div class="grid">
+      <do-payment-method-select-container
+        class="inline-select select-margin"
+        [selectedId]="selectedPaymentAccountId"
+        (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
+      ></do-payment-method-select-container>
       </div>
 
       <div class="grid" *ngIf="selectedRefObjectId">
