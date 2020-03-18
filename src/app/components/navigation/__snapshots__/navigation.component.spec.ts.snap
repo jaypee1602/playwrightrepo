@@ -2,9 +2,9 @@
 
 exports[`NavigationComponent should match snapshot without params 1`] = `
 <do-navigation
-  breakpointObserver={[Function BreakpointObserver]}
   routesList={[Function Object]}
   store={[Function Store]}
+  user$={[Function Store]}
 >
   <mat-sidenav-container
     class="sidenav-container mat-drawer-container mat-sidenav-container"
@@ -232,6 +232,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
         <div
           class="header-btns-right"
         >
+            
           <do-button
             class="header-btn"
             ng-reflect-type="logout"

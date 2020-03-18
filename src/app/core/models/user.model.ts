@@ -1,4 +1,4 @@
-import {UserRights} from "@app/core/models/userRights.model";
+import {UserRights} from '@app/core/models/userRights.model';
 
 export interface User {
   id: number;

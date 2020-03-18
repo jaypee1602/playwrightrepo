@@ -8,6 +8,7 @@ import {environment} from '../../../environments/environment';
 import * as AuthActions from './auth/auth.actions';
 import * as auth from './auth';
 import * as workspace from './workspace';
+import * as user from './user';
 import * as app from './app';
 import * as unifiedProcessView from '@app/features/unifiedProcessView';
 import * as manualBooking from '@app/features/accounting/manualBooking';
@@ -20,6 +21,7 @@ export interface State {
   entity: EntityState;
   auth: auth.AuthState;
   workspace: workspace.WorkspaceState;
+  user: user.UserState;
   unifiedProcessView: unifiedProcessView.UnifiedProcessViewState;
   manualBooking: manualBooking.ManualBookingState;
   infoUnitComments: infoUnitComments.InfoUnitCommentsState;
@@ -31,6 +33,7 @@ export const reducers: ActionReducerMap<State> = {
   entity: EntityReducer,
   auth: auth.reducer,
   workspace: workspace.reducer,
+  user: user.reducer,
   unifiedProcessView: unifiedProcessView.reducer,
   manualBooking: manualBooking.reducer,
   payments: payments.reducer,
@@ -57,6 +60,7 @@ export const effects = [
   app.AppEffects,
   auth.AuthEffects,
   workspace.WorkspaceEffects,
+  user.UserEffects,
   unifiedProcessView.UnifiedProcessViewEffects,
   manualBooking.ManualBookingEffects,
   infoUnitComments.InfoUnitCommentsEffects,

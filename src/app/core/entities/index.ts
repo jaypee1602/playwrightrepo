@@ -140,8 +140,6 @@ export const getUsersRights = createSelector(getUsersState, state => state.users
 export const getUsersNameExists = createSelector(getUsersAll,
   (users, {username, id}) => !!users.find(user => user.username === username && user.id !== id)
 );
-export const getMyUserIsLoading = createSelector(getUsersState, state => state.myUserIsLoading);
-export const getMyUser = createSelector(getUsersState, state => state.myUser);
 
 // --- Payments ---
 export const getPaymentsState = createSelector(getEntityState, (state: EntityState) => state.payments);

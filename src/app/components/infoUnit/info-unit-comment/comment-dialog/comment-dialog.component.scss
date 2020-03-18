@@ -3,7 +3,7 @@
     list-style: none;
     padding: 0;
     max-height: 55vh;
-    overflow: scroll;
+    overflow-y: auto;
     li {
       display: flex;
       flex-flow: column;
