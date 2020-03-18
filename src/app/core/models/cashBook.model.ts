@@ -1,12 +1,7 @@
-export interface CashBook {
+import {PaymentAccountInterface} from '@app/core/models/paymentAccount.model';
+
+export interface CashBook extends PaymentAccountInterface {
   accountType: string;
-  id: number;
-  uuid: string;
-  created: string;
-  updated: string;
-  name: string;
-  currency: string;
-  refObjectId: number;
 }
 
 export function generateMockCashBooks(): CashBook[] {
