@@ -5,8 +5,9 @@ import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {By} from '@angular/platform-browser';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {generateMockPartner, Partner} from '@app/core/models';
+import {MatRadioModule} from '@angular/material';
 
 const fb = new FormBuilder();
 const formGroup: FormGroup = fb.group({
@@ -31,6 +32,9 @@ describe('UpsertPartnerComponent', () => {
     declarations: [UpsertPartnerComponent],
     imports: [
       BrowserAnimationsModule,
+      ReactiveFormsModule,
+      FormsModule,
+      MatRadioModule,
       StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
       PartnerFieldsModule
     ]

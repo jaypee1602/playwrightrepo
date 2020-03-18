@@ -82,7 +82,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       }
     });
     const partnersSubscription  = combineLatest([this.store.select(getCreditorsAll), this.store.select(getDebtorsAll)])
-      .subscribe((results: any) => this.partners = [...results[0], ...results[1]]);
+      .subscribe(([creditors, debtors]) => this.partners = [...creditors, ...debtors]);
     this.subscription.add(partnersSubscription);
     const journalEntriesSubscription = store.select(getJournalEntries)
       .subscribe(journalEntries => {

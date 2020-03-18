@@ -15,7 +15,7 @@ export class PartnersGridComponent implements OnInit {
 
   @Input() set partners(partners) {
     if (partners) {
-      this.displayedColumns = ['name', 'email', 'telefonnummer', 'editColumn', 'deleteColumn'];
+      this.displayedColumns = ['name', 'companyName', 'country', 'editColumn', 'deleteColumn'];
       this.initTable(partners);
     }
   }
@@ -41,7 +41,7 @@ export class PartnersGridComponent implements OnInit {
   }
 
   deletePartner(partner) {
-    this.onDeletePartner.emit(partner.id);
+    this.onDeletePartner.emit(partner);
   }
 
 }
