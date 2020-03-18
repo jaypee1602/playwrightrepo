@@ -55,7 +55,7 @@ export class PartnersSelectContainer implements OnInit, OnDestroy {
       this.subscription.add(debtorsSubscription);
     } else if (type === PartnerType.partners) {
       const partnersSubscription  = combineLatest([this.store.select(getCreditorsAll), this.store.select(getDebtorsAll)])
-        .subscribe((results: any) => this.partners = [...results[0], ...results[1]]);
+        .subscribe(([creditors, debtors]) => this.partners = [...creditors, ...debtors]);
       this.subscription.add(partnersSubscription);
     }
   }

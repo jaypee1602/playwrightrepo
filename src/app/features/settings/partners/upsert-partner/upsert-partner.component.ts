@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {Partner, PartnerType} from '@app/core/models';
+import {Partner, PartnerType, PartnerObj} from '@app/core/models';
 
 @Component({
   selector: 'do-upsert-partner',
@@ -12,20 +12,26 @@ export class UpsertPartnerComponent implements OnInit {
 
   formGroup: FormGroup;
   isNameExist = false;
+  partnerType: PartnerType;
+  selectedPartnerType: PartnerType = PartnerType.creditors;
+  isDisabled: boolean;
 
   @Input() set partner(partner: Partner) {
     this.formGroup.reset();
     if (partner) {
+      this.partnerType = (partner as any).isCreditor ? PartnerType.creditors : PartnerType.debtors;
+      this.isDisabled = true;
       this.formGroup.patchValue({
         ...partner,
         address: partner.address || {}
       });
+    } else {
+      this.partnerType = this.selectedPartnerType;
+      this.isDisabled = false;
     }
   }
 
-  @Input() partnerType: PartnerType;
-
-  @Output() onUpsertPartner = new EventEmitter<Partner>();
+  @Output() onUpsertPartner = new EventEmitter<PartnerObj>();
   @Output() onResetForm = new EventEmitter<Partner>();
 
   constructor(private fb: FormBuilder) {
@@ -50,7 +56,7 @@ export class UpsertPartnerComponent implements OnInit {
   }
 
   upsertPartner() {
-    this.onUpsertPartner.emit(this.formGroup.value);
+    this.onUpsertPartner.emit({partner: this.formGroup.value, partnerType: this.partnerType});
     this.resetForm();
   }
 
@@ -61,6 +67,10 @@ export class UpsertPartnerComponent implements OnInit {
 
   isPartnerNameExist(isNameExist) {
     this.isNameExist = isNameExist;
+  }
+
+  onTypeChange(type: PartnerType) {
+    this.partnerType = type;
   }
 
 }
