@@ -13,6 +13,11 @@ export interface Partner {
   bankConnections?: any;
 }
 
+export interface PartnerObj {
+  partner: Partner;
+  partnerType: PartnerType;
+}
+
 export enum PartnerType {
   creditors = 'creditors',
   debtors = 'debtors',

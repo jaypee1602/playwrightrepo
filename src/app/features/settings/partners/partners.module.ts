@@ -7,7 +7,8 @@ import {
   MatProgressSpinnerModule,
   MatRadioModule,
   MatSortModule,
-  MatTableModule
+  MatTableModule,
+  MatTabsModule
 } from '@angular/material';
 import {PartnersComponent} from './partners.component';
 import {PartnersGridComponent} from './partners-grid/partners-grid.component';
@@ -34,7 +35,8 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
     MatSortModule,
     MatRadioModule,
     CardViewModule,
-    PartnerFieldsModule
+    PartnerFieldsModule,
+    MatTabsModule
   ],
   exports: [
     PartnersComponent
