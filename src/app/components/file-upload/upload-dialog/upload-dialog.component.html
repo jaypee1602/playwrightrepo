@@ -8,21 +8,22 @@
 
   <do-ref-object-select-container
     allowUnInited="true"
+    [isEmptyValue]="true"
     (onSelectRefObject)="onSelectRefObject($event)"
   ></do-ref-object-select-container>
 
   <div class="no-label-mt">
     <mat-checkbox
       color="primary"
-      (change)="changePrePaid($event.checked)">
+      (change)="changePaid($event.checked)">
       bezahlt
     </mat-checkbox>
   </div>
 
-  <div [matTooltip]="!(prePaid && !!selectedRefObject) ? 'Um es zu aktivieren, wähle \'Bezugsobject\' und aktiviere das \'bezahlt': ''">
+  <div [matTooltip]="!(paid && !!selectedRefObject) ? 'Um es zu aktivieren, wähle \'Bezugsobject\' und aktiviere das \'bezahlt': ''">
     <do-payment-method-select-container
       (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
-      [disabled]="!(prePaid && !!selectedRefObject)"
+      [disabled]="!(paid && !!selectedRefObject)"
     ></do-payment-method-select-container>
   </div>
 
@@ -34,7 +35,7 @@
     </button>
     <input type="file" (change)="onSelectFiles($event.target.files)" #fileInput multiple>
     <div class="file-names">
-      <div *ngFor="let file of files">
+      <div *ngFor="let file of files" title="{{file.name}}">
         {{file.name}}
       </div>
     </div>

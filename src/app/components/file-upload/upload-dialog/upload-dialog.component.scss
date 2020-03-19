@@ -1,3 +1,5 @@
+$btn-width: 182px;
+
 :host {
   .no-label-mt {
     margin-top: 10px;
@@ -12,12 +14,22 @@
   input[type="file"] {
     display: none;
   }
+
+  .mat-raised-button {
+    min-width: $btn-width;
+  }
 }
 
 .file-names {
-  flex: 1;
   font-size: 14px;
   padding-left: 15px;
+  width: calc(100% - #{$btn-width});
+
+  > div {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
 }
 
 .progress-holder {
