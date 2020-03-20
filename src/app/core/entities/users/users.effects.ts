@@ -3,7 +3,7 @@ import {of} from 'rxjs';
 import {catchError, map, switchMap} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {ApiService} from '@app/core/services/api.service';
-import {BatchUsersRightsUpdateSuccess, UsersActions} from './users.actions';
+import {UsersActions} from './users.actions';
 
 @Injectable()
 export class UsersEffects {
@@ -42,13 +42,6 @@ export class UsersEffects {
       map(() => UsersActions.DeleteUserSuccess({id, successMessage: 'User removed successfully'})),
       catchError(error => of(UsersActions.DeleteUserFail({error})))
     ))
-  ));
-
-  loadMyUser$ = createEffect(() => this.actions$.pipe(
-    ofType(UsersActions.MyUserLoad),
-    switchMap(() => this.apiService.getMyUser()),
-    map(user => UsersActions.MyUserLoadSuccess({user})),
-    catchError(error => of(UsersActions.MyUserLoadFail({error})))
   ));
 
   constructor(

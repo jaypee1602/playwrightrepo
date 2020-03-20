@@ -9,16 +9,12 @@ export interface UsersState extends EntityState<User> {
   usersRights: UserRights[];
   isLoading: boolean;
   isRightsLoading: boolean;
-  myUserIsLoading: boolean;
-  myUser: User;
 }
 export const adapter: EntityAdapter<User> = createEntityAdapter<User>();
 export const initialState: UsersState = adapter.getInitialState({
   usersRights: [],
   isLoading: false,
   isRightsLoading: false,
-  myUserIsLoading: false,
-  myUser: null,
 });
 
 const reducer = createReducer(
@@ -48,12 +44,6 @@ const reducer = createReducer(
   on(UsersActions.DeleteUserSuccess, (state, {id}) =>
     adapter.removeOne(id, state)
   ),
-
-  on(UsersActions.MyUserLoad, state => ({...state, myUserIsLoading: true})),
-  on(UsersActions.MyUserLoadSuccess, (state, {user}) =>
-    ({...state, myUser: user, myUserIsLoading: false})
-  ),
-  on(UsersActions.MyUserLoadFail, state => ({...state, myUserIsLoading: false}))
 );
 
 export function UsersReducer(state: UsersState, action: Action) {

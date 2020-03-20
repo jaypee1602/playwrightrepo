@@ -1,9 +1,11 @@
 import {Component} from '@angular/core';
-import {BreakpointObserver} from '@angular/cdk/layout';
-import {logout} from '@app/core/store/auth/auth.actions';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+import {Observable} from 'rxjs';
 import {routesList} from '@app/constants';
+import {getMyUser} from '@app/core/store/user';
+import {logout} from '@app/core/store/auth/auth.actions';
+import {User} from '@app/core/models';
 
 @Component({
   selector: 'do-navigation',
@@ -13,12 +15,13 @@ import {routesList} from '@app/constants';
 export class NavigationComponent {
 
   routesList: any;
+  user$: Observable<User>;
 
   constructor(
-    private breakpointObserver: BreakpointObserver,
     private store: Store<State>
   ) {
     this.routesList = routesList;
+    this.user$ = this.store.select(getMyUser);
   }
 
   logout() {
