@@ -24,15 +24,9 @@
         >Speichern
         </button>
       </div>
-      <div class="grid">
-      <do-payment-method-select-container
-        class="inline-select select-margin"
-        [selectedId]="selectedPaymentAccountId"
-        (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
-      ></do-payment-method-select-container>
-      </div>
 
-      <div class="grid" *ngIf="selectedRefObjectId">
+
+      <div class="grid">
         <div *ngIf="isRightsLoading; then loadingBlock else contentBlock"></div>
         <ng-template #loadingBlock>
           <div class="loading-spinner">
@@ -54,13 +48,15 @@
                 [displayBy]="'username'"
                 [ngModel]="formattedUsersRights.refObjectRights[selectedRefObjectId] &&
                   formattedUsersRights.refObjectRights[selectedRefObjectId][permission.id]"
-                (ngModelChange)="onPermissionChange($event, permission.id)"
-                [onlyFromAutocomplete]="true">
+                (ngModelChange)="onPermissionChange($event, permission.id, 'refObjectRights')"
+                [onlyFromAutocomplete]="true"
+                [disable] = "!selectedRefObjectId">
                 <tag-input-dropdown
                   [identifyBy]="'id'"
                   [displayBy]="'username'"
                   [showDropdownIfEmpty]="true"
-                  [autocompleteItems]="users">
+                  [autocompleteItems]="users"
+                  >
                 </tag-input-dropdown>
               </tag-input>
 
@@ -69,15 +65,23 @@
         </ng-template>
       </div>
 
-      <div class="grid" *ngIf="selectedPaymentAccountId">
-        <div *ngIf="isRightsLoading; then loadingBlock else contentBlock"></div>
+      <div class="grid">
+        <do-payment-method-select-container
+          class="inline-select select-margin"
+          [selectedId]="selectedPaymentAccountId"
+          (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
+        ></do-payment-method-select-container>
+      </div>
+
+      <div class="grid">
+        <div *ngIf="isRightsLoading; then loadingBlock else contentBlockPermissionList"></div>
         <ng-template #loadingBlock>
           <div class="loading-spinner">
             <mat-spinner [strokeWidth]="6" [diameter]="120" class="spinner"></mat-spinner>
           </div>
         </ng-template>
 
-        <ng-template #contentBlock>
+        <ng-template #contentBlockPermissionList>
           <div class="grid-row flex">
             <div class="th" *ngFor="let permission of permissionsList">
 
@@ -91,13 +95,15 @@
                 [displayBy]="'username'"
                 [ngModel]="formattedUsersRights.paymentAccountRights[selectedPaymentAccountId] &&
                   formattedUsersRights.paymentAccountRights[selectedPaymentAccountId][permission.id]"
-                (ngModelChange)="onPermissionChange($event, permission.id)"
-                [onlyFromAutocomplete]="true">
+                (ngModelChange)="onPermissionChange($event, permission.id, 'paymentAccountRights')"
+                [onlyFromAutocomplete]="true"
+                [disable] = "!(selectedPaymentAccountId)">
                 <tag-input-dropdown
                   [identifyBy]="'id'"
                   [displayBy]="'username'"
                   [showDropdownIfEmpty]="true"
-                  [autocompleteItems]="users">
+                  [autocompleteItems]="users"
+                >
                 </tag-input-dropdown>
               </tag-input>
 

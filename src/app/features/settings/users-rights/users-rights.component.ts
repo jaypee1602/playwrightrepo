@@ -93,8 +93,9 @@ export class UsersRightsComponent implements OnInit {
       this.populate(userRight, 'paymentAccountRights');
       this.populate(userRight, 'refObjectRights');
     });
+
   }
-  onPermissionChange(users: User[], permissionId: UserRefObjPermissionsEnum) {
+  onPermissionChange(users: User[], permissionId: UserRefObjPermissionsEnum, type: keyof FormattedUsersRights) {
     this.arePermissionsChanged = true;
     this.filterOriginalRefObjectRights(permissionId);
     this.filterOriginalPaymentAccountRights(permissionId);
@@ -102,7 +103,7 @@ export class UsersRightsComponent implements OnInit {
       const foundOriginalUserRights = this.originalUsersRights
         .find(originalUserRights => originalUserRights.userId === user.id);
 
-      if (this.selectedRefObjectId) {
+      if (type !== 'paymentAccountRights' && this.selectedRefObjectId) {
         delete foundOriginalUserRights.paymentAccountRights;
         const foundRefObjectRight = foundOriginalUserRights.refObjectRights
           .find(refObjectRight => refObjectRight.refObjectId === this.selectedRefObjectId);
@@ -144,7 +145,7 @@ export class UsersRightsComponent implements OnInit {
     this.arePermissionsChanged = false;
     if (paymentAccount && paymentAccount.id && !this.isUsersLoading) {
       this.dispatchBatchUsersRightsLoad(this.users);
-      this.selectedRefObjectId = null;
+      // this.selectedRefObjectId = null;
       this.selectedPaymentAccountId = paymentAccount.id;
     } else {
       this.selectedPaymentAccountId = null;
