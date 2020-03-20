@@ -15,7 +15,7 @@ export class UploadDialogComponent implements OnInit {
   files: File[];
   isLoading = false;
   errorMessage: string;
-  prePaid = false;
+  paid = false;
   paymentAccountId: number;
 
   @Output() afterUpload = new EventEmitter<any>();
@@ -45,8 +45,8 @@ export class UploadDialogComponent implements OnInit {
     }
   }
 
-  changePrePaid(prePaid) {
-    this.prePaid = prePaid;
+  changePaid(paid) {
+    this.paid = paid;
   }
 
   onSelectPaymentAccount(account) {
@@ -68,7 +68,7 @@ export class UploadDialogComponent implements OnInit {
     upload$.subscribe(
       result => {
         const infoUnitIds = result.map((item: any) => item.file.informationUnitId);
-        const updateData = {prePaid: this.prePaid, paymentAccountId: this.paymentAccountId, infoUnitIds};
+        const updateData = {paid: this.paid, paymentAccountId: this.paymentAccountId, infoUnitIds};
         this.files = null;
         this.fileInputRef.nativeElement.value = '';
         this.afterUpload.emit({success: true, updateData});

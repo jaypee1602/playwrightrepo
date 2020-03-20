@@ -167,7 +167,7 @@ export class ApiService {
   }
 
   uploadFile(data: any) {
-    const {file, category, refObjectId, subCategory, prePaid, paymentAccountId} = data;
+    const {file, category, refObjectId, subCategory} = data;
     const fd = new FormData();
 
     fd.append('file', file, file.name);
@@ -180,12 +180,6 @@ export class ApiService {
     }
     if (refObjectId) {
       fd.append('refObjectId', refObjectId);
-    }
-    if (prePaid) {
-      fd.append('prePaid', prePaid);
-    }
-    if (paymentAccountId) {
-      fd.append('paymentAccountId', paymentAccountId);
     }
 
     return this.http.post(environment.api.filesApi, fd);

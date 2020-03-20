@@ -102,7 +102,7 @@ export class InfoUnitFormComponent implements OnInit {
       id: [null],
       category: [null, Validators.required],
       refObjectId: [null, Validators.required],
-      prePaid: [null],
+      paid: [null],
       paymentAccountId: [null],
       subCategory: [null],
       status: [null],
