@@ -112,8 +112,8 @@ export class InfoUnitFormComponent implements OnInit {
 
     this.formGroup150 = this.fb.group({
       partnerId: [null, Validators.required],
-      creditorId: [null, Validators.required],
-      debtorId: [null, Validators.required],
+      creditorId: [null],
+      debtorId: [null],
       partner: this.fb.group({
         id: [null],
         name: [null, Validators.required],
