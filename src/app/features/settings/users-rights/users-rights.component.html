@@ -66,11 +66,14 @@
       </div>
 
       <div class="grid">
-        <do-payment-method-select-container
+        <do-ref-object-payment-method-select
           class="inline-select select-margin"
-          [selectedId]="selectedPaymentAccountId"
+          [disabled]="!selectedRefObjectId"
           (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
-        ></do-payment-method-select-container>
+          [selectedRefObjectId]="selectedRefObjectId"
+          [selectedId]="selectedPaymentAccountId"
+        >
+        </do-ref-object-payment-method-select>
       </div>
 
       <div class="grid">

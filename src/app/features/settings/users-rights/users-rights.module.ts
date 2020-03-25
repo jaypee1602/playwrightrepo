@@ -7,6 +7,7 @@ import {TagInputModule} from 'ngx-chips';
 import {FormsModule} from '@angular/forms';
 import {ButtonModule} from '@app/components/button/button.module';
 import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
+import {RefObjectPaymentMethodSelectModule} from '@app/components/ref-object-payment-method-select/ref-object-payment-method-select.module';
 
 @NgModule({
   declarations: [
@@ -21,6 +22,7 @@ import {PaymentMethodSelectModule} from '@app/components/payment-method-select/p
     MatProgressSpinnerModule,
     MatRadioModule,
     RefObjectSelectModule,
+    RefObjectPaymentMethodSelectModule,
     PaymentMethodSelectModule,
     TagInputModule,
     FormsModule,
