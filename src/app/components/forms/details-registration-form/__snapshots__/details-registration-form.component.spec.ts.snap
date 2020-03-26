@@ -251,8 +251,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
                   matinput=""
                   ng-reflect-mat-datepicker="[object Object]"
                   ng-reflect-name="bookingDate"
-                  ng-reflect-placeholder="dd.mm.yyyy"
-                  placeholder="dd.mm.yyyy"
+                  ng-reflect-placeholder="tt.mm.yyyy"
+                  placeholder="tt.mm.yyyy"
                 />
                 <mat-datepicker />
                 <span
@@ -395,8 +395,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
                       matinput=""
                       ng-reflect-mat-datepicker="[object Object]"
                       ng-reflect-name="serviceDateStart"
-                      ng-reflect-placeholder="dd.mm.yyyy"
-                      placeholder="dd.mm.yyyy"
+                      ng-reflect-placeholder="tt.mm.yyyy"
+                      placeholder="tt.mm.yyyy"
                     />
                     <mat-datepicker />
                     <span
@@ -528,8 +528,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
                       matinput=""
                       ng-reflect-mat-datepicker="[object Object]"
                       ng-reflect-name="serviceDateEnd"
-                      ng-reflect-placeholder="dd.mm.yyyy"
-                      placeholder="dd.mm.yyyy"
+                      ng-reflect-placeholder="tt.mm.yyyy"
+                      placeholder="tt.mm.yyyy"
                     />
                     <mat-datepicker />
                     <span
@@ -974,8 +974,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
                   matinput=""
                   ng-reflect-mat-datepicker="[object Object]"
                   ng-reflect-name="bookingDate"
-                  ng-reflect-placeholder="dd.mm.yyyy"
-                  placeholder="dd.mm.yyyy"
+                  ng-reflect-placeholder="tt.mm.yyyy"
+                  placeholder="tt.mm.yyyy"
                 />
                 <mat-datepicker />
                 <span
@@ -1118,8 +1118,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
                       matinput=""
                       ng-reflect-mat-datepicker="[object Object]"
                       ng-reflect-name="serviceDateStart"
-                      ng-reflect-placeholder="dd.mm.yyyy"
-                      placeholder="dd.mm.yyyy"
+                      ng-reflect-placeholder="tt.mm.yyyy"
+                      placeholder="tt.mm.yyyy"
                     />
                     <mat-datepicker />
                     <span
@@ -1251,8 +1251,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
                       matinput=""
                       ng-reflect-mat-datepicker="[object Object]"
                       ng-reflect-name="serviceDateEnd"
-                      ng-reflect-placeholder="dd.mm.yyyy"
-                      placeholder="dd.mm.yyyy"
+                      ng-reflect-placeholder="tt.mm.yyyy"
+                      placeholder="tt.mm.yyyy"
                     />
                     <mat-datepicker />
                     <span
@@ -1689,8 +1689,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
                   matinput=""
                   ng-reflect-mat-datepicker="[object Object]"
                   ng-reflect-name="bookingDate"
-                  ng-reflect-placeholder="dd.mm.yyyy"
-                  placeholder="dd.mm.yyyy"
+                  ng-reflect-placeholder="tt.mm.yyyy"
+                  placeholder="tt.mm.yyyy"
                 />
                 <mat-datepicker />
                 <span
@@ -1833,8 +1833,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
                       matinput=""
                       ng-reflect-mat-datepicker="[object Object]"
                       ng-reflect-name="serviceDateStart"
-                      ng-reflect-placeholder="dd.mm.yyyy"
-                      placeholder="dd.mm.yyyy"
+                      ng-reflect-placeholder="tt.mm.yyyy"
+                      placeholder="tt.mm.yyyy"
                     />
                     <mat-datepicker />
                     <span
@@ -1966,8 +1966,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
                       matinput=""
                       ng-reflect-mat-datepicker="[object Object]"
                       ng-reflect-name="serviceDateEnd"
-                      ng-reflect-placeholder="dd.mm.yyyy"
-                      placeholder="dd.mm.yyyy"
+                      ng-reflect-placeholder="tt.mm.yyyy"
+                      placeholder="tt.mm.yyyy"
                     />
                     <mat-datepicker />
                     <span
