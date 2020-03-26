@@ -6,12 +6,13 @@
     <div class="column-body">
       <div class="first-row-container">
         <div class="grid">
-        <do-ref-object-select-container
+        <do-ref-object-select
           class="inline-select select-margin"
-          [isEmptyValue]="true"
+          [refObjects]="refObjects"
+          [isEmptyValue]="true"x
           [selectedId]="selectedRefObjectId"
           (onSelectRefObject)="onSelectRefObject($event)">
-        </do-ref-object-select-container>
+        </do-ref-object-select>
         </div>
 
         <button

@@ -1,4 +1,4 @@
-<div *ngIf="formGroup" [formGroup]="formGroup">
+<div [formGroup]="formGroup">
   <mat-form-field *ngIf="_refObjects" class="full-width-field" [floatLabel]="floatLabel">
     <mat-label>{{title ? title : 'Bezugsobjekt'}}</mat-label>
     <mat-select

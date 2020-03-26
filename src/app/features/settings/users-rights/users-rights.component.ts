@@ -1,10 +1,11 @@
 import {Component, OnInit} from '@angular/core';
-import {User} from '@app/core/models';
+import {RefObject, User} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {UsersActions, UsersState} from '@app/core/entities/users';
 import {getUsersAll, getUsersRights} from '@app/core/entities';
 import {Subscription} from 'rxjs';
 import {UserPermissionsEnum, UserRefObjPermissionsEnum, UserRights} from '@app/core/models/userRights.model';
+import {ApiService} from '@app/core/services';
 
 interface FormattedUsersRights {
   refObjectRights: {[refObjId: number]: {[permission: string]: User[]}};
@@ -21,6 +22,7 @@ export class UsersRightsComponent implements OnInit {
   selectedPaymentAccountId: number;
 
   users: User[];
+  refObjects: RefObject[];
   isUsersLoading = false;
   isRightsLoading = false;
   private subscription: Subscription = new Subscription();
@@ -50,10 +52,11 @@ export class UsersRightsComponent implements OnInit {
     {id: UserPermissionsEnum.ADMINISTRATION, name: 'Administrate'},
   ];
 
-  constructor(private store: Store<UsersState>) {}
+  constructor(private store: Store<UsersState>, private apiService: ApiService) {}
 
   ngOnInit() {
     this.dispatchUsersLoad();
+    this.apiService.getAllRefObjects().subscribe(data => this.refObjects = data);
 
     const usersSubscription = this.store.select(getUsersAll).subscribe(users => {
       this.users = users;
