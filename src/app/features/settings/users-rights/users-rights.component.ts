@@ -38,7 +38,11 @@ export class UsersRightsComponent implements OnInit {
   originalUsersRights: UserRights[] = [];
 
   refObjectPermissionsList = [
-    {id: UserRefObjPermissionsEnum.READ, name: 'Lesezugriff'},
+    {id: UserRefObjPermissionsEnum.READ, name: 'Read'},
+    {id: UserRefObjPermissionsEnum.WRITE, name: 'Write'},
+    {id: UserRefObjPermissionsEnum.CREATE, name: 'Create'},
+    {id: UserRefObjPermissionsEnum.DELETE, name: 'Delete'},
+    {id: UserRefObjPermissionsEnum.ADMINISTRATION, name: 'Administrate'},
     {id: UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT, name: 'Vorerfassung'},
     {id: UserRefObjPermissionsEnum.INFO_UNIT_ASCERTAINMENT, name: 'Detailerfassung'},
     {id: UserRefObjPermissionsEnum.INFO_UNIT_VALIDATE, name: 'RE-Prüfung'},
@@ -112,14 +116,14 @@ export class UsersRightsComponent implements OnInit {
   }
   onPermissionChange(users: User[], permissionId: UserRefObjPermissionsEnum, type: keyof FormattedUsersRights) {
     this.arePermissionsChanged = true;
-    this.filterOriginalRefObjectRights(permissionId);
-    this.filterOriginalPaymentAccountRights(permissionId);
     users.forEach(user => {
       const foundOriginalUserRights = this.originalUsersRights
         .find(originalUserRights => originalUserRights.userId === user.id);
-
-      if (type !== 'paymentAccountRights' && this.selectedRefObjectId) {
-        delete foundOriginalUserRights.paymentAccountRights;
+      if (type === 'refObjectRights' && this.selectedRefObjectId) {
+        this.filterOriginalRefObjectRights(permissionId);
+        if (!foundOriginalUserRights.refObjectRights) {
+          foundOriginalUserRights.refObjectRights = [];
+        }
         const foundRefObjectRight = foundOriginalUserRights.refObjectRights
           .find(refObjectRight => refObjectRight.refObjectId === this.selectedRefObjectId);
         if (foundRefObjectRight) {
@@ -131,8 +135,11 @@ export class UsersRightsComponent implements OnInit {
         }
       }
 
-      if (this.selectedPaymentAccountId) {
-        delete foundOriginalUserRights.refObjectRights;
+      if (type === 'paymentAccountRights' && this.selectedPaymentAccountId) {
+        this.filterOriginalPaymentAccountRights(permissionId);
+        if (!foundOriginalUserRights.paymentAccountRights) {
+          foundOriginalUserRights.paymentAccountRights = [];
+        }
         const foundPaymentAccountRight = foundOriginalUserRights.paymentAccountRights
           .find(paymentAccountRight => paymentAccountRight.paymentAccountId === this.selectedPaymentAccountId);
         if (foundPaymentAccountRight) {
