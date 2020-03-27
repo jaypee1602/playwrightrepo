@@ -78,7 +78,7 @@
       </div>
 
       <div class="grid">
-        <div *ngIf="isRightsLoading; then loadingBlock else contentBlockPermissionList"></div>
+        <div *ngIf="isPaymentAccRightsLoading; then loadingBlock else contentBlockPermissionList"></div>
         <ng-template #loadingBlock>
           <div class="loading-spinner">
             <mat-spinner [strokeWidth]="6" [diameter]="120" class="spinner"></mat-spinner>

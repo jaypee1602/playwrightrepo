@@ -25,6 +25,7 @@ export class UsersRightsComponent implements OnInit {
   refObjects: RefObject[];
   isUsersLoading = false;
   isRightsLoading = false;
+  isPaymentAccRightsLoading = false;
   private subscription: Subscription = new Subscription();
   private arePermissionsChanged = false;
 
@@ -147,9 +148,10 @@ export class UsersRightsComponent implements OnInit {
   onSelectPaymentAccount(paymentAccount) {
     this.arePermissionsChanged = false;
     if (paymentAccount && paymentAccount.id && !this.isUsersLoading) {
-      this.dispatchBatchUsersRightsLoad(this.users);
-      // this.selectedRefObjectId = null;
+      this.isPaymentAccRightsLoading = true;
       this.selectedPaymentAccountId = paymentAccount.id;
+      // to prevent bug with all tags popups raising
+      setTimeout(() => this.isPaymentAccRightsLoading = false, 200);
     } else {
       this.selectedPaymentAccountId = null;
     }
