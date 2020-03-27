@@ -23,8 +23,8 @@ export class RefObjectPaymentMethodSelectComponent implements OnInit, OnChanges 
   }
 
   @Input() selectedId: number;
-
   @Input() selectedRefObjectId: number;
+  @Input() formGroup: FormGroup;
 
   constructor(private fb: FormBuilder, private store: Store<State>, private apiService: ApiService) {
     this.disabled = true;

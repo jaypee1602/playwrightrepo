@@ -6,6 +6,7 @@ import {getUsersAll, getUsersRights} from '@app/core/entities';
 import {Subscription} from 'rxjs';
 import {UserPermissionsEnum, UserRefObjPermissionsEnum, UserRights} from '@app/core/models/userRights.model';
 import {ApiService} from '@app/core/services';
+import {FormBuilder, FormGroup} from '@angular/forms';
 
 interface FormattedUsersRights {
   refObjectRights: {[refObjId: number]: {[permission: string]: User[]}};
@@ -20,6 +21,7 @@ interface FormattedUsersRights {
 export class UsersRightsComponent implements OnInit {
   selectedRefObjectId: number;
   selectedPaymentAccountId: number;
+  formGroup: FormGroup;
 
   users: User[];
   refObjects: RefObject[];
@@ -53,7 +55,16 @@ export class UsersRightsComponent implements OnInit {
     {id: UserPermissionsEnum.ADMINISTRATION, name: 'Administrate'},
   ];
 
-  constructor(private store: Store<UsersState>, private apiService: ApiService) {}
+  constructor(
+    private store: Store<UsersState>,
+    private apiService: ApiService,
+    private fb: FormBuilder
+  ) {
+    this.formGroup = this.fb.group({
+      refObjectId: [null],
+      paymentAccountId: [null]
+    });
+  }
 
   ngOnInit() {
     this.dispatchUsersLoad();
