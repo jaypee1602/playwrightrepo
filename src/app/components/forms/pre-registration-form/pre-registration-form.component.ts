@@ -18,6 +18,11 @@ export class PreRegistrationFormComponent implements OnInit {
   @Output() onSelectRefObject = new EventEmitter<RefObject>();
   @Output() onSelectPaymentMethod = new EventEmitter<PaymentAccount>();
 
+  @Input() set disabled(disabled: boolean) {
+    if (this.formGroup) {
+      disabled ? this.setRefObjectState('enable') : this.setRefObjectState('disable');
+    }
+  }
 
   setValue(key, value) {
     this.formGroup.patchValue({[key]: value});
@@ -41,6 +46,11 @@ export class PreRegistrationFormComponent implements OnInit {
       this.setValue('refObjectId', refObject.id);
       this.onSelectRefObject.emit(refObject);
     }
+  }
+
+  setRefObjectState(state) {
+    // setTimeout is used, because the validation of reactive forms occurs synchronously
+    setTimeout(() => this.formGroup.controls.refObjectId[state](), 10);
   }
 
 }

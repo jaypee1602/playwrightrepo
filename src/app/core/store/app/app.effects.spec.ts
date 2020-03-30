@@ -10,8 +10,8 @@ import {RefObjLoad, RefObjLoadSuccess, loadBookingAccounts} from '@app/core/enti
 import {CategoriesLoad} from '@app/core/entities/categories';
 import {authSuccess} from '@app/core/store/auth';
 import {EntityActions} from '@app/core/entities/';
-import {generateMockRefObject, generateMockWorkspace, Workspace} from '@app/core/models';
-import {MyUserLoad} from '@app/core/store/user';
+import {generateMockRefObject, generateMockUser, generateMockWorkspace, User, Workspace} from '@app/core/models';
+import {MyUserLoad, MyUserLoadSuccess, UserRightsLoad} from '@app/core/store/user';
 
 describe('AppEffects', () => {
   let notificationService: NotificationService;
@@ -85,6 +85,24 @@ describe('AppEffects', () => {
 
       effects.appLoadRefObject$.subscribe(() => {
         expect(effects.appLoadRefObject$).toBeObservable(expected);
+        done();
+      });
+    });
+  });
+
+  describe('appLoadUserRights', () => {
+    it('should dispatch a RefObjLoad action', (done: any) => {
+      const user: User = generateMockUser();
+
+      const action = MyUserLoadSuccess({user});
+      const expectedAction = UserRightsLoad({user});
+
+      actions$ = of(action);
+
+      const expected = cold('(a|)', {a: expectedAction});
+
+      effects.appLoadUserRights$.subscribe(() => {
+        expect(effects.appLoadUserRights$).toBeObservable(expected);
         done();
       });
     });

@@ -16,6 +16,8 @@ import {
   DeleteUserFail,
 } from './users.actions';
 import {User, generateMockUsers, generateMockUser} from '@app/core/models/user.model';
+import {StoreModule} from '@ngrx/store';
+import * as fromStore from '@app/core/store';
 
 
 describe('UsersEffects', () => {
@@ -39,6 +41,9 @@ describe('UsersEffects', () => {
         },
         provideMockActions(() => actions$),
       ],
+      imports: [
+        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      ]
     });
 
     apiService = TestBed.get(ApiService);

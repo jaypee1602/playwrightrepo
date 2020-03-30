@@ -1,7 +1,8 @@
-<do-button type="note_add" (click)="openUploadDialog()"></do-button>
+<do-button type="note_add" (click)="openUploadDialog()" [disabled]="disabled"></do-button>
 <div
   *ngIf="hasDropzone"
   class="dropzone"
+  [ngClass]="{'disabled': disabled}"
   (click)="openUploadDialog()"
   doAppDragDrop
   (onFileDropped)="fileDropped($event)">

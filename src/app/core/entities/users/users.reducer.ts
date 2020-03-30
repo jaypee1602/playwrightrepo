@@ -1,8 +1,7 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {EntityState, createEntityAdapter, EntityAdapter} from '@ngrx/entity';
-import {User} from '@app/core/models';
+import {User, UserRights} from '@app/core/models';
 import {UsersActions} from './users.actions';
-import {UserRights} from '@app/core/models/userRights.model';
 
 
 export interface UsersState extends EntityState<User> {
