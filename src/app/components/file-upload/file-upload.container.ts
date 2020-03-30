@@ -18,6 +18,7 @@ export class FileUploadContainer implements OnInit, OnDestroy {
   private dialogRef: MatDialogRef<UploadDialogComponent>;
 
   @Input() hasDropzone = false;
+  @Input() disabled: boolean;
 
   constructor(
     private dialogService: MatDialog,
@@ -40,6 +41,10 @@ export class FileUploadContainer implements OnInit, OnDestroy {
   }
 
   openUploadDialog() {
+    if (this.disabled) {
+      return;
+    }
+
     this.dialogRef = this.dialogService.open(UploadDialogComponent, {
       width: '450px',
       panelClass: 'dialog-centered'

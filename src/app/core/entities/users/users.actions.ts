@@ -1,6 +1,6 @@
 import {createAction, props} from '@ngrx/store';
 import {User} from '@app/core/models';
-import {UserRights} from '@app/core/models/userRights.model';
+import {UserRights} from '@app/core/models';
 
 export const UsersLoad = createAction(
   '[Users API] Load Users'

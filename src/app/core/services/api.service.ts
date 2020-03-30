@@ -19,10 +19,10 @@ import {
   Bank,
   CashBook,
   CashBookTransaction,
-  InformationUnitComment, PaymentAccount
+  InformationUnitComment,
+  UserRights
 } from '@app/core/models';
 import {LOCALE_CATEGORIES, BASE_ASSET_URL} from '../../constants';
-import {UserRights} from '@app/core/models/userRights.model';
 
 @Injectable({
   providedIn: 'root'
@@ -218,6 +218,10 @@ export class ApiService {
     });
 
     return combineLatest<UserRights[]>(requests);
+  }
+
+  getUserRights(userId: number) {
+    return this.http.get(environment.api.userRightsApi + '/' + userId);
   }
 
   upsertUser(user): Observable<User> {

@@ -24,6 +24,7 @@ import {
 } from '@app/core/entities';
 import {CreditorsActions} from '@app/core/entities/creditors';
 import {DebtorsActions} from '@app/core/entities/debtors';
+import {canUpload} from '@app/core/store/user';
 
 @Component({
   selector: 'do-upv',
@@ -41,6 +42,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   accounts: Account[];
   isLoading$: Observable<boolean>;
   isBumped$: Observable<boolean>;
+  canUpload$: Observable<boolean>;
   isLoadingAccounts$: Observable<boolean>;
   copyDetailsForm: any;
   partners: Partner[] = [];
@@ -60,6 +62,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.informationUnits$ = store.select(getInformationUnits);
     this.isLoading$ = store.select(getIsLoading);
     this.isLoadingAccounts$ = this.store.select(getRefObjectsAccountsLoading);
+    this.canUpload$ = this.store.select(canUpload);
     this.refObjects$ = this.store.select(getRefObjectsAll);
     this.isBumped$ = store.select(getInfoUnitIsBumped);
     const copyDetailsFormSubscription = store.select(getCopyDetailsForm)

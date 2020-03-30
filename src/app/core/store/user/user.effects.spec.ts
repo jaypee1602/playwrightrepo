@@ -4,11 +4,11 @@ import {cold, hot} from 'jest-marbles';
 import {Observable} from 'rxjs';
 import {UserEffects} from './user.effects';
 import {ApiService} from '@app/core/services';
-import {generateMockUser, User} from '@app/core/models';
-import {MyUserLoad, MyUserLoadFail, MyUserLoadSuccess} from './user.actions';
+import {User, UserRights, generateMockUser, generateMockUserRights} from '@app/core/models';
+import {MyUserLoad, MyUserLoadFail, MyUserLoadSuccess, UserRightsLoadFail, UserRightsLoad, UserRightsLoadSuccess} from './user.actions';
 
 
-describe('WorkspaceEffects', () => {
+describe('UserEffects', () => {
   let apiService: ApiService;
   let effects: UserEffects;
   let actions$: Observable<any>;
@@ -22,7 +22,8 @@ describe('WorkspaceEffects', () => {
         {
           provide: ApiService,
           useValue: {
-            getMyUser: jest.fn()
+            getMyUser: jest.fn(),
+            getUserRights: jest.fn()
           },
         },
         provideMockActions(() => actions$),
@@ -61,6 +62,35 @@ describe('WorkspaceEffects', () => {
       apiService.getMyUser = jest.fn(() => response);
 
       expect(effects.loadMyUser$).toBeObservable(expected);
+    });
+  });
+
+  describe('getUserRights', () => {
+    it('should return an UserRightsLoadSuccess action, with the user rights, on success', () => {
+      const user: User = generateMockUser();
+      const userRights: UserRights = generateMockUserRights();
+      const action = UserRightsLoad({user});
+      const outcome = UserRightsLoadSuccess({userRights});
+
+      actions$ = hot('-a', {a: action});
+      const response = cold('-a|', {a: userRights});
+      const expected = cold('--b', {b: outcome});
+      apiService.getUserRights = jest.fn(() => response);
+
+      expect(effects.getUserRights$).toBeObservable(expected);
+    });
+
+    it('should return an UserRightsLoadFail action, with an error, on failure', () => {
+      const user: User = generateMockUser();
+      const action = UserRightsLoad({user});
+      const outcome = UserRightsLoadFail({error});
+
+      actions$ = hot('-a', {a: action});
+      const response = cold('-#|', {}, error);
+      const expected = cold('--(b|)', {b: outcome});
+      apiService.getUserRights = jest.fn(() => response);
+
+      expect(effects.getUserRights$).toBeObservable(expected);
     });
   });
 });

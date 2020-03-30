@@ -12,6 +12,7 @@
 .save-btn {
   margin-top: -30px;
 }
+
 .save-btn.hidden {
   opacity: 0;
 }
@@ -67,23 +68,6 @@
       flex: 3;
     }
   }
-
-  .td-content {
-    border: 1px solid rgba(0, 0, 0, .12);
-    border-radius: 5px;
-    padding: 8px 14px;
-    background-color: rgba(0, 0, 0, .02);
-    position: relative;
-    display: flex;
-    flex: 1;
-    align-items: center;
-    min-height: 40px;
-    .mat-icon {
-      font-size: 20px;
-      height: 20px;
-      line-height: 20px;
-    }
-  }
 }
 
 .select-holder {
@@ -113,12 +97,6 @@
 }
 
 ::ng-deep {
-  .icon-select div.mat-select-arrow-wrapper {
-    display: none;
-  }
-  .icon-select.mat-select {
-    display: inline;
-  }
   .mat-radio-label-content {
     display: none;
   }
@@ -134,18 +112,4 @@
   .tag-input tag:active {
     background-color: #3f51b5 !important;
   }
-}
-
-.stufig-grid {
-  border-bottom: 1px solid #ccc;
-  margin-bottom: 20px;
-  padding-bottom: 20px;
-
-  .grid-row:not(.flex) .th {
-    min-height: 63px;
-  }
-}
-
-.double + .double {
-  display: none;
 }

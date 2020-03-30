@@ -1,11 +1,11 @@
 import {UsersReducer, initialState} from './users.reducer';
 import {UsersActions} from './users.actions';
-import {User, generateMockUsers, generateMockUser, generateMockUserRights} from '@app/core/models';
+import {User, generateMockUsers, generateMockUser, generateMockUsersRights} from '@app/core/models';
 
 describe('Users Reducer', () => {
 
   const users = generateMockUsers();
-  const usersRights = generateMockUserRights();
+  const usersRights = generateMockUsersRights();
   const user: User = generateMockUser();
   const updatedUser: User = {
     ...user,
