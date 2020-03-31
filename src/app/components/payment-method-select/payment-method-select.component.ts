@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {CashBook, PaymentAccount, PaymentAccountInterface} from '@app/core/models';
+import {PaymentAccount} from '@app/core/models';
 
 @Component({
   selector: 'do-payment-method-select',
@@ -14,7 +14,7 @@ export class PaymentMethodSelectComponent implements OnInit, OnChanges {
   // tslint:disable-next-line:variable-name
   _formGroup: FormGroup;
 
-  @Input() paymentAccounts: PaymentAccountInterface[];
+  @Input() paymentAccounts: PaymentAccount[];
 
   @Input() selectedId: number;
 

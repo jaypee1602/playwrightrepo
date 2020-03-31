@@ -21,7 +21,6 @@ export class EditAccountDialogComponent implements OnInit {
     this.formGroup = this.fb.group({
       id: [''],
       name: ['', Validators.required],
-      accountType: [''],
       accountNumber: ['', Validators.required],
       iban: ['']
     });
@@ -34,7 +33,6 @@ export class EditAccountDialogComponent implements OnInit {
   setPayment(payment) {
     this.formGroup.patchValue(payment);
     this.formGroup.controls.iban.disable();
-    this.formGroup.controls.accountType.disable();
   }
 
   updatePayment() {

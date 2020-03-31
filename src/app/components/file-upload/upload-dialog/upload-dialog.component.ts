@@ -59,7 +59,7 @@ export class UploadDialogComponent implements OnInit {
     this.errorMessage = '';
     this.isLoading = true;
     const upload$ = this.apiService.uploadFiles({
-      category: this.selectedCategory && this.selectedCategory.id,
+      category: this.selectedCategory && this.selectedCategory.name,
       subCategory: this.selectedSubCategory,
       refObjectId: this.selectedRefObject && this.selectedRefObject.id,
       files: this.files

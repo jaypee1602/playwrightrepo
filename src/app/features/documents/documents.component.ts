@@ -28,7 +28,7 @@ export class DocumentsComponent implements OnInit, OnDestroy {
     store.select(getCategoriesAll).subscribe(categories => {
       if (categories.length) {
         this.categories = [...categories];
-        const allCategoriesItem = {id: this.allCatName, name: this.allCatName};
+        const allCategoriesItem = {name: this.allCatName};
         this.categories.unshift(allCategoriesItem);
       }
     });
@@ -37,10 +37,8 @@ export class DocumentsComponent implements OnInit, OnDestroy {
     this.refObjects$ = this.store.select(getRefObjectsAll);
 
     const infoUnitSubscription = this.store.select(getInfoUnitsAll).subscribe(infoUnits => {
-      if (infoUnits.length) {
-        this.informationUnits = infoUnits;
-        this.getInfoUnitsCount(infoUnits);
-      }
+      this.informationUnits = infoUnits;
+      this.getInfoUnitsCount(infoUnits);
     });
     this.subscription.add(infoUnitSubscription);
   }
@@ -49,49 +47,40 @@ export class DocumentsComponent implements OnInit, OnDestroy {
     this.store.dispatch(actions.loadInformationUnits());
   }
 
-  getIconName(categoryId) {
-    switch (categoryId) {
+  getIconName(category) {
+    switch (category) {
       case this.allCatName:
         return 'library_books';
-      case 'Dokumente':
-        return 'info';
-      case 'Ausgangsrechnung/Ausgangsrechnung':
-        return 'menu_book';
-      case 'Eingangsrechnung/Eingangsrechnung':
+      case 'INCOMING_INVOICE':
         return 'note_add';
-      case 'Lohn':
-        return 'money';
-      case 'Finanzen':
-        return 'attach_money';
-      case 'Versicherungen':
-        return 'assignment_turned_in';
-      case 'Steuern':
-        return 'description';
-      case 'Vertraege':
+      case 'OUTGOING_INVOICE':
+        return 'menu_book';
+      case 'CONTRACT':
         return 'storage';
-      case 'Haushalt':
-        return 'house';
-      case 'Sonstiges':
-        return 'more_horiz';
       default:
         return '';
     }
   }
 
   getInfoUnitsCount(infoUnits) {
-    const categories = infoUnits.map(item => item.category).filter(item => !!item);
-    const counts = {};
-    for (let i = 0; i < categories.length; i++) {
-      counts[categories[i]] = 1 + (counts[categories[i]] || 0);
+    if (infoUnits.length) {
+      const categories = infoUnits.map(item => item.category).filter(item => !!item);
+      const counts = {};
+      for (let i = 0; i < categories.length; i++) {
+        counts[categories[i]] = 1 + (counts[categories[i]] || 0);
+      }
+      this.categories.forEach((item: any) => item.count = counts[item.name]);
+    } else {
+      this.categories.forEach((item: any) => delete item.count);
     }
-    this.categories.forEach((item: any) => item.count = counts[item.id]);
+
   }
 
   selectCategory(category?) {
     this.selectedCategory = category;
-    this.filteredInfoUnits = category.id === this.allCatName ?
+    this.filteredInfoUnits = category.name === this.allCatName ?
       this.informationUnits :
-      this.informationUnits.filter(item => item.category === category.id);
+      this.informationUnits.filter(item => item.category === category.name);
   }
 
   ngOnDestroy() {

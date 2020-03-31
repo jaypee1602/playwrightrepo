@@ -64,8 +64,8 @@ export class CategoriesSelectComponent implements OnInit {
   ngOnInit() {
   }
 
-  onSelectCat(categoryId) {
-    const selectedCategory = this.getSelectedCategory(categoryId);
+  onSelectCat(category) {
+    const selectedCategory = this.getSelectedCategory(category);
     this.getSubCategories(selectedCategory);
     this.onSelectCategory.emit(selectedCategory);
   }
@@ -74,19 +74,19 @@ export class CategoriesSelectComponent implements OnInit {
     this.onSelectSubCategory.emit(subCategory);
   }
 
-  getSelectedCategory(categoryId) {
+  getSelectedCategory(categoryName) {
     if (this.multiple) {
       return this.categories.filter(item => {
-        return categoryId.indexOf(item.id) !== -1;
+        return categoryName.indexOf(item.name) !== -1;
       });
     } else {
-      return this.categories.find(category => category.id === categoryId);
+      return this.categories.find(category => category.name === categoryName);
     }
   }
 
   getSubCategories(selectedCategory) {
-    if (selectedCategory && selectedCategory.children && selectedCategory.children.length) {
-      this.subCategories = selectedCategory.children;
+    if (selectedCategory && selectedCategory.subCategories && selectedCategory.subCategories.length) {
+      this.subCategories = selectedCategory.subCategories;
       this.setSubCategoryState('enable');
     } else {
       this.subCategories = [];
