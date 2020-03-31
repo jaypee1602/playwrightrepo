@@ -531,7 +531,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   checkCategory(category) {
-    return category && category === 'Ausgangsrechnung/Ausgangsrechnung';
+    return category && category === 'OUTGOING_INVOICE';
   }
 
   checkCreditor(category, debtor) {

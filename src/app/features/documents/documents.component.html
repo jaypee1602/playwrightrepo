@@ -9,16 +9,16 @@
         <div class="stack"
            matRipple
            *ngFor="let category of categories"
-           [ngClass]="{disabled: category.id === allCatName ? !informationUnits.length : !category.count, selected: category.id === selectedCategory?.id}"
+           [ngClass]="{disabled: category.name === allCatName ? !informationUnits.length : !category.count, selected: category.name === selectedCategory?.name}"
            (click)="selectCategory(category)">
           <div class="stack-img">
-            <mat-icon>{{getIconName(category.id)}}</mat-icon>
+            <mat-icon>{{getIconName(category.name)}}</mat-icon>
           </div>
           <div class="stack-text">
             <div class="stack-title">
               {{category.name}}
             </div>
-            <ng-container *ngIf="category.id !== allCatName; else allCatItem">
+            <ng-container *ngIf="category.name !== allCatName; else allCatItem">
               <small>
                 {{category.count ? category.count === 1 ? '1 Dokument' : category.count + ' Dokumente' : '0 Dokumente'}}
               </small>

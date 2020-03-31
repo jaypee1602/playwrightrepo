@@ -60,7 +60,6 @@ describe('PaymentMethodSelectComponent', () => {
     });
 
     const paymentAccounts = [{
-      accountType: 'cashBook',
       id: 123,
       uuid: 'uuid-123',
       created: '2019-01-01 00:00:00',

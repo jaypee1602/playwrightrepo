@@ -44,7 +44,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
                 formcontrolname="category"
                 id="mat-select-4"
                 ng-reflect-name="category"
-                ng-reflect-value="1"
+                ng-reflect-value="test"
                 role="listbox"
                 tabindex="0"
               >
@@ -67,7 +67,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
                       <span
                         class="ng-tns-c9-1 ng-star-inserted"
                       >
-                        test name
+                        test
                       </span>
                       
                     </span>
@@ -296,7 +296,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
                 formcontrolname="category"
                 id="mat-select-2"
                 ng-reflect-name="category"
-                ng-reflect-value="1"
+                ng-reflect-value="test"
                 role="listbox"
                 tabindex="0"
               >
@@ -319,7 +319,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
                       <span
                         class="ng-tns-c5-1 ng-star-inserted"
                       >
-                        test name
+                        test
                       </span>
                       
                     </span>

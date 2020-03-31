@@ -31,7 +31,6 @@ export class PaymentsComponent implements OnInit, OnDestroy {
   callbackData: CallbackData;
   refObjectId: number;
   loadingBankData = false;
-  accountType = 'bankAccount';
   filterPaymentsValue: {refObjectId: number};
 
   private subscription: Subscription = new Subscription();
@@ -55,10 +54,7 @@ export class PaymentsComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.store.dispatch(PaymentsActions.PaymentsLoad());
-    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => {
-        this.payments = payments.filter(account => account.accountType === this.accountType);
-      })
-    );
+    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => this.payments = payments));
     this.subscription.add(paymentsSubscription);
   }
 

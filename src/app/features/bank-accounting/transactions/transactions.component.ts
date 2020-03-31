@@ -29,7 +29,6 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   selectedId: any;
   selectedRefObjectId: string;
   filterTransactionsValues: FilterValues;
-  accountType = 'bankAccount';
   isLoading = false;
 
   private subscription: Subscription = new Subscription();
@@ -46,9 +45,8 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((
       payments => {
         if (payments && payments.length) {
-          const bankPayments = payments.filter(account => account.accountType === this.accountType);
-          this.getTransactions(bankPayments);
-          this.isPayments = !!bankPayments;
+          this.getTransactions(payments);
+          this.isPayments = !!payments;
         }
       }
     ));

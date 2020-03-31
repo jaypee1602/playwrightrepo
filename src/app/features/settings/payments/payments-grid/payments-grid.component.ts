@@ -10,7 +10,7 @@ import {SelectionModel} from '@angular/cdk/collections';
 export class PaymentsGridComponent implements OnInit {
 
   dataSource: any;
-  displayedColumns = ['name', 'type', 'accountType', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance'];
+  displayedColumns = ['name', 'type', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance'];
   selectedRowIndex = -1;
   selection = new SelectionModel<any>(false, []);
   _isSelection = false;
