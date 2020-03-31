@@ -13,7 +13,7 @@ import {EditAccountDialogComponent} from './edit-account-dialog/edit-account-dia
 import {PaymentAccount} from '@app/core/models';
 
 interface CallbackData {
-  uri: string;
+  webFormUri: string;
   callbackUri: string;
   uriWithCallback: string;
 }
@@ -106,7 +106,7 @@ export class PaymentsComponent implements OnInit, OnDestroy {
         if (errorData.status === 418) {
           this.callbackData = errorData.error;
           const id = errorData.error.callbackUri.split('callback/')[1];
-          const url = `${errorData.error.uri}?redirectUrl=${window.location.href}?id=${id}`;
+          const url = `${errorData.error.webFormUri}?redirectUrl=${window.location.href}?id=${id}`;
           window.open(url, '_self');
         }
       }
