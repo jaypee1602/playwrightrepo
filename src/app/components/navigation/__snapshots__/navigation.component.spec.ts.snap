@@ -3,6 +3,7 @@
 exports[`NavigationComponent should match snapshot without params 1`] = `
 <do-navigation
   canUpload$={[Function Store]}
+  isUserAdmin$={[Function Store]}
   routesList={[Function Object]}
   store={[Function Store]}
   user$={[Function Store]}

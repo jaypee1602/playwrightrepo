@@ -7,6 +7,7 @@ import {PaymentsComponent} from './payments/payments.component';
 import {UsersRightsComponent} from './users-rights/users-rights.component';
 import {UsersComponent} from './users/users.component';
 import {routesList} from '@app/constants';
+import {AdminGuard} from '@app/core/guards/admin.guard';
 
 const routes: Routes = [
   {
@@ -30,6 +31,7 @@ const routes: Routes = [
         component: UsersComponent
       },
       {
+        canActivate: [AdminGuard],
         path: routesList.usersRights,
         component: UsersRightsComponent
       }

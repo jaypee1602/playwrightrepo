@@ -10,6 +10,7 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {TokenInterceptor} from './core/interceptors/token.interceptor';
 import {HTTP_INTERCEPTORS} from '@angular/common/http';
 import {AuthGuard} from './core/guards/auth.guard';
+import {AdminGuard} from '@app/core/guards/admin.guard';
 import {UnifiedProcessViewModule} from './features/unifiedProcessView/unifiedProcessView.module';
 import {MatSnackBarModule} from '@angular/material';
 import {SettingsModule} from './features/settings/settings.module';
@@ -36,6 +37,7 @@ import {DocumentsModule} from '@app/features/documents/documents.module';
   ],
   providers: [
     AuthGuard,
+    AdminGuard,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: ErrorsInterceptor,
