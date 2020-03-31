@@ -100,7 +100,6 @@ export class RefObjectComponent implements OnInit {
   }
 
   selectRefObjectType(NodeTypeId) {
-    console.log('NodeTypeId', NodeTypeId);
     switch (NodeTypeId) {
       case NodeTypeIds.RefEnterprise:
         this.setValue('nodeType', 'refEnterprise');

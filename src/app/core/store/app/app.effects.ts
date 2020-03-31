@@ -2,6 +2,7 @@ import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType, ROOT_EFFECTS_INIT} from '@ngrx/effects';
 import {map, filter, tap, concatMapTo, concatMap} from 'rxjs/operators';
 import * as WorkspaceActions from '../workspace/workspace.actions';
+import * as UserActions from '../user/user.actions';
 import {EntityActions} from '@app/core/entities/';
 import * as AuthActions from '../auth/auth.actions';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
@@ -23,6 +24,7 @@ export class AppEffects {
     ofType(AuthActions.authSuccess),
     concatMapTo([
       WorkspaceActions.loadWorkspace(),
+      UserActions.MyUserLoad(),
       EntityActions.CategoriesActions.CategoriesLoad()
     ])
   ));
@@ -30,6 +32,10 @@ export class AppEffects {
   appLoadRefObject$ = createEffect(() => this.actions$.pipe(
     ofType(WorkspaceActions.loadWorkspaceSuccess),
     map(() => EntityActions.RefObjActions.RefObjLoad())));
+
+  appLoadUserRights$ = createEffect(() => this.actions$.pipe(
+    ofType(UserActions.MyUserLoadSuccess),
+    map(({user}) => UserActions.UserRightsLoad({user}))));
 
   appLoadBookingAccounts$ = createEffect(() => this.actions$.pipe(
     ofType(RefObjActions.RefObjLoadSuccess),

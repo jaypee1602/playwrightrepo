@@ -1,30 +1,28 @@
 export interface PaymentAccount {
-  id: number;
-  uuid: string;
-  created: string;
-  updated: string;
-  accountType: string;
-  workspaceId: number;
-  refObjectId: number;
-  finApiId: number;
-  name: string;
-  accountNumber: string;
-  subNumber: string;
-  iban: string;
-  bic: string;
-  currency: string;
-  type: string;
-  balance: number;
-  overdraft: number;
-  overdraftLimit: number;
-  availableFunds: number;
-  new: boolean;
+  id?: number;
+  uuid?: string;
+  created?: string;
+  updated?: string;
+  currency?: string;
+  name?: string;
+  refObjectId?: number;
+  workspaceId?: number;
+  finApiId?: number;
+  accountNumber?: string;
+  subNumber?: string;
+  iban?: string;
+  bic?: string;
+  type?: string;
+  balance?: number;
+  overdraft?: number;
+  overdraftLimit?: number;
+  availableFunds?: number;
+  new?: boolean;
 }
 
 export function generateMockPaymentAccounts(): PaymentAccount[] {
   return [
     {
-      accountType: 'bankAccount',
       id: 1,
       uuid: '39d47b6f-f32e-48a9-aa4d-b6b54d272613',
       created: '2019-11-20T12:16:45Z',
@@ -46,7 +44,6 @@ export function generateMockPaymentAccounts(): PaymentAccount[] {
       refObjectId: 12,
     },
     {
-      accountType: 'bankAccount',
       id: 1536,
       uuid: '334b19a8-e2cc-422b-8139-0973924b3bb0',
       created: '2019-10-28T10:36:15Z',
@@ -72,7 +69,6 @@ export function generateMockPaymentAccounts(): PaymentAccount[] {
 
 export function generateMockPaymentAccount(): PaymentAccount {
   return {
-    accountType: 'bankAccount',
     id: 1536,
     uuid: '334b19a8-e2cc-422b-8139-0973924b3bb0',
     created: '2019-10-28T10:36:15Z',

@@ -2,9 +2,10 @@
 
 exports[`NavigationComponent should match snapshot without params 1`] = `
 <do-navigation
-  breakpointObserver={[Function BreakpointObserver]}
+  canUpload$={[Function Store]}
   routesList={[Function Object]}
   store={[Function Store]}
+  user$={[Function Store]}
 >
   <mat-sidenav-container
     class="sidenav-container mat-drawer-container mat-sidenav-container"
@@ -118,8 +119,10 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           />
           <do-file-upload-container
             class="header-btn"
+            ng-reflect-disabled="true"
           >
             <do-button
+              ng-reflect-disabled="true"
               ng-reflect-type="note_add"
               type="note_add"
             >
@@ -127,8 +130,10 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 aria-describedby="cdk-describedby-message-2"
                 cdk-describedby-host=""
                 class="mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
+                disabled="true"
                 mat-icon-button=""
                 ng-reflect-color="primary"
+                ng-reflect-disabled="true"
                 ng-reflect-message="Upload"
                 style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
               >
@@ -147,7 +152,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                   class="mat-button-ripple mat-ripple mat-button-ripple-round"
                   matripple=""
                   ng-reflect-centered="true"
-                  ng-reflect-disabled="false"
+                  ng-reflect-disabled="true"
                   ng-reflect-trigger="[object HTMLButtonElement]"
                 />
                 <div
@@ -232,6 +237,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
         <div
           class="header-btns-right"
         >
+            
           <do-button
             class="header-btn"
             ng-reflect-type="logout"

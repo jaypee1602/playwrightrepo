@@ -6,11 +6,12 @@ import {MatSnackBarModule} from '@angular/material';
 import {AppEffects} from './app.effects';
 import {NotificationService, StoreService} from '@app/core/services';
 import {loadWorkspaceSuccess, loadWorkspace} from '@app/core/store/workspace';
-import {RefObjLoad} from '@app/core/entities/refObjects';
+import {RefObjLoad, RefObjLoadSuccess, loadBookingAccounts} from '@app/core/entities/refObjects';
 import {CategoriesLoad} from '@app/core/entities/categories';
 import {authSuccess} from '@app/core/store/auth';
 import {EntityActions} from '@app/core/entities/';
-import {generateMockWorkspace, Workspace} from '@app/core/models';
+import {generateMockRefObject, generateMockUser, generateMockWorkspace, User, Workspace} from '@app/core/models';
+import {MyUserLoad, MyUserLoadSuccess, UserRightsLoad} from '@app/core/store/user';
 
 describe('AppEffects', () => {
   let notificationService: NotificationService;
@@ -57,11 +58,12 @@ describe('AppEffects', () => {
     it('should dispatch a loadWorkspace and CategoriesLoad actions', (done: any) => {
       const action = authSuccess({token});
       const expectedAction1 = loadWorkspace();
-      const expectedAction2 = CategoriesLoad();
+      const expectedAction2 = MyUserLoad();
+      const expectedAction3 = CategoriesLoad();
 
       actions$ = of(action);
 
-      const expected = cold('(ab|)', {a: expectedAction1, b: expectedAction2});
+      const expected = cold('(abc|)', {a: expectedAction1, b: expectedAction2, c: expectedAction3});
 
       effects.appLoadWorkspace$.subscribe(() => {
         expect(effects.appLoadWorkspace$).toBeObservable(expected);
@@ -83,6 +85,44 @@ describe('AppEffects', () => {
 
       effects.appLoadRefObject$.subscribe(() => {
         expect(effects.appLoadRefObject$).toBeObservable(expected);
+        done();
+      });
+    });
+  });
+
+  describe('appLoadUserRights', () => {
+    it('should dispatch a RefObjLoad action', (done: any) => {
+      const user: User = generateMockUser();
+
+      const action = MyUserLoadSuccess({user});
+      const expectedAction = UserRightsLoad({user});
+
+      actions$ = of(action);
+
+      const expected = cold('(a|)', {a: expectedAction});
+
+      effects.appLoadUserRights$.subscribe(() => {
+        expect(effects.appLoadUserRights$).toBeObservable(expected);
+        done();
+      });
+    });
+  });
+
+  describe('appLoadBookingAccounts', () => {
+    it('should dispatch a loadBookingAccounts action', (done: any) => {
+
+      const refObjects = [generateMockRefObject()];
+      const refObjectId = refObjects[0].id;
+
+      const action = RefObjLoadSuccess({refObjects});
+      const expectedAction = loadBookingAccounts({refObjectId});
+
+      actions$ = of(action);
+
+      const expected = cold('(a|)', {a: expectedAction});
+
+      effects.appLoadBookingAccounts$.subscribe(() => {
+        expect(effects.appLoadBookingAccounts$).toBeObservable(expected);
         done();
       });
     });

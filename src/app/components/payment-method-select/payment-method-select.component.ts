@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {CashBook, PaymentAccount} from '@app/core/models';
+import {PaymentAccount} from '@app/core/models';
 
 @Component({
   selector: 'do-payment-method-select',
@@ -9,10 +9,12 @@ import {CashBook, PaymentAccount} from '@app/core/models';
 })
 export class PaymentMethodSelectComponent implements OnInit, OnChanges {
 
+  // tslint:disable-next-line:variable-name
   _disabled: boolean;
+  // tslint:disable-next-line:variable-name
   _formGroup: FormGroup;
 
-  @Input() paymentAccounts: PaymentAccount[] | CashBook[];
+  @Input() paymentAccounts: PaymentAccount[];
 
   @Input() selectedId: number;
 
@@ -35,6 +37,7 @@ export class PaymentMethodSelectComponent implements OnInit, OnChanges {
     }
   }
 
+  // tslint:disable-next-line:no-output-on-prefix
   @Output() onSelectPaymentAccount = new EventEmitter<any>();
 
   constructor() {

@@ -26,11 +26,11 @@ describe('Categories Reducer', () => {
         entities: categories.reduce(
           (entityMap, category) => ({
             ...entityMap,
-            [category.id]: category
+            [category.name]: category
           }),
           {}
         ),
-        ids: categories.map(item => item.id)
+        ids: categories.map(item => item.name)
       });
     });
   });

@@ -6,7 +6,8 @@
           <a href>Neuen Sachbearbeiter kontaktieren</a>
         </ng-container>
         <ng-template #uploadText>
-          Please upload files to display Information Units <do-file-upload-container [hasDropzone]="true"></do-file-upload-container>
+          Please upload files to display Information Units
+          <do-file-upload-container [disabled]="!(canUpload$ | async)" [hasDropzone]="true"></do-file-upload-container>
         </ng-template>
       </div>
     </div>

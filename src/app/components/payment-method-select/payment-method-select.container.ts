@@ -32,15 +32,6 @@ export class PaymentMethodSelectContainer implements OnInit, OnDestroy {
     }
   }
 
-  @Input() set filterByAccountType(accountType: string) {
-    if (accountType) {
-      const paymentsSubscription = this.store.select(getPaymentsAll).subscribe(data => {
-        this.paymentAccounts = data.filter(account => account.accountType === accountType);
-      });
-      this.subscription.add(paymentsSubscription);
-    }
-  }
-
   constructor(
     private fb: FormBuilder,
     private store: Store<State>

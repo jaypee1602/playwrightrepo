@@ -21,7 +21,6 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   informationUnits$: Observable<InformationUnit[]>;
   payments: PaymentAccount[] = [];
   payment: PaymentAccount;
-  accountType = 'bankAccount';
   infoUnitIds: number[] = [];
   filterInfoUnits: {value: number[], name: string};
   loadingSum = false;
@@ -43,7 +42,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     this.store.dispatch(actions.loadInformationUnits());
     const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => {
       // TODO: remove map when payments API will work correct
-      this.payments = payments.filter(account => account.accountType === this.accountType).map(item => {
+      this.payments = payments.map(item => {
         item.balance = 100;
         return item;
       });

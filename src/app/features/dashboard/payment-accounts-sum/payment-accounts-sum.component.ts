@@ -33,10 +33,7 @@ export class PaymentAccountsSumComponent implements OnInit, OnDestroy {
       refList.forEach((refObject) => {
         const refObjName = refObject.name ? refObject.name : refObject.firstName + ' ' + refObject.lastName;
         const paymentsSubscription = this.store.select(getPaymentsAll).subscribe(data => {
-          const accounts = data.filter(
-            paymentAccount => paymentAccount.accountType === 'bankAccount' &&
-              paymentAccount.refObjectId === refObject.id
-          );
+          const accounts = data.filter(paymentAccount => paymentAccount.refObjectId === refObject.id);
           if (accounts) {
             if (!this.paymentAccountsSumArray.find(paymentAccountsSum => paymentAccountsSum.refObjectName === refObjName)) {
               this.paymentAccountsSumArray.push({

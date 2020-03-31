@@ -14,11 +14,10 @@ import {
   DeleteUser,
   DeleteUserSuccess,
   DeleteUserFail,
-  MyUserLoad,
-  MyUserLoadSuccess,
-  MyUserLoadFail
 } from './users.actions';
 import {User, generateMockUsers, generateMockUser} from '@app/core/models/user.model';
+import {StoreModule} from '@ngrx/store';
+import * as fromStore from '@app/core/store';
 
 
 describe('UsersEffects', () => {
@@ -38,11 +37,13 @@ describe('UsersEffects', () => {
             getAllUsers: jest.fn(),
             upsertUser: jest.fn(),
             deleteUser: jest.fn(),
-            getMyUser: jest.fn()
           },
         },
         provideMockActions(() => actions$),
       ],
+      imports: [
+        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      ]
     });
 
     apiService = TestBed.get(ApiService);
@@ -129,33 +130,6 @@ describe('UsersEffects', () => {
       apiService.deleteUser = jest.fn(() => response);
 
       expect(effects.deleteUser$).toBeObservable(expected);
-    });
-  });
-
-  describe('loadMyUser', () => {
-    it('should return an MyUserLoadSuccess action, with the user, on success', () => {
-      const user: User = generateMockUser();
-      const action = MyUserLoad();
-      const outcome = MyUserLoadSuccess({user});
-
-      actions$ = hot('-a', {a: action});
-      const response = cold('-a|', {a: user});
-      const expected = cold('--b', {b: outcome});
-      apiService.getMyUser = jest.fn(() => response);
-
-      expect(effects.loadMyUser$).toBeObservable(expected);
-    });
-
-    it('should return an MyUserLoadFail action, with an error, on failure', () => {
-      const action = MyUserLoad();
-      const outcome = MyUserLoadFail({error});
-
-      actions$ = hot('-a', {a: action});
-      const response = cold('-#|', {}, error);
-      const expected = cold('--(b|)', {b: outcome});
-      apiService.getMyUser = jest.fn(() => response);
-
-      expect(effects.loadMyUser$).toBeObservable(expected);
     });
   });
 });

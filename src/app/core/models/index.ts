@@ -16,3 +16,4 @@ export * from './cashBookTransaction.model';
 export * from './infoUnitComment.model';
 export * from './transaction.model';
 export * from './filterNames.model';
+export * from './userRights.model';

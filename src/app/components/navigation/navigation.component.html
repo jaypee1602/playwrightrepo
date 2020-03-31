@@ -17,13 +17,14 @@
       </div>
       <div class="header-btns-middle">
         <span class="divider"></span>
-        <do-file-upload-container class="header-btn"></do-file-upload-container>
+        <do-file-upload-container class="header-btn" [disabled]="!(canUpload$ | async)"></do-file-upload-container>
         <a mat-icon-button routerLink="/{{routesList.unifiedProcessView}}" routerLinkActive="active-link" color="primary" class="header-btn">
           <mat-icon>home</mat-icon>
         </a>
         <do-button type="mail" class="header-btn"></do-button>
       </div>
       <div class="header-btns-right">
+        {{(user$ | async)?.username}}
         <do-button type="logout" class="header-btn" (click)="logout()"></do-button>
       </div>
     </header>

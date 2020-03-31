@@ -10,8 +10,9 @@ import {
   getComments,
   getIsBusy
 } from './info-unit-comment.selectors';
-import {getUsersAll, getUsersIsLoading, getMyUserIsLoading, getMyUser} from '@app/core/entities';
+import {getUsersAll, getUsersIsLoading} from '@app/core/entities';
 import {UsersActions} from '@app/core/entities/users';
+import {getMyUserIsLoading, getMyUser} from '@app/core/store/user';
 
 @Component({
   selector: 'do-infoUnit-comment-container',
@@ -29,7 +30,6 @@ export class InfoUnitCommentContainer implements OnInit {
 
   ngOnInit() {
     this.store.dispatch(UsersActions.UsersLoad());
-    this.store.dispatch(UsersActions.MyUserLoad());
   }
 
   openDialog() {

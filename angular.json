@@ -112,6 +112,7 @@
   },
   "defaultProject": "do24",
   "cli": {
-    "defaultCollection": "@ngrx/schematics"
+    "defaultCollection": "@ngrx/schematics",
+    "analytics": "b62c480d-6c4b-46b7-9f40-c3aa4a80509d"
   }
 }
