@@ -1,10 +1,11 @@
 import {UsersReducer, initialState} from './users.reducer';
 import {UsersActions} from './users.actions';
-import {User, generateMockUsers, generateMockUser} from '@app/core/models';
+import {User, generateMockUsers, generateMockUser, generateMockUserRights} from '@app/core/models';
 
 describe('Users Reducer', () => {
 
-  const users: User[] = generateMockUsers();
+  const users = generateMockUsers();
+  const usersRights = generateMockUserRights();
   const user: User = generateMockUser();
   const updatedUser: User = {
     ...user,
@@ -92,6 +93,19 @@ describe('Users Reducer', () => {
     });
   });
 
+  describe('[Users API] Update User Rights Successfully', () => {
+    it('should update users rights in state', () => {
+      const action = UsersActions.BatchUsersRightsUpdateSuccess({rightsForUsers: usersRights});
+      const result = UsersReducer(initialState, action);
+
+      expect(result).toEqual({
+        ...initialState,
+        usersRights,
+        isRightsLoading: false
+      });
+    });
+  });
+
   describe('[Users API] Deleted Successfully', () => {
     it('should remove user from state', () => {
       const action = UsersActions.DeleteUserSuccess({id, successMessage: 'User removed successfully'});
@@ -126,6 +140,18 @@ describe('Users Reducer', () => {
     });
   });
 
+  describe('[My User API] Users Rights Load', () => {
+    it('should toggle isRightsLoading in state', () => {
+      const action = UsersActions.BatchUsersRightsLoad({ users });
+      const result = UsersReducer(initialState, action);
+
+      expect(result).toEqual({
+        ...initialState,
+        isRightsLoading: true
+      });
+    });
+  });
+
   describe('[My User API] Loaded Successfully', () => {
     it('should load my user to state', () => {
       const action = UsersActions.MyUserLoadSuccess({user});
@@ -135,6 +161,19 @@ describe('Users Reducer', () => {
         ...initialState,
         myUser: user,
         myUserIsLoading: false
+      });
+    });
+  });
+
+  describe('[My User API] Loaded Users Rights Successfully', () => {
+    it('should load my user rights to state', () => {
+      const action = UsersActions.BatchUsersRightsLoadSuccess({rightsForUsers: usersRights});
+      const result = UsersReducer(initialState, action);
+
+      expect(result).toEqual({
+        ...initialState,
+        usersRights,
+        isRightsLoading: false
       });
     });
   });
@@ -150,4 +189,18 @@ describe('Users Reducer', () => {
       });
     });
   });
+
+  describe('[My User API] Loaded Users Rights Failed', () => {
+    it('should toggle isRightsLoading in state on error', () => {
+      const action = UsersActions.BatchUsersRightsLoadFail({error});
+      const result = UsersReducer(initialState, action);
+
+      expect(result).toEqual({
+        ...initialState,
+        usersRights: [],
+        isRightsLoading: false
+      });
+    });
+  });
+
 });

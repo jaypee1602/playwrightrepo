@@ -4,15 +4,18 @@ import {
   MatButtonModule,
   MatIconModule,
   MatInputModule,
-  MatProgressSpinnerModule, MatSortModule,
-  MatTableModule
+  MatProgressSpinnerModule,
+  MatRadioModule,
+  MatSortModule,
+  MatTableModule,
+  MatTabsModule
 } from '@angular/material';
 import {PartnersComponent} from './partners.component';
 import {PartnersGridComponent} from './partners-grid/partners-grid.component';
 import {UpsertPartnerComponent} from './upsert-partner/upsert-partner.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {PartnerFieldsModule} from '@app/components/forms/partner-fields/partner-fields.module';
-import {ReactiveFormsModule} from '@angular/forms';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -21,6 +24,7 @@ import {ReactiveFormsModule} from '@angular/forms';
     UpsertPartnerComponent
   ],
   imports: [
+    FormsModule,
     CommonModule,
     ReactiveFormsModule,
     MatTableModule,
@@ -28,9 +32,11 @@ import {ReactiveFormsModule} from '@angular/forms';
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
+    MatSortModule,
+    MatRadioModule,
     CardViewModule,
     PartnerFieldsModule,
-    MatSortModule
+    MatTabsModule
   ],
   exports: [
     PartnersComponent

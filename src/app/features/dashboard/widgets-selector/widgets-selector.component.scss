@@ -1,5 +1,10 @@
 :host {
   .widget-wrapper {
     position: relative;
+    margin-bottom: 30px;
+  }
+
+  ::ng-deep .widget-wrapper .mat-card {
+    margin-bottom: 0;
   }
 }

@@ -1,5 +1,16 @@
+<mat-radio-group
+  [(ngModel)]="selectedPartnerType"
+  [disabled]="isDisabled"
+  (change)="onTypeChange($event.value)"
+  aria-label="Select an option"
+  color="primary">
+  <mat-radio-button value="creditors">Kreditoren</mat-radio-button>
+  <mat-radio-button value="debtors">Debitoren</mat-radio-button>
+</mat-radio-group>
+
 <do-partner-fields-container
   [formGroup]="formGroup"
+  [partnerType]="selectedPartnerType"
   (onChangeName)="isPartnerNameExist($event)">
 </do-partner-fields-container>
 
@@ -10,18 +21,18 @@
           color="primary"
           (click)="upsertPartner()"
           [disabled]="!formGroup.valid || isNameExist">
-    Add partner
+    Erstellen
   </button>
   <ng-container *ngIf="formGroup.controls.id.value">
     <button mat-raised-button
             color="primary"
             (click)="upsertPartner()"
             [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist">
-      Save
+      Speichern
     </button>
     <button mat-raised-button
             (click)="resetForm()">
-      Cancel
+      Abbrechen
     </button>
   </ng-container>
 </div>

@@ -69,6 +69,10 @@ button:focus {
   min-height: 80px;
   align-items: center;
 
+  &.column-head-mb {
+    margin-bottom: 48px;
+  }
+
   button + button {
     margin-left: 15px;
   }
@@ -214,9 +218,8 @@ button:focus {
 
 .table-component {
   overflow-y: auto;
-  box-shadow: 0 3px 1px -2px rgba(0, 0, 0, 0.2),
-              0 2px 2px 0 rgba(0, 0, 0, 0.14),
-              0 1px 5px 0 rgba(0, 0, 0, 0.12);
+  box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
+
 }
 
 .bottom-button {
@@ -446,4 +449,8 @@ button.button-ml {
 
 .spinner-mr {
   margin-right: 10px;
+}
+
+.no-hidden {
+  overflow: visible;
 }

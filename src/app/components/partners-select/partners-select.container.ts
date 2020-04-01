@@ -1,11 +1,12 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable, Subject, Subscription} from 'rxjs';
+import {Observable, Subject, Subscription, combineLatest} from 'rxjs';
 import {FormBuilder, FormGroup} from '@angular/forms';
-import {getPartnersAll, getPartnersIsLoading} from '@app/core/entities';
-import {PartnersActions} from '@app/core/entities/partners';
-import {Partner} from '@app/core/models';
+import {getCreditorsAll, getCreditorsIsLoading, getDebtorsAll, getDebtorsIsLoading} from '@app/core/entities';
+import {Partner, PartnerType} from '@app/core/models';
+import {CreditorsActions} from '@app/core/entities/creditors';
+import {DebtorsActions} from '@app/core/entities/debtors';
 
 @Component({
   selector: 'do-partners-select-container',
@@ -14,8 +15,11 @@ import {Partner} from '@app/core/models';
 export class PartnersSelectContainer implements OnInit, OnDestroy {
 
   partners: Partner[];
+  creditors: Partner[];
+  debtors: Partner[];
   isLoading$: Observable<boolean>;
   _formGroup: FormGroup;
+  selectedType: PartnerType;
 
   private subscription: Subscription = new Subscription();
 
@@ -33,24 +37,44 @@ export class PartnersSelectContainer implements OnInit, OnDestroy {
     }
   }
 
+  @Input() set partnerType(type: PartnerType) {
+    this.selectedType = type;
+    if (type === PartnerType.creditors) {
+      this.isLoading$ = this.store.select(getCreditorsIsLoading);
+      const creditorsSubscription = this.store.select(getCreditorsAll).subscribe(creditors => {
+        this.creditors = creditors;
+        this.partners = creditors;
+      });
+      this.subscription.add(creditorsSubscription);
+    } else if (type === PartnerType.debtors) {
+      this.isLoading$ = this.store.select(getDebtorsIsLoading);
+      const debtorsSubscription = this.store.select(getDebtorsAll).subscribe(debtors => {
+        this.debtors = debtors;
+        this.partners = debtors;
+      });
+      this.subscription.add(debtorsSubscription);
+    } else if (type === PartnerType.partners) {
+      const partnersSubscription  = combineLatest([this.store.select(getCreditorsAll), this.store.select(getDebtorsAll)])
+        .subscribe(([creditors, debtors]) => this.partners = [...creditors, ...debtors]);
+      this.subscription.add(partnersSubscription);
+    }
+  }
+
   constructor(
     private store: Store<State>,
     private fb: FormBuilder
   ) {
-
-    const partnersSubscription = this.store.select(getPartnersAll).subscribe(partners => {
-      this.partners = partners;
-    });
-    this.subscription.add(partnersSubscription);
-    this.isLoading$ = this.store.select(getPartnersIsLoading);
     this._formGroup = this.fb.group({
       partnerId: ['']
     });
   }
 
   ngOnInit() {
-    if (!this.partners.length) {
-      this.store.dispatch(PartnersActions.PartnersLoad());
+    if (this.creditors && !this.creditors.length) {
+      this.store.dispatch(CreditorsActions.CreditorsLoad());
+    }
+    if (this.debtors && !this.debtors.length) {
+      this.store.dispatch(DebtorsActions.DebtorsLoad());
     }
   }
 

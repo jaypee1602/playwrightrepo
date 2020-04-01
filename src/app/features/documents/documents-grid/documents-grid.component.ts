@@ -1,22 +1,13 @@
 import {Component, Input, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
-import {FilterSelectNames, Partner, RefObject} from '@app/core/models';
+import {FilterSelectNames, Partner, RefObject, PartnerType, FilterNames} from '@app/core/models';
 import {Subject, Subscription} from 'rxjs';
 import {MatSort, MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {getPartnersAll} from '@app/core/entities';
-import {PartnersActions} from '@app/core/entities/partners';
+import {getCreditorsAll, getDebtorsAll} from '@app/core/entities';
 import {FormControl, FormGroup} from '@angular/forms';
-
-enum filterNames {
-  partnerId = 'partnerId',
-  category = 'category',
-  refObjectId = 'refObjectId',
-  fromDate = 'fromDate',
-  toDate = 'toDate'
-}
 
 @Component({
   selector: 'do-documents-grid',
@@ -29,16 +20,19 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
   displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId'];
   selection = new SelectionModel<any>(true, []);
   partners: Partner[];
+  creditors: Partner[] = [];
+  debtors: Partner[] = [];
   filterSelectNames = FilterSelectNames;
+  partnerType = PartnerType;
   openChanges: Subject<any> = new Subject();
-  filterNames = filterNames;
+  filterNames = FilterNames;
 
   filterValues = {
-    [filterNames.category]: [],
-    [filterNames.partnerId]: [],
-    [filterNames.refObjectId]: [],
-    [filterNames.fromDate]: null,
-    [filterNames.toDate]: null
+    [FilterNames.category]: [],
+    [FilterNames.partnerId]: [],
+    [FilterNames.refObjectId]: [],
+    [FilterNames.fromDate]: null,
+    [FilterNames.toDate]: null
   };
 
   dateForm = new FormGroup({
@@ -72,21 +66,21 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
     private utilsService: UtilsService,
     private store: Store<State>
   ) {
-    const partnersSubscription = this.store.select(getPartnersAll).subscribe(partners => {
-      this.partners = partners;
+    const creditorsSubscription = this.store.select(getCreditorsAll).subscribe(creditors => {
+      this.creditors = creditors;
     });
-    this.subscription.add(partnersSubscription);
+    const debtorsSubscription = this.store.select(getDebtorsAll).subscribe(debtors => {
+      this.debtors = debtors;
+    });
+    this.subscription.add(creditorsSubscription).add(debtorsSubscription);
   }
 
   ngOnInit() {
-    if (!this.partners.length) {
-      this.store.dispatch(PartnersActions.PartnersLoad());
-    }
-    this.dateForm.get([filterNames.fromDate]).valueChanges.subscribe(fromDateValue => {
+    this.dateForm.get([FilterNames.fromDate]).valueChanges.subscribe(fromDateValue => {
       this.filterValues.fromDate = new Date(fromDateValue);
       this.dataSource.filter = this.filterValues;
     });
-    this.dateForm.get([filterNames.toDate]).valueChanges.subscribe(toDateValue => {
+    this.dateForm.get([FilterNames.toDate]).valueChanges.subscribe(toDateValue => {
       this.filterValues.toDate = new Date(toDateValue);
       this.dataSource.filter = this.filterValues;
     });
@@ -95,11 +89,12 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
     this.dataSource.filterPredicate = (infoUnit, filter) => {
-      return (!!filter.refObjectId && (!filter.refObjectId.length || filter.refObjectId.indexOf(infoUnit.refObjectId) > -1))
-        && (!!filter.category && (!filter.category.length || filter.category.indexOf(infoUnit.category) > -1))
-        && (!!filter.partnerId && (!filter.partnerId.length || filter.partnerId.indexOf(infoUnit.partnerId) > -1))
+      return (!!filter.refObjectId && (!filter.refObjectId.length || filter.refObjectId.includes(infoUnit.refObjectId)))
+        && (!!filter.category && (!filter.category.length || filter.category.includes(infoUnit.category)))
         && (!filter.fromDate || (new Date(infoUnit.created) >= filter.fromDate))
-        && (!filter.toDate || (new Date(infoUnit.created) <= filter.toDate));
+        && (!filter.toDate || (new Date(infoUnit.created) <= filter.toDate))
+        && (!!filter.partnerId && (!filter.partnerId.length || filter.partnerId.includes(infoUnit.creditorId) ||
+          filter.partnerId.includes(infoUnit.debtorId)));
     };
     this.dataSource.sort = this.sort;
     this.dataSource.filter = this.filterValues;
@@ -128,8 +123,9 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
     return this.utilsService.getRefObjectName(id, this.refObjects);
   }
 
-  getPartnerName(id) {
-    return this.utilsService.getPartnerName(id, this.partners);
+  getPartnerName(id, partnerType) {
+    return partnerType === PartnerType.creditors ?
+      this.utilsService.getPartnerName(id, this.creditors) : this.utilsService.getPartnerName(id, this.debtors);
   }
 
   stringToDateFormatter(date: string): string {

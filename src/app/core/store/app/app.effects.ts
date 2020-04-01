@@ -7,7 +7,6 @@ import * as AuthActions from '../auth/auth.actions';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
 import * as InfoUnitCommentActions from '@app/components/infoUnit/info-unit-comment/info-unit-comment.actions';
 import * as BankAccountingActions from '@app/features/bank-accounting/bank-accounting.actions';
-import * as UnifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import {NotificationService, StoreService} from '@app/core/services';
 import {RefObjActions} from '@app/core/entities/refObjects';
 
@@ -41,8 +40,9 @@ export class AppEffects {
 
   appSuccessNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(
-      FileUploadActions.uploadFilesSuccess, EntityActions.PartnersActions.DeletePartnerSuccess,
-      EntityActions.RefObjActions.DeleteRefObjectSuccess, EntityActions.UsersActions.DeleteUserSuccess
+      FileUploadActions.uploadFilesSuccess, EntityActions.CreditorsActions.DeleteCreditorSuccess,
+      EntityActions.DebtorsActions.DeleteDebtorSuccess, EntityActions.RefObjActions.DeleteRefObjectSuccess,
+      EntityActions.UsersActions.DeleteUserSuccess
     ),
     map(({successMessage}: any) => successMessage),
     tap(successMessage => this.notificationService.open(successMessage))
@@ -51,8 +51,10 @@ export class AppEffects {
   appFailNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(
       FileUploadActions.uploadFilesFail,
-      EntityActions.PartnersActions.UpsertPartnerFail,
-      EntityActions.PartnersActions.DeletePartnerFail,
+      EntityActions.CreditorsActions.UpsertCreditorFail,
+      EntityActions.CreditorsActions.UpsertCreditorFail,
+      EntityActions.DebtorsActions.DeleteDebtorFail,
+      EntityActions.DebtorsActions.DeleteDebtorFail,
       BankAccountingActions.createMatchingFail,
       InfoUnitCommentActions.infoUnitCommentAddError,
       EntityActions.RefObjActions.DeleteRefObjectFail,

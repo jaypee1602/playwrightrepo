@@ -8,6 +8,7 @@ export const environment = {
     baseUrl,
     tokensApi: `${apiUrl}/tokens`,
     usersApi: `${apiUrl}/users`,
+    userRightsApi: `${apiUrl}/userRights`,
     workspaceApi: `${apiUrl}/workspace`,
     refTreeApi: `${apiUrl}/referenceObjects`,
     informationUnitsApi: `${apiUrl}/informationUnits`,
@@ -17,6 +18,8 @@ export const environment = {
     banksApi: `${apiUrl}/banks`,
     paymentAccountsApi: `${apiUrl}/paymentAccounts`,
     matchingApi: `${apiUrl}/txMatchings`,
-    journalEntriesApi: `${apiUrl}/journalEntries`
+    journalEntriesApi: `${apiUrl}/journalEntries`,
+    creditorsApi: `${apiUrl}/creditors`,
+    debtorsApi: `${apiUrl}/debtors`,
   }
 };

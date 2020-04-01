@@ -6,6 +6,7 @@ import {PartnersSelectModule} from './partners-select.module';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import {fakeAsync} from '@angular/core/testing';
+import {generateMockPartner} from '@app/core/models';
 
 const fb = new FormBuilder();
 const formGroup: FormGroup = fb.group({
@@ -22,19 +23,7 @@ describe('PartnersSelectComponent', () => {
 
   let spectator: Spectator<PartnersSelectComponent>;
 
-  const partner = {
-    id: '123',
-    name: 'name',
-    ustId: '1',
-    strasse: 'strasse',
-    hausnummer: 'hausnummer',
-    plz: 'plz',
-    ort: 'ort',
-    telefonnummer: 'telefonnummer',
-    email: 'email',
-    website: 'website',
-    kontaktperson: 'kontaktperson',
-  };
+  const partner = generateMockPartner();
 
   beforeEach(() => spectator = createComponent({
     detectChanges: false, // skip initial change detection

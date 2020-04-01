@@ -4,10 +4,11 @@ import {State} from '@app/core/store';
 import {ApiService} from '@app/core/services/api.service';
 import {share, concatMap} from 'rxjs/operators';
 import {InfoUnitsActions} from '@app/core/entities/infoUnits';
-import {PartnersActions} from '@app/core/entities/partners/partners.actions';
 import * as unifiedProcessViewActions from '@app//features/unifiedProcessView/unifiedProcessView.actions';
 import {getCopyDetailsForm} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
 import {zip} from 'rxjs';
+import {CreditorsActions} from '@app/core/entities/creditors';
+import {DebtorsActions} from '@app/core/entities/debtors';
 
 @Injectable({
   providedIn: 'root'
@@ -34,28 +35,20 @@ export class InfoUnitService {
   }
 
   saveInfoUnit(infoUnit, journalEntries, partner, isPartnerNameExist, status) {
+    this.handlePartnerType(partner, infoUnit);
     if (partner.value.name && !partner.value.id && !isPartnerNameExist) {
-      return this.apiService.createPartner(partner.value).pipe(
-        concatMap(result => {
-            this.store.dispatch(PartnersActions.UpsertPartnerSuccess({partner: result}));
-            return this.handleJournalEntries(infoUnit, journalEntries, result.id, status);
-          }
-        )
-      );
+      return partner.isDebtor ?
+        this.createDebtor(infoUnit, partner, journalEntries) : this.createCreditor(infoUnit, partner, journalEntries);
     } else if (partner.value.id && partner.isFormChanged) {
-      return this.apiService.updatePartner(partner.value).pipe(
-        concatMap(result => {
-            this.store.dispatch(PartnersActions.UpsertPartnerSuccess({partner: result}));
-            return this.handleJournalEntries(infoUnit, journalEntries, partner.value.id, status);
-          }
-        )
-      );
+      return partner.isDebtor ?
+        this.updateDebtor(infoUnit, partner, journalEntries) : this.updateCreditor(infoUnit, partner, journalEntries);
     } else {
       return this.handleJournalEntries(infoUnit, journalEntries, partner.value.id, status);
     }
   }
 
-  handleJournalEntries(infoUnit, journalEntries, partnerId, status) {
+  handleJournalEntries(infoUnit, journalEntries, partnerId, status, isDebtor?) {
+    const partnerIdObj = isDebtor ? {debtorId: partnerId} : {creditorId: partnerId};
     if (status === 200 && ((journalEntries.isFormChanged && (infoUnit.refObjectId === journalEntries.value[0].refObjectId)) ||
       (infoUnit.refObjectId !== journalEntries.value[0].refObjectId))) {
       const filteredJournalEntries = journalEntries.value.filter(item => item.debitPositions[0].account && item.debitPositions[0].amount);
@@ -68,7 +61,7 @@ export class InfoUnitService {
         return this.deleteJournalEntries(journalEntryIds).pipe(
           concatMap(() => this.createJournalEntries(infoUnit.id, filteredJournalEntries).pipe(
             concatMap(() => {
-              return this.save({...infoUnit, partnerId, status});
+              return this.save({...infoUnit, ...partnerIdObj, status});
             })
           ))
         );
@@ -76,15 +69,15 @@ export class InfoUnitService {
         if (filteredJournalEntries && filteredJournalEntries.length > 0) {
           return this.createJournalEntries(infoUnit.id, filteredJournalEntries).pipe(
             concatMap(() => {
-              return this.save({...infoUnit, partnerId, status});
+              return this.save({...infoUnit, ...partnerIdObj, status});
             })
           );
         } else {
-          return this.save({...infoUnit, partnerId, status});
+          return this.save({...infoUnit, ...partnerIdObj, status});
         }
       }
     } else {
-      return this.save({...infoUnit, partnerId, status});
+      return this.save({...infoUnit, ...partnerIdObj, status});
     }
   }
 
@@ -126,6 +119,57 @@ export class InfoUnitService {
 
   get copyDetailsForm() {
     return this._copyDetailsForm;
+  }
+
+  createCreditor(infoUnit, partner, journalEntries) {
+    return this.apiService.createCreditor(partner.value).pipe(
+      concatMap(result => {
+          this.store.dispatch(CreditorsActions.UpsertCreditorSuccess({partner: result}));
+          return this.handleJournalEntries(infoUnit, journalEntries, result.id, status, partner.isDebtor);
+        }
+      )
+    );
+  }
+
+  createDebtor(infoUnit, partner, journalEntries) {
+    return this.apiService.createDebtor(partner.value).pipe(
+      concatMap(result => {
+          this.store.dispatch(DebtorsActions.UpsertDebtorSuccess({partner: result}));
+          return this.handleJournalEntries(infoUnit, journalEntries, result.id, status, partner.isDebtor);
+        }
+      )
+    );
+  }
+
+  updateCreditor(infoUnit, partner, journalEntries) {
+    return this.apiService.updateCreditor(partner.value).pipe(
+      concatMap(result => {
+          this.store.dispatch(CreditorsActions.UpsertCreditorSuccess({partner: result}));
+          return this.handleJournalEntries(infoUnit, journalEntries, partner.value.id, status, partner.isDebtor);
+        }
+      )
+    );
+  }
+
+  updateDebtor(infoUnit, partner, journalEntries) {
+    return this.apiService.updateDebtor(partner.value).pipe(
+      concatMap(result => {
+          this.store.dispatch(DebtorsActions.UpsertDebtorSuccess({partner: result}));
+          return this.handleJournalEntries(infoUnit, journalEntries, partner.value.id, status, partner.isDebtor);
+        }
+      )
+    );
+  }
+
+  handlePartnerType(partner, infoUnit) {
+    if (partner.isDebtor) {
+      infoUnit.debtorId = partner.value.id;
+      infoUnit.creditorId = null;
+    } else {
+      infoUnit.creditorId = partner.value.id;
+      infoUnit.debtorId = null;
+    }
+    delete infoUnit.partnerId;
   }
 
 }

@@ -1,47 +1,46 @@
 <div *ngIf="formGroup" [formGroup]="formGroup" class="grid-sm">
   <div class="row">
-    <div class="col-sm-6">
-      <mat-form-field class="full-width-field">
-        <input formControlName="name" matInput placeholder="Name/Firma*" class="input-name">
-      </mat-form-field>
+    <mat-form-field class="full-width-field col-sm-6">
+      <input formControlName="name" matInput placeholder="Name*" class="input-name">
+    </mat-form-field>
 
-      <mat-form-field class="full-width-field">
-        <input formControlName="hausnummer" matInput placeholder="Hausnummer">
-      </mat-form-field>
+    <mat-form-field class="full-width-field col-sm-6">
+      <input formControlName="companyName" matInput placeholder="Firma">
+    </mat-form-field>
 
-      <mat-form-field class="full-width-field">
-        <input formControlName="ort" matInput placeholder="Ort">
-      </mat-form-field>
+    <mat-form-field class="full-width-field col-sm-6">
+      <input formControlName="taxId" matInput placeholder="Steuer-Id">
+    </mat-form-field>
 
-      <mat-form-field class="full-width-field">
-        <input formControlName="email" matInput placeholder="E-Mail">
-      </mat-form-field>
+    <mat-form-field class="full-width-field col-sm-6">
+      <input formControlName="vatId" matInput placeholder="USt-Id">
+    </mat-form-field>
+  </div>
 
-      <mat-form-field class="full-width-field">
-        <input formControlName="kontaktperson" matInput placeholder="Kontaktperson">
-      </mat-form-field>
-    </div>
-    <div class="col-sm-6">
-      <mat-form-field class="full-width-field">
-        <input formControlName="ustId" matInput placeholder="Ust-IdNr.">
-      </mat-form-field>
+  <div [formGroup]="formGroup.controls.address" class="row">
+    <mat-form-field class="full-width-field col-sm-6">
+      <input formControlName="country" matInput placeholder="Land">
+    </mat-form-field>
 
-      <mat-form-field class="full-width-field">
-        <input formControlName="strasse" matInput placeholder="Straße">
-      </mat-form-field>
+    <mat-form-field class="full-width-field col-sm-6">
+      <input formControlName="county" matInput placeholder="Bundesland">
+    </mat-form-field>
 
-      <mat-form-field class="full-width-field">
-        <input formControlName="plz" matInput placeholder="PLZ">
-      </mat-form-field>
+    <mat-form-field class="full-width-field col-sm-6">
+      <input formControlName="city" matInput placeholder="Stadt">
+    </mat-form-field>
 
-      <mat-form-field class="full-width-field">
-        <input formControlName="telefonnummer" matInput placeholder="Telefonnummer">
-      </mat-form-field>
+    <mat-form-field class="full-width-field col-sm-6">
+      <input formControlName="zip" matInput placeholder="PLZ">
+    </mat-form-field>
 
-      <mat-form-field class="full-width-field">
-        <input formControlName="website" matInput placeholder="Website">
-      </mat-form-field>
-    </div>
+    <mat-form-field class="full-width-field col-sm-6">
+      <input formControlName="addressLine1" matInput placeholder="Anschrift">
+    </mat-form-field>
+
+    <mat-form-field class="full-width-field col-sm-6">
+      <input formControlName="addressLine2" matInput placeholder="Adresszusatz">
+    </mat-form-field>
   </div>
 </div>
 

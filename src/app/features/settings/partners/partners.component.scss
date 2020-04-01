@@ -1,5 +1,17 @@
 :host {
-  ::ng-deep .mat-card {
-    padding: 9px 24px 30px;
+  display: block;
+  ::ng-deep {
+    .mat-card {
+      padding: 9px 24px 30px;
+    }
+    .mat-tab-body-wrapper {
+      box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
+    }
+    .mat-tab-header {
+      border-bottom: none;
+    }
+    .mat-tab-label {
+      font-size: 15px;
+    }
   }
 }

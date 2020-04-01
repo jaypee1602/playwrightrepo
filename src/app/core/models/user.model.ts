@@ -1,3 +1,5 @@
+import {UserRights} from "@app/core/models/userRights.model";
+
 export interface User {
   id: number;
   uuid: string;
@@ -21,6 +23,35 @@ export function generateMockUsers(): User[] {
       username: '2',
       email: '2@gmail.com',
       enabled: false
+    }
+  ];
+}
+
+export function generateMockUserRights(): UserRights[] {
+  return [
+    {
+      refObjectRights: [
+        {
+          refObjectId: 10,
+          permissions: [
+          ]
+        }
+      ],
+      paymentAccountRights: [
+        {
+          paymentAccountId: 1287,
+          permissions: []
+        },
+        {
+          paymentAccountId: 2565,
+          permissions: []
+        }
+      ],
+      roles: [
+        'WORKSPACE_ADMIN',
+        'WORKSPACE_ADMIN'
+      ],
+      userId: 8
     }
   ];
 }

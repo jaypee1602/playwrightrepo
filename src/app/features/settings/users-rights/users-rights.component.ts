@@ -29,7 +29,7 @@ export class UsersRightsComponent implements OnInit {
   isRightsLoading = false;
   isPaymentAccRightsLoading = false;
   private subscription: Subscription = new Subscription();
-  private arePermissionsChanged = false;
+  arePermissionsChanged = false;
 
   formattedUsersRights: FormattedUsersRights = {
     refObjectRights: {},
