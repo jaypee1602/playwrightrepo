@@ -1,7 +1,15 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {UsersRightsComponent} from './users-rights.component';
-import {MatButtonModule, MatIconModule, MatProgressSpinnerModule, MatMenuModule, MatRadioModule, MatSelectModule} from '@angular/material';
+import {
+  MatButtonModule,
+  MatIconModule,
+  MatProgressSpinnerModule,
+  MatMenuModule,
+  MatRadioModule,
+  MatSelectModule,
+  MatCheckboxModule
+} from '@angular/material';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {TagInputModule} from 'ngx-chips';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
@@ -19,6 +27,7 @@ import {RefObjectPaymentMethodSelectModule} from '@app/components/ref-object-pay
     MatIconModule,
     MatButtonModule,
     MatSelectModule,
+    MatCheckboxModule,
     MatProgressSpinnerModule,
     MatRadioModule,
     RefObjectSelectModule,
