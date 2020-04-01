@@ -1,11 +1,11 @@
 import {UsersReducer, initialState} from './users.reducer';
 import {UsersActions} from './users.actions';
-import {User, generateMockUsers, generateMockUser, generateMockUserRights} from '@app/core/models';
+import {User, generateMockUsers, generateMockUser, generateMockUsersRights} from '@app/core/models';
 
 describe('Users Reducer', () => {
 
   const users = generateMockUsers();
-  const usersRights = generateMockUserRights();
+  const usersRights = generateMockUsersRights();
   const user: User = generateMockUser();
   const updatedUser: User = {
     ...user,
@@ -128,18 +128,6 @@ describe('Users Reducer', () => {
     });
   });
 
-  describe('[My User API] Load', () => {
-    it('should toggle myUserIsLoading in state', () => {
-      const action = UsersActions.MyUserLoad();
-      const result = UsersReducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        myUserIsLoading: true
-      });
-    });
-  });
-
   describe('[My User API] Users Rights Load', () => {
     it('should toggle isRightsLoading in state', () => {
       const action = UsersActions.BatchUsersRightsLoad({ users });
@@ -148,19 +136,6 @@ describe('Users Reducer', () => {
       expect(result).toEqual({
         ...initialState,
         isRightsLoading: true
-      });
-    });
-  });
-
-  describe('[My User API] Loaded Successfully', () => {
-    it('should load my user to state', () => {
-      const action = UsersActions.MyUserLoadSuccess({user});
-      const result = UsersReducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        myUser: user,
-        myUserIsLoading: false
       });
     });
   });
@@ -174,18 +149,6 @@ describe('Users Reducer', () => {
         ...initialState,
         usersRights,
         isRightsLoading: false
-      });
-    });
-  });
-
-  describe('[My User API] Loaded Failed', () => {
-    it('should toggle myUserIsLoading in state on error', () => {
-      const action = UsersActions.MyUserLoadFail({error});
-      const result = UsersReducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        myUserIsLoading: false
       });
     });
   });

@@ -6,6 +6,7 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   cost2="null"
   detailsRegistrationPanelState="false"
   fb={[Function FormBuilder]}
+  infoUnitPermissionsService={[Function InfoUnitPermissionsService]}
   infoUnitService={[Function InfoUnitService]}
   isBookingIds="false"
   isJournalEntries="false"

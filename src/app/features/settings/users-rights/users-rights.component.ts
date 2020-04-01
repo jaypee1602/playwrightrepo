@@ -4,7 +4,7 @@ import {Store} from '@ngrx/store';
 import {UsersActions, UsersState} from '@app/core/entities/users';
 import {getUsersAll, getUsersRights} from '@app/core/entities';
 import {Subscription} from 'rxjs';
-import {UserPermissionsEnum, UserRefObjPermissionsEnum, UserRights} from '@app/core/models/userRights.model';
+import {UserPermissionsEnum, UserRefObjPermissionsEnum, UserRights} from '@app/core/models';
 import {ApiService} from '@app/core/services';
 import {FormBuilder, FormGroup} from '@angular/forms';
 

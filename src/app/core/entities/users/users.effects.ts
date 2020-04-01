@@ -1,9 +1,14 @@
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {catchError, map, switchMap} from 'rxjs/operators';
+import {catchError, map, mergeMap, switchMap} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {ApiService} from '@app/core/services/api.service';
-import {BatchUsersRightsUpdateSuccess, UsersActions} from './users.actions';
+import {UsersActions} from './users.actions';
+import {select, Store} from '@ngrx/store';
+import {State} from '@app/core/store';
+import {getMyUser} from '@app/core/store/user';
+import * as UserActions from '@app/core/store/user/user.actions';
+import {UserRights} from '@app/core/models';
 
 @Injectable()
 export class UsersEffects {
@@ -29,6 +34,22 @@ export class UsersEffects {
     catchError(error => of(UsersActions.BatchUsersRightsUpdateFail({error})))
   ));
 
+  updateMyUser$ = createEffect(() => this.actions$.pipe(
+    ofType(UsersActions.BatchUsersRightsUpdateSuccess),
+    mergeMap(({ rightsForUsers }) =>
+      this.store.pipe(
+        select(getMyUser),
+        map((myUser: any) => [myUser, rightsForUsers])
+      )
+    ),
+    map(([myUser, rightsForUsers]) => {
+      const userRights = rightsForUsers.find((rights: UserRights) => rights.userId === myUser.id);
+      if (userRights) {
+        return UserActions.UserRightsLoadSuccess({userRights});
+      }
+    })
+  ));
+
   upsertUser$ = createEffect(() => this.actions$.pipe(
     ofType(UsersActions.UpsertUser),
     switchMap(({user}) => this.apiService.upsertUser(user)),
@@ -44,15 +65,9 @@ export class UsersEffects {
     ))
   ));
 
-  loadMyUser$ = createEffect(() => this.actions$.pipe(
-    ofType(UsersActions.MyUserLoad),
-    switchMap(() => this.apiService.getMyUser()),
-    map(user => UsersActions.MyUserLoadSuccess({user})),
-    catchError(error => of(UsersActions.MyUserLoadFail({error})))
-  ));
-
   constructor(
     private actions$: Actions,
+    private store: Store<State>,
     private apiService: ApiService
   ) {
   }

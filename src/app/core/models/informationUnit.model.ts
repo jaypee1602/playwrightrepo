@@ -11,14 +11,15 @@ export interface InformationUnit {
   category: string;
   subCategory: string;
   description: string;
-  prePaid: boolean;
+  paid: boolean;
   refObjectId: number;
   fileData: FileData;
   processingUserIds: number[];
   accounting: Accounting;
   relevantForTaxes: boolean;
   invoiceNumber: string;
-  partnerId: number;
+  creditorId: null;
+  debtorId: null;
   txInfoUnitMatchings: TxInfoUnitMatchings[];
   paymentAccountId: number;
   statusChanges?: any[];
@@ -47,10 +48,11 @@ export function generateMockInfoUnits(): InformationUnit[] {
       bookingIds: []
     },
     status: 300,
-    prePaid: false,
+    paid: false,
     relevantForTaxes: false,
     invoiceNumber: null,
-    partnerId: null,
+    creditorId: null,
+    debtorId: null,
     txInfoUnitMatchings: [],
     paymentAccountId: null,
     statusChanges: [{
@@ -87,10 +89,11 @@ export function generateMockInfoUnits(): InformationUnit[] {
       bookingIds: []
     },
     status: 300,
-    prePaid: false,
+    paid: false,
     relevantForTaxes: false,
     invoiceNumber: null,
-    partnerId: null,
+    creditorId: null,
+    debtorId: null,
     txInfoUnitMatchings: [],
     paymentAccountId: null,
     statusChanges: [{
@@ -131,10 +134,11 @@ export function generateMockInfoUnit(): InformationUnit {
       bookingIds: []
     },
     status: 300,
-    prePaid: false,
+    paid: false,
     relevantForTaxes: false,
     invoiceNumber: null,
-    partnerId: null,
+    creditorId: null,
+    debtorId: null,
     txInfoUnitMatchings: [],
     paymentAccountId: null,
     statusChanges: [{

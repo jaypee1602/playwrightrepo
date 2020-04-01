@@ -10,16 +10,15 @@ export const environment = {
     usersApi: `${apiUrl}/users`,
     userRightsApi: `${apiUrl}/userRights`,
     workspaceApi: `${apiUrl}/workspace`,
-    refTreeApi: `${apiUrl}/referenceObjects`,
     informationUnitsApi: `${apiUrl}/informationUnits`,
     filesApi: `${apiUrl}/files`,
-    partyApi: `${apiUrl}/partners`,
     refObjectsApi: `${apiUrl}/referenceObjects`,
     banksApi: `${apiUrl}/banks`,
-    paymentAccountsApi: `${apiUrl}/paymentAccounts`,
     matchingApi: `${apiUrl}/txMatchings`,
     journalEntriesApi: `${apiUrl}/journalEntries`,
     creditorsApi: `${apiUrl}/creditors`,
     debtorsApi: `${apiUrl}/debtors`,
+    bankAccountsApi: `${apiUrl}/bankAccounts`,
+    cashBooksApi: `${apiUrl}/cashBooks`,
   }
 };

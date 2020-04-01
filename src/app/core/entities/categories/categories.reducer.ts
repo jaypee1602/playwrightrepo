@@ -5,7 +5,11 @@ import {CategoriesActions} from './categories.actions';
 
 export interface CategoriesState extends EntityState<Category> {
 }
-export const adapter: EntityAdapter<Category> = createEntityAdapter<Category>();
+
+export const adapter: EntityAdapter<Category> = createEntityAdapter<Category>({
+  selectId: selectCategoryName
+});
+
 export const initialState: CategoriesState = adapter.getInitialState();
 
 const reducer = createReducer(
@@ -20,3 +24,7 @@ export function CategoriesReducer(state: CategoriesState, action: Action) {
 }
 
 export const CategoriesSelectors = adapter.getSelectors();
+
+function selectCategoryName(category: Category) {
+  return category.name;
+}

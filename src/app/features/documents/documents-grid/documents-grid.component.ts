@@ -133,6 +133,9 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
   }
 
   handleFilter(filterValue, filterName) {
+    if (filterName === FilterNames.category) {
+      filterValue.forEach(item => item.id = item.name);
+    }
     this.filterValues[filterName] = filterValue.map(item => item.id);
     this.dataSource.filter = this.filterValues;
     if (filterValue && filterValue.length) {

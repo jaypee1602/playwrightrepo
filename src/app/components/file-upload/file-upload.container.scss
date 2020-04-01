@@ -6,9 +6,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  &.disabled {
+    opacity: .5 !important;
+  }
 }
 
-.dropzone:hover {
+.dropzone:hover:not(.disabled) {
   cursor: pointer;
   background-color: #b9dffa !important;
   opacity: 0.8;

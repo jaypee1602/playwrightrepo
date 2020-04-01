@@ -37,3 +37,57 @@ export enum UserPermissionsEnum {
   DELETE = 'DELETE',
   ADMINISTRATION = 'ADMINISTRATION',
 }
+
+export function generateMockUserRights(): UserRights {
+  return {
+    refObjectRights: [
+      {
+        refObjectId: 10,
+        permissions: []
+      }
+    ],
+    paymentAccountRights: [
+      {
+        paymentAccountId: 1287,
+        permissions: []
+      },
+      {
+        paymentAccountId: 2565,
+        permissions: []
+      }
+    ],
+    roles: [
+      'WORKSPACE_ADMIN',
+      'WORKSPACE_ADMIN'
+    ],
+    userId: 8
+  };
+}
+
+export function generateMockUsersRights(): UserRights[] {
+  return [
+    {
+      refObjectRights: [
+        {
+          refObjectId: 10,
+          permissions: []
+        }
+      ],
+      paymentAccountRights: [
+        {
+          paymentAccountId: 1287,
+          permissions: []
+        },
+        {
+          paymentAccountId: 2565,
+          permissions: []
+        }
+      ],
+      roles: [
+        'WORKSPACE_ADMIN',
+        'WORKSPACE_ADMIN'
+      ],
+      userId: 8
+    }
+  ];
+}

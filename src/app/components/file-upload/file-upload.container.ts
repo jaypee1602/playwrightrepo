@@ -18,6 +18,7 @@ export class FileUploadContainer implements OnInit, OnDestroy {
   private dialogRef: MatDialogRef<UploadDialogComponent>;
 
   @Input() hasDropzone = false;
+  @Input() disabled: boolean;
 
   constructor(
     private dialogService: MatDialog,
@@ -40,6 +41,10 @@ export class FileUploadContainer implements OnInit, OnDestroy {
   }
 
   openUploadDialog() {
+    if (this.disabled) {
+      return;
+    }
+
     this.dialogRef = this.dialogService.open(UploadDialogComponent, {
       width: '450px',
       panelClass: 'dialog-centered'
@@ -47,9 +52,9 @@ export class FileUploadContainer implements OnInit, OnDestroy {
 
     this.dialogRef.componentInstance.afterUpload.subscribe(({success, updateData, error}) => {
       if (success) {
-        if (updateData.prePaid || updateData.paymentAccountId) {
-          const {infoUnitIds, prePaid, paymentAccountId} = updateData;
-          const saveInfoUnitSubscription = this.infoUnitService.saveInfoUnits(infoUnitIds, {prePaid, paymentAccountId}).subscribe(() =>
+        if (updateData.paid || updateData.paymentAccountId) {
+          const {infoUnitIds, paid, paymentAccountId} = updateData;
+          const saveInfoUnitSubscription = this.infoUnitService.saveInfoUnits(infoUnitIds, {paid, paymentAccountId}).subscribe(() =>
             this.store.dispatch(actions.uploadFilesSuccess({successMessage: 'Uploaded successfully'}))
           );
           this.subscription.add(saveInfoUnitSubscription);

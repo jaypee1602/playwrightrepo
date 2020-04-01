@@ -1,6 +1,6 @@
 import {createAction, props} from '@ngrx/store';
 import {User} from '@app/core/models';
-import {UserRights} from '@app/core/models/userRights.model';
+import {UserRights} from '@app/core/models';
 
 export const UsersLoad = createAction(
   '[Users API] Load Users'
@@ -76,20 +76,6 @@ export const DeleteUserFail = createAction(
   props<{ error: any }>()
 );
 
-export const MyUserLoad = createAction(
-  '[My User API] Load'
-);
-
-export const MyUserLoadSuccess = createAction(
-  '[My User API] Loaded Successfully',
-  props<{ user: User }>()
-);
-
-export const MyUserLoadFail = createAction(
-  '[My User API] Loaded Failed',
-  props<{ error: any }>()
-);
-
 export const UsersActions = {
   UsersLoad,
   UsersLoadSuccess,
@@ -106,7 +92,4 @@ export const UsersActions = {
   DeleteUser,
   DeleteUserSuccess,
   DeleteUserFail,
-  MyUserLoad,
-  MyUserLoadSuccess,
-  MyUserLoadFail
 };

@@ -13,7 +13,7 @@ import {EditAccountDialogComponent} from './edit-account-dialog/edit-account-dia
 import {PaymentAccount} from '@app/core/models';
 
 interface CallbackData {
-  uri: string;
+  webFormUri: string;
   callbackUri: string;
   uriWithCallback: string;
 }
@@ -31,7 +31,6 @@ export class PaymentsComponent implements OnInit, OnDestroy {
   callbackData: CallbackData;
   refObjectId: number;
   loadingBankData = false;
-  accountType = 'bankAccount';
   filterPaymentsValue: {refObjectId: number};
 
   private subscription: Subscription = new Subscription();
@@ -55,10 +54,7 @@ export class PaymentsComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.store.dispatch(PaymentsActions.PaymentsLoad());
-    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => {
-        this.payments = payments.filter(account => account.accountType === this.accountType);
-      })
-    );
+    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => this.payments = payments));
     this.subscription.add(paymentsSubscription);
   }
 
@@ -110,7 +106,7 @@ export class PaymentsComponent implements OnInit, OnDestroy {
         if (errorData.status === 418) {
           this.callbackData = errorData.error;
           const id = errorData.error.callbackUri.split('callback/')[1];
-          const url = `${errorData.error.uri}?redirectUrl=${window.location.href}?id=${id}`;
+          const url = `${errorData.error.webFormUri}?redirectUrl=${window.location.href}?id=${id}`;
           window.open(url, '_self');
         }
       }

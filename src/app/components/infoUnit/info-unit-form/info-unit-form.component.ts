@@ -1,7 +1,7 @@
 import {Component, OnInit, Input, Output, EventEmitter} from '@angular/core';
 import {FormGroup, FormBuilder, FormControl, Validators, FormArray} from '@angular/forms';
-import {Account, InformationUnit, PaymentAccount, Partner, RefObject, PartnerType} from '@app/core/models';
-import {InfoUnitService} from '@app/core/services';
+import {Account, InformationUnit, PaymentAccount, Partner, RefObject, PartnerType, UserRefObjPermissionsEnum} from '@app/core/models';
+import {InfoUnitService, InfoUnitPermissionsService} from '@app/core/services';
 
 @Component({
   selector: 'do-info-unit-form',
@@ -42,11 +42,13 @@ export class InfoUnitFormComponent implements OnInit {
   set informationUnits(infoUnits: InformationUnit[]) {
     if (infoUnits.length > 1) {
       this.isMultipleForm = true;
+      this.handleMultipleUserRights(infoUnits);
       this.createInitialForm();
     } else {
       this.isMultipleForm = false;
       this.createInitialForm();
       this._infoUnit = infoUnits[0];
+      this.handleUserRights(this._infoUnit.refObjectId);
       this.updateForm(infoUnits[0]);
       this.checkInfoUnitStatus(infoUnits[0].status);
       this.totalNetto = null;
@@ -82,7 +84,8 @@ export class InfoUnitFormComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private infoUnitService: InfoUnitService
+    private infoUnitService: InfoUnitService,
+    private infoUnitPermissionsService: InfoUnitPermissionsService
   ) {
   }
 
@@ -102,7 +105,7 @@ export class InfoUnitFormComponent implements OnInit {
       id: [null],
       category: [null, Validators.required],
       refObjectId: [null, Validators.required],
-      prePaid: [null],
+      paid: [null],
       paymentAccountId: [null],
       subCategory: [null],
       status: [null],
@@ -112,8 +115,8 @@ export class InfoUnitFormComponent implements OnInit {
 
     this.formGroup150 = this.fb.group({
       partnerId: [null, Validators.required],
-      creditorId: [null, Validators.required],
-      debtorId: [null, Validators.required],
+      creditorId: [null],
+      debtorId: [null],
       partner: this.fb.group({
         id: [null],
         name: [null, Validators.required],
@@ -498,6 +501,7 @@ export class InfoUnitFormComponent implements OnInit {
   selectRefObject(refObject) {
     this.refObjectName = refObject.name || refObject.firstName + ' ' + refObject.lastName;
     this.onSelectRefObject.emit(refObject.id);
+    this.handleUserRights(refObject.id);
   }
 
   selectPaymentMethod(method) {
@@ -527,11 +531,48 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   checkCategory(category) {
-    return category && category === 'Ausgangsrechnung/Ausgangsrechnung';
+    return category && category === 'OUTGOING_INVOICE';
   }
 
   checkCreditor(category, debtor) {
     return (!category && !debtor) || !this.checkCategory(category);
+  }
+
+  handleUserRights(refObjectId) {
+    this.infoUnitPermissionsService.setUserPermissions(refObjectId);
+  }
+
+  handleMultipleUserRights(infoUnits) {
+    this.infoUnitPermissionsService.setLowestUserPermissions(infoUnits);
+  }
+
+  checkPreAscertainmentRights() {
+    return this.isMultipleForm ?
+      this.infoUnitPermissionsService.checkMultiplePreAscertainmentRights() : this.infoUnitPermissionsService.checkPreAscertainmentRights();
+  }
+
+  checkAscertainmentRights() {
+    return this.isMultipleForm ?
+      this.infoUnitPermissionsService.checkMultipleAscertainmentRights() : this.infoUnitPermissionsService.checkAscertainmentRights();
+  }
+
+  checkValidateRights() {
+    return this.isMultipleForm ?
+      this.infoUnitPermissionsService.checkMultipleValidateRights() : this.infoUnitPermissionsService.checkValidateRights();
+  }
+
+  checkPayRights() {
+    return this.isMultipleForm ?
+      this.infoUnitPermissionsService.checkMultiplePayRights() : this.infoUnitPermissionsService.checkPayRights();
+  }
+
+  checkApprovePaymentsRights() {
+    return this.isMultipleForm ?
+      this.infoUnitPermissionsService.checkMultipleApprovePaymentsRights() : this.infoUnitPermissionsService.checkApprovePaymentsRights();
+  }
+
+  checkRefObjectState() {
+    return this._infoUnit.refObjectId ? this.checkPreAscertainmentRights() : true;
   }
 
 }

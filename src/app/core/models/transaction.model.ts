@@ -81,7 +81,6 @@ export function generateMockTransactions() {
   return [{
     finApiId: 1,
     account: {
-      accountType: 'bankAccount',
       id: 4167,
       uuid: '0164b5e0-1168-4874-b43a-d7e88027f91d',
       created: '2019-10-28',

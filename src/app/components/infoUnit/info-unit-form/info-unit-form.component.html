@@ -26,7 +26,7 @@
               <mat-icon>category</mat-icon>{{formGroup100.get('category').value}}
             </div>
             <div class="summary-item" matTooltip="Bezahlt">
-              <mat-icon>money</mat-icon>{{formGroup100.get('prePaid').value ? 'bezahlt' : 'nicht bezahlt'}}
+              <mat-icon>money</mat-icon>{{formGroup100.get('paid').value ? 'bezahlt' : 'nicht bezahlt'}}
             </div>
           </div>
         </div>
@@ -39,6 +39,7 @@
       </div>
     </mat-expansion-panel-header>
     <do-pre-registration-form
+      [disabled]="checkRefObjectState()"
       [formGroup]="formGroup100"
       (onChangeCost1)="onChangeCost1($event)"
       (onChangeCost2)="onChangeCost2($event)"
@@ -98,6 +99,7 @@
   </mat-expansion-panel>
 
   <mat-expansion-panel
+    *ngIf="checkAscertainmentRights()"
     [expanded]="detailsRegistrationPanelState || isMultipleForm"
     (opened)="detailsRegistrationPanelState = true"
     (closed)="detailsRegistrationPanelState = false">
@@ -172,7 +174,7 @@
       [isLoading]="isLoading"
       (onChangeNetto)="getTotalNetto($event)">
     </do-details-registration-form>
-    <div class="proceed-buttons">
+    <div class="proceed-buttons" *ngIf="checkValidateRights()">
       <button mat-raised-button (click)="proceed(300)" color="primary" [disabled]="_infoUnit.status < 200">
         Erfassung geprüft
       </button>
@@ -182,7 +184,7 @@
     </div>
   </mat-expansion-panel>
 
-  <mat-expansion-panel *ngIf="!isMultipleForm" [hideToggle]="true" class="panel-no-toggle">
+  <mat-expansion-panel *ngIf="checkPayRights() && !isMultipleForm" [hideToggle]="true" class="panel-no-toggle">
     <mat-expansion-panel-header>
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5>Bankdaten</h5>
@@ -195,7 +197,8 @@
                 routerLink="/bank-accounting/pay-info-unit">
           Zur Zahlung
         </button>
-        <button mat-raised-button color="primary" (click)="proceed(600)" [disabled]="_infoUnit.status < 200" style="margin-left: 10px;">
+        <button *ngIf="checkApprovePaymentsRights()" mat-raised-button color="primary" (click)="proceed(600)"
+                [disabled]="_infoUnit.status < 200" style="margin-left: 10px;">
           Freigeben
         </button>
       </mat-panel-title>
