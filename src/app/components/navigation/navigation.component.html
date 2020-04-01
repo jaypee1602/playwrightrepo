@@ -65,7 +65,8 @@
           <a mat-menu-item routerLink="/settings/{{routesList.partners}}" routerLinkActive="active-link">Kreditoren/Debitoren</a>
           <a mat-menu-item routerLink="/settings/{{routesList.payments}}" routerLinkActive="active-link">Zahlungsmittel</a>
           <a mat-menu-item routerLink="/settings/{{routesList.users}}" routerLinkActive="active-link">Nutzer</a>
-          <a mat-menu-item routerLink="/settings/{{routesList.usersRights}}" routerLinkActive="active-link">Nutzerrechte</a>
+          <a mat-menu-item routerLink="/settings/{{routesList.usersRights}}" routerLinkActive="active-link"
+             *ngIf="isUserAdmin$ | async">Nutzerrechte</a>
         </mat-menu>
       </div>
     </mat-toolbar>
