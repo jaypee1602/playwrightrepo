@@ -1,0 +1,13 @@
+<div [formGroup]="formGroup">
+  <mat-form-field>
+    <mat-label>Payment accounts</mat-label>
+    <mat-select formControlName="paymentAccountId"
+                (selectionChange)="selectPaymentMethod($event.value)"
+                [disabled]="_disabled">
+      <mat-option>Keine Auswahl</mat-option>
+      <mat-option *ngFor="let account of _paymentAccounts" [value]="account.id">
+        {{account.name}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>

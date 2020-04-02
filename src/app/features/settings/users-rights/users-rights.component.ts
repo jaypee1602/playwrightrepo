@@ -1,10 +1,12 @@
 import {Component, OnInit} from '@angular/core';
-import {User} from '@app/core/models';
+import {RefObject, User} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {UsersActions, UsersState} from '@app/core/entities/users';
 import {getUsersAll, getUsersRights} from '@app/core/entities';
 import {Subscription} from 'rxjs';
 import {UserPermissionsEnum, UserRefObjPermissionsEnum, UserRights} from '@app/core/models';
+import {ApiService} from '@app/core/services';
+import {FormBuilder, FormGroup} from '@angular/forms';
 
 interface FormattedUsersRights {
   refObjectRights: {[refObjId: number]: {[permission: string]: User[]}};
@@ -19,10 +21,13 @@ interface FormattedUsersRights {
 export class UsersRightsComponent implements OnInit {
   selectedRefObjectId: number;
   selectedPaymentAccountId: number;
+  formGroup: FormGroup;
 
   users: User[];
+  refObjects: RefObject[];
   isUsersLoading = false;
   isRightsLoading = false;
+  isPaymentAccRightsLoading = false;
   private subscription: Subscription = new Subscription();
   arePermissionsChanged = false;
 
@@ -33,7 +38,11 @@ export class UsersRightsComponent implements OnInit {
   originalUsersRights: UserRights[] = [];
 
   refObjectPermissionsList = [
-    {id: UserRefObjPermissionsEnum.READ, name: 'Lesezugriff'},
+    {id: UserRefObjPermissionsEnum.READ, name: 'Read'},
+    {id: UserRefObjPermissionsEnum.WRITE, name: 'Write'},
+    {id: UserRefObjPermissionsEnum.CREATE, name: 'Create'},
+    {id: UserRefObjPermissionsEnum.DELETE, name: 'Delete'},
+    {id: UserRefObjPermissionsEnum.ADMINISTRATION, name: 'Administrate'},
     {id: UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT, name: 'Vorerfassung'},
     {id: UserRefObjPermissionsEnum.INFO_UNIT_ASCERTAINMENT, name: 'Detailerfassung'},
     {id: UserRefObjPermissionsEnum.INFO_UNIT_VALIDATE, name: 'RE-Prüfung'},
@@ -50,10 +59,20 @@ export class UsersRightsComponent implements OnInit {
     {id: UserPermissionsEnum.ADMINISTRATION, name: 'Administrate'},
   ];
 
-  constructor(private store: Store<UsersState>) {}
+  constructor(
+    private store: Store<UsersState>,
+    private apiService: ApiService,
+    private fb: FormBuilder
+  ) {
+    this.formGroup = this.fb.group({
+      refObjectId: [null],
+      paymentAccountId: [null]
+    });
+  }
 
   ngOnInit() {
     this.dispatchUsersLoad();
+    this.apiService.getAllRefObjects().subscribe(data => this.refObjects = data);
 
     const usersSubscription = this.store.select(getUsersAll).subscribe(users => {
       this.users = users;
@@ -93,17 +112,18 @@ export class UsersRightsComponent implements OnInit {
       this.populate(userRight, 'paymentAccountRights');
       this.populate(userRight, 'refObjectRights');
     });
+
   }
-  onPermissionChange(users: User[], permissionId: UserRefObjPermissionsEnum) {
+  onPermissionChange(users: User[], permissionId: UserRefObjPermissionsEnum, type: keyof FormattedUsersRights) {
     this.arePermissionsChanged = true;
-    this.filterOriginalRefObjectRights(permissionId);
-    this.filterOriginalPaymentAccountRights(permissionId);
     users.forEach(user => {
       const foundOriginalUserRights = this.originalUsersRights
         .find(originalUserRights => originalUserRights.userId === user.id);
-
-      if (this.selectedRefObjectId) {
-        delete foundOriginalUserRights.paymentAccountRights;
+      if (type === 'refObjectRights' && this.selectedRefObjectId) {
+        this.filterOriginalRefObjectRights(permissionId);
+        if (!foundOriginalUserRights.refObjectRights) {
+          foundOriginalUserRights.refObjectRights = [];
+        }
         const foundRefObjectRight = foundOriginalUserRights.refObjectRights
           .find(refObjectRight => refObjectRight.refObjectId === this.selectedRefObjectId);
         if (foundRefObjectRight) {
@@ -115,8 +135,11 @@ export class UsersRightsComponent implements OnInit {
         }
       }
 
-      if (this.selectedPaymentAccountId) {
-        delete foundOriginalUserRights.refObjectRights;
+      if (type === 'paymentAccountRights' && this.selectedPaymentAccountId) {
+        this.filterOriginalPaymentAccountRights(permissionId);
+        if (!foundOriginalUserRights.paymentAccountRights) {
+          foundOriginalUserRights.paymentAccountRights = [];
+        }
         const foundPaymentAccountRight = foundOriginalUserRights.paymentAccountRights
           .find(paymentAccountRight => paymentAccountRight.paymentAccountId === this.selectedPaymentAccountId);
         if (foundPaymentAccountRight) {
@@ -143,9 +166,10 @@ export class UsersRightsComponent implements OnInit {
   onSelectPaymentAccount(paymentAccount) {
     this.arePermissionsChanged = false;
     if (paymentAccount && paymentAccount.id && !this.isUsersLoading) {
-      this.dispatchBatchUsersRightsLoad(this.users);
-      this.selectedRefObjectId = null;
+      this.isPaymentAccRightsLoading = true;
       this.selectedPaymentAccountId = paymentAccount.id;
+      // to prevent bug with all tags popups raising
+      setTimeout(() => this.isPaymentAccRightsLoading = false, 200);
     } else {
       this.selectedPaymentAccountId = null;
     }

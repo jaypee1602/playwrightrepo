@@ -332,6 +332,13 @@ export class ApiService {
     );
   }
 
+  getPaymentAccountsOfRefObject(refObjectId) {
+    const params = new HttpParams().append('refObjectId', refObjectId);
+    return this.http.get<any>(environment.api.bankAccountsApi, {params}).pipe(
+      map((data: any) => data.paymentAccounts)
+    );
+  }
+
   getTransactions(bankAccountId, page?, size?) {
     let httpParams = new HttpParams();
     if (page) {

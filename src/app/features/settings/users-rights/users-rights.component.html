@@ -5,30 +5,74 @@
     </div>
     <div class="column-body">
       <div class="first-row-container">
-        <do-ref-object-select-container
-          class="inline-select select-margin"
-          [isEmptyValue]="true"
-          [selectedId]="selectedRefObjectId"
-          (onSelectRefObject)="onSelectRefObject($event)">
-        </do-ref-object-select-container>
-        <do-payment-method-select-container
-          class="inline-select select-margin"
-          [selectedId]="selectedPaymentAccountId"
-          (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
-        ></do-payment-method-select-container>
+        <div class="grid">
+          <do-ref-object-select
+            class="inline-select select-margin"
+            [formGroup]="formGroup"
+            [refObjects]="refObjects"
+            [isEmptyValue]="true" x
+            [selectedId]="selectedRefObjectId"
+            (onSelectRefObject)="onSelectRefObject($event)">
+          </do-ref-object-select>
+        </div>
 
         <button
           [disabled]="!arePermissionsChanged"
-          [className]="!selectedRefObjectId && !selectedPaymentAccountId
-          ? 'hidden' : 'save-btn mat-raised-button mat-button-base mat-primary'"
+          [className]="!selectedRefObjectId ? 'hidden' : 'save-btn mat-raised-button mat-button-base mat-primary'"
           mat-raised-button
           color="primary"
           (click)="onSave()"
         >Speichern
         </button>
       </div>
+      <div class="categories-grid">
+        <div class="category-column">
+          <div class="header">
+            Kategorie
+          </div>
+          <div class="sub-header">
+            Process/Prüfung
+          </div>
+          <div class="categorie-name">
+            One-man
+          </div>
+          <div class="categorie-name">
+            2 Stufig
+          </div>
+          <div class="categorie-name">
+            1 Stufig
+          </div>
+        </div>
+        <div class="rights-column">
+          <div class="header">
+            Alles
+          </div>
+          <div class="sub-header">
+          </div>
+          <div class="categorie-name">
+            <mat-checkbox
+              color="primary">
+            </mat-checkbox>
+          </div>
+          <div class="categorie-name">
+            <mat-checkbox
+              color="primary">
+            </mat-checkbox>
+          </div>
+          <div class="categorie-name">
+            <mat-checkbox
+              color="primary">
+            </mat-checkbox>
+          </div>
+        </div>
+        <div class="plus-column">
+          <button mat-button class="mat-primary mat-button-base">
+            +
+          </button>
+        </div>
+      </div>
 
-      <div class="grid" *ngIf="selectedRefObjectId">
+      <div class="grid">
         <div *ngIf="isRightsLoading; then loadingBlock else contentBlock"></div>
         <ng-template #loadingBlock>
           <div class="loading-spinner">
@@ -50,13 +94,15 @@
                 [displayBy]="'username'"
                 [ngModel]="formattedUsersRights.refObjectRights[selectedRefObjectId] &&
                   formattedUsersRights.refObjectRights[selectedRefObjectId][permission.id]"
-                (ngModelChange)="onPermissionChange($event, permission.id)"
-                [onlyFromAutocomplete]="true">
+                (ngModelChange)="onPermissionChange($event, permission.id, 'refObjectRights')"
+                [onlyFromAutocomplete]="true"
+                [disable]="!selectedRefObjectId">
                 <tag-input-dropdown
                   [identifyBy]="'id'"
                   [displayBy]="'username'"
                   [showDropdownIfEmpty]="true"
-                  [autocompleteItems]="users">
+                  [autocompleteItems]="users"
+                >
                 </tag-input-dropdown>
               </tag-input>
 
@@ -65,15 +111,27 @@
         </ng-template>
       </div>
 
-      <div class="grid" *ngIf="selectedPaymentAccountId">
-        <div *ngIf="isRightsLoading; then loadingBlock else contentBlock"></div>
+      <div class="grid">
+        <do-ref-object-payment-method-select
+          class="inline-select select-margin"
+          [formGroup]="formGroup"
+          [disabled]="!selectedRefObjectId"
+          (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
+          [selectedRefObjectId]="selectedRefObjectId"
+          [selectedId]="selectedPaymentAccountId"
+        >
+        </do-ref-object-payment-method-select>
+      </div>
+
+      <div class="grid">
+        <div *ngIf="isPaymentAccRightsLoading; then loadingBlock else contentBlockPermissionList"></div>
         <ng-template #loadingBlock>
           <div class="loading-spinner">
             <mat-spinner [strokeWidth]="6" [diameter]="120" class="spinner"></mat-spinner>
           </div>
         </ng-template>
 
-        <ng-template #contentBlock>
+        <ng-template #contentBlockPermissionList>
           <div class="grid-row flex">
             <div class="th" *ngFor="let permission of permissionsList">
 
@@ -87,13 +145,15 @@
                 [displayBy]="'username'"
                 [ngModel]="formattedUsersRights.paymentAccountRights[selectedPaymentAccountId] &&
                   formattedUsersRights.paymentAccountRights[selectedPaymentAccountId][permission.id]"
-                (ngModelChange)="onPermissionChange($event, permission.id)"
-                [onlyFromAutocomplete]="true">
+                (ngModelChange)="onPermissionChange($event, permission.id, 'paymentAccountRights')"
+                [onlyFromAutocomplete]="true"
+                [disable]="!(selectedPaymentAccountId)">
                 <tag-input-dropdown
                   [identifyBy]="'id'"
                   [displayBy]="'username'"
                   [showDropdownIfEmpty]="true"
-                  [autocompleteItems]="users">
+                  [autocompleteItems]="users"
+                >
                 </tag-input-dropdown>
               </tag-input>
 

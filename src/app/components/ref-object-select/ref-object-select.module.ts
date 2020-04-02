@@ -21,6 +21,7 @@ import {MatDialogModule} from '@angular/material';
     ButtonModule
   ],
   exports: [
+    RefObjectSelectComponent,
     RefObjectSelectContainer
   ]
 })

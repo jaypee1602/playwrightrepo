@@ -1,16 +1,26 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {UsersRightsComponent} from './users-rights.component';
-import {MatButtonModule, MatIconModule, MatMenuModule, MatProgressSpinnerModule, MatRadioModule, MatSelectModule} from '@angular/material';
+import {
+  MatButtonModule,
+  MatCheckboxModule,
+  MatIconModule,
+  MatMenuModule,
+  MatProgressSpinnerModule,
+  MatRadioModule,
+  MatSelectModule
+} from '@angular/material';
 import {CommonModule} from '@angular/common';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
 import {TagInputModule} from 'ngx-chips';
-import {FormsModule} from '@angular/forms';
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {ButtonModule} from '@app/components/button/button.module';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {RefObjectPaymentMethodSelectModule} from '@app/components/ref-object-payment-method-select/ref-object-payment-method-select.module';
+import {HttpClientModule} from '@angular/common/http';
 
 describe('UsersComponent', () => {
   let component: UsersRightsComponent;
@@ -25,13 +35,17 @@ describe('UsersComponent', () => {
         MatIconModule,
         MatButtonModule,
         MatSelectModule,
+        MatCheckboxModule,
         MatProgressSpinnerModule,
         MatRadioModule,
         RefObjectSelectModule,
+        RefObjectPaymentMethodSelectModule,
         PaymentMethodSelectModule,
         TagInputModule,
         FormsModule,
+        ReactiveFormsModule,
         ButtonModule,
+        HttpClientModule,
         BrowserAnimationsModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
       ]

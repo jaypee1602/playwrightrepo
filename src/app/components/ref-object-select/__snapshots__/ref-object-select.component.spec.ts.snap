@@ -11,7 +11,9 @@ exports[`RefObjectSelectComponent should match snapshot without params 1`] = `
   formGroup={[Function FormGroup]}
   onSelectRefObject={[Function EventEmitter]}
 >
-  
+  <div>
+    
+  </div>
 </do-ref-object-select>
 `;
 
@@ -27,7 +29,7 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
   select={[Function MatSelect]}
 >
   <div
-    class="ng-valid ng-star-inserted ng-touched ng-dirty"
+    class="ng-valid ng-touched ng-dirty"
     ng-reflect-form="[object Object]"
   >
     
