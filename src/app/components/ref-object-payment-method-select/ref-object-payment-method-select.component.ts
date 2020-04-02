@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
-import {PaymentAccountInterface} from '@app/core/models';
+import {PaymentAccount} from '@app/core/models';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
@@ -14,9 +14,9 @@ export class RefObjectPaymentMethodSelectComponent implements OnInit, OnChanges 
   // tslint:disable-next-line:variable-name
   _disabled: boolean;
   // tslint:disable-next-line:variable-name
-  _paymentAccounts: Array<PaymentAccountInterface>;
+  _paymentAccounts: Array<PaymentAccount>;
 
-  @Output() onSelectPaymentAccount = new EventEmitter<PaymentAccountInterface>();
+  @Output() onSelectPaymentAccount = new EventEmitter<PaymentAccount>();
 
   @Input() set disabled(disabled: boolean) {
     this._disabled = disabled;
