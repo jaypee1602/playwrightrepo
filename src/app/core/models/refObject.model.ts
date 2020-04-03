@@ -34,8 +34,8 @@ export interface RefObject {
   firstName?: string;
   lastName?: string;
   address?: Address;
-  parentIds: number[];
-  childrenIds: number[];
+  parentIds?: number[];
+  childrenIds?: number[];
   bookingIds?: number[];
   workspaceId: number;
   paymentAccountIds?: number[];

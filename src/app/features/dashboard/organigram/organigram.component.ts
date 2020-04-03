@@ -39,7 +39,11 @@ export class OrganigramComponent implements OnInit {
   }
 
   getNodes(refObject) {
-    return ({id: `${refObject.id}`, label: refObject.name || `${refObject.firstName} ${refObject.lastName}`, type: refObject.nodeType});
+    return ({
+      id: `${refObject.id}`,
+      label: refObject.name || `${refObject.firstName} ${refObject.lastName ? refObject.lastName : ''}`,
+      type: refObject.nodeType
+    });
   }
 
   ngOnInit() {

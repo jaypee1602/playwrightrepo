@@ -14,13 +14,11 @@ import {
 } from '@angular/material';
 import {NgxGraphModule} from '@swimlane/ngx-graph';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
-import {RefObjectComponent} from '@app/features/settings/refObjects/ref-object/ref-object.component';
 import {ChartComponent} from './chart/chart.component';
 
 @NgModule({
   declarations: [
     RefObjectsComponent,
-    RefObjectComponent,
     ChartComponent
   ],
   imports: [

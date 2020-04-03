@@ -1,6 +1,6 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {EntityState, createEntityAdapter, EntityAdapter, Dictionary} from '@ngrx/entity';
-import {Account, RefObject} from '@app/core/models';
+import {RefObject} from '@app/core/models';
 import {RefObjActions} from './refObjects.actions';
 
 export interface RefObjectsState extends EntityState<RefObject> {
@@ -34,6 +34,7 @@ const reducer = createReducer(
     adapter.removeOne(id, {...state, isLoading: false})
   ),
   on(RefObjActions.loadBookingAccounts, state => ({...state, bookingAccountsLoading: true})),
+  on(RefObjActions.RefObjLoadAfterBatchSaving, state => ({...state, isLoading: true})),
   on(RefObjActions.loadBookingAccountsSuccess, (state, { refObjectId, accounts }) => {
     const entities = {...state.entities};
     if (entities[refObjectId]) {

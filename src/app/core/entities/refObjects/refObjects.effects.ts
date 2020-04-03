@@ -17,7 +17,7 @@ export class RefObjEffects {
 
   createRefObject$ = createEffect(() => this.actions$.pipe(
     ofType(RefObjActions.CreateRefObject),
-    switchMap(({refObject}) => this.apiService.createRefObject(refObject)),
+    mergeMap(({refObject}) => this.apiService.createRefObject(refObject)),
     map(refObject => RefObjActions.CreateRefObjectSuccess({refObject})),
     catchError(error => of(RefObjActions.CreateRefObjectFail({error})))
   ));
@@ -32,13 +32,18 @@ export class RefObjEffects {
 
   updateRefObject$ = createEffect(() => this.actions$.pipe(
     ofType(RefObjActions.UpdateRefObject),
-    switchMap(({refObject}) => this.apiService.updateRefObject(refObject)),
+    mergeMap(({refObject}) => this.apiService.updateRefObject(refObject)),
     map(refObject => RefObjActions.UpdateRefObjectSuccess({refObject})),
     catchError(error => of(RefObjActions.UpdateRefObjectFail({error})))
   ));
 
   loadRefObjectAfterAction$ = createEffect(() => this.actions$.pipe(
-    ofType(RefObjActions.CreateRefObjectSuccess, RefObjActions.DeleteRefObjectSuccess, RefObjActions.UpdateRefObjectSuccess),
+    ofType(
+      RefObjActions.RefObjLoadAfterBatchSaving,
+      RefObjActions.CreateRefObjectSuccess,
+      RefObjActions.DeleteRefObjectSuccess,
+      RefObjActions.UpdateRefObjectSuccess
+    ),
     switchMap(() => this.apiService.getAllRefObjects()),
     map(refObjects => RefObjActions.RefObjLoadSuccess({refObjects})),
     catchError(error => of(RefObjActions.RefObjLoadFail({error}))))
@@ -54,7 +59,7 @@ export class RefObjEffects {
 
   constructor(
     private actions$: Actions,
-    private apiService: ApiService
+    private apiService: ApiService,
   ) {
   }
 

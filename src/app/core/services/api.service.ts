@@ -13,7 +13,6 @@ import {
   Partner,
   Workspace,
   User,
-  NodeTypeIds,
   JournalEntry,
   Account,
   Bank,
@@ -251,7 +250,7 @@ export class ApiService {
 
   getAllRefObjects(): Observable<any> {
     return this.http.get<any>(environment.api.refObjectsApi).pipe(
-      map((data: any) => data.refObjects.filter(refObject => refObject.nodeIdentifier !== NodeTypeIds.RefRoot))
+      map((data: any) => data.refObjects)
     );
   }
 
@@ -263,6 +262,13 @@ export class ApiService {
 
   deleteRefObject(refObjectId: number) {
     return this.http.delete(environment.api.refObjectsApi + '/' + refObjectId);
+  }
+
+  saveBatchRefObjects(refObjects) {
+    const ids = [...refObjects].map(refObject => {
+      return refObject.id ? this.updateRefObject(refObject) : this.createRefObject(refObject);
+    });
+    return zip(...ids);
   }
 
   getNodeTypes() {
@@ -329,6 +335,13 @@ export class ApiService {
   getPaymentAccounts() {
     return this.http.get<any>(environment.api.bankAccountsApi).pipe(
       map((data: any) => data.bankAccounts)
+    );
+  }
+
+  getPaymentAccountsOfRefObject(refObjectId) {
+    const params = new HttpParams().append('refObjectId', refObjectId);
+    return this.http.get<any>(environment.api.bankAccountsApi, {params}).pipe(
+      map((data: any) => data.paymentAccounts)
     );
   }
 

@@ -92,7 +92,7 @@ button:focus {
     display: flex;
     flex-direction: column;
   }
-  &.no-hidden {
+  &.no-flex {
     flex: none;
   }
 }
@@ -268,7 +268,7 @@ button:focus {
   left: 3px;
   bottom: 3px;
   right: 3px;
-  background: rgba(0, 0, 0, 0.15);
+  background: rgba(0, 0, 0, 0.1);
   z-index: 101;
   display: flex;
   align-items: center;

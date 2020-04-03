@@ -24,6 +24,28 @@
   align-items: center;
 }
 
+.categories-grid {
+  display: grid;
+  grid-template-columns: 20% 20% 20%;
+  .sub-header {
+    color: #9c9c9c;
+    height: 20px;
+    margin-top: 4px;
+    margin-bottom: 16px;
+  }
+  .categorie-name {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    height: 36px;
+  }
+  .plus-column {
+    button {
+      height: 90%;
+      font-size: 36px;
+    }
+  }
+}
+
 .grid {
   font-weight: 300;
   margin: 0 -12px;
