@@ -2,22 +2,95 @@
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <div class="column-head">
       <h4>Bezugsobjekte</h4>
+      <button mat-raised-button
+              class="save-ref-obj-btn"
+              color="primary"
+              (click)="saveRefObjects()"
+              [disabled]="formGroup.pristine || formGroup.invalid || !refObjectsForSave.length ||
+                (isLoading$ | async) || isAction">
+        Save
+      </button>
     </div>
     <div class="column-body">
-      <div class="ref-objects-list">
-        <do-card-view class="ref-object" *ngFor="let refObject of refObjects">
-          <do-ref-object
-            [isLoading]="isLoading$ | async"
-            [refObjectTypes]="refObjectTypes"
-            [refObjects]="refObjects"
-            [refObject]="refObject"
-            (onCreate)="onCreateRefObject($event)"
-            (onUpdate)="onUpdateRefObject($event)"
-            (onDelete)="onDeleteRefObject($event)"
-          ></do-ref-object>
+      <div [formGroup]="formGroup" class="ref-objects-list">
+        <do-card-view
+          class="ref-object"
+          formArrayName="refObjects"
+          *ngFor="let refObject of formData.controls; let i = index;">
+          <div class="row" [formGroupName]="i">
+            <div class="col-sm-6">
+              <mat-form-field class="full-width-field">
+                <mat-label>Node Type</mat-label>
+                <mat-select (selectionChange)="selectRefObjectType($event.value, i)"
+                            [(value)]="refObject.controls.nodeIdentifier.value"
+                            formControlName="nodeIdentifier">
+                  <mat-option *ngFor="let refObjectType of refObjectTypes" [value]="refObjectType.id">
+                    {{refObjectType.label}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <ng-container *ngIf="refObject.controls.nodeIdentifier.value === NodeTypeIds.RefPerson; else fieldName">
+                <div class="row">
+                  <div class="col-sm-6">
+                    <mat-form-field class="full-width-field">
+                      <input matInput
+                             placeholder="First Name"
+                             [value]="refObject.controls.firstName.value || ''" formControlName="firstName">
+                    </mat-form-field>
+                  </div>
+                  <div class="col-sm-6">
+                    <mat-form-field class="full-width-field">
+                      <input matInput
+                             placeholder="Last Name"
+                             [value]="refObject.controls.lastName.value || ''"
+                             formControlName="lastName">
+                    </mat-form-field>
+                  </div>
+                </div>
+              </ng-container>
+
+              <ng-template #fieldName>
+                <mat-form-field class="full-width-field">
+                  <input matInput
+                         placeholder="Name"
+                         [value]="refObject.controls.name.value || ''" formControlName="name">
+                </mat-form-field>
+              </ng-template>
+
+            </div>
+            <div class="col-sm-6">
+              <mat-form-field class="full-width-field">
+                <mat-label>Parents</mat-label>
+                <mat-select [(value)]="refObject.controls.parentIds.value" multiple formControlName="parentIds">
+                  <mat-option
+                    *ngFor="let parent of getInitRefObjectsList(refObject.controls.id.value)"
+                    [value]="parent.id">
+                    {{getName(parent)}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="panel-control-btn">
+            <span
+              [matTooltip]="refObject.controls.bookingIds?.length ? 'Cannot delete booked reference object': 'Delete'">
+              <button mat-icon-button
+                      (click)="deleteRefObjectFormItem(refObject, i)"
+                      [disabled]="refObject.controls.bookingIds?.length">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </span>
+          </div>
         </do-card-view>
       </div>
-      <do-button type="add" (click)="addRefObject()" class="add-ref-object"></do-button>
+      <do-button type="add" (click)="addRefObjectFormItem()" class="add-ref-object"></do-button>
+
+      <div class="loading-shade"
+           [ngClass]="{'no-bg': !formData.controls.length}"
+           *ngIf="(isLoading$ | async) || isAction">
+        <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
+      </div>
     </div>
   </div>
 
@@ -25,7 +98,7 @@
     <div class="column-head">
       <h4>Bezugssystem</h4>
     </div>
-    <div class="column-body">
+    <div class="column-body overflow-hidden">
       <do-chart [chartData]="chartData"></do-chart>
     </div>
   </div>

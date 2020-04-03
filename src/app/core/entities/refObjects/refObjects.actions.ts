@@ -80,10 +80,15 @@ export const loadBookingAccountsFail = createAction(
   props<{ error: any }>()
 );
 
+export const RefObjLoadAfterBatchSaving = createAction(
+  '[RefObjects API] Load RefObjects After Batch RefObjects Saving'
+);
+
 export const RefObjActions = {
   loadBookingAccounts, loadBookingAccountsSuccess, loadBookingAccountsFail,
   RefObjLoad, RefObjLoadSuccess, RefObjLoadFail, RefObjectsUpdate,
   CreateRefObject, CreateRefObjectSuccess, CreateRefObjectFail,
   UpdateRefObject, UpdateRefObjectSuccess, UpdateRefObjectFail,
-  DeleteRefObject, DeleteRefObjectSuccess, DeleteRefObjectFail
+  DeleteRefObject, DeleteRefObjectSuccess, DeleteRefObjectFail,
+  RefObjLoadAfterBatchSaving
 };
