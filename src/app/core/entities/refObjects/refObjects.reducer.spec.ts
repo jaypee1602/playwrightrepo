@@ -172,4 +172,16 @@ describe('RefObject Reducer', () => {
       });
     });
   });
+
+  describe('[RefObjects API] Load RefObjects After Batch RefObjects Saving', () => {
+    it('should toggle isLoading in state', () => {
+      const action = RefObjActions.RefObjLoadAfterBatchSaving();
+      const result = RefObjectsReducer(initialState, action);
+
+      expect(result).toEqual({
+        ...initialState,
+        isLoading: true
+      });
+    });
+  });
 });

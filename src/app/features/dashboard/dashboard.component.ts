@@ -96,7 +96,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   getNodes(refObject) {
-    return ({id: `${refObject.id}`, label: refObject.name || `${refObject.firstName} ${refObject.lastName}`});
+    return ({
+      id: `${refObject.id}`,
+      label: refObject.name || `${refObject.firstName} ${refObject.lastName ? refObject.lastName : ''}`,
+      type: refObject.nodeType
+    });
   }
 
   ngOnInit() {
