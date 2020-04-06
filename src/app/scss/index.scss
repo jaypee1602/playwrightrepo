@@ -57,6 +57,18 @@ button:focus {
   }
 }
 
+.dialog-no-padding {
+  .mat-dialog-container {
+    padding: 0;
+  }
+}
+
+.dialog-visible {
+  .mat-dialog-container {
+    overflow: visible;
+  }
+}
+
 .column {
   display: flex;
   flex-direction: column;

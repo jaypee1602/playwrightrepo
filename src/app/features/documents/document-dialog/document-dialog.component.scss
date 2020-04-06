@@ -1,0 +1,14 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+.close-dialog-btn {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  margin-left: 5px;
+  color: #fff;
+}

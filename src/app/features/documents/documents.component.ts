@@ -6,6 +6,9 @@ import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
 import {getIsLoading} from '@app/features/unifiedProcessView';
 import * as actions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
+import {DocumentDialogComponent} from './document-dialog/document-dialog.component';
+import {MatDialog} from '@angular/material';
+import {ApiService} from '@app/core/services';
 
 @Component({
   selector: 'do-documents',
@@ -24,7 +27,11 @@ export class DocumentsComponent implements OnInit, OnDestroy {
 
   private subscription: Subscription = new Subscription();
 
-  constructor(private store: Store<State>) {
+  constructor(
+    private store: Store<State>,
+    private dialog: MatDialog,
+    private apiService: ApiService
+  ) {
     store.select(getCategoriesAll).subscribe(categories => {
       if (categories.length) {
         this.categories = [...categories];
@@ -38,6 +45,9 @@ export class DocumentsComponent implements OnInit, OnDestroy {
 
     const infoUnitSubscription = this.store.select(getInfoUnitsAll).subscribe(infoUnits => {
       this.informationUnits = infoUnits;
+      if (this.selectedCategory) {
+        this.selectCategory(this.selectedCategory);
+      }
       this.getInfoUnitsCount(infoUnits);
     });
     this.subscription.add(infoUnitSubscription);
@@ -81,6 +91,16 @@ export class DocumentsComponent implements OnInit, OnDestroy {
     this.filteredInfoUnits = category.name === this.allCatName ?
       this.informationUnits :
       this.informationUnits.filter(item => item.category === category.name);
+  }
+
+  onSelectInfoUnit(infoUnit) {
+    const previewFileUrl = infoUnit.fileData && this.apiService.getFileDataStreamUrl(infoUnit.fileData.id);
+    this.dialog.open(DocumentDialogComponent, {
+      width: '900px',
+      height: '90vh',
+      panelClass: ['dialog-centered', 'dialog-no-padding', 'dialog-visible'],
+      data: previewFileUrl
+    });
   }
 
   ngOnDestroy() {
