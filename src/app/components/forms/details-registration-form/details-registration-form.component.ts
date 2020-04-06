@@ -140,7 +140,8 @@ export class DetailsRegistrationFormComponent implements OnInit {
 
   changeUst(value, index) {
     const netto = (this._formGroup.controls.positions as FormArray).at(index).get('netto').value;
-    this.setValue('betrag', (+value + (netto || 0)), index);
+    const betrag = +(+value + (netto || 0)).toFixed(2);
+    this.setValue('betrag', betrag, index);
   }
 
   changeNetto(netto, index) {
@@ -151,7 +152,8 @@ export class DetailsRegistrationFormComponent implements OnInit {
       ust = +(netto * taxRate.value).toFixed(2);
       this.setValue('ust', ust, index);
     }
-    this.setValue('betrag', ((+netto || 0) + (ust || 0)), index);
+    const betrag = +((+netto || 0) + (ust || 0)).toFixed(2);
+    this.setValue('betrag', betrag, index);
   }
 
   changeTaxRate(tax, index) {
@@ -162,7 +164,8 @@ export class DetailsRegistrationFormComponent implements OnInit {
     if (netto) {
       const ust = +(netto * (taxRateValue || 0)).toFixed(2);
       this.setValue('ust', ust, index);
-      this.setValue('betrag', netto + ust, index);
+      const betrag = +(netto + ust).toFixed(2);
+      this.setValue('betrag', betrag, index);
     }
     const ustControl = (this._formGroup.controls.positions as FormArray).at(index).get('ust');
     if (tax === 1400 || tax) {
