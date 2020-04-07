@@ -40,7 +40,8 @@
         <do-documents-grid
           *ngIf="!(isLoading$ | async) && filteredInfoUnits.length"
           [informationUnits]="filteredInfoUnits"
-          [refObjects]="refObjects$ | async">
+          [refObjects]="refObjects$ | async"
+          (onSelectInfoUnit)="onSelectInfoUnit($event)">
         </do-documents-grid>
       </div>
     </ng-container>

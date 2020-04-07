@@ -16,6 +16,8 @@ import {PartnersSelectModule} from '@app/components/partners-select/partners-sel
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {ReactiveFormsModule} from '@angular/forms';
+import {FilePreviewModule} from '@app/components/file-preview/file-preview.module';
+import {HttpClientModule} from '@angular/common/http';
 
 describe('DocumentsComponent', () => {
   let component: DocumentsComponent;
@@ -26,6 +28,7 @@ describe('DocumentsComponent', () => {
       declarations: [DocumentsComponent, DocumentsGridComponent],
       imports: [
         ReactiveFormsModule,
+        HttpClientModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         MatIconModule,
         MatFormFieldModule,
@@ -36,7 +39,8 @@ describe('DocumentsComponent', () => {
         ButtonModule,
         CategoriesSelectModule,
         PartnersSelectModule,
-        MatCheckboxModule
+        MatCheckboxModule,
+        FilePreviewModule
       ]
     })
       .compileComponents();
