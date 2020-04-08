@@ -21,6 +21,7 @@ export class CommaToDecimalDirective {
   ];
   @Input() decimal = false;
   inputElement: HTMLInputElement;
+  isPressed = false;
 
   constructor(public el: ElementRef) {
     this.inputElement = el.nativeElement;
@@ -46,11 +47,23 @@ export class CommaToDecimalDirective {
     if (e.key === ' ' || isNaN(Number(e.key))) {
       e.preventDefault();
     }
+    this.countDecimal();
+    this.isPressed = this.inputElement.value.includes('.');
     if (this.decimal && (e.key === ',' || e.key === '.') && this.isPointInsertPossible()) {
       const value = this.inputElement.value;
-      // this.inputElement.value = value + '.0';
       if (value && !this.isAllValueSelected()) {
-        document.execCommand('insertText', false, '.');
+        // inserting text with 'execCommand' doesn't work in Firefox
+        if (document.execCommand('insertText')) {
+          document.execCommand('insertText', false, '.');
+        } else {
+          if (!this.isPressed) {
+            const selectionStart = this.el.nativeElement.selectionStart;
+            const selectionEnd = this.el.nativeElement.selectionEnd;
+            this.el.nativeElement.value = value.substr(0, selectionStart) + '.' + value.substr(selectionEnd);
+            this.el.nativeElement.setSelectionRange(selectionStart + 1, selectionStart + 1);
+          }
+          this.isPressed = true;
+        }
       }
     }
   }
@@ -60,8 +73,12 @@ export class CommaToDecimalDirective {
     if (!this.decimal) {
       return;
     } else {
-      this.decimalCounter = this.inputElement.value.split('.').length - 1;
+      this.countDecimal();
     }
+  }
+
+  countDecimal() {
+    this.decimalCounter = this.inputElement.value.split('.').length - 1;
   }
 
   @HostListener('paste', ['$event'])
