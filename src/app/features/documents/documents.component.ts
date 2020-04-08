@@ -35,7 +35,7 @@ export class DocumentsComponent implements OnInit, OnDestroy {
     store.select(getCategoriesAll).subscribe(categories => {
       if (categories.length) {
         this.categories = [...categories];
-        const allCategoriesItem = {name: this.allCatName};
+        const allCategoriesItem = {name: this.allCatName, label: this.allCatName};
         this.categories.unshift(allCategoriesItem);
       }
     });

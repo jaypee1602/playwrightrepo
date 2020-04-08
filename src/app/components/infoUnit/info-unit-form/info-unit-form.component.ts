@@ -1,7 +1,8 @@
 import {Component, OnInit, Input, Output, EventEmitter} from '@angular/core';
 import {FormGroup, FormBuilder, FormControl, Validators, FormArray} from '@angular/forms';
-import {Account, InformationUnit, PaymentAccount, Partner, RefObject, PartnerType, UserRefObjPermissionsEnum} from '@app/core/models';
+import {Account, InformationUnit, PaymentAccount, Partner, RefObject, PartnerType} from '@app/core/models';
 import {InfoUnitService, InfoUnitPermissionsService} from '@app/core/services';
+import {CATEGORIES_LABELS} from '@app/constants';
 
 @Component({
   selector: 'do-info-unit-form',
@@ -502,6 +503,10 @@ export class InfoUnitFormComponent implements OnInit {
     this.refObjectName = refObject.name || refObject.firstName + ' ' + refObject.lastName;
     this.onSelectRefObject.emit(refObject.id);
     this.handleUserRights(refObject.id);
+  }
+
+  getCategoryLabel(category) {
+    return CATEGORIES_LABELS[category] || '';
   }
 
   selectPaymentMethod(method) {

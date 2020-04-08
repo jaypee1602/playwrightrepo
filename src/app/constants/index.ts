@@ -1,3 +1,4 @@
 export * from './routes.constants';
-export * from './dateFormats.constants';
+export * from './date-formats.constants';
 export * from './user-rights.constants';
+export * from './categories-labels.constants';

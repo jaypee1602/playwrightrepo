@@ -9,7 +9,7 @@
                   formControlName="category">
         <mat-option *ngIf="!multiple">Keine Auswahl</mat-option>
         <mat-option *ngFor="let category of categories" [value]="category.name">
-          {{category.name}}
+          {{category.label}}
         </mat-option>
       </mat-select>
     </mat-form-field>
@@ -20,7 +20,7 @@
       <mat-label>Unterkategorie wählen</mat-label>
       <mat-select (selectionChange)="onSelectSubCat($event.source.value)" formControlName="subCategory">
         <mat-option *ngFor="let subCategory of subCategories" [value]="subCategory.name">
-          {{subCategory.name}}
+          {{subCategory.label}}
         </mat-option>
       </mat-select>
     </mat-form-field>

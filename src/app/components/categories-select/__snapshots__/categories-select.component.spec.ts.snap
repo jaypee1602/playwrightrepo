@@ -67,7 +67,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
                       <span
                         class="ng-tns-c9-1 ng-star-inserted"
                       >
-                        test
+                         
                       </span>
                       
                     </span>
@@ -319,7 +319,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
                       <span
                         class="ng-tns-c5-1 ng-star-inserted"
                       >
-                        test
+                         
                       </span>
                       
                     </span>
