@@ -12,6 +12,14 @@ import {
 } from '@app/constants';
 
 
+const userInfoUnitRights = {
+  INFO_UNIT_PRE_ASCERTAINMENT : 1,
+  INFO_UNIT_ASCERTAINMENT: 2,
+  INFO_UNIT_VALIDATE: 3,
+  INFO_UNIT_APPROVE_PAYMENT: 4,
+  INFO_UNIT_PAY: 5,
+};
+
 @Injectable({
   providedIn: 'root'
 })
@@ -72,30 +80,28 @@ export class InfoUnitPermissionsService {
 
   setLowestUserPermissions(infoUnits) {
 
-    if (infoUnits.some(item => !item.refObjectId)) {
+    if (infoUnits.some(item => !item.refObjectId) || !infoUnits.length) {
       this.lowestPermission$.next(null);
       return;
     }
 
-    const refObjectIds = infoUnits.filter(item => item.refObjectId).map(item => item.refObjectId);
-    if (refObjectIds.length) {
-      this.store.select(getUserRights).subscribe(userRights => {
-        if (userRights) {
-          const filteredRefObjectRights = userRights.refObjectRights.filter(item => refObjectIds.includes(item.refObjectId));
-          const permissions = filteredRefObjectRights.reduce((acc, val) => acc.concat(val.permissions), []);
-          if (permissions.length) {
-            for (const right of RIGHTS_FOR_PRE_ASCERTAINMENT) {
-              if (permissions.includes(right)) {
-                this.lowestPermission$.next(right);
-                break;
-              }
-            }
-          }
-        }
-      });
-    } else {
-      this.lowestPermission$.next(null);
-    }
+    const refObjectIds = [...new Set(infoUnits.filter(item => item.refObjectId).map(item => item.refObjectId))];
+
+    // Searching for the lowest permissions per the highest refObject permissions
+    this.store.select(getUserRights).subscribe(userRights => {
+      if (userRights) {
+        const filteredRefObjectsRights = userRights.refObjectRights.filter(item => refObjectIds.includes(item.refObjectId));
+        const highestPermissionsNumbers = filteredRefObjectsRights.map(item => {
+          const permissionNumber = item.permissions
+            .filter(permission => RIGHTS_FOR_PRE_ASCERTAINMENT.includes(permission))
+            .map(permission => userInfoUnitRights[permission]);
+          return Math.max(...permissionNumber);
+        });
+        const lowestPermissionNumber = Math.min(...highestPermissionsNumbers);
+        const lowestPermission = Object.keys(userInfoUnitRights).find(key => userInfoUnitRights[key] === lowestPermissionNumber);
+        this.lowestPermission$.next(lowestPermission);
+      }
+    });
   }
 
   checkMultiplePreAscertainmentRights() {
