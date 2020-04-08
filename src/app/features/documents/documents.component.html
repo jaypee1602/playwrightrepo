@@ -1,7 +1,7 @@
 <div class="row full-height">
   <div class="col-sm-12 col-md-12 col-lg-12 column">
 
-    <div class="column-head" >
+    <div class="column-head">
       <h4>Meine Dokumente</h4>
     </div>
     <div class="column-body no-hidden no-flex" *ngIf="!(isLoading$ | async)">
@@ -16,7 +16,7 @@
           </div>
           <div class="stack-text">
             <div class="stack-title">
-              {{category.name}}
+              {{category.label}}
             </div>
             <ng-container *ngIf="category.name !== allCatName; else allCatItem">
               <small>
@@ -34,7 +34,7 @@
 
     <ng-container *ngIf="filteredInfoUnits?.length">
       <div class="column-head">
-        <h4>{{selectedCategory?.name}}</h4>
+        <h4>{{selectedCategory?.label}}</h4>
       </div>
       <div class="column-body no-hidden has-table">
         <do-documents-grid

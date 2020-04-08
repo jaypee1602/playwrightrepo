@@ -1,6 +1,7 @@
 export interface Category {
   name?: string;
   subCategories?: Category[];
+  label?: string;
 }
 
 export function generateMockCategories(): Category[] {

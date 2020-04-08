@@ -23,7 +23,7 @@
               <mat-icon>monetization_on</mat-icon>{{cost2?.name}}
             </div>
             <div *ngIf="formGroup100.get('category').value" class="summary-item" matTooltip="Kategorie">
-              <mat-icon>category</mat-icon>{{formGroup100.get('category').value}}
+              <mat-icon>category</mat-icon>{{getCategoryLabel(formGroup100.get('category').value)}}
             </div>
             <div class="summary-item" matTooltip="Bezahlt">
               <mat-icon>money</mat-icon>{{formGroup100.get('paid').value ? 'bezahlt' : 'nicht bezahlt'}}

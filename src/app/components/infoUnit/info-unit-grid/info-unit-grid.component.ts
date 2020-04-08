@@ -8,6 +8,7 @@ import {MatSort} from '@angular/material/sort';
 import {getCreditorsAll, getDebtorsAll} from '@app/core/entities';
 import {UtilsService} from '@app/core/services';
 import {InformationUnit, Partner, RefObject, FilterSelectNames, FilterNames, PartnerType} from '@app/core/models';
+import {CATEGORIES_LABELS} from '@app/constants';
 
 @Component({
   selector: 'do-infounit-grid',
@@ -198,6 +199,10 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   getPartnerName(id, partnerType) {
     return partnerType === PartnerType.creditors ?
       this.utilsService.getPartnerName(id, this.creditors) : this.utilsService.getPartnerName(id, this.debtors);
+  }
+
+  getCategoryLabel(category) {
+    return CATEGORIES_LABELS[category] || '';
   }
 
   stringToDateFormatter(date: string): string {

@@ -117,7 +117,7 @@
           </do-categories-select-container>
         </div>
       </th>
-      <td mat-cell *matCellDef="let element">{{element?.category?.split('/')[0]}} </td>
+      <td mat-cell *matCellDef="let element">{{getCategoryLabel(element?.category)}}</td>
     </ng-container>
 
     <!-- RefObject Column -->

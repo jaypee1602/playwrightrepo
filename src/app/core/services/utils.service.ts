@@ -1,5 +1,6 @@
 import {Injectable} from '@angular/core';
 import moment from 'moment';
+import {CATEGORIES_LABELS} from '@app/constants';
 
 @Injectable({
   providedIn: 'root'
@@ -22,7 +23,8 @@ export class UtilsService {
   getRefObjectName(id, refObjects) {
     if (id) {
       const refObject = refObjects && refObjects.find(item => item.id === id);
-      return refObject ? refObject.name ? refObject.name : refObject.firstName + ' ' + refObject.lastName : null;
+      return refObject ?
+        refObject.name ? refObject.name : refObject.firstName + ' ' + (refObject.lastName ? refObject.lastName : '') : null;
     }
   }
 
@@ -35,6 +37,52 @@ export class UtilsService {
 
   filterArrayByArray(arr, arrFilter) {
     return arr.filter(el => arrFilter.some(item => item.id === el.id));
+  }
+
+  mapCategories(categories) {
+    categories.forEach(category => {
+      switch (category.name) {
+        case 'INCOMING_INVOICE':
+          category.label = CATEGORIES_LABELS.INCOMING_INVOICE;
+          break;
+        case 'OUTGOING_INVOICE':
+          category.label = CATEGORIES_LABELS.OUTGOING_INVOICE;
+          break;
+        case 'CONTRACT':
+          category.label = CATEGORIES_LABELS.CONTRACT;
+          category.subCategories.forEach(subCategory => {
+            switch (subCategory.name) {
+              case 'LEASE_CONTRACT':
+                subCategory.label = CATEGORIES_LABELS.LEASE_CONTRACT;
+                break;
+              case 'SERVICE_CONTRACT':
+                subCategory.label = CATEGORIES_LABELS.SERVICE_CONTRACT;
+                break;
+              case 'PURCHASE_CONTRACT':
+                subCategory.label = CATEGORIES_LABELS.PURCHASE_CONTRACT;
+                break;
+              case 'WORK_CONTRACT':
+                subCategory.label = CATEGORIES_LABELS.WORK_CONTRACT;
+                break;
+              case 'LEASING_CONTRACT':
+                subCategory.label = CATEGORIES_LABELS.LEASING_CONTRACT;
+                break;
+              case 'LOAN_CONTRACT':
+                subCategory.label = CATEGORIES_LABELS.LOAN_CONTRACT;
+                break;
+              case 'OTHER_CONTRACT':
+                subCategory.label = CATEGORIES_LABELS.OTHER_CONTRACT;
+                break;
+              default:
+                subCategory.label = '';
+            }
+          });
+          break;
+        default:
+          category.label = '';
+      }
+    });
+    return categories;
   }
 
   compareObjects(value, other) {

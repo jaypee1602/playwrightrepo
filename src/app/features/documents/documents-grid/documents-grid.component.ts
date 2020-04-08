@@ -8,6 +8,7 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {getCreditorsAll, getDebtorsAll} from '@app/core/entities';
 import {FormControl, FormGroup} from '@angular/forms';
+import {CATEGORIES_LABELS} from '@app/constants';
 
 @Component({
   selector: 'do-documents-grid',
@@ -127,6 +128,10 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
   getPartnerName(id, partnerType) {
     return partnerType === PartnerType.creditors ?
       this.utilsService.getPartnerName(id, this.creditors) : this.utilsService.getPartnerName(id, this.debtors);
+  }
+
+  getCategoryLabel(category) {
+    return CATEGORIES_LABELS[category] || '';
   }
 
   stringToDateFormatter(date: string): string {
