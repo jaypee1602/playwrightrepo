@@ -16,16 +16,17 @@ export class InfoUnitsEffects {
   ) {
   }
 
-  infoUnitUpdate$ = createEffect(() => this.actions$.pipe(
-    ofType(InfoUnitsActions.InfoUnitUpdate),
-    map(({ infoUnit }) => {
-      if (this.isStatusHigherThanAllowedToUser(infoUnit)) {
-        return InfoUnitsActions.InfoUnitStatusBumped({ infoUnit });
-      }
-    }),
-    filter(action => !!action)
-    )
-  );
+  // TODO: uncomment when we would use celebration
+  // infoUnitUpdate$ = createEffect(() => this.actions$.pipe(
+  //   ofType(InfoUnitsActions.InfoUnitUpdate),
+  //   map(({ infoUnit }) => {
+  //     if (this.isStatusHigherThanAllowedToUser(infoUnit)) {
+  //       return InfoUnitsActions.InfoUnitStatusBumped({ infoUnit });
+  //     }
+  //   }),
+  //   filter(action => !!action)
+  //   )
+  // );
 
   @Effect({dispatch: false})
   infoUnitStatusBumped$ = this.actions$.pipe(
