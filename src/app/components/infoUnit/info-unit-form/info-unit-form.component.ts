@@ -327,7 +327,7 @@ export class InfoUnitFormComponent implements OnInit {
 
       let debitPositions;
       const debitPositionLeft = {
-        amount: item.netto,
+        amount: +item.netto.toFixed(2),
         account: item.konto,
         costCenter1: item.costCenter1.id,
         costCenter2: item.costCenter2.id,
@@ -337,7 +337,7 @@ export class InfoUnitFormComponent implements OnInit {
       };
       if (item.taxRate && item.taxRate.account) {
         const debitPositionRight = {
-          amount: item.ust,
+          amount: +item.ust.toFixed(2),
           account: item.taxRate.account,
           costCenter1: item.costCenter1.id,
           costCenter2: item.costCenter2.id,
