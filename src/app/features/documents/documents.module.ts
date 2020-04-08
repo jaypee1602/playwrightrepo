@@ -2,7 +2,7 @@ import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {DocumentsComponent} from './documents.component';
 import {
-  MatButtonModule, MatDatepickerModule,
+  MatButtonModule, MatDatepickerModule, MatDialogModule,
   MatIconModule,
   MatInputModule,
   MatProgressSpinnerModule,
@@ -17,9 +17,12 @@ import {PartnersSelectModule} from '@app/components/partners-select/partners-sel
 import {ButtonModule} from '@app/components/button/button.module';
 import {ReactiveFormsModule} from '@angular/forms';
 import {DirectivesModule} from '@app/core/directives/directives.module';
+import {DocumentDialogComponent} from './document-dialog/document-dialog.component';
+import {FilePreviewModule} from '@app/components/file-preview/file-preview.module';
 
 @NgModule({
-  declarations: [DocumentsComponent, DocumentsGridComponent],
+  declarations: [DocumentsComponent, DocumentsGridComponent, DocumentDialogComponent],
+  entryComponents: [DocumentDialogComponent],
   imports: [
     CommonModule,
     ReactiveFormsModule,
@@ -31,11 +34,13 @@ import {DirectivesModule} from '@app/core/directives/directives.module';
     MatSortModule,
     MatProgressSpinnerModule,
     MatDatepickerModule,
+    MatDialogModule,
     DirectivesModule,
     CategoriesSelectModule,
     RefObjectSelectModule,
     PartnersSelectModule,
-    ButtonModule
+    ButtonModule,
+    FilePreviewModule
   ]
 })
 export class DocumentsModule {

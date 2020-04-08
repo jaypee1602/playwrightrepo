@@ -1,6 +1,6 @@
-import {Component, Input, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
-import {FilterSelectNames, Partner, RefObject, PartnerType, FilterNames} from '@app/core/models';
+import {FilterSelectNames, Partner, RefObject, PartnerType, FilterNames, InformationUnit} from '@app/core/models';
 import {Subject, Subscription} from 'rxjs';
 import {MatSort, MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
@@ -8,6 +8,7 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {getCreditorsAll, getDebtorsAll} from '@app/core/entities';
 import {FormControl, FormGroup} from '@angular/forms';
+import {CATEGORIES_LABELS} from '@app/constants';
 
 @Component({
   selector: 'do-documents-grid',
@@ -17,7 +18,7 @@ import {FormControl, FormGroup} from '@angular/forms';
 export class DocumentsGridComponent implements OnInit, OnDestroy {
 
   dataSource: any;
-  displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId'];
+  displayedColumns = ['status', 'previewColumn', 'created', 'partnerId', 'category', 'refObjectId'];
   selection = new SelectionModel<any>(true, []);
   partners: Partner[];
   creditors: Partner[] = [];
@@ -60,6 +61,7 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
     }
   }
 
+  @Output() onSelectInfoUnit = new EventEmitter();
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor(
@@ -128,6 +130,10 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
       this.utilsService.getPartnerName(id, this.creditors) : this.utilsService.getPartnerName(id, this.debtors);
   }
 
+  getCategoryLabel(category) {
+    return CATEGORIES_LABELS[category] || '';
+  }
+
   stringToDateFormatter(date: string): string {
     return this.utilsService.stringToDateFormatter(date);
   }
@@ -155,6 +161,10 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
     this.filterValues.fromDate = null;
     this.filterValues.toDate = null;
     this.dataSource.filter = this.filterValues;
+  }
+
+  selectInfoUnit(infoUnit: InformationUnit) {
+    this.onSelectInfoUnit.emit(infoUnit);
   }
 
   ngOnDestroy() {
