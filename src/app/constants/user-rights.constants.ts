@@ -34,4 +34,4 @@ export const RIGHTS_FOR_PAY = [
   UserRefObjPermissionsEnum.INFO_UNIT_PAY
 ];
 
-export const USER_ADMIN = 'USER_ADMIN';
+export const USER_ADMIN = 'ROLE_USER_ADMIN';
