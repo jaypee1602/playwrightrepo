@@ -51,6 +51,8 @@ const unifiedProcessViewReducer = createReducer(
         ...state,
         journalEntries: newJournalEntries
       };
+    } else if (state.journalEntries.length !== journalEntries.length) {
+      return  { ...state, journalEntries };
     }
     return {...state};
   }
