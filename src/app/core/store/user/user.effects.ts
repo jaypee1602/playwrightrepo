@@ -1,7 +1,7 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import * as UserActions from './user.actions';
-import {map, catchError, exhaustMap, switchMap} from 'rxjs/operators';
+import {map, catchError, switchMap} from 'rxjs/operators';
 import {ApiService} from '@app/core/services/api.service';
 import {of} from 'rxjs';
 import {UserRights} from '@app/core/models';
@@ -12,7 +12,7 @@ export class UserEffects {
 
   loadMyUser$ = createEffect(() => this.actions$.pipe(
     ofType(UserActions.MyUserLoad),
-    exhaustMap(() => this.apiService.getMyUser()),
+    switchMap(() => this.apiService.getMyUser()),
     map(user => UserActions.MyUserLoadSuccess({user})),
     catchError(error => of(UserActions.MyUserLoadFail({error})))
   ));

@@ -80,7 +80,7 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
                     <span
                       class="ng-tns-c16-1 ng-star-inserted"
                     >
-                      undefined undefined
+                      undefined
                     </span>
                     
                   </span>

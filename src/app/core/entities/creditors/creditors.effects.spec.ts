@@ -93,7 +93,7 @@ describe('CreditorsEffects', () => {
 
       actions$ = hot('-a', {a: action});
       const response = cold('-#|', {}, error);
-      const expected = cold('--(b|)', {b: outcome});
+      const expected = cold('--b', {b: outcome});
       apiService.upsertCreditor = jest.fn(() => response);
 
       expect(effects.upsertCreditor$).toBeObservable(expected);

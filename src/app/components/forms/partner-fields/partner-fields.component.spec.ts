@@ -2,7 +2,7 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {PartnerFieldsComponent} from './partner-fields.component';
 import {ReactiveFormsModule} from '@angular/forms';
-import {MatInputModule} from '@angular/material';
+import {MatIconModule, MatInputModule, MatSelectModule, MatTooltipModule} from '@angular/material';
 
 describe('PartnerFieldsComponent', () => {
   let component: PartnerFieldsComponent;
@@ -13,7 +13,10 @@ describe('PartnerFieldsComponent', () => {
       declarations: [PartnerFieldsComponent],
       imports: [
         ReactiveFormsModule,
-        MatInputModule
+        MatInputModule,
+        MatSelectModule,
+        MatTooltipModule,
+        MatIconModule
       ]
     })
       .compileComponents();
