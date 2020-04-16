@@ -17,9 +17,10 @@ export class CreditorsEffects {
 
   upsertCreditor$ = createEffect(() => this.actions$.pipe(
     ofType(CreditorsActions.UpsertCreditor),
-    switchMap(({partner}) => this.apiService.upsertCreditor(partner)),
-    map(partner => CreditorsActions.UpsertCreditorSuccess({partner})),
-    catchError(error => of(CreditorsActions.UpsertCreditorFail({error})))
+    switchMap(({partner}) => this.apiService.upsertCreditor(partner).pipe(
+      map(creditor => CreditorsActions.UpsertCreditorSuccess({partner: creditor})),
+      catchError(error => of(CreditorsActions.UpsertCreditorFail({error})))
+    ))
   ));
 
   deleteCreditor$ = createEffect(() => this.actions$.pipe(

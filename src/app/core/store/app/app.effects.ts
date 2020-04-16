@@ -58,8 +58,8 @@ export class AppEffects {
     ofType(
       FileUploadActions.uploadFilesFail,
       EntityActions.CreditorsActions.UpsertCreditorFail,
-      EntityActions.CreditorsActions.UpsertCreditorFail,
-      EntityActions.DebtorsActions.DeleteDebtorFail,
+      EntityActions.CreditorsActions.DeleteCreditorFail,
+      EntityActions.DebtorsActions.UpsertDebtorFail,
       EntityActions.DebtorsActions.DeleteDebtorFail,
       BankAccountingActions.createMatchingFail,
       InfoUnitCommentActions.infoUnitCommentAddError,

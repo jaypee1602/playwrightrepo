@@ -21,12 +21,20 @@ export class PartnerFieldsContainer implements OnInit, OnDestroy {
 
   @Input() set partnerType(type: PartnerType) {
     this._partnerType = type;
-    this.checkNameExistOnCategoryCahnge();
+    this.checkNameExistOnCategoryChange();
   }
 
   @Input() set formGroup(formGroup: FormGroup) {
     this.form = formGroup;
     this.checkNameExistOnTyping();
+  }
+
+  @Output() onChangeName = new EventEmitter<boolean>();
+
+  constructor(private store: Store<State>) {
+  }
+
+  ngOnInit() {
   }
 
   checkNameExistOnTyping() {
@@ -47,7 +55,7 @@ export class PartnerFieldsContainer implements OnInit, OnDestroy {
     this.subscription.add(nameExistsSubscription);
   }
 
-  checkNameExistOnCategoryCahnge() {
+  checkNameExistOnCategoryChange() {
     if (this.form) {
       const name = this.form.controls.name.value;
       const id = this.form.controls.id.value;
@@ -58,14 +66,6 @@ export class PartnerFieldsContainer implements OnInit, OnDestroy {
         this.onChangeName.emit(result);
       });
     }
-  }
-
-  @Output() onChangeName = new EventEmitter<boolean>();
-
-  constructor(private store: Store<State>) {
-  }
-
-  ngOnInit() {
   }
 
   ngOnDestroy() {

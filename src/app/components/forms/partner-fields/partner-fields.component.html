@@ -1,4 +1,4 @@
-<div *ngIf="formGroup" [formGroup]="formGroup" class="grid-sm">
+<div *ngIf="_formGroup" [formGroup]="_formGroup" class="grid-sm">
   <div class="row">
     <mat-form-field class="full-width-field col-sm-6">
       <input formControlName="name" matInput placeholder="Name*" class="input-name">
@@ -17,7 +17,7 @@
     </mat-form-field>
   </div>
 
-  <div [formGroup]="formGroup.controls.address" class="row">
+  <div [formGroup]="_formGroup.controls.address" class="row">
     <mat-form-field class="full-width-field col-sm-6">
       <input formControlName="country" matInput placeholder="Land">
     </mat-form-field>
@@ -42,6 +42,35 @@
       <input formControlName="addressLine2" matInput placeholder="Adresszusatz">
     </mat-form-field>
   </div>
+
+  <ng-container *ngIf="_formGroup.controls.bankConnections">
+    <div class="row" formArrayName="bankConnections" *ngFor="let bankConnection of _formGroup.controls.bankConnections.controls; index as i">
+      <div [formGroupName]="i" class="col-sm-6 iban-col">
+        <mat-form-field class="iban-field">
+          <input formControlName="iban" matInput placeholder="IBAN" [value]="bankConnection.controls.iban.value">
+        </mat-form-field>
+        <mat-icon *ngIf="_formGroup.controls.bankConnections.controls.length > 1"
+                  (click)="removeIbanFormItem(i)" class="icon-btn remove-btn" matTooltip="Remove">
+          close
+        </mat-icon>
+      </div>
+    </div>
+
+    <div class="row" *ngIf="checkConnections(_formGroup.controls.bankConnections.value)">
+      <mat-form-field class="full-width-field col-sm-6">
+        <mat-label>Bevorzugte Bankverbindung</mat-label>
+        <mat-select [value]="_formGroup.controls.preferredIban.value" formControlName="preferredIban">
+          <mat-option *ngFor="let connection of filterConnections(_formGroup.controls.bankConnections.value)" [value]="connection.iban">
+            {{connection.iban}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <mat-icon (click)="addIbanFormItem()" class="icon-btn add-btn" matTooltip="Add IBAN">
+      add
+    </mat-icon>
+  </ng-container>
 </div>
 
 <div class="error-msg" *ngIf="isNameExist">
