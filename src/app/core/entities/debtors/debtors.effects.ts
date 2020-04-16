@@ -17,9 +17,10 @@ export class DebtorsEffects {
 
   upsertDebtor$ = createEffect(() => this.actions$.pipe(
     ofType(DebtorsActions.UpsertDebtor),
-    switchMap(({partner}) => this.apiService.upsertDebtor(partner)),
-    map(partner => DebtorsActions.UpsertDebtorSuccess({partner})),
-    catchError(error => of(DebtorsActions.UpsertDebtorFail({error})))
+    switchMap(({partner}) => this.apiService.upsertDebtor(partner).pipe(
+      map(debtor => DebtorsActions.UpsertDebtorSuccess({partner: debtor})),
+      catchError(error => of(DebtorsActions.UpsertDebtorFail({error})))
+    )),
   ));
 
   deleteDebtor$ = createEffect(() => this.actions$.pipe(

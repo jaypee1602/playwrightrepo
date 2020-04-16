@@ -3,7 +3,7 @@ import {CommonModule} from '@angular/common';
 import {ReactiveFormsModule} from '@angular/forms';
 import {PartnerFieldsContainer} from '@app/components/forms/partner-fields/partner-fields.container';
 import {PartnerFieldsComponent} from '@app/components/forms/partner-fields/partner-fields.component';
-import {MatInputModule} from '@angular/material';
+import {MatIconModule, MatInputModule, MatSelectModule, MatTooltipModule} from '@angular/material';
 
 @NgModule({
   declarations: [
@@ -13,7 +13,10 @@ import {MatInputModule} from '@angular/material';
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    MatInputModule
+    MatInputModule,
+    MatSelectModule,
+    MatTooltipModule,
+    MatIconModule
   ],
   exports: [
     PartnerFieldsContainer,

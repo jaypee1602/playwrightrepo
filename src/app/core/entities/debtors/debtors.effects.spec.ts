@@ -93,7 +93,7 @@ describe('DebtorsEffects', () => {
 
       actions$ = hot('-a', {a: action});
       const response = cold('-#|', {}, error);
-      const expected = cold('--(b|)', {b: outcome});
+      const expected = cold('--b', {b: outcome});
       apiService.upsertDebtor = jest.fn(() => response);
 
       expect(effects.upsertDebtor$).toBeObservable(expected);
