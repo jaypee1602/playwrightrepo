@@ -1,11 +1,12 @@
-import {Component, EventEmitter, Input, Output, OnInit} from '@angular/core';
+import {Component, EventEmitter, Input, Output, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FormGroup} from '@angular/forms';
 import {Category, PaymentAccount, RefObject} from '@app/core/models';
 
 @Component({
   selector: 'do-pre-registration-form',
   templateUrl: './pre-registration-form.component.html',
-  styleUrls: ['./pre-registration-form.component.scss']
+  styleUrls: ['./pre-registration-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PreRegistrationFormComponent implements OnInit {
 
@@ -50,7 +51,7 @@ export class PreRegistrationFormComponent implements OnInit {
 
   setRefObjectState(state) {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
-    setTimeout(() => this.formGroup.controls.refObjectId[state](), 10);
+    setTimeout(() => this.formGroup.controls.refObjectId[state](), 40);
   }
 
 }
