@@ -29,13 +29,13 @@ export class AppEffects {
     ])
   ));
 
-  appLoadRefObject$ = createEffect(() => this.actions$.pipe(
-    ofType(WorkspaceActions.loadWorkspaceSuccess),
-    map(() => EntityActions.RefObjActions.RefObjLoad())));
-
   appLoadUserRights$ = createEffect(() => this.actions$.pipe(
     ofType(UserActions.MyUserLoadSuccess),
     map(({user}) => UserActions.UserRightsLoad({user}))));
+
+  appLoadRefObject$ = createEffect(() => this.actions$.pipe(
+    ofType(UserActions.MyUserLoadSuccess),
+    map(() => EntityActions.RefObjActions.RefObjLoad())));
 
   appLoadBookingAccounts$ = createEffect(() => this.actions$.pipe(
     ofType(RefObjActions.RefObjLoadSuccess),

@@ -74,9 +74,9 @@ describe('AppEffects', () => {
 
   describe('appLoadRefObject', () => {
     it('should dispatch a RefObjLoad action', (done: any) => {
-      const workspace: Workspace = generateMockWorkspace();
+      const user: User = generateMockUser();
 
-      const action = loadWorkspaceSuccess({workspace});
+      const action = MyUserLoadSuccess({user});
       const expectedAction = RefObjLoad();
 
       actions$ = of(action);
