@@ -3,6 +3,7 @@ import {FormGroup, FormBuilder, FormControl, Validators, FormArray} from '@angul
 import {Account, InformationUnit, PaymentAccount, Partner, RefObject, PartnerType} from '@app/core/models';
 import {InfoUnitService, InfoUnitPermissionsService} from '@app/core/services';
 import {CATEGORIES_LABELS} from '@app/constants';
+import Debounce from 'debounce-decorator';
 
 @Component({
   selector: 'do-info-unit-form',
@@ -45,6 +46,26 @@ export class InfoUnitFormComponent implements OnInit {
       this.isMultipleForm = true;
       this.handleMultipleUserRights(infoUnits);
       this.createInitialForm();
+      const refObjectId = this.detectCommonRefObjects(infoUnits);
+      const partnerId = this.detectCommonPartnerId(infoUnits);
+
+      if (refObjectId) {
+        // setTimeout to get rid of "expression has changed" error
+        setTimeout(() => {
+          this.formGroup100.patchValue({ refObjectId });
+        }, 40);
+      }
+
+      if (partnerId) {
+        // setTimeout to get rid of "expression has changed" error
+        setTimeout(() => {
+          this.formGroup150.patchValue({
+            partnerId,
+            creditorId: infoUnits[0].creditorId,
+            debtorId: infoUnits[0].debtorId
+          });
+        }, 40);
+      }
     } else {
       this.isMultipleForm = false;
       this.createInitialForm();
@@ -101,6 +122,20 @@ export class InfoUnitFormComponent implements OnInit {
     this.cost2 = cost;
   }
 
+  createBlankForm200() {
+    return this.fb.group({
+      billNumber: [null],
+      bookingDate: [null],
+      serviceDateStart: [null, Validators.required],
+      serviceDateEnd: [null],
+      refObjectId: [null],
+      currency: ['EUR', Validators.required],
+      positions: this.fb.array([
+        this.position
+      ])
+    });
+  }
+
   createInitialForm() {
     this.formGroup100 = this.fb.group({
       id: [null],
@@ -135,17 +170,7 @@ export class InfoUnitFormComponent implements OnInit {
       })
     });
 
-    this.formGroup200 = this.fb.group({
-      billNumber: [null],
-      bookingDate: [null],
-      serviceDateStart: [null, Validators.required],
-      serviceDateEnd: [null],
-      refObjectId: [null],
-      currency: ['EUR', Validators.required],
-      positions: this.fb.array([
-        this.position
-      ])
-    });
+    this.formGroup200 = this.createBlankForm200();
   }
 
   get position() {
@@ -171,8 +196,27 @@ export class InfoUnitFormComponent implements OnInit {
     });
   }
 
+  private detectCommonRefObjects(iuArray: InformationUnit[] = []) {
+    return iuArray.reduce((acc, item) => {
+      return acc > -1 && acc === item.refObjectId ? acc :  null;
+    }, iuArray[0].refObjectId);
+  }
+
+  private detectCommonPartnerId(iuArray: InformationUnit[] = []) {
+    const infoUnitsCopy = iuArray.map(infoUnit => {
+      const copy = {...infoUnit};
+      copy.partnerId = copy.creditorId ? copy.creditorId : copy.debtorId;
+      return copy;
+    });
+
+    return infoUnitsCopy.reduce((acc, item) => {
+      return acc > -1 && acc === item.partnerId ? acc :  null;
+    }, infoUnitsCopy[0].partnerId);
+  }
+
+  @Debounce(50)
   updateForm(iu) {
-    const infoUnit = iu;
+    const infoUnit = {...iu};
     infoUnit.partnerId = infoUnit.creditorId ? infoUnit.creditorId : infoUnit.debtorId;
     this.formGroup100.patchValue(infoUnit);
     this.formGroup150.patchValue(infoUnit);
@@ -231,16 +275,18 @@ export class InfoUnitFormComponent implements OnInit {
       if (this.formGroup150.valid) {
         return this.getJournalEntriesFormData();
       }
+      // creating blank journalEntry to store nothing if a partner not selected
+      return this.getJournalEntriesFormData(this.createBlankForm200());
     } else {
       return this.getJournalEntriesFormData();
     }
   }
 
-  getJournalEntriesFormData() {
+  getJournalEntriesFormData(sourceForm = this.formGroup200) {
     const partnerId = this.formGroup150.get('partnerId').value;
     return {
-      value: this.getAccountingData(this.formGroup200.value, partnerId),
-      isFormChanged: this.formGroup200.dirty,
+      value: this.getAccountingData(sourceForm.value, partnerId),
+      isFormChanged: sourceForm.dirty,
     };
   }
 
@@ -252,6 +298,7 @@ export class InfoUnitFormComponent implements OnInit {
     };
   }
 
+  @Debounce(50)
   setCopyDetailsForm(form) {
     this.formGroup200.patchValue(form);
     if (!form.positions) {
@@ -312,7 +359,7 @@ export class InfoUnitFormComponent implements OnInit {
     });
   }
 
-  getAccountingData(form, partnerAccount) {
+  getAccountingData(form, partnerAccount = null) {
     const {bookingDate, serviceDateStart, serviceDateEnd, currency, refObjectId, positions} = form;
     const journalEntries = [];
     positions.forEach(item => {
@@ -328,7 +375,7 @@ export class InfoUnitFormComponent implements OnInit {
 
       let debitPositions;
       const debitPositionLeft = {
-        amount: item.netto && +item.netto.toFixed(2),
+        amount: item.netto ? +item.netto.toFixed(2) : null,
         account: item.konto,
         costCenter1: item.costCenter1.id,
         costCenter2: item.costCenter2.id,

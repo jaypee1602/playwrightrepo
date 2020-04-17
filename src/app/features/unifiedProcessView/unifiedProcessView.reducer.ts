@@ -1,6 +1,5 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import * as actions from './unifiedProcessView.actions';
-import {Account} from '@app/core/models';
 
 export interface UnifiedProcessViewState {
   selectedInfoUnitId: number;
@@ -51,6 +50,10 @@ const unifiedProcessViewReducer = createReducer(
         ...state,
         journalEntries: newJournalEntries
       };
+    } else if (state.journalEntries.length !== journalEntries.length) {
+      return  { ...state, journalEntries };
+    } else if (state.selectedMultipleInfoUnitIds.length > 1) {
+      return  { ...state, journalEntries };
     }
     return {...state};
   }

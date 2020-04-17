@@ -2,7 +2,7 @@ import {Injectable} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {ApiService} from '@app/core/services/api.service';
-import {share, concatMap} from 'rxjs/operators';
+import {share, concatMap, switchMap, tap} from 'rxjs/operators';
 import {InfoUnitsActions} from '@app/core/entities/infoUnits';
 import * as unifiedProcessViewActions from '@app//features/unifiedProcessView/unifiedProcessView.actions';
 import {getCopyDetailsForm} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
@@ -38,10 +38,10 @@ export class InfoUnitService {
     this.handlePartnerType(partner, infoUnit);
     if (partner.value.name && !partner.value.id && !isPartnerNameExist) {
       return partner.isDebtor ?
-        this.createDebtor(infoUnit, partner, journalEntries) : this.createCreditor(infoUnit, partner, journalEntries);
+        this.createDebtor(infoUnit, partner, journalEntries, status) : this.createCreditor(infoUnit, partner, journalEntries, status);
     } else if (partner.value.id && partner.isFormChanged) {
       return partner.isDebtor ?
-        this.updateDebtor(infoUnit, partner, journalEntries) : this.updateCreditor(infoUnit, partner, journalEntries);
+        this.updateDebtor(infoUnit, partner, journalEntries, status) : this.updateCreditor(infoUnit, partner, journalEntries, status);
     } else {
       return this.handleJournalEntries(infoUnit, journalEntries, partner.value.id, status);
     }
@@ -51,11 +51,13 @@ export class InfoUnitService {
     const partnerIdObj = isDebtor ? {debtorId: partnerId} : {creditorId: partnerId};
     if (status === 200 && ((journalEntries.isFormChanged && (infoUnit.refObjectId === journalEntries.value[0].refObjectId)) ||
       (infoUnit.refObjectId !== journalEntries.value[0].refObjectId))) {
+
       const filteredJournalEntries = journalEntries.value.filter(item => item.debitPositions[0].account && item.debitPositions[0].amount);
       filteredJournalEntries.forEach(item => {
         item.creditPositions[0].account = partnerId;
         item.refObjectId = infoUnit.refObjectId;
       });
+
       const journalEntryIds = filteredJournalEntries.filter(item => item.id).map(item => item.id);
       if (journalEntryIds && journalEntryIds.length) {
         return this.deleteJournalEntries(journalEntryIds).pipe(
@@ -121,9 +123,9 @@ export class InfoUnitService {
     return this._copyDetailsForm;
   }
 
-  createCreditor(infoUnit, partner, journalEntries) {
+  createCreditor(infoUnit, partner, journalEntries, status) {
     return this.apiService.createCreditor(partner.value).pipe(
-      concatMap(result => {
+      switchMap(result => {
           this.store.dispatch(CreditorsActions.UpsertCreditorSuccess({partner: result}));
           return this.handleJournalEntries(infoUnit, journalEntries, result.id, status, partner.isDebtor);
         }
@@ -131,9 +133,9 @@ export class InfoUnitService {
     );
   }
 
-  createDebtor(infoUnit, partner, journalEntries) {
+  createDebtor(infoUnit, partner, journalEntries, status) {
     return this.apiService.createDebtor(partner.value).pipe(
-      concatMap(result => {
+      switchMap(result => {
           this.store.dispatch(DebtorsActions.UpsertDebtorSuccess({partner: result}));
           return this.handleJournalEntries(infoUnit, journalEntries, result.id, status, partner.isDebtor);
         }
@@ -141,9 +143,9 @@ export class InfoUnitService {
     );
   }
 
-  updateCreditor(infoUnit, partner, journalEntries) {
+  updateCreditor(infoUnit, partner, journalEntries, status) {
     return this.apiService.updateCreditor(partner.value).pipe(
-      concatMap(result => {
+      switchMap(result => {
           this.store.dispatch(CreditorsActions.UpsertCreditorSuccess({partner: result}));
           return this.handleJournalEntries(infoUnit, journalEntries, partner.value.id, status, partner.isDebtor);
         }
@@ -151,11 +153,11 @@ export class InfoUnitService {
     );
   }
 
-  updateDebtor(infoUnit, partner, journalEntries) {
+  updateDebtor(infoUnit, partner, journalEntrie, status) {
     return this.apiService.updateDebtor(partner.value).pipe(
-      concatMap(result => {
+      switchMap(result => {
           this.store.dispatch(DebtorsActions.UpsertDebtorSuccess({partner: result}));
-          return this.handleJournalEntries(infoUnit, journalEntries, partner.value.id, status, partner.isDebtor);
+          return this.handleJournalEntries(infoUnit, journalEntrie, partner.value.id, status, partner.isDebtor);
         }
       )
     );
