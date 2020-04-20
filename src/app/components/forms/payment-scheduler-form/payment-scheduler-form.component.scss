@@ -1,0 +1,25 @@
+:host {
+  .mat-divider {
+    margin: 20px 0;
+    border-top-width: 2px;
+    border-top-color: #b0b2b5;
+    position: relative;
+  }
+  .row {
+    mat-button-toggle-group {
+      margin-bottom: 1em;
+    }
+  }
+
+  .form-switch {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    padding-top: 0;
+  }
+
+  .before-label {
+    padding-right: .5em;
+  }
+}

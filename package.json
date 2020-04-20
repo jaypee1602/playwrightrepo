@@ -49,6 +49,7 @@
     "ngx-bootstrap": "^5.2.0",
     "ngx-chips": "^2.1.0",
     "ngx-drag-drop": "^2.0.0",
+    "rrule": "^2.6.4",
     "rxjs": "~6.4.0",
     "tslib": "^1.9.0",
     "vanilla-text-mask": "^5.1.1",
