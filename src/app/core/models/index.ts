@@ -17,3 +17,4 @@ export * from './infoUnitComment.model';
 export * from './transaction.model';
 export * from './filterNames.model';
 export * from './userRights.model';
+export * from './paymentSchedule.model';

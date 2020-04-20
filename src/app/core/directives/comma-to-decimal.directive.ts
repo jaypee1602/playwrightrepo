@@ -65,6 +65,8 @@ export class CommaToDecimalDirective {
           this.isPressed = true;
         }
       }
+    } else if (!this.decimal && this.inputElement.value === '0' && !isNaN(Number(e.key))) {
+      this.inputElement.value = '';
     }
   }
 

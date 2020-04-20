@@ -11,6 +11,7 @@ import {HttpClientModule} from '@angular/common/http';
 import {FormBuilder, ReactiveFormsModule} from '@angular/forms';
 import {RouterModule} from '@angular/router';
 import {APP_BASE_HREF} from '@angular/common';
+import {PaymentSchedulerFormModule} from '@app/components/forms/payment-scheduler-form/payment-scheduler-form.module';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 
 describe('InfoUnitFormComponent', () => {
@@ -24,6 +25,7 @@ describe('InfoUnitFormComponent', () => {
       MatProgressSpinnerModule,
       PartnerFieldsModule,
       DetailsRegistrationFormModule,
+      PaymentSchedulerFormModule,
       StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
       HttpClientModule,
       RouterModule.forRoot([]),

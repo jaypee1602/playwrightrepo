@@ -15,6 +15,7 @@ import {ConfirmDialogComponent} from '@app/components/confirm-dialog/confirm-dia
 import {ConfirmDialogModule} from '@app/components/confirm-dialog/confirm-dialog.module';
 import {InfoUnitForwardModule} from '@app/components/infoUnit/info-unit-forward/info-unit-forward.module';
 import {PreRegistrationFormModule} from '@app/components/forms/pre-registration-form/pre-registration-form.module';
+import {PaymentSchedulerFormModule} from '@app/components/forms/payment-scheduler-form/payment-scheduler-form.module';
 import {DetailsRegistrationFormModule} from '@app/components/forms/details-registration-form/details-registration-form.module';
 import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
 import {PartnerFieldsModule} from '@app/components/forms/partner-fields/partner-fields.module';
@@ -45,6 +46,7 @@ import {RouterModule} from '@angular/router';
     ConfirmDialogModule,
     PartnersSelectModule,
     PartnerFieldsModule,
+    PaymentSchedulerFormModule,
     InfoUnitStatusStepperModule
   ],
   exports: [
