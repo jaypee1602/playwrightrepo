@@ -36,7 +36,7 @@ const reducer = createReducer(
   on(RefObjActions.loadBookingAccounts, state => ({...state, bookingAccountsLoading: true})),
   on(RefObjActions.RefObjLoadAfterBatchSaving, state => ({...state, isLoading: true})),
   on(RefObjActions.loadBookingAccountsSuccess, (state, { refObjectId, accounts }) => {
-    const entities = {...state.entities};
+    const entities = state.entities;
     if (entities[refObjectId]) {
       entities[refObjectId].bookingAccounts = accounts;
     }
