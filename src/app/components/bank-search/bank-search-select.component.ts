@@ -9,6 +9,12 @@ import { Bank } from '@app/core/models';
 })
 export class BankSearchSelectComponent implements OnInit {
 
+  options = [
+    {name: 'name', isNumber: false},
+    {name: 'blz', isNumber: true},
+    {name: 'city', isNumber: false}
+  ];
+
   @ViewChild('genericTypeahead', { static: true }) select: GenericTypeAheadSelectComponent<Bank>;
 
   @Input() isLoading: boolean;
@@ -25,7 +31,7 @@ export class BankSearchSelectComponent implements OnInit {
   }
 
   displayFn(item: Bank): string {
-    return item ? item.name : null;
+    return item ? `${item.name}, ${item.blz}${item.city ? `, ${item.city}` : ''}` : null;
   }
 
   handleBankSelect(item: Bank) {

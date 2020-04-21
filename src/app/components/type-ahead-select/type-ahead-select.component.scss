@@ -1,0 +1,30 @@
+.options-wrapper {
+  display: flex;
+  font-size: 15px;
+
+  .option-item:first-child {
+    flex: 0 0 54.8%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 12px;
+  }
+
+  .option-item:not(:first-child) {
+    padding: 0 8px;
+    color: #555;
+    border-left: 1px solid rgba(120, 120, 120, .2);
+    font-size: 14px;
+  }
+
+  .option-item:last-child {
+    padding-right: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .option-number {
+    flex: 0 0 18.5%;
+    text-align: center;
+    font-family: 'Courier New', Courier, monospace;
+  }
+}
