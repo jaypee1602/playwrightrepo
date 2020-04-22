@@ -2,15 +2,17 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { routesList } from './constants';
 import { AuthGuard } from './core/guards/auth.guard';
+import { LoggedInGuard } from '@app/core/guards/loggedInGuard.guard';
 import { NavigationComponent } from '@app/components/navigation/navigation.component';
 import { UnifiedProcessViewComponent } from './features/unifiedProcessView/unifiedProcessView.component';
 import { LoginComponent } from './features/login/login.component';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
-import  {DocumentsComponent } from './features/documents/documents.component';
+import { DocumentsComponent } from './features/documents/documents.component';
 
 const routes: Routes = [
   {
     path: routesList.login,
+    canActivate: [LoggedInGuard],
     component: LoginComponent
   },
   {
