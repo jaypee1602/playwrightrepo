@@ -14,7 +14,7 @@
         [value]="refObject.id"
         [disabled]="!refObject.initialized && !allowUnInited"
       >
-        <span>{{refObject.name || refObject.firstName + ' ' + (refObject.lastName ? refObject.lastName : '') }}</span>
+        <span>{{refObject.name || refObject.firstName + ' ' + (refObject.lastName ? refObject.lastName : '')}}</span>
         <do-button
           *ngIf="!refObject.initialized && !allowUnInited"
           type="notInited"
