@@ -36,6 +36,7 @@ export class AccountsSelectComponent implements OnInit {
   }
 
   @Input() isLoading: boolean;
+  @Input() disabled: boolean;
   @Input() fieldName: string;
   @Input() label: string;
   @Input() set formGroup(formGroup: FormGroup) {

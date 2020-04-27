@@ -61,6 +61,9 @@ export class PaymentSchedulerFormComponent implements OnInit {
   @Input()
   isLoading = false;
 
+  @Input()
+  disabled: boolean;
+
   // temporary solution to preven test errors with numberInput
   // TODO: change the numberInput implementation to fix tests
   @Input()
