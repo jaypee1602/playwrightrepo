@@ -43,9 +43,9 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
               ng-reflect-autocomplete="[object Object]"
               ng-reflect-autocomplete-attribute="off"
               ng-reflect-model=""
-              ng-reflect-placeholder="Enter at least 3 chracters to "
+              ng-reflect-placeholder="Enter at least 3 characters to"
               ng-reflect-type="text"
-              placeholder="Enter at least 3 chracters to see the list"
+              placeholder="Enter at least 3 characters to see the list"
               role="combobox"
               type="text"
             />

@@ -3,6 +3,7 @@ import {CommonModule} from '@angular/common';
 import {DetailsRegistrationFormComponent} from './details-registration-form.component';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {
+  MatButtonModule,
   MatDatepickerModule,
   MatDividerModule,
   MatIconModule,
@@ -32,6 +33,7 @@ import {DirectivesModule} from '@app/core/directives/directives.module';
     MatInputModule,
     MatSelectModule,
     MatIconModule,
+    MatButtonModule,
     CostCenterSelectModule,
     MatProgressSpinnerModule,
     AccountsSelectModule,

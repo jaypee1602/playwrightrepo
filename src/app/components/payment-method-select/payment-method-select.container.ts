@@ -44,6 +44,7 @@ export class PaymentMethodSelectContainer implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
+    // TODO: rework the component to get rid of "expressiong has changed" error
     this.store.dispatch(PaymentsActions.PaymentsLoad());
   }
 

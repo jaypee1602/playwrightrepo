@@ -73,6 +73,7 @@
       <div class="row">
         <div class="col-sm-3">
           <do-accounts-select
+            [disabled]="disabled"
             [formGroup]="position"
             [isLoading]="isLoading"
             [accounts]="kontoList"
@@ -136,20 +137,31 @@
             </div>
           </div>
         </div>
-        <mat-icon (click)="removePosition(position, i)" class="icon-btn remove-btn" matTooltip="Remove"
-                  *ngIf="_formGroup.get('positions').controls.length > 1">
-          close
-        </mat-icon>
+        <button *ngIf="_formGroup.get('positions').controls.length > 1"
+                (click)="removePosition(position, i)"
+                mat-icon-button
+                disableRipple
+                class="icon-btn remove-btn"
+                matTooltip="Remove">
+          <mat-icon>close</mat-icon>
+        </button>
       </div>
     </div>
   </div>
 </div>
 <div class="row">
   <div class="col-sm-6">
-    <mat-icon (click)="addPosition()" class="icon-btn" matTooltip="Add">add</mat-icon>
+    <button [disabled]="disabled"
+            (click)="addPosition()"
+            mat-icon-button
+            disableRipple
+            class="icon-btn"
+            matTooltip="Add">
+      <mat-icon>add</mat-icon>
+    </button>
   </div>
-  <div class="col-sm-6">
-    <mat-divider style="margin-top: 28px;"></mat-divider>
+  <div class="col-sm-6" [ngClass]="{disabled: disabled}">
+    <mat-divider class="divider-mt"></mat-divider>
     <div class="row">
       <div class="col-sm-6">
         Netto

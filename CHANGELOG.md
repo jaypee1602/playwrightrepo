@@ -1,3 +1,59 @@
+## `v0.4.0`
+
+- Introduced bank connections for partners
+- Fixed issue with relogin when login with new user
+- Displayed ‘biz’ and ‘city’ for bank search results
+- Added redirection from ‘login’ page if user is already logged in
+- Disable partner panel if multiple info units have mixed categories
+- Disable ‘Detailerfassung’ for information units with status lower than 150
+- Disable ‘partner’ panel if category is not set
+- Journal entries value displayed correctly on Journal entrie update
+- Multiselected InfoUnits are displaing partners and refObjects if they match
+- Payment scheduler UI component (no API support)
+- On bookingAccounts load success refObjects state are not reseted
+- UI for Category-wise permissions of refObject is implemented
+
+
+## `v0.3.0`
+
+- Introduced creditor/debitor creation and listing
+- Added the current user's name to the left of the sign out button
+- Added unselect option to refObject on upload
+- Fixed bag when long file names "break" the upload button in the upload dialog
+- Fixed ‘Detailerfassung’ saving
+- Changed date formatting to German
+- Reflect user rights in the UPV UI
+- Added enabling to the upload button if the user has the permission INFO_UNIT_PRE_ASCERTAINMENT for at least one refObject
+- Hide ‘user rights’ page if user is not ROLE_USER_ADMIN
+- Reflected recent changes to the info unit categories and to payment accounts in the backend (api changes)
+- Improvements to ‘ref objects’ page
+- Fixed sum up for credit and debt sides for automatically generated amount
+- Added ability to view documents on ‘documents’ page
+- Fixed entering comma separated numbers in UPV, Detailerfassung, netto
+- Test coverage was improved
+- Fixed login issues
+- User rights settings was improved
+- User rights tests added
+
+
+## `v0.2.1`
+
+- Added documents page
+- Implemented UI to pay outstanding infoUnits
+- Changed some translation on the site
+- Removed “Cash Books Details” navigation
+- UstId in UPV moved to the partner panel
+- Fixed datepicker timezone issue
+- Fixed payment accounts balance widget
+- Fixed interceptors order
+- Fixed error interceptor
+- Booking accounts load are cached on startup
+- Introduced possibility of infoUnits batch editing
+- Fixed InfoUnit form bugs
+- Fixed refObject selector bugs
+- Fixed manualBooking page issues with updated API
+
+
 ## `v0.2.0`
 
 - Removed editing shake animation on dashboard

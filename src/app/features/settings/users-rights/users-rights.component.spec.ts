@@ -8,6 +8,7 @@ import {
   MatMenuModule,
   MatProgressSpinnerModule,
   MatRadioModule,
+  MatButtonToggleModule,
   MatSelectModule
 } from '@angular/material';
 import {CommonModule} from '@angular/common';
@@ -45,6 +46,7 @@ describe('UsersComponent', () => {
         FormsModule,
         ReactiveFormsModule,
         ButtonModule,
+        MatButtonToggleModule,
         HttpClientModule,
         BrowserAnimationsModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})

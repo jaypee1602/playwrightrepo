@@ -53,6 +53,8 @@ const unifiedProcessViewReducer = createReducer(
       };
     } else if (state.journalEntries.length !== journalEntries.length) {
       return  { ...state, journalEntries };
+    } else if (state.selectedMultipleInfoUnitIds.length > 1) {
+      return  { ...state, journalEntries };
     }
     return {...state};
   }

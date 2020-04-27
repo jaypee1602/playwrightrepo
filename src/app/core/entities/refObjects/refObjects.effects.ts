@@ -1,9 +1,10 @@
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {catchError, concatMap, map, mergeMap, switchMap} from 'rxjs/operators';
+import {catchError, concatMap, map, mergeMap, switchMap, takeUntil} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {ApiService} from '@app/core/services/api.service';
 import {RefObjActions} from './refObjects.actions';
+import {logout} from '@app/core/store/auth/auth.actions';
 
 @Injectable()
 export class RefObjEffects {
@@ -53,8 +54,13 @@ export class RefObjEffects {
     ofType(RefObjActions.loadBookingAccounts),
     mergeMap(({refObjectId}) => this.apiService.getAccountsByRefObjectId(refObjectId, {size: 2000}).pipe(
       map(({accounts}) => RefObjActions.loadBookingAccountsSuccess({refObjectId, accounts})),
-      catchError(error => of(RefObjActions.loadBookingAccountsFail({error})))
-    ))
+      catchError(error => of(RefObjActions.loadBookingAccountsFail({error}))),
+      takeUntil(
+        this.actions$.pipe(
+          ofType(logout)
+        )
+      ),
+    )),
   ));
 
   constructor(

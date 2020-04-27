@@ -12,12 +12,37 @@ export class UtilsService {
 
   /**
    * Converts a date to 'M/d/yy' format
-   * @param dateString
+   * @param dateString - ISO date string
    */
   stringToDateFormatter(dateString: string): string {
     if (dateString) {
-      return moment(dateString, 'YYY-MM-DDTHH:mm:ssZ').toDate().toLocaleDateString();
+      return moment(dateString, 'YYY-MM-DDTHH:mm:ssZ').toLocaleString();
     }
+  }
+
+  /**
+   * Converts a date to 'Mon Tue ...' format
+   * @param dateString - ISO date string
+   */
+  stringToDateOfTheWeek(dateString: string): string {
+    if (dateString) {
+      return moment(dateString, 'YYY-MM-DDTHH:mm:ssZ').format('ddd');
+    }
+  }
+
+  /**
+   * Converts a date to the string representation
+   * @param date - date Object
+   */
+  stringifyDate(date: Date): string {
+    return moment(date).startOf('day').format('YYY-MM-DDTHH:mm:ssZ');
+  }
+
+  /**
+   * Converts a date to the string representation
+   */
+  today(): Date {
+    return moment().startOf('day').toDate();
   }
 
   getRefObjectName(id, refObjects) {

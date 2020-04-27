@@ -13,7 +13,14 @@
     >
     <mat-autocomplete [displayWith]="displayFn" class="banks-panel" panelWidth="30" (optionSelected)="selectItem($event.option.value)" #auto="matAutocomplete">
       <mat-option *ngFor="let item of _items" [value]="item">
-        <div class="option-item-name">{{displayFn(item)}}</div>
+        <div class="options-wrapper">
+          <div *ngFor="let option of options"
+               [ngClass]="{'option-number': option.isNumber}"
+               [title]="item[option.name]"
+               class="option-item">
+            {{item[option.name]}}
+          </div>
+        </div>
       </mat-option>
     </mat-autocomplete>
     <mat-spinner *ngIf="isLoading" [diameter]="20" class="spinner"></mat-spinner>

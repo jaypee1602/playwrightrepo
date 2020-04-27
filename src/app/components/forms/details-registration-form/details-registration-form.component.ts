@@ -74,6 +74,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
   }
 
   @Input() isLoading: boolean;
+  @Input() disabled: boolean;
 
   @Output() onDeleteJournalEntry = new EventEmitter<number>();
   @Output() onChangeNetto = new EventEmitter<number>();

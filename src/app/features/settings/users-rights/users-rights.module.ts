@@ -8,6 +8,7 @@ import {
   MatMenuModule,
   MatRadioModule,
   MatSelectModule,
+  MatButtonToggleModule,
   MatCheckboxModule
 } from '@angular/material';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
@@ -36,6 +37,7 @@ import {RefObjectPaymentMethodSelectModule} from '@app/components/ref-object-pay
     TagInputModule,
     FormsModule,
     ReactiveFormsModule,
+    MatButtonToggleModule,
     ButtonModule
   ],
   exports: [
