@@ -14,22 +14,20 @@ import {
 } from '@angular/material';
 import {ReactiveFormsModule} from '@angular/forms';
 import {CashBooksGridComponent} from './cash-books-grid/cash-books-grid.component';
-import {UpsertCashBookComponent} from './upsert-cash-book/upsert-cash-book.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {CashBookFieldsComponent} from './cash-book-fields/cash-book-fields.component';
 import {RouterModule} from '@angular/router';
-import {CreateCashBookDialogComponent} from './create-cash-book-dialog/create-cash-book-dialog.component';
+import {UpsertCashBookDialogComponent} from './upsert-cash-book-dialog/upsert-cash-book-dialog.component';
 
 @NgModule({
   declarations: [
     CashBooksComponent,
     CashBooksGridComponent,
-    UpsertCashBookComponent,
     CashBookFieldsComponent,
-    CreateCashBookDialogComponent
+    UpsertCashBookDialogComponent
   ],
   entryComponents: [
-    CreateCashBookDialogComponent
+    UpsertCashBookDialogComponent
   ],
   imports: [
     CommonModule,

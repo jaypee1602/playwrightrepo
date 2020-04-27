@@ -7,7 +7,6 @@ import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-objec
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {CashBookFieldsComponent} from './cash-book-fields/cash-book-fields.component';
 import {CashBooksGridComponent} from './cash-books-grid/cash-books-grid.component';
-import {UpsertCashBookComponent} from './upsert-cash-book/upsert-cash-book.component';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
@@ -24,7 +23,6 @@ describe('CashBooksComponent', () => {
         CashBooksComponent,
         CashBookFieldsComponent,
         CashBooksGridComponent,
-        UpsertCashBookComponent
       ],
       imports: [
         ReactiveFormsModule,
