@@ -126,7 +126,7 @@ export class PaymentsComponent implements OnInit, OnDestroy {
 
   openDialog() {
     const dialogRef = this.dialog.open(ImportBankDialogComponent, {
-      width: '450px',
+      width: '550px',
       panelClass: 'dialog-centered'
     });
 

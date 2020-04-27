@@ -23,7 +23,8 @@ export class GenericTypeAheadSelectComponent<T> {
   @Input() searchLengthLimit = 2;
   @Input() isLoading: boolean;
   @Input() label: string;
-  @Input() placeholder = 'Enter at least 3 chracters to see the list';
+  @Input() options: {name: string, isNumber: boolean}[];
+  @Input() placeholder = 'Enter at least 3 characters to see the list';
   @Input() set selectedItem(selectedItem: T) {
     if (selectedItem) {
       // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."

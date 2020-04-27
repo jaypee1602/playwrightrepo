@@ -1,3 +1,6 @@
 ::ng-deep .banks-panel.mat-autocomplete-panel {
-  width: 402px; // dialog width - 2*padding (450 - 2*24)
+  width: 502px; // dialog width minus two paddings (550 - 2*24)
+  .mat-option {
+    padding: 0 12px;
+  }
 }
