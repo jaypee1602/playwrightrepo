@@ -1,5 +1,6 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import * as actions from './unifiedProcessView.actions';
+import {Account} from '@app/core/models';
 
 export interface UnifiedProcessViewState {
   selectedInfoUnitId: number;
