@@ -159,13 +159,14 @@
         <button
           *ngIf="!isMultipleForm"
           mat-raised-button (click)="proceed(200)" color="primary"
-          [disabled]="formGroup150.invalid || _infoUnit.status >= 200 || checkValidation(formGroup200)">
+          [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200)">
           Weiter
         </button>
       </div>
     </mat-expansion-panel-header>
     <do-payment-scheduler-form
       [scheduled]="false"
+      [disabled]="isDetailsPanelDisabled"
     ></do-payment-scheduler-form>
     <do-details-registration-form
       class="grid-sm"
@@ -175,6 +176,7 @@
       (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
       [accounts]="accounts"
       [isLoading]="isLoading"
+      [disabled]="isDetailsPanelDisabled"
       (onChangeNetto)="getTotalNetto($event)">
     </do-details-registration-form>
     <div class="proceed-buttons" *ngIf="checkValidateRights()">

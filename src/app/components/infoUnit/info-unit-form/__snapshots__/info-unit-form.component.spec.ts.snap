@@ -9,6 +9,7 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   infoUnitPermissionsService={[Function InfoUnitPermissionsService]}
   infoUnitService={[Function InfoUnitService]}
   isBookingIds="false"
+  isDetailsPanelDisabled="false"
   isJournalEntries="false"
   isMultipleForm="false"
   isPartnerNameExist="false"
@@ -19,6 +20,7 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   partnerType={[Function Object]}
   preRegistrationPanelState="false"
   refObjectName=""
+  subscription={[Function Subscription]}
   taxList={[Function Array]}
 >
   

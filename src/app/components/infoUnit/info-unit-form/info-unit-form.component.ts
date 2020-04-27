@@ -1,16 +1,17 @@
-import {Component, OnInit, Input, Output, EventEmitter} from '@angular/core';
+import {Component, OnInit, Input, Output, EventEmitter, OnDestroy} from '@angular/core';
 import {FormGroup, FormBuilder, FormControl, Validators, FormArray} from '@angular/forms';
-import {Account, InformationUnit, PaymentAccount, Partner, RefObject, PartnerType} from '@app/core/models';
-import {InfoUnitService, InfoUnitPermissionsService} from '@app/core/services';
-import {CATEGORIES_LABELS} from '@app/constants';
 import Debounce from 'debounce-decorator';
+import {Subscription} from 'rxjs';
+import {InfoUnitService, InfoUnitPermissionsService} from '@app/core/services';
+import {Account, InformationUnit, PaymentAccount, Partner, RefObject, PartnerType} from '@app/core/models';
+import {CATEGORIES_LABELS} from '@app/constants';
 
 @Component({
   selector: 'do-info-unit-form',
   templateUrl: './info-unit-form.component.html',
   styleUrls: ['./info-unit-form.component.scss']
 })
-export class InfoUnitFormComponent implements OnInit {
+export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   _infoUnit: InformationUnit;
   isMultipleForm = false;
@@ -40,32 +41,17 @@ export class InfoUnitFormComponent implements OnInit {
     {account: 1401, value: 0.07, name: '7% '}
   ];
 
+  isDetailsPanelDisabled = false;
+
+  private subscription: Subscription = new Subscription();
+
   @Input()
   set informationUnits(infoUnits: InformationUnit[]) {
     if (infoUnits.length > 1) {
       this.isMultipleForm = true;
-      this.handleMultipleUserRights(infoUnits);
       this.createInitialForm();
-      const refObjectId = this.detectCommonRefObjects(infoUnits);
-      const partnerId = this.detectCommonPartnerId(infoUnits);
-
-      if (refObjectId) {
-        // setTimeout to get rid of "expression has changed" error
-        setTimeout(() => {
-          this.formGroup100.patchValue({ refObjectId });
-        }, 40);
-      }
-
-      if (partnerId) {
-        // setTimeout to get rid of "expression has changed" error
-        setTimeout(() => {
-          this.formGroup150.patchValue({
-            partnerId,
-            creditorId: infoUnits[0].creditorId,
-            debtorId: infoUnits[0].debtorId
-          });
-        }, 40);
-      }
+      this.handleMultipleUserRights(infoUnits);
+      this.updateFormOnMultipleSelection(infoUnits);
     } else {
       this.isMultipleForm = false;
       this.createInitialForm();
@@ -171,6 +157,13 @@ export class InfoUnitFormComponent implements OnInit {
     });
 
     this.formGroup200 = this.createBlankForm200();
+
+    const categorySubscription = this.formGroup100.controls.category.valueChanges.subscribe(category => {
+      if (this.formGroup100.dirty) {
+        this.checkPartnerPanelAvailability(category);
+      }
+    });
+    this.subscription.add(categorySubscription);
   }
 
   get position() {
@@ -202,6 +195,12 @@ export class InfoUnitFormComponent implements OnInit {
     }, iuArray[0].refObjectId);
   }
 
+  private detectCommonCategory(iuArray: InformationUnit[] = []) {
+    return iuArray.reduce((acc, item) => {
+      return !!acc && acc === item.category ? acc :  null;
+    }, iuArray[0].category);
+  }
+
   private detectCommonPartnerId(iuArray: InformationUnit[] = []) {
     const infoUnitsCopy = iuArray.map(infoUnit => {
       const copy = {...infoUnit};
@@ -226,6 +225,28 @@ export class InfoUnitFormComponent implements OnInit {
       this.formGroup200.patchValue(infoUnit);
     }
     this.handleEmptyPartnerSelect();
+    this.checkPartnerPanelAvailability(this.formGroup100.controls.category.value);
+  }
+
+  updateFormOnMultipleSelection(infoUnits) {
+    const refObjectId = this.detectCommonRefObjects(infoUnits);
+    const category = this.detectCommonCategory(infoUnits);
+    let partnerObj;
+    if (category) {
+      const partnerId = category && this.detectCommonPartnerId(infoUnits);
+      partnerObj = {
+        partnerId,
+        creditorId: infoUnits[0].creditorId,
+        debtorId: infoUnits[0].debtorId
+      };
+    }
+
+    // setTimeout to get rid of "expression has changed" error
+    setTimeout(() => {
+      this.formGroup100.patchValue({ category, refObjectId, ...partnerObj });
+    }, 40);
+
+    this.checkPartnerPanelAvailability(category);
   }
 
   checkInfoUnitStatus(status) {
@@ -248,6 +269,7 @@ export class InfoUnitFormComponent implements OnInit {
     if (status >= 200) {
       this.detailsRegistrationPanelState = false;
     }
+    this.checkDetailsPanelAvailability(status);
   }
 
   addNewPartner() {
@@ -541,13 +563,37 @@ export class InfoUnitFormComponent implements OnInit {
     }
   }
 
+  setPartnerPanelState(state) {
+    // setTimeout is used, because the validation of reactive forms occurs synchronously
+    setTimeout(() => {
+      this.formGroup150.reset();
+      this.formGroup150[state]();
+    }, 100);
+  }
+
+  setDetailsPanelState(state) {
+    // setTimeout is used, because the validation of reactive forms occurs synchronously
+    setTimeout(() => {
+      this.isDetailsPanelDisabled = state === 'disable';
+      this.formGroup200[state]();
+    }, 100);
+  }
+
+  checkPartnerPanelAvailability(isValue) {
+    !isValue ? this.setPartnerPanelState('disable') : this.setPartnerPanelState('enable');
+  }
+
+  checkDetailsPanelAvailability(status) {
+    status < 150 ? this.setDetailsPanelState('disable') : this.setDetailsPanelState('enable');
+  }
+
   changePartnerName(isExist) {
     this.onChangePartnerName.emit(isExist);
     this.isPartnerNameExist = isExist;
   }
 
   selectRefObject(refObject) {
-    this.refObjectName = refObject.name || refObject.firstName + ' ' + refObject.lastName;
+    this.refObjectName = refObject.name || refObject.firstName + ' ' + (refObject.lastName ? refObject.lastName : '');
     this.onSelectRefObject.emit(refObject.id);
     this.handleUserRights(refObject.id);
   }
@@ -625,6 +671,10 @@ export class InfoUnitFormComponent implements OnInit {
 
   checkRefObjectState() {
     return this._infoUnit.refObjectId ? this.checkPreAscertainmentRights() : true;
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 
 }
