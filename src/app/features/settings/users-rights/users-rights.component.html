@@ -72,6 +72,17 @@
         </div>
       </div>
 
+      <mat-button-toggle-group
+        [disabled]="!selectedRefObjectId"
+        name="permissionsTypes"
+        aria-label="Permisions for"
+        [(ngModel)]="selectedPermissionsType"
+      >
+        <mat-button-toggle *ngFor="let permision of permisionTypesList" [value]="permision.id">
+          {{permision.name}}
+        </mat-button-toggle>
+      </mat-button-toggle-group>
+
       <div class="grid">
         <div *ngIf="isRightsLoading; then loadingBlock else contentBlock"></div>
         <ng-template #loadingBlock>
@@ -82,7 +93,7 @@
 
         <ng-template #contentBlock>
           <div class="grid-row flex">
-            <div class="th" *ngFor="let permission of refObjectPermissionsList">
+            <div class="th" *ngFor="let permission of getPermissionsArray(selectedPermissionsType)">
 
               <div class="permission-name">{{permission.name}}</div>
 
