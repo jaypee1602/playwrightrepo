@@ -37,11 +37,16 @@ export class UsersRightsComponent implements OnInit {
   };
   originalUsersRights: UserRights[] = [];
 
+  selectedPermissionsType = 'general';
+
+  permisionTypesList = [
+    {id: 'general', name: 'General'},
+    {id: 'contract', name: 'Vertrag'},
+    {id: 'incoming', name: 'Eingangsrechnung'},
+    {id: 'outgoing', name: 'Ausgangsrechnung'},
+  ];
+
   refObjectPermissionsList = [
-    {id: UserRefObjPermissionsEnum.READ, name: 'Read'},
-    {id: UserRefObjPermissionsEnum.WRITE, name: 'Write'},
-    {id: UserRefObjPermissionsEnum.CREATE, name: 'Create'},
-    {id: UserRefObjPermissionsEnum.DELETE, name: 'Delete'},
     {id: UserRefObjPermissionsEnum.ADMINISTRATION, name: 'Administrate'},
     {id: UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT, name: 'Vorerfassung'},
     {id: UserRefObjPermissionsEnum.INFO_UNIT_ASCERTAINMENT, name: 'Detailerfassung'},
@@ -51,6 +56,30 @@ export class UsersRightsComponent implements OnInit {
     {id: UserRefObjPermissionsEnum.INFO_UNIT_REVIEW, name: 'Auswertung'},
     {id: UserRefObjPermissionsEnum.INFO_UNIT_EXPORT, name: 'BuHa-Review'},
   ];
+
+  incomingInvoicePermissionsList = [
+    {id: UserRefObjPermissionsEnum.INCOMING_INVOICE_PRE_ASCERTAINMENT, name: 'Vorerfassung'},
+    {id: UserRefObjPermissionsEnum.INCOMING_INVOICE_ASCERTAINMENT, name: 'Detailerfassung'},
+    {id: UserRefObjPermissionsEnum.INCOMING_INVOICE_VALIDATE, name: 'RE-Prüfung'},
+    {id: UserRefObjPermissionsEnum.INCOMING_INVOICE_APPROVE_PAYMENT, name: 'Freigabe'},
+    {id: UserRefObjPermissionsEnum.INCOMING_INVOICE_PAY, name: 'Zahlung'},
+  ];
+
+  outgoingInvoicePermissionsList = [
+    {id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_PRE_ASCERTAINMENT, name: 'Vorerfassung'},
+    {id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_ASCERTAINMENT, name: 'Detailerfassung'},
+    {id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_VALIDATE, name: 'RE-Prüfung'},
+    {id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_APPROVE_PAYMENT, name: 'Freigabe'},
+  ];
+
+  contractPermissionsList = [
+    {id: UserRefObjPermissionsEnum.CONTRACT_PRE_ASCERTAINMENT, name: 'Vorerfassung'},
+    {id: UserRefObjPermissionsEnum.CONTRACT_ASCERTAINMENT, name: 'Detailerfassung'},
+    {id: UserRefObjPermissionsEnum.CONTRACT_VALIDATE, name: 'RE-Prüfung'},
+    {id: UserRefObjPermissionsEnum.CONTRACT_APPROVE_PAYMENT, name: 'Freigabe'},
+    {id: UserRefObjPermissionsEnum.CONTRACT_PAY, name: 'Zahlung'},
+  ];
+
   permissionsList = [
     {id: UserPermissionsEnum.READ, name: 'Read'},
     {id: UserPermissionsEnum.WRITE, name: 'Write'},
@@ -98,6 +127,10 @@ export class UsersRightsComponent implements OnInit {
     };
   }
 
+  private resetPermissionType() {
+    this.selectedPermissionsType = 'general';
+  }
+
   onSave() {
     this.store.dispatch(UsersActions.BatchUsersRightsUpdate({
       rightsForUsers: this.originalUsersRights
@@ -106,16 +139,36 @@ export class UsersRightsComponent implements OnInit {
     this.arePermissionsChanged = false;
   }
 
+  getPermissionsArray(type: string = this.selectedPermissionsType): Array<{id: UserRefObjPermissionsEnum, name: string}> {
+    switch (type) {
+      case 'general': {
+        return this.refObjectPermissionsList;
+      }
+      case 'incoming': {
+        return this.incomingInvoicePermissionsList;
+      }
+      case 'outgoing': {
+        return this.outgoingInvoicePermissionsList;
+      }
+      case 'contract': {
+        return this.contractPermissionsList;
+      }
+    }
+  }
+
   populateFormattedUserRights(usersRights: UserRights[]) {
     this.clearFormattedUsersRights();
     usersRights.forEach(userRight => {
       this.populate(userRight, 'paymentAccountRights');
       this.populate(userRight, 'refObjectRights');
     });
-
   }
+
   onPermissionChange(users: User[], permissionId: UserRefObjPermissionsEnum, type: keyof FormattedUsersRights) {
     this.arePermissionsChanged = true;
+    if (!users.length && type === 'refObjectRights' && this.selectedRefObjectId) {
+      this.filterOriginalRefObjectRights(permissionId);
+    }
     users.forEach(user => {
       const foundOriginalUserRights = this.originalUsersRights
         .find(originalUserRights => originalUserRights.userId === user.id);
@@ -155,6 +208,8 @@ export class UsersRightsComponent implements OnInit {
 
   onSelectRefObject(refObject) {
     this.arePermissionsChanged = false;
+    this.resetPermissionType();
+
     if (refObject && refObject.id && !this.isUsersLoading) {
       this.dispatchBatchUsersRightsLoad(this.users);
       this.selectedPaymentAccountId = null;
@@ -163,6 +218,7 @@ export class UsersRightsComponent implements OnInit {
       this.selectedRefObjectId = null;
     }
   }
+
   onSelectPaymentAccount(paymentAccount) {
     this.arePermissionsChanged = false;
     if (paymentAccount && paymentAccount.id && !this.isUsersLoading) {
@@ -174,7 +230,6 @@ export class UsersRightsComponent implements OnInit {
       this.selectedPaymentAccountId = null;
     }
   }
-
 
   private dispatchUsersLoad() {
     if (!this.isUsersLoading) {
