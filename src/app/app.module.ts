@@ -17,6 +17,7 @@ import {SettingsModule} from './features/settings/settings.module';
 import {DashboardModule} from './features/dashboard/dashboard.module';
 import {ErrorsInterceptor} from '@app/core/interceptors/errors.interceptor';
 import {DocumentsModule} from '@app/features/documents/documents.module';
+import {LoggedInGuard} from '@app/core/guards/loggedInGuard.guard';
 
 @NgModule({
   declarations: [
@@ -38,6 +39,7 @@ import {DocumentsModule} from '@app/features/documents/documents.module';
   providers: [
     AuthGuard,
     AdminGuard,
+    LoggedInGuard,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: ErrorsInterceptor,

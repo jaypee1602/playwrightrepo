@@ -68,29 +68,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               UnifiedProcessView
             </div>
           </a>
-          <a
-            class="mat-list-item"
-            href="/login"
-            mat-list-item=""
-            ng-reflect-router-link="/login"
-            ng-reflect-router-link-active="active-link"
-            routerlinkactive="active-link"
-          >
-            <div
-              class="mat-list-item-content"
-            >
-              <div
-                class="mat-list-item-ripple mat-ripple"
-                mat-ripple=""
-                ng-reflect-disabled="false"
-                ng-reflect-trigger="http://localhost/login"
-              />
-              <div
-                class="mat-list-text"
-              />
-              Login
-            </div>
-          </a>
         </mat-nav-list>
       </div>
     </mat-sidenav>
