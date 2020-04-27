@@ -6,7 +6,7 @@ import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
 import {CashBook, RefObject} from '@app/core/models';
 import {MatDialog} from '@angular/material';
-import {CreateCashBookDialogComponent} from './create-cash-book-dialog/create-cash-book-dialog.component';
+import {UpsertCashBookDialogComponent} from './upsert-cash-book-dialog/upsert-cash-book-dialog.component';
 
 @Component({
   selector: 'do-cash-books',
@@ -19,7 +19,6 @@ export class CashBooksComponent implements OnInit, OnDestroy {
   isLoading$: Observable<boolean>;
   refObjects$: Observable<RefObject[]>;
   selectedId: string;
-  selectedCashBook: CashBook;
 
   filterCashBooksValue = {
     search: '',
@@ -41,10 +40,6 @@ export class CashBooksComponent implements OnInit, OnDestroy {
     this.refObjects$ = this.store.select(getRefObjectsAll);
   }
 
-  onSelectCashBookForEdit(cashBook) {
-    this.selectedCashBook = cashBook;
-  }
-
   onSelectRefObjectFilter(refObject) {
     const search = this.filterCashBooksValue && this.filterCashBooksValue.search || '';
     if (refObject) {
@@ -59,17 +54,14 @@ export class CashBooksComponent implements OnInit, OnDestroy {
     this.selectedId = this.selectedId === '' ? null : '';
   }
 
-  onUpsertCashBook(cashBook) {
-    this.store.dispatch(CashBooksActions.UpsertCashBook({cashBook}));
-  }
-
-  openDialog() {
-    const dialogRef = this.dialog.open(CreateCashBookDialogComponent, {
+  openDialog(cashBook = null) {
+    const dialogRef = this.dialog.open(UpsertCashBookDialogComponent, {
       width: '450px',
-      panelClass: 'dialog-centered'
+      panelClass: 'dialog-centered',
+      data: cashBook
     });
 
-    const dialogSubscription = dialogRef.componentInstance.onCreateCashBook.subscribe(cashBook => {
+    const dialogSubscription = dialogRef.componentInstance.onUpsertCashBook.subscribe(cashBook => {
       this.store.dispatch(CashBooksActions.UpsertCashBook({cashBook}));
       this.clearRefObjectSelect();
     });
