@@ -77,13 +77,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     });
     const selectedMultipleInfoUnitsSubscription = store.select(getSelectedMultipleInformationUnits)
       .subscribe(selectedMultipleInfoUnits => {
-      this.selectedMultipleInfoUnits = selectedMultipleInfoUnits;
-      if (this.selectedMultipleInfoUnits.length > 0) {
-        this.selectedMultipleInfoUnits.forEach((infoUnit) => {
-          this.handleInitJournalEntries(infoUnit);
-        });
-      }
-    });
+        this.selectedMultipleInfoUnits = selectedMultipleInfoUnits;
+      });
     const partnersSubscription  = combineLatest([this.store.select(getCreditorsAll), this.store.select(getDebtorsAll)])
       .subscribe(([creditors, debtors]) => this.partners = [...creditors, ...debtors]);
     this.subscription.add(partnersSubscription);
