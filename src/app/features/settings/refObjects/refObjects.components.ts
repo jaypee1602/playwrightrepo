@@ -2,11 +2,13 @@ import {Component, OnDestroy, OnInit} from '@angular/core';
 import {BehaviorSubject, Observable, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {NodeTypeIds, RefObject} from '@app/core/models';
-import {getRefObjectsTree, getRefObjectsAll, getRefObjectsLoading} from '@app/core/entities';
+import {NodeTypeIds, RefObject, User, UserRights} from '@app/core/models';
+import {getRefObjectsAll, getRefObjectsLoading} from '@app/core/entities';
 import {RefObjActions} from '@app/core/entities/refObjects';
 import {ApiService, ConfirmDialogService} from '@app/core/services';
 import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {getMyUser, getUserRights} from '@app/core/store/user';
+import * as UserActions from '@app/core/store/user/user.actions';
 
 @Component({
   selector: 'do-refObjects',
@@ -15,7 +17,6 @@ import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
 })
 export class RefObjectsComponent implements OnInit, OnDestroy {
 
-  refObject$: Observable<RefObject>;
   isLoading$: Observable<boolean>;
   chartData: any;
 
@@ -32,6 +33,8 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
 
   refObjects: RefObject[];
   refObjectsForSave: RefObject[] = [];
+  myUser: User;
+  userRights: UserRights;
 
   private subscription: Subscription = new Subscription();
 
@@ -46,21 +49,25 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
       refObjects: this.fb.array([])
     });
 
-    this.refObject$ = this.store.select(getRefObjectsTree);
     this.isLoading$ = this.store.select(getRefObjectsLoading);
-    this.store.select(getRefObjectsAll).subscribe(refList => {
-      this.refObjects = refList;
+    const myUserSubscription = this.store.select(getMyUser).subscribe(user => this.myUser = user);
+    const userRightsSubscription = this.store.select(getUserRights).subscribe(userRights => this.userRights = userRights);
+    const refObjectsSubscription = this.store.select(getRefObjectsAll).subscribe(refObjects => {
+      this.refObjects = refObjects;
+      this.checkPermission(refObjects);
       this.showGraph();
       this.setRefObjects(this.refObjects);
     });
+    this.subscription.add(refObjectsSubscription).add(userRightsSubscription).add(myUserSubscription);
   }
 
   ngOnInit() {
-    this.formGroup.valueChanges.subscribe(value => {
+    const formSubscription = this.formGroup.valueChanges.subscribe(value => {
       if (this.formGroup.dirty) {
         this.getFormsDiff(value);
       }
     });
+    this.subscription.add(formSubscription);
   }
 
   get formData() {
@@ -92,6 +99,7 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
       lastName: [null],
       name: [null, Validators.required],
       parentIds: [null],
+      bookingIds: [null],
     });
   }
 
@@ -149,7 +157,8 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
         parentIds: item.parentIds,
         firstName: item.firstName,
         lastName: item.lastName,
-        name: item.name
+        name: item.name,
+        bookingIds: item.bookingIds
       });
     });
     this.initForm$.next(this.formGroup.value);
@@ -169,12 +178,26 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
 
   saveRefObjects() {
     this.isAction = true;
+    // delete 'bookingIds' property to avoid api error
+    this.refObjectsForSave.forEach(item => delete item.bookingIds);
     this.apiService.saveBatchRefObjects(this.refObjectsForSave).subscribe(refObjects => {
       this.isAction = false;
       if (refObjects && refObjects.length) {
         this.store.dispatch(RefObjActions.RefObjLoadAfterBatchSaving());
       }
     });
+  }
+
+  checkPermission(refObjects) {
+    if (refObjects && refObjects.length) {
+      if (this.userRights && !this.userRights.refObjectRights.length) {
+        this.store.dispatch(UserActions.UserRightsLoad({user: this.myUser}));
+      }
+    } else {
+      if (this.userRights && this.userRights.refObjectRights.length) {
+        this.store.dispatch(UserActions.UserRightsLoad({user: this.myUser}));
+      }
+    }
   }
 
   deleteRefObjectFormItem(refObject, index) {

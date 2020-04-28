@@ -24,6 +24,10 @@ const reducer = createReducer(
     adapter.upsertMany(refObjects, {...state, isLoading: false})
   ),
   on(RefObjActions.CreateRefObject, RefObjActions.UpdateRefObject, RefObjActions.DeleteRefObject, state => ({...state, isLoading: true})),
+  on(RefObjActions.CreateRefObjectFail, RefObjActions.UpdateRefObjectFail, RefObjActions.DeleteRefObjectFail, state => ({
+    ...state,
+    isLoading: false
+  })),
   on(RefObjActions.CreateRefObjectSuccess, (state, {refObject}) =>
     adapter.addOne(refObject, {...state, isLoading: false})
   ),
