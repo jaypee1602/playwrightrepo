@@ -53,7 +53,6 @@ export class UpsertUserComponent implements OnInit, OnDestroy {
       username: ['', Validators.required],
       password: ['', Validators.required],
       email: ['', Validators.required],
-      enabled: [''],
       copyRightsFromUserWithId: ['']
     });
 
@@ -79,10 +78,6 @@ export class UpsertUserComponent implements OnInit, OnDestroy {
     this.onResetForm.emit();
     this._user = null;
     this.filteredUsers = this._users;
-  }
-
-  setValue(key, value) {
-    this.formGroup.patchValue({[key]: value});
   }
 
   ngOnDestroy() {
