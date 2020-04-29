@@ -198,12 +198,8 @@
           <div>IBAN: {{paymentMethod?.iban}}</div>
           <div>BIC:</div>
         </div>
-        <button mat-raised-button color="primary" [disabled]="_infoUnit.status < 200"
-                routerLink="/bank-accounting/pay-info-unit">
-          Zur Zahlung
-        </button>
-        <button *ngIf="checkApprovePaymentsRights()" mat-raised-button color="primary" (click)="proceed(600)"
-                [disabled]="_infoUnit.status < 200" style="margin-left: 10px;">
+        <button *ngIf="checkApprovePaymentsRights()" mat-raised-button color="primary" (click)="proceed(500)"
+                [disabled]="_infoUnit.status < 200">
           Freigeben
         </button>
       </mat-panel-title>

@@ -35,6 +35,7 @@
       <div class="heading">
         <mat-spinner *ngIf="loadingSum && payment?.balance" [diameter]="25" class="spinner-mr"></mat-spinner>
         <button
+          *ngIf="!(isLoading$ | async) && payments.length"
           mat-raised-button
           (click)="match()"
           color="primary"

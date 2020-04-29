@@ -185,7 +185,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
         return 'stars';
       case 400:
         return 'verified_user';
-      case 600:
+      case 500:
         return 'attach_money';
       default:
         return '';
