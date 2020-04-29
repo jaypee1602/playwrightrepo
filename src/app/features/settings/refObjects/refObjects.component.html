@@ -3,6 +3,7 @@
     <div class="column-head">
       <h4>Bezugsobjekte</h4>
       <button mat-raised-button
+              *ngIf="refObjects.length || formData.controls.length"
               class="save-ref-obj-btn"
               color="primary"
               (click)="saveRefObjects()"
@@ -74,10 +75,10 @@
           </div>
           <div class="panel-control-btn">
             <span
-              [matTooltip]="refObject.controls.bookingIds?.length ? 'Cannot delete booked reference object': 'Delete'">
+              [matTooltip]="refObject.controls.bookingIds?.value?.length ? 'Cannot delete booked reference object': 'Delete'">
               <button mat-icon-button
                       (click)="deleteRefObjectFormItem(refObject, i)"
-                      [disabled]="refObject.controls.bookingIds?.length">
+                      [disabled]="!!refObject.controls.bookingIds?.value?.length">
                 <mat-icon>delete</mat-icon>
               </button>
             </span>
