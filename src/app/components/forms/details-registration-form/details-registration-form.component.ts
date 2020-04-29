@@ -176,4 +176,11 @@ export class DetailsRegistrationFormComponent implements OnInit {
       this.setValue('ust', null, index);
     }
   }
+
+  changeBookingDate(value) {
+    if (!this.minDate && !(this.maxDate && this.maxDate < value)) {
+      this.minDate = value;
+      this._formGroup.controls.serviceDateStart.patchValue(value);
+    }
+  }
 }
