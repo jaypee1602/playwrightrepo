@@ -23,7 +23,8 @@
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
         <mat-label>Rechnungsdatum</mat-label>
-        <input matInput doMaskDate [matDatepicker]="bookingDatePicker" placeholder="tt.mm.yyyy" formControlName="bookingDate">
+        <input matInput doMaskDate [matDatepicker]="bookingDatePicker" placeholder="tt.mm.yyyy"
+               (dateChange)="changeBookingDate($event.value)" formControlName="bookingDate">
         <mat-datepicker-toggle matSuffix [for]="bookingDatePicker"></mat-datepicker-toggle>
         <mat-datepicker [startAt]="_formGroup.controls.bookingDate.value" #bookingDatePicker></mat-datepicker>
       </mat-form-field>
