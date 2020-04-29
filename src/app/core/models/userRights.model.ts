@@ -48,6 +48,16 @@ export enum UserPermissionsEnum {
   ADMINISTRATION = 'ADMINISTRATION',
 }
 
+export enum StatusToRights {
+  'INFO_UNIT_PRE_ASCERTAINMENT' = 150,
+  'INFO_UNIT_ASCERTAINMENT' = 200,
+  'INFO_UNIT_VALIDATE' = 400,
+  'INFO_UNIT_APPROVE_PAYMENT' = 500,
+  'INFO_UNIT_PAY' = 600,
+  'INFO_UNIT_REVIEW' = 700,
+  'INFO_UNIT_EXPORT' = 800
+}
+
 export function generateMockUserRights(): UserRights {
   return {
     refObjectRights: [
