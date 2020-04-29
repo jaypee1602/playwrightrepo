@@ -185,7 +185,7 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
       if (refObjects && refObjects.length) {
         this.store.dispatch(RefObjActions.RefObjLoadAfterBatchSaving());
       }
-    });
+    }, () => this.isAction = false);
   }
 
   checkPermission(refObjects) {
