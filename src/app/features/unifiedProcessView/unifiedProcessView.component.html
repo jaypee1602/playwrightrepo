@@ -1,5 +1,5 @@
 <div class="row full-height">
-  <div class="col-sm-12 column" *ngIf="!(isLoading$ | async) && !(informationUnits$ | async).length">
+  <div class="col-sm-12 column" *ngIf="!(isLoading$ | async) && !informationUnits.length">
     <div class="column-head flex-h-center">
       <div class="jumbotron text-center">
         <ng-container *ngIf="isBumped$ | async; else uploadText" class="text-center">
@@ -12,7 +12,7 @@
       </div>
     </div>
   </div>
-  <ng-container *ngIf="(informationUnits$ | async).length">
+  <ng-container *ngIf="informationUnits.length">
     <div class="col-lg-12 col-xl-6 column">
       <div class="column-head">
         <h4>{{selectedInfoUnit?.fileData?.originalFileName}}</h4>
@@ -24,8 +24,8 @@
           (previewMode)="togglePreviewMode()"
           (selectInfoUnit)="selectInfoUnit($event)"
           (selectMultipleInfoUnits)="selectMultipleInfoUnits($event)"
-          *ngIf="!(isLoading$ | async) && (informationUnits$ | async).length && showGrid"
-          [informationUnits]="informationUnits$ | async"
+          *ngIf="!(isLoading$ | async) && informationUnits.length && showGrid"
+          [informationUnits]="informationUnits"
           [selectedInformationUnit]="selectedInfoUnit"
           [refObjects]="refObjects$ | async"
         ></do-infounit-grid>
@@ -69,7 +69,7 @@
           [accounts]="accounts"
           [isLoading]="isLoadingAccounts$ | async">
         </do-info-unit-form>
-        <div *ngIf="!selectedInfoUnit && (informationUnits$ | async).length" class="info-text">
+        <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">
           <h5>
             <ng-container *ngIf="isBumped$ | async; else selectText" class="text-center">
               <a href>Neuen Sachbearbeiter kontaktieren</a>

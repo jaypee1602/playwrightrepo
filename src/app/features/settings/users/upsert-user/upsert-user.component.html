@@ -25,16 +25,6 @@
         <mat-spinner *ngIf="isLoading" [diameter]="25" class="spinner"></mat-spinner>
       </mat-form-field>
     </div>
-    <div class="col-sm-6">
-      <div [ngClass]="{'no-label-mt': _user?.id}">
-        <mat-checkbox
-          color="primary"
-          formControlName="enabled"
-          (change)="setValue('enabled', $event.checked)">
-          Enabled
-        </mat-checkbox>
-      </div>
-    </div>
   </div>
 </div>
 

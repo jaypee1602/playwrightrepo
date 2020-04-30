@@ -3,7 +3,7 @@ import {Observable, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import * as actions from '../bank-accounting.actions';
-import {InformationUnit, PaymentAccount, RefObject} from '@app/core/models';
+import {InformationUnit, PaymentAccount, RefObject, StatusToRights} from '@app/core/models';
 import {getIsLoadingInfoUnit} from '../bank-accounting.selectors';
 import {getInfoUnitsByStatusRange, getPaymentsAll, getRefObjectsAll} from '@app/core/entities';
 import {PaymentsActions} from '@app/core/entities/payments';
@@ -32,7 +32,10 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     private store: Store<State>,
     private infoUnitService: InfoUnitService
   ) {
-    this.informationUnits$ = this.store.select(getInfoUnitsByStatusRange, {min: 600, max: 699});
+    this.informationUnits$ = this.store.select(getInfoUnitsByStatusRange, {
+      min: StatusToRights.INFO_UNIT_APPROVE_PAYMENT,
+      max: StatusToRights.INFO_UNIT_PAY
+    });
     this.refObjects$ = this.store.select(getRefObjectsAll);
     this.isLoading$ = store.select(getIsLoadingInfoUnit);
   }
@@ -55,11 +58,13 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     if (infoUnitIds && infoUnitIds.length) {
       this.loadingSum = true;
       this.infoUnitIds = infoUnitIds;
-      const journalEntriesSubscription =  this.infoUnitService.getJournalEntries(this.infoUnitIds).subscribe(entries => {
-        this.infoUnitsCreditSum = entries.reduce((acc, item) =>
-          acc + item.reduce((initAmount, el) => initAmount + el.creditPositions[0].amount, 0), 0);
-        this.loadingSum = false;
-      });
+      const journalEntriesSubscription = this.infoUnitService.getJournalEntries(this.infoUnitIds).subscribe(entries => {
+          this.loadingSum = false;
+          this.infoUnitsCreditSum = entries.reduce((acc, item) =>
+            acc + item.reduce((initAmount, el) => initAmount + el.creditPositions[0].amount, 0), 0);
+        },
+        () => this.loadingSum = false
+      );
       this.subscription.add(journalEntriesSubscription);
     } else {
       this.infoUnitsCreditSum = null;

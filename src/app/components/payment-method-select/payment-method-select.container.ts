@@ -14,7 +14,7 @@ import {Subscription} from 'rxjs';
 export class PaymentMethodSelectContainer implements OnInit, OnDestroy {
 
   _formGroup: FormGroup;
-  paymentAccounts: PaymentAccount[] | CashBook[];
+  paymentAccounts: PaymentAccount[] = [];
 
   private subscription: Subscription = new Subscription();
 
@@ -44,8 +44,9 @@ export class PaymentMethodSelectContainer implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    // TODO: rework the component to get rid of "expressiong has changed" error
-    this.store.dispatch(PaymentsActions.PaymentsLoad());
+    if (this.paymentAccounts && !this.paymentAccounts.length) {
+      this.store.dispatch(PaymentsActions.PaymentsLoad());
+    }
   }
 
   ngOnDestroy() {

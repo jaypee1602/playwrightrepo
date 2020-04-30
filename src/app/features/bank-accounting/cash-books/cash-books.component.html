@@ -1,54 +1,38 @@
 <div class="row full-height">
   <div class="col-sm-12 column">
     <div class="column-body">
-      <div class="row full-height overflow-hidden">
-        <div class="col-sm-6 full-height col-flex">
-          <div class="column-head flex-h-center">
-            <h4>Kassenbücher</h4>
-          </div>
-          <div class="column-body has-table">
-            <div class="filter d-flex" *ngIf="(cashBooks$ | async).length">
-              <mat-form-field>
-                <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Suche">
-              </mat-form-field>
-              <div class="filter-select-holder">
-                <span class="filter-label">Bezugsobjekt:</span>
-                <do-ref-object-select-container
-                  class="inline-select"
-                  [isEmptyValue]="true"
-                  [selectedId]="selectedId"
-                  (onSelectRefObject)="onSelectRefObjectFilter($event)">
-                </do-ref-object-select-container>
-              </div>
-            </div>
-            <do-cash-books-grid
-              class="table-component"
-              *ngIf="!(isLoading$ | async)"
-              [cashBooks]="cashBooks$ | async"
-              [refObjects]="refObjects$ | async"
-              [filter]="filterCashBooksValue"
-              (onSelectCashBookForEdit)="onSelectCashBookForEdit($event)">
-            </do-cash-books-grid>
-            <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
-            <div class="table-buttons">
-              <button mat-raised-button color="primary" (click)="openDialog()">
-                Neues Kassenbuch erstellen
-              </button>
-            </div>
-          </div>
+      <div class="full-height col-flex">
+        <div class="column-head flex-h-center">
+          <h4>Kassenbücher</h4>
         </div>
-        <div class="col-sm-6" *ngIf="selectedCashBook">
-          <div class="column-head">
-            <h4>Bearbeiten</h4>
+        <div class="column-body has-table">
+          <div class="filter d-flex" *ngIf="(cashBooks$ | async).length">
+            <mat-form-field>
+              <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Suche">
+            </mat-form-field>
+            <div class="filter-select-holder">
+              <span class="filter-label">Bezugsobjekt:</span>
+              <do-ref-object-select-container
+                class="inline-select"
+                [isEmptyValue]="true"
+                [selectedId]="selectedId"
+                (onSelectRefObject)="onSelectRefObjectFilter($event)">
+              </do-ref-object-select-container>
+            </div>
           </div>
-          <div class="column-body">
-            <div class="filter"></div>
-            <do-card-view *ngIf="!(isLoading$ | async)">
-              <do-upsert-cash-book
-                [cashBook]="selectedCashBook"
-                (onUpsertCashBook)="onUpsertCashBook($event)">
-              </do-upsert-cash-book>
-            </do-card-view>
+          <do-cash-books-grid
+            class="table-component"
+            *ngIf="!(isLoading$ | async)"
+            [cashBooks]="cashBooks$ | async"
+            [refObjects]="refObjects$ | async"
+            [filter]="filterCashBooksValue"
+            (onSelectCashBookForEdit)="openDialog($event)">
+          </do-cash-books-grid>
+          <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+          <div class="table-buttons">
+            <button mat-raised-button color="primary" (click)="openDialog()">
+              Neues Kassenbuch erstellen
+            </button>
           </div>
         </div>
       </div>

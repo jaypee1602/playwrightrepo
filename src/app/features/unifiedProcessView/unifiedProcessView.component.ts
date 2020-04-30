@@ -32,18 +32,20 @@ import {canUpload} from '@app/core/store/user';
   styleUrls: ['./unifiedProcessView.component.scss']
 })
 export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
-  informationUnits$: Observable<InformationUnit[]>;
+
   refObjects$: Observable<RefObject[]>;
+  isLoading$: Observable<boolean>;
+  isBumped$: Observable<boolean>;
+  canUpload$: Observable<boolean>;
+  isLoadingAccounts$: Observable<boolean>;
+
+  informationUnits: InformationUnit[] = [];
   selectedInfoUnit: InformationUnit;
   selectedMultipleInfoUnits: InformationUnit[] = [];
   showGrid = true;
   isPartnerNameExist = false;
   journalEntries: JournalEntry[] = [];
   accounts: Account[];
-  isLoading$: Observable<boolean>;
-  isBumped$: Observable<boolean>;
-  canUpload$: Observable<boolean>;
-  isLoadingAccounts$: Observable<boolean>;
   copyDetailsForm: any;
   partners: Partner[] = [];
 
@@ -59,7 +61,14 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private notificationService: NotificationService
   ) {
     this.store.dispatch(actions.loadInformationUnits());
-    this.informationUnits$ = store.select(getInformationUnits);
+
+    const infoUnitSubscription = store.select(getInformationUnits).subscribe((infoUnits: InformationUnit[]) => {
+      if (infoUnits && infoUnits.length) {
+        this.informationUnits = infoUnits;
+        this.selectedInfoUnit = infoUnits[0];
+      }
+    });
+
     this.isLoading$ = store.select(getIsLoading);
     this.isLoadingAccounts$ = this.store.select(getRefObjectsAccountsLoading);
     this.canUpload$ = this.store.select(canUpload);
@@ -77,13 +86,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     });
     const selectedMultipleInfoUnitsSubscription = store.select(getSelectedMultipleInformationUnits)
       .subscribe(selectedMultipleInfoUnits => {
-      this.selectedMultipleInfoUnits = selectedMultipleInfoUnits;
-      if (this.selectedMultipleInfoUnits.length > 0) {
-        this.selectedMultipleInfoUnits.forEach((infoUnit) => {
-          this.handleInitJournalEntries(infoUnit);
-        });
-      }
-    });
+        this.selectedMultipleInfoUnits = selectedMultipleInfoUnits;
+      });
     const partnersSubscription  = combineLatest([this.store.select(getCreditorsAll), this.store.select(getDebtorsAll)])
       .subscribe(([creditors, debtors]) => this.partners = [...creditors, ...debtors]);
     this.subscription.add(partnersSubscription);
@@ -96,6 +100,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .add(copyDetailsFormSubscription)
       .add(selectedMultipleInfoUnitsSubscription)
       .add(journalEntriesSubscription)
+      .add(infoUnitSubscription)
       .add(partnersSubscription);
   }
 

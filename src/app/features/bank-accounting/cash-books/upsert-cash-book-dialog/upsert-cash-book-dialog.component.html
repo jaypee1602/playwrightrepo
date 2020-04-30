@@ -1,4 +1,4 @@
-<h1 mat-dialog-title>Neues Kassenbuch erstellen</h1>
+<h1 mat-dialog-title>{{cashBook ? 'Kassenbuch bearbeiten' : 'Neues Kassenbuch erstellen'}}</h1>
 <div mat-dialog-content class="text-left">
   <do-cash-book-fields [formGroup]="formGroup"></do-cash-book-fields>
 </div>
@@ -8,8 +8,8 @@
     mat-raised-button
     mat-dialog-close
     color="primary"
-    [disabled]="formGroup.invalid"
-    (click)="createCashBook()">
+    [disabled]="formGroup.invalid || formGroup.pristine"
+    (click)="upsertCashBook()">
     Bestätigen
   </button>
 </div>
