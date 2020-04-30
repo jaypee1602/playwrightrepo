@@ -100,7 +100,7 @@
 
   <mat-expansion-panel
     *ngIf="checkAscertainmentRights() && !isMultipleForm"
-    [expanded]="detailsRegistrationPanelState || isMultipleForm"
+    [expanded]="detailsRegistrationPanelState"
     (opened)="detailsRegistrationPanelState = true"
     (closed)="detailsRegistrationPanelState = false">
     <mat-expansion-panel-header collapsedHeight="*" expandedHeight="40px">

@@ -566,7 +566,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   setPartnerPanelState(state) {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => {
-      this.formGroup150.reset();
       this.formGroup150[state]();
     }, 100);
   }
