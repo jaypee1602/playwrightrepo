@@ -6,7 +6,7 @@
     [expanded]="preRegistrationPanelState || isMultipleForm"
     (opened)="preRegistrationPanelState = true"
     (closed)="preRegistrationPanelState = false">
-    <mat-expansion-panel-header collapsedHeight="*" expandedHeight="40px">
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="*" expandedHeight="40px">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title>
@@ -31,6 +31,7 @@
           </div>
         </div>
         <button
+          #preRegistrationProceedBtn
           *ngIf="!isMultipleForm"
           mat-raised-button (click)="proceed(100)" color="primary"
           [disabled]="_infoUnit.status >= 100 || checkValidation(formGroup100)">
@@ -44,7 +45,8 @@
       (onChangeCost1)="onChangeCost1($event)"
       (onChangeCost2)="onChangeCost2($event)"
       (onSelectRefObject)="selectRefObject($event)"
-      (onSelectPaymentMethod)="selectPaymentMethod($event)">
+      (onSelectPaymentMethod)="selectPaymentMethod($event)"
+      (onFocusOut)="onFocusOutPreRegistration()">
     </do-pre-registration-form>
   </mat-expansion-panel>
 
@@ -52,7 +54,7 @@
     [expanded]="partnerPanelState || isMultipleForm"
     (opened)="partnerPanelState = true"
     (closed)="partnerPanelState = false">
-    <mat-expansion-panel-header>
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()">
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5>Vertragspartner</h5>
         <do-partners-select-container
@@ -103,7 +105,7 @@
     [expanded]="detailsRegistrationPanelState"
     (opened)="detailsRegistrationPanelState = true"
     (closed)="detailsRegistrationPanelState = false">
-    <mat-expansion-panel-header collapsedHeight="*" expandedHeight="40px">
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="*" expandedHeight="40px">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title>
@@ -157,6 +159,7 @@
           </div>
         </div>
         <button
+          #detailsRegistrationProceedBtn
           *ngIf="!isMultipleForm"
           mat-raised-button (click)="proceed(200)" color="primary"
           [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200)">
@@ -177,7 +180,8 @@
       [accounts]="accounts"
       [isLoading]="isLoading"
       [disabled]="isDetailsPanelDisabled"
-      (onChangeNetto)="getTotalNetto($event)">
+      (onChangeNetto)="getTotalNetto($event)"
+      (onFocusOut)="onFocusOutDetailsRegistration()">
     </do-details-registration-form>
     <div class="proceed-buttons" *ngIf="checkValidateRights()">
       <button mat-raised-button (click)="proceed(300)" color="primary" [disabled]="_infoUnit.status < 200">
@@ -190,7 +194,7 @@
   </mat-expansion-panel>
 
   <mat-expansion-panel *ngIf="checkPayRights() && !isMultipleForm" [hideToggle]="true" class="panel-no-toggle">
-    <mat-expansion-panel-header>
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="48px" expandedHeight="48px">
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5>Bankdaten</h5>
         <div class="panel-info">

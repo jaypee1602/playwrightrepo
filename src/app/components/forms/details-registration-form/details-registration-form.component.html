@@ -154,6 +154,7 @@
   <div class="col-sm-6">
     <button [disabled]="disabled"
             (click)="addPosition()"
+            (focusout)="onFocusOut.emit()"
             mat-icon-button
             disableRipple
             class="icon-btn"

@@ -160,6 +160,9 @@
       flex: none;
     }
   }
+  ::ng-deep .mat-expansion-panel-body {
+    padding: 0;
+  }
 }
 
 .panel-info {
