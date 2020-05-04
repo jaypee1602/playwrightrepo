@@ -135,7 +135,9 @@ export class DetailsRegistrationFormComponent implements OnInit {
         name: [null]
       }),
       ust: [{value: null, disabled: true}],
-      betrag: [null]
+      betrag: [null],
+      bookingNote1: [null],
+      bookingNote2: [null]
     });
   }
 
