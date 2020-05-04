@@ -72,7 +72,7 @@
        class="position-row">
     <div [formGroupName]="i">
       <div class="row">
-        <div class="col-sm-3">
+        <div class="col-sm-5">
           <do-accounts-select
             [disabled]="disabled"
             [formGroup]="position"
@@ -82,9 +82,9 @@
             label="Konto*">
           </do-accounts-select>
         </div>
-        <div class="col-sm-9">
+        <div class="col-sm-7">
           <div class="row">
-            <div class="col-sm-2">
+            <div class="col-sm-3">
               <mat-form-field class="full-width-field">
                 <mat-label>netto*</mat-label>
                 <do-number-input
@@ -95,7 +95,7 @@
                 </do-number-input>
               </mat-form-field>
             </div>
-            <div class="col-sm-2" [formGroup]="position.controls.taxRate">
+            <div class="col-sm-3" [formGroup]="position.controls.taxRate">
               <mat-form-field class="full-width-field">
                 <mat-label>USt %</mat-label>
                 <mat-select (selectionChange)="changeTaxRate($event.source.value, i)" [(value)]="position.controls.taxRate.get('account').value" formControlName="account">
@@ -105,7 +105,7 @@
                 </mat-select>
               </mat-form-field>
             </div>
-            <div class="col-sm-2">
+            <div class="col-sm-3">
               <mat-form-field class="full-width-field no-wrap">
                 <mat-label>USt-Betrag</mat-label>
                 <do-number-input
@@ -116,25 +116,11 @@
                 ></do-number-input>
               </mat-form-field>
             </div>
-            <div class="col-sm-2">
+            <div class="col-sm-3">
               <mat-form-field class="full-width-field">
                 <mat-label>Betrag</mat-label>
                 <input matInput [value]="position.controls.betrag.value" readonly formControlName="betrag">
               </mat-form-field>
-            </div>
-            <div class="col-sm-2">
-              <do-cost-center-select-container
-                title="KoSt1"
-                [selectedCostId]="position.controls.costCenter1.get('id').value"
-                [formGroup]="position.controls.costCenter1"
-              ></do-cost-center-select-container>
-            </div>
-            <div class="col-sm-2">
-              <do-cost-center-select-container
-                title="KoSt2"
-                [selectedCostId]="position.controls.costCenter2.get('id').value"
-                [formGroup]="position.controls.costCenter2"
-              ></do-cost-center-select-container>
             </div>
           </div>
         </div>
@@ -146,6 +132,42 @@
                 matTooltip="Remove">
           <mat-icon>close</mat-icon>
         </button>
+      </div>
+      <div class="row">
+        <div class="col-sm-5">
+          <div class="row">
+            <div class="col-sm-6">
+              <do-cost-center-select-container
+                title="KoSt1"
+                [selectedCostId]="position.controls.costCenter1.get('id').value"
+                [formGroup]="position.controls.costCenter1"
+              ></do-cost-center-select-container>
+            </div>
+            <div class="col-sm-6">
+              <do-cost-center-select-container
+                title="KoSt2"
+                [selectedCostId]="position.controls.costCenter2.get('id').value"
+                [formGroup]="position.controls.costCenter2"
+              ></do-cost-center-select-container>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-7">
+          <div class="row">
+            <div class="col-sm-6">
+              <mat-form-field class="full-width-field">
+                <mat-label>Buchungstext 1</mat-label>
+                <input matInput [value]="position.controls.bookingNote1.value" formControlName="bookingNote1">
+              </mat-form-field>
+            </div>
+            <div class="col-sm-6">
+              <mat-form-field class="full-width-field">
+                <mat-label>Buchungstext 2</mat-label>
+                <input matInput [value]="position.controls.bookingNote2.value" formControlName="bookingNote2">
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>

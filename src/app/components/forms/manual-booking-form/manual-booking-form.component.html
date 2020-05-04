@@ -17,7 +17,8 @@
             <div class="col-sm-2">
               <mat-form-field class="full-width-field">
                 <mat-label>Datum</mat-label>
-                <input matInput doMaskDate [matDatepicker]="picker1" placeholder="tt.mm.yyyy" formControlName="date">
+                <input matInput doMaskDate [matDatepicker]="picker1" placeholder="tt.mm.yyyy"
+                       (dateChange)="changeBookingDate($event.value)" formControlName="date">
                 <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
                 <mat-datepicker #picker1></mat-datepicker>
               </mat-form-field>
@@ -113,34 +114,40 @@
         </div>
       </div>
       <div class="row">
-        <div class="col-sm-5 offset-7">
+        <div class="col-sm-6 offset-6">
           <div class="row">
-            <div class="col-sm-3">
+            <div class="col-sm-2">
               <do-cost-center-select-container
                 title="KoSt1"
                 [selectedCostId]="bookingFormGroup.controls.cost1.get('id').value"
                 [formGroup]="bookingFormGroup.controls.cost1"
               ></do-cost-center-select-container>
             </div>
-            <div class="col-sm-3">
+            <div class="col-sm-2">
               <do-cost-center-select-container
                 title="KoSt2"
                 [selectedCostId]="bookingFormGroup.controls.cost2.get('id').value"
                 [formGroup]="bookingFormGroup.controls.cost2"
               ></do-cost-center-select-container>
             </div>
-            <div class="col-sm-6">
-            <mat-form-field class="full-width-field">
-              <mat-label>Buchungtext</mat-label>
-              <input matInput formControlName="bookingNote1">
-            </mat-form-field>
-          </div>
+            <div class="col-sm-4">
+              <mat-form-field class="full-width-field">
+                <mat-label>Buchungstext 1</mat-label>
+                <input matInput formControlName="bookingNote1">
+              </mat-form-field>
+            </div>
+            <div class="col-sm-4">
+              <mat-form-field class="full-width-field">
+                <mat-label>Buchungstext 2</mat-label>
+                <input matInput formControlName="bookingNote2">
+              </mat-form-field>
+            </div>
           </div>
         </div>
       </div>
     </div>
     <div class="row">
-      <div class="col-sm-5 offset-7">
+      <div class="col-sm-6 offset-6">
         <mat-divider></mat-divider>
         <div *ngIf="bookingFormGroup.controls.taxRate.value" class="row">
           <div class="col-sm-6">
