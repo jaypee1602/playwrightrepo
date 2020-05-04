@@ -63,10 +63,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.store.dispatch(actions.loadInformationUnits());
 
     const infoUnitSubscription = store.select(getInformationUnits).subscribe((infoUnits: InformationUnit[]) => {
-      if (infoUnits && infoUnits.length) {
-        this.informationUnits = infoUnits;
-        this.selectedInfoUnit = infoUnits[0];
-      }
+      this.informationUnits = infoUnits;
+      this.selectedInfoUnit = infoUnits && infoUnits[0];
     });
 
     this.isLoading$ = store.select(getIsLoading);
@@ -153,7 +151,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   deleteInfoUnits(infoUnits) {
     this.confirmDialogService
-      .afterConfirm('Wollen Sie das Dokument wirklich löschen?', () => this.infoUnitService.deleteMultiple(infoUnits))
+      .afterConfirm('Wollen Sie das Dokument wirklich löschen?', () => this.infoUnitService.deleteInfoUnits(infoUnits))
       .subscribe(
         () => this.notificationService.open('Information unit deleted successfully'),
         error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
