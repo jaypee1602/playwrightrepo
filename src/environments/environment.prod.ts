@@ -1,4 +1,4 @@
-const baseUrl = env.BASE_URL || 'http://18.185.136.80:2368';
+const baseUrl = env.BASE_URL || 'http://18.196.100.136:2368';
 const apiVersion = env.API_VERSION || 'api/v1';
 const apiUrl = env.API_URL || `${baseUrl}/${apiVersion}`;
 
