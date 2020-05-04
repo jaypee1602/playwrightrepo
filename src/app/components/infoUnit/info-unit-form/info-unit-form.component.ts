@@ -1,7 +1,8 @@
-import {Component, OnInit, Input, Output, EventEmitter, OnDestroy} from '@angular/core';
+import {Component, OnInit, Input, Output, EventEmitter, OnDestroy, ViewChild, ElementRef} from '@angular/core';
 import {FormGroup, FormBuilder, FormControl, Validators, FormArray} from '@angular/forms';
 import Debounce from 'debounce-decorator';
 import {Subscription} from 'rxjs';
+import {MatButton} from '@angular/material';
 import {InfoUnitService, InfoUnitPermissionsService} from '@app/core/services';
 import {Account, InformationUnit, PaymentAccount, Partner, RefObject, PartnerType} from '@app/core/models';
 import {CATEGORIES_LABELS} from '@app/constants';
@@ -89,6 +90,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   @Output() onChangePartnerName = new EventEmitter<boolean>();
   @Output() onSelectRefObject = new EventEmitter<RefObject>();
+
+  @ViewChild('preRegistrationProceedBtn', {static: false}) preRegistrationProceedBtn: MatButton;
+  @ViewChild('detailsRegistrationProceedBtn', {static: false}) detailsRegistrationProceedBtn: MatButton;
 
   constructor(
     private fb: FormBuilder,
@@ -610,6 +614,14 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       return;
     }
     this.totalNetto = netto;
+  }
+
+  onFocusOutPreRegistration() {
+    this.preRegistrationProceedBtn.focus();
+  }
+
+  onFocusOutDetailsRegistration() {
+    this.detailsRegistrationProceedBtn.focus();
   }
 
   checkValidation(form) {

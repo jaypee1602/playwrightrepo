@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ElementRef} from '@angular/core';
 import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
@@ -78,6 +78,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
 
   @Output() onDeleteJournalEntry = new EventEmitter<number>();
   @Output() onChangeNetto = new EventEmitter<number>();
+  @Output() onFocusOut = new EventEmitter();
 
   setDefaultCost(cost, name) {
     const position = (this._formGroup.get('positions') as FormArray).length;
@@ -91,7 +92,10 @@ export class DetailsRegistrationFormComponent implements OnInit {
     }
   }
 
-  constructor(private fb: FormBuilder) {
+  constructor(
+    private fb: FormBuilder,
+    private el: ElementRef
+  ) {
   }
 
   ngOnInit() {
@@ -137,6 +141,10 @@ export class DetailsRegistrationFormComponent implements OnInit {
 
   addPosition(): void {
     (this._formGroup.get('positions') as FormArray).push(this.position);
+    // add focus to the last 'accounts' input
+    setTimeout(() => {
+      this.el.nativeElement.querySelector('.position-row:last-child .accounts-input').focus();
+    });
   }
 
   changeUst(value, index) {
