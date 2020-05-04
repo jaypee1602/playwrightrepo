@@ -79,6 +79,7 @@ export class ManualBookingFormComponent implements OnInit {
       serviceDateStart: [null, Validators.required],
       serviceDateEnd: [null],
       bookingNote1: [null],
+      bookingNote2: [null],
       currency: ['EUR'],
       taxRate: [null],
       date: [null],
@@ -103,6 +104,13 @@ export class ManualBookingFormComponent implements OnInit {
     }
   }
 
+  changeBookingDate(value) {
+    if (!this.minDate && !(this.maxDate && this.maxDate < value)) {
+      this.minDate = value;
+      this.bookingFormGroup.controls.serviceDateStart.patchValue(value);
+    }
+  }
+
   createBooking() {
     const {
       credit,
@@ -116,19 +124,21 @@ export class ManualBookingFormComponent implements OnInit {
       serviceDateEnd,
       date,
       currency,
-      bookingNote1
+      bookingNote1,
+      bookingNote2
     } = this.bookingFormGroup.value;
 
     const debitPositions: Position[] = [];
     const creditPositions: Position[] = [];
 
     const baseObject = {
-        serviceDateStart: serviceDateStart.format('YYYY-MM-DD'),
-        serviceDateEnd: serviceDateEnd ? serviceDateEnd.format('YYYY-MM-DD') : null,
-        bookingDate: date ? date.format('YYYY-MM-DD') : null,
-        costCenterId1: cost1.id,
-        costCenterId2: cost2.id,
-        bookingNote1
+      serviceDateStart: serviceDateStart.format('YYYY-MM-DD'),
+      serviceDateEnd: serviceDateEnd ? serviceDateEnd.format('YYYY-MM-DD') : null,
+      bookingDate: date ? date.format('YYYY-MM-DD') : null,
+      costCenterId1: cost1.id,
+      costCenterId2: cost2.id,
+      bookingNote1,
+      bookingNote2
     };
 
     if (credit) {

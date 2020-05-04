@@ -18,6 +18,7 @@ export class PreRegistrationFormComponent implements OnInit {
   @Output() onChangeSubCategory = new EventEmitter<Category>();
   @Output() onSelectRefObject = new EventEmitter<RefObject>();
   @Output() onSelectPaymentMethod = new EventEmitter<PaymentAccount>();
+  @Output() onFocusOut = new EventEmitter();
 
   @Input() set disabled(disabled: boolean) {
     if (this.formGroup) {
@@ -52,6 +53,12 @@ export class PreRegistrationFormComponent implements OnInit {
   setRefObjectState(state) {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => this.formGroup.controls.refObjectId[state](), 40);
+  }
+
+  focusOutPaidCheckbox() {
+    if (!this.formGroup.controls.paid.value) {
+      this.onFocusOut.emit();
+    }
   }
 
 }

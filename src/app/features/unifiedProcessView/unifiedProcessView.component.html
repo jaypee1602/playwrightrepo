@@ -12,74 +12,75 @@
       </div>
     </div>
   </div>
-  <ng-container *ngIf="informationUnits.length">
-    <div class="col-lg-12 col-xl-6 column">
-      <div class="column-head">
-        <h4>{{selectedInfoUnit?.fileData?.originalFileName}}</h4>
-      </div>
 
-      <div class="column-body has-table">
-        <do-infounit-grid
-          class="table-component"
-          (previewMode)="togglePreviewMode()"
-          (selectInfoUnit)="selectInfoUnit($event)"
-          (selectMultipleInfoUnits)="selectMultipleInfoUnits($event)"
-          *ngIf="!(isLoading$ | async) && informationUnits.length && showGrid"
-          [informationUnits]="informationUnits"
-          [selectedInformationUnit]="selectedInfoUnit"
-          [refObjects]="refObjects$ | async"
-        ></do-infounit-grid>
-        <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+  <div class="col-lg-12 column column-pt" *ngIf="isLoading$ | async">
+    <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
+  </div>
 
-        <do-infounit-file-preview
-          class="file-preview"
-          (next)="selectNextInfoUnit()"
-          (previewMode)="togglePreviewMode()"
-          (previous)="selectPrevInfoUnit()"
-          *ngIf="!showGrid && selectedInfoUnit"
-          [informationUnit]="selectedInfoUnit"
-        ></do-infounit-file-preview>
+  <div class="col-lg-12 col-xl-6 column">
+    <div class="column-head">
+      <h4>{{selectedInfoUnit?.fileData?.originalFileName}}</h4>
+    </div>
+    <div class="column-body has-table">
+      <do-infounit-grid
+        class="table-component"
+        (previewMode)="togglePreviewMode()"
+        (selectInfoUnit)="selectInfoUnit($event)"
+        (selectMultipleInfoUnits)="selectMultipleInfoUnits($event)"
+        *ngIf="!(isLoading$ | async) && informationUnits.length && showGrid"
+        [informationUnits]="informationUnits"
+        [selectedInformationUnit]="selectedInfoUnit"
+        [refObjects]="refObjects$ | async"
+      ></do-infounit-grid>
+      <do-infounit-file-preview
+        class="file-preview"
+        (next)="selectNextInfoUnit()"
+        (previewMode)="togglePreviewMode()"
+        (previous)="selectPrevInfoUnit()"
+        *ngIf="!showGrid && selectedInfoUnit"
+        [informationUnit]="selectedInfoUnit"
+      ></do-infounit-file-preview>
+    </div>
+  </div>
+
+  <div class="col-lg-12 col-xl-6 column column-min-height">
+    <div class="column-head text-right">
+      <div class="buttons-icon" *ngIf="selectedInfoUnit">
+        <do-button type="save" (click)="saveInfoUnit()"></do-button>
+        <do-infoUnit-pause-container
+          [infoUnits]="selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]"
+        ></do-infoUnit-pause-container>
+        <do-infoUnit-forward-container
+          [infoUnits]="selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]"
+        ></do-infoUnit-forward-container>
+        <do-button type="delete" (click)="deleteInfoUnits(selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit])"></do-button>
+        <do-infoUnit-comment-container
+          *ngIf="selectedMultipleInfoUnits.length < 2"
+          [infoUnit]="selectedInfoUnit"></do-infoUnit-comment-container>
       </div>
     </div>
-    <div class="col-lg-12 col-xl-6 column column-min-height">
-      <div class="column-head text-right">
-        <div class="buttons-icon" *ngIf="selectedInfoUnit">
-          <do-button type="save" (click)="saveInfoUnit()"></do-button>
-          <do-infoUnit-pause-container
-            [infoUnits]="selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]"
-          ></do-infoUnit-pause-container>
-          <do-infoUnit-forward-container
-            [infoUnits]="selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]"
-          ></do-infoUnit-forward-container>
-          <do-button type="delete" (click)="deleteInfoUnits(selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit])"></do-button>
-          <do-infoUnit-comment-container
-            *ngIf="selectedMultipleInfoUnits.length < 2"
-            [infoUnit]="selectedInfoUnit"></do-infoUnit-comment-container>
-        </div>
-      </div>
-      <div class="column-body relative">
-        <do-info-unit-form
-          class="form-responsive"
-          *ngIf="selectedInfoUnit"
-          [informationUnits]="selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]"
-          [partners]="partners"
-          [journalEntries]="journalEntries"
-          (onChangePartnerName)="onChangePartnerName($event)"
-          (onSelectRefObject)="onSelectRefObject($event)"
-          [accounts]="accounts"
-          [isLoading]="isLoadingAccounts$ | async">
-        </do-info-unit-form>
-        <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">
-          <h5>
-            <ng-container *ngIf="isBumped$ | async; else selectText" class="text-center">
-              <a href>Neuen Sachbearbeiter kontaktieren</a>
-            </ng-container>
-            <ng-template #selectText>
-              Wählen Sie einen Eintrag aus der Tabelle<br> um das entsprechende Dokument zu editieren
-            </ng-template>
-          </h5>
-        </div>
+    <div class="column-body relative">
+      <do-info-unit-form
+        class="form-responsive"
+        *ngIf="selectedInfoUnit"
+        [informationUnits]="selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]"
+        [partners]="partners"
+        [journalEntries]="journalEntries"
+        (onChangePartnerName)="onChangePartnerName($event)"
+        (onSelectRefObject)="onSelectRefObject($event)"
+        [accounts]="accounts"
+        [isLoading]="isLoadingAccounts$ | async">
+      </do-info-unit-form>
+      <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">
+        <h5>
+          <ng-container *ngIf="isBumped$ | async; else selectText" class="text-center">
+            <a href>Neuen Sachbearbeiter kontaktieren</a>
+          </ng-container>
+          <ng-template #selectText>
+            Wählen Sie einen Eintrag aus der Tabelle<br> um das entsprechende Dokument zu editieren
+          </ng-template>
+        </h5>
       </div>
     </div>
-  </ng-container>
+  </div>
 </div>

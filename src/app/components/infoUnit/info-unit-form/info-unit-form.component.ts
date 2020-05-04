@@ -1,7 +1,8 @@
-import {Component, OnInit, Input, Output, EventEmitter, OnDestroy} from '@angular/core';
+import {Component, OnInit, Input, Output, EventEmitter, OnDestroy, ViewChild, ElementRef} from '@angular/core';
 import {FormGroup, FormBuilder, FormControl, Validators, FormArray} from '@angular/forms';
 import Debounce from 'debounce-decorator';
 import {Subscription} from 'rxjs';
+import {MatButton} from '@angular/material';
 import {InfoUnitService, InfoUnitPermissionsService} from '@app/core/services';
 import {Account, InformationUnit, PaymentAccount, Partner, RefObject, PartnerType} from '@app/core/models';
 import {CATEGORIES_LABELS} from '@app/constants';
@@ -89,6 +90,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   @Output() onChangePartnerName = new EventEmitter<boolean>();
   @Output() onSelectRefObject = new EventEmitter<RefObject>();
+
+  @ViewChild('preRegistrationProceedBtn', {static: false}) preRegistrationProceedBtn: MatButton;
+  @ViewChild('detailsRegistrationProceedBtn', {static: false}) detailsRegistrationProceedBtn: MatButton;
 
   constructor(
     private fb: FormBuilder,
@@ -185,7 +189,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         name: [null]
       }),
       ust: [{value: null, disabled: true}],
-      betrag: [null]
+      betrag: [null],
+      bookingNote1: [null],
+      bookingNote2: [null]
     });
   }
 
@@ -337,7 +343,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         costCenter1: item.costCenter1,
         costCenter2: item.costCenter2,
         taxRate: item.taxRate,
-        ust: item.ust
+        ust: item.ust,
+        bookingNote1: item.bookingNote1,
+        bookingNote2: item.bookingNote2
       });
     });
   }
@@ -373,7 +381,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
           name: item.debitPositions[1] ? this.taxList.find(tax => tax.account === item.debitPositions[1].account.accountNumber).name : null
         },
         ust: item.debitPositions[1] && item.debitPositions[1].amount || null,
-        currency: item.currency
+        currency: item.currency,
+        bookingNote1: item.creditPositions[0].bookingNote1,
+        bookingNote2: item.creditPositions[0].bookingNote2
       });
       if (item.debitPositions[1] && item.debitPositions[1].account.accountNumber) {
         linesFormArray.at(i).get('ust').enable();
@@ -392,7 +402,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         costCenter2: item.costCenter2.id,
         bookingDate: this.formatDate(bookingDate),
         serviceDateStart: this.formatDate(serviceDateStart),
-        serviceDateEnd: this.formatDate(serviceDateEnd)
+        serviceDateEnd: this.formatDate(serviceDateEnd),
+        bookingNote1: item.bookingNote1,
+        bookingNote2: item.bookingNote2
       }];
 
       let debitPositions;
@@ -403,7 +415,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         costCenter2: item.costCenter2.id,
         bookingDate: this.formatDate(bookingDate),
         serviceDateStart: this.formatDate(serviceDateStart),
-        serviceDateEnd: this.formatDate(serviceDateEnd)
+        serviceDateEnd: this.formatDate(serviceDateEnd),
+        bookingNote1: item.bookingNote1,
+        bookingNote2: item.bookingNote2
       };
       if (item.taxRate && item.taxRate.account) {
         const debitPositionRight = {
@@ -610,6 +624,14 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       return;
     }
     this.totalNetto = netto;
+  }
+
+  onFocusOutPreRegistration() {
+    this.preRegistrationProceedBtn.focus();
+  }
+
+  onFocusOutDetailsRegistration() {
+    this.detailsRegistrationProceedBtn.focus();
   }
 
   checkValidation(form) {
