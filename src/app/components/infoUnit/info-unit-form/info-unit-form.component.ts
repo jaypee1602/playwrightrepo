@@ -180,11 +180,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         account: [null],
         name: [null]
       }),
-      costCenter1: this.fb.group({
+      costCenter1Id: this.fb.group({
         id: [null],
         name: [null]
       }),
-      costCenter2: this.fb.group({
+      costCenter2Id: this.fb.group({
         id: [null],
         name: [null]
       }),
@@ -340,8 +340,8 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         konto: item.konto,
         netto: item.netto,
         betrag: item.betrag,
-        costCenter1: item.costCenter1,
-        costCenter2: item.costCenter2,
+        costCenter1Id: item.costCenter1Id,
+        costCenter2Id: item.costCenter2Id,
         taxRate: item.taxRate,
         ust: item.ust,
         bookingNote1: item.bookingNote1,
@@ -370,11 +370,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         konto: item.debitPositions[0].account.accountNumber,
         netto: item.debitPositions[0].amount,
         betrag: item.creditPositions[0].amount,
-        costCenter1: {
-          id: item.debitPositions[0].costCenter1,
+        costCenter1Id: {
+          id: item.debitPositions[0].costCenter1Id,
         },
-        costCenter2: {
-          id: item.debitPositions[0].costCenter2,
+        costCenter2Id: {
+          id: item.debitPositions[0].costCenter2Id,
         },
         taxRate: {
           account: item.debitPositions[1] ? item.debitPositions[1].account.accountNumber : null,
@@ -398,9 +398,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       const creditPositions = [{
         amount: item.betrag,
         account: partnerAccount,
-        costCenter1: item.costCenter1.id,
-        costCenter2: item.costCenter2.id,
-        bookingDate: this.formatDate(bookingDate),
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd),
         bookingNote1: item.bookingNote1,
@@ -411,9 +408,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       const debitPositionLeft = {
         amount: item.netto ? +item.netto.toFixed(2) : null,
         account: item.konto,
-        costCenter1: item.costCenter1.id,
-        costCenter2: item.costCenter2.id,
-        bookingDate: this.formatDate(bookingDate),
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd),
         bookingNote1: item.bookingNote1,
@@ -423,9 +417,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         const debitPositionRight = {
           amount: item.ust && +item.ust.toFixed(2),
           account: item.taxRate.account,
-          costCenter1: item.costCenter1.id,
-          costCenter2: item.costCenter2.id,
-          bookingDate: this.formatDate(bookingDate),
           serviceDateStart: this.formatDate(serviceDateStart),
           serviceDateEnd: this.formatDate(serviceDateEnd)
         };
@@ -435,7 +426,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       }
 
       journalEntries.push({
-        bookingDate,
+        bookingDate: this.formatDate(bookingDate),
+        costCenter1Id: item.costCenter1Id.id,
+        costCenter2Id: item.costCenter2Id.id,
         debitPositions,
         creditPositions,
         currency,
