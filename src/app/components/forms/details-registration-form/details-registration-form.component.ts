@@ -1,7 +1,8 @@
-import {Component, EventEmitter, Input, OnInit, Output, ElementRef} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ElementRef, OnDestroy} from '@angular/core';
 import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
+import {Subscription} from 'rxjs';
 import {Account} from '@app/core/models';
 import {DATE_FORMATS} from '@app/constants';
 
@@ -14,7 +15,7 @@ import {DATE_FORMATS} from '@app/constants';
     {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
   ]
 })
-export class DetailsRegistrationFormComponent implements OnInit {
+export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
 
   minDate: Date;
   maxDate: Date;
@@ -39,11 +40,13 @@ export class DetailsRegistrationFormComponent implements OnInit {
 
   _formGroup: FormGroup;
 
+  private subscription: Subscription = new Subscription();
+
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
       this._formGroup = formGroup;
 
-      this._formGroup.get('positions').valueChanges
+      const positionsSubscription = this._formGroup.get('positions').valueChanges
         .subscribe(value => {
           this.summ = value.reduce((initSumm, {netto, ust}) => {
             const summ = {
@@ -54,17 +57,18 @@ export class DetailsRegistrationFormComponent implements OnInit {
             return summ;
           }, {netto: 0, ust: 0});
         });
+      this.subscription.add(positionsSubscription);
     }
   }
 
   @Input()
   set defaultCost1(cost: any) {
-    this.setDefaultCost(cost, 'costCenter1');
+    this.setDefaultCost(cost, 'costCenter1Id');
   }
 
   @Input()
   set defaultCost2(cost: any) {
-    this.setDefaultCost(cost, 'costCenter2');
+    this.setDefaultCost(cost, 'costCenter2Id');
   }
 
   @Input() set accounts(list: Account[]) {
@@ -84,7 +88,6 @@ export class DetailsRegistrationFormComponent implements OnInit {
     const position = (this._formGroup.get('positions') as FormArray).length;
     if (position === 1) {
       if (cost) {
-        this[name] = cost;
         this.setValue(name, cost, 0);
       } else {
         this.resetValue(name, 0);
@@ -126,11 +129,11 @@ export class DetailsRegistrationFormComponent implements OnInit {
         account: [null],
         name: [null]
       }),
-      costCenter1: this.fb.group({
+      costCenter1Id: this.fb.group({
         id: [null],
         name: [null]
       }),
-      costCenter2: this.fb.group({
+      costCenter2Id: this.fb.group({
         id: [null],
         name: [null]
       }),
@@ -192,5 +195,9 @@ export class DetailsRegistrationFormComponent implements OnInit {
       this.minDate = value;
       this._formGroup.controls.serviceDateStart.patchValue(value);
     }
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 }
