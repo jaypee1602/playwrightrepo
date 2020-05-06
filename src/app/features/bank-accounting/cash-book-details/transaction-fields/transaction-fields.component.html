@@ -20,7 +20,8 @@
       <mat-form-field class="full-width-field">
         <mat-label>Betrag</mat-label>
         <do-number-input
-          decimal="true"
+          [decimal]="true"
+          [allowNegativeNumbers]="true"
           formControlName="amount"
         ></do-number-input>
       </mat-form-field>

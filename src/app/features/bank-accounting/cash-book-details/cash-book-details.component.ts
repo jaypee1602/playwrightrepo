@@ -78,8 +78,9 @@ export class CashBookDetailsComponent implements OnInit, OnDestroy {
   }
 
   createTransaction() {
-    const cashBookTransaction = this.formGroup.value;
-    cashBookTransaction.valueDate = this.formGroup.value.valueDate.format('YYYY-MM-DD');
+    const cashBookTransaction = {...this.formGroup.value};
+    const date = this.formGroup.value.valueDate;
+    cashBookTransaction.valueDate = typeof date === 'string' ? date : date.format('YYYY-MM-DD');
     this.store.dispatch(actions.createTransaction({cashBookTransaction, cashBookId: this.cashBookId}));
   }
 
