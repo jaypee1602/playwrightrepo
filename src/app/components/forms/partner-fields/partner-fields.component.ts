@@ -1,15 +1,18 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, Input, OnDestroy, OnInit} from '@angular/core';
 import {FormArray, FormBuilder, FormControl, FormGroup} from '@angular/forms';
+import {Subscription} from 'rxjs';
 
 @Component({
   selector: 'do-partner-fields',
   templateUrl: './partner-fields.component.html',
   styleUrls: ['./partner-fields.component.scss']
 })
-export class PartnerFieldsComponent implements OnInit {
+export class PartnerFieldsComponent implements OnInit, OnDestroy {
 
   _formGroup: FormGroup;
   errorMsg = 'A partner with that name already exists';
+
+  private subscription: Subscription = new Subscription();
 
   @Input() public isNameExist: boolean;
 
@@ -39,8 +42,8 @@ export class PartnerFieldsComponent implements OnInit {
   }
 
   setPreferredIban(formGroup) {
-    if (formGroup && formGroup.controls.bankConnection) {
-      this.formBankConnections.valueChanges.subscribe(connections => {
+    if (formGroup && formGroup.controls.bankConnections) {
+      const bankConnectionSubscription = this.formBankConnections.valueChanges.subscribe(connections => {
         if (!this.checkConnections(connections)) {
           this.formPreferredIban.patchValue(null);
         }
@@ -49,6 +52,7 @@ export class PartnerFieldsComponent implements OnInit {
           this.formPreferredIban.patchValue(iban);
         }
       });
+      this.subscription.add(bankConnectionSubscription);
     }
   }
 
@@ -67,5 +71,9 @@ export class PartnerFieldsComponent implements OnInit {
 
   removeIbanFormItem(index) {
     this.formBankConnections.removeAt(index);
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 }
