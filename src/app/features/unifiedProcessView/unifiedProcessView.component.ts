@@ -63,10 +63,12 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.store.dispatch(actions.loadInformationUnits());
 
     const infoUnitSubscription = store.select(getInformationUnits).subscribe((infoUnits: InformationUnit[]) => {
-      this.informationUnits = infoUnits;
-      this.selectedInfoUnit = infoUnits && infoUnits[0];
-      if (this.selectedInfoUnit) {
-        this.handleInitJournalEntries(this.selectedInfoUnit);
+      if (infoUnits && infoUnits.length) {
+        this.informationUnits = infoUnits;
+        if (!this.selectedInfoUnit) {
+          this.selectedInfoUnit = infoUnits[0];
+          this.handleInfoUnitSelection();
+        }
       }
     });
 
@@ -79,12 +81,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .subscribe(copyDetailsForm => this.copyDetailsForm = copyDetailsForm);
     const selectedInfoUnitSubscription = store.select(getSelectedInformationUnit)
       .subscribe(selectedInfoUnit => {
-        this.selectedInfoUnit = selectedInfoUnit;
-        if (this.selectedInfoUnit) {
-          this.handleInitJournalEntries(selectedInfoUnit);
-          this.handleInitAccounts(selectedInfoUnit);
-        }
-      });
+      this.selectedInfoUnit = selectedInfoUnit;
+      this.handleInfoUnitSelection();
+    });
     const selectedMultipleInfoUnitsSubscription = store.select(getSelectedMultipleInformationUnits)
       .subscribe(selectedMultipleInfoUnits => {
         this.selectedMultipleInfoUnits = selectedMultipleInfoUnits;
@@ -216,6 +215,14 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         }
       });
     this.subscription.add(accountsSubscription);
+  }
+
+
+  private handleInfoUnitSelection() {
+    if (this.selectedInfoUnit) {
+      this.handleInitJournalEntries(this.selectedInfoUnit);
+      this.handleInitAccounts(this.selectedInfoUnit);
+    }
   }
 
   ngOnDestroy() {

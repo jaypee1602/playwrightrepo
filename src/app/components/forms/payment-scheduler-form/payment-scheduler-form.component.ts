@@ -3,8 +3,10 @@ import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {DATE_FORMATS} from '@app/constants';
 import { RRule } from 'rrule';
-import {PaymentSchedule} from '@app/core/models';
+import { PaymentSchedule, Account, JournalEntry } from '@app/core/models';
 import {UtilsService} from '@app/core/services';
+import {FormGroup} from '@angular/forms';
+import {FormService} from '@app/core/services';
 
 @Component({
   selector: 'do-payment-scheduler-form',
@@ -17,8 +19,6 @@ import {UtilsService} from '@app/core/services';
 })
 export class PaymentSchedulerFormComponent implements OnInit {
 
-  @Input()
-  scheduled = false;
   today: Date = this.utilsService.today();
   startDate: Date = this.utilsService.today();
   endDate: Date;
@@ -30,6 +30,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
   monthWeek = 1;
   activeWeekDays: string[] | '' = [];
   scheduledPayments: PaymentSchedule[] = [];
+  newPositionsFormGroup: FormGroup;
 
   unitList = [
     { value: 'YEARLY', label: 'Year' },
@@ -62,22 +63,41 @@ export class PaymentSchedulerFormComponent implements OnInit {
   isLoading = false;
 
   @Input()
+  accounts: Account[] = [];
+
+  @Input()
   disabled: boolean;
+
+  @Input()
+  scheduled = false;
 
   // temporary solution to preven test errors with numberInput
   // TODO: change the numberInput implementation to fix tests
   @Input()
   isTesting = false;
 
+  @Input()
+  partnerId: number = null;
+
   @Output()
-  paymentScheduled = new EventEmitter<boolean>();
+  paymentScheduled = new EventEmitter<PaymentSchedule[]>();
+
+  @Output()
+  scheduledModeToggled = new EventEmitter<boolean>();
 
   constructor(
-    private utilsService: UtilsService
+    private utilsService: UtilsService,
+    private formService: FormService
   ) {}
 
   ngOnInit() {
+    this.newPositionsFormGroup = this.formService.getBlankDetailsForm(true);
     this.validate();
+  }
+
+  // TODO: check if it's needed
+  onDeleteJournalEntry(e) {
+    console.log(e);
   }
 
   validate() {
@@ -110,7 +130,8 @@ export class PaymentSchedulerFormComponent implements OnInit {
     if (this.endDateMode) {
       ruleObject.until = this.endDate;
     } else {
-      ruleObject.count = this.occurences;
+      // adding extra occurence to correctly calculate the endDate
+      ruleObject.count = this.occurences + 1;
     }
 
     if (this.activeTimeUnit === 'WEEKLY') {
@@ -128,13 +149,41 @@ export class PaymentSchedulerFormComponent implements OnInit {
     const datesArray = rule.all();
     const ISOdatesArray = datesArray.map(date => this.utilsService.stringifyDate(date));
 
-    this.scheduledPayments = ISOdatesArray.map(executionDateTime => ({ executionDateTime, amount: Math.round(Math.random() * 10000) }));
-    this.paymentScheduled.emit(true);
+    const scheduledPayments = ISOdatesArray.map(executionDateTime => ({
+      journalEntries: this.formService.getAccountingData(this.newPositionsFormGroup.value, this.partnerId),
+      executionDateTime,
+      amount: 0
+    }));
+
+    scheduledPayments.forEach((item, index) => {
+      item.journalEntries.forEach(entry => {
+        const evaluateDates = position => {
+          position.serviceDateStart = item.executionDateTime;
+          if (!this.endDateMode) {
+            if (index < scheduledPayments.length - 1) {
+              position.serviceDateEnd = scheduledPayments[index + 1].executionDateTime;
+            }
+          } else {
+            position.serviceDateEnd = this.utilsService.stringifyDate(this.endDate);
+          }
+        };
+
+        entry.creditPositions.forEach(evaluateDates);
+        entry.debitPositions.forEach(evaluateDates);
+      });
+    });
+
+    // removing extra occurence
+    if (!this.endDateMode) {
+      scheduledPayments.pop();
+    }
+    this.scheduledPayments = scheduledPayments;
+    this.paymentScheduled.emit(scheduledPayments);
   }
 
   removeSchedule() {
     this.scheduledPayments = [];
-    this.paymentScheduled.emit(false);
+    this.paymentScheduled.emit([]);
   }
 
   onTimeUnitChange(e) {
@@ -144,6 +193,10 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   onDayChange(e) {
     this.validate();
+  }
+
+  onScheduledChange() {
+    this.scheduledModeToggled.emit(this.scheduled);
   }
 
   handleScheduledPaymentDelete(scheduledPayment: PaymentSchedule) {

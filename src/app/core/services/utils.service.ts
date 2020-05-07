@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import moment from 'moment';
+import moment, { Moment } from 'moment';
 import {CATEGORIES_LABELS} from '@app/constants';
 
 @Injectable({
@@ -8,6 +8,13 @@ import {CATEGORIES_LABELS} from '@app/constants';
 export class UtilsService {
 
   constructor() {
+  }
+
+
+  ensureDateIsInString(date: string | Moment): string {
+    if (date) {
+      return typeof date === 'string' ? date : date.format('YYYY-MM-DD');
+    }
   }
 
   /**
@@ -35,7 +42,7 @@ export class UtilsService {
    * @param date - date Object
    */
   stringifyDate(date: Date): string {
-    return moment(date).startOf('day').format('YYY-MM-DDTHH:mm:ssZ');
+    return moment(date).startOf('day').format('YYYY-MM-DDTHH:mm:ssZ');
   }
 
   /**

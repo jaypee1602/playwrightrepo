@@ -5,11 +5,12 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
   _formGroup={[Function FormGroup]}
   currencyList={[Function Array]}
   el={[Function ElementRef]}
-  fb={[Function FormBuilder]}
+  formService={[Function FormService]}
   kontoList={[Function Array]}
   onChangeNetto={[Function EventEmitter]}
   onDeleteJournalEntry={[Function EventEmitter]}
   onFocusOut={[Function EventEmitter]}
+  positionsOnly="false"
   subscription={[Function Subscription]}
   summ={[Function Object]}
   taxList={[Function Array]}
@@ -18,8 +19,9 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
     class="ng-untouched ng-pristine ng-invalid ng-star-inserted"
     ng-reflect-form="[object Object]"
   >
+    
     <div
-      class="row"
+      class="row ng-star-inserted"
     >
       <div
         class="col-sm-6"
@@ -639,9 +641,10 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
         </div>
       </div>
     </div>
+    
     <mat-divider
       aria-orientation="horizontal"
-      class="mat-divider mat-divider-horizontal"
+      class="mat-divider mat-divider-horizontal ng-star-inserted"
       role="separator"
     />
     
@@ -752,12 +755,13 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
   _formGroup={[Function FormGroup]}
   currencyList={[Function Array]}
   el={[Function ElementRef]}
-  fb={[Function FormBuilder]}
+  formService={[Function FormService]}
   isLoading={[Function Boolean]}
   kontoList={[Function Array]}
   onChangeNetto={[Function EventEmitter]}
   onDeleteJournalEntry={[Function EventEmitter]}
   onFocusOut={[Function EventEmitter]}
+  positionsOnly="false"
   subscription={[Function Subscription]}
   summ={[Function Object]}
   taxList={[Function Array]}
@@ -766,8 +770,9 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
     class="ng-untouched ng-pristine ng-invalid ng-star-inserted"
     ng-reflect-form="[object Object]"
   >
+    
     <div
-      class="row"
+      class="row ng-star-inserted"
     >
       <div
         class="col-sm-6"
@@ -1387,9 +1392,10 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
         </div>
       </div>
     </div>
+    
     <mat-divider
       aria-orientation="horizontal"
-      class="mat-divider mat-divider-horizontal"
+      class="mat-divider mat-divider-horizontal ng-star-inserted"
       role="separator"
     />
     
@@ -1500,11 +1506,12 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
   _formGroup={[Function FormGroup]}
   currencyList={[Function Array]}
   el={[Function ElementRef]}
-  fb={[Function FormBuilder]}
+  formService={[Function FormService]}
   kontoList={[Function Array]}
   onChangeNetto={[Function EventEmitter]}
   onDeleteJournalEntry={[Function EventEmitter]}
   onFocusOut={[Function EventEmitter]}
+  positionsOnly="false"
   subscription={[Function Subscription]}
   summ={[Function Object]}
   taxList={[Function Array]}
@@ -1513,8 +1520,9 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
     class="ng-untouched ng-pristine ng-invalid ng-star-inserted"
     ng-reflect-form="[object Object]"
   >
+    
     <div
-      class="row"
+      class="row ng-star-inserted"
     >
       <div
         class="col-sm-6"
@@ -2127,9 +2135,10 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
         </div>
       </div>
     </div>
+    
     <mat-divider
       aria-orientation="horizontal"
-      class="mat-divider mat-divider-horizontal"
+      class="mat-divider mat-divider-horizontal ng-star-inserted"
       role="separator"
     />
     
