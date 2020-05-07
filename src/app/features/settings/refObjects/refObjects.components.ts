@@ -99,6 +99,7 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
       lastName: [null],
       name: [null, Validators.required],
       parentIds: [null],
+      childrenIds: [null],
       bookingIds: [null],
     });
   }
@@ -155,6 +156,7 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
         nodeType: item.nodeType,
         nodeIdentifier: item.nodeIdentifier,
         parentIds: item.parentIds,
+        childrenIds: item.childrenIds,
         firstName: item.firstName,
         lastName: item.lastName,
         name: item.name,

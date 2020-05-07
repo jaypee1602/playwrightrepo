@@ -1,7 +1,7 @@
-import {Store, select} from '@ngrx/store';
+import {Store} from '@ngrx/store';
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {map, withLatestFrom, switchMap, concatMap, catchError, flatMap, filter, take, mergeMap} from 'rxjs/operators';
+import {map, withLatestFrom, switchMap, concatMap, catchError, flatMap, filter, take, takeUntil} from 'rxjs/operators';
 import {ApiService} from '@app/core/services';
 import {EntityActions} from '@app/core/entities';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
@@ -76,9 +76,14 @@ export class UnifiedProcessViewEffects {
 
   loadJournalEntries$ = createEffect(() => this.actions$.pipe(
     ofType(actions.loadJournalEntries),
-    mergeMap(({infoUnitId}) => this.apiService.getAllJournalEntriesByInfoUnitId(infoUnitId).pipe(
-      map(journalEntries => actions.loadJournalEntriesSuccess({infoUnitId, journalEntries})),
-      catchError(error => of(actions.loadJournalEntriesFail({error})))
+    switchMap(({infoUnitId}) => this.apiService.getAllJournalEntriesByInfoUnitId(infoUnitId).pipe(
+      map(journalEntries => actions.loadJournalEntriesSuccess({journalEntries})),
+      catchError(error => of(actions.loadJournalEntriesFail({error}))),
+      takeUntil(
+        this.actions$.pipe(
+          ofType(actions.clearJournalEntries)
+        )
+      )
     ))
   ));
 

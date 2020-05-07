@@ -1,9 +1,13 @@
-import {Component, EventEmitter, Input, OnInit, Output, ElementRef} from '@angular/core';
-import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
+
+import {Component, EventEmitter, Input, OnInit, Output, ElementRef, OnDestroy} from '@angular/core';
+import {FormArray, FormGroup} from '@angular/forms';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
+import {Subscription} from 'rxjs';
 import {Account} from '@app/core/models';
 import {DATE_FORMATS} from '@app/constants';
+import {FormService} from '@app/core/services';
+import {TAX_LIST} from '@app/constants';
 
 @Component({
   selector: 'do-details-registration-form',
@@ -14,7 +18,7 @@ import {DATE_FORMATS} from '@app/constants';
     {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
   ]
 })
-export class DetailsRegistrationFormComponent implements OnInit {
+export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
 
   minDate: Date;
   maxDate: Date;
@@ -24,12 +28,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
     ust: 0
   };
 
-  taxList = [
-    {account: null, value: null, name: 'keine'},
-    {account: 1400, value: null, name: 'eigene'},
-    {account: 1406, value: 0.19, name: '19%'},
-    {account: 1401, value: 0.07, name: '7% '}
-  ];
+  taxList = TAX_LIST;
 
   kontoList: Account[] = [];
 
@@ -39,11 +38,13 @@ export class DetailsRegistrationFormComponent implements OnInit {
 
   _formGroup: FormGroup;
 
+  private subscription: Subscription = new Subscription();
+
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
       this._formGroup = formGroup;
 
-      this._formGroup.get('positions').valueChanges
+      const positionsSubscription = this._formGroup.get('positions').valueChanges
         .subscribe(value => {
           this.summ = value.reduce((initSumm, {netto, ust}) => {
             const summ = {
@@ -54,17 +55,18 @@ export class DetailsRegistrationFormComponent implements OnInit {
             return summ;
           }, {netto: 0, ust: 0});
         });
+      this.subscription.add(positionsSubscription);
     }
   }
 
   @Input()
   set defaultCost1(cost: any) {
-    this.setDefaultCost(cost, 'costCenter1');
+    this.setDefaultCost(cost, 'costCenter1Id');
   }
 
   @Input()
   set defaultCost2(cost: any) {
-    this.setDefaultCost(cost, 'costCenter2');
+    this.setDefaultCost(cost, 'costCenter2Id');
   }
 
   @Input() set accounts(list: Account[]) {
@@ -75,6 +77,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
 
   @Input() isLoading: boolean;
   @Input() disabled: boolean;
+  @Input() positionsOnly = false;
 
   @Output() onDeleteJournalEntry = new EventEmitter<number>();
   @Output() onChangeNetto = new EventEmitter<number>();
@@ -84,7 +87,6 @@ export class DetailsRegistrationFormComponent implements OnInit {
     const position = (this._formGroup.get('positions') as FormArray).length;
     if (position === 1) {
       if (cost) {
-        this[name] = cost;
         this.setValue(name, cost, 0);
       } else {
         this.resetValue(name, 0);
@@ -93,8 +95,8 @@ export class DetailsRegistrationFormComponent implements OnInit {
   }
 
   constructor(
-    private fb: FormBuilder,
-    private el: ElementRef
+    private el: ElementRef,
+    private formService: FormService
   ) {
   }
 
@@ -118,27 +120,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
   }
 
   get position() {
-    return this.fb.group({
-      konto: [null, Validators.required],
-      kontoName: [null],
-      netto: [null, Validators.required],
-      taxRate: this.fb.group({
-        account: [null],
-        name: [null]
-      }),
-      costCenter1: this.fb.group({
-        id: [null],
-        name: [null]
-      }),
-      costCenter2: this.fb.group({
-        id: [null],
-        name: [null]
-      }),
-      ust: [{value: null, disabled: true}],
-      betrag: [null],
-      bookingNote1: [null],
-      bookingNote2: [null]
-    });
+    return this.formService.getPaymentPosition();
   }
 
   addPosition(): void {
@@ -192,5 +174,9 @@ export class DetailsRegistrationFormComponent implements OnInit {
       this.minDate = value;
       this._formGroup.controls.serviceDateStart.patchValue(value);
     }
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 }

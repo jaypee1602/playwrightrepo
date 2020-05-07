@@ -11,7 +11,6 @@ import {ApiService, ConfirmDialogService} from '@app/core/services';
 import {ImportBankDialogComponent} from './import-bank-dialog/import-bank-dialog.component';
 import {EditAccountDialogComponent} from './edit-account-dialog/edit-account-dialog.component';
 import {PaymentAccount} from '@app/core/models';
-import {finalize} from 'rxjs/operators';
 
 interface CallbackData {
   webFormUri: string;
@@ -119,8 +118,10 @@ export class PaymentsComponent implements OnInit, OnDestroy {
     this.loadingBankData = true;
     this.router.navigate([], {relativeTo: this.route, queryParams: {}, queryParamsHandling: ''});
     const getBankDataSubscription = this.apiService.getBankData(id)
-      .pipe(finalize(() => this.loadingBankData = false))
-      .subscribe(() => this.store.dispatch(PaymentsActions.PaymentsLoad()));
+      .subscribe(() => {
+        this.loadingBankData = false;
+        this.store.dispatch(PaymentsActions.PaymentsLoad());
+      }, () => this.loadingBankData = false);
     this.subscription.add(getBankDataSubscription);
   }
 

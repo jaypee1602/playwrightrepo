@@ -4,12 +4,9 @@ export interface JournalEntry {
   currency: string;
   debitPositions: Position[];
   creditPositions: Position[];
-  recurring?: boolean;
-  recurringStartDate?: string;
-  recurringEndDate?: string;
-  everyNRecurringUnit?: number;
-  recurringUnit?: string;
   bookingDate?: string;
+  costCenter1Id: number;
+  costCenter2Id: number;
   uuid?: string;
   id?: number;
   created?: string;
@@ -25,6 +22,8 @@ export function generateMockJournalEntry(): JournalEntry {
     created: '2019-10-28T10:37:04Z',
     updated: null,
     bookingDate: null,
+    costCenter1Id: null,
+    costCenter2Id: null,
     debitPositions: [{
       id: 276,
       uuid: '496e67b7-335e-430e-a628-9c5b73488dea',
@@ -54,8 +53,6 @@ export function generateMockJournalEntry(): JournalEntry {
         }
       },
       amount: 100,
-      costCenter1: null,
-      costCenter2: null,
       serviceDateStart: '2019-08-30',
       serviceDateEnd: null,
       bookingNote1: null,
@@ -90,8 +87,6 @@ export function generateMockJournalEntry(): JournalEntry {
         }
       },
       amount: 19,
-      costCenter1: null,
-      costCenter2: null,
       serviceDateStart: '2019-08-30',
       serviceDateEnd: null,
       bookingNote1: null,
@@ -127,8 +122,6 @@ export function generateMockJournalEntry(): JournalEntry {
         }
       },
       amount: 119,
-      costCenter1: null,
-      costCenter2: null,
       serviceDateStart: '2019-08-30',
       serviceDateEnd: null,
       bookingNote1: null,
@@ -149,6 +142,8 @@ export function generateMockJournalEntries(): JournalEntry[] {
       created: '2019-10-28T10:37:04Z',
       updated: null,
       bookingDate: null,
+      costCenter1Id: null,
+      costCenter2Id: null,
       debitPositions: [{
         id: 276,
         uuid: '496e67b7-335e-430e-a628-9c5b73488dea',
@@ -178,8 +173,6 @@ export function generateMockJournalEntries(): JournalEntry[] {
           }
         },
         amount: 100,
-        costCenter1: null,
-        costCenter2: null,
         serviceDateStart: '2019-08-30',
         serviceDateEnd: null,
         bookingNote1: null,
@@ -214,8 +207,6 @@ export function generateMockJournalEntries(): JournalEntry[] {
           }
         },
         amount: 19,
-        costCenter1: null,
-        costCenter2: null,
         serviceDateStart: '2019-08-30',
         serviceDateEnd: null,
         bookingNote1: null,
@@ -251,8 +242,6 @@ export function generateMockJournalEntries(): JournalEntry[] {
           }
         },
         amount: 119,
-        costCenter1: null,
-        costCenter2: null,
         serviceDateStart: '2019-08-30',
         serviceDateEnd: null,
         bookingNote1: null,
@@ -269,6 +258,8 @@ export function generateMockJournalEntries(): JournalEntry[] {
       created: '2019-10-28T10:37:04Z',
       updated: null,
       bookingDate: null,
+      costCenter1Id: null,
+      costCenter2Id: null,
       debitPositions: [{
         id: 276,
         uuid: '496e67b7-335e-430e-a628-9c5b73488dea',
@@ -298,8 +289,6 @@ export function generateMockJournalEntries(): JournalEntry[] {
           }
         },
         amount: 100,
-        costCenter1: null,
-        costCenter2: null,
         serviceDateStart: '2019-08-30',
         serviceDateEnd: null,
         bookingNote1: null,
@@ -334,8 +323,6 @@ export function generateMockJournalEntries(): JournalEntry[] {
           }
         },
         amount: 19,
-        costCenter1: null,
-        costCenter2: null,
         serviceDateStart: '2019-08-30',
         serviceDateEnd: null,
         bookingNote1: null,
@@ -371,8 +358,6 @@ export function generateMockJournalEntries(): JournalEntry[] {
           }
         },
         amount: 119,
-        costCenter1: null,
-        costCenter2: null,
         serviceDateStart: '2019-08-30',
         serviceDateEnd: null,
         bookingNote1: null,

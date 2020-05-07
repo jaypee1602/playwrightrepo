@@ -34,7 +34,7 @@ export class NumberInputComponent implements ControlValueAccessor, MatFormFieldC
 
   // FormFieldControl getters fields
   get empty() {
-    return this._value === null || isNaN(this.value) || !(this.value > -1);
+    return this._value === null || isNaN(this.value) || !this.allowNegativeNumbers && !(this.value > -1);
   }
   get shouldLabelFloat() {
     return this.focused || !this.empty;
@@ -47,6 +47,7 @@ export class NumberInputComponent implements ControlValueAccessor, MatFormFieldC
   @HostBinding() id = `number-input-${NumberInputComponent.nextId++}`;
 
   @Input() decimal: boolean;
+  @Input() allowNegativeNumbers: boolean;
 
   // FormFieldControl input fields
   @Input() disabled: boolean;

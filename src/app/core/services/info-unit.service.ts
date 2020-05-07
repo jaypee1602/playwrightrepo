@@ -2,7 +2,7 @@ import {Injectable} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {ApiService} from '@app/core/services/api.service';
-import {share, concatMap, switchMap, tap} from 'rxjs/operators';
+import {share, concatMap, switchMap} from 'rxjs/operators';
 import {InfoUnitsActions} from '@app/core/entities/infoUnits';
 import * as unifiedProcessViewActions from '@app//features/unifiedProcessView/unifiedProcessView.actions';
 import {getCopyDetailsForm} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
@@ -83,12 +83,15 @@ export class InfoUnitService {
     }
   }
 
-  deleteMultiple(infoUnits) {
-    infoUnits.forEach((infoUnit) => {
-      const api$ = this.apiService.deleteInfoUnit(infoUnit.id).pipe(share());
-      api$.subscribe(() => this.store.dispatch(InfoUnitsActions.InfoUnitDelete({id: infoUnit.id})));
-      return api$;
-    });
+  deleteInfoUnit(id) {
+    const api$ = this.apiService.deleteInfoUnit(id).pipe(share());
+    api$.subscribe(() => this.store.dispatch(InfoUnitsActions.InfoUnitDelete({id})));
+    return api$;
+  }
+
+  deleteInfoUnits(infoUnits) {
+    const ids = [...infoUnits].map(({id}) => this.deleteInfoUnit(id));
+    return zip(...ids);
   }
 
   deleteJournalEntry(entryId, infoUnitId?) {

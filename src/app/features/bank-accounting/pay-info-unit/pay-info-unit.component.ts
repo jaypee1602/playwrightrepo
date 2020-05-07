@@ -68,7 +68,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       this.subscription.add(journalEntriesSubscription);
     } else {
       this.infoUnitsCreditSum = null;
-      this.infoUnitIds = null;
+      this.infoUnitIds = [];
     }
   }
 

@@ -1,9 +1,10 @@
-import {Component, Input, OnInit, EventEmitter, Output} from '@angular/core';
+import {Component, Input, OnInit, EventEmitter, Output, OnDestroy} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {JournalEntry, Position, Account} from '@app/core/models';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {DATE_FORMATS} from '@app/constants';
+import {Subscription} from 'rxjs';
 
 @Component({
   selector: 'do-manual-booking-form',
@@ -14,7 +15,7 @@ import {DATE_FORMATS} from '@app/constants';
     {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
   ]
 })
-export class ManualBookingFormComponent implements OnInit {
+export class ManualBookingFormComponent implements OnInit, OnDestroy {
 
   minDate: Date;
   maxDate: Date;
@@ -39,6 +40,8 @@ export class ManualBookingFormComponent implements OnInit {
 
   bookingFormGroup: FormGroup;
 
+  private subscription: Subscription = new Subscription();
+
   @Input()
   set accountsList(list: Account[]) {
     this.kontoList = list;
@@ -59,16 +62,17 @@ export class ManualBookingFormComponent implements OnInit {
 
   ngOnInit() {
     this.createInitialForm();
-    this.bookingFormGroup.valueChanges
-        .subscribe(value => {
-          const { netto, taxRate } = value;
-          if (netto) {
-            this.summ = {
-              netto,
-              ust: netto * taxRate
-            };
-          }
-        });
+    const formSubscription = this.bookingFormGroup.valueChanges
+      .subscribe(value => {
+        const { netto, taxRate } = value;
+        if (netto) {
+          this.summ = {
+            netto,
+            ust: netto * taxRate
+          };
+        }
+      });
+    this.subscription.add(formSubscription);
   }
 
   createInitialForm() {
@@ -134,9 +138,6 @@ export class ManualBookingFormComponent implements OnInit {
     const baseObject = {
       serviceDateStart: serviceDateStart.format('YYYY-MM-DD'),
       serviceDateEnd: serviceDateEnd ? serviceDateEnd.format('YYYY-MM-DD') : null,
-      bookingDate: date ? date.format('YYYY-MM-DD') : null,
-      costCenterId1: cost1.id,
-      costCenterId2: cost2.id,
       bookingNote1,
       bookingNote2
     };
@@ -149,7 +150,7 @@ export class ManualBookingFormComponent implements OnInit {
         creditPositions.push({
           ...baseObject,
           account: this.taxList.find(tax => tax.rate === taxRate).account,
-          amount: this.summ.ust,
+          amount: +this.summ.ust.toFixed(2),
         } as Position);
       }
     } else {
@@ -160,15 +161,22 @@ export class ManualBookingFormComponent implements OnInit {
         debitPositions.push({
           ...baseObject,
           account: this.taxList.find(tax => tax.rate === taxRate).account,
-          amount: this.summ.ust,
+          amount: +this.summ.ust.toFixed(2),
         } as Position);
       }
     }
 
     this.addJournalEntry.emit({
+      bookingDate: date ? date.format('YYYY-MM-DD') : null,
+      costCenter1Id: cost1.id,
+      costCenter2Id: cost2.id,
       currency,
       debitPositions,
       creditPositions,
     } as JournalEntry);
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 }

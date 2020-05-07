@@ -354,7 +354,7 @@ export class ApiService {
       httpParams = httpParams.append('size', size.toString());
     }
     const httpOptions = {params: httpParams};
-    return this.http.get<any>(environment.api.bankAccountsApi + bankAccountId + '/transactions', httpOptions);
+    return this.http.get<any>(environment.api.bankAccountsApi + '/' + bankAccountId + '/transactions', httpOptions);
   }
 
   importBank(refObjectId: number, bankId: number) {

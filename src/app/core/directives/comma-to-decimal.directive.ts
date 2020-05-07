@@ -19,9 +19,20 @@ export class CommaToDecimalDirective {
     'Copy',
     'Paste'
   ];
-  @Input() decimal = false;
+
   inputElement: HTMLInputElement;
+  _allowNegativeNumbers: boolean;
   isPressed = false;
+  replaceRegExpDots: RegExp;
+  replaceRegExp: RegExp;
+
+  @Input() decimal = false;
+
+  @Input() set allowNegativeNumbers(allowNegativeNumbers: boolean) {
+    this._allowNegativeNumbers = allowNegativeNumbers;
+    this.replaceRegExpDots = allowNegativeNumbers ? /(?!^-)[^0-9.]/g : /[^0-9.]/g;
+    this.replaceRegExp = allowNegativeNumbers ? /(?!^-)[^0-9]/g : /[^0-9]/g;
+  }
 
   constructor(public el: ElementRef) {
     this.inputElement = el.nativeElement;
@@ -43,10 +54,18 @@ export class CommaToDecimalDirective {
       // let it happen, don't do anything
       return;
     }
-    // Ensure that it is a number and stop the keypress
-    if (e.key === ' ' || isNaN(Number(e.key))) {
-      e.preventDefault();
+
+    // Ensure that it is a number (or negative number) and stop the keypress
+    if (this._allowNegativeNumbers) {
+      if (e.key === ' ' || isNaN(Number(e.key)) && !(e.key === '-' && this.inputElement.value === '')) {
+        e.preventDefault();
+      }
+    } else {
+      if (e.key === ' ' || isNaN(Number(e.key))) {
+        e.preventDefault();
+      }
     }
+
     this.countDecimal();
     this.isPressed = this.inputElement.value.includes('.');
     if (this.decimal && (e.key === ',' || e.key === '.') && this.isPointInsertPossible()) {
@@ -57,10 +76,10 @@ export class CommaToDecimalDirective {
           document.execCommand('insertText', false, '.');
         } else {
           if (!this.isPressed) {
-            const selectionStart = this.el.nativeElement.selectionStart;
-            const selectionEnd = this.el.nativeElement.selectionEnd;
-            this.el.nativeElement.value = value.substr(0, selectionStart) + '.' + value.substr(selectionEnd);
-            this.el.nativeElement.setSelectionRange(selectionStart + 1, selectionStart + 1);
+            const selectionStart = this.inputElement.selectionStart;
+            const selectionEnd = this.inputElement.selectionEnd;
+            this.inputElement.value = value.substr(0, selectionStart) + '.' + value.substr(selectionEnd);
+            this.inputElement.setSelectionRange(selectionStart + 1, selectionStart + 1);
           }
           this.isPressed = true;
         }
@@ -91,13 +110,13 @@ export class CommaToDecimalDirective {
       pasted = document.execCommand(
         'insertText',
         false,
-        pastedInput.replace(/[,]/g, '.').replace(/[^0-9.]/g, '')
+        pastedInput.replace(/[,]/g, '.').replace(this.replaceRegExpDots, '')
       );
     } else {
       pasted = document.execCommand(
         'insertText',
         false,
-        pastedInput.replace(/[^0-9]/g, '')
+        pastedInput.replace(this.replaceRegExp, '')
       );
     }
     if (pasted) {
@@ -128,13 +147,13 @@ export class CommaToDecimalDirective {
       pasted = document.execCommand(
         'insertText',
         false,
-        textData.replace(/[,]/g, '.').replace(/[^0-9.]/g, '')
+        textData.replace(/[,]/g, '.').replace(this.replaceRegExpDots, '')
       );
     } else {
       pasted = document.execCommand(
         'insertText',
         false,
-        textData.replace(/[^0-9]/g, '')
+        textData.replace(this.replaceRegExp, '')
       );
     }
     if (pasted) {

@@ -2,6 +2,7 @@ import {combineLatest, Observable, Subscription} from 'rxjs';
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+import Debounce from 'debounce-decorator';
 import {InformationUnit, JournalEntry, Partner} from '@app/core/models';
 import * as actions from './unifiedProcessView.actions';
 import {
@@ -63,9 +64,12 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.store.dispatch(actions.loadInformationUnits());
 
     const infoUnitSubscription = store.select(getInformationUnits).subscribe((infoUnits: InformationUnit[]) => {
-      if (infoUnits && infoUnits.length) {
-        this.informationUnits = infoUnits;
-        this.selectedInfoUnit = infoUnits[0];
+      this.informationUnits = infoUnits;
+      if (this.informationUnits.length) {
+        if (!this.selectedInfoUnit) {
+          this.selectedInfoUnit = infoUnits[0];
+          this.handleInfoUnitSelection();
+        }
       }
     });
 
@@ -79,10 +83,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     const selectedInfoUnitSubscription = store.select(getSelectedInformationUnit)
       .subscribe(selectedInfoUnit => {
       this.selectedInfoUnit = selectedInfoUnit;
-      if (this.selectedInfoUnit) {
-        this.handleInitJournalEntries(selectedInfoUnit);
-        this.handleInitAccounts(selectedInfoUnit);
-      }
+      this.handleInfoUnitSelection();
     });
     const selectedMultipleInfoUnitsSubscription = store.select(getSelectedMultipleInformationUnits)
       .subscribe(selectedMultipleInfoUnits => {
@@ -153,7 +154,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   deleteInfoUnits(infoUnits) {
     this.confirmDialogService
-      .afterConfirm('Wollen Sie das Dokument wirklich löschen?', () => this.infoUnitService.deleteMultiple(infoUnits))
+      .afterConfirm('Wollen Sie das Dokument wirklich löschen?', () => this.infoUnitService.deleteInfoUnits(infoUnits))
       .subscribe(
         () => this.notificationService.open('Information unit deleted successfully'),
         error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
@@ -215,6 +216,14 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         }
       });
     this.subscription.add(accountsSubscription);
+  }
+
+  @Debounce(5)
+  private handleInfoUnitSelection() {
+    if (this.selectedInfoUnit) {
+      this.handleInitJournalEntries(this.selectedInfoUnit);
+      this.handleInitAccounts(this.selectedInfoUnit);
+    }
   }
 
   ngOnDestroy() {
