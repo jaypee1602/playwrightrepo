@@ -106,7 +106,7 @@ describe('UnifiedProcessViewEffects', () => {
   describe('loadJournalEntries', () => {
     it('should return an loadJournalEntriesSuccess action, with journalEntries, on success', () => {
       const action = loadJournalEntries({infoUnitId: 1});
-      const outcome = loadJournalEntriesSuccess({infoUnitId: 1, journalEntries});
+      const outcome = loadJournalEntriesSuccess({journalEntries});
 
       actions$ = hot('-a---', {a: action});
       const response = cold('-a|', {a: journalEntries});

@@ -37,7 +37,7 @@ export const loadJournalEntries = createAction(
 
 export const loadJournalEntriesSuccess = createAction(
   '[UnifiedProcessView] Fetch Journal Entries Successfully',
-  props<{ infoUnitId: number, journalEntries: any[] }>()
+  props<{ journalEntries: any[] }>()
 );
 
 export const loadJournalEntriesFail = createAction(
