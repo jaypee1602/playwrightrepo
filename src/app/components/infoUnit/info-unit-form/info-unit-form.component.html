@@ -168,10 +168,15 @@
       </div>
     </mat-expansion-panel-header>
     <do-payment-scheduler-form
-      [scheduled]="false"
+      (scheduledModeToggled)="isInScheduledPaymentMode = $event"
+      (paymentScheduled)="handlePaymentScheduleUpdate($event)"
+      [partnerId]="formGroup150.controls.partnerId.value"
+      [scheduled]="isInScheduledPaymentMode"
       [disabled]="isDetailsPanelDisabled"
+      [accounts]="accounts"
     ></do-payment-scheduler-form>
     <do-details-registration-form
+      *ngIf="!isInScheduledPaymentMode"
       class="grid-sm"
       [formGroup]="formGroup200"
       [defaultCost1]="cost1"

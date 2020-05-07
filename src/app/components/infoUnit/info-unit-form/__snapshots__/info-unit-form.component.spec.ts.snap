@@ -6,11 +6,12 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   cost2="null"
   detailsRegistrationPanelState="false"
   detailsRegistrationProceedBtn="undefined"
-  fb={[Function FormBuilder]}
+  formService={[Function FormService]}
   infoUnitPermissionsService={[Function InfoUnitPermissionsService]}
   infoUnitService={[Function InfoUnitService]}
   isBookingIds="false"
   isDetailsPanelDisabled="false"
+  isInScheduledPaymentMode="false"
   isJournalEntries="false"
   isMultipleForm="false"
   isPartnerNameExist="false"
@@ -24,6 +25,7 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   refObjectName=""
   subscription={[Function Subscription]}
   taxList={[Function Array]}
+  utils={[Function UtilsService]}
 >
   
 </do-info-unit-form>

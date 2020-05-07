@@ -18,6 +18,7 @@ import {
 import { CostCenterSelectModule } from '@app/components/cost-center-select/cost-center-select.module';
 import { NumberInputModule } from '@app/components/number-input/number-input.module';
 import { DirectivesModule } from '@app/core/directives/directives.module';
+import { DetailsRegistrationFormModule } from '@app/components/forms/details-registration-form/details-registration-form.module';
 
 @NgModule({
   declarations: [
@@ -28,6 +29,7 @@ import { DirectivesModule } from '@app/core/directives/directives.module';
     FormsModule,
     ReactiveFormsModule,
     ScheduleGridModule,
+    DetailsRegistrationFormModule,
     MatDividerModule,
     MatDatepickerModule,
     MatNativeDateModule,

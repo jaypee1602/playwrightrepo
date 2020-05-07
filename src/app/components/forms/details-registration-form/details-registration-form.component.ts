@@ -1,10 +1,13 @@
+
 import {Component, EventEmitter, Input, OnInit, Output, ElementRef, OnDestroy} from '@angular/core';
-import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
+import {FormArray, FormGroup} from '@angular/forms';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {Subscription} from 'rxjs';
 import {Account} from '@app/core/models';
 import {DATE_FORMATS} from '@app/constants';
+import {FormService} from '@app/core/services';
+import {TAX_LIST} from '@app/constants';
 
 @Component({
   selector: 'do-details-registration-form',
@@ -25,12 +28,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
     ust: 0
   };
 
-  taxList = [
-    {account: null, value: null, name: 'keine'},
-    {account: 1400, value: null, name: 'eigene'},
-    {account: 1406, value: 0.19, name: '19%'},
-    {account: 1401, value: 0.07, name: '7% '}
-  ];
+  taxList = TAX_LIST;
 
   kontoList: Account[] = [];
 
@@ -79,6 +77,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
 
   @Input() isLoading: boolean;
   @Input() disabled: boolean;
+  @Input() positionsOnly = false;
 
   @Output() onDeleteJournalEntry = new EventEmitter<number>();
   @Output() onChangeNetto = new EventEmitter<number>();
@@ -96,8 +95,8 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
   }
 
   constructor(
-    private fb: FormBuilder,
-    private el: ElementRef
+    private el: ElementRef,
+    private formService: FormService
   ) {
   }
 
@@ -121,27 +120,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
   }
 
   get position() {
-    return this.fb.group({
-      konto: [null, Validators.required],
-      kontoName: [null],
-      netto: [null, Validators.required],
-      taxRate: this.fb.group({
-        account: [null],
-        name: [null]
-      }),
-      costCenter1Id: this.fb.group({
-        id: [null],
-        name: [null]
-      }),
-      costCenter2Id: this.fb.group({
-        id: [null],
-        name: [null]
-      }),
-      ust: [{value: null, disabled: true}],
-      betrag: [null],
-      bookingNote1: [null],
-      bookingNote2: [null]
-    });
+    return this.formService.getPaymentPosition();
   }
 
   addPosition(): void {

@@ -1,5 +1,5 @@
 <div *ngIf="_formGroup" [formGroup]="_formGroup">
-  <div class="row">
+  <div class="row" *ngIf="!positionsOnly">
     <div class="col-sm-6">
       <div class="row">
         <div class="col-sm-6">
@@ -66,7 +66,7 @@
     </div>
   </div>
 
-  <mat-divider></mat-divider>
+  <mat-divider *ngIf="!positionsOnly" ></mat-divider>
 
   <div formArrayName="positions" *ngFor="let position of _formGroup.get('positions').controls; let i = index;"
        class="position-row">

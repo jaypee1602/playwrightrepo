@@ -4,11 +4,6 @@ export interface JournalEntry {
   currency: string;
   debitPositions: Position[];
   creditPositions: Position[];
-  recurring?: boolean;
-  recurringStartDate?: string;
-  recurringEndDate?: string;
-  everyNRecurringUnit?: number;
-  recurringUnit?: string;
   bookingDate?: string;
   costCenter1Id: number;
   costCenter2Id: number;
