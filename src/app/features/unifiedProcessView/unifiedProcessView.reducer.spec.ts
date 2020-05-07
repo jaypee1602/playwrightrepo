@@ -87,7 +87,7 @@ describe('unifiedProcessView Reducer', () => {
 
   describe('[UnifiedProcessView] Fetch Journal Entries Successfully', () => {
     it('should add journalEntries to state', () => {
-      const action = loadJournalEntriesSuccess({infoUnitId: 1, journalEntries});
+      const action = loadJournalEntriesSuccess({journalEntries});
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
@@ -112,7 +112,7 @@ describe('unifiedProcessView Reducer', () => {
   describe('[UnifiedProcessView] Delete Journal Entry', () => {
     it('should remove id from state', () => {
       const action = deleteJournalEntry({entryId, infoUnitId: 1});
-      const state = reducer(initialState, loadJournalEntriesSuccess({infoUnitId: 1, journalEntries}));
+      const state = reducer(initialState, loadJournalEntriesSuccess({journalEntries}));
       expect(state).toEqual({
         ...initialState,
         journalEntries
