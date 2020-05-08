@@ -169,9 +169,10 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   updateFormOnMultipleSelection(infoUnits) {
     const refObjectId = this.detectCommonRefObjects(infoUnits);
     const category = this.detectCommonCategory(infoUnits);
+    let partnerId;
     let partnerObj;
     if (category) {
-      const partnerId = category && this.detectCommonPartnerId(infoUnits);
+      partnerId = this.detectCommonPartnerId(infoUnits);
       partnerObj = {
         partnerId,
         creditorId: infoUnits[0].creditorId,
@@ -181,7 +182,10 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
     // setTimeout to get rid of "expression has changed" error
     setTimeout(() => {
-      this.formGroup100.patchValue({ category, refObjectId, ...partnerObj });
+      this.formGroup100.patchValue({category, refObjectId});
+      if (partnerId) {
+        this.formGroup150.patchValue(partnerObj);
+      }
     }, 40);
 
     this.checkPartnerPanelAvailability(category);
