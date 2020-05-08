@@ -57,6 +57,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
         });
       this.subscription.add(positionsSubscription);
     }
+    this.clearDates();
   }
 
   @Input()
@@ -174,6 +175,11 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
       this.minDate = value;
       this._formGroup.controls.serviceDateStart.patchValue(value);
     }
+  }
+
+  clearDates() {
+    this.minDate = null;
+    this.maxDate = null;
   }
 
   ngOnDestroy() {
