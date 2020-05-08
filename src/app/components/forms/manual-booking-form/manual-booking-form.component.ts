@@ -106,6 +106,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       this.bookingFormGroup.patchValue({ currency: 'EUR' });
       this.summ = { netto: 0, ust: 0 };
     }
+    this.clearDates();
   }
 
   changeBookingDate(value) {
@@ -174,6 +175,13 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       debitPositions,
       creditPositions,
     } as JournalEntry);
+
+    this.clearDates();
+  }
+
+  clearDates() {
+    this.minDate = null;
+    this.maxDate = null;
   }
 
   ngOnDestroy() {
