@@ -151,7 +151,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }, infoUnitsCopy[0].partnerId);
   }
 
-  @Debounce(50)
+  // @Debounce(50)
   updateForm(iu) {
     const infoUnit = {...iu};
     infoUnit.partnerId = infoUnit.creditorId ? infoUnit.creditorId : infoUnit.debtorId;
