@@ -30,13 +30,30 @@
             </div>
           </div>
         </div>
-        <button
-          #preRegistrationProceedBtn
-          *ngIf="!isMultipleForm"
-          mat-raised-button (click)="proceed(100)" color="primary"
-          [disabled]="_infoUnit.status >= 100 || checkValidation(formGroup100)">
-          Weiter
-        </button>
+
+        <div *ngIf="!isMultipleForm" class="buttons-holder">
+          <button
+            #preRegistrationProceedBtn
+            *ngIf="_infoUnit.status < 100"
+            [disabled]="checkValidation(formGroup100)"
+            mat-raised-button (click)="proceed(100)" color="primary">
+            Weiter
+          </button>
+
+          <button
+            *ngIf="_infoUnit.status >= 100 && formGroup100.dirty && !checkValidation(formGroup100)"
+            mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
+            Speichern
+          </button>
+        </div>
+
+<!--        <button-->
+<!--          #preRegistrationProceedBtn-->
+<!--          *ngIf="!isMultipleForm"-->
+<!--          mat-raised-button (click)="proceed(100)" color="primary"-->
+<!--          [disabled]="_infoUnit.status >= 100 || checkValidation(formGroup100)">-->
+<!--          Weiter-->
+<!--        </button>-->
       </div>
     </mat-expansion-panel-header>
     <do-pre-registration-form
@@ -85,12 +102,28 @@
             <mat-icon>add</mat-icon>
           </button>
         </div>
-        <button
-          *ngIf="!isMultipleForm"
-          mat-raised-button (click)="proceed(150)" color="primary"
-          [disabled]="formGroup100.invalid || _infoUnit.status >= 150 || checkValidation(formGroup150)">
-          Weiter
-        </button>
+
+        <div *ngIf="!isMultipleForm" class="buttons-holder">
+          <button
+            *ngIf="_infoUnit.status < 150"
+            mat-raised-button (click)="proceed(150)" color="primary"
+            [disabled]="checkValidation(formGroup150)">
+            Weiter
+          </button>
+
+          <button
+            *ngIf="_infoUnit.status >= 150 && formGroup150.dirty && !checkValidation(formGroup150)"
+            mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
+            Speichern
+          </button>
+        </div>
+
+<!--        <button-->
+<!--          *ngIf="!isMultipleForm"-->
+<!--          mat-raised-button (click)="proceed(150)" color="primary"-->
+<!--          [disabled]="formGroup100.invalid || _infoUnit.status >= 150 || checkValidation(formGroup150)">-->
+<!--          Weiter-->
+<!--        </button>-->
       </mat-panel-title>
     </mat-expansion-panel-header>
     <do-partner-fields-container
@@ -158,13 +191,30 @@
             </div>
           </div>
         </div>
-        <button
-          #detailsRegistrationProceedBtn
-          *ngIf="!isMultipleForm"
-          mat-raised-button (click)="proceed(200)" color="primary"
-          [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200)">
-          Weiter
-        </button>
+
+        <div class="buttons-holder">
+          <button
+            #detailsRegistrationProceedBtn
+            *ngIf="_infoUnit.status < 200"
+            mat-raised-button (click)="proceed(200)" color="primary"
+            [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200)">
+            Weiter
+          </button>
+
+          <button
+            *ngIf="_infoUnit.status >= 200 && formGroup200.dirty && !checkValidation(formGroup200)"
+            mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
+            Speichern
+          </button>
+        </div>
+
+<!--        <button-->
+<!--          #detailsRegistrationProceedBtn-->
+<!--          *ngIf="!isMultipleForm"-->
+<!--          mat-raised-button (click)="proceed(200)" color="primary"-->
+<!--          [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200)">-->
+<!--          Weiter-->
+<!--        </button>-->
       </div>
     </mat-expansion-panel-header>
     <do-payment-scheduler-form
