@@ -98,9 +98,9 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
       firstName: [null],
       lastName: [null],
       name: [null, Validators.required],
-      parentIds: [null],
-      childrenIds: [null],
-      bookingIds: [null],
+      parentIds: [[]],
+      childrenIds: [[]],
+      bookingIds: [[]],
     });
   }
 
@@ -180,7 +180,7 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
 
   saveRefObjects() {
     this.isAction = true;
-    // delete 'bookingIds' property to avoid api error
+    // delete 'bookingIds' property to avoid api error 'Invalid request body. Either empty or erroneous json.'
     this.refObjectsForSave.forEach(item => delete item.bookingIds);
     this.apiService.saveBatchRefObjects(this.refObjectsForSave).subscribe(refObjects => {
       this.isAction = false;

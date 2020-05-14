@@ -62,7 +62,7 @@ export function generateMockRefObjects(): RefObject[] {
       },
       datevMandatorNumber: null,
       description: null,
-      parentIds: null,
+      parentIds: [],
       childrenIds: [],
       bookingIds: [],
       workspaceId: 12851
