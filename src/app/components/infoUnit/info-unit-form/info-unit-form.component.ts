@@ -461,11 +461,15 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   onFocusOutPreRegistration() {
-    this.preRegistrationProceedBtn.focus();
+    if (this.preRegistrationProceedBtn) {
+      this.preRegistrationProceedBtn.focus();
+    }
   }
 
   onFocusOutDetailsRegistration() {
-    this.detailsRegistrationProceedBtn.focus();
+    if (this.detailsRegistrationProceedBtn) {
+      this.detailsRegistrationProceedBtn.focus();
+    }
   }
 
   checkValidation(form) {
