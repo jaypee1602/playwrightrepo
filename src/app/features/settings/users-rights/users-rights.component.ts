@@ -30,6 +30,7 @@ export class UsersRightsComponent implements OnInit {
   isPaymentAccRightsLoading = false;
   private subscription: Subscription = new Subscription();
   arePermissionsChanged = false;
+  showDropdowns = false;
 
   formattedUsersRights: FormattedUsersRights = {
     refObjectRights: {},
@@ -106,6 +107,7 @@ export class UsersRightsComponent implements OnInit {
     const usersSubscription = this.store.select(getUsersAll).subscribe(users => {
       this.users = users;
       if (users && users.length) {
+        this.dispatchBatchUsersRightsLoad(this.users);
         this.isUsersLoading = false;
       }
     });
@@ -208,10 +210,13 @@ export class UsersRightsComponent implements OnInit {
 
   onSelectRefObject(refObject) {
     this.arePermissionsChanged = false;
+    this.showDropdowns = false;
     this.resetPermissionType();
 
+    // this guard prevents tag dropdowns from opening on refobject changes
+    setTimeout(() => this.showDropdowns = true, 500);
+
     if (refObject && refObject.id && !this.isUsersLoading) {
-      this.dispatchBatchUsersRightsLoad(this.users);
       this.selectedPaymentAccountId = null;
       this.selectedRefObjectId = refObject.id;
     } else {
