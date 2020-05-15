@@ -4,7 +4,7 @@ import {Subscription} from 'rxjs';
 import {MatButton} from '@angular/material';
 import {FormGroup, FormControl, FormArray} from '@angular/forms';
 import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService} from '@app/core/services';
-import {Account, InformationUnit, PaymentAccount, Partner, PartnerType, Categories} from '@app/core/models';
+import {Account, InformationUnit, PaymentAccount, Partner, PartnerType, Categories, CashBook} from '@app/core/models';
 import {CATEGORIES_LABELS, TAX_LIST} from '@app/constants';
 
 @Component({
@@ -24,7 +24,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   cost2 = null;
   isPartnerNameExist = false;
   refObjectName = '';
-  paymentMethod: PaymentAccount;
+  paymentMethod: PaymentAccount | CashBook;
   totalNetto: number | null;
   isPartners = true;
   isBookingIds = false;
@@ -153,6 +153,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   updateForm(iu) {
     const infoUnit = {...iu};
     infoUnit.partnerId = infoUnit.creditorId ? infoUnit.creditorId : infoUnit.debtorId;
+    infoUnit.paymentAccountId = infoUnit.bankAccountId ? infoUnit.bankAccountId : infoUnit.cashBookId;
     this.formGroup100.patchValue(infoUnit);
     this.formGroup150.patchValue(infoUnit);
     if (infoUnit.status <= 150 && this.infoUnitService.copyDetailsForm) {
@@ -459,6 +460,25 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   selectPaymentMethod(method) {
     this.paymentMethod = method;
+    this.setPaymentMethod(this.paymentMethod);
+  }
+
+  setPaymentMethod(method) {
+    const bankAccountIdControl = this.formGroup100.controls.bankAccountId;
+    const cashBookIdControl = this.formGroup100.controls.cashBookId;
+    if (method) {
+      // TODO: change checking for 'accountNumber' when we would have 'paymentType' from API
+      if (method.accountNumber) {
+        bankAccountIdControl.patchValue(method.id);
+        cashBookIdControl.patchValue(null);
+      } else {
+        bankAccountIdControl.patchValue(null);
+        cashBookIdControl.patchValue(method.id);
+      }
+    } else {
+      bankAccountIdControl.patchValue(null);
+      cashBookIdControl.patchValue(null);
+    }
   }
 
   getTotalNetto(netto) {

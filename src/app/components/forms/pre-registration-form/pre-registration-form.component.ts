@@ -37,10 +37,7 @@ export class PreRegistrationFormComponent implements OnInit {
   }
 
   onSelectPaymentAccount(account) {
-    if (account) {
-      this.setValue('paymentAccountId', account.id);
-      this.onSelectPaymentMethod.emit(account);
-    }
+    this.onSelectPaymentMethod.emit(account);
   }
 
   selectRefObject(refObject) {
@@ -53,6 +50,18 @@ export class PreRegistrationFormComponent implements OnInit {
   setRefObjectState(state) {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => this.formGroup.controls.refObjectId[state](), 40);
+  }
+
+  changePaid(paidValue) {
+    this.setValue('paid', paidValue);
+    if (!paidValue) {
+      this.clearPaymentIds();
+    }
+  }
+
+  clearPaymentIds() {
+    this.setValue('bankAccountId', null);
+    this.setValue('cashBookId', null);
   }
 
   focusOutPaidCheckbox() {

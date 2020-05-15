@@ -55,7 +55,7 @@
           (focusout)="focusOutPaidCheckbox()"
           color="primary"
           formControlName="paid"
-          (change)="setValue('paid', $event.checked)">
+          (change)="changePaid($event.checked)">
           bezahlt
         </mat-checkbox>
       </div>
@@ -64,6 +64,7 @@
       <do-payment-method-select-container
         (focusout)="onFocusOut.emit()"
         (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
+        [displayCashBooks]="true"
         [formGroup]="formGroup"
         [disabled]="!formGroup.controls.paid.value"
       ></do-payment-method-select-container>
