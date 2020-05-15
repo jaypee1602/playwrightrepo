@@ -104,14 +104,15 @@
                 [identifyBy]="'id'"
                 [displayBy]="'username'"
                 [ngModel]="formattedUsersRights.refObjectRights[selectedRefObjectId] &&
-                  formattedUsersRights.refObjectRights[selectedRefObjectId][permission.id]"
+                formattedUsersRights.refObjectRights[selectedRefObjectId][permission.id]"
                 (ngModelChange)="onPermissionChange($event, permission.id, 'refObjectRights')"
                 [onlyFromAutocomplete]="true"
                 [disable]="!selectedRefObjectId">
                 <tag-input-dropdown
+                  [focusFirstElement]="true"
                   [identifyBy]="'id'"
                   [displayBy]="'username'"
-                  [showDropdownIfEmpty]="true"
+                  [showDropdownIfEmpty]="showDropdowns"
                   [autocompleteItems]="users"
                 >
                 </tag-input-dropdown>
