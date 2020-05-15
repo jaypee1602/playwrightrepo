@@ -1,3 +1,34 @@
+## `v0.4.1`
+
+- Displayed ‘biz’ and ‘city’ for bank search results
+- Introduced bank connections for partners
+- Disable partner panel if multiple info units have mixed categories
+- Disable ‘Detailerfassung’ for information units with status lower than 150
+- Disable ‘partner’ panel if category is not set
+- Added redirection from ‘login’ page if user is already logged in
+- Fixed issue with relogin when login with new user
+- Changed cashbooks editing view
+- Changes to ‘/pay-info-unit’ page
+- Set service start date on journal entries when select booking date
+- Added booking notes to journal entries
+- Added the ability to navigate through the UPV panels with tab
+- Removed ‘is enabled’ from new user creation
+- Moved ‘bookingDate’, ‘costCenter1Id’ and ‘costCenter2Id’ fields to journal entries
+- Added possibility to input negative values to custom input number
+- Fixed upload button disabling
+- Fixed errors when deleting infoUnits
+- Fixed displaying journal entries on selected information unit by default
+- Fixed saving journal entries
+- Changed initial values for 'parentIds', 'childrenIds', 'bookingIds'
+- Implemented restriction of UPV actions based on category-wise permissions
+- Added handling for bankAccountId and cashBookId values
+- Included cash books to the list of payment methods in the UPV and uploading
+- Fixed "Expression has changed" console error at UPV
+- No reload user rights on refObject change at rights managemet page
+- Refactored Journal Entry payment component
+- Detailrefasung is hidden on multi-select of infoUnits
+- Select first infoUnit by default
+
 ## `v0.4.0`
 
 - Introduced bank connections for partners
