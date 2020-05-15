@@ -21,7 +21,8 @@ export interface InformationUnit {
   creditorId: null;
   debtorId: null;
   txInfoUnitMatchings: TxInfoUnitMatchings[];
-  paymentAccountId: number;
+  bankAccountId: number;
+  cashBookId: number;
   statusChanges?: any[];
 
   [propName: string]: any;
@@ -54,7 +55,8 @@ export function generateMockInfoUnits(): InformationUnit[] {
     creditorId: null,
     debtorId: null,
     txInfoUnitMatchings: [],
-    paymentAccountId: null,
+    bankAccountId: null,
+    cashBookId: null,
     statusChanges: [{
       id: 237,
       uuid: 'f133a11a-ceca-402b-9f58-0e1dcea5711d',
@@ -95,7 +97,8 @@ export function generateMockInfoUnits(): InformationUnit[] {
     creditorId: null,
     debtorId: null,
     txInfoUnitMatchings: [],
-    paymentAccountId: null,
+    bankAccountId: null,
+    cashBookId: null,
     statusChanges: [{
       id: 237,
       uuid: 'f133a11a-ceca-402b-9f58-0e1dcea5711d',
@@ -140,7 +143,8 @@ export function generateMockInfoUnit(): InformationUnit {
     creditorId: null,
     debtorId: null,
     txInfoUnitMatchings: [],
-    paymentAccountId: null,
+    bankAccountId: null,
+    cashBookId: null,
     statusChanges: [{
       id: 237,
       uuid: 'f133a11a-ceca-402b-9f58-0e1dcea5711d',

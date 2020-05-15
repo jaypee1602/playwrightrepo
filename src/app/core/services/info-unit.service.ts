@@ -35,6 +35,7 @@ export class InfoUnitService {
   }
 
   saveInfoUnit(infoUnit, journalEntries, partner, isPartnerNameExist, status) {
+    this.clearInfoUnitProps(infoUnit);
     this.handlePartnerType(partner, infoUnit);
     if (partner.value.name && !partner.value.id && !isPartnerNameExist) {
       return partner.isDebtor ?
@@ -174,6 +175,10 @@ export class InfoUnitService {
       infoUnit.creditorId = partner.value.id;
       infoUnit.debtorId = null;
     }
+  }
+
+  clearInfoUnitProps(infoUnit) {
+    delete infoUnit.paymentAccountId;
     delete infoUnit.partnerId;
   }
 

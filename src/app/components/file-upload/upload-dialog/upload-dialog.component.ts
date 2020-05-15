@@ -16,7 +16,8 @@ export class UploadDialogComponent implements OnInit {
   isLoading = false;
   errorMessage: string;
   paid = false;
-  paymentAccountId: number;
+  bankAccountId: number;
+  cashBookId: number;
 
   @Output() afterUpload = new EventEmitter<any>();
   @ViewChild('fileInput', {static: false}) fileInputRef: ElementRef;
@@ -29,6 +30,9 @@ export class UploadDialogComponent implements OnInit {
 
   onSelectRefObject(refObject) {
     this.selectedRefObject = refObject;
+    if (!refObject) {
+      this.clearPaymentIds();
+    }
   }
 
   onSelectCategory(category) {
@@ -50,9 +54,27 @@ export class UploadDialogComponent implements OnInit {
   }
 
   onSelectPaymentAccount(account) {
+    this.checkAccount(account);
+  }
+
+  checkAccount(account) {
     if (account) {
-      this.paymentAccountId = account.id;
+      // TODO: change checking for 'accountNumber' when we would have 'paymentType' from API
+      if (account.accountNumber) {
+        this.bankAccountId = account.id;
+        this.cashBookId = null;
+      } else {
+        this.cashBookId = account.id;
+        this.bankAccountId = null;
+      }
+    } else {
+      this.clearPaymentIds();
     }
+  }
+
+  clearPaymentIds() {
+    this.bankAccountId = null;
+    this.cashBookId = null;
   }
 
   uploadFiles() {
@@ -68,7 +90,7 @@ export class UploadDialogComponent implements OnInit {
     upload$.subscribe(
       result => {
         const infoUnitIds = result.map((item: any) => item.file.informationUnitId);
-        const updateData = {paid: this.paid, paymentAccountId: this.paymentAccountId, infoUnitIds};
+        const updateData = {paid: this.paid, bankAccountId: this.bankAccountId, cashBookId: this.cashBookId, infoUnitIds};
         this.files = null;
         this.fileInputRef.nativeElement.value = '';
         this.afterUpload.emit({success: true, updateData});

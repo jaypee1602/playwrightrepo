@@ -1,6 +1,6 @@
-import { JournalEntry, Position } from '@app/core/models';
-import { Injectable } from '@angular/core';
-import { FormBuilder, Validators, FormArray, FormGroup } from '@angular/forms';
+import {JournalEntry, Position} from '@app/core/models';
+import {Injectable} from '@angular/core';
+import {FormBuilder, Validators, FormArray, FormGroup} from '@angular/forms';
 import {TAX_LIST} from '@app/constants';
 import {UtilsService} from '@app/core/services/utils.service';
 
@@ -59,7 +59,9 @@ export class FormService {
       category: [null, Validators.required],
       refObjectId: [null, Validators.required],
       paid: [null],
-      paymentAccountId: [null],
+      paymentAccountId: [null], // added for handle saving 'bankAccountId' and 'cashBookId'
+      bankAccountId: [null],
+      cashBookId: [null],
       subCategory: [null],
       status: [null],
       accounting: [null],
