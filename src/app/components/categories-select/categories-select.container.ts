@@ -30,7 +30,7 @@ export class CategoriesSelectContainer implements OnInit {
     }
   }
 
-  @Output() onSelectCategory = new EventEmitter<Category[]>();
+  @Output() onSelectCategory = new EventEmitter<Category>();
   @Output() onSelectSubCategory = new EventEmitter<Category>();
 
   categories$: Observable<Category[]>;

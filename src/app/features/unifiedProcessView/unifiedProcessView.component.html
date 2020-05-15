@@ -30,7 +30,6 @@
         *ngIf="!(isLoading$ | async) && informationUnits.length && showGrid"
         [informationUnits]="informationUnits"
         [selectedInformationUnit]="selectedInfoUnit"
-        [refObjects]="refObjects$ | async"
       ></do-infounit-grid>
       <do-infounit-file-preview
         class="file-preview"

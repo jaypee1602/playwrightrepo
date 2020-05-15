@@ -5,7 +5,7 @@ import {Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {MatSort} from '@angular/material/sort';
-import {getCreditorsAll, getDebtorsAll} from '@app/core/entities';
+import {getCreditorsAll, getDebtorsAll, getRefObjectsAll} from '@app/core/entities';
 import {UtilsService} from '@app/core/services';
 import {InformationUnit, Partner, RefObject, FilterSelectNames, FilterNames, PartnerType} from '@app/core/models';
 import {CATEGORIES_LABELS} from '@app/constants';
@@ -33,6 +33,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   _infoUnits: InformationUnit[];
   selectedId: number;
   isSelectedInfoUnitSend = false;
+  refObjects: RefObject[] = [];
 
   filterValues = {
     [FilterNames.category]: [],
@@ -43,8 +44,6 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   private subscription: Subscription = new Subscription();
 
   @Input() selectedInformationUnit: InformationUnit;
-
-  @Input() refObjects: RefObject[];
 
   @Input() noTableFilter: boolean;
 
@@ -121,7 +120,10 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     const debtorsSubscription = this.store.select(getDebtorsAll).subscribe(debtors => {
       this.debtors = debtors;
     });
-    this.subscription.add(creditorsSubscription).add(debtorsSubscription);
+    const refObjectsSubscription = this.store.select(getRefObjectsAll).subscribe(refObjects => {
+      this.refObjects = refObjects;
+    });
+    this.subscription.add(creditorsSubscription).add(debtorsSubscription).add(refObjectsSubscription);
   }
 
   ngOnInit() {

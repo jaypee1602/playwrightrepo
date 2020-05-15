@@ -15,13 +15,12 @@ import {
 } from './unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
-import {Account, RefObject} from '@app/core/models';
+import {Account} from '@app/core/models';
 import {
   getBookingAccounts,
   getCreditorsAll, getDebtorsAll,
   getInfoUnitIsBumped,
-  getRefObjectsAccountsLoading,
-  getRefObjectsAll
+  getRefObjectsAccountsLoading
 } from '@app/core/entities';
 import {CreditorsActions} from '@app/core/entities/creditors';
 import {DebtorsActions} from '@app/core/entities/debtors';
@@ -34,7 +33,6 @@ import {canUpload} from '@app/core/store/user';
 })
 export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
-  refObjects$: Observable<RefObject[]>;
   isLoading$: Observable<boolean>;
   isBumped$: Observable<boolean>;
   canUpload$: Observable<boolean>;
@@ -76,7 +74,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.isLoading$ = store.select(getIsLoading);
     this.isLoadingAccounts$ = this.store.select(getRefObjectsAccountsLoading);
     this.canUpload$ = this.store.select(canUpload);
-    this.refObjects$ = this.store.select(getRefObjectsAll);
     this.isBumped$ = store.select(getInfoUnitIsBumped);
     const copyDetailsFormSubscription = store.select(getCopyDetailsForm)
       .subscribe(copyDetailsForm => this.copyDetailsForm = copyDetailsForm);

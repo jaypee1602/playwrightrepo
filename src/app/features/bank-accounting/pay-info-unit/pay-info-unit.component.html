@@ -17,7 +17,6 @@
         *ngIf="(informationUnits$ | async).length"
         [informationUnits]="informationUnits$ | async"
         [filter]="filterInfoUnits"
-        [refObjects]="refObjects$ | async"
         [isSelection]="true"
         [noTableFilter]="true"
         (onSelectInfoUnits)="onSelectInfoUnits($event)">
