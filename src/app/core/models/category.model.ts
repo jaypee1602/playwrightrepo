@@ -4,6 +4,12 @@ export interface Category {
   label?: string;
 }
 
+export enum Categories {
+  INCOMING_INVOICE = 'INCOMING_INVOICE',
+  OUTGOING_INVOICE = 'OUTGOING_INVOICE',
+  CONTRACT = 'CONTRACT',
+}
+
 export function generateMockCategories(): Category[] {
   return [
     {

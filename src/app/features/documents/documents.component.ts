@@ -1,6 +1,6 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {getCategoriesAll, getInfoUnitsAll, getRefObjectsAll} from '@app/core/entities';
-import {Category, InformationUnit, RefObject} from '@app/core/models';
+import {Categories, Category, InformationUnit, RefObject} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
@@ -61,11 +61,11 @@ export class DocumentsComponent implements OnInit, OnDestroy {
     switch (category) {
       case this.allCatName:
         return 'library_books';
-      case 'INCOMING_INVOICE':
+      case Categories.INCOMING_INVOICE:
         return 'note_add';
-      case 'OUTGOING_INVOICE':
+      case Categories.OUTGOING_INVOICE:
         return 'menu_book';
-      case 'CONTRACT':
+      case Categories.CONTRACT:
         return 'storage';
       default:
         return '';

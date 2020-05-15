@@ -1,10 +1,10 @@
-import {Component, OnInit, Input, Output, EventEmitter, OnDestroy, ViewChild, ElementRef} from '@angular/core';
+import {Component, OnInit, Input, Output, EventEmitter, OnDestroy, ViewChild} from '@angular/core';
 import Debounce from 'debounce-decorator';
 import {Subscription} from 'rxjs';
 import {MatButton} from '@angular/material';
 import {FormGroup, FormControl, FormArray} from '@angular/forms';
 import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService} from '@app/core/services';
-import {Account, InformationUnit, PaymentAccount, Partner, RefObject, PartnerType} from '@app/core/models';
+import {Account, InformationUnit, PaymentAccount, Partner, PartnerType, Categories} from '@app/core/models';
 import {CATEGORIES_LABELS, TAX_LIST} from '@app/constants';
 
 @Component({
@@ -40,6 +40,13 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   isDetailsPanelDisabled = false;
 
+  selectedRefObjectId: number;
+  selectedCategoryName: string;
+  hasAscertainmentRights = false;
+  hasValidateRights = false;
+  hasApprovePaymentsRights = false;
+  hasPayRights = false;
+
   private subscription: Subscription = new Subscription();
 
   @Input()
@@ -47,13 +54,12 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     if (infoUnits.length > 1) {
       this.isMultipleForm = true;
       this.createInitialForm();
-      this.handleMultipleUserRights(infoUnits);
       this.updateFormOnMultipleSelection(infoUnits);
     } else {
       this.isMultipleForm = false;
       this.createInitialForm();
       this._infoUnit = infoUnits[0];
-      this.handleUserRights(this._infoUnit.refObjectId);
+      this.handleUserRights(this._infoUnit.refObjectId, this._infoUnit.category);
       this.updateForm(infoUnits[0]);
       this.checkInfoUnitStatus(infoUnits[0].status);
       this.totalNetto = null;
@@ -85,7 +91,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   @Input() isLoading: boolean;
 
   @Output() onChangePartnerName = new EventEmitter<boolean>();
-  @Output() onSelectRefObject = new EventEmitter<RefObject>();
+  @Output() onSelectRefObject = new EventEmitter<number>();
 
   @ViewChild('preRegistrationProceedBtn', {static: false}) preRegistrationProceedBtn: MatButton;
   @ViewChild('detailsRegistrationProceedBtn', {static: false}) detailsRegistrationProceedBtn: MatButton;
@@ -110,17 +116,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   createInitialForm() {
-
     this.formGroup100 = this.formService.getBlankForm100();
     this.formGroup150 = this.formService.getBlankForm150();
     this.formGroup200 = this.formService.getBlankDetailsForm();
-
-    const categorySubscription = this.formGroup100.controls.category.valueChanges.subscribe(category => {
-      if (this.formGroup100.dirty) {
-        this.checkPartnerPanelAvailability(category);
-      }
-    });
-    this.subscription.add(categorySubscription);
   }
 
   get position() {
@@ -164,6 +162,8 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }
     this.handleEmptyPartnerSelect();
     this.checkPartnerPanelAvailability(this.formGroup100.controls.category.value);
+    this.selectedCategoryName = infoUnit.category;
+    this.selectedRefObjectId = infoUnit.refObjectId;
   }
 
   updateFormOnMultipleSelection(infoUnits) {
@@ -439,10 +439,18 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.isPartnerNameExist = isExist;
   }
 
+  @Debounce(5)
   selectRefObject(refObject) {
     this.refObjectName = refObject.name || refObject.firstName + ' ' + (refObject.lastName ? refObject.lastName : '');
-    this.onSelectRefObject.emit(refObject.id);
-    this.handleUserRights(refObject.id);
+    this.selectedRefObjectId = refObject.id;
+    this.onSelectRefObject.emit(this.selectedRefObjectId);
+    this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+  }
+
+  onChangeCategory(category) {
+    this.checkPartnerPanelAvailability(category);
+    this.selectedCategoryName = category ? category.name : null;
+    this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
   }
 
   getCategoryLabel(category) {
@@ -488,48 +496,19 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   checkCategory(category) {
-    return category && category === 'OUTGOING_INVOICE';
+    return category && category === Categories.OUTGOING_INVOICE;
   }
 
   checkCreditor(category, debtor) {
     return (!category && !debtor) || !this.checkCategory(category);
   }
 
-  handleUserRights(refObjectId) {
-    this.infoUnitPermissionsService.setUserPermissions(refObjectId);
-  }
-
-  handleMultipleUserRights(infoUnits) {
-    this.infoUnitPermissionsService.setLowestUserPermissions(infoUnits);
-  }
-
-  checkPreAscertainmentRights() {
-    return this.isMultipleForm ?
-      this.infoUnitPermissionsService.checkMultiplePreAscertainmentRights() : this.infoUnitPermissionsService.checkPreAscertainmentRights();
-  }
-
-  checkAscertainmentRights() {
-    return this.isMultipleForm ?
-      this.infoUnitPermissionsService.checkMultipleAscertainmentRights() : this.infoUnitPermissionsService.checkAscertainmentRights();
-  }
-
-  checkValidateRights() {
-    return this.isMultipleForm ?
-      this.infoUnitPermissionsService.checkMultipleValidateRights() : this.infoUnitPermissionsService.checkValidateRights();
-  }
-
-  checkPayRights() {
-    return this.isMultipleForm ?
-      this.infoUnitPermissionsService.checkMultiplePayRights() : this.infoUnitPermissionsService.checkPayRights();
-  }
-
-  checkApprovePaymentsRights() {
-    return this.isMultipleForm ?
-      this.infoUnitPermissionsService.checkMultipleApprovePaymentsRights() : this.infoUnitPermissionsService.checkApprovePaymentsRights();
-  }
-
-  checkRefObjectState() {
-    return this._infoUnit.refObjectId ? this.checkPreAscertainmentRights() : true;
+  handleUserRights(refObjectId, category) {
+    this.infoUnitPermissionsService.setUserPermissions(refObjectId, category);
+    this.hasAscertainmentRights = this.infoUnitPermissionsService.checkAscertainmentRights();
+    this.hasValidateRights = this.infoUnitPermissionsService.checkValidateRights();
+    this.hasApprovePaymentsRights = this.infoUnitPermissionsService.checkApprovePaymentsRights();
+    this.hasPayRights = this.infoUnitPermissionsService.checkPayRights();
   }
 
   ngOnDestroy() {
