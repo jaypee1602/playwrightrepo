@@ -41,7 +41,6 @@
         class="table-component"
         [informationUnits]="informationUnits"
         [filter]="filterInfoUnitsValues"
-        [refObjects]="refObjects$ | async"
         [isSelection]="true"
         [clearSelection]="clearSelection"
         (onSelectInfoUnits)="onSelectInfoUnits($event)">
@@ -85,8 +84,7 @@
         [isPreview]="false"
         [isDeletable]="true"
         [informationUnits]="filteredInformationUnits"
-        (selectInfoUnit)="selectMatchedInfoUnit($event)"
-        [refObjects]="refObjects$ | async">
+        (selectInfoUnit)="selectMatchedInfoUnit($event)">
       </do-infounit-grid>
     </div>
   </div>

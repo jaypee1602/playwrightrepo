@@ -440,7 +440,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.isPartnerNameExist = isExist;
   }
 
-  @Debounce(5)
   selectRefObject(refObject) {
     this.refObjectName = refObject.name || refObject.firstName + ' ' + (refObject.lastName ? refObject.lastName : '');
     this.selectedRefObjectId = refObject.id;

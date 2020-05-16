@@ -42,7 +42,6 @@ export class PreRegistrationFormComponent implements OnInit {
 
   selectRefObject(refObject) {
     if (refObject) {
-      this.setValue('refObjectId', refObject.id);
       this.onSelectRefObject.emit(refObject);
     }
   }

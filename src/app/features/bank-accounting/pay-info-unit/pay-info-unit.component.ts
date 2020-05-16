@@ -3,9 +3,9 @@ import {Observable, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import * as actions from '../bank-accounting.actions';
-import {InformationUnit, PaymentAccount, RefObject, StatusToRights} from '@app/core/models';
+import {InformationUnit, PaymentAccount, StatusToRights} from '@app/core/models';
 import {getIsLoadingInfoUnit} from '../bank-accounting.selectors';
-import {getInfoUnitsByStatusRange, getPaymentsAll, getRefObjectsAll} from '@app/core/entities';
+import {getInfoUnitsByStatusRange, getPaymentsAll} from '@app/core/entities';
 import {PaymentsActions} from '@app/core/entities/payments';
 import {InfoUnitService} from '@app/core/services';
 
@@ -16,7 +16,6 @@ import {InfoUnitService} from '@app/core/services';
 export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   infoUnit: InformationUnit;
-  refObjects$: Observable<RefObject[]>;
   isLoading$: Observable<boolean>;
   informationUnits$: Observable<InformationUnit[]>;
   payments: PaymentAccount[] = [];
@@ -36,7 +35,6 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       min: StatusToRights.INFO_UNIT_APPROVE_PAYMENT,
       max: StatusToRights.INFO_UNIT_PAY
     });
-    this.refObjects$ = this.store.select(getRefObjectsAll);
     this.isLoading$ = store.select(getIsLoadingInfoUnit);
   }
 
