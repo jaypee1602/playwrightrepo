@@ -31,7 +31,9 @@
 <div class="error-msg" *ngIf="isNameExist">
   A user with that name already exists
 </div>
-
+<div class="error-msg" *ngIf="(email.invalid && email.touched) || email.dirty">
+  <ng-container *ngIf="email.errors?.pattern">Please provide a valid email address</ng-container>
+</div>
 
 <div class="form-buttons">
   <button *ngIf="!formGroup.controls.id.value"
