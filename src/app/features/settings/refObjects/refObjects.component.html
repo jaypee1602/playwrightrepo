@@ -85,7 +85,15 @@
           </div>
         </do-card-view>
       </div>
-      <do-button type="add" (click)="addRefObjectFormItem()" class="add-ref-object"></do-button>
+      <span [matTooltip]="!isAddBtnDisabled ? 'Add' : ''">
+        <button mat-icon-button
+          [disabled]="isAddBtnDisabled"
+          (click)="addRefObjectFormItem()"
+          color="primary"
+          class="add-ref-object">
+          <mat-icon>add</mat-icon>
+        </button>
+      </span>
 
       <div class="loading-shade"
            [ngClass]="{'no-bg': !formData.controls.length}"
