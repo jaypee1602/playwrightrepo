@@ -182,12 +182,28 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
     this.isAction = true;
     // delete 'bookingIds' property to avoid api error 'Invalid request body. Either empty or erroneous json.'
     this.refObjectsForSave.forEach(item => delete item.bookingIds);
+
+    this.addMissedChildrenIds();
+
     this.apiService.saveBatchRefObjects(this.refObjectsForSave).subscribe(refObjects => {
       this.isAction = false;
       if (refObjects && refObjects.length) {
         this.store.dispatch(RefObjActions.RefObjLoadAfterBatchSaving());
       }
     }, () => this.isAction = false);
+  }
+
+  /**
+   * Updates missed children ids in each object from {@link RefObjectsComponent.refObjectsForSave} array.
+   * At the moment only {@link RefObject.parentIds} are modifying when we change parents of any reference object.
+   * This method solves the gap and adds missed ids to {@link RefObject.childrenIds} array.
+   */
+  private addMissedChildrenIds(): void {
+    this.refObjectsForSave.forEach(refObject => {
+      refObject.childrenIds = this.refObjectsForSave
+        .filter(ref => ref.parentIds.includes(refObject.id))
+        .map(ref => ref.id);
+    });
   }
 
   checkPermission(refObjects) {
