@@ -5,6 +5,7 @@ import {State} from '@app/core/store';
 import {loginStart} from '@app/core/store/auth/auth.actions';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import * as AuthSelectors from '../../core/store/auth/auth.selectors';
+import {EMAIL_PATTERN} from '@app/constants';
 
 @Component({
   selector: 'do-login',
@@ -25,7 +26,7 @@ export class LoginComponent implements OnInit {
 
   ngOnInit() {
     this.loginFormGroup = this.fb.group({
-      email: ['', Validators.required],
+      email: ['', [Validators.required, Validators.pattern(EMAIL_PATTERN)]],
       password: ['', Validators.required]
     });
   }
