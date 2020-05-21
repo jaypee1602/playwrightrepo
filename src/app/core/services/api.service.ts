@@ -200,14 +200,10 @@ export class ApiService {
   }
 
   updateBatchUsersRights(usersRights: UserRights[]): Observable<UserRights[]> {
-    const requests = [];
-    usersRights.forEach(userRights => {
-      requests.push(
-        this.http.put<UserRights>(environment.api.userRightsApi + '/' + userRights.userId, userRights)
-      );
-    });
-
-    return combineLatest<UserRights[]>(requests);
+    return this.http.put<{usersRights: UserRights[]}>(environment.api.userRightsApi, usersRights)
+      .pipe(
+        map(response => response.usersRights)
+    );
   }
 
   getUserRights(userId: number) {
