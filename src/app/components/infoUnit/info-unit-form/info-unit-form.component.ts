@@ -51,13 +51,12 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   @Input()
   set informationUnits(infoUnits: InformationUnit[]) {
+    this.createInitialForm();
     if (infoUnits.length > 1) {
       this.isMultipleForm = true;
-      this.createInitialForm();
       this.updateFormOnMultipleSelection(infoUnits);
     } else {
       this.isMultipleForm = false;
-      this.createInitialForm();
       this._infoUnit = infoUnits[0];
       this.handleUserRights(this._infoUnit.refObjectId, this._infoUnit.category);
       this.updateForm(infoUnits[0]);
@@ -450,6 +449,18 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   onChangeCategory(category) {
     this.checkPartnerPanelAvailability(category);
     this.selectedCategoryName = category ? category.name : null;
+
+    if (this._infoUnit && category !== this._infoUnit.category) {
+      const currentInfoUnitCopy = {
+        ...this._infoUnit,
+        partnerId: null,
+        debtorId: null,
+        creditorId: null,
+      };
+      this._infoUnit = currentInfoUnitCopy;
+      this.formGroup150 = this.formService.getBlankForm150();
+      this.handleEmptyPartnerSelect();
+    }
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
   }
 
