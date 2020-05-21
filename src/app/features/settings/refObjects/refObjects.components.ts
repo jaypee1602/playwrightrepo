@@ -24,6 +24,7 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
   NodeTypeIds = NodeTypeIds;
   initForm$ = new BehaviorSubject<any>({});
   isAction = false;
+  isAddBtnDisabled = false;
 
   refObjectTypes = [
     {label: 'Enterprise', id: NodeTypeIds.RefEnterprise},
@@ -113,6 +114,7 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
   }
 
   addRefObjectFormItem() {
+    this.isAddBtnDisabled = true;
     this.formData.push(this.refObjectFormItem);
   }
 
@@ -184,10 +186,14 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
     this.refObjectsForSave.forEach(item => delete item.bookingIds);
     this.apiService.saveBatchRefObjects(this.refObjectsForSave).subscribe(refObjects => {
       this.isAction = false;
+      this.isAddBtnDisabled = false;
       if (refObjects && refObjects.length) {
         this.store.dispatch(RefObjActions.RefObjLoadAfterBatchSaving());
       }
-    }, () => this.isAction = false);
+    }, () => {
+      this.isAction = false;
+      this.isAddBtnDisabled = false;
+    });
   }
 
   checkPermission(refObjects) {
@@ -208,6 +214,7 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
     } else {
       this.formData.removeAt(index);
     }
+    this.isAddBtnDisabled = false;
   }
 
   onDeleteRefObject(refObject) {
