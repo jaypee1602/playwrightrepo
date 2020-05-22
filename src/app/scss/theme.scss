@@ -1,0 +1,43 @@
+@import '~@angular/material/theming';
+
+@include mat-core();
+
+$mat-app-primary: (
+  50 : #e0eaf2,
+  100 : #b3cbde,
+  200 : #80a8c9,
+  300 : #4d85b3,
+  400 : #266aa2,
+  500 : #005092,
+  600 : #00498a,
+  700 : #00407f,
+  800 : #003775,
+  900 : #002763,
+  A100 : #93b4ff,
+  A200 : #6090ff,
+  A400 : #2d6cff,
+  A700 : #145aff,
+  contrast: (
+    50 : #000000,
+    100 : #000000,
+    200 : #000000,
+    300 : #ffffff,
+    400 : #ffffff,
+    500 : #ffffff,
+    600 : #ffffff,
+    700 : #ffffff,
+    800 : #ffffff,
+    900 : #ffffff,
+    A100 : #000000,
+    A200 : #000000,
+    A400 : #ffffff,
+    A700 : #ffffff,
+  )
+);
+
+$theme-primary: mat-palette($mat-app-primary);
+$theme-accent: mat-palette($mat-orange);
+
+$theme: mat-light-theme($theme-primary, $theme-accent);
+
+@include angular-material-theme($theme);
