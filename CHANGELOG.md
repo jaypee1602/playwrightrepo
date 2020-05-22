@@ -1,25 +1,38 @@
+## `v0.4.2`
+
+- `Add` button is disabled on the `refObjects` when one `refObject` is already added
+- Users can administrate cost centers for a `refObject`
+- Added validation for emails fields
+- Batch update for user permissions
+- Partner reset on category change
+- Payment scheduler API inegration
+- Changed primary color palette
+- Hide burger menu on desktops
+- Logo replaced
+
+
 ## `v0.4.1`
 
-- Displayed ‘biz’ and ‘city’ for bank search results
+- Displayed `biz` and `city` for bank search results
 - Introduced bank connections for partners
 - Disable partner panel if multiple info units have mixed categories
-- Disable ‘Detailerfassung’ for information units with status lower than 150
-- Disable ‘partner’ panel if category is not set
-- Added redirection from ‘login’ page if user is already logged in
+- Disable `Detailerfassung` for information units with status lower than 150
+- Disable `partner` panel if category is not set
+- Added redirection from `login` page if user is already logged in
 - Fixed issue with relogin when login with new user
 - Changed cashbooks editing view
-- Changes to ‘/pay-info-unit’ page
+- Changes to `/pay-info-unit` page
 - Set service start date on journal entries when select booking date
 - Added booking notes to journal entries
 - Added the ability to navigate through the UPV panels with tab
-- Removed ‘is enabled’ from new user creation
-- Moved ‘bookingDate’, ‘costCenter1Id’ and ‘costCenter2Id’ fields to journal entries
+- Removed `is enabled` from new user creation
+- Moved `bookingDate`, `costCenter1Id` and `costCenter2Id` fields to journal entries
 - Added possibility to input negative values to custom input number
 - Fixed upload button disabling
 - Fixed errors when deleting infoUnits
 - Fixed displaying journal entries on selected information unit by default
 - Fixed saving journal entries
-- Changed initial values for 'parentIds', 'childrenIds', 'bookingIds'
+- Changed initial values for `parentIds`, `childrenIds`, `bookingIds`
 - Implemented restriction of UPV actions based on category-wise permissions
 - Added handling for bankAccountId and cashBookId values
 - Included cash books to the list of payment methods in the UPV and uploading
@@ -33,11 +46,11 @@
 
 - Introduced bank connections for partners
 - Fixed issue with relogin when login with new user
-- Displayed ‘biz’ and ‘city’ for bank search results
-- Added redirection from ‘login’ page if user is already logged in
+- Displayed `biz` and `city` for bank search results
+- Added redirection from `login` page if user is already logged in
 - Disable partner panel if multiple info units have mixed categories
-- Disable ‘Detailerfassung’ for information units with status lower than 150
-- Disable ‘partner’ panel if category is not set
+- Disable `Detailerfassung` for information units with status lower than 150
+- Disable `partner` panel if category is not set
 - Journal entries value displayed correctly on Journal entrie update
 - Multiselected InfoUnits are displaing partners and refObjects if they match
 - Payment scheduler UI component (no API support)
@@ -51,15 +64,15 @@
 - Added the current user's name to the left of the sign out button
 - Added unselect option to refObject on upload
 - Fixed bag when long file names "break" the upload button in the upload dialog
-- Fixed ‘Detailerfassung’ saving
+- Fixed `Detailerfassung` saving
 - Changed date formatting to German
 - Reflect user rights in the UPV UI
 - Added enabling to the upload button if the user has the permission INFO_UNIT_PRE_ASCERTAINMENT for at least one refObject
-- Hide ‘user rights’ page if user is not ROLE_USER_ADMIN
+- Hide `user rights` page if user is not ROLE_USER_ADMIN
 - Reflected recent changes to the info unit categories and to payment accounts in the backend (api changes)
-- Improvements to ‘ref objects’ page
+- Improvements to `refObjects` page
 - Fixed sum up for credit and debt sides for automatically generated amount
-- Added ability to view documents on ‘documents’ page
+- Added ability to view documents on `documents` page
 - Fixed entering comma separated numbers in UPV, Detailerfassung, netto
 - Test coverage was improved
 - Fixed login issues
@@ -72,7 +85,7 @@
 - Added documents page
 - Implemented UI to pay outstanding infoUnits
 - Changed some translation on the site
-- Removed “Cash Books Details” navigation
+- Removed `Cash Books Details` navigation
 - UstId in UPV moved to the partner panel
 - Fixed datepicker timezone issue
 - Fixed payment accounts balance widget
@@ -90,8 +103,8 @@
 - Removed editing shake animation on dashboard
 - Updated infoUnits table columns in 'upv' page
 - Disable "Weiter" buttons depending on status
-- Added new row to table on the ’users-rights’ page
-- Show placeholder (incl current editor) after an infoUnit has become „invisible“ because of a too high status
+- Added new row to table on the `users-rights` page
+- Show placeholder (incl current editor) after an infoUnit has become „invisible` because of a too high status
 - Updated the navigation
 - Added "placeholder" with date format (dd.mm.yyyy) to date inputs
 - Effects and reducers tests
@@ -108,8 +121,8 @@
 
 - Added a Spectator for unit tests
 - Added basic snapshots testing for components
-- Added saving for 'Detailerfassung' fields on 'Vorerfassung' button click
-- Fixed vertical centering and jumping 'Detailerfassung' title when collapsing
+- Added saving for `Detailerfassung` fields on `Vorerfassung` button click
+- Fixed vertical centering and jumping `Detailerfassung` title when collapsing
 - Displayed only one message when there are no information units
 - Improvements to the undo message
 - Disabled paymentMethod and added tooltip when refObject is not selected
