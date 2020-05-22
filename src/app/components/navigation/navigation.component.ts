@@ -2,6 +2,8 @@ import {Component} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable} from 'rxjs';
+import {map} from 'rxjs/operators';
+import {BreakpointObserver, Breakpoints} from '@angular/cdk/layout';
 import {routesList} from '@app/constants';
 import {canUpload, getMyUser, isUserAdmin} from '@app/core/store/user';
 import {logout} from '@app/core/store/auth/auth.actions';
@@ -19,8 +21,14 @@ export class NavigationComponent {
   canUpload$: Observable<boolean>;
   isUserAdmin$: Observable<boolean>;
 
+  isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset)
+    .pipe(
+      map(result => result.matches)
+    );
+
   constructor(
-    private store: Store<State>
+    private store: Store<State>,
+    private breakpointObserver: BreakpointObserver
   ) {
     this.routesList = routesList;
     this.user$ = this.store.select(getMyUser);

@@ -2,7 +2,9 @@
 
 exports[`NavigationComponent should match snapshot without params 1`] = `
 <do-navigation
+  breakpointObserver={[Function BreakpointObserver]}
   canUpload$={[Function Store]}
+  isHandset$={[Function Observable]}
   isUserAdmin$={[Function Store]}
   routesList={[Function Object]}
   store={[Function Store]}
@@ -20,9 +22,11 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
       class="cdk-visually-hidden cdk-focus-trap-anchor"
     />
     <mat-sidenav
-      class="sidenav mat-drawer mat-sidenav ng-tns-c9-0 ng-trigger ng-trigger-transform mat-drawer-over mat-sidenav-fixed ng-star-inserted"
+      class="sidenav mat-drawer mat-sidenav ng-tns-c9-0 ng-trigger ng-trigger-transform mat-drawer-side mat-sidenav-fixed ng-star-inserted"
       fixedinviewport=""
       ng-reflect-fixed-in-viewport=""
+      ng-reflect-mode="side"
+      role="navigation"
       style="top:0px;bottom:0px;box-shadow:none;visibility:hidden;0:top;1:bottom;2:box-shadow;3:visibility;"
       tabindex="-1"
     >
@@ -257,35 +261,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
         color="primary"
         ng-reflect-color="primary"
       >
-        <button
-          aria-label="Toggle sidenav"
-          class="mat-icon-button mat-button-base _mat-animation-noopable"
-          mat-icon-button=""
-          type="button"
-        >
-          <span
-            class="mat-button-wrapper"
-          >
-            <mat-icon
-              aria-hidden="true"
-              aria-label="Side nav toggle icon"
-              class="mat-icon notranslate material-icons mat-icon-no-color"
-              role="img"
-            >
-              menu
-            </mat-icon>
-          </span>
-          <div
-            class="mat-button-ripple mat-ripple mat-button-ripple-round"
-            matripple=""
-            ng-reflect-centered="true"
-            ng-reflect-disabled="false"
-            ng-reflect-trigger="[object HTMLButtonElement]"
-          />
-          <div
-            class="mat-button-focus-overlay"
-          />
-        </button>
+        
         <div
           class="menu"
         >
