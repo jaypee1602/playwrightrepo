@@ -1,5 +1,7 @@
 <mat-sidenav-container class="sidenav-container">
-  <mat-sidenav #drawer class="sidenav" fixedInViewport>
+  <mat-sidenav #drawer class="sidenav" fixedInViewport
+               [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+               [mode]="(isHandset$ | async) ? 'over' : 'side'">
     <mat-toolbar>
       <div class="logo">
         <img src="assets/images/logo.png" alt="DigitalOffice24">
@@ -29,6 +31,7 @@
     </header>
     <mat-toolbar color="primary">
       <button
+        *ngIf="isHandset$ | async"
         type="button"
         aria-label="Toggle sidenav"
         mat-icon-button
