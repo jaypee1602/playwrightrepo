@@ -1,6 +1,6 @@
 import {Component, Input, OnInit, EventEmitter, Output, OnDestroy} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {JournalEntry, Position, Account} from '@app/core/models';
+import {JournalEntry, Position, Account, CostCenter} from '@app/core/models';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {DATE_FORMATS} from '@app/constants';
@@ -54,6 +54,9 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
   // TODO: change the numberInput implementation to fix tests
   @Input()
   isTesting = false;
+
+  @Input() costCenters1: CostCenter[] = [];
+  @Input() costCenters2: CostCenter[] = [];
 
   @Output()
   addJournalEntry = new EventEmitter<JournalEntry>();

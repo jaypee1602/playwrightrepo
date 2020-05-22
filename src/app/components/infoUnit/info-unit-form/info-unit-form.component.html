@@ -58,6 +58,8 @@
     </mat-expansion-panel-header>
     <do-pre-registration-form
       [formGroup]="formGroup100"
+      [costCenters1]="costCenters1$ | async"
+      [costCenters2]="costCenters2$ | async"
       (onChangeCost1)="onChangeCost1($event)"
       (onChangeCost2)="onChangeCost2($event)"
       (onSelectRefObject)="selectRefObject($event)"
@@ -229,6 +231,8 @@
       *ngIf="!isInScheduledPaymentMode"
       class="grid-sm"
       [formGroup]="formGroup200"
+      [costCenters1]="costCenters1$ | async"
+      [costCenters2]="costCenters2$ | async"
       [defaultCost1]="cost1"
       [defaultCost2]="cost2"
       (onDeleteJournalEntry)="onDeleteJournalEntry($event)"

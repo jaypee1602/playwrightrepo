@@ -16,5 +16,6 @@ export const routesList = {
   matching: 'matching',
   usersRights: 'users-rights',
   users: 'users',
-  payInfoUnit: 'pay-info-unit'
+  payInfoUnit: 'pay-info-unit',
+  costCenters: 'cost-centers'
 };

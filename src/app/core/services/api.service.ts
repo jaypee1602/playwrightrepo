@@ -19,7 +19,9 @@ import {
   CashBook,
   CashBookTransaction,
   InformationUnitComment,
-  UserRights
+  UserRights,
+  CostCenter,
+  CostCentersData
 } from '@app/core/models';
 
 @Injectable({
@@ -399,6 +401,29 @@ export class ApiService {
   getCashBookTransactions(cashBookId) {
     return this.http.get<any>(environment.api.cashBooksApi + '/' + cashBookId + '/transactions')
       .pipe(map((data: any) => data.transactions));
+  }
+
+  getAllCostCenters(refObjectId): Observable<CostCentersData> {
+    return this.http.get<CostCentersData>(environment.api.refObjectsApi + '/' + refObjectId + '/costCenters');
+  }
+
+  upsertCostCenter(refObjectId, costCenter): Observable<CostCenter> {
+    return costCenter.id ? this.updateCostCenter(refObjectId, costCenter) : this.createCostCenter(refObjectId, costCenter);
+  }
+
+  createCostCenter(refObjectId, costCenter): Observable<CostCenter> {
+    return this.http.post<CostCenter>
+    (environment.api.refObjectsApi + '/' + refObjectId + '/costCenters', costCenter)
+      .pipe(map((data: any) => data.costCenter));
+  }
+
+  updateCostCenter(refObjectId, costCenter): Observable<CostCenter> {
+    return this.http.put<CashBook>(environment.api.refObjectsApi + '/' + refObjectId + '/costCenters' + '/' + costCenter.id, costCenter)
+      .pipe(map((data: any) => data.costCenter));
+  }
+
+  deleteCostCenter(refObjectId, costCenterId) {
+    return this.http.delete(environment.api.refObjectsApi + '/' + refObjectId + '/costCenters' + '/' + costCenterId);
   }
 }
 

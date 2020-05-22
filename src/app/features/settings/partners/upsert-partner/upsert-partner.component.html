@@ -2,6 +2,7 @@
   [(ngModel)]="selectedPartnerType"
   [disabled]="isDisabled"
   (change)="onTypeChange($event.value)"
+  class="radio-group"
   aria-label="Select an option"
   color="primary">
   <mat-radio-button value="creditors">Kreditoren</mat-radio-button>

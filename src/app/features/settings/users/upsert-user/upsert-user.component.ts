@@ -43,7 +43,7 @@ export class UpsertUserComponent implements OnInit, OnDestroy {
   }
 
   @Output() onUpsertUser = new EventEmitter<User>();
-  @Output() onResetForm = new EventEmitter<User>();
+  @Output() onResetForm = new EventEmitter();
 
   constructor(
     private fb: FormBuilder,

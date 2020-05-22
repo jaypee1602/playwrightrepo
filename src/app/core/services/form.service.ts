@@ -114,10 +114,10 @@ export class FormService {
         netto: item.debitPositions[0].amount,
         betrag: item.creditPositions[0].amount,
         costCenter1Id: {
-          id: item.debitPositions[0].costCenter1Id,
+          id: item.costCenter1Id,
         },
         costCenter2Id: {
-          id: item.debitPositions[0].costCenter2Id,
+          id: item.costCenter2Id,
         },
         taxRate: {
           account: item.debitPositions[1] ? item.debitPositions[1].account.accountNumber : null,
@@ -172,8 +172,8 @@ export class FormService {
 
       journalEntries.push({
         bookingDate: this.formatDate(bookingDate),
-        costCenter1Id: item.costCenter1Id.id,
-        costCenter2Id: item.costCenter2Id.id,
+        costCenter1Id: item.costCenter1Id && item.costCenter1Id.id,
+        costCenter2Id: item.costCenter2Id && item.costCenter2Id.id,
         debitPositions,
         creditPositions,
         currency,

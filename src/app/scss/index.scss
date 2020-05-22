@@ -466,3 +466,11 @@ button.button-ml {
 .no-hidden {
   overflow: visible;
 }
+
+.radio-group {
+  margin: 5px 0 10px;
+  display: block;
+  .mat-radio-button {
+    margin-right: 33px;
+  }
+}

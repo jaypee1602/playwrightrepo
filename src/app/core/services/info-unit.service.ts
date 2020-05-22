@@ -9,6 +9,7 @@ import {getCopyDetailsForm} from '@app/features/unifiedProcessView/unifiedProces
 import {zip} from 'rxjs';
 import {CreditorsActions} from '@app/core/entities/creditors';
 import {DebtorsActions} from '@app/core/entities/debtors';
+import {EntityActions} from '@app/core/entities';
 
 @Injectable({
   providedIn: 'root'
@@ -180,6 +181,10 @@ export class InfoUnitService {
   clearInfoUnitProps(infoUnit) {
     delete infoUnit.paymentAccountId;
     delete infoUnit.partnerId;
+  }
+
+  getAllCostCenters(refObjectId) {
+    this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({refObjectId}));
   }
 
 }

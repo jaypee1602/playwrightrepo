@@ -1,0 +1,51 @@
+<div class="column-head">
+  <h4>Kostenstellen</h4>
+</div>
+<div class="column-body has-table">
+  <div class="row">
+    <div class="col-sm-3">
+      <do-ref-object-select-container
+        (onSelectRefObject)="handleSelectRefObject($event.id)"
+        [selectedId]="selectedRefObjectId"
+      ></do-ref-object-select-container>
+    </div>
+  </div>
+  <div *ngIf="selectedRefObjectId" class="row full-height">
+    <ng-container *ngIf="!(isLoading$ | async)">
+      <div class="col-sm-6">
+        <div class="row">
+          <div class="col-sm-6">
+            <h5>Kostenstellen 1</h5>
+            <do-cost-centers-grid
+              class="table-component"
+              [costCenters]="costCenters1"
+              (onSelectForEdit)="onEditCostCenter($event)"
+              (onDeleteCostCenter)="onDeleteCostCenter($event)">
+            </do-cost-centers-grid>
+          </div>
+          <div class="col-sm-6">
+            <h5>Kostenstellen 2</h5>
+            <do-cost-centers-grid
+              class="table-component"
+              [costCenters]="costCenters2"
+              (onSelectForEdit)="onEditCostCenter($event)"
+              (onDeleteCostCenter)="onDeleteCostCenter($event)">
+            </do-cost-centers-grid>
+          </div>
+        </div>
+      </div>
+      <div class="col-sm-6">
+        <h5 *ngIf="selectedCostCenter">Bearbeiten</h5>
+        <h5 *ngIf="!selectedCostCenter">Neu hinzufügen</h5>
+        <do-card-view>
+          <do-upsert-cost-center
+            [costCenter]="selectedCostCenter"
+            (onUpsertCostCenter)="onUpsertCostCenter($event)"
+            (onResetForm)="onResetForm()">
+          </do-upsert-cost-center>
+        </do-card-view>
+      </div>
+    </ng-container>
+    <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+  </div>
+</div>

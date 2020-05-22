@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, Output, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {Category, PaymentAccount, RefObject} from '@app/core/models';
+import {Category, PaymentAccount, RefObject, CostCenter} from '@app/core/models';
 
 @Component({
   selector: 'do-pre-registration-form',
@@ -11,6 +11,8 @@ import {Category, PaymentAccount, RefObject} from '@app/core/models';
 export class PreRegistrationFormComponent implements OnInit {
 
   @Input() formGroup: FormGroup;
+  @Input() costCenters1: CostCenter[] = [];
+  @Input() costCenters2: CostCenter[] = [];
 
   @Output() onChangeCost1 = new EventEmitter<any>();
   @Output() onChangeCost2 = new EventEmitter<any>();
