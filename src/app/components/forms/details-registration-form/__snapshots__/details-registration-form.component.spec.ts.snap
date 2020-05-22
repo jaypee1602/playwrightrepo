@@ -3,6 +3,8 @@
 exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost1 and defaultCost2 are set 1`] = `
 <do-details-registration-form
   _formGroup={[Function FormGroup]}
+  costCenters1={[Function Array]}
+  costCenters2={[Function Array]}
   currencyList={[Function Array]}
   el={[Function ElementRef]}
   formService={[Function FormService]}
@@ -755,6 +757,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
 exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=true 1`] = `
 <do-details-registration-form
   _formGroup={[Function FormGroup]}
+  costCenters1={[Function Array]}
+  costCenters2={[Function Array]}
   currencyList={[Function Array]}
   el={[Function ElementRef]}
   formService={[Function FormService]}
@@ -1508,6 +1512,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
 exports[`DetailsRegistrationFormComponent should match snapshot without params 1`] = `
 <do-details-registration-form
   _formGroup={[Function FormGroup]}
+  costCenters1={[Function Array]}
+  costCenters2={[Function Array]}
   currencyList={[Function Array]}
   el={[Function ElementRef]}
   formService={[Function FormService]}

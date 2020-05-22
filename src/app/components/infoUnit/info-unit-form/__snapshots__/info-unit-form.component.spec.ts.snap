@@ -27,6 +27,7 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   preRegistrationPanelState="false"
   preRegistrationProceedBtn="undefined"
   refObjectName=""
+  store={[Function Store]}
   subscription={[Function Subscription]}
   taxList={[Function Array]}
   utils={[Function UtilsService]}

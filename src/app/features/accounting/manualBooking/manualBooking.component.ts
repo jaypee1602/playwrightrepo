@@ -2,7 +2,7 @@ import {Observable, Subscription} from 'rxjs';
 import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { JournalEntry, Account } from '@app/core/models';
+import {JournalEntry, Account, CostCenter} from '@app/core/models';
 import * as actions from './manualBooking.actions';
 import {
   getIsCreating,
@@ -12,7 +12,13 @@ import {
 } from './manualBooking.selectors';
 import { ManualBookingFormComponent } from '@app/components/forms/manual-booking-form/manual-booking-form.component';
 import { ConfirmDialogService, NotificationService } from '@app/core/services';
-import {getBookingAccounts, getRefObjectsAccountsLoading} from '@app/core/entities';
+import {
+  EntityActions,
+  getBookingAccounts,
+  getCostCenters1byRefObjectId,
+  getCostCenters2byRefObjectId,
+  getRefObjectsAccountsLoading
+} from '@app/core/entities';
 
 @Component({
   selector: 'do-manual-booking',
@@ -32,6 +38,9 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
 
   accounts: Account[] = [];
   journalEntries$: Observable<JournalEntry[]>;
+
+  costCenters1$: Observable<CostCenter[]>;
+  costCenters2$: Observable<CostCenter[]>;
 
   private isCreating$: Observable<boolean>;
   private isLoading$: Observable<boolean>;
@@ -87,9 +96,16 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
   handleSelectRefObject(id) {
     if (this.selectedRefObjectId !== id) {
       this.selectedRefObjectId = id;
+      this.getCostCenters(id);
       this.subscribeToBookingAccounts();
       this.store.dispatch(actions.getJournalEntriesByRefObject({ refObjectId: id }));
     }
+  }
+
+  getCostCenters(refObjectId) {
+    this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({refObjectId}));
+    this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
+    this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
   }
 
   subscribeToBookingAccounts() {

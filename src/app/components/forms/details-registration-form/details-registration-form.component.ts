@@ -1,10 +1,9 @@
-
 import {Component, EventEmitter, Input, OnInit, Output, ElementRef, OnDestroy} from '@angular/core';
 import {FormArray, FormGroup} from '@angular/forms';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {Subscription} from 'rxjs';
-import {Account} from '@app/core/models';
+import {Account, CostCenter} from '@app/core/models';
 import {DATE_FORMATS} from '@app/constants';
 import {FormService} from '@app/core/services';
 import {TAX_LIST} from '@app/constants';
@@ -60,14 +59,19 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
     this.clearDates();
   }
 
-  @Input()
-  set defaultCost1(cost: any) {
-    this.setDefaultCost(cost, 'costCenter1Id');
+  @Input() costCenters1: CostCenter[] = [];
+  @Input() costCenters2: CostCenter[] = [];
+
+  @Input() set defaultCost1(cost: CostCenter) {
+    if (cost) {
+      this.setDefaultCost(cost, 'costCenter1Id');
+    }
   }
 
-  @Input()
-  set defaultCost2(cost: any) {
-    this.setDefaultCost(cost, 'costCenter2Id');
+  @Input() set defaultCost2(cost: CostCenter) {
+    if (cost) {
+      this.setDefaultCost(cost, 'costCenter2Id');
+    }
   }
 
   @Input() set accounts(list: Account[]) {

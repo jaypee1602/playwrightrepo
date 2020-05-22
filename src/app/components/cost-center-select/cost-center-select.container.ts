@@ -1,5 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormBuilder, FormGroup} from '@angular/forms';
+import {CostCenter} from '@app/core/models';
 
 @Component({
   selector: 'do-cost-center-select-container',
@@ -9,26 +10,15 @@ export class CostCenterSelectContainer implements OnInit {
 
   _formGroup: FormGroup;
 
-  costLists = [
-    {
-      id: 1,
-      name: 'Item1'
-    },
-    {
-      id: 2,
-      name: 'Item2'
-    },
-    {
-      id: 3,
-      name: 'Item3'
-    }
-  ];
-
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
       this._formGroup = formGroup;
     }
   }
+
+  @Input() disabled: boolean;
+
+  @Input() costCenters: CostCenter[];
 
   @Input() selectedCostId: number;
 

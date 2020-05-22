@@ -22,12 +22,16 @@
       <div class="row">
         <div class="col-sm-6">
           <do-cost-center-select-container
+            [costCenters]="costCenters1"
+            [disabled]="!costCenters1.length"
             title="KoSt1"
             (onSelectCost)="onChangeCost1.emit($event)"
           ></do-cost-center-select-container>
         </div>
         <div class="col-sm-6">
           <do-cost-center-select-container
+            [costCenters]="costCenters2"
+            [disabled]="!costCenters2.length"
             title="KoSt2"
             (onSelectCost)="onChangeCost2.emit($event)"
           ></do-cost-center-select-container>

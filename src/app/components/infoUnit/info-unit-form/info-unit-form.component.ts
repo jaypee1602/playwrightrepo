@@ -1,10 +1,13 @@
 import {Component, OnInit, Input, Output, EventEmitter, OnDestroy, ViewChild} from '@angular/core';
 import Debounce from 'debounce-decorator';
-import {Subscription} from 'rxjs';
+import {Observable, of, Subscription} from 'rxjs';
 import {MatButton} from '@angular/material';
 import {FormGroup, FormControl, FormArray} from '@angular/forms';
+import {getCostCenters1byRefObjectId, getCostCenters2byRefObjectId} from '@app/core/entities';
+import {Store} from '@ngrx/store';
+import {State} from '@app/core/store';
 import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService} from '@app/core/services';
-import {Account, InformationUnit, PaymentAccount, Partner, PartnerType, Categories, CashBook} from '@app/core/models';
+import {Account, InformationUnit, PaymentAccount, Partner, PartnerType, Categories, CashBook, CostCenter} from '@app/core/models';
 import {CATEGORIES_LABELS, TAX_LIST} from '@app/constants';
 
 @Component({
@@ -20,6 +23,8 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   formGroup100: FormGroup;
   formGroup150: FormGroup;
   formGroup200: FormGroup;
+  costCenters1$: Observable<CostCenter[]>;
+  costCenters2$: Observable<CostCenter[]>;
   cost1 = null;
   cost2 = null;
   isPartnerNameExist = false;
@@ -62,6 +67,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.handleUserRights(this._infoUnit.refObjectId, this._infoUnit.category);
       this.updateForm(infoUnits[0]);
       this.checkInfoUnitStatus(infoUnits[0].status);
+      this.getCostCenters(this._infoUnit.refObjectId);
       this.totalNetto = null;
       this.isBookingIds = !!infoUnits[0].accounting.bookingIds.length;
       this.isJournalEntries = false;
@@ -97,6 +103,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   @ViewChild('detailsRegistrationProceedBtn', {static: false}) detailsRegistrationProceedBtn: MatButton;
 
   constructor(
+    private store: Store<State>,
     private formService: FormService,
     private utils: UtilsService,
     private infoUnitService: InfoUnitService,
@@ -445,12 +452,24 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.selectedRefObjectId = refObject.id;
     this.onSelectRefObject.emit(this.selectedRefObjectId);
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+    this.getCostCenters(this.selectedRefObjectId);
   }
 
   onChangeCategory(category) {
     this.checkPartnerPanelAvailability(category);
     this.selectedCategoryName = category ? category.name : null;
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+  }
+
+  getCostCenters(refObjectId) {
+    if (refObjectId) {
+      this.infoUnitService.getAllCostCenters(refObjectId);
+      this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
+      this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
+    } else {
+      this.costCenters1$ = of([]);
+      this.costCenters2$ = of([]);
+    }
   }
 
   getCategoryLabel(category) {

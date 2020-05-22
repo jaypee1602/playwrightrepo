@@ -14,6 +14,8 @@
     <div class="col-sm-12">
       <do-manual-booking-form
         [accountsList]="accounts"
+        [costCenters1]="costCenters1$ | async"
+        [costCenters2]="costCenters2$ | async"
         (addJournalEntry)="handleAddJournalEntry($event)"
         [isLoading]="isLoadingAccounts"
       ></do-manual-booking-form>

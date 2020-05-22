@@ -5,6 +5,7 @@ import {PartnersModule} from '@app/features/settings/partners/partners.module';
 import {PaymentsModule} from '@app/features/settings/payments/payments.module';
 import {UsersModule} from '@app/features/settings/users/users.module';
 import {UsersRightsModule} from '@app/features/settings/users-rights/users-rights.module';
+import {CostCentersModule} from '@app/features/settings/cost-centers/cost-centers.module';
 
 @NgModule({
   declarations: [],
@@ -14,7 +15,8 @@ import {UsersRightsModule} from '@app/features/settings/users-rights/users-right
     PartnersModule,
     PaymentsModule,
     UsersModule,
-    UsersRightsModule
+    UsersRightsModule,
+    CostCentersModule
   ]
 })
 export class SettingsModule {

@@ -4,8 +4,7 @@ import {Partner, PartnerObj, PartnerType} from '@app/core/models';
 
 @Component({
   selector: 'do-upsert-partner',
-  templateUrl: './upsert-partner.component.html',
-  styleUrls: ['./upsert-partner.component.scss']
+  templateUrl: './upsert-partner.component.html'
 })
 
 export class UpsertPartnerComponent implements OnInit {
