@@ -37,7 +37,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           >
             <img
               alt="DigitalOffice24"
-              src="assets/images/logo.png"
+              src="assets/images/DO24_Logo_sideways.svg"
             />
           </div>
         </mat-toolbar>
@@ -86,7 +86,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
         >
           <img
             alt="DigitalOffice24"
-            src="assets/images/logo.png"
+            src="assets/images/DO24_Logo_sideways.svg"
           />
         </div>
         <div
