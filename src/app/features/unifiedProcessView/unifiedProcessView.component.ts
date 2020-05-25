@@ -63,11 +63,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
     const infoUnitSubscription = store.select(getInformationUnits).subscribe((infoUnits: InformationUnit[]) => {
       this.informationUnits = infoUnits;
-      if (this.informationUnits.length) {
-        if (!this.selectedInfoUnit) {
-          this.selectedInfoUnit = infoUnits[0];
-          this.handleInfoUnitSelection();
-        }
+      if (this.informationUnits.length && !this.selectedInfoUnit) {
+        const id = this.informationUnits[0].id;
+        this.store.dispatch(actions.selectInformationUnit({id}));
       }
     });
 
@@ -79,9 +77,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .subscribe(copyDetailsForm => this.copyDetailsForm = copyDetailsForm);
     const selectedInfoUnitSubscription = store.select(getSelectedInformationUnit)
       .subscribe(selectedInfoUnit => {
-      this.selectedInfoUnit = selectedInfoUnit;
-      this.handleInfoUnitSelection();
-    });
+        this.selectedInfoUnit = selectedInfoUnit;
+        this.handleInfoUnitSelection(this.selectedInfoUnit);
+      });
     const selectedMultipleInfoUnitsSubscription = store.select(getSelectedMultipleInformationUnits)
       .subscribe(selectedMultipleInfoUnits => {
         this.selectedMultipleInfoUnits = selectedMultipleInfoUnits;
@@ -216,10 +214,10 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   @Debounce(5)
-  private handleInfoUnitSelection() {
-    if (this.selectedInfoUnit) {
-      this.handleInitJournalEntries(this.selectedInfoUnit);
-      this.handleInitAccounts(this.selectedInfoUnit);
+  private handleInfoUnitSelection(selectedInfoUnit) {
+    if (selectedInfoUnit) {
+      this.handleInitJournalEntries(selectedInfoUnit);
+      this.handleInitAccounts(selectedInfoUnit);
     }
   }
 
