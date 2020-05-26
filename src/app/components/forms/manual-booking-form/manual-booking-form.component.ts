@@ -177,6 +177,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       currency,
       debitPositions,
       creditPositions,
+      sourceType: 'MANUAL_BOOKING'
     } as JournalEntry);
 
     this.clearDates();
