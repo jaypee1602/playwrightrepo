@@ -1,13 +1,18 @@
 import {createAction, props} from '@ngrx/store';
-import {CashBookTransaction, InformationUnit} from '@app/core/models';
+import {CashBookTransaction} from '@app/core/models';
 
 export const loadInformationUnits = createAction(
-  '[Matching] fetch Info units'
+  '[InformationUnits API] Fetch Info Units'
 );
 
 export const loadInformationUnitsSuccess = createAction(
-  '[Matching] fetch Info units success',
+  '[InformationUnits API] Fetch Info Units Success',
   props<{ infoUnitsIds: number[] }>()
+);
+
+export const loadInformationUnitsFail = createAction(
+  '[InformationUnits API] Fetch Info Units Fail',
+  props<{ error: any }>()
 );
 
 export const createMatching = createAction(
@@ -21,21 +26,6 @@ export const createMatchingSuccess = createAction(
 
 export const createMatchingFail = createAction(
   '[Matching API] create matching failed',
-  props<{ error: any }>()
-);
-
-export const loadInformationUnit = createAction(
-  '[InformationUnits API] fetch Info unit',
-  props<{ id: number }>()
-);
-
-export const loadInformationUnitSuccess = createAction(
-  '[InformationUnits API] fetch Info unit success',
-  props<{ infoUnitForPay: InformationUnit }>()
-);
-
-export const loadInformationUnitFail = createAction(
-  '[InformationUnits API] fetch Info unit fail',
   props<{ error: any }>()
 );
 
@@ -66,5 +56,20 @@ export const loadCashBookTransactionsSuccess = createAction(
 
 export const loadCashBookTransactionsFail = createAction(
   '[CashBook API] fetch CashBook Transaction fail',
+  props<{ error: any }>()
+);
+
+export const createPayment = createAction(
+  '[Payments API] Create Payment',
+  props<{ finApiBankAccountId: number, payments: any[] }>()
+);
+
+export const createPaymentSuccess = createAction(
+  '[Payments API] Create Payment Success',
+  props<{ payment: any[] }>()
+);
+
+export const createPaymentFail = createAction(
+  '[Payments API] Create Payment Fail',
   props<{ error: any }>()
 );

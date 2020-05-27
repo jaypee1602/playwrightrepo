@@ -1,26 +1,24 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import * as actions from './bank-accounting.actions';
-import {InformationUnit, CashBookTransaction} from '@app/core/models';
+import {CashBookTransaction} from '@app/core/models';
 
 export interface BankAccountingState {
-  infoUnitForPay: InformationUnit | null;
   cashBookTransactions: CashBookTransaction[];
-  isLoadingInfoUnit: boolean;
+  isLoadingInfoUnits: boolean;
   isLoadingTransactions: boolean;
 }
 
 export const initialState: BankAccountingState = {
-  infoUnitForPay: null,
   cashBookTransactions: [],
-  isLoadingInfoUnit: false,
+  isLoadingInfoUnits: false,
   isLoadingTransactions: false
 };
 
-const unifiedProcessViewReducer = createReducer(
+const bankAccountingReducer = createReducer(
   initialState,
-  on(actions.loadInformationUnit, state => ({...state, isLoadingInfoUnit: true})),
-  on(actions.loadInformationUnitSuccess, (state, {infoUnitForPay}) => ({...state, infoUnitForPay, isLoadingInfoUnit: false})),
-  on(actions.loadInformationUnitFail, state => ({...state, isLoadingInfoUnit: false})),
+  on(actions.loadInformationUnits, state => ({...state, isLoadingInfoUnits: true})),
+  on(actions.loadInformationUnitsSuccess, (state, {infoUnitsIds}) => ({...state, infoUnitsIds, isLoadingInfoUnits: false})),
+  on(actions.loadInformationUnitsFail, state => ({...state, isLoadingInfoUnits: false})),
   on(actions.createTransactionSuccess, (state, {cashBookTransactions}) => ({
     ...state,
     cashBookTransactions: state.cashBookTransactions.concat(cashBookTransactions),
@@ -36,5 +34,5 @@ const unifiedProcessViewReducer = createReducer(
 );
 
 export function reducer(state: BankAccountingState, action: Action) {
-  return unifiedProcessViewReducer(state, action);
+  return bankAccountingReducer(state, action);
 }

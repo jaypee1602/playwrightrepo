@@ -1,0 +1,22 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.bottom {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+h5 {
+  margin: 15px 0;
+}
+
+.loader-holder {
+  height: 0;
+  .centered-spinner {
+    margin-top: 54px;
+  }
+}

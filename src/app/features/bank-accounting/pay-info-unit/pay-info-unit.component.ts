@@ -1,89 +1,122 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {Observable, Subscription} from 'rxjs';
+import {combineLatest, Observable, Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import * as actions from '../bank-accounting.actions';
-import {InformationUnit, PaymentAccount, StatusToRights} from '@app/core/models';
-import {getIsLoadingInfoUnit} from '../bank-accounting.selectors';
-import {getInfoUnitsByStatusRange, getPaymentsAll} from '@app/core/entities';
+import {InformationUnit, Partner, PaymentAccount, RefObject, StatusToRights} from '@app/core/models';
+import {getInfoUnitsIsLoading} from '../bank-accounting.selectors';
+import {
+  getCreditorsAll,
+  getDebtorsAll,
+  getInfoUnitsByStatusRange,
+  getPaymentsAll,
+  getPaymentsIsLoading
+} from '@app/core/entities';
 import {PaymentsActions} from '@app/core/entities/payments';
-import {InfoUnitService} from '@app/core/services';
+import {CreditorsActions} from '@app/core/entities/creditors';
+import {DebtorsActions} from '@app/core/entities/debtors';
+
 
 @Component({
   selector: 'do-pay-info-unit',
-  templateUrl: './pay-info-unit.component.html'
+  templateUrl: './pay-info-unit.component.html',
+  styleUrls: ['./pay-info-unit.component.scss']
 })
 export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
-  infoUnit: InformationUnit;
-  isLoading$: Observable<boolean>;
   informationUnits$: Observable<InformationUnit[]>;
-  payments: PaymentAccount[] = [];
-  payment: PaymentAccount;
-  infoUnitIds: number[] = [];
-  filterInfoUnits: {value: number[], name: string};
-  loadingSum = false;
-  infoUnitsCreditSum = null;
+  paymentAccounts: PaymentAccount[] = [];
+  selectedPayment: PaymentAccount;
+  isLoadingInfoUnits$: Observable<boolean>;
+  isLoadingPayments$: Observable<boolean>;
+  filterInfoUnitsValue: {value: number[], name: string};
+  filterPaymentsValue: {refObjectId: number};
+  selectedRefObject: RefObject;
+  totalAmount = null;
+  clearSelection: Subject<any> = new Subject();
+  payments: any[];
+  partners: Partner[] = [];
 
   private subscription: Subscription = new Subscription();
 
   constructor(
-    private store: Store<State>,
-    private infoUnitService: InfoUnitService
+    private store: Store<State>
   ) {
     this.informationUnits$ = this.store.select(getInfoUnitsByStatusRange, {
       min: StatusToRights.INFO_UNIT_APPROVE_PAYMENT,
       max: StatusToRights.INFO_UNIT_PAY
     });
-    this.isLoading$ = store.select(getIsLoadingInfoUnit);
+    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => {
+        // TODO: remove map when payments API will work correct
+        this.paymentAccounts = payments.map(item => {
+          item.balance = 100;
+          return item;
+        });
+      })
+    );
+    const partnersSubscription  = combineLatest([this.store.select(getCreditorsAll), this.store.select(getDebtorsAll)])
+      .subscribe(([creditors, debtors]) => this.partners = [...creditors, ...debtors]);
+    this.subscription.add(paymentsSubscription).add(partnersSubscription);
+    this.isLoadingInfoUnits$ = store.select(getInfoUnitsIsLoading);
+    this.isLoadingPayments$ = store.select(getPaymentsIsLoading);
   }
 
   ngOnInit() {
-    this.store.dispatch(PaymentsActions.PaymentsLoad());
     this.store.dispatch(actions.loadInformationUnits());
-    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => {
-      // TODO: remove map when payments API will work correct
-      this.payments = payments.map(item => {
-        item.balance = 100;
-        return item;
-      });
-      })
-    );
-    this.subscription.add(paymentsSubscription);
+    this.store.dispatch(PaymentsActions.PaymentsLoad());
+    this.store.dispatch(CreditorsActions.CreditorsLoad());
+    this.store.dispatch(DebtorsActions.DebtorsLoad());
   }
 
-  onSelectInfoUnits(infoUnitIds) {
-    if (infoUnitIds && infoUnitIds.length) {
-      this.loadingSum = true;
-      this.infoUnitIds = infoUnitIds;
-      const journalEntriesSubscription = this.infoUnitService.getJournalEntries(this.infoUnitIds).subscribe(entries => {
-          this.loadingSum = false;
-          this.infoUnitsCreditSum = entries.reduce((acc, item) =>
-            acc + item.reduce((initAmount, el) => initAmount + el.creditPositions[0].amount, 0), 0);
-        },
-        () => this.loadingSum = false
-      );
-      this.subscription.add(journalEntriesSubscription);
+  onSelectInfoUnits(infoUnits: InformationUnit[]) {
+    if (infoUnits && infoUnits.length) {
+      this.totalAmount = infoUnits.reduce((initAmount, el) => initAmount + el.accounting.totalAmount, 0);
+      this.payments = infoUnits.map(item => ({
+        informationUnitId: item.id,
+        simpleBankAccountId: item.creditorId ? this.getSimpleBankAccountId(item.creditorId) : this.getSimpleBankAccountId(item.debtorId)
+      }));
     } else {
-      this.infoUnitsCreditSum = null;
-      this.infoUnitIds = [];
+      this.totalAmount = null;
     }
+  }
+
+  getSimpleBankAccountId(partnerId) {
+    // TODO: Change 'id' property to 'simpleBankAccountId' when payments API will work correct
+    return this.partners && this.partners.find(partner => partner.id === partnerId).id;
   }
 
   onSelectPayment(payment) {
-    this.payment = payment[0];
+    this.selectedPayment = payment[0];
   }
 
-  match() {
-
+  pay() {
+    this.store.dispatch(actions.createPayment({finApiBankAccountId: this.selectedPayment.id, payments: this.payments}));
   }
 
-  onFilterRefObject(refObject) {
+  onSelectRefObject(refObject) {
+    this.selectedRefObject = refObject;
+    this.clearSelections();
+    this.handleFilterValues(this.selectedRefObject);
+  }
+
+  handleFilterValues(refObject) {
     if (refObject) {
-      this.filterInfoUnits = {value: [refObject], name: 'refObjectId'};
+      this.filterInfoUnitsValue = {value: [refObject], name: 'refObjectId'};
+      this.filterPaymentsValue = {refObjectId: refObject.id};
     } else {
-      this.filterInfoUnits = null;
+      this.clearFilterValues();
     }
+  }
+
+  clearFilterValues() {
+    this.filterInfoUnitsValue = null;
+    this.filterPaymentsValue = null;
+  }
+
+  clearSelections() {
+    this.clearSelection.next();
+    this.totalAmount = null;
+    this.selectedPayment = null;
   }
 
   ngOnDestroy() {

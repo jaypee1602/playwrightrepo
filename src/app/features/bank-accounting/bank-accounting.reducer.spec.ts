@@ -1,19 +1,18 @@
 import {reducer, initialState} from './bank-accounting.reducer';
 import {
-  loadInformationUnit,
-  loadInformationUnitSuccess,
-  loadInformationUnitFail,
+  loadInformationUnits,
+  loadInformationUnitsSuccess,
+  loadInformationUnitsFail,
   createTransactionSuccess,
   loadCashBookTransactions,
   loadCashBookTransactionsSuccess,
   loadCashBookTransactionsFail
 } from './bank-accounting.actions';
-import {generateMockInfoUnit, InformationUnit} from '@app/core/models';
 
 
-describe('unifiedProcessView Reducer', () => {
+describe('bankAccountingReducer Reducer', () => {
 
-  const infoUnit: InformationUnit = generateMockInfoUnit();
+  const infoUnitsIds = [1, 2];
   const cashBookTransaction = {
     bookingText: 'text',
     amount: 100,
@@ -31,39 +30,39 @@ describe('unifiedProcessView Reducer', () => {
     });
   });
 
-  describe('[InformationUnits API] fetch Info unit', () => {
-    it('should toggle isLoadingInfoUnit in state', () => {
-      const action = loadInformationUnit({id: infoUnit.id});
+  describe('[InformationUnits API] Fetch Info Units', () => {
+    it('should toggle isLoadingInfoUnits in state', () => {
+      const action = loadInformationUnits();
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        isLoadingInfoUnit: true
+        isLoadingInfoUnits: true
       });
     });
   });
 
-  describe('[InformationUnits API] fetch Info unit success', () => {
-    it('should toggle isLoadingInfoUnit in state, add infoUnit to state', () => {
-      const action = loadInformationUnitSuccess({infoUnitForPay: infoUnit});
+  describe('[InformationUnits API] Fetch Info Units Success', () => {
+    it('should toggle isLoadingInfoUnits in state, add infoUnits to state', () => {
+      const action = loadInformationUnitsSuccess({infoUnitsIds});
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        infoUnitForPay: infoUnit,
-        isLoadingInfoUnit: false
+        infoUnitsIds,
+        isLoadingInfoUnits: false
       });
     });
   });
 
-  describe('[InformationUnits API] fetch Info unit fail', () => {
-    it('should toggle isLoadingInfoUnit in state on error', () => {
-      const action = loadInformationUnitFail({error});
+  describe('[InformationUnits API] Fetch Info Units Fail', () => {
+    it('should toggle isLoadingInfoUnits in state on error', () => {
+      const action = loadInformationUnitsFail({error});
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        isLoadingInfoUnit: false
+        isLoadingInfoUnits: false
       });
     });
   });

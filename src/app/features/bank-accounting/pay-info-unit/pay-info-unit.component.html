@@ -1,58 +1,68 @@
-<div class="row full-height">
-  <div class="col-sm-12 col-md-6 col-lg-6 column">
-    <div class="column-head">
-      <h4>Belege</h4>
-    </div>
-    <div class="column-body has-table">
-      <div class="filter" *ngIf="informationUnits$">
-        <span>Filter by</span>
+<div>
+  <div class="column-head">
+    <h4>Zahlen</h4>
+  </div>
+  <div class="column-body">
+    <div class="row">
+      <div class="col-sm-3">
         <do-ref-object-select-container
-          class="inline-select select-margin"
-          [isEmptyValue]="true"
-          (onSelectRefObject)="onFilterRefObject($event)">
+          (onSelectRefObject)="onSelectRefObject($event)">
         </do-ref-object-select-container>
       </div>
-      <do-infounit-grid
-        class="table-component"
-        *ngIf="(informationUnits$ | async).length"
-        [informationUnits]="informationUnits$ | async"
-        [filter]="filterInfoUnits"
-        [isSelection]="true"
-        [noTableFilter]="true"
-        (onSelectInfoUnits)="onSelectInfoUnits($event)">
-      </do-infounit-grid>
-      <div *ngIf="!(informationUnits$ | async).length">No information units with the required status</div>
-      <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
     </div>
   </div>
+</div>
 
-  <div class="col-sm-12 col-md-6 col-lg-6 column">
-    <div class="column-head">
-      <h4>Payment accounts list</h4>
+<div class="bottom" *ngIf="selectedRefObject">
+  <div class="row">
+    <div class="col-lg-12 loader-holder" *ngIf="(isLoadingInfoUnits$ | async) || (isLoadingPayments$ | async)">
+      <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
     </div>
-    <div class="column-body has-table">
-      <div class="heading">
-        <mat-spinner *ngIf="loadingSum && payment?.balance" [diameter]="25" class="spinner-mr"></mat-spinner>
-        <button
-          *ngIf="!(isLoading$ | async) && payments.length"
-          mat-raised-button
-          (click)="match()"
-          color="primary"
-          [disabled]="!(payment?.balance && infoUnitIds.length && payment?.balance >= infoUnitsCreditSum)">
-          Zahlen
-        </button>
+    <ng-container *ngIf="!(isLoadingInfoUnits$ | async) && !(isLoadingPayments$ | async) && partners.length">
+      <div class="col-sm-12 col-md-6 col-lg-6 column">
+        <h5>Belege</h5>
+        <div class="column-body has-table" *ngIf="!(isLoadingInfoUnits$ | async)">
+          <do-infounit-grid
+            class="table-component"
+            *ngIf="(informationUnits$ | async).length"
+            [informationUnits]="informationUnits$ | async"
+            [filter]="filterInfoUnitsValue"
+            [clearSelection]="clearSelection"
+            [isAmount]="true"
+            [isSelection]="true"
+            [noTableFilter]="true"
+            (onSelectInfoUnits)="onSelectInfoUnits($event)">
+          </do-infounit-grid>
+          <div *ngIf="!(informationUnits$ | async).length">No information units with the required status</div>
+        </div>
       </div>
-      <do-payment-grid
-        class="table-component"
-        *ngIf="!(isLoading$ | async) && payments.length"
-        [isSelection]="true"
-        [payments]="payments"
-        (onSelectPayment)="onSelectPayment($event)">
-      </do-payment-grid>
-      <mat-spinner *ngIf="(isLoading$ | async)" [diameter]="40" class="centered-spinner"></mat-spinner>
-      <div *ngIf="!(isLoading$ | async) && !payments.length">
-        Please import bank to display payment accounts!
+      <div class="col-sm-12 col-md-6 col-lg-6 column">
+        <h5>Transaktionen</h5>
+        <div class="column-body has-table" *ngIf="!(isLoadingPayments$ | async)">
+          <do-payment-grid
+            class="table-component"
+            *ngIf="paymentAccounts.length"
+            [filter]="filterPaymentsValue"
+            [clearSelection]="clearSelection"
+            [isSelection]="true"
+            [payments]="paymentAccounts"
+            (onSelectPayment)="onSelectPayment($event)">
+          </do-payment-grid>
+          <div *ngIf="!paymentAccounts.length">
+            Please import bank to display payment accounts!
+          </div>
+        </div>
       </div>
-    </div>
+    </ng-container>
+  </div>
+  <div class="bottom-button text-center" *ngIf="!(isLoadingInfoUnits$ | async) && !(isLoadingPayments$ | async)">
+    <button
+      *ngIf="paymentAccounts.length"
+      mat-raised-button
+      (click)="pay()"
+      color="primary"
+      [disabled]="!(selectedPayment?.balance && totalAmount && selectedPayment?.balance >= totalAmount)">
+      Zahlen
+    </button>
   </div>
 </div>
