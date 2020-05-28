@@ -8,7 +8,7 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService} from '@app/core/services';
 import {Account, InformationUnit, PaymentAccount, Partner, PartnerType, Categories, CashBook, CostCenter} from '@app/core/models';
-import {CATEGORIES_LABELS, TAX_LIST} from '@app/constants';
+import {CATEGORIES_LABELS} from '@app/constants';
 
 @Component({
   selector: 'do-info-unit-form',
@@ -27,6 +27,8 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   costCenters2$: Observable<CostCenter[]>;
   cost1 = null;
   cost2 = null;
+  cost1JournalEntry = null;
+  cost2JournalEntry = null;
   isPartnerNameExist = false;
   refObjectName = '';
   paymentMethod: PaymentAccount | CashBook;
@@ -40,8 +42,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   partnerPanelState = false;
   preRegistrationPanelState = false;
   detailsRegistrationPanelState = false;
-
-  taxList = TAX_LIST;
 
   isDetailsPanelDisabled = false;
 
@@ -111,14 +111,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-  }
-
-  onChangeCost1(cost) {
-    this.cost1 = cost;
-  }
-
-  onChangeCost2(cost) {
-    this.cost2 = cost;
   }
 
   createInitialForm() {
@@ -448,6 +440,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   selectRefObject(refObject) {
     this.refObjectName = refObject.name || refObject.firstName + ' ' + (refObject.lastName ? refObject.lastName : '');
+    if (this.selectedRefObjectId && refObject && this.selectedRefObjectId !== refObject.id) {
+      this.clearCostCenters();
+    }
     this.selectedRefObjectId = refObject.id;
     this.onSelectRefObject.emit(this.selectedRefObjectId);
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
@@ -472,6 +467,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
   }
 
+  @Debounce(5)
   getCostCenters(refObjectId) {
     if (refObjectId) {
       this.infoUnitService.getAllCostCenters(refObjectId);
@@ -508,6 +504,37 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       bankAccountIdControl.patchValue(null);
       cashBookIdControl.patchValue(null);
     }
+  }
+
+  onChangeCost1(cost) {
+    this.cost1 = cost;
+  }
+
+  onChangeCost2(cost) {
+    this.cost2 = cost;
+  }
+
+  onChangeJECost1(cost) {
+    this.cost1JournalEntry = cost;
+  }
+
+  onChangeJECost2(cost) {
+    this.cost2JournalEntry = cost;
+  }
+
+  clearCostCenters() {
+    const costCenterId1 = this.formGroup100.controls.costCenterId1;
+    const costCenterId2 = this.formGroup100.controls.costCenterId2;
+    costCenterId1.patchValue(null);
+    costCenterId2.patchValue(null);
+    this.clearCostsValues();
+  }
+
+  clearCostsValues() {
+    this.cost1 = null;
+    this.cost2 = null;
+    this.cost1JournalEntry = null;
+    this.cost2JournalEntry = null;
   }
 
   getTotalNetto(netto) {

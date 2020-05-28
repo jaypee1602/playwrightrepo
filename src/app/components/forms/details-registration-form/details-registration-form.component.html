@@ -135,26 +135,17 @@
       </div>
       <div class="row">
         <div class="col-sm-5">
-          <div class="row">
-            <div class="col-sm-6">
-              <do-cost-center-select-container
-                [costCenters]="costCenters1"
-                [disabled]="!costCenters1?.length || disabled"
-                title="KoSt1"
-                [selectedCostId]="position.controls.costCenter1Id.get('id').value"
-                [formGroup]="position.controls.costCenter1Id"
-              ></do-cost-center-select-container>
-            </div>
-            <div class="col-sm-6">
-              <do-cost-center-select-container
-                [costCenters]="costCenters2"
-                [disabled]="!costCenters2?.length || disabled"
-                title="KoSt2"
-                [selectedCostId]="position.controls.costCenter2Id.get('id').value"
-                [formGroup]="position.controls.costCenter2Id"
-              ></do-cost-center-select-container>
-            </div>
-          </div>
+          <do-cost-centers-select
+            [formGroup]="position"
+            [costCenters1]="costCenters1"
+            [costCenters2]="costCenters2"
+            [controlNameCost1]="'costCenter1Id'"
+            [controlNameCost2]="'costCenter2Id'"
+            [selectedCost1Id]="position.controls.costCenter1Id.value"
+            [selectedCost2Id]="position.controls.costCenter2Id.value"
+            (onSelectCost1)="onChangeCost1.emit($event)"
+            (onSelectCost2)="onChangeCost2.emit($event)">
+          </do-cost-centers-select>
         </div>
         <div class="col-sm-7">
           <div class="row">

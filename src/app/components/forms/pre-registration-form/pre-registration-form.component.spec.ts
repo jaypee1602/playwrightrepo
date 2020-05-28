@@ -2,7 +2,7 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {PreRegistrationFormComponent} from './pre-registration-form.component';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
-import {CostCenterSelectModule} from '@app/components/cost-center-select/cost-center-select.module';
+import {CostCentersSelectModule} from '@app/components/cost-center-select/cost-centers-select.module';
 import {MatCheckboxModule, MatInputModule} from '@angular/material';
 import {ReactiveFormsModule} from '@angular/forms';
 import {CategoriesSelectModule} from '@app/components/categories-select/categories-select.module';
@@ -19,7 +19,7 @@ describe('PreRegistrationFormComponent', () => {
         ReactiveFormsModule,
         MatInputModule,
         MatCheckboxModule,
-        CostCenterSelectModule,
+        CostCentersSelectModule,
         RefObjectSelectModule,
         CategoriesSelectModule,
         PaymentMethodSelectModule

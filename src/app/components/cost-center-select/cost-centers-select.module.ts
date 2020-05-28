@@ -1,14 +1,12 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
-import {CostCenterSelectComponent} from './cost-center-select.component';
-import {CostCenterSelectContainer} from './cost-center-select.container';
+import {CostCentersSelectComponent} from './cost-centers-select.component';
 import {MatSelectModule} from '@angular/material';
 import {ReactiveFormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
-    CostCenterSelectComponent,
-    CostCenterSelectContainer
+    CostCentersSelectComponent
   ],
   imports: [
     CommonModule,
@@ -16,8 +14,8 @@ import {ReactiveFormsModule} from '@angular/forms';
     MatSelectModule
   ],
   exports: [
-    CostCenterSelectContainer
+    CostCentersSelectComponent
   ]
 })
-export class CostCenterSelectModule {
+export class CostCentersSelectModule {
 }

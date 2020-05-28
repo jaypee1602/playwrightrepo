@@ -24,7 +24,8 @@ export interface InformationUnit {
   bankAccountId: number;
   cashBookId: number;
   statusChanges?: any[];
-
+  costCenterId1: number;
+  costCenterId2: number;
   [propName: string]: any;
 }
 
@@ -70,6 +71,8 @@ export function generateMockInfoUnits(): InformationUnit[] {
       note: 'FILE_CREATED',
       informationUnitId: 236
     }],
+    costCenterId1: null,
+    costCenterId2: null,
     processingUserIds: []
   }, {
     id: 1,
@@ -112,6 +115,8 @@ export function generateMockInfoUnits(): InformationUnit[] {
       note: 'FILE_CREATED',
       informationUnitId: 236
     }],
+    costCenterId1: null,
+    costCenterId2: null,
     processingUserIds: []
   }];
 }
@@ -158,6 +163,8 @@ export function generateMockInfoUnit(): InformationUnit {
       note: 'FILE_CREATED',
       informationUnitId: 236
     }],
+    costCenterId1: null,
+    costCenterId2: null,
     processingUserIds: []
   };
 }

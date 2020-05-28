@@ -4,7 +4,7 @@
     <mat-select (selectionChange)="selectPaymentMethod($event.value)" matTooltipPosition="above"
                 [matTooltip]="_disabled ? null : tooltip" [(value)]="selectedId"
                 formControlName="paymentAccountId">
-      <mat-option>Keine Auswahl</mat-option>
+      <mat-option [value]="null">Keine Auswahl</mat-option>
       <mat-option *ngFor="let account of paymentAccounts" [value]="account.id">
         {{account.name}}
       </mat-option>

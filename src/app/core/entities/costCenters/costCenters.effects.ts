@@ -10,7 +10,7 @@ export class CostCentersEffects {
 
   loadCostCentersByRefObjectId$ = createEffect(() => this.actions$.pipe(
     ofType(actions.CostCentersLoad),
-    mergeMap(({refObjectId}) => this.apiService.getAllCostCenters(refObjectId).pipe(
+    switchMap(({refObjectId}) => this.apiService.getAllCostCenters(refObjectId).pipe(
       map((costCentersData) => actions.CostCentersLoadSuccess({refObjectId, costCentersData})),
       catchError(error => of(actions.CostCentersLoadFail({error}))),
     )),

@@ -91,14 +91,8 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       taxRate: [null],
       date: [null],
       credit: [false],
-      cost1: this.fb.group({
-        id: [null],
-        name: [null]
-      }),
-      cost2: this.fb.group({
-        id: [null],
-        name: [null]
-      }),
+      costCenter1Id: [null],
+      costCenter2Id: [null],
     });
   }
 
@@ -126,8 +120,8 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       taxRate,
       konto,
       gegenKonto,
-      cost1,
-      cost2,
+      costCenter1Id,
+      costCenter2Id,
       serviceDateStart,
       serviceDateEnd,
       date,
@@ -172,8 +166,8 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
 
     this.addJournalEntry.emit({
       bookingDate: date ? date.format('YYYY-MM-DD') : null,
-      costCenter1Id: cost1.id,
-      costCenter2Id: cost2.id,
+      costCenter1Id,
+      costCenter2Id,
       currency,
       debitPositions,
       creditPositions,

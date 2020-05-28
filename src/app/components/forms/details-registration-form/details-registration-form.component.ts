@@ -63,13 +63,13 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
   @Input() costCenters2: CostCenter[] = [];
 
   @Input() set defaultCost1(cost: CostCenter) {
-    if (cost) {
+    if (this.costCenters1 && this.costCenters1.length) {
       this.setDefaultCost(cost, 'costCenter1Id');
     }
   }
 
   @Input() set defaultCost2(cost: CostCenter) {
-    if (cost) {
+    if (this.costCenters2 && this.costCenters2.length) {
       this.setDefaultCost(cost, 'costCenter2Id');
     }
   }
@@ -87,14 +87,15 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
   @Output() onDeleteJournalEntry = new EventEmitter<number>();
   @Output() onChangeNetto = new EventEmitter<number>();
   @Output() onFocusOut = new EventEmitter();
+  @Output() onChangeCost1 = new EventEmitter<any>();
+  @Output() onChangeCost2 = new EventEmitter<any>();
 
   setDefaultCost(cost, name) {
-    const position = (this._formGroup.get('positions') as FormArray).length;
-    if (position === 1) {
-      if (cost) {
-        this.setValue(name, cost, 0);
-      } else {
-        this.resetValue(name, 0);
+    const position = (this._formGroup.get('positions') as FormArray);
+    if (position.length === 1) {
+      const alreadyCreatedJournalEntry = position.at(0).get('id').value && position.at(0).get(name).value;
+      if (cost && !alreadyCreatedJournalEntry) {
+        this.setValue(name, cost.id, 0);
       }
     }
   }
