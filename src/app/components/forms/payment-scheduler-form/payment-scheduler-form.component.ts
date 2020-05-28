@@ -150,7 +150,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
     const ISOdatesArray = datesArray.map(date => this.utilsService.stringifyDate(date));
 
     const scheduledPayments = ISOdatesArray.map(executionDateTime => ({
-      journalEntries: this.formService.getAccountingData(this.newPositionsFormGroup.value, this.partnerId),
+      journalEntries: this.formService.getAccountingData(this.newPositionsFormGroup.value, this.partnerId, 'UPV_SCHEDULED_PAYMENTS'),
       executionDateTime,
       amount: 0
     }));

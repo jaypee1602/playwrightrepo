@@ -49,6 +49,7 @@
            [@detailExpand]="entry.$expanded ? 'expanded' : 'collapsed'">
         <div class="expandible-description">
           <do-journal-entry-editable
+            journalEntrySourceType="UPV_SCHEDULED_PAYMENTS"
             [journalEntry]="entry?.journalEntries[0]"
             [accounts]="accounts"
             [partnerId]="partnerId"

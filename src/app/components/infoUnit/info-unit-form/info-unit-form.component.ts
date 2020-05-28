@@ -256,7 +256,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   getJournalEntriesFormData(sourceForm = this.formGroup200) {
     const partnerId = this.formGroup150.get('partnerId').value;
     return {
-      value: this.formService.getAccountingData(sourceForm.value, partnerId),
+      value: this.formService.getAccountingData(sourceForm.value, partnerId, 'UPV'),
       isFormChanged: sourceForm.dirty,
     };
   }

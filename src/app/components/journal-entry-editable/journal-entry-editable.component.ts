@@ -2,7 +2,7 @@ import {Component, Input, OnInit, EventEmitter, Output} from '@angular/core';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {DATE_FORMATS} from '@app/constants';
-import {Account, JournalEntry} from '@app/core/models';
+import {Account, JournalEntry, JournalEntrySourceType} from '@app/core/models';
 import {FormGroup} from '@angular/forms';
 import {FormService} from '@app/core/services';
 
@@ -34,6 +34,9 @@ export class JournalEntryEditableComponent implements OnInit {
 
   @Input()
   disabled: boolean;
+
+  @Input()
+  journalEntrySourceType: JournalEntrySourceType = 'UPV';
 
   @Input()
   scheduled = false;
@@ -78,6 +81,10 @@ export class JournalEntryEditableComponent implements OnInit {
   }
 
   private extractFormData() {
-    return this.formService.getAccountingData(this.entryFormGroup.value, this.partnerId);
+    return this.formService.getAccountingData(
+      this.entryFormGroup.value,
+      this.partnerId,
+      this.journalEntrySourceType
+    );
   }
 }

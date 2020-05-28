@@ -1,12 +1,15 @@
 import {Position} from './position.model';
 
+export type JournalEntrySourceType = 'MANUAL_BOOKING' | 'UPV' | 'UPV_SCHEDULED_PAYMENTS';
+
 export interface JournalEntry {
   currency: string;
   debitPositions: Position[];
   creditPositions: Position[];
-  bookingDate?: string;
   costCenter1Id: number;
   costCenter2Id: number;
+  sourceType?: JournalEntrySourceType;
+  bookingDate?: string;
   uuid?: string;
   id?: number;
   created?: string;

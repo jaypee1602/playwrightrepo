@@ -1,4 +1,4 @@
-import {JournalEntry, Position} from '@app/core/models';
+import {JournalEntry, Position, JournalEntrySourceType} from '@app/core/models';
 import {Injectable} from '@angular/core';
 import {FormBuilder, Validators, FormArray, FormGroup} from '@angular/forms';
 import {TAX_LIST} from '@app/constants';
@@ -135,7 +135,7 @@ export class FormService {
     });
   }
 
-  getAccountingData(form, partnerAccount = null) {
+  getAccountingData(form, partnerAccount = null, sourceType: JournalEntrySourceType = null) {
     const {bookingDate, serviceDateStart, serviceDateEnd, currency, refObjectId, positions} = form;
     const journalEntries: JournalEntry[] = [];
 
@@ -171,6 +171,7 @@ export class FormService {
       }
 
       journalEntries.push({
+        sourceType,
         bookingDate: this.formatDate(bookingDate),
         costCenter1Id: item.costCenter1Id && item.costCenter1Id.id,
         costCenter2Id: item.costCenter2Id && item.costCenter2Id.id,
