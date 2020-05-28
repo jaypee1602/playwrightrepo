@@ -67,9 +67,7 @@ export class CostCentersComponent implements OnInit, OnDestroy {
   }
 
   onUpsertCostCenter(costCenter) {
-    const refObjectId = this.selectedRefObjectId;
-    costCenter.refObjectId = refObjectId;
-    this.store.dispatch(EntityActions.CostCentersActions.UpsertCostCenter({refObjectId, costCenter}));
+    this.store.dispatch(EntityActions.CostCentersActions.UpsertCostCenter({refObjectId: this.selectedRefObjectId, costCenter}));
   }
 
   checkDeletedCostCenter(id) {
