@@ -6,6 +6,7 @@ import {UsersActions} from '@app/core/entities/users';
 import {getUsersIsLoading, getUsersAll, EntityActions} from '@app/core/entities';
 import {Observable} from 'rxjs';
 import {User} from '@app/core/models';
+import {getMyUserIsLoading, getUserRightsIsLoading, isUserAdmin} from '@app/core/store/user';
 
 @Component({
   selector: 'do-users',
@@ -14,20 +15,26 @@ import {User} from '@app/core/models';
 export class UsersComponent implements OnInit {
 
   users$: Observable<User[]>;
-  isLoading$: Observable<boolean>;
+  isLoadingUsers$: Observable<boolean>;
   selectedUser: User;
-  filterUsersValue: object;
+  filterUsersValue: string;
+  isUserAdmin$: Observable<boolean>;
+  isLoadingUserRights$: Observable<boolean>;
+  isLoadingMyUser$: Observable<boolean>;
 
   constructor(
     private store: Store<State>,
     private confirmDialogService: ConfirmDialogService
   ) {
-    this.store.dispatch(UsersActions.UsersLoad());
+    this.isLoadingMyUser$ = this.store.select(getMyUserIsLoading);
+    this.isLoadingUserRights$ = this.store.select(getUserRightsIsLoading);
+    this.isUserAdmin$ = this.store.select(isUserAdmin);
     this.users$ = this.store.select(getUsersAll);
-    this.isLoading$ = this.store.select(getUsersIsLoading);
+    this.isLoadingUsers$ = this.store.select(getUsersIsLoading);
   }
 
   ngOnInit() {
+    this.store.dispatch(UsersActions.UsersLoad());
   }
 
   onSelectUserForEdit(user) {
