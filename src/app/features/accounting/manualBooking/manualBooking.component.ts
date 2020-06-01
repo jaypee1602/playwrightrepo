@@ -110,9 +110,7 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
 
   subscribeToBookingAccounts() {
     const accountsSubscription = this.store.select(getBookingAccounts, {id: this.selectedRefObjectId})
-      .subscribe(accounts => {
-        this.accounts = accounts.filter(account => !!account.upvAccount);
-      });
+      .subscribe(accounts => this.accounts = accounts);
     this.subscription.add(accountsSubscription);
   }
 
