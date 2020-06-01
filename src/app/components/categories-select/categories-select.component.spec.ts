@@ -54,6 +54,7 @@ describe('CategoriesSelectComponent', () => {
     const cat2 = {name: 'another name', subCategories: [cat1]};
     const categories = [cat2];
     spectator.setInput('categories', categories);
+    spectator.setInput('isEmptyValue', true);
 
     const debugElement = spectator.fixture.debugElement;
     const categorySelect = debugElement.query(By.css('[formcontrolname=category] .mat-select-trigger')).nativeElement;

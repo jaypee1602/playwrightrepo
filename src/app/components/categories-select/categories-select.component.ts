@@ -50,6 +50,7 @@ export class CategoriesSelectComponent implements OnInit {
   @Input() horizontalFields: boolean;
   @Input() onlyCategory: boolean;
   @Input() floatLabel: FloatLabelType;
+  @Input() isEmptyValue: boolean;
   @Input() multiple: boolean;
   @Input() title: string;
 
