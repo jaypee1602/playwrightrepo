@@ -20,6 +20,7 @@ export class CategoriesSelectContainer implements OnInit {
   @Input() horizontalFields: boolean;
   @Input() onlyCategory: boolean;
   @Input() floatLabel: FloatLabelType;
+  @Input() isEmptyValue: boolean;
   @Input() title: string;
   @Input() multiple: boolean;
   @Input() openChanges: Subject<any>;

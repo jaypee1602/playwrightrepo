@@ -7,7 +7,7 @@
                   [multiple]="multiple"
                   [(value)]="_categoryId"
                   formControlName="category">
-        <mat-option *ngIf="!multiple">Keine Auswahl</mat-option>
+        <mat-option *ngIf="isEmptyValue && !multiple">Keine Auswahl</mat-option>
         <mat-option *ngFor="let category of categories" [value]="category.name">
           {{category.label}}
         </mat-option>
