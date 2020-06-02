@@ -274,7 +274,16 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <span
               class="mat-button-wrapper"
             >
-              Dashboard
+              <mat-icon
+                aria-hidden="true"
+                class="mat-icon notranslate fas fa-home mat-icon-no-color"
+                fonticon="fa-home"
+                fontset="fas"
+                ng-reflect-font-icon="fa-home"
+                ng-reflect-font-set="fas"
+                role="img"
+              />
+              Dashboard 
             </span>
             <div
               class="mat-button-ripple mat-ripple"
@@ -296,7 +305,16 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <span
               class="mat-button-wrapper"
             >
-              Dokumente
+              <mat-icon
+                aria-hidden="true"
+                class="mat-icon notranslate fas fa-file-contract mat-icon-no-color"
+                fonticon="fa-file-contract"
+                fontset="fas"
+                ng-reflect-font-icon="fa-file-contract"
+                ng-reflect-font-set="fas"
+                role="img"
+              />
+              Dokumente 
             </span>
             <div
               class="mat-button-ripple mat-ripple"
@@ -318,6 +336,15 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <span
               class="mat-button-wrapper"
             >
+              <mat-icon
+                aria-hidden="true"
+                class="mat-icon notranslate fas fa-book-reader mat-icon-no-color"
+                fonticon="fa-book-reader"
+                fontset="fas"
+                ng-reflect-font-icon="fa-book-reader"
+                ng-reflect-font-set="fas"
+                role="img"
+              />
               Buchhaltung 
               <mat-icon
                 aria-hidden="true"
@@ -352,6 +379,15 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <span
               class="mat-button-wrapper"
             >
+              <mat-icon
+                aria-hidden="true"
+                class="mat-icon notranslate fas fa-wallet mat-icon-no-color"
+                fonticon="fa-wallet"
+                fontset="fas"
+                ng-reflect-font-icon="fa-wallet"
+                ng-reflect-font-set="fas"
+                role="img"
+              />
               Finanzen 
               <mat-icon
                 aria-hidden="true"
@@ -386,6 +422,15 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <span
               class="mat-button-wrapper"
             >
+              <mat-icon
+                aria-hidden="true"
+                class="mat-icon notranslate fas fa-cog mat-icon-no-color"
+                fonticon="fa-cog"
+                fontset="fas"
+                ng-reflect-font-icon="fa-cog"
+                ng-reflect-font-set="fas"
+                role="img"
+              />
               Einstellungen 
               <mat-icon
                 aria-hidden="true"
