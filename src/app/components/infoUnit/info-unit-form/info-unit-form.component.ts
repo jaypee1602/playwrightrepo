@@ -160,9 +160,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.formGroup200.patchValue(infoUnit);
     }
     this.handleEmptyPartnerSelect();
-    this.checkPartnerPanelAvailability(this.formGroup100.controls.category.value);
     this.selectedCategoryName = infoUnit.category;
     this.selectedRefObjectId = infoUnit.refObjectId;
+    this.checkPartnerPanelState(this.selectedCategoryName);
   }
 
   updateFormOnMultipleSelection(infoUnits) {
@@ -187,7 +187,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       }
     }, 40);
 
-    this.checkPartnerPanelAvailability(category);
+    this.checkPartnerPanelState(category);
   }
 
   checkInfoUnitStatus(status) {
@@ -210,7 +210,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     if (status >= 200) {
       this.detailsRegistrationPanelState = false;
     }
-    this.checkDetailsPanelAvailability(status);
+    this.checkDetailsPanelStateByStatus(status);
   }
 
   addNewPartner() {
@@ -425,12 +425,19 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }, 100);
   }
 
-  checkPartnerPanelAvailability(isValue) {
+  checkPartnerPanelState(isValue) {
     !isValue ? this.setPartnerPanelState('disable') : this.setPartnerPanelState('enable');
   }
 
-  checkDetailsPanelAvailability(status) {
+  checkDetailsPanelStateByStatus(status) {
     status < 150 ? this.setDetailsPanelState('disable') : this.setDetailsPanelState('enable');
+  }
+
+  checkDetailsPanelState(selectedRefObjectId) {
+    if (this._infoUnit.status >= 150) {
+      this._infoUnit && this._infoUnit.refObjectId !== selectedRefObjectId ?
+        this.setDetailsPanelState('disable') : this.setDetailsPanelState('enable');
+    }
   }
 
   changePartnerName(isExist) {
@@ -447,10 +454,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.onSelectRefObject.emit(this.selectedRefObjectId);
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
     this.getCostCenters(this.selectedRefObjectId);
+    this.checkDetailsPanelState(this.selectedRefObjectId);
   }
 
   onChangeCategory(category) {
-    this.checkPartnerPanelAvailability(category);
+    this.checkPartnerPanelState(category);
     this.selectedCategoryName = category ? category.name : null;
 
     if (this._infoUnit && category !== this._infoUnit.category) {
