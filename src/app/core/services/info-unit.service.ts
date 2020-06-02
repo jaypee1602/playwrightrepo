@@ -103,7 +103,9 @@ export class InfoUnitService {
   }
 
   deleteJournalEntries(entryIds) {
-    return this.apiService.deleteJournalEntries(entryIds);
+    const api$ = this.apiService.deleteJournalEntries(entryIds).pipe(share());
+    api$.subscribe(() => this.store.dispatch(unifiedProcessViewActions.deleteAllJournalEntries()));
+    return api$;
   }
 
   saveInfoUnits(infoUnitIds, fields) {
@@ -117,7 +119,9 @@ export class InfoUnitService {
   }
 
   createJournalEntries(id, journalEntries) {
-    return this.apiService.createJournalEntries(id, journalEntries);
+    const api$ = this.apiService.createJournalEntries(id, journalEntries).pipe(share());
+    api$.subscribe(() => this.store.dispatch(unifiedProcessViewActions.createNewJournalEntries()));
+    return api$;
   }
 
   setCopyDetailsForm(detailsForm) {
