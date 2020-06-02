@@ -23,7 +23,7 @@ export class UpsertUserComponent implements OnInit, OnDestroy {
 
   private subscription: Subscription = new Subscription();
 
-  @Input() isLoading: boolean;
+  @Input() isLoadingUsers: boolean;
 
   @Input() set user(user: User) {
     this.formGroup.reset();
