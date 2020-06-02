@@ -22,6 +22,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   selection = new SelectionModel<any>(true, []);
   _isSelection = false;
   _isDeletable = false;
+  _isAmount = false;
   _isPreview = true;
   creditors: Partner[] = [];
   debtors: Partner[] = [];
@@ -51,9 +52,6 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     if (informationUnits) {
       this._infoUnits = informationUnits;
       this.initTable(informationUnits);
-      if (this.selectedId) {
-        this.setSelection();
-      }
     }
   }
 
@@ -68,25 +66,23 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     this.emitInfoUnits();
   }
 
-  @Input() set isSelection(isSelection: boolean) {
-    if (isSelection) {
-      this._isSelection = true;
-      this.displayedColumns = ['select', 'status', 'created', 'partnerId', 'category', 'refObjectId'];
-    }
-  }
-
-  @Input() set selected(selectedId) {
-    if (selectedId) {
-      this.selectedId = selectedId;
-      if (this._infoUnits && this._infoUnits.length) {
-        this.setSelection();
-      }
-    }
-  }
-
   @Input() set clearSelection(clearSelection: Subject<any>) {
     if (clearSelection) {
       clearSelection.subscribe(() => this.selection.clear());
+    }
+  }
+
+  @Input() set isAmount(isAmount: boolean) {
+    if (isAmount) {
+      this._isAmount = true;
+      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'amount'];
+    }
+  }
+
+  @Input() set isSelection(isSelection: boolean) {
+    if (isSelection) {
+      this._isSelection = true;
+      this.displayedColumns.unshift('select');
     }
   }
 
@@ -251,8 +247,8 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   emitInfoUnits() {
     const infoUnitsSelected = this.selection.selected;
     const infoUnitsFiltered = this.dataSource.filteredData;
-    const infoUnitIds = this.utilsService.filterArrayByArray(infoUnitsSelected, infoUnitsFiltered).map(item => item.id);
-    this.onSelectInfoUnits.emit(infoUnitIds);
+    const infoUnits = this.utilsService.filterArrayByArray(infoUnitsSelected, infoUnitsFiltered);
+    this.onSelectInfoUnits.emit(infoUnits);
   }
 
   handleFilter(filterValue, filterName) {
@@ -271,12 +267,6 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
 
   openSelect(name) {
     this.openChanges.next(name);
-  }
-
-  setSelection() {
-    const selectedInfoUnit = this._infoUnits.find(item => item.id === this.selectedId);
-    this.selection = new SelectionModel<any>(true, [selectedInfoUnit]);
-    this.onSelectInfoUnits.emit([this.selectedId]);
   }
 
   ngOnDestroy() {

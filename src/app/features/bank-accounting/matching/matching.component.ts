@@ -107,7 +107,8 @@ export class MatchingComponent implements OnInit, OnDestroy {
     setTimeout(() => this.transactionIds = transactionIds, 10);
   }
 
-  onSelectInfoUnits(infoUnitIds) {
+  onSelectInfoUnits(infoUnits) {
+    const infoUnitIds = infoUnits.map(item => item.id);
     // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
     setTimeout(() => this.infoUnitIds = infoUnitIds, 10);
   }

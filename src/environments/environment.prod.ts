@@ -20,5 +20,6 @@ export const environment = {
     debtorsApi: `${apiUrl}/debtors`,
     bankAccountsApi: `${apiUrl}/bankAccounts`,
     cashBooksApi: `${apiUrl}/cashBooks`,
+    paymentsApi: `${apiUrl}/payments`,
   }
 };

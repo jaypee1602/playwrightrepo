@@ -1,6 +1,7 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {MatSort, MatTableDataSource} from '@angular/material';
 import {SelectionModel} from '@angular/cdk/collections';
+import {Subject} from 'rxjs';
 
 @Component({
   selector: 'do-payment-grid',
@@ -28,6 +29,12 @@ export class PaymentsGridComponent implements OnInit {
       if (this.dataSource) {
         this.dataSource.filter = '';
       }
+    }
+  }
+
+  @Input() set clearSelection(clearSelection: Subject<any>) {
+    if (clearSelection) {
+      clearSelection.subscribe(() => this.selection.clear());
     }
   }
 
