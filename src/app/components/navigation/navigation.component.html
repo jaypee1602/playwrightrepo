@@ -39,18 +39,24 @@
         <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
       </button>
       <div class="menu">
-        <button mat-button routerLink="/{{routesList.dashboard}}">Dashboard</button>
+        <button mat-button routerLink="/{{routesList.dashboard}}">
+          <mat-icon fontSet="fas" fontIcon="fa-home"></mat-icon>Dashboard
+        </button>
 
-        <button mat-button routerLink="/{{routesList.documents}}">Dokumente</button>
+        <button mat-button routerLink="/{{routesList.documents}}">
+          <mat-icon fontSet="fas" fontIcon="fa-file-contract"></mat-icon>Dokumente
+        </button>
 
-        <button mat-button [matMenuTriggerFor]="accounting">Buchhaltung
+        <button mat-button [matMenuTriggerFor]="accounting">
+          <mat-icon fontSet="fas" fontIcon="fa-book-reader"></mat-icon>Buchhaltung
           <mat-icon>keyboard_arrow_down</mat-icon>
         </button>
         <mat-menu #accounting="matMenu">
           <a mat-menu-item routerLink="/accounting/{{routesList.manualBooking}}" routerLinkActive="active-link">Manuelle Buchung</a>
         </mat-menu>
 
-        <button mat-button [matMenuTriggerFor]="bankAccounting">Finanzen
+        <button mat-button [matMenuTriggerFor]="bankAccounting">
+          <mat-icon fontSet="fas" fontIcon="fa-wallet"></mat-icon>Finanzen
           <mat-icon>keyboard_arrow_down</mat-icon>
         </button>
         <mat-menu #bankAccounting="matMenu">
@@ -60,7 +66,8 @@
           <a mat-menu-item routerLink="/bank-accounting/{{routesList.payInfoUnit}}" routerLinkActive="active-link">Zahlen</a>
         </mat-menu>
 
-        <button mat-button [matMenuTriggerFor]="settings">Einstellungen
+        <button mat-button [matMenuTriggerFor]="settings">
+          <mat-icon fontSet="fas" fontIcon="fa-cog"></mat-icon>Einstellungen
           <mat-icon>keyboard_arrow_down</mat-icon>
         </button>
         <mat-menu #settings="matMenu">
