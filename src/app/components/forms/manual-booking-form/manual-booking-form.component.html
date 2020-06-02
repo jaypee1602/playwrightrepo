@@ -116,23 +116,16 @@
       <div class="row">
         <div class="col-sm-6 offset-6">
           <div class="row">
-            <div class="col-sm-2">
-              <do-cost-center-select-container
-                [costCenters]="costCenters1"
-                [disabled]="!costCenters1?.length"
-                title="KoSt1"
-                [selectedCostId]="bookingFormGroup.controls.cost1.get('id').value"
-                [formGroup]="bookingFormGroup.controls.cost1"
-              ></do-cost-center-select-container>
-            </div>
-            <div class="col-sm-2">
-              <do-cost-center-select-container
-                [costCenters]="costCenters2"
-                [disabled]="!costCenters2?.length"
-                title="KoSt2"
-                [selectedCostId]="bookingFormGroup.controls.cost2.get('id').value"
-                [formGroup]="bookingFormGroup.controls.cost2"
-              ></do-cost-center-select-container>
+            <div class="col-sm-4">
+              <do-cost-centers-select
+                [formGroup]="bookingFormGroup"
+                [costCenters1]="costCenters1"
+                [costCenters2]="costCenters2"
+                [controlNameCost1]="'costCenter1Id'"
+                [controlNameCost2]="'costCenter2Id'"
+                [selectedCost1Id]="bookingFormGroup.controls.costCenter1Id.value"
+                [selectedCost2Id]="bookingFormGroup.controls.costCenter2Id.value">
+              </do-cost-centers-select>
             </div>
             <div class="col-sm-4">
               <mat-form-field class="full-width-field">

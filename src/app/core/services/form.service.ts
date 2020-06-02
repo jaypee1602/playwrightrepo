@@ -24,14 +24,8 @@ export class FormService {
         account: [null],
         name: [null]
       }),
-      costCenter1Id: this.fb.group({
-        id: [null],
-        name: [null]
-      }),
-      costCenter2Id: this.fb.group({
-        id: [null],
-        name: [null]
-      }),
+      costCenter1Id: [null],
+      costCenter2Id: [null],
       ust: [{value: null, disabled: true}],
       betrag: [null],
       bookingNote1: [null],
@@ -65,7 +59,9 @@ export class FormService {
       subCategory: [null],
       status: [null],
       accounting: [null],
-      description: [null]
+      description: [null],
+      costCenterId1: [null],
+      costCenterId2: [null],
     });
   }
 
@@ -113,12 +109,8 @@ export class FormService {
         konto: item.debitPositions[0].account.accountNumber,
         netto: item.debitPositions[0].amount,
         betrag: item.creditPositions[0].amount,
-        costCenter1Id: {
-          id: item.costCenter1Id,
-        },
-        costCenter2Id: {
-          id: item.costCenter2Id,
-        },
+        costCenter1Id: item.costCenter1Id,
+        costCenter2Id: item.costCenter2Id,
         taxRate: {
           account: item.debitPositions[1] ? item.debitPositions[1].account.accountNumber : null,
           name: item.debitPositions[1] ? TAX_LIST.find(tax => tax.account === item.debitPositions[1].account.accountNumber).name : null
@@ -173,8 +165,8 @@ export class FormService {
       journalEntries.push({
         sourceType,
         bookingDate: this.formatDate(bookingDate),
-        costCenter1Id: item.costCenter1Id && item.costCenter1Id.id,
-        costCenter2Id: item.costCenter2Id && item.costCenter2Id.id,
+        costCenter1Id: item.costCenter1Id,
+        costCenter2Id: item.costCenter2Id,
         debitPositions,
         creditPositions,
         currency,

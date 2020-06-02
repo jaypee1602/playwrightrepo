@@ -11,6 +11,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
   kontoList={[Function Array]}
   maxDate="null"
   minDate="null"
+  onChangeCost1={[Function EventEmitter]}
+  onChangeCost2={[Function EventEmitter]}
   onChangeNetto={[Function EventEmitter]}
   onDeleteJournalEntry={[Function EventEmitter]}
   onFocusOut={[Function EventEmitter]}
@@ -766,6 +768,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
   kontoList={[Function Array]}
   maxDate="null"
   minDate="null"
+  onChangeCost1={[Function EventEmitter]}
+  onChangeCost2={[Function EventEmitter]}
   onChangeNetto={[Function EventEmitter]}
   onDeleteJournalEntry={[Function EventEmitter]}
   onFocusOut={[Function EventEmitter]}
@@ -1520,6 +1524,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
   kontoList={[Function Array]}
   maxDate="null"
   minDate="null"
+  onChangeCost1={[Function EventEmitter]}
+  onChangeCost2={[Function EventEmitter]}
   onChangeNetto={[Function EventEmitter]}
   onDeleteJournalEntry={[Function EventEmitter]}
   onFocusOut={[Function EventEmitter]}
