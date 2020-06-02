@@ -6,6 +6,7 @@ import {FormBuilder, FormGroup} from '@angular/forms';
 import {FloatLabelType} from '@angular/material';
 import {getRefObjectsAll, getRefObjectsLoading} from '@app/core/entities';
 import {RefObjectsState} from '@app/core/entities/refObjects';
+import {StoreService} from '@app/core/services';
 
 @Component({
   selector: 'do-ref-object-select-container',
@@ -18,6 +19,7 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
   _refObjects: RefObject[] = [];
 
   private subscription: Subscription = new Subscription();
+  private storedRefObjectKey = 'lastUsedRefObjectId';
 
   @Input() allowUnInited = false;
   @Input() selectedId: number | string;
@@ -26,6 +28,7 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
   @Input() multiple: boolean;
   @Input() title: string;
   @Input() openChanges: Subject<any>;
+  @Input() autoSelectLastUsed: boolean;
 
   @Output() onSelectRefObject = new EventEmitter<RefObject>();
 
@@ -37,9 +40,15 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
 
   constructor(
     private store: Store<RefObjectsState>,
+    private storeService: StoreService,
     private fb: FormBuilder
   ) {
-    const refObjectsSubscription = this.store.select(getRefObjectsAll).subscribe(refObjects => this._refObjects = refObjects);
+    const refObjectsSubscription = this.store.select(getRefObjectsAll)
+      .subscribe(refObjects => {
+        this._refObjects = refObjects;
+        this.tryToDetectLastSelected();
+      });
+
     this.subscription.add(refObjectsSubscription);
     this.isLoading$ = this.store.select(getRefObjectsLoading);
     this._formGroup = this.fb.group({
@@ -48,10 +57,33 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
+    this.tryToDetectLastSelected();
   }
 
   ngOnDestroy() {
     this.subscription.unsubscribe();
+  }
+
+  handleSelectRefObject(event) {
+    if (this.autoSelectLastUsed) {
+      this.storeService.persist(this.storedRefObjectKey, event.id);
+    }
+
+    this.onSelectRefObject.emit(event);
+  }
+
+  private tryToDetectLastSelected() {
+    if (this.autoSelectLastUsed && this._refObjects) {
+      const lastId: number = +this.storeService.getPersisted(this.storedRefObjectKey);
+      const lastRefObject = this._refObjects.find(refObject => refObject.id === lastId);
+
+      if (lastRefObject) {
+        setTimeout(() => {
+          this.selectedId = lastRefObject.id;
+          this.onSelectRefObject.emit(lastRefObject);
+        }, 20);
+      }
+    }
   }
 
 }

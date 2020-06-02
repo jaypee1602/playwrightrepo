@@ -5,6 +5,7 @@
   <div class="row">
     <div class="col-sm-3">
       <do-ref-object-select-container
+        autoSelectLastUsed="true"
         (onSelectRefObject)="handleSelectRefObject($event.id)"
         [selectedId]="selectedRefObjectId"
       ></do-ref-object-select-container>
