@@ -7,7 +7,7 @@ import {
   HttpResponse,
   HttpErrorResponse
 } from '@angular/common/http';
-import {tap, map, switchMap, filter} from 'rxjs/operators';
+import {tap, map, switchMap, filter, first} from 'rxjs/operators';
 import {select, Store} from '@ngrx/store';
 import * as fromAuth from '../store/auth';
 import {Observable} from 'rxjs';
@@ -50,6 +50,7 @@ export class TokenInterceptor implements HttpInterceptor {
   handleApiRequest(request, next) {
     return this.store.pipe(
       select(selectToken),
+      first(),
       filter(token => !!token),
       map(token => {
         return token
