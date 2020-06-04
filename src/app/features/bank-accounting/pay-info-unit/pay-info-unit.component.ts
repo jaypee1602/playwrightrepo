@@ -46,14 +46,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       min: StatusToRights.INFO_UNIT_APPROVE_PAYMENT,
       max: StatusToRights.INFO_UNIT_PAY
     });
-    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => {
-        // TODO: remove map when payments API will work correct
-        this.paymentAccounts = payments.map(item => {
-          item.balance = 100;
-          return item;
-        });
-      })
-    );
+    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => this.paymentAccounts = payments));
     const partnersSubscription  = combineLatest([this.store.select(getCreditorsAll), this.store.select(getDebtorsAll)])
       .subscribe(([creditors, debtors]) => this.partners = [...creditors, ...debtors]);
     this.subscription.add(paymentsSubscription).add(partnersSubscription);
@@ -81,8 +74,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   }
 
   getSimpleBankAccountId(partnerId) {
-    // TODO: Change 'id' property to 'simpleBankAccountId' when payments API will work correct
-    return this.partners && this.partners.find(partner => partner.id === partnerId).id;
+    return this.partners && this.partners.find(partner => partner.id === partnerId).simpleBankAccountId;
   }
 
   onSelectPayment(payment) {
