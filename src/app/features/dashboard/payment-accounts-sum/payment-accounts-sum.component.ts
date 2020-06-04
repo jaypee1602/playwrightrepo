@@ -15,7 +15,7 @@ interface PaymentAccountsSum {
 @Component({
   selector: 'do-payment-accounts-sum',
   templateUrl: './payment-accounts-sum.component.html',
-  styleUrls: ['./payment-accounts-sum.component.css']
+  styleUrls: ['./payment-accounts-sum.component.scss']
 })
 export class PaymentAccountsSumComponent implements OnInit, OnDestroy {
 

@@ -45,9 +45,7 @@ export class PaymentsGridComponent implements OnInit {
     }
   }
 
-  @Output() onSelectPaymentForEdit = new EventEmitter<any>();
   @Output() onSelectPayment = new EventEmitter();
-  @Output() onDeletePayment = new EventEmitter<any>();
 
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
@@ -71,12 +69,7 @@ export class PaymentsGridComponent implements OnInit {
   }
 
   onSelect(payment) {
-    this.onSelectPaymentForEdit.emit(payment);
     this.selectedRowIndex = payment.id;
-  }
-
-  deletePayment(payment) {
-    this.onDeletePayment.emit(payment.id);
   }
 
 }

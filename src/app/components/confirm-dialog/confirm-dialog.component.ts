@@ -10,8 +10,7 @@ declare interface DialogData {
 
 @Component({
   selector: 'do-confirm-dialog',
-  templateUrl: './confirm-dialog.component.html',
-  styleUrls: ['./confirm-dialog.component.scss']
+  templateUrl: './confirm-dialog.component.html'
 })
 export class ConfirmDialogComponent implements OnInit {
 

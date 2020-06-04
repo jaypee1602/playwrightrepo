@@ -17,13 +17,7 @@ const reducer = createReducer(
   on(PaymentsActions.PaymentsLoadSuccess, (state, {payments}) =>
     adapter.upsertMany(payments, {...state, isLoading: false})
   ),
-  on(PaymentsActions.PaymentsLoadFail, state => ({...state, isLoading: false})),
-  on(PaymentsActions.UpsertPaymentSuccess, (state, {payment}) =>
-    adapter.upsertOne(payment, {...state})
-  ),
-  on(PaymentsActions.DeletePaymentSuccess, (state, {id}) =>
-    adapter.removeOne(id, state)
-  ),
+  on(PaymentsActions.PaymentsLoadFail, state => ({...state, isLoading: false}))
 );
 
 export function PaymentsReducer(state: PaymentsState, action: Action) {

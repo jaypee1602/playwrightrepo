@@ -8,7 +8,6 @@ import {ApiService} from '@app/core/services';
 @Component({
   selector: 'do-ref-object-payment-method-select',
   templateUrl: './ref-object-payment-method-select.component.html',
-  styleUrls: ['./ref-object-payment-method-select.component.css']
 })
 export class RefObjectPaymentMethodSelectComponent implements OnInit, OnChanges {
   // tslint:disable-next-line:variable-name

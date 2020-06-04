@@ -152,9 +152,6 @@ export const getPaymentsState = createSelector(getEntityState, (state: EntitySta
 
 export const getPaymentsAll = createSelector(getPaymentsState, PaymentsSelectors.selectAll);
 export const getPaymentsIsLoading = createSelector(getPaymentsState, state => state.isLoading);
-export const getPaymentsNameExists = createSelector(getPaymentsAll,
-  (payments, {name, id}) => !!payments.find(payment => payment.name === name && payment.id !== id)
-);
 
 // --- Transactions ---
 export const getTransactionsState = createSelector(getEntityState, (state: EntityState) => state.transactions);

@@ -4,8 +4,7 @@ import { Bank } from '@app/core/models';
 
 @Component({
   selector: 'do-bank-search-select',
-  templateUrl: './bank-search-select.component.html',
-  styleUrls: ['./bank-search-select.component.scss']
+  templateUrl: './bank-search-select.component.html'
 })
 export class BankSearchSelectComponent implements OnInit {
 
