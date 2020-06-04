@@ -9,7 +9,6 @@ import {FormService} from '@app/core/services';
 @Component({
   selector: 'do-journal-entry-editable',
   templateUrl: './journal-entry-editable.component.html',
-  styleUrls: ['./journal-entry-editable.component.scss'],
   providers: [
     {provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE]},
     {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
@@ -73,7 +72,6 @@ export class JournalEntryEditableComponent implements OnInit {
   }
 
   onJournalEntryChange() {
-    console.log('ururuk');
     const entriesArray = this.extractFormData();
     if (entriesArray.length) {
       this.journalEntryChange.emit(entriesArray[0]);

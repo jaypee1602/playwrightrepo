@@ -1,16 +1,10 @@
 import {PaymentsReducer, initialState} from './payments.reducer';
 import {PaymentsActions} from './payments.actions';
-import {generateMockPaymentAccounts, generateMockPaymentAccount, PaymentAccount} from '@app/core/models';
+import {generateMockPaymentAccounts, PaymentAccount} from '@app/core/models';
 
 describe('Transactions Reducer', () => {
 
   const payments: PaymentAccount[] = generateMockPaymentAccounts();
-  const payment: PaymentAccount = generateMockPaymentAccount();
-  const updatedPayment: PaymentAccount = {
-    ...payment,
-    name: 'name'
-  };
-  const id = payment.id;
   const error = new Error();
 
   describe('unknown action', () => {
@@ -63,53 +57,6 @@ describe('Transactions Reducer', () => {
       expect(result).toEqual({
         ...initialState,
         isLoading: false
-      });
-    });
-  });
-
-  describe('[Payments API] Create/Update Payment Successfully', () => {
-    it('should update payment in state', () => {
-      const action = PaymentsActions.UpsertPaymentSuccess({payment: updatedPayment});
-
-      const state = PaymentsReducer(initialState, PaymentsActions.UpsertPaymentSuccess({payment}));
-      expect(state).toEqual({
-        ...initialState,
-        entities: {
-          [payment.id]: payment
-        },
-        ids: [payment.id]
-      });
-
-      const result = PaymentsReducer(state, action);
-      expect(result).toEqual({
-        ...state,
-        entities: {
-          ...state.entities,
-          [updatedPayment.id]: updatedPayment
-        },
-        ids: [...state.ids]
-      });
-    });
-  });
-
-  describe('[Payments API] Deleted Successfully', () => {
-    it('should remove payment from state', () => {
-      const action = PaymentsActions.DeletePaymentSuccess({id, successMessage: 'Payment removed successfully'});
-
-      const state = PaymentsReducer(initialState, PaymentsActions.UpsertPaymentSuccess({payment}));
-      expect(state).toEqual({
-        ...initialState,
-        entities: {
-          [payment.id]: payment
-        },
-        ids: [payment.id]
-      });
-
-      const result = PaymentsReducer(state, action);
-      expect(result).toEqual({
-        ...initialState,
-        entities: {},
-        ids: []
       });
     });
   });

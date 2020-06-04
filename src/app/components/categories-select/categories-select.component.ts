@@ -6,8 +6,7 @@ import {FloatLabelType} from '@angular/material';
 
 @Component({
   selector: 'do-categories-select',
-  templateUrl: './categories-select.component.html',
-  styleUrls: ['./categories-select.component.scss']
+  templateUrl: './categories-select.component.html'
 })
 export class CategoriesSelectComponent implements OnInit {
 

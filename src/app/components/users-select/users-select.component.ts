@@ -3,8 +3,7 @@ import {User} from '@app/core/models';
 
 @Component({
   selector: 'do-users-select',
-  templateUrl: './users-select.component.html',
-  styleUrls: ['./users-select.component.scss']
+  templateUrl: './users-select.component.html'
 })
 export class UsersSelectComponent implements OnInit {
 

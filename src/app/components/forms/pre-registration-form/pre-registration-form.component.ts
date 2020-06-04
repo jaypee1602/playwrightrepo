@@ -5,7 +5,6 @@ import {Category, PaymentAccount, RefObject, CostCenter} from '@app/core/models'
 @Component({
   selector: 'do-pre-registration-form',
   templateUrl: './pre-registration-form.component.html',
-  styleUrls: ['./pre-registration-form.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PreRegistrationFormComponent implements OnInit {

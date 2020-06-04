@@ -2,8 +2,7 @@ import {Component, EventEmitter, OnInit, Output} from '@angular/core';
 
 @Component({
   selector: 'do-pause-dialog',
-  templateUrl: './pause-dialog.component.html',
-  styleUrls: ['./pause-dialog.component.scss']
+  templateUrl: './pause-dialog.component.html'
 })
 export class PauseDialogComponent implements OnInit {
 
