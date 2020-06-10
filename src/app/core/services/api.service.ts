@@ -312,6 +312,32 @@ export class ApiService {
     );
   }
 
+  getAccountAmounts(refObjectId: number, startDate?: string, endDate?: string) {
+    let params = new HttpParams();
+    if (startDate) {
+      params = params.set('startDate', startDate);
+    }
+    if (endDate) {
+      params = params.set('endDate', endDate);
+    }
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem/getAmounts`, {params}).pipe(
+      map((data: { totalAmounts: {[key: string]: number }}) => data)
+    );
+  }
+
+  getBalanceSheetItemsAmounts(refObjectId: number, startDate?: string, endDate?: string) {
+    let params = new HttpParams();
+    if (startDate) {
+      params = params.set('startDate', startDate);
+    }
+    if (endDate) {
+      params = params.set('endDate', endDate);
+    }
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem/balanceSheetItems/getAmounts`, {params}).pipe(
+      map((data: { totalAmounts: {[key: string]: number }}) => data)
+    );
+  }
+
   getAccountsByRefObjectId(refObjectId: number, pageConfig: { size?: number, page?: number } = {}) {
     let params = new HttpParams();
     if (pageConfig.size !== undefined) {

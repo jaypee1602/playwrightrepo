@@ -80,15 +80,62 @@ export const loadBookingAccountsFail = createAction(
   props<{ error: any }>()
 );
 
+export const loadBookingAccountsTotals = createAction(
+  '[RefObjects API] Fetch Booking Accounts Totals',
+  props<{ refObjectId: number, startDate: string; endDate: string; }>()
+);
+
+export const loadBookingAccountsTotalsSuccess = createAction(
+  '[RefObjects API] Fetch Booking Accounts Totals Successfully',
+  props<{ refObjectId: number, startDate: string; endDate: string; totals: {[key: string]: number}  }>()
+);
+
+export const loadBookingAccountsTotalsFail = createAction(
+  '[RefObjects API] Fetch Booking Accounts Totals Failed',
+  props<{ error: any }>()
+);
+
+export const loadBalanceSheestItemsTotals = createAction(
+  '[RefObjects API] Fetch Balance Sheet Items Totals',
+  props<{ refObjectId: number, startDate: string; endDate: string; }>()
+);
+
+export const loadBalanceSheestItemsTotalsSuccess = createAction(
+  '[RefObjects API] Fetch Balance Sheet Items Totals Successfully',
+  props<{ refObjectId: number, startDate: string; endDate: string; totals: {[key: string]: number}  }>()
+);
+
+export const loadBalanceSheestItemsTotalsFail = createAction(
+  '[RefObjects API] Fetch Balance Sheet Items Totals Failed',
+  props<{ error: any }>()
+);
+
 export const RefObjLoadAfterBatchSaving = createAction(
   '[RefObjects API] Load RefObjects After Batch RefObjects Saving'
 );
 
 export const RefObjActions = {
-  loadBookingAccounts, loadBookingAccountsSuccess, loadBookingAccountsFail,
-  RefObjLoad, RefObjLoadSuccess, RefObjLoadFail, RefObjectsUpdate,
-  CreateRefObject, CreateRefObjectSuccess, CreateRefObjectFail,
-  UpdateRefObject, UpdateRefObjectSuccess, UpdateRefObjectFail,
-  DeleteRefObject, DeleteRefObjectSuccess, DeleteRefObjectFail,
-  RefObjLoadAfterBatchSaving
+  loadBookingAccounts,
+  loadBookingAccountsSuccess,
+  loadBookingAccountsFail,
+  RefObjLoad,
+  RefObjLoadSuccess,
+  RefObjLoadFail,
+  RefObjectsUpdate,
+  CreateRefObject,
+  CreateRefObjectSuccess,
+  CreateRefObjectFail,
+  UpdateRefObject,
+  UpdateRefObjectSuccess,
+  UpdateRefObjectFail,
+  DeleteRefObject,
+  DeleteRefObjectSuccess,
+  DeleteRefObjectFail,
+  RefObjLoadAfterBatchSaving,
+  loadBookingAccountsTotals,
+  loadBookingAccountsTotalsSuccess,
+  loadBookingAccountsTotalsFail,
+  loadBalanceSheestItemsTotals,
+  loadBalanceSheestItemsTotalsSuccess,
+  loadBalanceSheestItemsTotalsFail
 };

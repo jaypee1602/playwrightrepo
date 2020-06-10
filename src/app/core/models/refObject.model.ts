@@ -1,4 +1,11 @@
 import {Account} from '@app/core/models/account.model';
+import {Dictionary} from '@ngrx/entity';
+
+export interface TotalsDescriptor {
+  value: Dictionary<number>;
+  startDate: string;
+  endDate: string;
+}
 
 export enum NodeTypeIds {
   RefRoot = 'REF_ROOT',

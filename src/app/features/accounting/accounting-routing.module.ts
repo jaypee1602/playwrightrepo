@@ -2,6 +2,8 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { AuthGuard } from '@app/core/guards/auth.guard';
 import { ManualBookingComponent } from './manualBooking/manualBooking.component';
+import { BuhaReviewComponent } from './buha-review/buha-review.component';
+
 import { routesList } from '@app/constants';
 
 const routes: Routes = [
@@ -12,6 +14,10 @@ const routes: Routes = [
       {
         path: routesList.manualBooking,
         component: ManualBookingComponent
+      },
+      {
+        path: routesList.buhaReview,
+        component: BuhaReviewComponent
       }
     ]
   }

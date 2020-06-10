@@ -1,20 +1,29 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {EntityState, createEntityAdapter, EntityAdapter, Dictionary} from '@ngrx/entity';
-import {RefObject} from '@app/core/models';
+import {RefObject, TotalsDescriptor} from '@app/core/models';
 import {RefObjActions} from './refObjects.actions';
+
 
 export interface RefObjectsState extends EntityState<RefObject> {
   rootId: number;
   isLoading: boolean;
   bookingAccountsLoading: boolean;
+  balanceSheetItemsTotalsLoading: boolean;
+  acountsTotalsLoading: boolean;
   entities: Dictionary<RefObject>;
+  accountTotals: Dictionary<Dictionary<TotalsDescriptor>>;
+  balanceSheetTotals: Dictionary<Dictionary<TotalsDescriptor>>;
 }
 export const adapter: EntityAdapter<RefObject> = createEntityAdapter<RefObject>();
 export const initialState: RefObjectsState = adapter.getInitialState({
   rootId: null,
   isLoading: false,
   bookingAccountsLoading: false,
-  entities: {}
+  acountsTotalsLoading: false,
+  balanceSheetItemsTotalsLoading: false,
+  entities: {},
+  accountTotals: {},
+  balanceSheetTotals: {}
 });
 
 const reducer = createReducer(
@@ -37,6 +46,36 @@ const reducer = createReducer(
   on(RefObjActions.DeleteRefObjectSuccess, (state, {id}) =>
     adapter.removeOne(id, {...state, isLoading: false})
   ),
+  on(RefObjActions.loadBalanceSheestItemsTotals, state => ({...state, balanceSheetItemsTotalsLoading: true})),
+  on(RefObjActions.loadBalanceSheestItemsTotalsFail, state => ({...state, balanceSheetItemsTotalsLoading: false})),
+  on(RefObjActions.loadBalanceSheestItemsTotalsSuccess, (state, { refObjectId, totals, startDate, endDate }) => {
+    const balanceSheetTotals = {...state.balanceSheetTotals};
+    balanceSheetTotals[refObjectId] = balanceSheetTotals[refObjectId] ? {...balanceSheetTotals[refObjectId]} : {};
+
+    const balanceSheetTotalsForRefObject = balanceSheetTotals[refObjectId];
+    balanceSheetTotalsForRefObject[startDate + endDate] = { value: totals, startDate, endDate };
+
+    return {
+      ...state,
+      balanceSheetTotals,
+      balanceSheetItemsTotalsLoading: false,
+    };
+  }),
+  on(RefObjActions.loadBookingAccountsTotals, state => ({...state, bookingAccountsLoading: true})),
+  on(RefObjActions.loadBookingAccountsTotalsFail, state => ({...state, bookingAccountsLoading: false})),
+  on(RefObjActions.loadBookingAccountsTotalsSuccess, (state, { refObjectId, totals, startDate, endDate }) => {
+    const accountTotals = {...state.accountTotals};
+    accountTotals[refObjectId] = accountTotals[refObjectId] ? {...accountTotals[refObjectId]} : {};
+
+    const accountTotalsForRefObject = accountTotals[refObjectId];
+    accountTotalsForRefObject[startDate + endDate] = { value: totals, startDate, endDate };
+
+    return {
+      ...state,
+      accountTotals,
+      acountsTotalsLoading: false,
+    };
+  }),
   on(RefObjActions.loadBookingAccounts, state => ({...state, bookingAccountsLoading: true})),
   on(RefObjActions.RefObjLoadAfterBatchSaving, state => ({...state, isLoading: true})),
   on(RefObjActions.loadBookingAccountsSuccess, (state, { refObjectId, accounts }) => {

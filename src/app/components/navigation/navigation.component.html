@@ -53,6 +53,7 @@
         </button>
         <mat-menu #accounting="matMenu">
           <a mat-menu-item routerLink="/accounting/{{routesList.manualBooking}}" routerLinkActive="active-link">Manuelle Buchung</a>
+          <a mat-menu-item routerLink="/accounting/{{routesList.buhaReview}}" routerLinkActive="active-link">BuHa Review</a>
         </mat-menu>
 
         <button mat-button [matMenuTriggerFor]="bankAccounting">
