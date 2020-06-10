@@ -51,7 +51,7 @@ import {LoggedInGuard} from '@app/core/guards/loggedInGuard.guard';
     {
       provide: LOCALE_ID,
       useValue: 'de'
-     }
+    }
   ],
   bootstrap: [AppComponent]
 })
