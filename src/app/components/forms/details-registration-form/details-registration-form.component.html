@@ -186,7 +186,7 @@
         Netto
       </div>
       <div class="col-sm-6">
-        {{summ.netto | currency: 'EUR'}}
+        {{summ.netto | customcurrency: _formGroup.controls.currency.value}}
       </div>
     </div>
     <div class="row">
@@ -194,7 +194,7 @@
         USt
       </div>
       <div class="col-sm-6">
-        {{summ.ust | currency: 'EUR'}}
+        {{summ.ust | customcurrency: _formGroup.controls.currency.value}}
       </div>
     </div>
     <mat-divider></mat-divider>
@@ -203,7 +203,7 @@
         Brutto
       </div>
       <div class="col-sm-6">
-        {{(summ.netto + summ.ust) | currency: 'EUR'}}
+        {{(summ.netto + summ.ust) | customcurrency: _formGroup.controls.currency.value}}
       </div>
     </div>
   </div>
