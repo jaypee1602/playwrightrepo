@@ -1,0 +1,30 @@
+
+import {StoreModule} from '@ngrx/store';
+import * as fromStore from '@app/core/store';
+
+import {BuhaReviewComponent} from './buha-review.component';
+import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import {BuhaReviewModule} from './buha-review.module';
+
+describe('BuhaReviewComponent', () => {
+  const createComponent = createComponentFactory({
+    component: BuhaReviewComponent,
+    imports: [
+      BuhaReviewModule,
+      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
+    ],
+    declareComponent: false,
+  });
+
+  let spectator: Spectator<BuhaReviewComponent>;
+
+  beforeEach(() => spectator = createComponent({
+    props: { }
+  }));
+
+  it('should create the app', () => {
+    const app = spectator.component;
+    expect(app).toBeTruthy();
+  });
+
+});

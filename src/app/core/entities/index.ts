@@ -102,6 +102,19 @@ function tree(entities, id) {
   return node && {...node, children: node.children.map(id => tree(entities, id))};
 }
 
+// Totals
+export const getAcountsTotalsLoading = createSelector(getRefObjectsState, state => state.acountsTotalsLoading);
+export const getBalanceSheetItemsLoading = createSelector(getRefObjectsState, state => state.balanceSheetItemsTotalsLoading);
+export const getAccountTotals = createSelector(getRefObjectsState, state => state.accountTotals);
+export const getBalanceSheetTotals = createSelector(getRefObjectsState, state => state.balanceSheetTotals);
+export const getBalanceSheetTotalsByRefObjectId = createSelector(getBalanceSheetTotals,
+  (balanceSheetTotals, id) => balanceSheetTotals[id] ? balanceSheetTotals[id] : null
+);
+export const getAccountTotalsByRefObjectId = createSelector(getAccountTotals,
+  (accountTotals, id) => accountTotals[id] ? accountTotals[id] : null
+);
+
+
 // --- InfoUnits ---
 export const getInfoUnitsState = createSelector(getEntityState, (state: EntityState) => state.infoUnits);
 
