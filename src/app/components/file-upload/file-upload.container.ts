@@ -16,6 +16,13 @@ export class FileUploadContainer implements OnInit, OnDestroy {
 
   private subscription: Subscription = new Subscription();
   private dialogRef: MatDialogRef<UploadDialogComponent>;
+  private SUPPORTED_TYPES = [
+    'application/pdf',
+    'image/bmp',
+    'image/jpeg',
+    'image/png',
+    'image/tiff'
+  ];
 
   @Input() hasDropzone = false;
   @Input() disabled: boolean;
@@ -32,9 +39,10 @@ export class FileUploadContainer implements OnInit, OnDestroy {
 
   fileDropped(event) {
     if (this.hasDropzone) {
-      this.openUploadDialog();
-      const files = event.dataTransfer.files;
+      // makes sure that we dropping the supported file type
+      const files = Array.from(event.dataTransfer.files).filter((file: { type: string; }) => this.SUPPORTED_TYPES.includes(file.type));
       if (files.length > 0) {
+        this.openUploadDialog();
         this.dialogRef.componentInstance.onSelectFiles(files);
       }
     }
