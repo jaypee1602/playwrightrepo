@@ -1,17 +1,33 @@
-## `v0.4.2`
+## v0.4.3
+- Fixed saving for first selected by default infoUnit
+- */pay-info-unit* page is changed (layout view, payment API, code structure)
+- cost centres is changed (added saving cost centres to InfoUnit)
+- Added icons to the navigation buttons
+- Control */users* page view by user role (admin or not)
+- Displayed all booking accounts for manual booking
+- Added possibility to control `none` ('Keine Auswahl') option for categories select (component)
+- Added redux actions for journal entries updates
+- `Detailerfassung` panel is disabled if `refObject` was changed
+- Fixed issue with reloading when login with new user
+- Dependency cleanup
+- `Is paused` feature is implemented in the upv
+- Last used `refObject` is locally stored and automatically reselected
+- */accounting/buha-review* page is added
+
+## v0.4.2
 
 - `Add` button is disabled on the `refObjects` when one `refObject` is already added
 - Users can administrate cost centers for a `refObject`
 - Added validation for emails fields
 - Batch update for user permissions
 - Partner reset on category change
-- Payment scheduler API inegration
+- Payment scheduler API integration
 - Changed primary color palette
 - Hide burger menu on desktops
 - Logo replaced
 
 
-## `v0.4.1`
+## v0.4.1
 
 - Displayed `biz` and `city` for bank search results
 - Introduced bank connections for partners
@@ -21,7 +37,7 @@
 - Added redirection from `login` page if user is already logged in
 - Fixed issue with relogin when login with new user
 - Changed cashbooks editing view
-- Changes to `/pay-info-unit` page
+- Changes to */pay-info-unit* page
 - Set service start date on journal entries when select booking date
 - Added booking notes to journal entries
 - Added the ability to navigate through the UPV panels with tab
@@ -37,12 +53,12 @@
 - Added handling for bankAccountId and cashBookId values
 - Included cash books to the list of payment methods in the UPV and uploading
 - Fixed "Expression has changed" console error at UPV
-- No reload user rights on refObject change at rights managemet page
+- No reload user rights on refObject change at rights management page
 - Refactored Journal Entry payment component
 - Detailrefasung is hidden on multi-select of infoUnits
 - Select first infoUnit by default
 
-## `v0.4.0`
+## v0.4.0
 
 - Introduced bank connections for partners
 - Fixed issue with relogin when login with new user
@@ -51,14 +67,14 @@
 - Disable partner panel if multiple info units have mixed categories
 - Disable `Detailerfassung` for information units with status lower than 150
 - Disable `partner` panel if category is not set
-- Journal entries value displayed correctly on Journal entrie update
-- Multiselected InfoUnits are displaing partners and refObjects if they match
+- Journal entries value displayed correctly on Journal entry update
+- Multi-selected InfoUnits are displaying partners and refObjects if they match
 - Payment scheduler UI component (no API support)
-- On bookingAccounts load success refObjects state are not reseted
+- On bookingAccounts load success refObjects state not resets
 - UI for Category-wise permissions of refObject is implemented
 
 
-## `v0.3.0`
+## v0.3.0
 
 - Introduced creditor/debitor creation and listing
 - Added the current user's name to the left of the sign out button
@@ -80,14 +96,14 @@
 - User rights tests added
 
 
-## `v0.2.1`
+## v0.2.1
 
 - Added documents page
 - Implemented UI to pay outstanding infoUnits
 - Changed some translation on the site
 - Removed `Cash Books Details` navigation
 - UstId in UPV moved to the partner panel
-- Fixed datepicker timezone issue
+- Fixed date-picker timezone issue
 - Fixed payment accounts balance widget
 - Fixed interceptors order
 - Fixed error interceptor
@@ -98,11 +114,11 @@
 - Fixed manualBooking page issues with updated API
 
 
-## `v0.2.0`
+## v0.2.0
 
 - Removed editing shake animation on dashboard
 - Updated infoUnits table columns in 'upv' page
-- Disable "Weiter" buttons depending on status
+- Disable 'Weiter' buttons depending on status
 - Added new row to table on the `users-rights` page
 - Show placeholder (incl current editor) after an infoUnit has become „invisible` because of a too high status
 - Updated the navigation
@@ -112,12 +128,12 @@
 - Aligned bank transactions in one column
 - Added new "payment accounts sum" widget to dashboard
 - Fixed payment accounts select on "transactions" page
-- Added the possibility of redirecting to the transactions page with already selected payment accoun- Link payment account from "payment accounts sum" widget to transactions page for this specific payment account.
+- Added the possibility of redirecting to the transactions page with already selected payment account Link payment account from "payment accounts sum" widget to transactions page for this specific payment account.
 - Implemented displaying of error messages on any api-request errors
 - Added drag and drop possibility for infoUnit uploading
 
 
-## `v0.1.0`
+## v0.1.0
 
 - Added a Spectator for unit tests
 - Added basic snapshots testing for components
@@ -129,6 +145,6 @@
 - Added loading for refObject actions (creating, updating, deleting)
 
 
-## `v0.0.1`
+## v0.0.1
 - Jest support added for unit tests
 - starting semantic versioning, tagging and CHANGELOG.
