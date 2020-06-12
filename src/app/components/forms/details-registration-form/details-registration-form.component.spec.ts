@@ -3,6 +3,10 @@ import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import {DetailsRegistrationFormComponent} from './details-registration-form.component';
 import {DetailsRegistrationFormModule} from './details-registration-form.module';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import { registerLocaleData } from '@angular/common';
+import localeDe from '@angular/common/locales/de';
+
+registerLocaleData(localeDe);
 
 const fb = new FormBuilder();
 
@@ -21,7 +25,7 @@ describe('DetailsRegistrationFormComponent', () => {
   const createComponent = createComponentFactory({
     component: DetailsRegistrationFormComponent,
     imports: [
-      DetailsRegistrationFormModule
+      DetailsRegistrationFormModule,
     ],
     declareComponent: false,
   });

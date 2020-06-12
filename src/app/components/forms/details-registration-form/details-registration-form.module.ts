@@ -2,6 +2,7 @@ import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {DetailsRegistrationFormComponent} from './details-registration-form.component';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {PipesModule} from '@app/core/pipes/pipes.module';
 import {
   MatButtonModule,
   MatDatepickerModule,
@@ -38,6 +39,7 @@ import {DirectivesModule} from '@app/core/directives/directives.module';
     MatProgressSpinnerModule,
     AccountsSelectModule,
     NumberInputModule,
+    PipesModule,
     DirectivesModule
   ],
   exports: [

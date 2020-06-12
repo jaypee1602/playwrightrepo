@@ -17,6 +17,7 @@ import {
 } from '@angular/material';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
+import { PipesModule } from '@app/core/pipes/pipes.module';
 
 @NgModule({
   declarations: [
@@ -38,6 +39,7 @@ import {CardViewModule} from '@app/components/card-view/card-view.module';
     RefObjectSelectModule,
     MatDatepickerModule,
     MatNativeDateModule,
+    PipesModule,
     CardViewModule
   ],
   exports: [BuhaReviewComponent]

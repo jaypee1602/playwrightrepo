@@ -4,6 +4,11 @@ import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 
 import {ManualBookingFormModule} from './manual-booking-form.module';
 
+import { registerLocaleData } from '@angular/common';
+import localeDe from '@angular/common/locales/de';
+
+registerLocaleData(localeDe);
+
 describe('ManualBookingFormComponent', () => {
   const createComponent = createComponentFactory({
     component: ManualBookingFormComponent,

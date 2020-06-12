@@ -151,13 +151,13 @@
             NET amount
           </div>
           <div class="col-sm-6">
-            {{summ.netto | currency: 'EUR'}}
+            {{summ.netto | customcurrency: bookingFormGroup.controls.currency.value}}
           </div>
           <div class="col-sm-6">
             VAT amount
           </div>
           <div class="col-sm-6">
-            {{summ.ust | currency: 'EUR'}}
+            {{summ.ust | customcurrency: bookingFormGroup.controls.currency.value}}
           </div>
         </div>
         <mat-divider *ngIf="bookingFormGroup.controls.taxRate.value"></mat-divider>
@@ -166,7 +166,7 @@
             Total
           </div>
           <div class="col-sm-6">
-            {{(summ.netto + summ.ust) | currency: 'EUR'}}
+            {{(summ.netto + summ.ust) | customcurrency: bookingFormGroup.controls.currency.value}}
           </div>
         </div>
       </div>

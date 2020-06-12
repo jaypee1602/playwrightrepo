@@ -1,5 +1,5 @@
 import {BrowserModule} from '@angular/platform-browser';
-import {NgModule} from '@angular/core';
+import {NgModule, LOCALE_ID} from '@angular/core';
 import 'hammerjs';
 import {AppRoutingModule} from './app-routing.module';
 import {NavigationModule} from '@app/components/navigation/navigation.module';
@@ -47,6 +47,10 @@ import {LoggedInGuard} from '@app/core/guards/loggedInGuard.guard';
       provide: HTTP_INTERCEPTORS,
       useClass: TokenInterceptor,
       multi: true
+    },
+    {
+      provide: LOCALE_ID,
+      useValue: 'de'
     }
   ],
   bootstrap: [AppComponent]
