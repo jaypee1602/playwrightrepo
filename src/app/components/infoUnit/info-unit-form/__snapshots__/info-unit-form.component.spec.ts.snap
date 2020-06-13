@@ -3,10 +3,16 @@
 exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
 <do-info-unit-form
   cost1="null"
+  cost1JournalEntry="null"
   cost2="null"
+  cost2JournalEntry="null"
   detailsRegistrationPanelState="false"
   detailsRegistrationProceedBtn="undefined"
   formService={[Function FormService]}
+  hasApprovePaymentsRights="false"
+  hasAscertainmentRights="false"
+  hasPayRights="false"
+  hasValidateRights="false"
   infoUnitPermissionsService={[Function InfoUnitPermissionsService]}
   infoUnitService={[Function InfoUnitService]}
   isBookingIds="false"
@@ -23,8 +29,8 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   preRegistrationPanelState="false"
   preRegistrationProceedBtn="undefined"
   refObjectName=""
+  store={[Function Store]}
   subscription={[Function Subscription]}
-  taxList={[Function Array]}
   utils={[Function UtilsService]}
 >
   

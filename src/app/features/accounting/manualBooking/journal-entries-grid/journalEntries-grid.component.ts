@@ -1,5 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {MatTableDataSource} from '@angular/material';
+import {Account} from '@app/core/models';
 
 @Component({
   selector: 'do-journal-entries-grid',
@@ -12,16 +13,20 @@ export class JournalEntriesGridComponent implements OnInit {
   displayedColumns: string[];
 
   @Input() isLoading = false;
+
   @Input() set journalEntries(journalEntries) {
     if (journalEntries) {
-      this.displayedColumns = ['currency', 'debit', 'credit', 'deleteColumn'];
+      this.displayedColumns = ['id', 'debit', 'credit', 'serviceDateStart', 'serviceDateEnd', 'deleteColumn'];
       this.initTable(journalEntries);
     }
   }
 
+  @Input() accountsList: Account[];
+
   @Output() entryDeleted = new EventEmitter<any>();
 
   constructor() { }
+
   ngOnInit() { }
 
   initTable(data) {

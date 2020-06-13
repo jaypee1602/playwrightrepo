@@ -21,7 +21,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
       ng-reflect-ng-class="[object Object]"
     >
       <mat-form-field
-        class="full-width-field mat-form-field ng-tns-c8-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label ng-untouched ng-pristine ng-valid _mat-animation-noopable mat-form-field-should-float"
+        class="full-width-field mat-form-field ng-tns-c7-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label ng-untouched ng-pristine ng-valid _mat-animation-noopable mat-form-field-should-float"
       >
         <div
           class="mat-form-field-wrapper"
@@ -40,7 +40,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
                 aria-labelledby="mat-form-field-label-9"
                 aria-multiselectable="false"
                 aria-required="false"
-                class="mat-select ng-tns-c9-1 ng-untouched ng-pristine ng-valid ng-star-inserted"
+                class="mat-select ng-tns-c8-1 ng-untouched ng-pristine ng-valid ng-star-inserted"
                 formcontrolname="category"
                 id="mat-select-4"
                 ng-reflect-name="category"
@@ -60,12 +60,12 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
                     
                     
                     <span
-                      class="mat-select-value-text ng-tns-c9-1 ng-star-inserted"
+                      class="mat-select-value-text ng-tns-c8-1 ng-star-inserted"
                       ng-reflect-ng-switch="false"
                     >
                       
                       <span
-                        class="ng-tns-c9-1 ng-star-inserted"
+                        class="ng-tns-c8-1 ng-star-inserted"
                       >
                          
                       </span>
@@ -88,7 +88,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
                 
                 <label
                   aria-owns="mat-select-4"
-                  class="mat-form-field-label ng-tns-c8-0 ng-star-inserted"
+                  class="mat-form-field-label ng-tns-c7-0 ng-star-inserted"
                   for="mat-select-4"
                   id="mat-form-field-label-9"
                   ng-reflect-disabled="true"
@@ -110,7 +110,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
           </div>
           
           <div
-            class="mat-form-field-underline ng-tns-c8-0 ng-star-inserted"
+            class="mat-form-field-underline ng-tns-c7-0 ng-star-inserted"
           >
             <span
               class="mat-form-field-ripple"
@@ -123,7 +123,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
             
             
             <div
-              class="mat-form-field-hint-wrapper ng-tns-c8-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+              class="mat-form-field-hint-wrapper ng-tns-c7-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
               style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
             >
               
@@ -141,7 +141,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
       ng-reflect-ng-class="[object Object]"
     >
       <mat-form-field
-        class="full-width-field mat-form-field ng-tns-c8-2 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+        class="full-width-field mat-form-field ng-tns-c7-2 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
       >
         <div
           class="mat-form-field-wrapper"
@@ -160,7 +160,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
                 aria-labelledby="mat-form-field-label-11"
                 aria-multiselectable="false"
                 aria-required="false"
-                class="mat-select ng-tns-c9-3 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                class="mat-select ng-tns-c8-3 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
                 formcontrolname="subCategory"
                 id="mat-select-5"
                 ng-reflect-name="subCategory"
@@ -178,7 +178,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
                   >
                     
                     <span
-                      class="mat-select-placeholder ng-tns-c9-3 ng-star-inserted"
+                      class="mat-select-placeholder ng-tns-c8-3 ng-star-inserted"
                     >
                        
                     </span>
@@ -200,7 +200,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
                 
                 <label
                   aria-owns="mat-select-5"
-                  class="mat-form-field-label ng-tns-c8-2 mat-empty mat-form-field-empty ng-star-inserted"
+                  class="mat-form-field-label ng-tns-c7-2 mat-empty mat-form-field-empty ng-star-inserted"
                   for="mat-select-5"
                   id="mat-form-field-label-11"
                   ng-reflect-disabled="true"
@@ -222,7 +222,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
           </div>
           
           <div
-            class="mat-form-field-underline ng-tns-c8-2 ng-star-inserted"
+            class="mat-form-field-underline ng-tns-c7-2 ng-star-inserted"
           >
             <span
               class="mat-form-field-ripple"
@@ -235,7 +235,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
             
             
             <div
-              class="mat-form-field-hint-wrapper ng-tns-c8-2 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+              class="mat-form-field-hint-wrapper ng-tns-c7-2 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
               style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
             >
               
@@ -273,7 +273,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
       ng-reflect-ng-class="[object Object]"
     >
       <mat-form-field
-        class="full-width-field mat-form-field ng-tns-c4-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label ng-untouched ng-pristine ng-valid _mat-animation-noopable mat-form-field-should-float"
+        class="full-width-field mat-form-field ng-tns-c3-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label ng-untouched ng-pristine ng-valid _mat-animation-noopable mat-form-field-should-float"
       >
         <div
           class="mat-form-field-wrapper"
@@ -292,7 +292,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
                 aria-labelledby="mat-form-field-label-5"
                 aria-multiselectable="false"
                 aria-required="false"
-                class="mat-select ng-tns-c5-1 ng-untouched ng-pristine ng-valid ng-star-inserted"
+                class="mat-select ng-tns-c4-1 ng-untouched ng-pristine ng-valid ng-star-inserted"
                 formcontrolname="category"
                 id="mat-select-2"
                 ng-reflect-name="category"
@@ -312,12 +312,12 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
                     
                     
                     <span
-                      class="mat-select-value-text ng-tns-c5-1 ng-star-inserted"
+                      class="mat-select-value-text ng-tns-c4-1 ng-star-inserted"
                       ng-reflect-ng-switch="false"
                     >
                       
                       <span
-                        class="ng-tns-c5-1 ng-star-inserted"
+                        class="ng-tns-c4-1 ng-star-inserted"
                       >
                          
                       </span>
@@ -340,7 +340,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
                 
                 <label
                   aria-owns="mat-select-2"
-                  class="mat-form-field-label ng-tns-c4-0 ng-star-inserted"
+                  class="mat-form-field-label ng-tns-c3-0 ng-star-inserted"
                   for="mat-select-2"
                   id="mat-form-field-label-5"
                   ng-reflect-disabled="true"
@@ -362,7 +362,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
           </div>
           
           <div
-            class="mat-form-field-underline ng-tns-c4-0 ng-star-inserted"
+            class="mat-form-field-underline ng-tns-c3-0 ng-star-inserted"
           >
             <span
               class="mat-form-field-ripple"
@@ -375,7 +375,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
             
             
             <div
-              class="mat-form-field-hint-wrapper ng-tns-c4-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+              class="mat-form-field-hint-wrapper ng-tns-c3-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
               style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
             >
               
@@ -393,7 +393,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
       ng-reflect-ng-class="[object Object]"
     >
       <mat-form-field
-        class="full-width-field mat-form-field ng-tns-c4-2 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+        class="full-width-field mat-form-field ng-tns-c3-2 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
       >
         <div
           class="mat-form-field-wrapper"
@@ -412,7 +412,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
                 aria-labelledby="mat-form-field-label-7"
                 aria-multiselectable="false"
                 aria-required="false"
-                class="mat-select ng-tns-c5-3 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                class="mat-select ng-tns-c4-3 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
                 formcontrolname="subCategory"
                 id="mat-select-3"
                 ng-reflect-name="subCategory"
@@ -430,7 +430,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
                   >
                     
                     <span
-                      class="mat-select-placeholder ng-tns-c5-3 ng-star-inserted"
+                      class="mat-select-placeholder ng-tns-c4-3 ng-star-inserted"
                     >
                        
                     </span>
@@ -452,7 +452,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
                 
                 <label
                   aria-owns="mat-select-3"
-                  class="mat-form-field-label ng-tns-c4-2 mat-empty mat-form-field-empty ng-star-inserted"
+                  class="mat-form-field-label ng-tns-c3-2 mat-empty mat-form-field-empty ng-star-inserted"
                   for="mat-select-3"
                   id="mat-form-field-label-7"
                   ng-reflect-disabled="true"
@@ -474,7 +474,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
           </div>
           
           <div
-            class="mat-form-field-underline ng-tns-c4-2 ng-star-inserted"
+            class="mat-form-field-underline ng-tns-c3-2 ng-star-inserted"
           >
             <span
               class="mat-form-field-ripple"
@@ -487,7 +487,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
             
             
             <div
-              class="mat-form-field-hint-wrapper ng-tns-c4-2 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+              class="mat-form-field-hint-wrapper ng-tns-c3-2 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
               style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
             >
               

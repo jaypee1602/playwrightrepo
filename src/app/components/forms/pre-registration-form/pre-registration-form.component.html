@@ -19,20 +19,17 @@
     </div>
 
     <div class="col-sm-3">
-      <div class="row">
-        <div class="col-sm-6">
-          <do-cost-center-select-container
-            title="KoSt1"
-            (onSelectCost)="onChangeCost1.emit($event)"
-          ></do-cost-center-select-container>
-        </div>
-        <div class="col-sm-6">
-          <do-cost-center-select-container
-            title="KoSt2"
-            (onSelectCost)="onChangeCost2.emit($event)"
-          ></do-cost-center-select-container>
-        </div>
-      </div>
+      <do-cost-centers-select
+        [formGroup]="formGroup"
+        [costCenters1]="costCenters1"
+        [costCenters2]="costCenters2"
+        [controlNameCost1]="'costCenter1Id'"
+        [controlNameCost2]="'costCenter2Id'"
+        [selectedCost1Id]="formGroup.controls.costCenter1Id.value"
+        [selectedCost2Id]="formGroup.controls.costCenter2Id.value"
+        (onSelectCost1)="onChangeCost1.emit($event)"
+        (onSelectCost2)="onChangeCost2.emit($event)">
+      </do-cost-centers-select>
     </div>
 
   </div>
@@ -55,7 +52,7 @@
           (focusout)="focusOutPaidCheckbox()"
           color="primary"
           formControlName="paid"
-          (change)="setValue('paid', $event.checked)">
+          (change)="changePaid($event.checked)">
           bezahlt
         </mat-checkbox>
       </div>
@@ -64,6 +61,7 @@
       <do-payment-method-select-container
         (focusout)="onFocusOut.emit()"
         (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
+        [displayCashBooks]="true"
         [formGroup]="formGroup"
         [disabled]="!formGroup.controls.paid.value"
       ></do-payment-method-select-container>

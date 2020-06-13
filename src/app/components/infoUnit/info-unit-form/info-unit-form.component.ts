@@ -1,11 +1,14 @@
-import {Component, OnInit, Input, Output, EventEmitter, OnDestroy, ViewChild, ElementRef} from '@angular/core';
+import {Component, OnInit, Input, Output, EventEmitter, OnDestroy, ViewChild} from '@angular/core';
 import Debounce from 'debounce-decorator';
-import {Subscription} from 'rxjs';
+import {Observable, of, Subscription} from 'rxjs';
 import {MatButton} from '@angular/material';
 import {FormGroup, FormControl, FormArray} from '@angular/forms';
+import {getCostCenters1byRefObjectId, getCostCenters2byRefObjectId} from '@app/core/entities';
+import {Store} from '@ngrx/store';
+import {State} from '@app/core/store';
 import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService} from '@app/core/services';
-import {Account, InformationUnit, PaymentAccount, Partner, RefObject, PartnerType} from '@app/core/models';
-import {CATEGORIES_LABELS, TAX_LIST} from '@app/constants';
+import {Account, InformationUnit, PaymentAccount, Partner, PartnerType, Categories, CashBook, CostCenter} from '@app/core/models';
+import {CATEGORIES_LABELS} from '@app/constants';
 
 @Component({
   selector: 'do-info-unit-form',
@@ -20,11 +23,15 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   formGroup100: FormGroup;
   formGroup150: FormGroup;
   formGroup200: FormGroup;
+  costCenters1$: Observable<CostCenter[]>;
+  costCenters2$: Observable<CostCenter[]>;
   cost1 = null;
   cost2 = null;
+  cost1JournalEntry = null;
+  cost2JournalEntry = null;
   isPartnerNameExist = false;
   refObjectName = '';
-  paymentMethod: PaymentAccount;
+  paymentMethod: PaymentAccount | CashBook;
   totalNetto: number | null;
   isPartners = true;
   isBookingIds = false;
@@ -36,26 +43,31 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   preRegistrationPanelState = false;
   detailsRegistrationPanelState = false;
 
-  taxList = TAX_LIST;
-
   isDetailsPanelDisabled = false;
+
+  selectedRefObjectId: number;
+  selectedCategoryName: string;
+  hasAscertainmentRights = false;
+  hasValidateRights = false;
+  hasApprovePaymentsRights = false;
+  hasPayRights = false;
 
   private subscription: Subscription = new Subscription();
 
   @Input()
   set informationUnits(infoUnits: InformationUnit[]) {
+    this.createInitialForm();
+    this.clearCostsValues();
     if (infoUnits.length > 1) {
       this.isMultipleForm = true;
-      this.createInitialForm();
-      this.handleMultipleUserRights(infoUnits);
       this.updateFormOnMultipleSelection(infoUnits);
     } else {
       this.isMultipleForm = false;
-      this.createInitialForm();
       this._infoUnit = infoUnits[0];
-      this.handleUserRights(this._infoUnit.refObjectId);
+      this.handleUserRights(this._infoUnit.refObjectId, this._infoUnit.category);
       this.updateForm(infoUnits[0]);
       this.checkInfoUnitStatus(infoUnits[0].status);
+      this.getCostCenters(this._infoUnit.refObjectId);
       this.totalNetto = null;
       this.isBookingIds = !!infoUnits[0].accounting.bookingIds.length;
       this.isJournalEntries = false;
@@ -85,12 +97,13 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   @Input() isLoading: boolean;
 
   @Output() onChangePartnerName = new EventEmitter<boolean>();
-  @Output() onSelectRefObject = new EventEmitter<RefObject>();
+  @Output() onSelectRefObject = new EventEmitter<number>();
 
   @ViewChild('preRegistrationProceedBtn', {static: false}) preRegistrationProceedBtn: MatButton;
   @ViewChild('detailsRegistrationProceedBtn', {static: false}) detailsRegistrationProceedBtn: MatButton;
 
   constructor(
+    private store: Store<State>,
     private formService: FormService,
     private utils: UtilsService,
     private infoUnitService: InfoUnitService,
@@ -101,30 +114,18 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   ngOnInit() {
   }
 
-  onChangeCost1(cost) {
-    this.cost1 = cost;
-  }
-
-  onChangeCost2(cost) {
-    this.cost2 = cost;
-  }
-
   createInitialForm() {
-
     this.formGroup100 = this.formService.getBlankForm100();
     this.formGroup150 = this.formService.getBlankForm150();
     this.formGroup200 = this.formService.getBlankDetailsForm();
-
-    const categorySubscription = this.formGroup100.controls.category.valueChanges.subscribe(category => {
-      if (this.formGroup100.dirty) {
-        this.checkPartnerPanelAvailability(category);
-      }
-    });
-    this.subscription.add(categorySubscription);
   }
 
   get position() {
     return this.formService.getPaymentPosition();
+  }
+
+  get formAccounting() {
+    return this.formGroup200.get('accounting') as FormGroup;
   }
 
   private detectCommonRefObjects(iuArray: InformationUnit[] = []) {
@@ -151,10 +152,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }, infoUnitsCopy[0].partnerId);
   }
 
-  @Debounce(50)
+  // @Debounce(50)
   updateForm(iu) {
     const infoUnit = {...iu};
     infoUnit.partnerId = infoUnit.creditorId ? infoUnit.creditorId : infoUnit.debtorId;
+    infoUnit.paymentAccountId = infoUnit.bankAccountId ? infoUnit.bankAccountId : infoUnit.cashBookId;
     this.formGroup100.patchValue(infoUnit);
     this.formGroup150.patchValue(infoUnit);
     if (infoUnit.status <= 150 && this.infoUnitService.copyDetailsForm) {
@@ -163,7 +165,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.formGroup200.patchValue(infoUnit);
     }
     this.handleEmptyPartnerSelect();
-    this.checkPartnerPanelAvailability(this.formGroup100.controls.category.value);
+    this.selectedCategoryName = infoUnit.category;
+    this.selectedRefObjectId = infoUnit.refObjectId;
+    this.checkPartnerPanelState(this.selectedCategoryName);
   }
 
   updateFormOnMultipleSelection(infoUnits) {
@@ -188,7 +192,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       }
     }, 40);
 
-    this.checkPartnerPanelAvailability(category);
+    this.checkPartnerPanelState(category);
   }
 
   checkInfoUnitStatus(status) {
@@ -211,7 +215,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     if (status >= 200) {
       this.detailsRegistrationPanelState = false;
     }
-    this.checkDetailsPanelAvailability(status);
+    this.checkDetailsPanelStateByStatus(status);
   }
 
   addNewPartner() {
@@ -220,6 +224,23 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   getFormValues() {
+    if (this._infoUnit.status >= 150) {
+      const {invoiceNumber} = this.formGroup200.value;
+      const {currency,
+        documentDate,
+        preliminaryVatReturnDate,
+        serviceDateStart,
+        serviceDateEnd
+      } = this.formAccounting.value;
+      const accounting = {
+        currency,
+        preliminaryVatReturnDate,
+        documentDate: this.formatDate(documentDate),
+        serviceDateStart: this.formatDate(serviceDateStart),
+        serviceDateEnd: this.formatDate(serviceDateEnd)
+      };
+      return {...this.formGroup100.value, accounting, invoiceNumber};
+    }
     return {...this.formGroup100.value};
   }
 
@@ -247,9 +268,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   getJournalEntriesFormData(sourceForm = this.formGroup200) {
-    const partnerId = this.formGroup150.get('partnerId').value;
+    const partner = this.formGroup150.get('partner').value;
     return {
-      value: this.formService.getAccountingData(sourceForm.value, partnerId),
+      value: this.formService.getAccountingData(sourceForm.value, partner, 'UPV'),
       isFormChanged: sourceForm.dirty,
     };
   }
@@ -257,8 +278,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   getPartner() {
     return {
       value: this.formGroup150.controls.partner.value,
-      isFormChanged: this.formGroup150.dirty,
-      isDebtor: this.checkCategory(this.formGroup100.controls.category.value)
+      isFormChanged: this.formGroup150.dirty
     };
   }
 
@@ -426,12 +446,19 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }, 100);
   }
 
-  checkPartnerPanelAvailability(isValue) {
+  checkPartnerPanelState(isValue) {
     !isValue ? this.setPartnerPanelState('disable') : this.setPartnerPanelState('enable');
   }
 
-  checkDetailsPanelAvailability(status) {
+  checkDetailsPanelStateByStatus(status) {
     status < 150 ? this.setDetailsPanelState('disable') : this.setDetailsPanelState('enable');
+  }
+
+  checkDetailsPanelState(selectedRefObjectId) {
+    if (this._infoUnit.status >= 150) {
+      this._infoUnit && this._infoUnit.refObjectId !== selectedRefObjectId ?
+        this.setDetailsPanelState('disable') : this.setDetailsPanelState('enable');
+    }
   }
 
   changePartnerName(isExist) {
@@ -441,8 +468,44 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   selectRefObject(refObject) {
     this.refObjectName = refObject.name || refObject.firstName + ' ' + (refObject.lastName ? refObject.lastName : '');
-    this.onSelectRefObject.emit(refObject.id);
-    this.handleUserRights(refObject.id);
+    if (this.selectedRefObjectId && refObject && this.selectedRefObjectId !== refObject.id) {
+      this.clearCostCenters();
+    }
+    this.selectedRefObjectId = refObject.id;
+    this.onSelectRefObject.emit(this.selectedRefObjectId);
+    this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+    this.getCostCenters(this.selectedRefObjectId);
+    this.checkDetailsPanelState(this.selectedRefObjectId);
+  }
+
+  onChangeCategory(category) {
+    this.checkPartnerPanelState(category);
+    this.selectedCategoryName = category ? category.name : null;
+
+    if (this._infoUnit && category !== this._infoUnit.category) {
+      const currentInfoUnitCopy = {
+        ...this._infoUnit,
+        partnerId: null,
+        debtorId: null,
+        creditorId: null,
+      };
+      this._infoUnit = currentInfoUnitCopy;
+      this.formGroup150 = this.formService.getBlankForm150();
+      this.handleEmptyPartnerSelect();
+    }
+    this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+  }
+
+  @Debounce(5)
+  getCostCenters(refObjectId) {
+    if (refObjectId) {
+      this.infoUnitService.getAllCostCenters(refObjectId);
+      this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
+      this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
+    } else {
+      this.costCenters1$ = of([]);
+      this.costCenters2$ = of([]);
+    }
   }
 
   getCategoryLabel(category) {
@@ -451,6 +514,56 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   selectPaymentMethod(method) {
     this.paymentMethod = method;
+    this.setPaymentMethod(this.paymentMethod);
+  }
+
+  setPaymentMethod(method) {
+    const bankAccountIdControl = this.formGroup100.controls.bankAccountId;
+    const cashBookIdControl = this.formGroup100.controls.cashBookId;
+    if (method) {
+      // TODO: change checking for 'accountNumber' when we would have 'paymentType' from API
+      if (method.accountNumber) {
+        bankAccountIdControl.patchValue(method.id);
+        cashBookIdControl.patchValue(null);
+      } else {
+        bankAccountIdControl.patchValue(null);
+        cashBookIdControl.patchValue(method.id);
+      }
+    } else {
+      bankAccountIdControl.patchValue(null);
+      cashBookIdControl.patchValue(null);
+    }
+  }
+
+  onChangeCost1(cost) {
+    this.cost1 = cost;
+  }
+
+  onChangeCost2(cost) {
+    this.cost2 = cost;
+  }
+
+  onChangeJECost1(cost) {
+    this.cost1JournalEntry = cost;
+  }
+
+  onChangeJECost2(cost) {
+    this.cost2JournalEntry = cost;
+  }
+
+  clearCostCenters() {
+    const costCenter1Id = this.formGroup100.controls.costCenter1Id;
+    const costCenter2Id = this.formGroup100.controls.costCenter2Id;
+    costCenter1Id.patchValue(null);
+    costCenter2Id.patchValue(null);
+    this.clearCostsValues();
+  }
+
+  clearCostsValues() {
+    this.cost1 = null;
+    this.cost2 = null;
+    this.cost1JournalEntry = null;
+    this.cost2JournalEntry = null;
   }
 
   getTotalNetto(netto) {
@@ -461,11 +574,15 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   onFocusOutPreRegistration() {
-    this.preRegistrationProceedBtn.focus();
+    if (this.preRegistrationProceedBtn) {
+      this.preRegistrationProceedBtn.focus();
+    }
   }
 
   onFocusOutDetailsRegistration() {
-    this.detailsRegistrationProceedBtn.focus();
+    if (this.detailsRegistrationProceedBtn) {
+      this.detailsRegistrationProceedBtn.focus();
+    }
   }
 
   checkValidation(form) {
@@ -483,49 +600,20 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }
   }
 
-  checkCategory(category) {
-    return category && category === 'OUTGOING_INVOICE';
+  isCategoryOutgoing(category) {
+    return this.infoUnitService.isCategoryOutgoing(category);
   }
 
   checkCreditor(category, debtor) {
-    return (!category && !debtor) || !this.checkCategory(category);
+    return (!category && !debtor) || !this.isCategoryOutgoing(category);
   }
 
-  handleUserRights(refObjectId) {
-    this.infoUnitPermissionsService.setUserPermissions(refObjectId);
-  }
-
-  handleMultipleUserRights(infoUnits) {
-    this.infoUnitPermissionsService.setLowestUserPermissions(infoUnits);
-  }
-
-  checkPreAscertainmentRights() {
-    return this.isMultipleForm ?
-      this.infoUnitPermissionsService.checkMultiplePreAscertainmentRights() : this.infoUnitPermissionsService.checkPreAscertainmentRights();
-  }
-
-  checkAscertainmentRights() {
-    return this.isMultipleForm ?
-      this.infoUnitPermissionsService.checkMultipleAscertainmentRights() : this.infoUnitPermissionsService.checkAscertainmentRights();
-  }
-
-  checkValidateRights() {
-    return this.isMultipleForm ?
-      this.infoUnitPermissionsService.checkMultipleValidateRights() : this.infoUnitPermissionsService.checkValidateRights();
-  }
-
-  checkPayRights() {
-    return this.isMultipleForm ?
-      this.infoUnitPermissionsService.checkMultiplePayRights() : this.infoUnitPermissionsService.checkPayRights();
-  }
-
-  checkApprovePaymentsRights() {
-    return this.isMultipleForm ?
-      this.infoUnitPermissionsService.checkMultipleApprovePaymentsRights() : this.infoUnitPermissionsService.checkApprovePaymentsRights();
-  }
-
-  checkRefObjectState() {
-    return this._infoUnit.refObjectId ? this.checkPreAscertainmentRights() : true;
+  handleUserRights(refObjectId, category) {
+    this.infoUnitPermissionsService.setUserPermissions(refObjectId, category);
+    this.hasAscertainmentRights = this.infoUnitPermissionsService.checkAscertainmentRights();
+    this.hasValidateRights = this.infoUnitPermissionsService.checkValidateRights();
+    this.hasApprovePaymentsRights = this.infoUnitPermissionsService.checkApprovePaymentsRights();
+    this.hasPayRights = this.infoUnitPermissionsService.checkPayRights();
   }
 
   ngOnDestroy() {

@@ -1,0 +1,40 @@
+<div class="row">
+  <div [formGroup]="formGroup" class="col-sm-6">
+    <mat-form-field class="full-width-field">
+      <input formControlName="name" matInput placeholder="Name*">
+    </mat-form-field>
+  </div>
+  <div class="col-sm-6 no-label-mt" *ngIf="!formGroup.controls.id.value">
+    <mat-radio-group
+      [(ngModel)]="isCostCenter1"
+      class="radio-group"
+      aria-label="Select an option"
+      color="primary">
+      <mat-radio-button [value]="true">Kostenstellen 1</mat-radio-button>
+      <mat-radio-button [value]="false">Kostenstellen 2</mat-radio-button>
+    </mat-radio-group>
+  </div>
+</div>
+
+<div class="form-buttons">
+  <button *ngIf="!formGroup.controls.id.value"
+          mat-raised-button
+          class="add-partner"
+          color="primary"
+          (click)="upsertCostCenter()"
+          [disabled]="!formGroup.valid">
+    Erstellen
+  </button>
+  <ng-container *ngIf="formGroup.controls.id.value">
+    <button mat-raised-button
+            color="primary"
+            (click)="upsertCostCenter()"
+            [disabled]="!formGroup.dirty || !formGroup.valid">
+      Speichern
+    </button>
+    <button mat-raised-button
+            (click)="resetForm()">
+      Abbrechen
+    </button>
+  </ng-container>
+</div>

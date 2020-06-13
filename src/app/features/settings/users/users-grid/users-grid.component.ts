@@ -9,12 +9,12 @@ import {MatSort, MatTableDataSource} from '@angular/material';
 export class UsersGridComponent implements OnInit {
 
   dataSource: any;
-  displayedColumns: string[];
   selectedRowIndex = -1;
+  displayedColumns = ['username', 'email', 'editColumn', 'deleteColumn'];
+  _canManageUsers = true;
 
   @Input() set users(users) {
     if (users) {
-      this.displayedColumns = ['username', 'email', 'editColumn', 'deleteColumn'];
       this.initTable(users);
     }
   }
@@ -26,6 +26,13 @@ export class UsersGridComponent implements OnInit {
       if (this.dataSource) {
         this.dataSource.filter = '';
       }
+    }
+  }
+
+  @Input() set canManageUsers(canManageUsers: boolean) {
+    if (!canManageUsers) {
+      this._canManageUsers = false;
+      this.displayedColumns = ['username', 'email'];
     }
   }
 

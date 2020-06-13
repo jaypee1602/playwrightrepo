@@ -13,6 +13,7 @@ import {UsersActions, UsersReducer, UsersState, UsersEffects, UsersSelectors} fr
 import {PaymentsActions, PaymentsReducer, PaymentsState, PaymentsEffects, PaymentsSelectors} from './payments';
 import {TransactionsActions, TransactionsReducer, TransactionsState, TransactionsEffects, TransactionsSelectors} from './transactions';
 import {CashBooksActions, CashBooksReducer, CashBooksState, CashBooksEffects, CashBooksSelectors} from './cashBooks';
+import {CostCentersActions, CostCentersReducer, CostCentersState, CostCentersEffects, CostCentersSelectors} from './costCenters';
 
 export interface EntityState {
   categories: CategoriesState;
@@ -24,6 +25,7 @@ export interface EntityState {
   payments: PaymentsState;
   transactions: TransactionsState;
   cashBooks: CashBooksState;
+  costCenters: CostCentersState;
 }
 
 export function EntityReducer(state: EntityState, action: Action) {
@@ -36,7 +38,8 @@ export function EntityReducer(state: EntityState, action: Action) {
     users: UsersReducer,
     payments: PaymentsReducer,
     transactions: TransactionsReducer,
-    cashBooks: CashBooksReducer
+    cashBooks: CashBooksReducer,
+    costCenters: CostCentersReducer
   })(state, action);
 }
 
@@ -49,7 +52,8 @@ export const EntityEffects = [
   UsersEffects,
   PaymentsEffects,
   TransactionsEffects,
-  CashBooksEffects
+  CashBooksEffects,
+  CostCentersEffects
 ];
 
 export const EntityActions = {
@@ -61,7 +65,8 @@ export const EntityActions = {
   UsersActions,
   PaymentsActions,
   TransactionsActions,
-  CashBooksActions
+  CashBooksActions,
+  CostCentersActions
 };
 
 export const getEntityState = createFeatureSelector<EntityState>('entity');
@@ -96,6 +101,19 @@ function tree(entities, id) {
   const node = entities[id];
   return node && {...node, children: node.children.map(id => tree(entities, id))};
 }
+
+// Totals
+export const getAcountsTotalsLoading = createSelector(getRefObjectsState, state => state.acountsTotalsLoading);
+export const getBalanceSheetItemsLoading = createSelector(getRefObjectsState, state => state.balanceSheetItemsTotalsLoading);
+export const getAccountTotals = createSelector(getRefObjectsState, state => state.accountTotals);
+export const getBalanceSheetTotals = createSelector(getRefObjectsState, state => state.balanceSheetTotals);
+export const getBalanceSheetTotalsByRefObjectId = createSelector(getBalanceSheetTotals,
+  (balanceSheetTotals, id) => balanceSheetTotals[id] ? balanceSheetTotals[id] : null
+);
+export const getAccountTotalsByRefObjectId = createSelector(getAccountTotals,
+  (accountTotals, id) => accountTotals[id] ? accountTotals[id] : null
+);
+
 
 // --- InfoUnits ---
 export const getInfoUnitsState = createSelector(getEntityState, (state: EntityState) => state.infoUnits);
@@ -147,9 +165,6 @@ export const getPaymentsState = createSelector(getEntityState, (state: EntitySta
 
 export const getPaymentsAll = createSelector(getPaymentsState, PaymentsSelectors.selectAll);
 export const getPaymentsIsLoading = createSelector(getPaymentsState, state => state.isLoading);
-export const getPaymentsNameExists = createSelector(getPaymentsAll,
-  (payments, {name, id}) => !!payments.find(payment => payment.name === name && payment.id !== id)
-);
 
 // --- Transactions ---
 export const getTransactionsState = createSelector(getEntityState, (state: EntityState) => state.transactions);
@@ -158,7 +173,7 @@ export const getTransactionsAll = createSelector(getTransactionsState, Transacti
 export const getTransactionsIsLoading = createSelector(getTransactionsState, state => state.isLoading);
 export const getPaging = createSelector(getTransactionsState, state => state.paging);
 
-// --- Users ---
+// --- CashBooks ---
 export const getCashBooksState = createSelector(getEntityState, (state: EntityState) => state.cashBooks);
 
 export const getCashBooksAll = createSelector(getCashBooksState, CashBooksSelectors.selectAll);
@@ -166,3 +181,18 @@ export const getCashBookById = createSelector(getCashBooksAll,
   (cashBooks, id) => cashBooks.find(cashBook => cashBook.id === id)
 );
 export const getCashBooksIsLoading = createSelector(getCashBooksState, state => state.isLoading);
+
+
+// --- CostCenters ---
+export const getCostCentersState = createSelector(getEntityState, (state: EntityState) => state.costCenters);
+
+export const getCostCentersIsLoading = createSelector(getCostCentersState, state => state.isLoading);
+export const getCostCentersAll = createSelector(getCostCentersState, CostCentersSelectors.selectAll);
+export const getCostCenters1byRefObjectId = createSelector(getCostCentersAll,
+  (costCenters, refObjectId) =>
+    costCenters.filter(costCenter => costCenter.refObjectId === refObjectId && costCenter.isCostCenter1)
+);
+export const getCostCenters2byRefObjectId = createSelector(getCostCentersAll,
+  (costCenters, refObjectId) =>
+    costCenters.filter(costCenter => costCenter.refObjectId === refObjectId && !costCenter.isCostCenter1)
+);

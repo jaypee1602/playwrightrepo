@@ -20,6 +20,7 @@ export class CategoriesSelectContainer implements OnInit {
   @Input() horizontalFields: boolean;
   @Input() onlyCategory: boolean;
   @Input() floatLabel: FloatLabelType;
+  @Input() isEmptyValue: boolean;
   @Input() title: string;
   @Input() multiple: boolean;
   @Input() openChanges: Subject<any>;
@@ -30,7 +31,7 @@ export class CategoriesSelectContainer implements OnInit {
     }
   }
 
-  @Output() onSelectCategory = new EventEmitter<Category[]>();
+  @Output() onSelectCategory = new EventEmitter<Category>();
   @Output() onSelectSubCategory = new EventEmitter<Category>();
 
   categories$: Observable<Category[]>;

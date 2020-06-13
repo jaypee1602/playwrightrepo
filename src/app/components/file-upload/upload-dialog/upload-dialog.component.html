@@ -2,6 +2,7 @@
 <div mat-dialog-content class="text-left">
 
   <do-categories-select-container
+    [isEmptyValue]="true"
     (onSelectCategory)="onSelectCategory($event)"
     (onSelectSubCategory)="onSelectSubCategory($event)"
   ></do-categories-select-container>
@@ -22,6 +23,7 @@
 
   <div [matTooltip]="!(paid && !!selectedRefObject) ? 'Um es zu aktivieren, wähle \'Bezugsobject\' und aktiviere das \'bezahlt': ''">
     <do-payment-method-select-container
+      [displayCashBooks]="true"
       (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
       [disabled]="!(paid && !!selectedRefObject)"
     ></do-payment-method-select-container>
@@ -33,7 +35,13 @@
       <mat-icon>cloud_upload</mat-icon>
       Dateien auswählen
     </button>
-    <input type="file" (change)="onSelectFiles($event.target.files)" #fileInput multiple>
+    <input
+      #fileInput
+      type="file"
+      multiple
+      accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
+      (change)="onSelectFiles($event.target.files)"
+    >
     <div class="file-names">
       <div *ngFor="let file of files" title="{{file.name}}">
         {{file.name}}

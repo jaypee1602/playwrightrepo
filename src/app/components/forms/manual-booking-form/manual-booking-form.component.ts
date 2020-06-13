@@ -1,6 +1,6 @@
 import {Component, Input, OnInit, EventEmitter, Output, OnDestroy} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {JournalEntry, Position, Account} from '@app/core/models';
+import {JournalEntry, Position, Account, CostCenter} from '@app/core/models';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {DATE_FORMATS} from '@app/constants';
@@ -55,6 +55,9 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
   @Input()
   isTesting = false;
 
+  @Input() costCenters1: CostCenter[] = [];
+  @Input() costCenters2: CostCenter[] = [];
+
   @Output()
   addJournalEntry = new EventEmitter<JournalEntry>();
 
@@ -77,6 +80,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
 
   createInitialForm() {
     this.bookingFormGroup = this.fb.group({
+      documentDate: [null, Validators.required],
       konto: [null, Validators.required],
       gegenKonto: [null, Validators.required],
       netto: [null, Validators.required],
@@ -86,16 +90,10 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       bookingNote2: [null],
       currency: ['EUR'],
       taxRate: [null],
-      date: [null],
       credit: [false],
-      cost1: this.fb.group({
-        id: [null],
-        name: [null]
-      }),
-      cost2: this.fb.group({
-        id: [null],
-        name: [null]
-      }),
+      costCenter1Id: [null],
+      costCenter2Id: [null],
+      preliminaryVatReturnDate: [null, Validators.required],
     });
   }
 
@@ -123,57 +121,60 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       taxRate,
       konto,
       gegenKonto,
-      cost1,
-      cost2,
+      costCenter1Id,
+      costCenter2Id,
       serviceDateStart,
       serviceDateEnd,
-      date,
+      documentDate,
       currency,
       bookingNote1,
-      bookingNote2
+      bookingNote2,
+      preliminaryVatReturnDate
     } = this.bookingFormGroup.value;
 
     const debitPositions: Position[] = [];
     const creditPositions: Position[] = [];
 
     const baseObject = {
-      serviceDateStart: serviceDateStart.format('YYYY-MM-DD'),
-      serviceDateEnd: serviceDateEnd ? serviceDateEnd.format('YYYY-MM-DD') : null,
       bookingNote1,
       bookingNote2
     };
 
     if (credit) {
-      debitPositions.push({ ...baseObject, account: gegenKonto, amount: taxRate ? netto + this.summ.ust : netto } as Position);
-      creditPositions.push({ ...baseObject, account: konto, amount: netto, } as Position);
+      debitPositions.push({ ...baseObject, bookingAccountId: gegenKonto, amount: taxRate ? netto + this.summ.ust : netto } as Position);
+      creditPositions.push({ ...baseObject, bookingAccountId: konto, amount: netto, } as Position);
 
       if (taxRate) {
         creditPositions.push({
           ...baseObject,
-          account: this.taxList.find(tax => tax.rate === taxRate).account,
+          bookingAccountId: this.taxList.find(tax => tax.rate === taxRate).account,
           amount: +this.summ.ust.toFixed(2),
         } as Position);
       }
     } else {
-      debitPositions.push({ ...baseObject, account: konto, amount: netto, } as Position);
-      creditPositions.push({ ...baseObject, account: gegenKonto, amount: taxRate ? netto + this.summ.ust : netto } as Position);
+      debitPositions.push({ ...baseObject, bookingAccountId: konto, amount: netto, } as Position);
+      creditPositions.push({ ...baseObject, bookingAccountId: gegenKonto, amount: taxRate ? netto + this.summ.ust : netto } as Position);
 
       if (taxRate) {
         debitPositions.push({
           ...baseObject,
-          account: this.taxList.find(tax => tax.rate === taxRate).account,
+          bookingAccountId: this.taxList.find(tax => tax.rate === taxRate).account,
           amount: +this.summ.ust.toFixed(2),
         } as Position);
       }
     }
 
     this.addJournalEntry.emit({
-      bookingDate: date ? date.format('YYYY-MM-DD') : null,
-      costCenter1Id: cost1.id,
-      costCenter2Id: cost2.id,
+      documentDate: documentDate.format('YYYY-MM-DD'),
+      serviceDateStart: serviceDateStart.format('YYYY-MM-DD'),
+      serviceDateEnd: serviceDateEnd ? serviceDateEnd.format('YYYY-MM-DD') : null,
+      preliminaryVatReturnDate,
+      costCenter1Id,
+      costCenter2Id,
       currency,
       debitPositions,
       creditPositions,
+      sourceType: 'MANUAL_BOOKING'
     } as JournalEntry);
 
     this.clearDates();

@@ -65,7 +65,7 @@ describe('AccountsSelectComponent', () => {
       accountNumber: [null, Validators.max(1000)],
     }));
     spectator.setInput('accounts', accounts);
-    spectator.setInput('selectedAccountNumber', 123);
+    spectator.setInput('selectedAccountId', 123);
 
     const fixture = spectator.fixture;
     const inputElement = fixture.debugElement.query(By.css('input'));

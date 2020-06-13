@@ -1,16 +1,17 @@
 import {Component, EventEmitter, Input, Output, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {Category, PaymentAccount, RefObject} from '@app/core/models';
+import {Category, PaymentAccount, RefObject, CostCenter} from '@app/core/models';
 
 @Component({
   selector: 'do-pre-registration-form',
   templateUrl: './pre-registration-form.component.html',
-  styleUrls: ['./pre-registration-form.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PreRegistrationFormComponent implements OnInit {
 
   @Input() formGroup: FormGroup;
+  @Input() costCenters1: CostCenter[] = [];
+  @Input() costCenters2: CostCenter[] = [];
 
   @Output() onChangeCost1 = new EventEmitter<any>();
   @Output() onChangeCost2 = new EventEmitter<any>();
@@ -37,15 +38,11 @@ export class PreRegistrationFormComponent implements OnInit {
   }
 
   onSelectPaymentAccount(account) {
-    if (account) {
-      this.setValue('paymentAccountId', account.id);
-      this.onSelectPaymentMethod.emit(account);
-    }
+    this.onSelectPaymentMethod.emit(account);
   }
 
   selectRefObject(refObject) {
     if (refObject) {
-      this.setValue('refObjectId', refObject.id);
       this.onSelectRefObject.emit(refObject);
     }
   }
@@ -53,6 +50,18 @@ export class PreRegistrationFormComponent implements OnInit {
   setRefObjectState(state) {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => this.formGroup.controls.refObjectId[state](), 40);
+  }
+
+  changePaid(paidValue) {
+    this.setValue('paid', paidValue);
+    if (!paidValue) {
+      this.clearPaymentIds();
+    }
+  }
+
+  clearPaymentIds() {
+    this.setValue('bankAccountId', null);
+    this.setValue('cashBookId', null);
   }
 
   focusOutPaidCheckbox() {

@@ -38,7 +38,6 @@ describe('UsersGridComponent', () => {
 
     spectator.setInput('users', null);
 
-    expect(component.displayedColumns).toBeUndefined();
     expect(component.dataSource).toBeUndefined();
   });
 

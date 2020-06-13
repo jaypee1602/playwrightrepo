@@ -4,7 +4,6 @@ exports[`RefObjectSelectComponent should match snapshot with known type 1`] = `n
 
 exports[`RefObjectSelectComponent should match snapshot without params 1`] = `
 <do-ref-object-select
-  _refObjects={[Function Array]}
   allowUnInited="false"
   confirmDialogService={[Function Object]}
   filterSelectNames={[Function Object]}
@@ -19,14 +18,14 @@ exports[`RefObjectSelectComponent should match snapshot without params 1`] = `
 
 exports[`RefObjectSelectComponent should see select options 1`] = `
 <do-ref-object-select
-  _refObjects={[Function Array]}
-  _selectedId={[Function Number]}
   allowUnInited={[Function Boolean]}
   confirmDialogService={[Function Object]}
   filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
   onSelectRefObject={[Function EventEmitter]}
+  refObjects={[Function Array]}
   select={[Function MatSelect]}
+  selectedId={[Function Number]}
 >
   <div
     class="ng-valid ng-touched ng-dirty"

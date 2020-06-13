@@ -21,9 +21,11 @@ export interface InformationUnit {
   creditorId: null;
   debtorId: null;
   txInfoUnitMatchings: TxInfoUnitMatchings[];
-  paymentAccountId: number;
+  bankAccountId: number;
+  cashBookId: number;
   statusChanges?: any[];
-
+  costCenter1Id: number;
+  costCenter2Id: number;
   [propName: string]: any;
 }
 
@@ -54,7 +56,8 @@ export function generateMockInfoUnits(): InformationUnit[] {
     creditorId: null,
     debtorId: null,
     txInfoUnitMatchings: [],
-    paymentAccountId: null,
+    bankAccountId: null,
+    cashBookId: null,
     statusChanges: [{
       id: 237,
       uuid: 'f133a11a-ceca-402b-9f58-0e1dcea5711d',
@@ -68,6 +71,8 @@ export function generateMockInfoUnits(): InformationUnit[] {
       note: 'FILE_CREATED',
       informationUnitId: 236
     }],
+    costCenter1Id: null,
+    costCenter2Id: null,
     processingUserIds: []
   }, {
     id: 1,
@@ -95,7 +100,8 @@ export function generateMockInfoUnits(): InformationUnit[] {
     creditorId: null,
     debtorId: null,
     txInfoUnitMatchings: [],
-    paymentAccountId: null,
+    bankAccountId: null,
+    cashBookId: null,
     statusChanges: [{
       id: 237,
       uuid: 'f133a11a-ceca-402b-9f58-0e1dcea5711d',
@@ -109,6 +115,8 @@ export function generateMockInfoUnits(): InformationUnit[] {
       note: 'FILE_CREATED',
       informationUnitId: 236
     }],
+    costCenter1Id: null,
+    costCenter2Id: null,
     processingUserIds: []
   }];
 }
@@ -140,7 +148,8 @@ export function generateMockInfoUnit(): InformationUnit {
     creditorId: null,
     debtorId: null,
     txInfoUnitMatchings: [],
-    paymentAccountId: null,
+    bankAccountId: null,
+    cashBookId: null,
     statusChanges: [{
       id: 237,
       uuid: 'f133a11a-ceca-402b-9f58-0e1dcea5711d',
@@ -154,6 +163,8 @@ export function generateMockInfoUnit(): InformationUnit {
       note: 'FILE_CREATED',
       informationUnitId: 236
     }],
+    costCenter1Id: null,
+    costCenter2Id: null,
     processingUserIds: []
   };
 }

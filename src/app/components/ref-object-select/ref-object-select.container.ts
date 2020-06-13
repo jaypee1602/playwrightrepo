@@ -1,21 +1,25 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {RefObject} from '@app/core/models';
 import {Store} from '@ngrx/store';
-import {Observable, Subject} from 'rxjs';
+import {Observable, Subject, Subscription} from 'rxjs';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {FloatLabelType} from '@angular/material';
 import {getRefObjectsAll, getRefObjectsLoading} from '@app/core/entities';
 import {RefObjectsState} from '@app/core/entities/refObjects';
+import {StoreService} from '@app/core/services';
 
 @Component({
   selector: 'do-ref-object-select-container',
   templateUrl: './ref-object-select.container.html'
 })
-export class RefObjectSelectContainer implements OnInit {
+export class RefObjectSelectContainer implements OnInit, OnDestroy {
 
-  refObjects$: Observable<RefObject[]>;
   isLoading$: Observable<boolean>;
   _formGroup: FormGroup;
+  _refObjects: RefObject[] = [];
+
+  private subscription: Subscription = new Subscription();
+  private storedRefObjectKey = 'lastUsedRefObjectId';
 
   @Input() allowUnInited = false;
   @Input() selectedId: number | string;
@@ -24,6 +28,7 @@ export class RefObjectSelectContainer implements OnInit {
   @Input() multiple: boolean;
   @Input() title: string;
   @Input() openChanges: Subject<any>;
+  @Input() autoSelectLastUsed: boolean;
 
   @Output() onSelectRefObject = new EventEmitter<RefObject>();
 
@@ -35,9 +40,16 @@ export class RefObjectSelectContainer implements OnInit {
 
   constructor(
     private store: Store<RefObjectsState>,
+    private storeService: StoreService,
     private fb: FormBuilder
   ) {
-    this.refObjects$ = this.store.select(getRefObjectsAll);
+    const refObjectsSubscription = this.store.select(getRefObjectsAll)
+      .subscribe(refObjects => {
+        this._refObjects = refObjects;
+        this.tryToDetectLastSelected();
+      });
+
+    this.subscription.add(refObjectsSubscription);
     this.isLoading$ = this.store.select(getRefObjectsLoading);
     this._formGroup = this.fb.group({
       refObjectId: ['']
@@ -45,6 +57,33 @@ export class RefObjectSelectContainer implements OnInit {
   }
 
   ngOnInit() {
+    this.tryToDetectLastSelected();
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
+  }
+
+  handleSelectRefObject(event) {
+    if (this.autoSelectLastUsed) {
+      this.storeService.persist(this.storedRefObjectKey, event.id);
+    }
+
+    this.onSelectRefObject.emit(event);
+  }
+
+  private tryToDetectLastSelected() {
+    if (this.autoSelectLastUsed && this._refObjects) {
+      const lastId: number = +this.storeService.getPersisted(this.storedRefObjectKey);
+      const lastRefObject = this._refObjects.find(refObject => refObject.id === lastId);
+
+      if (lastRefObject) {
+        setTimeout(() => {
+          this.selectedId = lastRefObject.id;
+          this.onSelectRefObject.emit(lastRefObject);
+        }, 20);
+      }
+    }
   }
 
 }

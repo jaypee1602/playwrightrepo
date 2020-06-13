@@ -1,15 +1,14 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable, Subject, Subscription} from 'rxjs';
+import {Subject, Subscription} from 'rxjs';
 import {
   getInfoUnitsAll,
   getPaymentsAll,
-  getRefObjectsAll,
   getTransactionsAll
 } from '@app/core/entities';
 import * as actions from '../bank-accounting.actions';
-import {InformationUnit, RefObject, Transaction} from '@app/core/models';
+import {InformationUnit, Transaction} from '@app/core/models';
 
 @Component({
   selector: 'do-matching',
@@ -20,7 +19,6 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   informationUnits: InformationUnit[];
   filteredInformationUnits: InformationUnit[];
-  refObjects$: Observable<RefObject[]>;
   categoriesFilterList = [];
   filterInfoUnitsValues: object;
   selectedFilterCategory = '';
@@ -38,7 +36,6 @@ export class MatchingComponent implements OnInit, OnDestroy {
     private store: Store<State>
   ) {
     this.store.dispatch(actions.loadInformationUnits());
-    this.refObjects$ = this.store.select(getRefObjectsAll);
     const infoUnitSubscription = this.store.select(getInfoUnitsAll).subscribe(infoUnits => {
       if (infoUnits.length) {
         this.informationUnits = infoUnits.filter(infoUnit => !infoUnit.txInfoUnitMatchings.length);
@@ -110,7 +107,8 @@ export class MatchingComponent implements OnInit, OnDestroy {
     setTimeout(() => this.transactionIds = transactionIds, 10);
   }
 
-  onSelectInfoUnits(infoUnitIds) {
+  onSelectInfoUnits(infoUnits) {
+    const infoUnitIds = infoUnits.map(item => item.id);
     // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
     setTimeout(() => this.infoUnitIds = infoUnitIds, 10);
   }

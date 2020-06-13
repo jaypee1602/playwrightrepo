@@ -6,6 +6,7 @@ import {startWith, switchMap} from 'rxjs/operators';
 import {getUsersNameExists} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+import {EMAIL_PATTERN} from '@app/constants';
 
 @Component({
   selector: 'do-upsert-user',
@@ -22,7 +23,7 @@ export class UpsertUserComponent implements OnInit, OnDestroy {
 
   private subscription: Subscription = new Subscription();
 
-  @Input() isLoading: boolean;
+  @Input() isLoadingUsers: boolean;
 
   @Input() set user(user: User) {
     this.formGroup.reset();
@@ -42,7 +43,7 @@ export class UpsertUserComponent implements OnInit, OnDestroy {
   }
 
   @Output() onUpsertUser = new EventEmitter<User>();
-  @Output() onResetForm = new EventEmitter<User>();
+  @Output() onResetForm = new EventEmitter();
 
   constructor(
     private fb: FormBuilder,
@@ -52,7 +53,7 @@ export class UpsertUserComponent implements OnInit, OnDestroy {
       id: [''],
       username: ['', Validators.required],
       password: ['', Validators.required],
-      email: ['', Validators.required],
+      email: ['', [Validators.required, Validators.pattern(EMAIL_PATTERN)]],
       copyRightsFromUserWithId: ['']
     });
 
@@ -66,6 +67,10 @@ export class UpsertUserComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
+  }
+
+  get email() {
+    return this.formGroup.get('email');
   }
 
   upsertUser() {

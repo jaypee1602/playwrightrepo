@@ -1,6 +1,7 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {MatSort, MatTableDataSource} from '@angular/material';
 import {SelectionModel} from '@angular/cdk/collections';
+import {Subject} from 'rxjs';
 
 @Component({
   selector: 'do-payment-grid',
@@ -31,6 +32,12 @@ export class PaymentsGridComponent implements OnInit {
     }
   }
 
+  @Input() set clearSelection(clearSelection: Subject<any>) {
+    if (clearSelection) {
+      clearSelection.subscribe(() => this.selection.clear());
+    }
+  }
+
   @Input() set isSelection(isSelection: boolean) {
     if (isSelection) {
       this._isSelection = true;
@@ -38,9 +45,7 @@ export class PaymentsGridComponent implements OnInit {
     }
   }
 
-  @Output() onSelectPaymentForEdit = new EventEmitter<any>();
   @Output() onSelectPayment = new EventEmitter();
-  @Output() onDeletePayment = new EventEmitter<any>();
 
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
@@ -64,12 +69,7 @@ export class PaymentsGridComponent implements OnInit {
   }
 
   onSelect(payment) {
-    this.onSelectPaymentForEdit.emit(payment);
     this.selectedRowIndex = payment.id;
-  }
-
-  deletePayment(payment) {
-    this.onDeletePayment.emit(payment.id);
   }
 
 }

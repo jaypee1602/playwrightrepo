@@ -4,7 +4,9 @@
       <div class="col-sm-3">
         <do-ref-object-select-container
           (onSelectRefObject)="onSelectRefObject($event)"
-          allowUnInited="true">
+          allowUnInited="true"
+          autoSelectLastUsed="true"
+        >
         </do-ref-object-select-container>
       </div>
       <button mat-raised-button class="button-ml" (click)="openDialog()" [disabled]="!refObjectId || loadingBankData">
@@ -28,9 +30,7 @@
           class="table-component"
           *ngIf="!(isLoading$ | async) && payments.length && !loadingBankData"
           [payments]="payments"
-          [filter]="filterPaymentsValue"
-          (onSelectPaymentForEdit)="onSelectPaymentForEdit($event)"
-          (onDeletePayment)="onDeletePayment($event)">
+          [filter]="filterPaymentsValue">
         </do-payment-grid>
         <mat-spinner *ngIf="(isLoading$ | async) || loadingBankData" [diameter]="40" class="centered-spinner"></mat-spinner>
         <div *ngIf="!(isLoading$ | async) && !payments.length && !loadingBankData">

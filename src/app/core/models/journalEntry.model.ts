@@ -1,12 +1,18 @@
 import {Position} from './position.model';
 
+export type JournalEntrySourceType = 'MANUAL_BOOKING' | 'UPV' | 'UPV_SCHEDULED_PAYMENTS';
+
 export interface JournalEntry {
   currency: string;
   debitPositions: Position[];
   creditPositions: Position[];
-  bookingDate?: string;
   costCenter1Id: number;
   costCenter2Id: number;
+  documentDate?: string;
+  preliminaryVatReturnDate?: string,
+  serviceDateStart?: string;
+  serviceDateEnd?: string;
+  sourceType?: JournalEntrySourceType;
   uuid?: string;
   id?: number;
   created?: string;
@@ -21,40 +27,19 @@ export function generateMockJournalEntry(): JournalEntry {
     uuid: 'c82d471e-0bca-4afd-b406-785e23645abc',
     created: '2019-10-28T10:37:04Z',
     updated: null,
-    bookingDate: null,
+    documentDate: null,
     costCenter1Id: null,
     costCenter2Id: null,
+    serviceDateStart: '2019-08-30',
+    serviceDateEnd: null,
     debitPositions: [{
       id: 276,
       uuid: '496e67b7-335e-430e-a628-9c5b73488dea',
       created: '2019-10-28T10:37:04Z',
       updated: null,
       credit: false,
-      account: {
-        id: 274,
-        uuid: 'a8ae5190-1987-476e-affa-d95ab4ba4c62',
-        created: '2019-10-28T10:37:04Z',
-        updated: null,
-        name: 'test3',
-        accountNumber: 1600,
-        aliasName: null,
-        aliasAccountNumber: null,
-        automatic: null,
-        upvAccount: null,
-        upvAlias: null,
-        balanceSheetItem: {
-          name: 'FaLL',
-          accounts: [],
-          refObjectId: 269,
-          id: 271,
-          uuid: '4da849f4-d8b1-4145-9aaa-076b0fc86520',
-          created: '2019-10-28T10:37:04Z',
-          updated: null
-        }
-      },
+      bookingAccountId: 100,
       amount: 100,
-      serviceDateStart: '2019-08-30',
-      serviceDateEnd: null,
       bookingNote1: null,
       bookingNote2: null,
       value: -100
@@ -64,31 +49,8 @@ export function generateMockJournalEntry(): JournalEntry {
       created: '2019-10-28T10:37:04Z',
       updated: null,
       credit: false,
-      account: {
-        id: 273,
-        uuid: 'e446c788-e47b-483a-a9e6-14082ed71551',
-        created: '2019-10-28T10:37:04Z',
-        updated: null,
-        name: 'test2',
-        accountNumber: 2601,
-        aliasName: null,
-        aliasAccountNumber: null,
-        automatic: null,
-        upvAccount: null,
-        upvAlias: null,
-        balanceSheetItem: {
-          name: 'FaLL',
-          accounts: [],
-          refObjectId: 269,
-          id: 271,
-          uuid: '4da849f4-d8b1-4145-9aaa-076b0fc86520',
-          created: '2019-10-28T10:37:04Z',
-          updated: null
-        }
-      },
+      bookingAccountId: 1020,
       amount: 19,
-      serviceDateStart: '2019-08-30',
-      serviceDateEnd: null,
       bookingNote1: null,
       bookingNote2: null,
       value: -19
@@ -99,31 +61,8 @@ export function generateMockJournalEntry(): JournalEntry {
       created: '2019-10-28T10:37:04Z',
       updated: null,
       credit: true,
-      account: {
-        id: 272,
-        uuid: '242ff507-70ac-4d7c-9571-0a011926df2e',
-        created: '2019-10-28T10:37:04Z',
-        updated: null,
-        name: 'test1',
-        accountNumber: 70001,
-        aliasName: null,
-        aliasAccountNumber: null,
-        automatic: null,
-        upvAccount: null,
-        upvAlias: null,
-        balanceSheetItem: {
-          name: 'FaLL',
-          accounts: [],
-          refObjectId: 269,
-          id: 271,
-          uuid: '4da849f4-d8b1-4145-9aaa-076b0fc86520',
-          created: '2019-10-28T10:37:04Z',
-          updated: null
-        }
-      },
+      bookingAccountId: 100,
       amount: 119,
-      serviceDateStart: '2019-08-30',
-      serviceDateEnd: null,
       bookingNote1: null,
       bookingNote2: null,
       value: 119
@@ -141,40 +80,19 @@ export function generateMockJournalEntries(): JournalEntry[] {
       uuid: 'c82d471e-0bca-4afd-b406-785e23645abc',
       created: '2019-10-28T10:37:04Z',
       updated: null,
-      bookingDate: null,
+      documentDate: null,
       costCenter1Id: null,
       costCenter2Id: null,
+      serviceDateStart: '2019-08-30',
+      serviceDateEnd: null,
       debitPositions: [{
         id: 276,
         uuid: '496e67b7-335e-430e-a628-9c5b73488dea',
         created: '2019-10-28T10:37:04Z',
         updated: null,
         credit: false,
-        account: {
-          id: 274,
-          uuid: 'a8ae5190-1987-476e-affa-d95ab4ba4c62',
-          created: '2019-10-28T10:37:04Z',
-          updated: null,
-          name: 'test3',
-          accountNumber: 1600,
-          aliasName: null,
-          aliasAccountNumber: null,
-          automatic: null,
-          upvAccount: null,
-          upvAlias: null,
-          balanceSheetItem: {
-            name: 'FaLL',
-            accounts: [],
-            refObjectId: 269,
-            id: 271,
-            uuid: '4da849f4-d8b1-4145-9aaa-076b0fc86520',
-            created: '2019-10-28T10:37:04Z',
-            updated: null
-          }
-        },
+        bookingAccountId: 100,
         amount: 100,
-        serviceDateStart: '2019-08-30',
-        serviceDateEnd: null,
         bookingNote1: null,
         bookingNote2: null,
         value: -100
@@ -184,31 +102,8 @@ export function generateMockJournalEntries(): JournalEntry[] {
         created: '2019-10-28T10:37:04Z',
         updated: null,
         credit: false,
-        account: {
-          id: 273,
-          uuid: 'e446c788-e47b-483a-a9e6-14082ed71551',
-          created: '2019-10-28T10:37:04Z',
-          updated: null,
-          name: 'test2',
-          accountNumber: 2601,
-          aliasName: null,
-          aliasAccountNumber: null,
-          automatic: null,
-          upvAccount: null,
-          upvAlias: null,
-          balanceSheetItem: {
-            name: 'FaLL',
-            accounts: [],
-            refObjectId: 269,
-            id: 271,
-            uuid: '4da849f4-d8b1-4145-9aaa-076b0fc86520',
-            created: '2019-10-28T10:37:04Z',
-            updated: null
-          }
-        },
+        bookingAccountId: 1020,
         amount: 19,
-        serviceDateStart: '2019-08-30',
-        serviceDateEnd: null,
         bookingNote1: null,
         bookingNote2: null,
         value: -19
@@ -219,31 +114,8 @@ export function generateMockJournalEntries(): JournalEntry[] {
         created: '2019-10-28T10:37:04Z',
         updated: null,
         credit: true,
-        account: {
-          id: 272,
-          uuid: '242ff507-70ac-4d7c-9571-0a011926df2e',
-          created: '2019-10-28T10:37:04Z',
-          updated: null,
-          name: 'test1',
-          accountNumber: 70001,
-          aliasName: null,
-          aliasAccountNumber: null,
-          automatic: null,
-          upvAccount: null,
-          upvAlias: null,
-          balanceSheetItem: {
-            name: 'FaLL',
-            accounts: [],
-            refObjectId: 269,
-            id: 271,
-            uuid: '4da849f4-d8b1-4145-9aaa-076b0fc86520',
-            created: '2019-10-28T10:37:04Z',
-            updated: null
-          }
-        },
+        bookingAccountId: 100,
         amount: 119,
-        serviceDateStart: '2019-08-30',
-        serviceDateEnd: null,
         bookingNote1: null,
         bookingNote2: null,
         value: 119
@@ -257,40 +129,19 @@ export function generateMockJournalEntries(): JournalEntry[] {
       uuid: 'c82d471e-0bca-4afd-b406-785e23645abc',
       created: '2019-10-28T10:37:04Z',
       updated: null,
-      bookingDate: null,
+      documentDate: null,
       costCenter1Id: null,
       costCenter2Id: null,
+      serviceDateStart: '2019-08-30',
+      serviceDateEnd: null,
       debitPositions: [{
         id: 276,
         uuid: '496e67b7-335e-430e-a628-9c5b73488dea',
         created: '2019-10-28T10:37:04Z',
         updated: null,
         credit: false,
-        account: {
-          id: 274,
-          uuid: 'a8ae5190-1987-476e-affa-d95ab4ba4c62',
-          created: '2019-10-28T10:37:04Z',
-          updated: null,
-          name: 'test3',
-          accountNumber: 1600,
-          aliasName: null,
-          aliasAccountNumber: null,
-          automatic: null,
-          upvAccount: null,
-          upvAlias: null,
-          balanceSheetItem: {
-            name: 'FaLL',
-            accounts: [],
-            refObjectId: 269,
-            id: 271,
-            uuid: '4da849f4-d8b1-4145-9aaa-076b0fc86520',
-            created: '2019-10-28T10:37:04Z',
-            updated: null
-          }
-        },
+        bookingAccountId: 1200,
         amount: 100,
-        serviceDateStart: '2019-08-30',
-        serviceDateEnd: null,
         bookingNote1: null,
         bookingNote2: null,
         value: -100
@@ -300,31 +151,8 @@ export function generateMockJournalEntries(): JournalEntry[] {
         created: '2019-10-28T10:37:04Z',
         updated: null,
         credit: false,
-        account: {
-          id: 273,
-          uuid: 'e446c788-e47b-483a-a9e6-14082ed71551',
-          created: '2019-10-28T10:37:04Z',
-          updated: null,
-          name: 'test2',
-          accountNumber: 2601,
-          aliasName: null,
-          aliasAccountNumber: null,
-          automatic: null,
-          upvAccount: null,
-          upvAlias: null,
-          balanceSheetItem: {
-            name: 'FaLL',
-            accounts: [],
-            refObjectId: 269,
-            id: 271,
-            uuid: '4da849f4-d8b1-4145-9aaa-076b0fc86520',
-            created: '2019-10-28T10:37:04Z',
-            updated: null
-          }
-        },
+        bookingAccountId: 1200,
         amount: 19,
-        serviceDateStart: '2019-08-30',
-        serviceDateEnd: null,
         bookingNote1: null,
         bookingNote2: null,
         value: -19
@@ -335,31 +163,8 @@ export function generateMockJournalEntries(): JournalEntry[] {
         created: '2019-10-28T10:37:04Z',
         updated: null,
         credit: true,
-        account: {
-          id: 272,
-          uuid: '242ff507-70ac-4d7c-9571-0a011926df2e',
-          created: '2019-10-28T10:37:04Z',
-          updated: null,
-          name: 'test1',
-          accountNumber: 70001,
-          aliasName: null,
-          aliasAccountNumber: null,
-          automatic: null,
-          upvAccount: null,
-          upvAlias: null,
-          balanceSheetItem: {
-            name: 'FaLL',
-            accounts: [],
-            refObjectId: 269,
-            id: 271,
-            uuid: '4da849f4-d8b1-4145-9aaa-076b0fc86520',
-            created: '2019-10-28T10:37:04Z',
-            updated: null
-          }
-        },
+        bookingAccountId: 100,
         amount: 119,
-        serviceDateStart: '2019-08-30',
-        serviceDateEnd: null,
         bookingNote1: null,
         bookingNote2: null,
         value: 119

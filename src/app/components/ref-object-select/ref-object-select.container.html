@@ -1,9 +1,9 @@
 <do-ref-object-select
-  [refObjects]="refObjects$ | async"
+  [refObjects]="_refObjects"
   [isLoading]="isLoading$ | async"
   [selectedId]="selectedId"
   [allowUnInited]="allowUnInited"
-  (onSelectRefObject)="onSelectRefObject.emit($event)"
+  (onSelectRefObject)="handleSelectRefObject($event)"
   [floatLabel]="floatLabel"
   [multiple]="multiple"
   [title]="title"

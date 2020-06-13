@@ -18,7 +18,23 @@ export class UtilsService {
   }
 
   /**
-   * Converts a date to 'M/d/yy' format
+   * Converts a date string to Date object
+   * @@param dateString - ISO date string in a 'YYYY-MM-DD' format
+   */
+  dateStringToObject(dateString: string): Date {
+    return moment(dateString, 'YYYY-MM-DD').toDate();
+  }
+
+  /**
+   * Converts a date to 'YYYY-MM-DD' format
+   * @param date - Date object
+   */
+  dateToString(date: Date): string {
+    return moment(date).format('YYYY-MM-DD');
+  }
+
+  /**
+   * Converts a date to 'YYY-MM-DDTHH:mm:ssZ' format
    * @param dateString - ISO date string
    */
   stringToDateFormatter(dateString: string): string {
@@ -46,10 +62,49 @@ export class UtilsService {
   }
 
   /**
+   * Get day string from date object
+   * @param date - date Object
+   */
+  stringifyDateToDayOnly(date: Date): string {
+    return moment(date).format('DD');
+  }
+
+  /**
+   * Get day string from date object
+   * @param date - date Object
+   */
+  stringifyDateToDayAndMonth(date: Date): string {
+    return moment(date).format('MM-DD');
+  }
+
+  /**
+   * Get month string from date object
+   * @param date - date Object
+   */
+  stringifyDateToMonth(date: Date): string {
+    return moment(date).format('MMMM');
+  }
+
+  /**
    * Converts a date to the string representation
    */
   today(): Date {
     return moment().startOf('day').toDate();
+  }
+
+  /**
+   * Returns Date for the beggining of the current year
+   */
+  startOfYear(): Date {
+    return moment().startOf('day').startOf('year').toDate();
+  }
+
+  /**
+   * Switch date to an end of a month
+   * @param date - date Object
+   */
+  dateToEndOfMonth(date: Date): Date {
+    return moment(date).endOf('month').toDate();
   }
 
   getRefObjectName(id, refObjects) {

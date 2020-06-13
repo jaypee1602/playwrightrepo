@@ -15,13 +15,12 @@ import {
 } from './unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
-import {Account, RefObject} from '@app/core/models';
+import {Account} from '@app/core/models';
 import {
   getBookingAccounts,
   getCreditorsAll, getDebtorsAll,
   getInfoUnitIsBumped,
-  getRefObjectsAccountsLoading,
-  getRefObjectsAll
+  getRefObjectsAccountsLoading
 } from '@app/core/entities';
 import {CreditorsActions} from '@app/core/entities/creditors';
 import {DebtorsActions} from '@app/core/entities/debtors';
@@ -34,7 +33,6 @@ import {canUpload} from '@app/core/store/user';
 })
 export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
-  refObjects$: Observable<RefObject[]>;
   isLoading$: Observable<boolean>;
   isBumped$: Observable<boolean>;
   canUpload$: Observable<boolean>;
@@ -65,26 +63,23 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
     const infoUnitSubscription = store.select(getInformationUnits).subscribe((infoUnits: InformationUnit[]) => {
       this.informationUnits = infoUnits;
-      if (this.informationUnits.length) {
-        if (!this.selectedInfoUnit) {
-          this.selectedInfoUnit = infoUnits[0];
-          this.handleInfoUnitSelection();
-        }
+      if (this.informationUnits.length && !this.selectedInfoUnit) {
+        const id = this.informationUnits[0].id;
+        this.store.dispatch(actions.selectInformationUnit({id}));
       }
     });
 
     this.isLoading$ = store.select(getIsLoading);
     this.isLoadingAccounts$ = this.store.select(getRefObjectsAccountsLoading);
     this.canUpload$ = this.store.select(canUpload);
-    this.refObjects$ = this.store.select(getRefObjectsAll);
     this.isBumped$ = store.select(getInfoUnitIsBumped);
     const copyDetailsFormSubscription = store.select(getCopyDetailsForm)
       .subscribe(copyDetailsForm => this.copyDetailsForm = copyDetailsForm);
     const selectedInfoUnitSubscription = store.select(getSelectedInformationUnit)
       .subscribe(selectedInfoUnit => {
-      this.selectedInfoUnit = selectedInfoUnit;
-      this.handleInfoUnitSelection();
-    });
+        this.selectedInfoUnit = selectedInfoUnit;
+        this.handleInfoUnitSelection(this.selectedInfoUnit);
+      });
     const selectedMultipleInfoUnitsSubscription = store.select(getSelectedMultipleInformationUnits)
       .subscribe(selectedMultipleInfoUnits => {
         this.selectedMultipleInfoUnits = selectedMultipleInfoUnits;
@@ -219,10 +214,10 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   @Debounce(5)
-  private handleInfoUnitSelection() {
-    if (this.selectedInfoUnit) {
-      this.handleInitJournalEntries(this.selectedInfoUnit);
-      this.handleInitAccounts(this.selectedInfoUnit);
+  private handleInfoUnitSelection(selectedInfoUnit) {
+    if (selectedInfoUnit) {
+      this.handleInitJournalEntries(selectedInfoUnit);
+      this.handleInitAccounts(selectedInfoUnit);
     }
   }
 

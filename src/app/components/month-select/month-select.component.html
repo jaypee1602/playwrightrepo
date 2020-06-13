@@ -1,0 +1,10 @@
+<div *ngIf="formGroup" [formGroup]="formGroup">
+  <mat-form-field class="full-width-field">
+    <mat-label>{{label || 'UStVA*'}}</mat-label>
+    <mat-select formControlName="preliminaryVatReturnDate">
+      <mat-option *ngFor="let month of monthList" [value]="month.value">
+        {{month.name}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>

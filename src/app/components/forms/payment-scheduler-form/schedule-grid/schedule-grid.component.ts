@@ -1,7 +1,7 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
-import { PaymentSchedule, Account } from '@app/core/models';
+import {PaymentSchedule, Account, Partner} from '@app/core/models';
 import {animate, state, style, transition, trigger} from '@angular/animations';
 
 @Component({
@@ -20,11 +20,10 @@ export class ScheduleGridComponent implements OnInit {
 
   dataSource: any;
   displayedColumns = ['dayOfTheWeek', 'executionDateTime', 'amount', 'editColumn', 'deleteColumn'];
-  selectedRowIndexes = [];
   selectedId: number;
 
   @Input() accounts: Account[];
-  @Input() partnerId: number;
+  @Input() partner: Partner;
 
   @Input() set scheduleItemsArray(scheduleItemsArray: PaymentSchedule[]) {
     if (scheduleItemsArray) {

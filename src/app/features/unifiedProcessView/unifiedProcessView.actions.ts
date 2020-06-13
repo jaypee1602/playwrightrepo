@@ -62,3 +62,11 @@ export const setCopyDetailsForm = createAction(
 export const clearCopyDetailsForm = createAction(
   '[UnifiedProcessView] Clear Copy Details Form'
 );
+
+export const deleteAllJournalEntries = createAction(
+  '[UnifiedProcessView] Delete All Journal Entries',
+);
+
+export const createNewJournalEntries = createAction(
+  '[UnifiedProcessView] Create New Journal Entries',
+);

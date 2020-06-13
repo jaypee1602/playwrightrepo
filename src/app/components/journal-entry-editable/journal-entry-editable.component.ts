@@ -2,14 +2,13 @@ import {Component, Input, OnInit, EventEmitter, Output} from '@angular/core';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {DATE_FORMATS} from '@app/constants';
-import {Account, JournalEntry} from '@app/core/models';
+import {Account, JournalEntry, JournalEntrySourceType, Partner} from '@app/core/models';
 import {FormGroup} from '@angular/forms';
 import {FormService} from '@app/core/services';
 
 @Component({
   selector: 'do-journal-entry-editable',
   templateUrl: './journal-entry-editable.component.html',
-  styleUrls: ['./journal-entry-editable.component.scss'],
   providers: [
     {provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE]},
     {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
@@ -36,6 +35,9 @@ export class JournalEntryEditableComponent implements OnInit {
   disabled: boolean;
 
   @Input()
+  journalEntrySourceType: JournalEntrySourceType = 'UPV';
+
+  @Input()
   scheduled = false;
 
   @Input()
@@ -50,7 +52,7 @@ export class JournalEntryEditableComponent implements OnInit {
   isTesting = false;
 
   @Input()
-  partnerId: number = null;
+  partner: Partner;
 
   @Output()
   journalEntryChange = new EventEmitter<JournalEntry>();
@@ -70,7 +72,6 @@ export class JournalEntryEditableComponent implements OnInit {
   }
 
   onJournalEntryChange() {
-    console.log('ururuk');
     const entriesArray = this.extractFormData();
     if (entriesArray.length) {
       this.journalEntryChange.emit(entriesArray[0]);
@@ -78,6 +79,10 @@ export class JournalEntryEditableComponent implements OnInit {
   }
 
   private extractFormData() {
-    return this.formService.getAccountingData(this.entryFormGroup.value, this.partnerId);
+    return this.formService.getAccountingData(
+      this.entryFormGroup.value,
+      this.partner,
+      this.journalEntrySourceType
+    );
   }
 }

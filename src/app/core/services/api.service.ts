@@ -19,7 +19,9 @@ import {
   CashBook,
   CashBookTransaction,
   InformationUnitComment,
-  UserRights
+  UserRights,
+  CostCenter,
+  CostCentersData
 } from '@app/core/models';
 
 @Injectable({
@@ -200,14 +202,10 @@ export class ApiService {
   }
 
   updateBatchUsersRights(usersRights: UserRights[]): Observable<UserRights[]> {
-    const requests = [];
-    usersRights.forEach(userRights => {
-      requests.push(
-        this.http.put<UserRights>(environment.api.userRightsApi + '/' + userRights.userId, userRights)
-      );
-    });
-
-    return combineLatest<UserRights[]>(requests);
+    return this.http.put<{usersRights: UserRights[]}>(environment.api.userRightsApi, usersRights)
+      .pipe(
+        map(response => response.usersRights)
+    );
   }
 
   getUserRights(userId: number) {
@@ -314,6 +312,32 @@ export class ApiService {
     );
   }
 
+  getAccountAmounts(refObjectId: number, startDate?: string, endDate?: string) {
+    let params = new HttpParams();
+    if (startDate) {
+      params = params.set('startDate', startDate);
+    }
+    if (endDate) {
+      params = params.set('endDate', endDate);
+    }
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem/getAmounts`, {params}).pipe(
+      map((data: { totalAmounts: {[key: string]: number }}) => data)
+    );
+  }
+
+  getBalanceSheetItemsAmounts(refObjectId: number, startDate?: string, endDate?: string) {
+    let params = new HttpParams();
+    if (startDate) {
+      params = params.set('startDate', startDate);
+    }
+    if (endDate) {
+      params = params.set('endDate', endDate);
+    }
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem/balanceSheetItems/getAmounts`, {params}).pipe(
+      map((data: { totalAmounts: {[key: string]: number }}) => data)
+    );
+  }
+
   getAccountsByRefObjectId(refObjectId: number, pageConfig: { size?: number, page?: number } = {}) {
     let params = new HttpParams();
     if (pageConfig.size !== undefined) {
@@ -403,6 +427,34 @@ export class ApiService {
   getCashBookTransactions(cashBookId) {
     return this.http.get<any>(environment.api.cashBooksApi + '/' + cashBookId + '/transactions')
       .pipe(map((data: any) => data.transactions));
+  }
+
+  getAllCostCenters(refObjectId): Observable<CostCentersData> {
+    return this.http.get<CostCentersData>(environment.api.refObjectsApi + '/' + refObjectId + '/costCenters');
+  }
+
+  upsertCostCenter(refObjectId, costCenter): Observable<CostCenter> {
+    return costCenter.id ? this.updateCostCenter(refObjectId, costCenter) : this.createCostCenter(refObjectId, costCenter);
+  }
+
+  createCostCenter(refObjectId, costCenter): Observable<CostCenter> {
+    return this.http.post<CostCenter>
+    (environment.api.refObjectsApi + '/' + refObjectId + '/costCenters', costCenter)
+      .pipe(map((data: any) => data.costCenter));
+  }
+
+  updateCostCenter(refObjectId, costCenter): Observable<CostCenter> {
+    return this.http.put<CashBook>(environment.api.refObjectsApi + '/' + refObjectId + '/costCenters' + '/' + costCenter.id, costCenter)
+      .pipe(map((data: any) => data.costCenter));
+  }
+
+  deleteCostCenter(refObjectId, costCenterId) {
+    return this.http.delete(environment.api.refObjectsApi + '/' + refObjectId + '/costCenters' + '/' + costCenterId);
+  }
+
+  createPayment(finApiBankAccountId, payments): Observable<any> {
+    return this.http.post<any>(environment.api.paymentsApi, {finApiBankAccountId, payments})
+      .pipe(map((data: any) => data.payment));
   }
 }
 

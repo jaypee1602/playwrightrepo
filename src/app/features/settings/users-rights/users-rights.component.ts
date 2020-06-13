@@ -1,11 +1,11 @@
+import { refObjectMock } from './../../../mocks/refObjects.mock';
 import {Component, OnInit} from '@angular/core';
-import {RefObject, User} from '@app/core/models';
+import {User} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {UsersActions, UsersState} from '@app/core/entities/users';
 import {getUsersAll, getUsersRights} from '@app/core/entities';
 import {Subscription} from 'rxjs';
 import {UserPermissionsEnum, UserRefObjPermissionsEnum, UserRights} from '@app/core/models';
-import {ApiService} from '@app/core/services';
 import {FormBuilder, FormGroup} from '@angular/forms';
 
 interface FormattedUsersRights {
@@ -24,12 +24,12 @@ export class UsersRightsComponent implements OnInit {
   formGroup: FormGroup;
 
   users: User[];
-  refObjects: RefObject[];
   isUsersLoading = false;
   isRightsLoading = false;
   isPaymentAccRightsLoading = false;
   private subscription: Subscription = new Subscription();
   arePermissionsChanged = false;
+  showDropdowns = false;
 
   formattedUsersRights: FormattedUsersRights = {
     refObjectRights: {},
@@ -90,7 +90,6 @@ export class UsersRightsComponent implements OnInit {
 
   constructor(
     private store: Store<UsersState>,
-    private apiService: ApiService,
     private fb: FormBuilder
   ) {
     this.formGroup = this.fb.group({
@@ -101,20 +100,23 @@ export class UsersRightsComponent implements OnInit {
 
   ngOnInit() {
     this.dispatchUsersLoad();
-    this.apiService.getAllRefObjects().subscribe(data => this.refObjects = data);
 
-    const usersSubscription = this.store.select(getUsersAll).subscribe(users => {
-      this.users = users;
-      if (users && users.length) {
-        this.isUsersLoading = false;
-      }
+    const usersSubscription = this.store.select(getUsersAll)
+      .subscribe(users => {
+        this.users = users;
+        if (users && users.length) {
+          this.dispatchBatchUsersRightsLoad(this.users);
+          this.isUsersLoading = false;
+        }
     });
-    const usersRightsSubscription = this.store.select(getUsersRights).subscribe(usersRights => {
-      if (usersRights && usersRights.length) {
-        this.originalUsersRights = usersRights;
-        this.populateFormattedUserRights(usersRights);
-        this.isRightsLoading = false;
-      }
+
+    const usersRightsSubscription = this.store.select(getUsersRights)
+      .subscribe(usersRights => {
+        if (usersRights && usersRights.length) {
+          this.originalUsersRights = usersRights;
+          this.populateFormattedUserRights(usersRights);
+          this.isRightsLoading = false;
+        }
     });
     this.subscription.add(usersSubscription);
     this.subscription.add(usersRightsSubscription);
@@ -208,12 +210,16 @@ export class UsersRightsComponent implements OnInit {
 
   onSelectRefObject(refObject) {
     this.arePermissionsChanged = false;
+    this.showDropdowns = false;
     this.resetPermissionType();
 
+    // this guard prevents tag dropdowns from opening on refobject changes
+    setTimeout(() => this.showDropdowns = true, 500);
+
     if (refObject && refObject.id && !this.isUsersLoading) {
-      this.dispatchBatchUsersRightsLoad(this.users);
       this.selectedPaymentAccountId = null;
       this.selectedRefObjectId = refObject.id;
+      this.formGroup.patchValue({ refObjectId: refObject.id });
     } else {
       this.selectedRefObjectId = null;
     }

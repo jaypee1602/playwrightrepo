@@ -63,6 +63,32 @@ export class RefObjEffects {
     )),
   ));
 
+  getBookingAccountsTotalsByRefObjectId$ = createEffect(() => this.actions$.pipe(
+    ofType(RefObjActions.loadBookingAccountsTotals),
+    mergeMap(({refObjectId, startDate, endDate}) => this.apiService.getAccountAmounts(refObjectId, startDate, endDate).pipe(
+      map(({totalAmounts: totals}) => RefObjActions.loadBookingAccountsTotalsSuccess({refObjectId, totals, startDate, endDate })),
+      catchError(error => of(RefObjActions.loadBookingAccountsTotalsFail({error}))),
+      takeUntil(
+        this.actions$.pipe(
+          ofType(logout)
+        )
+      ),
+    )),
+  ));
+
+  getBalanceSheestItemsTotalsByRefObjectId$ = createEffect(() => this.actions$.pipe(
+    ofType(RefObjActions.loadBalanceSheestItemsTotals),
+    mergeMap(({refObjectId, startDate, endDate}) => this.apiService.getBalanceSheetItemsAmounts(refObjectId, startDate, endDate).pipe(
+      map(({totalAmounts: totals}) => RefObjActions.loadBalanceSheestItemsTotalsSuccess({refObjectId, totals, startDate, endDate })),
+      catchError(error => of(RefObjActions.loadBalanceSheestItemsTotalsFail({error}))),
+      takeUntil(
+        this.actions$.pipe(
+          ofType(logout)
+        )
+      ),
+    )),
+  ));
+
   constructor(
     private actions$: Actions,
     private apiService: ApiService,

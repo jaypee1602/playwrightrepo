@@ -2,13 +2,15 @@ import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {AccountingRoutingModule} from './accounting-routing.module';
 import {ManualBookingModule} from './manualBooking/manualBooking.module';
+import {BuhaReviewModule} from './buha-review/buha-review.module';
 
 @NgModule({
   declarations: [],
   imports: [
     CommonModule,
     AccountingRoutingModule,
-    ManualBookingModule
+    ManualBookingModule,
+    BuhaReviewModule
   ]
 })
 export class AccountingModule {

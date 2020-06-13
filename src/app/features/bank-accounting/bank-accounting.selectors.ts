@@ -5,14 +5,9 @@ export const getBankAccountingState = createFeatureSelector<BankAccountingState>
   'bankAccounting'
 );
 
-export const getInfoUnitForPay = createSelector(
+export const getInfoUnitsIsLoading = createSelector(
   getBankAccountingState,
-  state => state.infoUnitForPay
-);
-
-export const getIsLoadingInfoUnit = createSelector(
-  getBankAccountingState,
-  state => state.isLoadingInfoUnit
+  state => state.isLoadingInfoUnits
 );
 
 export const getCashBookTransactions = createSelector(

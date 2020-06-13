@@ -1,15 +1,15 @@
 <div [formGroup]="formGroup">
-  <mat-form-field *ngIf="_refObjects" class="full-width-field" [floatLabel]="floatLabel">
+  <mat-form-field *ngIf="refObjects" class="full-width-field" [floatLabel]="floatLabel">
     <mat-label>{{title ? title : 'Bezugsobjekt'}}</mat-label>
     <mat-select
       #select
       (selectionChange)="selectRefObject($event.value)"
-      [(value)]="_selectedId"
+      [(value)]="selectedId"
       [multiple]="multiple"
       formControlName="refObjectId">
       <mat-option *ngIf="isEmptyValue && !multiple">Keine Auswahl</mat-option>
       <mat-option
-        *ngFor="let refObject of _refObjects"
+        *ngFor="let refObject of refObjects"
         class="test-ref-option"
         [value]="refObject.id"
         [disabled]="!refObject.initialized && !allowUnInited"

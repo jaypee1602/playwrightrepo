@@ -4,8 +4,7 @@ import {PaymentAccount} from '@app/core/models';
 
 @Component({
   selector: 'do-payment-method-select',
-  templateUrl: './payment-method-select.component.html',
-  styleUrls: ['./payment-method-select.component.scss']
+  templateUrl: './payment-method-select.component.html'
 })
 export class PaymentMethodSelectComponent implements OnInit, OnChanges {
 

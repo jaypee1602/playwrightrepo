@@ -10,25 +10,19 @@ import {
   createMatching,
   createMatchingSuccess,
   createMatchingFail,
-  loadInformationUnit,
-  loadInformationUnitSuccess,
-  loadInformationUnitFail,
   createTransaction,
   createTransactionSuccess,
   createTransactionFail,
   loadCashBookTransactions,
   loadCashBookTransactionsSuccess,
-  loadCashBookTransactionsFail
+  loadCashBookTransactionsFail,
 } from './bank-accounting.actions';
-import {generateMockInfoUnit, InformationUnit} from '@app/core/models';
-
 
 describe('RefObjEffects', () => {
   let apiService: ApiService;
   let actions$: Observable<any>;
   let effects: BankAccountingEffects;
 
-  const infoUnit: InformationUnit = generateMockInfoUnit();
   const cashBookTransaction = {
     bookingText: 'text',
     amount: 100,
@@ -87,32 +81,6 @@ describe('RefObjEffects', () => {
       apiService.createMatching = jest.fn(() => response);
 
       expect(effects.createMatching$).toBeObservable(expected);
-    });
-  });
-
-  describe('loadInformationUnit', () => {
-    it('should return an loadInformationUnitSuccess action, with infoUnit id, on success', () => {
-      const action = loadInformationUnit({id: infoUnit.id});
-      const outcome = loadInformationUnitSuccess({infoUnitForPay: infoUnit});
-
-      actions$ = hot('-a---', {a: action});
-      const response = cold('-a|', {a: infoUnit});
-      const expected = cold('--b', {b: outcome});
-      apiService.getInformationUnitById = jest.fn(() => response);
-
-      expect(effects.loadInformationUnit$).toBeObservable(expected);
-    });
-
-    it('should return an loadInformationUnitFail action, with an error, on failure', () => {
-      const action = loadInformationUnit({id: infoUnit.id});
-      const outcome = loadInformationUnitFail({error});
-
-      actions$ = hot('-a', {a: action});
-      const response = cold('-#|', {}, error);
-      const expected = cold('--(b|)', {b: outcome});
-      apiService.getInformationUnitById = jest.fn(() => response);
-
-      expect(effects.loadInformationUnit$).toBeObservable(expected);
     });
   });
 

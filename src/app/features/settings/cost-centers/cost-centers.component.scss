@@ -1,0 +1,13 @@
+:host {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  ::ng-deep .mat-card-header .mat-card-title {
+    margin-bottom: 0;
+  }
+}
+
+h5 {
+  margin: 15px 0;
+}

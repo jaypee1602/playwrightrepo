@@ -22,3 +22,19 @@
     padding-right: .5em;
   }
 }
+
+.control-buttons {
+  text-align: center;
+  padding: 20px 0 5px;
+  .mat-raised-button {
+    margin: 0 8px;
+  }
+}
+
+.stretch-right-10 {
+  margin-right: -10px;
+}
+
+.offset-left-10 {
+  margin-left: 10px;
+}

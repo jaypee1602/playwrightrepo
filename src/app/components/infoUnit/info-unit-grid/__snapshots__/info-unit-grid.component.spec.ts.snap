@@ -2,6 +2,7 @@
 
 exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
 <do-infounit-grid
+  _isAmount="false"
   _isDeletable="false"
   _isPreview={[Function Boolean]}
   _isSelection="false"
@@ -835,6 +836,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
 
 exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
 <do-infounit-grid
+  _isAmount="false"
   _isDeletable="false"
   _isPreview={[Function Boolean]}
   _isSelection="false"
@@ -849,6 +851,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   openChanges={[Function Subject]}
   partnerType={[Function Object]}
   previewMode={[Function EventEmitter]}
+  refObjects={[Function Array]}
   selectInfoUnit={[Function EventEmitter]}
   selectMultipleInfoUnits={[Function EventEmitter]}
   selectedRowIndexes={[Function Array]}

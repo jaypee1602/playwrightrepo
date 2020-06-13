@@ -27,11 +27,13 @@
 }
 
 .logo {
-  padding: 0 15px;
+  min-width: 130px;
+  padding: 0 10px;
   line-height: 1;
 
   img {
-    max-width: 138px;
+    max-width: 110px;
+    width: 100%;
   }
 }
 
@@ -79,7 +81,8 @@
   justify-content: center;
 
   .mat-button {
-    margin: 0 10px;
+    margin: 0 4px;
+    font-size: 13px;
 
     &:last-of-type {
       margin-right: 0;
@@ -90,6 +93,21 @@
     font-size: 18px;
     width: 18px;
     height: 18px;
+  }
+
+  .fas {
+    font-size: 19px;
+    width: 19px;
+    height: 19px;
+    margin: -2px 9px 0 0;
+  }
+
+  .fa-file-contract {
+    font-size: 20px;
+  }
+
+  .fa-wallet {
+    font-size: 18px;
   }
 }
 
@@ -102,14 +120,6 @@
 @media (max-width: 1599.98px) {
   .mat-toolbar-single-row {
     overflow-y: auto;
-  }
-
-  .menu {
-    .mat-button {
-      margin: 0 5px;
-      padding: 0 9px;
-      font-size: 13px;
-    }
   }
 }
 

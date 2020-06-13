@@ -6,8 +6,7 @@ import {FloatLabelType} from '@angular/material';
 
 @Component({
   selector: 'do-categories-select',
-  templateUrl: './categories-select.component.html',
-  styleUrls: ['./categories-select.component.scss']
+  templateUrl: './categories-select.component.html'
 })
 export class CategoriesSelectComponent implements OnInit {
 
@@ -50,6 +49,7 @@ export class CategoriesSelectComponent implements OnInit {
   @Input() horizontalFields: boolean;
   @Input() onlyCategory: boolean;
   @Input() floatLabel: FloatLabelType;
+  @Input() isEmptyValue: boolean;
   @Input() multiple: boolean;
   @Input() title: string;
 

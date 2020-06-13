@@ -30,21 +30,40 @@
             </div>
           </div>
         </div>
-        <button
-          #preRegistrationProceedBtn
-          *ngIf="!isMultipleForm"
-          mat-raised-button (click)="proceed(100)" color="primary"
-          [disabled]="_infoUnit.status >= 100 || checkValidation(formGroup100)">
-          Weiter
-        </button>
+
+        <div *ngIf="!isMultipleForm" class="buttons-holder">
+          <button
+            #preRegistrationProceedBtn
+            *ngIf="_infoUnit.status < 100"
+            [disabled]="checkValidation(formGroup100)"
+            mat-raised-button (click)="proceed(100)" color="primary">
+            Weiter
+          </button>
+
+          <button
+            *ngIf="_infoUnit.status >= 100 && formGroup100.dirty && !checkValidation(formGroup100)"
+            mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
+            Speichern
+          </button>
+        </div>
+
+<!--        <button-->
+<!--          #preRegistrationProceedBtn-->
+<!--          *ngIf="!isMultipleForm"-->
+<!--          mat-raised-button (click)="proceed(100)" color="primary"-->
+<!--          [disabled]="_infoUnit.status >= 100 || checkValidation(formGroup100)">-->
+<!--          Weiter-->
+<!--        </button>-->
       </div>
     </mat-expansion-panel-header>
     <do-pre-registration-form
-      [disabled]="checkRefObjectState()"
       [formGroup]="formGroup100"
+      [costCenters1]="costCenters1$ | async"
+      [costCenters2]="costCenters2$ | async"
       (onChangeCost1)="onChangeCost1($event)"
       (onChangeCost2)="onChangeCost2($event)"
       (onSelectRefObject)="selectRefObject($event)"
+      (onChangeCategory)="onChangeCategory($event)"
       (onSelectPaymentMethod)="selectPaymentMethod($event)"
       (onFocusOut)="onFocusOutPreRegistration()">
     </do-pre-registration-form>
@@ -67,7 +86,7 @@
         </do-partners-select-container>
         <do-partners-select-container
           class="partner-select"
-          *ngIf="checkCategory(formGroup100.controls.category.value)"
+          *ngIf="isCategoryOutgoing(formGroup100.controls.category.value)"
           [selectedId]="formGroup150.controls.debtorId.value"
           [partnerType]="partnerType.debtors"
           (onSelect)="setPartner($event)"
@@ -85,23 +104,39 @@
             <mat-icon>add</mat-icon>
           </button>
         </div>
-        <button
-          *ngIf="!isMultipleForm"
-          mat-raised-button (click)="proceed(150)" color="primary"
-          [disabled]="formGroup100.invalid || _infoUnit.status >= 150 || checkValidation(formGroup150)">
-          Weiter
-        </button>
+
+        <div *ngIf="!isMultipleForm" class="buttons-holder">
+          <button
+            *ngIf="_infoUnit.status < 150"
+            mat-raised-button (click)="proceed(150)" color="primary"
+            [disabled]="checkValidation(formGroup150)">
+            Weiter
+          </button>
+
+          <button
+            *ngIf="_infoUnit.status >= 150 && formGroup150.dirty && !checkValidation(formGroup150)"
+            mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
+            Speichern
+          </button>
+        </div>
+
+<!--        <button-->
+<!--          *ngIf="!isMultipleForm"-->
+<!--          mat-raised-button (click)="proceed(150)" color="primary"-->
+<!--          [disabled]="formGroup100.invalid || _infoUnit.status >= 150 || checkValidation(formGroup150)">-->
+<!--          Weiter-->
+<!--        </button>-->
       </mat-panel-title>
     </mat-expansion-panel-header>
     <do-partner-fields-container
       [formGroup]="formGroup150.controls.partner"
-      [partnerType]="checkCategory(formGroup100.controls.category.value) ? partnerType.debtors : partnerType.creditors"
+      [partnerType]="isCategoryOutgoing(formGroup100.controls.category.value) ? partnerType.debtors : partnerType.creditors"
       (onChangeName)="changePartnerName($event)">
     </do-partner-fields-container>
   </mat-expansion-panel>
 
   <mat-expansion-panel
-    *ngIf="checkAscertainmentRights() && !isMultipleForm"
+    *ngIf="hasAscertainmentRights && !isMultipleForm"
     [expanded]="detailsRegistrationPanelState"
     (opened)="detailsRegistrationPanelState = true"
     (closed)="detailsRegistrationPanelState = false">
@@ -112,19 +147,19 @@
             <h5>Detailerfassung</h5>
           </mat-panel-title>
           <div class="summary">
-            <div *ngIf="formGroup200.get('serviceDateStart').value" class="summary-item" matTooltip="Leistungsdatum">
-              <mat-icon>date_range</mat-icon>{{formatDate(formGroup200.get('serviceDateStart').value)}}
-              <ng-container *ngIf="formGroup200.get('serviceDateEnd').value">
-                &mdash; {{formatDate(formGroup200.get('serviceDateStart').value)}}
+            <div *ngIf="formAccounting.get('documentDate').value" class="summary-item" matTooltip="Rechnungsdatum">
+              <mat-icon>today</mat-icon>{{formatDate(formAccounting.get('documentDate').value)}}
+            </div>
+            <div *ngIf="formAccounting.get('serviceDateStart').value" class="summary-item" matTooltip="Leistungsdatum">
+              <mat-icon>date_range</mat-icon>{{formatDate(formAccounting.get('serviceDateStart').value)}}
+              <ng-container *ngIf="formAccounting.get('serviceDateEnd').value">
+                &mdash; {{formatDate(formAccounting.get('serviceDateEnd').value)}}
               </ng-container>
             </div>
-            <div *ngIf="formGroup200.get('bookingDate').value" class="summary-item" matTooltip="Rechnungsdatum">
-              <mat-icon>today</mat-icon>{{formatDate(formGroup200.get('bookingDate').value)}}
+            <div *ngIf="formGroup200.get('invoiceNumber').value" class="summary-item" matTooltip="Rechnungsnummer">
+              <mat-icon>looks_one</mat-icon>{{formGroup200.get('invoiceNumber').value}}
             </div>
-            <div *ngIf="formGroup200.get('billNumber').value" class="summary-item" matTooltip="Rechnungsnummer">
-              <mat-icon>looks_one</mat-icon>{{formGroup200.get('billNumber').value}}
-            </div>
-            <div *ngIf="formGroup200.get('positions').controls[0].get('konto').value" class="summary-item wide">
+            <div *ngIf="!!formGroup200.get('positions').controls[0].get('konto').value" class="summary-item wide">
               <mat-icon matTooltip="Positions">format_list_numbered</mat-icon>
               <div [formGroup]="formGroup200" class="positions-holder">
                 <div formArrayName="positions" *ngFor="let position of formGroup200.get('positions').controls; let i = index;">
@@ -137,20 +172,20 @@
 
                     <div *ngIf="position.controls.netto.value">
                       <span class="fake-label">netto - </span>
-                      <span class="no-wrap">{{position.controls.netto.value}} {{formGroup200.get('currency').value}}</span>
+                      <span class="no-wrap">{{position.controls.netto.value}} {{formAccounting.get('currency').value}}</span>
                     </div>
                     <div *ngIf="position.controls.taxRate.get('name').value">
                       <span class="fake-label">USt %</span> - {{position.controls.taxRate.get('name').value}}
                     </div>
                     <div *ngIf="position.controls.betrag.value">
                       <span class="fake-label">betrag - </span>
-                      <span class="no-wrap">{{position.controls.betrag.value}} {{formGroup200.get('currency').value}}</span>
+                      <span class="no-wrap">{{position.controls.betrag.value}} {{formAccounting.get('currency').value}}</span>
                     </div>
-                    <div *ngIf="position.controls.costCenter1Id.get('name').value">
-                      <span class="fake-label">Kost1 - </span>{{position.controls.costCenter1Id.get('name').value}}
+                    <div *ngIf="cost1JournalEntry?.name">
+                      <span class="fake-label">Kost1 - </span>{{cost1JournalEntry?.name}}
                     </div>
-                    <div *ngIf="position.controls.costCenter2Id.get('name').value">
-                      <span class="fake-label">Kost2 - </span>{{position.controls.costCenter2Id.get('name').value}}
+                    <div *ngIf="cost2JournalEntry?.name">
+                      <span class="fake-label">Kost2 - </span>{{cost2JournalEntry?.name}}
                     </div>
                   </div>
                 </div>
@@ -158,19 +193,36 @@
             </div>
           </div>
         </div>
-        <button
-          #detailsRegistrationProceedBtn
-          *ngIf="!isMultipleForm"
-          mat-raised-button (click)="proceed(200)" color="primary"
-          [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200)">
-          Weiter
-        </button>
+
+        <div class="buttons-holder">
+          <button
+            #detailsRegistrationProceedBtn
+            *ngIf="_infoUnit.status < 200"
+            mat-raised-button (click)="proceed(200)" color="primary"
+            [disabled]="isDetailsPanelDisabled || formGroup200.invalid">
+            Weiter
+          </button>
+
+          <button
+            *ngIf="_infoUnit.status >= 200 && formGroup200.dirty && formGroup200.valid"
+            mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
+            Speichern
+          </button>
+        </div>
+
+<!--        <button-->
+<!--          #detailsRegistrationProceedBtn-->
+<!--          *ngIf="!isMultipleForm"-->
+<!--          mat-raised-button (click)="proceed(200)" color="primary"-->
+<!--          [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200)">-->
+<!--          Weiter-->
+<!--        </button>-->
       </div>
     </mat-expansion-panel-header>
     <do-payment-scheduler-form
       (scheduledModeToggled)="isInScheduledPaymentMode = $event"
       (paymentScheduled)="handlePaymentScheduleUpdate($event)"
-      [partnerId]="formGroup150.controls.partnerId.value"
+      [partner]="formGroup150.controls.partner.value"
       [scheduled]="isInScheduledPaymentMode"
       [disabled]="isDetailsPanelDisabled"
       [accounts]="accounts"
@@ -179,6 +231,8 @@
       *ngIf="!isInScheduledPaymentMode"
       class="grid-sm"
       [formGroup]="formGroup200"
+      [costCenters1]="costCenters1$ | async"
+      [costCenters2]="costCenters2$ | async"
       [defaultCost1]="cost1"
       [defaultCost2]="cost2"
       (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
@@ -186,9 +240,11 @@
       [isLoading]="isLoading"
       [disabled]="isDetailsPanelDisabled"
       (onChangeNetto)="getTotalNetto($event)"
+      (onChangeCost1)="onChangeJECost1($event)"
+      (onChangeCost2)="onChangeJECost2($event)"
       (onFocusOut)="onFocusOutDetailsRegistration()">
     </do-details-registration-form>
-    <div class="proceed-buttons" *ngIf="checkValidateRights()">
+    <div class="proceed-buttons" *ngIf="hasValidateRights">
       <button mat-raised-button (click)="proceed(300)" color="primary" [disabled]="_infoUnit.status < 200">
         Erfassung geprüft
       </button>
@@ -198,7 +254,7 @@
     </div>
   </mat-expansion-panel>
 
-  <mat-expansion-panel *ngIf="checkPayRights() && !isMultipleForm" [hideToggle]="true" class="panel-no-toggle">
+  <mat-expansion-panel *ngIf="hasPayRights && !isMultipleForm" [hideToggle]="true" class="panel-no-toggle">
     <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="48px" expandedHeight="48px">
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5>Bankdaten</h5>
@@ -207,7 +263,7 @@
           <div>IBAN: {{paymentMethod?.iban}}</div>
           <div>BIC:</div>
         </div>
-        <button *ngIf="checkApprovePaymentsRights()" mat-raised-button color="primary" (click)="proceed(500)"
+        <button *ngIf="hasApprovePaymentsRights" mat-raised-button color="primary" (click)="proceed(500)"
                 [disabled]="_infoUnit.status < 200">
           Freigeben
         </button>

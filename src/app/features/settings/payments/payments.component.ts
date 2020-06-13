@@ -6,10 +6,9 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {MatDialog} from '@angular/material';
 import {PaymentsActions} from '@app/core/entities/payments';
 import * as BankSearchActions from './payments.actions';
-import {EntityActions, getPaymentsAll, getPaymentsIsLoading} from '@app/core/entities';
+import {getPaymentsAll, getPaymentsIsLoading} from '@app/core/entities';
 import {ApiService, ConfirmDialogService} from '@app/core/services';
 import {ImportBankDialogComponent} from './import-bank-dialog/import-bank-dialog.component';
-import {EditAccountDialogComponent} from './edit-account-dialog/edit-account-dialog.component';
 import {PaymentAccount} from '@app/core/models';
 
 interface CallbackData {
@@ -27,7 +26,6 @@ export class PaymentsComponent implements OnInit, OnDestroy {
 
   payments: PaymentAccount[] = [];
   isLoading$: Observable<boolean>;
-  selectedPayment: PaymentAccount;
   callbackData: CallbackData;
   refObjectId: number;
   loadingBankData = false;
@@ -37,7 +35,6 @@ export class PaymentsComponent implements OnInit, OnDestroy {
 
   constructor(
     private store: Store<State>,
-    private confirmDialogService: ConfirmDialogService,
     private apiService: ApiService,
     private route: ActivatedRoute,
     private router: Router,
@@ -56,43 +53,6 @@ export class PaymentsComponent implements OnInit, OnDestroy {
     this.store.dispatch(PaymentsActions.PaymentsLoad());
     const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => this.payments = payments));
     this.subscription.add(paymentsSubscription);
-  }
-
-  onSelectPaymentForEdit(payment) {
-    this.selectedPayment = payment;
-
-    const dialogRef = this.dialog.open(EditAccountDialogComponent, {
-      width: '450px',
-      panelClass: 'dialog-centered',
-      data: payment
-    });
-
-    const dialogSubscription = dialogRef.componentInstance.onUpdatePayment.subscribe(paymentAccount => {
-      this.onUpdatePayment(paymentAccount);
-    });
-    this.subscription.add(dialogSubscription);
-  }
-
-  onUpdatePayment(payment) {
-    this.store.dispatch(EntityActions.PaymentsActions.UpsertPayment({payment}));
-  }
-
-  onDeletePayment(id) {
-    const dialogSubscription = this.confirmDialogService
-      .open('Wollen Sie die Bankverbindung wirklich löschen?')
-      .subscribe(result => {
-        if (result) {
-          this.store.dispatch(EntityActions.PaymentsActions.DeletePayment({id}));
-          this.checkDeletedPayment(id);
-        }
-      });
-    this.subscription.add(dialogSubscription);
-  }
-
-  checkDeletedPayment(paymentId) {
-    if (this.selectedPayment && this.selectedPayment.id === paymentId) {
-      this.selectedPayment = null;
-    }
   }
 
   onSelectRefObject(refObject) {

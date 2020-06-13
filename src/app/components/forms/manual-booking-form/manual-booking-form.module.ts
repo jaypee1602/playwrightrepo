@@ -14,9 +14,11 @@ import {
   MatCardModule,
   MatProgressSpinnerModule
 } from '@angular/material';
-import { CostCenterSelectModule } from '@app/components/cost-center-select/cost-center-select.module';
+import { CostCentersSelectModule } from '@app/components/cost-center-select/cost-centers-select.module';
 import { NumberInputModule } from '@app/components/number-input/number-input.module';
 import { DirectivesModule } from '@app/core/directives/directives.module';
+import { MonthSelectModule } from '@app/components/month-select/month-select.module';
+import { PipesModule } from '@app/core/pipes/pipes.module';
 
 @NgModule({
   declarations: [
@@ -34,9 +36,11 @@ import { DirectivesModule } from '@app/core/directives/directives.module';
     MatSlideToggleModule,
     MatButtonModule,
     MatProgressSpinnerModule,
-    CostCenterSelectModule,
+    CostCentersSelectModule,
     AccountsSelectModule,
     NumberInputModule,
+    MonthSelectModule,
+    PipesModule,
     DirectivesModule
   ],
   exports: [

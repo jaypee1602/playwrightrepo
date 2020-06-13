@@ -16,8 +16,6 @@ import {
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {PaymentsGridComponent} from '@app/features/settings/payments/payments-grid/payments-grid.component';
 import {ReactiveFormsModule, FormsModule} from '@angular/forms';
-import {PaymentFieldsContainer} from '@app/features/settings/payments/payment-fields/payment-fields.container';
-import {PaymentFieldsComponent} from '@app/features/settings/payments/payment-fields/payment-fields.component';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {HttpClientModule} from '@angular/common/http';
 import {RouterModule} from '@angular/router';
@@ -32,9 +30,7 @@ describe('PaymentComponent', () => {
     TestBed.configureTestingModule({
       declarations: [
         PaymentsComponent,
-        PaymentsGridComponent,
-        PaymentFieldsContainer,
-        PaymentFieldsComponent
+        PaymentsGridComponent
       ],
       imports: [
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),

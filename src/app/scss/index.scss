@@ -2,6 +2,7 @@
 @import "~@angular/material/prebuilt-themes/indigo-pink.css";
 @import url('https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css');
 @import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import url('https://use.fontawesome.com/releases/v5.6.3/css/all.css');
 
 html,
 body {
@@ -332,14 +333,14 @@ button.button-ml {
     margin-left: -10px;
     margin-right: -10px;
   }
-  [class*='col-']:not([class*='padding-']):not(.no-padding) {
+  [class*='col-']:not(.no-padding) {
     padding-left: 10px;
     padding-right: 10px;
   }
-  .padding-left {
+  [class*='col-'].padding-left {
     padding-left: 20px;
   }
-  .padding-right {
+  [class*='col-'].padding-right {
     padding-right: 20px;
   }
 }
@@ -465,4 +466,16 @@ button.button-ml {
 
 .no-hidden {
   overflow: visible;
+}
+
+.radio-group {
+  margin: 5px 0 10px;
+  display: block;
+  .mat-radio-button {
+    margin-right: 33px;
+  }
+}
+
+.column-pt {
+  padding-top: 88px;
 }
