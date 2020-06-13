@@ -10,6 +10,7 @@ import {zip} from 'rxjs';
 import {CreditorsActions} from '@app/core/entities/creditors';
 import {DebtorsActions} from '@app/core/entities/debtors';
 import {EntityActions} from '@app/core/entities';
+import {Categories} from '@app/core/models';
 
 @Injectable({
   providedIn: 'root'
@@ -37,7 +38,6 @@ export class InfoUnitService {
 
   saveInfoUnit(infoUnit, journalEntries, partner, isPartnerNameExist, status) {
     this.clearInfoUnitProps(infoUnit);
-    this.handlePartnerType(partner, infoUnit);
     if (partner.value.name && !partner.value.id && !isPartnerNameExist) {
       return partner.isDebtor ?
         this.createDebtor(infoUnit, partner, journalEntries, status) : this.createCreditor(infoUnit, partner, journalEntries, status);
@@ -45,18 +45,21 @@ export class InfoUnitService {
       return partner.isDebtor ?
         this.updateDebtor(infoUnit, partner, journalEntries, status) : this.updateCreditor(infoUnit, partner, journalEntries, status);
     } else {
-      return this.handleJournalEntries(infoUnit, journalEntries, partner.value.id, status);
+      return this.handleJournalEntries(infoUnit, journalEntries, partner.value, status);
     }
   }
 
-  handleJournalEntries(infoUnit, journalEntries, partnerId, status, isDebtor?) {
-    const partnerIdObj = isDebtor ? {debtorId: partnerId} : {creditorId: partnerId};
+  handleJournalEntries(infoUnit, journalEntries, partner, status) {
+
+    const isDebtor = this.isCategoryOutgoing(infoUnit.category);
+    const partnerIdsObj = isDebtor ? {debtorId: partner.id, creditorId: null} : {creditorId: partner.id, debtorId: null};
+
     if (status === 200 && ((journalEntries.isFormChanged && (infoUnit.refObjectId === journalEntries.value[0].refObjectId)) ||
       (infoUnit.refObjectId !== journalEntries.value[0].refObjectId))) {
 
-      const filteredJournalEntries = journalEntries.value.filter(item => item.debitPositions[0].account && item.debitPositions[0].amount);
+      const filteredJournalEntries = journalEntries.value.filter(item => item.debitPositions[0].bookingAccountId && item.debitPositions[0].amount);
       filteredJournalEntries.forEach(item => {
-        item.creditPositions[0].account = partnerId;
+        item.creditPositions[0].bookingAccountId = partner && partner.bookingAccountId;
         item.refObjectId = infoUnit.refObjectId;
       });
 
@@ -65,7 +68,7 @@ export class InfoUnitService {
         return this.deleteJournalEntries(journalEntryIds).pipe(
           concatMap(() => this.createJournalEntries(infoUnit.id, filteredJournalEntries).pipe(
             concatMap(() => {
-              return this.save({...infoUnit, ...partnerIdObj, status});
+              return this.save({...infoUnit, ...partnerIdsObj, status});
             })
           ))
         );
@@ -73,15 +76,15 @@ export class InfoUnitService {
         if (filteredJournalEntries && filteredJournalEntries.length > 0) {
           return this.createJournalEntries(infoUnit.id, filteredJournalEntries).pipe(
             concatMap(() => {
-              return this.save({...infoUnit, ...partnerIdObj, status});
+              return this.save({...infoUnit, ...partnerIdsObj, status});
             })
           );
         } else {
-          return this.save({...infoUnit, ...partnerIdObj, status});
+          return this.save({...infoUnit, ...partnerIdsObj, status});
         }
       }
     } else {
-      return this.save({...infoUnit, ...partnerIdObj, status});
+      return this.save({...infoUnit, ...partnerIdsObj, status});
     }
   }
 
@@ -134,9 +137,9 @@ export class InfoUnitService {
 
   createCreditor(infoUnit, partner, journalEntries, status) {
     return this.apiService.createCreditor(partner.value).pipe(
-      switchMap(result => {
-          this.store.dispatch(CreditorsActions.UpsertCreditorSuccess({partner: result}));
-          return this.handleJournalEntries(infoUnit, journalEntries, result.id, status, partner.isDebtor);
+      switchMap(createdPartner => {
+          this.store.dispatch(CreditorsActions.UpsertCreditorSuccess({partner: createdPartner}));
+          return this.handleJournalEntries(infoUnit, journalEntries, createdPartner, status);
         }
       )
     );
@@ -144,9 +147,9 @@ export class InfoUnitService {
 
   createDebtor(infoUnit, partner, journalEntries, status) {
     return this.apiService.createDebtor(partner.value).pipe(
-      switchMap(result => {
-          this.store.dispatch(DebtorsActions.UpsertDebtorSuccess({partner: result}));
-          return this.handleJournalEntries(infoUnit, journalEntries, result.id, status, partner.isDebtor);
+      switchMap(createdPartner => {
+          this.store.dispatch(DebtorsActions.UpsertDebtorSuccess({partner: createdPartner}));
+          return this.handleJournalEntries(infoUnit, journalEntries, createdPartner, status);
         }
       )
     );
@@ -154,9 +157,9 @@ export class InfoUnitService {
 
   updateCreditor(infoUnit, partner, journalEntries, status) {
     return this.apiService.updateCreditor(partner.value).pipe(
-      switchMap(result => {
-          this.store.dispatch(CreditorsActions.UpsertCreditorSuccess({partner: result}));
-          return this.handleJournalEntries(infoUnit, journalEntries, partner.value.id, status, partner.isDebtor);
+      switchMap(updatedPartner => {
+          this.store.dispatch(CreditorsActions.UpsertCreditorSuccess({partner: updatedPartner}));
+          return this.handleJournalEntries(infoUnit, journalEntries, updatedPartner, status);
         }
       )
     );
@@ -164,22 +167,12 @@ export class InfoUnitService {
 
   updateDebtor(infoUnit, partner, journalEntrie, status) {
     return this.apiService.updateDebtor(partner.value).pipe(
-      switchMap(result => {
-          this.store.dispatch(DebtorsActions.UpsertDebtorSuccess({partner: result}));
-          return this.handleJournalEntries(infoUnit, journalEntrie, partner.value.id, status, partner.isDebtor);
+      switchMap(updatedPartner => {
+          this.store.dispatch(DebtorsActions.UpsertDebtorSuccess({partner: updatedPartner}));
+          return this.handleJournalEntries(infoUnit, journalEntrie, updatedPartner, status);
         }
       )
     );
-  }
-
-  handlePartnerType(partner, infoUnit) {
-    if (partner.isDebtor) {
-      infoUnit.debtorId = partner.value.id;
-      infoUnit.creditorId = null;
-    } else {
-      infoUnit.creditorId = partner.value.id;
-      infoUnit.debtorId = null;
-    }
   }
 
   clearInfoUnitProps(infoUnit) {
@@ -189,6 +182,10 @@ export class InfoUnitService {
 
   getAllCostCenters(refObjectId) {
     this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({refObjectId}));
+  }
+
+  isCategoryOutgoing(category) {
+    return category && category === Categories.OUTGOING_INVOICE;
   }
 
 }

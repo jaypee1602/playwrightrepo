@@ -333,14 +333,14 @@ button.button-ml {
     margin-left: -10px;
     margin-right: -10px;
   }
-  [class*='col-']:not([class*='padding-']):not(.no-padding) {
+  [class*='col-']:not(.no-padding) {
     padding-left: 10px;
     padding-right: 10px;
   }
-  .padding-left {
+  [class*='col-'].padding-left {
     padding-left: 20px;
   }
-  .padding-right {
+  [class*='col-'].padding-right {
     padding-right: 20px;
   }
 }

@@ -11,6 +11,7 @@ export interface Partner {
   taxId?: string;
   address?: Address;
   bankConnections?: any;
+  bookingAccountId?: number;
   simpleBankAccountId?: number;
 }
 

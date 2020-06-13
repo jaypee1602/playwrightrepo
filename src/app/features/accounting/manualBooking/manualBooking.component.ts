@@ -60,11 +60,10 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
     const accountsLoadingSubscription = this.store.select(getRefObjectsAccountsLoading)
       .subscribe(isLoading => {
         if (!isLoading && !!this.selectedRefObjectId) {
-          this.subscribeToBookingAccounts();
+          this.subscribeToBookingAccounts(this.selectedRefObjectId);
         }
         this.isLoadingAccounts = isLoading;
       });
-    this.journalEntries$ = store.select(getJournalEntries);
 
     this.errorMessage$.subscribe(errorMessage => this.errorMessage = errorMessage);
     this.isCreating$.subscribe(isCreating => {
@@ -97,8 +96,9 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
     if (this.selectedRefObjectId !== id) {
       this.selectedRefObjectId = id;
       this.getCostCenters(id);
-      this.subscribeToBookingAccounts();
+      this.subscribeToBookingAccounts(this.selectedRefObjectId);
       this.store.dispatch(actions.getJournalEntriesByRefObject({ refObjectId: id }));
+      this.journalEntries$ = this.store.select(getJournalEntries);
     }
   }
 
@@ -108,9 +108,9 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
     this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
   }
 
-  subscribeToBookingAccounts() {
-    const accountsSubscription = this.store.select(getBookingAccounts, {id: this.selectedRefObjectId})
-      .subscribe(accounts => this.accounts = accounts);
+  subscribeToBookingAccounts(id) {
+    const accountsSubscription = this.store.select(getBookingAccounts, {id})
+      .subscribe(accounts => this.accounts = [...accounts]);
     this.subscription.add(accountsSubscription);
   }
 

@@ -57,6 +57,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   @Input()
   set informationUnits(infoUnits: InformationUnit[]) {
     this.createInitialForm();
+    this.clearCostsValues();
     if (infoUnits.length > 1) {
       this.isMultipleForm = true;
       this.updateFormOnMultipleSelection(infoUnits);
@@ -121,6 +122,10 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   get position() {
     return this.formService.getPaymentPosition();
+  }
+
+  get formAccounting() {
+    return this.formGroup200.get('accounting') as FormGroup;
   }
 
   private detectCommonRefObjects(iuArray: InformationUnit[] = []) {
@@ -219,6 +224,23 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   getFormValues() {
+    if (this._infoUnit.status >= 150) {
+      const {invoiceNumber} = this.formGroup200.value;
+      const {currency,
+        documentDate,
+        preliminaryVatReturnDate,
+        serviceDateStart,
+        serviceDateEnd
+      } = this.formAccounting.value;
+      const accounting = {
+        currency,
+        preliminaryVatReturnDate,
+        documentDate: this.formatDate(documentDate),
+        serviceDateStart: this.formatDate(serviceDateStart),
+        serviceDateEnd: this.formatDate(serviceDateEnd)
+      };
+      return {...this.formGroup100.value, accounting, invoiceNumber};
+    }
     return {...this.formGroup100.value};
   }
 
@@ -246,9 +268,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   getJournalEntriesFormData(sourceForm = this.formGroup200) {
-    const partnerId = this.formGroup150.get('partnerId').value;
+    const partner = this.formGroup150.get('partner').value;
     return {
-      value: this.formService.getAccountingData(sourceForm.value, partnerId, 'UPV'),
+      value: this.formService.getAccountingData(sourceForm.value, partner, 'UPV'),
       isFormChanged: sourceForm.dirty,
     };
   }
@@ -256,8 +278,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   getPartner() {
     return {
       value: this.formGroup150.controls.partner.value,
-      isFormChanged: this.formGroup150.dirty,
-      isDebtor: this.checkCategory(this.formGroup100.controls.category.value)
+      isFormChanged: this.formGroup150.dirty
     };
   }
 
@@ -531,10 +552,10 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   clearCostCenters() {
-    const costCenterId1 = this.formGroup100.controls.costCenterId1;
-    const costCenterId2 = this.formGroup100.controls.costCenterId2;
-    costCenterId1.patchValue(null);
-    costCenterId2.patchValue(null);
+    const costCenter1Id = this.formGroup100.controls.costCenter1Id;
+    const costCenter2Id = this.formGroup100.controls.costCenter2Id;
+    costCenter1Id.patchValue(null);
+    costCenter2Id.patchValue(null);
     this.clearCostsValues();
   }
 
@@ -579,12 +600,12 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }
   }
 
-  checkCategory(category) {
-    return category && category === Categories.OUTGOING_INVOICE;
+  isCategoryOutgoing(category) {
+    return this.infoUnitService.isCategoryOutgoing(category);
   }
 
   checkCreditor(category, debtor) {
-    return (!category && !debtor) || !this.checkCategory(category);
+    return (!category && !debtor) || !this.isCategoryOutgoing(category);
   }
 
   handleUserRights(refObjectId, category) {
