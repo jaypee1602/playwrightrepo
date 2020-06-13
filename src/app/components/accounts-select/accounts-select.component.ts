@@ -25,13 +25,13 @@ export class AccountsSelectComponent implements OnInit {
 
   searchString: string | Account = '';
 
-  @Input() set selectedAccountNumber(selectedAccountNumber: number) {
-    if (selectedAccountNumber && this.selectedAccontNumber !== selectedAccountNumber) {
+  @Input() set selectedAccountId(id: number) {
+    if (id && this.selectedAccountId !== id) {
       // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
-      setTimeout(() => this.selectAccountByNumber(selectedAccountNumber), 10);
+      setTimeout(() => this.selectAccountById(id), 10);
     }
   }
-  get selectedAccontNumber() {
+  get selectedAccountId() {
     return this._formGroup.controls[this.fieldName].value;
   }
 
@@ -49,10 +49,10 @@ export class AccountsSelectComponent implements OnInit {
           if (!fieldValue) {
             this.searchString = '';
           } else {
-            const account = (this._accounts || []).find(acc => acc.accountNumber === fieldValue);
+            const account = (this._accounts || []).find(acc => acc.id === fieldValue);
             if (account && this.searchString !== account.name) {
               this.searchString = account;
-              this.selectAccountByNumber(account.accountNumber, false);
+              this.selectAccountById(account.id, false);
               this.filter();
             }
           }
@@ -76,7 +76,7 @@ export class AccountsSelectComponent implements OnInit {
 
   selectAccount(account: Account) {
     if (account) {
-      this.selectAccountByNumber(account.accountNumber, false);
+      this.selectAccountById(account.id, false);
       this.setAccountName(account);
       this.onSelect.emit(account);
     }
@@ -110,7 +110,7 @@ export class AccountsSelectComponent implements OnInit {
     const accountNumber = val[this.fieldName];
 
     if (accountNumber) {
-      const selectedAccount = this._accounts.find(acc => acc.accountNumber === accountNumber);
+      const selectedAccount = this._accounts.find(acc => acc.id === accountNumber);
       if (selectedAccount) {
         this.searchString = selectedAccount;
         this.setAccountName(selectedAccount);
@@ -119,12 +119,12 @@ export class AccountsSelectComponent implements OnInit {
     }
   }
 
-  private selectAccountByNumber(accountNumber: number, emit = true) {
-    const selectedAccount = this._accounts.find(acc => acc.accountNumber === accountNumber);
+  private selectAccountById(id: number, emit = true) {
+    const selectedAccount = this._accounts.find(acc => acc.id === id);
     const val = this._formGroup.getRawValue();
 
-    if (val[this.fieldName] !== accountNumber) {
-      this._formGroup.patchValue({ [this.fieldName]: accountNumber });
+    if (val[this.fieldName] !== id) {
+      this._formGroup.patchValue({ [this.fieldName]: id });
     }
 
     if (selectedAccount && emit) {

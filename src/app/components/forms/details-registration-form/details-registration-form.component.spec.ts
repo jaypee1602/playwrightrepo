@@ -11,12 +11,14 @@ registerLocaleData(localeDe);
 const fb = new FormBuilder();
 
 const formGroup: FormGroup = fb.group({
-  billNumber: [null],
-  bookingDate: [null],
-  serviceDateStart: [null, Validators.required],
-  serviceDateEnd: [null],
-  refObjectId: [null],
-  currency: ['EUR', Validators.required],
+  invoiceNumber: [null],
+  accounting: fb.group({
+    documentDate: [null, Validators.required],
+    preliminaryVatReturnDate: [null, Validators.required],
+    serviceDateStart: [null, Validators.required],
+    serviceDateEnd: [null],
+    currency: ['EUR', Validators.required],
+  }),
   positions: fb.array([])
 });
 

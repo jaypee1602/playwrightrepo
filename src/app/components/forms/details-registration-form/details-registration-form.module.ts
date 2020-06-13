@@ -12,12 +12,14 @@ import {
   MatNativeDateModule,
   MatProgressSpinnerModule,
   MatSelectModule,
+  MatSlideToggleModule,
   MatTooltipModule
 } from '@angular/material';
 import {CostCentersSelectModule} from '@app/components/cost-center-select/cost-centers-select.module';
 import {AccountsSelectModule} from '@app/components/accounts-select/accounts-select.module';
 import {NumberInputModule} from '@app/components/number-input/number-input.module';
 import {DirectivesModule} from '@app/core/directives/directives.module';
+import {MonthSelectModule} from '@app/components/month-select/month-select.module';
 
 @NgModule({
   declarations: [
@@ -35,10 +37,12 @@ import {DirectivesModule} from '@app/core/directives/directives.module';
     MatSelectModule,
     MatIconModule,
     MatButtonModule,
+    MatSlideToggleModule,
     CostCentersSelectModule,
     MatProgressSpinnerModule,
     AccountsSelectModule,
     NumberInputModule,
+    MonthSelectModule,
     PipesModule,
     DirectivesModule
   ],

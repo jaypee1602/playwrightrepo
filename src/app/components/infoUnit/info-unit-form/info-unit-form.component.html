@@ -86,7 +86,7 @@
         </do-partners-select-container>
         <do-partners-select-container
           class="partner-select"
-          *ngIf="checkCategory(formGroup100.controls.category.value)"
+          *ngIf="isCategoryOutgoing(formGroup100.controls.category.value)"
           [selectedId]="formGroup150.controls.debtorId.value"
           [partnerType]="partnerType.debtors"
           (onSelect)="setPartner($event)"
@@ -130,7 +130,7 @@
     </mat-expansion-panel-header>
     <do-partner-fields-container
       [formGroup]="formGroup150.controls.partner"
-      [partnerType]="checkCategory(formGroup100.controls.category.value) ? partnerType.debtors : partnerType.creditors"
+      [partnerType]="isCategoryOutgoing(formGroup100.controls.category.value) ? partnerType.debtors : partnerType.creditors"
       (onChangeName)="changePartnerName($event)">
     </do-partner-fields-container>
   </mat-expansion-panel>
@@ -147,19 +147,19 @@
             <h5>Detailerfassung</h5>
           </mat-panel-title>
           <div class="summary">
-            <div *ngIf="formGroup200.get('serviceDateStart').value" class="summary-item" matTooltip="Leistungsdatum">
-              <mat-icon>date_range</mat-icon>{{formatDate(formGroup200.get('serviceDateStart').value)}}
-              <ng-container *ngIf="formGroup200.get('serviceDateEnd').value">
-                &mdash; {{formatDate(formGroup200.get('serviceDateStart').value)}}
+            <div *ngIf="formAccounting.get('documentDate').value" class="summary-item" matTooltip="Rechnungsdatum">
+              <mat-icon>today</mat-icon>{{formatDate(formAccounting.get('documentDate').value)}}
+            </div>
+            <div *ngIf="formAccounting.get('serviceDateStart').value" class="summary-item" matTooltip="Leistungsdatum">
+              <mat-icon>date_range</mat-icon>{{formatDate(formAccounting.get('serviceDateStart').value)}}
+              <ng-container *ngIf="formAccounting.get('serviceDateEnd').value">
+                &mdash; {{formatDate(formAccounting.get('serviceDateEnd').value)}}
               </ng-container>
             </div>
-            <div *ngIf="formGroup200.get('bookingDate').value" class="summary-item" matTooltip="Rechnungsdatum">
-              <mat-icon>today</mat-icon>{{formatDate(formGroup200.get('bookingDate').value)}}
+            <div *ngIf="formGroup200.get('invoiceNumber').value" class="summary-item" matTooltip="Rechnungsnummer">
+              <mat-icon>looks_one</mat-icon>{{formGroup200.get('invoiceNumber').value}}
             </div>
-            <div *ngIf="formGroup200.get('billNumber').value" class="summary-item" matTooltip="Rechnungsnummer">
-              <mat-icon>looks_one</mat-icon>{{formGroup200.get('billNumber').value}}
-            </div>
-            <div *ngIf="formGroup200.get('positions').controls[0].get('konto').value" class="summary-item wide">
+            <div *ngIf="!!formGroup200.get('positions').controls[0].get('konto').value" class="summary-item wide">
               <mat-icon matTooltip="Positions">format_list_numbered</mat-icon>
               <div [formGroup]="formGroup200" class="positions-holder">
                 <div formArrayName="positions" *ngFor="let position of formGroup200.get('positions').controls; let i = index;">
@@ -172,14 +172,14 @@
 
                     <div *ngIf="position.controls.netto.value">
                       <span class="fake-label">netto - </span>
-                      <span class="no-wrap">{{position.controls.netto.value}} {{formGroup200.get('currency').value}}</span>
+                      <span class="no-wrap">{{position.controls.netto.value}} {{formAccounting.get('currency').value}}</span>
                     </div>
                     <div *ngIf="position.controls.taxRate.get('name').value">
                       <span class="fake-label">USt %</span> - {{position.controls.taxRate.get('name').value}}
                     </div>
                     <div *ngIf="position.controls.betrag.value">
                       <span class="fake-label">betrag - </span>
-                      <span class="no-wrap">{{position.controls.betrag.value}} {{formGroup200.get('currency').value}}</span>
+                      <span class="no-wrap">{{position.controls.betrag.value}} {{formAccounting.get('currency').value}}</span>
                     </div>
                     <div *ngIf="cost1JournalEntry?.name">
                       <span class="fake-label">Kost1 - </span>{{cost1JournalEntry?.name}}
@@ -199,12 +199,12 @@
             #detailsRegistrationProceedBtn
             *ngIf="_infoUnit.status < 200"
             mat-raised-button (click)="proceed(200)" color="primary"
-            [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200)">
+            [disabled]="isDetailsPanelDisabled || formGroup200.invalid">
             Weiter
           </button>
 
           <button
-            *ngIf="_infoUnit.status >= 200 && formGroup200.dirty && !checkValidation(formGroup200)"
+            *ngIf="_infoUnit.status >= 200 && formGroup200.dirty && formGroup200.valid"
             mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
             Speichern
           </button>
@@ -222,7 +222,7 @@
     <do-payment-scheduler-form
       (scheduledModeToggled)="isInScheduledPaymentMode = $event"
       (paymentScheduled)="handlePaymentScheduleUpdate($event)"
-      [partnerId]="formGroup150.controls.partnerId.value"
+      [partner]="formGroup150.controls.partner.value"
       [scheduled]="isInScheduledPaymentMode"
       [disabled]="isDetailsPanelDisabled"
       [accounts]="accounts"
