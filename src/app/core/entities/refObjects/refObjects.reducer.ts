@@ -9,7 +9,7 @@ export interface RefObjectsState extends EntityState<RefObject> {
   isLoading: boolean;
   bookingAccountsLoading: boolean;
   balanceSheetItemsTotalsLoading: boolean;
-  acountsTotalsLoading: boolean;
+  accountsTotalsLoading: boolean;
   entities: Dictionary<RefObject>;
   accountTotals: Dictionary<Dictionary<TotalsDescriptor>>;
   balanceSheetTotals: Dictionary<Dictionary<TotalsDescriptor>>;
@@ -19,7 +19,7 @@ export const initialState: RefObjectsState = adapter.getInitialState({
   rootId: null,
   isLoading: false,
   bookingAccountsLoading: false,
-  acountsTotalsLoading: false,
+  accountsTotalsLoading: false,
   balanceSheetItemsTotalsLoading: false,
   entities: {},
   accountTotals: {},
@@ -46,9 +46,9 @@ const reducer = createReducer(
   on(RefObjActions.DeleteRefObjectSuccess, (state, {id}) =>
     adapter.removeOne(id, {...state, isLoading: false})
   ),
-  on(RefObjActions.loadBalanceSheestItemsTotals, state => ({...state, balanceSheetItemsTotalsLoading: true})),
-  on(RefObjActions.loadBalanceSheestItemsTotalsFail, state => ({...state, balanceSheetItemsTotalsLoading: false})),
-  on(RefObjActions.loadBalanceSheestItemsTotalsSuccess, (state, { refObjectId, totals, startDate, endDate }) => {
+  on(RefObjActions.loadBalanceSheetsItemsTotals, state => ({...state, balanceSheetItemsTotalsLoading: true})),
+  on(RefObjActions.loadBalanceSheetsItemsTotalsFail, state => ({...state, balanceSheetItemsTotalsLoading: false})),
+  on(RefObjActions.loadBalanceSheetsItemsTotalsSuccess, (state, { refObjectId, totals, startDate, endDate }) => {
     const balanceSheetTotals = {...state.balanceSheetTotals};
     balanceSheetTotals[refObjectId] = balanceSheetTotals[refObjectId] ? {...balanceSheetTotals[refObjectId]} : {};
 
@@ -61,8 +61,8 @@ const reducer = createReducer(
       balanceSheetItemsTotalsLoading: false,
     };
   }),
-  on(RefObjActions.loadBookingAccountsTotals, state => ({...state, bookingAccountsLoading: true})),
-  on(RefObjActions.loadBookingAccountsTotalsFail, state => ({...state, bookingAccountsLoading: false})),
+  on(RefObjActions.loadBookingAccountsTotals, state => ({...state, accountsTotalsLoading: true})),
+  on(RefObjActions.loadBookingAccountsTotalsFail, state => ({...state, accountsTotalsLoading: false})),
   on(RefObjActions.loadBookingAccountsTotalsSuccess, (state, { refObjectId, totals, startDate, endDate }) => {
     const accountTotals = {...state.accountTotals};
     accountTotals[refObjectId] = accountTotals[refObjectId] ? {...accountTotals[refObjectId]} : {};
@@ -73,7 +73,7 @@ const reducer = createReducer(
     return {
       ...state,
       accountTotals,
-      acountsTotalsLoading: false,
+      accountsTotalsLoading: false,
     };
   }),
   on(RefObjActions.loadBookingAccounts, state => ({...state, bookingAccountsLoading: true})),
