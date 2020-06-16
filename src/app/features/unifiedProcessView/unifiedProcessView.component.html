@@ -68,6 +68,7 @@
         (onChangePartnerName)="onChangePartnerName($event)"
         (onSelectRefObject)="onSelectRefObject($event)"
         [accounts]="accounts"
+        [taxAccounts]="taxAccounts"
         [isLoading]="isLoadingAccounts$ | async">
       </do-info-unit-form>
       <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">

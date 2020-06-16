@@ -52,6 +52,7 @@ export interface RefObject {
   formOfOrganisation?: string;
   deductibleInputVAT?: boolean;
   bookingAccounts?: Account[];
+  taxAccounts?: any;
 }
 
 export function generateMockRefObjects(): RefObject[] {

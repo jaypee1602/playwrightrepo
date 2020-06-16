@@ -2,6 +2,7 @@
 
 exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost1 and defaultCost2 are set 1`] = `
 <do-details-registration-form
+  _accounts={[Function Array]}
   _defaultCost1={[Function Object]}
   _defaultCost2={[Function Object]}
   _formGroup={[Function FormGroup]}
@@ -10,7 +11,6 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
   currencyList={[Function Array]}
   el={[Function ElementRef]}
   formService={[Function FormService]}
-  kontoList={[Function Array]}
   maxDate="null"
   minDate="null"
   onChangeCost1={[Function EventEmitter]}
@@ -21,7 +21,6 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
   positionsOnly="false"
   subscription={[Function Subscription]}
   summ={[Function Object]}
-  taxList={[Function Array]}
 >
   <div
     class="ng-untouched ng-pristine ng-invalid ng-star-inserted"
@@ -894,6 +893,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
 
 exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=true 1`] = `
 <do-details-registration-form
+  _accounts={[Function Array]}
   _formGroup={[Function FormGroup]}
   costCenters1={[Function Array]}
   costCenters2={[Function Array]}
@@ -901,7 +901,6 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
   el={[Function ElementRef]}
   formService={[Function FormService]}
   isLoading={[Function Boolean]}
-  kontoList={[Function Array]}
   maxDate="null"
   minDate="null"
   onChangeCost1={[Function EventEmitter]}
@@ -912,7 +911,6 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
   positionsOnly="false"
   subscription={[Function Subscription]}
   summ={[Function Object]}
-  taxList={[Function Array]}
 >
   <div
     class="ng-untouched ng-pristine ng-invalid ng-star-inserted"
@@ -1785,13 +1783,13 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
 
 exports[`DetailsRegistrationFormComponent should match snapshot without params 1`] = `
 <do-details-registration-form
+  _accounts={[Function Array]}
   _formGroup={[Function FormGroup]}
   costCenters1={[Function Array]}
   costCenters2={[Function Array]}
   currencyList={[Function Array]}
   el={[Function ElementRef]}
   formService={[Function FormService]}
-  kontoList={[Function Array]}
   maxDate="null"
   minDate="null"
   onChangeCost1={[Function EventEmitter]}
@@ -1802,7 +1800,6 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
   positionsOnly="false"
   subscription={[Function Subscription]}
   summ={[Function Object]}
-  taxList={[Function Array]}
 >
   <div
     class="ng-untouched ng-pristine ng-invalid ng-star-inserted"

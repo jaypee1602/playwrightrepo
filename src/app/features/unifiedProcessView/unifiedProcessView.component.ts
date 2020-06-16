@@ -20,7 +20,7 @@ import {
   getBookingAccounts,
   getCreditorsAll, getDebtorsAll,
   getInfoUnitIsBumped,
-  getRefObjectsAccountsLoading
+  getRefObjectsAccountsLoading, getTaxAccounts
 } from '@app/core/entities';
 import {CreditorsActions} from '@app/core/entities/creditors';
 import {DebtorsActions} from '@app/core/entities/debtors';
@@ -45,6 +45,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   isPartnerNameExist = false;
   journalEntries: JournalEntry[] = [];
   accounts: Account[];
+  taxAccounts: Account[];
   copyDetailsForm: any;
   partners: Partner[] = [];
 
@@ -206,11 +207,13 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   onSelectRefObject(refObjectId) {
     const accountsSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
       .subscribe(accounts => {
-        if (accounts && accounts.length > 0) {
+        if (accounts && accounts.length) {
           this.accounts = accounts.filter(account => !!account.upvAccount && account.accountNumber >= 5000);
         }
       });
-    this.subscription.add(accountsSubscription);
+    const taxAccountsSubscription = this.store.select(getTaxAccounts, {id: refObjectId})
+      .subscribe(taxAccounts => this.taxAccounts = [...taxAccounts]);
+    this.subscription.add(accountsSubscription).add(taxAccountsSubscription);
   }
 
   @Debounce(5)

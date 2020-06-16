@@ -17,7 +17,7 @@ import {
   getBookingAccounts,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
-  getRefObjectsAccountsLoading
+  getRefObjectsAccountsLoading, getTaxAccounts
 } from '@app/core/entities';
 
 @Component({
@@ -29,14 +29,13 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
   private subscription: Subscription = new Subscription();
 
   selectedRefObjectId: number;
-  bookingFormResetNeeded = false;
   isCreating = false;
   isLoading = false;
-  accountsIsLoading = false;
   errorMessage: string;
   isLoadingAccounts = false;
 
   accounts: Account[] = [];
+  taxAccounts: Account[] = [];
   journalEntries$: Observable<JournalEntry[]>;
 
   costCenters1$: Observable<CostCenter[]>;
@@ -111,7 +110,9 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
   subscribeToBookingAccounts(id) {
     const accountsSubscription = this.store.select(getBookingAccounts, {id})
       .subscribe(accounts => this.accounts = [...accounts]);
-    this.subscription.add(accountsSubscription);
+    const taxAccountsSubscription = this.store.select(getTaxAccounts, {id})
+      .subscribe(taxAccounts => this.taxAccounts = [...taxAccounts]);
+    this.subscription.add(accountsSubscription).add(taxAccountsSubscription);
   }
 
   handleDeleteJournalEntry(entryId) {
