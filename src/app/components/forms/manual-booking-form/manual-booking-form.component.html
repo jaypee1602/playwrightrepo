@@ -81,7 +81,7 @@
                   <do-accounts-select
                     [formGroup]="bookingFormGroup"
                     [isLoading]="isLoading"
-                    [accounts]="kontoList"
+                    [accounts]="accounts"
                     fieldName="konto"
                     label="Konto*">
                   </do-accounts-select>
@@ -98,7 +98,7 @@
                   <do-accounts-select
                     [formGroup]="bookingFormGroup"
                     [isLoading]="isLoading"
-                    [accounts]="kontoList"
+                    [accounts]="accounts"
                     fieldName="gegenKonto"
                     label="Gegenkonto*">
                   </do-accounts-select>
@@ -120,8 +120,9 @@
                 <div class="col-sm-6">
                   <mat-form-field class="full-width-field">
                     <mat-label>USt %</mat-label>
-                    <mat-select formControlName="taxRate">
-                      <mat-option *ngFor="let tax of taxList" [value]="tax.rate">
+                    <mat-select formControlName="taxBookingAccountId">
+                      <mat-option [value]="null">keine</mat-option>
+                      <mat-option *ngFor="let tax of _taxAccounts" [value]="tax.id">
                         {{tax.label}}
                       </mat-option>
                     </mat-select>
@@ -165,7 +166,7 @@
     <div class="row">
       <div class="col-sm-6 offset-6">
         <mat-divider></mat-divider>
-        <div *ngIf="bookingFormGroup.controls.taxRate.value" class="row">
+        <div *ngIf="bookingFormGroup.controls.taxBookingAccountId.value" class="row">
           <div class="col-sm-6">
             NET amount
           </div>
@@ -179,7 +180,7 @@
             {{summ.ust | customcurrency: bookingFormGroup.controls.currency.value}}
           </div>
         </div>
-        <mat-divider *ngIf="bookingFormGroup.controls.taxRate.value"></mat-divider>
+        <mat-divider *ngIf="bookingFormGroup.controls.taxBookingAccountId.value"></mat-divider>
         <div class="row">
           <div class="col-sm-6">
             Total

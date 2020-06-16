@@ -95,17 +95,17 @@ export const loadBookingAccountsTotalsFail = createAction(
   props<{ error: any }>()
 );
 
-export const loadBalanceSheestItemsTotals = createAction(
+export const loadBalanceSheetsItemsTotals = createAction(
   '[RefObjects API] Fetch Balance Sheet Items Totals',
   props<{ refObjectId: number, startDate: string; endDate: string; }>()
 );
 
-export const loadBalanceSheestItemsTotalsSuccess = createAction(
+export const loadBalanceSheetsItemsTotalsSuccess = createAction(
   '[RefObjects API] Fetch Balance Sheet Items Totals Successfully',
   props<{ refObjectId: number, startDate: string; endDate: string; totals: {[key: string]: number}  }>()
 );
 
-export const loadBalanceSheestItemsTotalsFail = createAction(
+export const loadBalanceSheetsItemsTotalsFail = createAction(
   '[RefObjects API] Fetch Balance Sheet Items Totals Failed',
   props<{ error: any }>()
 );
@@ -135,7 +135,7 @@ export const RefObjActions = {
   loadBookingAccountsTotals,
   loadBookingAccountsTotalsSuccess,
   loadBookingAccountsTotalsFail,
-  loadBalanceSheestItemsTotals,
-  loadBalanceSheestItemsTotalsSuccess,
-  loadBalanceSheestItemsTotalsFail
+  loadBalanceSheetsItemsTotals,
+  loadBalanceSheetsItemsTotalsSuccess,
+  loadBalanceSheetsItemsTotalsFail
 };

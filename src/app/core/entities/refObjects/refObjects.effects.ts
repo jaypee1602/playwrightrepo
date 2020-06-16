@@ -77,10 +77,10 @@ export class RefObjEffects {
   ));
 
   getBalanceSheestItemsTotalsByRefObjectId$ = createEffect(() => this.actions$.pipe(
-    ofType(RefObjActions.loadBalanceSheestItemsTotals),
+    ofType(RefObjActions.loadBalanceSheetsItemsTotals),
     mergeMap(({refObjectId, startDate, endDate}) => this.apiService.getBalanceSheetItemsAmounts(refObjectId, startDate, endDate).pipe(
-      map(({totalAmounts: totals}) => RefObjActions.loadBalanceSheestItemsTotalsSuccess({refObjectId, totals, startDate, endDate })),
-      catchError(error => of(RefObjActions.loadBalanceSheestItemsTotalsFail({error}))),
+      map(({totalAmounts: totals}) => RefObjActions.loadBalanceSheetsItemsTotalsSuccess({refObjectId, totals, startDate, endDate })),
+      catchError(error => of(RefObjActions.loadBalanceSheetsItemsTotalsFail({error}))),
       takeUntil(
         this.actions$.pipe(
           ofType(logout)

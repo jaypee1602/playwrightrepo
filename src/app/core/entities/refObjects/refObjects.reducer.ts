@@ -9,7 +9,7 @@ export interface RefObjectsState extends EntityState<RefObject> {
   isLoading: boolean;
   bookingAccountsLoading: boolean;
   balanceSheetItemsTotalsLoading: boolean;
-  acountsTotalsLoading: boolean;
+  accountsTotalsLoading: boolean;
   entities: Dictionary<RefObject>;
   accountTotals: Dictionary<Dictionary<TotalsDescriptor>>;
   balanceSheetTotals: Dictionary<Dictionary<TotalsDescriptor>>;
@@ -19,7 +19,7 @@ export const initialState: RefObjectsState = adapter.getInitialState({
   rootId: null,
   isLoading: false,
   bookingAccountsLoading: false,
-  acountsTotalsLoading: false,
+  accountsTotalsLoading: false,
   balanceSheetItemsTotalsLoading: false,
   entities: {},
   accountTotals: {},
@@ -46,9 +46,9 @@ const reducer = createReducer(
   on(RefObjActions.DeleteRefObjectSuccess, (state, {id}) =>
     adapter.removeOne(id, {...state, isLoading: false})
   ),
-  on(RefObjActions.loadBalanceSheestItemsTotals, state => ({...state, balanceSheetItemsTotalsLoading: true})),
-  on(RefObjActions.loadBalanceSheestItemsTotalsFail, state => ({...state, balanceSheetItemsTotalsLoading: false})),
-  on(RefObjActions.loadBalanceSheestItemsTotalsSuccess, (state, { refObjectId, totals, startDate, endDate }) => {
+  on(RefObjActions.loadBalanceSheetsItemsTotals, state => ({...state, balanceSheetItemsTotalsLoading: true})),
+  on(RefObjActions.loadBalanceSheetsItemsTotalsFail, state => ({...state, balanceSheetItemsTotalsLoading: false})),
+  on(RefObjActions.loadBalanceSheetsItemsTotalsSuccess, (state, { refObjectId, totals, startDate, endDate }) => {
     const balanceSheetTotals = {...state.balanceSheetTotals};
     balanceSheetTotals[refObjectId] = balanceSheetTotals[refObjectId] ? {...balanceSheetTotals[refObjectId]} : {};
 
@@ -61,8 +61,8 @@ const reducer = createReducer(
       balanceSheetItemsTotalsLoading: false,
     };
   }),
-  on(RefObjActions.loadBookingAccountsTotals, state => ({...state, bookingAccountsLoading: true})),
-  on(RefObjActions.loadBookingAccountsTotalsFail, state => ({...state, bookingAccountsLoading: false})),
+  on(RefObjActions.loadBookingAccountsTotals, state => ({...state, accountsTotalsLoading: true})),
+  on(RefObjActions.loadBookingAccountsTotalsFail, state => ({...state, accountsTotalsLoading: false})),
   on(RefObjActions.loadBookingAccountsTotalsSuccess, (state, { refObjectId, totals, startDate, endDate }) => {
     const accountTotals = {...state.accountTotals};
     accountTotals[refObjectId] = accountTotals[refObjectId] ? {...accountTotals[refObjectId]} : {};
@@ -73,7 +73,7 @@ const reducer = createReducer(
     return {
       ...state,
       accountTotals,
-      acountsTotalsLoading: false,
+      accountsTotalsLoading: false,
     };
   }),
   on(RefObjActions.loadBookingAccounts, state => ({...state, bookingAccountsLoading: true})),
@@ -82,6 +82,7 @@ const reducer = createReducer(
     const entities = state.entities;
     if (entities[refObjectId]) {
       entities[refObjectId].bookingAccounts = accounts;
+      entities[refObjectId].taxAccounts = setTaxAccounting(accounts);
     }
     if (
       Object.entries(entities)
@@ -100,6 +101,28 @@ const reducer = createReducer(
     }
   }),
 );
+
+function setTaxAccounting(accounts) {
+  const taxAccount = accounts.find(item => item.accountNumber === 1400);
+  const taxAccount19 = accounts.find(item => item.accountNumber === 1406);
+  const taxAccount7 = accounts.find(item => item.accountNumber === 1401);
+  const taxAccounts = [{...taxAccount}, {...taxAccount19}, {...taxAccount7}];
+
+  // added value and label fields for handling tax accounts percents
+  taxAccounts.forEach(account => {
+    if (account.accountNumber === 1400) {
+      account.value = null;
+      account.label = 'eigene';
+    } else if (account.accountNumber === 1406) {
+      account.value = 0.19;
+      account.label = '19%';
+    } else if (account.accountNumber === 1401) {
+      account.value = 0.07;
+      account.label = '7%';
+    }
+  });
+  return taxAccounts;
+}
 
 export function RefObjectsReducer(state: RefObjectsState, action: Action) {
   return reducer(state, action);

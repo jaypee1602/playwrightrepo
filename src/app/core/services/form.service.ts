@@ -1,7 +1,6 @@
 import {JournalEntry, Position, JournalEntrySourceType} from '@app/core/models';
 import {Injectable} from '@angular/core';
 import {FormBuilder, Validators, FormArray, FormGroup} from '@angular/forms';
-import {TAX_LIST} from '@app/constants';
 import {UtilsService} from '@app/core/services/utils.service';
 
 @Injectable({
@@ -20,10 +19,7 @@ export class FormService {
       konto: [null, Validators.required],
       kontoName: [null],
       netto: [null, [Validators.required, Validators.min(0.1)]],
-      taxRate: this.fb.group({
-        account: [null],
-        name: [null]
-      }),
+      taxBookingAccountId: [null],
       costCenter1Id: [null],
       costCenter2Id: [null],
       ust: [{value: null, disabled: true}],
@@ -115,10 +111,7 @@ export class FormService {
         costCenter1Id: item.costCenter1Id,
         costCenter2Id: item.costCenter2Id,
         preliminaryVatReturnDate: item.preliminaryVatReturnDate,
-        taxRate: {
-          account: item.debitPositions[1] ? item.debitPositions[1].bookingAccountId : null,
-          name: item.debitPositions[1] ? TAX_LIST.find(tax => tax.account === item.debitPositions[1].bookingAccountId).name : null
-        },
+        taxBookingAccountId: item.debitPositions[1] ? item.debitPositions[1].bookingAccountId : null,
         ust: item.debitPositions[1] && item.debitPositions[1].amount || null,
         currency: item.currency,
         bookingNote1: item.creditPositions[0].bookingNote1,
@@ -154,10 +147,10 @@ export class FormService {
         bookingNote1: item.bookingNote1,
         bookingNote2: item.bookingNote2,
       };
-      if (item.taxRate && item.taxRate.account) {
+      if (item.taxBookingAccountId) {
         const debitPositionRight = {
           amount: item.ust && +item.ust.toFixed(2),
-          bookingAccountId: item.taxRate.account,
+          bookingAccountId: item.taxBookingAccountId
         };
         debitPositions = [debitPositionLeft, debitPositionRight];
       } else {
