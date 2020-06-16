@@ -25,13 +25,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     ust: 0
   };
 
-  taxList = [
-    { rate: null, label: 'keine', account: null },
-    { rate: 0.19, label: '19%', account: 1406 },
-    { rate: 0.07, label: '7%', account: 1401 }
-  ];
-
-  kontoList: Account[] = [];
+  _taxAccounts: Account[] = [];
 
   currencyList = [
     { value: 'EUR', label: 'EUR' },
@@ -42,9 +36,10 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
 
   private subscription: Subscription = new Subscription();
 
-  @Input()
-  set accountsList(list: Account[]) {
-    this.kontoList = list;
+  @Input() accounts: Account[] = [];
+
+  @Input() set taxAccounts(accounts: Account[]) {
+    this._taxAccounts = accounts.filter(item => item.label !== 'eigene');
   }
 
   @Input()
@@ -67,11 +62,12 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     this.createInitialForm();
     const formSubscription = this.bookingFormGroup.valueChanges
       .subscribe(value => {
-        const { netto, taxRate } = value;
+        const { netto, taxBookingAccountId } = value;
+        const account = this._taxAccounts && this._taxAccounts.find(taxAccount => taxAccount.id === taxBookingAccountId);
         if (netto) {
           this.summ = {
             netto,
-            ust: netto * taxRate
+            ust: netto * (account ? account.value : 0)
           };
         }
       });
@@ -89,7 +85,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       bookingNote1: [null],
       bookingNote2: [null],
       currency: ['EUR'],
-      taxRate: [null],
+      taxBookingAccountId: [null],
       credit: [false],
       costCenter1Id: [null],
       costCenter2Id: [null],
@@ -118,7 +114,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     const {
       credit,
       netto,
-      taxRate,
+      taxBookingAccountId,
       konto,
       gegenKonto,
       costCenter1Id,
@@ -141,24 +137,32 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     };
 
     if (credit) {
-      debitPositions.push({ ...baseObject, bookingAccountId: gegenKonto, amount: taxRate ? netto + this.summ.ust : netto } as Position);
-      creditPositions.push({ ...baseObject, bookingAccountId: konto, amount: netto, } as Position);
+      debitPositions.push({
+        ...baseObject,
+        bookingAccountId: gegenKonto,
+        amount: taxBookingAccountId ? +(netto + this.summ.ust).toFixed(2) : netto
+      } as Position);
+      creditPositions.push({...baseObject, bookingAccountId: konto, amount: netto} as Position);
 
-      if (taxRate) {
+      if (taxBookingAccountId) {
         creditPositions.push({
           ...baseObject,
-          bookingAccountId: this.taxList.find(tax => tax.rate === taxRate).account,
+          bookingAccountId: taxBookingAccountId,
           amount: +this.summ.ust.toFixed(2),
         } as Position);
       }
     } else {
-      debitPositions.push({ ...baseObject, bookingAccountId: konto, amount: netto, } as Position);
-      creditPositions.push({ ...baseObject, bookingAccountId: gegenKonto, amount: taxRate ? netto + this.summ.ust : netto } as Position);
+      debitPositions.push({...baseObject, bookingAccountId: konto, amount: netto} as Position);
+      creditPositions.push({
+        ...baseObject,
+        bookingAccountId: gegenKonto,
+        amount: taxBookingAccountId ? +(netto + this.summ.ust).toFixed(2) : netto
+      } as Position);
 
-      if (taxRate) {
+      if (taxBookingAccountId) {
         debitPositions.push({
           ...baseObject,
-          bookingAccountId: this.taxList.find(tax => tax.rate === taxRate).account,
+          bookingAccountId: taxBookingAccountId,
           amount: +this.summ.ust.toFixed(2),
         } as Position);
       }

@@ -13,6 +13,9 @@ export interface Account {
   upvAlias?: string;
   uuid?: string;
   aliasAccountNumber?: number;
+  // value and label fields added for handling tax accounts percents
+  value?: number;
+  label?: string;
 }
 
 export function generateMockAccount(): Account {

@@ -174,9 +174,6 @@
                       <span class="fake-label">netto - </span>
                       <span class="no-wrap">{{position.controls.netto.value}} {{formAccounting.get('currency').value}}</span>
                     </div>
-                    <div *ngIf="position.controls.taxRate.get('name').value">
-                      <span class="fake-label">USt %</span> - {{position.controls.taxRate.get('name').value}}
-                    </div>
                     <div *ngIf="position.controls.betrag.value">
                       <span class="fake-label">betrag - </span>
                       <span class="no-wrap">{{position.controls.betrag.value}} {{formAccounting.get('currency').value}}</span>
@@ -237,6 +234,7 @@
       [defaultCost2]="cost2"
       (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
       [accounts]="accounts"
+      [taxAccounts]="taxAccounts"
       [isLoading]="isLoading"
       [disabled]="isDetailsPanelDisabled"
       (onChangeNetto)="getTotalNetto($event)"

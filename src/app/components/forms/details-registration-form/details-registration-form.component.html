@@ -88,7 +88,7 @@
                 [disabled]="disabled"
                 [formGroup]="position"
                 [isLoading]="isLoading"
-                [accounts]="kontoList"
+                [accounts]="_accounts"
                 fieldName="konto"
                 label="Konto*">
               </do-accounts-select>
@@ -114,12 +114,15 @@
                 </do-number-input>
               </mat-form-field>
             </div>
-            <div class="col-sm-3" [formGroup]="position.controls.taxRate">
+            <div class="col-sm-3">
               <mat-form-field class="full-width-field">
                 <mat-label>USt %</mat-label>
-                <mat-select (selectionChange)="changeTaxRate($event.source.value, i)" [(value)]="position.controls.taxRate.get('account').value" formControlName="account">
-                  <mat-option *ngFor="let tax of taxList" [value]="tax.account">
-                    {{tax.name}}
+                <mat-select (selectionChange)="changeTaxRate($event.source.value, i)"
+                            [(value)]="position.controls.taxBookingAccountId.value"
+                            formControlName="taxBookingAccountId">
+                  <mat-option [value]="null">keine</mat-option>
+                  <mat-option *ngFor="let tax of taxAccounts" [value]="tax.id">
+                    {{tax.label}}
                   </mat-option>
                 </mat-select>
               </mat-form-field>

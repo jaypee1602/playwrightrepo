@@ -82,6 +82,7 @@ const reducer = createReducer(
     const entities = state.entities;
     if (entities[refObjectId]) {
       entities[refObjectId].bookingAccounts = accounts;
+      entities[refObjectId].taxAccounts = setTaxAccounting(accounts);
     }
     if (
       Object.entries(entities)
@@ -100,6 +101,28 @@ const reducer = createReducer(
     }
   }),
 );
+
+function setTaxAccounting(accounts) {
+  const taxAccount = accounts.find(item => item.accountNumber === 1400);
+  const taxAccount19 = accounts.find(item => item.accountNumber === 1406);
+  const taxAccount7 = accounts.find(item => item.accountNumber === 1401);
+  const taxAccounts = [{...taxAccount}, {...taxAccount19}, {...taxAccount7}];
+
+  // added value and label fields for handling tax accounts percents
+  taxAccounts.forEach(account => {
+    if (account.accountNumber === 1400) {
+      account.value = null;
+      account.label = 'eigene';
+    } else if (account.accountNumber === 1406) {
+      account.value = 0.19;
+      account.label = '19%';
+    } else if (account.accountNumber === 1401) {
+      account.value = 0.07;
+      account.label = '7%';
+    }
+  });
+  return taxAccounts;
+}
 
 export function RefObjectsReducer(state: RefObjectsState, action: Action) {
   return reducer(state, action);

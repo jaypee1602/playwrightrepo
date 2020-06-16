@@ -6,7 +6,6 @@ import {Subscription} from 'rxjs';
 import {Account, CostCenter} from '@app/core/models';
 import {DATE_FORMATS} from '@app/constants';
 import {FormService} from '@app/core/services';
-import {TAX_LIST} from '@app/constants';
 
 @Component({
   selector: 'do-details-registration-form',
@@ -30,9 +29,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
   _defaultCost1: CostCenter;
   _defaultCost2: CostCenter;
 
-  taxList = TAX_LIST;
-
-  kontoList: Account[] = [];
+  _accounts: Account[] = [];
 
   currencyList = [
     { id: 1, name: 'EUR'}
@@ -46,17 +43,23 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
     if (formGroup) {
       this._formGroup = formGroup;
 
-      // Set initial data from InfoUnit to first journal entries position
-      if (this.formPositions.at(0)) {
-        const alreadyCreatedJournalEntry = this.formPositions.at(0).get('id').value;
-        if (!alreadyCreatedJournalEntry) {
-          this.formPositions.at(0).patchValue({...this.formAccounting.value});
-        }
-      }
-
-      const positionsSubscription = this._formGroup.get('positions').valueChanges
+      const accountingSubscription = this.formAccounting.valueChanges
         .subscribe(value => {
-          this.summ = value.reduce((initSumm, {netto, ust}) => {
+          const {preliminaryVatReturnDate, serviceDateStart, serviceDateEnd} = value;
+          if (preliminaryVatReturnDate) {
+            this.prefillValue('preliminaryVatReturnDate', preliminaryVatReturnDate);
+          }
+          if (serviceDateStart) {
+            this.prefillValue('serviceDateStart', serviceDateStart);
+          }
+          if (serviceDateEnd) {
+            this.prefillValue('serviceDateEnd', serviceDateEnd);
+          }
+        });
+
+      const positionsSubscription = this.formPositions.valueChanges
+        .subscribe(() => {
+          this.summ = this.formPositions.getRawValue().reduce((initSumm, {netto, ust}) => {
             const summ = {
               netto: initSumm.netto + netto,
               ust: initSumm.ust + ust
@@ -65,7 +68,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
             return summ;
           }, {netto: 0, ust: 0});
         });
-      this.subscription.add(positionsSubscription);
+      this.subscription.add(accountingSubscription).add(positionsSubscription);
     }
     this.clearDates();
   }
@@ -75,24 +78,25 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
 
   @Input() set defaultCost1(cost: CostCenter) {
     this._defaultCost1 = cost;
-    if (this.costCenters1 && this.costCenters1.length) {
-      this.setDefaultCost(cost, 'costCenter1Id');
+    if (this._defaultCost1 && this.costCenters1.length) {
+      this.prefillValue('costCenter1Id', this._defaultCost1.id);
     }
   }
 
   @Input() set defaultCost2(cost: CostCenter) {
     this._defaultCost2 = cost;
-    if (this.costCenters2 && this.costCenters2.length) {
-      this.setDefaultCost(cost, 'costCenter2Id');
+    if (this._defaultCost2 && this.costCenters2.length) {
+      this.prefillValue('costCenter2Id', this._defaultCost2.id);
     }
   }
 
-  @Input() set accounts(list: Account[]) {
-    if (list) {
-      this.kontoList = list;
+  @Input() set accounts(accounts: Account[]) {
+    if (accounts) {
+      this._accounts = accounts;
     }
   }
 
+  @Input() taxAccounts: Account[];
   @Input() isLoading: boolean;
   @Input() disabled: boolean;
   @Input() positionsOnly = false;
@@ -102,15 +106,6 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
   @Output() onFocusOut = new EventEmitter();
   @Output() onChangeCost1 = new EventEmitter<any>();
   @Output() onChangeCost2 = new EventEmitter<any>();
-
-  setDefaultCost(cost, name) {
-    if (this.formPositions.length === 1) {
-      const alreadyCreatedJournalEntry = this.formPositions.at(0).get('id').value && this.formPositions.at(0).get(name).value;
-      if (cost && !alreadyCreatedJournalEntry) {
-        this.setValue(name, cost.id, 0);
-      }
-    }
-  }
 
   constructor(
     private el: ElementRef,
@@ -145,7 +140,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
     return this.formService.getPaymentPosition();
   }
 
-  addPosition(): void {
+  addPosition() {
     const costCenter1Id = this._defaultCost1 && this._defaultCost1.id;
     const costCenter2Id = this._defaultCost2 && this._defaultCost2.id;
     this.formPositions.push(this.position);
@@ -164,34 +159,27 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
   }
 
   changeNetto(netto, index) {
-    const tax = this.formPositions.at(index).get('taxRate').value;
-    const taxRate = tax && this.taxList.find(rate => rate.account === tax.account);
+    const taxAccountId = this.formPositions.at(index).get('taxBookingAccountId').value;
+    const account = taxAccountId && this.taxAccounts && this.taxAccounts.find(taxAccount => taxAccount.id === taxAccountId);
+    const taxRateValue = account && account.value;
     let ust;
-    if (taxRate && taxRate.value) {
-      ust = +(netto * taxRate.value).toFixed(2);
+    if (taxRateValue) {
+      ust = +(netto * taxRateValue).toFixed(2);
       this.setValue('ust', ust, index);
     }
     const betrag = +((+netto || 0) + (ust || 0)).toFixed(2);
     this.setValue('betrag', betrag, index);
   }
 
-  changeTaxRate(tax, index) {
-    const taxRate = tax && this.taxList.find(rate => rate.account === tax);
-    const taxRateValue = taxRate && taxRate.value;
-    this.setValue('taxRate', {name: taxRate && taxRate.name}, index);
+  changeTaxRate(taxAccountId, index) {
+    const account = taxAccountId && this.taxAccounts && this.taxAccounts.find(taxAccount => taxAccount.id === taxAccountId);
+    const taxRateValue = account && account.value;
     const netto = this.formPositions.at(index).get('netto').value;
     if (netto) {
       const ust = +(netto * (taxRateValue || 0)).toFixed(2);
       this.setValue('ust', ust, index);
       const betrag = +(netto + ust).toFixed(2);
       this.setValue('betrag', betrag, index);
-    }
-    const ustControl = this.formPositions.at(index).get('ust');
-    if (tax === 1400 || tax) {
-      ustControl.enable();
-    } else {
-      ustControl.disable();
-      this.setValue('ust', null, index);
     }
   }
 
@@ -202,9 +190,28 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
     }
   }
 
+  prefillValue(name, value) {
+    this.formPositions.controls.forEach((item, index) => {
+      const positionItem = this.formPositions.at(index).get([name]);
+      if (!positionItem.value) {
+        positionItem.patchValue(value);
+      }
+    });
+  }
+
   clearDates() {
     this.minDate = null;
     this.maxDate = null;
+  }
+
+  handleUstState(accountNumber, index) {
+    const ustControl = this.formPositions.at(index).get('ust');
+    if (accountNumber === 1400 || accountNumber) {
+      ustControl.enable();
+    } else {
+      ustControl.disable();
+      this.setValue('ust', null, index);
+    }
   }
 
   ngOnDestroy() {

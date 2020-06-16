@@ -7,7 +7,7 @@ import {getCostCenters1byRefObjectId, getCostCenters2byRefObjectId} from '@app/c
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService} from '@app/core/services';
-import {Account, InformationUnit, PaymentAccount, Partner, PartnerType, Categories, CashBook, CostCenter} from '@app/core/models';
+import {Account, InformationUnit, PaymentAccount, Partner, PartnerType, CashBook, CostCenter} from '@app/core/models';
 import {CATEGORIES_LABELS} from '@app/constants';
 
 @Component({
@@ -94,6 +94,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   @Input() accounts: Account[];
+  @Input() taxAccounts: Account[];
   @Input() isLoading: boolean;
 
   @Output() onChangePartnerName = new EventEmitter<boolean>();
