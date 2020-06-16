@@ -10,7 +10,7 @@ import { RRule } from 'rrule';
 
 import {RefObjActions} from '@app/core/entities/refObjects';
 import {
-  getAcountsTotalsLoading,
+  getAccountsTotalsLoading,
   getBalanceSheetItemsLoading,
   getAccountTotalsByRefObjectId,
   getBalanceSheetTotalsByRefObjectId,
@@ -48,11 +48,11 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    const acountsTotalsLoadingSubscription = this.store.select(getAcountsTotalsLoading);
+    const accountsTotalsLoadingSubscription = this.store.select(getAccountsTotalsLoading);
     const balanceSheetItemsLoadingSubscription = this.store.select(getBalanceSheetItemsLoading);
 
-    const loadingStateSubscription = combineLatest( acountsTotalsLoadingSubscription, balanceSheetItemsLoadingSubscription)
-      .pipe(map(([acountsTotalsIsLoading, balanceSheetItemsIsLoading]) => acountsTotalsIsLoading || balanceSheetItemsIsLoading))
+    const loadingStateSubscription = combineLatest( accountsTotalsLoadingSubscription, balanceSheetItemsLoadingSubscription)
+      .pipe(map(([accountsTotalsIsLoading, balanceSheetItemsIsLoading]) => accountsTotalsIsLoading || balanceSheetItemsIsLoading))
       .subscribe((result) => this.isLoading = result);
 
     this.subscription.add(loadingStateSubscription);
@@ -67,7 +67,7 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
   }
 
   // creates a list of dates with a first and a last days of the month
-  // from beggining of a year until the current month
+  // from beginning of a year until the current month
   createDatesList() {
     const today = this.utilsService.today();
     const ruleObject: any = {
@@ -95,12 +95,12 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
     const startDate = this.utilsService.dateToString(this.startDate);
     const endDate = this.utilsService.dateToString(this.endDate);
     const newDatesArray = [...this.datesList, { startDate,  endDate }];
-    const oldDatesListLenth = this.datesList.length;
+    const oldDatesListLength = this.datesList.length;
 
     // make sure the list contains only of unique date pairs
     this.datesList = Array.from(new Set(newDatesArray.map(x => JSON.stringify(x)))).map(x => JSON.parse(x));
 
-    if (this.datesList.length !== oldDatesListLenth) {
+    if (this.datesList.length !== oldDatesListLength) {
       this.fetchTotalsForDateList();
     }
   }
@@ -112,7 +112,7 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
       const queueObject = { ...item, refObjectId };
 
       this.store.dispatch(RefObjActions.loadBookingAccountsTotals(queueObject));
-      this.store.dispatch(RefObjActions.loadBalanceSheestItemsTotals(queueObject));
+      this.store.dispatch(RefObjActions.loadBalanceSheetsItemsTotals(queueObject));
     });
   }
 
