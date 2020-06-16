@@ -1,6 +1,6 @@
 import {Component, OnInit, Input, Output, EventEmitter, OnDestroy, ViewChild} from '@angular/core';
 import Debounce from 'debounce-decorator';
-import {Observable, of, Subscription} from 'rxjs';
+import {Subscription} from 'rxjs';
 import {MatButton} from '@angular/material';
 import {FormGroup, FormControl, FormArray} from '@angular/forms';
 import {getCostCenters1byRefObjectId, getCostCenters2byRefObjectId} from '@app/core/entities';
@@ -23,12 +23,10 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   formGroup100: FormGroup;
   formGroup150: FormGroup;
   formGroup200: FormGroup;
-  costCenters1$: Observable<CostCenter[]>;
-  costCenters2$: Observable<CostCenter[]>;
+  costCenters1: CostCenter[];
+  costCenters2: CostCenter[];
   cost1 = null;
   cost2 = null;
-  cost1JournalEntry = null;
-  cost2JournalEntry = null;
   isPartnerNameExist = false;
   refObjectName = '';
   paymentMethod: PaymentAccount | CashBook;
@@ -501,11 +499,14 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   getCostCenters(refObjectId) {
     if (refObjectId) {
       this.infoUnitService.getAllCostCenters(refObjectId);
-      this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
-      this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
+      const costCenters1Subscription = this.store.select(getCostCenters1byRefObjectId, refObjectId)
+        .subscribe(costCenters1 => this.costCenters1 = costCenters1);
+      const costCenters2Subscription = this.store.select(getCostCenters2byRefObjectId, refObjectId)
+        .subscribe(costCenters2 => this.costCenters2 = costCenters2);
+      this.subscription.add(costCenters1Subscription).add(costCenters2Subscription);
     } else {
-      this.costCenters1$ = of([]);
-      this.costCenters2$ = of([]);
+      this.costCenters1 = [];
+      this.costCenters2 = [];
     }
   }
 
@@ -544,14 +545,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.cost2 = cost;
   }
 
-  onChangeJECost1(cost) {
-    this.cost1JournalEntry = cost;
-  }
-
-  onChangeJECost2(cost) {
-    this.cost2JournalEntry = cost;
-  }
-
   clearCostCenters() {
     const costCenter1Id = this.formGroup100.controls.costCenter1Id;
     const costCenter2Id = this.formGroup100.controls.costCenter2Id;
@@ -563,8 +556,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   clearCostsValues() {
     this.cost1 = null;
     this.cost2 = null;
-    this.cost1JournalEntry = null;
-    this.cost2JournalEntry = null;
   }
 
   getTotalNetto(netto) {
@@ -615,6 +606,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.hasValidateRights = this.infoUnitPermissionsService.checkValidateRights();
     this.hasApprovePaymentsRights = this.infoUnitPermissionsService.checkApprovePaymentsRights();
     this.hasPayRights = this.infoUnitPermissionsService.checkPayRights();
+  }
+
+  getCostCenterName(costListName, costId) {
+    const cost = this[costListName].find(item => item.id === costId);
+    return cost && cost.name;
   }
 
   ngOnDestroy() {

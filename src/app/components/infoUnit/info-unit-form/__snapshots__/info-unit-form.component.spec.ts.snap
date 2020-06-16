@@ -3,9 +3,7 @@
 exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
 <do-info-unit-form
   cost1="null"
-  cost1JournalEntry="null"
   cost2="null"
-  cost2JournalEntry="null"
   detailsRegistrationPanelState="false"
   detailsRegistrationProceedBtn="undefined"
   formService={[Function FormService]}
