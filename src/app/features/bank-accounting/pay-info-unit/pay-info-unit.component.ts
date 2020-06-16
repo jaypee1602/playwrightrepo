@@ -74,7 +74,9 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   }
 
   getSimpleBankAccountId(partnerId) {
-    return this.partners && this.partners.find(partner => partner.id === partnerId).simpleBankAccountId;
+    const selectedPartner = this.partners && this.partners.find(partner => partner.id === partnerId);
+    const bankConnection = selectedPartner && selectedPartner.bankConnections.find(item => item.preferred);
+    return bankConnection && bankConnection.id;
   }
 
   onSelectPayment(payment) {
