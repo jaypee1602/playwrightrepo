@@ -58,8 +58,8 @@
     </mat-expansion-panel-header>
     <do-pre-registration-form
       [formGroup]="formGroup100"
-      [costCenters1]="costCenters1$ | async"
-      [costCenters2]="costCenters2$ | async"
+      [costCenters1]="costCenters1"
+      [costCenters2]="costCenters2"
       (onChangeCost1)="onChangeCost1($event)"
       (onChangeCost2)="onChangeCost2($event)"
       (onSelectRefObject)="selectRefObject($event)"
@@ -178,11 +178,13 @@
                       <span class="fake-label">betrag - </span>
                       <span class="no-wrap">{{position.controls.betrag.value}} {{formAccounting.get('currency').value}}</span>
                     </div>
-                    <div *ngIf="cost1JournalEntry?.name">
-                      <span class="fake-label">Kost1 - </span>{{cost1JournalEntry?.name}}
+                    <div *ngIf="position.controls.costCenter1Id.value">
+                      <span class="fake-label">Kost1 - </span>
+                      {{getCostCenterName('costCenters1', position.controls.costCenter1Id.value)}}
                     </div>
-                    <div *ngIf="cost2JournalEntry?.name">
-                      <span class="fake-label">Kost2 - </span>{{cost2JournalEntry?.name}}
+                    <div *ngIf="position.controls.costCenter2Id.value">
+                      <span class="fake-label">Kost2 - </span>
+                      {{getCostCenterName('costCenters2', position.controls.costCenter2Id.value)}}
                     </div>
                   </div>
                 </div>
@@ -228,8 +230,8 @@
       *ngIf="!isInScheduledPaymentMode"
       class="grid-sm"
       [formGroup]="formGroup200"
-      [costCenters1]="costCenters1$ | async"
-      [costCenters2]="costCenters2$ | async"
+      [costCenters1]="costCenters1"
+      [costCenters2]="costCenters2"
       [defaultCost1]="cost1"
       [defaultCost2]="cost2"
       (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
@@ -238,8 +240,6 @@
       [isLoading]="isLoading"
       [disabled]="isDetailsPanelDisabled"
       (onChangeNetto)="getTotalNetto($event)"
-      (onChangeCost1)="onChangeJECost1($event)"
-      (onChangeCost2)="onChangeJECost2($event)"
       (onFocusOut)="onFocusOutDetailsRegistration()">
     </do-details-registration-form>
     <div class="proceed-buttons" *ngIf="hasValidateRights">

@@ -79,14 +79,20 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
   @Input() set defaultCost1(cost: CostCenter) {
     this._defaultCost1 = cost;
     if (this._defaultCost1 && this.costCenters1.length) {
-      this.prefillValue('costCenter1Id', this._defaultCost1.id);
+      // setTimeout to get rid of "expression has changed" error
+      setTimeout(() => {
+        this.prefillValue('costCenter1Id', this._defaultCost1.id);
+      }, );
     }
   }
 
   @Input() set defaultCost2(cost: CostCenter) {
     this._defaultCost2 = cost;
     if (this._defaultCost2 && this.costCenters2.length) {
-      this.prefillValue('costCenter2Id', this._defaultCost2.id);
+      // setTimeout to get rid of "expression has changed" error
+      setTimeout(() => {
+        this.prefillValue('costCenter2Id', this._defaultCost2.id);
+      }, );
     }
   }
 
@@ -104,8 +110,6 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
   @Output() onDeleteJournalEntry = new EventEmitter<number>();
   @Output() onChangeNetto = new EventEmitter<number>();
   @Output() onFocusOut = new EventEmitter();
-  @Output() onChangeCost1 = new EventEmitter<any>();
-  @Output() onChangeCost2 = new EventEmitter<any>();
 
   constructor(
     private el: ElementRef,
