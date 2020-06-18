@@ -2,11 +2,12 @@
 
 exports[`InfoUnitPauseContainer should match snapshot with refObjects 1`] = `
 <do-infoUnit-pause-container
-  _infoUnits={[Function Array]}
+  _infoUnit={[Function Object]}
   dialog={[Function MatDialog]}
   infoUnitService={[Function InfoUnitService]}
-  isPaused="false"
+  isPaused="undefined"
   notificationService={[Function NotificationService]}
+  store={[Function Store]}
 >
   <do-button
     ng-reflect-color="primary"
@@ -50,11 +51,10 @@ exports[`InfoUnitPauseContainer should match snapshot with refObjects 1`] = `
 
 exports[`InfoUnitPauseContainer should match snapshot without params 1`] = `
 <do-infoUnit-pause-container
-  _infoUnits={[Function Array]}
   dialog={[Function MatDialog]}
   infoUnitService={[Function InfoUnitService]}
-  isPaused="false"
   notificationService={[Function NotificationService]}
+  store={[Function Store]}
 >
   <do-button
     ng-reflect-color="primary"
