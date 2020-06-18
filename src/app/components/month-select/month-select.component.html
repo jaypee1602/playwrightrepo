@@ -1,10 +1,21 @@
-<div *ngIf="formGroup" [formGroup]="formGroup">
-  <mat-form-field class="full-width-field">
-    <mat-label>{{label || 'UStVA*'}}</mat-label>
-    <mat-select formControlName="preliminaryVatReturnDate">
-      <mat-option *ngFor="let month of monthList" [value]="month.value">
-        {{month.name}}
-      </mat-option>
-    </mat-select>
-  </mat-form-field>
+<div class="row" *ngIf="formGroup" [formGroup]="formGroup">
+  <div class="col-sm-5">
+    <mat-form-field class="full-width-field" floatLabel="always">
+      <mat-label>{{label || 'UStVA*'}}</mat-label>
+      <mat-select formControlName="year">
+        <mat-option *ngFor="let year of yearsList" [value]="year.value">
+          {{year.value}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <div class="col-sm-7">
+    <mat-form-field class="full-width-field">
+      <mat-select formControlName="month">
+        <mat-option *ngFor="let month of monthsList" [value]="month.value">
+          {{month.name}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
 </div>

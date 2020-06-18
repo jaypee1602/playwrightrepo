@@ -5,6 +5,7 @@ import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {DATE_FORMATS} from '@app/constants';
 import {Subscription} from 'rxjs';
+import {FormService} from '@app/core/services';
 
 @Component({
   selector: 'do-manual-booking-form',
@@ -56,7 +57,10 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
   @Output()
   addJournalEntry = new EventEmitter<JournalEntry>();
 
-  constructor(private fb: FormBuilder) {}
+  constructor(
+    private fb: FormBuilder,
+    private formService: FormService
+  ) {}
 
   ngOnInit() {
     this.createInitialForm();
@@ -89,8 +93,12 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       credit: [false],
       costCenter1Id: [null],
       costCenter2Id: [null],
-      preliminaryVatReturnDate: [null, Validators.required],
+      preliminaryVatReturnDate: this.fb.group({
+        year: [null, Validators.required],
+        month: [null, Validators.required]
+      }),
     });
+    this.setPreliminaryVatReturnDate();
   }
 
   resetForm() {
@@ -98,6 +106,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       this.bookingFormGroup.reset();
       this.bookingFormGroup.clearValidators();
       this.bookingFormGroup.patchValue({ currency: 'EUR' });
+      this.setPreliminaryVatReturnDate();
       this.summ = { netto: 0, ust: 0 };
     }
     this.clearDates();
@@ -172,7 +181,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       documentDate: documentDate.format('YYYY-MM-DD'),
       serviceDateStart: serviceDateStart.format('YYYY-MM-DD'),
       serviceDateEnd: serviceDateEnd ? serviceDateEnd.format('YYYY-MM-DD') : null,
-      preliminaryVatReturnDate,
+      preliminaryVatReturnDate: this.formService.getPreliminaryVatReturnDate(preliminaryVatReturnDate),
       costCenter1Id,
       costCenter2Id,
       currency,
@@ -182,6 +191,10 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     } as JournalEntry);
 
     this.clearDates();
+  }
+
+  setPreliminaryVatReturnDate() {
+    this.bookingFormGroup.get('preliminaryVatReturnDate').patchValue(this.formService.getCurrYearMonth());
   }
 
   clearDates() {
