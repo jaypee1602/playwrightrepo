@@ -24,8 +24,10 @@ export interface InformationUnit {
   bankAccountId: number;
   cashBookId: number;
   statusChanges?: any[];
+  paused?: boolean;
   costCenter1Id: number;
   costCenter2Id: number;
+
   [propName: string]: any;
 }
 

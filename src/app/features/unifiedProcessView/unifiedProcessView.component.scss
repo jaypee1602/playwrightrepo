@@ -1,5 +1,21 @@
 :host {
   height: 100%;
+
+  ::ng-deep .mat-row.paused {
+    position: relative;
+
+    .mat-cell {
+      color: rgba(0, 0, 0, 0.4);
+    }
+
+    .mat-column-pauseColumn {
+      width: 40px;
+      padding-right: 15px;
+      .mat-icon {
+        margin-top: 5px;
+      }
+    }
+  }
 }
 
 .info-text {

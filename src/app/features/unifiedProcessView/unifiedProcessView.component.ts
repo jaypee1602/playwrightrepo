@@ -63,7 +63,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.store.dispatch(actions.loadInformationUnits());
 
     const infoUnitSubscription = store.select(getInformationUnits).subscribe((infoUnits: InformationUnit[]) => {
-      this.informationUnits = infoUnits;
+      this.informationUnits = infoUnits.sort((a: any, b: any) => a.paused - b.paused);
       if (this.informationUnits.length && !this.selectedInfoUnit) {
         const id = this.informationUnits[0].id;
         this.store.dispatch(actions.selectInformationUnit({id}));
