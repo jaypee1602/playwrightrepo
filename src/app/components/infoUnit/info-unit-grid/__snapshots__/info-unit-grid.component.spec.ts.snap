@@ -4,6 +4,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
 <do-infounit-grid
   _isAmount="false"
   _isDeletable="false"
+  _isPaused="false"
   _isPreview={[Function Boolean]}
   _isSelection="false"
   creditors={[Function Array]}
@@ -838,6 +839,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
 <do-infounit-grid
   _isAmount="false"
   _isDeletable="false"
+  _isPaused="false"
   _isPreview={[Function Boolean]}
   _isSelection="false"
   creditors={[Function Array]}

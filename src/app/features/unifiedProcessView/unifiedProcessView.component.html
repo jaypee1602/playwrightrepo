@@ -30,15 +30,16 @@
         *ngIf="!(isLoading$ | async) && informationUnits.length && showGrid"
         [informationUnits]="informationUnits"
         [selectedInformationUnit]="selectedInfoUnit"
-      ></do-infounit-grid>
+        [isPaused]="true">
+      </do-infounit-grid>
       <do-infounit-file-preview
         class="file-preview"
         (next)="selectNextInfoUnit()"
         (previewMode)="togglePreviewMode()"
         (previous)="selectPrevInfoUnit()"
         *ngIf="!showGrid && selectedInfoUnit"
-        [informationUnit]="selectedInfoUnit"
-      ></do-infounit-file-preview>
+        [informationUnit]="selectedInfoUnit">
+      </do-infounit-file-preview>
     </div>
   </div>
 
@@ -46,9 +47,8 @@
     <div class="column-head text-right">
       <div class="buttons-icon" *ngIf="selectedInfoUnit">
         <do-button type="save" (click)="saveInfoUnit()"></do-button>
-        <do-infoUnit-pause-container
-          [infoUnits]="selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]"
-        ></do-infoUnit-pause-container>
+        <do-infoUnit-pause-container *ngIf="selectedMultipleInfoUnits.length < 2" [infoUnit]="selectedInfoUnit">
+        </do-infoUnit-pause-container>
         <do-infoUnit-forward-container
           [infoUnits]="selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]"
         ></do-infoUnit-forward-container>
@@ -67,6 +67,7 @@
         [journalEntries]="journalEntries"
         (onChangePartnerName)="onChangePartnerName($event)"
         (onSelectRefObject)="onSelectRefObject($event)"
+        (isChanged)="handleInfoUnitChangedState($event)"
         [accounts]="accounts"
         [taxAccounts]="taxAccounts"
         [isLoading]="isLoadingAccounts$ | async">

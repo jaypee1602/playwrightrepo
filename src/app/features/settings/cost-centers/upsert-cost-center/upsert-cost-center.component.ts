@@ -28,6 +28,7 @@ export class UpsertCostCenterComponent implements OnInit {
     this.formGroup = this.fb.group({
       id: [''],
       name: ['', Validators.required],
+      datevReference: [''],
     });
   }
 

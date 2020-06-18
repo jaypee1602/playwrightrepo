@@ -1,10 +1,19 @@
 <div class="row">
-  <div [formGroup]="formGroup" class="col-sm-6">
-    <mat-form-field class="full-width-field">
-      <input formControlName="name" matInput placeholder="Name*">
-    </mat-form-field>
+  <div [formGroup]="formGroup" class="col-sm-12">
+    <div class="row">
+      <div class="col-sm-6">
+        <mat-form-field class="full-width-field">
+          <input formControlName="name" matInput placeholder="Name*">
+        </mat-form-field>
+      </div>
+      <div class="col-sm-6">
+        <mat-form-field class="full-width-field">
+          <input formControlName="datevReference" matInput placeholder="Datev-Alias">
+        </mat-form-field>
+      </div>
+    </div>
   </div>
-  <div class="col-sm-6 no-label-mt" *ngIf="!formGroup.controls.id.value">
+  <div class="col-sm-12 no-label-mt" *ngIf="!formGroup.controls.id.value">
     <mat-radio-group
       [(ngModel)]="isCostCenter1"
       class="radio-group"

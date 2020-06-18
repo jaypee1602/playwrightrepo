@@ -23,6 +23,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   _isSelection = false;
   _isDeletable = false;
   _isAmount = false;
+  _isPaused = false;
   _isPreview = true;
   creditors: Partner[] = [];
   debtors: Partner[] = [];
@@ -97,6 +98,13 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     if (isDeletable) {
       this._isDeletable = true;
       this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'deleteColumn'];
+    }
+  }
+
+  @Input() set isPaused(isPaused: boolean) {
+    if (isPaused) {
+      this._isPaused = true;
+      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'pauseColumn'];
     }
   }
 

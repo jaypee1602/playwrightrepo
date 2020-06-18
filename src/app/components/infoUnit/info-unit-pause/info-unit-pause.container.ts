@@ -3,6 +3,9 @@ import {MatDialog} from '@angular/material';
 import {PauseDialogComponent} from './pause-dialog/pause-dialog.component';
 import {InfoUnitService, NotificationService} from '@app/core/services';
 import {InformationUnit} from '@app/core/models';
+import * as actions from '@app/components/infoUnit/info-unit-comment/info-unit-comment.actions';
+import {Store} from '@ngrx/store';
+import {State} from '@app/core/store';
 
 @Component({
   selector: 'do-infoUnit-pause-container',
@@ -10,18 +13,19 @@ import {InformationUnit} from '@app/core/models';
 })
 export class InfoUnitPauseContainer implements OnInit {
 
-  _infoUnits: InformationUnit[] = [];
-  isPaused = false;
+  _infoUnit: InformationUnit;
+  isPaused: boolean;
 
-  @Input() set infoUnits(infoUnits: InformationUnit[]) {
-    if (infoUnits.length === 1) {
-      this.isPaused = infoUnits[0].isPaused;
+  @Input() set infoUnit(infoUnit: InformationUnit) {
+    if (infoUnit) {
+      this._infoUnit = infoUnit;
+      this.isPaused = infoUnit.paused;
     }
-    this._infoUnits = infoUnits;
   }
 
   constructor(
     private dialog: MatDialog,
+    private store: Store<State>,
     private infoUnitService: InfoUnitService,
     private notificationService: NotificationService
   ) {
@@ -33,7 +37,7 @@ export class InfoUnitPauseContainer implements OnInit {
   openDialog() {
 
     if (this.isPaused) {
-      this.infoUnitService.save({id: this._infoUnits[0].id, isPaused: false}).subscribe(
+      this.infoUnitService.save({id: this._infoUnit.id, paused: false}).subscribe(
         () => {
         },
         error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
@@ -49,15 +53,14 @@ export class InfoUnitPauseContainer implements OnInit {
     // Used nesting subscription for handling next action after error request
     dialogRef.componentInstance.onSaveClick.subscribe(
       ({note}) => {
-        this._infoUnits.forEach((infoUnit) => {
-          this.infoUnitService.save({id: infoUnit.id, note, isPaused: true}).subscribe(
-            () => {
-              dialogRef.componentInstance.onSaveClick.unsubscribe();
-              return dialogRef.close();
-            },
-            error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
-          );
-        });
+        this.infoUnitService.save({id: this._infoUnit.id, paused: true}).subscribe(
+          () => {
+            this.store.dispatch(actions.infoUnitCommentAdd({ infoUnitId: this._infoUnit.id, commentText: note }));
+            dialogRef.componentInstance.onSaveClick.unsubscribe();
+            return dialogRef.close();
+          },
+          error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
+        );
       },
     );
   }

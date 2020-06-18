@@ -41,7 +41,7 @@
           </button>
 
           <button
-            *ngIf="_infoUnit.status >= 100 && formGroup100.dirty && !checkValidation(formGroup100)"
+            *ngIf="_infoUnit.status >= 100 && form100IsChanged && !checkValidation(formGroup100)"
             mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
             Speichern
           </button>
@@ -58,8 +58,8 @@
     </mat-expansion-panel-header>
     <do-pre-registration-form
       [formGroup]="formGroup100"
-      [costCenters1]="costCenters1$ | async"
-      [costCenters2]="costCenters2$ | async"
+      [costCenters1]="costCenters1"
+      [costCenters2]="costCenters2"
       (onChangeCost1)="onChangeCost1($event)"
       (onChangeCost2)="onChangeCost2($event)"
       (onSelectRefObject)="selectRefObject($event)"
@@ -114,7 +114,7 @@
           </button>
 
           <button
-            *ngIf="_infoUnit.status >= 150 && formGroup150.dirty && !checkValidation(formGroup150)"
+            *ngIf="_infoUnit.status >= 150 && form150IsChanged && !checkValidation(formGroup150)"
             mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
             Speichern
           </button>
@@ -178,11 +178,13 @@
                       <span class="fake-label">betrag - </span>
                       <span class="no-wrap">{{position.controls.betrag.value}} {{formAccounting.get('currency').value}}</span>
                     </div>
-                    <div *ngIf="cost1JournalEntry?.name">
-                      <span class="fake-label">Kost1 - </span>{{cost1JournalEntry?.name}}
+                    <div *ngIf="position.controls.costCenter1Id.value">
+                      <span class="fake-label">Kost1 - </span>
+                      {{getCostCenterName('costCenters1', position.controls.costCenter1Id.value)}}
                     </div>
-                    <div *ngIf="cost2JournalEntry?.name">
-                      <span class="fake-label">Kost2 - </span>{{cost2JournalEntry?.name}}
+                    <div *ngIf="position.controls.costCenter2Id.value">
+                      <span class="fake-label">Kost2 - </span>
+                      {{getCostCenterName('costCenters2', position.controls.costCenter2Id.value)}}
                     </div>
                   </div>
                 </div>
@@ -190,19 +192,24 @@
             </div>
           </div>
         </div>
-
         <div class="buttons-holder">
           <button
             #detailsRegistrationProceedBtn
             *ngIf="_infoUnit.status < 200"
-            mat-raised-button (click)="proceed(200)" color="primary"
-            [disabled]="isDetailsPanelDisabled || formGroup200.invalid">
+            mat-raised-button
+            (click)="proceed(200)"
+            color="primary"
+            [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200) || !form200IsChanged"
+          >
             Weiter
           </button>
 
           <button
-            *ngIf="_infoUnit.status >= 200 && formGroup200.dirty && formGroup200.valid"
-            mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
+            *ngIf="_infoUnit.status >= 200 && formGroup200.dirty && !checkValidation(formGroup200)"
+            mat-raised-button
+            (click)="proceed(_infoUnit.status)"
+            color="primary"
+          >
             Speichern
           </button>
         </div>
@@ -228,8 +235,8 @@
       *ngIf="!isInScheduledPaymentMode"
       class="grid-sm"
       [formGroup]="formGroup200"
-      [costCenters1]="costCenters1$ | async"
-      [costCenters2]="costCenters2$ | async"
+      [costCenters1]="costCenters1"
+      [costCenters2]="costCenters2"
       [defaultCost1]="cost1"
       [defaultCost2]="cost2"
       (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
@@ -238,8 +245,6 @@
       [isLoading]="isLoading"
       [disabled]="isDetailsPanelDisabled"
       (onChangeNetto)="getTotalNetto($event)"
-      (onChangeCost1)="onChangeJECost1($event)"
-      (onChangeCost2)="onChangeJECost2($event)"
       (onFocusOut)="onFocusOutDetailsRegistration()">
     </do-details-registration-form>
     <div class="proceed-buttons" *ngIf="hasValidateRights">
@@ -261,8 +266,13 @@
           <div>IBAN: {{paymentMethod?.iban}}</div>
           <div>BIC:</div>
         </div>
-        <button *ngIf="hasApprovePaymentsRights" mat-raised-button color="primary" (click)="proceed(500)"
-                [disabled]="_infoUnit.status < 200">
+        <button
+          *ngIf="hasApprovePaymentsRights"
+          mat-raised-button
+          color="primary"
+          (click)="proceed(500)"
+          [disabled]="_infoUnit.status < 200"
+        >
           Freigeben
         </button>
       </mat-panel-title>

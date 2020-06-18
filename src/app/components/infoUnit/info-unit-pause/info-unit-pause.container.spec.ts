@@ -8,7 +8,7 @@ import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {ButtonModule} from '@app/components/button/button.module';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import {generateMockInfoUnits} from '@app/core/models';
+import {generateMockInfoUnit} from '@app/core/models';
 import {InfoUnitPauseContainer} from '@app/components/infoUnit/info-unit-pause/info-unit-pause.container';
 import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
 import {HttpClientModule} from '@angular/common/http';
@@ -46,7 +46,7 @@ describe('InfoUnitPauseContainer', () => {
   });
 
   it('should match snapshot with refObjects', () => {
-    spectator.setInput('infoUnits', generateMockInfoUnits());
+    spectator.setInput('infoUnit', generateMockInfoUnit());
 
     expect(spectator.fixture).toMatchSnapshot();
   });

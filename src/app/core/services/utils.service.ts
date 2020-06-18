@@ -11,6 +11,35 @@ export class UtilsService {
   }
 
 
+  /**
+   * Remove from an object copy all fields with value `null`, `undefined` & etc.
+   * @@param source - object to copy without the empty fields
+   */
+  removeEmptyFieldsFromObject(source: object): object {
+    const keys = Object.keys(source);
+    const target = {};
+    keys.forEach(key => {
+      const current = source[key];
+      if (current || current === 0 || typeof current === 'boolean') {
+        if (typeof current === 'object') {
+          if (!Array.isArray(current)) {
+            target[key] = this.removeEmptyFieldsFromObject(current);
+          } else {
+            target[key] = current.map(item => {
+              if (typeof item === 'object' && !Array.isArray(item)) {
+                return this.removeEmptyFieldsFromObject(item);
+              }
+              return item;
+            });
+          }
+        } else {
+          target[key] = current;
+        }
+      }
+    });
+    return target;
+  }
+
   ensureDateIsInString(date: string | Moment): string {
     if (date) {
       return typeof date === 'string' ? date : date.format('YYYY-MM-DD');
