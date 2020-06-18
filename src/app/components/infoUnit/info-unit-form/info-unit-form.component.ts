@@ -1,5 +1,6 @@
 import {Component, OnInit, Input, Output, EventEmitter, OnDestroy, ViewChild} from '@angular/core';
 import Debounce from 'debounce-decorator';
+import { debounce } from 'debounce-decorator'
 import {Subscription} from 'rxjs';
 import {MatButton} from '@angular/material';
 import {FormGroup, FormControl, FormArray} from '@angular/forms';
@@ -50,7 +51,13 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   hasApprovePaymentsRights = false;
   hasPayRights = false;
 
+  formChanged = false;
+  form100IsChanged = false;
+  form150IsChanged = false;
+  form200IsChanged = false;
+
   private subscription: Subscription = new Subscription();
+  private previousFormsValueByForm: string[] = [null, null, null];
 
   @Input()
   set informationUnits(infoUnits: InformationUnit[]) {
@@ -69,6 +76,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.totalNetto = null;
       this.isBookingIds = !!infoUnits[0].accounting.bookingIds.length;
       this.isJournalEntries = false;
+      this.storeLastFormData();
     }
   }
 
@@ -79,6 +87,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     } else {
       this.isJournalEntries = false;
     }
+    this.storeLastFormData();
   }
 
   @Input() set partners(partners: Partner[]) {
@@ -89,17 +98,24 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.isPartners = true;
     }
     this.handleEmptyPartnerSelect();
+    this.storeLastFormData();
   }
 
   @Input() accounts: Account[];
   @Input() taxAccounts: Account[];
   @Input() isLoading: boolean;
 
+  @Output() isChanged = new EventEmitter<boolean>();
   @Output() onChangePartnerName = new EventEmitter<boolean>();
   @Output() onSelectRefObject = new EventEmitter<number>();
 
   @ViewChild('preRegistrationProceedBtn', {static: false}) preRegistrationProceedBtn: MatButton;
   @ViewChild('detailsRegistrationProceedBtn', {static: false}) detailsRegistrationProceedBtn: MatButton;
+
+  private handleFormsChanges = debounce(() => {
+    this.formChanged = this.isMultipleForm ? false : this.wasSomeFormsDataChanged();
+    this.isChanged.emit(this.formChanged);
+  }, 10);
 
   constructor(
     private store: Store<State>,
@@ -117,6 +133,32 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.formGroup100 = this.formService.getBlankForm100();
     this.formGroup150 = this.formService.getBlankForm150();
     this.formGroup200 = this.formService.getBlankDetailsForm();
+
+    this.formChanged = false;
+    this.form100IsChanged = false;
+    this.form150IsChanged = false;
+    this.form200IsChanged = false;
+
+    const formGroup100Subscription = this.formGroup100.valueChanges
+      .subscribe(() => {
+        this.form100IsChanged = this.wasFormDataChanged(0);
+        this.handleFormsChanges();
+      });
+    const formGroup150Subscription = this.formGroup150.valueChanges
+      .subscribe(() => {
+        this.form150IsChanged = this.wasFormDataChanged(1);
+        this.handleFormsChanges();
+      });
+    const formGroup200Subscription = this.formGroup200.valueChanges
+      .subscribe(() => {
+        this.form200IsChanged = this.wasFormDataChanged(2);
+        this.handleFormsChanges();
+      });
+
+    this.subscription
+      .add(formGroup100Subscription)
+      .add(formGroup150Subscription)
+      .add(formGroup200Subscription);
   }
 
   get position() {
@@ -149,6 +191,37 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     return infoUnitsCopy.reduce((acc, item) => {
       return acc > -1 && acc === item.partnerId ? acc :  null;
     }, infoUnitsCopy[0].partnerId);
+  }
+
+  @Debounce(20)
+  private storeLastFormData() {
+    this.previousFormsValueByForm = this.getFormsDataAsAStringArray();
+    this.handleFormsChanges();
+  }
+
+  private getFormsDataAsAString() {
+    return this.getFormsDataAsAStringArray().join('');
+  }
+
+  private getFormsDataAsAStringArray() {
+    return [
+      this.formGroup100,
+      this.formGroup150,
+      this.formGroup200
+    ].map(form => JSON.stringify(this.utils.removeEmptyFieldsFromObject(form.value)));
+  }
+
+  private wasSomeFormsDataChanged() {
+    return this.previousFormsValueByForm.every(val => val === null)
+      ? false
+      : this.previousFormsValueByForm.join('') !== this.getFormsDataAsAString();
+  }
+
+  private wasFormDataChanged(form: 0 | 1 | 2) {
+    const previous = this.previousFormsValueByForm[form];
+    return previous === null
+      ? false
+      : this.getFormsDataAsAStringArray()[form] !== previous;
   }
 
   // @Debounce(50)
@@ -270,7 +343,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     const partner = this.formGroup150.get('partner').value;
     return {
       value: this.formService.getAccountingData(sourceForm.value, partner, 'UPV'),
-      isFormChanged: sourceForm.dirty,
+      isFormChanged: this.form200IsChanged,
     };
   }
 
@@ -410,7 +483,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.getPartner(),
       this.isPartnerNameExist,
       status
-    ).subscribe();
+    ).subscribe(() => this.storeLastFormData());
   }
 
   checkPartnerSelectStatus() {
@@ -437,7 +510,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }, 100);
   }
 
-  setDetailsPanelState(state) {
+  setDetailsPanelState(state: 'disable' | 'enable') {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => {
       this.isDetailsPanelDisabled = state === 'disable';

@@ -1,5 +1,5 @@
 import {combineLatest, Observable, Subscription} from 'rxjs';
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, OnDestroy, OnInit, ViewChild, HostListener} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import Debounce from 'debounce-decorator';
@@ -43,6 +43,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   selectedMultipleInfoUnits: InformationUnit[] = [];
   showGrid = true;
   isPartnerNameExist = false;
+  infoUnitWasChanged = false;
   journalEntries: JournalEntry[] = [];
   accounts: Account[];
   taxAccounts: Account[];
@@ -101,6 +102,17 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .add(partnersSubscription);
   }
 
+  @HostListener('window:beforeunload', ['$event'])
+  @HostListener('window:pagehide', ['$event'])
+  handleUnload($event) {
+    if (this.infoUnitWasChanged) {
+      $event.preventDefault();
+      // for legacy browsers that supports customized message
+      $event.returnValue = 'You have unsaved changes in active infoUnit. Do you really want to close the window?';
+    }
+    return $event;
+  }
+
   ngOnInit() {
     this.store.dispatch(CreditorsActions.CreditorsLoad());
     this.store.dispatch(DebtorsActions.DebtorsLoad());
@@ -120,7 +132,31 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     }
   }
 
+  confirmRedirect(): boolean | Observable<boolean> {
+    if (this.infoUnitWasChanged) {
+      return this.confirmDialogService
+        .open('You have unsaved changes in active infoUnit. Do you want to continue navigation and discard changes?')
+    } else {
+      return true;
+    }
+  }
+
   selectInfoUnit(informationUnit: InformationUnit) {
+    if (this.infoUnitWasChanged) {
+      const saveDialogSubscription = this.confirmDialogService
+        .open('You have unsaved changes in active infoUnit. Do you want to continue and discard changes?')
+        .subscribe(result => {
+          if (result) {
+            this.selectSingleInfoUnit(informationUnit);
+          }
+        });
+      this.subscription.add(saveDialogSubscription);
+    } else {
+      this.selectSingleInfoUnit(informationUnit);
+    }
+  }
+
+  private selectSingleInfoUnit(informationUnit: InformationUnit) {
     const {id} = informationUnit;
     this.store.dispatch(actions.selectInformationUnit({id}));
     if (this.copyDetailsForm) {
@@ -202,6 +238,10 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   onChangePartnerName(isExist) {
     this.isPartnerNameExist = isExist;
+  }
+
+  handleInfoUnitChangedState(isChanged) {
+    this.infoUnitWasChanged = isChanged;
   }
 
   onSelectRefObject(refObjectId) {

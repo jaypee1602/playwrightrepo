@@ -45,7 +45,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
   @Input()
   isLoading = false;
 
-  // temporary solution to preven test errors with numberInput
+  // temporary solution to prevent test errors with numberInput
   // TODO: change the numberInput implementation to fix tests
   @Input()
   isTesting = false;

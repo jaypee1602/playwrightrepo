@@ -41,7 +41,7 @@
           </button>
 
           <button
-            *ngIf="_infoUnit.status >= 100 && formGroup100.dirty && !checkValidation(formGroup100)"
+            *ngIf="_infoUnit.status >= 100 && form100IsChanged && !checkValidation(formGroup100)"
             mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
             Speichern
           </button>
@@ -114,7 +114,7 @@
           </button>
 
           <button
-            *ngIf="_infoUnit.status >= 150 && formGroup150.dirty && !checkValidation(formGroup150)"
+            *ngIf="_infoUnit.status >= 150 && form150IsChanged && !checkValidation(formGroup150)"
             mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
             Speichern
           </button>
@@ -192,19 +192,24 @@
             </div>
           </div>
         </div>
-
         <div class="buttons-holder">
           <button
             #detailsRegistrationProceedBtn
             *ngIf="_infoUnit.status < 200"
-            mat-raised-button (click)="proceed(200)" color="primary"
-            [disabled]="isDetailsPanelDisabled || formGroup200.invalid">
+            mat-raised-button
+            (click)="proceed(200)"
+            color="primary"
+            [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200) || !form200IsChanged"
+          >
             Weiter
           </button>
 
           <button
-            *ngIf="_infoUnit.status >= 200 && formGroup200.dirty && formGroup200.valid"
-            mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
+            *ngIf="_infoUnit.status >= 200 && formGroup200.dirty && !checkValidation(formGroup200)"
+            mat-raised-button
+            (click)="proceed(_infoUnit.status)"
+            color="primary"
+          >
             Speichern
           </button>
         </div>
@@ -261,8 +266,13 @@
           <div>IBAN: {{paymentMethod?.iban}}</div>
           <div>BIC:</div>
         </div>
-        <button *ngIf="hasApprovePaymentsRights" mat-raised-button color="primary" (click)="proceed(500)"
-                [disabled]="_infoUnit.status < 200">
+        <button
+          *ngIf="hasApprovePaymentsRights"
+          mat-raised-button
+          color="primary"
+          (click)="proceed(500)"
+          [disabled]="_infoUnit.status < 200"
+        >
           Freigeben
         </button>
       </mat-panel-title>
