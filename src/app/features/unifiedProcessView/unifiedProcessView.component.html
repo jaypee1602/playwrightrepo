@@ -67,6 +67,7 @@
         [journalEntries]="journalEntries"
         (onChangePartnerName)="onChangePartnerName($event)"
         (onSelectRefObject)="onSelectRefObject($event)"
+        (isChanged)="handleInfoUnitChangedState($event)"
         [accounts]="accounts"
         [taxAccounts]="taxAccounts"
         [isLoading]="isLoadingAccounts$ | async">

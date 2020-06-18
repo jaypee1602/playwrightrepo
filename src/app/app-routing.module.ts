@@ -35,7 +35,8 @@ const routes: Routes = [
       },
       {
         path: routesList.unifiedProcessView,
-        component: UnifiedProcessViewComponent
+        component: UnifiedProcessViewComponent,
+        canDeactivate: ['canDeactivateUPV']
       },
       {
         path: routesList.settings,
@@ -56,6 +57,12 @@ const routes: Routes = [
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
+  providers: [
+    {
+      provide: 'canDeactivateUPV',
+      useValue: (component: UnifiedProcessViewComponent) => component.confirmRedirect()
+    }
+  ],
   exports: [RouterModule]
 })
 export class AppRoutingModule {
