@@ -33,7 +33,7 @@
         </div>
         <div class="col-sm-6">
           <do-month-select
-            [formGroup]="formAccounting">
+            [formGroup]="formAccounting.controls.preliminaryVatReturnDate">
           </do-month-select>
         </div>
       </div>
@@ -181,44 +181,48 @@
         </div>
         <div class="col-sm-7" *ngIf="position.controls.isAdvanced.value">
           <div class="row">
-            <div class="col-sm-3">
+            <div class="col-sm-5">
               <do-month-select
-                [formGroup]="position">
+                [formGroup]="position.controls.preliminaryVatReturnDate">
               </do-month-select>
             </div>
-            <div class="col-sm-3">
-              <mat-form-field class="full-width-field">
-                <mat-label>von*</mat-label>
-                <input
-                  matInput
-                  doMaskDate
-                  [matDatepicker]="serviceDateStartPickerJE"
-                  [max]="position.controls.serviceDateEnd.value"
-                  placeholder="tt.mm.yyyy"
-                  formControlName="serviceDateStart">
-                <mat-datepicker-toggle matSuffix [for]="serviceDateStartPickerJE"></mat-datepicker-toggle>
-                <mat-datepicker #serviceDateStartPickerJE></mat-datepicker>
-              </mat-form-field>
-            </div>
-            <div class="col-sm-3">
-              <mat-form-field class="full-width-field">
-                <mat-label>bis</mat-label>
-                <input
-                  matInput
-                  doMaskDate
-                  [matDatepicker]="serviceDateEndPickerJE"
-                  [min]="position.controls.serviceDateStart.value"
-                  placeholder="tt.mm.yyyy"
-                  formControlName="serviceDateEnd">
-                <mat-datepicker-toggle matSuffix [for]="serviceDateEndPickerJE"></mat-datepicker-toggle>
-                <mat-datepicker #serviceDateEndPickerJE></mat-datepicker>
-              </mat-form-field>
-            </div>
-            <div class="col-sm-3">
-              <mat-form-field class="full-width-field">
-                <mat-label>Buchungstext 2</mat-label>
-                <input matInput [value]="position.controls.bookingNote2.value" formControlName="bookingNote2">
-              </mat-form-field>
+            <div class="col-sm-7">
+              <div class="row">
+                <div class="col-sm-4">
+                  <mat-form-field class="full-width-field">
+                    <mat-label>von*</mat-label>
+                    <input
+                      matInput
+                      doMaskDate
+                      [matDatepicker]="serviceDateStartPickerJE"
+                      [max]="position.controls.serviceDateEnd.value"
+                      placeholder="tt.mm.yyyy"
+                      formControlName="serviceDateStart">
+                    <mat-datepicker-toggle matSuffix [for]="serviceDateStartPickerJE"></mat-datepicker-toggle>
+                    <mat-datepicker #serviceDateStartPickerJE></mat-datepicker>
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-4">
+                  <mat-form-field class="full-width-field">
+                    <mat-label>bis</mat-label>
+                    <input
+                      matInput
+                      doMaskDate
+                      [matDatepicker]="serviceDateEndPickerJE"
+                      [min]="position.controls.serviceDateStart.value"
+                      placeholder="tt.mm.yyyy"
+                      formControlName="serviceDateEnd">
+                    <mat-datepicker-toggle matSuffix [for]="serviceDateEndPickerJE"></mat-datepicker-toggle>
+                    <mat-datepicker #serviceDateEndPickerJE></mat-datepicker>
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-4">
+                  <mat-form-field class="full-width-field">
+                    <mat-label>Buchungstext 2</mat-label>
+                    <input matInput [value]="position.controls.bookingNote2.value" formControlName="bookingNote2">
+                  </mat-form-field>
+                </div>
+              </div>
             </div>
           </div>
         </div>

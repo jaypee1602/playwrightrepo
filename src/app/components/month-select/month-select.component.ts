@@ -7,19 +7,26 @@ import {FormGroup} from '@angular/forms';
 })
 export class MonthSelectComponent implements OnInit {
 
-  monthList = [
-    { name: 'Januar', value: `${(new Date()).getFullYear()}-01` },
-    { name: 'Februar', value: `${(new Date()).getFullYear()}-02` },
-    { name: 'März', value: `${(new Date()).getFullYear()}-03` },
-    { name: 'April', value: `${(new Date()).getFullYear()}-04` },
-    { name: 'Mai', value: `${(new Date()).getFullYear()}-05` },
-    { name: 'Juni', value: `${(new Date()).getFullYear()}-06` },
-    { name: 'Juli', value: `${(new Date()).getFullYear()}-07` },
-    { name: 'August', value: `${(new Date()).getFullYear()}-08` },
-    { name: 'September', value: `${(new Date()).getFullYear()}-09` },
-    { name: 'Oktober', value: `${(new Date()).getFullYear()}-10` },
-    { name: 'November', value: `${(new Date()).getFullYear()}-11` },
-    { name: 'Dezember', value: `${(new Date()).getFullYear()}-12` },
+  yearsList = [
+    { value: `${(new Date()).getFullYear()}` },
+    { value: `${(new Date()).getFullYear() - 1}` },
+    { value: `${(new Date()).getFullYear() - 2}` },
+    { value: `${(new Date()).getFullYear() - 3}` },
+  ];
+
+  monthsList = [
+    { name: 'Januar', value: '01' },
+    { name: 'Februar', value: '02' },
+    { name: 'März', value: '03' },
+    { name: 'April', value: '04' },
+    { name: 'Mai', value: '05' },
+    { name: 'Juni', value: '06' },
+    { name: 'Juli', value: '07' },
+    { name: 'August', value: '08' },
+    { name: 'September', value: '09' },
+    { name: 'Oktober', value: '10' },
+    { name: 'November', value: '11' },
+    { name: 'Dezember', value: '12' },
   ];
 
   @Input() formGroup: FormGroup;

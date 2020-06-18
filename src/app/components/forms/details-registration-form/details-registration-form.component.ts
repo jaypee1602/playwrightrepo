@@ -45,9 +45,13 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
 
       const accountingSubscription = this.formAccounting.valueChanges
         .subscribe(value => {
-          const {preliminaryVatReturnDate, serviceDateStart, serviceDateEnd} = value;
-          if (preliminaryVatReturnDate) {
-            this.prefillValue('preliminaryVatReturnDate', preliminaryVatReturnDate);
+          const {serviceDateStart, serviceDateEnd} = value;
+          const {year, month} = value && value.preliminaryVatReturnDate;
+          if (year) {
+            this.prefillValue('preliminaryVatReturnDate', year, 'year');
+          }
+          if (month) {
+            this.prefillValue('preliminaryVatReturnDate', month, 'month');
           }
           if (serviceDateStart) {
             this.prefillValue('serviceDateStart', serviceDateStart);
@@ -194,9 +198,9 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
     }
   }
 
-  prefillValue(name, value) {
+  prefillValue(name, value, subName?) {
     this.formPositions.controls.forEach((item, index) => {
-      const positionItem = this.formPositions.at(index).get([name]);
+      const positionItem = subName ? this.formPositions.at(index).get([name]).get([subName]) : this.formPositions.at(index).get([name]);
       if (!positionItem.value) {
         positionItem.patchValue(value);
       }

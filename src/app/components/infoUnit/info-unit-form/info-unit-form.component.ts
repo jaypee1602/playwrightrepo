@@ -234,6 +234,8 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     if (infoUnit.status <= 150 && this.infoUnitService.copyDetailsForm) {
       this.setCopyDetailsForm(this.infoUnitService.copyDetailsForm);
     } else {
+      infoUnit.accounting.preliminaryVatReturnDate =
+        this.formService.setPreliminaryVatReturnDate(infoUnit.accounting.preliminaryVatReturnDate);
       this.formGroup200.patchValue(infoUnit);
     }
     this.handleEmptyPartnerSelect();
@@ -306,14 +308,14 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       } = this.formAccounting.value;
       const accounting = {
         currency,
-        preliminaryVatReturnDate,
+        preliminaryVatReturnDate: this.formService.getPreliminaryVatReturnDate(preliminaryVatReturnDate),
         documentDate: this.formatDate(documentDate),
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd)
       };
       return {...this.formGroup100.value, accounting, invoiceNumber};
     }
-    return {...this.formGroup100.value};
+    return {...this.formGroup100.value, accounting: {}};
   }
 
   getCurrentFormStatus() {
