@@ -329,16 +329,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   getJournalEntries() {
-    if (this.isMultipleForm && this.formGroup200.dirty) {
-      this.validateAllFormFields(this.formGroup150);
-      if (this.formGroup150.valid) {
-        return this.getJournalEntriesFormData();
-      }
-      // creating blank journalEntry to store nothing if a partner not selected
-      return this.getJournalEntriesFormData(this.formService.getBlankDetailsForm());
-    } else {
+    if (this.formGroup200.valid) {
       return this.getJournalEntriesFormData();
     }
+    // creating blank journalEntry to store nothing if a partner not selected
+    return this.getJournalEntriesFormData(this.formService.getBlankDetailsForm());
   }
 
   getJournalEntriesFormData(sourceForm = this.formGroup200) {
