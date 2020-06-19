@@ -15,18 +15,22 @@
               </mat-form-field>
             </div>
             <div class="col-sm-2">
-              <mat-form-field class="full-width-field">
-                <mat-label>Rechnungsdatum*</mat-label>
-                <input matInput doMaskDate [matDatepicker]="documentDatePicker" placeholder="tt.mm.yyyy"
-                       (dateChange)="changeBookingDate($event.value)" formControlName="documentDate">
-                <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
-                <mat-datepicker #documentDatePicker></mat-datepicker>
-              </mat-form-field>
+              <div class="stretch-right-15">
+                <mat-form-field class="full-width-field">
+                  <mat-label>Rechnungsdatum*</mat-label>
+                  <input matInput doMaskDate [matDatepicker]="documentDatePicker" placeholder="tt.mm.yyyy"
+                         (dateChange)="changeBookingDate($event.value)" formControlName="documentDate">
+                  <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #documentDatePicker></mat-datepicker>
+                </mat-form-field>
+              </div>
             </div>
             <div class="col-sm-3">
-              <do-month-select
-                [formGroup]="bookingFormGroup.controls.preliminaryVatReturnDate">
-              </do-month-select>
+              <div class="offset-left-15">
+                <do-month-select
+                  [formGroup]="bookingFormGroup.controls.preliminaryVatReturnDate">
+                </do-month-select>
+              </div>
             </div>
             <div class="col-sm-6">
               <div class="row centered-row">
