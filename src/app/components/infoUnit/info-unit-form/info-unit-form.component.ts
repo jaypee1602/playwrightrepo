@@ -114,6 +114,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   private handleFormsChanges = debounce(() => {
     this.formChanged = this.isMultipleForm ? false : this.wasSomeFormsDataChanged();
+    this.form100IsChanged = this.wasFormDataChanged(0);
+    this.form150IsChanged = this.wasFormDataChanged(1);
+    this.form200IsChanged = this.wasFormDataChanged(2);
     this.isChanged.emit(this.formChanged);
   }, 10);
 
@@ -140,20 +143,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.form200IsChanged = false;
 
     const formGroup100Subscription = this.formGroup100.valueChanges
-      .subscribe(() => {
-        this.form100IsChanged = this.wasFormDataChanged(0);
-        this.handleFormsChanges();
-      });
+      .subscribe(this.handleFormsChanges);
     const formGroup150Subscription = this.formGroup150.valueChanges
-      .subscribe(() => {
-        this.form150IsChanged = this.wasFormDataChanged(1);
-        this.handleFormsChanges();
-      });
+      .subscribe(this.handleFormsChanges);
     const formGroup200Subscription = this.formGroup200.valueChanges
-      .subscribe(() => {
-        this.form200IsChanged = this.wasFormDataChanged(2);
-        this.handleFormsChanges();
-      });
+      .subscribe(this.handleFormsChanges);
 
     this.subscription
       .add(formGroup100Subscription)
@@ -234,6 +228,8 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     if (infoUnit.status <= 150 && this.infoUnitService.copyDetailsForm) {
       this.setCopyDetailsForm(this.infoUnitService.copyDetailsForm);
     } else {
+      infoUnit.accounting.preliminaryVatReturnDate =
+        this.formService.setPreliminaryVatReturnDate(infoUnit.accounting.preliminaryVatReturnDate);
       this.formGroup200.patchValue(infoUnit);
     }
     this.handleEmptyPartnerSelect();
@@ -306,14 +302,14 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       } = this.formAccounting.value;
       const accounting = {
         currency,
-        preliminaryVatReturnDate,
+        preliminaryVatReturnDate: this.formService.getPreliminaryVatReturnDate(preliminaryVatReturnDate),
         documentDate: this.formatDate(documentDate),
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd)
       };
       return {...this.formGroup100.value, accounting, invoiceNumber};
     }
-    return {...this.formGroup100.value};
+    return {...this.formGroup100.value, accounting: {}};
   }
 
   getCurrentFormStatus() {
@@ -327,16 +323,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   getJournalEntries() {
-    if (this.isMultipleForm && this.formGroup200.dirty) {
-      this.validateAllFormFields(this.formGroup150);
-      if (this.formGroup150.valid) {
-        return this.getJournalEntriesFormData();
-      }
-      // creating blank journalEntry to store nothing if a partner not selected
-      return this.getJournalEntriesFormData(this.formService.getBlankDetailsForm());
-    } else {
+    if (this.formGroup200.valid) {
       return this.getJournalEntriesFormData();
     }
+    // creating blank journalEntry to store nothing if a partner not selected
+    return this.getJournalEntriesFormData(this.formService.getBlankDetailsForm());
   }
 
   getJournalEntriesFormData(sourceForm = this.formGroup200) {
@@ -350,7 +341,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   getPartner() {
     return {
       value: this.formGroup150.controls.partner.value,
-      isFormChanged: this.formGroup150.dirty
+      isFormChanged: this.form150IsChanged
     };
   }
 

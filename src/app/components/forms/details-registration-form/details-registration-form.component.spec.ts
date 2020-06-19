@@ -14,7 +14,10 @@ const formGroup: FormGroup = fb.group({
   invoiceNumber: [null],
   accounting: fb.group({
     documentDate: [null, Validators.required],
-    preliminaryVatReturnDate: [null, Validators.required],
+    preliminaryVatReturnDate: fb.group({
+      year: [null, Validators.required],
+      month: [null, Validators.required]
+    }),
     serviceDateStart: [null, Validators.required],
     serviceDateEnd: [null],
     currency: ['EUR', Validators.required],

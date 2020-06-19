@@ -26,7 +26,10 @@ export class FormService {
       betrag: [null],
       bookingNote1: [null],
       bookingNote2: [null],
-      preliminaryVatReturnDate: [null, Validators.required],
+      preliminaryVatReturnDate: this.fb.group({
+        year: [null, Validators.required],
+        month: [null, Validators.required]
+      }),
       serviceDateStart: [null, Validators.required],
       serviceDateEnd: [null],
       isAdvanced: [false], // added for handling 'advanced' position fields
@@ -39,7 +42,10 @@ export class FormService {
       accounting: this.fb.group({
         invoiceNumber: [null],
         documentDate: [null, Validators.required],
-        preliminaryVatReturnDate: [null, Validators.required],
+        preliminaryVatReturnDate: this.fb.group({
+          year: [null, Validators.required],
+          month: [null, Validators.required]
+        }),
         serviceDateStart: [null, noStartDate ? null : Validators.required],
         serviceDateEnd: [null],
         currency: ['EUR', Validators.required],
@@ -110,7 +116,7 @@ export class FormService {
         betrag: item.creditPositions[0].amount,
         costCenter1Id: item.costCenter1Id,
         costCenter2Id: item.costCenter2Id,
-        preliminaryVatReturnDate: item.preliminaryVatReturnDate,
+        preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(item.preliminaryVatReturnDate),
         taxBookingAccountId: item.debitPositions[1] ? item.debitPositions[1].bookingAccountId : null,
         ust: item.debitPositions[1] && item.debitPositions[1].amount || null,
         currency: item.currency,
@@ -162,7 +168,7 @@ export class FormService {
         documentDate: this.formatDate(documentDate),
         serviceDateStart: this.formatDate(item.serviceDateStart),
         serviceDateEnd: this.formatDate(item.serviceDateEnd),
-        preliminaryVatReturnDate: item.preliminaryVatReturnDate,
+        preliminaryVatReturnDate: this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate),
         costCenter1Id: item.costCenter1Id,
         costCenter2Id: item.costCenter2Id,
         debitPositions,
@@ -177,6 +183,34 @@ export class FormService {
 
   private formatDate(date) {
     return this.utils.ensureDateIsInString(date);
+  }
+
+  setPreliminaryVatReturnDate(date?) {
+    if (typeof date === 'string' ) {
+      const [year, month] = date.split('-');
+      return {
+        year,
+        month
+      };
+    } else {
+      return this.getCurrYearMonth();
+    }
+  }
+
+  getPreliminaryVatReturnDate(preliminaryVatReturnDate) {
+    const {year, month} = preliminaryVatReturnDate;
+    if (preliminaryVatReturnDate && (!year || !month)) {
+      return null;
+    }
+    return `${year}-${month}`;
+  }
+
+  getCurrYearMonth() {
+    const currentDate = new Date();
+    return {
+      year: currentDate.getFullYear().toString(),
+      month: ('0' + (currentDate.getMonth() + 1)).slice(-2)
+    };
   }
 
 }

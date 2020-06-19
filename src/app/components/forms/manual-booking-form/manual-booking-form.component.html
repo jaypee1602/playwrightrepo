@@ -5,19 +5,17 @@
         <div class="col-sm-6">
           <div class="row">
             <div class="col-sm-1">
-              <div class="stretch-right-10">
-                <mat-form-field class="full-width-field">
-                  <mat-label>WKZ</mat-label>
-                  <mat-select formControlName="currency">
-                    <mat-option *ngFor="let currency of currencyList" [value]="currency.value">
-                      {{currency.label}}
-                    </mat-option>
-                  </mat-select>
-                </mat-form-field>
-              </div>
+              <mat-form-field class="full-width-field">
+                <mat-label>WKZ</mat-label>
+                <mat-select formControlName="currency">
+                  <mat-option *ngFor="let currency of currencyList" [value]="currency.value">
+                    {{currency.label}}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
             </div>
-            <div class="col-sm-3">
-              <div class="offset-left-10">
+            <div class="col-sm-2">
+              <div class="stretch-right-15">
                 <mat-form-field class="full-width-field">
                   <mat-label>Rechnungsdatum*</mat-label>
                   <input matInput doMaskDate [matDatepicker]="documentDatePicker" placeholder="tt.mm.yyyy"
@@ -27,13 +25,13 @@
                 </mat-form-field>
               </div>
             </div>
-
-            <div class="col-sm-2">
-              <do-month-select
-                [formGroup]="bookingFormGroup">
-              </do-month-select>
+            <div class="col-sm-3">
+              <div class="offset-left-15">
+                <do-month-select
+                  [formGroup]="bookingFormGroup.controls.preliminaryVatReturnDate">
+                </do-month-select>
+              </div>
             </div>
-
             <div class="col-sm-6">
               <div class="row centered-row">
                 <div class="col-sm-4 text-right">
