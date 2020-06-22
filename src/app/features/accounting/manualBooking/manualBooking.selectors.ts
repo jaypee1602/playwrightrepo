@@ -1,6 +1,5 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 import { ManualBookingState } from './manualBooking.reducer';
-import {getRefObjectById} from '@app/core/entities';
 
 export const getManualBookingState = createFeatureSelector<ManualBookingState>(
   'manualBooking'

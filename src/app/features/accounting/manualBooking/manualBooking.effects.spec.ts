@@ -61,7 +61,7 @@ describe('RefObjEffects', () => {
   describe('addManualBooking', () => {
     it('should return an getJournalEntriesByRefObject action, with refObjectId, on success', () => {
       const action = addManualBooking({entry, refObjectId});
-      const outcome = addManualBookingSuccess();
+      const outcome = addManualBookingSuccess({successMessage: 'Manual booking was successfully created'});
 
       actions$ = hot('-a---', {a: action});
       const response = cold('-a|', {a: true});

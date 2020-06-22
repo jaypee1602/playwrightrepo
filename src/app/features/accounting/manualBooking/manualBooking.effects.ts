@@ -13,9 +13,20 @@ export class ManualBookingEffects {
     ofType(actions.addManualBooking),
     switchMap(payload => {
       return this.apiService.createJournalEntryByRefObjectId(payload.refObjectId, payload.entry).pipe(
-        map(() => actions.addManualBookingSuccess()),
+        map(() => actions.addManualBookingSuccess({successMessage: 'Manual booking was successfully created'})),
         tap(() => this.store.dispatch(actions.getJournalEntriesByRefObject(payload))),
         catchError(error => of(actions.addManualBookingError({ error: error && error.error ? error.error.message : error })))
+      );
+    })
+  ));
+
+  updateManualBooking$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.updateManualBooking),
+    switchMap(payload => {
+      return this.apiService.updateJournalEntry(payload.entry).pipe(
+        map(() => actions.updateManualBookingSuccess({successMessage: 'Manual booking was successfully updated'})),
+        tap(() => this.store.dispatch(actions.getJournalEntriesByRefObject(payload))),
+        catchError(error => of(actions.updateManualBookingError({ error: error && error.error ? error.error.message : error })))
       );
     })
   ));

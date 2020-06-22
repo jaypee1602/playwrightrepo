@@ -1,15 +1,10 @@
 import {Observable, Subscription} from 'rxjs';
-import {Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import {JournalEntry, Account, CostCenter} from '@app/core/models';
 import * as actions from './manualBooking.actions';
-import {
-  getIsCreating,
-  getIsLoading,
-  getErrorMessage,
-  getJournalEntries,
-} from './manualBooking.selectors';
+import { getIsLoading, getJournalEntries } from './manualBooking.selectors';
 import { ManualBookingFormComponent } from '@app/components/forms/manual-booking-form/manual-booking-form.component';
 import { ConfirmDialogService, NotificationService } from '@app/core/services';
 import {
@@ -29,7 +24,6 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
   private subscription: Subscription = new Subscription();
 
   selectedRefObjectId: number;
-  isCreating = false;
   isLoading = false;
   errorMessage: string;
   isLoadingAccounts = false;
@@ -40,22 +34,17 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
 
   costCenters1$: Observable<CostCenter[]>;
   costCenters2$: Observable<CostCenter[]>;
-
-  private isCreating$: Observable<boolean>;
-  private isLoading$: Observable<boolean>;
-  private errorMessage$: Observable<string>;
+  selectedJournalEntry: JournalEntry;
 
   @ViewChild(ManualBookingFormComponent, { static: false })
   private manualBookingForm: ManualBookingFormComponent;
 
   constructor(
-    private readonly store: Store<State>,
-    private readonly notificationService: NotificationService,
-    private readonly confirmDialogService: ConfirmDialogService,
+    private store: Store<State>,
+    private notificationService: NotificationService,
+    private confirmDialogService: ConfirmDialogService,
+    private el: ElementRef
   ) {
-    this.errorMessage$ = store.select(getErrorMessage);
-    this.isCreating$ = store.select(getIsCreating);
-    this.isLoading$ = store.select(getIsLoading);
     const accountsLoadingSubscription = this.store.select(getRefObjectsAccountsLoading)
       .subscribe(isLoading => {
         if (!isLoading && !!this.selectedRefObjectId) {
@@ -63,31 +52,17 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
         }
         this.isLoadingAccounts = isLoading;
       });
-
-    this.errorMessage$.subscribe(errorMessage => this.errorMessage = errorMessage);
-    this.isCreating$.subscribe(isCreating => {
-      if (this.isCreating && !isCreating) {
-        this.afterIsCreatingReset();
-      }
-      this.isCreating = isCreating;
-    });
-    this.isLoading$.subscribe(isLoading => this.isLoading = isLoading);
-
+    store.select(getIsLoading).subscribe(isLoading => this.isLoading = isLoading);
     this.subscription.add(accountsLoadingSubscription);
   }
 
   ngOnInit() { }
 
-  handleAddJournalEntry(entry: JournalEntry) {
-    this.store.dispatch(actions.addManualBooking({ entry, refObjectId: this.selectedRefObjectId }));
-  }
-
-  afterIsCreatingReset = () => {
-    if (this.errorMessage) {
-      this.notificationService.open(this.errorMessage, 'Fail', 'snackbar-fail');
+  upsertJournalEntry(entry: JournalEntry) {
+    if (entry && entry.id) {
+      this.store.dispatch(actions.updateManualBooking({ entry, refObjectId: this.selectedRefObjectId }));
     } else {
-      this.manualBookingForm.resetForm();
-      this.notificationService.open('Manual booking was created successfully');
+      this.store.dispatch(actions.addManualBooking({ entry, refObjectId: this.selectedRefObjectId }));
     }
   }
 
@@ -117,10 +92,11 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
 
   handleDeleteJournalEntry(entryId) {
     this.confirmDialogService.afterConfirm('Wollen Sie die Buchung wirklich löschen?', () =>
-      new Promise((resolve) => this.store.dispatch(actions.deleteJournalEntryById({ entryId, resolve })))
+      new Promise((resolve) => this.store.dispatch(actions.deleteJournalEntryById({entryId, resolve})))
         .then(success => {
             if (success) {
-              this.notificationService.open('Journal entry deleted successfully');
+              this.checkDeletedJournalEntry(entryId);
+              this.notificationService.open('Journal entry successfully removed');
             } else {
               this.notificationService.open('Journal entry remove failed', 'Fail', 'snackbar-fail');
             }
@@ -129,7 +105,27 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
     ).subscribe(() => null);
   }
 
-  ngOnDestroy(): void {
+  handleEditJournalEntry(journalEntry) {
+    this.selectedJournalEntry = journalEntry;
+    this.scrollIntoForm();
+  }
+
+  onResetForm() {
+    this.selectedJournalEntry = null;
+  }
+
+  checkDeletedJournalEntry(journalEntry) {
+    if (this.selectedJournalEntry && this.selectedJournalEntry.id === journalEntry) {
+      this.selectedJournalEntry = null;
+    }
+  }
+
+  scrollIntoForm() {
+    const headEl = this.el.nativeElement.querySelector('.column-head');
+    headEl.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  ngOnDestroy() {
     this.subscription.unsubscribe();
   }
 }

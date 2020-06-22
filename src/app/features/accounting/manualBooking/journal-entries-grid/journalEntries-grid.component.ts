@@ -16,14 +16,15 @@ export class JournalEntriesGridComponent implements OnInit {
 
   @Input() set journalEntries(journalEntries) {
     if (journalEntries) {
-      this.displayedColumns = ['id', 'debit', 'credit', 'serviceDateStart', 'serviceDateEnd', 'deleteColumn'];
+      this.displayedColumns = ['id', 'debit', 'credit', 'serviceDateStart', 'serviceDateEnd', 'editColumn', 'deleteColumn'];
       this.initTable(journalEntries);
     }
   }
 
   @Input() accountsList: Account[];
 
-  @Output() entryDeleted = new EventEmitter<any>();
+  @Output() onDeleteJournalEntry = new EventEmitter<number>();
+  @Output() onEditJournalEntry = new EventEmitter<any>();
 
   constructor() { }
 
@@ -34,6 +35,10 @@ export class JournalEntriesGridComponent implements OnInit {
   }
 
   deleteEntry(journalEntry) {
-    this.entryDeleted.emit(journalEntry.id);
+    this.onDeleteJournalEntry.emit(journalEntry.id);
+  }
+
+  editEntry(journalEntry) {
+    this.onEditJournalEntry.emit(journalEntry);
   }
 }

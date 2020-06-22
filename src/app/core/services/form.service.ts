@@ -181,7 +181,7 @@ export class FormService {
     return journalEntries;
   }
 
-  private formatDate(date) {
+  formatDate(date) {
     return this.utils.ensureDateIsInString(date);
   }
 

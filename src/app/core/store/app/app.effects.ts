@@ -8,6 +8,7 @@ import * as AuthActions from '../auth/auth.actions';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
 import * as InfoUnitCommentActions from '@app/components/infoUnit/info-unit-comment/info-unit-comment.actions';
 import * as BankAccountingActions from '@app/features/bank-accounting/bank-accounting.actions';
+import * as ManualBookingActions from '@app/features/accounting/manualBooking/manualBooking.actions';
 import {NotificationService, StoreService} from '@app/core/services';
 import {RefObjActions} from '@app/core/entities/refObjects';
 
@@ -48,7 +49,8 @@ export class AppEffects {
     ofType(
       FileUploadActions.uploadFilesSuccess, EntityActions.CreditorsActions.DeleteCreditorSuccess,
       EntityActions.DebtorsActions.DeleteDebtorSuccess, EntityActions.RefObjActions.DeleteRefObjectSuccess,
-      EntityActions.UsersActions.DeleteUserSuccess
+      EntityActions.UsersActions.DeleteUserSuccess, ManualBookingActions.addManualBookingSuccess,
+      ManualBookingActions.updateManualBookingSuccess
     ),
     map(({successMessage}: any) => successMessage),
     tap(successMessage => this.notificationService.open(successMessage))
