@@ -24,4 +24,7 @@
   .before-label {
     padding-right: .5em;
   }
+  .action-buttons {
+    flex-direction: column-reverse;
+  }
 }

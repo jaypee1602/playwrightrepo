@@ -458,13 +458,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   handlePaymentScheduleUpdate(scheduledPayments) {
     const { id } = this._infoUnit;
-    const infoUnitCopy = {
+
+    this.infoUnitService.save({
       id,
       scheduledPayments
-    };
-
-    this.infoUnitService.save(infoUnitCopy);
-    // this.infoUnitService.save(this._infoUnit);
+    });
   }
 
   private saveInfoUnit(status) {

@@ -1,3 +1,4 @@
+import { JournalEntry } from './journalEntry.model';
 import {Position} from './position.model';
 
 export type JournalEntrySourceType = 'MANUAL_BOOKING' | 'UPV' | 'UPV_SCHEDULED_PAYMENTS';
@@ -9,7 +10,7 @@ export interface JournalEntry {
   costCenter1Id: number;
   costCenter2Id: number;
   documentDate?: string;
-  preliminaryVatReturnDate?: string,
+  preliminaryVatReturnDate?: string;
   serviceDateStart?: string;
   serviceDateEnd?: string;
   sourceType?: JournalEntrySourceType;
@@ -21,10 +22,11 @@ export interface JournalEntry {
   informationUnitId?: number;
 }
 
-export function generateMockJournalEntry(): JournalEntry {
+export function generateMockJournalEntry(sourceType: JournalEntrySourceType = 'UPV'): JournalEntry {
   return {
     id: 275,
     uuid: 'c82d471e-0bca-4afd-b406-785e23645abc',
+    sourceType: sourceType,
     created: '2019-10-28T10:37:04Z',
     updated: null,
     documentDate: null,
@@ -73,10 +75,11 @@ export function generateMockJournalEntry(): JournalEntry {
   };
 }
 
-export function generateMockJournalEntries(): JournalEntry[] {
+export function generateMockJournalEntries(sourceType: JournalEntrySourceType = 'UPV'): JournalEntry[] {
   return [
     {
       id: 275,
+      sourceType: sourceType,
       uuid: 'c82d471e-0bca-4afd-b406-785e23645abc',
       created: '2019-10-28T10:37:04Z',
       updated: null,
@@ -126,6 +129,7 @@ export function generateMockJournalEntries(): JournalEntry[] {
     },
     {
       id: 276,
+      sourceType: sourceType,
       uuid: 'c82d471e-0bca-4afd-b406-785e23645abc',
       created: '2019-10-28T10:37:04Z',
       updated: null,

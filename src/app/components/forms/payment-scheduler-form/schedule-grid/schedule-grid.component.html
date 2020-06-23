@@ -48,13 +48,27 @@
       <div class="expandible-detail"
            [@detailExpand]="entry.$expanded ? 'expanded' : 'collapsed'">
         <div class="expandible-description">
+
           <do-journal-entry-editable
             journalEntrySourceType="UPV_SCHEDULED_PAYMENTS"
             [journalEntry]="entry?.journalEntries[0]"
             [accounts]="accounts"
             [partner]="partner"
+            (journalEntryChange)="journalEntryChangeHandler($event, entry)"
           >
           </do-journal-entry-editable>
+
+          <div class="row">
+            <div class="col-sm-4">
+              <button mat-raised-button
+                  color="primary"
+                  (click)="save(entry)"
+                  [disabled]="!entry.$isChanged">
+                Update
+              </button>
+            </div>
+          </div>
+
         </div>
       </div>
     </td>
@@ -67,6 +81,3 @@
   <tr mat-row *matRowDef="let entry; columns: ['expandedDetail']" class="example-detail-row"></tr>
 
 </table>
-<div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length">
-  No Records Found!
-</div>

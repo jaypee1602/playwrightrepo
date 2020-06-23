@@ -1,8 +1,13 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
-import {PaymentSchedule, Account, Partner} from '@app/core/models';
+import { PaymentSchedule, Account, JournalEntry, Partner } from '@app/core/models';
 import {animate, state, style, transition, trigger} from '@angular/animations';
+
+interface PaymentScheduleAugmented extends PaymentSchedule {
+  $expanded: boolean;
+  $isChanged: boolean;
+}
 
 @Component({
   selector: 'do-schedule-grid',
@@ -31,6 +36,7 @@ export class ScheduleGridComponent implements OnInit {
     }
   }
 
+  @Output() updateScheduleItem: EventEmitter<PaymentSchedule> = new EventEmitter();
   @Output() editScheduleItem: EventEmitter<PaymentSchedule> = new EventEmitter();
   @Output() deleteScheduleItem: EventEmitter<PaymentSchedule> = new EventEmitter();
 
@@ -54,8 +60,32 @@ export class ScheduleGridComponent implements OnInit {
     this.deleteScheduleItem.emit(entry);
   }
 
+  save(schedule: PaymentSchedule) {
+    this.updateScheduleItem.emit(schedule as PaymentSchedule);
+  }
+
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
+  }
+
+  journalEntryChangeHandler(newEntry: JournalEntry, schedule: PaymentScheduleAugmented) {
+    if (newEntry) {
+      const oldEntry = schedule.journalEntries[0]
+        ? JSON.stringify(this.utilsService.removeEmptyFieldsFromObject(schedule.journalEntries[0]))
+        : '';
+      const newObject = schedule.journalEntries[0] ? Object.assign({}, schedule.journalEntries[0], newEntry) : {...newEntry};
+      delete newObject.preliminaryVatReturnDate;
+
+      const newAsAString = JSON.stringify(this.utilsService.removeEmptyFieldsFromObject(newObject));
+
+      schedule.$isChanged = oldEntry !== '' ? oldEntry !== newAsAString : false;
+      // TODO: fix objects structure inconsistency as new never equals to the old one
+      // if (schedule.$isChanged) {
+      //   setTimeout(() => {
+      //     schedule.journalEntries[0] = newObject;
+      //   }, 50);
+      // }
+    }
   }
 
 }

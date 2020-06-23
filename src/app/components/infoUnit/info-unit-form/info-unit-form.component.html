@@ -223,6 +223,7 @@
 <!--        </button>-->
       </div>
     </mat-expansion-panel-header>
+
     <do-payment-scheduler-form
       (scheduledModeToggled)="isInScheduledPaymentMode = $event"
       (paymentScheduled)="handlePaymentScheduleUpdate($event)"
@@ -230,31 +231,34 @@
       [scheduled]="isInScheduledPaymentMode"
       [disabled]="isDetailsPanelDisabled"
       [accounts]="accounts"
+      [scheduledArray]="_infoUnit.scheduledPayments"
     ></do-payment-scheduler-form>
-    <do-details-registration-form
-      *ngIf="!isInScheduledPaymentMode"
-      class="grid-sm"
-      [formGroup]="formGroup200"
-      [costCenters1]="costCenters1"
-      [costCenters2]="costCenters2"
-      [defaultCost1]="cost1"
-      [defaultCost2]="cost2"
-      (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
-      [accounts]="accounts"
-      [taxAccounts]="taxAccounts"
-      [isLoading]="isLoading"
-      [disabled]="isDetailsPanelDisabled"
-      (onChangeNetto)="getTotalNetto($event)"
-      (onFocusOut)="onFocusOutDetailsRegistration()">
-    </do-details-registration-form>
-    <div class="proceed-buttons" *ngIf="hasValidateRights">
-      <button mat-raised-button (click)="proceed(300)" color="primary" [disabled]="_infoUnit.status < 200">
-        Erfassung geprüft
-      </button>
-      <button mat-raised-button (click)="proceed(400)" color="primary" [disabled]="_infoUnit.status < 200">
-        Leistungsbestätigung
-      </button>
-    </div>
+    <ng-container *ngIf="!isInScheduledPaymentMode">
+      <do-details-registration-form
+        *ngIf="!isInScheduledPaymentMode"
+        class="grid-sm"
+        [formGroup]="formGroup200"
+        [costCenters1]="costCenters1"
+        [costCenters2]="costCenters2"
+        [defaultCost1]="cost1"
+        [defaultCost2]="cost2"
+        (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
+        [accounts]="accounts"
+        [taxAccounts]="taxAccounts"
+        [isLoading]="isLoading"
+        [disabled]="isDetailsPanelDisabled"
+        (onChangeNetto)="getTotalNetto($event)"
+        (onFocusOut)="onFocusOutDetailsRegistration()">
+      </do-details-registration-form>
+      <div class="proceed-buttons" *ngIf="hasValidateRights">
+        <button mat-raised-button (click)="proceed(300)" color="primary" [disabled]="_infoUnit.status < 200">
+          Erfassung geprüft
+        </button>
+        <button mat-raised-button (click)="proceed(400)" color="primary" [disabled]="_infoUnit.status < 200">
+          Leistungsbestätigung
+        </button>
+      </div>
+    </ng-container>
   </mat-expansion-panel>
 
   <mat-expansion-panel *ngIf="hasPayRights && !isMultipleForm" [hideToggle]="true" class="panel-no-toggle">

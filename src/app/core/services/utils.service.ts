@@ -83,6 +83,16 @@ export class UtilsService {
   }
 
   /**
+   * Converts a date-time string to date only
+   * @param dateString - ISO date string
+   */
+  stringToDateOnly(dateString: string): string {
+    if (dateString) {
+      return moment(dateString, 'YYY-MM-DDTHH:mm:ssZ').format('YYYY-MM-DD');
+    }
+  }
+
+  /**
    * Converts a date to the string representation
    * @param date - date Object
    */
