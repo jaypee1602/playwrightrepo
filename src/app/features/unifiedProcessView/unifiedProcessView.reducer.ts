@@ -42,7 +42,10 @@ const unifiedProcessViewReducer = createReducer(
       infoUnitsIds: state.infoUnitsIds.filter(infoUnitId => infoUnitId !== id)
     }
   )),
-  on(actions.loadJournalEntriesSuccess, (state, {journalEntries}) => ({...state, journalEntries})),
+  on(actions.loadJournalEntriesSuccess, (state, {journalEntries}) => ({
+    ...state,
+    journalEntries: journalEntries.filter(entry => entry.sourceType === 'UPV')
+  })),
   on(actions.clearJournalEntries, state => ({...state, journalEntries: null })),
   on(actions.deleteJournalEntry, (state, {entryId}) => (
     {...state,

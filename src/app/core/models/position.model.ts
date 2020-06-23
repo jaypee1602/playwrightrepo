@@ -8,5 +8,5 @@ export interface Position {
   uuid?: string;
   created?: string;
   updated?: string;
-  value: number;
+  value?: number;
 }

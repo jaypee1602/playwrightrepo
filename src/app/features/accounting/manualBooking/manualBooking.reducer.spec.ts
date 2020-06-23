@@ -11,8 +11,8 @@ import {generateMockJournalEntries, generateMockJournalEntry} from '@app/core/mo
 
 describe('ManualBooking Reducer', () => {
 
-  const entry = generateMockJournalEntry();
-  const journalEntries = generateMockJournalEntries();
+  const entry = generateMockJournalEntry('MANUAL_BOOKING');
+  const journalEntries = generateMockJournalEntries('MANUAL_BOOKING');
   const refObjectId = 1;
   const error = new Error();
 

@@ -18,7 +18,7 @@ describe('unifiedProcessView Reducer', () => {
   const entryId = 1;
   const infoUnitsIds = [1, 2];
   const detailsForm = {property: 1};
-  const journalEntries = generateMockJournalEntries();
+  const journalEntries = generateMockJournalEntries('UPV');
 
   describe('unknown action', () => {
     it('should return the previous state', () => {

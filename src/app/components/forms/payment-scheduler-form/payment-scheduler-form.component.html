@@ -57,9 +57,9 @@
       </mat-form-field>
       <div *ngIf="!isTesting && !endDateMode"  class="col-sm-4">
         <mat-form-field class="full-width-field">
-          <mat-label>Occurences*</mat-label>
+          <mat-label>Occurrences*</mat-label>
           <do-number-input
-            [(ngModel)]="occurences"
+            [(ngModel)]="occurrences"
             (input)="validate()"
           ></do-number-input>
         </mat-form-field>
@@ -137,20 +137,21 @@
       class="grid-sm"
       positionsOnly=true
       [formGroup]="newPositionsFormGroup"
-      [defaultCost1]="null"
-      [defaultCost2]="null"
+      [defaultCost1]="defaultCost1"
+      [defaultCost2]="defaultCost2"
       (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
+      (updateScheduleItem)="handleUpdateScheduleItem($event)"
       [accounts]="accounts"
       [isLoading]="isLoading">
     </do-details-registration-form>
 
     <div class="row">
-      <div class="col-sm-4">
+      <div class="action-buttons col-sm-8">
         <button mat-raised-button
             color="primary"
             (click)="createSchedule()"
             [disabled]="!isValid || !newPositionsFormGroup.valid">
-          Create
+          Create schedule
         </button>
       </div>
     </div>

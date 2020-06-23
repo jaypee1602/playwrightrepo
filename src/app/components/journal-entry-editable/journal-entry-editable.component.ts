@@ -4,7 +4,8 @@ import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material'
 import {DATE_FORMATS} from '@app/constants';
 import {Account, JournalEntry, JournalEntrySourceType, Partner} from '@app/core/models';
 import {FormGroup} from '@angular/forms';
-import {FormService} from '@app/core/services';
+import {FormService, UtilsService} from '@app/core/services';
+import deepmerge from 'deepmerge';
 
 @Component({
   selector: 'do-journal-entry-editable',
@@ -17,16 +18,18 @@ import {FormService} from '@app/core/services';
 export class JournalEntryEditableComponent implements OnInit {
 
   entryFormGroup: FormGroup;
+  currentEntry: JournalEntry = null;
 
   @Input()
   isLoading = false;
 
-  // TODO: make own subscription to not drill down the propperty from parent components
+  // TODO: make own subscription to not drill down the property from parent components
   @Input()
   accounts: Account[] = [];
 
   @Input() set journalEntry(journalEntry: JournalEntry) {
     if (journalEntry) {
+      this.currentEntry = journalEntry;
       this.formService.setAccountingData([journalEntry], this.entryFormGroup);
     }
   }
@@ -46,7 +49,7 @@ export class JournalEntryEditableComponent implements OnInit {
   @Input()
   defaultCost2: string = null;
 
-  // temporary solution to preven test errors with numberInput
+  // temporary solution to prevent test errors with numberInput
   // TODO: change the numberInput implementation to fix tests
   @Input()
   isTesting = false;
@@ -58,12 +61,17 @@ export class JournalEntryEditableComponent implements OnInit {
   journalEntryChange = new EventEmitter<JournalEntry>();
 
   constructor(
-    private formService: FormService
+    private formService: FormService,
+    private utilsService: UtilsService,
   ) {
     this.entryFormGroup = this.formService.getBlankDetailsForm(true);
   }
 
   ngOnInit() {
+    // to avoid onJournalEntryChange call on init
+    setTimeout(() => {
+      this.entryFormGroup.valueChanges.subscribe(this.onJournalEntryChange);
+    }, 50);
   }
 
   // TODO: check if it's needed
@@ -71,18 +79,20 @@ export class JournalEntryEditableComponent implements OnInit {
     console.log(e);
   }
 
-  onJournalEntryChange() {
-    const entriesArray = this.extractFormData();
-    if (entriesArray.length) {
-      this.journalEntryChange.emit(entriesArray[0]);
+  onJournalEntryChange = () => {
+    const entry = this.extractFormData();
+    if (entry) {
+      this.journalEntryChange.emit(entry);
     }
   }
 
   private extractFormData() {
-    return this.formService.getAccountingData(
+    const [changed] = this.formService.getAccountingData(
       this.entryFormGroup.value,
       this.partner,
       this.journalEntrySourceType
     );
+    const source = this.currentEntry ? this.currentEntry : {};
+    return deepmerge(source, changed);
   }
 }
