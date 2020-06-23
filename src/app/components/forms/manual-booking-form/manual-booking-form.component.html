@@ -193,9 +193,10 @@
   <div class="control-buttons">
     <button mat-raised-button
             color="primary"
-            (click)="createBooking()"
+            class="save-btn"
+            (click)="upsertJournalEntry()"
             [disabled]="!bookingFormGroup.dirty || !bookingFormGroup.valid">
-      Erstellen
+      {{bookingFormGroup.controls.id.value ? 'Speichern' : 'Erstellen'}}
     </button>
     <button mat-raised-button (click)="resetForm()">
       Zurücksetzen

@@ -1,6 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import * as actions from './manualBooking.actions';
-import { Account, JournalEntry } from '@app/core/models';
+import { JournalEntry } from '@app/core/models';
 
 export interface ManualBookingState {
   isLoading: boolean;

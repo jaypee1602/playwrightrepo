@@ -7,8 +7,8 @@
       <do-ref-object-select-container
         autoSelectLastUsed="true"
         (onSelectRefObject)="handleSelectRefObject($event.id)"
-        [selectedId]="selectedRefObjectId"
-      ></do-ref-object-select-container>
+        [selectedId]="selectedRefObjectId">
+      </do-ref-object-select-container>
     </div>
   </div>
   <div *ngIf="selectedRefObjectId" class="row full-height">
@@ -18,9 +18,11 @@
         [taxAccounts]="taxAccounts"
         [costCenters1]="costCenters1$ | async"
         [costCenters2]="costCenters2$ | async"
-        (addJournalEntry)="handleAddJournalEntry($event)"
+        [journalEntry]="selectedJournalEntry"
+        (onUpsertJournalEntry)="upsertJournalEntry($event)"
         [isLoading]="isLoadingAccounts"
-      ></do-manual-booking-form>
+        (onResetForm)="onResetForm()">
+      </do-manual-booking-form>
     </div>
   </div>
   <div *ngIf="selectedRefObjectId" class="row full-height">
@@ -28,9 +30,10 @@
       <do-journal-entries-grid
         [journalEntries]="journalEntries$ | async"
         [accountsList]="accounts"
-        (entryDeleted)="handleDeleteJournalEntry($event)"
-        [isLoading]="false"
-      ></do-journal-entries-grid>
+        (onEditJournalEntry)="handleEditJournalEntry($event)"
+        (onDeleteJournalEntry)="handleDeleteJournalEntry($event)"
+        [isLoading]="false">
+      </do-journal-entries-grid>
     </div>
   </div>
 </div>

@@ -54,8 +54,16 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
   @Input() costCenters1: CostCenter[] = [];
   @Input() costCenters2: CostCenter[] = [];
 
-  @Output()
-  addJournalEntry = new EventEmitter<JournalEntry>();
+  @Input() set journalEntry(journalEntry: JournalEntry) {
+    if (this.bookingFormGroup) {
+      this.bookingFormGroup.reset();
+      this.setDefaultFormValues();
+    }
+    this.setJournalEntry(journalEntry);
+  }
+
+  @Output() onUpsertJournalEntry = new EventEmitter<JournalEntry>();
+  @Output() onResetForm = new EventEmitter();
 
   constructor(
     private fb: FormBuilder,
@@ -80,6 +88,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
 
   createInitialForm() {
     this.bookingFormGroup = this.fb.group({
+      id: [null],
       documentDate: [null, Validators.required],
       konto: [null, Validators.required],
       gegenKonto: [null, Validators.required],
@@ -88,7 +97,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       serviceDateEnd: [null],
       bookingNote1: [null],
       bookingNote2: [null],
-      currency: ['EUR'],
+      currency: [null],
       taxBookingAccountId: [null],
       credit: [false],
       costCenter1Id: [null],
@@ -98,17 +107,17 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
         month: [null, Validators.required]
       }),
     });
-    this.setPreliminaryVatReturnDate();
+    this.setDefaultFormValues();
   }
 
   resetForm() {
     if (this.bookingFormGroup) {
       this.bookingFormGroup.reset();
       this.bookingFormGroup.clearValidators();
-      this.bookingFormGroup.patchValue({ currency: 'EUR' });
-      this.setPreliminaryVatReturnDate();
+      this.setDefaultFormValues();
       this.summ = { netto: 0, ust: 0 };
     }
+    this.onResetForm.emit();
     this.clearDates();
   }
 
@@ -119,8 +128,9 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     }
   }
 
-  createBooking() {
+  upsertJournalEntry() {
     const {
+      id,
       credit,
       netto,
       taxBookingAccountId,
@@ -177,10 +187,11 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       }
     }
 
-    this.addJournalEntry.emit({
-      documentDate: documentDate.format('YYYY-MM-DD'),
-      serviceDateStart: serviceDateStart.format('YYYY-MM-DD'),
-      serviceDateEnd: serviceDateEnd ? serviceDateEnd.format('YYYY-MM-DD') : null,
+    this.onUpsertJournalEntry.emit({
+      id,
+      documentDate: this.formService.formatDate(documentDate),
+      serviceDateStart: this.formService.formatDate(serviceDateStart),
+      serviceDateEnd: this.formService.formatDate(serviceDateEnd),
       preliminaryVatReturnDate: this.formService.getPreliminaryVatReturnDate(preliminaryVatReturnDate),
       costCenter1Id,
       costCenter2Id,
@@ -190,10 +201,72 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       sourceType: 'MANUAL_BOOKING'
     } as JournalEntry);
 
-    this.clearDates();
+    this.resetForm();
   }
 
-  setPreliminaryVatReturnDate() {
+  setJournalEntry(entry) {
+    if (!this.bookingFormGroup || !entry) {
+      return;
+    }
+
+    const {
+      id,
+      currency,
+      documentDate,
+      preliminaryVatReturnDate,
+      serviceDateStart,
+      serviceDateEnd,
+      costCenter1Id,
+      costCenter2Id,
+      creditPositions,
+      debitPositions,
+    } = entry;
+
+    let taxBookingAccountId;
+    let credit;
+    let netto;
+    let konto;
+    let gegenKonto;
+    if (creditPositions.length === 2) {
+      credit = true;
+      netto = creditPositions[0].amount;
+      konto = creditPositions[0].bookingAccountId;
+      gegenKonto = debitPositions[0].bookingAccountId;
+      taxBookingAccountId = creditPositions[1].bookingAccountId;
+    } else if (debitPositions.length === 2) {
+      credit = false;
+      netto = debitPositions[0].amount;
+      konto = debitPositions[0].bookingAccountId;
+      gegenKonto = creditPositions[0].bookingAccountId;
+      taxBookingAccountId = debitPositions[1].bookingAccountId;
+    } else {
+      netto = creditPositions[0].amount;
+      konto = debitPositions[0].bookingAccountId;
+      gegenKonto = creditPositions[0].bookingAccountId;
+    }
+
+    const journalEntry = {
+      id,
+      currency,
+      documentDate,
+      preliminaryVatReturnDate: this.formService.setPreliminaryVatReturnDate(preliminaryVatReturnDate),
+      serviceDateStart,
+      serviceDateEnd,
+      costCenter1Id,
+      costCenter2Id,
+      bookingNote1: creditPositions[0].bookingNote1,
+      bookingNote2: creditPositions[0].bookingNote2,
+      credit,
+      netto,
+      konto,
+      gegenKonto,
+      taxBookingAccountId
+    };
+    this.bookingFormGroup.patchValue(journalEntry);
+  }
+
+  setDefaultFormValues() {
+    this.bookingFormGroup.patchValue({ currency: 'EUR' });
     this.bookingFormGroup.get('preliminaryVatReturnDate').patchValue(this.formService.getCurrYearMonth());
   }
 
