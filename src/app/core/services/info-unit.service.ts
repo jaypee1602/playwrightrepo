@@ -65,8 +65,8 @@ export class InfoUnitService {
 
       const journalEntryIds = filteredJournalEntries.filter(item => item.id).map(item => item.id);
       if (journalEntryIds && journalEntryIds.length) {
-        return this.deleteJournalEntries(journalEntryIds).pipe(
-          concatMap(() => this.createJournalEntries(infoUnit.id, filteredJournalEntries).pipe(
+        return this.createJournalEntries(infoUnit.id, filteredJournalEntries).pipe(
+          concatMap(() => this.deleteJournalEntries(journalEntryIds).pipe(
             concatMap(() => {
               return this.save({...infoUnit, ...partnerIdsObj, status});
             })

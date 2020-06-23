@@ -282,6 +282,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }
     if (status >= 200) {
       this.detailsRegistrationPanelState = false;
+      this.partnerPanelState = false;
     }
     this.checkDetailsPanelStateByStatus(status);
   }
