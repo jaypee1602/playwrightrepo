@@ -23,15 +23,15 @@
               <mat-form-field class="full-width-field">
                 <mat-label>Node Type</mat-label>
                 <mat-select (selectionChange)="selectRefObjectType($event.value, i)"
-                            [(value)]="refObject.controls.nodeIdentifier.value"
-                            formControlName="nodeIdentifier">
+                            [(value)]="refObject.controls.nodeType.value"
+                            formControlName="nodeType">
                   <mat-option *ngFor="let refObjectType of refObjectTypes" [value]="refObjectType.id">
                     {{refObjectType.label}}
                   </mat-option>
                 </mat-select>
               </mat-form-field>
 
-              <ng-container *ngIf="refObject.controls.nodeIdentifier.value === NodeTypeIds.RefPerson; else fieldName">
+              <ng-container *ngIf="refObject.controls.nodeType.value === NodeTypeIds.RefPerson; else fieldName">
                 <div class="row">
                   <div class="col-sm-6">
                     <mat-form-field class="full-width-field">

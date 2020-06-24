@@ -94,8 +94,7 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
   get refObjectFormItem() {
     return this.fb.group({
       id: [null],
-      nodeType: [null],
-      nodeIdentifier: [null, Validators.required],
+      nodeType: [null, Validators.required],
       firstName: [null],
       lastName: [null],
       name: [null, Validators.required],
@@ -109,7 +108,7 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
     if (this.refObjects) {
       return this.refObjects
         .filter(refObject => refObject.id !== id)
-        .filter(refObject => refObject.nodeIdentifier !== NodeTypeIds.RefEstate);
+        .filter(refObject => refObject.nodeType !== NodeTypeIds.RefEstate);
     }
   }
 
@@ -127,20 +126,9 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
   }
 
 
-  selectRefObjectType(NodeTypeId, index) {
-    switch (NodeTypeId) {
-      case NodeTypeIds.RefEnterprise:
-        this.setValue('nodeType', 'refEnterprise', index);
-        break;
-      case NodeTypeIds.RefPerson:
-        this.setValue('nodeType', 'refPerson', index);
-        break;
-      case NodeTypeIds.RefEstate:
-        this.setValue('nodeType', 'refEstate', index);
-        break;
-    }
-    const nodeIdentifier = this.getRefObjectGroup(index).controls.nodeIdentifier.value;
-    this.setValidators(nodeIdentifier, index);
+  selectRefObjectType(nodeType, index) {
+    this.setValue('nodeType', nodeType, index);
+    this.setValidators(nodeType, index);
   }
 
   setRefObjects(refObjects) {
@@ -152,11 +140,10 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
     this.formGroup.markAsPristine();
     refObjects.forEach((item, index) => {
       this.formData.push(this.refObjectFormItem);
-      this.setValidators(item.nodeIdentifier, index);
+      this.setValidators(item.nodeType, index);
       this.formData.at(index).patchValue({
         id: item.id,
         nodeType: item.nodeType,
-        nodeIdentifier: item.nodeIdentifier,
         parentIds: item.parentIds,
         childrenIds: item.childrenIds,
         firstName: item.firstName,
@@ -168,8 +155,8 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
     this.initForm$.next(this.formGroup.value);
   }
 
-  setValidators(nodeIdentifier, index) {
-    if (nodeIdentifier === NodeTypeIds.RefPerson) {
+  setValidators(nodeType, index) {
+    if (nodeType === NodeTypeIds.RefPerson) {
       this.getRefObjectGroup(index).controls.firstName.setValidators([Validators.required]);
       this.getRefObjectGroup(index).controls.name.setValidators(null);
     } else {
