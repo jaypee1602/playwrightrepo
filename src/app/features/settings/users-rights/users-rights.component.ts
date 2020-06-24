@@ -1,10 +1,9 @@
-import { refObjectMock } from './../../../mocks/refObjects.mock';
 import {Component, OnInit} from '@angular/core';
 import {User} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {UsersActions, UsersState} from '@app/core/entities/users';
-import {getUsersAll, getUsersRights} from '@app/core/entities';
-import {Subscription} from 'rxjs';
+import {getRightsIsLoading, getUsersAll, getUsersRights} from '@app/core/entities';
+import {Observable, Subscription} from 'rxjs';
 import {UserPermissionsEnum, UserRefObjPermissionsEnum, UserRights} from '@app/core/models';
 import {FormBuilder, FormGroup} from '@angular/forms';
 
@@ -24,8 +23,8 @@ export class UsersRightsComponent implements OnInit {
   formGroup: FormGroup;
 
   users: User[];
-  isUsersLoading = false;
-  isRightsLoading = false;
+  isRightsLoading$: Observable<boolean>;
+
   isPaymentAccRightsLoading = false;
   private subscription: Subscription = new Subscription();
   arePermissionsChanged = false;
@@ -96,30 +95,28 @@ export class UsersRightsComponent implements OnInit {
       refObjectId: [null],
       paymentAccountId: [null]
     });
-  }
-
-  ngOnInit() {
-    this.dispatchUsersLoad();
 
     const usersSubscription = this.store.select(getUsersAll)
       .subscribe(users => {
         this.users = users;
         if (users && users.length) {
           this.dispatchBatchUsersRightsLoad(this.users);
-          this.isUsersLoading = false;
         }
-    });
-
+      });
+    this.isRightsLoading$ = this.store.select(getRightsIsLoading);
     const usersRightsSubscription = this.store.select(getUsersRights)
       .subscribe(usersRights => {
         if (usersRights && usersRights.length) {
           this.originalUsersRights = usersRights;
           this.populateFormattedUserRights(usersRights);
-          this.isRightsLoading = false;
         }
-    });
+      });
     this.subscription.add(usersSubscription);
     this.subscription.add(usersRightsSubscription);
+  }
+
+  ngOnInit() {
+    this.store.dispatch(UsersActions.UsersLoad());
   }
 
   private clearFormattedUsersRights() {
@@ -137,7 +134,6 @@ export class UsersRightsComponent implements OnInit {
     this.store.dispatch(UsersActions.BatchUsersRightsUpdate({
       rightsForUsers: this.originalUsersRights
     }));
-    this.isRightsLoading = true;
     this.arePermissionsChanged = false;
   }
 
@@ -216,7 +212,7 @@ export class UsersRightsComponent implements OnInit {
     // this guard prevents tag dropdowns from opening on refobject changes
     setTimeout(() => this.showDropdowns = true, 500);
 
-    if (refObject && refObject.id && !this.isUsersLoading) {
+    if (refObject && refObject.id) {
       this.selectedPaymentAccountId = null;
       this.selectedRefObjectId = refObject.id;
       this.formGroup.patchValue({ refObjectId: refObject.id });
@@ -227,7 +223,7 @@ export class UsersRightsComponent implements OnInit {
 
   onSelectPaymentAccount(paymentAccount) {
     this.arePermissionsChanged = false;
-    if (paymentAccount && paymentAccount.id && !this.isUsersLoading) {
+    if (paymentAccount && paymentAccount.id) {
       this.isPaymentAccRightsLoading = true;
       this.selectedPaymentAccountId = paymentAccount.id;
       // to prevent bug with all tags popups raising
@@ -237,18 +233,8 @@ export class UsersRightsComponent implements OnInit {
     }
   }
 
-  private dispatchUsersLoad() {
-    if (!this.isUsersLoading) {
-      this.isUsersLoading = true;
-      this.store.dispatch(UsersActions.UsersLoad());
-    }
-  }
-
   private dispatchBatchUsersRightsLoad(users: User[]) {
-    if (!this.isRightsLoading) {
-      this.isRightsLoading = true;
-      this.store.dispatch(UsersActions.BatchUsersRightsLoad({users}));
-    }
+    this.store.dispatch(UsersActions.BatchUsersRightsLoad({users}));
   }
 
   private populate(userRight, type: keyof FormattedUsersRights) {
