@@ -55,6 +55,6 @@ describe('ForwardDialogComponent', () => {
 
     spectator.typeInElement(note, spectator.query('textarea'));
 
-    expect(component.note).toContain(note);
+    expect(component.commentText).toContain(note);
   });
 });

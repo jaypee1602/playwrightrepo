@@ -13,7 +13,7 @@ import {InfoUnitForwardContainer} from '@app/components/infoUnit/info-unit-forwa
 import {ButtonModule} from '@app/components/button/button.module';
 import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
 import {UsersSelectModule} from '@app/components/users-select/users-select.module';
-import {generateMockInfoUnits} from '@app/core/models';
+import {generateMockInfoUnit} from '@app/core/models';
 
 describe('InfoUnitForwardContainer', () => {
   const createComponent = createComponentFactory({
@@ -50,7 +50,7 @@ describe('InfoUnitForwardContainer', () => {
   });
 
   it('should match snapshot with infoUnits', () => {
-    spectator.setInput('infoUnits', generateMockInfoUnits());
+    spectator.setInput('infoUnit', generateMockInfoUnit());
 
     expect(spectator.fixture).toMatchSnapshot();
   });

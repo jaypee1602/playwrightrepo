@@ -4,6 +4,7 @@ import {ReactiveFormsModule} from '@angular/forms';
 import {
   MatButtonModule,
   MatCardModule,
+  MatChipsModule,
   MatExpansionModule,
   MatIconModule,
   MatProgressSpinnerModule,
@@ -39,6 +40,7 @@ import {RouterModule} from '@angular/router';
     MatCardModule,
     MatTooltipModule,
     MatProgressSpinnerModule,
+    MatChipsModule,
     CardViewModule,
     InfoUnitForwardModule,
     PreRegistrationFormModule,

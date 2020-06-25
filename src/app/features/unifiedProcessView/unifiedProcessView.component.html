@@ -47,14 +47,13 @@
     <div class="column-head text-right">
       <div class="buttons-icon" *ngIf="selectedInfoUnit">
         <do-button type="save" (click)="saveInfoUnit()"></do-button>
-        <do-infoUnit-pause-container *ngIf="selectedMultipleInfoUnits.length < 2" [infoUnit]="selectedInfoUnit">
+        <do-infoUnit-pause-container *ngIf="!selectedMultipleInfoUnits.length" [infoUnit]="selectedInfoUnit">
         </do-infoUnit-pause-container>
-        <do-infoUnit-forward-container
-          [infoUnits]="selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]"
-        ></do-infoUnit-forward-container>
+        <do-infoUnit-forward-container *ngIf="!selectedMultipleInfoUnits.length" [infoUnit]="selectedInfoUnit">
+        </do-infoUnit-forward-container>
         <do-button type="delete" (click)="deleteInfoUnits(selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit])"></do-button>
         <do-infoUnit-comment-container
-          *ngIf="selectedMultipleInfoUnits.length < 2"
+          *ngIf="!selectedMultipleInfoUnits.length"
           [infoUnit]="selectedInfoUnit"></do-infoUnit-comment-container>
       </div>
     </div>
@@ -70,6 +69,7 @@
         (isChanged)="handleInfoUnitChangedState($event)"
         [accounts]="accounts"
         [taxAccounts]="taxAccounts"
+        [users]="users$ | async"
         [isLoading]="isLoadingAccounts$ | async">
       </do-info-unit-form>
       <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">

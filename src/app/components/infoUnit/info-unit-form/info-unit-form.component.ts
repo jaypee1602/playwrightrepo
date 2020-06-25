@@ -8,7 +8,7 @@ import {getCostCenters1byRefObjectId, getCostCenters2byRefObjectId} from '@app/c
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService} from '@app/core/services';
-import {Account, InformationUnit, PaymentAccount, Partner, PartnerType, CashBook, CostCenter} from '@app/core/models';
+import {Account, InformationUnit, PaymentAccount, Partner, PartnerType, CashBook, CostCenter, User} from '@app/core/models';
 import {CATEGORIES_LABELS} from '@app/constants';
 
 @Component({
@@ -19,6 +19,8 @@ import {CATEGORIES_LABELS} from '@app/constants';
 export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   _infoUnit: InformationUnit;
+  _users: User[] = [];
+  processingUsers: User[] = [];
   isMultipleForm = false;
   formGroup: FormGroup;
   formGroup100: FormGroup;
@@ -77,6 +79,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.isBookingIds = !!infoUnits[0].accounting.bookingIds.length;
       this.isJournalEntries = false;
       this.storeLastFormData();
+      this.handleProcessingUsers(this._users, this._infoUnit);
     }
   }
 
@@ -99,6 +102,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }
     this.handleEmptyPartnerSelect();
     this.storeLastFormData();
+  }
+
+  @Input() set users(users: User[]) {
+    this._users = users;
+    this.handleProcessingUsers(this._users, this._infoUnit);
   }
 
   @Input() accounts: Account[];
@@ -674,6 +682,12 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   getCostCenterName(costListName, costId) {
     const cost = this[costListName].find(item => item.id === costId);
     return cost && cost.name;
+  }
+
+  handleProcessingUsers(users, infoUnit) {
+    if (users && users.length && infoUnit && infoUnit.processingUserIds) {
+      this.processingUsers = users.filter(item => infoUnit.processingUserIds.includes(item.id));
+    }
   }
 
   ngOnDestroy() {

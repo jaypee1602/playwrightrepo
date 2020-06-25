@@ -2,8 +2,10 @@
 
 exports[`ForwardDialogComponent should match snapshot 1`] = `
 <do-forward-dialog
+  commentText=""
   onSaveClick={[Function EventEmitter]}
   processingUserIds={[Function Array]}
+  selectedProcessingUsersId="null"
 >
   <h1
     mat-dialog-title=""
@@ -257,7 +259,6 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
     <button
       class="save-btn"
       color="primary"
-      disabled=""
       mat-raised-button=""
     >
       Weiterleiten 
