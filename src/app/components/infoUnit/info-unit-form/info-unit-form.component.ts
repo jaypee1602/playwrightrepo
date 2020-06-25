@@ -92,7 +92,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   @Input() set partners(partners: Partner[]) {
     if (!partners.length) {
-      this.partnerPanelState = true;
+      this.partnerPanelState = this._infoUnit && this._infoUnit.status < 150;
       this.isPartners = false;
     } else {
       this.isPartners = true;
