@@ -36,6 +36,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   totalNetto: number | null;
   isPartners = true;
   isBookingIds = false;
+  isPaid = false;
   isInScheduledPaymentMode = false;
   isJournalEntries = false;
   partnerType = PartnerType;
@@ -77,6 +78,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.getCostCenters(this._infoUnit.refObjectId);
       this.totalNetto = null;
       this.isBookingIds = !!infoUnits[0].accounting.bookingIds.length;
+      this.isPaid = this._infoUnit.paid && !!(this._infoUnit.bankAccountId || this._infoUnit.cashBookId);
       this.isJournalEntries = false;
       this.storeLastFormData();
       this.handleProcessingUsers(this._users, this._infoUnit);
