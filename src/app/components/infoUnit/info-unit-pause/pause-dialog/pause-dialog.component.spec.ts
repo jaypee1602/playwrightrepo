@@ -37,8 +37,8 @@ describe('PauseDialogComponent', () => {
     const btnElement = fixture.debugElement.query(By.css('.save-btn'));
     btnElement.triggerEventHandler('click', null);
 
-    expect(component.note).toContain(inputValue);
+    expect(component.commentText).toContain(inputValue);
     expect(component.onSaveClick.emit).toHaveBeenCalledTimes(1);
-    expect(component.onSaveClick.emit).toHaveBeenCalledWith({note: inputValue});
+    expect(component.onSaveClick.emit).toHaveBeenCalledWith({commentText: inputValue});
   });
 });

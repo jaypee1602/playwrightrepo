@@ -52,10 +52,10 @@ export class InfoUnitPauseContainer implements OnInit {
 
     // Used nesting subscription for handling next action after error request
     dialogRef.componentInstance.onSaveClick.subscribe(
-      ({note}) => {
+      ({commentText}) => {
         this.infoUnitService.save({id: this._infoUnit.id, paused: true}).subscribe(
           () => {
-            this.store.dispatch(actions.infoUnitCommentAdd({ infoUnitId: this._infoUnit.id, commentText: note }));
+            this.store.dispatch(actions.infoUnitCommentAdd({ infoUnitId: this._infoUnit.id, commentText }));
             dialogRef.componentInstance.onSaveClick.unsubscribe();
             return dialogRef.close();
           },

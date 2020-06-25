@@ -3,9 +3,10 @@
 exports[`InfoUnitForwardContainer should match snapshot with infoUnits 1`] = `
 <do-infoUnit-forward-container
   dialog={[Function MatDialog]}
+  infoUnit={[Function Object]}
   infoUnitService={[Function InfoUnitService]}
-  infoUnits={[Function Array]}
   notificationService={[Function NotificationService]}
+  store={[Function Store]}
 >
   <do-button
     ng-reflect-type="forward"
@@ -51,6 +52,7 @@ exports[`InfoUnitForwardContainer should match snapshot without params 1`] = `
   dialog={[Function MatDialog]}
   infoUnitService={[Function InfoUnitService]}
   notificationService={[Function NotificationService]}
+  store={[Function Store]}
 >
   <do-button
     ng-reflect-type="forward"

@@ -3,7 +3,7 @@ import {Component, OnDestroy, OnInit, ViewChild, HostListener} from '@angular/co
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import Debounce from 'debounce-decorator';
-import {InformationUnit, JournalEntry, Partner} from '@app/core/models';
+import {InformationUnit, JournalEntry, Partner, User} from '@app/core/models';
 import * as actions from './unifiedProcessView.actions';
 import {
   getInformationUnits,
@@ -20,11 +20,12 @@ import {
   getBookingAccounts,
   getCreditorsAll, getDebtorsAll,
   getInfoUnitIsBumped,
-  getRefObjectsAccountsLoading, getTaxAccounts
+  getRefObjectsAccountsLoading, getTaxAccounts, getUsersAll
 } from '@app/core/entities';
 import {CreditorsActions} from '@app/core/entities/creditors';
 import {DebtorsActions} from '@app/core/entities/debtors';
 import {canUpload} from '@app/core/store/user';
+import {UsersActions} from '@app/core/entities/users';
 
 @Component({
   selector: 'do-upv',
@@ -37,6 +38,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   isBumped$: Observable<boolean>;
   canUpload$: Observable<boolean>;
   isLoadingAccounts$: Observable<boolean>;
+  users$: Observable<User[]>;
 
   informationUnits: InformationUnit[] = [];
   selectedInfoUnit: InformationUnit;
@@ -93,6 +95,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .subscribe(journalEntries => {
         this.journalEntries = journalEntries;
       });
+    this.users$ = this.store.select(getUsersAll);
     this.subscription
       .add(selectedInfoUnitSubscription)
       .add(copyDetailsFormSubscription)
@@ -116,6 +119,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.store.dispatch(CreditorsActions.CreditorsLoad());
     this.store.dispatch(DebtorsActions.DebtorsLoad());
+    this.store.dispatch(UsersActions.UsersLoad());
   }
 
   handleInitJournalEntries(selectedInfoUnit) {

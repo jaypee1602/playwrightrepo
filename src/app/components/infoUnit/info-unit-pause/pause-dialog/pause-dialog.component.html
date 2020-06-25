@@ -1,6 +1,6 @@
 <h1 mat-dialog-title>Pause</h1>
 <div mat-dialog-content class="text-left">
-  <do-textarea-field title="Anmerkung" (onCommentChange)="onCommentChange($event)"></do-textarea-field>
+  <do-textarea-field title="Anmerkung" (onCommentChange)="onCommentChange($event.target.value)"></do-textarea-field>
 </div>
 <div mat-dialog-actions>
   <button mat-raised-button mat-dialog-close>Abbrechen</button>
@@ -9,7 +9,7 @@
     class="save-btn"
     color="primary"
     (click)="onSave()"
-    [disabled]="!note.length"
+    [disabled]="!commentText.length"
   >Bestätigen
   </button>
 </div>

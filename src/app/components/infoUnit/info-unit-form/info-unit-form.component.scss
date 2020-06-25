@@ -176,6 +176,24 @@
   margin: -2px 0 0 15px;
 }
 
+.users-list {
+  display: flex;
+  margin-bottom: 40px;
+  .mat-standard-chip:hover::after,
+  .mat-standard-chip:focus::after {
+    opacity: 0;
+  }
+  .mat-chip.mat-standard-chip:not(.mat-chip-disabled):active {
+    box-shadow: none;
+  }
+}
+
+.users-list-label {
+  padding: 5px 15px 0 0;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
 // Media queries
 // Large devices (desktops, less than 1600px)
 @media (max-width: 1599.98px) {

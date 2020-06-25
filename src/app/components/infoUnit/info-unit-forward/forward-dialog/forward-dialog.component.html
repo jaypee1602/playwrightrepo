@@ -3,9 +3,10 @@
   <do-users-select-container
     [label]="'Weiterleiten an'"
     [multiple]="true"
+    [selectedUsersId]="selectedProcessingUsersId"
     (onSelectUsers)="onSelectUsers($event)">
   </do-users-select-container>
-  <do-textarea-field title="Anmerkung" (onCommentChange)="onCommentChange($event)"></do-textarea-field>
+  <do-textarea-field title="Anmerkung" (onCommentChange)="onCommentChange($event.target.value)"></do-textarea-field>
 </div>
 <div mat-dialog-actions>
   <button mat-raised-button mat-dialog-close>Abbrechen</button>
@@ -13,7 +14,6 @@
     class="save-btn"
     mat-raised-button
     color="primary"
-    [disabled]="!processingUserIds.length"
     (click)="onSave()"
   >Weiterleiten
   </button>

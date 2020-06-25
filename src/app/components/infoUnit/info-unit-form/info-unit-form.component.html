@@ -2,6 +2,13 @@
 
   <do-info-unit-status-stepper *ngIf="!isMultipleForm" [status]="_infoUnit.status"></do-info-unit-status-stepper>
 
+  <div class="users-list" *ngIf="!isMultipleForm && processingUsers.length">
+    <span class="users-list-label">Processing users:</span>
+    <mat-chip-list>
+      <mat-chip *ngFor="let user of processingUsers" disableRipple>{{user.username}}</mat-chip>
+    </mat-chip-list>
+  </div>
+
   <mat-expansion-panel
     [expanded]="preRegistrationPanelState || isMultipleForm"
     (opened)="preRegistrationPanelState = true"
