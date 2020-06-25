@@ -26,10 +26,9 @@ export interface Address {
 export interface RefObject {
   id: number;
   uuid: string;
-  nodeType: string;
   created: string;
   updated: string;
-  nodeIdentifier: string;
+  nodeType: string;
   accountingSystem: {
     accountIds: number[],
     balanceSheetItemIds?: number[]
@@ -58,12 +57,11 @@ export interface RefObject {
 export function generateMockRefObjects(): RefObject[] {
   return [
     {
-      nodeType: 'refRoot',
       id: 12850,
       uuid: '3af0d725-eab7-446b-bae8-f49952c4ea7d',
       created: '2019-10-28T11:33:41+01',
       updated: '2019-10-28T11:33:41+01',
-      nodeIdentifier: 'REF_ROOT',
+      nodeType: 'REF_ROOT',
       accountingSystem: {
         accountIds: [],
         balanceSheetItemIds: []
@@ -76,12 +74,11 @@ export function generateMockRefObjects(): RefObject[] {
       workspaceId: 12851
     },
     {
-      nodeType: 'refPerson',
       id: 11565,
       uuid: '6105cb8c-b746-4340-a1a3-d7d841b26962',
       created: '2019-10-28T11:33:32+01',
       updated: null,
-      nodeIdentifier: 'REF_PERSON',
+      nodeType: 'REF_PERSON',
       accountingSystem: {
         accountIds: [11567, 11568, 11569],
         balanceSheetItemIds: [11566, 11575, 11577]
@@ -110,12 +107,11 @@ export function generateMockRefObjects(): RefObject[] {
 
 export function generateMockRefObject(): RefObject {
   return {
-    nodeType: 'refPerson',
     id: 11565,
     uuid: '6105cb8c-b746-4340-a1a3-d7d841b26962',
     created: '2019-10-28T11:33:32+01',
     updated: null,
-    nodeIdentifier: 'REF_PERSON',
+    nodeType: 'REF_PERSON',
     accountingSystem: {
       accountIds: [11567, 11568, 11569],
       balanceSheetItemIds: [11566, 11575, 11577]
