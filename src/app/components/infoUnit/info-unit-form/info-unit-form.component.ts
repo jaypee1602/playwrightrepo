@@ -8,7 +8,7 @@ import {getCostCenters1byRefObjectId, getCostCenters2byRefObjectId} from '@app/c
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService} from '@app/core/services';
-import {Account, InformationUnit, PaymentAccount, Partner, PartnerType, CashBook, CostCenter} from '@app/core/models';
+import {Account, InformationUnit, PaymentAccount, Partner, PartnerType, CashBook, CostCenter, User} from '@app/core/models';
 import {CATEGORIES_LABELS} from '@app/constants';
 
 @Component({
@@ -19,6 +19,8 @@ import {CATEGORIES_LABELS} from '@app/constants';
 export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   _infoUnit: InformationUnit;
+  _users: User[] = [];
+  processingUsers: User[] = [];
   isMultipleForm = false;
   formGroup: FormGroup;
   formGroup100: FormGroup;
@@ -34,6 +36,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   totalNetto: number | null;
   isPartners = true;
   isBookingIds = false;
+  isPaid = false;
   isInScheduledPaymentMode = false;
   isJournalEntries = false;
   partnerType = PartnerType;
@@ -75,8 +78,10 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.getCostCenters(this._infoUnit.refObjectId);
       this.totalNetto = null;
       this.isBookingIds = !!infoUnits[0].accounting.bookingIds.length;
+      this.isPaid = this._infoUnit.paid && !!(this._infoUnit.bankAccountId || this._infoUnit.cashBookId);
       this.isJournalEntries = false;
       this.storeLastFormData();
+      this.handleProcessingUsers(this._users, this._infoUnit);
     }
   }
 
@@ -92,13 +97,18 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   @Input() set partners(partners: Partner[]) {
     if (!partners.length) {
-      this.partnerPanelState = true;
+      this.partnerPanelState = this._infoUnit && this._infoUnit.status < 150;
       this.isPartners = false;
     } else {
       this.isPartners = true;
     }
     this.handleEmptyPartnerSelect();
     this.storeLastFormData();
+  }
+
+  @Input() set users(users: User[]) {
+    this._users = users;
+    this.handleProcessingUsers(this._users, this._infoUnit);
   }
 
   @Input() accounts: Account[];
@@ -282,6 +292,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }
     if (status >= 200) {
       this.detailsRegistrationPanelState = false;
+      this.partnerPanelState = false;
     }
     this.checkDetailsPanelStateByStatus(status);
   }
@@ -458,13 +469,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   handlePaymentScheduleUpdate(scheduledPayments) {
     const { id } = this._infoUnit;
-    const infoUnitCopy = {
+
+    this.infoUnitService.save({
       id,
       scheduledPayments
-    };
-
-    this.infoUnitService.save(infoUnitCopy);
-    // this.infoUnitService.save(this._infoUnit);
+    });
   }
 
   private saveInfoUnit(status) {
@@ -675,6 +684,12 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   getCostCenterName(costListName, costId) {
     const cost = this[costListName].find(item => item.id === costId);
     return cost && cost.name;
+  }
+
+  handleProcessingUsers(users, infoUnit) {
+    if (users && users.length && infoUnit && infoUnit.processingUserIds) {
+      this.processingUsers = users.filter(item => infoUnit.processingUserIds.includes(item.id));
+    }
   }
 
   ngOnDestroy() {

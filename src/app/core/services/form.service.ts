@@ -22,7 +22,7 @@ export class FormService {
       taxBookingAccountId: [null],
       costCenter1Id: [null],
       costCenter2Id: [null],
-      ust: [{value: null, disabled: true}],
+      ust: [null],
       betrag: [null],
       bookingNote1: [null],
       bookingNote2: [null],
@@ -181,7 +181,7 @@ export class FormService {
     return journalEntries;
   }
 
-  private formatDate(date) {
+  formatDate(date) {
     return this.utils.ensureDateIsInString(date);
   }
 

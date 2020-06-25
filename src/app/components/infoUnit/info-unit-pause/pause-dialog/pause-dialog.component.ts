@@ -6,7 +6,7 @@ import {Component, EventEmitter, OnInit, Output} from '@angular/core';
 })
 export class PauseDialogComponent implements OnInit {
 
-  note = '';
+  commentText = '';
 
   @Output() onSaveClick = new EventEmitter<any>();
 
@@ -16,13 +16,12 @@ export class PauseDialogComponent implements OnInit {
   ngOnInit() {
   }
 
-  onCommentChange(note) {
-    this.note = note.target.value;
+  onCommentChange(commentText) {
+    this.commentText = commentText;
   }
 
   onSave() {
-    const {note} = this;
-    this.onSaveClick.emit({note});
+    this.onSaveClick.emit({commentText: this.commentText});
   }
 
 }

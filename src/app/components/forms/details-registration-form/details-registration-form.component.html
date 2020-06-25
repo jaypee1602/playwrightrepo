@@ -1,25 +1,28 @@
 <div *ngIf="_formGroup" [formGroup]="_formGroup">
-  <div class="row" *ngIf="!positionsOnly">
-    <div class="col-sm-6">
-      <div class="row">
-        <div class="col-sm-6">
-          <mat-form-field class="full-width-field">
-            <mat-label>Rechnungsnummer</mat-label>
-            <input matInput formControlName="invoiceNumber">
-          </mat-form-field>
-        </div>
-        <div class="col-sm-6" formGroupName="accounting">
-          <mat-form-field class="full-width-field">
-            <mat-label>Währung*</mat-label>
-            <mat-select [value]="formAccounting.controls.currency.value" formControlName="currency">
-              <mat-option *ngFor="let currency of currencyList" [value]="currency.name">
-                {{currency.name}}
-              </mat-option>
-            </mat-select>
-          </mat-form-field>
+  <div class="row">
+    <ng-container  *ngIf="!positionsOnly">
+      <div class="col-sm-6">
+        <div class="row">
+          <div class="col-sm-6">
+            <mat-form-field class="full-width-field">
+              <mat-label>Rechnungsnummer</mat-label>
+              <input matInput formControlName="invoiceNumber">
+            </mat-form-field>
+          </div>
+          <div class="col-sm-6" formGroupName="accounting">
+            <mat-form-field class="full-width-field">
+              <mat-label>Währung*</mat-label>
+              <mat-select [value]="formAccounting.controls.currency.value" formControlName="currency">
+                <mat-option *ngFor="let currency of currencyList" [value]="currency.name">
+                  {{currency.name}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
         </div>
       </div>
-    </div>
+    </ng-container>
+
     <div class="col-sm-6" formGroupName="accounting">
       <div class="row">
         <div class="col-sm-6">
@@ -37,7 +40,7 @@
           </do-month-select>
         </div>
       </div>
-      <div class="row centered-row">
+      <div  *ngIf="!positionsOnly" class="row centered-row">
         <div class="col-sm-4">
           <span class="fake-label">Leistungsdatum</span>
         </div>
@@ -101,7 +104,6 @@
               <mat-form-field class="full-width-field">
                 <mat-label>netto*</mat-label>
                 <do-number-input
-                  [value]="position.controls.netto.value"
                   formControlName="netto"
                   [decimal]="true"
                   (input)="changeNetto($event.target.value, i)">
@@ -126,7 +128,6 @@
                 <mat-label>USt-Betrag</mat-label>
                 <do-number-input
                   [decimal]="true"
-                  [value]="position.controls.ust.value"
                   (input)="changeUst($event.target.value, i)"
                   formControlName="ust"
                 ></do-number-input>

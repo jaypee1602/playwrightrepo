@@ -2,6 +2,13 @@
 
   <do-info-unit-status-stepper *ngIf="!isMultipleForm" [status]="_infoUnit.status"></do-info-unit-status-stepper>
 
+  <div class="users-list" *ngIf="!isMultipleForm && processingUsers.length">
+    <span class="users-list-label">Processing users:</span>
+    <mat-chip-list>
+      <mat-chip *ngFor="let user of processingUsers" disableRipple>{{user.username}}</mat-chip>
+    </mat-chip-list>
+  </div>
+
   <mat-expansion-panel
     [expanded]="preRegistrationPanelState || isMultipleForm"
     (opened)="preRegistrationPanelState = true"
@@ -223,6 +230,7 @@
 <!--        </button>-->
       </div>
     </mat-expansion-panel-header>
+
     <do-payment-scheduler-form
       (scheduledModeToggled)="isInScheduledPaymentMode = $event"
       (paymentScheduled)="handlePaymentScheduleUpdate($event)"
@@ -230,34 +238,37 @@
       [scheduled]="isInScheduledPaymentMode"
       [disabled]="isDetailsPanelDisabled"
       [accounts]="accounts"
+      [scheduledArray]="_infoUnit.scheduledPayments"
     ></do-payment-scheduler-form>
-    <do-details-registration-form
-      *ngIf="!isInScheduledPaymentMode"
-      class="grid-sm"
-      [formGroup]="formGroup200"
-      [costCenters1]="costCenters1"
-      [costCenters2]="costCenters2"
-      [defaultCost1]="cost1"
-      [defaultCost2]="cost2"
-      (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
-      [accounts]="accounts"
-      [taxAccounts]="taxAccounts"
-      [isLoading]="isLoading"
-      [disabled]="isDetailsPanelDisabled"
-      (onChangeNetto)="getTotalNetto($event)"
-      (onFocusOut)="onFocusOutDetailsRegistration()">
-    </do-details-registration-form>
-    <div class="proceed-buttons" *ngIf="hasValidateRights">
-      <button mat-raised-button (click)="proceed(300)" color="primary" [disabled]="_infoUnit.status < 200">
-        Erfassung geprüft
-      </button>
-      <button mat-raised-button (click)="proceed(400)" color="primary" [disabled]="_infoUnit.status < 200">
-        Leistungsbestätigung
-      </button>
-    </div>
+    <ng-container *ngIf="!isInScheduledPaymentMode">
+      <do-details-registration-form
+        *ngIf="!isInScheduledPaymentMode"
+        class="grid-sm"
+        [formGroup]="formGroup200"
+        [costCenters1]="costCenters1"
+        [costCenters2]="costCenters2"
+        [defaultCost1]="cost1"
+        [defaultCost2]="cost2"
+        (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
+        [accounts]="accounts"
+        [taxAccounts]="taxAccounts"
+        [isLoading]="isLoading"
+        [disabled]="isDetailsPanelDisabled"
+        (onChangeNetto)="getTotalNetto($event)"
+        (onFocusOut)="onFocusOutDetailsRegistration()">
+      </do-details-registration-form>
+      <div class="proceed-buttons" *ngIf="hasValidateRights">
+        <button mat-raised-button (click)="proceed(300)" color="primary" [disabled]="_infoUnit.status < 200">
+          Erfassung geprüft
+        </button>
+        <button mat-raised-button (click)="proceed(400)" color="primary" [disabled]="_infoUnit.status < 200">
+          Leistungsbestätigung
+        </button>
+      </div>
+    </ng-container>
   </mat-expansion-panel>
 
-  <mat-expansion-panel *ngIf="hasPayRights && !isMultipleForm" [hideToggle]="true" class="panel-no-toggle">
+  <mat-expansion-panel *ngIf="hasPayRights && !isMultipleForm && isPaid" [hideToggle]="true" class="panel-no-toggle">
     <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="48px" expandedHeight="48px">
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5>Bankdaten</h5>

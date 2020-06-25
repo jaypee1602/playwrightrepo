@@ -110,7 +110,6 @@
                     <mat-label>netto*</mat-label>
                     <do-number-input
                       [decimal]="true"
-                      [value]="bookingFormGroup.controls.netto.value"
                       formControlName="netto"
                     ></do-number-input>
                   </mat-form-field>
@@ -193,9 +192,10 @@
   <div class="control-buttons">
     <button mat-raised-button
             color="primary"
-            (click)="createBooking()"
+            class="save-btn"
+            (click)="upsertJournalEntry()"
             [disabled]="!bookingFormGroup.dirty || !bookingFormGroup.valid">
-      Erstellen
+      {{bookingFormGroup.controls.id.value ? 'Speichern' : 'Erstellen'}}
     </button>
     <button mat-raised-button (click)="resetForm()">
       Zurücksetzen

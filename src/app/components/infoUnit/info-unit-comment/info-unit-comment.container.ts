@@ -11,7 +11,6 @@ import {
   getIsBusy
 } from './info-unit-comment.selectors';
 import {getUsersAll, getUsersIsLoading} from '@app/core/entities';
-import {UsersActions} from '@app/core/entities/users';
 import {getMyUserIsLoading, getMyUser} from '@app/core/store/user';
 
 @Component({
@@ -29,7 +28,6 @@ export class InfoUnitCommentContainer implements OnInit {
   }
 
   ngOnInit() {
-    this.store.dispatch(UsersActions.UsersLoad());
   }
 
   openDialog() {

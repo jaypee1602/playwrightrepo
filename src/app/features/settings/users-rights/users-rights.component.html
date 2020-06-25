@@ -9,8 +9,8 @@
           <do-ref-object-select-container
             class="inline-select select-margin"
             (onSelectRefObject)="onSelectRefObject($event)"
-            allowUnInited="true"
-            autoSelectLastUsed="true"
+            [allowUnInited]="true"
+            [autoSelectLastUsed]="true"
           >
           </do-ref-object-select-container>
         </div>
@@ -83,7 +83,7 @@
       </mat-button-toggle-group>
 
       <div class="grid">
-        <div *ngIf="isRightsLoading; then loadingBlock else contentBlock"></div>
+        <div *ngIf="(isRightsLoading$ | async); then loadingBlock else contentBlock"></div>
         <ng-template #loadingBlock>
           <div class="loading-spinner">
             <mat-spinner [strokeWidth]="6" [diameter]="120" class="spinner"></mat-spinner>

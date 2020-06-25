@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { JournalEntry, Account } from '@app/core/models';
+import { JournalEntry } from '@app/core/models';
 
 
 export const addManualBooking = createAction(
@@ -8,10 +8,26 @@ export const addManualBooking = createAction(
 );
 
 export const addManualBookingSuccess = createAction(
-  '[manualBooking] add manual booking entry success'
+  '[manualBooking] add manual booking entry success',
+  props<{ successMessage: string }>()
 );
 
 export const addManualBookingError = createAction(
+  '[manualBooking] add manual booking entry error',
+  props<{ error: any }>()
+);
+
+export const updateManualBooking = createAction(
+  '[manualBooking] update manual booking entry',
+  props<{ entry: JournalEntry, refObjectId: number }>()
+);
+
+export const updateManualBookingSuccess = createAction(
+  '[manualBooking] update manual booking entry success',
+  props<{ successMessage: string }>()
+);
+
+export const updateManualBookingError = createAction(
   '[manualBooking] add manual booking entry error',
   props<{ error: any }>()
 );

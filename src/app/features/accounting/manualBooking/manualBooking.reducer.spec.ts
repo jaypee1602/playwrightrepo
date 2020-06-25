@@ -8,13 +8,11 @@ import {
   getJournalEntriesByRefObjectError
 } from './manualBooking.actions';
 import {generateMockJournalEntries, generateMockJournalEntry} from '@app/core/models/journalEntry.model';
-import {generateMockAccounts} from '@app/core/models/account.model';
 
 describe('ManualBooking Reducer', () => {
 
-  const entry = generateMockJournalEntry();
-  const journalEntries = generateMockJournalEntries();
-  const accounts = generateMockAccounts();
+  const entry = generateMockJournalEntry('MANUAL_BOOKING');
+  const journalEntries = generateMockJournalEntries('MANUAL_BOOKING');
   const refObjectId = 1;
   const error = new Error();
 
@@ -43,7 +41,7 @@ describe('ManualBooking Reducer', () => {
 
   describe('[manualBooking] add manual booking entry success', () => {
     it('should toggle isCreating in state', () => {
-      const action = addManualBookingSuccess();
+      const action = addManualBookingSuccess({successMessage: 'success'});
       const result = reducer(initialState, action);
 
       expect(result).toEqual({

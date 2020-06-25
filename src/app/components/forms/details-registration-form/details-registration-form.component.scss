@@ -13,6 +13,10 @@
   position: absolute;
   top: 18px;
   right: -22px;
+
+  tr & {
+    right: 15px !important;
+  }
 }
 
 .position-row {

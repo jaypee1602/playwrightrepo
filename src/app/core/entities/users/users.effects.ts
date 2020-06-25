@@ -29,9 +29,10 @@ export class UsersEffects {
 
   updateUsersRights$ = createEffect(() => this.actions$.pipe(
     ofType(UsersActions.BatchUsersRightsUpdate),
-    switchMap((payload) => this.apiService.updateBatchUsersRights(payload.rightsForUsers)),
-    map(rightsForUsers => UsersActions.BatchUsersRightsUpdateSuccess({rightsForUsers})),
-    catchError(error => of(UsersActions.BatchUsersRightsUpdateFail({error})))
+    switchMap((payload) => this.apiService.updateBatchUsersRights(payload.rightsForUsers).pipe(
+      map(rightsForUsers => UsersActions.BatchUsersRightsUpdateSuccess({rightsForUsers})),
+      catchError(error => of(UsersActions.BatchUsersRightsUpdateFail({error})))
+    ))
   ));
 
   updateMyUser$ = createEffect(() => this.actions$.pipe(
@@ -52,9 +53,10 @@ export class UsersEffects {
 
   upsertUser$ = createEffect(() => this.actions$.pipe(
     ofType(UsersActions.UpsertUser),
-    switchMap(({user}) => this.apiService.upsertUser(user)),
-    map(user => UsersActions.UpsertUserSuccess({user})),
-    catchError(error => of(UsersActions.UpsertUserFail({error})))
+    switchMap(({user}) => this.apiService.upsertUser(user).pipe(
+      map(newUser => UsersActions.UpsertUserSuccess({user: newUser})),
+      catchError(error => of(UsersActions.UpsertUserFail({error})))
+    ))
   ));
 
   deleteUser$ = createEffect(() => this.actions$.pipe(

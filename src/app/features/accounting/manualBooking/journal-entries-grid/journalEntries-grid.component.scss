@@ -31,3 +31,14 @@ td.mat-column-debit {
 .mat-header-row .mat-header-cell {
   color: rgba(0, 0, 0, 0.87);
 }
+
+.mat-column-serviceDateStart,
+.mat-column-serviceDateEnd {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.mat-column-editColumn {
+  padding-left: 16px;
+  padding-right: 16px;
+}

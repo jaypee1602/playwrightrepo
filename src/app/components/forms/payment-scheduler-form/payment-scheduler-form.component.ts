@@ -24,7 +24,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
   endDate: Date;
   isValid = false;
   endDateMode = false;
-  occurences = 0;
+  occurrences = 0;
   every = 1;
   activeTimeUnit: any = 'YEARLY';
   monthWeek = 1;
@@ -71,10 +71,26 @@ export class PaymentSchedulerFormComponent implements OnInit {
   @Input()
   scheduled = false;
 
-  // temporary solution to preven test errors with numberInput
+  @Input()
+  defaultCost1: string = null;
+
+  @Input()
+  defaultCost2: string = null;
+
+  // temporary solution to prevent test errors with numberInput
   // TODO: change the numberInput implementation to fix tests
   @Input()
   isTesting = false;
+
+  @Input()
+  set scheduledArray(scheduledPayments: PaymentSchedule[]) {
+    if (scheduledPayments && scheduledPayments.length) {
+      if (scheduledPayments !== this.scheduledPayments) {
+        this.scheduledPayments = scheduledPayments;
+        this.scheduledModeToggled.emit(true);
+      }
+    }
+  }
 
   @Input()
   partner: Partner;
@@ -108,7 +124,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
       if (!this.endDate) {
         return;
       }
-    } else if (!(this.occurences > 0)) {
+    } else if (!(this.occurrences > 0)) {
       return;
     }
 
@@ -130,8 +146,8 @@ export class PaymentSchedulerFormComponent implements OnInit {
     if (this.endDateMode) {
       ruleObject.until = this.endDate;
     } else {
-      // adding extra occurence to correctly calculate the endDate
-      ruleObject.count = this.occurences + 1;
+      // adding extra occurrence to correctly calculate the endDate
+      ruleObject.count = this.occurrences + 1;
     }
 
     if (this.activeTimeUnit === 'WEEKLY') {
@@ -151,20 +167,19 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
     const scheduledPayments = ISOdatesArray.map(executionDateTime => ({
       journalEntries: this.formService.getAccountingData(this.newPositionsFormGroup.value, this.partner, 'UPV_SCHEDULED_PAYMENTS'),
-      executionDateTime,
-      amount: 0
+      executionDateTime
     }));
 
     scheduledPayments.forEach((item, index) => {
       item.journalEntries.forEach(entry => {
         const evaluateDates = position => {
-          position.serviceDateStart = item.executionDateTime;
+          position.serviceDateStart = this.utilsService.stringToDateOnly(item.executionDateTime);
           if (!this.endDateMode) {
             if (index < scheduledPayments.length - 1) {
-              position.serviceDateEnd = scheduledPayments[index + 1].executionDateTime;
+              position.serviceDateEnd = this.utilsService.stringToDateOnly(scheduledPayments[index + 1].executionDateTime);
             }
           } else {
-            position.serviceDateEnd = this.utilsService.stringifyDate(this.endDate);
+            position.serviceDateEnd = this.utilsService.stringToDateOnly(this.utilsService.stringifyDate(this.endDate));
           }
         };
 
@@ -173,17 +188,22 @@ export class PaymentSchedulerFormComponent implements OnInit {
       });
     });
 
-    // removing extra occurence
+    // removing extra occurrence
     if (!this.endDateMode) {
       scheduledPayments.pop();
     }
-    this.scheduledPayments = scheduledPayments;
     this.paymentScheduled.emit(scheduledPayments);
   }
 
   removeSchedule() {
     this.scheduledPayments = [];
     this.paymentScheduled.emit([]);
+  }
+
+  handleUpdateScheduleItem(item) {
+    console.log('krya');
+    console.log(item);
+    this.paymentScheduled.emit(this.scheduledPayments);
   }
 
   onTimeUnitChange(e) {

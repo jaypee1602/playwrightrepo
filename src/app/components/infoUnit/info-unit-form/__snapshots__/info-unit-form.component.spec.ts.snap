@@ -2,6 +2,7 @@
 
 exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
 <do-info-unit-form
+  _users={[Function Array]}
   cost1="null"
   cost2="null"
   detailsRegistrationPanelState="false"
@@ -24,6 +25,7 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   isInScheduledPaymentMode="false"
   isJournalEntries="false"
   isMultipleForm="false"
+  isPaid="false"
   isPartnerNameExist="false"
   isPartners={[Function Boolean]}
   onChangePartnerName={[Function EventEmitter]}
@@ -33,6 +35,7 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   preRegistrationPanelState="false"
   preRegistrationProceedBtn="undefined"
   previousFormsValueByForm={[Function Array]}
+  processingUsers={[Function Array]}
   refObjectName=""
   store={[Function Store]}
   subscription={[Function Subscription]}
