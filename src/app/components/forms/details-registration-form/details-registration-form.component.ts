@@ -171,9 +171,11 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
     const account = taxAccountId && this.taxAccounts && this.taxAccounts.find(taxAccount => taxAccount.id === taxAccountId);
     const taxRateValue = account && account.value;
     let ust;
-    if (taxRateValue) {
+    if (account && account.accountNumber !== 1400) {
       ust = +(netto * taxRateValue).toFixed(2);
       this.setValue('ust', ust, index);
+    } else {
+      ust = this.formPositions.at(index).get('ust').value;
     }
     const betrag = +((+netto || 0) + (ust || 0)).toFixed(2);
     this.setValue('betrag', betrag, index);
