@@ -104,7 +104,6 @@
               <mat-form-field class="full-width-field">
                 <mat-label>netto*</mat-label>
                 <do-number-input
-                  [value]="position.controls.netto.value"
                   formControlName="netto"
                   [decimal]="true"
                   (input)="changeNetto($event.target.value, i)">
@@ -129,7 +128,6 @@
                 <mat-label>USt-Betrag</mat-label>
                 <do-number-input
                   [decimal]="true"
-                  [value]="position.controls.ust.value"
                   (input)="changeUst($event.target.value, i)"
                   formControlName="ust"
                 ></do-number-input>
