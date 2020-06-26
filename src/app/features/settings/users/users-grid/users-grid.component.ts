@@ -19,6 +19,10 @@ export class UsersGridComponent implements OnInit {
     }
   }
 
+  @Input() set selectedUserId(selectedUserId) {
+    this.selectedRowIndex = selectedUserId;
+  }
+
   @Input() set filter(filterValue) {
     if (filterValue) {
       this.dataSource.filter = filterValue;

@@ -10,13 +10,14 @@
         <h4>Nutzer</h4>
       </div>
       <div class="column-body has-table">
-        <ng-container *ngIf="!(isLoadingUsers$ | async) && (users$ | async).length">
+        <ng-container *ngIf="!(isLoadingUsers$ | async) && users.length">
           <mat-form-field class="align-self-start">
             <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Suche">
           </mat-form-field>
           <do-users-grid
             class="table-component"
-            [users]="users$ | async"
+            [users]="users"
+            [selectedUserId]="paramSelectedUserId"
             [filter]="filterUsersValue"
             [canManageUsers]="isUserAdmin$ | async"
             (onSelectUserForEdit)="onSelectUserForEdit($event)"
@@ -36,7 +37,7 @@
         <do-card-view>
           <do-upsert-user
             [isLoadingUsers]="isLoadingUsers$ | async"
-            [users]="users$ | async"
+            [users]="users"
             [user]="selectedUser"
             (onUpsertUser)="onUpsertUser($event)"
             (onResetForm)="onResetForm()">
