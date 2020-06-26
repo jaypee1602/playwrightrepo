@@ -21,7 +21,9 @@
     position: absolute;
     display: block;
     top: 40%;
-    left: 49%;
+    left: 50%;
+    margin-left: -20px;
+    z-index: 100;
     overflow: visible;
   }
 }

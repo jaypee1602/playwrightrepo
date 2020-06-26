@@ -1,9 +1,9 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {combineLatest, Observable, Subscription} from 'rxjs';
+import {combineLatest, Subscription} from 'rxjs';
 import { map, filter } from 'rxjs/operators';
-import {ConfirmDialogService, UtilsService} from '@app/core/services';
+import {UtilsService} from '@app/core/services';
 import {TotalsDescriptor, Account} from '@app/core/models';
 import {Dictionary} from '@ngrx/entity';
 import { RRule } from 'rrule';
@@ -43,8 +43,7 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
 
   constructor(
     private store: Store<State>,
-    private utilsService: UtilsService,
-    private confirmDialogService: ConfirmDialogService) {
+    private utilsService: UtilsService) {
   }
 
   ngOnInit() {
@@ -125,7 +124,7 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
   }
 
   getBuhaReview(refObjectId) {
-    // checking to prevent subsequential subscriptions for the current refObject
+    // checking to prevent subsequent subscriptions for the current refObject
     if (!this.subscribedToRefObject.includes(refObjectId)) {
       this.subscribedToRefObject.push(refObjectId);
 
@@ -134,6 +133,10 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
         .subscribe(data => {
           this.balanceSheetTotals[refObjectId] = data;
         });
+
+      const bookingAccountsSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
+        .subscribe(data => this.bookingAccounts[refObjectId] = data);
+
       const accountsTotalsSubscription = this.store.select(getAccountTotalsByRefObjectId, refObjectId)
         .pipe(filter(x => !!x))
         .subscribe(data => {
@@ -144,7 +147,7 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
           keys.forEach(key => {
             const current = {...data[key]};
             const newValue = {};
-            // maping acount names instead of numbers
+            // mapping account names instead of numbers
             Object.keys(current.value).forEach(valueKey => {
               const foundAccount = refObjAccounts.find(account => account.accountNumber === +valueKey);
               newValue[foundAccount ? foundAccount.name : valueKey] = current.value[valueKey];
@@ -154,10 +157,6 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
             evaluatedTotals[key] = current;
           });
           this.accountTotals[refObjectId] = evaluatedTotals;
-        });
-      const bookingAccountsSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
-        .subscribe(data => {
-          this.bookingAccounts[refObjectId] = data;
         });
 
       this.subscription
