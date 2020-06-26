@@ -18,6 +18,8 @@ import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {RouterModule} from '@angular/router';
+import {APP_BASE_HREF} from '@angular/common';
 
 describe('UsersComponent', () => {
   let component: UsersComponent;
@@ -33,6 +35,7 @@ describe('UsersComponent', () => {
       imports: [
         BrowserAnimationsModule,
         ReactiveFormsModule,
+        RouterModule.forRoot([]),
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         MatTableModule,
         MatInputModule,
@@ -43,7 +46,8 @@ describe('UsersComponent', () => {
         MatCheckboxModule,
         MatDialogModule,
         MatSelectModule
-      ]
+      ],
+      providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })
       .compileComponents();
   }));
