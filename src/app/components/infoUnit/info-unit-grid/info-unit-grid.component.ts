@@ -104,7 +104,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   @Input() set isPaused(isPaused: boolean) {
     if (isPaused) {
       this._isPaused = true;
-      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'pauseColumn'];
+      this.displayedColumns.push('pauseColumn');
     }
   }
 
@@ -143,7 +143,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
       this.selectedRowIndexes.push(infoUnit.id);
     } else {
       this.isSelectedInfoUnitSend = false;
-      this.onInfoUnitSelect(infoUnit);
+      this.selectInfoUnit.emit(infoUnit);
       this.toggle(infoUnit);
       this.selectedRowIndexes = [infoUnit.id];
     }
