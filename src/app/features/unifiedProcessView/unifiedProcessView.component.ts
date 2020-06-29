@@ -1,4 +1,4 @@
-import {combineLatest, Observable, Subscription} from 'rxjs';
+import {Observable, Subscription} from 'rxjs';
 import {Component, OnDestroy, OnInit, ViewChild, HostListener} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
@@ -18,14 +18,12 @@ import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/c
 import {Account} from '@app/core/models';
 import {
   getBookingAccounts,
-  getCreditorsAll, getDebtorsAll,
-  getInfoUnitIsBumped,
+  getInfoUnitIsBumped, getPartnersAll,
   getRefObjectsAccountsLoading, getTaxAccounts, getUsersAll
 } from '@app/core/entities';
-import {CreditorsActions} from '@app/core/entities/creditors';
-import {DebtorsActions} from '@app/core/entities/debtors';
 import {canUpload} from '@app/core/store/user';
 import {UsersActions} from '@app/core/entities/users';
+import {PartnersActions} from '@app/core/entities/partners';
 
 @Component({
   selector: 'do-upv',
@@ -50,7 +48,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   accounts: Account[];
   taxAccounts: Account[];
   copyDetailsForm: any;
-  partners: Partner[] = [];
+  partners$: Observable<Partner[]>;
 
   private subscription: Subscription = new Subscription();
 
@@ -88,9 +86,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .subscribe(selectedMultipleInfoUnits => {
         this.selectedMultipleInfoUnits = selectedMultipleInfoUnits;
       });
-    const partnersSubscription  = combineLatest([this.store.select(getCreditorsAll), this.store.select(getDebtorsAll)])
-      .subscribe(([creditors, debtors]) => this.partners = [...creditors, ...debtors]);
-    this.subscription.add(partnersSubscription);
+    this.partners$ = this.store.select(getPartnersAll);
     const journalEntriesSubscription = store.select(getJournalEntries)
       .subscribe(journalEntries => {
         this.journalEntries = journalEntries;
@@ -102,7 +98,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .add(selectedMultipleInfoUnitsSubscription)
       .add(journalEntriesSubscription)
       .add(infoUnitSubscription)
-      .add(partnersSubscription);
   }
 
   @HostListener('window:beforeunload', ['$event'])
@@ -117,8 +112,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.store.dispatch(CreditorsActions.CreditorsLoad());
-    this.store.dispatch(DebtorsActions.DebtorsLoad());
+    this.store.dispatch(PartnersActions.PartnersLoad());
     this.store.dispatch(UsersActions.UsersLoad());
   }
 

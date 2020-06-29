@@ -187,9 +187,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   private detectCommonPartnerId(iuArray: InformationUnit[] = []) {
     const infoUnitsCopy = iuArray.map(infoUnit => {
-      const copy = {...infoUnit};
-      copy.partnerId = copy.creditorId ? copy.creditorId : copy.debtorId;
-      return copy;
+      return {...infoUnit};
     });
 
     return infoUnitsCopy.reduce((acc, item) => {
@@ -231,7 +229,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   // @Debounce(50)
   updateForm(iu) {
     const infoUnit = {...iu};
-    infoUnit.partnerId = infoUnit.creditorId ? infoUnit.creditorId : infoUnit.debtorId;
     infoUnit.paymentAccountId = infoUnit.bankAccountId ? infoUnit.bankAccountId : infoUnit.cashBookId;
     this.formGroup100.patchValue(infoUnit);
     this.formGroup150.patchValue(infoUnit);
@@ -252,21 +249,15 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     const refObjectId = this.detectCommonRefObjects(infoUnits);
     const category = this.detectCommonCategory(infoUnits);
     let partnerId;
-    let partnerObj;
     if (category) {
       partnerId = this.detectCommonPartnerId(infoUnits);
-      partnerObj = {
-        partnerId,
-        creditorId: infoUnits[0].creditorId,
-        debtorId: infoUnits[0].debtorId
-      };
     }
 
     // setTimeout to get rid of "expression has changed" error
     setTimeout(() => {
       this.formGroup100.patchValue({category, refObjectId});
       if (partnerId) {
-        this.formGroup150.patchValue(partnerObj);
+        this.formGroup150.patchValue({partnerId});
       }
     }, 40);
 
@@ -558,8 +549,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       const currentInfoUnitCopy = {
         ...this._infoUnit,
         partnerId: null,
-        debtorId: null,
-        creditorId: null,
       };
       this._infoUnit = currentInfoUnitCopy;
       this.formGroup150 = this.formService.getBlankForm150();
@@ -667,10 +656,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   isCategoryOutgoing(category) {
     return this.infoUnitService.isCategoryOutgoing(category);
-  }
-
-  checkCreditor(category, debtor) {
-    return (!category && !debtor) || !this.isCategoryOutgoing(category);
   }
 
   handleUserRights(refObjectId, category) {

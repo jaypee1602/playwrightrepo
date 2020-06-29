@@ -5,7 +5,7 @@ import {Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {MatSort} from '@angular/material/sort';
-import {getCreditorsAll, getDebtorsAll, getRefObjectsAll} from '@app/core/entities';
+import {getPartnersAll, getRefObjectsAll} from '@app/core/entities';
 import {UtilsService} from '@app/core/services';
 import {InformationUnit, Partner, RefObject, FilterSelectNames, FilterNames, PartnerType} from '@app/core/models';
 import {CATEGORIES_LABELS} from '@app/constants';
@@ -25,8 +25,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   _isAmount = false;
   _isPaused = false;
   _isPreview = true;
-  creditors: Partner[] = [];
-  debtors: Partner[] = [];
+  partners: Partner[] = [];
   selectedRowIndexes = [];
   filterSelectNames = FilterSelectNames;
   openChanges: Subject<any> = new Subject();
@@ -118,16 +117,13 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     private utilsService: UtilsService,
     private store: Store<State>
   ) {
-    const creditorsSubscription = this.store.select(getCreditorsAll).subscribe(creditors => {
-      this.creditors = creditors;
-    });
-    const debtorsSubscription = this.store.select(getDebtorsAll).subscribe(debtors => {
-      this.debtors = debtors;
+    const partnersSubscription = this.store.select(getPartnersAll).subscribe(partners => {
+      this.partners = partners;
     });
     const refObjectsSubscription = this.store.select(getRefObjectsAll).subscribe(refObjects => {
       this.refObjects = refObjects;
     });
-    this.subscription.add(creditorsSubscription).add(debtorsSubscription).add(refObjectsSubscription);
+    this.subscription.add(partnersSubscription).add(refObjectsSubscription);
   }
 
   ngOnInit() {
@@ -171,8 +167,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     this.dataSource.filterPredicate = (infoUnit, filter) => {
       return (!!filter.refObjectId && (!filter.refObjectId.length || filter.refObjectId.includes(infoUnit.refObjectId)))
         && (!!filter.category && (!filter.category.length || filter.category.includes(infoUnit.category)))
-        && (!!filter.partnerId && (!filter.partnerId.length || filter.partnerId.includes(infoUnit.creditorId) ||
-          filter.partnerId.includes(infoUnit.debtorId)));
+        && (!!filter.partnerId && (!filter.partnerId.length || filter.partnerId.includes(infoUnit.partnerId)));
     };
     this.dataSource.sort = this.sort;
   }
@@ -202,9 +197,8 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     return this.utilsService.getRefObjectName(id, this.refObjects);
   }
 
-  getPartnerName(id, partnerType) {
-    return partnerType === PartnerType.creditors ?
-      this.utilsService.getPartnerName(id, this.creditors) : this.utilsService.getPartnerName(id, this.debtors);
+  getPartnerName(id) {
+    return this.utilsService.getPartnerName(id, this.partners);
   }
 
   getCategoryLabel(category) {

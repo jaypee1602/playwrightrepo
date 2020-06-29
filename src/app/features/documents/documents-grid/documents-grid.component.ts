@@ -6,7 +6,7 @@ import {MatSort, MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {getCreditorsAll, getDebtorsAll} from '@app/core/entities';
+import {getPartnersAll} from '@app/core/entities';
 import {FormControl, FormGroup} from '@angular/forms';
 import {CATEGORIES_LABELS} from '@app/constants';
 
@@ -21,8 +21,6 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
   displayedColumns = ['status', 'previewColumn', 'created', 'partnerId', 'category', 'refObjectId'];
   selection = new SelectionModel<any>(true, []);
   partners: Partner[];
-  creditors: Partner[] = [];
-  debtors: Partner[] = [];
   filterSelectNames = FilterSelectNames;
   partnerType = PartnerType;
   openChanges: Subject<any> = new Subject();
@@ -68,13 +66,10 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
     private utilsService: UtilsService,
     private store: Store<State>
   ) {
-    const creditorsSubscription = this.store.select(getCreditorsAll).subscribe(creditors => {
-      this.creditors = creditors;
+    const partnersSubscription = this.store.select(getPartnersAll).subscribe(partners => {
+      this.partners = partners;
     });
-    const debtorsSubscription = this.store.select(getDebtorsAll).subscribe(debtors => {
-      this.debtors = debtors;
-    });
-    this.subscription.add(creditorsSubscription).add(debtorsSubscription);
+    this.subscription.add(partnersSubscription);
   }
 
   ngOnInit() {
@@ -95,8 +90,7 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
         && (!!filter.category && (!filter.category.length || filter.category.includes(infoUnit.category)))
         && (!filter.fromDate || (new Date(infoUnit.created) >= filter.fromDate))
         && (!filter.toDate || (new Date(infoUnit.created) <= filter.toDate))
-        && (!!filter.partnerId && (!filter.partnerId.length || filter.partnerId.includes(infoUnit.creditorId) ||
-          filter.partnerId.includes(infoUnit.debtorId)));
+        && (!!filter.partnerId && (!filter.partnerId.length || filter.partnerId.includes(infoUnit.partnerId)));
     };
     this.dataSource.sort = this.sort;
     this.dataSource.filter = this.filterValues;
@@ -125,9 +119,8 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
     return this.utilsService.getRefObjectName(id, this.refObjects);
   }
 
-  getPartnerName(id, partnerType) {
-    return partnerType === PartnerType.creditors ?
-      this.utilsService.getPartnerName(id, this.creditors) : this.utilsService.getPartnerName(id, this.debtors);
+  getPartnerName(id) {
+    return this.utilsService.getPartnerName(id, this.partners);
   }
 
   getCategoryLabel(category) {

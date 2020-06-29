@@ -3,9 +3,8 @@ import {FormGroup} from '@angular/forms';
 import {combineLatest, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {getCreditorsNameExists, getDebtorsNameExists} from '@app/core/entities';
+import {getPartnersNameExists} from '@app/core/entities';
 import {startWith, switchMap} from 'rxjs/operators';
-import {PartnerType} from '@app/core/models';
 
 @Component({
   selector: 'do-partner-fields-container',
@@ -15,14 +14,8 @@ export class PartnerFieldsContainer implements OnInit, OnDestroy {
 
   form: FormGroup;
   isNameExist = false;
-  _partnerType: PartnerType;
 
   private subscription: Subscription = new Subscription();
-
-  @Input() set partnerType(type: PartnerType) {
-    this._partnerType = type;
-    this.checkNameExistOnCategoryChange();
-  }
 
   @Input() set formGroup(formGroup: FormGroup) {
     this.form = formGroup;
@@ -43,29 +36,12 @@ export class PartnerFieldsContainer implements OnInit, OnDestroy {
       this.form.get('id').valueChanges.pipe(
         startWith(this.form.get('id').value)
       )
-    ).pipe(
-      switchMap(([name, id]) => {
-        return this._partnerType === PartnerType.creditors ?
-          this.store.select(getCreditorsNameExists, {name, id}) : this.store.select(getDebtorsNameExists, {name, id});
-      })
-    ).subscribe(isNameExist => {
-      this.isNameExist = isNameExist;
-      this.onChangeName.emit(isNameExist);
-    });
-    this.subscription.add(nameExistsSubscription);
-  }
-
-  checkNameExistOnCategoryChange() {
-    if (this.form) {
-      const name = this.form.controls.name.value;
-      const id = this.form.controls.id.value;
-      const select$ = this._partnerType === PartnerType.creditors ?
-        this.store.select(getCreditorsNameExists, {name, id}) : this.store.select(getDebtorsNameExists, {name, id});
-      select$.subscribe(result => {
-        this.isNameExist = result;
-        this.onChangeName.emit(result);
+    ).pipe(switchMap(([name, id]) => this.store.select(getPartnersNameExists, {name, id})))
+      .subscribe(isNameExist => {
+        this.isNameExist = isNameExist;
+        this.onChangeName.emit(isNameExist);
       });
-    }
+    this.subscription.add(nameExistsSubscription);
   }
 
   ngOnDestroy() {

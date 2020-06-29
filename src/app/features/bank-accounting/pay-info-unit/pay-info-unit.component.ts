@@ -1,20 +1,17 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {combineLatest, Observable, Subject, Subscription} from 'rxjs';
+import {Observable, Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import * as actions from '../bank-accounting.actions';
 import {InformationUnit, Partner, PaymentAccount, RefObject, StatusToRights} from '@app/core/models';
 import {getInfoUnitsIsLoading} from '../bank-accounting.selectors';
 import {
-  getCreditorsAll,
-  getDebtorsAll,
-  getInfoUnitsByStatusRange,
+  getInfoUnitsByStatusRange, getPartnersAll,
   getPaymentsAll,
   getPaymentsIsLoading
 } from '@app/core/entities';
 import {PaymentsActions} from '@app/core/entities/payments';
-import {CreditorsActions} from '@app/core/entities/creditors';
-import {DebtorsActions} from '@app/core/entities/debtors';
+import {PartnersActions} from '@app/core/entities/partners';
 
 
 @Component({
@@ -47,8 +44,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       max: StatusToRights.INFO_UNIT_PAY
     });
     const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => this.paymentAccounts = payments));
-    const partnersSubscription  = combineLatest([this.store.select(getCreditorsAll), this.store.select(getDebtorsAll)])
-      .subscribe(([creditors, debtors]) => this.partners = [...creditors, ...debtors]);
+    const partnersSubscription = this.store.select(getPartnersAll).subscribe(partners => this.partners = partners);
     this.subscription.add(paymentsSubscription).add(partnersSubscription);
     this.isLoadingInfoUnits$ = store.select(getInfoUnitsIsLoading);
     this.isLoadingPayments$ = store.select(getPaymentsIsLoading);
@@ -57,8 +53,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.store.dispatch(actions.loadInformationUnits());
     this.store.dispatch(PaymentsActions.PaymentsLoad());
-    this.store.dispatch(CreditorsActions.CreditorsLoad());
-    this.store.dispatch(DebtorsActions.DebtorsLoad());
+    this.store.dispatch(PartnersActions.PartnersLoad());
   }
 
   onSelectInfoUnits(infoUnits: InformationUnit[]) {
@@ -66,7 +61,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       this.totalAmount = infoUnits.reduce((initAmount, el) => initAmount + el.accounting.totalAmount, 0);
       this.payments = infoUnits.map(item => ({
         informationUnitId: item.id,
-        simpleBankAccountId: item.creditorId ? this.getSimpleBankAccountId(item.creditorId) : this.getSimpleBankAccountId(item.debtorId)
+        simpleBankAccountId: item.partnerId && this.getSimpleBankAccountId(item.partnerId)
       }));
     } else {
       this.totalAmount = null;

@@ -7,20 +7,19 @@ import {
 import {CategoriesActions, CategoriesReducer, CategoriesState, CategoriesEffects, CategoriesSelectors} from './categories';
 import {RefObjActions, RefObjectsReducer, RefObjectsState, RefObjEffects, RefObjectsSelectors} from './refObjects';
 import {InfoUnitsActions, InfoUnitsReducer, InfoUnitsState, InfoUnitsEffects, InfoUnitsSelectors} from './infoUnits';
-import {CreditorsActions, CreditorsReducer, CreditorsState, CreditorsEffects, CreditorsSelectors} from './creditors';
-import {DebtorsActions, DebtorsReducer, DebtorsState, DebtorsEffects, DebtorsSelectors} from './debtors';
+import {PartnersActions, PartnersReducer, PartnersState, PartnersEffects, PartnersSelectors} from './partners';
 import {UsersActions, UsersReducer, UsersState, UsersEffects, UsersSelectors} from './users';
 import {PaymentsActions, PaymentsReducer, PaymentsState, PaymentsEffects, PaymentsSelectors} from './payments';
 import {TransactionsActions, TransactionsReducer, TransactionsState, TransactionsEffects, TransactionsSelectors} from './transactions';
 import {CashBooksActions, CashBooksReducer, CashBooksState, CashBooksEffects, CashBooksSelectors} from './cashBooks';
 import {CostCentersActions, CostCentersReducer, CostCentersState, CostCentersEffects, CostCentersSelectors} from './costCenters';
+import {PartnerType} from '@app/core/models';
 
 export interface EntityState {
   categories: CategoriesState;
   refObjects: RefObjectsState;
   infoUnits: InfoUnitsState;
-  creditors: CreditorsState;
-  debtors: DebtorsState;
+  partners: PartnersState;
   users: UsersState;
   payments: PaymentsState;
   transactions: TransactionsState;
@@ -33,8 +32,7 @@ export function EntityReducer(state: EntityState, action: Action) {
     categories: CategoriesReducer,
     refObjects: RefObjectsReducer,
     infoUnits: InfoUnitsReducer,
-    creditors: CreditorsReducer,
-    debtors: DebtorsReducer,
+    partners: PartnersReducer,
     users: UsersReducer,
     payments: PaymentsReducer,
     transactions: TransactionsReducer,
@@ -47,8 +45,7 @@ export const EntityEffects = [
   CategoriesEffects,
   RefObjEffects,
   InfoUnitsEffects,
-  CreditorsEffects,
-  DebtorsEffects,
+  PartnersEffects,
   UsersEffects,
   PaymentsEffects,
   TransactionsEffects,
@@ -60,8 +57,7 @@ export const EntityActions = {
   CategoriesActions,
   RefObjActions,
   InfoUnitsActions,
-  CreditorsActions,
-  DebtorsActions,
+  PartnersActions,
   UsersActions,
   PaymentsActions,
   TransactionsActions,
@@ -131,26 +127,23 @@ export const getInfoUnitsByStatusRange = createSelector(getInfoUnitsAll,
 export const getInfoUnitIsBumped = createSelector(getInfoUnitsState, state => state.isBumped);
 
 
-// --- Creditors ---
-export const getCreditorsState = createSelector(getEntityState, (state: EntityState) => state.creditors);
+// --- Partners ---
+export const getPartnersState = createSelector(getEntityState, (state: EntityState) => state.partners);
 
-export const getCreditorsAll = createSelector(getCreditorsState, CreditorsSelectors.selectAll);
-export const getCreditorsIsLoading = createSelector(getCreditorsState, state => state.isLoading);
+export const getPartnersAll = createSelector(getPartnersState, PartnersSelectors.selectAll);
 
-export const getCreditorsNameExists = createSelector(getCreditorsAll,
+export const getCreditorsAll = createSelector(getPartnersAll, partners =>
+  partners.filter(item => item.type === PartnerType.creditor));
+
+export const getDebtorsAll = createSelector(getPartnersAll, partners =>
+  partners.filter(item => item.type === PartnerType.debtor));
+
+export const getPartnersIsLoading = createSelector(getPartnersState, state => state.isLoading);
+
+export const getPartnersNameExists = createSelector(getPartnersAll,
   (partners, {name, id}) => !!partners.find(partner => partner.name === name && partner.id !== id)
 );
 
-
-// --- Debtors ---
-export const getDebtorsState = createSelector(getEntityState, (state: EntityState) => state.debtors);
-
-export const getDebtorsAll = createSelector(getDebtorsState, DebtorsSelectors.selectAll);
-export const getDebtorsIsLoading = createSelector(getDebtorsState, state => state.isLoading);
-
-export const getDebtorsNameExists = createSelector(getDebtorsAll,
-  (partners, {name, id}) => !!partners.find(partner => partner.name === name && partner.id !== id)
-);
 
 // --- Users ---
 export const getUsersState = createSelector(getEntityState, (state: EntityState) => state.users);
