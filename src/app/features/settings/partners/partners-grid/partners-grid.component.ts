@@ -20,6 +20,10 @@ export class PartnersGridComponent implements OnInit {
     }
   }
 
+  @Input() set selectedPartnerId(selectedPartnerId) {
+    this.selectedRowIndex = selectedPartnerId;
+  }
+
   @Output() onSelectPartnerForEdit = new EventEmitter<Partner>();
   @Output() onDeletePartner = new EventEmitter<Partner>();
   @ViewChild(MatSort, {static: true}) sort: MatSort;

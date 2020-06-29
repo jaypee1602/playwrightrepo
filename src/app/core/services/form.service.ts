@@ -77,8 +77,6 @@ export class FormService {
   getBlankForm150() {
     return this.fb.group({
       partnerId: [null, Validators.required],
-      creditorId: [null],
-      debtorId: [null],
       partner: this.fb.group({
         id: [null],
         name: [null, Validators.required],

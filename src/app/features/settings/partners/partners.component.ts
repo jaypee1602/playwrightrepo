@@ -1,17 +1,10 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {CreditorsActions} from '@app/core/entities/creditors';
-import {DebtorsActions} from '@app/core/entities/debtors';
-import {
-  getCreditorsAll,
-  getCreditorsIsLoading,
-  getDebtorsAll,
-  getDebtorsIsLoading
-} from '@app/core/entities';
-import {EntityActions} from '@app/core/entities';
-import {combineLatest, Observable, Subscription} from 'rxjs';
-import {Partner, PartnerType, PartnerObj} from '@app/core/models';
+import {PartnersActions} from '@app/core/entities/partners';
+import {getPartnersAll, getPartnersIsLoading} from '@app/core/entities';
+import {Observable, Subscription} from 'rxjs';
+import {Partner, PartnerType} from '@app/core/models';
 import {ConfirmDialogService} from '@app/core/services';
 
 @Component({
@@ -21,15 +14,11 @@ import {ConfirmDialogService} from '@app/core/services';
 })
 export class PartnersComponent implements OnInit, OnDestroy {
 
-  partners: Partner[];
-  creditors: Partial<Partner>[];
-  debtors: Partner[];
-  isLoading$: Observable<boolean>;
-  isLoadingCreditors$: Observable<boolean>;
-  isLoadingDebtors$: Observable<boolean>;
-  partnerType = PartnerType;
+  partners: Partner[] = [];
+  creditors: Partner[] = [];
+  debtors: Partner[] = [];
+  isLoadingPartners$: Observable<boolean>;
   selectedPartner: Partner;
-  isCreditor: boolean;
 
   private subscription: Subscription = new Subscription();
 
@@ -37,36 +26,36 @@ export class PartnersComponent implements OnInit, OnDestroy {
     private store: Store<State>,
     private confirmDialogService: ConfirmDialogService
   ) {
-    this.isLoadingCreditors$ = this.store.select(getCreditorsIsLoading);
-    this.isLoadingDebtors$ = this.store.select(getDebtorsIsLoading);
+    this.isLoadingPartners$ = this.store.select(getPartnersIsLoading);
 
-    const partnersSubscription  = combineLatest([this.store.select(getCreditorsAll), this.store.select(getDebtorsAll)])
-      .subscribe(([creditors, debtors]) => {
-        creditors.forEach((item: any) => item.isCreditor = true);
-        this.creditors = creditors;
-        this.debtors = debtors;
-        this.partners = [...creditors, ...debtors];
-      });
+    const partnersSubscription = this.store.select(getPartnersAll).subscribe(partners => {
+      this.partners = partners;
+      if (this.partners.length) {
+        this.creditors = [];
+        this.debtors = [];
+        this.partners.forEach(partner => {
+          if (partner.type === PartnerType.creditor) {
+            this.creditors.push(partner);
+          } else {
+            this.debtors.push(partner);
+          }
+        });
+      }
+
+    });
     this.subscription.add(partnersSubscription);
   }
 
   ngOnInit() {
-    this.store.dispatch(CreditorsActions.CreditorsLoad());
-    this.store.dispatch(DebtorsActions.DebtorsLoad());
+    this.store.dispatch(PartnersActions.PartnersLoad());
   }
 
   onSelectPartnerForEdit(partner) {
     this.selectedPartner = partner;
-    this.isCreditor = partner && partner.isCreditor;
   }
 
-  onUpsertPartner(partnerObj: PartnerObj) {
-    const {partner, partnerType} = partnerObj;
-    if (partnerType === PartnerType.creditors) {
-      this.store.dispatch(EntityActions.CreditorsActions.UpsertCreditor({partner}));
-    } else {
-      this.store.dispatch(EntityActions.DebtorsActions.UpsertDebtor({partner}));
-    }
+  onUpsertPartner(partner: Partner) {
+    this.store.dispatch(PartnersActions.UpsertPartner({partner}));
   }
 
   onDeletePartner(partner) {
@@ -75,11 +64,7 @@ export class PartnersComponent implements OnInit, OnDestroy {
       .open('Wollen Sie den Vertragspartner wirklich löschen?')
       .subscribe(result => {
         if (result) {
-          if (partner.isCreditor) {
-            this.store.dispatch(EntityActions.CreditorsActions.DeleteCreditor({id}));
-          } else {
-            this.store.dispatch(EntityActions.DebtorsActions.DeleteDebtor({id}));
-          }
+          this.store.dispatch(PartnersActions.DeletePartner({id}));
           this.checkDeletedPartner(id);
         }
       });
