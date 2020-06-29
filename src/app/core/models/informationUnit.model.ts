@@ -18,8 +18,7 @@ export interface InformationUnit {
   accounting: Accounting;
   relevantForTaxes: boolean;
   invoiceNumber: string;
-  creditorId: null;
-  debtorId: null;
+  partnerId: number;
   txInfoUnitMatchings: TxInfoUnitMatchings[];
   bankAccountId: number;
   cashBookId: number;
@@ -55,8 +54,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
     paid: false,
     relevantForTaxes: false,
     invoiceNumber: null,
-    creditorId: null,
-    debtorId: null,
+    partnerId: null,
     txInfoUnitMatchings: [],
     bankAccountId: null,
     cashBookId: null,
@@ -99,8 +97,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
     paid: false,
     relevantForTaxes: false,
     invoiceNumber: null,
-    creditorId: null,
-    debtorId: null,
+    partnerId: null,
     txInfoUnitMatchings: [],
     bankAccountId: null,
     cashBookId: null,
@@ -147,8 +144,7 @@ export function generateMockInfoUnit(): InformationUnit {
     paid: false,
     relevantForTaxes: false,
     invoiceNumber: null,
-    creditorId: null,
-    debtorId: null,
+    partnerId: null,
     txInfoUnitMatchings: [],
     bankAccountId: null,
     cashBookId: null,

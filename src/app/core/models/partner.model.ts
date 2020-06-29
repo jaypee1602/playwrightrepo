@@ -13,17 +13,13 @@ export interface Partner {
   bankConnections?: any;
   bookingAccountId?: number;
   simpleBankAccountId?: number;
-}
-
-export interface PartnerObj {
-  partner: Partner;
-  partnerType: PartnerType;
+  type?: PartnerType.creditor | PartnerType.debtor;
 }
 
 export enum PartnerType {
-  creditors = 'creditors',
-  debtors = 'debtors',
-  partners = 'partners'
+  creditor = 'CREDITOR',
+  debtor = 'DEBTOR',
+  partner = 'PARTNER'
 }
 
 export function generateMockPartners() {

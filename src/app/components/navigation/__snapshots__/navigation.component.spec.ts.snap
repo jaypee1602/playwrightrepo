@@ -219,7 +219,14 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
         <div
           class="header-btns-right"
         >
-            
+          <a
+            class="link"
+            href="/settings/users"
+            ng-reflect-query-params="[object Object]"
+            ng-reflect-router-link="/settings/users"
+          >
+              
+          </a>
           <do-button
             class="header-btn"
             ng-reflect-type="logout"

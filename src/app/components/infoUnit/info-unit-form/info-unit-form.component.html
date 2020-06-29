@@ -85,17 +85,8 @@
         <h5>Vertragspartner</h5>
         <do-partners-select-container
           class="partner-select"
-          *ngIf="checkCreditor(formGroup100.controls.category.value, formGroup150.controls.debtorId.value)"
-          [selectedId]="formGroup150.controls.creditorId.value"
-          [partnerType]="partnerType.creditors"
-          (onSelect)="setPartner($event)"
-          [formGroup]="formGroup150">
-        </do-partners-select-container>
-        <do-partners-select-container
-          class="partner-select"
-          *ngIf="isCategoryOutgoing(formGroup100.controls.category.value)"
-          [selectedId]="formGroup150.controls.debtorId.value"
-          [partnerType]="partnerType.debtors"
+          [selectedId]="formGroup150.controls.partnerId.value"
+          [partnerType]="isCategoryOutgoing(formGroup100.controls.category.value) ? partnerType.debtor : partnerType.creditor"
           (onSelect)="setPartner($event)"
           [formGroup]="formGroup150">
         </do-partners-select-container>
@@ -137,7 +128,6 @@
     </mat-expansion-panel-header>
     <do-partner-fields-container
       [formGroup]="formGroup150.controls.partner"
-      [partnerType]="isCategoryOutgoing(formGroup100.controls.category.value) ? partnerType.debtors : partnerType.creditors"
       (onChangeName)="changePartnerName($event)">
     </do-partner-fields-container>
   </mat-expansion-panel>

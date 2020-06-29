@@ -47,10 +47,9 @@ export class AppEffects {
 
   appSuccessNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(
-      FileUploadActions.uploadFilesSuccess, EntityActions.CreditorsActions.DeleteCreditorSuccess,
-      EntityActions.DebtorsActions.DeleteDebtorSuccess, EntityActions.RefObjActions.DeleteRefObjectSuccess,
-      EntityActions.UsersActions.DeleteUserSuccess, ManualBookingActions.addManualBookingSuccess,
-      ManualBookingActions.updateManualBookingSuccess
+      FileUploadActions.uploadFilesSuccess, EntityActions.PartnersActions.DeletePartnerSuccess,
+      EntityActions.RefObjActions.DeleteRefObjectSuccess, EntityActions.UsersActions.DeleteUserSuccess,
+      ManualBookingActions.addManualBookingSuccess, ManualBookingActions.updateManualBookingSuccess
     ),
     map(({successMessage}: any) => successMessage),
     tap(successMessage => this.notificationService.open(successMessage))
@@ -59,10 +58,8 @@ export class AppEffects {
   appFailNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(
       FileUploadActions.uploadFilesFail,
-      EntityActions.CreditorsActions.UpsertCreditorFail,
-      EntityActions.CreditorsActions.DeleteCreditorFail,
-      EntityActions.DebtorsActions.UpsertDebtorFail,
-      EntityActions.DebtorsActions.DeleteDebtorFail,
+      EntityActions.PartnersActions.UpsertPartnerFail,
+      EntityActions.PartnersActions.DeletePartnerFail,
       BankAccountingActions.createMatchingFail,
       InfoUnitCommentActions.infoUnitCommentAddError,
       EntityActions.RefObjActions.DeleteRefObjectFail,

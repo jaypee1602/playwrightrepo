@@ -4,11 +4,12 @@
       <h4>Kreditoren/Debitoren</h4>
     </div>
     <div class="column-body has-table no-hidden">
-      <mat-tab-group *ngIf="!(isLoadingCreditors$ | async) && !(isLoadingDebtors$ | async)">
+      <mat-tab-group *ngIf="!(isLoadingPartners$ | async)">
         <mat-tab label="Alle">
           <do-partners-grid
             class="table-component"
             [partners]="partners"
+            [selectedPartnerId]="selectedPartner?.id"
             (onSelectPartnerForEdit)="onSelectPartnerForEdit($event)"
             (onDeletePartner)="onDeletePartner($event)">
           </do-partners-grid>
@@ -17,6 +18,7 @@
           <do-partners-grid
             class="table-component"
             [partners]="creditors"
+            [selectedPartnerId]="selectedPartner?.id"
             (onSelectPartnerForEdit)="onSelectPartnerForEdit($event)"
             (onDeletePartner)="onDeletePartner($event)">
           </do-partners-grid>
@@ -25,13 +27,14 @@
           <do-partners-grid
             class="table-component"
             [partners]="debtors"
+            [selectedPartnerId]="selectedPartner?.id"
             (onSelectPartnerForEdit)="onSelectPartnerForEdit($event)"
             (onDeletePartner)="onDeletePartner($event)">
           </do-partners-grid>
         </mat-tab>
       </mat-tab-group>
       <mat-spinner
-        *ngIf="(isLoadingCreditors$ | async) || (isLoadingDebtors$ | async)"
+        *ngIf="(isLoadingPartners$ | async)"
         [diameter]="40"
         class="centered-spinner">
       </mat-spinner>

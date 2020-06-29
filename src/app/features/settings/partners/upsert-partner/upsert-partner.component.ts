@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
-import {Partner, PartnerObj, PartnerType} from '@app/core/models';
+import {Partner, PartnerType} from '@app/core/models';
 
 @Component({
   selector: 'do-upsert-partner',
@@ -11,28 +11,28 @@ export class UpsertPartnerComponent implements OnInit {
 
   formGroup: FormGroup;
   isNameExist = false;
-  partnerType: PartnerType;
-  selectedPartnerType: PartnerType = PartnerType.creditors;
+  partnerType = PartnerType;
+  selectedPartnerType: PartnerType = PartnerType.creditor;
   isDisabled: boolean;
 
   @Input() set partner(partner: Partner) {
     this.formGroup.reset();
     if (partner) {
-      this.partnerType = (partner as any).isCreditor ? PartnerType.creditors : PartnerType.debtors;
+      this.selectedPartnerType = partner.type;
       this.isDisabled = true;
       this.setPartner(partner);
     } else {
-      this.partnerType = this.selectedPartnerType;
       this.isDisabled = false;
     }
   }
 
-  @Output() onUpsertPartner = new EventEmitter<PartnerObj>();
+  @Output() onUpsertPartner = new EventEmitter<Partner>();
   @Output() onResetForm = new EventEmitter<Partner>();
 
   constructor(private fb: FormBuilder) {
     this.formGroup = this.fb.group({
       id: [null],
+      type: [null],
       name: [null, Validators.required],
       companyName: [null],
       vatId: [null],
@@ -115,11 +115,13 @@ export class UpsertPartnerComponent implements OnInit {
         });
       }
     }
-    this.onUpsertPartner.emit({partner, partnerType: this.partnerType});
+    const type = this.selectedPartnerType;
+    this.onUpsertPartner.emit({...partner, type});
     this.resetForm();
   }
 
   resetForm() {
+    this.selectedPartnerType = PartnerType.creditor;
     this.clearFormArray(this.formBankConnections);
     this.formGroup.reset();
     this.onResetForm.emit();
@@ -136,10 +138,6 @@ export class UpsertPartnerComponent implements OnInit {
 
   isPartnerNameExist(isNameExist) {
     this.isNameExist = isNameExist;
-  }
-
-  onTypeChange(type: PartnerType) {
-    this.partnerType = type;
   }
 
 }

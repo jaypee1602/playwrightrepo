@@ -3,15 +3,15 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
 import {Store} from '@ngrx/store';
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
-import {getCreditorsAll, getCreditorsIsLoading, getDebtorsAll, getDebtorsIsLoading} from '@app/core/entities';
+import {getCreditorsAll, getDebtorsAll, getPartnersIsLoading} from '@app/core/entities';
 import {PartnersSelectContainer} from './partners-select.container';
 import {PartnersSelectComponent} from './partners-select.component';
 import {FormBuilder, ReactiveFormsModule} from '@angular/forms';
-import * as fromCreditors from '@app/core/entities/creditors';
+import {PartnersActions, PartnersState} from '@app/core/entities/partners';
 
 describe('PartnersSelectContainer', () => {
   let fixture: ComponentFixture<PartnersSelectContainer>;
-  let storeCreditors: MockStore<fromCreditors.CreditorsState>;
+  let storeCreditors: MockStore<PartnersState>;
   let instance: PartnersSelectContainer;
   const formBuilder: FormBuilder = new FormBuilder();
 
@@ -32,8 +32,7 @@ describe('PartnersSelectContainer', () => {
           selectors: [
             {selector: getCreditorsAll, value: []},
             {selector: getDebtorsAll, value: []},
-            {selector: getCreditorsIsLoading, value: false},
-            {selector: getDebtorsIsLoading, value: false},
+            {selector: getPartnersIsLoading, value: false},
           ],
         }),
         {provide: FormBuilder, useValue: formBuilder}
@@ -55,10 +54,10 @@ describe('PartnersSelectContainer', () => {
     expect(instance).toBeTruthy();
   });
 
-  it('should dispatch creditors load on init', () => {
-    const action = fromCreditors.CreditorsActions.CreditorsLoad();
+  it('should dispatch partners load on init', () => {
+    const action = PartnersActions.PartnersLoad();
 
-    instance.creditors = [];
+    instance.partners = [];
 
     fixture.detectChanges();
 
