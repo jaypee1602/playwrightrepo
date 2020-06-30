@@ -82,6 +82,8 @@ export class PaymentSchedulerFormComponent implements OnInit {
   @Input()
   isTesting = false;
 
+  @Input() taxAccounts: Account[];
+
   @Input()
   set scheduledArray(scheduledPayments: PaymentSchedule[]) {
     if (scheduledPayments && scheduledPayments.length) {
