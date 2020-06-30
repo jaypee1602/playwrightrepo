@@ -1,7 +1,7 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
-import { PaymentSchedule, Account, JournalEntry, Partner } from '@app/core/models';
+import { PaymentSchedule, Account, JournalEntry, Partner, CostCenter } from '@app/core/models';
 import {animate, state, style, transition, trigger} from '@angular/animations';
 
 interface PaymentScheduleAugmented extends PaymentSchedule {
@@ -30,6 +30,12 @@ export class ScheduleGridComponent implements OnInit {
   @Input() accounts: Account[];
   @Input() partner: Partner;
   @Input() taxAccounts: Account[];
+
+  @Input()
+  costCenters1: CostCenter[];
+
+  @Input()
+  costCenters2: CostCenter[];
 
   @Input() set scheduleItemsArray(scheduleItemsArray: PaymentSchedule[]) {
     if (scheduleItemsArray) {

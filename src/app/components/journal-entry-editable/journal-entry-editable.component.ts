@@ -2,7 +2,7 @@ import {Component, Input, OnInit, EventEmitter, Output} from '@angular/core';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {DATE_FORMATS} from '@app/constants';
-import {Account, JournalEntry, JournalEntrySourceType, Partner} from '@app/core/models';
+import {Account, JournalEntry, JournalEntrySourceType, Partner, CostCenter} from '@app/core/models';
 import {FormGroup} from '@angular/forms';
 import {FormService, UtilsService} from '@app/core/services';
 import deepmerge from 'deepmerge';
@@ -48,6 +48,12 @@ export class JournalEntryEditableComponent implements OnInit {
 
   @Input()
   defaultCost2: string = null;
+
+  @Input()
+  costCenters1: CostCenter[];
+
+  @Input()
+  costCenters2: CostCenter[];
 
   // temporary solution to prevent test errors with numberInput
   // TODO: change the numberInput implementation to fix tests
