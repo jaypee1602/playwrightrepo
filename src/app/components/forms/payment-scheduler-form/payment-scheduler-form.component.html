@@ -142,6 +142,7 @@
       (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
       (updateScheduleItem)="handleUpdateScheduleItem($event)"
       [accounts]="accounts"
+      [taxAccounts]="taxAccounts"
       [isLoading]="isLoading">
     </do-details-registration-form>
 
@@ -160,6 +161,7 @@
   <do-schedule-grid
     *ngIf="scheduledPayments.length"
     [scheduleItemsArray]="scheduledPayments"
+    [taxAccounts]="taxAccounts"
     [accounts]="accounts"
     [partner]="partner"
     (deleteScheduleItem)="handleScheduledPaymentDelete($event)"
