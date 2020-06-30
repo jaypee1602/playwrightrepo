@@ -29,6 +29,7 @@ export class ScheduleGridComponent implements OnInit {
 
   @Input() accounts: Account[];
   @Input() partner: Partner;
+  @Input() taxAccounts: Account[];
 
   @Input() set scheduleItemsArray(scheduleItemsArray: PaymentSchedule[]) {
     if (scheduleItemsArray) {

@@ -228,6 +228,7 @@
       [scheduled]="isInScheduledPaymentMode"
       [disabled]="isDetailsPanelDisabled"
       [accounts]="accounts"
+      [taxAccounts]="taxAccounts"
       [scheduledArray]="_infoUnit.scheduledPayments"
     ></do-payment-scheduler-form>
     <ng-container *ngIf="!isInScheduledPaymentMode">
