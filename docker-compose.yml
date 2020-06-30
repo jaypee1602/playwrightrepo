@@ -11,6 +11,8 @@ services:
         depends_on:
             mariadb:
               condition: service_healthy
+        environment:
+            - $SPRING_APPLICATION_JSON
     mariadb:
         image: mariadb:latest
         environment:
