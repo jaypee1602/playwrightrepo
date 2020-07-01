@@ -139,6 +139,8 @@
       [formGroup]="newPositionsFormGroup"
       [defaultCost1]="defaultCost1"
       [defaultCost2]="defaultCost2"
+      [costCenters1]="costCenters1"
+      [costCenters2]="costCenters2"
       (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
       (updateScheduleItem)="handleUpdateScheduleItem($event)"
       [accounts]="accounts"
@@ -164,6 +166,8 @@
     [taxAccounts]="taxAccounts"
     [accounts]="accounts"
     [partner]="partner"
+    [costCenters1]="costCenters1"
+    [costCenters2]="costCenters2"
     (deleteScheduleItem)="handleScheduledPaymentDelete($event)"
   ></do-schedule-grid>
 

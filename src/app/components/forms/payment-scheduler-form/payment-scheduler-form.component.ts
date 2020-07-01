@@ -3,7 +3,7 @@ import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {DATE_FORMATS} from '@app/constants';
 import { RRule } from 'rrule';
-import {PaymentSchedule, Account, Partner} from '@app/core/models';
+import {PaymentSchedule, Account, Partner, CostCenter} from '@app/core/models';
 import {UtilsService} from '@app/core/services';
 import {FormGroup} from '@angular/forms';
 import {FormService} from '@app/core/services';
@@ -70,6 +70,12 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   @Input()
   scheduled = false;
+
+  @Input()
+  costCenters1: CostCenter[];
+
+  @Input()
+  costCenters2: CostCenter[];
 
   @Input()
   defaultCost1: string = null;
