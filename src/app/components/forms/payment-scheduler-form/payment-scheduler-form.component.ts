@@ -31,6 +31,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
   activeWeekDays: string[] | '' = [];
   scheduledPayments: PaymentSchedule[] = [];
   newPositionsFormGroup: FormGroup;
+  _preliminaryVatReturnDate;
 
   unitList = [
     { value: 'YEARLY', label: 'Year' },
@@ -90,13 +91,42 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   @Input() taxAccounts: Account[];
 
+  @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: any) {
+    if (this.newPositionsFormGroup) {
+      this.newPositionsFormGroup.patchValue({
+        accounting: { preliminaryVatReturnDate }
+      });
+
+      this._preliminaryVatReturnDate = preliminaryVatReturnDate;
+
+      this.formService.setAccountingData([{
+        ...this.newPositionsFormGroup.value,
+      }], this.newPositionsFormGroup);
+    }
+  }
+
+  @Input() set documentDate(documentDate: any) {
+    setTimeout(() => {
+      if (this.newPositionsFormGroup) {
+        this.newPositionsFormGroup.patchValue({
+          accounting: { documentDate }
+        });
+
+        this.formService.setAccountingData([{
+          ...this.newPositionsFormGroup.value,
+        }], this.newPositionsFormGroup);
+      }
+    }, 100);
+  }
+
   @Input()
   set scheduledArray(scheduledPayments: PaymentSchedule[]) {
-    if (scheduledPayments && scheduledPayments.length) {
-      if (scheduledPayments !== this.scheduledPayments) {
-        this.scheduledPayments = scheduledPayments;
-        this.scheduledModeToggled.emit(true);
-      }
+    if (scheduledPayments !== this.scheduledPayments) {
+      this.scheduledPayments = scheduledPayments;
+      // timeout is used to prevent the "expression has changed" error
+      setTimeout(() => {
+        this.scheduledModeToggled.emit(!!(scheduledPayments && scheduledPayments.length));
+      }, 10);
     }
   }
 

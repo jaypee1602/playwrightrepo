@@ -233,6 +233,8 @@
       [disabled]="isDetailsPanelDisabled"
       [accounts]="accounts"
       [taxAccounts]="taxAccounts"
+      [preliminaryVatReturnDate]="this.formAccounting.value.preliminaryVatReturnDate"
+      [documentDate]="this.formAccounting.value.documentDate"
       [scheduledArray]="_infoUnit.scheduledPayments"
     ></do-payment-scheduler-form>
     <ng-container *ngIf="!isInScheduledPaymentMode">
