@@ -34,6 +34,14 @@ export class JournalEntryEditableComponent implements OnInit {
     }
   }
 
+  @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: { day: string; month: string; }) {
+    if (this.entryFormGroup) {
+      this.entryFormGroup.patchValue({
+        accounting: { preliminaryVatReturnDate }
+      });
+    }
+  }
+
   @Input()
   disabled: boolean;
 

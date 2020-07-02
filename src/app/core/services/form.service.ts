@@ -107,7 +107,9 @@ export class FormService {
     linesFormArray.controls = [];
     journalEntries.forEach((item, i) => {
       linesFormArray.push(this.getPaymentPosition());
-      linesFormArray.at(i).patchValue({
+      item.debitPositions = item.debitPositions || [{}];
+      item.creditPositions = item.creditPositions || [{}];
+      const target = {
         id: item.id,
         konto: item.debitPositions[0].bookingAccountId,
         netto: item.debitPositions[0].amount,
@@ -115,14 +117,15 @@ export class FormService {
         costCenter1Id: item.costCenter1Id,
         costCenter2Id: item.costCenter2Id,
         preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(item.preliminaryVatReturnDate),
-        taxBookingAccountId: item.debitPositions[1] ? item.debitPositions[1].bookingAccountId : null,
-        ust: item.debitPositions[1] && item.debitPositions[1].amount || null,
+        taxBookingAccountId: item.debitPositions[1],
+        ust: item.debitPositions[1] && item.debitPositions[1].amount,
         currency: item.currency,
         bookingNote1: item.creditPositions[0].bookingNote1,
         bookingNote2: item.creditPositions[0].bookingNote2,
         serviceDateStart: item.serviceDateStart,
         serviceDateEnd: item.serviceDateEnd,
-      });
+      };
+      linesFormArray.at(i).patchValue(this.utils.removeEmptyFieldsFromObject(target));
 
       if (item.debitPositions[1] && item.debitPositions[1].bookingAccountId) {
         linesFormArray.at(i).get('ust').enable();

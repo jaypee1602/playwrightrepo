@@ -37,6 +37,9 @@ export class ScheduleGridComponent implements OnInit {
   @Input()
   costCenters2: CostCenter[];
 
+  @Input()
+  preliminaryVatReturnDate: { year: string; month: string; };
+
   @Input() set scheduleItemsArray(scheduleItemsArray: PaymentSchedule[]) {
     if (scheduleItemsArray) {
       this.initTable(scheduleItemsArray);
