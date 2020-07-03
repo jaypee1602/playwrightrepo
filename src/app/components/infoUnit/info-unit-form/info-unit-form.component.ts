@@ -410,6 +410,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     });
   }
 
+  highlightCategory() {
+    this.formGroup100.controls.category.reset();
+    this.formGroup100.controls.category.markAsTouched({onlySelf: true});
+  }
+
   proceed(status) {
     if (status === 100) {
       if (this.formGroup100.valid) {
@@ -495,10 +500,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }
   }
 
-  setPartnerPanelState(state) {
+  setPartnerPanelState(state: 'disable' | 'enable') {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => {
       this.formGroup150[state]();
+      this.handleEmptyPartnerSelect();
     }, 100);
   }
 
