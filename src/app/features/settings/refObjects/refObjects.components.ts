@@ -177,7 +177,7 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
     this.apiService.saveBatchRefObjects(this.refObjectsForSave).subscribe(refObjects => {
       this.isAction = false;
       this.isAddBtnDisabled = false;
-      if (refObjects && refObjects.length) {
+      if (refObjects) {
         this.store.dispatch(RefObjActions.RefObjLoadAfterBatchSaving());
       }
     }, () => {
