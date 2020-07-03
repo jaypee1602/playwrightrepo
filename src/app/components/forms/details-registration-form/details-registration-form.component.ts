@@ -43,6 +43,8 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
     if (formGroup) {
       this._formGroup = formGroup;
 
+      this.disableFirstPositionUstAmount();
+
       const accountingSubscription = this.formAccounting.valueChanges
         .subscribe(value => {
           const {serviceDateStart, serviceDateEnd} = value;
@@ -148,6 +150,16 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
     return this.formService.getPaymentPosition();
   }
 
+  // TODO: refactor disabling for ust amount for first position
+  disableFirstPositionUstAmount() {
+    const firstPosition = this.formPositions.at(0);
+    const taxRateValue = firstPosition && firstPosition.get('taxBookingAccountId').value;
+    if (this.formPositions.length === 1 && !taxRateValue) {
+      // setTimeout is used, because the validation of reactive forms occurs synchronously
+      setTimeout(() => this.formPositions.at(0).get('ust').disable(), 100);
+    }
+  }
+
   addPosition() {
     const costCenter1Id = this._defaultCost1 && this._defaultCost1.id;
     const costCenter2Id = this._defaultCost2 && this._defaultCost2.id;
@@ -191,6 +203,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
       const betrag = +(netto + ust).toFixed(2);
       this.setValue('betrag', betrag, index);
     }
+    this.handleUstState(account, index);
   }
 
   changeDocumentDate(value) {
@@ -214,9 +227,9 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
     this.maxDate = null;
   }
 
-  handleUstState(accountNumber, index) {
+  handleUstState(account, index) {
     const ustControl = this.formPositions.at(index).get('ust');
-    if (accountNumber === 1400 || accountNumber) {
+    if (account && account.accountNumber) {
       ustControl.enable();
     } else {
       ustControl.disable();
