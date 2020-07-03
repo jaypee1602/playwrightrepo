@@ -142,7 +142,6 @@
       [costCenters1]="costCenters1"
       [costCenters2]="costCenters2"
       (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
-      (updateScheduleItem)="handleUpdateScheduleItem($event)"
       [accounts]="accounts"
       [taxAccounts]="taxAccounts"
       [isLoading]="isLoading">
@@ -168,7 +167,9 @@
     [partner]="partner"
     [costCenters1]="costCenters1"
     [costCenters2]="costCenters2"
+    (updateScheduleItem)="handleUpdateScheduleItem($event)"
     [preliminaryVatReturnDate]="_preliminaryVatReturnDate"
+    [documentDate]="_documentDate"
     (deleteScheduleItem)="handleScheduledPaymentDelete($event)"
   ></do-schedule-grid>
 

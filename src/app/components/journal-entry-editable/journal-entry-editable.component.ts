@@ -5,7 +5,6 @@ import {DATE_FORMATS} from '@app/constants';
 import {Account, JournalEntry, JournalEntrySourceType, Partner, CostCenter} from '@app/core/models';
 import {FormGroup} from '@angular/forms';
 import {FormService, UtilsService} from '@app/core/services';
-import deepmerge from 'deepmerge';
 
 @Component({
   selector: 'do-journal-entry-editable',
@@ -38,6 +37,14 @@ export class JournalEntryEditableComponent implements OnInit {
     if (this.entryFormGroup) {
       this.entryFormGroup.patchValue({
         accounting: { preliminaryVatReturnDate }
+      });
+    }
+  }
+
+  @Input() set documentDate(documentDate: { day: string; month: string; }) {
+    if (this.entryFormGroup) {
+      this.entryFormGroup.patchValue({
+        accounting: { documentDate }
       });
     }
   }
@@ -109,6 +116,6 @@ export class JournalEntryEditableComponent implements OnInit {
       this.journalEntrySourceType
     );
     const source = this.currentEntry ? this.currentEntry : {};
-    return deepmerge(source, changed);
+    return Object.assign({}, source, changed);
   }
 }

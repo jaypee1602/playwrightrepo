@@ -32,6 +32,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
   scheduledPayments: PaymentSchedule[] = [];
   newPositionsFormGroup: FormGroup;
   _preliminaryVatReturnDate;
+  _documentDate;
 
   unitList = [
     { value: 'YEARLY', label: 'Year' },
@@ -92,31 +93,23 @@ export class PaymentSchedulerFormComponent implements OnInit {
   @Input() taxAccounts: Account[];
 
   @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: any) {
-    if (this.newPositionsFormGroup) {
-      this.newPositionsFormGroup.patchValue({
-        accounting: { preliminaryVatReturnDate }
-      });
+    this.newPositionsFormGroup.patchValue({
+      accounting: { preliminaryVatReturnDate }
+    });
 
-      this._preliminaryVatReturnDate = preliminaryVatReturnDate;
+    this._preliminaryVatReturnDate = preliminaryVatReturnDate;
 
-      this.formService.setAccountingData([{
-        ...this.newPositionsFormGroup.value,
-      }], this.newPositionsFormGroup);
-    }
+    this.formService.setAccountingData([{
+      ...this.newPositionsFormGroup.value,
+    }], this.newPositionsFormGroup);
   }
 
   @Input() set documentDate(documentDate: any) {
-    setTimeout(() => {
-      if (this.newPositionsFormGroup) {
-        this.newPositionsFormGroup.patchValue({
-          accounting: { documentDate }
-        });
+    this._documentDate = documentDate;
 
-        this.formService.setAccountingData([{
-          ...this.newPositionsFormGroup.value,
-        }], this.newPositionsFormGroup);
-      }
-    }, 100);
+    this.newPositionsFormGroup.patchValue({
+      accounting: { documentDate }
+    });
   }
 
   @Input()
@@ -142,10 +135,11 @@ export class PaymentSchedulerFormComponent implements OnInit {
   constructor(
     private utilsService: UtilsService,
     private formService: FormService
-  ) {}
+  ) {
+    this.newPositionsFormGroup = this.formService.getBlankDetailsForm(true);
+  }
 
   ngOnInit() {
-    this.newPositionsFormGroup = this.formService.getBlankDetailsForm(true);
     this.validate();
   }
 
@@ -239,9 +233,10 @@ export class PaymentSchedulerFormComponent implements OnInit {
   }
 
   handleUpdateScheduleItem(item) {
-    console.log('krya');
-    console.log(item);
-    this.paymentScheduled.emit(this.scheduledPayments);
+    const index = this.scheduledPayments.findIndex(scheduled => scheduled.journalEntries[0].id === item.journalEntries[0].id);
+    const newArray = [...this.scheduledPayments];
+    newArray[index] = item;
+    this.paymentScheduled.emit(newArray);
   }
 
   onTimeUnitChange(e) {
