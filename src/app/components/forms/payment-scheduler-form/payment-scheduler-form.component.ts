@@ -3,7 +3,7 @@ import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {DATE_FORMATS} from '@app/constants';
 import { RRule } from 'rrule';
-import {PaymentSchedule, Account, Partner} from '@app/core/models';
+import {PaymentSchedule, Account, Partner, CostCenter} from '@app/core/models';
 import {UtilsService} from '@app/core/services';
 import {FormGroup} from '@angular/forms';
 import {FormService} from '@app/core/services';
@@ -31,6 +31,8 @@ export class PaymentSchedulerFormComponent implements OnInit {
   activeWeekDays: string[] | '' = [];
   scheduledPayments: PaymentSchedule[] = [];
   newPositionsFormGroup: FormGroup;
+  _preliminaryVatReturnDate;
+  _documentDate;
 
   unitList = [
     { value: 'YEARLY', label: 'Year' },
@@ -72,6 +74,12 @@ export class PaymentSchedulerFormComponent implements OnInit {
   scheduled = false;
 
   @Input()
+  costCenters1: CostCenter[];
+
+  @Input()
+  costCenters2: CostCenter[];
+
+  @Input()
   defaultCost1: string = null;
 
   @Input()
@@ -84,13 +92,34 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   @Input() taxAccounts: Account[];
 
+  @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: any) {
+    this.newPositionsFormGroup.patchValue({
+      accounting: { preliminaryVatReturnDate }
+    });
+
+    this._preliminaryVatReturnDate = preliminaryVatReturnDate;
+
+    this.formService.setAccountingData([{
+      ...this.newPositionsFormGroup.value,
+    }], this.newPositionsFormGroup);
+  }
+
+  @Input() set documentDate(documentDate: any) {
+    this._documentDate = documentDate;
+
+    this.newPositionsFormGroup.patchValue({
+      accounting: { documentDate }
+    });
+  }
+
   @Input()
   set scheduledArray(scheduledPayments: PaymentSchedule[]) {
-    if (scheduledPayments && scheduledPayments.length) {
-      if (scheduledPayments !== this.scheduledPayments) {
-        this.scheduledPayments = scheduledPayments;
-        this.scheduledModeToggled.emit(true);
-      }
+    if (scheduledPayments !== this.scheduledPayments) {
+      this.scheduledPayments = scheduledPayments;
+      // timeout is used to prevent the "expression has changed" error
+      setTimeout(() => {
+        this.scheduledModeToggled.emit(!!(scheduledPayments && scheduledPayments.length));
+      }, 10);
     }
   }
 
@@ -106,10 +135,11 @@ export class PaymentSchedulerFormComponent implements OnInit {
   constructor(
     private utilsService: UtilsService,
     private formService: FormService
-  ) {}
+  ) {
+    this.newPositionsFormGroup = this.formService.getBlankDetailsForm(true);
+  }
 
   ngOnInit() {
-    this.newPositionsFormGroup = this.formService.getBlankDetailsForm(true);
     this.validate();
   }
 
@@ -203,9 +233,10 @@ export class PaymentSchedulerFormComponent implements OnInit {
   }
 
   handleUpdateScheduleItem(item) {
-    console.log('krya');
-    console.log(item);
-    this.paymentScheduled.emit(this.scheduledPayments);
+    const index = this.scheduledPayments.findIndex(scheduled => scheduled.journalEntries[0].id === item.journalEntries[0].id);
+    const newArray = [...this.scheduledPayments];
+    newArray[index] = item;
+    this.paymentScheduled.emit(newArray);
   }
 
   onTimeUnitChange(e) {

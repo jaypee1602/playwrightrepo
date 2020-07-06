@@ -22,7 +22,7 @@ export class FormService {
       taxBookingAccountId: [null],
       costCenter1Id: [null],
       costCenter2Id: [null],
-      ust: [null],
+      ust: [{value: null, disabled: true}],
       betrag: [null],
       bookingNote1: [null],
       bookingNote2: [null],
@@ -40,7 +40,6 @@ export class FormService {
     return this.fb.group({
       invoiceNumber: [null],
       accounting: this.fb.group({
-        invoiceNumber: [null],
         documentDate: [null, Validators.required],
         preliminaryVatReturnDate: this.fb.group({
           year: [null, Validators.required],
@@ -107,7 +106,9 @@ export class FormService {
     linesFormArray.controls = [];
     journalEntries.forEach((item, i) => {
       linesFormArray.push(this.getPaymentPosition());
-      linesFormArray.at(i).patchValue({
+      item.debitPositions = item.debitPositions || [{}];
+      item.creditPositions = item.creditPositions || [{}];
+      const target = {
         id: item.id,
         konto: item.debitPositions[0].bookingAccountId,
         netto: item.debitPositions[0].amount,
@@ -115,18 +116,17 @@ export class FormService {
         costCenter1Id: item.costCenter1Id,
         costCenter2Id: item.costCenter2Id,
         preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(item.preliminaryVatReturnDate),
-        taxBookingAccountId: item.debitPositions[1] ? item.debitPositions[1].bookingAccountId : null,
-        ust: item.debitPositions[1] && item.debitPositions[1].amount || null,
+        taxBookingAccountId: item.debitPositions[1] && item.debitPositions[1].bookingAccountId,
+        ust: item.debitPositions[1] && item.debitPositions[1].amount,
         currency: item.currency,
         bookingNote1: item.creditPositions[0].bookingNote1,
         bookingNote2: item.creditPositions[0].bookingNote2,
         serviceDateStart: item.serviceDateStart,
         serviceDateEnd: item.serviceDateEnd,
-      });
+      };
+      linesFormArray.at(i).patchValue(this.utils.removeEmptyFieldsFromObject(target));
 
-      if (item.debitPositions[1] && item.debitPositions[1].bookingAccountId) {
-        linesFormArray.at(i).get('ust').enable();
-      }
+      this.checkUstAmountState(linesFormArray, item, i);
     });
   }
 
@@ -209,6 +209,17 @@ export class FormService {
       year: currentDate.getFullYear().toString(),
       month: ('0' + (currentDate.getMonth() + 1)).slice(-2)
     };
+  }
+
+  checkUstAmountState(linesFormArray, item, i) {
+    // setTimeout is used, because the validation of reactive forms occurs synchronously
+    setTimeout(() => {
+      if (item.debitPositions[1] && item.debitPositions[1].bookingAccountId) {
+        linesFormArray.at(i).get('ust').enable();
+      } else {
+        linesFormArray.at(i).get('ust').disable();
+      }
+    }, 500);
   }
 
 }

@@ -1,12 +1,14 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
-import { PaymentSchedule, Account, JournalEntry, Partner } from '@app/core/models';
+import { PaymentSchedule, Account, JournalEntry, Partner, CostCenter } from '@app/core/models';
 import {animate, state, style, transition, trigger} from '@angular/animations';
+import { isEqual } from 'lodash';
 
 interface PaymentScheduleAugmented extends PaymentSchedule {
   $expanded: boolean;
   $isChanged: boolean;
+  $newValue?: JournalEntry;
 }
 
 @Component({
@@ -30,6 +32,18 @@ export class ScheduleGridComponent implements OnInit {
   @Input() accounts: Account[];
   @Input() partner: Partner;
   @Input() taxAccounts: Account[];
+
+  @Input()
+  costCenters1: CostCenter[];
+
+  @Input()
+  costCenters2: CostCenter[];
+
+  @Input()
+  preliminaryVatReturnDate: { year: string; month: string; };
+
+  @Input()
+  documentDate: any;
 
   @Input() set scheduleItemsArray(scheduleItemsArray: PaymentSchedule[]) {
     if (scheduleItemsArray) {
@@ -61,31 +75,36 @@ export class ScheduleGridComponent implements OnInit {
     this.deleteScheduleItem.emit(entry);
   }
 
-  save(schedule: PaymentSchedule) {
-    this.updateScheduleItem.emit(schedule as PaymentSchedule);
+  save(schedule: PaymentScheduleAugmented) {
+    const newSchedule = { executionDateTime: schedule.executionDateTime, journalEntries: [schedule.$newValue] }
+    this.updateScheduleItem.emit(newSchedule as PaymentSchedule);
   }
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
   }
 
+  cleanUpJournalEntry(entry: JournalEntry) {
+    const cleanUpPosition = position => {
+      const positionCopy = {...position};
+      delete positionCopy.id;
+      delete positionCopy.credit;
+      return positionCopy;
+    };
+    const copy = {...entry};
+    copy.creditPositions = copy.creditPositions.map(cleanUpPosition);
+    copy.debitPositions = copy.debitPositions.map(cleanUpPosition);
+
+    delete copy.preliminaryVatReturnDate;
+    delete copy.documentDate;
+
+    return this.utilsService.removeEmptyFieldsFromObject(copy);
+  }
+
   journalEntryChangeHandler(newEntry: JournalEntry, schedule: PaymentScheduleAugmented) {
     if (newEntry) {
-      const oldEntry = schedule.journalEntries[0]
-        ? JSON.stringify(this.utilsService.removeEmptyFieldsFromObject(schedule.journalEntries[0]))
-        : '';
-      const newObject = schedule.journalEntries[0] ? Object.assign({}, schedule.journalEntries[0], newEntry) : {...newEntry};
-      delete newObject.preliminaryVatReturnDate;
-
-      const newAsAString = JSON.stringify(this.utilsService.removeEmptyFieldsFromObject(newObject));
-
-      schedule.$isChanged = oldEntry !== '' ? oldEntry !== newAsAString : false;
-      // TODO: fix objects structure inconsistency as new never equals to the old one
-      // if (schedule.$isChanged) {
-      //   setTimeout(() => {
-      //     schedule.journalEntries[0] = newObject;
-      //   }, 50);
-      // }
+      schedule.$isChanged = !isEqual(this.cleanUpJournalEntry(schedule.journalEntries[0]), this.cleanUpJournalEntry(newEntry));
+      schedule.$newValue = this.utilsService.removeEmptyFieldsFromObject(newEntry) as JournalEntry;
     }
   }
 

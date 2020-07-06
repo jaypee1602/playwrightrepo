@@ -98,7 +98,10 @@
             matTooltip="Bearbeiten">
             <mat-icon>edit</mat-icon>
           </button>
-          <button mat-icon-button (click)="addNewPartner()" matTooltip="Neu hinzufügen">
+          <button *ngIf="formGroup100.controls.category.value" mat-icon-button (click)="addNewPartner()" matTooltip="Neu hinzufügen">
+            <mat-icon>add</mat-icon>
+          </button>
+          <button *ngIf="!formGroup100.controls.category.value" mat-icon-button (click)="highlightCategory()" matTooltip="Neu hinzufügen">
             <mat-icon>add</mat-icon>
           </button>
         </div>
@@ -224,11 +227,17 @@
     <do-payment-scheduler-form
       (scheduledModeToggled)="isInScheduledPaymentMode = $event"
       (paymentScheduled)="handlePaymentScheduleUpdate($event)"
+      [costCenters1]="costCenters1"
+      [costCenters2]="costCenters2"
+      [defaultCost1]="cost1"
+      [defaultCost2]="cost2"
       [partner]="formGroup150.controls.partner.value"
       [scheduled]="isInScheduledPaymentMode"
       [disabled]="isDetailsPanelDisabled"
       [accounts]="accounts"
       [taxAccounts]="taxAccounts"
+      [preliminaryVatReturnDate]="this.formAccounting.value.preliminaryVatReturnDate"
+      [documentDate]="this.formAccounting.value.documentDate"
       [scheduledArray]="_infoUnit.scheduledPayments"
     ></do-payment-scheduler-form>
     <ng-container *ngIf="!isInScheduledPaymentMode">

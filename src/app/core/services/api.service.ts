@@ -229,7 +229,7 @@ export class ApiService {
     );
   }
 
-  updateRefObject(refObject): Observable<any> {
+  updateRefObject(refObject): Observable<RefObject> {
     return this.http.put<any>(environment.api.refObjectsApi + '/' + refObject.id, refObject).pipe(
       map((data: any) => data.refObject)
     );
@@ -239,11 +239,22 @@ export class ApiService {
     return this.http.delete(environment.api.refObjectsApi + '/' + refObjectId);
   }
 
-  saveBatchRefObjects(refObjects) {
-    const ids = [...refObjects].map(refObject => {
-      return refObject.id ? this.updateRefObject(refObject) : this.createRefObject(refObject);
-    });
-    return zip(...ids);
+  updateRefObjects(refObjects): Observable<RefObject[]> {
+    return this.http.put<any>(environment.api.refObjectsApi, refObjects).pipe(
+      map((data: {refObjects: RefObject[]}) => data.refObjects)
+    );
+  }
+
+  saveBatchRefObjects(refObjects): Observable<any> {
+    const refObjectForCreate = refObjects.find(item => !item.id);
+    const refObjectsForUpdate = refObjects.filter(item => item.id);
+    if (refObjectForCreate && !refObjectsForUpdate.length) {
+      return this.createRefObject(refObjectForCreate);
+    } else if (!refObjectForCreate && refObjectsForUpdate.length) {
+      return this.updateRefObjects(refObjectsForUpdate);
+    } else {
+      return zip(this.createRefObject(refObjectForCreate), this.updateRefObjects(refObjectsForUpdate));
+    }
   }
 
   getNodeTypes() {
