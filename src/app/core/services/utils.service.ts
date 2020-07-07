@@ -93,11 +93,21 @@ export class UtilsService {
   }
 
   /**
-   * Converts a date to the string representation
+   * Converts a date-time string to date only
+   * @param dateString - ISO date string
+   */
+  fullDateStringToDateOnly(dateString: string): string {
+    if (dateString) {
+      return moment(dateString, 'YYYY-MM-DDTHH:mm:ssZ').format('YYYY-MM-DD');
+    }
+  }
+
+  /**
+   * Converts a date to the string representation and sets time and zone to zero
    * @param date - date Object
    */
   stringifyDate(date: Date): string {
-    return moment(date).startOf('day').format('YYYY-MM-DDTHH:mm:ssZ');
+    return moment(date).startOf('day').utcOffset(0, true).format('YYYY-MM-DDTHH:mm:ssZ');
   }
 
   /**
