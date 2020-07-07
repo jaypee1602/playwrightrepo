@@ -8,6 +8,7 @@ import { isEqual } from 'lodash';
 interface PaymentScheduleAugmented extends PaymentSchedule {
   $expanded: boolean;
   $isChanged: boolean;
+  $newDate?: string;
   $newValue?: JournalEntry;
 }
 
@@ -26,8 +27,9 @@ interface PaymentScheduleAugmented extends PaymentSchedule {
 export class ScheduleGridComponent implements OnInit {
 
   dataSource: any;
-  displayedColumns = ['dayOfTheWeek', 'executionDateTime', 'amount', 'editColumn', 'deleteColumn'];
+  displayedColumns = ['dayOfTheWeek', 'executionDateTime', 'editColumn', 'deleteColumn'];
   selectedId: number;
+  today: Date = this.utilsService.today();
 
   @Input() accounts: Account[];
   @Input() partner: Partner;
@@ -63,6 +65,11 @@ export class ScheduleGridComponent implements OnInit {
   ngOnInit() {
   }
 
+  handleEntryDateChange(schedule: PaymentScheduleAugmented, event) {
+    schedule.$newDate = this.utilsService.stringifyDate(event.value);
+    this.detectChanges(schedule);
+  }
+
   stringToDateFormatter(date: string): string {
     return this.utilsService.stringToDateFormatter(date);
   }
@@ -76,7 +83,10 @@ export class ScheduleGridComponent implements OnInit {
   }
 
   save(schedule: PaymentScheduleAugmented) {
-    const newSchedule = { executionDateTime: schedule.executionDateTime, journalEntries: [schedule.$newValue] }
+    const newSchedule = {
+      executionDateTime: schedule.$newDate ? schedule.$newDate : schedule.executionDateTime,
+      journalEntries: [schedule.$newValue]
+    };
     this.updateScheduleItem.emit(newSchedule as PaymentSchedule);
   }
 
@@ -92,6 +102,10 @@ export class ScheduleGridComponent implements OnInit {
       return positionCopy;
     };
     const copy = {...entry};
+
+    copy.creditPositions = copy.creditPositions || [];
+    copy.debitPositions = copy.debitPositions || [];
+
     copy.creditPositions = copy.creditPositions.map(cleanUpPosition);
     copy.debitPositions = copy.debitPositions.map(cleanUpPosition);
 
@@ -101,10 +115,18 @@ export class ScheduleGridComponent implements OnInit {
     return this.utilsService.removeEmptyFieldsFromObject(copy);
   }
 
+  private detectChanges(schedule: PaymentScheduleAugmented) {
+    schedule.$isChanged = !isEqual(this.cleanUpJournalEntry(schedule.journalEntries[0]), this.cleanUpJournalEntry(schedule.$newValue));
+    if (schedule.$newDate) {
+      const oldDate = this.utilsService.fullDateStringToDateOnly(schedule.executionDateTime);
+      schedule.$isChanged = schedule.$isChanged || oldDate !== this.utilsService.fullDateStringToDateOnly(schedule.$newDate);
+    }
+  }
+
   journalEntryChangeHandler(newEntry: JournalEntry, schedule: PaymentScheduleAugmented) {
     if (newEntry) {
-      schedule.$isChanged = !isEqual(this.cleanUpJournalEntry(schedule.journalEntries[0]), this.cleanUpJournalEntry(newEntry));
       schedule.$newValue = this.utilsService.removeEmptyFieldsFromObject(newEntry) as JournalEntry;
+      this.detectChanges(schedule);
     }
   }
 

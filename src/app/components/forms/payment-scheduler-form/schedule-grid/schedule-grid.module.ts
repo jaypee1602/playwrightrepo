@@ -2,10 +2,17 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ScheduleGridComponent } from './schedule-grid.component';
-import { MatButtonModule, MatIconModule, MatInputModule, MatTableModule } from '@angular/material';
+import {
+  MatButtonModule,
+  MatIconModule,
+  MatInputModule,
+  MatDatepickerModule,
+  MatTableModule
+} from '@angular/material';
 import { ButtonModule } from '@app/components/button/button.module';
 import { DetailsRegistrationFormModule } from '@app/components/forms/details-registration-form/details-registration-form.module';
 import { JournalEntryEditableModule } from '@app/components/journal-entry-editable/journal-entry-editable.module';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -13,6 +20,7 @@ import { JournalEntryEditableModule } from '@app/components/journal-entry-editab
   ],
   imports: [
     CommonModule,
+    FormsModule,
     MatTableModule,
     MatInputModule,
     MatButtonModule,
@@ -20,6 +28,7 @@ import { JournalEntryEditableModule } from '@app/components/journal-entry-editab
     BrowserAnimationsModule,
     DetailsRegistrationFormModule,
     JournalEntryEditableModule,
+    MatDatepickerModule,
     ButtonModule
   ],
   exports: [
