@@ -326,15 +326,8 @@ export class ApiService {
     );
   }
 
-  getAccountsByRefObjectId(refObjectId: number, pageConfig: { size?: number, page?: number } = {}) {
-    let params = new HttpParams();
-    if (pageConfig.size !== undefined) {
-      params = params.set('size', pageConfig.size + '');
-    }
-    if (pageConfig.page !== undefined) {
-      params = params.set('page', pageConfig.page + '');
-    }
-    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem`, {params}).pipe(
+  getAccountsByRefObjectId(refObjectId: number) {
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem/all`).pipe(
       map((data: { accounts: Account[] }) => data)
     );
   }

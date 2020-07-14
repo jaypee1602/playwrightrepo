@@ -52,7 +52,7 @@ export class RefObjEffects {
 
   getBookingAccountsByRefObjectId$ = createEffect(() => this.actions$.pipe(
     ofType(RefObjActions.loadBookingAccounts),
-    mergeMap(({refObjectId}) => this.apiService.getAccountsByRefObjectId(refObjectId, {size: 2000}).pipe(
+    mergeMap(({refObjectId}) => this.apiService.getAccountsByRefObjectId(refObjectId).pipe(
       map(({accounts}) => RefObjActions.loadBookingAccountsSuccess({refObjectId, accounts})),
       catchError(error => of(RefObjActions.loadBookingAccountsFail({error}))),
       takeUntil(
