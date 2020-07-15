@@ -3,6 +3,7 @@ import {TotalsDescriptor} from '@app/core/models';
 import {MatSort, MatTableDataSource} from '@angular/material';
 import {ConfirmDialogService, UtilsService} from '@app/core/services';
 import {Dictionary} from '@ngrx/entity';
+import {routesList} from '@app/constants';
 
 declare interface DateListItem {
   startDate: string;
@@ -26,6 +27,8 @@ export class BuhaReviewGridComponent implements OnInit {
 
   _datesList: DateListItem[];
   private _totals: Dictionary<TotalsDescriptor>;
+
+  routesList: any;
 
   @Input() hideMonth = false;
 
@@ -65,6 +68,7 @@ export class BuhaReviewGridComponent implements OnInit {
   constructor(
     protected utilsService: UtilsService
   ) {
+    this.routesList = routesList;
   }
 
   ngOnInit() {

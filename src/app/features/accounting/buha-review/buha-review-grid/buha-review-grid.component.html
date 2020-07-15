@@ -28,7 +28,16 @@
           </strong>
         </div>
       </th>
-      <td mat-cell *matCellDef="let element"> {{element[item.key] ? (element[item.key] | customcurrency: 'EUR'): 0}} </td>
+      <td mat-cell *matCellDef="let element">
+        <ng-container *ngIf="element[item.key]">
+          <a class="link" routerLink="/accounting/{{routesList.bookingsReview}}" [queryParams]="{date: item.startDate.slice(0, -3)}">
+            {{(element[item.key] | customcurrency: 'EUR')}}
+          </a>
+        </ng-container>
+        <ng-container *ngIf="!element[item.key]">
+          0
+        </ng-container>
+      </td>
     </ng-container>
   </ng-container>
 

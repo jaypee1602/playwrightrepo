@@ -13,15 +13,15 @@ export class PositionsGridComponent implements OnInit {
   displayedColumns: string[];
   kontoList: Account[] = [];
 
+  @Input() set accountsList(list: Account[]) {
+    this.kontoList = list;
+  }
+
   @Input() set positions(positions) {
     if (positions) {
       this.displayedColumns = ['amount', 'account'];
       this.dataSource = new MatTableDataSource<any>(positions);
     }
-  }
-
-  @Input() set accountsList(list: Account[]) {
-    this.kontoList = list;
   }
 
   @Input() currency: string;
@@ -31,7 +31,7 @@ export class PositionsGridComponent implements OnInit {
   ngOnInit() { }
 
   getAccountName(id) {
-    if (id && this.kontoList.length) {
+    if (id && this.kontoList && this.kontoList.length) {
       const account = this.kontoList.find(item => item.id === id);
       return account && account.name;
     }

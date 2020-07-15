@@ -261,6 +261,12 @@ export class ApiService {
     return this.http.get(environment.api.refObjectsApi + '/nodeTypes');
   }
 
+  getAllJournalEntries() {
+    return this.http.get<any>(environment.api.journalEntriesApi).pipe(
+      map((data: any) => data.journalEntries)
+    );
+  }
+
   getAllJournalEntriesByInfoUnitId(infoUnitId) {
     const httpParams = new HttpParams().set('informationUnitId', infoUnitId);
     const httpOptions = {params: httpParams};
@@ -269,8 +275,16 @@ export class ApiService {
     );
   }
 
+  getJournalEntriesByRefObjectId(refObjectId: number) {
+    const params = new HttpParams().set('refObjectId', refObjectId + '');
+    return this.http.get(environment.api.journalEntriesApi, {params}).pipe(
+      map((data: { journalEntries: JournalEntry[] }) => data)
+    );
+  }
+
   updateJournalEntry(journalEntry): Observable<any> {
-    return this.http.put<any>(environment.api.journalEntriesApi + '/' + journalEntry.id, journalEntry);
+    return this.http.put<any>(environment.api.journalEntriesApi + '/' + journalEntry.id, journalEntry)
+      .pipe(map((data: any) => data.journalEntry));
   }
 
   deleteJournalEntry(entryId) {
@@ -280,6 +294,11 @@ export class ApiService {
   deleteJournalEntries(entryIds) {
     const ids = [...entryIds].map(entryId => this.deleteJournalEntry(entryId));
     return zip(...ids);
+  }
+
+  updateJournalEntries(journalEntries) {
+    const entries = [...journalEntries].map(journalEntry => this.updateJournalEntry(journalEntry));
+    return zip(...entries);
   }
 
   createJournalEntryByInfoUnitId(infoUnitId, journalEntry) {
@@ -293,11 +312,9 @@ export class ApiService {
     return this.http.post<any>(environment.api.journalEntriesApi, journalEntry, {params});
   }
 
-  getJournalEntriesByRefObjectId(refObjectId: number) {
-    const params = new HttpParams().set('refObjectId', refObjectId + '');
-    return this.http.get(environment.api.journalEntriesApi, {params}).pipe(
-      map((data: { journalEntries: JournalEntry[] }) => data)
-    );
+  createJournalEntries(infoUnitId, journalEntries) {
+    const entries = [...journalEntries].map(entry => this.createJournalEntryByInfoUnitId(infoUnitId, entry));
+    return zip(...entries);
   }
 
   getAccountAmounts(refObjectId: number, startDate?: string, endDate?: string) {
@@ -330,11 +347,6 @@ export class ApiService {
     return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem/all`).pipe(
       map((data: { accounts: Account[] }) => data)
     );
-  }
-
-  createJournalEntries(infoUnitId, journalEntries) {
-    const entries = [...journalEntries].map(entry => this.createJournalEntryByInfoUnitId(infoUnitId, entry));
-    return zip(...entries);
   }
 
   getPaymentAccounts() {

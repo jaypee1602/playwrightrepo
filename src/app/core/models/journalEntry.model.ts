@@ -1,4 +1,3 @@
-import { JournalEntry } from './journalEntry.model';
 import {Position} from './position.model';
 
 export type JournalEntrySourceType = 'MANUAL_BOOKING' | 'UPV' | 'UPV_SCHEDULED_PAYMENTS';
@@ -20,6 +19,13 @@ export interface JournalEntry {
   updated?: string;
   refObjectId?: number;
   informationUnitId?: number;
+  status?: JournalEntryStatus;
+}
+
+export enum JournalEntryStatus {
+  CREATED = 'CREATED',
+  REVIEWED = 'REVIEWED',
+  EXPORTED = 'EXPORTED',
 }
 
 export function generateMockJournalEntry(sourceType: JournalEntrySourceType = 'UPV'): JournalEntry {

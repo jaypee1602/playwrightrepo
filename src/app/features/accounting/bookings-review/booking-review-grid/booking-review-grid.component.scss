@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  margin-bottom: 40px;
+}
+
+.table-label {
+  cursor: pointer;
+  font-size: 13px;
+  min-width: 100px;
+  justify-content: center;
+}
+
+.mat-column-preliminaryVatReturnDate,
+.mat-column-refObjectId {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.mat-column-status {
+  padding-left: 8px;
+}
+
+.mat-success {
+  background-color: green;
+  color: #fff;
+}
+
+.no-click {
+  pointer-events: none;
+  &:focus::after {
+    opacity: 0;
+  }
+}
+
+.mat-table {
+  box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
+}
+
+.table-heading {
+  margin-bottom: 20px;
+}
+
+.table-heading-btns {
+  text-align: right;
+  margin: 15px 0;
+  button + button {
+    margin-left: 15px;
+  }
+}

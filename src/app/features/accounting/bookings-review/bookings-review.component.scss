@@ -1,0 +1,29 @@
+.filter {
+  align-items: baseline;
+}
+
+.date-field {
+  margin-right: 15px;
+
+  &:last-child {
+    margin-right: 0;
+  }
+}
+
+.filter-btns {
+  padding-left: 15px;
+  button {
+    margin: 0 8px;
+  }
+}
+
+.column-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.journals-group {
+  padding: 3px;
+  flex: 1;
+  overflow-y: auto;
+}
