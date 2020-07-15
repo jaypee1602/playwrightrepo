@@ -1,0 +1,72 @@
+<div class="full-height col-flex">
+  <div class="column-head">
+    <h4>Bookings review</h4>
+  </div>
+  <div class="column-body" *ngIf="!(isLoading$ | async) && (journalEntries$ | async).length">
+    <div class="filter d-flex">
+      <span class="filter-label">Von:</span>
+      <form [formGroup]="dateForm">
+        <mat-form-field class="date-field">
+          <mat-label>From Date</mat-label>
+          <input
+            matInput
+            doMaskDate
+            [noDays]="true"
+            [matDatepicker]="fromDate"
+            [max]="dateForm.controls.toDate.value"
+            placeholder="mm.yyyy"
+            formControlName="fromDate">
+          <mat-datepicker-toggle matSuffix [for]="fromDate"></mat-datepicker-toggle>
+          <mat-datepicker
+            #fromDate
+            startView="multi-year"
+            (monthSelected)="chosenMonthHandlerFromDate($event, fromDate)">
+          </mat-datepicker>
+        </mat-form-field>
+        <mat-form-field class="date-field">
+          <mat-label>To Date</mat-label>
+          <input
+            matInput
+            doMaskDate
+            [noDays]="true"
+            [matDatepicker]="toDate"
+            [min]="dateForm.controls.fromDate.value"
+            placeholder="mm.yyyy"
+            formControlName="toDate">
+          <mat-datepicker-toggle matSuffix [for]="toDate"></mat-datepicker-toggle>
+          <mat-datepicker
+            #toDate
+            startView="multi-year"
+            (monthSelected)="chosenMonthHandlerToDate($event, toDate)">
+          </mat-datepicker>
+        </mat-form-field>
+      </form>
+
+      <div class="filter-select-holder">
+        <span class="filter-label">Bezugsobjekt:</span>
+        <do-ref-object-select-container
+          class="inline-select"
+          [isEmptyValue]="true"
+          [selectedId]="selectedId"
+          (onSelectRefObject)="onSelectRefObjectFilter($event)">
+        </do-ref-object-select-container>
+      </div>
+    </div>
+
+    <div class="journals-group">
+      <div *ngFor="let group of groupedJournalEntries">
+        <do-booking-review-grid
+          [journalEntries]="group"
+          [refObjects]="refObjects$ | async"
+          [filter]="filterValues"
+          (onSelectForPreview)="onSelectForPreview($event)"
+          (onSelectForUpdate)="onSelectForUpdate($event)"
+          (onReview)="onReview($event)"
+          (onExport)="onExport($event)">
+        </do-booking-review-grid>
+      </div>
+    </div>
+  </div>
+  <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+</div>
+

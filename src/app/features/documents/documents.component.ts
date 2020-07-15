@@ -6,7 +6,7 @@ import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
 import {getIsLoading} from '@app/features/unifiedProcessView';
 import * as actions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
-import {DocumentDialogComponent} from './document-dialog/document-dialog.component';
+import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {MatDialog} from '@angular/material';
 import {ApiService} from '@app/core/services';
 

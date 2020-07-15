@@ -1,6 +1,6 @@
 import {JournalEntriesGridComponent} from './journalEntries-grid.component';
 import {MatIconModule, MatInputModule, MatTableModule, MatCardModule} from '@angular/material';
-import {PositionsGridComponent} from '../positions-grid/positions-grid.component';
+import {PositionsGridComponent} from '../../../../components/positions-grid/positions-grid.component';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 
 describe('JournalEntriesGridComponent', () => {

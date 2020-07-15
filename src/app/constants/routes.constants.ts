@@ -18,5 +18,6 @@ export const routesList = {
   users: 'users',
   payInfoUnit: 'pay-info-unit',
   buhaReview: 'buha-review',
-  costCenters: 'cost-centers'
+  costCenters: 'cost-centers',
+  bookingsReview: 'bookings-review',
 };

@@ -19,12 +19,12 @@ export const addManualBookingError = createAction(
 
 export const updateManualBooking = createAction(
   '[manualBooking] update manual booking entry',
-  props<{ entry: JournalEntry, refObjectId: number }>()
+  props<{ journalEntry: Partial<JournalEntry>, refObjectId: number }>()
 );
 
 export const updateManualBookingSuccess = createAction(
   '[manualBooking] update manual booking entry success',
-  props<{ successMessage: string }>()
+  props<{ journalEntry: JournalEntry, successMessage: string }>()
 );
 
 export const updateManualBookingError = createAction(

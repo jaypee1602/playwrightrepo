@@ -3,7 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { AuthGuard } from '@app/core/guards/auth.guard';
 import { ManualBookingComponent } from './manualBooking/manualBooking.component';
 import { BuhaReviewComponent } from './buha-review/buha-review.component';
-
+import { BookingsReviewComponent } from './bookings-review/bookings-review.component';
 import { routesList } from '@app/constants';
 
 const routes: Routes = [
@@ -18,6 +18,10 @@ const routes: Routes = [
       {
         path: routesList.buhaReview,
         component: BuhaReviewComponent
+      },
+      {
+        path: routesList.bookingsReview,
+        component: BookingsReviewComponent
       }
     ]
   }

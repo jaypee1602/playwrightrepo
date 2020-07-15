@@ -17,7 +17,9 @@ import {
 } from '@angular/material';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
-import { PipesModule } from '@app/core/pipes/pipes.module';
+import {PipesModule} from '@app/core/pipes/pipes.module';
+import {DirectivesModule} from '@app/core/directives/directives.module';
+import {RouterModule} from '@angular/router';
 
 @NgModule({
   declarations: [
@@ -26,6 +28,7 @@ import { PipesModule } from '@app/core/pipes/pipes.module';
   ],
   imports: [
     CommonModule,
+    RouterModule,
     FormsModule,
     ReactiveFormsModule,
     MatSlideToggleModule,
@@ -40,7 +43,8 @@ import { PipesModule } from '@app/core/pipes/pipes.module';
     MatDatepickerModule,
     MatNativeDateModule,
     PipesModule,
-    CardViewModule
+    CardViewModule,
+    DirectivesModule
   ],
   exports: [BuhaReviewComponent]
 })

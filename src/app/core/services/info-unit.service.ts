@@ -4,7 +4,7 @@ import {State} from '@app/core/store';
 import {ApiService} from '@app/core/services/api.service';
 import {concatMap, share, switchMap} from 'rxjs/operators';
 import {InfoUnitsActions} from '@app/core/entities/infoUnits';
-import * as unifiedProcessViewActions from '@app//features/unifiedProcessView/unifiedProcessView.actions';
+import * as unifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import {getCopyDetailsForm} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
 import {zip} from 'rxjs';
 import {EntityActions} from '@app/core/entities';
@@ -101,9 +101,9 @@ export class InfoUnitService {
     return api$;
   }
 
-  deleteJournalEntries(entryIds) {
+  deleteJournalEntries(entryIds: number[]) {
     const api$ = this.apiService.deleteJournalEntries(entryIds).pipe(share());
-    api$.subscribe(() => this.store.dispatch(unifiedProcessViewActions.deleteAllJournalEntries()));
+    api$.subscribe(() => this.store.dispatch(EntityActions.JournalEntriesActions.DeleteJournalEntries({entryIds})));
     return api$;
   }
 
@@ -119,7 +119,12 @@ export class InfoUnitService {
 
   createJournalEntries(id, journalEntries) {
     const api$ = this.apiService.createJournalEntries(id, journalEntries).pipe(share());
-    api$.subscribe(() => this.store.dispatch(unifiedProcessViewActions.createNewJournalEntries()));
+    api$.subscribe(updatedJournalEntries => {
+      if (updatedJournalEntries && updatedJournalEntries.length) {
+        const mappedJournalEntries = updatedJournalEntries.map(item => item.journalEntry);
+        return this.store.dispatch(EntityActions.JournalEntriesActions.CreateNewJournalEntries({journalEntries: mappedJournalEntries}));
+      }
+    });
     return api$;
   }
 
