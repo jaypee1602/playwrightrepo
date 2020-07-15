@@ -268,7 +268,7 @@
     </ng-container>
   </mat-expansion-panel>
 
-  <mat-expansion-panel *ngIf="hasPayRights && !isMultipleForm && isPaid" [hideToggle]="true" class="panel-no-toggle">
+  <mat-expansion-panel *ngIf="hasPayRights && !isMultipleForm && !isPaid" [hideToggle]="true" class="panel-no-toggle">
     <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="48px" expandedHeight="48px">
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5>Bankdaten</h5>

@@ -13,6 +13,7 @@ import {PaymentsActions, PaymentsReducer, PaymentsState, PaymentsEffects, Paymen
 import {TransactionsActions, TransactionsReducer, TransactionsState, TransactionsEffects, TransactionsSelectors} from './transactions';
 import {CashBooksActions, CashBooksReducer, CashBooksState, CashBooksEffects, CashBooksSelectors} from './cashBooks';
 import {CostCentersActions, CostCentersReducer, CostCentersState, CostCentersEffects, CostCentersSelectors} from './costCenters';
+import {JournalEntriesActions, JournalEntriesReducer, JournalEntriesState, JournalEntriesEffects, JournalEntriesSelectors} from './journalEntries';
 import {PartnerType} from '@app/core/models';
 
 export interface EntityState {
@@ -25,6 +26,7 @@ export interface EntityState {
   transactions: TransactionsState;
   cashBooks: CashBooksState;
   costCenters: CostCentersState;
+  journalEntries: JournalEntriesState;
 }
 
 export function EntityReducer(state: EntityState, action: Action) {
@@ -37,7 +39,8 @@ export function EntityReducer(state: EntityState, action: Action) {
     payments: PaymentsReducer,
     transactions: TransactionsReducer,
     cashBooks: CashBooksReducer,
-    costCenters: CostCentersReducer
+    costCenters: CostCentersReducer,
+    journalEntries: JournalEntriesReducer
   })(state, action);
 }
 
@@ -50,7 +53,8 @@ export const EntityEffects = [
   PaymentsEffects,
   TransactionsEffects,
   CashBooksEffects,
-  CostCentersEffects
+  CostCentersEffects,
+  JournalEntriesEffects
 ];
 
 export const EntityActions = {
@@ -62,7 +66,8 @@ export const EntityActions = {
   PaymentsActions,
   TransactionsActions,
   CashBooksActions,
-  CostCentersActions
+  CostCentersActions,
+  JournalEntriesActions
 };
 
 export const getEntityState = createFeatureSelector<EntityState>('entity');
@@ -122,7 +127,13 @@ export const getInfoUnitsIds = createSelector(getInfoUnitsState, InfoUnitsSelect
 export const getInfoUnitsEntities = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectEntities);
 export const getInfoUnitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
 export const getInfoUnitsByStatusRange = createSelector(getInfoUnitsAll,
-  (infoUnits, range) => infoUnits.filter(cashBook => cashBook.status >= range.min && cashBook.status <= range.max)
+  (infoUnits, range) => infoUnits.filter(infoUnit => infoUnit.status >= range.min && infoUnit.status <= range.max)
+);
+export const getInfoUnitById = createSelector(getInfoUnitsAll,
+  (infoUnits, id) => {
+  console.log('id', id);
+  return infoUnits.find(infoUnit => infoUnit.id === id)
+  }
 );
 export const getInfoUnitIsBumped = createSelector(getInfoUnitsState, state => state.isBumped);
 
@@ -194,3 +205,10 @@ export const getCostCenters2byRefObjectId = createSelector(getCostCentersAll,
   (costCenters, refObjectId) =>
     costCenters.filter(costCenter => costCenter.refObjectId === refObjectId && !costCenter.isCostCenter1)
 );
+
+
+// --- JournalEntries ---
+export const getJournalEntriesState = createSelector(getEntityState, (state: EntityState) => state.journalEntries);
+
+export const getJournalEntriesAll = createSelector(getJournalEntriesState, JournalEntriesSelectors.selectAll);
+export const getJournalEntriesIsLoading = createSelector(getJournalEntriesState, state => state.isLoading);

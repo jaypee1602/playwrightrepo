@@ -58,11 +58,11 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
 
   ngOnInit() { }
 
-  upsertJournalEntry(entry: JournalEntry) {
-    if (entry && entry.id) {
-      this.store.dispatch(actions.updateManualBooking({ entry, refObjectId: this.selectedRefObjectId }));
+  upsertJournalEntry(journalEntry: JournalEntry) {
+    if (journalEntry && journalEntry.id) {
+      this.store.dispatch(actions.updateManualBooking({ journalEntry, refObjectId: this.selectedRefObjectId }));
     } else {
-      this.store.dispatch(actions.addManualBooking({ entry, refObjectId: this.selectedRefObjectId }));
+      this.store.dispatch(actions.addManualBooking({ entry: journalEntry, refObjectId: this.selectedRefObjectId }));
     }
   }
 

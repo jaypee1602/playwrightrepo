@@ -1,41 +1,6 @@
 :host {
   display: block;
   box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
-
-  .positions-grid {
-    margin-bottom: -1px; // fixed additional border
-
-    ::ng-deep {
-      td.mat-cell:first-of-type,
-      td.mat-footer-cell:first-of-type,
-      th.mat-header-cell:first-of-type {
-        padding-left: 0;
-      }
-    }
-  }
-}
-
-td.mat-column-credit,
-td.mat-column-debit {
-  vertical-align: top;
-}
-
-.mat-column-debit {
-  padding-left: 24px;
-}
-
-.mat-column-credit {
-  padding-right: 24px;
-}
-
-.mat-header-row .mat-header-cell {
-  color: rgba(0, 0, 0, 0.87);
-}
-
-.mat-column-serviceDateStart,
-.mat-column-serviceDateEnd {
-  padding-left: 8px;
-  padding-right: 8px;
 }
 
 .mat-column-editColumn {

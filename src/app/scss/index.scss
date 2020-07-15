@@ -486,3 +486,37 @@ button.button-ml {
 .column-pt {
   padding-top: 88px;
 }
+
+.positions-grid {
+  margin-bottom: -1px; // fixed additional border
+
+  ::ng-deep {
+    td.mat-cell:first-of-type,
+    td.mat-footer-cell:first-of-type,
+    th.mat-header-cell:first-of-type {
+      padding-left: 0;
+    }
+  }
+}
+
+.journal-entries-table {
+  td.mat-column-credit,
+  td.mat-column-debit {
+    vertical-align: top;
+  }
+  .mat-column-debit {
+    padding-left: 24px;
+  }
+  .mat-column-credit {
+    padding-right: 24px;
+  }
+  > thead .mat-header-row .mat-header-cell {
+    color: rgba(0, 0, 0, 0.87);
+  }
+  .mat-column-serviceDateStart,
+  .mat-column-serviceDateEnd {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+

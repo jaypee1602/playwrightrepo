@@ -7,7 +7,7 @@ import { MatSnackBarModule } from '@angular/material';
 import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { ManualBookingFormModule } from '@app/components/forms/manual-booking-form/manual-booking-form.module';
 import { JournalEntriesGridComponent } from './journal-entries-grid/journalEntries-grid.component';
-import { PositionsGridComponent } from './positions-grid/positions-grid.component';
+import { PositionsGridComponent } from '../../../components/positions-grid/positions-grid.component';
 import { MatIconModule, MatTableModule, MatCardModule } from '@angular/material';
 
 describe('ManualBookingComponent', () => {
