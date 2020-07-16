@@ -1,6 +1,7 @@
 export interface Accounting {
   id?: string;
   partnerAccountingNumber?: string;
+  dueDate: string;
   serviceType: string;
   serviceDateStart: string;
   serviceDateEnd: string;

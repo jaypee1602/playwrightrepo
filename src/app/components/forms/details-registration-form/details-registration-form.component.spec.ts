@@ -13,6 +13,7 @@ const fb = new FormBuilder();
 const formGroup: FormGroup = fb.group({
   invoiceNumber: [null],
   accounting: fb.group({
+    dueDate: [null, Validators.required],
     documentDate: [null, Validators.required],
     preliminaryVatReturnDate: fb.group({
       year: [null, Validators.required],

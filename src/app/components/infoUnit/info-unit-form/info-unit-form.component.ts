@@ -34,7 +34,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   refObjectName = '';
   paymentMethod: PaymentAccount | CashBook;
   totalNetto: number | null;
-  isPartners = true;
   isBookingIds = false;
   isPaid = false;
   isInScheduledPaymentMode = false;
@@ -96,13 +95,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   @Input() set partners(partners: Partner[]) {
-    if (!partners.length) {
-      this.partnerPanelState = this._infoUnit && this._infoUnit.status < 150;
-      this.isPartners = false;
-    } else {
-      this.isPartners = true;
-    }
-    this.handleEmptyPartnerSelect();
     this.storeLastFormData();
   }
 
@@ -239,7 +231,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         this.formService.setPreliminaryVatReturnDate(infoUnit.accounting.preliminaryVatReturnDate);
       this.formGroup200.patchValue(infoUnit);
     }
-    this.handleEmptyPartnerSelect();
     this.selectedCategoryName = infoUnit.category;
     this.selectedRefObjectId = infoUnit.refObjectId;
     this.checkPartnerPanelState(this.selectedCategoryName);
@@ -267,7 +258,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   checkInfoUnitStatus(status) {
     if (status < 100) {
       this.preRegistrationPanelState = true;
-      this.partnerPanelState = !this.isPartners;
+      this.partnerPanelState = false;
       this.detailsRegistrationPanelState = false;
     }
     if ((100 <= status) && (status < 150)) {
@@ -278,7 +269,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }
     if ((150 <= status) && (status < 200)) {
       this.preRegistrationPanelState = false;
-      this.partnerPanelState = !this.isPartners;
       this.detailsRegistrationPanelState = true;
     }
     if (status >= 200) {
@@ -299,6 +289,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       const {
         currency,
         documentDate,
+        dueDate,
         preliminaryVatReturnDate,
         serviceDateStart,
         serviceDateEnd
@@ -307,6 +298,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         currency,
         preliminaryVatReturnDate: this.formService.getPreliminaryVatReturnDate(preliminaryVatReturnDate),
         documentDate: this.formatDate(documentDate),
+        dueDate: this.formatDate(dueDate),
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd)
       };
@@ -410,9 +402,15 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     });
   }
 
-  highlightCategory() {
-    this.formGroup100.controls.category.reset();
-    this.formGroup100.controls.category.markAsTouched({onlySelf: true});
+  highlightRequiredFields() {
+    // reset fields needs for highlighting fields (make markAsTouched works)
+    if (!this.formGroup100.controls.category.value) {
+      this.formGroup100.controls.category.reset();
+    }
+    if (!this.formGroup100.controls.refObjectId.value) {
+       this.formGroup100.controls.refObjectId.reset();
+    }
+    this.validateAllFormFields(this.formGroup100);
   }
 
   proceed(status) {
@@ -489,22 +487,10 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }
   }
 
-  handleEmptyPartnerSelect() {
-    if (this.isPartners) {
-      if (this.formGroup150.controls.partnerId.disabled) {
-        this.formGroup150.controls.partnerId.enable();
-      }
-    } else {
-      this.formGroup150.controls.partnerId.setValidators(null);
-      this.formGroup150.controls.partnerId.disable();
-    }
-  }
-
   setPartnerPanelState(state: 'disable' | 'enable') {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => {
       this.formGroup150[state]();
-      this.handleEmptyPartnerSelect();
     }, 100);
   }
 
@@ -553,13 +539,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.selectedCategoryName = category ? category.name : null;
 
     if (this._infoUnit && category !== this._infoUnit.category) {
-      const currentInfoUnitCopy = {
-        ...this._infoUnit,
-        partnerId: null,
-      };
-      this._infoUnit = currentInfoUnitCopy;
-      this.formGroup150 = this.formService.getBlankForm150();
-      this.handleEmptyPartnerSelect();
+      this.formGroup150.reset();
     }
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
   }

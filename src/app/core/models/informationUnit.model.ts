@@ -42,6 +42,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
     subCategory: null,
     refObjectId: null,
     accounting: {
+      dueDate: null,
       partnerAccountingNumber: null,
       serviceType: null,
       serviceDateStart: null,
@@ -85,6 +86,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
     subCategory: null,
     refObjectId: null,
     accounting: {
+      dueDate: null,
       partnerAccountingNumber: null,
       serviceType: null,
       serviceDateStart: null,
@@ -132,6 +134,7 @@ export function generateMockInfoUnit(): InformationUnit {
     subCategory: null,
     refObjectId: null,
     accounting: {
+      dueDate: null,
       partnerAccountingNumber: null,
       serviceType: null,
       serviceDateStart: null,

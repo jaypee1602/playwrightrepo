@@ -40,6 +40,7 @@ export class FormService {
     return this.fb.group({
       invoiceNumber: [null],
       accounting: this.fb.group({
+        dueDate: [null, Validators.required],
         documentDate: [null, Validators.required],
         preliminaryVatReturnDate: this.fb.group({
           year: [null, Validators.required],
