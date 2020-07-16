@@ -21,7 +21,8 @@ import {
   InformationUnitComment,
   UserRights,
   CostCenter,
-  CostCentersData
+  CostCentersData,
+  PaymentAccount
 } from '@app/core/models';
 
 @Injectable({
@@ -358,7 +359,7 @@ export class ApiService {
   getPaymentAccountsOfRefObject(refObjectId) {
     const params = new HttpParams().append('refObjectId', refObjectId);
     return this.http.get<any>(environment.api.bankAccountsApi, {params}).pipe(
-      map((data: any) => data.paymentAccounts)
+      map((data: {bankAccounts: PaymentAccount[]}) => data.bankAccounts)
     );
   }
 
