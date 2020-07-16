@@ -299,6 +299,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       const {
         currency,
         documentDate,
+        dueDate,
         preliminaryVatReturnDate,
         serviceDateStart,
         serviceDateEnd
@@ -307,6 +308,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         currency,
         preliminaryVatReturnDate: this.formService.getPreliminaryVatReturnDate(preliminaryVatReturnDate),
         documentDate: this.formatDate(documentDate),
+        dueDate: this.formatDate(dueDate),
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd)
       };
