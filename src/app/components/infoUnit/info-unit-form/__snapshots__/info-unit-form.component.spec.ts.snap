@@ -27,7 +27,6 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   isMultipleForm="false"
   isPaid="false"
   isPartnerNameExist="false"
-  isPartners={[Function Boolean]}
   onChangePartnerName={[Function EventEmitter]}
   onSelectRefObject={[Function EventEmitter]}
   partnerPanelState="false"

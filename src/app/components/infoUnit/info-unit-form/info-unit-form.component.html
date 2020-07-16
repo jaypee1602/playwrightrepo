@@ -101,7 +101,7 @@
           <button *ngIf="formGroup100.controls.category.value" mat-icon-button (click)="addNewPartner()" matTooltip="Neu hinzufügen">
             <mat-icon>add</mat-icon>
           </button>
-          <button *ngIf="!formGroup100.controls.category.value" mat-icon-button (click)="highlightCategory()" matTooltip="Neu hinzufügen">
+          <button *ngIf="!formGroup100.controls.category.value" mat-icon-button (click)="highlightRequiredFields()" matTooltip="Neu hinzufügen">
             <mat-icon>add</mat-icon>
           </button>
         </div>
