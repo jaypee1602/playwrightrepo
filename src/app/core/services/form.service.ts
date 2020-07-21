@@ -13,7 +13,7 @@ export class FormService {
     private utils: UtilsService
   ) { }
 
-  getPaymentPosition() {
+  getPaymentPosition(schedulerMode?: boolean) {
     return this.fb.group({
       id: [null],
       konto: [null, Validators.required],
@@ -27,32 +27,49 @@ export class FormService {
       bookingNote1: [null],
       bookingNote2: [null],
       preliminaryVatReturnDate: this.fb.group({
-        year: [null, Validators.required],
-        month: [null, Validators.required]
+        year: [null, schedulerMode ? null : Validators.required],
+        month: [null, schedulerMode ? null : Validators.required]
       }),
-      serviceDateStart: [null, Validators.required],
+      serviceDateStart: [null, schedulerMode ? null : Validators.required],
       serviceDateEnd: [null],
       isAdvanced: [false], // added for handling 'advanced' position fields
     });
   }
 
-  getBlankDetailsForm(noStartDate?: boolean) {
+  getBlankDetailsForm(schedulerMode?: boolean) {
     return this.fb.group({
       invoiceNumber: [null],
       accounting: this.fb.group({
-        dueDate: [null, Validators.required],
-        documentDate: [null, Validators.required],
+        dueDate: [null, schedulerMode ? null : Validators.required],
+        documentDate: [null, schedulerMode ? null : Validators.required],
         preliminaryVatReturnDate: this.fb.group({
-          year: [null, Validators.required],
-          month: [null, Validators.required]
+          year: [null, schedulerMode ? null : Validators.required],
+          month: [null, schedulerMode ? null : Validators.required]
         }),
-        serviceDateStart: [null, noStartDate ? null : Validators.required],
+        serviceDateStart: [null, schedulerMode ? null : Validators.required],
         serviceDateEnd: [null],
         currency: ['EUR', Validators.required],
       }),
       positions: this.fb.array([
-        this.getPaymentPosition()
+        this.getPaymentPosition(schedulerMode)
       ])
+    });
+  }
+
+  getBlankDetailsAccounting(schedulerMode?: boolean) {
+    return this.fb.group({
+      invoiceNumber: [null],
+      accounting: this.fb.group({
+        documentDate: [null, Validators.required],
+        dueDate: [null, schedulerMode ? null : Validators.required],
+        preliminaryVatReturnDate: this.fb.group({
+          year: [null, Validators.required],
+          month: [null, Validators.required]
+        }),
+        serviceDateStart: [null, schedulerMode ? null : Validators.required],
+        serviceDateEnd: [null],
+        currency: ['EUR', Validators.required],
+      })
     });
   }
 
@@ -96,17 +113,17 @@ export class FormService {
     });
   }
 
-  setAccountingData(journalEntries, detailsFormGroup: FormGroup) {
+  setAccountingData(journalEntries, detailsFormGroup: FormGroup, schedulerMode?: boolean) {
     const linesFormArray = detailsFormGroup.get('positions') as FormArray;
     if (!(journalEntries && journalEntries.length)) {
       linesFormArray.controls = [];
-      linesFormArray.push(this.getPaymentPosition());
+      linesFormArray.push(this.getPaymentPosition(schedulerMode));
       return;
     }
 
     linesFormArray.controls = [];
     journalEntries.forEach((item, i) => {
-      linesFormArray.push(this.getPaymentPosition());
+      linesFormArray.push(this.getPaymentPosition(schedulerMode));
       item.debitPositions = item.debitPositions || [{}];
       item.creditPositions = item.creditPositions || [{}];
       const target = {
