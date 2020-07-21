@@ -101,6 +101,14 @@ export class UtilsService {
       return moment(dateString, 'YYYY-MM-DDTHH:mm:ssZ').format('YYYY-MM-DD');
     }
   }
+  /**
+   * Converts a date string formatted as YYYY-MM-DD to YYYY-MM
+   * @param dateString - YYYY-MM-DD date string
+   */
+  dateOnlyStringToYearAndMonth(dateString: string): string {
+    const asArray = dateString.split('-');
+    return `${asArray[0]}-${asArray[1]}`;
+  }
 
   /**
    * Converts a date to the string representation and sets time and zone to zero
@@ -142,7 +150,7 @@ export class UtilsService {
   }
 
   /**
-   * Returns Date for the beggining of the current year
+   * Returns Date for the beginning of the current year
    */
   startOfYear(): Date {
     return moment().startOf('day').startOf('year').toDate();

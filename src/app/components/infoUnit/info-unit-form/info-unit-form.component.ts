@@ -8,7 +8,17 @@ import {getCostCenters1byRefObjectId, getCostCenters2byRefObjectId} from '@app/c
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService} from '@app/core/services';
-import {Account, InformationUnit, PaymentAccount, Partner, PartnerType, CashBook, CostCenter, User} from '@app/core/models';
+import {
+  Account,
+  InformationUnit,
+  PaymentAccount,
+  Partner,
+  PartnerType,
+  CashBook,
+  CostCenter,
+  User,
+  JournalEntryAccounting
+} from '@app/core/models';
 import {CATEGORIES_LABELS} from '@app/constants';
 
 @Component({
@@ -22,10 +32,14 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   _users: User[] = [];
   processingUsers: User[] = [];
   isMultipleForm = false;
+
   formGroup: FormGroup;
+  formGroupDetailsDates: FormGroup;
   formGroup100: FormGroup;
   formGroup150: FormGroup;
   formGroup200: FormGroup;
+
+  accountingData: JournalEntryAccounting;
   costCenters1: CostCenter[];
   costCenters2: CostCenter[];
   cost1 = null;
@@ -138,11 +152,22 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.formGroup100 = this.formService.getBlankForm100();
     this.formGroup150 = this.formService.getBlankForm150();
     this.formGroup200 = this.formService.getBlankDetailsForm();
+    this.formGroupDetailsDates = this.formService.getBlankDetailsAccounting();
 
     this.formChanged = false;
     this.form100IsChanged = false;
     this.form150IsChanged = false;
     this.form200IsChanged = false;
+
+    const accountingSubscription = this.formAccounting.valueChanges
+      .subscribe((value: JournalEntryAccounting) => {
+        if (value) {
+          this.accountingData = {...value};
+          if (value.preliminaryVatReturnDate) {
+            this.accountingData.preliminaryVatReturnDate = {...value.preliminaryVatReturnDate};
+          }
+        }
+      });
 
     const formGroup100Subscription = this.formGroup100.valueChanges
       .subscribe(this.handleFormsChanges);
@@ -152,6 +177,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       .subscribe(this.handleFormsChanges);
 
     this.subscription
+      .add(accountingSubscription)
       .add(formGroup100Subscription)
       .add(formGroup150Subscription)
       .add(formGroup200Subscription);
@@ -162,7 +188,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   get formAccounting() {
-    return this.formGroup200.get('accounting') as FormGroup;
+    return this.formGroupDetailsDates.get('accounting') as FormGroup;
   }
 
   private detectCommonRefObjects(iuArray: InformationUnit[] = []) {
@@ -177,7 +203,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }, iuArray[0].category);
   }
 
-  private detectCommonPartnerId(iuArray: InformationUnit[] = []) {
+  private detectCommonPartnerId(iuArray: InformationUnit[] = []): number {
     const infoUnitsCopy = iuArray.map(infoUnit => {
       return {...infoUnit};
     });
@@ -230,6 +256,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       infoUnit.accounting.preliminaryVatReturnDate =
         this.formService.setPreliminaryVatReturnDate(infoUnit.accounting.preliminaryVatReturnDate);
       this.formGroup200.patchValue(infoUnit);
+      this.formGroupDetailsDates.patchValue(infoUnit);
     }
     this.selectedCategoryName = infoUnit.category;
     this.selectedRefObjectId = infoUnit.refObjectId;
@@ -239,7 +266,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   updateFormOnMultipleSelection(infoUnits) {
     const refObjectId = this.detectCommonRefObjects(infoUnits);
     const category = this.detectCommonCategory(infoUnits);
-    let partnerId;
+    let partnerId: number;
     if (category) {
       partnerId = this.detectCommonPartnerId(infoUnits);
     }
@@ -464,10 +491,15 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   handlePaymentScheduleUpdate(scheduledPayments) {
     const { id } = this._infoUnit;
+    const accounting = this.formAccounting.value;
+    const { year, month } = accounting.preliminaryVatReturnDate;
+    accounting.preliminaryVatReturnDate = `${year}-${month}`;
 
     this.infoUnitService.save({
       id,
-      scheduledPayments
+      scheduledPayments,
+      accounting,
+      status: 200
     });
   }
 
@@ -498,6 +530,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => {
       this.isDetailsPanelDisabled = state === 'disable';
+      this.formAccounting[state]();
       this.formGroup200[state]();
     }, 100);
   }

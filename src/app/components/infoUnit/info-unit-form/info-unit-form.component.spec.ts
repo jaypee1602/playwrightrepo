@@ -13,6 +13,7 @@ import {RouterModule} from '@angular/router';
 import {APP_BASE_HREF} from '@angular/common';
 import {PaymentSchedulerFormModule} from '@app/components/forms/payment-scheduler-form/payment-scheduler-form.module';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import {DetailsRegistrationDatesModule} from '@app/components/forms/details-registration-dates/details-registration-dates.module';
 
 describe('InfoUnitFormComponent', () => {
   const createComponent = createComponentFactory({
@@ -32,6 +33,7 @@ describe('InfoUnitFormComponent', () => {
       RouterModule.forRoot([]),
       PreRegistrationFormModule,
       PartnersSelectModule,
+      DetailsRegistrationDatesModule,
       ReactiveFormsModule
     ],
     providers: [

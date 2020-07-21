@@ -3,7 +3,7 @@ import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {DATE_FORMATS} from '@app/constants';
 import { RRule } from 'rrule';
-import {PaymentSchedule, Account, Partner, CostCenter} from '@app/core/models';
+import {PaymentSchedule, Account, Partner, CostCenter, JournalEntryAccounting} from '@app/core/models';
 import {UtilsService} from '@app/core/services';
 import {FormGroup} from '@angular/forms';
 import {FormService} from '@app/core/services';
@@ -98,10 +98,9 @@ export class PaymentSchedulerFormComponent implements OnInit {
     });
 
     this._preliminaryVatReturnDate = preliminaryVatReturnDate;
-
     this.formService.setAccountingData([{
       ...this.newPositionsFormGroup.value,
-    }], this.newPositionsFormGroup);
+    }], this.newPositionsFormGroup, true);
   }
 
   @Input() set documentDate(documentDate: any) {
@@ -115,13 +114,21 @@ export class PaymentSchedulerFormComponent implements OnInit {
   @Input()
   set scheduledArray(scheduledPayments: PaymentSchedule[]) {
     if (scheduledPayments !== this.scheduledPayments) {
-      this.scheduledPayments = scheduledPayments;
+      this.scheduledPayments = scheduledPayments.map(schedule => {
+        return { ...schedule, journalEntries: schedule.journalEntries.map(entry => {
+          return {...entry, preliminaryVatReturnDate: this.getPreliminaryDateByExecutionDate(schedule.executionDateTime)};
+        })};
+      });
+
       // timeout is used to prevent the "expression has changed" error
       setTimeout(() => {
         this.scheduledModeToggled.emit(!!(scheduledPayments && scheduledPayments.length));
       }, 10);
     }
   }
+
+  @Input()
+  accountingData: JournalEntryAccounting;
 
   @Input()
   partner: Partner;
@@ -204,19 +211,24 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
     scheduledPayments.forEach((item, index) => {
       item.journalEntries.forEach(entry => {
+        const serviceDateStart = this.utilsService.fullDateStringToDateOnly(item.executionDateTime);
+        entry.serviceDateStart = serviceDateStart;
+
         const evaluateDates = position => {
-          position.serviceDateStart = this.utilsService.stringToDateOnly(item.executionDateTime);
+          position.serviceDateStart = serviceDateStart;
           if (!this.endDateMode) {
             if (index < scheduledPayments.length - 1) {
-              position.serviceDateEnd = this.utilsService.stringToDateOnly(scheduledPayments[index + 1].executionDateTime);
+              position.serviceDateEnd = this.utilsService.fullDateStringToDateOnly(scheduledPayments[index + 1].executionDateTime);
             }
           } else {
-            position.serviceDateEnd = this.utilsService.stringToDateOnly(this.utilsService.stringifyDate(this.endDate));
+            position.serviceDateEnd = this.utilsService.fullDateStringToDateOnly(this.utilsService.stringifyDate(this.endDate));
           }
         };
 
         entry.creditPositions.forEach(evaluateDates);
         entry.debitPositions.forEach(evaluateDates);
+        // setting preliminaryVatReturnDate to the schedule's executionDateTime
+        entry.preliminaryVatReturnDate = this.getPreliminaryDateByExecutionDate(item.executionDateTime);
       });
     });
 
@@ -224,7 +236,20 @@ export class PaymentSchedulerFormComponent implements OnInit {
     if (!this.endDateMode) {
       scheduledPayments.pop();
     }
-    this.paymentScheduled.emit(scheduledPayments);
+
+    const target = scheduledPayments.map(item => this.utilsService.removeEmptyFieldsFromObject(item) as PaymentSchedule)
+    this.paymentScheduled.emit(target);
+  }
+
+  private getPreliminaryDateByExecutionDate(dateString: string) {
+    return this.utilsService.dateOnlyStringToYearAndMonth(
+      this.utilsService.fullDateStringToDateOnly(dateString)
+    );
+  }
+
+  // we need to use it to remove all extra fields provided byu schedule-grid from PaymentSchedule objects
+  private scheduleItemSanitizer({ id, journalEntries, executionDateTime }): PaymentSchedule {
+    return { id, journalEntries, executionDateTime };
   }
 
   removeSchedule() {
@@ -234,7 +259,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   handleUpdateScheduleItem(item) {
     const index = this.scheduledPayments.findIndex(scheduled => scheduled.journalEntries[0].id === item.journalEntries[0].id);
-    const newArray = [...this.scheduledPayments];
+    const newArray = this.scheduledPayments.map(this.scheduleItemSanitizer);
     newArray[index] = item;
     this.paymentScheduled.emit(newArray);
   }
@@ -254,5 +279,6 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   handleScheduledPaymentDelete(scheduledPayment: PaymentSchedule) {
     this.scheduledPayments = this.scheduledPayments.filter(payment => payment !== scheduledPayment);
+    this.paymentScheduled.emit(this.scheduledPayments.map(this.scheduleItemSanitizer));
   }
 }

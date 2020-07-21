@@ -53,7 +53,8 @@ export class InfoUnitService {
     if (status === 200 && ((journalEntries.isFormChanged && (infoUnit.refObjectId === journalEntries.value[0].refObjectId)) ||
       (infoUnit.refObjectId !== journalEntries.value[0].refObjectId))) {
 
-      const filteredJournalEntries = journalEntries.value.filter(item => item.debitPositions[0].bookingAccountId && item.debitPositions[0].amount);
+      const filteredJournalEntries = journalEntries.value.filter(item =>
+        item.debitPositions[0].bookingAccountId && item.debitPositions[0].amount);
       filteredJournalEntries.forEach(item => {
         item.creditPositions[0].bookingAccountId = partner && partner.bookingAccountId;
         item.refObjectId = infoUnit.refObjectId;

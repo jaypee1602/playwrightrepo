@@ -18,6 +18,7 @@ import {InfoUnitForwardModule} from '@app/components/infoUnit/info-unit-forward/
 import {PreRegistrationFormModule} from '@app/components/forms/pre-registration-form/pre-registration-form.module';
 import {PaymentSchedulerFormModule} from '@app/components/forms/payment-scheduler-form/payment-scheduler-form.module';
 import {DetailsRegistrationFormModule} from '@app/components/forms/details-registration-form/details-registration-form.module';
+import {DetailsRegistrationDatesModule} from '@app/components/forms/details-registration-dates/details-registration-dates.module';
 import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
 import {PartnerFieldsModule} from '@app/components/forms/partner-fields/partner-fields.module';
 import {InfoUnitStatusStepperModule} from '@app/components/infoUnit/info-unit-status-stepper/info-unit-status-stepper.module';
@@ -49,6 +50,7 @@ import {RouterModule} from '@angular/router';
     PartnersSelectModule,
     PartnerFieldsModule,
     PaymentSchedulerFormModule,
+    DetailsRegistrationDatesModule,
     InfoUnitStatusStepperModule
   ],
   exports: [

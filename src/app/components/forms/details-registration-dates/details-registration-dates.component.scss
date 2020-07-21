@@ -1,0 +1,31 @@
+:host {
+  display: block;
+  margin-bottom: 30px;
+
+  .mat-divider {
+    margin: 20px 0;
+    border-top-width: 2px;
+    border-top-color: #b0b2b5;
+  }
+
+  .disabled {
+    color: rgba(0, 0, 0, 0.54);
+  }
+
+  .icon-btn  {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    line-height: 0;
+    .mat-icon {
+      font-size: 18px;
+      line-height: 18px;
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .divider-mt {
+    margin-top: 28px;
+  }
+}
