@@ -3,7 +3,7 @@ import {FormArray, FormGroup} from '@angular/forms';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {Subscription} from 'rxjs';
-import {Account, CostCenter} from '@app/core/models';
+import {Account, CostCenter, JournalEntryAccounting} from '@app/core/models';
 import {DATE_FORMATS} from '@app/constants';
 import {FormService} from '@app/core/services';
 
@@ -18,8 +18,7 @@ import {FormService} from '@app/core/services';
 })
 export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
 
-  minDate: Date;
-  maxDate: Date;
+  isDisabled = false;
 
   summ = {
     netto: 0,
@@ -45,24 +44,6 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
 
       this.disableFirstPositionUstAmount();
 
-      const accountingSubscription = this.formAccounting.valueChanges
-        .subscribe(value => {
-          const {serviceDateStart, serviceDateEnd} = value;
-          const {year, month} = value && value.preliminaryVatReturnDate;
-          if (year) {
-            this.prefillValue('preliminaryVatReturnDate', year, 'year');
-          }
-          if (month) {
-            this.prefillValue('preliminaryVatReturnDate', month, 'month');
-          }
-          if (serviceDateStart) {
-            this.prefillValue('serviceDateStart', serviceDateStart);
-          }
-          if (serviceDateEnd) {
-            this.prefillValue('serviceDateEnd', serviceDateEnd);
-          }
-        });
-
       const positionsSubscription = this.formPositions.valueChanges
         .subscribe(() => {
           this.summ = this.formPositions.getRawValue().reduce((initSumm, {netto, ust}) => {
@@ -74,9 +55,8 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
             return summ;
           }, {netto: 0, ust: 0});
         });
-      this.subscription.add(accountingSubscription).add(positionsSubscription);
+      this.subscription.add(positionsSubscription);
     }
-    this.clearDates();
   }
 
   @Input() costCenters1: CostCenter[] = [];
@@ -108,10 +88,41 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
     }
   }
 
+  @Input() set accountingData(accounting: JournalEntryAccounting) {
+      if (!accounting) {
+        return;
+      }
+
+      const {serviceDateStart, serviceDateEnd} = accounting;
+      const {year, month} = accounting && accounting.preliminaryVatReturnDate;
+      if (year) {
+        this.prefillValue('preliminaryVatReturnDate', year, 'year', true);
+      }
+      if (month) {
+        this.prefillValue('preliminaryVatReturnDate', month, 'month', true);
+      }
+      if (serviceDateStart) {
+        this.prefillValue('serviceDateStart', serviceDateStart, '', true);
+      }
+      if (serviceDateEnd) {
+        this.prefillValue('serviceDateEnd', serviceDateEnd, '', true);
+      }
+  }
+
   @Input() taxAccounts: Account[];
   @Input() isLoading: boolean;
-  @Input() disabled: boolean;
-  @Input() positionsOnly = false;
+
+
+  @Input() set disabled(disabled: boolean) {
+    this.isDisabled = disabled;
+    if (this._formGroup) {
+      if (disabled) {
+        this._formGroup.disable();
+      } else {
+        this._formGroup.enable();
+      }
+    }
+  }
 
   @Output() onDeleteJournalEntry = new EventEmitter<number>();
   @Output() onChangeNetto = new EventEmitter<number>();
@@ -206,25 +217,13 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
     this.handleUstState(account, index);
   }
 
-  changeDocumentDate(value) {
-    if (!this.minDate && !(this.maxDate && this.maxDate < value)) {
-      this.minDate = value;
-      this.formAccounting.controls.serviceDateStart.patchValue(value);
-    }
-  }
-
-  prefillValue(name, value, subName?) {
+  prefillValue(name, value, subName?, force = false) {
     this.formPositions.controls.forEach((item, index) => {
       const positionItem = subName ? this.formPositions.at(index).get([name]).get([subName]) : this.formPositions.at(index).get([name]);
-      if (!positionItem.value) {
+      if (!positionItem.value || force) {
         positionItem.patchValue(value);
       }
     });
-  }
-
-  clearDates() {
-    this.minDate = null;
-    this.maxDate = null;
   }
 
   handleUstState(account, index) {
