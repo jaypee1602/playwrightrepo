@@ -4,6 +4,7 @@ import {catchError, map, switchMap} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {ApiService} from '@app/core/services/api.service';
 import {CashBooksActions} from './cashBooks.actions';
+import {RefObjActions} from '@app/core/entities/refObjects';
 
 @Injectable()
 export class CashBooksEffects {
@@ -20,6 +21,11 @@ export class CashBooksEffects {
     switchMap(({cashBook}) => this.apiService.upsertCashBook(cashBook)),
     map(cashBook => CashBooksActions.UpsertCashBookSuccess({cashBook})),
     catchError(error => of(CashBooksActions.UpsertCashBookFail({error})))
+  ));
+
+  loadAccountsAfterAction$ = createEffect(() => this.actions$.pipe(
+    ofType(CashBooksActions.UpsertCashBookSuccess),
+    map(({cashBook}) => RefObjActions.loadBookingAccounts({refObjectId: cashBook.refObjectId}))
   ));
 
   constructor(

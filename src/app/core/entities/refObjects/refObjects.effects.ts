@@ -50,6 +50,22 @@ export class RefObjEffects {
     catchError(error => of(RefObjActions.RefObjLoadFail({error}))))
   );
 
+  initLoadCommonBookingAccounts$ = createEffect(() => this.actions$.pipe(
+    ofType(RefObjActions.initLoadCommonAccounts),
+    mergeMap(() => this.apiService.getCommonBookingAccounts().pipe(
+      map(({accounts}) => RefObjActions.initLoadCommonAccountsSuccess({accounts})),
+      catchError(error => of(RefObjActions.initLoadCommonAccountsFail({error}))),
+    )),
+  ));
+
+  loadCommonBookingAccounts$ = createEffect(() => this.actions$.pipe(
+    ofType(RefObjActions.loadCommonAccounts),
+    mergeMap(() => this.apiService.getCommonBookingAccounts().pipe(
+      map(({accounts}) => RefObjActions.loadCommonAccountsSuccess({accounts})),
+      catchError(error => of(RefObjActions.loadCommonAccountsFail({error}))),
+    )),
+  ));
+
   getBookingAccountsByRefObjectId$ = createEffect(() => this.actions$.pipe(
     ofType(RefObjActions.loadBookingAccounts),
     mergeMap(({refObjectId}) => this.apiService.getAccountsByRefObjectId(refObjectId).pipe(

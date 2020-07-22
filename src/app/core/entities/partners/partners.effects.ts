@@ -4,6 +4,7 @@ import {catchError, flatMap, map, mergeMap, switchMap} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {ApiService} from '@app/core/services/api.service';
 import {PartnersActions} from './partners.actions';
+import {RefObjActions} from '@app/core/entities/refObjects';
 
 @Injectable()
 export class PartnersEffects {
@@ -29,6 +30,11 @@ export class PartnersEffects {
       map(() => PartnersActions.DeletePartnerSuccess({id, successMessage: 'Partner removed successfully'})),
       catchError(error => of(PartnersActions.DeletePartnerFail({error})))
     ))
+  ));
+
+  loadCommonAccountsAfterActions$ = createEffect(() => this.actions$.pipe(
+    ofType(PartnersActions.UpsertPartnerSuccess, PartnersActions.DeletePartnerSuccess),
+    map(() => RefObjActions.loadCommonAccounts())
   ));
 
   constructor(

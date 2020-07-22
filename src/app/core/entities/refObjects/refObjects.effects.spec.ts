@@ -43,6 +43,7 @@ describe('RefObjEffects', () => {
             createRefObject: jest.fn(),
             deleteRefObject: jest.fn(),
             updateRefObject: jest.fn(),
+            getAccountsByRefObjectId: jest.fn(),
           },
         },
         {

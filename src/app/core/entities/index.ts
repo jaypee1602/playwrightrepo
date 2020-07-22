@@ -74,9 +74,6 @@ export const getEntityState = createFeatureSelector<EntityState>('entity');
 
 // --- Categories ---
 export const getCategoriesState = createSelector(getEntityState, (state: EntityState) => state.categories);
-
-export const getCategoriesIds = createSelector(getCategoriesState, CategoriesSelectors.selectIds);
-export const getCategoriesEntities = createSelector(getCategoriesState, CategoriesSelectors.selectEntities);
 export const getCategoriesAll = createSelector(getCategoriesState, CategoriesSelectors.selectAll);
 
 
@@ -90,17 +87,29 @@ export const getRefObjectsAccountsLoading = createSelector(getRefObjectsState, s
 export const getRefObjectsTree = createSelector(getRefObjectsState, getRefObjectsRootId,
   (state, rootId) => tree(state.entities, rootId)
 );
+export const getCommonAccounts = createSelector(getRefObjectsState, state => state.commonAccounts);
+export const getTaxAccounts = createSelector(getRefObjectsState, state => state.taxAccounts);
 export const getRefObjectById = createSelector(getRefObjectsAll,
   (refObjects, {id}) => refObjects.find(refObject => refObject.id === id)
 );
 export const getBookingAccounts = createSelector(
-  (state, {id}) => getRefObjectById(state, {id}),
-  state => state && state.bookingAccounts ? state.bookingAccounts : []
+  (state, {id}) => getRefObjectById(state, {id}), getCommonAccounts, (refObject, commonAccounts) =>
+    refObject && commonAccounts && refObject.bookingAccounts ? handleAccounts(refObject.bookingAccounts, commonAccounts) : []
 );
-export const getTaxAccounts = createSelector(
-  (state, {id}) => getRefObjectById(state, {id}),
-  state => state && state.taxAccounts ? state.taxAccounts : []
-);
+
+function handleAccounts(bookingAccounts, commonAccounts) {
+  return [...bookingAccounts, ...commonAccounts].sort((a, b) => {
+    const nameA = a.name.toUpperCase();
+    const nameB = b.name.toUpperCase();
+    if (nameA < nameB) {
+      return -1;
+    }
+    if (nameA > nameB) {
+      return 1;
+    }
+    return 0;
+  });
+}
 
 function tree(entities, id) {
   const node = entities[id];
@@ -123,17 +132,10 @@ export const getAccountTotalsByRefObjectId = createSelector(getAccountTotals,
 // --- InfoUnits ---
 export const getInfoUnitsState = createSelector(getEntityState, (state: EntityState) => state.infoUnits);
 
-export const getInfoUnitsIds = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectIds);
 export const getInfoUnitsEntities = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectEntities);
 export const getInfoUnitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
 export const getInfoUnitsByStatusRange = createSelector(getInfoUnitsAll,
   (infoUnits, range) => infoUnits.filter(infoUnit => infoUnit.status >= range.min && infoUnit.status <= range.max)
-);
-export const getInfoUnitById = createSelector(getInfoUnitsAll,
-  (infoUnits, id) => {
-  console.log('id', id);
-  return infoUnits.find(infoUnit => infoUnit.id === id)
-  }
 );
 export const getInfoUnitIsBumped = createSelector(getInfoUnitsState, state => state.isBumped);
 
