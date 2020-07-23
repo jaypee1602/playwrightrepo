@@ -80,6 +80,7 @@
                     [formGroup]="bookingFormGroup"
                     [isLoading]="isLoading"
                     [accounts]="accounts"
+                    [filterAccountId]="bookingFormGroup.controls.gegenKonto.value"
                     fieldName="konto"
                     label="Konto*">
                   </do-accounts-select>
@@ -97,6 +98,7 @@
                     [formGroup]="bookingFormGroup"
                     [isLoading]="isLoading"
                     [accounts]="accounts"
+                    [filterAccountId]="bookingFormGroup.controls.konto.value"
                     fieldName="gegenKonto"
                     label="Gegenkonto*">
                   </do-accounts-select>
