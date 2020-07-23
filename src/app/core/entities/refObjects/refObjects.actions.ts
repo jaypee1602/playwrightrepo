@@ -80,6 +80,39 @@ export const loadBookingAccountsFail = createAction(
   props<{ error: any }>()
 );
 
+export const batchBookingAccountsLoad = createAction(
+  '[RefObjects API] Start Fetching Specific Booking Accounts',
+  props<{ refObjects: RefObject[] }>()
+);
+
+export const initLoadCommonAccounts = createAction(
+  '[RefObjects API] Init Fetch Common Booking Accounts',
+);
+
+export const initLoadCommonAccountsSuccess = createAction(
+  '[RefObjects API] Init Fetch Common Booking Accounts Successfully',
+  props<{ accounts: Account[] }>()
+);
+
+export const initLoadCommonAccountsFail = createAction(
+  '[RefObjects API] Init Fetch Common Booking Accounts Failed',
+  props<{ error: any }>()
+);
+
+export const loadCommonAccounts = createAction(
+  '[RefObjects API] Fetch Common Booking Accounts',
+);
+
+export const loadCommonAccountsSuccess = createAction(
+  '[RefObjects API] Fetch Common Booking Accounts Successfully',
+  props<{ accounts: Account[] }>()
+);
+
+export const loadCommonAccountsFail = createAction(
+  '[RefObjects API] Fetch Common Booking Accounts Failed',
+  props<{ error: any }>()
+);
+
 export const loadBookingAccountsTotals = createAction(
   '[RefObjects API] Fetch Booking Accounts Totals',
   props<{ refObjectId: number, startDate: string; endDate: string; }>()
@@ -115,6 +148,13 @@ export const RefObjLoadAfterBatchSaving = createAction(
 );
 
 export const RefObjActions = {
+  batchBookingAccountsLoad,
+  initLoadCommonAccounts,
+  initLoadCommonAccountsSuccess,
+  initLoadCommonAccountsFail,
+  loadCommonAccounts,
+  loadCommonAccountsSuccess,
+  loadCommonAccountsFail,
   loadBookingAccounts,
   loadBookingAccountsSuccess,
   loadBookingAccountsFail,

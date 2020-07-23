@@ -345,7 +345,13 @@ export class ApiService {
   }
 
   getAccountsByRefObjectId(refObjectId: number) {
-    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem/all`).pipe(
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem/refObjectAccounts`).pipe(
+      map((data: { accounts: Account[] }) => data)
+    );
+  }
+
+  getCommonBookingAccounts() {
+    return this.http.get(`${environment.api.refObjectsApi}/accountingSystem/commonAccounts`).pipe(
       map((data: { accounts: Account[] }) => data)
     );
   }
