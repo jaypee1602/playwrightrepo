@@ -1,4 +1,4 @@
-<div class="row full-height">
+<div *ngIf="!(userSettingsIsLoading$ | async)" class="row full-height">
   <div class="col-sm-12 col-md-12 col-lg-12 column">
     <div class="column-head">
       <h4>Dashboard</h4>
@@ -30,9 +30,9 @@
         (dndMoved)="onDragged(item)"
         [ngClass]="{
           'widget-wrapper': true,
-          'col-sm-12 col-md-9 col-lg-9': item.size === 3,
-          'col-sm-12 col-md-6 col-lg-6': item.size === 2,
-          'col-sm-12 col-md-3 col-lg-3': item.size === 1
+          'col-sm-12 col-md-9 col-lg-9': item.width === 3,
+          'col-sm-12 col-md-6 col-lg-6': item.width === 2,
+          'col-sm-12 col-md-3 col-lg-3': item.width === 1
         }"
         mwlResizable
         [enableGhostResize]="false"
@@ -40,7 +40,7 @@
         [resizeSnapGrid]="{ left: 50, right: 50 }"
         (resizeEnd)="onResizeEnd($event)"
       >
-        <do-widgets-selector [type]="item.type" (onRemoveWidget)="onRemoveWidget(item.type, item.size, i)">
+        <do-widgets-selector [type]="item.type" (onRemoveWidget)="onRemoveWidget(item.type, item.width, i)">
           <ng-container *ngIf="draggingIsAllowed">
             <div
               class="resize-handle-left resize-handle"

@@ -1,6 +1,6 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Observable, Subscription} from 'rxjs';
-import {RefObject} from '@app/core/models';
+import {RefObject, UserSettings} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {getRefObjectsAll, getRefObjectsTree} from '@app/core/entities';
@@ -10,12 +10,13 @@ import {ResizeEvent} from 'angular-resizable-element';
 import {polyfill} from 'mobile-drag-drop';
 // optional import of scroll behaviour
 import {scrollBehaviourDragImageTranslateOverride} from 'mobile-drag-drop/scroll-behaviour';
-import {enableDebugTools} from '@angular/platform-browser';
 import {NotificationService} from '@app/core/services';
+import * as UserActions from '@app/core/store/user/user.actions';
+import {getUserSettingsIsLoading, getUserSettings} from '@app/core/store/user/user.selectors';
 
 declare interface WidgetDescriptor {
   type: string;
-  size: number;
+  width: number;
   disabled?: boolean;
 }
 
@@ -27,20 +28,25 @@ declare interface WidgetDescriptor {
 export class DashboardComponent implements OnInit, OnDestroy {
 
   refObject$: Observable<RefObject>;
+  userSettingsIsLoading$: Observable<boolean>;
   chartData: any;
   refObjects: any;
 
-  widgetsList = [
-    {size: 1, type: 'taskManager'},
-    {size: 1, type: 'organigram'},
-    {size: 2, type: 'overviewChart'},
-    {size: 1, type: 'paymentAccountsSum'},
-    {size: 1, type: 'openPositions'},
-    {size: 1, type: 'guv'},
-    {size: 1, type: 'bankBalance'},
-    {size: 1, type: 'transactionsWidget'},
-    {size: 1, type: 'liquidity'},
+  widgetsList: WidgetDescriptor[] = [];
+
+  private defaultWidgetsList = [
+    {width: 1, type: 'taskManager'},
+    {width: 1, type: 'organigram'},
+    {width: 2, type: 'overviewChart'},
+    {width: 1, type: 'paymentAccountsSum'},
+    {width: 1, type: 'openPositions'},
+    {width: 1, type: 'guv'},
+    {width: 1, type: 'bankBalance'},
+    {width: 1, type: 'transactionsWidget'},
+    {width: 1, type: 'liquidity'},
   ];
+
+  private userSettings: UserSettings = null;
 
   layout = {
     container: 'row',
@@ -59,14 +65,35 @@ export class DashboardComponent implements OnInit, OnDestroy {
     private notificationService: NotificationService
   ) {
     this.refObject$ = this.store.select(getRefObjectsTree);
-    this.store.select(getRefObjectsAll).subscribe(refList => {
+    this.userSettingsIsLoading$ = this.store.select(getUserSettingsIsLoading);
+
+    const refObjectSubscription = this.store.select(getRefObjectsAll).subscribe(refList => {
       this.refObjects = refList;
       this.showGraph();
     });
+    const settingsSubscription = this.store.select(getUserSettings).subscribe(userSettings => {
+      if (!userSettings) {
+        return;
+      }
+      if (userSettings.widgets.length) {
+        this.widgetsList = userSettings.widgets
+          .sort((a, b) => a.orderIndex - b.orderIndex)
+          .map(({width, type}) => ({ width, type }));
+      } else {
+        this.widgetsList = this.defaultWidgetsList;
+      }
+      this.userSettings = userSettings;
+    });
+    this.store.dispatch(UserActions.UserSettingsLoad({}));
+
+    this.subscription
+      .add(refObjectSubscription)
+      .add(settingsSubscription);
+
 
     // DnD mobile support
     polyfill({
-      // use this to make use of the scroll behaviour
+      // use this to make use of the scroll behavior
       dragImageTranslateOverride: scrollBehaviourDragImageTranslateOverride
     });
 
@@ -82,6 +109,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
   saveLayout() {
     this.animationEnds = true;
     this.draggingIsAllowed = false;
+    const userSettings = {
+      ...this.userSettings,
+      widgets: this.widgetsList.map(({width, type}, index) => ({ width, type, orderIndex: index }))
+    };
+    this.store.dispatch(UserActions.UserSettingsUpdate({userSettings}));
     setTimeout(() => this.animationEnds = false, 1000);
   }
 
@@ -137,12 +169,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const listElement = this.widgetsList.find(item => item.type === type);
     const difference = this.calculateDifference(event);
 
-    if (difference > 50 && listElement.size < 3) {
-      listElement.size = listElement.size + 1;
+    if (difference > 50 && listElement.width < 3) {
+      listElement.width = listElement.width + 1;
       this.lastResizeDifference = Number(difference);
 
-    } else if (difference < -49 && listElement.size > 1) {
-      listElement.size = listElement.size - 1;
+    } else if (difference < -49 && listElement.width > 1) {
+      listElement.width = listElement.width - 1;
       this.lastResizeDifference = Number(difference);
 
     }
@@ -169,11 +201,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.widgetsList.splice(index, 0, event.data);
   }
 
-  onRemoveWidget(type, size, index) {
+  onRemoveWidget(type, width, index) {
     this.removeWidget(type);
     const notificationSubscription = this.notificationService.openWidgetSnackBar('Widget entfernen').subscribe(({dismissedByAction}) => {
       if (dismissedByAction) {
-        this.restoreWidget(type, size, index);
+        this.restoreWidget(type, width, index);
       }
     });
     this.subscription.add(notificationSubscription);
@@ -183,8 +215,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.widgetsList = this.widgetsList.filter(item => item.type !== type);
   }
 
-  restoreWidget(type, size, index) {
-    this.widgetsList.splice(index, 0, {size, type});
+  restoreWidget(type, width, index) {
+    this.widgetsList.splice(index, 0, {width, type});
   }
 
   ngOnDestroy() {
