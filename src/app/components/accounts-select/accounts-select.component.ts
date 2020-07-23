@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { Account } from '@app/core/models';
 import { FormBuilder, FormGroup } from '@angular/forms';
 
@@ -7,9 +7,10 @@ import { FormBuilder, FormGroup } from '@angular/forms';
   templateUrl: './accounts-select.component.html',
   styleUrls: ['./accounts-select.component.scss']
 })
-export class AccountsSelectComponent implements OnInit {
+export class AccountsSelectComponent implements OnInit, OnChanges {
 
   _accounts: Account[] = [];
+  _initAccounts: Account[] = [];
   _formGroup: FormGroup;
 
   filteredOptions: Account[] = [];
@@ -17,6 +18,7 @@ export class AccountsSelectComponent implements OnInit {
   @Input() set accounts(accounts: Account[]) {
     this._accounts = accounts;
     this.filteredOptions = accounts;
+    this._initAccounts = accounts;
     if (accounts) {
       this.detectSelectedAccount();
       this.filter();
@@ -36,6 +38,7 @@ export class AccountsSelectComponent implements OnInit {
   }
 
   @Input() isLoading: boolean;
+  @Input() filterAccountId: number;
   @Input() disabled: boolean;
   @Input() fieldName: string;
   @Input() label: string;
@@ -70,6 +73,19 @@ export class AccountsSelectComponent implements OnInit {
     this._formGroup = this.fb.group({
       [this.fieldName]: null
     });
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes.filterAccountId && changes.filterAccountId.currentValue) {
+      const filterAccountId = changes.filterAccountId.currentValue;
+      if (this._accounts && this._accounts.length) {
+        this._accounts = this._accounts.filter(item => item.id !== filterAccountId);
+        this.filteredOptions = this.filteredOptions.filter(item => item.id !== filterAccountId);
+      }
+    } else {
+      this._accounts = this._initAccounts;
+      this.filteredOptions = this._initAccounts;
+    }
   }
 
   ngOnInit() { }
