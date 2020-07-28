@@ -60,11 +60,12 @@
     <div class="col-sm-3">
       <do-payment-method-select-container
         (focusout)="onFocusOut.emit()"
+        [selectedValue]="formGroup.controls.paymentAccountId.value"
         (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
         [displayCashBooks]="true"
         [formGroup]="formGroup"
-        [disabled]="!formGroup.controls.paid.value"
-      ></do-payment-method-select-container>
+        [disabled]="!formGroup.controls.paid.value">
+      </do-payment-method-select-container>
     </div>
   </div>
 </div>

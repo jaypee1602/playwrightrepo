@@ -3,7 +3,7 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subject, Subscription} from 'rxjs';
 import {getPaymentsAll} from '@app/core/entities';
-import {Paging, Transaction} from '@app/core/models';
+import {Paging, PaymentAccountObj, Transaction, PaymentAccountType} from '@app/core/models';
 import {PaymentsService} from '@app/core/services';
 import {ActivatedRoute} from '@angular/router';
 import {TransactionsActions} from '@app/core/entities/transactions';
@@ -26,7 +26,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   refObjectId: number;
   currency: string;
   isPayments = true;
-  selectedId: any;
+  selectedValue: PaymentAccountObj | '';
   selectedRefObjectId: string;
   filterTransactionsValues: FilterValues;
   isLoading = false;
@@ -52,7 +52,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     ));
     this.subscription.add(paymentsSubscription);
     this.route.queryParams.subscribe(params => {
-      this.selectedId = +params.accId;
+      this.selectedValue = {type: PaymentAccountType.BANK_ACCOUNT, id: +params.accId};
     });
   }
 
@@ -95,7 +95,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
       this.refObjectId = refObject.id;
       this.filterTransactionsValues = {...{refObjectId: refObject.id}};
       if (this.paymentId) {
-        this.selectedId = this.selectedId === '' ? null : '';
+        this.selectedValue = this.selectedValue === '' ? null : '';
       }
     } else {
       this.filterTransactionsValues = null;
@@ -111,7 +111,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     this.filterTransactionsValues = null;
     // Triggering input change in selects value
     this.selectedRefObjectId = this.selectedRefObjectId === '' ? null : '';
-    this.selectedId = this.selectedId === '' ? null : '';
+    this.selectedValue = this.selectedValue === '' ? null : '';
   }
 
   ngOnDestroy() {
