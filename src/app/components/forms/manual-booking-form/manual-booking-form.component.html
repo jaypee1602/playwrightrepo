@@ -73,7 +73,7 @@
         </div>
         <div class="col-sm-6">
           <div class="row">
-            <div class="col-sm-8">
+            <div class="col-sm-7">
               <div class="row">
                 <div class="col-sm-5 padding-right">
                   <do-accounts-select
@@ -105,26 +105,36 @@
                 </div>
               </div>
             </div>
-            <div class="col-sm-4">
+            <div class="col-sm-5">
               <div class="row">
-                <div *ngIf="!isTesting" class="col-sm-6">
+                <div *ngIf="!isTesting" class="col-sm-4">
                   <mat-form-field class="full-width-field">
                     <mat-label>netto*</mat-label>
                     <do-number-input
                       [decimal]="true"
                       formControlName="netto"
-                    ></do-number-input>
+                      (input)="changeNetto($event.target.value)">
+                    </do-number-input>
                   </mat-form-field>
                 </div>
-                <div class="col-sm-6">
+                <div class="col-sm-4">
                   <mat-form-field class="full-width-field">
                     <mat-label>USt %</mat-label>
-                    <mat-select formControlName="taxBookingAccountId">
+                    <mat-select formControlName="taxBookingAccountId" (selectionChange)="changeTaxRate($event.source.value)">
                       <mat-option [value]="null">keine</mat-option>
-                      <mat-option *ngFor="let tax of _taxAccounts" [value]="tax.id">
+                      <mat-option *ngFor="let tax of taxAccounts" [value]="tax.id">
                         {{tax.label}}
                       </mat-option>
                     </mat-select>
+                  </mat-form-field>
+                </div>
+                <div *ngIf="!isTesting" class="col-sm-4">
+                  <mat-form-field class="full-width-field no-wrap">
+                    <mat-label>USt-Betrag</mat-label>
+                    <do-number-input
+                      [decimal]="true"
+                      formControlName="ustAmount">
+                    </do-number-input>
                   </mat-form-field>
                 </div>
               </div>
@@ -196,7 +206,7 @@
             color="primary"
             class="save-btn"
             (click)="upsertJournalEntry()"
-            [disabled]="!bookingFormGroup.dirty || !bookingFormGroup.valid">
+            [disabled]="bookingFormGroup.pristine || bookingFormGroup.invalid">
       {{bookingFormGroup.controls.id.value ? 'Speichern' : 'Erstellen'}}
     </button>
     <button mat-raised-button (click)="resetForm()">

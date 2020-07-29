@@ -26,8 +26,6 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     ust: 0
   };
 
-  _taxAccounts: Account[] = [];
-
   currencyList = [
     { value: 'EUR', label: 'EUR' },
     { value: 'USD', label: 'USD' }
@@ -39,17 +37,13 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
 
   @Input() accounts: Account[] = [];
 
-  @Input() set taxAccounts(accounts: Account[]) {
-    this._taxAccounts = accounts.filter(item => item.label !== 'eigene');
-  }
+  @Input() taxAccounts: Account[];
 
-  @Input()
-  isLoading = false;
+  @Input() isLoading = false;
 
   // temporary solution to prevent test errors with numberInput
   // TODO: change the numberInput implementation to fix tests
-  @Input()
-  isTesting = false;
+  @Input() isTesting = false;
 
   @Input() costCenters1: CostCenter[] = [];
   @Input() costCenters2: CostCenter[] = [];
@@ -59,6 +53,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       this.bookingFormGroup.reset();
       this.setDefaultFormValues();
     }
+    this.accounts = [...this.accounts]; // clear filtered accounts
     this.setJournalEntry(journalEntry);
   }
 
@@ -74,16 +69,18 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     this.createInitialForm();
     const formSubscription = this.bookingFormGroup.valueChanges
       .subscribe(value => {
-        const { netto, taxBookingAccountId } = value;
-        const account = this._taxAccounts && this._taxAccounts.find(taxAccount => taxAccount.id === taxBookingAccountId);
+        const { netto, taxBookingAccountId, ustAmount } = value;
+        const account = this.taxAccounts && this.taxAccounts.find(taxAccount => taxAccount.id === taxBookingAccountId);
         if (netto) {
           this.summ = {
             netto,
-            ust: netto * (account ? account.value : 0)
+            ust: ustAmount ? ustAmount : netto * (account ? account.value : 0)
           };
         }
       });
     this.subscription.add(formSubscription);
+
+    this.bookingFormGroup.get('taxBookingAccountId').valueChanges.subscribe(value => this.checkUstAmountState(value));
   }
 
   createInitialForm() {
@@ -92,13 +89,14 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       documentDate: [null, Validators.required],
       konto: [null, Validators.required],
       gegenKonto: [null, Validators.required],
-      netto: [null, Validators.required],
+      netto: [null, [Validators.required, Validators.min(0.1)]],
       serviceDateStart: [null, Validators.required],
       serviceDateEnd: [null],
       bookingNote1: [null],
       bookingNote2: [null],
       currency: [null],
       taxBookingAccountId: [null],
+      ustAmount: [{value: null, disabled: true}],
       credit: [false],
       costCenter1Id: [null],
       costCenter2Id: [null],
@@ -125,6 +123,38 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     if (!this.minDate && !(this.maxDate && this.maxDate < value)) {
       this.minDate = value;
       this.bookingFormGroup.controls.serviceDateStart.patchValue(value);
+    }
+  }
+
+  changeTaxRate(taxBookingAccountId) {
+    const account = this.taxAccounts && this.taxAccounts.find(taxAccount => taxAccount.id === taxBookingAccountId);
+    const taxRateValue = account && account.value;
+    const netto = this.bookingFormGroup.get('netto').value;
+    if (netto) {
+      const ustAmount = +(netto * (taxRateValue || 0)).toFixed(2);
+      this.bookingFormGroup.get('ustAmount').patchValue(ustAmount);
+    }
+  }
+
+  changeNetto(netto) {
+    const taxBookingAccountId = this.bookingFormGroup.get('taxBookingAccountId').value;
+    const account = this.taxAccounts && this.taxAccounts.find(taxAccount => taxAccount.id === taxBookingAccountId);
+    const taxRateValue = account && account.value;
+    let ustAmount;
+    if (account && account.accountNumber !== 1400) {
+      ustAmount = +(netto * taxRateValue).toFixed(2);
+    } else {
+      ustAmount = this.bookingFormGroup.get('ustAmount').value;
+    }
+    this.bookingFormGroup.get('ustAmount').patchValue(ustAmount);
+  }
+
+  checkUstAmountState(taxBookingAccountId) {
+    if (taxBookingAccountId) {
+      this.bookingFormGroup.controls.ustAmount.enable();
+    } else {
+      this.bookingFormGroup.controls.ustAmount.patchValue(null);
+      this.bookingFormGroup.controls.ustAmount.disable();
     }
   }
 
@@ -227,18 +257,21 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     let netto;
     let konto;
     let gegenKonto;
+    let ustAmount;
     if (creditPositions.length === 2) {
       credit = true;
       netto = creditPositions[0].amount;
       konto = creditPositions[0].bookingAccountId;
       gegenKonto = debitPositions[0].bookingAccountId;
       taxBookingAccountId = creditPositions[1].bookingAccountId;
+      ustAmount = creditPositions[1].amount;
     } else if (debitPositions.length === 2) {
       credit = false;
       netto = debitPositions[0].amount;
       konto = debitPositions[0].bookingAccountId;
       gegenKonto = creditPositions[0].bookingAccountId;
       taxBookingAccountId = debitPositions[1].bookingAccountId;
+      ustAmount = debitPositions[1].amount;
     } else {
       netto = creditPositions[0].amount;
       konto = debitPositions[0].bookingAccountId;
@@ -260,7 +293,8 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       netto,
       konto,
       gegenKonto,
-      taxBookingAccountId
+      taxBookingAccountId,
+      ustAmount
     };
     this.bookingFormGroup.patchValue(journalEntry);
   }
