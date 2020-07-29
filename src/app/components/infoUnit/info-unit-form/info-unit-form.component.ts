@@ -17,7 +17,8 @@ import {
   CashBook,
   CostCenter,
   User,
-  JournalEntryAccounting
+  JournalEntryAccounting,
+  PaymentAccountType
 } from '@app/core/models';
 import {CATEGORIES_LABELS} from '@app/constants';
 
@@ -247,7 +248,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   // @Debounce(50)
   updateForm(iu) {
     const infoUnit = {...iu};
-    infoUnit.paymentAccountId = infoUnit.bankAccountId ? infoUnit.bankAccountId : infoUnit.cashBookId;
+    infoUnit.paymentAccountId = infoUnit.bankAccountId ?
+      {type: PaymentAccountType.BANK_ACCOUNT, id: infoUnit.bankAccountId} :
+      {type: PaymentAccountType.CASH_BOOK, id: infoUnit.cashBookId};
     this.formGroup100.patchValue(infoUnit);
     this.formGroup150.patchValue(infoUnit);
     if (infoUnit.status <= 150 && this.infoUnitService.copyDetailsForm) {
