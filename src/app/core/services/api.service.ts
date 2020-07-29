@@ -21,6 +21,7 @@ import {
   InformationUnitComment,
   UserRights,
   CostCenter,
+  UserSettings,
   CostCentersData,
   PaymentAccount
 } from '@app/core/models';
@@ -257,6 +258,19 @@ export class ApiService {
       return zip(this.createRefObject(refObjectForCreate), this.updateRefObjects(refObjectsForUpdate));
     }
   }
+
+  getAllUserSettings(): Observable<UserSettings> {
+    return this.http.get<{userSettings: UserSettings}>(environment.api.widgetsApi).pipe(
+      map((data: {userSettings: UserSettings}) => data.userSettings)
+    );
+  }
+
+  setAllUserSettings(userSettings: UserSettings) {
+    return this.http.post<{userSettings: UserSettings}>(environment.api.widgetsApi, userSettings).pipe(
+      map((data: {userSettings: UserSettings}) => data.userSettings)
+    );
+  }
+
 
   getNodeTypes() {
     return this.http.get(environment.api.refObjectsApi + '/nodeTypes');

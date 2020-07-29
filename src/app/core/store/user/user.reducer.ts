@@ -1,12 +1,14 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import * as UserActions from './user.actions';
-import {User, UserRights} from '../../models';
+import {User, UserRights, UserSettings} from '../../models';
 
 export interface UserState {
   myUserIsLoading: boolean;
   myUser: User;
   userRights: UserRights;
   isUserRightsLoading: boolean;
+  userSettings: UserSettings;
+  isUserSettingsLoading: boolean;
 }
 
 export const initialState: UserState = {
@@ -14,6 +16,8 @@ export const initialState: UserState = {
   myUser: null,
   userRights: null,
   isUserRightsLoading: false,
+  userSettings: null,
+  isUserSettingsLoading: false,
 };
 
 const UserReducer = createReducer(
@@ -22,6 +26,11 @@ const UserReducer = createReducer(
   on(UserActions.MyUserLoadSuccess, (state, {user}) =>
     ({...state, myUser: user, myUserIsLoading: false})
   ),
+  on(UserActions.UserSettingsLoad, UserActions.UserSettingsUpdate, state => ({...state, isUserSettingsLoading: true})),
+  on(UserActions.UserSettingsLoadSuccess, UserActions.UserSettingsUpdateSuccess, (state, {userSettings}) =>
+  ({...state, userSettings, isUserSettingsLoading: false})
+  ),
+  on(UserActions.UserSettingsLoadFail, UserActions.UserSettingsUpdateFail, state => ({...state, isUserSettingsLoading: false})),
   on(UserActions.MyUserLoadFail, state => ({...state, myUserIsLoading: false})),
   on(UserActions.UserRightsLoad, state => ({...state, isUserRightsLoading: true})),
   on(UserActions.UserRightsLoadSuccess, (state, {userRights}) =>

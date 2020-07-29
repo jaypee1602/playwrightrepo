@@ -23,6 +23,7 @@ export const environment = {
     partnersApi: `${apiUrl}/partners`,
     bankAccountsApi: `${apiUrl}/bankAccounts`,
     cashBooksApi: `${apiUrl}/cashBooks`,
+    widgetsApi: `${apiUrl}/settings/dashBoard/widgets`,
     paymentsApi: `${apiUrl}/payments`,
   }
 };
