@@ -20,6 +20,7 @@ import {
   JournalEntryAccounting,
   PaymentAccountType
 } from '@app/core/models';
+import hash from 'hash-it';
 import {CATEGORIES_LABELS} from '@app/constants';
 
 @Component({
@@ -72,9 +73,10 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   form100IsChanged = false;
   form150IsChanged = false;
   form200IsChanged = false;
+  formDetailsDatesIsChanged = false;
 
   private subscription: Subscription = new Subscription();
-  private previousFormsValueByForm: string[] = [null, null, null];
+  private previousFormsValueByForm: number[] = [null, null, null];
 
   @Input()
   set informationUnits(infoUnits: InformationUnit[]) {
@@ -134,6 +136,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.form100IsChanged = this.wasFormDataChanged(0);
     this.form150IsChanged = this.wasFormDataChanged(1);
     this.form200IsChanged = this.wasFormDataChanged(2);
+    this.formDetailsDatesIsChanged = this.wasFormDataChanged(3);
     this.isChanged.emit(this.formChanged);
   }, 10);
 
@@ -228,8 +231,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     return [
       this.formGroup100,
       this.formGroup150,
-      this.formGroup200
-    ].map(form => JSON.stringify(this.utils.removeEmptyFieldsFromObject(form.value)));
+      this.formGroup200,
+      this.formGroupDetailsDates
+    ].map(form => hash(this.utils.removeEmptyFieldsFromObject(form.value)));
   }
 
   private wasSomeFormsDataChanged() {
@@ -238,7 +242,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       : this.previousFormsValueByForm.join('') !== this.getFormsDataAsAString();
   }
 
-  private wasFormDataChanged(form: 0 | 1 | 2) {
+  private wasFormDataChanged(form: 0 | 1 | 2 | 3) {
     const previous = this.previousFormsValueByForm[form];
     return previous === null
       ? false
