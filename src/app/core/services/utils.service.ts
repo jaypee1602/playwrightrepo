@@ -1,6 +1,7 @@
 import {Injectable} from '@angular/core';
 import moment, { Moment } from 'moment';
 import {CATEGORIES_LABELS} from '@app/constants';
+import {Categories} from '@app/core/models';
 
 @Injectable({
   providedIn: 'root'
@@ -227,6 +228,44 @@ export class UtilsService {
       }
     });
     return categories;
+  }
+
+
+  getIconName(category, refObjectId, refObjects, status) {
+    const categoryType = this.getCategory(category);
+    const refObjectType = this.getRefObjectType(refObjectId, refObjects);
+    const statusType = this.getStatusType(status);
+    if (categoryType && refObjectType && statusType) {
+      return `${categoryType}_${refObjectType}_${statusType}`;
+    } else {
+      return null;
+    }
+  }
+
+  getCategory(category) {
+    return category === Categories.CONTRACT ? 'CONTRACTS' : 'INVOICES';
+  }
+
+  getRefObjectType(id, refObjects) {
+    if (id) {
+      const refObject = refObjects && refObjects.find(item => item.id === id);
+      return refObject && refObject.nodeType;
+    }
+  }
+
+  getStatusType(status) {
+    switch (true) {
+      case status <= 150:
+        return '01';
+      case status <= 200:
+        return '02';
+      case status < 600:
+        return '03';
+      case status >= 600:
+        return '04';
+      default:
+        return '';
+    }
   }
 
   compareObjects(value, other) {
