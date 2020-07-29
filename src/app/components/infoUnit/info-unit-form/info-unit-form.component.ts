@@ -18,7 +18,8 @@ import {
   CostCenter,
   User,
   JournalEntryAccounting,
-  PaymentAccountType
+  PaymentAccountType,
+  PaymentSchedule,
 } from '@app/core/models';
 import hash from 'hash-it';
 import {CATEGORIES_LABELS} from '@app/constants';
@@ -496,21 +497,23 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }
   }
 
-  handlePaymentScheduleUpdate(scheduledPayments) {
+  handlePaymentScheduleUpdate(scheduledPayments: PaymentSchedule[]) {
     const { id } = this._infoUnit;
     const accounting = this.formAccounting.value;
     const { year, month } = accounting.preliminaryVatReturnDate;
+    const status = (scheduledPayments.length || this.isJournalEntries) ? 200 : 150;
+
     accounting.preliminaryVatReturnDate = `${year}-${month}`;
 
     this.infoUnitService.save({
       id,
       scheduledPayments,
       accounting,
-      status: 200
+      status
     });
   }
 
-  private saveInfoUnit(status) {
+  private saveInfoUnit(status: number) {
     this.infoUnitService.saveInfoUnit(
       this.getFormValues(),
       this.getJournalEntries(),
@@ -546,11 +549,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     !isValue ? this.setPartnerPanelState('disable') : this.setPartnerPanelState('enable');
   }
 
-  checkDetailsPanelStateByStatus(status) {
+  checkDetailsPanelStateByStatus(status: number) {
     status < 150 ? this.setDetailsPanelState('disable') : this.setDetailsPanelState('enable');
   }
 
-  checkDetailsPanelState(selectedRefObjectId) {
+  checkDetailsPanelState(selectedRefObjectId: number) {
     if (this._infoUnit.status >= 150) {
       this._infoUnit && this._infoUnit.refObjectId !== selectedRefObjectId ?
         this.setDetailsPanelState('disable') : this.setDetailsPanelState('enable');
@@ -599,7 +602,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }
   }
 
-  getCategoryLabel(category) {
+  getCategoryLabel(category: string) {
     return CATEGORIES_LABELS[category] || '';
   }
 
