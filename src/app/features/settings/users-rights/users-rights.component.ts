@@ -96,6 +96,7 @@ export class UsersRightsComponent implements OnInit {
       paymentAccountId: [null]
     });
 
+    this.isRightsLoading$ = this.store.select(getRightsIsLoading);
     const usersSubscription = this.store.select(getUsersAll)
       .subscribe(users => {
         this.users = users;
@@ -103,7 +104,6 @@ export class UsersRightsComponent implements OnInit {
           this.dispatchBatchUsersRightsLoad(this.users);
         }
       });
-    this.isRightsLoading$ = this.store.select(getRightsIsLoading);
     const usersRightsSubscription = this.store.select(getUsersRights)
       .subscribe(usersRights => {
         if (usersRights && usersRights.length) {
@@ -111,8 +111,9 @@ export class UsersRightsComponent implements OnInit {
           this.populateFormattedUserRights(usersRights);
         }
       });
-    this.subscription.add(usersSubscription);
-    this.subscription.add(usersRightsSubscription);
+    this.subscription
+      .add(usersSubscription)
+      .add(usersRightsSubscription);
   }
 
   ngOnInit() {
@@ -164,14 +165,18 @@ export class UsersRightsComponent implements OnInit {
 
   onPermissionChange(users: User[], permissionId: UserRefObjPermissionsEnum, type: keyof FormattedUsersRights) {
     this.arePermissionsChanged = true;
-    if (!users.length && type === 'refObjectRights' && this.selectedRefObjectId) {
+
+    if (type === 'refObjectRights' && this.selectedRefObjectId) {
       this.filterOriginalRefObjectRights(permissionId);
+    } else if (type === 'paymentAccountRights' && this.selectedPaymentAccountId) {
+      this.filterOriginalPaymentAccountRights(permissionId);
     }
+
     users.forEach(user => {
       const foundOriginalUserRights = this.originalUsersRights
         .find(originalUserRights => originalUserRights.userId === user.id);
+
       if (type === 'refObjectRights' && this.selectedRefObjectId) {
-        this.filterOriginalRefObjectRights(permissionId);
         if (!foundOriginalUserRights.refObjectRights) {
           foundOriginalUserRights.refObjectRights = [];
         }
@@ -187,7 +192,6 @@ export class UsersRightsComponent implements OnInit {
       }
 
       if (type === 'paymentAccountRights' && this.selectedPaymentAccountId) {
-        this.filterOriginalPaymentAccountRights(permissionId);
         if (!foundOriginalUserRights.paymentAccountRights) {
           foundOriginalUserRights.paymentAccountRights = [];
         }
