@@ -172,25 +172,8 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     this.dataSource.sort = this.sort;
   }
 
-  statusRenderer(status) {
-    switch (status) {
-      case 50:
-        return 'cloud_queue';
-      case 100:
-        return 'error_outline';
-      case 150:
-        return 'check';
-      case 200:
-        return 'panorama_fish_eye';
-      case 300:
-        return 'stars';
-      case 400:
-        return 'verified_user';
-      case 500:
-        return 'attach_money';
-      default:
-        return '';
-    }
+  getIconName(category, refObjectId, status) {
+    return this.utilsService.getIconName(category, refObjectId, this.refObjects, status);
   }
 
   getRefObjectName(id) {
