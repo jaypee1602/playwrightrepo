@@ -65,7 +65,7 @@ export class PaymentsComponent implements OnInit, OnDestroy {
       errorData => {
         if (errorData.status === 418) {
           this.callbackData = errorData.error;
-          const id = errorData.error.callbackUri.split('callback/')[1];
+          const id = errorData.error.callbackUuid;
           const url = `${errorData.error.webFormUri}?redirectUrl=${window.location.href}?id=${id}`;
           window.open(url, '_self');
         }
