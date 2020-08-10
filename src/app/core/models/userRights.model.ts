@@ -12,6 +12,7 @@ interface RefObjectRight {
 
 interface PaymentAccountRight {
   paymentAccountId: number;
+  paymentAccountType?: string;
   permissions: string[];
 }
 

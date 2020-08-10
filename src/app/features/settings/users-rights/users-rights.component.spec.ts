@@ -20,7 +20,6 @@ import {ButtonModule} from '@app/components/button/button.module';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {RefObjectPaymentMethodSelectModule} from '@app/components/ref-object-payment-method-select/ref-object-payment-method-select.module';
 import {HttpClientModule} from '@angular/common/http';
 
 describe('UsersComponent', () => {
@@ -40,7 +39,6 @@ describe('UsersComponent', () => {
         MatProgressSpinnerModule,
         MatRadioModule,
         RefObjectSelectModule,
-        RefObjectPaymentMethodSelectModule,
         PaymentMethodSelectModule,
         TagInputModule,
         FormsModule,
