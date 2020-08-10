@@ -97,8 +97,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.isBookingIds = !!infoUnits[0].accounting.bookingIds.length;
       this.isPaid = this._infoUnit.paid && !!(this._infoUnit.bankAccountId || this._infoUnit.cashBookId);
       this.isJournalEntries = false;
-      this.storeLastFormData();
       this.handleProcessingUsers(this._users, this._infoUnit);
+      this.storeLastFormData();
+      setTimeout(() => this.storeLastFormData(), 800);
     }
   }
 
@@ -397,6 +398,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         bookingNote2: item.bookingNote2
       });
     });
+    this.storeLastFormData();
   }
 
   formatDate(date) {
@@ -533,6 +535,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => {
       this.formGroup150[state]();
+      this.storeLastFormData();
     }, 100);
   }
 
@@ -542,6 +545,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.isDetailsPanelDisabled = state === 'disable';
       this.formAccounting[state]();
       this.formGroup200[state]();
+      this.storeLastFormData();
     }, 100);
   }
 
@@ -592,9 +596,15 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     if (refObjectId) {
       this.infoUnitService.getAllCostCenters(refObjectId);
       const costCenters1Subscription = this.store.select(getCostCenters1byRefObjectId, refObjectId)
-        .subscribe(costCenters1 => this.costCenters1 = costCenters1);
+        .subscribe(costCenters1 => {
+          this.costCenters1 = costCenters1;
+          this.storeLastFormData();
+        });
       const costCenters2Subscription = this.store.select(getCostCenters2byRefObjectId, refObjectId)
-        .subscribe(costCenters2 => this.costCenters2 = costCenters2);
+        .subscribe(costCenters2 => {
+          this.costCenters2 = costCenters2;
+          this.storeLastFormData();
+        });
       this.subscription.add(costCenters1Subscription).add(costCenters2Subscription);
     } else {
       this.costCenters1 = [];
