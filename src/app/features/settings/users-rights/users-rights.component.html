@@ -122,17 +122,11 @@
         </ng-template>
       </div>
 
-      <div class="grid">
-        <do-ref-object-payment-method-select
-          class="inline-select select-margin"
-          [formGroup]="formGroup"
-          [disabled]="!selectedRefObjectId"
-          (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
-          [selectedRefObjectId]="selectedRefObjectId"
-          [selectedId]="selectedPaymentAccountId"
-        >
-        </do-ref-object-payment-method-select>
-      </div>
+      <do-payment-method-select-container
+        [displayCashBooks]="true"
+        (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
+        [disabled]="!selectedRefObjectId"
+      ></do-payment-method-select-container>
 
       <div class="grid">
         <div *ngIf="isPaymentAccRightsLoading; then loadingBlock else contentBlockPermissionList"></div>

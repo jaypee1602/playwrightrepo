@@ -3,5 +3,6 @@
   [selectedValue]="selectedValue"
   [formGroup]="_formGroup"
   [disabled]="disabled"
+  (onSelectPaymentAccount)="onSelectPaymentAccount.emit($event)"
   [tooltip]="tooltip">
 </do-payment-method-select>
