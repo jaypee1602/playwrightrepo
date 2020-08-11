@@ -679,6 +679,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }
   }
 
+  // TODO: make sure that all the checks that performed still needed and possibly split to separate method for form200
   checkValidation(form) {
     if (this.isBookingIds) {
       if (form.controls.partnerId) {

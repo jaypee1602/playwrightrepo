@@ -40,15 +40,15 @@ export class FormService {
     return this.fb.group({
       invoiceNumber: [null],
       accounting: this.fb.group({
-        dueDate: [null, schedulerMode ? null : Validators.required],
-        documentDate: [null, schedulerMode ? null : Validators.required],
+        dueDate: [null],
+        documentDate: [null],
         preliminaryVatReturnDate: this.fb.group({
-          year: [null, schedulerMode ? null : Validators.required],
-          month: [null, schedulerMode ? null : Validators.required]
+          year: [null],
+          month: [null]
         }),
-        serviceDateStart: [null, schedulerMode ? null : Validators.required],
+        serviceDateStart: [null],
         serviceDateEnd: [null],
-        currency: ['EUR', Validators.required],
+        currency: ['EUR'],
       }),
       positions: this.fb.array([
         this.getPaymentPosition(schedulerMode)
