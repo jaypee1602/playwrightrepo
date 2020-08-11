@@ -50,7 +50,7 @@ export class InfoUnitService {
 
     const partnerId = partner && partner.id;
 
-    if (status === 200 && ((journalEntries.isFormChanged && (infoUnit.refObjectId === journalEntries.value[0].refObjectId)) ||
+    if (status >= 200 && ((journalEntries.isFormChanged && (infoUnit.refObjectId === journalEntries.value[0].refObjectId)) ||
       (infoUnit.refObjectId !== journalEntries.value[0].refObjectId))) {
 
       const filteredJournalEntries = journalEntries.value.filter(item =>
