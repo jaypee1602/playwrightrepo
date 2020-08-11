@@ -61,7 +61,9 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       this.totalAmount = infoUnits.reduce((initAmount, el) => initAmount + el.accounting.totalAmount, 0);
       this.payments = infoUnits.map(item => ({
         informationUnitId: item.id,
-        simpleBankAccountId: item.partnerId && this.getSimpleBankAccountId(item.partnerId)
+        simpleBankAccountId: item.partnerId && this.getSimpleBankAccountId(item.partnerId),
+        recipient: this.getPartnerName(item.partnerId),
+        purpose: item.purpose || item.invoiceNumber
       }));
     } else {
       this.totalAmount = null;
@@ -69,9 +71,18 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   }
 
   getSimpleBankAccountId(partnerId) {
-    const selectedPartner = this.partners && this.partners.find(partner => partner.id === partnerId);
-    const bankConnection = selectedPartner && selectedPartner.bankConnections.find(item => item.preferred);
+    const partner = this.getPartner(partnerId);
+    const bankConnection = partner && partner.bankConnections.find(item => item.preferred);
     return bankConnection && bankConnection.id;
+  }
+
+  getPartnerName(partnerId) {
+    const partner = this.getPartner(partnerId);
+    return partner && partner.name;
+  }
+
+  getPartner(partnerId) {
+    return this.partners && this.partners.find(partner => partner.id === partnerId);
   }
 
   onSelectPayment(payment) {

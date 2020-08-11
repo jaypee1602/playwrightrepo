@@ -16,14 +16,7 @@ export class TaskManagerEffects {
     ofType(actions.loadInformationUnits),
     switchMap(() => this.apiService.getInformationUnitsForStatusRange(min, max)),
     concatMap(infoUnits => [
-      // TODO: remove map when matching API will work correct
-      EntityActions.InfoUnitsActions.InfoUnitsLoad({infoUnits: infoUnits.map((item, i, arr) => {
-          arr[0].txInfoUnitMatchings = [{
-            transactionIds: [1319, 1321]
-          }];
-          return item;
-        })
-      }),
+      EntityActions.InfoUnitsActions.InfoUnitsLoad({infoUnits}),
       actions.loadInformationUnitsSuccess({infoUnits})
     ])
   ));

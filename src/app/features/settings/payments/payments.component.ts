@@ -7,14 +7,13 @@ import {MatDialog} from '@angular/material';
 import {PaymentsActions} from '@app/core/entities/payments';
 import * as BankSearchActions from './payments.actions';
 import {getPaymentsAll, getPaymentsIsLoading} from '@app/core/entities';
-import {ApiService, ConfirmDialogService} from '@app/core/services';
+import {ApiService} from '@app/core/services';
 import {ImportBankDialogComponent} from './import-bank-dialog/import-bank-dialog.component';
 import {PaymentAccount} from '@app/core/models';
 
 interface CallbackData {
   webFormUri: string;
-  callbackUri: string;
-  uriWithCallback: string;
+  callbackUuid: string;
 }
 
 @Component({

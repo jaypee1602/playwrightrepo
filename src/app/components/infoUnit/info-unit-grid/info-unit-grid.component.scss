@@ -2,3 +2,15 @@
   user-select: none;
   cursor: pointer;
 }
+
+.element-details {
+  overflow: hidden;
+}
+
+tr.detail-row {
+  height: 0;
+}
+
+.mat-column-expandedDetail {
+  border: none;
+}
