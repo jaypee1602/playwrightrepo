@@ -199,7 +199,7 @@
             mat-raised-button
             (click)="proceed(200)"
             color="primary"
-            [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200) || !form200IsChanged"
+            [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200) || !form200IsChanged || formGroupDetailsDates.invalid"
           >
             Weiter
           </button>
