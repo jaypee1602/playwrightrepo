@@ -321,7 +321,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   getFormValues() {
     if (this._infoUnit.status >= 150) {
-      const {invoiceNumber} = this.formGroup200.value;
+      const {invoiceNumber} = this.formGroupDetailsDates.value;
       const {
         currency,
         documentDate,
