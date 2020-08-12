@@ -2,12 +2,11 @@ import {createAction, props} from '@ngrx/store';
 import {CashBookTransaction} from '@app/core/models';
 
 export const loadInformationUnits = createAction(
-  '[InformationUnits API] Fetch Info Units'
+  '[InformationUnits API] Fetch Information Units'
 );
 
 export const loadInformationUnitsSuccess = createAction(
-  '[InformationUnits API] Fetch Info Units Success',
-  props<{ infoUnitsIds: number[] }>()
+  '[InformationUnits API] Fetch Information Units Success'
 );
 
 export const loadInformationUnitsFail = createAction(

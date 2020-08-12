@@ -17,7 +17,7 @@ export const initialState: BankAccountingState = {
 const bankAccountingReducer = createReducer(
   initialState,
   on(actions.loadInformationUnits, state => ({...state, isLoadingInfoUnits: true})),
-  on(actions.loadInformationUnitsSuccess, (state, {infoUnitsIds}) => ({...state, infoUnitsIds, isLoadingInfoUnits: false})),
+  on(actions.loadInformationUnitsSuccess, state => ({...state, isLoadingInfoUnits: false})),
   on(actions.loadInformationUnitsFail, state => ({...state, isLoadingInfoUnits: false})),
   on(actions.createTransactionSuccess, (state, {cashBookTransactions}) => ({
     ...state,

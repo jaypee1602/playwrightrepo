@@ -6,12 +6,14 @@ import {CategoriesSelectModule} from '@app/components/categories-select/categori
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
 import {ButtonModule} from '@app/components/button/button.module';
+import {ReactiveFormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
     InfoUnitGridComponent
   ],
   imports: [
+    ReactiveFormsModule,
     CommonModule,
     MatTableModule,
     MatInputModule,
