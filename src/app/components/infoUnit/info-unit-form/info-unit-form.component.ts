@@ -370,8 +370,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   getPartner() {
+    const partnerForm = this.formGroup150.controls.partner as FormGroup;
     return {
-      value: this.formGroup150.controls.partner.value,
+      value: this.formService.getPartnerBankConnections(partnerForm),
       isFormChanged: this.form150IsChanged
     };
   }
@@ -411,10 +412,12 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   setPartner(partner) {
     if (partner) {
-      this.formGroup150.controls.partner.patchValue({
+      const partnerForm = this.formGroup150.controls.partner as FormGroup;
+      partnerForm.patchValue({
         ...partner,
         address: partner.address || {}
       });
+      this.formService.setPartnerBankConnections(partner, partnerForm);
     }
   }
 
