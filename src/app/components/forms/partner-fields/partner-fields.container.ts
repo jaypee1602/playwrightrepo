@@ -18,8 +18,10 @@ export class PartnerFieldsContainer implements OnInit, OnDestroy {
   private subscription: Subscription = new Subscription();
 
   @Input() set formGroup(formGroup: FormGroup) {
-    this.form = formGroup;
-    this.checkNameExistOnTyping();
+    if (formGroup) {
+      this.form = formGroup;
+      this.checkNameExistOnTyping();
+    }
   }
 
   @Output() onChangeName = new EventEmitter<boolean>();

@@ -95,22 +95,36 @@ export class FormService {
   getBlankForm150() {
     return this.fb.group({
       partnerId: [null, Validators.required],
-      partner: this.fb.group({
-        id: [null],
-        name: [null, Validators.required],
-        companyName: [null],
-        vatId: [null],
-        taxId: [null],
-        bookingAccountId: [null],
-        address: this.fb.group({
-          addressLine1: [null],
-          addressLine2: [null],
-          city: [null],
-          zip: [null],
-          county: [null],
-          country: [null]
-        }),
-      })
+      partner: this.getBlankPartnerForm()
+    });
+  }
+
+  getBlankPartnerForm() {
+    return this.fb.group({
+      id: [null],
+      name: [null, Validators.required],
+      companyName: [null],
+      vatId: [null],
+      taxId: [null],
+      bookingAccountId: [null],
+      address: this.fb.group({
+        addressLine1: [null],
+        addressLine2: [null],
+        city: [null],
+        zip: [null],
+        county: [null],
+        country: [null]
+      }),
+      preferredIban: [null],  // added custom control to handle preferred IBAN value
+      bankConnections: this.fb.array([
+        this.bankConnectionFormItem
+      ])
+    });
+  }
+
+  get bankConnectionFormItem() {
+    return this.fb.group({
+      iban: [null],
     });
   }
 
@@ -239,6 +253,48 @@ export class FormService {
         linesFormArray.at(i).get('ust').disable();
       }
     }, 500);
+  }
+
+  setPartnerBankConnections(partner, partnerForm: FormGroup) {
+    const bankConnectionsForm = partnerForm.get('bankConnections') as FormArray;
+    if (!(partner && partner.bankConnections.length && bankConnectionsForm)) {
+      return;
+    }
+    bankConnectionsForm.controls = [];
+    partner.bankConnections.forEach((item, index) => {
+      bankConnectionsForm.push(this.bankConnectionFormItem);
+      bankConnectionsForm.at(index).patchValue({
+        iban: item.iban
+      });
+    });
+    const preferred = partner.bankConnections.find(item => item.preferred);
+    if (preferred) {
+      const preferredIban = preferred.iban;
+      partnerForm.patchValue({preferredIban});
+    }
+  }
+
+  getPartnerBankConnections(partnerForm: FormGroup) {
+    const partner = partnerForm.value;
+    const bankConnectionsForm = partnerForm.get('bankConnections') as FormArray;
+    if (bankConnectionsForm) {
+      // filter duplicates and items without IBAN
+      const filteredConnections = bankConnectionsForm.value.filter((obj, pos, arr) => {
+        return obj.iban && arr.map(mapObj => mapObj.iban).indexOf(obj.iban) === pos;
+      });
+      // Set preferred value
+      partner.bankConnections = filteredConnections;
+      const preferredIban = partnerForm.get('preferredIban').value;
+      if (preferredIban) {
+        partner.bankConnections = filteredConnections.map(item => {
+          if (item.iban === preferredIban) {
+            item.preferred = true;
+          }
+          return item;
+        });
+      }
+    }
+    return partner;
   }
 
 }
