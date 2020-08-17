@@ -352,7 +352,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     if (
       ((this.formGroup100.touched && this.formGroup150.touched)
       || (this._infoUnit.status >= 150 && this._infoUnit.status <= 200)
-      ) && this.formGroup200.valid) {
+      ) && (this.formGroup200.valid || this._infoUnit.scheduledPayments && this._infoUnit.scheduledPayments.length)) {
       return 200;
     }
     if (this.formGroup100.touched && this.formGroup150.touched) {
