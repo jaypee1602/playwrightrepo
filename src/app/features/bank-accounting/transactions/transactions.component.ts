@@ -26,9 +26,10 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   refObjectId: number;
   currency: string;
   isPayments = true;
-  selectedValue: PaymentAccountObj | '';
+  selectedPaymentValue: PaymentAccountObj | '';
   selectedRefObjectId: string;
   filterTransactionsValues: FilterValues;
+  paramPaymentId: number;
   isLoading = false;
 
   private subscription: Subscription = new Subscription();
@@ -50,10 +51,13 @@ export class TransactionsComponent implements OnInit, OnDestroy {
         }
       }
     ));
-    this.subscription.add(paymentsSubscription);
-    this.route.queryParams.subscribe(params => {
-      this.selectedValue = {type: PaymentAccountType.BANK_ACCOUNT, id: +params.accId};
+    const routeSubscription = this.route.queryParams.subscribe(params => {
+      this.paramPaymentId = Number(params.accId);
+      if (this.paramPaymentId) {
+        this.selectedPaymentValue = {type: PaymentAccountType.BANK_ACCOUNT, id: this.paramPaymentId || null};
+      }
     });
+    this.subscription.add(paymentsSubscription).add(routeSubscription);
   }
 
   ngOnInit() {
@@ -68,10 +72,13 @@ export class TransactionsComponent implements OnInit, OnDestroy {
         const transactionsArrays = data.map(item => item.transactions);
         if (transactionsArrays && transactionsArrays.length) {
           this.transactions = [].concat.apply([], transactionsArrays);
-          // TODO: remove this two lines when import bank API will work correct
-          this.transactions[0].account.id = 1;
+          // TODO: remove this two lines (this lines only for filtering view) when import bank API would import more that one bank
+          this.transactions[0].account.id = 2;
           this.transactions[2].account.refObjectId = 1;
           this.store.dispatch(TransactionsActions.TransactionsLoadSuccess({transactions: this.transactions, paging: null}));
+          if (this.paramPaymentId) {
+            this.selectedPaymentValue = {type: PaymentAccountType.BANK_ACCOUNT, id: this.paramPaymentId};
+          }
         }
       }
     );
@@ -81,24 +88,27 @@ export class TransactionsComponent implements OnInit, OnDestroy {
   onSelectPaymentAccount(payment) {
     if (payment && payment.id) {
       this.paymentId = payment.id;
-      this.filterTransactionsValues = {...{paymentId: payment.id}};
+      this.filterTransactionsValues = {...{paymentId: payment.id, refObjectId: null}};
       if (this.refObjectId) {
-        this.selectedRefObjectId = this.selectedRefObjectId === '' ? null : '';
+        this.selectedRefObjectId = this.selectedRefObjectId === null ? '' : null;
       }
     } else {
-      this.filterTransactionsValues = null;
+      const refObjectId = this.filterTransactionsValues && this.filterTransactionsValues.refObjectId || null;
+      this.filterTransactionsValues = {...{paymentId: null, refObjectId}};
+
     }
   }
 
   onSelectRefObject(refObject) {
     if (refObject && refObject.id) {
       this.refObjectId = refObject.id;
-      this.filterTransactionsValues = {...{refObjectId: refObject.id}};
+      this.filterTransactionsValues = {...{refObjectId: refObject.id, paymentId: null}};
       if (this.paymentId) {
-        this.selectedValue = this.selectedValue === '' ? null : '';
+        this.selectedPaymentValue = this.selectedPaymentValue === null ? '' : null;
       }
     } else {
-      this.filterTransactionsValues = null;
+      const paymentId = this.filterTransactionsValues && this.filterTransactionsValues.paymentId || null;
+      this.filterTransactionsValues = {...{refObjectId: null, paymentId}};
     }
   }
 
@@ -111,7 +121,7 @@ export class TransactionsComponent implements OnInit, OnDestroy {
     this.filterTransactionsValues = null;
     // Triggering input change in selects value
     this.selectedRefObjectId = this.selectedRefObjectId === '' ? null : '';
-    this.selectedValue = this.selectedValue === '' ? null : '';
+    this.selectedPaymentValue = this.selectedPaymentValue === null ? '' : null;
   }
 
   ngOnDestroy() {

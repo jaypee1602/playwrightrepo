@@ -36,7 +36,7 @@ export class PaymentMethodSelectComponent implements OnInit {
   }
 
   @Input() set paymentAccounts(payments) {
-    // Here we make checking to avoid chromium browser bug with input updating problem
+    // Here we make checking for array to avoid chromium browser bug with input updating problem
     // (value which we get after subscribing not trigger @Input() update)
     if (payments && Array.isArray(payments[0])) {
       const [paymentAccounts, cashBookAccounts] = payments;
@@ -51,7 +51,7 @@ export class PaymentMethodSelectComponent implements OnInit {
 
   @Input() set selectedValue(selectedValue: PaymentAccountObj) {
     this._selectedValue = selectedValue;
-    if (this._selectedValue && this._paymentAccounts && this._formGroup) {
+    if (this._paymentAccounts && this._formGroup) {
       this.setPaymentMethod(this._selectedValue);
     }
   }
@@ -67,10 +67,12 @@ export class PaymentMethodSelectComponent implements OnInit {
 
   setPaymentMethod(selectedValue) {
     let paymentAccount;
-    if (selectedValue.type === PaymentAccountType.BANK_ACCOUNT) {
+    if (selectedValue && selectedValue.type === PaymentAccountType.BANK_ACCOUNT) {
       paymentAccount = this._paymentAccounts.filter(item => item.accountNumber).find(account => account.id === selectedValue.id);
-    } else {
+    } else if (selectedValue && selectedValue.type === PaymentAccountType.CASH_BOOK) {
       paymentAccount = this._paymentAccounts.filter(item => !item.accountNumber).find(account => account.id === selectedValue.id);
+    } else {
+      paymentAccount = null;
     }
     this._formGroup.controls.paymentAccount.patchValue(paymentAccount);
     this.onSelectPaymentAccount.emit(paymentAccount);
