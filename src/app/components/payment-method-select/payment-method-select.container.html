@@ -1,6 +1,7 @@
 <do-payment-method-select
   [paymentAccounts]="paymentAccounts$ | async"
   [selectedValue]="selectedValue"
+  [limitByRefObject]="limitByRefObject"
   [formGroup]="_formGroup"
   [disabled]="disabled"
   (onSelectPaymentAccount)="onSelectPaymentAccount.emit($event)"

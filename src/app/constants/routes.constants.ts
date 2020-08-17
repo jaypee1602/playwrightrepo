@@ -19,5 +19,6 @@ export const routesList = {
   payInfoUnit: 'pay-info-unit',
   buhaReview: 'buha-review',
   costCenters: 'cost-centers',
+  bankAccountPayments: 'bank-account-payments',
   bookingsReview: 'bookings-review',
 };

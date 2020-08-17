@@ -16,6 +16,9 @@ export class PaymentMethodSelectComponent implements OnInit {
   _paymentAccounts: PaymentAccount[] = [];
   _selectedValue: PaymentAccountObj;
 
+  private refObjectId: number;
+  private originalPaymentAccounts: PaymentAccount[] = [];
+
   @Input() tooltip: string;
 
   @Input() set disabled(disabled: boolean) {
@@ -35,18 +38,28 @@ export class PaymentMethodSelectComponent implements OnInit {
     }
   }
 
+  @Input() set limitByRefObject(refObjectId: number) {
+    if (refObjectId) {
+      this.refObjectId = refObjectId;
+      this.filterAccountsByRefObject();
+    }
+  }
+
   @Input() set paymentAccounts(payments) {
     // Here we make checking for array to avoid chromium browser bug with input updating problem
     // (value which we get after subscribing not trigger @Input() update)
     if (payments && Array.isArray(payments[0])) {
       const [paymentAccounts, cashBookAccounts] = payments;
-      this._paymentAccounts = [...paymentAccounts, ...cashBookAccounts];
+      this.originalPaymentAccounts = [...paymentAccounts, ...cashBookAccounts];
     } else {
-      this._paymentAccounts = payments;
+      this.originalPaymentAccounts = payments;
     }
+    this._paymentAccounts = this.originalPaymentAccounts;
     if (this._selectedValue && this._paymentAccounts && this._formGroup) {
       this.setPaymentMethod(this._selectedValue);
     }
+
+    this.filterAccountsByRefObject();
   }
 
   @Input() set selectedValue(selectedValue: PaymentAccountObj) {
@@ -63,6 +76,12 @@ export class PaymentMethodSelectComponent implements OnInit {
   }
 
   ngOnInit() {
+  }
+
+  private filterAccountsByRefObject() {
+    if (this.originalPaymentAccounts && this.refObjectId) {
+      this._paymentAccounts = this.originalPaymentAccounts.filter(account => account.refObjectId === this.refObjectId);
+    }
   }
 
   setPaymentMethod(selectedValue) {

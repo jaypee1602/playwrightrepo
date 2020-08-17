@@ -5,6 +5,7 @@ exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1
   _disabled={[Function Boolean]}
   _paymentAccounts={[Function Array]}
   onSelectPaymentAccount={[Function EventEmitter]}
+  originalPaymentAccounts={[Function Array]}
 >
   
 </do-payment-method-select>
@@ -15,6 +16,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
   _formGroup={[Function FormGroup]}
   _paymentAccounts={[Function Array]}
   onSelectPaymentAccount={[Function EventEmitter]}
+  originalPaymentAccounts={[Function Array]}
   tooltip={[Function String]}
 >
   <div
@@ -139,6 +141,7 @@ exports[`PaymentMethodSelectComponent should match snapshot without params 1`] =
 <do-payment-method-select
   _paymentAccounts={[Function Array]}
   onSelectPaymentAccount={[Function EventEmitter]}
+  originalPaymentAccounts={[Function Array]}
 >
   
 </do-payment-method-select>

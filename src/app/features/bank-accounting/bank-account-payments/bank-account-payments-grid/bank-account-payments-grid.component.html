@@ -1,0 +1,96 @@
+<div class="table-component">
+  <table mat-table [dataSource]="dataSource" multiTemplateDataRows matSort class="journal-entries-table">
+
+    <!-- Type Column -->
+    <ng-container matColumnDef="type">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Type</th>
+      <td mat-cell *matCellDef="let payment">
+        <mat-icon *ngIf="payment?.type !== 'DIRECT_DEBIT'">payment</mat-icon>
+        <mat-icon *ngIf="payment?.type === 'DIRECT_DEBIT'">money</mat-icon>
+      </td>
+    </ng-container>
+
+    <!-- Id Column -->
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Payment ID</th>
+      <td mat-cell *matCellDef="let payment"> {{payment?.id}} </td>
+    </ng-container>
+
+
+    <!-- Submitted Column -->
+    <ng-container matColumnDef="submitted">
+      <th mat-header-cell *matHeaderCellDef>Submitted</th>
+      <td mat-cell *matCellDef="let payment">
+        <mat-icon *ngIf="payment?.submitted">check</mat-icon>
+      </td>
+    </ng-container>
+
+
+    <!-- Amount Column -->
+    <ng-container matColumnDef="amount">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Amount</th>
+      <td mat-cell class="date-cell" *matCellDef="let payment">
+        {{payment?.amount | currency: payment?.finApiBankAccount.currency}}
+      </td>
+    </ng-container>
+
+    <!-- Request Date Column -->
+    <ng-container matColumnDef="requestDate">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Request date</th>
+      <td mat-cell class="date-cell" *matCellDef="let payment">
+        {{stringToDateFormatter(payment?.requestDate) | date}}
+      </td>
+    </ng-container>
+
+    <!-- Execution Date Column -->
+    <ng-container matColumnDef="executionDate">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Execution date</th>
+      <td mat-cell class="date-cell" *matCellDef="let payment">
+        {{stringToDateFormatter(payment?.executionDate) | date}}
+      </td>
+    </ng-container>
+
+    <!-- Updated Date Column -->
+    <ng-container matColumnDef="updated">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header>Updated</th>
+      <td mat-cell class="date-cell" *matCellDef="let payment">
+        {{stringToDateFormatter(payment?.updated) | date: 'MM.yyyy'}}
+      </td>
+    </ng-container>
+
+    <!-- RefObject Column -->
+    <ng-container matColumnDef="refObjectId">
+      <th mat-header-cell *matHeaderCellDef>
+        <div class="filter-head">
+          <div class="sort-text">Bezug</div>
+        </div>
+      </th>
+      <td mat-cell *matCellDef="let payment">{{getRefObjectName(payment?.finApiBankAccount.refObjectId)}}</td>
+    </ng-container>
+
+    <!-- Status Column -->
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>
+        <div class="filter-head">
+          <div class="sort-text">Status</div>
+        </div>
+      </th>
+      <td mat-cell *matCellDef="let payment">
+        <mat-chip-list>
+          <mat-chip
+            class="table-label"
+            disableRipple
+            [color]="payment?.status === 'COMPLETE' ? 'accent': null">
+            {{payment?.status}}
+          </mat-chip>
+        </mat-chip-list>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let payment; columns: displayedColumns"></tr>
+  </table>
+  <div class="empty-table-msg" *ngIf="!dataSource?.filteredData.length">
+    No Records Found!
+  </div>
+</div>

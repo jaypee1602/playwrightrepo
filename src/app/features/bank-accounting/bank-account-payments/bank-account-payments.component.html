@@ -1,0 +1,30 @@
+<div class="column-head">
+  <h4>Banks accounts</h4>
+</div>
+<div class="column-body has-table">
+  <div class="row">
+    <div class="col-sm-4">
+      <do-ref-object-select-container
+        autoSelectLastUsed="true"
+        [selectedId]="selectedRefObjectId"
+        (onSelectRefObject)="handleSelectRefObject($event.id)"
+      ></do-ref-object-select-container>
+    </div>
+    <div class="col-sm-4">
+      <do-payment-method-select-container
+        (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
+        [selectedValue]="selectedAccount"
+        [limitByRefObject]="selectedRefObjectId"
+        [disabled]="!selectedRefObjectId"
+      ></do-payment-method-select-container>
+    </div>
+  </div>
+</div>
+<do-bank-account-payments-grid
+  [payments]="paymentsList$ | async"
+  [refObjects]="refObjects$ | async"
+>
+</do-bank-account-payments-grid>
+
+<mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+

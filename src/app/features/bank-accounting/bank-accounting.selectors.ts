@@ -19,3 +19,13 @@ export const getCashBookTransactionsIsLoading = createSelector(
   getBankAccountingState,
   state => state.isLoadingTransactions
 );
+
+export const getIsLoadingPayments = createSelector(
+  getBankAccountingState,
+  state => state.isLoadingPayments
+);
+
+export const getPaymentsList = createSelector(
+  getBankAccountingState,
+  state => state.paymentsList
+);
