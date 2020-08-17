@@ -23,6 +23,7 @@ import {
   CostCenter,
   UserSettings,
   CostCentersData,
+  Payment,
   PaymentAccount
 } from '@app/core/models';
 
@@ -469,6 +470,17 @@ export class ApiService {
   createPayment(finApiBankAccountId, payments): Observable<any> {
     return this.http.post<any>(environment.api.paymentsApi, {finApiBankAccountId, payments})
       .pipe(map((data: any) => data.payment));
+  }
+
+  getPayments(finApiBankAccountId): Observable<Payment[]> {
+    let httpParams = new HttpParams();
+    if (finApiBankAccountId) {
+      httpParams = httpParams.append('finApiBankAccountId', finApiBankAccountId + '');
+    }
+    const httpOptions = {params: httpParams};
+
+    return this.http.get<any>(environment.api.paymentsApi, httpOptions)
+      .pipe(map((data: any) => data.finApiPaymentList));
   }
 }
 

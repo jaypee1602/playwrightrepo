@@ -72,3 +72,18 @@ export const createPaymentFail = createAction(
   '[Payments API] Create Payment Fail',
   props<{ error: any }>()
 );
+
+export const getPayments = createAction(
+  '[Payments API] Get Payments',
+  props<{ finApiBankAccountId }>()
+);
+
+export const getPaymentsSuccess = createAction(
+  '[Payments API] Get Payments Success',
+  props<{ payments: any[] }>()
+);
+
+export const getPaymentsFail = createAction(
+  '[Payments API] Get Payments Fail',
+  props<{ error: any }>()
+);

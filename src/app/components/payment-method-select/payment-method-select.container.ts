@@ -25,6 +25,7 @@ export class PaymentMethodSelectContainer implements OnInit, OnDestroy {
   @Input() disabled: boolean;
 
   @Input() tooltip: string;
+  @Input() limitByRefObject: number;
 
   @Output() onSelectPaymentAccount = new EventEmitter<PaymentAccount>();
 

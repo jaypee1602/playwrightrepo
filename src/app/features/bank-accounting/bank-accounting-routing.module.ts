@@ -5,6 +5,7 @@ import {MatchingComponent} from './matching/matching.component';
 import {PayInfoUnitComponent} from './pay-info-unit/pay-info-unit.component';
 import {CashBooksComponent} from './cash-books/cash-books.component';
 import {CashBookDetailsComponent} from './cash-book-details/cash-book-details.component';
+import {BankAccountPaymentsComponent} from './bank-account-payments/bank-account-payments.component';
 import {routesList} from '@app/constants';
 import {TransactionsContainer} from './transactions/transactions.container';
 
@@ -28,6 +29,10 @@ const routes: Routes = [
       {
         path: routesList.cashBooks,
         component: CashBooksComponent
+      },
+      {
+        path: routesList.bankAccountPayments,
+        component: BankAccountPaymentsComponent
       },
       {
         path: routesList.cashBookDetails,
