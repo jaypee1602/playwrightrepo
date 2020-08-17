@@ -297,4 +297,13 @@ export class FormService {
     return partner;
   }
 
+  clearFormArray(formArray: FormArray) {
+    if (!formArray) {
+      return;
+    }
+    while (formArray.length !== 1) {
+      formArray.removeAt(0);
+    }
+  }
+
 }
