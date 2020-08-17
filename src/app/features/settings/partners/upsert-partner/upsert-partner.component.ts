@@ -61,18 +61,9 @@ export class UpsertPartnerComponent implements OnInit {
 
   resetForm() {
     this.selectedPartnerType = PartnerType.creditor;
-    this.clearFormArray(this.formBankConnections);
+    this.formService.clearFormArray(this.formBankConnections);
     this.formGroup.reset();
     this.onResetForm.emit();
-  }
-
-  clearFormArray(formArray: FormArray) {
-    if (!formArray) {
-      return;
-    }
-    while (formArray.length !== 1) {
-      formArray.removeAt(0);
-    }
   }
 
   isPartnerNameExist(isNameExist) {
