@@ -1,10 +1,9 @@
 import {Component, EventEmitter, OnDestroy, OnInit, Output} from '@angular/core';
-import {Subscription} from 'rxjs';
+import {combineLatest, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {getPaymentsAll, getRefObjectsAll} from '@app/core/entities';
 import {PaymentAccount} from '@app/core/models';
-import { Router } from '@angular/router';
 import {routesList} from '@app/constants';
 
 interface PaymentAccountsSum {
@@ -26,29 +25,23 @@ export class PaymentAccountsSumComponent implements OnInit, OnDestroy {
 
   @Output() removeWidget = new EventEmitter();
 
-  constructor(private store: Store<State>, private router: Router) {
+  constructor(private store: Store<State>) {
     this.routesList = routesList;
-    this.paymentAccountsSumArray = [];
-    const refObjSubscription = this.store.select(getRefObjectsAll).subscribe(refList => {
-      refList.forEach((refObject) => {
-        const refObjName = refObject.name ? refObject.name : refObject.firstName + ' ' + (refObject.lastName ? refObject.lastName : '');
-        const paymentsSubscription = this.store.select(getPaymentsAll).subscribe(data => {
-          const accounts = data.filter(paymentAccount => paymentAccount.refObjectId === refObject.id);
-          if (accounts) {
-            if (!this.paymentAccountsSumArray.find(paymentAccountsSum => paymentAccountsSum.refObjectName === refObjName)) {
-              this.paymentAccountsSumArray.push({
-                refObjectName: refObjName,
-                paymentAccounts: accounts,
-              });
-            }
-          }
+
+    const subscription = combineLatest(this.store.select(getRefObjectsAll), this.store.select(getPaymentsAll))
+      .subscribe(([refList, payments]) => {
+        this.paymentAccountsSumArray = [];
+        refList.forEach((refObject) => {
+          const refObjName = refObject.name ?
+            refObject.name : `${refObject.firstName}${refObject.lastName ? ' ' + refObject.lastName : ''}`;
+          const accounts = payments.filter(paymentAccount => paymentAccount.refObjectId === refObject.id);
+          this.paymentAccountsSumArray.push({
+            refObjectName: refObjName,
+            paymentAccounts: accounts,
+          });
         });
-
-        this.subscription.add(paymentsSubscription);
       });
-    });
-
-    this.subscription.add(refObjSubscription);
+    this.subscription.add(subscription);
   }
 
   ngOnInit() {
