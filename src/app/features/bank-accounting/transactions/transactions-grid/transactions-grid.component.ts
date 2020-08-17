@@ -63,7 +63,7 @@ export class TransactionsGridComponent implements OnInit {
   }
 
   @Input() set filter(filterValue) {
-    if (filterValue) {
+    if (filterValue && (filterValue.paymentId || filterValue.refObjectId)) {
       this.dataSource.filter = filterValue;
     } else {
       if (this.dataSource) {
