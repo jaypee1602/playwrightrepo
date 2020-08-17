@@ -315,6 +315,8 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   addNewPartner() {
+    const formBankConnections = this.formGroup150.controls.partner.get('bankConnections') as FormArray;
+    this.formService.clearFormArray(formBankConnections);
     this.formGroup150.reset();
     this.partnerPanelState = true;
   }
