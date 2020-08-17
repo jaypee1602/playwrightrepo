@@ -10,6 +10,7 @@ import {getPaymentsAll, getPaymentsIsLoading} from '@app/core/entities';
 import {ApiService} from '@app/core/services';
 import {ImportBankDialogComponent} from './import-bank-dialog/import-bank-dialog.component';
 import {PaymentAccount} from '@app/core/models';
+import {RefObjActions} from '@app/core/entities/refObjects';
 
 interface CallbackData {
   webFormUri: string;
@@ -80,6 +81,7 @@ export class PaymentsComponent implements OnInit, OnDestroy {
       .subscribe(() => {
         this.loadingBankData = false;
         this.store.dispatch(PaymentsActions.PaymentsLoad());
+        this.store.dispatch(RefObjActions.loadBookingAccounts({refObjectId: this.refObjectId}));
       }, () => this.loadingBankData = false);
     this.subscription.add(getBankDataSubscription);
   }
