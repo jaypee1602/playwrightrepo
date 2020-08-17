@@ -10,3 +10,13 @@ th.mat-header-cell {
   padding-left: 20px;
   padding-right: 20px;
 }
+
+td.mat-column-name,
+td.mat-column-purpose {
+  width: 35%;
+}
+
+td.mat-column-amount,
+td.mat-column-assign {
+  width: 15%;
+}
