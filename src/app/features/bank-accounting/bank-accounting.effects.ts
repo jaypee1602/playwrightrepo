@@ -164,8 +164,8 @@ export class BankAccountingEffects {
     ofType(actions.getPayments),
     switchMap(({finApiBankAccountId}) => this.apiService.getPayments(finApiBankAccountId).pipe(
       // TODO: remove when actual payments would be available
-      map(() => finApiBankAccountId
-        ? PAYMENTS_MOCK.filter(account => account.finApiBankAccount.id === finApiBankAccountId) : PAYMENTS_MOCK),
+      // map(() => finApiBankAccountId
+      //   ? PAYMENTS_MOCK.filter(account => account.finApiBankAccount.id === finApiBankAccountId) : PAYMENTS_MOCK),
       // END OF SECTION TO REMOVE
       map(payments => actions.getPaymentsSuccess({payments})),
       catchError(error => of(actions.getPaymentsFail({error})))
