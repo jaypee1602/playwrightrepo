@@ -225,7 +225,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         this.infoUnitForm.getJournalEntries(),
         this.infoUnitForm.getPartner(),
         this.isPartnerNameExist,
-        this.infoUnitForm.getFormValues().status
+        this.infoUnitForm.getCurrentFormStatus()
       ).subscribe(
         () => this.notificationService.open('Information unit saved successfully'),
         errorData => this.notificationService.open(

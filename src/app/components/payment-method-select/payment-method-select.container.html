@@ -1,8 +1,9 @@
 <do-payment-method-select
-  [paymentAccounts]="paymentAccounts"
-  [selectedId]="selectedId"
-  (onSelectPaymentAccount)="onSelectPaymentAccount.emit($event)"
+  [paymentAccounts]="paymentAccounts$ | async"
+  [selectedValue]="selectedValue"
+  [limitByRefObject]="limitByRefObject"
   [formGroup]="_formGroup"
   [disabled]="disabled"
+  (onSelectPaymentAccount)="onSelectPaymentAccount.emit($event)"
   [tooltip]="tooltip">
 </do-payment-method-select>

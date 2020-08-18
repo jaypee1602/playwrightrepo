@@ -1,6 +1,6 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import {EntityState, createEntityAdapter, EntityAdapter, Dictionary} from '@ngrx/entity';
-import {RefObject, TotalsDescriptor} from '@app/core/models';
+import {Account, RefObject, TotalsDescriptor} from '@app/core/models';
 import {RefObjActions} from './refObjects.actions';
 
 
@@ -13,6 +13,8 @@ export interface RefObjectsState extends EntityState<RefObject> {
   entities: Dictionary<RefObject>;
   accountTotals: Dictionary<Dictionary<TotalsDescriptor>>;
   balanceSheetTotals: Dictionary<Dictionary<TotalsDescriptor>>;
+  commonAccounts: Account[];
+  taxAccounts: Account[];
 }
 export const adapter: EntityAdapter<RefObject> = createEntityAdapter<RefObject>();
 export const initialState: RefObjectsState = adapter.getInitialState({
@@ -23,7 +25,9 @@ export const initialState: RefObjectsState = adapter.getInitialState({
   balanceSheetItemsTotalsLoading: false,
   entities: {},
   accountTotals: {},
-  balanceSheetTotals: {}
+  balanceSheetTotals: {},
+  commonAccounts: [],
+  taxAccounts: []
 });
 
 const reducer = createReducer(
@@ -82,11 +86,10 @@ const reducer = createReducer(
     const entities = state.entities;
     if (entities[refObjectId]) {
       entities[refObjectId].bookingAccounts = accounts;
-      entities[refObjectId].taxAccounts = setTaxAccounting(accounts);
     }
     if (
       Object.entries(entities)
-      .every(entrie => entrie[1].hasOwnProperty('bookingAccounts'))
+      .every(entry => entry[1].hasOwnProperty('bookingAccounts'))
     ) {
       return {
         ...state,
@@ -100,6 +103,9 @@ const reducer = createReducer(
       };
     }
   }),
+  on(RefObjActions.loadCommonAccountsSuccess, RefObjActions.initLoadCommonAccountsSuccess, (state, {accounts}) =>
+    ({...state, commonAccounts: accounts, taxAccounts: setTaxAccounting(accounts)})
+  ),
 );
 
 function setTaxAccounting(accounts) {

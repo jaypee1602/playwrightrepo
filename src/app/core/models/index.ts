@@ -19,3 +19,5 @@ export * from './filterNames.model';
 export * from './userRights.model';
 export * from './paymentSchedule.model';
 export * from './costCenter.model';
+export * from './userSettings.model';
+export * from './payment.model';

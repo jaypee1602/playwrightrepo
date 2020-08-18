@@ -9,11 +9,19 @@ import {getPartnersAll, getRefObjectsAll} from '@app/core/entities';
 import {UtilsService} from '@app/core/services';
 import {InformationUnit, Partner, RefObject, FilterSelectNames, FilterNames, PartnerType} from '@app/core/models';
 import {CATEGORIES_LABELS} from '@app/constants';
+import {animate, state, style, transition, trigger} from '@angular/animations';
 
 @Component({
   selector: 'do-infounit-grid',
   templateUrl: './info-unit-grid.component.html',
   styleUrls: ['./info-unit-grid.component.scss'],
+  animations: [
+    trigger('detailExpand', [
+      state('collapsed', style({height: '0px', minHeight: '0'})),
+      state('expanded', style({height: '*'})),
+      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
+    ]),
+  ],
 })
 export class InfoUnitGridComponent implements OnInit, OnDestroy {
 
@@ -24,6 +32,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   _isDeletable = false;
   _isAmount = false;
   _isPaused = false;
+  _isExpanded = false;
   _isPreview = true;
   partners: Partner[] = [];
   selectedRowIndexes = [];
@@ -50,8 +59,9 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
 
   @Input() set informationUnits(informationUnits) {
     if (informationUnits) {
-      this._infoUnits = informationUnits;
-      this.initTable(informationUnits);
+      this._infoUnits = [...informationUnits];
+      this.clearPurpose(this._infoUnits);
+      this.initTable(this._infoUnits);
     }
   }
 
@@ -104,6 +114,13 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     if (isPaused) {
       this._isPaused = true;
       this.displayedColumns.push('pauseColumn');
+    }
+  }
+
+  @Input() set isExpanded(isExpanded: boolean) {
+    if (isExpanded) {
+      this._isExpanded = true;
+      this.displayedColumns.push('editColumn');
     }
   }
 
@@ -162,8 +179,8 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     this.previewMode.emit(infoUnit);
   }
 
-  initTable(data) {
-    this.dataSource = new MatTableDataSource<any>(data);
+  initTable(infoUnits) {
+    this.dataSource = new MatTableDataSource<any>(infoUnits);
     this.dataSource.filterPredicate = (infoUnit, filter) => {
       return (!!filter.refObjectId && (!filter.refObjectId.length || filter.refObjectId.includes(infoUnit.refObjectId)))
         && (!!filter.category && (!filter.category.length || filter.category.includes(infoUnit.category)))
@@ -172,25 +189,8 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     this.dataSource.sort = this.sort;
   }
 
-  statusRenderer(status) {
-    switch (status) {
-      case 50:
-        return 'cloud_queue';
-      case 100:
-        return 'error_outline';
-      case 150:
-        return 'check';
-      case 200:
-        return 'panorama_fish_eye';
-      case 300:
-        return 'stars';
-      case 400:
-        return 'verified_user';
-      case 500:
-        return 'attach_money';
-      default:
-        return '';
-    }
+  getIconName(category, refObjectId, status) {
+    return this.utilsService.getIconName(category, refObjectId, this.refObjects, status);
   }
 
   getRefObjectName(id) {
@@ -269,6 +269,17 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
 
   openSelect(name) {
     this.openChanges.next(name);
+  }
+
+  changePurpose(value, infoUnit) {
+    infoUnit.purpose = value;
+    this.emitInfoUnits();
+  }
+
+  clearPurpose(infoUnits) {
+    if (infoUnits.some(item => item.purpose)) {
+      infoUnits.forEach((item: any) => delete item.purpose);
+    }
   }
 
   ngOnDestroy() {

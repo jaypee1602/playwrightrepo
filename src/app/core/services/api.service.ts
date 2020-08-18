@@ -21,7 +21,9 @@ import {
   InformationUnitComment,
   UserRights,
   CostCenter,
+  UserSettings,
   CostCentersData,
+  Payment,
   PaymentAccount
 } from '@app/core/models';
 
@@ -258,6 +260,19 @@ export class ApiService {
     }
   }
 
+  getAllUserSettings(): Observable<UserSettings> {
+    return this.http.get<{userSettings: UserSettings}>(environment.api.widgetsApi).pipe(
+      map((data: {userSettings: UserSettings}) => data.userSettings)
+    );
+  }
+
+  setAllUserSettings(userSettings: UserSettings) {
+    return this.http.post<{userSettings: UserSettings}>(environment.api.widgetsApi, userSettings).pipe(
+      map((data: {userSettings: UserSettings}) => data.userSettings)
+    );
+  }
+
+
   getNodeTypes() {
     return this.http.get(environment.api.refObjectsApi + '/nodeTypes');
   }
@@ -345,7 +360,13 @@ export class ApiService {
   }
 
   getAccountsByRefObjectId(refObjectId: number) {
-    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem/all`).pipe(
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem/refObjectAccounts`).pipe(
+      map((data: { accounts: Account[] }) => data)
+    );
+  }
+
+  getCommonBookingAccounts() {
+    return this.http.get(`${environment.api.refObjectsApi}/accountingSystem/commonAccounts`).pipe(
       map((data: { accounts: Account[] }) => data)
     );
   }
@@ -449,6 +470,17 @@ export class ApiService {
   createPayment(finApiBankAccountId, payments): Observable<any> {
     return this.http.post<any>(environment.api.paymentsApi, {finApiBankAccountId, payments})
       .pipe(map((data: any) => data.payment));
+  }
+
+  getPayments(finApiBankAccountId): Observable<Payment[]> {
+    let httpParams = new HttpParams();
+    if (finApiBankAccountId) {
+      httpParams = httpParams.append('finApiBankAccountId', finApiBankAccountId + '');
+    }
+    const httpOptions = {params: httpParams};
+
+    return this.http.get<any>(environment.api.paymentsApi, httpOptions)
+      .pipe(map((data: any) => data.finApiPaymentList));
   }
 }
 

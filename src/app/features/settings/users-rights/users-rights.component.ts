@@ -5,7 +5,6 @@ import {UsersActions, UsersState} from '@app/core/entities/users';
 import {getRightsIsLoading, getUsersAll, getUsersRights} from '@app/core/entities';
 import {Observable, Subscription} from 'rxjs';
 import {UserPermissionsEnum, UserRefObjPermissionsEnum, UserRights} from '@app/core/models';
-import {FormBuilder, FormGroup} from '@angular/forms';
 
 interface FormattedUsersRights {
   refObjectRights: {[refObjId: number]: {[permission: string]: User[]}};
@@ -20,7 +19,7 @@ interface FormattedUsersRights {
 export class UsersRightsComponent implements OnInit {
   selectedRefObjectId: number;
   selectedPaymentAccountId: number;
-  formGroup: FormGroup;
+  selectedPaymentAccountType: string = null;
 
   users: User[];
   isRightsLoading$: Observable<boolean>;
@@ -88,14 +87,10 @@ export class UsersRightsComponent implements OnInit {
   ];
 
   constructor(
-    private store: Store<UsersState>,
-    private fb: FormBuilder
+    private store: Store<UsersState>
   ) {
-    this.formGroup = this.fb.group({
-      refObjectId: [null],
-      paymentAccountId: [null]
-    });
 
+    this.isRightsLoading$ = this.store.select(getRightsIsLoading);
     const usersSubscription = this.store.select(getUsersAll)
       .subscribe(users => {
         this.users = users;
@@ -103,7 +98,6 @@ export class UsersRightsComponent implements OnInit {
           this.dispatchBatchUsersRightsLoad(this.users);
         }
       });
-    this.isRightsLoading$ = this.store.select(getRightsIsLoading);
     const usersRightsSubscription = this.store.select(getUsersRights)
       .subscribe(usersRights => {
         if (usersRights && usersRights.length) {
@@ -111,8 +105,9 @@ export class UsersRightsComponent implements OnInit {
           this.populateFormattedUserRights(usersRights);
         }
       });
-    this.subscription.add(usersSubscription);
-    this.subscription.add(usersRightsSubscription);
+    this.subscription
+      .add(usersSubscription)
+      .add(usersRightsSubscription);
   }
 
   ngOnInit() {
@@ -164,14 +159,18 @@ export class UsersRightsComponent implements OnInit {
 
   onPermissionChange(users: User[], permissionId: UserRefObjPermissionsEnum, type: keyof FormattedUsersRights) {
     this.arePermissionsChanged = true;
-    if (!users.length && type === 'refObjectRights' && this.selectedRefObjectId) {
+
+    if (type === 'refObjectRights' && this.selectedRefObjectId) {
       this.filterOriginalRefObjectRights(permissionId);
+    } else if (type === 'paymentAccountRights' && this.selectedPaymentAccountId) {
+      this.filterOriginalPaymentAccountRights(permissionId);
     }
+
     users.forEach(user => {
       const foundOriginalUserRights = this.originalUsersRights
         .find(originalUserRights => originalUserRights.userId === user.id);
+
       if (type === 'refObjectRights' && this.selectedRefObjectId) {
-        this.filterOriginalRefObjectRights(permissionId);
         if (!foundOriginalUserRights.refObjectRights) {
           foundOriginalUserRights.refObjectRights = [];
         }
@@ -187,12 +186,12 @@ export class UsersRightsComponent implements OnInit {
       }
 
       if (type === 'paymentAccountRights' && this.selectedPaymentAccountId) {
-        this.filterOriginalPaymentAccountRights(permissionId);
         if (!foundOriginalUserRights.paymentAccountRights) {
           foundOriginalUserRights.paymentAccountRights = [];
         }
         const foundPaymentAccountRight = foundOriginalUserRights.paymentAccountRights
-          .find(paymentAccountRight => paymentAccountRight.paymentAccountId === this.selectedPaymentAccountId);
+          .find(({paymentAccountId, paymentAccountType}) =>
+            paymentAccountId === this.selectedPaymentAccountId && paymentAccountType === this.selectedPaymentAccountType);
         if (foundPaymentAccountRight) {
           foundPaymentAccountRight.permissions = [...foundPaymentAccountRight.permissions, permissionId];
         } else {
@@ -215,7 +214,6 @@ export class UsersRightsComponent implements OnInit {
     if (refObject && refObject.id) {
       this.selectedPaymentAccountId = null;
       this.selectedRefObjectId = refObject.id;
-      this.formGroup.patchValue({ refObjectId: refObject.id });
     } else {
       this.selectedRefObjectId = null;
     }
@@ -226,10 +224,12 @@ export class UsersRightsComponent implements OnInit {
     if (paymentAccount && paymentAccount.id) {
       this.isPaymentAccRightsLoading = true;
       this.selectedPaymentAccountId = paymentAccount.id;
+      this.selectedPaymentAccountType = paymentAccount.accountType;
       // to prevent bug with all tags popups raising
       setTimeout(() => this.isPaymentAccRightsLoading = false, 200);
     } else {
       this.selectedPaymentAccountId = null;
+      this.selectedPaymentAccountType = null;
     }
   }
 
@@ -270,7 +270,8 @@ export class UsersRightsComponent implements OnInit {
     this.originalUsersRights.forEach(userRights => {
       if (userRights.paymentAccountRights) {
         const foundPaymentAccountRight = userRights.paymentAccountRights
-          .find(paymentAccountRight => paymentAccountRight.paymentAccountId === this.selectedPaymentAccountId);
+          .find(({paymentAccountId, paymentAccountType}) =>
+            paymentAccountId === this.selectedPaymentAccountId && paymentAccountType === this.selectedPaymentAccountType);
         if (foundPaymentAccountRight) {
           foundPaymentAccountRight.permissions = foundPaymentAccountRight.permissions.filter(permission => permission !== permissionId);
         }

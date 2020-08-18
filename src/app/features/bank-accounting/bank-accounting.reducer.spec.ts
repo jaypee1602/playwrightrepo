@@ -44,12 +44,11 @@ describe('bankAccountingReducer Reducer', () => {
 
   describe('[InformationUnits API] Fetch Info Units Success', () => {
     it('should toggle isLoadingInfoUnits in state, add infoUnits to state', () => {
-      const action = loadInformationUnitsSuccess({infoUnitsIds});
+      const action = loadInformationUnitsSuccess();
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        infoUnitsIds,
         isLoadingInfoUnits: false
       });
     });

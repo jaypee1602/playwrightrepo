@@ -7,14 +7,14 @@ import {MatDialog} from '@angular/material';
 import {PaymentsActions} from '@app/core/entities/payments';
 import * as BankSearchActions from './payments.actions';
 import {getPaymentsAll, getPaymentsIsLoading} from '@app/core/entities';
-import {ApiService, ConfirmDialogService} from '@app/core/services';
+import {ApiService} from '@app/core/services';
 import {ImportBankDialogComponent} from './import-bank-dialog/import-bank-dialog.component';
 import {PaymentAccount} from '@app/core/models';
+import {RefObjActions} from '@app/core/entities/refObjects';
 
 interface CallbackData {
   webFormUri: string;
-  callbackUri: string;
-  uriWithCallback: string;
+  callbackUuid: string;
 }
 
 @Component({
@@ -65,7 +65,7 @@ export class PaymentsComponent implements OnInit, OnDestroy {
       errorData => {
         if (errorData.status === 418) {
           this.callbackData = errorData.error;
-          const id = errorData.error.callbackUri.split('callback/')[1];
+          const id = errorData.error.callbackUuid;
           const url = `${errorData.error.webFormUri}?redirectUrl=${window.location.href}?id=${id}`;
           window.open(url, '_self');
         }
@@ -81,6 +81,7 @@ export class PaymentsComponent implements OnInit, OnDestroy {
       .subscribe(() => {
         this.loadingBankData = false;
         this.store.dispatch(PaymentsActions.PaymentsLoad());
+        this.store.dispatch(RefObjActions.loadBookingAccounts({refObjectId: this.refObjectId}));
       }, () => this.loadingBankData = false);
     this.subscription.add(getBankDataSubscription);
   }

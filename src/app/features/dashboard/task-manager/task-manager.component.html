@@ -1,24 +1,12 @@
 <do-card-view title="Task Manager" [showButton]="true" (onRemoveWidget)="onRemoveWidget.emit()">
-  <strong>Nachrichten</strong>
-  <ul>
-    <li>Bitte Zahlungen freigeben
-      <small>Musterfrau <span class="decent-gray">05.09.2019</span></small>
-    </li>
-    <li>Beleg fehlend für Axe Cap
-      <small>Mustermann <span class="decent-gray">05.09.2019</span></small>
-    </li>
-  </ul>
+  <ng-container *ngIf="!(isLoading$ | async)">
+    <strong>Aufgaben pro Nutzer</strong>
+    <ul>
+      <li>Vorerfassung <span class="inline-badge">{{count.vorerfassung}}</span></li>
+      <li>Detailerfassung <span class="inline-badge">{{count.detailerfassung}}</span></li>
+      <li>Freigabe <span class="inline-badge">{{count.freigabe}}</span></li>
+    </ul>
+  </ng-container>
+  <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
 
-  <strong>Aufgaben</strong>
-  <ul>
-    <li><a href="">Rechnungs-Freigabe Axe Cap</a> <span class="inline-badge">19</span></li>
-    <li><a href="">Zahlungs-Freigabe Axe Cap</a> <span class="inline-badge">2</span></li>
-  </ul>
-
-  <strong>Aufgaben pro Nutzer</strong>
-  <ul>
-    <li>Mustermann, Max<span class="inline-badge">9</span></li>
-    <li>Stein, Rebecca <span class="inline-badge">23</span></li>
-    <li>Ebner, Maria <span class="inline-badge">1</span></li>
-  </ul>
 </do-card-view>

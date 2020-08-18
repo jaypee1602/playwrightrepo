@@ -20,6 +20,16 @@ export interface PaymentAccount {
   new?: boolean;
 }
 
+export enum PaymentAccountType {
+  BANK_ACCOUNT = 'BANK_ACCOUNT',
+  CASH_BOOK = 'CASH_BOOK'
+}
+
+export interface PaymentAccountObj {
+  type: PaymentAccountType;
+  id: number;
+}
+
 export function generateMockPaymentAccounts(): PaymentAccount[] {
   return [
     {

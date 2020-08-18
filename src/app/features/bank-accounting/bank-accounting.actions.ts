@@ -2,12 +2,11 @@ import {createAction, props} from '@ngrx/store';
 import {CashBookTransaction} from '@app/core/models';
 
 export const loadInformationUnits = createAction(
-  '[InformationUnits API] Fetch Info Units'
+  '[InformationUnits API] Fetch Information Units'
 );
 
 export const loadInformationUnitsSuccess = createAction(
-  '[InformationUnits API] Fetch Info Units Success',
-  props<{ infoUnitsIds: number[] }>()
+  '[InformationUnits API] Fetch Information Units Success'
 );
 
 export const loadInformationUnitsFail = createAction(
@@ -71,5 +70,20 @@ export const createPaymentSuccess = createAction(
 
 export const createPaymentFail = createAction(
   '[Payments API] Create Payment Fail',
+  props<{ error: any }>()
+);
+
+export const getPayments = createAction(
+  '[Payments API] Get Payments',
+  props<{ finApiBankAccountId }>()
+);
+
+export const getPaymentsSuccess = createAction(
+  '[Payments API] Get Payments Success',
+  props<{ payments: any[] }>()
+);
+
+export const getPaymentsFail = createAction(
+  '[Payments API] Get Payments Fail',
   props<{ error: any }>()
 );

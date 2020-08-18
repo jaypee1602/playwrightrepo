@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
-import {CashBook, PaymentAccount} from '@app/core/models';
+import {CashBook, PaymentAccount, PaymentAccountObj} from '@app/core/models';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {combineLatest, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
@@ -15,16 +15,17 @@ import {CashBooksActions} from '@app/core/entities/cashBooks';
 export class PaymentMethodSelectContainer implements OnInit, OnDestroy {
 
   _formGroup: FormGroup;
-  paymentAccounts: PaymentAccount[] = [];
+  paymentAccounts$: any;
   cashBookAccounts: CashBook[] = [];
 
   private subscription: Subscription = new Subscription();
 
-  @Input() selectedId: number;
+  @Input() selectedValue: PaymentAccountObj;
 
   @Input() disabled: boolean;
 
   @Input() tooltip: string;
+  @Input() limitByRefObject: number;
 
   @Output() onSelectPaymentAccount = new EventEmitter<PaymentAccount>();
 
@@ -47,19 +48,16 @@ export class PaymentMethodSelectContainer implements OnInit, OnDestroy {
   ) {
     this.getBankAccounts();
     this._formGroup = this.fb.group({
-      paymentAccountId: ['']
+      paymentAccount: ['']
     });
   }
 
   ngOnInit() {
-    if (this.paymentAccounts && !this.paymentAccounts.length) {
-      this.store.dispatch(PaymentsActions.PaymentsLoad());
-    }
+    this.store.dispatch(PaymentsActions.PaymentsLoad());
   }
 
   getBankAccounts() {
-    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe(bankAccounts => this.paymentAccounts = bankAccounts);
-    this.subscription.add(paymentsSubscription);
+    this.paymentAccounts$ = this.store.select(getPaymentsAll);
   }
 
   getCashBookAccounts() {
@@ -71,9 +69,7 @@ export class PaymentMethodSelectContainer implements OnInit, OnDestroy {
   }
 
   getAllPaymentAccounts() {
-    const paymentsSubscription = combineLatest([this.store.select(getPaymentsAll), this.store.select(getCashBooksAll)])
-      .subscribe(([paymentAccounts, cashBookAccounts]) => this.paymentAccounts = [...paymentAccounts, ...cashBookAccounts]);
-    this.subscription.add(paymentsSubscription);
+    this.paymentAccounts$ = combineLatest([this.store.select(getPaymentsAll), this.store.select(getCashBooksAll)]);
   }
 
   ngOnDestroy() {

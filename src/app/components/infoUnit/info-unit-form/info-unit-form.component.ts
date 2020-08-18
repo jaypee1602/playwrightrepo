@@ -17,8 +17,11 @@ import {
   CashBook,
   CostCenter,
   User,
-  JournalEntryAccounting
+  JournalEntryAccounting,
+  PaymentAccountType,
+  PaymentSchedule,
 } from '@app/core/models';
+import hash from 'hash-it';
 import {CATEGORIES_LABELS} from '@app/constants';
 
 @Component({
@@ -71,9 +74,10 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   form100IsChanged = false;
   form150IsChanged = false;
   form200IsChanged = false;
+  formDetailsDatesIsChanged = false;
 
   private subscription: Subscription = new Subscription();
-  private previousFormsValueByForm: string[] = [null, null, null];
+  private previousFormsValueByForm: number[] = [null, null, null];
 
   @Input()
   set informationUnits(infoUnits: InformationUnit[]) {
@@ -93,8 +97,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.isBookingIds = !!infoUnits[0].accounting.bookingIds.length;
       this.isPaid = this._infoUnit.paid && !!(this._infoUnit.bankAccountId || this._infoUnit.cashBookId);
       this.isJournalEntries = false;
-      this.storeLastFormData();
       this.handleProcessingUsers(this._users, this._infoUnit);
+      this.storeLastFormData();
+      setTimeout(() => this.storeLastFormData(), 800);
     }
   }
 
@@ -133,6 +138,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.form100IsChanged = this.wasFormDataChanged(0);
     this.form150IsChanged = this.wasFormDataChanged(1);
     this.form200IsChanged = this.wasFormDataChanged(2);
+    this.formDetailsDatesIsChanged = this.wasFormDataChanged(3);
     this.isChanged.emit(this.formChanged);
   }, 10);
 
@@ -227,8 +233,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     return [
       this.formGroup100,
       this.formGroup150,
-      this.formGroup200
-    ].map(form => JSON.stringify(this.utils.removeEmptyFieldsFromObject(form.value)));
+      this.formGroup200,
+      this.formGroupDetailsDates
+    ].map(form => hash(this.utils.removeEmptyFieldsFromObject(form.value)));
   }
 
   private wasSomeFormsDataChanged() {
@@ -237,7 +244,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       : this.previousFormsValueByForm.join('') !== this.getFormsDataAsAString();
   }
 
-  private wasFormDataChanged(form: 0 | 1 | 2) {
+  private wasFormDataChanged(form: 0 | 1 | 2 | 3) {
     const previous = this.previousFormsValueByForm[form];
     return previous === null
       ? false
@@ -247,7 +254,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   // @Debounce(50)
   updateForm(iu) {
     const infoUnit = {...iu};
-    infoUnit.paymentAccountId = infoUnit.bankAccountId ? infoUnit.bankAccountId : infoUnit.cashBookId;
+    infoUnit.paymentAccountId = infoUnit.bankAccountId ?
+      {type: PaymentAccountType.BANK_ACCOUNT, id: infoUnit.bankAccountId} :
+      {type: PaymentAccountType.CASH_BOOK, id: infoUnit.cashBookId};
     this.formGroup100.patchValue(infoUnit);
     this.formGroup150.patchValue(infoUnit);
     if (infoUnit.status <= 150 && this.infoUnitService.copyDetailsForm) {
@@ -306,13 +315,15 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   addNewPartner() {
+    const formBankConnections = this.formGroup150.controls.partner.get('bankConnections') as FormArray;
+    this.formService.clearFormArray(formBankConnections);
     this.formGroup150.reset();
     this.partnerPanelState = true;
   }
 
   getFormValues() {
     if (this._infoUnit.status >= 150) {
-      const {invoiceNumber} = this.formGroup200.value;
+      const {invoiceNumber} = this.formGroupDetailsDates.value;
       const {
         currency,
         documentDate,
@@ -335,7 +346,13 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   getCurrentFormStatus() {
-    if (this.formGroup100.touched && this.formGroup150.touched && this.formGroup200.touched) {
+    if (this._infoUnit.status > 200) {
+      return this._infoUnit.status;
+    }
+    if (
+      ((this.formGroup100.touched && this.formGroup150.touched)
+      || (this._infoUnit.status >= 150 && this._infoUnit.status <= 200)
+      ) && (this.formGroup200.valid || this._infoUnit.scheduledPayments && this._infoUnit.scheduledPayments.length)) {
       return 200;
     }
     if (this.formGroup100.touched && this.formGroup150.touched) {
@@ -361,8 +378,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   getPartner() {
+    const partnerForm = this.formGroup150.controls.partner as FormGroup;
     return {
-      value: this.formGroup150.controls.partner.value,
+      value: this.formService.getPartnerBankConnections(partnerForm),
       isFormChanged: this.form150IsChanged
     };
   }
@@ -389,6 +407,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         bookingNote2: item.bookingNote2
       });
     });
+    this.storeLastFormData();
   }
 
   formatDate(date) {
@@ -401,10 +420,12 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   setPartner(partner) {
     if (partner) {
-      this.formGroup150.controls.partner.patchValue({
+      const partnerForm = this.formGroup150.controls.partner as FormGroup;
+      partnerForm.patchValue({
         ...partner,
         address: partner.address || {}
       });
+      this.formService.setPartnerBankConnections(partner, partnerForm);
     }
   }
 
@@ -489,21 +510,23 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }
   }
 
-  handlePaymentScheduleUpdate(scheduledPayments) {
+  handlePaymentScheduleUpdate(scheduledPayments: PaymentSchedule[]) {
     const { id } = this._infoUnit;
     const accounting = this.formAccounting.value;
     const { year, month } = accounting.preliminaryVatReturnDate;
+    const status = (scheduledPayments.length || this.isJournalEntries) ? 200 : 150;
+
     accounting.preliminaryVatReturnDate = `${year}-${month}`;
 
     this.infoUnitService.save({
       id,
       scheduledPayments,
       accounting,
-      status: 200
+      status
     });
   }
 
-  private saveInfoUnit(status) {
+  private saveInfoUnit(status: number) {
     this.infoUnitService.saveInfoUnit(
       this.getFormValues(),
       this.getJournalEntries(),
@@ -523,6 +546,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => {
       this.formGroup150[state]();
+      this.storeLastFormData();
     }, 100);
   }
 
@@ -532,6 +556,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.isDetailsPanelDisabled = state === 'disable';
       this.formAccounting[state]();
       this.formGroup200[state]();
+      this.storeLastFormData();
     }, 100);
   }
 
@@ -539,11 +564,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     !isValue ? this.setPartnerPanelState('disable') : this.setPartnerPanelState('enable');
   }
 
-  checkDetailsPanelStateByStatus(status) {
+  checkDetailsPanelStateByStatus(status: number) {
     status < 150 ? this.setDetailsPanelState('disable') : this.setDetailsPanelState('enable');
   }
 
-  checkDetailsPanelState(selectedRefObjectId) {
+  checkDetailsPanelState(selectedRefObjectId: number) {
     if (this._infoUnit.status >= 150) {
       this._infoUnit && this._infoUnit.refObjectId !== selectedRefObjectId ?
         this.setDetailsPanelState('disable') : this.setDetailsPanelState('enable');
@@ -582,9 +607,15 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     if (refObjectId) {
       this.infoUnitService.getAllCostCenters(refObjectId);
       const costCenters1Subscription = this.store.select(getCostCenters1byRefObjectId, refObjectId)
-        .subscribe(costCenters1 => this.costCenters1 = costCenters1);
+        .subscribe(costCenters1 => {
+          this.costCenters1 = costCenters1;
+          this.storeLastFormData();
+        });
       const costCenters2Subscription = this.store.select(getCostCenters2byRefObjectId, refObjectId)
-        .subscribe(costCenters2 => this.costCenters2 = costCenters2);
+        .subscribe(costCenters2 => {
+          this.costCenters2 = costCenters2;
+          this.storeLastFormData();
+        });
       this.subscription.add(costCenters1Subscription).add(costCenters2Subscription);
     } else {
       this.costCenters1 = [];
@@ -592,7 +623,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }
   }
 
-  getCategoryLabel(category) {
+  getCategoryLabel(category: string) {
     return CATEGORIES_LABELS[category] || '';
   }
 
@@ -659,6 +690,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }
   }
 
+  // TODO: make sure that all the checks that performed still needed and possibly split to separate method for form200
   checkValidation(form) {
     if (this.isBookingIds) {
       if (form.controls.partnerId) {

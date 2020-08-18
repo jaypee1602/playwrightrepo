@@ -1,21 +1,23 @@
-import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {PaymentAccount} from '@app/core/models';
+import {PaymentAccount, PaymentAccountObj, PaymentAccountType} from '@app/core/models';
 
 @Component({
   selector: 'do-payment-method-select',
   templateUrl: './payment-method-select.component.html'
 })
-export class PaymentMethodSelectComponent implements OnInit, OnChanges {
+export class PaymentMethodSelectComponent implements OnInit {
 
   // tslint:disable-next-line:variable-name
   _disabled: boolean;
   // tslint:disable-next-line:variable-name
   _formGroup: FormGroup;
 
-  @Input() paymentAccounts: PaymentAccount[];
+  _paymentAccounts: PaymentAccount[] = [];
+  _selectedValue: PaymentAccountObj;
 
-  @Input() selectedId: number;
+  private refObjectId: number;
+  private originalPaymentAccounts: PaymentAccount[] = [];
 
   @Input() tooltip: string;
 
@@ -26,13 +28,44 @@ export class PaymentMethodSelectComponent implements OnInit, OnChanges {
     }
     const action = disabled ? 'disable' : 'enable';
     // setTimeout is used, because the validation of reactive forms occurs synchronously
-    setTimeout(() => this._formGroup && this._formGroup.controls.paymentAccountId[action](), 10);
+    setTimeout(() => this._formGroup && this._formGroup.controls.paymentAccount[action](), 10);
   }
 
   @Input() set formGroup(formGroup: FormGroup) {
     this._formGroup = formGroup;
     if (this._disabled) {
       this.clearSelect();
+    }
+  }
+
+  @Input() set limitByRefObject(refObjectId: number) {
+    if (refObjectId) {
+      this.refObjectId = refObjectId;
+      this.filterAccountsByRefObject();
+    }
+  }
+
+  @Input() set paymentAccounts(payments) {
+    // Here we make checking for array to avoid chromium browser bug with input updating problem
+    // (value which we get after subscribing not trigger @Input() update)
+    if (payments && Array.isArray(payments[0])) {
+      const [paymentAccounts, cashBookAccounts] = payments;
+      this.originalPaymentAccounts = [...paymentAccounts, ...cashBookAccounts];
+    } else {
+      this.originalPaymentAccounts = payments;
+    }
+    this._paymentAccounts = this.originalPaymentAccounts;
+    if (this._selectedValue && this._paymentAccounts && this._formGroup) {
+      this.setPaymentMethod(this._selectedValue);
+    }
+
+    this.filterAccountsByRefObject();
+  }
+
+  @Input() set selectedValue(selectedValue: PaymentAccountObj) {
+    this._selectedValue = selectedValue;
+    if (this._paymentAccounts && this._formGroup) {
+      this.setPaymentMethod(this._selectedValue);
     }
   }
 
@@ -45,25 +78,31 @@ export class PaymentMethodSelectComponent implements OnInit, OnChanges {
   ngOnInit() {
   }
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes.paymentAccounts && changes.paymentAccounts.currentValue.length > 0) {
-      const id = changes.selectedId ? changes.selectedId.currentValue : this.selectedId;
-      if (id) {
-        this.selectPaymentMethod(id);
-      }
+  private filterAccountsByRefObject() {
+    if (this.originalPaymentAccounts && this.refObjectId) {
+      this._paymentAccounts = this.originalPaymentAccounts.filter(account => account.refObjectId === this.refObjectId);
     }
   }
 
-  selectPaymentMethod(id) {
-    const paymentAccount = this.paymentAccounts.find(account => account.id === id);
-    this.onSelectPaymentAccount.emit(paymentAccount);
-    if (paymentAccount) {
-      this._formGroup.controls.paymentAccountId.patchValue(paymentAccount.id);
+  setPaymentMethod(selectedValue) {
+    let paymentAccount;
+    if (selectedValue && selectedValue.type === PaymentAccountType.BANK_ACCOUNT) {
+      paymentAccount = this._paymentAccounts.filter(item => item.accountNumber).find(account => account.id === selectedValue.id);
+    } else if (selectedValue && selectedValue.type === PaymentAccountType.CASH_BOOK) {
+      paymentAccount = this._paymentAccounts.filter(item => !item.accountNumber).find(account => account.id === selectedValue.id);
+    } else {
+      paymentAccount = null;
     }
+    this._formGroup.controls.paymentAccount.patchValue(paymentAccount);
+    this.onSelectPaymentAccount.emit(paymentAccount);
+  }
+
+  selectPaymentMethod(paymentAccount) {
+    this.onSelectPaymentAccount.emit(paymentAccount);
   }
 
   clearSelect() {
-    this._formGroup.controls.paymentAccountId.patchValue(null);
+    this._formGroup.controls.paymentAccount.patchValue(null);
   }
 
 }

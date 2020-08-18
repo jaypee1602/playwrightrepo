@@ -520,3 +520,10 @@ button.button-ml {
   }
 }
 
+.status-img {
+  display: inline-block;
+  width: 28px;
+  img {
+    max-width: 100%;
+  }
+}

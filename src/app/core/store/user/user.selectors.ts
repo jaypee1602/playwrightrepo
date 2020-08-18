@@ -26,6 +26,16 @@ export const getUserRights = createSelector(
   authState => authState.userRights
 );
 
+export const getUserSettingsIsLoading = createSelector(
+  selectUserState,
+  authState => authState.isUserSettingsLoading
+);
+
+export const getUserSettings = createSelector(
+  selectUserState,
+  authState => authState.userSettings
+);
+
 export const canUpload = createSelector(
   selectUserState,
   authState => authState.userRights && authState.userRights.refObjectRights

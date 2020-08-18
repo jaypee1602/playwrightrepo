@@ -5,18 +5,22 @@ import {Observable, of} from 'rxjs';
 import {MatSnackBarModule} from '@angular/material';
 import {AppEffects} from './app.effects';
 import {NotificationService, StoreService} from '@app/core/services';
-import {loadWorkspaceSuccess, loadWorkspace} from '@app/core/store/workspace';
-import {RefObjLoad, RefObjLoadSuccess, loadBookingAccounts} from '@app/core/entities/refObjects';
+import {loadWorkspace} from '@app/core/store/workspace';
+import {RefObjLoad} from '@app/core/entities/refObjects';
 import {CategoriesLoad} from '@app/core/entities/categories';
 import {authSuccess} from '@app/core/store/auth';
 import {EntityActions} from '@app/core/entities/';
-import {generateMockRefObject, generateMockUser, generateMockWorkspace, User, Workspace} from '@app/core/models';
+import {generateMockUser, User} from '@app/core/models';
 import {MyUserLoad, MyUserLoadSuccess, UserRightsLoad} from '@app/core/store/user';
+import {MockStore, provideMockStore} from '@ngrx/store/testing';
+import {Store} from '@ngrx/store';
+import {State} from '@app/core/store';
 
 describe('AppEffects', () => {
   let notificationService: NotificationService;
   let actions$: Observable<any>;
   let effects: AppEffects;
+  let store: MockStore<State>;
 
   const token = 'token: "v2.local.vJIjS3V3Oto8Pq44Kr_vNUaTWt4muBnWP6dczR25ET2WgiSL0o0rS62Be9SAgjyEWdLv5YzcECcZlZpyQR-StOaG9N3kT8aS5uuX' +
     '-Oh5mNfvcAh9YxvCrvAOhvqK5Fura6pTezhIX_BiW2HyyIVJ7Gz2LcFaliW8PSnGk0FeH7NnvqI7hGjQY8KRxQEcLjIpGtlujhhDci1itA"';
@@ -28,6 +32,7 @@ describe('AppEffects', () => {
       providers: [
         AppEffects,
         provideMockActions(() => actions$),
+        provideMockStore(),
         {
           provide: StoreService,
           useValue: {
@@ -47,6 +52,7 @@ describe('AppEffects', () => {
     });
 
     notificationService = TestBed.get(NotificationService);
+    store = TestBed.get(Store);
     effects = TestBed.get(AppEffects);
   });
 
@@ -103,26 +109,6 @@ describe('AppEffects', () => {
 
       effects.appLoadUserRights$.subscribe(() => {
         expect(effects.appLoadUserRights$).toBeObservable(expected);
-        done();
-      });
-    });
-  });
-
-  describe('appLoadBookingAccounts', () => {
-    it('should dispatch a loadBookingAccounts action', (done: any) => {
-
-      const refObjects = [generateMockRefObject()];
-      const refObjectId = refObjects[0].id;
-
-      const action = RefObjLoadSuccess({refObjects});
-      const expectedAction = loadBookingAccounts({refObjectId});
-
-      actions$ = of(action);
-
-      const expected = cold('(a|)', {a: expectedAction});
-
-      effects.appLoadBookingAccounts$.subscribe(() => {
-        expect(effects.appLoadBookingAccounts$).toBeObservable(expected);
         done();
       });
     });

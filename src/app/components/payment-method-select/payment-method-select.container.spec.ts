@@ -45,7 +45,7 @@ describe('PaymentMethodSelectContainer', () => {
     store = TestBed.get(Store);
 
     instance.formGroup = formBuilder.group({
-      paymentAccountId: null
+      paymentAccount: null
     });
 
     spyOn(store, 'dispatch');

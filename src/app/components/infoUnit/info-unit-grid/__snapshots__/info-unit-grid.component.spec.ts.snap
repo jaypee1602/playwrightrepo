@@ -4,6 +4,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
 <do-infounit-grid
   _isAmount="false"
   _isDeletable="false"
+  _isExpanded="false"
   _isPaused="false"
   _isPreview={[Function Boolean]}
   _isSelection="false"
@@ -40,13 +41,13 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
     >
       
       <tr
-        class="mat-header-row ng-star-inserted"
+        class="mat-header-row ng-tns-c20-0 ng-star-inserted"
         mat-header-row=""
         role="row"
       >
         
         <th
-          class="mat-header-cell ng-tns-c20-0 cdk-column-status mat-column-status mat-table-sticky ng-star-inserted"
+          class="mat-header-cell ng-tns-c23-1 cdk-column-status mat-column-status ng-tns-c20-0 mat-table-sticky ng-star-inserted"
           mat-header-cell=""
           mat-sort-header=""
           ng-reflect-id=""
@@ -65,7 +66,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
             </button>
             
             <div
-              class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c20-0 ng-star-inserted"
+              class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c23-1 ng-star-inserted"
               style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
             >
               <div
@@ -91,7 +92,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
           </div>
         </th>
         <th
-          class="mat-header-cell cdk-column-previewColumn mat-column-previewColumn mat-table-sticky ng-star-inserted"
+          class="mat-header-cell cdk-column-previewColumn mat-column-previewColumn ng-tns-c20-0 mat-table-sticky ng-star-inserted"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; position: sticky; z-index: 100;"
@@ -99,7 +100,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
           Vorschau
         </th>
         <th
-          class="mat-header-cell ng-tns-c20-1 cdk-column-created mat-column-created mat-table-sticky ng-star-inserted"
+          class="mat-header-cell ng-tns-c23-2 cdk-column-created mat-column-created ng-tns-c20-0 mat-table-sticky ng-star-inserted"
           mat-header-cell=""
           mat-sort-header=""
           ng-reflect-id=""
@@ -118,7 +119,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
             </button>
             
             <div
-              class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c20-1 ng-star-inserted"
+              class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c23-2 ng-star-inserted"
               style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
             >
               <div
@@ -144,7 +145,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
           </div>
         </th>
         <th
-          class="mat-header-cell cdk-column-partnerId mat-column-partnerId mat-table-sticky ng-star-inserted"
+          class="mat-header-cell cdk-column-partnerId mat-column-partnerId ng-tns-c20-0 mat-table-sticky ng-star-inserted"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; position: sticky; z-index: 100;"
@@ -153,7 +154,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
             class="filter-head"
           >
             <div
-              class="sort-text ng-tns-c20-2"
+              class="sort-text ng-tns-c23-3"
               mat-sort-header=""
               ng-reflect-id=""
             >
@@ -169,7 +170,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                 </button>
                 
                 <div
-                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c20-2 ng-star-inserted"
+                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c23-3 ng-star-inserted"
                   style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
                 >
                   <div
@@ -197,7 +198,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
             
             
             <do-button
-              class="ng-star-inserted"
+              class="ng-tns-c20-0 ng-star-inserted"
               ng-reflect-type="filter_list"
               type="filter_list"
             >
@@ -230,7 +231,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
               </button>
             </do-button>
             <do-partners-select-container
-              class="filter-select hidden-select ng-star-inserted"
+              class="filter-select hidden-select ng-tns-c20-0 ng-star-inserted"
               ng-reflect-is-empty-value="true"
               ng-reflect-multiple="true"
               ng-reflect-open-changes="[object Object]"
@@ -254,7 +255,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                   ng-reflect-form="[object Object]"
                 >
                   <mat-form-field
-                    class="full-width-field mat-form-field ng-tns-c23-5 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+                    class="full-width-field mat-form-field ng-tns-c26-6 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
                     floatlabel="never"
                     ng-reflect-float-label="never"
                   >
@@ -275,7 +276,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                             aria-labelledby="mat-form-field-label-13"
                             aria-multiselectable="true"
                             aria-required="false"
-                            class="mat-select ng-tns-c24-6 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                            class="mat-select ng-tns-c27-7 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
                             formcontrolname="partnerId"
                             id="mat-select-6"
                             ng-reflect-multiple="true"
@@ -294,7 +295,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                               >
                                 
                                 <span
-                                  class="mat-select-placeholder ng-tns-c24-6 ng-star-inserted"
+                                  class="mat-select-placeholder ng-tns-c27-7 ng-star-inserted"
                                 >
                                    
                                 </span>
@@ -342,7 +343,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                             
                             <label
                               aria-owns="mat-select-6"
-                              class="mat-form-field-label ng-tns-c23-5 mat-empty mat-form-field-empty ng-star-inserted"
+                              class="mat-form-field-label ng-tns-c26-6 mat-empty mat-form-field-empty ng-star-inserted"
                               for="mat-select-6"
                               id="mat-form-field-label-13"
                               ng-reflect-disabled="true"
@@ -364,7 +365,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                       </div>
                       
                       <div
-                        class="mat-form-field-underline ng-tns-c23-5 ng-star-inserted"
+                        class="mat-form-field-underline ng-tns-c26-6 ng-star-inserted"
                       >
                         <span
                           class="mat-form-field-ripple"
@@ -377,7 +378,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                         
                         
                         <div
-                          class="mat-form-field-hint-wrapper ng-tns-c23-5 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                          class="mat-form-field-hint-wrapper ng-tns-c26-6 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
                           style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                         >
                           
@@ -394,7 +395,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
           </div>
         </th>
         <th
-          class="mat-header-cell cdk-column-category mat-column-category mat-table-sticky ng-star-inserted"
+          class="mat-header-cell cdk-column-category mat-column-category ng-tns-c20-0 mat-table-sticky ng-star-inserted"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; position: sticky; z-index: 100;"
@@ -403,7 +404,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
             class="filter-head"
           >
             <div
-              class="sort-text ng-tns-c20-3"
+              class="sort-text ng-tns-c23-4"
               mat-sort-header=""
               ng-reflect-id=""
             >
@@ -419,7 +420,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                 </button>
                 
                 <div
-                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c20-3 ng-star-inserted"
+                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c23-4 ng-star-inserted"
                   style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
                 >
                   <div
@@ -447,7 +448,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
             
             
             <do-button
-              class="ng-star-inserted"
+              class="ng-tns-c20-0 ng-star-inserted"
               ng-reflect-type="filter_list"
               type="filter_list"
             >
@@ -480,7 +481,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
               </button>
             </do-button>
             <do-categories-select-container
-              class="filter-select hidden-select ng-star-inserted"
+              class="filter-select hidden-select ng-tns-c20-0 ng-star-inserted"
               ng-reflect-multiple="true"
               ng-reflect-only-category="true"
               ng-reflect-open-changes="[object Object]"
@@ -506,7 +507,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                     ng-reflect-ng-class="[object Object]"
                   >
                     <mat-form-field
-                      class="full-width-field mat-form-field ng-tns-c23-7 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+                      class="full-width-field mat-form-field ng-tns-c26-8 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
                     >
                       <div
                         class="mat-form-field-wrapper"
@@ -525,7 +526,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                               aria-labelledby="mat-form-field-label-15"
                               aria-multiselectable="true"
                               aria-required="false"
-                              class="mat-select ng-tns-c24-8 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                              class="mat-select ng-tns-c27-9 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
                               formcontrolname="category"
                               id="mat-select-7"
                               ng-reflect-multiple="true"
@@ -544,7 +545,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                                 >
                                   
                                   <span
-                                    class="mat-select-placeholder ng-tns-c24-8 ng-star-inserted"
+                                    class="mat-select-placeholder ng-tns-c27-9 ng-star-inserted"
                                   >
                                      
                                   </span>
@@ -566,7 +567,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                               
                               <label
                                 aria-owns="mat-select-7"
-                                class="mat-form-field-label ng-tns-c23-7 mat-empty mat-form-field-empty ng-star-inserted"
+                                class="mat-form-field-label ng-tns-c26-8 mat-empty mat-form-field-empty ng-star-inserted"
                                 for="mat-select-7"
                                 id="mat-form-field-label-15"
                                 ng-reflect-disabled="true"
@@ -588,7 +589,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                         </div>
                         
                         <div
-                          class="mat-form-field-underline ng-tns-c23-7 ng-star-inserted"
+                          class="mat-form-field-underline ng-tns-c26-8 ng-star-inserted"
                         >
                           <span
                             class="mat-form-field-ripple"
@@ -601,7 +602,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                           
                           
                           <div
-                            class="mat-form-field-hint-wrapper ng-tns-c23-7 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                            class="mat-form-field-hint-wrapper ng-tns-c26-8 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
                             style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                           >
                             
@@ -620,7 +621,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
           </div>
         </th>
         <th
-          class="mat-header-cell cdk-column-refObjectId mat-column-refObjectId mat-table-sticky ng-star-inserted"
+          class="mat-header-cell cdk-column-refObjectId mat-column-refObjectId ng-tns-c20-0 mat-table-sticky ng-star-inserted"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; position: sticky; z-index: 100;"
@@ -629,7 +630,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
             class="filter-head"
           >
             <div
-              class="sort-text ng-tns-c20-4"
+              class="sort-text ng-tns-c23-5"
               mat-sort-header=""
               ng-reflect-id=""
             >
@@ -645,7 +646,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                 </button>
                 
                 <div
-                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c20-4 ng-star-inserted"
+                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c23-5 ng-star-inserted"
                   style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
                 >
                   <div
@@ -673,7 +674,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
             
             
             <do-button
-              class="ng-star-inserted"
+              class="ng-tns-c20-0 ng-star-inserted"
               ng-reflect-type="filter_list"
               type="filter_list"
             >
@@ -706,7 +707,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
               </button>
             </do-button>
             <do-ref-object-select-container
-              class="filter-select hidden-select ng-star-inserted"
+              class="filter-select hidden-select ng-tns-c20-0 ng-star-inserted"
               ng-reflect-is-empty-value="true"
               ng-reflect-multiple="true"
               ng-reflect-open-changes="[object Object]"
@@ -730,7 +731,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                 >
                   
                   <mat-form-field
-                    class="full-width-field mat-form-field ng-tns-c23-9 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable ng-star-inserted"
+                    class="full-width-field mat-form-field ng-tns-c26-10 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable ng-star-inserted"
                   >
                     <div
                       class="mat-form-field-wrapper"
@@ -749,7 +750,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                             aria-labelledby="mat-form-field-label-17"
                             aria-multiselectable="true"
                             aria-required="false"
-                            class="mat-select ng-tns-c24-10 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                            class="mat-select ng-tns-c27-11 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
                             formcontrolname="refObjectId"
                             id="mat-select-8"
                             ng-reflect-multiple="true"
@@ -768,7 +769,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                               >
                                 
                                 <span
-                                  class="mat-select-placeholder ng-tns-c24-10 ng-star-inserted"
+                                  class="mat-select-placeholder ng-tns-c27-11 ng-star-inserted"
                                 >
                                    
                                 </span>
@@ -791,7 +792,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                             
                             <label
                               aria-owns="mat-select-8"
-                              class="mat-form-field-label ng-tns-c23-9 mat-empty mat-form-field-empty ng-star-inserted"
+                              class="mat-form-field-label ng-tns-c26-10 mat-empty mat-form-field-empty ng-star-inserted"
                               for="mat-select-8"
                               id="mat-form-field-label-17"
                               ng-reflect-disabled="true"
@@ -813,7 +814,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                       </div>
                       
                       <div
-                        class="mat-form-field-underline ng-tns-c23-9 ng-star-inserted"
+                        class="mat-form-field-underline ng-tns-c26-10 ng-star-inserted"
                       >
                         <span
                           class="mat-form-field-ripple"
@@ -826,7 +827,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                         
                         
                         <div
-                          class="mat-form-field-hint-wrapper ng-tns-c23-9 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                          class="mat-form-field-hint-wrapper ng-tns-c26-10 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
                           style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                         >
                           
@@ -856,7 +857,12 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
     >
       
     </tfoot>
-  </table>
+  </table><div
+    class="empty-table-msg ng-tns-c20-0 ng-star-inserted"
+  >
+     No Records Found!
+  
+  </div>
 </do-infounit-grid>
 `;
 
@@ -864,6 +870,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
 <do-infounit-grid
   _isAmount="false"
   _isDeletable="false"
+  _isExpanded="false"
   _isPaused="false"
   _isPreview={[Function Boolean]}
   _isSelection="false"
@@ -900,13 +907,13 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
     >
       
       <tr
-        class="mat-header-row ng-star-inserted"
+        class="mat-header-row ng-tns-c10-0 ng-star-inserted"
         mat-header-row=""
         role="row"
       >
         
         <th
-          class="mat-header-cell ng-tns-c11-0 cdk-column-status mat-column-status mat-table-sticky ng-star-inserted"
+          class="mat-header-cell ng-tns-c13-1 cdk-column-status mat-column-status ng-tns-c10-0 mat-table-sticky ng-star-inserted"
           mat-header-cell=""
           mat-sort-header=""
           ng-reflect-id=""
@@ -925,7 +932,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             </button>
             
             <div
-              class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c11-0 ng-star-inserted"
+              class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c13-1 ng-star-inserted"
               style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
             >
               <div
@@ -951,7 +958,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
           </div>
         </th>
         <th
-          class="mat-header-cell cdk-column-previewColumn mat-column-previewColumn mat-table-sticky ng-star-inserted"
+          class="mat-header-cell cdk-column-previewColumn mat-column-previewColumn ng-tns-c10-0 mat-table-sticky ng-star-inserted"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; position: sticky; z-index: 100;"
@@ -959,7 +966,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
           Vorschau
         </th>
         <th
-          class="mat-header-cell ng-tns-c11-1 cdk-column-created mat-column-created mat-table-sticky ng-star-inserted"
+          class="mat-header-cell ng-tns-c13-2 cdk-column-created mat-column-created ng-tns-c10-0 mat-table-sticky ng-star-inserted"
           mat-header-cell=""
           mat-sort-header=""
           ng-reflect-id=""
@@ -978,7 +985,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             </button>
             
             <div
-              class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c11-1 ng-star-inserted"
+              class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c13-2 ng-star-inserted"
               style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
             >
               <div
@@ -1004,7 +1011,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
           </div>
         </th>
         <th
-          class="mat-header-cell cdk-column-partnerId mat-column-partnerId mat-table-sticky ng-star-inserted"
+          class="mat-header-cell cdk-column-partnerId mat-column-partnerId ng-tns-c10-0 mat-table-sticky ng-star-inserted"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; position: sticky; z-index: 100;"
@@ -1013,7 +1020,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             class="filter-head"
           >
             <div
-              class="sort-text ng-tns-c11-2"
+              class="sort-text ng-tns-c13-3"
               mat-sort-header=""
               ng-reflect-id=""
             >
@@ -1029,7 +1036,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 </button>
                 
                 <div
-                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c11-2 ng-star-inserted"
+                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c13-3 ng-star-inserted"
                   style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
                 >
                   <div
@@ -1057,7 +1064,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             
             
             <do-button
-              class="ng-star-inserted"
+              class="ng-tns-c10-0 ng-star-inserted"
               ng-reflect-type="filter_list"
               type="filter_list"
             >
@@ -1090,7 +1097,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               </button>
             </do-button>
             <do-partners-select-container
-              class="filter-select hidden-select ng-star-inserted"
+              class="filter-select hidden-select ng-tns-c10-0 ng-star-inserted"
               ng-reflect-is-empty-value="true"
               ng-reflect-multiple="true"
               ng-reflect-open-changes="[object Object]"
@@ -1114,7 +1121,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                   ng-reflect-form="[object Object]"
                 >
                   <mat-form-field
-                    class="full-width-field mat-form-field ng-tns-c14-5 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+                    class="full-width-field mat-form-field ng-tns-c16-6 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
                     floatlabel="never"
                     ng-reflect-float-label="never"
                   >
@@ -1135,7 +1142,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                             aria-labelledby="mat-form-field-label-7"
                             aria-multiselectable="true"
                             aria-required="false"
-                            class="mat-select ng-tns-c15-6 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                            class="mat-select ng-tns-c17-7 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
                             formcontrolname="partnerId"
                             id="mat-select-3"
                             ng-reflect-multiple="true"
@@ -1154,7 +1161,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                               >
                                 
                                 <span
-                                  class="mat-select-placeholder ng-tns-c15-6 ng-star-inserted"
+                                  class="mat-select-placeholder ng-tns-c17-7 ng-star-inserted"
                                 >
                                    
                                 </span>
@@ -1202,7 +1209,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                             
                             <label
                               aria-owns="mat-select-3"
-                              class="mat-form-field-label ng-tns-c14-5 mat-empty mat-form-field-empty ng-star-inserted"
+                              class="mat-form-field-label ng-tns-c16-6 mat-empty mat-form-field-empty ng-star-inserted"
                               for="mat-select-3"
                               id="mat-form-field-label-7"
                               ng-reflect-disabled="true"
@@ -1224,7 +1231,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                       </div>
                       
                       <div
-                        class="mat-form-field-underline ng-tns-c14-5 ng-star-inserted"
+                        class="mat-form-field-underline ng-tns-c16-6 ng-star-inserted"
                       >
                         <span
                           class="mat-form-field-ripple"
@@ -1237,7 +1244,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                         
                         
                         <div
-                          class="mat-form-field-hint-wrapper ng-tns-c14-5 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                          class="mat-form-field-hint-wrapper ng-tns-c16-6 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
                           style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                         >
                           
@@ -1254,7 +1261,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
           </div>
         </th>
         <th
-          class="mat-header-cell cdk-column-category mat-column-category mat-table-sticky ng-star-inserted"
+          class="mat-header-cell cdk-column-category mat-column-category ng-tns-c10-0 mat-table-sticky ng-star-inserted"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; position: sticky; z-index: 100;"
@@ -1263,7 +1270,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             class="filter-head"
           >
             <div
-              class="sort-text ng-tns-c11-3"
+              class="sort-text ng-tns-c13-4"
               mat-sort-header=""
               ng-reflect-id=""
             >
@@ -1279,7 +1286,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 </button>
                 
                 <div
-                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c11-3 ng-star-inserted"
+                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c13-4 ng-star-inserted"
                   style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
                 >
                   <div
@@ -1307,7 +1314,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             
             
             <do-button
-              class="ng-star-inserted"
+              class="ng-tns-c10-0 ng-star-inserted"
               ng-reflect-type="filter_list"
               type="filter_list"
             >
@@ -1340,7 +1347,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               </button>
             </do-button>
             <do-categories-select-container
-              class="filter-select hidden-select ng-star-inserted"
+              class="filter-select hidden-select ng-tns-c10-0 ng-star-inserted"
               ng-reflect-multiple="true"
               ng-reflect-only-category="true"
               ng-reflect-open-changes="[object Object]"
@@ -1366,7 +1373,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                     ng-reflect-ng-class="[object Object]"
                   >
                     <mat-form-field
-                      class="full-width-field mat-form-field ng-tns-c14-7 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+                      class="full-width-field mat-form-field ng-tns-c16-8 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
                     >
                       <div
                         class="mat-form-field-wrapper"
@@ -1385,7 +1392,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                               aria-labelledby="mat-form-field-label-9"
                               aria-multiselectable="true"
                               aria-required="false"
-                              class="mat-select ng-tns-c15-8 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                              class="mat-select ng-tns-c17-9 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
                               formcontrolname="category"
                               id="mat-select-4"
                               ng-reflect-multiple="true"
@@ -1404,7 +1411,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                                 >
                                   
                                   <span
-                                    class="mat-select-placeholder ng-tns-c15-8 ng-star-inserted"
+                                    class="mat-select-placeholder ng-tns-c17-9 ng-star-inserted"
                                   >
                                      
                                   </span>
@@ -1426,7 +1433,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                               
                               <label
                                 aria-owns="mat-select-4"
-                                class="mat-form-field-label ng-tns-c14-7 mat-empty mat-form-field-empty ng-star-inserted"
+                                class="mat-form-field-label ng-tns-c16-8 mat-empty mat-form-field-empty ng-star-inserted"
                                 for="mat-select-4"
                                 id="mat-form-field-label-9"
                                 ng-reflect-disabled="true"
@@ -1448,7 +1455,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                         </div>
                         
                         <div
-                          class="mat-form-field-underline ng-tns-c14-7 ng-star-inserted"
+                          class="mat-form-field-underline ng-tns-c16-8 ng-star-inserted"
                         >
                           <span
                             class="mat-form-field-ripple"
@@ -1461,7 +1468,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                           
                           
                           <div
-                            class="mat-form-field-hint-wrapper ng-tns-c14-7 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                            class="mat-form-field-hint-wrapper ng-tns-c16-8 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
                             style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                           >
                             
@@ -1480,7 +1487,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
           </div>
         </th>
         <th
-          class="mat-header-cell cdk-column-refObjectId mat-column-refObjectId mat-table-sticky ng-star-inserted"
+          class="mat-header-cell cdk-column-refObjectId mat-column-refObjectId ng-tns-c10-0 mat-table-sticky ng-star-inserted"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; position: sticky; z-index: 100;"
@@ -1489,7 +1496,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             class="filter-head"
           >
             <div
-              class="sort-text ng-tns-c11-4"
+              class="sort-text ng-tns-c13-5"
               mat-sort-header=""
               ng-reflect-id=""
             >
@@ -1505,7 +1512,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 </button>
                 
                 <div
-                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c11-4 ng-star-inserted"
+                  class="mat-sort-header-arrow ng-trigger ng-trigger-arrowPosition ng-tns-c13-5 ng-star-inserted"
                   style="transform:translateY(25%);opacity:0;0:transform;1:opacity;"
                 >
                   <div
@@ -1533,7 +1540,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             
             
             <do-button
-              class="ng-star-inserted"
+              class="ng-tns-c10-0 ng-star-inserted"
               ng-reflect-type="filter_list"
               type="filter_list"
             >
@@ -1566,7 +1573,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               </button>
             </do-button>
             <do-ref-object-select-container
-              class="filter-select hidden-select ng-star-inserted"
+              class="filter-select hidden-select ng-tns-c10-0 ng-star-inserted"
               ng-reflect-is-empty-value="true"
               ng-reflect-multiple="true"
               ng-reflect-open-changes="[object Object]"
@@ -1590,7 +1597,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 >
                   
                   <mat-form-field
-                    class="full-width-field mat-form-field ng-tns-c14-9 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable ng-star-inserted"
+                    class="full-width-field mat-form-field ng-tns-c16-10 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable ng-star-inserted"
                   >
                     <div
                       class="mat-form-field-wrapper"
@@ -1609,7 +1616,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                             aria-labelledby="mat-form-field-label-11"
                             aria-multiselectable="true"
                             aria-required="false"
-                            class="mat-select ng-tns-c15-10 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                            class="mat-select ng-tns-c17-11 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
                             formcontrolname="refObjectId"
                             id="mat-select-5"
                             ng-reflect-multiple="true"
@@ -1628,7 +1635,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                               >
                                 
                                 <span
-                                  class="mat-select-placeholder ng-tns-c15-10 ng-star-inserted"
+                                  class="mat-select-placeholder ng-tns-c17-11 ng-star-inserted"
                                 >
                                    
                                 </span>
@@ -1651,7 +1658,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                             
                             <label
                               aria-owns="mat-select-5"
-                              class="mat-form-field-label ng-tns-c14-9 mat-empty mat-form-field-empty ng-star-inserted"
+                              class="mat-form-field-label ng-tns-c16-10 mat-empty mat-form-field-empty ng-star-inserted"
                               for="mat-select-5"
                               id="mat-form-field-label-11"
                               ng-reflect-disabled="true"
@@ -1673,7 +1680,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                       </div>
                       
                       <div
-                        class="mat-form-field-underline ng-tns-c14-9 ng-star-inserted"
+                        class="mat-form-field-underline ng-tns-c16-10 ng-star-inserted"
                       >
                         <span
                           class="mat-form-field-ripple"
@@ -1686,7 +1693,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                         
                         
                         <div
-                          class="mat-form-field-hint-wrapper ng-tns-c14-9 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                          class="mat-form-field-hint-wrapper ng-tns-c16-10 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
                           style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                         >
                           
@@ -1716,6 +1723,11 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
     >
       
     </tfoot>
-  </table>
+  </table><div
+    class="empty-table-msg ng-tns-c10-0 ng-star-inserted"
+  >
+     No Records Found!
+  
+  </div>
 </do-infounit-grid>
 `;

@@ -4,7 +4,7 @@ import * as UserActions from './user.actions';
 import {map, catchError, concatMap, switchMap} from 'rxjs/operators';
 import {ApiService} from '@app/core/services/api.service';
 import {of} from 'rxjs';
-import {UserRights} from '@app/core/models';
+import {UserRights, UserSettings} from '@app/core/models';
 
 
 @Injectable()
@@ -22,6 +22,20 @@ export class UserEffects {
     switchMap(({user}) => this.apiService.getUserRights(user.id)),
     map((userRights: UserRights) => UserActions.UserRightsLoadSuccess({userRights})),
     catchError(error => of(UserActions.UserRightsLoadFail({error})))
+  ));
+
+  getUserSettings$ = createEffect(() => this.actions$.pipe(
+    ofType(UserActions.UserSettingsLoad),
+    switchMap(() => this.apiService.getAllUserSettings()),
+    map((userSettings: UserSettings) => UserActions.UserSettingsLoadSuccess({userSettings})),
+    catchError(error => of(UserActions.UserSettingsLoadFail({error})))
+  ));
+
+  updateUserSettings$ = createEffect(() => this.actions$.pipe(
+    ofType(UserActions.UserSettingsUpdate),
+    switchMap(({userSettings}) => this.apiService.setAllUserSettings(userSettings)),
+    map((userSettings: UserSettings) => UserActions.UserSettingsUpdateSuccess({userSettings})),
+    catchError(error => of(UserActions.UserSettingsUpdateFail({error})))
   ));
 
   constructor(
