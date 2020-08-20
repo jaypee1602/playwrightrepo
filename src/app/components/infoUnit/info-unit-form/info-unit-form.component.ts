@@ -363,6 +363,8 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   getJournalEntries() {
     if (this.formGroup200.valid) {
+      // TODO: refactor formGroup200 and formGroupDetailsDates forms because of fields duplication
+      this.formGroup200.patchValue(this.formGroupDetailsDates.value);
       return this.getJournalEntriesFormData();
     }
     // creating blank journalEntry to store nothing if a partner not selected
