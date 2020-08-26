@@ -20,6 +20,8 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
 
   minDate: Date;
   maxDate: Date;
+  detailsIsVisible = false;
+  useStoredJournalEntry = false;
 
   summ = {
     netto: 0,
@@ -32,6 +34,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
   ];
 
   bookingFormGroup: FormGroup;
+  currentJournalEntry: JournalEntry;
 
   private subscription: Subscription = new Subscription();
 
@@ -54,6 +57,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       this.setDefaultFormValues();
     }
     this.accounts = [...this.accounts]; // clear filtered accounts
+    this.currentJournalEntry = journalEntry;
     this.setJournalEntry(journalEntry);
   }
 
@@ -77,10 +81,14 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
             ust: ustAmount ? ustAmount : netto * (account ? account.value : 0)
           };
         }
+        this.makeCurrentJournalEntry();
       });
     this.subscription.add(formSubscription);
 
-    this.bookingFormGroup.get('taxBookingAccountId').valueChanges.subscribe(value => this.checkUstAmountState(value));
+    this.bookingFormGroup.get('taxBookingAccountId').valueChanges.subscribe(value => {
+      this.checkUstAmountState(value);
+      this.makeCurrentJournalEntry();
+    });
   }
 
   createInitialForm() {
@@ -97,7 +105,6 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       currency: [null],
       taxBookingAccountId: [null],
       ustAmount: [{value: null, disabled: true}],
-      credit: [false],
       costCenter1Id: [null],
       costCenter2Id: [null],
       preliminaryVatReturnDate: this.fb.group({
@@ -117,6 +124,9 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     }
     this.onResetForm.emit();
     this.clearDates();
+    this.currentJournalEntry = null;
+    this.useStoredJournalEntry = false;
+    this.detailsIsVisible = false;
   }
 
   changeBookingDate(value) {
@@ -158,10 +168,18 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     }
   }
 
-  upsertJournalEntry() {
+  handleJournalEntryChange(journalEntry: JournalEntry) {
+    this.currentJournalEntry = journalEntry;
+    this.useStoredJournalEntry = true;
+  }
+
+  private makeCurrentJournalEntry() {
+    if (this.bookingFormGroup.invalid) {
+      return;
+    }
+
     const {
       id,
-      credit,
       netto,
       taxBookingAccountId,
       konto,
@@ -185,39 +203,22 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       bookingNote2
     };
 
-    if (credit) {
+    debitPositions.push({...baseObject, bookingAccountId: konto, amount: netto} as Position);
+    creditPositions.push({
+      ...baseObject,
+      bookingAccountId: gegenKonto,
+      amount: taxBookingAccountId ? +(netto + this.summ.ust).toFixed(2) : netto
+    } as Position);
+
+    if (taxBookingAccountId) {
       debitPositions.push({
         ...baseObject,
-        bookingAccountId: gegenKonto,
-        amount: taxBookingAccountId ? +(netto + this.summ.ust).toFixed(2) : netto
+        bookingAccountId: taxBookingAccountId,
+        amount: +this.summ.ust.toFixed(2),
       } as Position);
-      creditPositions.push({...baseObject, bookingAccountId: konto, amount: netto} as Position);
-
-      if (taxBookingAccountId) {
-        creditPositions.push({
-          ...baseObject,
-          bookingAccountId: taxBookingAccountId,
-          amount: +this.summ.ust.toFixed(2),
-        } as Position);
-      }
-    } else {
-      debitPositions.push({...baseObject, bookingAccountId: konto, amount: netto} as Position);
-      creditPositions.push({
-        ...baseObject,
-        bookingAccountId: gegenKonto,
-        amount: taxBookingAccountId ? +(netto + this.summ.ust).toFixed(2) : netto
-      } as Position);
-
-      if (taxBookingAccountId) {
-        debitPositions.push({
-          ...baseObject,
-          bookingAccountId: taxBookingAccountId,
-          amount: +this.summ.ust.toFixed(2),
-        } as Position);
-      }
     }
 
-    this.onUpsertJournalEntry.emit({
+    this.currentJournalEntry = {
       id,
       documentDate: this.formService.formatDate(documentDate),
       serviceDateStart: this.formService.formatDate(serviceDateStart),
@@ -229,7 +230,17 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       debitPositions,
       creditPositions,
       sourceType: 'MANUAL_BOOKING'
-    } as JournalEntry);
+    } as JournalEntry;
+
+    // telling submit handler to use newly created journal entry instead of stored one
+    this.useStoredJournalEntry = false;
+  }
+
+  upsertJournalEntry() {
+    if (!this.useStoredJournalEntry) {
+      this.makeCurrentJournalEntry();
+    }
+    this.onUpsertJournalEntry.emit(this.currentJournalEntry);
 
     this.resetForm();
   }
@@ -253,25 +264,21 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     } = entry;
 
     let taxBookingAccountId;
-    let credit;
     let netto;
     let konto;
     let gegenKonto;
     let ustAmount;
-    if (creditPositions.length === 2) {
-      credit = true;
-      netto = creditPositions[0].amount;
-      konto = creditPositions[0].bookingAccountId;
-      gegenKonto = debitPositions[0].bookingAccountId;
-      taxBookingAccountId = creditPositions[1].bookingAccountId;
-      ustAmount = creditPositions[1].amount;
-    } else if (debitPositions.length === 2) {
-      credit = false;
+
+    // allowing tax position to be at any place inside the debitPositions array
+    const taxAccountIndex = this.taxAccounts && debitPositions.findIndex(position =>
+      this.taxAccounts.some(account => account.id === position.bookingAccountId));
+
+    if (taxAccountIndex > -1) {
       netto = debitPositions[0].amount;
       konto = debitPositions[0].bookingAccountId;
       gegenKonto = creditPositions[0].bookingAccountId;
-      taxBookingAccountId = debitPositions[1].bookingAccountId;
-      ustAmount = debitPositions[1].amount;
+      taxBookingAccountId = debitPositions[taxAccountIndex].bookingAccountId;
+      ustAmount = debitPositions[taxAccountIndex].amount;
     } else {
       netto = creditPositions[0].amount;
       konto = debitPositions[0].bookingAccountId;
@@ -289,7 +296,6 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
       costCenter2Id,
       bookingNote1: creditPositions[0].bookingNote1,
       bookingNote2: creditPositions[0].bookingNote2,
-      credit,
       netto,
       konto,
       gegenKonto,

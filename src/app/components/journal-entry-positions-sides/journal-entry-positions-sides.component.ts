@@ -1,0 +1,96 @@
+import { JournalEntry, Account, Position } from '@app/core/models';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+
+@Component({
+  selector: 'do-journal-entry-positions-sides',
+  templateUrl: './journal-entry-positions-sides.component.html',
+  styleUrls: ['./journal-entry-positions-sides.component.scss']
+})
+export class JournalEntryPositionsSidesComponent implements OnInit {
+
+  debitSideDifference: number = null;
+  creditSideDifference: number = null;
+
+  sidesDifference: number = null;
+
+  debitSideTotal: number = null;
+  creditSideTotal: number = null;
+
+  sidesIsMatch = true;
+
+  private currentJournalEntry: JournalEntry = null;
+
+
+  @Input()
+  public get journalEntry(): JournalEntry {
+    return this.currentJournalEntry;
+  }
+  public set journalEntry(value: JournalEntry) {
+    this.currentJournalEntry = value;
+    if (value === null) {
+      this.resetDiff();
+    }
+  }
+  @Input() accounts: Account[];
+  @Input() total = 0;
+
+  @Output() isBalanced = new EventEmitter<boolean>();
+  @Output() journalEntryIsChanged = new EventEmitter<JournalEntry>();
+
+  constructor() { }
+
+  ngOnInit() {
+  }
+
+  handlePositionsChange(side: 'debit' | 'credit', positions: Position[]) {
+    const targetJournalEntry = {...this.journalEntry};
+    if (side === 'debit') {
+      targetJournalEntry.debitPositions = positions;
+    } else {
+      targetJournalEntry.creditPositions = positions;
+    }
+
+    this.currentJournalEntry = targetJournalEntry;
+    this.calculateSideDifference(targetJournalEntry);
+    const allPositionsHasAccount = this.positionsHasAccount(targetJournalEntry.debitPositions)
+      && this.positionsHasAccount(targetJournalEntry.creditPositions);
+
+    if (this.sidesDifference === 0 && allPositionsHasAccount) {
+      this.journalEntryIsChanged.emit(targetJournalEntry);
+    }
+  }
+
+  private positionsHasAccount(positions: Position[]): boolean {
+    return positions.every(position => !!position.bookingAccountId);
+  }
+
+  handlePositionsAdd(side: 'debit' | 'credit') {
+    const targetJournalEntry = {...this.currentJournalEntry};
+    if (side === 'debit') {
+      targetJournalEntry.debitPositions = [...targetJournalEntry.debitPositions, { amount: 0, bookingAccountId: null}];
+    } else {
+      targetJournalEntry.creditPositions = [...targetJournalEntry.creditPositions, { amount: 0, bookingAccountId: null}];
+    }
+    this.currentJournalEntry = targetJournalEntry;
+  }
+
+  calculateSideDifference(journalEntry: JournalEntry) {
+    this.debitSideTotal = journalEntry.debitPositions.reduce((acc, position) => acc + position.amount, 0);
+    this.creditSideTotal = journalEntry.creditPositions.reduce((acc, position) => acc + position.amount, 0);
+    this.sidesIsMatch = this.debitSideTotal === this.creditSideTotal;
+
+    this.sidesDifference = this.debitSideTotal - this.creditSideTotal;
+    this.debitSideDifference = this.debitSideTotal - this.total;
+    this.creditSideDifference = this.total - this.creditSideTotal;
+  }
+
+  private resetDiff() {
+    this.debitSideDifference = null;
+    this.creditSideDifference = null;
+    this.sidesDifference = null;
+    this.debitSideTotal = null;
+    this.creditSideTotal = null;
+    this.sidesIsMatch = true;
+  }
+
+}
