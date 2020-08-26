@@ -15,7 +15,7 @@ import {ActivatedRoute} from '@angular/router';
 })
 export class UsersComponent implements OnInit, OnDestroy {
 
-  users: User[];
+  users: User[] = [];
   isLoadingUsers$: Observable<boolean>;
   selectedUser: User;
   paramSelectedUserId: number;
@@ -43,9 +43,10 @@ export class UsersComponent implements OnInit, OnDestroy {
         }
       }
     });
-    const routeSubscription = this.route.queryParams.subscribe( params => {
+    const routeSubscription = this.route.queryParams.subscribe(params => {
       if (params.id) {
         this.paramSelectedUserId = Number(params.id);
+        this.selectedUser = this.users.find(item => item.id === this.paramSelectedUserId);
       }
     });
     this.subscription.add(usersSubscription).add(routeSubscription);
@@ -59,15 +60,27 @@ export class UsersComponent implements OnInit, OnDestroy {
     this.selectedUser = user;
   }
 
-  onDeleteUser(id) {
-    this.confirmDialogService
-      .open('Wollen Sie den Nutzer wirklich löschen?')
-      .subscribe(result => {
-        if (result) {
-          this.store.dispatch(EntityActions.UsersActions.DeleteUser({id}));
-          this.checkDeletedUser(id);
-        }
-      });
+  onDeleteUser(user: User) {
+    const {id, processingInformationUnitIds} = user;
+    if (processingInformationUnitIds && processingInformationUnitIds.length) {
+      this.confirmDialogService
+        .openWithLink(
+          'De you really want to delete the user with',
+          {linkText: 'processing information units', linkParam: id, helpText: '?'}
+        )
+        .subscribe(result => this.deleteUser(result, id));
+    } else {
+      this.confirmDialogService
+        .open('Wollen Sie den Nutzer wirklich löschen?')
+        .subscribe(result => this.deleteUser(result, id));
+    }
+  }
+
+  deleteUser(result: boolean, id: number) {
+    if (result) {
+      this.store.dispatch(EntityActions.UsersActions.DeleteUser({id}));
+      this.checkDeletedUser(id);
+    }
   }
 
   checkDeletedUser(id) {

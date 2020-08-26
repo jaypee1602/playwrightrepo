@@ -24,6 +24,7 @@ import {
 import {canUpload} from '@app/core/store/user';
 import {UsersActions} from '@app/core/entities/users';
 import {PartnersActions} from '@app/core/entities/partners';
+import {ActivatedRoute} from '@angular/router';
 
 @Component({
   selector: 'do-upv',
@@ -49,6 +50,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   taxAccounts: Account[];
   copyDetailsForm: any;
   partners$: Observable<Partner[]>;
+  filterInfoUnitsValue: {value: Partial<User>[], name: string};
 
   private subscription: Subscription = new Subscription();
 
@@ -59,7 +61,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private store: Store<State>,
     private infoUnitService: InfoUnitService,
     private confirmDialogService: ConfirmDialogService,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+    private route: ActivatedRoute
   ) {
     this.store.dispatch(actions.loadInformationUnits());
 
@@ -92,12 +95,18 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         this.journalEntries = journalEntries;
       });
     this.users$ = this.store.select(getUsersAll);
+    const routeSubscription = this.route.queryParams.subscribe(params => {
+      if (params.userId) {
+        this.filterInfoUnitsValue = {value: [{id: +params.userId}], name: 'userId'};
+      }
+    });
     this.subscription
       .add(selectedInfoUnitSubscription)
       .add(copyDetailsFormSubscription)
       .add(selectedMultipleInfoUnitsSubscription)
       .add(journalEntriesSubscription)
       .add(infoUnitSubscription)
+      .add(routeSubscription);
   }
 
   @HostListener('window:beforeunload', ['$event'])

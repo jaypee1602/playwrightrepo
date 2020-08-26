@@ -162,6 +162,7 @@
           <do-users-select-container
             class="filter-select hidden-select"
             [title]="'Filter by user'"
+            [selectedUsersId]="filterValues[filterNames.userId]"
             [multiple]="true"
             [openChanges]="openChanges"
             (onSelectUsers)="handleFilter($event, filterNames.userId)">

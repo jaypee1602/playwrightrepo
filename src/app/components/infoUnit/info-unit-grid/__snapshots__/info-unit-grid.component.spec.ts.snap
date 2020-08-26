@@ -1070,12 +1070,14 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
               class="filter-select hidden-select ng-tns-c22-0 ng-star-inserted"
               ng-reflect-multiple="true"
               ng-reflect-open-changes="[object Object]"
+              ng-reflect-selected-users-id=""
               ng-reflect-title="Filter by user"
             >
               <do-users-select
                 ng-reflect-is-loading="true"
                 ng-reflect-multiple="true"
                 ng-reflect-open-changes="[object Object]"
+                ng-reflect-selected-users-id=""
                 ng-reflect-title="Filter by user"
                 ng-reflect-users=""
               >
@@ -1103,6 +1105,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                           id="mat-select-14"
                           ng-reflect-disabled="true"
                           ng-reflect-multiple="true"
+                          ng-reflect-value=""
                           role="listbox"
                           tabindex="-1"
                         >
@@ -2308,12 +2311,14 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               class="filter-select hidden-select ng-tns-c11-0 ng-star-inserted"
               ng-reflect-multiple="true"
               ng-reflect-open-changes="[object Object]"
+              ng-reflect-selected-users-id=""
               ng-reflect-title="Filter by user"
             >
               <do-users-select
                 ng-reflect-is-loading="true"
                 ng-reflect-multiple="true"
                 ng-reflect-open-changes="[object Object]"
+                ng-reflect-selected-users-id=""
                 ng-reflect-title="Filter by user"
                 ng-reflect-users=""
               >
@@ -2341,6 +2346,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                           id="mat-select-9"
                           ng-reflect-disabled="true"
                           ng-reflect-multiple="true"
+                          ng-reflect-value=""
                           role="listbox"
                           tabindex="-1"
                         >
