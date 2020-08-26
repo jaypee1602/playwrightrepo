@@ -1,12 +1,12 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
-import {FilterSelectNames, Partner, RefObject, PartnerType, FilterNames, InformationUnit} from '@app/core/models';
+import {FilterSelectNames, Partner, RefObject, PartnerType, FilterNames, InformationUnit, User} from '@app/core/models';
 import {Subject, Subscription} from 'rxjs';
 import {MatSort, MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {getPartnersAll} from '@app/core/entities';
+import {getPartnersAll, getUsersAll} from '@app/core/entities';
 import {FormControl, FormGroup} from '@angular/forms';
 import {CATEGORIES_LABELS} from '@app/constants';
 
@@ -18,9 +18,10 @@ import {CATEGORIES_LABELS} from '@app/constants';
 export class DocumentsGridComponent implements OnInit, OnDestroy {
 
   dataSource: any;
-  displayedColumns = ['status', 'previewColumn', 'created', 'partnerId', 'category', 'refObjectId'];
+  displayedColumns = ['status', 'previewColumn', 'created', 'partnerId', 'category', 'refObjectId', 'userIds'];
   selection = new SelectionModel<any>(true, []);
-  partners: Partner[];
+  partners: Partner[] = [];
+  users: User[] = [];
   filterSelectNames = FilterSelectNames;
   partnerType = PartnerType;
   openChanges: Subject<any> = new Subject();
@@ -31,7 +32,9 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
     [FilterNames.partnerId]: [],
     [FilterNames.refObjectId]: [],
     [FilterNames.fromDate]: null,
-    [FilterNames.toDate]: null
+    [FilterNames.toDate]: null,
+    [FilterNames.userId]: [],
+    [FilterNames.statusId]: []
   };
 
   dateForm = new FormGroup({
@@ -69,7 +72,10 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
     const partnersSubscription = this.store.select(getPartnersAll).subscribe(partners => {
       this.partners = partners;
     });
-    this.subscription.add(partnersSubscription);
+    const usersSubscription = this.store.select(getUsersAll).subscribe(users => {
+      this.users = users;
+    });
+    this.subscription.add(partnersSubscription).add(usersSubscription);
   }
 
   ngOnInit() {
@@ -90,7 +96,9 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
         && (!!filter.category && (!filter.category.length || filter.category.includes(infoUnit.category)))
         && (!filter.fromDate || (new Date(infoUnit.created) >= filter.fromDate))
         && (!filter.toDate || (new Date(infoUnit.created) <= filter.toDate))
-        && (!!filter.partnerId && (!filter.partnerId.length || filter.partnerId.includes(infoUnit.partnerId)));
+        && (!!filter.partnerId && (!filter.partnerId.length || filter.partnerId.includes(infoUnit.partnerId)))
+        && (!!filter.userId && (!filter.userId.length || infoUnit.processingUserIds.some(id => filter.userId.includes(id))))
+        && (!!filter.statusId && (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId)));
     };
     this.dataSource.sort = this.sort;
     this.dataSource.filter = this.filterValues;
@@ -112,6 +120,10 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
     return CATEGORIES_LABELS[category] || '';
   }
 
+  getUsersNames(userIds) {
+    return this.utilsService.getUsersNames(userIds, this.users);
+  }
+
   stringToDateFormatter(date: string): string {
     return this.utilsService.stringToDateFormatter(date);
   }
@@ -122,8 +134,8 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
     }
     this.filterValues[filterName] = filterValue.map(item => item.id);
     this.dataSource.filter = this.filterValues;
-    if (filterValue && filterValue.length) {
-      const isLength = Object.values(this.filterValues).some(item => !!item.length);
+    if (filterValue && !filterValue.length) {
+      const isLength = Object.values(this.filterValues).some(item => item && !!item.length);
       if (!isLength) {
         this.dataSource.filter = '';
       }

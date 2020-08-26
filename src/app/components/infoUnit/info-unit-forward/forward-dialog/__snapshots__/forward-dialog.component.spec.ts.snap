@@ -16,13 +16,13 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
     mat-dialog-content=""
   >
     <do-users-select-container
-      ng-reflect-label="Weiterleiten an"
       ng-reflect-multiple="true"
+      ng-reflect-title="Weiterleiten an"
     >
       <do-users-select
         ng-reflect-is-loading="true"
-        ng-reflect-label="Weiterleiten an"
         ng-reflect-multiple="true"
+        ng-reflect-title="Weiterleiten an"
         ng-reflect-users=""
       >
         <mat-form-field

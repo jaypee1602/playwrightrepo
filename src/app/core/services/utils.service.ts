@@ -180,6 +180,29 @@ export class UtilsService {
     }
   }
 
+  getUsersNames(ids, users) {
+    const usersArr = ids.map(id => {
+      const user = users.find(item => item.id === id);
+      return user && user.username;
+    });
+    return usersArr.join(', ');
+  }
+
+  filterByStatus(infoUnit, filterStatuses) {
+    const infoUnitStatus = infoUnit.status;
+    if (infoUnitStatus > 200 && infoUnitStatus < 600) {
+      return filterStatuses.includes(599);
+    } else if (infoUnitStatus >= 600) {
+      return filterStatuses.includes(600);
+    } else if (infoUnitStatus === 50 && !(infoUnit.category || infoUnit.refObjectId)) {
+      return filterStatuses.includes(50);
+    } else if (infoUnitStatus === 50 && (infoUnit.category || infoUnit.refObjectId)) {
+      return filterStatuses.includes(150);
+    } else {
+      return filterStatuses.includes(infoUnitStatus);
+    }
+  }
+
   filterArrayByArray(arr, arrFilter) {
     return arr.filter(el => arrFilter.some(item => item.id === el.id));
   }

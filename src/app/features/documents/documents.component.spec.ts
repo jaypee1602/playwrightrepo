@@ -18,6 +18,8 @@ import * as fromStore from '@app/core/store';
 import {ReactiveFormsModule} from '@angular/forms';
 import {FilePreviewModule} from '@app/components/file-preview/file-preview.module';
 import {HttpClientModule} from '@angular/common/http';
+import {UsersSelectModule} from '@app/components/users-select/users-select.module';
+import {StatusSelectModule} from '@app/components/status-select/status-select.module';
 
 describe('DocumentsComponent', () => {
   let component: DocumentsComponent;
@@ -39,6 +41,8 @@ describe('DocumentsComponent', () => {
         ButtonModule,
         CategoriesSelectModule,
         PartnersSelectModule,
+        UsersSelectModule,
+        StatusSelectModule,
         MatCheckboxModule,
         FilePreviewModule
       ]

@@ -3,7 +3,8 @@
   [selectedUsersId]="selectedUsersId"
   (onSelectUsers)="onSelectUsers.emit($event)"
   [isLoading]="isLoading$ | async"
-  [label]="label"
+  [title]="title"
+  [openChanges]="openChanges"
   [multiple]="multiple">
 </do-users-select>
 
