@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ManualBookingFormComponent } from './manual-booking-form.component';
 import { AccountsSelectModule } from '../../accounts-select/accounts-select.module';
+import { JournalEntryPositionsSidesModule } from '../../journal-entry-positions-sides/journal-entry-positions-sides.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import {
   MatDatepickerModule,
@@ -40,6 +41,7 @@ import { PipesModule } from '@app/core/pipes/pipes.module';
     AccountsSelectModule,
     NumberInputModule,
     MonthSelectModule,
+    JournalEntryPositionsSidesModule,
     PipesModule,
     DirectivesModule
   ],

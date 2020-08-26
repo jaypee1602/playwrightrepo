@@ -11,11 +11,8 @@ export class PositionsGridComponent implements OnInit {
 
   dataSource: any;
   displayedColumns: string[];
-  kontoList: Account[] = [];
 
-  @Input() set accountsList(list: Account[]) {
-    this.kontoList = list;
-  }
+  @Input() accountsList: Account[];
 
   @Input() set positions(positions) {
     if (positions) {
@@ -31,8 +28,8 @@ export class PositionsGridComponent implements OnInit {
   ngOnInit() { }
 
   getAccountName(id) {
-    if (id && this.kontoList && this.kontoList.length) {
-      const account = this.kontoList.find(item => item.id === id);
+    if (id && this.accountsList && this.accountsList.length) {
+      const account = this.accountsList.find(item => item.id === id);
       return account && account.name;
     }
   }

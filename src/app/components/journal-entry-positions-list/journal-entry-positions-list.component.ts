@@ -1,0 +1,73 @@
+import { Account, Position } from '@app/core/models';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { MatTableDataSource } from '@angular/material';
+import { isEqual } from 'lodash';
+
+@Component({
+  selector: 'do-journal-entry-positions-list',
+  templateUrl: './journal-entry-positions-list.component.html',
+  styleUrls: ['./journal-entry-positions-list.component.scss']
+})
+export class JournalEntryPositionsListComponent implements OnInit {
+
+  dataSource: MatTableDataSource<Position>;
+  displayedColumns: string[];
+  private positionsList: Position[];
+
+  @Input() accounts: Account[];
+  @Input() currency: string;
+
+  @Input() set positions(positions: Position[]) {
+    if (isEqual(positions, this.positionsList)) {
+      return;
+    }
+
+    if (positions) {
+      this.displayedColumns = ['amount', 'account'];
+      // ensure that positions has an index
+      this.positionsList = positions.map((position, index) => {
+        position.id = index;
+        return position;
+      });
+      this.dataSource = new MatTableDataSource<Position>(positions);
+
+    } else {
+      this.displayedColumns = [];
+      this.dataSource = new MatTableDataSource<Position>([]);
+      this.positionsList = [];
+    }
+  }
+
+  @Output() positionsChanged = new EventEmitter<Position[]>();
+
+
+  constructor() { }
+
+  ngOnInit() {
+  }
+
+  private emitChanges() {
+    this.positionsChanged.emit(this.positionsList);
+  }
+
+  handleAccountSelect(position: Position, account: Account) {
+    if (account) {
+      const { id } = account;
+
+      if (position.bookingAccountId !== id) {
+        const positionIndex = this.positionsList.findIndex(p => p.id === position.id);
+        this.positionsList[positionIndex] = { ...this.positionsList[positionIndex], bookingAccountId: id };
+        this.dataSource = new MatTableDataSource<Position>(this.positionsList);
+
+        this.emitChanges();
+      }
+    }
+  }
+
+  handleAmountChange(position: Position, amount: number) {
+    const positionIndex = this.positionsList.findIndex(p => p.id === position.id);
+    this.positionsList[positionIndex] = { ...this.positionsList[positionIndex], amount };
+    this.emitChanges();
+  }
+
+}

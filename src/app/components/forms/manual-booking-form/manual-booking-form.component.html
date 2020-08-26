@@ -75,7 +75,7 @@
           <div class="row">
             <div class="col-sm-7">
               <div class="row">
-                <div class="col-sm-5 padding-right">
+                <div class="col-sm-6">
                   <do-accounts-select
                     [formGroup]="bookingFormGroup"
                     [isLoading]="isLoading"
@@ -85,15 +85,7 @@
                     label="Konto*">
                   </do-accounts-select>
                 </div>
-                <div class="col-sm-2 no-padding">
-                  <div class="form-switch">
-                    <mat-label class="before-label">S</mat-label>
-                    <mat-slide-toggle formControlName="credit" color="primary">
-                      <mat-label>H</mat-label>
-                    </mat-slide-toggle>
-                  </div>
-                </div>
-                <div class="col-sm-5 padding-left">
+                <div class="col-sm-6">
                   <do-accounts-select
                     [formGroup]="bookingFormGroup"
                     [isLoading]="isLoading"
@@ -200,17 +192,31 @@
         </div>
       </div>
     </div>
+    <do-journal-entry-positions-sides
+      *ngIf="detailsIsVisible"
+      [journalEntry]="currentJournalEntry"
+      [accounts]="accounts"
+      [total]="summ.netto + summ.ust"
+      (journalEntryIsChanged)="handleJournalEntryChange($event)"
+    >
+    </do-journal-entry-positions-sides>
   </mat-card-content>
   <div class="control-buttons">
     <button mat-raised-button
             color="primary"
             class="save-btn"
             (click)="upsertJournalEntry()"
-            [disabled]="bookingFormGroup.pristine || bookingFormGroup.invalid">
+            [disabled]="(bookingFormGroup.pristine || bookingFormGroup.invalid) && !useStoredJournalEntry">
       {{bookingFormGroup.controls.id.value ? 'Speichern' : 'Erstellen'}}
     </button>
     <button mat-raised-button (click)="resetForm()">
       Zurücksetzen
+    </button>
+    <button mat-raised-button
+      color="primary"
+      (click)="detailsIsVisible = !detailsIsVisible"
+      [disabled]="bookingFormGroup.invalid">
+        {{detailsIsVisible ? 'Hide details' : 'Show details'}}
     </button>
   </div>
 </mat-card>
