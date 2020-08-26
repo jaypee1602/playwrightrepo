@@ -16,6 +16,8 @@ import {ButtonModule} from '@app/components/button/button.module';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {generateMockRefObjects} from '@app/core/models';
+import {UsersSelectModule} from '@app/components/users-select/users-select.module';
+import {StatusSelectModule} from '@app/components/status-select/status-select.module';
 
 describe('InfoUnitGridComponent', () => {
   const createComponent = createComponentFactory({
@@ -31,6 +33,8 @@ describe('InfoUnitGridComponent', () => {
       CategoriesSelectModule,
       RefObjectSelectModule,
       PartnersSelectModule,
+      UsersSelectModule,
+      StatusSelectModule,
       ButtonModule,
       StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
     ],

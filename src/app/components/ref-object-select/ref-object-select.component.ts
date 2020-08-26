@@ -1,6 +1,6 @@
-import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, ViewChild} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {Subject} from 'rxjs';
+import {Subject, Subscription} from 'rxjs';
 import {FloatLabelType} from '@angular/material';
 import {ConfirmDialogService} from '@app/core/services';
 import {FilterSelectNames, RefObject} from '@app/core/models';
@@ -10,9 +10,10 @@ import {FilterSelectNames, RefObject} from '@app/core/models';
   templateUrl: './ref-object-select.component.html',
   styleUrls: ['./ref-object-select.component.scss']
 })
-export class RefObjectSelectComponent implements OnInit, OnChanges {
+export class RefObjectSelectComponent implements OnInit, OnChanges, OnDestroy {
 
   filterSelectNames = FilterSelectNames;
+  private subscription: Subscription = new Subscription();
 
   @Input() allowUnInited = false;
   @Input() selectedId: any;
@@ -20,11 +21,12 @@ export class RefObjectSelectComponent implements OnInit, OnChanges {
 
   @Input() set openChanges(openChanges: Subject<any>) {
     if (openChanges) {
-      openChanges.subscribe(name => {
+      const nameSubscription = openChanges.subscribe(name => {
         if (name === this.filterSelectNames.refObject) {
           this.select.open();
         }
       });
+      this.subscription.add(nameSubscription);
     }
   }
 
@@ -77,6 +79,10 @@ export class RefObjectSelectComponent implements OnInit, OnChanges {
     } else {
       return this.refObjects.find(refObject => refObject.id === refObjectId);
     }
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 
 }

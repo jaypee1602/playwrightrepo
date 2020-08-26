@@ -17,8 +17,8 @@ export class ForwardDialogComponent implements OnInit {
   ngOnInit() {
   }
 
-  onSelectUsers(userIds) {
-    this.processingUserIds = userIds;
+  onSelectUsers(users) {
+    this.processingUserIds = users.map(user => user.id);
   }
 
   onCommentChange(commentText) {

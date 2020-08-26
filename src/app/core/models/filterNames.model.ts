@@ -1,7 +1,9 @@
 export enum FilterSelectNames {
-  partner,
-  category,
-  refObject
+  partner = 'partner',
+  category = 'category',
+  refObject = 'refObject',
+  user = 'user',
+  status = 'status'
 }
 
 export enum FilterNames {
@@ -9,5 +11,7 @@ export enum FilterNames {
   category = 'category',
   refObjectId = 'refObjectId',
   fromDate = 'fromDate',
-  toDate = 'toDate'
+  toDate = 'toDate',
+  userId = 'userId',
+  statusId = 'statusId'
 }

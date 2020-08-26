@@ -16,6 +16,8 @@ import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {ReactiveFormsModule} from '@angular/forms';
+import {UsersSelectModule} from '@app/components/users-select/users-select.module';
+import {StatusSelectModule} from '@app/components/status-select/status-select.module';
 
 describe('DocumentsGridComponent', () => {
   let component: DocumentsGridComponent;
@@ -37,7 +39,9 @@ describe('DocumentsGridComponent', () => {
         ButtonModule,
         RefObjectSelectModule,
         CategoriesSelectModule,
-        PartnersSelectModule
+        PartnersSelectModule,
+        UsersSelectModule,
+        StatusSelectModule
       ]
     })
     .compileComponents();

@@ -20,6 +20,8 @@ import {ReactiveFormsModule} from '@angular/forms';
 import {DirectivesModule} from '@app/core/directives/directives.module';
 import {DocumentDialogModule} from '@app/components/document-dialog/document-dialog.module';
 import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
+import {StatusSelectModule} from '@app/components/status-select/status-select.module';
+import {UsersSelectModule} from '@app/components/users-select/users-select.module';
 
 @NgModule({
   declarations: [DocumentsComponent, DocumentsGridComponent],
@@ -39,6 +41,8 @@ import {DocumentDialogComponent} from '@app/components/document-dialog/document-
     CategoriesSelectModule,
     RefObjectSelectModule,
     PartnersSelectModule,
+    UsersSelectModule,
+    StatusSelectModule,
     ButtonModule,
     DocumentDialogModule
   ]
