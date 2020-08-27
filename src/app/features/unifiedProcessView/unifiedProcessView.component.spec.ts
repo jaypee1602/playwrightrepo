@@ -13,6 +13,8 @@ import {HttpClientModule} from '@angular/common/http';
 import {MatProgressSpinnerModule, MatSnackBarModule} from '@angular/material';
 import {InfoUnitPauseModule} from '@app/components/infoUnit/info-unit-pause/info-unit-pause.module';
 import {FileUploadModule} from '@app/components/file-upload/file-upload.module';
+import {RouterModule} from '@angular/router';
+import {APP_BASE_HREF} from '@angular/common';
 
 describe('UnifiedProcessViewComponent', () => {
   let component: UnifiedProcessViewComponent;
@@ -23,6 +25,7 @@ describe('UnifiedProcessViewComponent', () => {
       declarations: [UnifiedProcessViewComponent],
       imports: [
         HttpClientModule,
+        RouterModule.forRoot([]),
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         InfoUnitFilePreviewModule,
         InfoUnitFormModule,
@@ -34,7 +37,8 @@ describe('UnifiedProcessViewComponent', () => {
         MatSnackBarModule,
         MatProgressSpinnerModule,
         FileUploadModule
-      ]
+      ],
+      providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })
       .compileComponents();
   }));

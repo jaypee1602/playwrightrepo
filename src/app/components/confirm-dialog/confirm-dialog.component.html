@@ -1,4 +1,10 @@
-<h1 mat-dialog-title>{{data}}</h1>
+<h1 mat-dialog-title *ngIf="!linkObj?.linkText">{{title}}</h1>
+<h1 mat-dialog-title *ngIf="linkObj?.linkText">{{title}}
+  <a routerLink="/{{routesList.unifiedProcessView}}" class="link" target="_blank" [queryParams]="{userId: linkObj?.linkParam}">
+    {{linkObj?.linkText}}
+  </a>
+  <ng-container *ngIf="linkObj?.helpText">{{linkObj?.helpText}}</ng-container>
+</h1>
 <div mat-dialog-actions>
   <button *ngIf="!infoMode" mat-raised-button mat-dialog-close>{{cancelButtonLabel}}</button>
   <button mat-raised-button [color]="infoMode ? 'primary' : 'warn'" [mat-dialog-close]="true">{{confirmButtonLabel}}</button>
