@@ -3,7 +3,7 @@
   <do-users-select-container
     [title]="'Weiterleiten an'"
     [multiple]="true"
-    [selectedUsersId]="selectedProcessingUsersId"
+    [selectedUserIds]="selectedProcessingUserIds"
     (onSelectUsers)="onSelectUsers($event)">
   </do-users-select-container>
   <do-textarea-field title="Anmerkung" (onCommentChange)="onCommentChange($event.target.value)"></do-textarea-field>

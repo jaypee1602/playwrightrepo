@@ -15,7 +15,7 @@ export class UsersSelectComponent implements OnInit, OnDestroy {
 
   @Input() users: User[];
   @Input() isLoading: boolean;
-  @Input() selectedUsersId: number[];
+  @Input() selectedUserIds: number[];
   @Input() title: string;
   @Input() multiple: boolean;
 

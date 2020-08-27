@@ -12,7 +12,7 @@ export class ForwardDialogComponent implements OnInit {
   processingUserIds = [];
   commentText = '';
 
-  constructor(@Optional() @Inject(MAT_DIALOG_DATA) public selectedProcessingUsersId: number[]) {}
+  constructor(@Optional() @Inject(MAT_DIALOG_DATA) public selectedProcessingUserIds: number[]) {}
 
   ngOnInit() {
   }

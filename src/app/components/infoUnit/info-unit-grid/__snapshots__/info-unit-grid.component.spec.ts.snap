@@ -19,6 +19,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
   partners={[Function Array]}
   previewMode={[Function EventEmitter]}
   refObjects={[Function Array]}
+  route={[Function ActivatedRoute]}
   selectInfoUnit={[Function EventEmitter]}
   selectMultipleInfoUnits={[Function EventEmitter]}
   selectedRowIndexes={[Function Array]}
@@ -136,6 +137,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
             <do-status-select
               class="filter-select hidden-select ng-tns-c22-0 ng-star-inserted"
               ng-reflect-open-changes="[object Object]"
+              ng-reflect-selected-status-ids=""
             >
               <mat-form-field
                 class="full-width-field mat-form-field ng-tns-c28-7 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-hide-placeholder _mat-animation-noopable"
@@ -151,6 +153,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                     <div
                       class="mat-form-field-infix"
                     >
+                      s 
                       <mat-select
                         aria-disabled="false"
                         aria-invalid="false"
@@ -160,6 +163,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                         id="mat-select-10"
                         ng-reflect-multiple="true"
                         ng-reflect-panel-class="status-select"
+                        ng-reflect-value=""
                         panelclass="status-select"
                         role="listbox"
                         tabindex="0"
@@ -1070,14 +1074,14 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
               class="filter-select hidden-select ng-tns-c22-0 ng-star-inserted"
               ng-reflect-multiple="true"
               ng-reflect-open-changes="[object Object]"
-              ng-reflect-selected-users-id=""
+              ng-reflect-selected-user-ids=""
               ng-reflect-title="Filter by user"
             >
               <do-users-select
                 ng-reflect-is-loading="true"
                 ng-reflect-multiple="true"
                 ng-reflect-open-changes="[object Object]"
-                ng-reflect-selected-users-id=""
+                ng-reflect-selected-user-ids=""
                 ng-reflect-title="Filter by user"
                 ng-reflect-users=""
               >
@@ -1260,6 +1264,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   partners={[Function Array]}
   previewMode={[Function EventEmitter]}
   refObjects={[Function Array]}
+  route={[Function ActivatedRoute]}
   selectInfoUnit={[Function EventEmitter]}
   selectMultipleInfoUnits={[Function EventEmitter]}
   selectedRowIndexes={[Function Array]}
@@ -1377,6 +1382,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             <do-status-select
               class="filter-select hidden-select ng-tns-c11-0 ng-star-inserted"
               ng-reflect-open-changes="[object Object]"
+              ng-reflect-selected-status-ids=""
             >
               <mat-form-field
                 class="full-width-field mat-form-field ng-tns-c17-7 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-hide-placeholder _mat-animation-noopable"
@@ -1392,6 +1398,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                     <div
                       class="mat-form-field-infix"
                     >
+                      s 
                       <mat-select
                         aria-disabled="false"
                         aria-invalid="false"
@@ -1401,6 +1408,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                         id="mat-select-5"
                         ng-reflect-multiple="true"
                         ng-reflect-panel-class="status-select"
+                        ng-reflect-value=""
                         panelclass="status-select"
                         role="listbox"
                         tabindex="0"
@@ -2311,14 +2319,14 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               class="filter-select hidden-select ng-tns-c11-0 ng-star-inserted"
               ng-reflect-multiple="true"
               ng-reflect-open-changes="[object Object]"
-              ng-reflect-selected-users-id=""
+              ng-reflect-selected-user-ids=""
               ng-reflect-title="Filter by user"
             >
               <do-users-select
                 ng-reflect-is-loading="true"
                 ng-reflect-multiple="true"
                 ng-reflect-open-changes="[object Object]"
-                ng-reflect-selected-users-id=""
+                ng-reflect-selected-user-ids=""
                 ng-reflect-title="Filter by user"
                 ng-reflect-users=""
               >

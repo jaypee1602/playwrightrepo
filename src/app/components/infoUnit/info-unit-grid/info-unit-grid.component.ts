@@ -8,8 +8,9 @@ import {MatSort} from '@angular/material/sort';
 import {getPartnersAll, getRefObjectsAll, getUsersAll} from '@app/core/entities';
 import {UtilsService} from '@app/core/services';
 import {InformationUnit, Partner, RefObject, FilterSelectNames, FilterNames, PartnerType, User} from '@app/core/models';
-import {CATEGORIES_LABELS} from '@app/constants';
+import {CATEGORIES_LABELS, TASK_STATUSES} from '@app/constants';
 import {animate, state, style, transition, trigger} from '@angular/animations';
+import {ActivatedRoute} from '@angular/router';
 
 @Component({
   selector: 'do-infounit-grid',
@@ -65,6 +66,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
       this._infoUnits = [...informationUnits];
       this.clearPurpose(this._infoUnits);
       this.initTable(this._infoUnits);
+      this.handleRoute();
     }
   }
 
@@ -134,6 +136,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor(
+    private route: ActivatedRoute,
     private utilsService: UtilsService,
     private store: Store<State>
   ) {
@@ -195,6 +198,27 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
         && (!!filter.statusId && (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId)));
     };
     this.dataSource.sort = this.sort;
+  }
+
+  handleRoute() {
+    const routeSubscription = this.route.queryParams.subscribe(params => {
+      if (params.userId) {
+        const filterName = FilterNames.userId;
+        this.handleFilter([{id: +params.userId}], filterName);
+      }
+      if (params.status) {
+        const filterName = FilterNames.statusId;
+        const status = params.status;
+        if (status === TASK_STATUSES.preAscertainment) {
+          this.handleFilter([{id: 50}, {id: 150}], filterName);
+        } else if (status === TASK_STATUSES.ascertainment) {
+          this.handleFilter([{id: 200}], filterName);
+        } else if (status === TASK_STATUSES.toBeApproved) {
+          this.handleFilter([{id: 599}], filterName);
+        }
+      }
+    });
+    this.subscription.add(routeSubscription);
   }
 
   getIconName(category, refObjectId, status) {

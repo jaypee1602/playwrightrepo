@@ -31,15 +31,15 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
        'action name'
     </div>
     <do-button
-      color="accent"
-      ng-reflect-color="accent"
+      color="none"
+      ng-reflect-color="none"
       ng-reflect-type="close"
       type="close"
     >
       <button
-        class="mat-icon-button mat-button-base mat-accent _mat-animation-noopable"
+        class="mat-icon-button mat-button-base mat-none _mat-animation-noopable"
         mat-icon-button=""
-        ng-reflect-color="accent"
+        ng-reflect-color="none"
         style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
       >
         <span
@@ -149,15 +149,15 @@ exports[`NotificationComponent should match snapshot without params 1`] = `
       
     </div>
     <do-button
-      color="accent"
-      ng-reflect-color="accent"
+      color="none"
+      ng-reflect-color="none"
       ng-reflect-type="close"
       type="close"
     >
       <button
-        class="mat-icon-button mat-button-base mat-accent _mat-animation-noopable"
+        class="mat-icon-button mat-button-base mat-none _mat-animation-noopable"
         mat-icon-button=""
-        ng-reflect-color="accent"
+        ng-reflect-color="none"
         style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
       >
         <span

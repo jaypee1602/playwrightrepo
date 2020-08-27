@@ -14,7 +14,7 @@ export class UsersSelectContainer implements OnInit {
   users$: Observable<User[]>;
   isLoading$: Observable<boolean>;
 
-  @Input() selectedUsersId: number[];
+  @Input() selectedUserIds: number[];
   @Input() title: string;
   @Input() multiple: boolean;
   @Input() openChanges: Subject<any>;

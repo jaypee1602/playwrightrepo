@@ -1,6 +1,7 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {Subject, Subscription} from 'rxjs';
 import {FilterSelectNames, User} from '@app/core/models';
+import {STATUSES_LIST} from '@app/constants';
 
 @Component({
   selector: 'do-status-select',
@@ -9,17 +10,13 @@ import {FilterSelectNames, User} from '@app/core/models';
 export class StatusSelectComponent implements OnInit, OnDestroy {
 
   filterSelectNames = FilterSelectNames;
-  statuses = [
-    {id: 50, name: 'status_00'},
-    {id: 150, name: 'status_01'},
-    {id: 200, name: 'status_02'},
-    {id: 599, name: 'status_03'},
-    {id: 600, name: 'status_04'}
-  ];
+  statuses = STATUSES_LIST;
 
   private subscription: Subscription = new Subscription();
 
   @ViewChild('select', {static: false}) select;
+
+  @Input() selectedStatusIds: number[];
 
   @Input() set openChanges(openChanges: Subject<any>) {
     if (openChanges) {

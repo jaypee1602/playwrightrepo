@@ -5,7 +5,7 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
   commentText=""
   onSaveClick={[Function EventEmitter]}
   processingUserIds={[Function Array]}
-  selectedProcessingUsersId="null"
+  selectedProcessingUserIds="null"
 >
   <h1
     mat-dialog-title=""

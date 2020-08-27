@@ -1,5 +1,10 @@
-<mat-form-field class="full-width-field">
-  <mat-select panelClass="status-select" #select (selectionChange)="selectStatuses($event.value)" [multiple]="true">
+<mat-form-field class="full-width-field">s
+  <mat-select
+    #select
+    panelClass="status-select"
+    (selectionChange)="selectStatuses($event.value)"
+    [multiple]="true"
+    [(value)]="selectedStatusIds">
     <mat-option *ngFor="let status of statuses" [value]="status.id">
       <span class="status-img">
         <img matSuffix src="assets/images/icons/status/{{status.name}}.svg">
