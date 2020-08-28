@@ -194,7 +194,7 @@ export class UtilsService {
       return filterStatuses.includes(599);
     } else if (infoUnitStatus >= 600) {
       return filterStatuses.includes(600);
-    } else if (infoUnitStatus === 50 && !(infoUnit.category || infoUnit.refObjectId)) {
+    } else if (infoUnitStatus === 50 && !(infoUnit.category && infoUnit.refObjectId)) {
       return filterStatuses.includes(50);
     } else if (infoUnitStatus === 50 && (infoUnit.category || infoUnit.refObjectId)) {
       return filterStatuses.includes(150);
