@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {MatSort, MatTableDataSource} from '@angular/material';
-import {JournalEntry, JournalEntryStatus, RefObject} from '@app/core/models';
+import {JournalEntry, JournalEntryStatus, RefObject, DateTypes} from '@app/core/models';
 import {UtilsService} from '@app/core/services';
 import {Subscription} from 'rxjs';
 import {getBookingAccounts} from '@app/core/entities';
@@ -15,22 +15,23 @@ import {State} from '@app/core/store';
 export class BookingReviewGridComponent implements OnInit, OnDestroy {
 
   dataSource: any;
-  displayedColumns = ['id', 'previewColumn', 'debit', 'credit', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'refObjectId', 'status'];
+  displayedColumns = ['id', 'previewColumn', 'debit', 'credit', 'bookingDate', 'documentDate', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'refObjectId', 'status'];
   journalEntryStatus = JournalEntryStatus;
   _journalEntries: JournalEntry[] = [];
-  date: string = '';
+  headingDate = '';
+  dateType: string;
 
   private subscription: Subscription = new Subscription();
 
   @Input() refObjects: RefObject[];
 
-  @Input() set journalEntries(group: {date: string, journalEntries: JournalEntry[]}) {
+  @Input() set journalEntries(group: {date: string, journalEntries: JournalEntry[], type: DateTypes}) {
     this._journalEntries = group && group.journalEntries;
+    this.dateType = group && group.type;
     if (this._journalEntries) {
-      this.date = group.date;
+      this.headingDate = group.date;
       this.initTable(this._journalEntries);
     }
-    // console.log('dsv', this.dataSource.filteredData);
   }
 
   @Input() set filter(filterValue) {
@@ -59,11 +60,17 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
   }
 
   initTable(data) {
+
     this.dataSource = new MatTableDataSource<any>(data);
     this.dataSource.filterPredicate = (journalEntry, filter) => {
+
+      // if serviceDateEnd null use serviceDateStart
+      const date = this.dateType === DateTypes.serviceDateEnd ? (journalEntry[DateTypes.serviceDateEnd] ?
+        new Date(journalEntry[DateTypes.serviceDateEnd]) : new Date(journalEntry.serviceDateStart)) : new Date(journalEntry[this.dateType]);
+
       return (!filter.refObjectId || journalEntry.refObjectId === filter.refObjectId)
-        && (!filter.fromDate || (new Date(journalEntry.serviceDateStart) >= filter.fromDate))
-        && (!filter.toDate || (new Date(journalEntry.serviceDateStart) <= filter.toDate));
+        && (!filter.fromDate || (date >= filter.fromDate))
+        && (!filter.toDate || (date <= filter.toDate));
     };
 
     this.dataSource.sort = this.sort;

@@ -10,6 +10,10 @@
   }
 }
 
+.date-types-field {
+  min-width: 215px;
+}
+
 .filter-btns {
   padding-left: 15px;
   button {
@@ -26,4 +30,9 @@
   padding: 3px;
   flex: 1;
   overflow-y: auto;
+}
+
+.date-item {
+  display: inline-block;
+  margin-right: 30px;
 }

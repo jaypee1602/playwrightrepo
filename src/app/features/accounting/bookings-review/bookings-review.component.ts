@@ -3,7 +3,7 @@ import {EntityActions, getJournalEntriesAll, getJournalEntriesIsLoading, getRefO
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
-import {FilterNames, JournalEntry, JournalEntryStatus, RefObject} from '@app/core/models';
+import {FilterNames, JournalEntry, JournalEntryStatus, RefObject, DateTypes} from '@app/core/models';
 import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatDatepicker, MatDialog} from '@angular/material';
 import {FormControl, FormGroup} from '@angular/forms';
@@ -24,7 +24,7 @@ import {ActivatedRoute} from '@angular/router';
 })
 export class BookingsReviewComponent implements OnInit, OnDestroy {
 
-  journalEntries$: Observable<JournalEntry[]>;
+  journalEntries: JournalEntry[] = [];
   groupedJournalEntries: {date: string, journalEntries: JournalEntry[]}[] = [];
   isLoading$: Observable<boolean>;
   refObjects$: Observable<RefObject[]>;
@@ -32,6 +32,7 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
   selectedId: string;
 
   dateForm = new FormGroup({
+    dateType: new FormControl(DateTypes.serviceDateEnd),
     fromDate: new FormControl(),
     toDate: new FormControl(),
   });
@@ -42,6 +43,13 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
     [FilterNames.toDate]: null
   };
 
+  dateTypes = [
+    {id: DateTypes.serviceDateEnd, name: 'Service end date'},
+    {id: DateTypes.preliminaryVatReturnDate, name: 'Preliminary vat return date'},
+    {id: DateTypes.bookingDate, name: 'Booking date'},
+    {id: DateTypes.documentDate, name: 'Document date'},
+  ];
+
   private subscription: Subscription = new Subscription();
 
   constructor(
@@ -51,9 +59,9 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
     private confirmDialogService: ConfirmDialogService,
     private route: ActivatedRoute
   ) {
-    this.journalEntries$ = this.store.select(getJournalEntriesAll);
     const journalEntriesSubscription = this.store.select(getJournalEntriesAll).subscribe(journalEntries => {
-      this.groupJournalEntries(journalEntries);
+      this.journalEntries = journalEntries;
+      this.groupJournalEntries(this.journalEntries, DateTypes.serviceDateEnd);
     });
     this.subscription.add(journalEntriesSubscription);
     this.isLoading$ = store.select(getJournalEntriesIsLoading);
@@ -68,11 +76,20 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
   }
 
 
-  groupJournalEntries(journalEntries: JournalEntry[]) {
+  groupJournalEntries(journalEntries: JournalEntry[], type: DateTypes) {
 
     // object with dates as keys
     const groups = journalEntries.reduce((result, currentValue) => {
-      const date = currentValue.serviceDateStart && currentValue.serviceDateStart.slice(0, -3);
+      let date;
+      // if serviceDateEnd null use serviceDateStart
+      if (type === DateTypes.serviceDateEnd) {
+        date = (currentValue[type] && currentValue[type].slice(0, -3)) || currentValue.serviceDateStart.slice(0, -3);
+      } else if (type === DateTypes.preliminaryVatReturnDate) {
+        date = currentValue[type] && currentValue[type];
+      } else {
+        date = currentValue[type] && currentValue[type].slice(0, -3);
+      }
+
       if (!result[date]) {
         result[date] = [];
       }
@@ -84,7 +101,8 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
     this.groupedJournalEntries = Object.keys(groups).map(date => {
       return {
         date,
-        journalEntries: groups[date]
+        journalEntries: groups[date],
+        type: this.dateForm.controls.dateType.value
       };
     });
     this.groupedJournalEntries.sort((a, b) => {
@@ -94,6 +112,16 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
       const yDate = new Date(+y[0], +y[1], 1) as any;
       return xDate - yDate;
     });
+  }
+
+  selectDateType(dateType) {
+    this.groupJournalEntries(this.journalEntries, dateType);
+    this.clearDateFilters();
+  }
+
+  clearDateFilters() {
+    this.dateForm.controls.fromDate.patchValue(null);
+    this.dateForm.controls.toDate.patchValue(null);
   }
 
   filterDateSubscription() {

@@ -8,7 +8,7 @@ import {
   MatDatepickerModule,
   MatIconModule,
   MatInputModule,
-  MatProgressSpinnerModule,
+  MatProgressSpinnerModule, MatSelectModule,
   MatSortModule,
   MatTableModule
 } from '@angular/material';
@@ -47,6 +47,7 @@ describe('BookingsReviewComponent', () => {
         MatDatepickerModule,
         MatProgressSpinnerModule,
         RefObjectSelectModule,
+        MatSelectModule,
         DirectivesModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         PositionsGridModule
