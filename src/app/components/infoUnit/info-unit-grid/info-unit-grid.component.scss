@@ -15,8 +15,8 @@ tr.detail-row {
   border: none;
 }
 
-td.mat-cell,
-td.mat-footer-cell,
-th.mat-header-cell {
+td.mat-cell:not(:first-of-type),
+td.mat-footer-cell:not(:first-of-type),
+th.mat-header-cell:not(:first-of-type) {
   padding: 0 4px;
 }

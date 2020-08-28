@@ -1,5 +1,5 @@
 <ng-container *ngIf="dataSource?.filteredData.length">
-  <h5 class="table-heading">{{date}}</h5>
+  <h5 class="table-heading">{{headingDate}}</h5>
 
   <div class="table-component">
     <table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows class="journal-entries-table">
@@ -43,6 +43,22 @@
             [currency]="journalEntry?.currency"
             class="positions-grid">
           </do-positions-grid>
+        </td>
+      </ng-container>
+
+      <!-- Booking Date Column -->
+      <ng-container matColumnDef="bookingDate">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Booking date</th>
+        <td mat-cell class="date-cell" *matCellDef="let journalEntry">
+          {{stringToDateFormatter(journalEntry?.bookingDate) | date}}
+        </td>
+      </ng-container>
+
+      <!-- Document Date Column -->
+      <ng-container matColumnDef="documentDate">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Documnet date</th>
+        <td mat-cell class="date-cell" *matCellDef="let journalEntry">
+          {{stringToDateFormatter(journalEntry?.documentDate) | date}}
         </td>
       </ng-container>
 

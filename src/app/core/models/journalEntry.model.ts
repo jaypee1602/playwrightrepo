@@ -38,6 +38,13 @@ export enum JournalEntryStatus {
   EXPORTED = 'EXPORTED',
 }
 
+export enum DateTypes {
+  serviceDateEnd = 'serviceDateEnd',
+  preliminaryVatReturnDate = 'preliminaryVatReturnDate',
+  bookingDate = 'bookingDate',
+  documentDate = 'documentDate',
+}
+
 export function generateMockJournalEntry(sourceType: JournalEntrySourceType = 'UPV'): JournalEntry {
   return {
     id: 275,
