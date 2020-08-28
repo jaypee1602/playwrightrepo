@@ -35,6 +35,7 @@
           <do-status-select
             class="filter-select hidden-select"
             [openChanges]="openChanges"
+            [selectedStatusIds]="filterValues[filterNames.statusId]"
             (onSelectStatuses)="handleFilter($event, filterNames.statusId)">
           </do-status-select>
         </ng-container>
@@ -162,7 +163,7 @@
           <do-users-select-container
             class="filter-select hidden-select"
             [title]="'Filter by user'"
-            [selectedUsersId]="filterValues[filterNames.userId]"
+            [selectedUserIds]="filterValues[filterNames.userId]"
             [multiple]="true"
             [openChanges]="openChanges"
             (onSelectUsers)="handleFilter($event, filterNames.userId)">

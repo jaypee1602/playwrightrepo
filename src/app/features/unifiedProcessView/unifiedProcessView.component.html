@@ -30,7 +30,6 @@
         *ngIf="!(isLoading$ | async) && informationUnits.length && showGrid"
         [informationUnits]="informationUnits"
         [selectedInformationUnit]="selectedInfoUnit"
-        [filter]="filterInfoUnitsValue"
         [isPaused]="true">
       </do-infounit-grid>
       <do-infounit-file-preview

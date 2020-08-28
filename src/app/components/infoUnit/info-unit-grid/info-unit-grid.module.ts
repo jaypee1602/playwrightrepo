@@ -9,6 +9,7 @@ import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-objec
 import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
 import {UsersSelectModule} from '@app/components/users-select/users-select.module';
 import {StatusSelectModule} from '@app/components/status-select/status-select.module';
+import {RouterModule} from '@angular/router';
 
 @NgModule({
   declarations: [
@@ -16,6 +17,7 @@ import {StatusSelectModule} from '@app/components/status-select/status-select.mo
   ],
   imports: [
     ReactiveFormsModule,
+    RouterModule,
     CommonModule,
     MatTableModule,
     MatInputModule,
