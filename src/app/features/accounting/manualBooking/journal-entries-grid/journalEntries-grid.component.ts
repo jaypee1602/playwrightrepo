@@ -16,7 +16,7 @@ export class JournalEntriesGridComponent implements OnInit {
 
   @Input() set journalEntries(journalEntries) {
     if (journalEntries) {
-      this.displayedColumns = ['id', 'debit', 'credit', 'serviceDateStart', 'serviceDateEnd', 'editColumn', 'deleteColumn'];
+      this.displayedColumns = ['id', 'debit', 'credit', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'editColumn', 'deleteColumn'];
       this.initTable(journalEntries);
     }
   }

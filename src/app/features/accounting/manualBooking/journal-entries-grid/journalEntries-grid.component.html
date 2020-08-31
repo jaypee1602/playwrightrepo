@@ -35,13 +35,21 @@
   <!-- Start Date Column -->
   <ng-container matColumnDef="serviceDateStart">
     <th mat-header-cell *matHeaderCellDef>Von</th>
-    <td mat-cell class="date-cell" *matCellDef="let position"> {{position?.serviceDateStart | date}} </td>
+    <td mat-cell *matCellDef="let position"> {{position?.serviceDateStart | date}} </td>
   </ng-container>
 
   <!-- End Date Column -->
   <ng-container matColumnDef="serviceDateEnd">
     <th mat-header-cell *matHeaderCellDef>Bis</th>
-    <td mat-cell class="date-cell" *matCellDef="let position"> {{position?.serviceDateEnd | date}} </td>
+    <td mat-cell *matCellDef="let position"> {{position?.serviceDateEnd | date}} </td>
+  </ng-container>
+
+  <!-- UStVA Column -->
+  <ng-container matColumnDef="preliminaryVatReturnDate">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>UStVA</th>
+    <td mat-cell *matCellDef="let journalEntry">
+      {{journalEntry?.preliminaryVatReturnDate | date: 'LLLL yyyy'}}
+    </td>
   </ng-container>
 
   <!-- Edit Column -->

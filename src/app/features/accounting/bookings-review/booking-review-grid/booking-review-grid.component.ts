@@ -80,10 +80,6 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
     this.onSelectForPreview.emit(journalEntry);
   }
 
-  stringToDateFormatter(date: string): string {
-    return this.utilsService.stringToDateFormatter(date);
-  }
-
   getRefObjectName(id) {
     return this.utilsService.getRefObjectName(id, this.refObjects);
   }
