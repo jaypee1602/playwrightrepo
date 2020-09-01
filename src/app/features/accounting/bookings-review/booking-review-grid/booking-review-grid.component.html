@@ -124,8 +124,17 @@
         </td>
       </ng-container>
 
+      <ng-container matColumnDef="groupHeader">
+        <td colspan="999" mat-cell *matCellDef="let groupBy">
+          <strong>
+            {{(getInfoUnit(groupBy?.informationUnitId) | async)?.fileData?.originalFileName || 'Manuelle Buchung'}}
+          </strong>
+        </td>
+      </ng-container>
+
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let journalEntry; columns: displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns" [hidden]="row.isGroupBy"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['groupHeader']; when: isGroup"></tr>
     </table>
     <div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length">
       No Records Found!

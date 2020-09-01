@@ -12,6 +12,7 @@ import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {ApiService, ConfirmDialogService} from '@app/core/services';
 import {DATE_FORMATS_NO_DAYS} from '@app/constants';
 import {ActivatedRoute} from '@angular/router';
+import * as actions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 
 @Component({
   selector: 'do-bookings-review',
@@ -73,8 +74,8 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.store.dispatch(EntityActions.JournalEntriesActions.JournalEntriesLoad());
+    this.store.dispatch(actions.loadInformationUnits());
   }
-
 
   groupJournalEntries(journalEntries: JournalEntry[], type: DateTypes) {
 
