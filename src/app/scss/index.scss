@@ -513,10 +513,18 @@ button.button-ml {
   > thead .mat-header-row .mat-header-cell {
     color: rgba(0, 0, 0, 0.87);
   }
+  .mat-column-bookingDate,
+  .mat-column-documentDate,
+  .mat-column-preliminaryVatReturnDate,
+  .mat-column-refObjectId,
   .mat-column-serviceDateStart,
   .mat-column-serviceDateEnd {
     padding-left: 8px;
     padding-right: 8px;
+  }
+
+  .mat-column-preliminaryVatReturnDate {
+    width: 122px;
   }
 }
 
