@@ -8,7 +8,6 @@ export interface UnifiedProcessViewState {
   isLoading: boolean;
   infoUnitsIds: number[];
   journalEntries: any[] | null;
-  detailsForm: any;
 }
 
 export const initialState: UnifiedProcessViewState = {
@@ -18,7 +17,6 @@ export const initialState: UnifiedProcessViewState = {
   isLoading: false,
   infoUnitsIds: [],
   journalEntries: null,
-  detailsForm: null
 };
 
 const unifiedProcessViewReducer = createReducer(
@@ -47,12 +45,10 @@ const unifiedProcessViewReducer = createReducer(
     journalEntries: journalEntries.filter(entry => entry.sourceType === 'UPV')
   })),
   on(actions.clearJournalEntries, state => ({...state, journalEntries: null })),
-  on(actions.deleteJournalEntry, (state, {entryId}) => (
-    {...state,
-      journalEntries: state.journalEntries.filter(entry => entry.id !== entryId)
-    })),
-  on(actions.setCopyDetailsForm, (state, {detailsForm}) => ({...state, detailsForm})),
-  on(actions.clearCopyDetailsForm, state => ({...state, detailsForm: null})),
+  on(actions.deleteJournalEntry, (state, {entryId}) => ({
+    ...state,
+    journalEntries: state.journalEntries.filter(entry => entry.id !== entryId)
+  })),
 );
 
 export function reducer(state: UnifiedProcessViewState, action: Action) {
