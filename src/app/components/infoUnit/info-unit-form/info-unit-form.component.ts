@@ -157,7 +157,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   createInitialForm() {
     this.formGroup100 = this.formService.getBlankForm100();
     this.formGroup150 = this.formService.getBlankForm150();
-    this.formGroup200 = this.formService.getBlankDetailsForm();
+    if (!this.isJournalEntries) {
+      this.formGroup200 = this.formService.getBlankDetailsForm();
+    }
     this.formGroupDetailsDates = this.formService.getBlankDetailsAccounting();
 
     this.formChanged = false;
@@ -307,7 +309,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.preRegistrationPanelState = false;
       this.detailsRegistrationPanelState = true;
     }
-    if (status >= 200) {
+    if (status >= 200 && !this.isJournalEntries) {
       this.detailsRegistrationPanelState = false;
       this.partnerPanelState = false;
     }
