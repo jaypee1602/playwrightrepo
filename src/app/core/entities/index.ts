@@ -94,22 +94,9 @@ export const getRefObjectById = createSelector(getRefObjectsAll,
 );
 export const getBookingAccounts = createSelector(
   (state, {id}) => getRefObjectById(state, {id}), getCommonAccounts, (refObject, commonAccounts) =>
-    refObject && commonAccounts && refObject.bookingAccounts ? handleAccounts(refObject.bookingAccounts, commonAccounts) : []
+    refObject && commonAccounts && refObject.bookingAccounts ?
+      [...refObject.bookingAccounts, ...commonAccounts].sort((a, b) => a.name.localeCompare(b.name)) : []
 );
-
-function handleAccounts(bookingAccounts, commonAccounts) {
-  return [...bookingAccounts, ...commonAccounts].sort((a, b) => {
-    const nameA = a.name.toUpperCase();
-    const nameB = b.name.toUpperCase();
-    if (nameA < nameB) {
-      return -1;
-    }
-    if (nameA > nameB) {
-      return 1;
-    }
-    return 0;
-  });
-}
 
 function tree(entities, id) {
   const node = entities[id];
