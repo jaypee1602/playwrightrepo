@@ -2,6 +2,7 @@
 
 exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] = `
 <do-partners-select
+  _partners={[Function Array]}
   filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
   isLoading={[Function Boolean]}
@@ -153,6 +154,7 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
 
 exports[`PartnersSelectComponent should match snapshot without params 1`] = `
 <do-partners-select
+  _partners={[Function Array]}
   filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
   onSelect={[Function EventEmitter]}
