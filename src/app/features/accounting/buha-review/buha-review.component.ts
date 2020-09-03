@@ -116,8 +116,10 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
   }
 
   handleSelectRefObject(refObjectId) {
+    const refObjectIdIsNew = this.selectedRefObjectId !== refObjectId;
     this.selectedRefObjectId = refObjectId;
-    if (refObjectId) {
+
+    if (refObjectId && refObjectIdIsNew) {
       this.getBuhaReview(refObjectId);
       this.createDatesList();
     }
