@@ -16,7 +16,7 @@ export class CashBooksGridComponent implements OnInit {
 
   @Input() set cashBooks(cashBooks) {
     if (cashBooks) {
-      this.displayedColumns = ['name', 'currency', 'refObjectId', 'viewColumn', 'editColumn'];
+      this.displayedColumns = ['name', 'currency', 'balance', 'refObjectId', 'editColumn'];
       this.initTable(cashBooks);
     }
   }

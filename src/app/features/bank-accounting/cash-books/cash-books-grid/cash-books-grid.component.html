@@ -3,29 +3,29 @@
   <!-- Name Column -->
   <ng-container matColumnDef="name">
     <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
-    <td mat-cell *matCellDef="let element"> {{element?.name}} </td>
+    <td mat-cell *matCellDef="let cashBook">
+      <a routerLink="/bank-accounting/cashbook-details" class="link link-underline" [queryParams]="{id: cashBook.id}">
+        {{cashBook?.name}}
+      </a>
+    </td>
   </ng-container>
 
   <!-- Currency Column -->
   <ng-container matColumnDef="currency">
     <th mat-header-cell *matHeaderCellDef mat-sort-header>Währung</th>
-    <td mat-cell *matCellDef="let element"> {{element?.currency}} </td>
+    <td mat-cell *matCellDef="let cashBook"> {{cashBook?.currency}} </td>
+  </ng-container>
+
+  <!-- Balance Column -->
+  <ng-container matColumnDef="balance">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Balance</th>
+    <td mat-cell *matCellDef="let cashBook"> {{cashBook?.balance}} </td>
   </ng-container>
 
   <!-- RefObject Column -->
   <ng-container matColumnDef="refObjectId">
     <th mat-header-cell *matHeaderCellDef mat-sort-header>Bezug</th>
-    <td mat-cell *matCellDef="let element" class="column-width"> {{getRefObjectName(element?.refObjectId)}} </td>
-  </ng-container>
-
-  <!-- View Column -->
-  <ng-container matColumnDef="viewColumn">
-    <th mat-header-cell *matHeaderCellDef>Anssicht</th>
-    <td mat-cell *matCellDef="let cashBook">
-      <button mat-icon-button routerLink="/bank-accounting/cashbook-details" [queryParams]="{id: cashBook.id}">
-        <mat-icon>remove_red_eye</mat-icon>
-      </button>
-    </td>
+    <td mat-cell *matCellDef="let cashBook" class="column-width"> {{getRefObjectName(cashBook?.refObjectId)}} </td>
   </ng-container>
 
   <!-- Edit Column -->
