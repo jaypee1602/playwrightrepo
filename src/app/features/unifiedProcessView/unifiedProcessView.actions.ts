@@ -52,12 +52,3 @@ export const deleteJournalEntry = createAction(
   '[UnifiedProcessView] Delete Journal Entry',
   props<{ entryId: number, infoUnitId: number }>()
 );
-
-export const setCopyDetailsForm = createAction(
-  '[UnifiedProcessView] Set Copy Details Form',
-  props<{ detailsForm: any }>()
-);
-
-export const clearCopyDetailsForm = createAction(
-  '[UnifiedProcessView] Clear Copy Details Form'
-);

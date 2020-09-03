@@ -5,7 +5,6 @@ import {ApiService} from '@app/core/services/api.service';
 import {concatMap, share, switchMap} from 'rxjs/operators';
 import {InfoUnitsActions} from '@app/core/entities/infoUnits';
 import * as unifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
-import {getCopyDetailsForm} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
 import {zip} from 'rxjs';
 import {EntityActions} from '@app/core/entities';
 import {Categories, PartnerType} from '@app/core/models';
@@ -16,13 +15,10 @@ import {PartnersActions} from '@app/core/entities/partners';
 })
 export class InfoUnitService {
 
-  _copyDetailsForm: any;
-
   constructor(
     private store: Store<State>,
     private apiService: ApiService
   ) {
-    store.select(getCopyDetailsForm).subscribe(form => this._copyDetailsForm = form);
   }
 
   save(infoUnit) {
@@ -127,14 +123,6 @@ export class InfoUnitService {
       }
     });
     return api$;
-  }
-
-  setCopyDetailsForm(detailsForm) {
-    this.store.dispatch(unifiedProcessViewActions.setCopyDetailsForm({detailsForm}));
-  }
-
-  get copyDetailsForm() {
-    return this._copyDetailsForm;
   }
 
   createPartner(infoUnit, partner, journalEntries, status) {
