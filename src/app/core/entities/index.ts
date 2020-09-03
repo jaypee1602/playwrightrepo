@@ -124,6 +124,9 @@ export const getInfoUnitsAll = createSelector(getInfoUnitsState, InfoUnitsSelect
 export const getInfoUnitsByStatusRange = createSelector(getInfoUnitsAll,
   (infoUnits, range) => infoUnits.filter(infoUnit => infoUnit.status >= range.min && infoUnit.status <= range.max)
 );
+export const getInfoUnitById = createSelector(getInfoUnitsAll,
+  (infoUnits, id) => infoUnits.find(infoUnit => infoUnit.id === id)
+);
 export const getInfoUnitIsBumped = createSelector(getInfoUnitsState, state => state.isBumped);
 
 

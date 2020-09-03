@@ -3,9 +3,14 @@ import {MatSort, MatTableDataSource} from '@angular/material';
 import {JournalEntry, JournalEntryStatus, RefObject, DateTypes} from '@app/core/models';
 import {UtilsService} from '@app/core/services';
 import {Subscription} from 'rxjs';
-import {getBookingAccounts} from '@app/core/entities';
+import {getBookingAccounts, getInfoUnitById} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+
+interface GroupBy {
+  informationUnitId: string;
+  isGroupBy: boolean;
+}
 
 @Component({
   selector: 'do-booking-review-grid',
@@ -17,7 +22,7 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
   dataSource: any;
   displayedColumns = ['id', 'previewColumn', 'debit', 'credit', 'bookingDate', 'documentDate', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'refObjectId', 'status'];
   journalEntryStatus = JournalEntryStatus;
-  _journalEntries: JournalEntry[] = [];
+  _journalEntries: (JournalEntry | GroupBy)[] = [];
   headingDate = '';
   dateType: string;
 
@@ -28,9 +33,10 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
   @Input() set journalEntries(group: {date: string, journalEntries: JournalEntry[], type: DateTypes}) {
     this._journalEntries = group && group.journalEntries;
     this.dateType = group && group.type;
-    if (this._journalEntries) {
+    if (this._journalEntries && this._journalEntries.length) {
       this.headingDate = group.date;
-      this.initTable(this._journalEntries);
+      const journalEntries = this.groupByInfoUnitId(this._journalEntries);
+      this.initTable(journalEntries);
     }
   }
 
@@ -60,8 +66,7 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
   }
 
   initTable(data) {
-
-    this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource = new MatTableDataSource<(JournalEntry | GroupBy)[]>(data);
     this.dataSource.filterPredicate = (journalEntry, filter) => {
 
       // if serviceDateEnd null use serviceDateStart
@@ -72,7 +77,6 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
         && (!filter.fromDate || (date >= filter.fromDate))
         && (!filter.toDate || (date <= filter.toDate));
     };
-
     this.dataSource.sort = this.sort;
   }
 
@@ -90,6 +94,30 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
 
   getAccount(id) {
     return this.store.select(getBookingAccounts, {id});
+  }
+
+  getInfoUnit(id) {
+    return this.store.select(getInfoUnitById, id);
+  }
+
+  isGroup(index, item) {
+    return item.isGroupBy;
+  }
+
+  groupByInfoUnitId(journalEntries) {
+    const newJournalEntries = [...journalEntries];
+    newJournalEntries.sort((a: any, b: any) => b.informationUnitId - a.informationUnitId);
+
+    // find unique informationUnitId's
+    const uniqueIds = newJournalEntries.map(item => item.informationUnitId)
+      .filter((value, index, arr) => arr.indexOf(value) === index);
+
+    // added object<GroupBy> before sorted and grouped by informationUnitId journal entries
+    for (let i = 0; i < uniqueIds.length; i++) {
+      const index = newJournalEntries.findIndex(item => item.informationUnitId === uniqueIds[i]);
+      newJournalEntries.splice(index, 0, {informationUnitId: uniqueIds[i], isGroupBy: true} as GroupBy);
+    }
+    return newJournalEntries;
   }
 
   review() {
