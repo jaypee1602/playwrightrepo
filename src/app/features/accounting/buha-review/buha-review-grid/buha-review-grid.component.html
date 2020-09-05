@@ -10,8 +10,7 @@
   <ng-container *ngFor="let item of _datesList">
     <ng-container matColumnDef="{{item.key}}">
       <th mat-header-cell *matHeaderCellDef mat-sort-header>
-        <!-- Template with included Month name -->
-        <div *ngIf="!hideMonth" class="table-date-wrapper">
+        <div class="table-date-wrapper">
           <div>
             <strong>
               {{item.timeUnit}}
@@ -20,12 +19,6 @@
           <div class="table-date">
             {{item.startDate}} – {{item.endDateDayOnly}}
           </div>
-        </div>
-        <!-- Dates only template -->
-        <div class="table-date" *ngIf="hideMonth">
-          <strong>
-            {{item.startDate}} – {{item.endDateDayOnly}}
-          </strong>
         </div>
       </th>
       <td mat-cell *matCellDef="let element">
