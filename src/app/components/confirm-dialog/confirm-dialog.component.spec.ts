@@ -2,12 +2,14 @@ import {ConfirmDialogComponent} from './confirm-dialog.component';
 import {MatDialogModule, MatButtonModule, MAT_DIALOG_DATA} from '@angular/material';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {CommonModule} from '@angular/common';
+import {RouterTestingModule} from '@angular/router/testing';
 
 describe('ConfirmDialogComponent', () => {
   const createComponent = createComponentFactory({
     component: ConfirmDialogComponent,
     imports: [
       CommonModule,
+      RouterTestingModule,
       MatDialogModule,
       MatButtonModule
     ],
@@ -33,6 +35,7 @@ describe('ConfirmDialogComponent', () => {
     component: ConfirmDialogComponent,
     imports: [
       CommonModule,
+      RouterTestingModule,
       MatDialogModule,
       MatButtonModule
     ],
@@ -58,6 +61,7 @@ describe('ConfirmDialogComponent', () => {
     component: ConfirmDialogComponent,
     imports: [
       CommonModule,
+      RouterTestingModule,
       MatDialogModule,
       MatButtonModule
     ],

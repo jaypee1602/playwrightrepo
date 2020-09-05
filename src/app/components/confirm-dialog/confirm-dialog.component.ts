@@ -1,8 +1,10 @@
 import {Component, Inject, OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA} from '@angular/material';
+import {routesList} from '@app/constants';
 
 declare interface DialogData {
   text: string;
+  linkObj: {linkText: string, linkParam: string, helpText: string};
   confirmButtonLabel?: string;
   cancelButtonLabel?: string;
   infoMode?: boolean;
@@ -14,13 +16,16 @@ declare interface DialogData {
 })
 export class ConfirmDialogComponent implements OnInit {
 
-  data = '';
+  title = '';
+  linkObj = {linkText: '', linkParam: '', helpText: ''};
   confirmButtonLabel = 'Bestätigen';
   cancelButtonLabel = 'Abbrechen';
   infoMode: boolean;
+  routesList = routesList;
 
   constructor(@Inject(MAT_DIALOG_DATA) public dialogData: DialogData) {
-    this.data = dialogData.text;
+    this.title = dialogData.text;
+    this.linkObj = dialogData.linkObj;
     this.infoMode = dialogData.infoMode;
     this.confirmButtonLabel = dialogData.confirmButtonLabel ? dialogData.confirmButtonLabel : this.confirmButtonLabel;
     this.cancelButtonLabel = dialogData.cancelButtonLabel ? dialogData.cancelButtonLabel : this.cancelButtonLabel;

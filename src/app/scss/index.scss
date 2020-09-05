@@ -273,6 +273,10 @@ button:focus {
   }
 }
 
+.link-underline {
+  text-decoration: underline;
+}
+
 .grid-holder {
   position: relative;
   display: flex;
@@ -426,7 +430,7 @@ button.button-ml {
   visibility: hidden;
   width: 0;
   height: 0;
-  min-width: 0;
+  min-width: 0 !important;
   position: relative;
   top: 12px;
   pointer-events: none;
@@ -513,10 +517,18 @@ button.button-ml {
   > thead .mat-header-row .mat-header-cell {
     color: rgba(0, 0, 0, 0.87);
   }
+  .mat-column-bookingDate,
+  .mat-column-documentDate,
+  .mat-column-preliminaryVatReturnDate,
+  .mat-column-refObjectId,
   .mat-column-serviceDateStart,
   .mat-column-serviceDateEnd {
     padding-left: 8px;
     padding-right: 8px;
+  }
+
+  .mat-column-preliminaryVatReturnDate {
+    width: 122px;
   }
 }
 
@@ -525,5 +537,26 @@ button.button-ml {
   width: 28px;
   img {
     max-width: 100%;
+  }
+}
+
+.status-select {
+  min-width: 100% !important;
+  max-height: 42px;
+  left: 3px;
+  position: relative;
+  &.mat-select-panel .mat-option {
+    padding: 0 8px;
+    height: 42px;
+    user-select: none;
+  }
+  .mat-selected {
+    background-color: rgba(63, 81, 181, .1) !important;
+  }
+  .mat-option.mat-active {
+    background: transparent;
+  }
+  .mat-pseudo-checkbox {
+    display: none;
   }
 }

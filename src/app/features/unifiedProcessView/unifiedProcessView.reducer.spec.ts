@@ -6,9 +6,7 @@ import {
   deleteInformationUnitSuccess,
   loadJournalEntriesSuccess,
   clearJournalEntries,
-  deleteJournalEntry,
-  setCopyDetailsForm,
-  clearCopyDetailsForm
+  deleteJournalEntry
 } from './unifiedProcessView.actions';
 import {generateMockJournalEntries} from '@app/core/models';
 
@@ -122,30 +120,6 @@ describe('unifiedProcessView Reducer', () => {
       expect(result).toEqual({
         ...state,
         journalEntries: state.journalEntries.filter(entry => entry.id !== entryId)
-      });
-    });
-  });
-
-  describe('[UnifiedProcessView] Set Copy Details Form', () => {
-    it('should add detailsForm to state', () => {
-      const action = setCopyDetailsForm({detailsForm});
-      const result = reducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        detailsForm
-      });
-    });
-  });
-
-  describe('[UnifiedProcessView] Clear Copy Details Form', () => {
-    it('should clear detailsForm in state', () => {
-      const action = clearCopyDetailsForm();
-      const result = reducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        detailsForm: null
       });
     });
   });

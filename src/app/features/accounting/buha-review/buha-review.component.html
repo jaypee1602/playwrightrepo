@@ -5,57 +5,10 @@
   <div class="row">
     <div class="col-sm-4">
       <do-ref-object-select-container
+        autoSelectLastUsed="true"
         (onSelectRefObject)="handleSelectRefObject($event.id)"
         [selectedId]="selectedRefObjectId"
       ></do-ref-object-select-container>
-    </div>
-    <ng-container *ngIf="selectedRefObjectId">
-      <div class="form-switch col-sm-4">
-        <mat-slide-toggle
-          [(ngModel)]="isManual"
-          (change)="handleManualToggle()"
-          [disabled]="isLoading"
-          color="primary"
-        >
-          Manual dates selection
-        </mat-slide-toggle>
-      </div>
-    </ng-container>
-  </div>
-  <div *ngIf="selectedRefObjectId && isManual" class="row">
-    <mat-form-field class="col-sm-3">
-      <mat-label>von*</mat-label>
-      <input
-        matInput
-        doMaskDate
-        [matDatepicker]="serviceDateStartPicker"
-        [(ngModel)]="startDate"
-        [max]="endDate"
-        (dateChange)="minDate = $event.value"
-        placeholder="tt.mm.yyyy">
-      <mat-datepicker-toggle matSuffix [for]="serviceDateStartPicker"></mat-datepicker-toggle>
-      <mat-datepicker #serviceDateStartPicker></mat-datepicker>
-    </mat-form-field>
-    <mat-form-field class="col-sm-3">
-      <mat-label>bis*</mat-label>
-      <input
-        matInput
-        doMaskDate
-        [matDatepicker]="endDatePicker"
-        [(ngModel)]="endDate"
-        [max]="maxDate"
-        [min]="minDate"
-        placeholder="tt.mm.yyyy">
-      <mat-datepicker-toggle matSuffix [for]="endDatePicker"></mat-datepicker-toggle>
-      <mat-datepicker #endDatePicker></mat-datepicker>
-    </mat-form-field>
-    <div class="col-sm-2">
-      <button mat-raised-button
-          color="primary"
-          (click)="fetchReviewData()"
-          [disabled]="!startDate || !endDate || isLoading">
-        Add to review
-      </button>
     </div>
   </div>
   <div *ngIf="selectedRefObjectId">
@@ -67,7 +20,6 @@
             class="table-component"
             [totals]="accountTotals[selectedRefObjectId]"
             [datesList]="datesList"
-            [hideMonth]="isManual"
           >
           </do-buha-review-grid>
         </div>
@@ -79,7 +31,6 @@
             class="table-component"
             [totals]="balanceSheetTotals[selectedRefObjectId]"
             [datesList]="datesList"
-            [hideMonth]="isManual"
           >
           </do-buha-review-grid>
         </div>

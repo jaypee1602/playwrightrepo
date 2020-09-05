@@ -1,11 +1,16 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {MatSort, MatTableDataSource} from '@angular/material';
-import {JournalEntry, JournalEntryStatus, RefObject} from '@app/core/models';
+import {JournalEntry, JournalEntryStatus, RefObject, DateTypes} from '@app/core/models';
 import {UtilsService} from '@app/core/services';
 import {Subscription} from 'rxjs';
-import {getBookingAccounts} from '@app/core/entities';
+import {getBookingAccounts, getInfoUnitById} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+
+interface GroupBy {
+  informationUnitId: string;
+  isGroupBy: boolean;
+}
 
 @Component({
   selector: 'do-booking-review-grid',
@@ -15,22 +20,24 @@ import {State} from '@app/core/store';
 export class BookingReviewGridComponent implements OnInit, OnDestroy {
 
   dataSource: any;
-  displayedColumns = ['id', 'previewColumn', 'debit', 'credit', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'refObjectId', 'status'];
+  displayedColumns = ['id', 'previewColumn', 'debit', 'credit', 'bookingDate', 'documentDate', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'refObjectId', 'status'];
   journalEntryStatus = JournalEntryStatus;
-  _journalEntries: JournalEntry[] = [];
-  date: string = '';
+  _journalEntries: (JournalEntry | GroupBy)[] = [];
+  headingDate = '';
+  dateType: string;
 
   private subscription: Subscription = new Subscription();
 
   @Input() refObjects: RefObject[];
 
-  @Input() set journalEntries(group: {date: string, journalEntries: JournalEntry[]}) {
+  @Input() set journalEntries(group: {date: string, journalEntries: JournalEntry[], type: DateTypes}) {
     this._journalEntries = group && group.journalEntries;
-    if (this._journalEntries) {
-      this.date = group.date;
-      this.initTable(this._journalEntries);
+    this.dateType = group && group.type;
+    if (this._journalEntries && this._journalEntries.length) {
+      this.headingDate = group.date;
+      const journalEntries = this.groupByInfoUnitId(this._journalEntries);
+      this.initTable(journalEntries);
     }
-    // console.log('dsv', this.dataSource.filteredData);
   }
 
   @Input() set filter(filterValue) {
@@ -59,22 +66,22 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
   }
 
   initTable(data) {
-    this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource = new MatTableDataSource<(JournalEntry | GroupBy)[]>(data);
     this.dataSource.filterPredicate = (journalEntry, filter) => {
-      return (!filter.refObjectId || journalEntry.refObjectId === filter.refObjectId)
-        && (!filter.fromDate || (new Date(journalEntry.serviceDateStart) >= filter.fromDate))
-        && (!filter.toDate || (new Date(journalEntry.serviceDateStart) <= filter.toDate));
-    };
 
+      // if serviceDateEnd null use serviceDateStart
+      const date = this.dateType === DateTypes.serviceDateEnd ? (journalEntry[DateTypes.serviceDateEnd] ?
+        new Date(journalEntry[DateTypes.serviceDateEnd]) : new Date(journalEntry.serviceDateStart)) : new Date(journalEntry[this.dateType]);
+
+      return (!filter.refObjectId || journalEntry.refObjectId === filter.refObjectId)
+        && (!filter.fromDate || (date >= filter.fromDate))
+        && (!filter.toDate || (date <= filter.toDate));
+    };
     this.dataSource.sort = this.sort;
   }
 
   preview(journalEntry: JournalEntry) {
     this.onSelectForPreview.emit(journalEntry);
-  }
-
-  stringToDateFormatter(date: string): string {
-    return this.utilsService.stringToDateFormatter(date);
   }
 
   getRefObjectName(id) {
@@ -87,6 +94,30 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
 
   getAccount(id) {
     return this.store.select(getBookingAccounts, {id});
+  }
+
+  getInfoUnit(id) {
+    return this.store.select(getInfoUnitById, id);
+  }
+
+  isGroup(index, item) {
+    return item.isGroupBy;
+  }
+
+  groupByInfoUnitId(journalEntries) {
+    const newJournalEntries = [...journalEntries];
+    newJournalEntries.sort((a: any, b: any) => b.informationUnitId - a.informationUnitId);
+
+    // find unique informationUnitId's
+    const uniqueIds = newJournalEntries.map(item => item.informationUnitId)
+      .filter((value, index, arr) => arr.indexOf(value) === index);
+
+    // added object<GroupBy> before sorted and grouped by informationUnitId journal entries
+    for (let i = 0; i < uniqueIds.length; i++) {
+      const index = newJournalEntries.findIndex(item => item.informationUnitId === uniqueIds[i]);
+      newJournalEntries.splice(index, 0, {informationUnitId: uniqueIds[i], isGroupBy: true} as GroupBy);
+    }
+    return newJournalEntries;
   }
 
   review() {

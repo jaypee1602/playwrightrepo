@@ -1,6 +1,6 @@
-import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {Subject} from 'rxjs';
+import {Subject, Subscription} from 'rxjs';
 import {FilterSelectNames, Partner} from '@app/core/models';
 
 @Component({
@@ -8,15 +8,18 @@ import {FilterSelectNames, Partner} from '@app/core/models';
   templateUrl: './partners-select.component.html',
   styleUrls: ['./partners-select.component.scss']
 })
-export class PartnersSelectComponent implements OnInit {
+export class PartnersSelectComponent implements OnInit, OnDestroy {
 
   _selectedId: string;
-  _partners: Partner[];
+  _partners: Partner[] = [];
   filterSelectNames = FilterSelectNames;
+
+  private subscription: Subscription = new Subscription();
 
   @Input() set partners(partners: Partner[]) {
     this._partners = partners;
     if (partners) {
+      this._partners.sort((a, b) => a.name.localeCompare(b.name));
       // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
       setTimeout(() => this.selectPartner(this._selectedId), 10);
     }
@@ -32,11 +35,12 @@ export class PartnersSelectComponent implements OnInit {
 
   @Input() set openChanges(openChanges: Subject<any>) {
     if (openChanges) {
-      openChanges.subscribe(name => {
+      const nameSubscription = openChanges.subscribe(name => {
         if (name === this.filterSelectNames.partner) {
           this.select.open();
         }
       });
+      this.subscription.add(nameSubscription);
     }
   }
 
@@ -69,5 +73,9 @@ export class PartnersSelectComponent implements OnInit {
     } else {
       return this._partners.find(partner => partner.id === partnerId);
     }
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 }

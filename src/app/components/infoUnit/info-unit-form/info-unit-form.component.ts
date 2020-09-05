@@ -157,7 +157,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   createInitialForm() {
     this.formGroup100 = this.formService.getBlankForm100();
     this.formGroup150 = this.formService.getBlankForm150();
-    this.formGroup200 = this.formService.getBlankDetailsForm();
+    if (!this.isJournalEntries) {
+      this.formGroup200 = this.formService.getBlankDetailsForm();
+    }
     this.formGroupDetailsDates = this.formService.getBlankDetailsAccounting();
 
     this.formChanged = false;
@@ -259,14 +261,10 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       {type: PaymentAccountType.CASH_BOOK, id: infoUnit.cashBookId};
     this.formGroup100.patchValue(infoUnit);
     this.formGroup150.patchValue(infoUnit);
-    if (infoUnit.status <= 150 && this.infoUnitService.copyDetailsForm) {
-      this.setCopyDetailsForm(this.infoUnitService.copyDetailsForm);
-    } else {
-      infoUnit.accounting.preliminaryVatReturnDate =
-        this.formService.setPreliminaryVatReturnDate(infoUnit.accounting.preliminaryVatReturnDate);
-      this.formGroup200.patchValue(infoUnit);
-      this.formGroupDetailsDates.patchValue(infoUnit);
-    }
+    infoUnit.accounting.preliminaryVatReturnDate =
+      this.formService.setPreliminaryVatReturnDate(infoUnit.accounting.preliminaryVatReturnDate);
+    this.formGroup200.patchValue(infoUnit);
+    this.formGroupDetailsDates.patchValue(infoUnit);
     this.selectedCategoryName = infoUnit.category;
     this.selectedRefObjectId = infoUnit.refObjectId;
     this.checkPartnerPanelState(this.selectedCategoryName);
@@ -307,7 +305,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.preRegistrationPanelState = false;
       this.detailsRegistrationPanelState = true;
     }
-    if (status >= 200) {
+    if (status >= 200 && !this.isJournalEntries) {
       this.detailsRegistrationPanelState = false;
       this.partnerPanelState = false;
     }
@@ -363,6 +361,8 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   getJournalEntries() {
     if (this.formGroup200.valid) {
+      // TODO: refactor formGroup200 and formGroupDetailsDates forms because of fields duplication
+      this.formGroup200.patchValue(this.formGroupDetailsDates.value);
       return this.getJournalEntriesFormData();
     }
     // creating blank journalEntry to store nothing if a partner not selected
@@ -383,31 +383,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       value: this.formService.getPartnerBankConnections(partnerForm),
       isFormChanged: this.form150IsChanged
     };
-  }
-
-  @Debounce(50)
-  setCopyDetailsForm(form) {
-    this.formGroup200.patchValue(form);
-    if (!form.positions) {
-      return;
-    }
-    const linesFormArray = this.formGroup200.get('positions') as FormArray;
-    linesFormArray.controls = [];
-    form.positions.forEach((item, i) => {
-      linesFormArray.push(this.position);
-      linesFormArray.at(i).patchValue({
-        konto: item.konto,
-        netto: item.netto,
-        betrag: item.betrag,
-        costCenter1Id: item.costCenter1Id,
-        costCenter2Id: item.costCenter2Id,
-        taxRate: item.taxRate,
-        ust: item.ust,
-        bookingNote1: item.bookingNote1,
-        bookingNote2: item.bookingNote2
-      });
-    });
-    this.storeLastFormData();
   }
 
   formatDate(date) {
@@ -464,9 +439,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   proceed(status) {
     if (status === 100) {
       if (this.formGroup100.valid) {
-        if (this.formGroup200.dirty) {
-          this.infoUnitService.setCopyDetailsForm(this.formGroup200.value);
-        }
         this.saveInfoUnit(status);
       } else {
         this.preRegistrationPanelState = true;
@@ -474,9 +446,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       }
     } else if (status === 150) {
       if (this.formGroup100.valid && this.formGroup150.controls.partner.get('name').valid) {
-        if (this.formGroup200.dirty) {
-          this.infoUnitService.setCopyDetailsForm(this.formGroup200.value);
-        }
         this.saveInfoUnit(status);
       } else {
         if (this.formGroup100.invalid) {

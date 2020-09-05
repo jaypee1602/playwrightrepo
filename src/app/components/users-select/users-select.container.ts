@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {Observable} from 'rxjs';
+import {Observable, Subject} from 'rxjs';
 import {User} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {getUsersAll, getUsersIsLoading} from '@app/core/entities';
@@ -14,11 +14,12 @@ export class UsersSelectContainer implements OnInit {
   users$: Observable<User[]>;
   isLoading$: Observable<boolean>;
 
-  @Input() selectedUsersId: number[];
-  @Input() label: string;
+  @Input() selectedUserIds: number[];
+  @Input() title: string;
   @Input() multiple: boolean;
+  @Input() openChanges: Subject<any>;
 
-  @Output() onSelectUsers = new EventEmitter<User>();
+  @Output() onSelectUsers = new EventEmitter<User[]>();
 
   constructor(private store: Store<UsersState>) {
     this.users$ = this.store.select(getUsersAll);

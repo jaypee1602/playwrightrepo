@@ -24,18 +24,12 @@ import {
 })
 export class BuhaReviewComponent implements OnInit, OnDestroy {
 
-  startDate: Date;
-  endDate: Date = this.utilsService.today();
-  maxDate: Date = this.utilsService.today();
-  minDate: Date;
-
   balanceSheetTotals: Dictionary<Dictionary<TotalsDescriptor>> = {};
   accountTotals: Dictionary<Dictionary<TotalsDescriptor>> = {};
   bookingAccounts: Dictionary<Account[]> = {};
   datesList: Array<{ startDate: string; endDate: string; }> = [];
 
   isLoading: boolean;
-  isManual: boolean;
   selectedRefObjectId: number;
 
   private subscription: Subscription = new Subscription();
@@ -57,21 +51,13 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
     this.subscription.add(loadingStateSubscription);
   }
 
-  handleManualToggle() {
-    if (this.isManual) {
-      this.datesList = [];
-    } else {
-      this.createDatesList();
-    }
-  }
-
   // creates a list of dates with a first and a last days of the month
   // from beginning of a year until the current month
   createDatesList() {
     const today = this.utilsService.today();
     const ruleObject: any = {
       freq: RRule.MONTHLY,
-      bymonthday: 1,
+      bymonthday: -1,
       interval: 1,
       dtstart: this.utilsService.startOfYear(),
       until: today
@@ -90,20 +76,6 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
     this.fetchTotalsForDateList();
   }
 
-  fetchReviewData() {
-    const startDate = this.utilsService.dateToString(this.startDate);
-    const endDate = this.utilsService.dateToString(this.endDate);
-    const newDatesArray = [...this.datesList, { startDate,  endDate }];
-    const oldDatesListLength = this.datesList.length;
-
-    // make sure the list contains only of unique date pairs
-    this.datesList = Array.from(new Set(newDatesArray.map(x => JSON.stringify(x)))).map(x => JSON.parse(x));
-
-    if (this.datesList.length !== oldDatesListLength) {
-      this.fetchTotalsForDateList();
-    }
-  }
-
   fetchTotalsForDateList() {
     const refObjectId = this.selectedRefObjectId;
 
@@ -116,8 +88,10 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
   }
 
   handleSelectRefObject(refObjectId) {
+    const refObjectIdIsNew = this.selectedRefObjectId !== refObjectId;
     this.selectedRefObjectId = refObjectId;
-    if (refObjectId) {
+
+    if (refObjectId && refObjectIdIsNew) {
       this.getBuhaReview(refObjectId);
       this.createDatesList();
     }

@@ -62,6 +62,6 @@ export class UsersGridComponent implements OnInit {
   }
 
   deleteUser(user) {
-    this.onDeleteUser.emit(user.id);
+    this.onDeleteUser.emit(user);
   }
 }

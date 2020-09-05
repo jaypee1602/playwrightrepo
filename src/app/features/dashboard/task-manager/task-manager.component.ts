@@ -5,6 +5,7 @@ import * as actions from './task-manager.actions';
 import {getInfoUnits, getInfoUnitsIsLoading} from './task-manager.selectors';
 import {Observable, Subscription} from 'rxjs';
 import {InformationUnit} from '@app/core/models';
+import {routesList, TASK_STATUSES} from '@app/constants';
 
 @Component({
   selector: 'do-task-manager',
@@ -15,10 +16,13 @@ export class TaskManagerComponent implements OnInit, OnDestroy {
   isLoading$: Observable<boolean>;
   private subscription: Subscription = new Subscription();
 
+  routesList = routesList;
+  taskStatuses = TASK_STATUSES;
+
   count = {
-    vorerfassung: 0,
-    detailerfassung: 0,
-    freigabe: 0
+    preAscertainment: 0,
+    ascertainment: 0,
+    toBeApproved: 0
   };
 
   @Output() onRemoveWidget = new EventEmitter();
@@ -34,17 +38,17 @@ export class TaskManagerComponent implements OnInit, OnDestroy {
         if (infoUnits && infoUnits.length) {
           this.count = infoUnits.reduce((acc, {status}) => {
             if (status <= 150) {
-              acc.vorerfassung += 1;
+              acc.preAscertainment += 1;
             } else if (status <= 200) {
-              acc.detailerfassung += 1;
+              acc.ascertainment += 1;
             } else if (status <= 600) {
-              acc.freigabe += 1;
+              acc.toBeApproved += 1;
             }
             return acc;
           }, {
-            vorerfassung: 0,
-            detailerfassung: 0,
-            freigabe: 0
+            preAscertainment: 0,
+            ascertainment: 0,
+            toBeApproved: 0
           });
         }
       });

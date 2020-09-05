@@ -4,9 +4,11 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.infoMode =
 <do-confirm-dialog
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
-  data={[Function String]}
   dialogData={[Function Object]}
   infoMode="false"
+  linkObj="undefined"
+  routesList={[Function Object]}
+  title={[Function String]}
 >
   <h1
     class="mat-dialog-title"
@@ -73,9 +75,11 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.infoMode =
 <do-confirm-dialog
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
-  data={[Function String]}
   dialogData={[Function Object]}
   infoMode={[Function Boolean]}
+  linkObj="undefined"
+  routesList={[Function Object]}
+  title={[Function String]}
 >
   <h1
     class="mat-dialog-title"
@@ -119,9 +123,11 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
 <do-confirm-dialog
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
-  data="undefined"
   dialogData={[Function Object]}
   infoMode="undefined"
+  linkObj="undefined"
+  routesList={[Function Object]}
+  title="undefined"
 >
   <h1
     class="mat-dialog-title"

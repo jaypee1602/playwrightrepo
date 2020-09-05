@@ -94,22 +94,9 @@ export const getRefObjectById = createSelector(getRefObjectsAll,
 );
 export const getBookingAccounts = createSelector(
   (state, {id}) => getRefObjectById(state, {id}), getCommonAccounts, (refObject, commonAccounts) =>
-    refObject && commonAccounts && refObject.bookingAccounts ? handleAccounts(refObject.bookingAccounts, commonAccounts) : []
+    refObject && commonAccounts && refObject.bookingAccounts ?
+      [...refObject.bookingAccounts, ...commonAccounts].sort((a, b) => a.name.localeCompare(b.name)) : []
 );
-
-function handleAccounts(bookingAccounts, commonAccounts) {
-  return [...bookingAccounts, ...commonAccounts].sort((a, b) => {
-    const nameA = a.name.toUpperCase();
-    const nameB = b.name.toUpperCase();
-    if (nameA < nameB) {
-      return -1;
-    }
-    if (nameA > nameB) {
-      return 1;
-    }
-    return 0;
-  });
-}
 
 function tree(entities, id) {
   const node = entities[id];
@@ -136,6 +123,9 @@ export const getInfoUnitsEntities = createSelector(getInfoUnitsState, InfoUnitsS
 export const getInfoUnitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
 export const getInfoUnitsByStatusRange = createSelector(getInfoUnitsAll,
   (infoUnits, range) => infoUnits.filter(infoUnit => infoUnit.status >= range.min && infoUnit.status <= range.max)
+);
+export const getInfoUnitById = createSelector(getInfoUnitsAll,
+  (infoUnits, id) => infoUnits.find(infoUnit => infoUnit.id === id)
 );
 export const getInfoUnitIsBumped = createSelector(getInfoUnitsState, state => state.isBumped);
 

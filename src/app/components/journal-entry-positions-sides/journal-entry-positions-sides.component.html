@@ -1,0 +1,80 @@
+
+<h5>Booking positions</h5>
+
+<div class="row">
+  <div class="col-sm-6">
+    <h6>Debit</h6>
+    <do-journal-entry-positions-list
+      [positions]="journalEntry?.debitPositions"
+      [currency]="journalEntry?.currency"
+      [accounts]="accounts"
+      (positionsChanged)="handlePositionsChange('debit', $event)"
+    >
+    </do-journal-entry-positions-list>
+    <div class="plus-button">
+      <button
+        mat-button
+        class="mat-primary mat-button-base"
+        (click)="handlePositionsAdd('debit')"
+      >
+        +
+      </button>
+    </div>
+  </div>
+
+  <div class="col-sm-6">
+    <h6>Credit</h6>
+    <do-journal-entry-positions-list
+      [positions]="journalEntry?.creditPositions"
+      [currency]="journalEntry?.currency"
+      [accounts]="accounts"
+      (positionsChanged)="handlePositionsChange('credit', $event)"
+    >
+    </do-journal-entry-positions-list>
+    <div class="plus-button">
+      <button
+        mat-button
+        class="mat-primary mat-button-base"
+        (click)="handlePositionsAdd('credit')"
+      >
+        +
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div
+    [ngClass]="{
+      diff: true,
+      positive: sidesDifference > 0,
+      negative: sidesDifference < 0
+    }"
+  >
+    <strong>Sides difference:</strong>
+    <span class="number">{{sidesDifference}}</span>
+  </div>
+</div>
+
+<div class="row" *ngIf="!sidesIsMatch" >
+  <div class="col-sm-6">
+    <div class="inner-spans">
+      <strong>Debit total:</strong>
+      <span class="number">{{debitSideTotal}}</span>
+    </div>
+    <div class="inner-spans">
+      <strong>Debit difference:</strong>
+      <span class="number">{{debitSideDifference}}</span>
+    </div>
+  </div>
+  <div class="col-sm-6">
+    <div class="inner-spans">
+      <strong>Credit total:</strong>
+      <span class="number">{{creditSideTotal}}</span>
+    </div>
+    <div class="inner-spans">
+      <strong>Credit difference:</strong>
+      <span class="number">{{creditSideDifference}}</span>
+    </div>
+  </div>
+</div>

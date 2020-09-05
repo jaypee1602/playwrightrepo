@@ -5,11 +5,12 @@ import {Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {MatSort} from '@angular/material/sort';
-import {getPartnersAll, getRefObjectsAll} from '@app/core/entities';
+import {getPartnersAll, getRefObjectsAll, getUsersAll} from '@app/core/entities';
 import {UtilsService} from '@app/core/services';
-import {InformationUnit, Partner, RefObject, FilterSelectNames, FilterNames, PartnerType} from '@app/core/models';
-import {CATEGORIES_LABELS} from '@app/constants';
+import {InformationUnit, Partner, RefObject, FilterSelectNames, FilterNames, PartnerType, User} from '@app/core/models';
+import {CATEGORIES_LABELS, TASK_STATUSES} from '@app/constants';
 import {animate, state, style, transition, trigger} from '@angular/animations';
+import {ActivatedRoute} from '@angular/router';
 
 @Component({
   selector: 'do-infounit-grid',
@@ -26,7 +27,7 @@ import {animate, state, style, transition, trigger} from '@angular/animations';
 export class InfoUnitGridComponent implements OnInit, OnDestroy {
 
   dataSource: any;
-  displayedColumns = ['status', 'previewColumn', 'created', 'partnerId', 'category', 'refObjectId'];
+  displayedColumns = ['status', 'previewColumn', 'created', 'partnerId', 'category', 'refObjectId', 'userIds'];
   selection = new SelectionModel<any>(true, []);
   _isSelection = false;
   _isDeletable = false;
@@ -34,7 +35,9 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   _isPaused = false;
   _isExpanded = false;
   _isPreview = true;
+  refObjects: RefObject[] = [];
   partners: Partner[] = [];
+  users: User[] = [];
   selectedRowIndexes = [];
   filterSelectNames = FilterSelectNames;
   openChanges: Subject<any> = new Subject();
@@ -43,12 +46,13 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   _infoUnits: InformationUnit[];
   selectedId: number;
   isSelectedInfoUnitSend = false;
-  refObjects: RefObject[] = [];
 
   filterValues = {
     [FilterNames.category]: [],
     [FilterNames.partnerId]: [],
-    [FilterNames.refObjectId]: []
+    [FilterNames.refObjectId]: [],
+    [FilterNames.userId]: [],
+    [FilterNames.statusId]: []
   };
 
   private subscription: Subscription = new Subscription();
@@ -62,6 +66,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
       this._infoUnits = [...informationUnits];
       this.clearPurpose(this._infoUnits);
       this.initTable(this._infoUnits);
+      this.handleRoute();
     }
   }
 
@@ -85,7 +90,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   @Input() set isAmount(isAmount: boolean) {
     if (isAmount) {
       this._isAmount = true;
-      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'amount'];
+      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'userIds', 'amount'];
     }
   }
 
@@ -99,14 +104,14 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   @Input() set isPreview(isPreview: boolean) {
     if (!isPreview) {
       this._isPreview = false;
-      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId'];
+      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'userIds'];
     }
   }
 
   @Input() set isDeletable(isDeletable: boolean) {
     if (isDeletable) {
       this._isDeletable = true;
-      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'deleteColumn'];
+      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'userIds', 'deleteColumn'];
     }
   }
 
@@ -131,6 +136,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor(
+    private route: ActivatedRoute,
     private utilsService: UtilsService,
     private store: Store<State>
   ) {
@@ -140,7 +146,10 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     const refObjectsSubscription = this.store.select(getRefObjectsAll).subscribe(refObjects => {
       this.refObjects = refObjects;
     });
-    this.subscription.add(partnersSubscription).add(refObjectsSubscription);
+    const usersSubscription = this.store.select(getUsersAll).subscribe(users => {
+      this.users = users;
+    });
+    this.subscription.add(partnersSubscription).add(refObjectsSubscription).add(usersSubscription);
   }
 
   ngOnInit() {
@@ -184,9 +193,32 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     this.dataSource.filterPredicate = (infoUnit, filter) => {
       return (!!filter.refObjectId && (!filter.refObjectId.length || filter.refObjectId.includes(infoUnit.refObjectId)))
         && (!!filter.category && (!filter.category.length || filter.category.includes(infoUnit.category)))
-        && (!!filter.partnerId && (!filter.partnerId.length || filter.partnerId.includes(infoUnit.partnerId)));
+        && (!!filter.partnerId && (!filter.partnerId.length || filter.partnerId.includes(infoUnit.partnerId)))
+        && (!!filter.userId && (!filter.userId.length || infoUnit.processingUserIds.some(id => filter.userId.includes(id))))
+        && (!!filter.statusId && (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId)));
     };
     this.dataSource.sort = this.sort;
+  }
+
+  handleRoute() {
+    const routeSubscription = this.route.queryParams.subscribe(params => {
+      if (params.userId) {
+        const filterName = FilterNames.userId;
+        this.handleFilter([{id: +params.userId}], filterName);
+      }
+      if (params.status) {
+        const filterName = FilterNames.statusId;
+        const status = params.status;
+        if (status === TASK_STATUSES.preAscertainment) {
+          this.handleFilter([{id: 50}, {id: 150}], filterName);
+        } else if (status === TASK_STATUSES.ascertainment) {
+          this.handleFilter([{id: 200}], filterName);
+        } else if (status === TASK_STATUSES.toBeApproved) {
+          this.handleFilter([{id: 599}], filterName);
+        }
+      }
+    });
+    this.subscription.add(routeSubscription);
   }
 
   getIconName(category, refObjectId, status) {
@@ -203,6 +235,10 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
 
   getCategoryLabel(category) {
     return CATEGORIES_LABELS[category] || '';
+  }
+
+  getUsersNames(userIds) {
+    return this.utilsService.getUsersNames(userIds, this.users);
   }
 
   stringToDateFormatter(date: string): string {

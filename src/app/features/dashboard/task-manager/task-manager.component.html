@@ -1,12 +1,38 @@
 <do-card-view title="Task Manager" [showButton]="true" (onRemoveWidget)="onRemoveWidget.emit()">
   <ng-container *ngIf="!(isLoading$ | async)">
     <strong>Aufgaben pro Nutzer</strong>
-    <ul>
-      <li>Vorerfassung <span class="inline-badge">{{count.vorerfassung}}</span></li>
-      <li>Detailerfassung <span class="inline-badge">{{count.detailerfassung}}</span></li>
-      <li>Freigabe <span class="inline-badge">{{count.freigabe}}</span></li>
+    <ul class="list">
+      <li>
+        <ng-container *ngIf="count.preAscertainment > 0; else noPreAscertainment">
+          <a routerLink="/{{routesList.unifiedProcessView}}" class="link" [queryParams]="{status: taskStatuses.preAscertainment}">
+            Vorerfassung <span class="inline-badge">{{count.preAscertainment}}</span>
+          </a>
+        </ng-container>
+        <ng-template #noPreAscertainment>
+          Vorerfassung <span class="inline-badge">{{count.preAscertainment}}</span>
+        </ng-template>
+      </li>
+      <li>
+        <ng-container *ngIf="count.ascertainment > 0; else noAscertainment">
+          <a routerLink="/{{routesList.unifiedProcessView}}" class="link" [queryParams]="{status: taskStatuses.ascertainment}">
+            Detailerfassung <span class="inline-badge">{{count.ascertainment}}</span>
+          </a>
+        </ng-container>
+        <ng-template #noAscertainment>
+          Detailerfassung <span class="inline-badge">{{count.ascertainment}}</span>
+        </ng-template>
+      </li>
+      <li>
+        <ng-container *ngIf="count.toBeApproved > 0; else noToBeApproved">
+          <a routerLink="/{{routesList.unifiedProcessView}}" class="link" [queryParams]="{status: taskStatuses.toBeApproved}">
+            Freigabe <span class="inline-badge">{{count.toBeApproved}}</span>
+          </a>
+        </ng-container>
+        <ng-template #noToBeApproved>
+          Freigabe <span class="inline-badge">{{count.toBeApproved}}</span>
+        </ng-template>
+      </li>
     </ul>
   </ng-container>
   <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
-
 </do-card-view>

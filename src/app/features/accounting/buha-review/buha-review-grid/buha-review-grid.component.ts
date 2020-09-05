@@ -30,8 +30,6 @@ export class BuhaReviewGridComponent implements OnInit {
 
   routesList: any;
 
-  @Input() hideMonth = false;
-
   @Input() set totals(totals: Dictionary<TotalsDescriptor>) {
     if (totals) {
       this.valuesList = [];

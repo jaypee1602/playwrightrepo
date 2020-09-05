@@ -1,20 +1,22 @@
-import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {Category, FilterSelectNames} from '@app/core/models';
 import {FormGroup} from '@angular/forms';
-import {Subject} from 'rxjs';
+import {Subject, Subscription} from 'rxjs';
 import {FloatLabelType} from '@angular/material';
 
 @Component({
   selector: 'do-categories-select',
   templateUrl: './categories-select.component.html'
 })
-export class CategoriesSelectComponent implements OnInit {
+export class CategoriesSelectComponent implements OnInit, OnDestroy {
 
   subCategories = [];
   _categoryId: string;
   _subCategoryId: string;
   _formGroup: FormGroup;
   filterSelectNames = FilterSelectNames;
+
+  private subscription: Subscription = new Subscription();
 
   @Input() categories: Category[];
 
@@ -38,11 +40,12 @@ export class CategoriesSelectComponent implements OnInit {
 
   @Input() set openChanges(openChanges: Subject<any>) {
     if (openChanges) {
-      openChanges.subscribe(name => {
+      const nameSubscription = openChanges.subscribe(name => {
         if (name === this.filterSelectNames.category) {
           this.select.open();
         }
       });
+      this.subscription.add(nameSubscription);
     }
   }
 
@@ -98,5 +101,9 @@ export class CategoriesSelectComponent implements OnInit {
   setSubCategoryState(state) {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => this._formGroup.controls.subCategory[state](), 10);
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 }

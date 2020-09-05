@@ -5,6 +5,7 @@ import {MatSnackBarModule, MatProgressSpinnerModule} from '@angular/material';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
+import {RouterModule} from '@angular/router';
 
 describe('TaskManagerComponent', () => {
   let component: TaskManagerComponent;
@@ -14,6 +15,7 @@ describe('TaskManagerComponent', () => {
     TestBed.configureTestingModule({
       declarations: [TaskManagerComponent],
       imports: [
+        RouterModule,
         CardViewModule,
         MatSnackBarModule,
         MatProgressSpinnerModule,

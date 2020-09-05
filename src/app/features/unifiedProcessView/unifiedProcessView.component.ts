@@ -9,7 +9,6 @@ import {
   getInformationUnits,
   getJournalEntries,
   getSelectedInformationUnit,
-  getCopyDetailsForm,
   getIsLoading,
   getSelectedMultipleInformationUnits
 } from './unifiedProcessView.selectors';
@@ -47,7 +46,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   journalEntries: JournalEntry[] = [];
   accounts: Account[];
   taxAccounts: Account[];
-  copyDetailsForm: any;
   partners$: Observable<Partner[]>;
 
   private subscription: Subscription = new Subscription();
@@ -75,8 +73,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.isLoadingAccounts$ = this.store.select(getRefObjectsAccountsLoading);
     this.canUpload$ = this.store.select(canUpload);
     this.isBumped$ = store.select(getInfoUnitIsBumped);
-    const copyDetailsFormSubscription = store.select(getCopyDetailsForm)
-      .subscribe(copyDetailsForm => this.copyDetailsForm = copyDetailsForm);
     const selectedInfoUnitSubscription = store.select(getSelectedInformationUnit)
       .subscribe(selectedInfoUnit => {
         this.selectedInfoUnit = selectedInfoUnit;
@@ -94,10 +90,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.users$ = this.store.select(getUsersAll);
     this.subscription
       .add(selectedInfoUnitSubscription)
-      .add(copyDetailsFormSubscription)
       .add(selectedMultipleInfoUnitsSubscription)
       .add(journalEntriesSubscription)
-      .add(infoUnitSubscription)
+      .add(infoUnitSubscription);
   }
 
   @HostListener('window:beforeunload', ['$event'])
@@ -157,17 +152,11 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   private selectSingleInfoUnit(informationUnit: InformationUnit) {
     const {id} = informationUnit;
     this.store.dispatch(actions.selectInformationUnit({id}));
-    if (this.copyDetailsForm) {
-      this.store.dispatch(actions.clearCopyDetailsForm());
-    }
   }
 
   selectMultipleInfoUnits(informationUnit: InformationUnit) {
     const {id} = informationUnit;
     this.store.dispatch(actions.selectMultipleInformationUnits({id}));
-    if (this.copyDetailsForm) {
-      this.store.dispatch(actions.clearCopyDetailsForm());
-    }
   }
 
   togglePreviewMode() {

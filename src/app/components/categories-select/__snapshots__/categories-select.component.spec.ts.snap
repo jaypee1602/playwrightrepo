@@ -11,6 +11,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
   onSelectSubCategory={[Function EventEmitter]}
   select={[Function MatSelect]}
   subCategories={[Function Array]}
+  subscription={[Function Subscription]}
 >
   <div
     class="ng-untouched ng-pristine ng-valid ng-star-inserted"
@@ -262,6 +263,7 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=t
   onSelectSubCategory={[Function EventEmitter]}
   select={[Function MatSelect]}
   subCategories={[Function Array]}
+  subscription={[Function Subscription]}
 >
   <div
     class="ng-untouched ng-pristine ng-valid ng-star-inserted row"

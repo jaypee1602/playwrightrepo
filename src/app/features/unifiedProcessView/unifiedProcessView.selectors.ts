@@ -56,8 +56,3 @@ export const getJournalEntries = createSelector(
   getUnifiedProcessViewState,
   state => state.journalEntries
 );
-
-export const getCopyDetailsForm = createSelector(
-  getUnifiedProcessViewState,
-  state => state.detailsForm
-);

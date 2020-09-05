@@ -9,6 +9,7 @@ import {
   MatIconModule,
   MatInputModule,
   MatProgressSpinnerModule,
+  MatSelectModule,
   MatSortModule,
   MatTableModule
 } from '@angular/material';
@@ -33,6 +34,7 @@ import {PositionsGridModule} from '@app/components/positions-grid/positions-grid
     MatChipsModule,
     MatDatepickerModule,
     MatProgressSpinnerModule,
+    MatSelectModule,
     RefObjectSelectModule,
     PositionsGridModule,
     DirectivesModule
