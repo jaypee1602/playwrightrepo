@@ -14,6 +14,7 @@ import {APP_BASE_HREF} from '@angular/common';
 import {PaymentSchedulerFormModule} from '@app/components/forms/payment-scheduler-form/payment-scheduler-form.module';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {DetailsRegistrationDatesModule} from '@app/components/forms/details-registration-dates/details-registration-dates.module';
+import {ScheduleGridModule} from '../../forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
 
 describe('InfoUnitFormComponent', () => {
   const createComponent = createComponentFactory({
@@ -34,6 +35,7 @@ describe('InfoUnitFormComponent', () => {
       PreRegistrationFormModule,
       PartnersSelectModule,
       DetailsRegistrationDatesModule,
+      ScheduleGridModule,
       ReactiveFormsModule
     ],
     providers: [
