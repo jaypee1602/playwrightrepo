@@ -17,7 +17,6 @@
         <img src="assets/images/DO24_Logo_sideways.svg" alt="DigitalOffice24"/>
       </div>
       <div class="header-btns-middle">
-        <span class="divider"></span>
         <do-file-upload-container class="header-btn" [disabled]="!(canUpload$ | async)"></do-file-upload-container>
         <a mat-icon-button routerLink="/{{routesList.unifiedProcessView}}" routerLinkActive="active-link" color="primary" class="header-btn">
           <mat-icon>home</mat-icon>

@@ -1,28 +1,28 @@
 import { Action, createReducer, on } from '@ngrx/store';
-import * as actions from './manualBooking.actions';
+import * as actions from './accounting.actions';
 import { JournalEntry } from '@app/core/models';
 
-export interface ManualBookingState {
+export interface AccountingState {
   isLoading: boolean;
   isCreating: boolean;
   errorMessage: any;
   journalEntries: JournalEntry[];
 }
 
-export const initialState: ManualBookingState = {
+export const initialState: AccountingState = {
   isLoading: false,
   isCreating: false,
   errorMessage: null,
   journalEntries: [],
 };
 
-const manualBookingReducer = createReducer(
+const accountingReducer = createReducer(
   initialState,
   on(actions.addManualBooking, state => ({...state, errorMessage: null, isCreating: true})),
   on(actions.addManualBookingSuccess, state => ({...state, errorMessage: null, isCreating: false})),
   on(actions.addManualBookingError, (state, { error }) => ({...state, errorMessage: error, isCreating: false})),
   on(actions.getJournalEntriesByRefObjectSuccess, (state, { journalEntries }) => ({...state, journalEntries, isLoading: false})),
-  on(actions.deleteJournalEntryByIdSuccess, (state, { entryId }) => ({
+  on(actions.deleteJournalEntrySuccess, (state, { entryId }) => ({
     ...state,
     journalEntries: state.journalEntries.filter(entry => entry.id !== entryId),
     isLoading: false
@@ -30,6 +30,6 @@ const manualBookingReducer = createReducer(
   on(actions.getJournalEntriesByRefObjectError, (state, { error }) => ({...state, errorMessage: error, isLoading: false})),
 );
 
-export function reducer(state: ManualBookingState, action: Action) {
-  return manualBookingReducer(state, action);
+export function reducer(state: AccountingState, action: Action) {
+  return accountingReducer(state, action);
 }

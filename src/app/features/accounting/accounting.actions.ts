@@ -32,18 +32,18 @@ export const updateManualBookingError = createAction(
   props<{ error: any }>()
 );
 
-export const deleteJournalEntryById = createAction(
-  '[manualBooking] delete journal entry by entry id',
+export const deleteJournalEntry = createAction(
+  '[Accounting] delete journal entry',
   props<{ entryId: number, resolve: (success: boolean) => void }>()
 );
 
-export const deleteJournalEntryByIdSuccess = createAction(
-  '[manualBooking] delete journal entry by entry id success',
+export const deleteJournalEntrySuccess = createAction(
+  '[Accounting] delete journal entry success',
   props<{ entryId: number }>()
 );
 
-export const deleteJournalEntryByIdError = createAction(
-  '[manualBooking] delete journal entry by entry id error',
+export const deleteJournalEntryError = createAction(
+  '[Accounting] delete journal entry error',
   props<{ error: any }>()
 );
 

@@ -1,12 +1,12 @@
-import {reducer, initialState} from './manualBooking.reducer';
+import {reducer, initialState} from './accounting.reducer';
 import {
   addManualBooking,
   addManualBookingSuccess,
   addManualBookingError,
   getJournalEntriesByRefObjectSuccess,
-  deleteJournalEntryByIdSuccess,
+  deleteJournalEntrySuccess,
   getJournalEntriesByRefObjectError
-} from './manualBooking.actions';
+} from './accounting.actions';
 import {generateMockJournalEntries, generateMockJournalEntry} from '@app/core/models/journalEntry.model';
 
 describe('ManualBooking Reducer', () => {
@@ -78,9 +78,9 @@ describe('ManualBooking Reducer', () => {
     });
   });
 
-  describe('[manualBooking] delete journal entry by entry id success', () => {
+  describe('[Accounting] delete journal entry success', () => {
     it('should delete journal entry from state', () => {
-      const action = deleteJournalEntryByIdSuccess({ entryId: entry.id});
+      const action = deleteJournalEntrySuccess({ entryId: entry.id});
       const state = {...initialState, journalEntries: [entry]};
       const result = reducer(state, action);
 

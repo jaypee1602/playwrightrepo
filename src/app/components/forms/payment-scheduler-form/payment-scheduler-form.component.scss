@@ -1,12 +1,6 @@
 :host {
   display: block;
   padding: 10px 0;
-  .mat-divider {
-    margin: 20px 0;
-    border-top-width: 2px;
-    border-top-color: #b0b2b5;
-    position: relative;
-  }
   .row {
     mat-button-toggle-group {
       margin-bottom: 1em;

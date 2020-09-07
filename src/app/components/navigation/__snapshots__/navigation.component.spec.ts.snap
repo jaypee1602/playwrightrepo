@@ -96,9 +96,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
         <div
           class="header-btns-middle"
         >
-          <span
-            class="divider"
-          />
           <do-file-upload-container
             class="header-btn"
             ng-reflect-disabled="true"

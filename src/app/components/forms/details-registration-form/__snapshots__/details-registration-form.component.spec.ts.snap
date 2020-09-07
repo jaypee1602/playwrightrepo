@@ -71,7 +71,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
     >
       <mat-divider
         aria-orientation="horizontal"
-        class="divider-mt mat-divider mat-divider-horizontal"
+        class="divider divider-mt mat-divider mat-divider-horizontal"
         role="separator"
       />
       <div
@@ -104,7 +104,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
       </div>
       <mat-divider
         aria-orientation="horizontal"
-        class="mat-divider mat-divider-horizontal"
+        class="divider mat-divider mat-divider-horizontal"
         role="separator"
       />
       <div
@@ -196,7 +196,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
     >
       <mat-divider
         aria-orientation="horizontal"
-        class="divider-mt mat-divider mat-divider-horizontal"
+        class="divider divider-mt mat-divider mat-divider-horizontal"
         role="separator"
       />
       <div
@@ -229,7 +229,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
       </div>
       <mat-divider
         aria-orientation="horizontal"
-        class="mat-divider mat-divider-horizontal"
+        class="divider mat-divider mat-divider-horizontal"
         role="separator"
       />
       <div
@@ -320,7 +320,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
     >
       <mat-divider
         aria-orientation="horizontal"
-        class="divider-mt mat-divider mat-divider-horizontal"
+        class="divider divider-mt mat-divider mat-divider-horizontal"
         role="separator"
       />
       <div
@@ -353,7 +353,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
       </div>
       <mat-divider
         aria-orientation="horizontal"
-        class="mat-divider mat-divider-horizontal"
+        class="divider mat-divider mat-divider-horizontal"
         role="separator"
       />
       <div

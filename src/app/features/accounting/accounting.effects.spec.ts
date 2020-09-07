@@ -3,7 +3,7 @@ import {TestBed} from '@angular/core/testing';
 import {provideMockActions} from '@ngrx/effects/testing';
 import {cold, hot} from 'jest-marbles';
 import {ApiService} from '@app/core/services';
-import {ManualBookingEffects} from './manualBooking.effects';
+import {AccountingEffects} from './accounting.effects';
 import {
   addManualBooking,
   addManualBookingSuccess,
@@ -11,19 +11,19 @@ import {
   getJournalEntriesByRefObject,
   getJournalEntriesByRefObjectSuccess,
   getJournalEntriesByRefObjectError,
-  deleteJournalEntryById,
-  deleteJournalEntryByIdSuccess,
-  deleteJournalEntryByIdError
-} from './manualBooking.actions';
+  deleteJournalEntry,
+  deleteJournalEntrySuccess,
+  deleteJournalEntryError
+} from './accounting.actions';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {generateMockJournalEntry, generateMockJournalEntries} from '@app/core/models/journalEntry.model';
 
 
-describe('RefObjEffects', () => {
+describe('AccountingEffects', () => {
   let apiService: ApiService;
   let actions$: Observable<any>;
-  let effects: ManualBookingEffects;
+  let effects: AccountingEffects;
 
   const entry = generateMockJournalEntry();
   const journalEntries = generateMockJournalEntries();
@@ -34,7 +34,7 @@ describe('RefObjEffects', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        ManualBookingEffects,
+        AccountingEffects,
         {
           provide: ApiService,
           useValue: {
@@ -51,7 +51,7 @@ describe('RefObjEffects', () => {
     });
 
     apiService = TestBed.get(ApiService);
-    effects = TestBed.get(ManualBookingEffects);
+    effects = TestBed.get(AccountingEffects);
   });
 
   it('should be created', () => {
@@ -110,10 +110,10 @@ describe('RefObjEffects', () => {
     });
   });
 
-  describe('deleteJournalEntryById', () => {
-    it('should return an deleteJournalEntryByIdSuccess action, with entryId, on success', () => {
-      const action = deleteJournalEntryById({entryId, resolve: () => null});
-      const outcome = deleteJournalEntryByIdSuccess({entryId});
+  describe('deleteJournalEntry', () => {
+    it('should return an deleteJournalEntrySuccess action, with entryId, on success', () => {
+      const action = deleteJournalEntry({entryId, resolve: () => null});
+      const outcome = deleteJournalEntrySuccess({entryId});
 
       actions$ = hot('-a---', {a: action});
       const response = cold('-a|', {a: true});
@@ -123,9 +123,9 @@ describe('RefObjEffects', () => {
       expect(effects.deleteJournalEntryById$).toBeObservable(expected);
     });
 
-    it('should return an deleteJournalEntryByIdError action, with an error, on failure', () => {
-      const action = deleteJournalEntryById({entryId, resolve: () => null});
-      const outcome = deleteJournalEntryByIdError({error});
+    it('should return an deleteJournalEntryError action, with an error, on failure', () => {
+      const action = deleteJournalEntry({entryId, resolve: () => null});
+      const outcome = deleteJournalEntryError({error});
 
       actions$ = hot('-a', {a: action});
       const response = cold('-#|', {}, error);
