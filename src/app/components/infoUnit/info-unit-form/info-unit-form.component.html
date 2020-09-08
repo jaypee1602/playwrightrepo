@@ -190,6 +190,15 @@
                 </div>
               </div>
             </div>
+            <div *ngIf="_infoUnit.scheduledPayments && _infoUnit.scheduledPayments.length" class="summary-item scheduled-payments-mini" matTooltip="Scheduled payments">
+              <div class="scheduled-payments-icon">
+                <mat-icon>access_alarm</mat-icon> <div>Scheduled payments</div>
+              </div>
+              <do-schedule-grid
+                simpleView="true"
+                [scheduleItemsArray]="_infoUnit.scheduledPayments"
+              ></do-schedule-grid>
+            </div>
           </div>
         </div>
         <div class="buttons-holder">

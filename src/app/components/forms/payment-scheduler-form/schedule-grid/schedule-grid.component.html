@@ -1,4 +1,4 @@
-<table mat-table [dataSource]="dataSource" multiTemplateDataRows>
+<table [ngClass]="{simple: simpleView}"  mat-table [dataSource]="dataSource" multiTemplateDataRows>
 
   <!-- Created Column -->
   <ng-container matColumnDef="executionDateTime">
@@ -10,6 +10,12 @@
   <ng-container matColumnDef="dayOfTheWeek">
     <th mat-header-cell *matHeaderCellDef>Day</th>
     <td mat-cell *matCellDef="let element">{{stringToDayFormatter(element?.executionDateTime)}}</td>
+  </ng-container>
+
+  <!-- Amount Column -->
+  <ng-container matColumnDef="amount">
+    <th mat-header-cell *matHeaderCellDef>Amount</th>
+    <td mat-cell *matCellDef="let element">{{element?.$amount ? (element?.$amount | currency: element?.journalEntries[0].currency) : null}}</td>
   </ng-container>
 
   <!-- Delete Column -->
@@ -86,7 +92,9 @@
   <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
   <tr mat-row *matRowDef="let entry; columns: displayedColumns;" class="table-row">
   </tr>
-
+<ng-container *ngIf="!simpleView" >
   <tr mat-row *matRowDef="let entry; columns: ['expandedDetail']" class="example-detail-row"></tr>
+</ng-container>
 
 </table>
+<div *ngIf="showDots" class="dots">. . .</div>
