@@ -46,7 +46,7 @@
 
   <!-- UStVA Column -->
   <ng-container matColumnDef="preliminaryVatReturnDate">
-    <th mat-header-cell *matHeaderCellDef mat-sort-header>UStVA</th>
+    <th mat-header-cell *matHeaderCellDef>UStVA</th>
     <td mat-cell *matCellDef="let journalEntry">
       {{journalEntry?.preliminaryVatReturnDate | date: 'LLLL yyyy'}}
     </td>
@@ -56,10 +56,10 @@
   <ng-container matColumnDef="editColumn">
     <th mat-header-cell *matHeaderCellDef></th>
     <td mat-cell *matCellDef="let journalEntry">
-      <button mat-icon-button (click)="editEntry(journalEntry)" *ngIf="journalEntry.sourceType !== 'UPV'">
+      <button mat-icon-button (click)="editEntry(journalEntry)" *ngIf="journalEntry.sourceType === 'MANUAL_BOOKING'">
         <mat-icon>edit</mat-icon>
       </button>
-      <button mat-icon-button disabled *ngIf="journalEntry.sourceType === 'UPV'">
+      <button mat-icon-button disabled *ngIf="journalEntry.sourceType !== 'MANUAL_BOOKING'">
         <mat-icon>edit</mat-icon>
       </button>
     </td>
@@ -69,10 +69,10 @@
   <ng-container matColumnDef="deleteColumn">
     <th mat-header-cell *matHeaderCellDef></th>
     <td mat-cell *matCellDef="let journalEntry">
-      <button mat-icon-button (click)="deleteEntry(journalEntry)" *ngIf="journalEntry.sourceType !== 'UPV'">
+      <button mat-icon-button (click)="deleteEntry(journalEntry)" *ngIf="journalEntry.sourceType === 'MANUAL_BOOKING'">
         <mat-icon>delete</mat-icon>
       </button>
-      <button mat-icon-button disabled *ngIf="journalEntry.sourceType === 'UPV'">
+      <button mat-icon-button disabled *ngIf="journalEntry.sourceType !== 'MANUAL_BOOKING'">
         <mat-icon>delete</mat-icon>
       </button>
     </td>
