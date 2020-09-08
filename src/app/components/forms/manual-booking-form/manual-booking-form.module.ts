@@ -11,7 +11,6 @@ import {
   MatNativeDateModule,
   MatSelectModule,
   MatButtonModule,
-  MatSlideToggleModule,
   MatCardModule,
   MatProgressSpinnerModule
 } from '@angular/material';
@@ -34,7 +33,6 @@ import { PipesModule } from '@app/core/pipes/pipes.module';
     MatNativeDateModule,
     MatInputModule,
     MatSelectModule,
-    MatSlideToggleModule,
     MatButtonModule,
     MatProgressSpinnerModule,
     CostCentersSelectModule,

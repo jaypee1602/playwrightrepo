@@ -3,12 +3,6 @@
   margin-bottom: 30px;
 }
 
-.mat-divider {
-  margin: 20px 0;
-  border-top-width: 2px;
-  border-top-color: #b0b2b5;
-}
-
 .remove-btn {
   position: absolute;
   top: 18px;
@@ -21,10 +15,6 @@
 
 .position-row {
   position: relative;
-}
-
-.position-row + .position-row {
-  margin-top: 15px;
 }
 
 .disabled {
@@ -42,10 +32,6 @@
     width: 18px;
     height: 18px;
   }
-}
-
-.divider-mt {
-  margin-top: 28px;
 }
 
 .toggle-block {

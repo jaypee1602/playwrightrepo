@@ -17,6 +17,7 @@ import {ReactiveFormsModule} from '@angular/forms';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {DirectivesModule} from '@app/core/directives/directives.module';
 import {PositionsGridModule} from '@app/components/positions-grid/positions-grid.module';
+import {EditJournalEntryDialogComponent} from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.component';
 
 @NgModule({
   declarations: [
@@ -38,6 +39,9 @@ import {PositionsGridModule} from '@app/components/positions-grid/positions-grid
     RefObjectSelectModule,
     PositionsGridModule,
     DirectivesModule
+  ],
+  entryComponents: [
+    EditJournalEntryDialogComponent
   ],
   exports: [
     BookingsReviewComponent,

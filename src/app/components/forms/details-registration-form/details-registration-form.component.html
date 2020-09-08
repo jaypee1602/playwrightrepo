@@ -167,7 +167,7 @@
     </button>
   </div>
   <div class="col-sm-6" [ngClass]="{disabled: isDisabled}">
-    <mat-divider class="divider-mt"></mat-divider>
+    <mat-divider class="divider divider-mt"></mat-divider>
     <div class="row">
       <div class="col-sm-6">
         Netto
@@ -184,7 +184,7 @@
         {{summ.ust || 0 | customcurrency: formAccounting.controls.currency.value}}
       </div>
     </div>
-    <mat-divider></mat-divider>
+    <mat-divider class="divider"></mat-divider>
     <div class="row">
       <div class="col-sm-6">
         Brutto

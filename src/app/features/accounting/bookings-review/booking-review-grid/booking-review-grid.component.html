@@ -124,6 +124,32 @@
         </td>
       </ng-container>
 
+      <!-- Edit Column -->
+      <ng-container matColumnDef="editColumn">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let journalEntry">
+          <button mat-icon-button (click)="editEntry(journalEntry)" *ngIf="journalEntry.sourceType !== 'UPV'">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button disabled *ngIf="journalEntry.sourceType === 'UPV'">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <!-- Delete Column -->
+      <ng-container matColumnDef="deleteColumn">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let journalEntry">
+          <button mat-icon-button (click)="deleteEntry(journalEntry)" *ngIf="journalEntry.sourceType !== 'UPV'">
+            <mat-icon>delete</mat-icon>
+          </button>
+          <button mat-icon-button disabled *ngIf="journalEntry.sourceType === 'UPV'">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
       <ng-container matColumnDef="groupHeader">
         <td colspan="999" mat-cell *matCellDef="let groupBy">
           <strong>

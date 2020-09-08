@@ -11,7 +11,7 @@ import * as workspace from './workspace';
 import * as user from './user';
 import * as app from './app';
 import * as unifiedProcessView from '@app/features/unifiedProcessView';
-import * as manualBooking from '@app/features/accounting/manualBooking';
+import * as accounting from '@app/features/accounting';
 import * as infoUnitComments from '@app/components/infoUnit/info-unit-comment';
 import * as payments from '@app/features/settings/payments';
 import * as bankAccounting from '@app/features/bank-accounting';
@@ -24,7 +24,7 @@ export interface State {
   workspace: workspace.WorkspaceState;
   user: user.UserState;
   unifiedProcessView: unifiedProcessView.UnifiedProcessViewState;
-  manualBooking: manualBooking.ManualBookingState;
+  accounting: accounting.AccountingState;
   infoUnitComments: infoUnitComments.InfoUnitCommentsState;
   payments: payments.PaymentsState;
   bankAccounting: bankAccounting.BankAccountingState;
@@ -37,7 +37,7 @@ export const reducers: ActionReducerMap<State> = {
   workspace: workspace.reducer,
   user: user.reducer,
   unifiedProcessView: unifiedProcessView.reducer,
-  manualBooking: manualBooking.reducer,
+  accounting: accounting.reducer,
   payments: payments.reducer,
   bankAccounting: bankAccounting.reducer,
   infoUnitComments: infoUnitComments.reducer,
@@ -65,7 +65,7 @@ export const effects = [
   workspace.WorkspaceEffects,
   user.UserEffects,
   unifiedProcessView.UnifiedProcessViewEffects,
-  manualBooking.ManualBookingEffects,
+  accounting.AccountingEffects,
   infoUnitComments.InfoUnitCommentsEffects,
   payments.PaymentsEffects,
   bankAccounting.BankAccountingEffects,

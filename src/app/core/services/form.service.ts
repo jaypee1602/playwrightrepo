@@ -122,6 +122,29 @@ export class FormService {
     });
   }
 
+  getBlankBookingForm() {
+    return this.fb.group({
+      id: [null],
+      documentDate: [null, Validators.required],
+      konto: [null, Validators.required],
+      gegenKonto: [null, Validators.required],
+      netto: [null, [Validators.required, Validators.min(0.1)]],
+      serviceDateStart: [null, Validators.required],
+      serviceDateEnd: [null],
+      bookingNote1: [null],
+      bookingNote2: [null],
+      currency: [null],
+      taxBookingAccountId: [null],
+      ustAmount: [{value: null, disabled: true}],
+      costCenter1Id: [null],
+      costCenter2Id: [null],
+      preliminaryVatReturnDate: this.fb.group({
+        year: [null, Validators.required],
+        month: [null, Validators.required]
+      }),
+    });
+  }
+
   get bankConnectionFormItem() {
     return this.fb.group({
       iban: [null],
@@ -210,6 +233,126 @@ export class FormService {
     });
 
     return journalEntries;
+  }
+
+  setJournalEntry(entry, taxAccounts) {
+    const {
+      id,
+      currency,
+      documentDate,
+      preliminaryVatReturnDate,
+      serviceDateStart,
+      serviceDateEnd,
+      costCenter1Id,
+      costCenter2Id,
+      creditPositions,
+      debitPositions,
+    } = entry;
+
+    let taxBookingAccountId;
+    let netto;
+    let konto;
+    let gegenKonto;
+    let ustAmount;
+
+    // allowing tax position to be at any place inside the debitPositions array
+    const taxAccountIndex = taxAccounts && debitPositions.findIndex(position =>
+      taxAccounts.some(account => account.id === position.bookingAccountId));
+
+    if (taxAccountIndex > -1) {
+      netto = debitPositions[0].amount;
+      konto = debitPositions[0].bookingAccountId;
+      gegenKonto = creditPositions[0].bookingAccountId;
+      taxBookingAccountId = debitPositions[taxAccountIndex].bookingAccountId;
+      ustAmount = debitPositions[taxAccountIndex].amount;
+    } else {
+      netto = creditPositions[0].amount;
+      konto = debitPositions[0].bookingAccountId;
+      gegenKonto = creditPositions[0].bookingAccountId;
+    }
+
+    return {
+      id,
+      currency,
+      documentDate,
+      preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(preliminaryVatReturnDate),
+      serviceDateStart,
+      serviceDateEnd,
+      costCenter1Id,
+      costCenter2Id,
+      bookingNote1: creditPositions[0].bookingNote1,
+      bookingNote2: creditPositions[0].bookingNote2,
+      netto,
+      konto,
+      gegenKonto,
+      taxBookingAccountId,
+      ustAmount
+    };
+  }
+
+  getJournalEntry(form, ust) {
+    if (form.invalid) {
+      return;
+    }
+
+    const {
+      id,
+      netto,
+      taxBookingAccountId,
+      konto,
+      gegenKonto,
+      costCenter1Id,
+      costCenter2Id,
+      serviceDateStart,
+      serviceDateEnd,
+      documentDate,
+      currency,
+      bookingNote1,
+      bookingNote2,
+      preliminaryVatReturnDate
+    } = form.value;
+
+    const debitPositions: Position[] = [];
+    const creditPositions: Position[] = [];
+
+    const baseObject = {
+      bookingNote1,
+      bookingNote2
+    };
+
+    debitPositions.push({...baseObject, bookingAccountId: konto, amount: netto} as Position);
+    creditPositions.push({
+      ...baseObject,
+      bookingAccountId: gegenKonto,
+      amount: taxBookingAccountId ? +(netto + ust).toFixed(2) : netto
+    } as Position);
+
+    if (taxBookingAccountId) {
+      debitPositions.push({
+        ...baseObject,
+        bookingAccountId: taxBookingAccountId,
+        amount: +ust.toFixed(2),
+      } as Position);
+    }
+
+    return {
+      id,
+      documentDate: this.formatDate(documentDate),
+      serviceDateStart: this.formatDate(serviceDateStart),
+      serviceDateEnd: this.formatDate(serviceDateEnd),
+      preliminaryVatReturnDate: this.getPreliminaryVatReturnDate(preliminaryVatReturnDate),
+      costCenter1Id,
+      costCenter2Id,
+      currency,
+      debitPositions,
+      creditPositions,
+      sourceType: 'MANUAL_BOOKING'
+    } as JournalEntry;
+  }
+
+  setDefaultBookingFormValues(form) {
+    form.patchValue({ currency: 'EUR' });
+    form.get('preliminaryVatReturnDate').patchValue(this.getCurrYearMonth());
   }
 
   formatDate(date) {

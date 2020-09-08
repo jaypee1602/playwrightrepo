@@ -3,8 +3,8 @@ import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import {JournalEntry, Account, CostCenter} from '@app/core/models';
-import * as actions from './manualBooking.actions';
-import { getIsLoading, getJournalEntries } from './manualBooking.selectors';
+import * as actions from '../accounting.actions';
+import { getIsLoading, getJournalEntries } from '../accounting.selectors';
 import { ManualBookingFormComponent } from '@app/components/forms/manual-booking-form/manual-booking-form.component';
 import { ConfirmDialogService, NotificationService } from '@app/core/services';
 import {
@@ -45,10 +45,10 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
     private confirmDialogService: ConfirmDialogService,
     private el: ElementRef
   ) {
-    const accountsLoadingSubscription = this.store.select(getRefObjectsAccountsLoading)
+    const accountsLoadingSubscription = store.select(getRefObjectsAccountsLoading)
       .subscribe(isLoading => {
         if (!isLoading && !!this.selectedRefObjectId) {
-          this.subscribeToBookingAccounts(this.selectedRefObjectId);
+          this.getBookingAccounts(this.selectedRefObjectId);
         }
         this.isLoadingAccounts = isLoading;
       });
@@ -70,7 +70,7 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
     if (this.selectedRefObjectId !== id) {
       this.selectedRefObjectId = id;
       this.getCostCenters(id);
-      this.subscribeToBookingAccounts(this.selectedRefObjectId);
+      this.getBookingAccounts(this.selectedRefObjectId);
       this.store.dispatch(actions.getJournalEntriesByRefObject({ refObjectId: id }));
       this.journalEntries$ = this.store.select(getJournalEntries);
     }
@@ -82,7 +82,7 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
     this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
   }
 
-  subscribeToBookingAccounts(id) {
+  getBookingAccounts(id) {
     const accountsSubscription = this.store.select(getBookingAccounts, {id})
       .subscribe(accounts => this.accounts = [...accounts]);
     const taxAccountsSubscription = this.store.select(getTaxAccounts, {id})
@@ -92,7 +92,7 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
 
   handleDeleteJournalEntry(entryId) {
     this.confirmDialogService.afterConfirm('Wollen Sie die Buchung wirklich löschen?', () =>
-      new Promise((resolve) => this.store.dispatch(actions.deleteJournalEntryById({entryId, resolve})))
+      new Promise((resolve) => this.store.dispatch(actions.deleteJournalEntry({entryId, resolve})))
         .then(success => {
             if (success) {
               this.checkDeletedJournalEntry(entryId);

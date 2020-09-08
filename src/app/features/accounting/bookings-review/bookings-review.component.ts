@@ -1,5 +1,14 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {EntityActions, getJournalEntriesAll, getJournalEntriesIsLoading, getRefObjectsAll} from '@app/core/entities';
+import {
+  EntityActions,
+  getBookingAccounts,
+  getCostCenters1byRefObjectId,
+  getCostCenters2byRefObjectId,
+  getJournalEntriesAll,
+  getJournalEntriesIsLoading,
+  getRefObjectsAccountsLoading,
+  getRefObjectsAll, getTaxAccounts
+} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
@@ -9,10 +18,13 @@ import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatDatepicker, MatDialog
 import {FormControl, FormGroup} from '@angular/forms';
 import {Moment} from 'moment';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
-import {ApiService, ConfirmDialogService} from '@app/core/services';
+import {ApiService, ConfirmDialogService, NotificationService} from '@app/core/services';
 import {DATE_FORMATS_NO_DAYS} from '@app/constants';
 import {ActivatedRoute} from '@angular/router';
-import * as actions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
+import * as unifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
+import * as actions from '@app/features/accounting/accounting.actions';
+import {EditJournalEntryDialogComponent} from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.component';
+
 
 @Component({
   selector: 'do-bookings-review',
@@ -45,7 +57,7 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
   };
 
   dateTypes = [
-    {id: DateTypes.serviceDateEnd, name: 'Service end date'},
+    {id: DateTypes.serviceDateEnd, name: 'Service date'},
     {id: DateTypes.preliminaryVatReturnDate, name: 'Preliminary vat return date'},
     {id: DateTypes.bookingDate, name: 'Booking date'},
     {id: DateTypes.documentDate, name: 'Document date'},
@@ -58,6 +70,7 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
     private dialog: MatDialog,
     private apiService: ApiService,
     private confirmDialogService: ConfirmDialogService,
+    private notificationService: NotificationService,
     private route: ActivatedRoute
   ) {
     const journalEntriesSubscription = this.store.select(getJournalEntriesAll).subscribe(journalEntries => {
@@ -74,7 +87,7 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.store.dispatch(EntityActions.JournalEntriesActions.JournalEntriesLoad());
-    this.store.dispatch(actions.loadInformationUnits());
+    this.store.dispatch(unifiedProcessViewActions.loadInformationUnits());
   }
 
   groupJournalEntries(journalEntries: JournalEntry[], type: DateTypes) {
@@ -207,6 +220,46 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
   mapForExport(journalEntries) {
     const notExportedJournalEntries = journalEntries.filter(item => item.status !== JournalEntryStatus.EXPORTED);
     return notExportedJournalEntries.map(item => ({id: item.id, status: JournalEntryStatus.EXPORTED}));
+  }
+
+  deleteJournalEntry(entryId) {
+    this.confirmDialogService.afterConfirm('Wollen Sie die Buchung wirklich löschen?', () =>
+      new Promise((resolve) => this.store.dispatch(actions.deleteJournalEntry({entryId, resolve})))
+        .then(success => {
+            if (success) {
+              this.notificationService.open('Journal entry successfully removed');
+            } else {
+              this.notificationService.open('Journal entry remove failed', 'Fail', 'snackbar-fail');
+            }
+          }
+        )
+    ).subscribe(() => null);
+  }
+
+  editJournalEntry(journalEntry) {
+    const {refObjectId} = journalEntry;
+    this.getCostCenters(refObjectId);
+    const dialogRef = this.dialog.open(EditJournalEntryDialogComponent, {
+      width: '640px',
+      panelClass: 'dialog-centered',
+      data: {
+        accounts$: this.store.select(getBookingAccounts, {id: refObjectId}),
+        taxAccounts$: this.store.select(getTaxAccounts, {id: refObjectId}),
+        isLoadingAccounts$: this.store.select(getRefObjectsAccountsLoading),
+        costCenters1$: this.store.select(getCostCenters1byRefObjectId, refObjectId),
+        costCenters2$: this.store.select(getCostCenters2byRefObjectId, refObjectId),
+        journalEntry
+      }
+    });
+
+    const dialogSubscription = dialogRef.componentInstance.onUpdateJournalEntry.subscribe(updatedEntry => {
+      this.store.dispatch(actions.updateManualBooking({ journalEntry: updatedEntry, refObjectId: updatedEntry.refObjectId }));
+    });
+    this.subscription.add(dialogSubscription);
+  }
+
+  getCostCenters(refObjectId) {
+    this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({refObjectId}));
   }
 
   ngOnDestroy() {
