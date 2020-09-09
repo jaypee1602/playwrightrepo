@@ -131,11 +131,13 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
   }
 
   checkReviewed() {
-    return this.dataSource.filteredData.some(item => item.status === JournalEntryStatus.CREATED);
+    // filtered by id because we have objects for grouping (GroupBy interface)
+    return this.dataSource.filteredData.filter(item => item.id).some(item => item.status === JournalEntryStatus.CREATED);
   }
 
   checkExported() {
-    return this.dataSource.filteredData.some(item => item.status !== JournalEntryStatus.EXPORTED);
+    // filtered by id because we have objects for grouping (GroupBy interface)
+    return this.dataSource.filteredData.filter(item => item.id).some(item => item.status !== JournalEntryStatus.EXPORTED);
   }
 
   deleteEntry(journalEntry) {

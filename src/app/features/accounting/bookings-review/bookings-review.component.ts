@@ -213,12 +213,14 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
   }
 
   mapForReview(journalEntries) {
-    const createdJournalEntries = journalEntries.filter(item => item.status === JournalEntryStatus.CREATED);
+    // filtered by id because we have objects for grouping (GroupBy interface)
+    const createdJournalEntries = journalEntries.filter(item => item.id && item.status === JournalEntryStatus.CREATED);
     return createdJournalEntries.map(item => ({id: item.id, status: JournalEntryStatus.REVIEWED}));
   }
 
   mapForExport(journalEntries) {
-    const notExportedJournalEntries = journalEntries.filter(item => item.status !== JournalEntryStatus.EXPORTED);
+    // filtered by id because we have objects for grouping (GroupBy interface)
+    const notExportedJournalEntries = journalEntries.filter(item => item.id && item.status !== JournalEntryStatus.EXPORTED);
     return notExportedJournalEntries.map(item => ({id: item.id, status: JournalEntryStatus.EXPORTED}));
   }
 
