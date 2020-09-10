@@ -7,7 +7,7 @@ import {InfoUnitsActions} from '@app/core/entities/infoUnits';
 import * as unifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import {zip} from 'rxjs';
 import {EntityActions} from '@app/core/entities';
-import {Categories, PartnerType} from '@app/core/models';
+import {Categories, JournalEntryStatus, PartnerType} from '@app/core/models';
 import {PartnersActions} from '@app/core/entities/partners';
 
 @Injectable({
@@ -49,8 +49,9 @@ export class InfoUnitService {
     if (status >= 200 && ((journalEntries.isFormChanged && (infoUnit.refObjectId === journalEntries.value[0].refObjectId)) ||
       (infoUnit.refObjectId !== journalEntries.value[0].refObjectId))) {
 
+      // filter invalid positions and exported journal entries
       const filteredJournalEntries = journalEntries.value.filter(item =>
-        item.debitPositions[0].bookingAccountId && item.debitPositions[0].amount);
+        item.debitPositions[0].bookingAccountId && item.debitPositions[0].amount && item.status !== JournalEntryStatus.EXPORTED);
       filteredJournalEntries.forEach(item => {
         item.creditPositions[0].bookingAccountId = partner && partner.bookingAccountId;
         item.refObjectId = infoUnit.refObjectId;
