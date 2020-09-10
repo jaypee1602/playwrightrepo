@@ -78,7 +78,7 @@
               <button mat-raised-button
                   color="primary"
                   (click)="save(entry)"
-                  [disabled]="!entry.$isChanged">
+                  [disabled]="!entry.$isChanged || disabled">
                 Update
               </button>
             </div>

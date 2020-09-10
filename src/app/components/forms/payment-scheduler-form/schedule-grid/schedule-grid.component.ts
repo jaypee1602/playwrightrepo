@@ -44,6 +44,9 @@ export class ScheduleGridComponent implements OnInit {
   simpleView = false;
 
   @Input()
+  disabled = false;
+
+  @Input()
   costCenters2: CostCenter[];
 
   @Input()
@@ -73,6 +76,7 @@ export class ScheduleGridComponent implements OnInit {
         this.displayedColumns = ['dayOfTheWeek', 'executionDateTime', 'editColumn', 'deleteColumn'];
         this.showDots = false;
       }
+
       this.initTable(targetItemsArray);
     }
   }
