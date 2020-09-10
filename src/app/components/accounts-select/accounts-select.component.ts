@@ -141,6 +141,7 @@ export class AccountsSelectComponent implements OnInit, OnChanges {
 
     if (val[this.fieldName] !== id) {
       this._formGroup.patchValue({ [this.fieldName]: id });
+      this._formGroup.get(this.fieldName).markAsDirty();
     }
 
     if (selectedAccount && emit) {
