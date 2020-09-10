@@ -85,7 +85,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.partners$ = this.store.select(getPartnersAll);
     const journalEntriesSubscription = store.select(getJournalEntries)
       .subscribe(journalEntries => {
-        this.journalEntries = journalEntries;
+        this.journalEntries = journalEntries || [];
       });
     this.users$ = this.store.select(getUsersAll);
     this.subscription
