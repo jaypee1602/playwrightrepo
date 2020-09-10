@@ -6,6 +6,7 @@
     <h6>Debit</h6>
     <do-journal-entry-positions-list
       [positions]="journalEntry?.debitPositions"
+      [otherSidePositions]="journalEntry?.creditPositions"
       [currency]="journalEntry?.currency"
       [accounts]="accounts"
       (positionsChanged)="handlePositionsChange('debit', $event)"
@@ -26,6 +27,7 @@
     <h6>Credit</h6>
     <do-journal-entry-positions-list
       [positions]="journalEntry?.creditPositions"
+      [otherSidePositions]="journalEntry?.debitPositions"
       [currency]="journalEntry?.currency"
       [accounts]="accounts"
       (positionsChanged)="handlePositionsChange('credit', $event)"
