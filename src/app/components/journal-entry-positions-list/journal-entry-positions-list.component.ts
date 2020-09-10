@@ -12,6 +12,7 @@ export class JournalEntryPositionsListComponent implements OnInit {
 
   dataSource: MatTableDataSource<Position>;
   displayedColumns: string[];
+  filteredAccounts: Account[];
   private positionsList: Position[];
 
   @Input() accounts: Account[];
@@ -35,6 +36,13 @@ export class JournalEntryPositionsListComponent implements OnInit {
       this.displayedColumns = [];
       this.dataSource = new MatTableDataSource<Position>([]);
       this.positionsList = [];
+    }
+  }
+
+  @Input() set otherSidePositions(positions: Position[]) {
+    if (positions) {
+      const otherSideAccountIds: number[] = positions.map(position => position.bookingAccountId);
+      this.filteredAccounts = this.accounts.filter(account => !otherSideAccountIds.includes(account.id));
     }
   }
 
