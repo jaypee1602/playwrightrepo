@@ -8,6 +8,7 @@ export interface RefObjectsState extends EntityState<RefObject> {
   rootId: number;
   isLoading: boolean;
   bookingAccountsLoading: boolean;
+  commonAccountsLoading: boolean;
   balanceSheetItemsTotalsLoading: boolean;
   accountsTotalsLoading: boolean;
   entities: Dictionary<RefObject>;
@@ -21,6 +22,7 @@ export const initialState: RefObjectsState = adapter.getInitialState({
   rootId: null,
   isLoading: false,
   bookingAccountsLoading: false,
+  commonAccountsLoading: false,
   accountsTotalsLoading: false,
   balanceSheetItemsTotalsLoading: false,
   entities: {},
@@ -85,8 +87,13 @@ const reducer = createReducer(
   on(RefObjActions.loadBookingAccountsSuccess, (state, { refObjectId, accounts }) => {
     const entities = state.entities;
     if (entities[refObjectId]) {
-      entities[refObjectId].bookingAccounts = accounts;
+      return adapter.upsertOne({ ...entities[refObjectId], bookingAccounts : [...accounts]}, {
+        ...state,
+        entities,
+        bookingAccountsLoading: false,
+      });
     }
+
     if (
       Object.entries(entities)
       .every(entry => entry[1].hasOwnProperty('bookingAccounts'))
@@ -103,8 +110,15 @@ const reducer = createReducer(
       };
     }
   }),
+  on(RefObjActions.loadCommonAccounts,  RefObjActions.initLoadCommonAccounts, state => ({...state, commonAccountsLoading: true})),
+  on(RefObjActions.loadCommonAccountsFail,  RefObjActions.initLoadCommonAccountsFail, state => ({...state, commonAccountsLoading: false})),
   on(RefObjActions.loadCommonAccountsSuccess, RefObjActions.initLoadCommonAccountsSuccess, (state, {accounts}) =>
-    ({...state, commonAccounts: accounts, taxAccounts: setTaxAccounting(accounts)})
+    ({
+      ...state,
+      commonAccounts: [...accounts],
+      taxAccounts: setTaxAccounting([...accounts]),
+      commonAccountsLoading: false
+    })
   ),
 );
 

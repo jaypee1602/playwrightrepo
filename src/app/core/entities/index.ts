@@ -88,14 +88,22 @@ export const getRefObjectsTree = createSelector(getRefObjectsState, getRefObject
   (state, rootId) => tree(state.entities, rootId)
 );
 export const getCommonAccounts = createSelector(getRefObjectsState, state => state.commonAccounts);
+export const getCommonAccountsLoading = createSelector(getRefObjectsState, state => state.commonAccountsLoading);
 export const getTaxAccounts = createSelector(getRefObjectsState, state => state.taxAccounts);
 export const getRefObjectById = createSelector(getRefObjectsAll,
   (refObjects, {id}) => refObjects.find(refObject => refObject.id === id)
 );
 export const getBookingAccounts = createSelector(
-  (state, {id}) => getRefObjectById(state, {id}), getCommonAccounts, (refObject, commonAccounts) =>
-    refObject && commonAccounts && refObject.bookingAccounts ?
-      [...refObject.bookingAccounts, ...commonAccounts].sort((a, b) => a.name.localeCompare(b.name)) : []
+  (state, {id}) => getRefObjectById(state, {id}),
+  getCommonAccounts,
+  getRefObjectsAccountsLoading,
+  getCommonAccountsLoading,
+  (refObject, commonAccounts, refObjectsAccountsLoading, commonAccountsLoading) => {
+    const bookingAccounts = refObject && refObject.bookingAccounts || [];
+
+    return refObject && commonAccounts ?
+      [...bookingAccounts, ...commonAccounts].sort((a, b) => a.name.localeCompare(b.name)) : [];
+  }
 );
 
 function tree(entities, id) {
