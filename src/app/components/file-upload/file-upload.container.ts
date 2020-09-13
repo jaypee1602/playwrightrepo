@@ -61,16 +61,9 @@ export class FileUploadContainer implements OnInit, OnDestroy {
     this.dialogRef.componentInstance.afterUpload.subscribe(({success, updateData, error}) => {
       if (success) {
         if (updateData.paid) {
-          const {infoUnitIds, paid, bankAccountId, cashBookId} = updateData;
-          let paymentAccountId = {};
-          if (bankAccountId) {
-            paymentAccountId = {bankAccountId};
-          } else if (cashBookId) {
-            paymentAccountId = {cashBookId};
-          }
-          const saveInfoUnitSubscription = this.infoUnitService.saveInfoUnits(infoUnitIds, {paid, ...paymentAccountId}).subscribe(() =>
-            this.store.dispatch(actions.uploadFilesSuccess({successMessage: 'Uploaded successfully'}))
-          );
+          const {infoUnitIds, paid, paymentAccountId, paymentAccountType} = updateData;
+          const saveInfoUnitSubscription = this.infoUnitService.saveInfoUnits(infoUnitIds, {paid, paymentAccountId, paymentAccountType})
+            .subscribe(() => this.store.dispatch(actions.uploadFilesSuccess({successMessage: 'Uploaded successfully'})));
           this.subscription.add(saveInfoUnitSubscription);
         } else {
           this.store.dispatch(actions.uploadFilesSuccess({successMessage: 'Uploaded successfully'}));

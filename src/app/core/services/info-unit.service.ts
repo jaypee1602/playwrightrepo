@@ -148,7 +148,7 @@ export class InfoUnitService {
   }
 
   clearInfoUnitProps(infoUnit) {
-    delete infoUnit.paymentAccountId;
+    delete infoUnit.paymentAccount;
   }
 
   getAllCostCenters(refObjectId) {

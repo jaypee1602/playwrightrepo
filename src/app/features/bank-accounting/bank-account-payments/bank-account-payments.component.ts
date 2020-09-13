@@ -9,8 +9,7 @@ import * as actions from '../bank-accounting.actions';
 
 @Component({
   selector: 'do-bank-account-payments',
-  templateUrl: './bank-account-payments.component.html',
-  styleUrls: ['./bank-account-payments.component.css']
+  templateUrl: './bank-account-payments.component.html'
 })
 export class BankAccountPaymentsComponent implements OnInit {
 
