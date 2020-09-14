@@ -110,6 +110,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.isJournalEntries = true;
     } else {
       this.isJournalEntries = false;
+      // cleared form if we moved from infoUnit with journal entries
+      this.formGroup200.reset();
+      this.formService.clearFormArray(this.formGroup200.get('positions') as FormArray);
     }
     this.storeLastFormData();
   }
