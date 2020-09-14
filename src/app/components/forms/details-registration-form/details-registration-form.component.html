@@ -7,7 +7,7 @@
           <div class="row">
             <div class="col-sm-12">
               <do-accounts-select
-                [disabled]="isDisabled"
+                [disabled]="isDisabled || _formGroup.get('positions').at(i).disabled"
                 [formGroup]="position"
                 [isLoading]="isLoading"
                 [accounts]="_accounts"
@@ -81,6 +81,7 @@
 
         <button *ngIf="_formGroup.get('positions').controls.length > 1"
                 (click)="removePosition(position, i)"
+                [disabled]="_formGroup.get('positions').at(i).disabled"
                 mat-icon-button
                 disableRipple
                 class="icon-btn remove-btn"

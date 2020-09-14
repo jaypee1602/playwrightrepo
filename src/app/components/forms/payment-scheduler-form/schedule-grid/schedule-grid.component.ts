@@ -1,9 +1,9 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
-import { PaymentSchedule, Account, JournalEntry, Partner, CostCenter } from '@app/core/models';
+import {PaymentSchedule, Account, JournalEntry, Partner, CostCenter, JournalEntryStatus} from '@app/core/models';
 import {animate, state, style, transition, trigger} from '@angular/animations';
-import { isEqual } from 'lodash';
+import {isEqual} from 'lodash';
 
 interface PaymentScheduleAugmented extends PaymentSchedule {
   $expanded?: boolean;
@@ -32,6 +32,7 @@ export class ScheduleGridComponent implements OnInit {
   selectedId: number;
   today: Date = this.utilsService.today();
   showDots = false;
+  journalEntryStatus = JournalEntryStatus;
 
   @Input() accounts: Account[];
   @Input() partner: Partner;

@@ -251,7 +251,7 @@
       [defaultCost2]="cost2"
       [partner]="formGroup150.controls.partner.value"
       [scheduled]="isInScheduledPaymentMode"
-      [disabled]="isDetailsPanelDisabled || !formGroupDetailsDates.valid"
+      [disabled]="isDetailsPanelDisabled || formGroupDetailsDates.invalid"
       [accounts]="accounts"
       [taxAccounts]="taxAccounts"
       [accountingData]="accountingData"
@@ -272,7 +272,7 @@
         [accounts]="accounts"
         [taxAccounts]="taxAccounts"
         [isLoading]="isLoading"
-        [disabled]="isDetailsPanelDisabled || !formGroupDetailsDates.valid"
+        [disabled]="isDetailsPanelDisabled || formGroupDetailsDates.invalid"
         [accountingData]="accountingData"
         (onChangeNetto)="getTotalNetto($event)"
         (onFocusOut)="onFocusOutDetailsRegistration()">

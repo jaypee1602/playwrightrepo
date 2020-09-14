@@ -1,4 +1,4 @@
-import {JournalEntry, Position, JournalEntrySourceType} from '@app/core/models';
+import {JournalEntry, Position, JournalEntrySourceType, JournalEntryStatus} from '@app/core/models';
 import {Injectable} from '@angular/core';
 import {FormBuilder, Validators, FormArray, FormGroup} from '@angular/forms';
 import {UtilsService} from '@app/core/services/utils.service';
@@ -33,6 +33,7 @@ export class FormService {
       serviceDateStart: [null, schedulerMode ? null : Validators.required],
       serviceDateEnd: [null],
       isAdvanced: [false], // added for handling 'advanced' position fields
+      status: [null],
     });
   }
 
@@ -178,9 +179,11 @@ export class FormService {
         bookingNote2: item.creditPositions[0].bookingNote2,
         serviceDateStart: item.serviceDateStart,
         serviceDateEnd: item.serviceDateEnd,
+        status: item.status
       };
       linesFormArray.at(i).patchValue(this.utils.removeEmptyFieldsFromObject(target));
 
+      this.checkJournalEntryStatus(linesFormArray, item, i);
       this.checkUstAmountState(linesFormArray, item, i);
     });
   }
@@ -227,7 +230,8 @@ export class FormService {
         debitPositions,
         creditPositions,
         currency,
-        id: item.id
+        id: item.id,
+        status: item.status
       });
     });
 
@@ -395,6 +399,12 @@ export class FormService {
         linesFormArray.at(i).get('ust').disable();
       }
     }, 500);
+  }
+
+  checkJournalEntryStatus(linesFormArray, item, i) {
+    if (item.status === JournalEntryStatus.EXPORTED) {
+      setTimeout(() => linesFormArray.at(i).disable(), 200);
+    }
   }
 
   setPartnerBankConnections(partner, partnerForm: FormGroup) {
