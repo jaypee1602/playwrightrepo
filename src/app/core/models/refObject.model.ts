@@ -8,7 +8,6 @@ export interface TotalsDescriptor {
 }
 
 export enum NodeTypeIds {
-  RefRoot = 'REF_ROOT',
   RefEnterprise = 'REF_ENTERPRISE',
   RefPerson = 'REF_PERSON',
   RefEstate = 'REF_ESTATE'

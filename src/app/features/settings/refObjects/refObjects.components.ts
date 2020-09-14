@@ -21,7 +21,7 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
   chartData: any;
 
   formGroup: FormGroup;
-  NodeTypeIds = NodeTypeIds;
+  nodeTypeIds = NodeTypeIds;
   initForm$ = new BehaviorSubject<any>({});
   isAction = false;
   isAddBtnDisabled = false;
