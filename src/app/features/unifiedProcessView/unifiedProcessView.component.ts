@@ -3,7 +3,7 @@ import {Component, OnDestroy, OnInit, ViewChild, HostListener} from '@angular/co
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import Debounce from 'debounce-decorator';
-import {InformationUnit, JournalEntry, Partner, User} from '@app/core/models';
+import {InformationUnit, JournalEntry, Partner, User, RefObject} from '@app/core/models';
 import * as actions from './unifiedProcessView.actions';
 import {
   getInformationUnits,
@@ -17,8 +17,13 @@ import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/c
 import {Account} from '@app/core/models';
 import {
   getBookingAccounts,
-  getInfoUnitIsBumped, getPartnersAll,
-  getRefObjectsAccountsLoading, getTaxAccounts, getUsersAll
+  getInfoUnitIsBumped,
+  getPartnersAll,
+  getRefObjectsAccountsLoading,
+  getCommonAccountsLoading,
+  getTaxAccounts,
+  getUsersAll,
+  getRefObjectsAll
 } from '@app/core/entities';
 import {canUpload} from '@app/core/store/user';
 import {UsersActions} from '@app/core/entities/users';
@@ -44,11 +49,21 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   isPartnerNameExist = false;
   infoUnitWasChanged = false;
   journalEntries: JournalEntry[] = [];
+  refObjects: RefObject[];
   accounts: Account[];
   taxAccounts: Account[];
-  partners$: Observable<Partner[]>;
+  partners: Partner[];
+  commonAccountIsLoading = false;
 
   private subscription: Subscription = new Subscription();
+  private refObjectSubscription: Subscription = new Subscription();
+  private subscribedRefObjectId: number = null;
+
+  private REF_OBJ_TO_ACCOUNT_TYPE_MAP = {
+    REF_PERSON: 'refPersonAccount',
+    REF_ESTATE: 'refEstateAccount',
+    REF_ENTERPRISE: 'refEnterpriseAccount'
+  };
 
   @ViewChild(InfoUnitFormComponent, {static: false})
   private infoUnitForm: InfoUnitFormComponent;
@@ -82,16 +97,33 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .subscribe(selectedMultipleInfoUnits => {
         this.selectedMultipleInfoUnits = selectedMultipleInfoUnits;
       });
-    this.partners$ = this.store.select(getPartnersAll);
+    const commonAccountsLoadingSubscription = store.select(getCommonAccountsLoading)
+      .subscribe(commonAccountIsLoading => {
+        this.commonAccountIsLoading = commonAccountIsLoading;
+      });
+    const partnersSubscription = store.select(getPartnersAll)
+      .subscribe(partners => {
+        this.partners = partners;
+      });
     const journalEntriesSubscription = store.select(getJournalEntries)
       .subscribe(journalEntries => {
         this.journalEntries = journalEntries || [];
+      });
+    const refObjectsSubscription = store.select(getRefObjectsAll)
+      .subscribe(refObjects => {
+        this.refObjects = refObjects;
+        if (this.selectedInfoUnit) {
+          this.handleInfoUnitSelection(this.selectedInfoUnit);
+        }
       });
     this.users$ = this.store.select(getUsersAll);
     this.subscription
       .add(selectedInfoUnitSubscription)
       .add(selectedMultipleInfoUnitsSubscription)
       .add(journalEntriesSubscription)
+      .add(partnersSubscription)
+      .add(commonAccountsLoadingSubscription)
+      .add(refObjectsSubscription)
       .add(infoUnitSubscription);
   }
 
@@ -232,15 +264,39 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   onSelectRefObject(refObjectId) {
-    const accountsSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
-      .subscribe(accounts => {
-        if (accounts && accounts.length) {
-          this.accounts = accounts.filter(account => !!account.upvAccount && account.accountNumber >= 5000);
-        }
-      });
-    const taxAccountsSubscription = this.store.select(getTaxAccounts, {id: refObjectId})
-      .subscribe(taxAccounts => this.taxAccounts = [...taxAccounts]);
-    this.subscription.add(accountsSubscription).add(taxAccountsSubscription);
+    if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length && !this.commonAccountIsLoading) {
+      this.refObjectSubscription.unsubscribe();
+      this.subscribedRefObjectId = refObjectId;
+      const accountsSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
+        .subscribe(accounts => {
+          if (accounts && accounts.length) {
+            const selectedRefObjectNodeType = this.selectedInfoUnit
+              ? this.refObjects.find(
+                refObject => refObject.id === this.selectedInfoUnit.refObjectId
+              ).nodeType
+              : null;
+            const targetAccountType = this.REF_OBJ_TO_ACCOUNT_TYPE_MAP[selectedRefObjectNodeType];
+            const infoUnitPartnerName = this.selectedInfoUnit && this.partners
+              ? (this.partners.find(
+                partner => partner.id === this.selectedInfoUnit.partnerId
+              ) || { name : null }).name
+              : null;
+
+            this.accounts = accounts.filter(
+              account =>
+              (targetAccountType && account[targetAccountType]) ||
+                ((account.accountType === "CREDITOR" ||
+                  account.accountType === "DEBTOR") &&
+                  account.name !== infoUnitPartnerName
+                && account.accountNumber >= 5000)
+            );
+          }
+        });
+
+      const taxAccountsSubscription = this.store.select(getTaxAccounts, {id: refObjectId})
+        .subscribe(taxAccounts => this.taxAccounts = [...taxAccounts]);
+      this.refObjectSubscription.add(accountsSubscription).add(taxAccountsSubscription);
+    }
   }
 
   @Debounce(5)
@@ -254,5 +310,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.store.dispatch(actions.selectInformationUnit({id: null}));
     this.subscription.unsubscribe();
+    this.refObjectSubscription.unsubscribe();
   }
 }
