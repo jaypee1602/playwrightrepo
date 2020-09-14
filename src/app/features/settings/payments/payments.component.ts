@@ -9,13 +9,8 @@ import * as BankSearchActions from './payments.actions';
 import {getPaymentsAll, getPaymentsIsLoading} from '@app/core/entities';
 import {ApiService} from '@app/core/services';
 import {ImportBankDialogComponent} from './import-bank-dialog/import-bank-dialog.component';
-import {PaymentAccount} from '@app/core/models';
+import {PaymentAccount, CallbackData} from '@app/core/models';
 import {RefObjActions} from '@app/core/entities/refObjects';
-
-interface CallbackData {
-  webFormUri: string;
-  callbackUuid: string;
-}
 
 @Component({
   selector: 'do-payment',
@@ -65,8 +60,8 @@ export class PaymentsComponent implements OnInit, OnDestroy {
       errorData => {
         if (errorData.status === 418) {
           this.callbackData = errorData.error;
-          const id = errorData.error.callbackUuid;
-          const url = `${errorData.error.webFormUri}?redirectUrl=${window.location.href}?id=${id}`;
+          const id = this.callbackData.callbackUuid;
+          const url = `${this.callbackData.webFormUri}?redirectUrl=${window.location.href}?id=${id}`;
           window.open(url, '_self');
         }
       }

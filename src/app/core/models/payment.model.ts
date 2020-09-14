@@ -11,7 +11,6 @@ export interface PaymentTransaction {
   endToEndId?: string;
 }
 
-
 export interface Payment {
   id?: number;
   uuid?: string;
@@ -30,4 +29,9 @@ export interface Payment {
   submitted?: boolean;
   bookings?: any[];
   payments?: PaymentTransaction[];
+}
+
+export interface CallbackData {
+  webFormUri: string;
+  callbackUuid: string;
 }
