@@ -3,15 +3,12 @@ import {Observable, Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import * as actions from '../bank-accounting.actions';
-import {InformationUnit, Partner, PaymentAccount, RefObject, StatusToRights} from '@app/core/models';
+import {InformationUnit, Partner, PaymentAccount, RefObject, StatusToRights, CallbackData} from '@app/core/models';
 import {getInfoUnitsIsLoading} from '../bank-accounting.selectors';
-import {
-  getInfoUnitsByStatusRange, getPartnersAll,
-  getPaymentsAll,
-  getPaymentsIsLoading
-} from '@app/core/entities';
+import {getInfoUnitsByStatusRange, getPartnersAll, getPaymentsAll, getPaymentsIsLoading} from '@app/core/entities';
 import {PaymentsActions} from '@app/core/entities/payments';
 import {PartnersActions} from '@app/core/entities/partners';
+import {ApiService} from '@app/core/services';
 
 
 @Component({
@@ -33,11 +30,13 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   clearSelection: Subject<any> = new Subject();
   payments: any[];
   partners: Partner[] = [];
+  callbackData: CallbackData;
 
   private subscription: Subscription = new Subscription();
 
   constructor(
-    private store: Store<State>
+    private store: Store<State>,
+    private apiService: ApiService
   ) {
     this.informationUnits$ = this.store.select(getInfoUnitsByStatusRange, {
       min: StatusToRights.INFO_UNIT_APPROVE_PAYMENT,
@@ -90,7 +89,17 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   }
 
   pay() {
-    this.store.dispatch(actions.createPayment({finApiBankAccountId: this.selectedPayment.id, payments: this.payments}));
+    const createPaymentSubscription = this.apiService.createPayment(this.selectedPayment.id, this.payments).subscribe(
+      res => console.log('res', res),
+      errorData => {
+        if (errorData.status === 418) {
+          this.callbackData = errorData.error;
+          const url = `${this.callbackData.webFormUri}?redirectUrl=${window.location.href}`;
+          window.open(url, '_self');
+        }
+      }
+    );
+    this.subscription.add(createPaymentSubscription);
   }
 
   onSelectRefObject(refObject) {
