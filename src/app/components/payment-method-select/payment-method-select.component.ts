@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {PaymentAccount, PaymentAccountObj, PaymentAccountType} from '@app/core/models';
+import {PaymentAccount, PaymentAccountObj, AccountType} from '@app/core/models';
 
 @Component({
   selector: 'do-payment-method-select',
@@ -55,7 +55,7 @@ export class PaymentMethodSelectComponent implements OnInit {
       this.originalPaymentAccounts = payments;
     }
     this._paymentAccounts = this.originalPaymentAccounts;
-    if (this._selectedValue && this._paymentAccounts && this._formGroup) {
+    if (this._selectedValue && this._selectedValue.id && this._paymentAccounts.length && this._formGroup) {
       this.setPaymentMethod(this._selectedValue);
     }
 
@@ -64,7 +64,7 @@ export class PaymentMethodSelectComponent implements OnInit {
 
   @Input() set selectedValue(selectedValue: PaymentAccountObj) {
     this._selectedValue = selectedValue;
-    if (this._paymentAccounts && this._formGroup) {
+    if (this._paymentAccounts.length && this._formGroup) {
       this.setPaymentMethod(this._selectedValue);
     }
   }
@@ -86,10 +86,12 @@ export class PaymentMethodSelectComponent implements OnInit {
 
   setPaymentMethod(selectedValue) {
     let paymentAccount;
-    if (selectedValue && selectedValue.type === PaymentAccountType.BANK_ACCOUNT) {
-      paymentAccount = this._paymentAccounts.filter(item => item.accountNumber).find(account => account.id === selectedValue.id);
-    } else if (selectedValue && selectedValue.type === PaymentAccountType.CASH_BOOK) {
-      paymentAccount = this._paymentAccounts.filter(item => !item.accountNumber).find(account => account.id === selectedValue.id);
+    const bankAccounts = this._paymentAccounts.filter(item => item.accountType === AccountType.BANK_ACCOUNT);
+    const cashBookAccounts = this._paymentAccounts.filter(item => item.accountType === AccountType.CASH_BOOK);
+    if (selectedValue && selectedValue.type === AccountType.BANK_ACCOUNT) {
+      paymentAccount = bankAccounts.find(account => account.id === selectedValue.id);
+    } else if (selectedValue && selectedValue.type === AccountType.CASH_BOOK) {
+      paymentAccount = cashBookAccounts.find(account => account.id === selectedValue.id);
     } else {
       paymentAccount = null;
     }

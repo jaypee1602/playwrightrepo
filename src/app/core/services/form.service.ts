@@ -79,10 +79,9 @@ export class FormService {
       category: [null, Validators.required],
       refObjectId: [null, Validators.required],
       paid: [null],
-      paymentAccountId: [null], // added for handling 'bankAccountId' and 'cashBookId' fields
       paymentAccount: [null], // added for saving selected payment account
-      bankAccountId: [null],
-      cashBookId: [null],
+      paymentAccountId: [null],
+      paymentAccountType: [null],
       subCategory: [null],
       status: [null],
       accounting: [null],

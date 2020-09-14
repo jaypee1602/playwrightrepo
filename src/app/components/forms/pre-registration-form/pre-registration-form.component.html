@@ -60,7 +60,7 @@
     <div class="col-sm-3">
       <do-payment-method-select-container
         (focusout)="onFocusOut.emit()"
-        [selectedValue]="formGroup.controls.paymentAccountId.value"
+        [selectedValue]="paymentAccountObj"
         (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
         [displayCashBooks]="true"
         [formGroup]="formGroup"

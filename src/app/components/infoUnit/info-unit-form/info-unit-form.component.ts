@@ -1,6 +1,6 @@
 import {Component, OnInit, Input, Output, EventEmitter, OnDestroy, ViewChild} from '@angular/core';
 import Debounce from 'debounce-decorator';
-import { debounce } from 'debounce-decorator'
+import {debounce} from 'debounce-decorator';
 import {Subscription} from 'rxjs';
 import {MatButton} from '@angular/material';
 import {FormGroup, FormControl, FormArray} from '@angular/forms';
@@ -18,8 +18,8 @@ import {
   CostCenter,
   User,
   JournalEntryAccounting,
-  PaymentAccountType,
   PaymentSchedule,
+  PaymentAccountObj,
 } from '@app/core/models';
 import hash from 'hash-it';
 import {CATEGORIES_LABELS} from '@app/constants';
@@ -56,6 +56,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   isInScheduledPaymentMode = false;
   isJournalEntries = false;
   partnerType = PartnerType;
+  paymentAccountObj: PaymentAccountObj;
 
   partnerPanelState = false;
   preRegistrationPanelState = false;
@@ -95,7 +96,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.getCostCenters(this._infoUnit.refObjectId);
       this.totalNetto = null;
       this.isBookingIds = !!infoUnits[0].accounting.bookingIds.length;
-      this.isPaid = this._infoUnit.paid && !!(this._infoUnit.bankAccountId || this._infoUnit.cashBookId);
+      this.isPaid = this._infoUnit.paid && !!this._infoUnit.paymentAccountId;
       this.isJournalEntries = false;
       this.handleProcessingUsers(this._users, this._infoUnit);
       this.storeLastFormData();
@@ -256,9 +257,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   // @Debounce(50)
   updateForm(iu) {
     const infoUnit = {...iu};
-    infoUnit.paymentAccountId = infoUnit.bankAccountId ?
-      {type: PaymentAccountType.BANK_ACCOUNT, id: infoUnit.bankAccountId} :
-      {type: PaymentAccountType.CASH_BOOK, id: infoUnit.cashBookId};
+    this.paymentAccountObj = {type: infoUnit.paymentAccountType, id: infoUnit.paymentAccountId};
     this.formGroup100.patchValue(infoUnit);
     this.formGroup150.patchValue(infoUnit);
     infoUnit.accounting.preliminaryVatReturnDate =
@@ -601,21 +600,15 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.setPaymentMethod(this.paymentMethod);
   }
 
-  setPaymentMethod(method) {
-    const bankAccountIdControl = this.formGroup100.controls.bankAccountId;
-    const cashBookIdControl = this.formGroup100.controls.cashBookId;
-    if (method) {
-      // TODO: change checking for 'accountNumber' when we would have 'paymentType' from API
-      if (method.accountNumber) {
-        bankAccountIdControl.patchValue(method.id);
-        cashBookIdControl.patchValue(null);
-      } else {
-        bankAccountIdControl.patchValue(null);
-        cashBookIdControl.patchValue(method.id);
-      }
+  setPaymentMethod(account) {
+    const paymentAccountId = this.formGroup100.controls.paymentAccountId;
+    const paymentAccountType = this.formGroup100.controls.paymentAccountType;
+    if (account) {
+      paymentAccountId.patchValue(account.id);
+      paymentAccountType.patchValue(account.accountType);
     } else {
-      bankAccountIdControl.patchValue(null);
-      cashBookIdControl.patchValue(null);
+      paymentAccountId.patchValue(null);
+      paymentAccountType.patchValue(null);
     }
   }
 
