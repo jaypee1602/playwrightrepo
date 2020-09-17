@@ -13,11 +13,8 @@
         <div class="table-date-wrapper">
           <div>
             <strong>
-              {{item.timeUnit}}
+              {{item.startDate | date: 'LLLL yyyy'}}
             </strong>
-          </div>
-          <div class="table-date">
-            {{item.startDate}} – {{item.endDateDayOnly}}
           </div>
         </div>
       </th>
