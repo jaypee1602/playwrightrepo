@@ -1,7 +1,7 @@
-import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {Component, Input, OnInit, ViewChild} from '@angular/core';
 import {TotalsDescriptor} from '@app/core/models';
 import {MatSort, MatTableDataSource} from '@angular/material';
-import {ConfirmDialogService, UtilsService} from '@app/core/services';
+import {UtilsService} from '@app/core/services';
 import {Dictionary} from '@ngrx/entity';
 import {routesList} from '@app/constants';
 
@@ -28,7 +28,7 @@ export class BuhaReviewGridComponent implements OnInit {
   _datesList: DateListItem[];
   private _totals: Dictionary<TotalsDescriptor>;
 
-  routesList: any;
+  routesList = routesList;
 
   @Input() set totals(totals: Dictionary<TotalsDescriptor>) {
     if (totals) {
@@ -41,13 +41,8 @@ export class BuhaReviewGridComponent implements OnInit {
   @Input() set datesList(list: Array<{startDate: string, endDate: string}>) {
     if (list) {
       const mapedList = list.map(item => {
-        const startDateObject = this.utilsService.dateStringToObject(item.startDate);
-        const endDateObject = this.utilsService.dateStringToObject(item.endDate);
-
         return {
           ...item,
-          timeUnit: this.utilsService.stringifyDateToMonth(startDateObject),
-          endDateDayOnly: this.utilsService.stringifyDateToDayAndMonth(endDateObject),
           key: item.startDate + item.endDate
         } as DateListItem;
       });
@@ -59,14 +54,11 @@ export class BuhaReviewGridComponent implements OnInit {
     }
   }
 
-  // @Output() onSelectForEdit = new EventEmitter<ReviewItem>();
-
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor(
     protected utilsService: UtilsService
   ) {
-    this.routesList = routesList;
   }
 
   ngOnInit() {
