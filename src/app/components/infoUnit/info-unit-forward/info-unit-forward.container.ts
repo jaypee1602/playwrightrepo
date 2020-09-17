@@ -36,7 +36,8 @@ export class InfoUnitForwardContainer implements OnInit {
     // Used nesting subscription for handling next action after error request
     dialogRef.componentInstance.onSaveClick.subscribe(
       ({commentText, processingUserIds}) => {
-        this.infoUnitService.save({id: this.infoUnit.id, processingUserIds}).subscribe(
+        // status should be included on saving (backend need)
+        this.infoUnitService.save({id: this.infoUnit.id, processingUserIds, status: this.infoUnit.status}).subscribe(
           () => {
             if (commentText) {
               this.store.dispatch(actions.infoUnitCommentAdd({ infoUnitId: this.infoUnit.id, commentText }));

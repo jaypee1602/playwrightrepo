@@ -43,14 +43,16 @@ export function generateMockInfoUnits(): InformationUnit[] {
     subCategory: null,
     refObjectId: null,
     accounting: {
-      dueDate: null,
       partnerAccountingNumber: null,
+      dueDate: null,
       serviceType: null,
       serviceDateStart: null,
       serviceDateEnd: null,
       dateOfPayment: null,
       documentDate: null,
-      bookingIds: []
+      preliminaryVatReturnDate: null,
+      bookingIds: [],
+      totalAmount: null
     },
     status: 300,
     paid: false,
@@ -87,14 +89,16 @@ export function generateMockInfoUnits(): InformationUnit[] {
     subCategory: null,
     refObjectId: null,
     accounting: {
-      dueDate: null,
       partnerAccountingNumber: null,
+      dueDate: null,
       serviceType: null,
       serviceDateStart: null,
       serviceDateEnd: null,
       dateOfPayment: null,
       documentDate: null,
-      bookingIds: []
+      preliminaryVatReturnDate: null,
+      bookingIds: [],
+      totalAmount: null
     },
     status: 300,
     paid: false,
@@ -135,14 +139,16 @@ export function generateMockInfoUnit(): InformationUnit {
     subCategory: null,
     refObjectId: null,
     accounting: {
-      dueDate: null,
       partnerAccountingNumber: null,
+      dueDate: null,
       serviceType: null,
       serviceDateStart: null,
       serviceDateEnd: null,
       dateOfPayment: null,
       documentDate: null,
-      bookingIds: []
+      preliminaryVatReturnDate: null,
+      bookingIds: [],
+      totalAmount: null
     },
     status: 300,
     paid: false,
