@@ -11,10 +11,11 @@ import {Subject} from 'rxjs';
 export class PaymentsGridComponent implements OnInit {
 
   dataSource: any;
-  displayedColumns = ['name', 'type', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance'];
+  displayedColumns = ['name', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance'];
   selectedRowIndex = -1;
   selection = new SelectionModel<any>(false, []);
   _isSelection = false;
+  _isType = false;
 
   @Input() set payments(payments) {
     if (payments) {
@@ -42,6 +43,13 @@ export class PaymentsGridComponent implements OnInit {
     if (isSelection) {
       this._isSelection = true;
       this.displayedColumns.unshift('select');
+    }
+  }
+
+  @Input() set isType(isType: boolean) {
+    if (isType) {
+      this._isType = true;
+      this.displayedColumns = ['name', 'type', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance'];
     }
   }
 

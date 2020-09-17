@@ -30,6 +30,7 @@
           class="table-component"
           *ngIf="!(isLoading$ | async) && payments.length && !loadingBankData"
           [payments]="payments"
+          [isType]="true"
           [filter]="filterPaymentsValue">
         </do-payment-grid>
         <mat-spinner *ngIf="(isLoading$ | async) || loadingBankData" [diameter]="40" class="centered-spinner"></mat-spinner>
