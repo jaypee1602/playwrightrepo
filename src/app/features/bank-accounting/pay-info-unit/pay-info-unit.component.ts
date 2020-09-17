@@ -42,7 +42,9 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       min: StatusToRights.INFO_UNIT_APPROVE_PAYMENT,
       max: StatusToRights.INFO_UNIT_PAY
     });
-    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => this.paymentAccounts = payments));
+    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments =>
+      this.paymentAccounts = payments.filter(payment => payment.type === 'Checking')
+    ));
     const partnersSubscription = this.store.select(getPartnersAll).subscribe(partners => this.partners = partners);
     this.subscription.add(paymentsSubscription).add(partnersSubscription);
     this.isLoadingInfoUnits$ = store.select(getInfoUnitsIsLoading);
