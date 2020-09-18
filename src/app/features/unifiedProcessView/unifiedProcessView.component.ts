@@ -48,6 +48,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   showGrid = true;
   isPartnerNameExist = false;
   infoUnitWasChanged = false;
+  refObjectTypeWasChanged = false;
   journalEntries: JournalEntry[] = [];
   refObjects: RefObject[];
   accounts: Account[];
@@ -153,7 +154,41 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   handleInitAccounts(selectedInfoUnit) {
     if (selectedInfoUnit.refObjectId) {
-      this.onSelectRefObject(selectedInfoUnit.refObjectId);
+      const { refObjectId, partnerId } = selectedInfoUnit;
+
+      if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length && !this.commonAccountIsLoading) {
+
+        this.refObjectSubscription.unsubscribe();
+        this.subscribedRefObjectId = refObjectId;
+        this.refObjectTypeWasChanged = false;
+
+        const selectedRefObjectNodeType = this.refObjects.find(
+            refObject => refObject.id === refObjectId
+          ).nodeType;
+
+        const accountsSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
+          .subscribe(accounts => {
+            if (accounts && accounts.length) {
+              const targetAccountType = this.REF_OBJ_TO_ACCOUNT_TYPE_MAP[selectedRefObjectNodeType];
+              const infoUnitPartnerName = this.partners
+                ? (this.partners.find(partner => partner.id === partnerId) || { name : null }).name
+                : null;
+
+              this.accounts = accounts.filter(
+                account =>
+                (targetAccountType && account[targetAccountType]) ||
+                  ((account.accountType === "CREDITOR" ||
+                    account.accountType === "DEBTOR") &&
+                    account.name !== infoUnitPartnerName
+                  && account.accountNumber >= 5000)
+              );
+            }
+          });
+
+        const taxAccountsSubscription = this.store.select(getTaxAccounts, {id: refObjectId})
+          .subscribe(taxAccounts => this.taxAccounts = [...taxAccounts]);
+        this.refObjectSubscription.add(accountsSubscription).add(taxAccountsSubscription);
+      }
     }
   }
 
@@ -225,33 +260,26 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
               this.subscription.add(deleteJournalEntriesSub);
             }
             this.selectedMultipleInfoUnits.forEach(infoUnit => {
-              this.infoUnitService.saveInfoUnit(
-                {...this.infoUnitForm.getFormValues(), id: infoUnit.id},
-                this.infoUnitForm.getJournalEntries(),
-                this.infoUnitForm.getPartner(),
-                this.infoUnitForm.isPartnerNameExist,
-                this.infoUnitForm.getCurrentFormStatus() > infoUnit.status ? this.infoUnitForm.getCurrentFormStatus() : infoUnit.status
-              ).subscribe(
-                () => this.notificationService.open('Information units are saved successfully'),
-                errorData => this.notificationService.open(
-                  errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail')
-              );
+              this.infoUnitForm.saveInfoUnit(
+                this.infoUnitForm.getCurrentFormStatus() > infoUnit.status ? this.infoUnitForm.getCurrentFormStatus() : infoUnit.status,
+                infoUnit.id
+              )
+                .then(() => this.notificationService.open('Information units are saved successfully'))
+                .catch(
+                  errorData => errorData ? this.notificationService.open(
+                    errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail') : null
+                );
             });
           }
         });
       this.subscription.add(saveDialogSubscription);
     } else {
-      this.infoUnitService.saveInfoUnit(
-        this.infoUnitForm.getFormValues(),
-        this.infoUnitForm.getJournalEntries(),
-        this.infoUnitForm.getPartner(),
-        this.isPartnerNameExist,
-        this.infoUnitForm.getCurrentFormStatus()
-      ).subscribe(
-        () => this.notificationService.open('Information unit saved successfully'),
-        errorData => this.notificationService.open(
-          errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail')
-      );
+      this.infoUnitForm.saveInfoUnit(this.infoUnitForm.getCurrentFormStatus())
+        .then(() => this.notificationService.open('Information units are saved successfully'))
+        .catch(
+          errorData => errorData ? this.notificationService.open(
+            errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail') : null
+        );
     }
   }
 
@@ -265,37 +293,17 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   onSelectRefObject(refObjectId) {
     if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length && !this.commonAccountIsLoading) {
-      this.refObjectSubscription.unsubscribe();
-      this.subscribedRefObjectId = refObjectId;
-      const accountsSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
-        .subscribe(accounts => {
-          if (accounts && accounts.length) {
-            const selectedRefObjectNodeType = this.selectedInfoUnit
-              ? this.refObjects.find(
-                refObject => refObject.id === this.selectedInfoUnit.refObjectId
-              ).nodeType
-              : null;
-            const targetAccountType = this.REF_OBJ_TO_ACCOUNT_TYPE_MAP[selectedRefObjectNodeType];
-            const infoUnitPartnerName = this.selectedInfoUnit && this.partners
-              ? (this.partners.find(
-                partner => partner.id === this.selectedInfoUnit.partnerId
-              ) || { name : null }).name
-              : null;
+      const selectedRefObjectNodeType = this.selectedInfoUnit && this.selectedInfoUnit.refObjectId
+        ? this.refObjects.find(
+          refObject => refObject.id === this.selectedInfoUnit.refObjectId
+        ).nodeType
+        : null;
+      const newRefObjectNodeType = this.selectedInfoUnit
+        ? this.refObjects.find(refObject => refObject.id === refObjectId).nodeType
+        : null;
 
-            this.accounts = accounts.filter(
-              account =>
-              (targetAccountType && account[targetAccountType]) ||
-                ((account.accountType === "CREDITOR" ||
-                  account.accountType === "DEBTOR") &&
-                  account.name !== infoUnitPartnerName
-                && account.accountNumber >= 5000)
-            );
-          }
-        });
-
-      const taxAccountsSubscription = this.store.select(getTaxAccounts, {id: refObjectId})
-        .subscribe(taxAccounts => this.taxAccounts = [...taxAccounts]);
-      this.refObjectSubscription.add(accountsSubscription).add(taxAccountsSubscription);
+      const isRefObjectTypeChanged = newRefObjectNodeType !== selectedRefObjectNodeType;
+      this.refObjectTypeWasChanged = selectedRefObjectNodeType !== null && isRefObjectTypeChanged;
     }
   }
 

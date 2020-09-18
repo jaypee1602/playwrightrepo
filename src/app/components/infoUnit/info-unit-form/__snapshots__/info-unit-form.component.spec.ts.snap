@@ -3,6 +3,7 @@
 exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
 <do-info-unit-form
   _users={[Function Array]}
+  confirmDialogService={[Function ConfirmDialogService]}
   cost1="null"
   cost2="null"
   detailsRegistrationPanelState="false"

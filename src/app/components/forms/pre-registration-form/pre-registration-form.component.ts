@@ -13,6 +13,7 @@ export class PreRegistrationFormComponent implements OnInit {
   @Input() costCenters1: CostCenter[] = [];
   @Input() costCenters2: CostCenter[] = [];
   @Input() paymentAccountObj: PaymentAccountObj;
+  @Input() status: number;
 
   @Input() set disabled(disabled: boolean) {
     if (this.formGroup) {
