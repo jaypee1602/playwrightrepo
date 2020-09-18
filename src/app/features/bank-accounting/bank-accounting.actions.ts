@@ -75,7 +75,6 @@ export const createPaymentFail = createAction(
 
 export const getPayments = createAction(
   '[Payments API] Get Payments',
-  props<{ finApiBankAccountId }>()
 );
 
 export const getPaymentsSuccess = createAction(

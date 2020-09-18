@@ -12,7 +12,7 @@ const max = 600;
 // TODO: remove when actual payments would be available
 const PAYMENTS_MOCK = [
   {
-    id: 3,
+    id: 1,
     uuid: 'b6200898-d550-4685-a922-dcdb568a057a',
     created: '2020-08-11T08:31:36Z',
     updated: '2020-08-11T08:31:36Z',
@@ -47,7 +47,7 @@ const PAYMENTS_MOCK = [
     bookings: []
   },
   {
-    id: 4,
+    id: 2,
     uuid: 'b6200898-d550-4685-a922-dcdb568a057a',
     updated: '2020-07-11T11:24:36Z',
     created: '2020-07-11T11:24:36Z',
@@ -62,12 +62,12 @@ const PAYMENTS_MOCK = [
       currency: 'EUR',
       finApiId: 1154340,
       iban: 'DE33700800850002222222',
-      id: 1,
+      id: 2,
       name: 'XS2A-Testaccount',
       new: true,
       overdraft: null,
       overdraftLimit: null,
-      refObjectId: 2,
+      refObjectId: 3,
       subAccountNumber: null,
       type: 'Checking'
     },
@@ -82,7 +82,7 @@ const PAYMENTS_MOCK = [
     bookings: []
   },
   {
-    id: 5,
+    id: 3,
     uuid: 'b6200898-d550-4685-a922-dcdb568a057a',
     created: '2020-08-09T11:24:36Z',
     updated: '2020-08-09T11:24:36Z',
@@ -97,7 +97,7 @@ const PAYMENTS_MOCK = [
       currency: 'EUR',
       finApiId: 1154840,
       iban: 'DE33700800850002222222',
-      id: 9,
+      id: 3,
       name: 'XS2A-Testaccount',
       new: true,
       overdraft: null,
@@ -162,10 +162,9 @@ export class BankAccountingEffects {
 
   getPayments$ = createEffect(() => this.actions$.pipe(
     ofType(actions.getPayments),
-    switchMap(({finApiBankAccountId}) => this.apiService.getPayments(finApiBankAccountId).pipe(
+    switchMap(() => this.apiService.getPayments().pipe(
       // TODO: remove when actual payments would be available
-      // map(() => finApiBankAccountId
-      //   ? PAYMENTS_MOCK.filter(account => account.finApiBankAccount.id === finApiBankAccountId) : PAYMENTS_MOCK),
+      // map(() => PAYMENTS_MOCK),
       // END OF SECTION TO REMOVE
       map(payments => actions.getPaymentsSuccess({payments})),
       catchError(error => of(actions.getPaymentsFail({error})))

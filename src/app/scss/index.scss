@@ -190,6 +190,13 @@ button:focus {
   }
 }
 
+.table-label {
+  cursor: pointer;
+  font-size: 13px;
+  min-width: 100px;
+  justify-content: center;
+}
+
 .btn-wrap-right {
   text-align: right;
   margin-top: 20px;
