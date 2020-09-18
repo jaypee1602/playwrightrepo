@@ -2,6 +2,7 @@ import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Observable, Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+import {ActivatedRoute, Router} from '@angular/router';
 import * as actions from '../bank-accounting.actions';
 import {InformationUnit, Partner, PaymentAccount, RefObject, StatusToRights, CallbackData} from '@app/core/models';
 import {getInfoUnitsIsLoading} from '../bank-accounting.selectors';
@@ -36,7 +37,9 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   constructor(
     private store: Store<State>,
-    private apiService: ApiService
+    private apiService: ApiService,
+    private route: ActivatedRoute,
+    private router: Router,
   ) {
     this.informationUnits$ = this.store.select(getInfoUnitsByStatusRange, {
       min: StatusToRights.INFO_UNIT_APPROVE_PAYMENT,
@@ -49,6 +52,13 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     this.subscription.add(paymentsSubscription).add(partnersSubscription);
     this.isLoadingInfoUnits$ = store.select(getInfoUnitsIsLoading);
     this.isLoadingPayments$ = store.select(getPaymentsIsLoading);
+
+    const routeSubscription = this.route.queryParams.subscribe( params => {
+      if (params.id) {
+        this.getData(params.id);
+      }
+    });
+    this.subscription.add(routeSubscription);
   }
 
   ngOnInit() {
@@ -96,7 +106,8 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       errorData => {
         if (errorData.status === 418) {
           this.callbackData = errorData.error;
-          const url = `${this.callbackData.webFormUri}?redirectUrl=${window.location.href}`;
+          const id = this.callbackData.callbackUuid;
+          const url = `${this.callbackData.webFormUri}?redirectUrl=${window.location.href}?id=${id}`;
           window.open(url, '_self');
         }
       }
@@ -108,6 +119,12 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     this.selectedRefObject = refObject;
     this.clearSelections();
     this.handleFilterValues(this.selectedRefObject);
+  }
+
+  getData(id) {
+    this.router.navigate([], {relativeTo: this.route, queryParams: {}, queryParamsHandling: ''});
+    const getBankDataSubscription = this.apiService.getBankData(id).subscribe();
+    this.subscription.add(getBankDataSubscription);
   }
 
   handleFilterValues(refObject) {
