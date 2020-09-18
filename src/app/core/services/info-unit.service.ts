@@ -5,7 +5,7 @@ import {ApiService} from '@app/core/services/api.service';
 import {concatMap, share, switchMap} from 'rxjs/operators';
 import {InfoUnitsActions} from '@app/core/entities/infoUnits';
 import * as unifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
-import {zip} from 'rxjs';
+import { zip, from } from 'rxjs';
 import {EntityActions} from '@app/core/entities';
 import {Categories, JournalEntryStatus, PartnerType} from '@app/core/models';
 import {PartnersActions} from '@app/core/entities/partners';
@@ -31,19 +31,19 @@ export class InfoUnitService {
     return api$;
   }
 
-  saveInfoUnit(infoUnit, journalEntries, partner, isPartnerNameExist, status) {
+  saveInfoUnit(infoUnit, journalEntries, partner, isPartnerNameExist, status, settings?) {
     this.clearInfoUnitProps(infoUnit);
     if (partner.value.name && !partner.value.id && !isPartnerNameExist) {
       return this.createPartner(infoUnit, partner, journalEntries, status);
     } else if (partner.value.id && partner.isFormChanged) {
       return this.updatePartner(infoUnit, partner, journalEntries, status);
     } else {
-      return this.handleJournalEntries(infoUnit, journalEntries, partner.value, status);
+      return this.handleJournalEntries(infoUnit, journalEntries, partner.value, status, settings);
     }
   }
 
-  handleJournalEntries(infoUnit, journalEntries, partner, status) {
-
+  handleJournalEntries(infoUnit, journalEntries, partner, status, settings = { clearJournalEntries: false }) {
+    const { clearJournalEntries } = settings;
     const partnerId = partner && partner.id;
 
     if (status >= 200 && ((journalEntries.isFormChanged && (infoUnit.refObjectId === journalEntries.value[0].refObjectId)) ||
@@ -59,12 +59,21 @@ export class InfoUnitService {
 
       const journalEntryIds = filteredJournalEntries.filter(item => item.id).map(item => item.id);
       if (journalEntryIds && journalEntryIds.length) {
-        return this.createJournalEntries(infoUnit.id, filteredJournalEntries).pipe(
-          concatMap(() => this.deleteJournalEntries(journalEntryIds).pipe(
-            concatMap(() => {
-              return this.save({...infoUnit, partnerId, status});
-            })
-          ))
+        const initialObservable = clearJournalEntries
+          ? from(new Promise(resolve => resolve(true)))
+          : this.createJournalEntries(infoUnit.id, filteredJournalEntries);
+
+        return initialObservable.pipe(
+            concatMap(() => this.deleteJournalEntries(journalEntryIds)
+              .pipe(
+                concatMap(() => this.save({
+                  ...infoUnit,
+                  partnerId,
+                  status: clearJournalEntries ? Math.min(150, status) : status
+                })
+              )
+            )
+          )
         );
       } else {
         if (filteredJournalEntries && filteredJournalEntries.length > 0) {

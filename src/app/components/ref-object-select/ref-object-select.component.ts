@@ -16,6 +16,17 @@ export class RefObjectSelectComponent implements OnInit, OnChanges, OnDestroy {
   private subscription: Subscription = new Subscription();
 
   @Input() allowUnInited = false;
+  @Input()
+  set disabled(value) {
+    if (this.formGroup) {
+      if (value) {
+        this.formGroup.controls.refObjectId.disable();
+      } else {
+        this.formGroup.controls.refObjectId.enable();
+      }
+    }
+
+  }
   @Input() selectedId: any;
   @Input() refObjects: any;
 

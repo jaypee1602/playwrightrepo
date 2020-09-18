@@ -5,6 +5,7 @@
         (onSelectRefObject)="selectRefObject($event)"
         [selectedId]="formGroup.controls.refObjectId.value"
         [formGroup]="formGroup"
+        [disabled]="status >= 500"
       ></do-ref-object-select-container>
     </div>
     <div class="col-sm-6">
