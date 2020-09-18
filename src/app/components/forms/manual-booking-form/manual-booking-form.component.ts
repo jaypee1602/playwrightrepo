@@ -1,3 +1,4 @@
+import Debounce from 'debounce-decorator';
 import {Component, Input, OnInit, EventEmitter, Output, OnDestroy} from '@angular/core';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {JournalEntry, Account, CostCenter} from '@app/core/models';
@@ -22,6 +23,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
   maxDate: Date;
   detailsIsVisible = false;
   useStoredJournalEntry = false;
+  ignoreJournalEntryOnce = false;
 
   summ = {
     netto: 0,
@@ -55,6 +57,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     }
     this.accounts = [...this.accounts]; // clear filtered accounts
     this.currentJournalEntry = journalEntry;
+    this.ignoreJournalEntryOnce = true;
     this.setJournalEntry(journalEntry);
   }
 
@@ -152,10 +155,14 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     this.useStoredJournalEntry = true;
   }
 
+  @Debounce(5)
   private makeCurrentJournalEntry() {
-    this.currentJournalEntry = this.formService.getJournalEntry(this.bookingFormGroup, this.summ.ust);
+    if (!this.ignoreJournalEntryOnce) {
+      this.currentJournalEntry = this.formService.getJournalEntry(this.bookingFormGroup, this.summ.ust);
+    }
     // telling submit handler to use newly created journal entry instead of stored one
     this.useStoredJournalEntry = false;
+    this.ignoreJournalEntryOnce = false;
   }
 
   upsertJournalEntry() {
