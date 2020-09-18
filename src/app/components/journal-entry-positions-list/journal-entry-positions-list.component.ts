@@ -42,7 +42,10 @@ export class JournalEntryPositionsListComponent implements OnInit {
   @Input() set otherSidePositions(positions: Position[]) {
     if (positions) {
       const otherSideAccountIds: number[] = positions.map(position => position.bookingAccountId);
-      this.filteredAccounts = this.accounts.filter(account => !otherSideAccountIds.includes(account.id));
+      const filteredAccounts = this.accounts.filter(account => !otherSideAccountIds.includes(account.id));
+      if (!isEqual(filteredAccounts, this.filteredAccounts)) {
+        this.filteredAccounts = filteredAccounts;
+      }
     }
   }
 
