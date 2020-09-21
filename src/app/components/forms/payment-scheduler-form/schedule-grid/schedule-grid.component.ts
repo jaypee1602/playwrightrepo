@@ -1,3 +1,4 @@
+import { filter } from 'rxjs/operators';
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
@@ -33,6 +34,7 @@ export class ScheduleGridComponent implements OnInit {
   today: Date = this.utilsService.today();
   showDots = false;
   journalEntryStatus = JournalEntryStatus;
+  nextSchedule: PaymentScheduleAugmented;
 
   @Input() accounts: Account[];
   @Input() partner: Partner;
@@ -42,7 +44,7 @@ export class ScheduleGridComponent implements OnInit {
   costCenters1: CostCenter[];
 
   @Input()
-  simpleView = false;
+  viewMode: 'default' | 'simple' | 'next-schedule' = 'default';
 
   @Input()
   disabled = false;
@@ -58,8 +60,27 @@ export class ScheduleGridComponent implements OnInit {
 
   @Input() set scheduleItemsArray(scheduleItemsArray: PaymentScheduleAugmented[]) {
     if (scheduleItemsArray) {
+      if (this.viewMode === 'next-schedule') {
+        const now = Date.now();
+        const nextSchedule = scheduleItemsArray
+        .filter(schedule => this.utilsService.dateStringToMilliseconds(schedule.executionDateTime) > now)
+        .sort((a, b) =>
+        this.utilsService.dateStringToMilliseconds(a.executionDateTime) -
+        this.utilsService.dateStringToMilliseconds(b.executionDateTime)
+        )[0];
+
+        if (nextSchedule) {
+          this.populateScheduleAmount(nextSchedule);
+          this.nextSchedule = {
+            ...nextSchedule,
+            executionDateTime: this.utilsService.fullDateStringToDateOnly(nextSchedule.executionDateTime)
+          };
+        }
+        return;
+      }
+
       const targetItemsArray = [...scheduleItemsArray];
-      if (this.simpleView) {
+      if (this.viewMode === 'simple') {
         this.displayedColumns = ['executionDateTime', 'amount'];
         if (scheduleItemsArray.length > 10) {
           targetItemsArray.length = 10;
@@ -67,12 +88,7 @@ export class ScheduleGridComponent implements OnInit {
         } else {
           this.showDots = false;
         }
-        targetItemsArray.forEach(schedule => {
-          schedule.$amount = schedule.journalEntries.reduce((acc, entry) => {
-            const current = entry.debitPositions.reduce((accum, position) => accum + position.amount, 0);
-            return current + acc;
-          }, 0);
-        });
+        targetItemsArray.forEach(this.populateScheduleAmount);
       } else {
         this.displayedColumns = ['dayOfTheWeek', 'executionDateTime', 'editColumn', 'deleteColumn'];
         this.showDots = false;
@@ -150,6 +166,13 @@ export class ScheduleGridComponent implements OnInit {
       const oldDate = this.utilsService.fullDateStringToDateOnly(schedule.executionDateTime);
       schedule.$isChanged = schedule.$isChanged || oldDate !== this.utilsService.fullDateStringToDateOnly(schedule.$newDate);
     }
+  }
+
+  private populateScheduleAmount(schedule: PaymentScheduleAugmented) {
+    schedule.$amount = schedule.journalEntries.reduce((acc, entry) => {
+      const current = entry.debitPositions.reduce((accum, position) => accum + position.amount, 0);
+      return current + acc;
+    }, 0);
   }
 
   journalEntryChangeHandler(newEntry: JournalEntry, schedule: PaymentScheduleAugmented) {

@@ -56,6 +56,14 @@ export class UtilsService {
   }
 
   /**
+   * Converts a date string to milliseconds value
+   * @@param dateString - ISO date string in a 'YYYY-MM-DD' format
+   */
+  dateStringToMilliseconds(dateString: string): number {
+    return moment(dateString, 'YYYY-MM-DD').valueOf();
+  }
+
+  /**
    * Converts a date to 'YYYY-MM-DD' format
    * @param date - Date object
    */
