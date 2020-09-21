@@ -45,7 +45,8 @@ export class UsersRightsComponent implements OnInit {
   ];
 
   refObjectPermissionsList = [
-    {id: UserRefObjPermissionsEnum.ADMINISTRATION, name: 'Administrate'},
+    // it's commented because we not allow to explicitly grant administrative rights to anyone except admin
+    // {id: UserRefObjPermissionsEnum.ADMINISTRATION, name: 'Administrate'},
     {id: UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT, name: 'Vorerfassung'},
     {id: UserRefObjPermissionsEnum.INFO_UNIT_ASCERTAINMENT, name: 'Detailerfassung'},
     {id: UserRefObjPermissionsEnum.INFO_UNIT_VALIDATE, name: 'RE-Prüfung'},
@@ -83,7 +84,8 @@ export class UsersRightsComponent implements OnInit {
     {id: UserPermissionsEnum.WRITE, name: 'Write'},
     {id: UserPermissionsEnum.CREATE, name: 'Create'},
     {id: UserPermissionsEnum.DELETE, name: 'Delete'},
-    {id: UserPermissionsEnum.ADMINISTRATION, name: 'Administrate'},
+    // it's commented because we not allow to explicitly grant administrative rights to anyone except admin
+    // {id: UserPermissionsEnum.ADMINISTRATION, name: 'Administrate'},
   ];
 
   constructor(

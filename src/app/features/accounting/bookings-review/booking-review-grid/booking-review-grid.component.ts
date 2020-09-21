@@ -20,7 +20,7 @@ interface GroupBy {
 export class BookingReviewGridComponent implements OnInit, OnDestroy {
 
   dataSource: any;
-  displayedColumns = ['id', 'previewColumn', 'debit', 'credit', 'bookingDate', 'documentDate', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'refObjectId', 'status'];
+  displayedColumns = ['id', 'previewColumn', 'debit', 'credit', 'bookingDate', 'documentDate', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'refObjectId', 'status', 'editColumn', 'deleteColumn'];
   journalEntryStatus = JournalEntryStatus;
   _journalEntries: (JournalEntry | GroupBy)[] = [];
   headingDate = '';
@@ -54,6 +54,8 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
   @Output() onSelectForUpdate = new EventEmitter<JournalEntry>();
   @Output() onReview = new EventEmitter<JournalEntry[]>();
   @Output() onExport = new EventEmitter<JournalEntry[]>();
+  @Output() onDeleteJournalEntry = new EventEmitter<number>();
+  @Output() onEditJournalEntry = new EventEmitter<any>();
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor(
@@ -129,11 +131,21 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
   }
 
   checkReviewed() {
-    return this.dataSource.filteredData.some(item => item.status === JournalEntryStatus.CREATED);
+    // filtered by id because we have objects for grouping (GroupBy interface)
+    return this.dataSource.filteredData.filter(item => item.id).some(item => item.status === JournalEntryStatus.CREATED);
   }
 
   checkExported() {
-    return this.dataSource.filteredData.some(item => item.status !== JournalEntryStatus.EXPORTED);
+    // filtered by id because we have objects for grouping (GroupBy interface)
+    return this.dataSource.filteredData.filter(item => item.id).some(item => item.status !== JournalEntryStatus.EXPORTED);
+  }
+
+  deleteEntry(journalEntry) {
+    this.onDeleteJournalEntry.emit(journalEntry.id);
+  }
+
+  editEntry(journalEntry) {
+    this.onEditJournalEntry.emit(journalEntry);
   }
 
   ngOnDestroy() {

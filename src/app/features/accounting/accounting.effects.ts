@@ -3,12 +3,12 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
 import { map, switchMap, catchError, tap } from 'rxjs/operators';
 import { ApiService } from '@app/core/services';
-import * as actions from './manualBooking.actions';
+import * as actions from './accounting.actions';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 
 @Injectable()
-export class ManualBookingEffects {
+export class AccountingEffects {
   addManualBooking$ = createEffect(() => this.actions$.pipe(
     ofType(actions.addManualBooking),
     switchMap(payload => {
@@ -42,16 +42,16 @@ export class ManualBookingEffects {
   ));
 
   deleteJournalEntryById$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.deleteJournalEntryById),
+    ofType(actions.deleteJournalEntry),
     switchMap(payload => {
       return this.apiService.deleteJournalEntry(payload.entryId).pipe(
         map(() => {
           payload.resolve(true);
-          return actions.deleteJournalEntryByIdSuccess({ entryId: payload.entryId });
+          return actions.deleteJournalEntrySuccess({ entryId: payload.entryId });
         }),
         catchError(error => {
           payload.resolve(false);
-          return of(actions.deleteJournalEntryByIdError({ error: error && error.error ? error.error.message : error }));
+          return of(actions.deleteJournalEntryError({ error: error && error.error ? error.error.message : error }));
         })
       );
     })

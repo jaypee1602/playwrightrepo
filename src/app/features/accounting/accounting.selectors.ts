@@ -1,26 +1,26 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
-import { ManualBookingState } from './manualBooking.reducer';
+import { AccountingState } from './accounting.reducer';
 
-export const getManualBookingState = createFeatureSelector<ManualBookingState>(
-  'manualBooking'
+export const getAccountingState = createFeatureSelector<AccountingState>(
+  'accounting'
 );
 
 export const getIsLoading = createSelector(
-  getManualBookingState,
+  getAccountingState,
   state => state.isLoading
 );
 
 export const getIsCreating = createSelector(
-  getManualBookingState,
+  getAccountingState,
   state => state.isCreating
 );
 
 export const getErrorMessage = createSelector(
-  getManualBookingState,
+  getAccountingState,
   state => state.errorMessage
 );
 
 export const getJournalEntries = createSelector(
-  getManualBookingState,
+  getAccountingState,
   state => state.journalEntries
 );

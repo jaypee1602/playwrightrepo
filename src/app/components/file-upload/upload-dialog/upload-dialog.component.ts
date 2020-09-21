@@ -1,5 +1,5 @@
 import {Component, ElementRef, EventEmitter, OnInit, Output, ViewChild} from '@angular/core';
-import {Category, RefObject} from '@app/core/models';
+import {Category, PaymentAccountType, RefObject} from '@app/core/models';
 import {ApiService} from '@app/core/services';
 
 @Component({
@@ -16,8 +16,8 @@ export class UploadDialogComponent implements OnInit {
   isLoading = false;
   errorMessage: string;
   paid = false;
-  bankAccountId: number;
-  cashBookId: number;
+  paymentAccountId: number;
+  paymentAccountType: PaymentAccountType;
 
   @Output() afterUpload = new EventEmitter<any>();
   @ViewChild('fileInput', {static: false}) fileInputRef: ElementRef;
@@ -59,22 +59,16 @@ export class UploadDialogComponent implements OnInit {
 
   checkAccount(account) {
     if (account) {
-      // TODO: change checking for 'accountNumber' when we would have 'paymentType' from API
-      if (account.accountNumber) {
-        this.bankAccountId = account.id;
-        this.cashBookId = null;
-      } else {
-        this.cashBookId = account.id;
-        this.bankAccountId = null;
-      }
+      this.paymentAccountId = account.id;
+      this.paymentAccountType = account.accountType;
     } else {
       this.clearPaymentIds();
     }
   }
 
   clearPaymentIds() {
-    this.bankAccountId = null;
-    this.cashBookId = null;
+    this.paymentAccountId = null;
+    this.paymentAccountType = null;
   }
 
   uploadFiles() {
@@ -90,7 +84,7 @@ export class UploadDialogComponent implements OnInit {
     upload$.subscribe(
       result => {
         const infoUnitIds = result.map((item: any) => item.file.informationUnitId);
-        const updateData = {paid: this.paid, bankAccountId: this.bankAccountId, cashBookId: this.cashBookId, infoUnitIds};
+        const updateData = {paid: this.paid, paymentAccountId: this.paymentAccountId, paymentAccountType: this.paymentAccountType, infoUnitIds};
         this.files = null;
         this.fileInputRef.nativeElement.value = '';
         this.afterUpload.emit({success: true, updateData});

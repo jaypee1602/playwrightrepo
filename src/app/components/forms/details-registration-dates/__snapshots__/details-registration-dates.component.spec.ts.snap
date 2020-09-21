@@ -1008,7 +1008,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot when isLoading=
     </div>
     <mat-divider
       aria-orientation="horizontal"
-      class="mat-divider mat-divider-horizontal"
+      class="divider mat-divider mat-divider-horizontal"
       role="separator"
     />
   </div>
@@ -2015,7 +2015,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
     </div>
     <mat-divider
       aria-orientation="horizontal"
-      class="mat-divider mat-divider-horizontal"
+      class="divider mat-divider mat-divider-horizontal"
       role="separator"
     />
   </div>

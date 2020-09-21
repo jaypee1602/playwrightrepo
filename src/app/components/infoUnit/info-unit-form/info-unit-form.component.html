@@ -64,9 +64,11 @@
       </div>
     </mat-expansion-panel-header>
     <do-pre-registration-form
+      [status]="_infoUnit.status"
       [formGroup]="formGroup100"
       [costCenters1]="costCenters1"
       [costCenters2]="costCenters2"
+      [paymentAccountObj]="paymentAccountObj"
       (onChangeCost1)="onChangeCost1($event)"
       (onChangeCost2)="onChangeCost2($event)"
       (onSelectRefObject)="selectRefObject($event)"
@@ -190,6 +192,15 @@
                 </div>
               </div>
             </div>
+            <div *ngIf="_infoUnit.scheduledPayments && _infoUnit.scheduledPayments.length" class="summary-item scheduled-payments-mini" matTooltip="Scheduled payments">
+              <div class="scheduled-payments-icon">
+                <mat-icon>access_alarm</mat-icon> <div>Scheduled payments</div>
+              </div>
+              <do-schedule-grid
+                simpleView="true"
+                [scheduleItemsArray]="_infoUnit.scheduledPayments"
+              ></do-schedule-grid>
+            </div>
           </div>
         </div>
         <div class="buttons-holder">
@@ -241,7 +252,7 @@
       [defaultCost2]="cost2"
       [partner]="formGroup150.controls.partner.value"
       [scheduled]="isInScheduledPaymentMode"
-      [disabled]="isDetailsPanelDisabled || !formGroupDetailsDates.valid"
+      [disabled]="isDetailsPanelDisabled || formGroupDetailsDates.invalid"
       [accounts]="accounts"
       [taxAccounts]="taxAccounts"
       [accountingData]="accountingData"
@@ -262,7 +273,7 @@
         [accounts]="accounts"
         [taxAccounts]="taxAccounts"
         [isLoading]="isLoading"
-        [disabled]="isDetailsPanelDisabled || !formGroupDetailsDates.valid"
+        [disabled]="isDetailsPanelDisabled || formGroupDetailsDates.invalid"
         [accountingData]="accountingData"
         (onChangeNetto)="getTotalNetto($event)"
         (onFocusOut)="onFocusOutDetailsRegistration()">

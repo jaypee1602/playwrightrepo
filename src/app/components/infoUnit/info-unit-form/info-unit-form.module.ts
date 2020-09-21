@@ -23,6 +23,7 @@ import {PartnersSelectModule} from '@app/components/partners-select/partners-sel
 import {PartnerFieldsModule} from '@app/components/forms/partner-fields/partner-fields.module';
 import {InfoUnitStatusStepperModule} from '@app/components/infoUnit/info-unit-status-stepper/info-unit-status-stepper.module';
 import {RouterModule} from '@angular/router';
+import {ScheduleGridModule} from '../../forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
 
 @NgModule({
   declarations: [
@@ -51,6 +52,7 @@ import {RouterModule} from '@angular/router';
     PartnerFieldsModule,
     PaymentSchedulerFormModule,
     DetailsRegistrationDatesModule,
+    ScheduleGridModule,
     InfoUnitStatusStepperModule
   ],
   exports: [

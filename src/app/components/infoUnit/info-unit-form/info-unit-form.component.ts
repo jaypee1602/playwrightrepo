@@ -1,7 +1,9 @@
+import { ConfirmDialogService } from './../../../core/services/confirm-dialog.service';
 import {Component, OnInit, Input, Output, EventEmitter, OnDestroy, ViewChild} from '@angular/core';
 import Debounce from 'debounce-decorator';
-import { debounce } from 'debounce-decorator'
+import {debounce} from 'debounce-decorator';
 import {Subscription} from 'rxjs';
+import {tap} from 'rxjs/operators';
 import {MatButton} from '@angular/material';
 import {FormGroup, FormControl, FormArray} from '@angular/forms';
 import {getCostCenters1byRefObjectId, getCostCenters2byRefObjectId} from '@app/core/entities';
@@ -18,8 +20,8 @@ import {
   CostCenter,
   User,
   JournalEntryAccounting,
-  PaymentAccountType,
   PaymentSchedule,
+  PaymentAccountObj,
 } from '@app/core/models';
 import hash from 'hash-it';
 import {CATEGORIES_LABELS} from '@app/constants';
@@ -56,6 +58,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   isInScheduledPaymentMode = false;
   isJournalEntries = false;
   partnerType = PartnerType;
+  paymentAccountObj: PaymentAccountObj;
 
   partnerPanelState = false;
   preRegistrationPanelState = false;
@@ -95,7 +98,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.getCostCenters(this._infoUnit.refObjectId);
       this.totalNetto = null;
       this.isBookingIds = !!infoUnits[0].accounting.bookingIds.length;
-      this.isPaid = this._infoUnit.paid && !!(this._infoUnit.bankAccountId || this._infoUnit.cashBookId);
+      this.isPaid = this._infoUnit.paid && !!this._infoUnit.paymentAccountId;
       this.isJournalEntries = false;
       this.handleProcessingUsers(this._users, this._infoUnit);
       this.storeLastFormData();
@@ -109,6 +112,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.isJournalEntries = true;
     } else {
       this.isJournalEntries = false;
+      // cleared form if we moved from infoUnit with journal entries
+      this.formGroup200.reset();
+      this.formService.clearFormArray(this.formGroup200.get('positions') as FormArray);
     }
     this.storeLastFormData();
   }
@@ -125,6 +131,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   @Input() accounts: Account[];
   @Input() taxAccounts: Account[];
   @Input() isLoading: boolean;
+  @Input() refObjectTypeWasChanged: boolean;
 
   @Output() isChanged = new EventEmitter<boolean>();
   @Output() onChangePartnerName = new EventEmitter<boolean>();
@@ -147,7 +154,8 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     private formService: FormService,
     private utils: UtilsService,
     private infoUnitService: InfoUnitService,
-    private infoUnitPermissionsService: InfoUnitPermissionsService
+    private infoUnitPermissionsService: InfoUnitPermissionsService,
+    private confirmDialogService: ConfirmDialogService
   ) {
   }
 
@@ -256,9 +264,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   // @Debounce(50)
   updateForm(iu) {
     const infoUnit = {...iu};
-    infoUnit.paymentAccountId = infoUnit.bankAccountId ?
-      {type: PaymentAccountType.BANK_ACCOUNT, id: infoUnit.bankAccountId} :
-      {type: PaymentAccountType.CASH_BOOK, id: infoUnit.cashBookId};
+    this.paymentAccountObj = {type: infoUnit.paymentAccountType, id: infoUnit.paymentAccountId};
     this.formGroup100.patchValue(infoUnit);
     this.formGroup150.patchValue(infoUnit);
     infoUnit.accounting.preliminaryVatReturnDate =
@@ -320,7 +326,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   getFormValues() {
-    if (this._infoUnit.status >= 150) {
+    const { status, scheduledPayments } = this._infoUnit;
+
+    if (status >= 150) {
       const {invoiceNumber} = this.formGroupDetailsDates.value;
       const {
         currency,
@@ -338,7 +346,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd)
       };
-      return {...this.formGroup100.value, accounting, invoiceNumber};
+      return {...this.formGroup100.value, accounting, invoiceNumber, scheduledPayments};
     }
     return {...this.formGroup100.value, accounting: {}};
   }
@@ -350,7 +358,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     if (
       ((this.formGroup100.touched && this.formGroup150.touched)
       || (this._infoUnit.status >= 150 && this._infoUnit.status <= 200)
-      ) && (this.formGroup200.valid || this._infoUnit.scheduledPayments && this._infoUnit.scheduledPayments.length)) {
+      ) && (!this.formGroup200.invalid || this._infoUnit.scheduledPayments && this._infoUnit.scheduledPayments.length)) {
       return 200;
     }
     if (this.formGroup100.touched && this.formGroup150.touched) {
@@ -360,19 +368,18 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   getJournalEntries() {
+    const accountingData = { ...this.formGroupDetailsDates.value,  accounting: this.formAccounting.value };
     if (this.formGroup200.valid) {
-      // TODO: refactor formGroup200 and formGroupDetailsDates forms because of fields duplication
-      this.formGroup200.patchValue(this.formGroupDetailsDates.value);
-      return this.getJournalEntriesFormData();
+      return this.getJournalEntriesFormData({ ...this.formGroup200.value, ...accountingData });
     }
     // creating blank journalEntry to store nothing if a partner not selected
-    return this.getJournalEntriesFormData(this.formService.getBlankDetailsForm());
+    return this.getJournalEntriesFormData({ ...this.formService.getBlankDetailsForm().value, ...accountingData });
   }
 
-  getJournalEntriesFormData(sourceForm = this.formGroup200) {
+  private getJournalEntriesFormData(source) {
     const partner = this.formGroup150.get('partner').value;
     return {
-      value: this.formService.getAccountingData(sourceForm.value, partner, 'UPV'),
+      value: this.formService.getAccountingData(source, partner, 'UPV'),
       isFormChanged: this.form200IsChanged,
     };
   }
@@ -481,28 +488,43 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   handlePaymentScheduleUpdate(scheduledPayments: PaymentSchedule[]) {
     const { id } = this._infoUnit;
-    const accounting = this.formAccounting.value;
-    const { year, month } = accounting.preliminaryVatReturnDate;
-    const status = (scheduledPayments.length || this.isJournalEntries) ? 200 : 150;
-
-    accounting.preliminaryVatReturnDate = `${year}-${month}`;
+    const status = (scheduledPayments.length || this.isJournalEntries)
+      ? Math.max(this._infoUnit.status, 200)
+      : 150;
 
     this.infoUnitService.save({
+      ...this.getFormValues(),
       id,
       scheduledPayments,
-      accounting,
       status
     });
   }
 
-  private saveInfoUnit(status: number) {
-    this.infoUnitService.saveInfoUnit(
-      this.getFormValues(),
-      this.getJournalEntries(),
-      this.getPartner(),
-      this.isPartnerNameExist,
-      status
-    ).subscribe(() => this.storeLastFormData());
+  async saveInfoUnit(status: number, id?: number): Promise<any> {
+    const formValues = this.getFormValues();
+    const orphanedEntries = this.refObjectTypeWasChanged && status >= 200;
+    const confirmed = orphanedEntries
+      ? await this.confirmDialogService.open('Rechnungspositionen müssen dadurch neu eingegeben werden. Trotzdem fortfahren?').toPromise()
+      : true;
+
+    if (orphanedEntries) {
+      formValues.scheduledPayments = [];
+    }
+
+    if (confirmed) {
+      return this.infoUnitService.saveInfoUnit(
+        id ? {...this.getFormValues(), id } : this.getFormValues(),
+        this.getJournalEntries(),
+        this.getPartner(),
+        this.isPartnerNameExist,
+        status,
+        { clearJournalEntries : orphanedEntries }
+      ).pipe(
+        tap(() => this.storeLastFormData())
+      ).toPromise();
+    } else {
+      return Promise.reject();
+    }
   }
 
   checkPartnerSelectStatus() {
@@ -601,21 +623,15 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.setPaymentMethod(this.paymentMethod);
   }
 
-  setPaymentMethod(method) {
-    const bankAccountIdControl = this.formGroup100.controls.bankAccountId;
-    const cashBookIdControl = this.formGroup100.controls.cashBookId;
-    if (method) {
-      // TODO: change checking for 'accountNumber' when we would have 'paymentType' from API
-      if (method.accountNumber) {
-        bankAccountIdControl.patchValue(method.id);
-        cashBookIdControl.patchValue(null);
-      } else {
-        bankAccountIdControl.patchValue(null);
-        cashBookIdControl.patchValue(method.id);
-      }
+  setPaymentMethod(account) {
+    const paymentAccountId = this.formGroup100.controls.paymentAccountId;
+    const paymentAccountType = this.formGroup100.controls.paymentAccountType;
+    if (account) {
+      paymentAccountId.patchValue(account.id);
+      paymentAccountType.patchValue(account.accountType);
     } else {
-      bankAccountIdControl.patchValue(null);
-      cashBookIdControl.patchValue(null);
+      paymentAccountId.patchValue(null);
+      paymentAccountType.patchValue(null);
     }
   }
 

@@ -3,7 +3,7 @@ import {Component, OnDestroy, OnInit, ViewChild, HostListener} from '@angular/co
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import Debounce from 'debounce-decorator';
-import {InformationUnit, JournalEntry, Partner, User} from '@app/core/models';
+import {InformationUnit, JournalEntry, Partner, User, RefObject} from '@app/core/models';
 import * as actions from './unifiedProcessView.actions';
 import {
   getInformationUnits,
@@ -14,11 +14,16 @@ import {
 } from './unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
-import {Account} from '@app/core/models';
+import {Account, AccountType} from '@app/core/models';
 import {
   getBookingAccounts,
-  getInfoUnitIsBumped, getPartnersAll,
-  getRefObjectsAccountsLoading, getTaxAccounts, getUsersAll
+  getInfoUnitIsBumped,
+  getPartnersAll,
+  getRefObjectsAccountsLoading,
+  getCommonAccountsLoading,
+  getTaxAccounts,
+  getUsersAll,
+  getRefObjectsAll
 } from '@app/core/entities';
 import {canUpload} from '@app/core/store/user';
 import {UsersActions} from '@app/core/entities/users';
@@ -43,12 +48,23 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   showGrid = true;
   isPartnerNameExist = false;
   infoUnitWasChanged = false;
+  refObjectTypeWasChanged = false;
   journalEntries: JournalEntry[] = [];
+  refObjects: RefObject[];
   accounts: Account[];
   taxAccounts: Account[];
-  partners$: Observable<Partner[]>;
+  partners: Partner[];
+  commonAccountIsLoading = false;
 
   private subscription: Subscription = new Subscription();
+  private refObjectSubscription: Subscription = new Subscription();
+  private subscribedRefObjectId: number = null;
+
+  private REF_OBJ_TO_ACCOUNT_TYPE_MAP = {
+    REF_PERSON: 'refPersonAccount',
+    REF_ESTATE: 'refEstateAccount',
+    REF_ENTERPRISE: 'refEnterpriseAccount'
+  };
 
   @ViewChild(InfoUnitFormComponent, {static: false})
   private infoUnitForm: InfoUnitFormComponent;
@@ -82,16 +98,33 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .subscribe(selectedMultipleInfoUnits => {
         this.selectedMultipleInfoUnits = selectedMultipleInfoUnits;
       });
-    this.partners$ = this.store.select(getPartnersAll);
+    const commonAccountsLoadingSubscription = store.select(getCommonAccountsLoading)
+      .subscribe(commonAccountIsLoading => {
+        this.commonAccountIsLoading = commonAccountIsLoading;
+      });
+    const partnersSubscription = store.select(getPartnersAll)
+      .subscribe(partners => {
+        this.partners = partners;
+      });
     const journalEntriesSubscription = store.select(getJournalEntries)
       .subscribe(journalEntries => {
-        this.journalEntries = journalEntries;
+        this.journalEntries = journalEntries || [];
+      });
+    const refObjectsSubscription = store.select(getRefObjectsAll)
+      .subscribe(refObjects => {
+        this.refObjects = refObjects;
+        if (this.selectedInfoUnit) {
+          this.handleInfoUnitSelection(this.selectedInfoUnit);
+        }
       });
     this.users$ = this.store.select(getUsersAll);
     this.subscription
       .add(selectedInfoUnitSubscription)
       .add(selectedMultipleInfoUnitsSubscription)
       .add(journalEntriesSubscription)
+      .add(partnersSubscription)
+      .add(commonAccountsLoadingSubscription)
+      .add(refObjectsSubscription)
       .add(infoUnitSubscription);
   }
 
@@ -121,7 +154,41 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   handleInitAccounts(selectedInfoUnit) {
     if (selectedInfoUnit.refObjectId) {
-      this.onSelectRefObject(selectedInfoUnit.refObjectId);
+      const { refObjectId, partnerId } = selectedInfoUnit;
+
+      if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length && !this.commonAccountIsLoading) {
+
+        this.refObjectSubscription.unsubscribe();
+        this.subscribedRefObjectId = refObjectId;
+        this.refObjectTypeWasChanged = false;
+
+        const selectedRefObjectNodeType = this.refObjects.find(
+            refObject => refObject.id === refObjectId
+          ).nodeType;
+
+        const accountsSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
+          .subscribe(accounts => {
+            if (accounts && accounts.length) {
+              const targetAccountType = this.REF_OBJ_TO_ACCOUNT_TYPE_MAP[selectedRefObjectNodeType];
+              const infoUnitPartnerName = this.partners
+                ? (this.partners.find(partner => partner.id === partnerId) || { name : null }).name
+                : null;
+
+              this.accounts = accounts.filter(
+                account =>
+                (targetAccountType && account[targetAccountType]) ||
+                  ((account.accountType === AccountType.CREDITOR ||
+                    account.accountType === AccountType.DEBTOR) &&
+                    account.name !== infoUnitPartnerName
+                  && account.accountNumber >= 5000)
+              );
+            }
+          });
+
+        const taxAccountsSubscription = this.store.select(getTaxAccounts, {id: refObjectId})
+          .subscribe(taxAccounts => this.taxAccounts = [...taxAccounts]);
+        this.refObjectSubscription.add(accountsSubscription).add(taxAccountsSubscription);
+      }
     }
   }
 
@@ -193,33 +260,26 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
               this.subscription.add(deleteJournalEntriesSub);
             }
             this.selectedMultipleInfoUnits.forEach(infoUnit => {
-              this.infoUnitService.saveInfoUnit(
-                {...this.infoUnitForm.getFormValues(), id: infoUnit.id},
-                this.infoUnitForm.getJournalEntries(),
-                this.infoUnitForm.getPartner(),
-                this.infoUnitForm.isPartnerNameExist,
-                this.infoUnitForm.getCurrentFormStatus() > infoUnit.status ? this.infoUnitForm.getCurrentFormStatus() : infoUnit.status
-              ).subscribe(
-                () => this.notificationService.open('Information units are saved successfully'),
-                errorData => this.notificationService.open(
-                  errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail')
-              );
+              this.infoUnitForm.saveInfoUnit(
+                this.infoUnitForm.getCurrentFormStatus() > infoUnit.status ? this.infoUnitForm.getCurrentFormStatus() : infoUnit.status,
+                infoUnit.id
+              )
+                .then(() => this.notificationService.open('Information units are saved successfully'))
+                .catch(
+                  errorData => errorData ? this.notificationService.open(
+                    errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail') : null
+                );
             });
           }
         });
       this.subscription.add(saveDialogSubscription);
     } else {
-      this.infoUnitService.saveInfoUnit(
-        this.infoUnitForm.getFormValues(),
-        this.infoUnitForm.getJournalEntries(),
-        this.infoUnitForm.getPartner(),
-        this.isPartnerNameExist,
-        this.infoUnitForm.getCurrentFormStatus()
-      ).subscribe(
-        () => this.notificationService.open('Information unit saved successfully'),
-        errorData => this.notificationService.open(
-          errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail')
-      );
+      this.infoUnitForm.saveInfoUnit(this.infoUnitForm.getCurrentFormStatus())
+        .then(() => this.notificationService.open('Information units are saved successfully'))
+        .catch(
+          errorData => errorData ? this.notificationService.open(
+            errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail') : null
+        );
     }
   }
 
@@ -232,15 +292,19 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   onSelectRefObject(refObjectId) {
-    const accountsSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
-      .subscribe(accounts => {
-        if (accounts && accounts.length) {
-          this.accounts = accounts.filter(account => !!account.upvAccount && account.accountNumber >= 5000);
-        }
-      });
-    const taxAccountsSubscription = this.store.select(getTaxAccounts, {id: refObjectId})
-      .subscribe(taxAccounts => this.taxAccounts = [...taxAccounts]);
-    this.subscription.add(accountsSubscription).add(taxAccountsSubscription);
+    if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length && !this.commonAccountIsLoading) {
+      const selectedRefObjectNodeType = this.selectedInfoUnit && this.selectedInfoUnit.refObjectId
+        ? this.refObjects.find(
+          refObject => refObject.id === this.selectedInfoUnit.refObjectId
+        ).nodeType
+        : null;
+      const newRefObjectNodeType = this.selectedInfoUnit
+        ? this.refObjects.find(refObject => refObject.id === refObjectId).nodeType
+        : null;
+
+      const isRefObjectTypeChanged = newRefObjectNodeType !== selectedRefObjectNodeType;
+      this.refObjectTypeWasChanged = selectedRefObjectNodeType !== null && isRefObjectTypeChanged;
+    }
   }
 
   @Debounce(5)
@@ -254,5 +318,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.store.dispatch(actions.selectInformationUnit({id: null}));
     this.subscription.unsubscribe();
+    this.refObjectSubscription.unsubscribe();
   }
 }

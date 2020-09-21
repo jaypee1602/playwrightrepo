@@ -1,5 +1,6 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {Subject} from 'rxjs';
+import {NodeTypeIds} from '@app/core/models';
 
 @Component({
   selector: 'do-chart',
@@ -9,6 +10,7 @@ import {Subject} from 'rxjs';
 export class ChartComponent implements OnInit {
 
   _chartData: any;
+  nodeTypeIds = NodeTypeIds;
 
   layoutSettings = {
     orientation: 'TB'

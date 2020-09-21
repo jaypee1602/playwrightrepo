@@ -18,11 +18,21 @@ export interface PaymentAccount {
   overdraftLimit?: number;
   availableFunds?: number;
   new?: boolean;
+  accountType?: AccountType;
 }
 
 export enum PaymentAccountType {
   BANK_ACCOUNT = 'BANK_ACCOUNT',
   CASH_BOOK = 'CASH_BOOK'
+}
+
+export enum AccountType {
+  BANK_ACCOUNT = 'BANK_ACCOUNT',
+  CASH_BOOK = 'CASH_BOOK',
+  GENERAL = 'GENERAL',
+  CREDITOR = 'CREDITOR',
+  DEBTOR = 'DEBTOR',
+  REF_OBJECT = 'REF_OBJECT'
 }
 
 export interface PaymentAccountObj {

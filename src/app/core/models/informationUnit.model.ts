@@ -1,6 +1,7 @@
 import {FileData} from './fileData.model';
 import {Accounting} from './accounting.model';
 import {TxInfoUnitMatchings} from './transaction.model';
+import {PaymentAccountType} from './paymentAccount.model';
 
 export interface InformationUnit {
   id: number;
@@ -20,8 +21,8 @@ export interface InformationUnit {
   invoiceNumber: string;
   partnerId: number;
   txInfoUnitMatchings: TxInfoUnitMatchings[];
-  bankAccountId: number;
-  cashBookId: number;
+  paymentAccountId?: number;
+  paymentAccountType?: PaymentAccountType;
   statusChanges?: any[];
   paused?: boolean;
   costCenter1Id: number;
@@ -42,14 +43,16 @@ export function generateMockInfoUnits(): InformationUnit[] {
     subCategory: null,
     refObjectId: null,
     accounting: {
-      dueDate: null,
       partnerAccountingNumber: null,
+      dueDate: null,
       serviceType: null,
       serviceDateStart: null,
       serviceDateEnd: null,
       dateOfPayment: null,
       documentDate: null,
-      bookingIds: []
+      preliminaryVatReturnDate: null,
+      bookingIds: [],
+      totalAmount: null
     },
     status: 300,
     paid: false,
@@ -57,8 +60,8 @@ export function generateMockInfoUnits(): InformationUnit[] {
     invoiceNumber: null,
     partnerId: null,
     txInfoUnitMatchings: [],
-    bankAccountId: null,
-    cashBookId: null,
+    paymentAccountId: null,
+    paymentAccountType: null,
     statusChanges: [{
       id: 237,
       uuid: 'f133a11a-ceca-402b-9f58-0e1dcea5711d',
@@ -86,14 +89,16 @@ export function generateMockInfoUnits(): InformationUnit[] {
     subCategory: null,
     refObjectId: null,
     accounting: {
-      dueDate: null,
       partnerAccountingNumber: null,
+      dueDate: null,
       serviceType: null,
       serviceDateStart: null,
       serviceDateEnd: null,
       dateOfPayment: null,
       documentDate: null,
-      bookingIds: []
+      preliminaryVatReturnDate: null,
+      bookingIds: [],
+      totalAmount: null
     },
     status: 300,
     paid: false,
@@ -101,8 +106,8 @@ export function generateMockInfoUnits(): InformationUnit[] {
     invoiceNumber: null,
     partnerId: null,
     txInfoUnitMatchings: [],
-    bankAccountId: null,
-    cashBookId: null,
+    paymentAccountId: null,
+    paymentAccountType: null,
     statusChanges: [{
       id: 237,
       uuid: 'f133a11a-ceca-402b-9f58-0e1dcea5711d',
@@ -134,14 +139,16 @@ export function generateMockInfoUnit(): InformationUnit {
     subCategory: null,
     refObjectId: null,
     accounting: {
-      dueDate: null,
       partnerAccountingNumber: null,
+      dueDate: null,
       serviceType: null,
       serviceDateStart: null,
       serviceDateEnd: null,
       dateOfPayment: null,
       documentDate: null,
-      bookingIds: []
+      preliminaryVatReturnDate: null,
+      bookingIds: [],
+      totalAmount: null
     },
     status: 300,
     paid: false,
@@ -149,8 +156,8 @@ export function generateMockInfoUnit(): InformationUnit {
     invoiceNumber: null,
     partnerId: null,
     txInfoUnitMatchings: [],
-    bankAccountId: null,
-    cashBookId: null,
+    paymentAccountId: null,
+    paymentAccountType: null,
     statusChanges: [{
       id: 237,
       uuid: 'f133a11a-ceca-402b-9f58-0e1dcea5711d',

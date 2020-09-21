@@ -1,4 +1,4 @@
-<table mat-table [dataSource]="dataSource" multiTemplateDataRows>
+<table [ngClass]="{simple: simpleView}"  mat-table [dataSource]="dataSource" multiTemplateDataRows>
 
   <!-- Created Column -->
   <ng-container matColumnDef="executionDateTime">
@@ -12,11 +12,20 @@
     <td mat-cell *matCellDef="let element">{{stringToDayFormatter(element?.executionDateTime)}}</td>
   </ng-container>
 
+  <!-- Amount Column -->
+  <ng-container matColumnDef="amount">
+    <th mat-header-cell *matHeaderCellDef>Amount</th>
+    <td mat-cell *matCellDef="let element">{{element?.$amount ? (element?.$amount | currency: element?.journalEntries[0].currency) : null}}</td>
+  </ng-container>
+
   <!-- Delete Column -->
   <ng-container matColumnDef="deleteColumn">
     <th mat-header-cell *matHeaderCellDef>Remove</th>
-    <td mat-cell *matCellDef="let entry">
-      <button mat-icon-button (click)="deleteEntry(entry)">
+    <td mat-cell *matCellDef="let element">
+      <button
+        mat-icon-button
+        (click)="deleteEntry(element)"
+        [disabled]="element?.journalEntries[0]?.status === journalEntryStatus.EXPORTED">
         <mat-icon>delete</mat-icon>
       </button>
     </td>
@@ -39,7 +48,7 @@
            [@detailExpand]="entry.$expanded ? 'expanded' : 'collapsed'">
         <div class="expandible-description">
 
-          <mat-form-field  class="col-sm-4">
+          <mat-form-field>
             <mat-label>Execution date</mat-label>
             <input
               matInput
@@ -72,7 +81,7 @@
               <button mat-raised-button
                   color="primary"
                   (click)="save(entry)"
-                  [disabled]="!entry.$isChanged">
+                  [disabled]="!entry.$isChanged || disabled">
                 Update
               </button>
             </div>
@@ -86,7 +95,9 @@
   <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
   <tr mat-row *matRowDef="let entry; columns: displayedColumns;" class="table-row">
   </tr>
-
+<ng-container *ngIf="!simpleView" >
   <tr mat-row *matRowDef="let entry; columns: ['expandedDetail']" class="example-detail-row"></tr>
+</ng-container>
 
 </table>
+<div *ngIf="showDots" class="dots">. . .</div>

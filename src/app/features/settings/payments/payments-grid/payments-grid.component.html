@@ -20,7 +20,7 @@
   </ng-container>
 
   <!-- Type Column -->
-  <ng-container matColumnDef="type">
+  <ng-container matColumnDef="type" *ngIf="_isType">
     <th mat-header-cell *matHeaderCellDef mat-sort-header>Type</th>
     <td mat-cell *matCellDef="let element"> {{element?.type}} </td>
   </ng-container>
@@ -52,7 +52,9 @@
   <!-- Balance Column -->
   <ng-container matColumnDef="balance">
     <th mat-header-cell *matHeaderCellDef mat-sort-header>Balance</th>
-    <td mat-cell *matCellDef="let element"> {{element?.balance}} </td>
+    <td mat-cell *matCellDef="let element" [ngClass]="{'text-danger': element?.balance < 0}">
+      {{element?.balance === null ? 'n/a' : element?.balance | currency: element?.currency || 'EUR'}}
+    </td>
   </ng-container>
 
   <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>

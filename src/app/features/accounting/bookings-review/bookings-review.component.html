@@ -60,7 +60,6 @@
         <do-ref-object-select-container
           class="inline-select"
           [isEmptyValue]="true"
-          [selectedId]="selectedId"
           (onSelectRefObject)="onSelectRefObjectFilter($event)">
         </do-ref-object-select-container>
       </div>
@@ -75,7 +74,9 @@
           (onSelectForPreview)="onSelectForPreview($event)"
           (onSelectForUpdate)="onSelectForUpdate($event)"
           (onReview)="onReview($event)"
-          (onExport)="onExport($event)">
+          (onExport)="onExport($event)"
+          (onEditJournalEntry)="editJournalEntry($event)"
+          (onDeleteJournalEntry)="deleteJournalEntry($event)">
         </do-booking-review-grid>
       </div>
     </div>

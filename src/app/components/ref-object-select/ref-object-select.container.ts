@@ -29,6 +29,7 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
   @Input() title: string;
   @Input() openChanges: Subject<any>;
   @Input() autoSelectLastUsed: boolean;
+  @Input() disabled: boolean;
 
   @Output() onSelectRefObject = new EventEmitter<RefObject>();
 

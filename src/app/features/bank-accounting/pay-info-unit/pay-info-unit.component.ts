@@ -2,16 +2,14 @@ import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Observable, Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+import {ActivatedRoute, Router} from '@angular/router';
 import * as actions from '../bank-accounting.actions';
-import {InformationUnit, Partner, PaymentAccount, RefObject, StatusToRights} from '@app/core/models';
+import {InformationUnit, Partner, PaymentAccount, RefObject, StatusToRights, CallbackData} from '@app/core/models';
 import {getInfoUnitsIsLoading} from '../bank-accounting.selectors';
-import {
-  getInfoUnitsByStatusRange, getPartnersAll,
-  getPaymentsAll,
-  getPaymentsIsLoading
-} from '@app/core/entities';
+import {getInfoUnitsByStatusRange, getPartnersAll, getPaymentsAll, getPaymentsIsLoading} from '@app/core/entities';
 import {PaymentsActions} from '@app/core/entities/payments';
 import {PartnersActions} from '@app/core/entities/partners';
+import {ApiService} from '@app/core/services';
 
 
 @Component({
@@ -33,21 +31,34 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   clearSelection: Subject<any> = new Subject();
   payments: any[];
   partners: Partner[] = [];
+  callbackData: CallbackData;
 
   private subscription: Subscription = new Subscription();
 
   constructor(
-    private store: Store<State>
+    private store: Store<State>,
+    private apiService: ApiService,
+    private route: ActivatedRoute,
+    private router: Router,
   ) {
     this.informationUnits$ = this.store.select(getInfoUnitsByStatusRange, {
       min: StatusToRights.INFO_UNIT_APPROVE_PAYMENT,
       max: StatusToRights.INFO_UNIT_PAY
     });
-    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => this.paymentAccounts = payments));
+    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments =>
+      this.paymentAccounts = payments.filter(payment => payment.type === 'Checking')
+    ));
     const partnersSubscription = this.store.select(getPartnersAll).subscribe(partners => this.partners = partners);
     this.subscription.add(paymentsSubscription).add(partnersSubscription);
     this.isLoadingInfoUnits$ = store.select(getInfoUnitsIsLoading);
     this.isLoadingPayments$ = store.select(getPaymentsIsLoading);
+
+    const routeSubscription = this.route.queryParams.subscribe( params => {
+      if (params.id) {
+        this.getData(params.id);
+      }
+    });
+    this.subscription.add(routeSubscription);
   }
 
   ngOnInit() {
@@ -90,13 +101,30 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   }
 
   pay() {
-    this.store.dispatch(actions.createPayment({finApiBankAccountId: this.selectedPayment.id, payments: this.payments}));
+    const createPaymentSubscription = this.apiService.createPayment(this.selectedPayment.id, this.payments).subscribe(
+      res => console.log('res', res),
+      errorData => {
+        if (errorData.status === 418) {
+          this.callbackData = errorData.error;
+          const id = this.callbackData.callbackUuid;
+          const url = `${this.callbackData.webFormUri}?redirectUrl=${window.location.href}?id=${id}`;
+          window.open(url, '_self');
+        }
+      }
+    );
+    this.subscription.add(createPaymentSubscription);
   }
 
   onSelectRefObject(refObject) {
     this.selectedRefObject = refObject;
     this.clearSelections();
     this.handleFilterValues(this.selectedRefObject);
+  }
+
+  getData(id) {
+    this.router.navigate([], {relativeTo: this.route, queryParams: {}, queryParamsHandling: ''});
+    const getBankDataSubscription = this.apiService.getBankData(id).subscribe();
+    this.subscription.add(getBankDataSubscription);
   }
 
   handleFilterValues(refObject) {

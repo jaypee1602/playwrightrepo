@@ -1,14 +1,14 @@
 export interface Accounting {
-  id?: string;
-  partnerAccountingNumber?: string;
+  partnerAccountingNumber: string;
   dueDate: string;
   serviceType: string;
   serviceDateStart: string;
   serviceDateEnd: string;
   dateOfPayment: string;
-  documentDate: any;
+  documentDate: string;
+  preliminaryVatReturnDate: string;
   bookingIds: number[];
-  processingUserIds?: number[];
+  totalAmount: number;
 
   [propName: string]: any;
 }

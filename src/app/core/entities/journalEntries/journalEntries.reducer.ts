@@ -3,7 +3,7 @@ import {EntityState, createEntityAdapter, EntityAdapter} from '@ngrx/entity';
 import {JournalEntry} from '@app/core/models';
 import {JournalEntriesActions} from './journalEntries.actions';
 import * as unifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
-import * as manualBookingActions from '@app/features/accounting/manualBooking/manualBooking.actions';
+import * as AccountingActions from '@app/features/accounting/accounting.actions';
 
 
 export interface JournalEntriesState extends EntityState<JournalEntry> {
@@ -21,13 +21,13 @@ const reducer = createReducer(
     adapter.upsertMany(journalEntries, {...state, isLoading: false})
   ),
   on(JournalEntriesActions.JournalEntriesLoadFail, state => ({...state, isLoading: false})),
-  on(JournalEntriesActions.UpdateJournalEntrySuccess, manualBookingActions.updateManualBookingSuccess, (state, {journalEntry}) =>
+  on(JournalEntriesActions.UpdateJournalEntrySuccess, AccountingActions.updateManualBookingSuccess, (state, {journalEntry}) =>
     adapter.upsertOne(journalEntry, {...state})
   ),
   on(JournalEntriesActions.DeleteJournalEntries, (state, {entryIds}) =>
     adapter.removeMany(entryIds, {...state})
   ),
-  on(unifiedProcessViewActions.deleteJournalEntry, manualBookingActions.deleteJournalEntryByIdSuccess, (state, {entryId}) =>
+  on(unifiedProcessViewActions.deleteJournalEntry, AccountingActions.deleteJournalEntrySuccess, (state, {entryId}) =>
     adapter.removeOne(entryId, {...state})
   ),
   on(JournalEntriesActions.UpdateJournalEntriesSuccess, (state, {journalEntries}) =>

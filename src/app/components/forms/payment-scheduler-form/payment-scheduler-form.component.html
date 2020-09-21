@@ -131,7 +131,7 @@
       </div>
     </div>
 
-    <mat-divider></mat-divider>
+    <mat-divider class="divider"></mat-divider>
 
     <do-details-registration-form
       class="grid-sm"
@@ -151,7 +151,7 @@
         <button mat-raised-button
             color="primary"
             (click)="createSchedule()"
-            [disabled]="!isValid || !newPositionsFormGroup.valid">
+            [disabled]="!isValid || !newPositionsFormGroup.valid || disabled">
           Create schedule
         </button>
       </div>
@@ -163,6 +163,7 @@
     [scheduleItemsArray]="scheduledPayments"
     [taxAccounts]="taxAccounts"
     [accounts]="accounts"
+    [disabled]="disabled"
     [partner]="partner"
     [costCenters1]="costCenters1"
     [costCenters2]="costCenters2"

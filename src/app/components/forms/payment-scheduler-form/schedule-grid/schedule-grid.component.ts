@@ -1,13 +1,14 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
-import { PaymentSchedule, Account, JournalEntry, Partner, CostCenter } from '@app/core/models';
+import {PaymentSchedule, Account, JournalEntry, Partner, CostCenter, JournalEntryStatus} from '@app/core/models';
 import {animate, state, style, transition, trigger} from '@angular/animations';
-import { isEqual } from 'lodash';
+import {isEqual} from 'lodash';
 
 interface PaymentScheduleAugmented extends PaymentSchedule {
-  $expanded: boolean;
-  $isChanged: boolean;
+  $expanded?: boolean;
+  $isChanged?: boolean;
+  $amount?: number;
   $newDate?: string;
   $newValue?: JournalEntry;
 }
@@ -27,9 +28,11 @@ interface PaymentScheduleAugmented extends PaymentSchedule {
 export class ScheduleGridComponent implements OnInit {
 
   dataSource: any;
-  displayedColumns = ['dayOfTheWeek', 'executionDateTime', 'editColumn', 'deleteColumn'];
+  displayedColumns: string[];
   selectedId: number;
   today: Date = this.utilsService.today();
+  showDots = false;
+  journalEntryStatus = JournalEntryStatus;
 
   @Input() accounts: Account[];
   @Input() partner: Partner;
@@ -37,6 +40,12 @@ export class ScheduleGridComponent implements OnInit {
 
   @Input()
   costCenters1: CostCenter[];
+
+  @Input()
+  simpleView = false;
+
+  @Input()
+  disabled = false;
 
   @Input()
   costCenters2: CostCenter[];
@@ -47,9 +56,29 @@ export class ScheduleGridComponent implements OnInit {
   @Input()
   documentDate: any;
 
-  @Input() set scheduleItemsArray(scheduleItemsArray: PaymentSchedule[]) {
+  @Input() set scheduleItemsArray(scheduleItemsArray: PaymentScheduleAugmented[]) {
     if (scheduleItemsArray) {
-      this.initTable(scheduleItemsArray);
+      const targetItemsArray = [...scheduleItemsArray];
+      if (this.simpleView) {
+        this.displayedColumns = ['executionDateTime', 'amount'];
+        if (scheduleItemsArray.length > 10) {
+          targetItemsArray.length = 10;
+          this.showDots = true;
+        } else {
+          this.showDots = false;
+        }
+        targetItemsArray.forEach(schedule => {
+          schedule.$amount = schedule.journalEntries.reduce((acc, entry) => {
+            const current = entry.debitPositions.reduce((accum, position) => accum + position.amount, 0);
+            return current + acc;
+          }, 0);
+        });
+      } else {
+        this.displayedColumns = ['dayOfTheWeek', 'executionDateTime', 'editColumn', 'deleteColumn'];
+        this.showDots = false;
+      }
+
+      this.initTable(targetItemsArray);
     }
   }
 

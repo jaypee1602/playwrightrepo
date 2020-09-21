@@ -472,15 +472,14 @@ export class ApiService {
       .pipe(map((data: any) => data.payment));
   }
 
-  getPayments(finApiBankAccountId): Observable<Payment[]> {
-    let httpParams = new HttpParams();
+  getPayments(finApiBankAccountId?: number): Observable<Payment[]> {
+    let params = new HttpParams();
     if (finApiBankAccountId) {
-      httpParams = httpParams.append('finApiBankAccountId', finApiBankAccountId + '');
+      params = params.set('finApiBankAccountId', finApiBankAccountId + '');
     }
-    const httpOptions = {params: httpParams};
-
-    return this.http.get<any>(environment.api.paymentsApi, httpOptions)
-      .pipe(map((data: any) => data.finApiPaymentList));
+    return this.http.get(environment.api.paymentsApi, {params}).pipe(
+      map((data: any) => data.finApiPaymentList)
+    );
   }
 }
 

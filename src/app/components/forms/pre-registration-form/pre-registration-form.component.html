@@ -3,8 +3,9 @@
     <div class="col-sm-3">
       <do-ref-object-select-container
         (onSelectRefObject)="selectRefObject($event)"
-        [selectedId]="formGroup.controls.refObjectId.value"
+        [selectedId]="formGroup.controls.refObjectId.value || refObjectIdFromAccount"
         [formGroup]="formGroup"
+        [disabled]="status >= 500"
       ></do-ref-object-select-container>
     </div>
     <div class="col-sm-6">
@@ -60,7 +61,7 @@
     <div class="col-sm-3">
       <do-payment-method-select-container
         (focusout)="onFocusOut.emit()"
-        [selectedValue]="formGroup.controls.paymentAccountId.value"
+        [selectedValue]="paymentAccountObj"
         (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
         [displayCashBooks]="true"
         [formGroup]="formGroup"

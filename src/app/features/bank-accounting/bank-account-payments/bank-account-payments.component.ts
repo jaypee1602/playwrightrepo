@@ -1,46 +1,69 @@
-import { Account, PaymentAccountObj, PaymentAccountType, Payment, RefObject} from '@app/core/models';
+import {Payment, RefObject} from '@app/core/models';
 import {getRefObjectsAll} from '@app/core/entities';
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable} from 'rxjs';
 import {getIsLoadingPayments, getPaymentsList} from '../bank-accounting.selectors';
 import * as actions from '../bank-accounting.actions';
 
+declare interface FilterValues {
+  paymentId?: number;
+  refObjectId?: number;
+}
+
 @Component({
   selector: 'do-bank-account-payments',
   templateUrl: './bank-account-payments.component.html',
-  styleUrls: ['./bank-account-payments.component.css']
+  styleUrls: ['./bank-account-payments.component.scss']
 })
 export class BankAccountPaymentsComponent implements OnInit {
 
-  selectedRefObjectId: number = null;
-  selectedAccount: PaymentAccountObj = null;
-
-  isLoading$: Observable<boolean>;
+  isPaymentsLoading$: Observable<boolean>;
   paymentsList$: Observable<Payment[]>;
   refObjects$: Observable<RefObject[]>;
 
+  filterPaymentsValues: FilterValues;
+  paymentId: number;
+  refObjectId: number;
+  selectedPayment = null;
+  selectedRefObjectId = null;
+
   constructor(
     private store: Store<State>,
-  ) { }
+  ) {
+    this.paymentsList$ = store.select(getPaymentsList);
+    this.isPaymentsLoading$ = store.select(getIsLoadingPayments);
+    this.refObjects$ = store.select(getRefObjectsAll);
+  }
 
   ngOnInit() {
-    this.paymentsList$ = this.store.select(getPaymentsList);
-    this.isLoading$ = this.store.select(getIsLoadingPayments);
-    this.refObjects$ = this.store.select(getRefObjectsAll);
+    this.store.dispatch(actions.getPayments());
   }
 
-  handleSelectRefObject(refObjectId: number) {
-    this.selectedRefObjectId = refObjectId;
-    this.selectedAccount = { id: null, type: PaymentAccountType.BANK_ACCOUNT };
-  }
-
-  onSelectPaymentAccount(paymentAccount: Account) {
-    if (paymentAccount && (!this.selectedAccount || this.selectedAccount.id !== paymentAccount.id)) {
-      this.selectedAccount = { id: paymentAccount.id, type: PaymentAccountType.BANK_ACCOUNT };
-      this.store.dispatch(actions.getPayments({ finApiBankAccountId: paymentAccount.id }));
+  onSelectPaymentAccount(paymentId) {
+    if (paymentId) {
+      this.paymentId = paymentId;
+      this.filterPaymentsValues = {...{paymentId, refObjectId: null}};
+      if (this.refObjectId) {
+        this.selectedRefObjectId = this.selectedRefObjectId === null ? '' : null;
+      }
+    } else {
+      const refObjectId = this.filterPaymentsValues && this.filterPaymentsValues.refObjectId || null;
+      this.filterPaymentsValues = {...{paymentId: null, refObjectId}};
     }
   }
 
+  onSelectRefObject(refObjectId) {
+    if (refObjectId) {
+      this.refObjectId = refObjectId;
+      this.filterPaymentsValues = {...{refObjectId, paymentId: null}};
+      if (this.paymentId) {
+        this.selectedPayment = this.selectedPayment === null ? '' : null;
+      }
+    } else {
+      const paymentId = this.filterPaymentsValues && this.filterPaymentsValues.paymentId || null;
+      this.filterPaymentsValues = {...{refObjectId: null, paymentId}};
+    }
+  }
 }

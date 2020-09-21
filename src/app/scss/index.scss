@@ -190,6 +190,13 @@ button:focus {
   }
 }
 
+.table-label {
+  cursor: pointer;
+  font-size: 13px;
+  min-width: 100px;
+  justify-content: center;
+}
+
 .btn-wrap-right {
   text-align: right;
   margin-top: 20px;
@@ -453,7 +460,7 @@ button.button-ml {
   padding-left: 15px;
 }
 
-.divider {
+.dates-divider {
   margin-left: 5px;
 }
 
@@ -517,6 +524,9 @@ button.button-ml {
   > thead .mat-header-row .mat-header-cell {
     color: rgba(0, 0, 0, 0.87);
   }
+  .mat-column-status,
+  .mat-column-editColumn,
+  .mat-column-deleteColumn,
   .mat-column-bookingDate,
   .mat-column-documentDate,
   .mat-column-preliminaryVatReturnDate,
@@ -526,7 +536,6 @@ button.button-ml {
     padding-left: 8px;
     padding-right: 8px;
   }
-
   .mat-column-preliminaryVatReturnDate {
     width: 122px;
   }
@@ -559,4 +568,18 @@ button.button-ml {
   .mat-pseudo-checkbox {
     display: none;
   }
+}
+
+.divider.mat-divider {
+  margin: 20px 0;
+  border-top-width: 2px;
+  border-top-color: #b0b2b5;
+}
+
+.divider-mt.mat-divider {
+  margin-top: 28px;
+}
+
+.mat-card .divider.mat-divider-horizontal {
+  position: relative;
 }

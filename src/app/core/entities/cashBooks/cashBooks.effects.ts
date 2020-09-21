@@ -18,9 +18,10 @@ export class CashBooksEffects {
 
   upsertCashBook$ = createEffect(() => this.actions$.pipe(
     ofType(CashBooksActions.UpsertCashBook),
-    switchMap(({cashBook}) => this.apiService.upsertCashBook(cashBook)),
-    map(cashBook => CashBooksActions.UpsertCashBookSuccess({cashBook})),
-    catchError(error => of(CashBooksActions.UpsertCashBookFail({error})))
+    switchMap(({cashBook}) => this.apiService.upsertCashBook(cashBook).pipe(
+      map(newCashBook => CashBooksActions.UpsertCashBookSuccess({cashBook: newCashBook})),
+      catchError(error => of(CashBooksActions.UpsertCashBookFail({error})))
+    ))
   ));
 
   loadAccountsAfterAction$ = createEffect(() => this.actions$.pipe(

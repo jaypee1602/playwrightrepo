@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, Output, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {Category, PaymentAccount, RefObject, CostCenter} from '@app/core/models';
+import {Category, PaymentAccount, RefObject, CostCenter, PaymentAccountObj} from '@app/core/models';
 
 @Component({
   selector: 'do-pre-registration-form',
@@ -9,9 +9,13 @@ import {Category, PaymentAccount, RefObject, CostCenter} from '@app/core/models'
 })
 export class PreRegistrationFormComponent implements OnInit {
 
+  refObjectIdFromAccount: number;
+
   @Input() formGroup: FormGroup;
   @Input() costCenters1: CostCenter[] = [];
   @Input() costCenters2: CostCenter[] = [];
+  @Input() paymentAccountObj: PaymentAccountObj;
+  @Input() status: number;
 
   @Output() onChangeCost1 = new EventEmitter<any>();
   @Output() onChangeCost2 = new EventEmitter<any>();
@@ -20,12 +24,6 @@ export class PreRegistrationFormComponent implements OnInit {
   @Output() onSelectRefObject = new EventEmitter<RefObject>();
   @Output() onSelectPaymentMethod = new EventEmitter<PaymentAccount>();
   @Output() onFocusOut = new EventEmitter();
-
-  @Input() set disabled(disabled: boolean) {
-    if (this.formGroup) {
-      disabled ? this.setRefObjectState('enable') : this.setRefObjectState('disable');
-    }
-  }
 
   setValue(key, value) {
     this.formGroup.patchValue({[key]: value});
@@ -38,18 +36,22 @@ export class PreRegistrationFormComponent implements OnInit {
   }
 
   onSelectPaymentAccount(account) {
+    this.setRefObjectId(account);
     this.onSelectPaymentMethod.emit(account);
+  }
+
+  setRefObjectId(account) {
+    const refObjectIdControl = this.formGroup.controls.refObjectId;
+    if (!refObjectIdControl.value && account) {
+      refObjectIdControl.patchValue(account.refObjectId);
+      this.refObjectIdFromAccount = account.refObjectId; // used for emitting refObject values
+    }
   }
 
   selectRefObject(refObject) {
     if (refObject) {
       this.onSelectRefObject.emit(refObject);
     }
-  }
-
-  setRefObjectState(state) {
-    // setTimeout is used, because the validation of reactive forms occurs synchronously
-    setTimeout(() => this.formGroup.controls.refObjectId[state](), 40);
   }
 
   changePaid(paidValue) {
@@ -60,8 +62,8 @@ export class PreRegistrationFormComponent implements OnInit {
   }
 
   clearPaymentIds() {
-    this.setValue('bankAccountId', null);
-    this.setValue('cashBookId', null);
+    this.setValue('paymentAccountId', null);
+    this.setValue('paymentAccountType', null);
   }
 
   focusOutPaidCheckbox() {

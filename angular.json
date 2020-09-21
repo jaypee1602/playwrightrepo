@@ -27,7 +27,12 @@
             "tsConfig": "tsconfig.app.json",
             "aot": false,
             "assets": [
-              "src/favicon.ico",
+              "src/favicon-16.png",
+              "src/favicon-32.png",
+              "src/favicon-96.png",
+              "src/favicon-192.png",
+              "src/favicon-196.png",
+              "src/favicon-IOS-180.png",
               "src/assets"
             ],
             "styles": [
