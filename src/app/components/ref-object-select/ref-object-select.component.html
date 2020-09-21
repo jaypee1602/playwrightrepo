@@ -4,7 +4,7 @@
     <mat-select
       #select
       (selectionChange)="selectRefObject($event.value)"
-      [(value)]="selectedId"
+      [(value)]="_selectedId"
       [multiple]="multiple"
       formControlName="refObjectId">
       <mat-option *ngIf="isEmptyValue && !multiple">Keine Auswahl</mat-option>

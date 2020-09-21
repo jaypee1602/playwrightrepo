@@ -4,9 +4,8 @@
       <div class="col-sm-3">
         <do-ref-object-select-container
           (onSelectRefObject)="onSelectRefObject($event)"
-          allowUnInited="true"
-          autoSelectLastUsed="true"
-        >
+          [allowUnInited]="true"
+          [autoSelectLastUsed]="true">
         </do-ref-object-select-container>
       </div>
       <button mat-raised-button class="button-ml" (click)="openDialog()" [disabled]="!refObjectId || loadingBankData">

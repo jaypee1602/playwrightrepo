@@ -4,14 +4,14 @@
   <do-categories-select-container
     [isEmptyValue]="true"
     (onSelectCategory)="onSelectCategory($event)"
-    (onSelectSubCategory)="onSelectSubCategory($event)"
-  ></do-categories-select-container>
+    (onSelectSubCategory)="onSelectSubCategory($event)">
+  </do-categories-select-container>
 
   <do-ref-object-select-container
-    allowUnInited="true"
+    [allowUnInited]="true"
     [isEmptyValue]="true"
-    (onSelectRefObject)="onSelectRefObject($event)"
-  ></do-ref-object-select-container>
+    (onSelectRefObject)="onSelectRefObject($event)">
+  </do-ref-object-select-container>
 
   <div class="no-label-mt">
     <mat-checkbox

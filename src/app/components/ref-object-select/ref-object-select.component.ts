@@ -13,11 +13,14 @@ import {FilterSelectNames, RefObject} from '@app/core/models';
 export class RefObjectSelectComponent implements OnInit, OnChanges, OnDestroy {
 
   filterSelectNames = FilterSelectNames;
+  _selectedId: number | string;
+
   private subscription: Subscription = new Subscription();
 
   @Input() allowUnInited = false;
-  @Input()
-  set disabled(value) {
+  @Input() refObjects: any;
+
+  @Input() set disabled(value) {
     if (this.formGroup) {
       if (value) {
         this.formGroup.controls.refObjectId.disable();
@@ -25,10 +28,15 @@ export class RefObjectSelectComponent implements OnInit, OnChanges, OnDestroy {
         this.formGroup.controls.refObjectId.enable();
       }
     }
-
   }
-  @Input() selectedId: any;
-  @Input() refObjects: any;
+
+  @Input() set selectedId(selectedId: number | string) {
+    this._selectedId = selectedId;
+    if (selectedId) {
+      // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
+      setTimeout(() => this.selectRefObject(this._selectedId), 10);
+    }
+  }
 
   @Input() set openChanges(openChanges: Subject<any>) {
     if (openChanges) {

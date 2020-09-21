@@ -42,8 +42,6 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
   isLoading$: Observable<boolean>;
   refObjects$: Observable<RefObject[]>;
 
-  selectedId: string;
-
   dateForm = new FormGroup({
     dateType: new FormControl(DateTypes.serviceDateEnd),
     fromDate: new FormControl(),
