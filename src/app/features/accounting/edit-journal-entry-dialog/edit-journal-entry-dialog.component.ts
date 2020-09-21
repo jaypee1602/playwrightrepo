@@ -92,8 +92,6 @@ export class EditJournalEntryDialogComponent implements OnInit, OnDestroy {
   }
 
   changeBookingDate(value) {
-    console.log('value', value);
-    console.log('this.maxDate', this.maxDate);
     if (!this.minDate && !(this.maxDate && this.maxDate < value)) {
       this.minDate = value;
       this.bookingFormGroup.controls.serviceDateStart.patchValue(value);

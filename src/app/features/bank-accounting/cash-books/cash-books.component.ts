@@ -18,7 +18,6 @@ export class CashBooksComponent implements OnInit, OnDestroy {
   cashBooks$: Observable<CashBook[]>;
   isLoading$: Observable<boolean>;
   refObjects$: Observable<RefObject[]>;
-  selectedId: string;
 
   filterCashBooksValue = {
     search: '',
@@ -49,11 +48,6 @@ export class CashBooksComponent implements OnInit, OnDestroy {
     }
   }
 
-  clearRefObjectSelect() {
-    // Triggering input change in the reference object select value
-    this.selectedId = this.selectedId === '' ? null : '';
-  }
-
   openDialog(cashBook = null) {
     const dialogRef = this.dialog.open(UpsertCashBookDialogComponent, {
       width: '450px',
@@ -63,7 +57,6 @@ export class CashBooksComponent implements OnInit, OnDestroy {
 
     const dialogSubscription = dialogRef.componentInstance.onUpsertCashBook.subscribe(cashBook => {
       this.store.dispatch(CashBooksActions.UpsertCashBook({cashBook}));
-      this.clearRefObjectSelect();
     });
     this.subscription.add(dialogSubscription);
   }

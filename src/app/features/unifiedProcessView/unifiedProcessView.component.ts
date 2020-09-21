@@ -14,7 +14,7 @@ import {
 } from './unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
-import {Account} from '@app/core/models';
+import {Account, AccountType} from '@app/core/models';
 import {
   getBookingAccounts,
   getInfoUnitIsBumped,
@@ -177,8 +177,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
               this.accounts = accounts.filter(
                 account =>
                 (targetAccountType && account[targetAccountType]) ||
-                  ((account.accountType === "CREDITOR" ||
-                    account.accountType === "DEBTOR") &&
+                  ((account.accountType === AccountType.CREDITOR ||
+                    account.accountType === AccountType.DEBTOR) &&
                     account.name !== infoUnitPartnerName
                   && account.accountNumber >= 5000)
               );

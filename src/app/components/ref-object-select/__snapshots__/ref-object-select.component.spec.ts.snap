@@ -19,6 +19,7 @@ exports[`RefObjectSelectComponent should match snapshot without params 1`] = `
 
 exports[`RefObjectSelectComponent should see select options 1`] = `
 <do-ref-object-select
+  _selectedId={[Function Number]}
   allowUnInited={[Function Boolean]}
   confirmDialogService={[Function Object]}
   filterSelectNames={[Function Object]}
@@ -26,7 +27,6 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
   onSelectRefObject={[Function EventEmitter]}
   refObjects={[Function Array]}
   select={[Function MatSelect]}
-  selectedId={[Function Number]}
   subscription={[Function Subscription]}
 >
   <div
