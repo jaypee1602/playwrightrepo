@@ -89,7 +89,7 @@ describe('CashBooksEffects', () => {
 
       actions$ = hot('-a', {a: action});
       const response = cold('-#|', {}, error);
-      const expected = cold('--(b|)', {b: outcome});
+      const expected = cold('--b', {b: outcome});
       apiService.upsertCashBook = jest.fn(() => response);
 
       expect(effects.upsertCashBook$).toBeObservable(expected);
