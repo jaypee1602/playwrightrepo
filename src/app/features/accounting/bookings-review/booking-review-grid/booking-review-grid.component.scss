@@ -8,13 +8,6 @@
   color: #fff;
 }
 
-.no-click {
-  pointer-events: none;
-  &:focus::after {
-    opacity: 0;
-  }
-}
-
 .table-heading {
   margin-bottom: 20px;
 }
