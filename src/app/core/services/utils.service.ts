@@ -41,6 +41,33 @@ export class UtilsService {
     return target;
   }
 
+  /**
+   * Counts the number of decimal after the point
+   * @@param value - value to check
+   */
+  countDecimals(value: number): number {
+    if (Math.floor(value) === value) {
+      return 0;
+    }
+    const stringValue = value.toString().split('.')[1];
+    if (stringValue) {
+      return value.toString().split('.')[1].length
+        ? value.toString().split('.')[1].length
+        : 0;
+    } else {
+      return 0;
+    }
+  }
+
+  /**
+   * Provide number representation of value limited to 2 decimals
+   * @@param value - number to limit
+   */
+  toMoneyPrecision(value: number): number {
+    const decimalCount = this.countDecimals(value);
+    return decimalCount >= 2 ? Number(value.toFixed(2)) : value;
+  }
+
   ensureDateIsInString(date: string | Moment): string {
     if (date) {
       return typeof date === 'string' ? date : date.format('YYYY-MM-DD');

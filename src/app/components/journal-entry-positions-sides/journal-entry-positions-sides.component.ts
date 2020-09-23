@@ -1,3 +1,4 @@
+import { UtilsService } from './../../core/services/utils.service';
 import { JournalEntry, Account, Position } from '@app/core/models';
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 
@@ -37,7 +38,7 @@ export class JournalEntryPositionsSidesComponent implements OnInit {
   @Output() isBalanced = new EventEmitter<boolean>();
   @Output() journalEntryIsChanged = new EventEmitter<JournalEntry>();
 
-  constructor() { }
+  constructor(private utils: UtilsService) { }
 
   ngOnInit() {
   }
@@ -75,13 +76,14 @@ export class JournalEntryPositionsSidesComponent implements OnInit {
   }
 
   calculateSideDifference(journalEntry: JournalEntry) {
-    this.debitSideTotal = journalEntry.debitPositions.reduce((acc, position) => acc + position.amount, 0);
-    this.creditSideTotal = journalEntry.creditPositions.reduce((acc, position) => acc + position.amount, 0);
+    this.debitSideTotal = this.utils.toMoneyPrecision(journalEntry.debitPositions
+      .reduce((acc, position) => acc + position.amount, 0));
+    this.creditSideTotal = this.utils.toMoneyPrecision(journalEntry.creditPositions
+      .reduce((acc, position) => acc + position.amount, 0));
     this.sidesIsMatch = this.debitSideTotal === this.creditSideTotal;
-
-    this.sidesDifference = this.debitSideTotal - this.creditSideTotal;
-    this.debitSideDifference = this.debitSideTotal - this.total;
-    this.creditSideDifference = this.total - this.creditSideTotal;
+    this.sidesDifference = this.utils.toMoneyPrecision(this.debitSideTotal - this.creditSideTotal);
+    this.debitSideDifference = this.utils.toMoneyPrecision(this.debitSideTotal - this.total);
+    this.creditSideDifference = this.utils.toMoneyPrecision(this.total - this.creditSideTotal);
   }
 
   private resetDiff() {
