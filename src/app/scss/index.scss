@@ -583,3 +583,27 @@ button.button-ml {
 .mat-card .divider.mat-divider-horizontal {
   position: relative;
 }
+
+.date-field {
+  margin-right: 15px;
+
+  &:last-child {
+    margin-right: 0;
+  }
+}
+
+.date-types-field {
+  min-width: 215px;
+}
+
+.date-item {
+  display: inline-block;
+  margin-right: 30px;
+}
+
+.no-click {
+  pointer-events: none;
+  &:focus::after {
+    opacity: 0;
+  }
+}

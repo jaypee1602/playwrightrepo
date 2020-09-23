@@ -10,29 +10,45 @@
       </do-ref-object-select-container>
     </div>
   </div>
-  <div *ngIf="selectedRefObjectId" class="row full-height">
-    <div class="col-sm-12">
-      <do-manual-booking-form
-        [accounts]="accounts"
-        [taxAccounts]="taxAccounts"
-        [costCenters1]="costCenters1$ | async"
-        [costCenters2]="costCenters2$ | async"
-        [journalEntry]="selectedJournalEntry"
-        (onUpsertJournalEntry)="upsertJournalEntry($event)"
-        [isLoading]="isLoadingAccounts"
-        (onResetForm)="onResetForm()">
-      </do-manual-booking-form>
+  <ng-container *ngIf="selectedRefObjectId">
+    <do-manual-booking-form
+      [accounts]="accounts"
+      [taxAccounts]="taxAccounts"
+      [costCenters1]="costCenters1$ | async"
+      [costCenters2]="costCenters2$ | async"
+      [journalEntry]="selectedJournalEntry"
+      (onUpsertJournalEntry)="upsertJournalEntry($event)"
+      [isLoading]="isLoadingAccounts"
+      (onResetForm)="onResetForm()">
+    </do-manual-booking-form>
+
+    <div class="filter d-flex">
+      <do-date-types
+        (onFilter)="onFilter($event)"
+        (onChangeDateType)="onChangeDateType($event)">
+      </do-date-types>
+
+      <div class="filter-select-holder">
+        <mat-form-field class="date-types-field">
+          <mat-label>Status</mat-label>
+          <mat-select (selectionChange)="onChangeStatus($event.value)">
+            <mat-option [value]="null">Keine Auswahl</mat-option>
+            <mat-option *ngFor="let status of journalEntryStatuses" [value]="status.name">
+              {{status.name}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
     </div>
-  </div>
-  <div *ngIf="selectedRefObjectId" class="row full-height">
-    <div class="col-sm-12">
-      <do-journal-entries-grid
-        [journalEntries]="journalEntries$ | async"
-        [accountsList]="accounts"
-        (onEditJournalEntry)="handleEditJournalEntry($event)"
-        (onDeleteJournalEntry)="handleDeleteJournalEntry($event)"
-        [isLoading]="false">
-      </do-journal-entries-grid>
-    </div>
-  </div>
+
+    <do-journal-entries-grid
+      [journalEntries]="journalEntries$ | async"
+      [accountsList]="accounts"
+      [filter]="filterValues"
+      [dateType]="dateType"
+      (onEditJournalEntry)="handleEditJournalEntry($event)"
+      (onDeleteJournalEntry)="handleDeleteJournalEntry($event)"
+      [isLoading]="false">
+    </do-journal-entries-grid>
+  </ng-container>
 </div>
