@@ -10,6 +10,7 @@ export const environment = {
   production: false,
   api: {
     baseUrl,
+    accountsApi: `${apiUrl}/accounts`,
     tokensApi: `${apiUrl}/tokens`,
     usersApi: `${apiUrl}/users`,
     userRightsApi: `${apiUrl}/userRights`,
