@@ -1,4 +1,9 @@
-<table [ngClass]="{simple: simpleView}"  mat-table [dataSource]="dataSource" multiTemplateDataRows>
+<table *ngIf="this.viewMode !== 'next-schedule'"
+  mat-table
+  multiTemplateDataRows
+  [ngClass]="{simple: viewMode === 'simple'}"
+  [dataSource]="dataSource"
+>
 
   <!-- Created Column -->
   <ng-container matColumnDef="executionDateTime">
@@ -95,9 +100,12 @@
   <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
   <tr mat-row *matRowDef="let entry; columns: displayedColumns;" class="table-row">
   </tr>
-<ng-container *ngIf="!simpleView" >
+<ng-container *ngIf="viewMode !== 'simple'" >
   <tr mat-row *matRowDef="let entry; columns: ['expandedDetail']" class="example-detail-row"></tr>
 </ng-container>
 
 </table>
 <div *ngIf="showDots" class="dots">. . .</div>
+<span *ngIf="nextSchedule" class="next-schedule">
+    {{nextSchedule?.executionDateTime}} - {{nextSchedule?.$amount | currency: nextSchedule?.journalEntries[0].currency}}
+</span>
