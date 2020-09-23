@@ -152,9 +152,13 @@
 
       <ng-container matColumnDef="groupHeader">
         <td colspan="999" mat-cell *matCellDef="let groupBy">
-          <strong>
-            {{(getInfoUnit(groupBy?.informationUnitId) | async)?.fileData?.originalFileName || 'Manuelle Buchung'}}
-          </strong>
+          <ng-container *ngIf="(getInfoUnit(groupBy?.informationUnitId) | async)?.invoiceNumber">
+            <strong>#{{(getInfoUnit(groupBy?.informationUnitId) | async)?.invoiceNumber}}</strong> /
+          </ng-container>
+          <ng-container *ngIf="(getInfoUnit(groupBy?.informationUnitId) | async)?.partnerId">
+            <strong>{{getPartnerName((getInfoUnit(groupBy?.informationUnitId) | async)?.partnerId)}}</strong> /
+          </ng-container>
+          <strong>{{(getInfoUnit(groupBy?.informationUnitId) | async)?.fileData?.originalFileName || 'Manuelle Buchung'}}</strong>
         </td>
       </ng-container>
 
