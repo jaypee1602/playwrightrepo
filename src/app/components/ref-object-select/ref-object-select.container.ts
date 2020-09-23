@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
-import {RefObject} from '@app/core/models';
+import {NodeTypeIds, RefObject} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {Observable, Subject, Subscription} from 'rxjs';
 import {FormBuilder, FormGroup} from '@angular/forms';
@@ -36,6 +36,12 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
       this._formGroup = formGroup;
+    }
+  }
+
+  @Input() set filterRefObjectType(nodeType: NodeTypeIds) {
+    if (nodeType && this._refObjects && this._refObjects.length) {
+      this._refObjects = this._refObjects.filter(item => item.nodeType !== nodeType);
     }
   }
 
