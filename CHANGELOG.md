@@ -1,4 +1,88 @@
+## v0.5.0
+
+- Fixed saving `Detailerfassung` due to missing `document date`
+- Added Info units users/status filtering
+- Added confirmation modal with link to filtered `infoUnits` by user on UPV for user deletion when user's processingInformationUnits are not empty
+- Added dashboard task Manager links to filtered upv view
+- Grouping date was made selectable in booking review
+- Changed preliminaryVatReturnDate formatting
+- Grouped bookings in booking review by `infoUnit`
+- Added link for cashbook name, displayed cashbook balance, hide form for transaction creation for a cash book
+- Unused code cleanup
+- Added alphabetically sorting for partners select
+- Added edit/delete capabilities to the bookings review
+- Enable manual booking 'Save' button on editing when changing booking accounts
+- Added preview button and removed the possibility for edit/delete scheduled journal entries
+- Made `exported` journal entries not editable/deletable in the UPV
+- Fixed journal entries displaying bug
+- Make changes to the payments staff according to the backend changes
+- Added payment web form redirect
+- Fixed `refObject`’s icons type displaying
+- Admin rights is hidden on user rights management page
+- Removed possibility of manual dates selection on BuHa review page
+- Reference object is auto-selected on BuHa review page
+- Accounts in UPV are filtered by `refObject` type
+- Active `infoUnit` partner filtered from accounts list
+- Account used on one side e.g. debit or credit is not listed on the other
+- Scheduled payments list is shown in collapsed `Detailerfassung`
+- Scheduled payments creation / update buttons are disabled on invalid accounting form state
+- Journal entries form in `Detailerfassung` not resets on update
+- Added to payment UI form purpose & recipient
+- Fixed invoice number saving
+- Fixed transactions displaying on "Payment accounts balance" widget when first loading
+- Fix transactions filtering
+- Added bank connections of a partner to the UPV
+- Update booking accounts when import bank
+- Changed booking accounts requests and sorted booking accounts
+- Added updating for booking accounts when create or update partner or `cashBook`
+- Filter accounts on selection depending on the other account on credit/debit side
+- Refactored 'payment methods' component because of `cashBookAccount` and `bankAccount` could have the same id
+- Users can specify custom tax rates in the manual booking
+- Added new `infoUnit` icons
+- Accounts reset and positions merge in manual booking details are fixed
+- Confirmation and remove journal entry on `refObject` type change
+- Positions editing added to manual booking page
+- Added payments page for bank accounts
+- Disabled 'Weiter' button for filed form bugfix
+- Payment account select component integration
+- `infoUnit` form change detection update
+- Permissions update bugfix
+- Task manager widget is wired up to `infoUnits`
+- `infoUnit` form change detection fix
+- Decreased `infoUnit` status on schedule payment remove
+- Widgets position and size is persisted to api
+- Scheduled payments displaying improved
+- Added possibility to change `executionDateTime` for existing payment schedules
+- Updated option and default fields support for scheduler
+- Preliminary vat and document date added to scheduler
+- Cost centers added to scheduled payments
+- Tax accounts list added to scheduler
+- Scheduled payments api integrated
+- Prevented leaving and reloading with unsaved upv
+- Implement an actual page to review/export bookings
+- Added new mandatory field `dueDate` to `infoUnits`
+- Fixed incorrect min and max service dates displaying on manual booking on edit
+- Changed highlighting behavior on ‘Vorerfassung’ when click on 'add partner’
+- Fixed displaying bank accounts on 'permissions' page
+- Manual bookings can be edited
+- Added processing users and refactored forward functionality
+- Link user name to the "edit displayed user" page
+- Hide the bank panel in the UPV if the infoUnit was marked as paid
+- Handle displaying delete error on failed journal entry creation on UPV
+- Fixed displaying infinite loading after failed request and fixed disabled fields after reload on the ‘users-rights’ page
+- Fixed ‘partner’ panel expanding on status 200 on 'upv' page
+- Fixed number input bug when long number
+- Fixed wrong amount calculation when select custom tax and change `netto`
+- Fixed double scroll on comment modal and fixed comment dialog flickering when switch between InfoUnits
+- Fixed displaying accounts when navigate from another page and fixed loading view on ‘buha-review’ page
+- Fixed multiple view after click on first selected infoUnit after multiple selection with including first selected infoUnit
+- Refactored creditor/debtor staff according backend changes
+- Switched to batch reference update
+- Highlight category field when we don’t have partners and selected category on “add partner” button click +
+- Disabled field USt-Betrag if "keine" is selected
+
 ## v0.4.3
+
 - Fixed saving for first selected by default infoUnit
 - */pay-info-unit* page is changed (layout view, payment API, code structure)
 - cost centres is changed (added saving cost centres to InfoUnit)
