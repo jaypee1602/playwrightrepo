@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {MatSort, MatTableDataSource} from '@angular/material';
-import {JournalEntry, JournalEntryStatus, RefObject, DateTypes} from '@app/core/models';
+import {JournalEntry, JournalEntryStatus, RefObject, DateTypes, Partner} from '@app/core/models';
 import {UtilsService} from '@app/core/services';
 import {Subscription} from 'rxjs';
 import {getBookingAccounts, getInfoUnitById} from '@app/core/entities';
@@ -29,6 +29,7 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
   private subscription: Subscription = new Subscription();
 
   @Input() refObjects: RefObject[];
+  @Input() partners: Partner[];
 
   @Input() set journalEntries(group: {date: string, journalEntries: JournalEntry[], type: DateTypes}) {
     this._journalEntries = group && group.journalEntries;
@@ -100,6 +101,10 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
 
   getInfoUnit(id) {
     return this.store.select(getInfoUnitById, id);
+  }
+
+  getPartnerName(id) {
+    return this.utilsService.getPartnerName(id, this.partners);
   }
 
   isGroup(index, item) {
