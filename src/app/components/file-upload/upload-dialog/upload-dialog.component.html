@@ -26,9 +26,9 @@
       [displayCashBooks]="true"
       (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
       [disabled]="!(paid && !!selectedRefObject)"
-    ></do-payment-method-select-container>
+      [limitByRefObject]="selectedRefObject?.id">
+    </do-payment-method-select-container>
   </div>
-
 
   <div class="upload-block">
     <button mat-raised-button color="primary" (click)="fileInput.click()">
