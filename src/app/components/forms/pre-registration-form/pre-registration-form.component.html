@@ -65,7 +65,8 @@
         (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
         [displayCashBooks]="true"
         [formGroup]="formGroup"
-        [disabled]="!formGroup.controls.paid.value">
+        [disabled]="!formGroup.controls.paid.value"
+        [limitByRefObject]="formGroup.controls.refObjectId.value">
       </do-payment-method-select-container>
     </div>
   </div>

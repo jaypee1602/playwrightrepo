@@ -17,6 +17,7 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
   isLoading$: Observable<boolean>;
   _formGroup: FormGroup;
   _refObjects: RefObject[] = [];
+  nodeType: NodeTypeIds;
 
   private subscription: Subscription = new Subscription();
   private storedRefObjectKey = 'lastUsedRefObjectId';
@@ -40,9 +41,8 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
   }
 
   @Input() set filterRefObjectType(nodeType: NodeTypeIds) {
-    if (nodeType && this._refObjects && this._refObjects.length) {
-      this._refObjects = this._refObjects.filter(item => item.nodeType !== nodeType);
-    }
+    this.nodeType = nodeType;
+    this.filterRefObjectsByType();
   }
 
   constructor(
@@ -53,6 +53,7 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
     const refObjectsSubscription = this.store.select(getRefObjectsAll)
       .subscribe(refObjects => {
         this._refObjects = refObjects;
+        this.filterRefObjectsByType();
         this.tryToDetectLastSelected();
       });
 
@@ -69,6 +70,12 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.subscription.unsubscribe();
+  }
+
+  filterRefObjectsByType() {
+    if (this.nodeType && this._refObjects && this._refObjects.length) {
+      this._refObjects = this._refObjects.filter(item => item.nodeType !== this.nodeType);
+    }
   }
 
   handleSelectRefObject(event) {
