@@ -1,4 +1,4 @@
-<ng-container *ngIf="dataSource?.filteredData.length">
+<ng-container *ngIf="checkFilteredTable()">
   <h5 class="table-heading">{{headingDate}}</h5>
 
   <div class="table-component">
@@ -164,7 +164,7 @@
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
       <tr mat-row *matRowDef="let row; columns: displayedColumns" [hidden]="row.isGroupBy"></tr>
-      <tr mat-row *matRowDef="let row; columns: ['groupHeader']; when: isGroup"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['groupHeader']" [hidden]="!isGroup(row)"></tr>
     </table>
     <div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length">
       No Records Found!
