@@ -1,8 +1,8 @@
 import {Component, EventEmitter, OnInit, Output, OnDestroy} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import * as actions from './task-manager.actions';
-import {getInfoUnits, getInfoUnitsIsLoading} from './task-manager.selectors';
+import * as actions from '../dashboard.actions';
+import {getInfoUnits, getInfoUnitsIsLoading} from '../dashboard.selectors';
 import {Observable, Subscription} from 'rxjs';
 import {InformationUnit} from '@app/core/models';
 import {routesList, TASK_STATUSES} from '@app/constants';

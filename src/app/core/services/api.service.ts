@@ -181,6 +181,16 @@ export class ApiService {
     return combineLatest<UserRights[]>(requests);
   }
 
+  getBatchTotalAmountAccounts(refObjectIds) {
+    const ids = [...refObjectIds].map(refObjectId => this.getTotalAmountAccounts(refObjectId));
+    return zip(...ids);
+  }
+
+  getTotalAmountAccounts(refObjectId) {
+    return this.http.get(environment.api.refObjectsApi + '/' + refObjectId + '/accounts/amounts')
+      .pipe(map((data: any) => data.amountCalculations));
+  }
+
   updateBatchUsersRights(usersRights: UserRights[]): Observable<UserRights[]> {
     return this.http.put<{usersRights: UserRights[]}>(environment.api.userRightsApi, usersRights)
       .pipe(

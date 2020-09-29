@@ -13,6 +13,8 @@ import {scrollBehaviourDragImageTranslateOverride} from 'mobile-drag-drop/scroll
 import {NotificationService} from '@app/core/services';
 import * as UserActions from '@app/core/store/user/user.actions';
 import {getUserSettingsIsLoading, getUserSettings} from '@app/core/store/user/user.selectors';
+import {distinctUntilChanged} from 'rxjs/operators';
+import * as actions from '@app/features/dashboard/dashboard.actions';
 
 declare interface WidgetDescriptor {
   type: string;
@@ -39,6 +41,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
     {width: 1, type: 'organigram'},
     {width: 2, type: 'overviewChart'},
     {width: 1, type: 'paymentAccountsSum'},
+    {width: 1, type: 'creditorsWidget'},
+    {width: 1, type: 'debtorsWidget'},
     {width: 1, type: 'openPositions'},
     {width: 1, type: 'guv'},
     {width: 1, type: 'bankBalance'},
@@ -67,10 +71,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.refObject$ = this.store.select(getRefObjectsTree);
     this.userSettingsIsLoading$ = this.store.select(getUserSettingsIsLoading);
 
-    const refObjectSubscription = this.store.select(getRefObjectsAll).subscribe(refList => {
-      this.refObjects = refList;
-      this.showGraph();
-    });
+    // compare with distinctUntilChanged to avoid double requests
+    const refObjectSubscription = this.store.select(getRefObjectsAll)
+      .pipe(distinctUntilChanged((prev, curr) => prev.length === curr.length))
+      .subscribe(refList => {
+        this.refObjects = refList;
+        this.showGraph();
+        this.batchTotalAmountAccounts(this.refObjects);
+      });
     const settingsSubscription = this.store.select(getUserSettings).subscribe(userSettings => {
       if (!userSettings) {
         return;
@@ -105,6 +113,12 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
   }
 
+  batchTotalAmountAccounts(refObjects) {
+    if (refObjects && refObjects.length) {
+      const refObjectIds = refObjects.map(item => item.id);
+      this.store.dispatch(actions.BatchTotalAmountAccounts({refObjectIds}));
+    }
+  }
 
   saveLayout() {
     this.animationEnds = true;
