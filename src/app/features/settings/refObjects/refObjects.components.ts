@@ -64,9 +64,9 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    const formSubscription = this.formGroup.valueChanges.subscribe(value => {
+    const formSubscription = this.formGroup.valueChanges.subscribe(() => {
       if (this.formGroup.dirty) {
-        this.getFormsDiff(value);
+        this.getFormsDiff(this.formGroup.getRawValue());
       }
     });
     this.subscription.add(formSubscription);
@@ -149,7 +149,7 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
       });
       this.getRefObjectGroup(index).controls.nodeType.disable();
     });
-    this.initForm$.next(this.formGroup.value);
+    this.initForm$.next(this.formGroup.getRawValue());
   }
 
   setValidators(nodeType, index) {

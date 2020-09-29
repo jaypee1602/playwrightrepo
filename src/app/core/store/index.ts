@@ -15,7 +15,7 @@ import * as accounting from '@app/features/accounting';
 import * as infoUnitComments from '@app/components/infoUnit/info-unit-comment';
 import * as payments from '@app/features/settings/payments';
 import * as bankAccounting from '@app/features/bank-accounting';
-import * as taskManager from '@app/features/dashboard/task-manager';
+import * as dashboard from '@app/features/dashboard';
 import {EntityState, EntityReducer, EntityEffects} from '@app/core/entities';
 
 export interface State {
@@ -28,7 +28,7 @@ export interface State {
   infoUnitComments: infoUnitComments.InfoUnitCommentsState;
   payments: payments.PaymentsState;
   bankAccounting: bankAccounting.BankAccountingState;
-  taskManager: taskManager.TaskManagerState;
+  dashboard: dashboard.DashboardState;
 }
 
 export const reducers: ActionReducerMap<State> = {
@@ -41,7 +41,7 @@ export const reducers: ActionReducerMap<State> = {
   payments: payments.reducer,
   bankAccounting: bankAccounting.reducer,
   infoUnitComments: infoUnitComments.reducer,
-  taskManager: taskManager.reducer,
+  dashboard: dashboard.reducer,
 };
 
 // console.log all actions
@@ -69,5 +69,5 @@ export const effects = [
   infoUnitComments.InfoUnitCommentsEffects,
   payments.PaymentsEffects,
   bankAccounting.BankAccountingEffects,
-  taskManager.TaskManagerEffects
+  dashboard.DashboardEffects
 ];

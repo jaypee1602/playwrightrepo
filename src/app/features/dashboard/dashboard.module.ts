@@ -30,7 +30,8 @@ import {ButtonModule} from '@app/components/button/button.module';
 import {ResizableModule} from 'angular-resizable-element';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {NotificationModule} from '@app/components/notification/notification.module';
-import { PaymentAccountsSumComponent } from './payment-accounts-sum/payment-accounts-sum.component';
+import {PaymentAccountsSumComponent} from './payment-accounts-sum/payment-accounts-sum.component';
+import {PartnersWidgetComponent} from './partners-widget/partners-widget.component';
 
 @NgModule({
   declarations: [
@@ -45,7 +46,8 @@ import { PaymentAccountsSumComponent } from './payment-accounts-sum/payment-acco
     LiquidityComponent,
     TaskManagerComponent,
     WidgetsSelectorComponent,
-    PaymentAccountsSumComponent
+    PaymentAccountsSumComponent,
+    PartnersWidgetComponent
   ],
   imports: [
     CommonModule,

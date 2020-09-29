@@ -9,6 +9,8 @@
   <do-transactions-widget *ngSwitchCase="'transactionsWidget'"
                           (onRemoveWidget)="onRemoveWidget.emit()"></do-transactions-widget>
   <do-liquidity *ngSwitchCase="'liquidity'" (onRemoveWidget)="onRemoveWidget.emit()"></do-liquidity>
+  <do-partners-widget *ngSwitchCase="'creditorsWidget'" [partnerType]="partnerType.creditor" (onRemoveWidget)="onRemoveWidget.emit()"></do-partners-widget>
+  <do-partners-widget *ngSwitchCase="'debtorsWidget'" [partnerType]="partnerType.debtor" (onRemoveWidget)="onRemoveWidget.emit()"></do-partners-widget>
   <div *ngSwitchDefault>Type is not supported</div>
   <ng-content></ng-content>
 </div>
