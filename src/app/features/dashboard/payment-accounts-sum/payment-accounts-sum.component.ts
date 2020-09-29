@@ -23,7 +23,7 @@ export class PaymentAccountsSumComponent implements OnInit, OnDestroy {
   public paymentAccountsSumArray: PaymentAccountsSum[];
   public routesList: any;
 
-  @Output() removeWidget = new EventEmitter();
+  @Output() onRemoveWidget = new EventEmitter();
 
   constructor(private store: Store<State>) {
     this.routesList = routesList;
