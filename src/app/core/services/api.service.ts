@@ -188,7 +188,7 @@ export class ApiService {
 
   getTotalAmountAccounts(refObjectId) {
     return this.http.get(environment.api.refObjectsApi + '/' + refObjectId + '/accounts/amounts')
-      .pipe(map((data: any) => data.amountCalculations));
+      .pipe(map((data: any) => ({refObjectId, amountCalculations: data.amountCalculations})));
   }
 
   updateBatchUsersRights(usersRights: UserRights[]): Observable<UserRights[]> {

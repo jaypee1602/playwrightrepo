@@ -1,9 +1,9 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Observable, Subscription} from 'rxjs';
-import {RefObject, UserSettings} from '@app/core/models';
+import {UserSettings} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {getRefObjectsAll, getRefObjectsTree} from '@app/core/entities';
+import {getRefObjectsAll} from '@app/core/entities';
 import {DndDropEvent} from 'ngx-drag-drop';
 import {ResizeEvent} from 'angular-resizable-element';
 
@@ -29,9 +29,7 @@ declare interface WidgetDescriptor {
 })
 export class DashboardComponent implements OnInit, OnDestroy {
 
-  refObject$: Observable<RefObject>;
   userSettingsIsLoading$: Observable<boolean>;
-  chartData: any;
   refObjects: any;
 
   widgetsList: WidgetDescriptor[] = [];
@@ -68,15 +66,13 @@ export class DashboardComponent implements OnInit, OnDestroy {
     private store: Store<State>,
     private notificationService: NotificationService
   ) {
-    this.refObject$ = this.store.select(getRefObjectsTree);
     this.userSettingsIsLoading$ = this.store.select(getUserSettingsIsLoading);
 
-    // compare with distinctUntilChanged to avoid double requests
-    const refObjectSubscription = this.store.select(getRefObjectsAll)
+    // compare with distinctUntilChanged to avoid double calls
+    const refObjectsSubscription = this.store.select(getRefObjectsAll)
       .pipe(distinctUntilChanged((prev, curr) => prev.length === curr.length))
-      .subscribe(refList => {
-        this.refObjects = refList;
-        this.showGraph();
+      .subscribe(refObjects => {
+        this.refObjects = refObjects;
         this.batchTotalAmountAccounts(this.refObjects);
       });
     const settingsSubscription = this.store.select(getUserSettings).subscribe(userSettings => {
@@ -95,7 +91,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.store.dispatch(UserActions.UserSettingsLoad({}));
 
     this.subscription
-      .add(refObjectSubscription)
+      .add(refObjectsSubscription)
       .add(settingsSubscription);
 
 
@@ -131,42 +127,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     setTimeout(() => this.animationEnds = false, 1000);
   }
 
-  getLinks(refObject) {
-    return refObject.childrenIds.map(item => (
-      {
-        id: 'id' + refObject.id + item,
-        source: '' + refObject.id,
-        target: '' + item,
-      }
-    ));
-  }
-
-  getNodes(refObject) {
-    return ({
-      id: `${refObject.id}`,
-      label: refObject.name || `${refObject.firstName} ${refObject.lastName ? refObject.lastName : ''}`,
-      type: refObject.nodeType
-    });
-  }
-
   ngOnInit() {
-  }
-
-  showGraph() {
-    let links = [];
-    const nodes = [];
-
-    this.refObjects.forEach((refObject: any) => {
-      nodes.push(this.getNodes(refObject));
-      if (refObject.childrenIds && refObject.childrenIds.length) {
-        links = [...links, ...this.getLinks(refObject)];
-      }
-    });
-
-    this.chartData = {
-      nodes,
-      links
-    };
   }
 
   private calculateDifference(event: ResizeEvent): number {
