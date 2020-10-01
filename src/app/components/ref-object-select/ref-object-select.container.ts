@@ -7,6 +7,7 @@ import {FloatLabelType} from '@angular/material';
 import {getRefObjectsAll, getRefObjectsLoading} from '@app/core/entities';
 import {RefObjectsState} from '@app/core/entities/refObjects';
 import {StoreService} from '@app/core/services';
+import {distinctUntilChanged} from 'rxjs/operators';
 
 @Component({
   selector: 'do-ref-object-select-container',
@@ -50,7 +51,9 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
     private storeService: StoreService,
     private fb: FormBuilder
   ) {
+    // compare with distinctUntilChanged to avoid double calls
     const refObjectsSubscription = this.store.select(getRefObjectsAll)
+      .pipe(distinctUntilChanged((prev, curr) => prev.length === curr.length))
       .subscribe(refObjects => {
         this._refObjects = refObjects;
         this.filterRefObjectsByType();
