@@ -24,6 +24,8 @@ import {
   UserSettings,
   CostCentersData,
   Payment,
+  TotalsDescriptor,
+  AccountTotalsDescriptor,
   PaymentAccount
 } from '@app/core/models';
 
@@ -341,12 +343,13 @@ export class ApiService {
     if (endDate) {
       params = params.set('endDate', endDate);
     }
-    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem/getAmounts`, {params}).pipe(
-      map((data: { totalAmounts: {[key: string]: number }}) => data)
+    params = params.set('provideMonthAmounts', 'true');
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accounts/amounts`, {params}).pipe(
+      map((data: { amountCalculations: AccountTotalsDescriptor[] }) => data.amountCalculations)
     );
   }
 
-  getBalanceSheetItemsAmounts(refObjectId: number, startDate?: string, endDate?: string) {
+  getAccountCategoriesAmounts(refObjectId: number, startDate?: string, endDate?: string) {
     let params = new HttpParams();
     if (startDate) {
       params = params.set('startDate', startDate);
@@ -354,8 +357,23 @@ export class ApiService {
     if (endDate) {
       params = params.set('endDate', endDate);
     }
-    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem/balanceSheetItems/getAmounts`, {params}).pipe(
-      map((data: { totalAmounts: {[key: string]: number }}) => data)
+    params = params.set('provideMonthAmounts', 'true');
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountCategories/amounts`, {params}).pipe(
+      map((data: { amountCalculations: TotalsDescriptor[] }) => data.amountCalculations)
+    );
+  }
+
+  getGuvAmounts(refObjectId: number, startDate?: string, endDate?: string) {
+    let params = new HttpParams();
+    if (startDate) {
+      params = params.set('startDate', startDate);
+    }
+    if (endDate) {
+      params = params.set('endDate', endDate);
+    }
+    params = params.set('provideMonthAmounts', 'true');
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountCategories/guvAmounts`, {params}).pipe(
+      map((data: { amountCalculation: TotalsDescriptor }) => data.amountCalculation)
     );
   }
 

@@ -115,9 +115,9 @@ function tree(entities, id) {
 export const getAccountsTotalsLoading = createSelector(getRefObjectsState, state => state.accountsTotalsLoading);
 export const getBalanceSheetItemsLoading = createSelector(getRefObjectsState, state => state.balanceSheetItemsTotalsLoading);
 export const getAccountTotals = createSelector(getRefObjectsState, state => state.accountTotals);
-export const getBalanceSheetTotals = createSelector(getRefObjectsState, state => state.balanceSheetTotals);
+export const getBalanceSheetTotals = createSelector(getRefObjectsState, state => state.accountCategories);
 export const getBalanceSheetTotalsByRefObjectId = createSelector(getBalanceSheetTotals,
-  (balanceSheetTotals, id) => balanceSheetTotals[id] ? balanceSheetTotals[id] : null
+  (accountCategories, id) => accountCategories[id] ? accountCategories[id] : null
 );
 export const getAccountTotalsByRefObjectId = createSelector(getAccountTotals,
   (accountTotals, id) => accountTotals[id] ? accountTotals[id] : null

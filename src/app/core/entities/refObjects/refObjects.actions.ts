@@ -1,5 +1,5 @@
 import {createAction, props} from '@ngrx/store';
-import {Account, RefObject} from '@app/core/models';
+import { Account, RefObject, TotalsDescriptor, AccountTotalsDescriptor } from '@app/core/models';
 
 export const RefObjLoad = createAction(
   '[RefObjects API] Load RefObjects'
@@ -113,6 +113,21 @@ export const loadCommonAccountsFail = createAction(
   props<{ error: any }>()
 );
 
+export const loadGuvAccounts = createAction(
+  '[RefObjects API] Fetch Guv Accounts Totals',
+  props<{ refObjectId: number, startDate: string; endDate: string; }>()
+);
+
+export const loadGuvAccountsSuccess = createAction(
+  '[RefObjects API] Fetch Guv Accounts Totals Successfully',
+  props<{ refObjectId: number, startDate: string; endDate: string; totals: TotalsDescriptor }>()
+);
+
+export const loadGuvAccountsFail = createAction(
+  '[RefObjects API] Fetch Guv Accounts Totals Failed',
+  props<{ error: any }>()
+);
+
 export const loadBookingAccountsTotals = createAction(
   '[RefObjects API] Fetch Booking Accounts Totals',
   props<{ refObjectId: number, startDate: string; endDate: string; }>()
@@ -120,7 +135,7 @@ export const loadBookingAccountsTotals = createAction(
 
 export const loadBookingAccountsTotalsSuccess = createAction(
   '[RefObjects API] Fetch Booking Accounts Totals Successfully',
-  props<{ refObjectId: number, startDate: string; endDate: string; totals: {[key: string]: number}  }>()
+  props<{ refObjectId: number, startDate: string; endDate: string; totals: AccountTotalsDescriptor[]  }>()
 );
 
 export const loadBookingAccountsTotalsFail = createAction(
@@ -128,18 +143,18 @@ export const loadBookingAccountsTotalsFail = createAction(
   props<{ error: any }>()
 );
 
-export const loadBalanceSheetsItemsTotals = createAction(
-  '[RefObjects API] Fetch Balance Sheet Items Totals',
+export const loadAccountCategories = createAction(
+  '[RefObjects API] Fetch Account Categories',
   props<{ refObjectId: number, startDate: string; endDate: string; }>()
 );
 
-export const loadBalanceSheetsItemsTotalsSuccess = createAction(
-  '[RefObjects API] Fetch Balance Sheet Items Totals Successfully',
-  props<{ refObjectId: number, startDate: string; endDate: string; totals: {[key: string]: number}  }>()
+export const loadAccountCategoriesSuccess = createAction(
+  '[RefObjects API] Fetch Account Categories Successfully',
+  props<{ refObjectId: number, startDate: string; endDate: string; totals: TotalsDescriptor[]  }>()
 );
 
-export const loadBalanceSheetsItemsTotalsFail = createAction(
-  '[RefObjects API] Fetch Balance Sheet Items Totals Failed',
+export const loadAccountCategoriesFail = createAction(
+  '[RefObjects API] Fetch Account Categories Failed',
   props<{ error: any }>()
 );
 
@@ -175,7 +190,10 @@ export const RefObjActions = {
   loadBookingAccountsTotals,
   loadBookingAccountsTotalsSuccess,
   loadBookingAccountsTotalsFail,
-  loadBalanceSheetsItemsTotals,
-  loadBalanceSheetsItemsTotalsSuccess,
-  loadBalanceSheetsItemsTotalsFail
+  loadAccountCategories,
+  loadAccountCategoriesSuccess,
+  loadAccountCategoriesFail,
+  loadGuvAccounts,
+  loadGuvAccountsSuccess,
+  loadGuvAccountsFail
 };
