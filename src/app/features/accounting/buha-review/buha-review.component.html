@@ -1,4 +1,4 @@
-<div class="column-head">
+<div class="column-head" *ngIf="!isLoading" >
   <h4>BuHa review</h4>
 </div>
 <div class="column-body has-table">
@@ -26,12 +26,25 @@
       <div class="row">
         <div class="col-sm-12">
           <h5>Balance sheet items totals</h5>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-3 no-right-padding">
+          <do-buha-review-categories-tree
+            (displayedCategoriesListChange)="displayedAccountCategories = $event"
+            [accountCategories]="accountCategories[selectedRefObjectId]"
+          >
+          </do-buha-review-categories-tree>
+        </div>
+        <div class="col-sm-9 no-left-padding">
           <do-buha-review-grid
+            hideNames="true"
             class="table-component"
-            [totals]="balanceSheetTotals[selectedRefObjectId]"
+            [totals]="displayedAccountCategories"
             [datesList]="datesList"
           >
           </do-buha-review-grid>
+
         </div>
       </div>
     </ng-container>

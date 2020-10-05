@@ -19,12 +19,12 @@
         </div>
       </th>
       <td mat-cell *matCellDef="let element">
-        <ng-container *ngIf="element[item.key]">
+        <ng-container *ngIf="element[item.monthKey]">
           <a class="link" routerLink="/accounting/{{routesList.bookingsReview}}" [queryParams]="{date: item.startDate.slice(0, -3)}">
-            {{(element[item.key] | customcurrency: 'EUR')}}
+            {{(element[item.monthKey] | customcurrency: 'EUR')}}
           </a>
         </ng-container>
-        <ng-container *ngIf="!element[item.key]">
+        <ng-container *ngIf="!element[item.monthKey]">
           0
         </ng-container>
       </td>

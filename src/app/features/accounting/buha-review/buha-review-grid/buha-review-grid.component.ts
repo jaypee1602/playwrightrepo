@@ -1,14 +1,14 @@
 import {Component, Input, OnInit, ViewChild} from '@angular/core';
-import {TotalsDescriptor} from '@app/core/models';
+import {TotalsDescriptor, AccountTotalsDescriptor} from '@app/core/models';
 import {MatSort, MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
-import {Dictionary} from '@ngrx/entity';
 import {routesList} from '@app/constants';
 
 declare interface DateListItem {
   startDate: string;
   endDate: string;
   timeUnit: string;
+  monthKey: string;
   endDateDayOnly: string;
   key: string;
 }
@@ -23,34 +23,36 @@ export class BuhaReviewGridComponent implements OnInit {
   dataSource: any;
   displayedColumns: string[];
   selectedRowIndex = -1;
-  valuesList: Array<{[key: string]: number | string; name: string}> = [];
+  valuesList: Array<{ [key: string]: number | string; name: string }> = [];
 
   _datesList: DateListItem[];
-  private _totals: Dictionary<TotalsDescriptor>;
+  private _totals: Array<AccountTotalsDescriptor | TotalsDescriptor>;
 
   routesList = routesList;
 
-  @Input() set totals(totals: Dictionary<TotalsDescriptor>) {
+  @Input() hideNames = false;
+
+  @Input() set totals(totals: Array<AccountTotalsDescriptor | TotalsDescriptor>) {
     if (totals) {
       this.valuesList = [];
       this._totals = totals;
-      this.proccessTotals();
+      this.processTotals();
     }
   }
 
-  @Input() set datesList(list: Array<{startDate: string, endDate: string}>) {
+  @Input() set datesList(list: Array<{startDate: string, monthKey: string; endDate: string}>) {
     if (list) {
-      const mapedList = list.map(item => {
+      const mappedList = list.map(item => {
         return {
           ...item,
           key: item.startDate + item.endDate
         } as DateListItem;
       });
-      const keysList = mapedList.map(item => item.key);
+      const keysList = mappedList.map(item => item.key);
 
-      this._datesList = mapedList;
-      this.displayedColumns = ['name', ...keysList];
-      this.proccessTotals();
+      this._datesList = mappedList;
+      this.displayedColumns = this.hideNames ? [...keysList] : ['name', ...keysList];
+      this.processTotals();
     }
   }
 
@@ -64,24 +66,19 @@ export class BuhaReviewGridComponent implements OnInit {
   ngOnInit() {
   }
 
-  private proccessTotals(totals = this._totals) {
+  private processTotals(totals = this._totals) {
     if (totals && this._datesList) {
       this._datesList.forEach(listItem => {
-        if (totals[listItem.key]) {
-          const { value } = totals[listItem.key];
-          const totalsNames = Object.keys(value);
-
-          totalsNames.forEach(name => {
-            const index = this.valuesList.findIndex(element => element.name === name);
-            const targetObject = index > -1 ? { ...this.valuesList[index] } : { name };
-            targetObject[listItem.key] = value[name];
-            if (index > -1) {
-              this.valuesList[index] = targetObject;
-            } else {
-              this.valuesList.push(targetObject);
-            }
-          });
-        }
+        totals.forEach(total => {
+          const index = this.valuesList.findIndex(element => element.name === total.displayName);
+          const targetObject = index > -1 ? { ...this.valuesList[index] } : { name: total.displayName };
+          targetObject[listItem.monthKey] = total.monthlyAmounts[listItem.monthKey];
+          if (index > -1) {
+            this.valuesList[index] = targetObject;
+          } else {
+            this.valuesList.push(targetObject);
+          }
+        });
       });
       this.initTable(this.valuesList);
     }

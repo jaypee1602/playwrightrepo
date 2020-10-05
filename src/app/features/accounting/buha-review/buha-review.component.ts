@@ -4,7 +4,7 @@ import {State} from '@app/core/store';
 import {combineLatest, Subscription} from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 import {UtilsService} from '@app/core/services';
-import {TotalsDescriptor, Account} from '@app/core/models';
+import {TotalsDescriptor, Account, AccountTotalsDescriptor} from '@app/core/models';
 import {Dictionary} from '@ngrx/entity';
 import { RRule } from 'rrule';
 
@@ -16,7 +16,6 @@ import {
   getBalanceSheetTotalsByRefObjectId,
   getBookingAccounts
 } from '@app/core/entities';
-
 @Component({
   selector: 'do-buha-review',
   templateUrl: './buha-review.component.html',
@@ -24,10 +23,12 @@ import {
 })
 export class BuhaReviewComponent implements OnInit, OnDestroy {
 
-  balanceSheetTotals: Dictionary<Dictionary<TotalsDescriptor>> = {};
-  accountTotals: Dictionary<Dictionary<TotalsDescriptor>> = {};
+  displayedAccountCategories: Array<TotalsDescriptor>;
+  accountCategories: Dictionary<Array<TotalsDescriptor>> = {};
+  accountTotals: Dictionary<Array<AccountTotalsDescriptor>> = {};
   bookingAccounts: Dictionary<Account[]> = {};
-  datesList: Array<{ startDate: string; endDate: string; }> = [];
+  datesList: Array<{ startDate: string; endDate: string; monthKey: string; }> = [];
+  datesRange: { startDate: string; endDate: string; } = { startDate: null, endDate: null };
 
   isLoading: boolean;
   selectedRefObjectId: number;
@@ -55,19 +56,26 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
   // from beginning of a year until the current month
   createDatesList() {
     const today = this.utilsService.today();
+    const startOfTheYear = this.utilsService.startOfYear();
+
+    this.datesRange.startDate = this.utilsService.dateToString(startOfTheYear);
+    this.datesRange.endDate = this.utilsService.dateToString(today);
+
     const ruleObject: any = {
       freq: RRule.MONTHLY,
       bymonthday: -1,
       interval: 1,
-      dtstart: this.utilsService.startOfYear(),
+      dtstart: startOfTheYear,
       until: today
     };
 
     const rule = new RRule(ruleObject);
     const datesArray = rule.all().map(date => {
-      const startDate = this.utilsService.dateToString(date);
+      const dateString = this.utilsService.dateToString(date);
+      const startDate = dateString;
       const endDate = this.utilsService.dateToString(this.utilsService.dateToEndOfMonth(date));
-      return { startDate, endDate };
+      const monthKey = this.utilsService.dateOnlyStringToYearAndMonth(dateString);
+      return { startDate, endDate, monthKey };
     });
 
     datesArray[datesArray.length - 1].endDate = this.utilsService.dateToString(today);
@@ -77,14 +85,10 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
   }
 
   fetchTotalsForDateList() {
-    const refObjectId = this.selectedRefObjectId;
+    const queueObject = { ...this.datesRange, refObjectId: this.selectedRefObjectId };
 
-    this.datesList.forEach(item => {
-      const queueObject = { ...item, refObjectId };
-
-      this.store.dispatch(RefObjActions.loadBookingAccountsTotals(queueObject));
-      this.store.dispatch(RefObjActions.loadBalanceSheetsItemsTotals(queueObject));
-    });
+    this.store.dispatch(RefObjActions.loadBookingAccountsTotals(queueObject));
+    this.store.dispatch(RefObjActions.loadAccountCategories(queueObject));
   }
 
   handleSelectRefObject(refObjectId) {
@@ -105,7 +109,7 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
       const balanceTotalsSubscription = this.store.select(getBalanceSheetTotalsByRefObjectId, refObjectId)
         .pipe(filter(x => !!x))
         .subscribe(data => {
-          this.balanceSheetTotals[refObjectId] = data;
+          this.accountCategories[refObjectId] = data.map(item => ({...item, displayName: item.categoryName}));
         });
 
       const bookingAccountsSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
@@ -114,29 +118,17 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
       const accountsTotalsSubscription = this.store.select(getAccountTotalsByRefObjectId, refObjectId)
         .pipe(filter(x => !!x))
         .subscribe(data => {
-          const evaluatedTotals = {};
-          const keys = Object.keys(data);
           const refObjAccounts = this.bookingAccounts[refObjectId];
-
-          keys.forEach(key => {
-            const current = {...data[key]};
-            const newValue = {};
-            // mapping account names instead of numbers
-            Object.keys(current.value).forEach(valueKey => {
-              const foundAccount = refObjAccounts.find(account => account.accountNumber === +valueKey);
-              newValue[foundAccount ? foundAccount.name : valueKey] = current.value[valueKey];
-            });
-
-            current.value = newValue;
-            evaluatedTotals[key] = current;
+          this.accountTotals[refObjectId] = data.map((total: TotalsDescriptor) => {
+            const foundAccount = refObjAccounts.find(account => account.accountNumber === total.accountNumber);
+            return { ...total, displayName: foundAccount ? foundAccount.name : total.accountNumber + ''};
           });
-          this.accountTotals[refObjectId] = evaluatedTotals;
         });
 
       this.subscription
-        .add(balanceTotalsSubscription)
         .add(bookingAccountsSubscription)
-        .add(accountsTotalsSubscription);
+        .add(accountsTotalsSubscription)
+        .add(balanceTotalsSubscription);
     }
   }
 

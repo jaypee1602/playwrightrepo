@@ -20,11 +20,13 @@ import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {PipesModule} from '@app/core/pipes/pipes.module';
 import {DirectivesModule} from '@app/core/directives/directives.module';
 import {RouterModule} from '@angular/router';
-
+import {BuhaReviewCategoriesTreeComponent} from './buha-review-categories-tree/buha-review-categories-tree.component';
+import {TreeModule} from 'o-ngx-tree';
 @NgModule({
   declarations: [
     BuhaReviewComponent,
-    BuhaReviewGridComponent
+    BuhaReviewGridComponent,
+    BuhaReviewCategoriesTreeComponent
   ],
   imports: [
     CommonModule,
@@ -44,6 +46,7 @@ import {RouterModule} from '@angular/router';
     MatNativeDateModule,
     PipesModule,
     CardViewModule,
+    TreeModule,
     DirectivesModule
   ],
   exports: [BuhaReviewComponent]
