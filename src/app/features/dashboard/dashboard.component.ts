@@ -43,7 +43,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
     {width: 1, type: 'debtorsWidget'},
     {width: 1, type: 'openPositions'},
     {width: 1, type: 'guv'},
-    {width: 1, type: 'bankBalance'},
     {width: 1, type: 'transactionsWidget'},
     {width: 1, type: 'liquidity'},
   ];
