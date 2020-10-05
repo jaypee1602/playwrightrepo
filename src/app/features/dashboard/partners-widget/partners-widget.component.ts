@@ -2,8 +2,11 @@ import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angula
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Subscription} from 'rxjs';
-import {PartnerType, RefObject} from '@app/core/models';
+import {distinctUntilChanged} from 'rxjs/operators';
 import {getCreditorsTotalAmount, getDebtorsTotalAmount} from '../dashboard.selectors';
+import {getRefObjectsAll} from '@app/core/entities';
+import {UtilsService} from '@app/core/services';
+import {PartnerType, RefObject} from '@app/core/models';
 
 @Component({
   selector: 'do-partners-widget',
@@ -13,7 +16,7 @@ import {getCreditorsTotalAmount, getDebtorsTotalAmount} from '../dashboard.selec
 export class PartnersWidgetComponent implements OnInit, OnDestroy {
 
   refObjects: RefObject[];
-  totalAmountAccounts = [];
+  totalAmountAccounts: {refObjectId: number, amountCalculations: any[]}[] = [];
   title: string;
 
   private subscription: Subscription = new Subscription();
@@ -29,19 +32,28 @@ export class PartnersWidgetComponent implements OnInit, OnDestroy {
         this.totalAmountAccounts = debtorAccounts;
       });
       this.subscription.add(debtorsSubscription);
-      this.title = 'Debtors widget';
     }
-    this.title = type === PartnerType.creditor ? 'Creditors widget' : 'Debtors widget';
+    this.title = type === PartnerType.creditor ? 'Kreditoren' : 'Debitoren';
   }
 
   @Output() onRemoveWidget = new EventEmitter();
 
   constructor(
-    private store: Store<State>
+    private store: Store<State>,
+    private utilsService: UtilsService
   ) {
   }
 
+  getRefObjectName(id) {
+    return this.utilsService.getRefObjectName(id, this.refObjects);
+  }
+
   ngOnInit() {
+    // compare with distinctUntilChanged to avoid double calls
+    const refObjectsSubscription = this.store.select(getRefObjectsAll)
+      .pipe(distinctUntilChanged((prev, curr) => prev.length === curr.length))
+      .subscribe(refObjects => this.refObjects = refObjects);
+    this.subscription.add(refObjectsSubscription);
   }
 
   ngOnDestroy() {

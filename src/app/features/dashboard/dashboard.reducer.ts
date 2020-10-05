@@ -20,9 +20,7 @@ const dashboardReducer = createReducer(
   on(actions.loadInformationUnitsSuccess, (state, {infoUnits}) => ({...state, infoUnits, isLoadingInfoUnits: false})),
   on(actions.loadInformationUnitsFail, state => ({...state, isLoadingInfoUnits: false})),
   on(actions.loadInformationUnitsFail, state => ({...state, isLoadingInfoUnits: false})),
-  on(actions.BatchTotalAmountAccountsSuccess, (state, {totalAmountAccounts}) =>
-    ({...state, totalAmountAccounts: [].concat(...totalAmountAccounts)})
-  ),
+  on(actions.BatchTotalAmountAccountsSuccess, (state, {totalAmountAccounts}) => ({...state, totalAmountAccounts})),
 );
 
 export function reducer(state: DashboardState, action: Action) {

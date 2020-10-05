@@ -22,10 +22,28 @@ export const getTotalAmountAccounts = createSelector(
 
 export const getCreditorsTotalAmount = createSelector(
   getDashboardState,
-  state => state.totalAmountAccounts.filter(account => account.accountNumber >= 10000 && account.accountNumber <= 19999)
+  state => {
+    const totalAmountAccounts = [];
+    for (const element of state.totalAmountAccounts) {
+      totalAmountAccounts.push({
+        refObjectId: element.refObjectId,
+        amountCalculations: element.amountCalculations.filter(account => account.accountNumber >= 10000 && account.accountNumber <= 19999)
+      });
+    }
+    return totalAmountAccounts;
+  }
 );
 
 export const getDebtorsTotalAmount = createSelector(
   getDashboardState,
-  state => state.totalAmountAccounts.filter(account => account.accountNumber >= 70000 && account.accountNumber <= 79999)
+  state => {
+    const totalAmountAccounts = [];
+    for (const element of state.totalAmountAccounts) {
+      totalAmountAccounts.push({
+        refObjectId: element.refObjectId,
+        amountCalculations: element.amountCalculations.filter(account => account.accountNumber >= 70000 && account.accountNumber <= 79999)
+      });
+    }
+    return totalAmountAccounts;
+  }
 );

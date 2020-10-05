@@ -1,11 +1,21 @@
 .list {
-  text-decoration: none;
   padding: 0;
+  list-style: none;
   li {
-    display: flex;
-    justify-content: space-between;
-    & + li {
-      margin-top: 10px;
-    }
+    margin-bottom: 1rem;
   }
+}
+
+.amounts-item {
+  display: flex;
+  justify-content: space-between;
+}
+
+.amount {
+  padding-left: 15px;
+}
+
+:host ::ng-deep .mat-card{
+  max-height: 330px;
+  overflow-y: auto;
 }

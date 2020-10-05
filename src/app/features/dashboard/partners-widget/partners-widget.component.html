@@ -1,8 +1,15 @@
 <do-card-view [title]="title" [showButton]="true" (onRemoveWidget)="onRemoveWidget.emit()">
   <ul class="list">
-    <li *ngFor="let item of totalAmountAccounts">
-      <div><strong>{{item.accountName}}</strong></div>
-      <div>{{item.totalAmount}}</div>
+    <li *ngFor="let group of totalAmountAccounts">
+      <p class="ref-object-name">
+        <strong>
+          {{getRefObjectName(group?.refObjectId)}}
+        </strong>
+      </p>
+      <div *ngFor="let item of group?.amountCalculations" class="amounts-item">
+        <div>{{item?.accountName}}</div>
+        <div class="amount">{{item?.totalAmount | currency: item?.currency || 'EUR'}}</div>
+      </div>
     </li>
   </ul>
 </do-card-view>
