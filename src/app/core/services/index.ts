@@ -7,3 +7,4 @@ export * from './info-unit-permissions.service';
 export * from './confirm-dialog.service';
 export * from './payments.service';
 export * from './form.service';
+export * from './loader.service';
