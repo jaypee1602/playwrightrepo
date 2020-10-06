@@ -1,5 +1,5 @@
 import {createAction, props} from '@ngrx/store';
-import {InformationUnit} from '@app/core/models';
+import {AccountTotalsDescriptor, InformationUnit} from '@app/core/models';
 
 export const loadInformationUnits = createAction(
   '[InformationUnits API] Fetch Info Units'
@@ -17,12 +17,12 @@ export const loadInformationUnitsFail = createAction(
 
 export const BatchTotalAmountAccounts = createAction(
   '[RefObjects API] Load Total Amount Accounts',
-  props<{ refObjectIds: number[] }>()
+  props<{ refObjectIds: number[], startDate: string; endDate: string; provideMonthAmounts: boolean }>()
 );
 
 export const BatchTotalAmountAccountsSuccess = createAction(
   '[RefObjects API] Load Total Amount Accounts Success',
-  props<{ totalAmountAccounts: any }>()
+  props<{ totalAmountAccounts: {refObjectId: number, amountCalculations: AccountTotalsDescriptor[]}[] }>()
 );
 
 export const BatchTotalAmountAccountsFail = createAction(

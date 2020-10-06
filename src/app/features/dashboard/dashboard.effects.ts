@@ -25,10 +25,11 @@ export class DashboardEffects {
 
   getBatchTotalAmountAccounts$ = createEffect(() => this.actions$.pipe(
     ofType(actions.BatchTotalAmountAccounts),
-    switchMap(({refObjectIds}) => this.apiService.getBatchTotalAmountAccounts(refObjectIds).pipe(
-      map(totalAmountAccounts => actions.BatchTotalAmountAccountsSuccess({totalAmountAccounts})),
-      catchError(error => of(actions.BatchTotalAmountAccountsFail({error})))
-    ))
+    switchMap(({refObjectIds, startDate, endDate, provideMonthAmounts}) =>
+      this.apiService.getBatchTotalAmountAccounts(refObjectIds, startDate, endDate, provideMonthAmounts).pipe(
+        map(totalAmountAccounts => actions.BatchTotalAmountAccountsSuccess({totalAmountAccounts})),
+        catchError(error => of(actions.BatchTotalAmountAccountsFail({error})))
+      ))
   ));
 
   constructor(

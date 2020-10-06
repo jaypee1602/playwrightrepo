@@ -1,11 +1,11 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import * as actions from './dashboard.actions';
-import {InformationUnit} from '@app/core/models';
+import {AccountTotalsDescriptor, InformationUnit} from '@app/core/models';
 
 export interface DashboardState {
   infoUnits: InformationUnit[];
   isLoadingInfoUnits: boolean;
-  totalAmountAccounts: any;
+  totalAmountAccounts: {refObjectId: number, amountCalculations: AccountTotalsDescriptor[]}[];
 }
 
 export const initialState: DashboardState = {

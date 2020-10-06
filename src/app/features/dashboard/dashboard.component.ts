@@ -10,7 +10,7 @@ import {ResizeEvent} from 'angular-resizable-element';
 import {polyfill} from 'mobile-drag-drop';
 // optional import of scroll behaviour
 import {scrollBehaviourDragImageTranslateOverride} from 'mobile-drag-drop/scroll-behaviour';
-import {NotificationService} from '@app/core/services';
+import {NotificationService, UtilsService} from '@app/core/services';
 import * as UserActions from '@app/core/store/user/user.actions';
 import {getUserSettingsIsLoading, getUserSettings} from '@app/core/store/user/user.selectors';
 import {distinctUntilChanged} from 'rxjs/operators';
@@ -63,7 +63,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   constructor(
     private store: Store<State>,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+    private utilsService: UtilsService
   ) {
     this.userSettingsIsLoading$ = this.store.select(getUserSettingsIsLoading);
 
@@ -111,7 +112,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
   batchTotalAmountAccounts(refObjects) {
     if (refObjects && refObjects.length) {
       const refObjectIds = refObjects.map(item => item.id);
-      this.store.dispatch(actions.BatchTotalAmountAccounts({refObjectIds}));
+      const startOfTheYear = this.utilsService.startOfYear();
+      const startDate = this.utilsService.dateToString(startOfTheYear);
+      this.store.dispatch(actions.BatchTotalAmountAccounts({refObjectIds, startDate, endDate: null, provideMonthAmounts: false}));
     }
   }
 
