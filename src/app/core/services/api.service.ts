@@ -183,14 +183,26 @@ export class ApiService {
     return combineLatest<UserRights[]>(requests);
   }
 
-  getBatchTotalAmountAccounts(refObjectIds) {
-    const ids = [...refObjectIds].map(refObjectId => this.getTotalAmountAccounts(refObjectId));
+  getBatchTotalAmountAccounts(refObjectIds: number[], startDate?: string, endDate?: string, provideMonthAmounts?: boolean) {
+    const ids = [...refObjectIds].map(refObjectId =>
+      this.getAccountAmountsWithRefObjectIds(refObjectId, startDate, endDate, provideMonthAmounts)
+    );
     return zip(...ids);
   }
 
-  getTotalAmountAccounts(refObjectId) {
-    return this.http.get(environment.api.refObjectsApi + '/' + refObjectId + '/accounts/amounts')
-      .pipe(map((data: any) => ({refObjectId, amountCalculations: data.amountCalculations})));
+  getAccountAmountsWithRefObjectIds(refObjectId: number, startDate?: string, endDate?: string, provideMonthAmounts?: boolean) {
+    let params = new HttpParams();
+    if (startDate) {
+      params = params.set('startDate', startDate);
+    }
+    if (endDate) {
+      params = params.set('endDate', endDate);
+    }
+    if (provideMonthAmounts) {
+      params = params.set('provideMonthAmounts', 'true');
+    }
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accounts/amounts`, {params})
+      .pipe(map((data: { amountCalculations: AccountTotalsDescriptor[] }) => ({refObjectId, amountCalculations: data.amountCalculations})));
   }
 
   updateBatchUsersRights(usersRights: UserRights[]): Observable<UserRights[]> {

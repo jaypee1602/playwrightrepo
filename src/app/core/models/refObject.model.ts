@@ -12,12 +12,14 @@ export interface TotalsDescriptor {
 }
 
 export interface AccountTotalsDescriptor {
+  accountName?: string;
   accountNumber: number;
   categoryName: string;
   totalAmount: number;
   monthlyAmounts: {
     [key: string]: number
   };
+  currency?: string;
   displayName?: string;
 }
 
