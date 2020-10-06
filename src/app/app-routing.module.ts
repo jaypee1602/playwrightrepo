@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { routesList } from './constants';
 import { AuthGuard } from './core/guards/auth.guard';
+import { InitGuard } from '@app/core/guards/init.guard';
 import { LoggedInGuard } from '@app/core/guards/loggedInGuard.guard';
 import { NavigationComponent } from '@app/components/navigation/navigation.component';
 import { UnifiedProcessViewComponent } from './features/unifiedProcessView/unifiedProcessView.component';
@@ -17,7 +18,7 @@ const routes: Routes = [
   },
   {
     path: '',
-    canActivate: [AuthGuard],
+    canActivate: [AuthGuard, InitGuard],
     component: NavigationComponent,
     children: [
       {

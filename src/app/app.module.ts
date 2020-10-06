@@ -17,6 +17,8 @@ import {DashboardModule} from './features/dashboard/dashboard.module';
 import {ErrorsInterceptor} from '@app/core/interceptors/errors.interceptor';
 import {DocumentsModule} from '@app/features/documents/documents.module';
 import {LoggedInGuard} from '@app/core/guards/loggedInGuard.guard';
+import {InitGuard} from '@app/core/guards/init.guard';
+import {LoaderModule} from '@app/components/loader/loader.module';
 
 @NgModule({
   declarations: [
@@ -24,17 +26,19 @@ import {LoggedInGuard} from '@app/core/guards/loggedInGuard.guard';
   ],
   imports: [
     BrowserModule,
+    BrowserAnimationsModule,
     AppRoutingModule,
-    NavigationModule,
+    CoreModule,
     LoginModule,
+    NavigationModule,
+    LoaderModule,
     DashboardModule,
     DocumentsModule,
-    CoreModule,
-    BrowserAnimationsModule,
     UnifiedProcessViewModule,
     MatSnackBarModule
   ],
   providers: [
+    InitGuard,
     AuthGuard,
     AdminGuard,
     LoggedInGuard,
