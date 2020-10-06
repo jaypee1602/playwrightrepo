@@ -152,7 +152,8 @@ export const getDebtorsAll = createSelector(getPartnersAll, partners =>
 export const getPartnersIsLoading = createSelector(getPartnersState, state => state.isLoading);
 
 export const getPartnersNameExists = createSelector(getPartnersAll,
-  (partners, {name, id}) => !!partners.find(partner => partner.name === name && partner.id !== id)
+  (partners, {name, id}) => !!partners.find(partner =>
+    (partner.name && partner.name.toLowerCase()) === (name && name.toLowerCase()) && partner.id !== id)
 );
 
 
@@ -166,7 +167,8 @@ export const getUsersRights = createSelector(getUsersState, state => state.users
 export const getRightsIsLoading = createSelector(getUsersState, state => state.isRightsLoading);
 
 export const getUsersNameExists = createSelector(getUsersAll,
-  (users, {username, id}) => !!users.find(user => user.username === username && user.id !== id)
+  (users, {username, id}) => !!users.find(user =>
+    (user.username && user.username.toLowerCase()) === (username && username.toLowerCase()) && user.id !== id)
 );
 
 // --- Payments ---
