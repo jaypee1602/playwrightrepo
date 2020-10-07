@@ -1,3 +1,4 @@
+import {CategoriesTreeModule} from '../../components/categories-tree/categories-tree.component.module';
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {BrowserModule} from '@angular/platform-browser';
@@ -32,6 +33,7 @@ import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {NotificationModule} from '@app/components/notification/notification.module';
 import {PaymentAccountsSumComponent} from './payment-accounts-sum/payment-accounts-sum.component';
 import {PartnersWidgetComponent} from './partners-widget/partners-widget.component';
+import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 
 @NgModule({
   declarations: [
@@ -67,6 +69,8 @@ import {PartnersWidgetComponent} from './partners-widget/partners-widget.compone
     ResizableModule,
     CardViewModule,
     NotificationModule,
+    RefObjectSelectModule,
+    CategoriesTreeModule,
     MatSortModule
   ]
 })
