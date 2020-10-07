@@ -1,0 +1,139 @@
+:host {
+  .tree-wrapper:not(.compact) {
+    ::ng-deep tree {
+      tree-internal {
+        width: 100%;
+        li {
+          line-height: 47px;
+          box-shadow: inset;
+          box-shadow: inset 0em 1px #eee;
+
+        }
+        ul {
+          box-shadow: inset 0em 1px #eee;
+          padding: 0 0 0 15px;
+          min-width: fit-content;
+        }
+        .tree {
+          &.rootless {
+          padding: 0;
+          margin: 0;
+          }
+          .node-value:hover:after {
+            width: 0;
+          }
+        }
+      }
+      .value-container {
+        font-family: Roboto, "Helvetica Neue", sans-serif;
+        font-size: 13px;
+        min-height: 47.78px;
+        max-height: 47.78px;
+        font-weight: 500;
+        display: block;
+        width: max-content;
+
+        .folding {
+          width: 18px;
+          padding: 0;
+          &.node-leaf:before{
+            content: '';
+          }
+          &:before {
+            font-size: 0.9em;
+          }
+        }
+      }
+    }
+
+    padding-top: 54px;
+    padding-right: .25em;
+    padding-left: .5em;
+    background-color: white;
+    width: 100%;
+  }
+  .tree-wrapper-scroller {
+    width: 100%;
+    overflow-x: scroll !important;
+  }
+
+  .tree-wrapper.compact {
+    background-color: white;
+    width: 100%;
+
+    ::ng-deep tree {
+      tree-internal {
+        width: 100%;
+        li {
+          width: 100%;
+        }
+        ul {
+          padding: 0 0 0 20px;
+          width: 100%;
+          // min-width: fit-content;
+        }
+        .tree {
+          width: 100%;
+          &.rootless {
+           padding: 0;
+           margin: 0;
+          }
+          .node-value:hover:after {
+            width: 0;
+          }
+        }
+      }
+      .value-container {
+        font-family: SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New", monospace;
+        font-size: 12px;
+        position: relative;
+        width: 100%;
+
+        .node-value {
+          width:  calc(100% - 20px);
+        }
+        .node-template {
+          display: flex;
+        }
+        table.mini {
+          min-width:  100%;
+
+          .value-cell {
+            width: 90%;
+            line-break: anywhere;
+            min-width: 150px;
+          }
+          .number-cell {
+            font-size: 14px;
+            width: 10%;
+            text-align: right;
+          }
+        }
+
+
+        .folding.node-expanded + .node-value, .folding.node-collapsed + .node-value  {
+          width:  calc(100% - 38px);
+
+        }
+        .folding {
+          width: 0;
+          padding: 0;
+
+          &.node-leaf:before{
+            content: '';
+          }
+          &.node-expanded, &.node-collapsed {
+            margin-right: 18px;
+          }
+          &:before {
+            position: absolute;
+            top: 8px;
+            left: 2px;
+            font-size: 0.9em;
+          }
+        }
+      }
+    }
+  }
+}
+

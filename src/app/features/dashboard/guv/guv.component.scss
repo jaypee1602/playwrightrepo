@@ -1,0 +1,6 @@
+:host {
+  ::ng-deep .tree-wrapper {
+    overflow-y: scroll;
+    max-height: 450px;
+  }
+}

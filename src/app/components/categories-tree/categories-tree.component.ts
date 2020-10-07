@@ -10,11 +10,11 @@ declare interface TotalsDescriptorAugmented extends TotalsDescriptor {
 }
 
 @Component({
-  selector: 'do-buha-review-categories-tree',
-  templateUrl: './buha-review-categories-tree.component.html',
-  styleUrls: ['./buha-review-categories-tree.component.scss']
+  selector: 'do-categories-tree',
+  templateUrl: './categories-tree.component.html',
+  styleUrls: ['./categories-tree.component.scss']
 })
-export class BuhaReviewCategoriesTreeComponent {
+export class CategoriesTreeComponent {
 
   tree: TreeModel = {
     value: 'root',
@@ -36,6 +36,11 @@ export class BuhaReviewCategoriesTreeComponent {
   private localAccountCategories: TotalsDescriptorAugmented[] = [];
 
   constructor() { }
+
+  @Input() openOnInit = false;
+  @Input() compact = false;
+  @Input() showValue = false;
+  @Input() expansionDepth = Number.MAX_SAFE_INTEGER;
 
   @Input()
   set accountCategories(value: TotalsDescriptor[]) {
@@ -104,15 +109,25 @@ export class BuhaReviewCategoriesTreeComponent {
     this.displayedList = this.flatList.filter(item => item.displayed) as TotalsDescriptor[];
   }
 
-  private mapTotalDescriptors(totals: TotalsDescriptorAugmented[]): TreeModel[] {
+  private mapTotalDescriptors(totals: TotalsDescriptorAugmented[], depth = 1): TreeModel[] {
     return totals.map(total => {
+      const template = `
+        <table class="mini">
+          <tr>
+            <td class="value-cell">${total.categoryName}:</td>
+            <td class="number-cell">${total.totalAmount}</td>
+          </tr>
+        <table>`;
+      const templates = this.showValue ? { node: template, leaf: template } : {};
+
       return {
-        value: total.categoryName,
+        value: this.showValue ? '' : total.categoryName,
         id: total.value,
         settings: {
-          isCollapsedOnInit: true
+          isCollapsedOnInit: !this.openOnInit || this.expansionDepth < depth,
+          templates
         },
-        children: total.children && total.children.length ? this.mapTotalDescriptors(total.children) : null
+        children: total.children && total.children.length ? this.mapTotalDescriptors(total.children, depth + 1) : null
       };
     });
   }
