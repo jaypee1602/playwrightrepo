@@ -7,10 +7,6 @@
   list-style-type:none;
 }
 
-.list p {
-  margin-bottom: 5px;
-}
-
 .list a {
   display: flex;
   justify-content: space-between;
@@ -18,7 +14,7 @@
   color: inherit;
 }
 
-:host ::ng-deep .mat-card{
+:host ::ng-deep .mat-card-content {
   max-height: 330px;
   overflow-y: auto;
 }
