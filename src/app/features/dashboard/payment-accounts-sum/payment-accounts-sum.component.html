@@ -9,13 +9,13 @@
       <li *ngFor="let paymentAccount of paymentAccountsSum.paymentAccounts">
         <a routerLink="/bank-accounting/{{routesList.transactions}}"
            [queryParams]="{accId: paymentAccount.id}">
-          <p>{{paymentAccount.name}}</p>
-          <p [ngClass]="{
+          <div>{{paymentAccount.name}}</div>
+          <div [ngClass]="{
             'text-success': paymentAccount.balance > 0,
             'text-danger': paymentAccount.balance < 0
           }">
             {{(paymentAccount.balance ? paymentAccount.balance : 0) | currency: paymentAccount.currency}}
-          </p>
+          </div>
         </a>
       </li>
     </ul>
