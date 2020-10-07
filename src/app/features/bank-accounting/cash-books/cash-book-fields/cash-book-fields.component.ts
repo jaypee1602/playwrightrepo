@@ -1,6 +1,7 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {FormGroup} from '@angular/forms';
 import {CURRENCY_LIST} from '@app/constants';
+import {NodeTypeIds} from '@app/core/models';
 
 @Component({
   selector: 'do-cash-book-fields',
@@ -10,6 +11,7 @@ import {CURRENCY_LIST} from '@app/constants';
 export class CashBookFieldsComponent implements OnInit {
 
   currencyList = CURRENCY_LIST;
+  nodeTypeIds = NodeTypeIds;
 
   @Input() horizontalFields: boolean;
 

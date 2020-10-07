@@ -1,4 +1,4 @@
-<ng-container *ngIf="dataSource?.filteredData.length">
+<ng-container *ngIf="checkFilteredTable()">
   <h5 class="table-heading">{{headingDate}}</h5>
 
   <div class="table-component">
@@ -152,15 +152,19 @@
 
       <ng-container matColumnDef="groupHeader">
         <td colspan="999" mat-cell *matCellDef="let groupBy">
-          <strong>
-            {{(getInfoUnit(groupBy?.informationUnitId) | async)?.fileData?.originalFileName || 'Manuelle Buchung'}}
-          </strong>
+          <ng-container *ngIf="(getInfoUnit(groupBy?.informationUnitId) | async)?.invoiceNumber">
+            <strong>#{{(getInfoUnit(groupBy?.informationUnitId) | async)?.invoiceNumber}}</strong> /
+          </ng-container>
+          <ng-container *ngIf="(getInfoUnit(groupBy?.informationUnitId) | async)?.partnerId">
+            <strong>{{getPartnerName((getInfoUnit(groupBy?.informationUnitId) | async)?.partnerId)}}</strong> /
+          </ng-container>
+          <strong>{{(getInfoUnit(groupBy?.informationUnitId) | async)?.fileData?.originalFileName || 'Manuelle Buchung'}}</strong>
         </td>
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
       <tr mat-row *matRowDef="let row; columns: displayedColumns" [hidden]="row.isGroupBy"></tr>
-      <tr mat-row *matRowDef="let row; columns: ['groupHeader']; when: isGroup"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['groupHeader']" [hidden]="!isGroup(row)"></tr>
     </table>
     <div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length">
       No Records Found!

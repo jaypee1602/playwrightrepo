@@ -24,6 +24,7 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {PositionsGridModule} from '@app/components/positions-grid/positions-grid.module';
 import {RouterModule} from '@angular/router';
 import {APP_BASE_HREF} from '@angular/common';
+import {DateTypesModule} from '@app/components/date-types/date-types.module';
 
 describe('BookingsReviewComponent', () => {
   let component: BookingsReviewComponent;
@@ -53,7 +54,8 @@ describe('BookingsReviewComponent', () => {
         DirectivesModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         PositionsGridModule,
-        MatSnackBarModule
+        MatSnackBarModule,
+        DateTypesModule
       ],
       providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })

@@ -2,22 +2,11 @@ import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {BookingsReviewComponent} from './bookings-review.component';
 import {BookingReviewGridComponent} from './booking-review-grid/booking-review-grid.component';
-import {
-  MatButtonModule,
-  MatChipsModule,
-  MatDatepickerModule,
-  MatIconModule,
-  MatInputModule,
-  MatProgressSpinnerModule,
-  MatSelectModule,
-  MatSortModule,
-  MatTableModule
-} from '@angular/material';
-import {ReactiveFormsModule} from '@angular/forms';
+import {MatButtonModule, MatChipsModule, MatIconModule, MatProgressSpinnerModule, MatTableModule} from '@angular/material';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
-import {DirectivesModule} from '@app/core/directives/directives.module';
 import {PositionsGridModule} from '@app/components/positions-grid/positions-grid.module';
 import {EditJournalEntryDialogComponent} from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.component';
+import {DateTypesModule} from '@app/components/date-types/date-types.module';
 
 @NgModule({
   declarations: [
@@ -26,19 +15,14 @@ import {EditJournalEntryDialogComponent} from '@app/features/accounting/edit-jou
   ],
   imports: [
     CommonModule,
-    ReactiveFormsModule,
-    MatInputModule,
     MatTableModule,
     MatButtonModule,
     MatIconModule,
-    MatSortModule,
-    MatChipsModule,
-    MatDatepickerModule,
     MatProgressSpinnerModule,
-    MatSelectModule,
     RefObjectSelectModule,
     PositionsGridModule,
-    DirectivesModule
+    DateTypesModule,
+    MatChipsModule
   ],
   entryComponents: [
     EditJournalEntryDialogComponent

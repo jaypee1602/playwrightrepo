@@ -1,10 +1,26 @@
 import {Account} from '@app/core/models/account.model';
-import {Dictionary} from '@ngrx/entity';
 
 export interface TotalsDescriptor {
-  value: Dictionary<number>;
-  startDate: string;
-  endDate: string;
+  categoryName: string;
+  totalAmount: number;
+  monthlyAmounts: {
+    [key: string]: number
+  };
+  accountNumber: number;
+  children?: TotalsDescriptor[];
+  displayName?: string;
+}
+
+export interface AccountTotalsDescriptor {
+  accountName?: string;
+  accountNumber: number;
+  categoryName: string;
+  totalAmount: number;
+  monthlyAmounts: {
+    [key: string]: number
+  };
+  currency?: string;
+  displayName?: string;
 }
 
 export enum NodeTypeIds {

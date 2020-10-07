@@ -9,6 +9,7 @@ import {ApiService, ConfirmDialogService} from '@app/core/services';
 import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {getMyUser, getUserRights} from '@app/core/store/user';
 import * as UserActions from '@app/core/store/user/user.actions';
+import Debounce from 'debounce-decorator';
 
 @Component({
   selector: 'do-refObjects',
@@ -63,9 +64,9 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    const formSubscription = this.formGroup.valueChanges.subscribe(value => {
+    const formSubscription = this.formGroup.valueChanges.subscribe(() => {
       if (this.formGroup.dirty) {
-        this.getFormsDiff(value);
+        this.getFormsDiff(this.formGroup.getRawValue());
       }
     });
     this.subscription.add(formSubscription);
@@ -79,6 +80,7 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
     return this.formData.controls[index] as FormGroup;
   }
 
+  @Debounce(5)
   getFormsDiff(value) {
     const currFormRefObjects = value.refObjects || [];
     const initFormRefObjects = this.initForm$.getValue().refObjects && this.initForm$.getValue().refObjects.length ?
@@ -117,17 +119,11 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
     this.formData.push(this.refObjectFormItem);
   }
 
-  setValue(key, value, index) {
-    (this.formGroup.controls.refObjects as FormArray).at(index).patchValue({[key]: value});
-  }
-
   getName(refObject) {
     return refObject.name || (refObject.firstName + ' ' + (refObject.lastName ? refObject.lastName : ''));
   }
 
-
   selectRefObjectType(nodeType, index) {
-    this.setValue('nodeType', nodeType, index);
     this.setValidators(nodeType, index);
   }
 
@@ -151,8 +147,9 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
         name: item.name,
         bookingIds: item.bookingIds
       });
+      this.getRefObjectGroup(index).controls.nodeType.disable();
     });
-    this.initForm$.next(this.formGroup.value);
+    this.initForm$.next(this.formGroup.getRawValue());
   }
 
   setValidators(nodeType, index) {

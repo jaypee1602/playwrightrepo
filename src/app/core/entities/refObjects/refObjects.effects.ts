@@ -82,7 +82,7 @@ export class RefObjEffects {
   getBookingAccountsTotalsByRefObjectId$ = createEffect(() => this.actions$.pipe(
     ofType(RefObjActions.loadBookingAccountsTotals),
     mergeMap(({refObjectId, startDate, endDate}) => this.apiService.getAccountAmounts(refObjectId, startDate, endDate).pipe(
-      map(({totalAmounts: totals}) => RefObjActions.loadBookingAccountsTotalsSuccess({refObjectId, totals, startDate, endDate })),
+      map((totals) => RefObjActions.loadBookingAccountsTotalsSuccess({refObjectId, totals, startDate, endDate })),
       catchError(error => of(RefObjActions.loadBookingAccountsTotalsFail({error}))),
       takeUntil(
         this.actions$.pipe(
@@ -93,10 +93,23 @@ export class RefObjEffects {
   ));
 
   getBalanceSheestItemsTotalsByRefObjectId$ = createEffect(() => this.actions$.pipe(
-    ofType(RefObjActions.loadBalanceSheetsItemsTotals),
-    mergeMap(({refObjectId, startDate, endDate}) => this.apiService.getBalanceSheetItemsAmounts(refObjectId, startDate, endDate).pipe(
-      map(({totalAmounts: totals}) => RefObjActions.loadBalanceSheetsItemsTotalsSuccess({refObjectId, totals, startDate, endDate })),
-      catchError(error => of(RefObjActions.loadBalanceSheetsItemsTotalsFail({error}))),
+    ofType(RefObjActions.loadAccountCategories),
+    mergeMap(({refObjectId, startDate, endDate}) => this.apiService.getAccountCategoriesAmounts(refObjectId, startDate, endDate).pipe(
+      map((totals) => RefObjActions.loadAccountCategoriesSuccess({refObjectId, totals, startDate, endDate })),
+      catchError(error => of(RefObjActions.loadAccountCategoriesFail({error}))),
+      takeUntil(
+        this.actions$.pipe(
+          ofType(logout)
+        )
+      ),
+    )),
+  ));
+
+  getGuvAccountsByRefObjectId$ = createEffect(() => this.actions$.pipe(
+    ofType(RefObjActions.loadGuvAccounts),
+    mergeMap(({refObjectId, startDate, endDate}) => this.apiService.getGuvAmounts(refObjectId, startDate, endDate).pipe(
+      map((totals) => RefObjActions.loadGuvAccountsSuccess({ refObjectId, totals, startDate, endDate })),
+      catchError(error => of(RefObjActions.loadGuvAccountsFail({error}))),
       takeUntil(
         this.actions$.pipe(
           ofType(logout)

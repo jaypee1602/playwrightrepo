@@ -24,6 +24,8 @@ import {
   UserSettings,
   CostCentersData,
   Payment,
+  TotalsDescriptor,
+  AccountTotalsDescriptor,
   PaymentAccount
 } from '@app/core/models';
 
@@ -179,6 +181,28 @@ export class ApiService {
     });
 
     return combineLatest<UserRights[]>(requests);
+  }
+
+  getBatchTotalAmountAccounts(refObjectIds: number[], startDate?: string, endDate?: string, provideMonthAmounts?: boolean) {
+    const ids = [...refObjectIds].map(refObjectId =>
+      this.getAccountAmountsWithRefObjectIds(refObjectId, startDate, endDate, provideMonthAmounts)
+    );
+    return zip(...ids);
+  }
+
+  getAccountAmountsWithRefObjectIds(refObjectId: number, startDate?: string, endDate?: string, provideMonthAmounts?: boolean) {
+    let params = new HttpParams();
+    if (startDate) {
+      params = params.set('startDate', startDate);
+    }
+    if (endDate) {
+      params = params.set('endDate', endDate);
+    }
+    if (provideMonthAmounts) {
+      params = params.set('provideMonthAmounts', 'true');
+    }
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accounts/amounts`, {params})
+      .pipe(map((data: { amountCalculations: AccountTotalsDescriptor[] }) => ({refObjectId, amountCalculations: data.amountCalculations})));
   }
 
   updateBatchUsersRights(usersRights: UserRights[]): Observable<UserRights[]> {
@@ -341,12 +365,13 @@ export class ApiService {
     if (endDate) {
       params = params.set('endDate', endDate);
     }
-    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem/getAmounts`, {params}).pipe(
-      map((data: { totalAmounts: {[key: string]: number }}) => data)
+    params = params.set('provideMonthAmounts', 'true');
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accounts/amounts`, {params}).pipe(
+      map((data: { amountCalculations: AccountTotalsDescriptor[] }) => data.amountCalculations)
     );
   }
 
-  getBalanceSheetItemsAmounts(refObjectId: number, startDate?: string, endDate?: string) {
+  getAccountCategoriesAmounts(refObjectId: number, startDate?: string, endDate?: string) {
     let params = new HttpParams();
     if (startDate) {
       params = params.set('startDate', startDate);
@@ -354,19 +379,34 @@ export class ApiService {
     if (endDate) {
       params = params.set('endDate', endDate);
     }
-    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem/balanceSheetItems/getAmounts`, {params}).pipe(
-      map((data: { totalAmounts: {[key: string]: number }}) => data)
+    params = params.set('provideMonthAmounts', 'true');
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountCategories/amounts`, {params}).pipe(
+      map((data: { amountCalculations: TotalsDescriptor[] }) => data.amountCalculations)
+    );
+  }
+
+  getGuvAmounts(refObjectId: number, startDate?: string, endDate?: string) {
+    let params = new HttpParams();
+    if (startDate) {
+      params = params.set('startDate', startDate);
+    }
+    if (endDate) {
+      params = params.set('endDate', endDate);
+    }
+    params = params.set('provideMonthAmounts', 'true');
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountCategories/guvAmounts`, {params}).pipe(
+      map((data: { amountCalculation: TotalsDescriptor }) => data.amountCalculation)
     );
   }
 
   getAccountsByRefObjectId(refObjectId: number) {
-    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accountingSystem/refObjectAccounts`).pipe(
+    return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accounts`).pipe(
       map((data: { accounts: Account[] }) => data)
     );
   }
 
   getCommonBookingAccounts() {
-    return this.http.get(`${environment.api.refObjectsApi}/accountingSystem/commonAccounts`).pipe(
+    return this.http.get(`${environment.api.accountsApi}`).pipe(
       map((data: { accounts: Account[] }) => data)
     );
   }

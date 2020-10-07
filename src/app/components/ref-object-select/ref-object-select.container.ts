@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
-import {RefObject} from '@app/core/models';
+import {NodeTypeIds, RefObject} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {Observable, Subject, Subscription} from 'rxjs';
 import {FormBuilder, FormGroup} from '@angular/forms';
@@ -7,6 +7,7 @@ import {FloatLabelType} from '@angular/material';
 import {getRefObjectsAll, getRefObjectsLoading} from '@app/core/entities';
 import {RefObjectsState} from '@app/core/entities/refObjects';
 import {StoreService} from '@app/core/services';
+import {distinctUntilChanged} from 'rxjs/operators';
 
 @Component({
   selector: 'do-ref-object-select-container',
@@ -17,6 +18,7 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
   isLoading$: Observable<boolean>;
   _formGroup: FormGroup;
   _refObjects: RefObject[] = [];
+  nodeType: NodeTypeIds;
 
   private subscription: Subscription = new Subscription();
   private storedRefObjectKey = 'lastUsedRefObjectId';
@@ -39,14 +41,22 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
     }
   }
 
+  @Input() set filterRefObjectType(nodeType: NodeTypeIds) {
+    this.nodeType = nodeType;
+    this.filterRefObjectsByType();
+  }
+
   constructor(
     private store: Store<RefObjectsState>,
     private storeService: StoreService,
     private fb: FormBuilder
   ) {
+    // compare with distinctUntilChanged to avoid double calls
     const refObjectsSubscription = this.store.select(getRefObjectsAll)
+      .pipe(distinctUntilChanged((prev, curr) => prev.length === curr.length))
       .subscribe(refObjects => {
         this._refObjects = refObjects;
+        this.filterRefObjectsByType();
         this.tryToDetectLastSelected();
       });
 
@@ -63,6 +73,12 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.subscription.unsubscribe();
+  }
+
+  filterRefObjectsByType() {
+    if (this.nodeType && this._refObjects && this._refObjects.length) {
+      this._refObjects = this._refObjects.filter(item => item.nodeType !== this.nodeType);
+    }
   }
 
   handleSelectRefObject(event) {

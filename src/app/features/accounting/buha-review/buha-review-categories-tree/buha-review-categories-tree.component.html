@@ -1,0 +1,11 @@
+<div class="tree-wrapper">
+  <div class="tree-wrapper-scroller">
+    <tree
+      [tree]="tree"
+      [settings]="globalSettings"
+      (nodeExpanded)="handleExpansion($event, true)"
+      (nodeCollapsed)="handleExpansion($event, false)"
+    >
+    </tree>
+  </div>
+</div>

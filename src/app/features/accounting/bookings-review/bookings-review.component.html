@@ -4,59 +4,13 @@
   </div>
   <div class="column-body" *ngIf="!(isLoading$ | async) && journalEntries.length">
     <div class="filter d-flex">
-      <form [formGroup]="dateForm">
-        <span class="date-item">
-          <span class="filter-label">Grouped by:</span>
-          <mat-form-field class="date-types-field">
-            <mat-label>Date type</mat-label>
-            <mat-select panelClass="status-select" (selectionChange)="selectDateType($event.value)" formControlName="dateType">
-              <mat-option *ngFor="let date of dateTypes" [value]="date.id">
-                {{date.name}}
-              </mat-option>
-            </mat-select>
-          </mat-form-field>
-        </span>
-        <span class="date-item">
-          <span class="filter-label">Filter:</span>
-          <mat-form-field class="date-field">
-            <mat-label>From Date</mat-label>
-            <input
-              matInput
-              doMaskDate
-              [noDays]="true"
-              [matDatepicker]="fromDate"
-              [max]="dateForm.controls.toDate.value"
-              placeholder="mm.yyyy"
-              formControlName="fromDate">
-            <mat-datepicker-toggle matSuffix [for]="fromDate"></mat-datepicker-toggle>
-            <mat-datepicker
-              #fromDate
-              startView="multi-year"
-              (monthSelected)="chosenMonthHandlerFromDate($event, fromDate)">
-            </mat-datepicker>
-          </mat-form-field>
-          <mat-form-field class="date-field">
-            <mat-label>To Date</mat-label>
-            <input
-              matInput
-              doMaskDate
-              [noDays]="true"
-              [matDatepicker]="toDate"
-              [min]="dateForm.controls.fromDate.value"
-              placeholder="mm.yyyy"
-              formControlName="toDate">
-            <mat-datepicker-toggle matSuffix [for]="toDate"></mat-datepicker-toggle>
-            <mat-datepicker
-              #toDate
-              startView="multi-year"
-              (monthSelected)="chosenMonthHandlerToDate($event, toDate)">
-            </mat-datepicker>
-          </mat-form-field>
-        </span>
-      </form>
+      <do-date-types
+        [selectedDate]="paramDate"
+        (onFilter)="onFilter($event)"
+        (onChangeDateType)="selectDateType($event)">
+      </do-date-types>
 
       <div class="filter-select-holder">
-        <span class="filter-label">Bezugsobjekt:</span>
         <do-ref-object-select-container
           class="inline-select"
           [isEmptyValue]="true"
@@ -70,6 +24,7 @@
         <do-booking-review-grid
           [journalEntries]="group"
           [refObjects]="refObjects$ | async"
+          [partners]="partners$ | async"
           [filter]="filterValues"
           (onSelectForPreview)="onSelectForPreview($event)"
           (onSelectForUpdate)="onSelectForUpdate($event)"

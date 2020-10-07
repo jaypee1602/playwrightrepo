@@ -1,18 +1,20 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Observable, Subscription} from 'rxjs';
-import {RefObject, UserSettings} from '@app/core/models';
+import {UserSettings} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {getRefObjectsAll, getRefObjectsTree} from '@app/core/entities';
+import {getRefObjectsAll} from '@app/core/entities';
 import {DndDropEvent} from 'ngx-drag-drop';
 import {ResizeEvent} from 'angular-resizable-element';
 
 import {polyfill} from 'mobile-drag-drop';
 // optional import of scroll behaviour
 import {scrollBehaviourDragImageTranslateOverride} from 'mobile-drag-drop/scroll-behaviour';
-import {NotificationService} from '@app/core/services';
+import {NotificationService, UtilsService} from '@app/core/services';
 import * as UserActions from '@app/core/store/user/user.actions';
 import {getUserSettingsIsLoading, getUserSettings} from '@app/core/store/user/user.selectors';
+import {distinctUntilChanged} from 'rxjs/operators';
+import * as actions from '@app/features/dashboard/dashboard.actions';
 
 declare interface WidgetDescriptor {
   type: string;
@@ -27,9 +29,7 @@ declare interface WidgetDescriptor {
 })
 export class DashboardComponent implements OnInit, OnDestroy {
 
-  refObject$: Observable<RefObject>;
   userSettingsIsLoading$: Observable<boolean>;
-  chartData: any;
   refObjects: any;
 
   widgetsList: WidgetDescriptor[] = [];
@@ -39,9 +39,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
     {width: 1, type: 'organigram'},
     {width: 2, type: 'overviewChart'},
     {width: 1, type: 'paymentAccountsSum'},
+    {width: 1, type: 'creditorsWidget'},
+    {width: 1, type: 'debtorsWidget'},
     {width: 1, type: 'openPositions'},
     {width: 1, type: 'guv'},
-    {width: 1, type: 'bankBalance'},
     {width: 1, type: 'transactionsWidget'},
     {width: 1, type: 'liquidity'},
   ];
@@ -62,15 +63,18 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   constructor(
     private store: Store<State>,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+    private utilsService: UtilsService
   ) {
-    this.refObject$ = this.store.select(getRefObjectsTree);
     this.userSettingsIsLoading$ = this.store.select(getUserSettingsIsLoading);
 
-    const refObjectSubscription = this.store.select(getRefObjectsAll).subscribe(refList => {
-      this.refObjects = refList;
-      this.showGraph();
-    });
+    // compare with distinctUntilChanged to avoid double calls
+    const refObjectsSubscription = this.store.select(getRefObjectsAll)
+      .pipe(distinctUntilChanged((prev, curr) => prev.length === curr.length))
+      .subscribe(refObjects => {
+        this.refObjects = refObjects;
+        this.batchTotalAmountAccounts(this.refObjects);
+      });
     const settingsSubscription = this.store.select(getUserSettings).subscribe(userSettings => {
       if (!userSettings) {
         return;
@@ -87,7 +91,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.store.dispatch(UserActions.UserSettingsLoad({}));
 
     this.subscription
-      .add(refObjectSubscription)
+      .add(refObjectsSubscription)
       .add(settingsSubscription);
 
 
@@ -105,6 +109,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
   }
 
+  batchTotalAmountAccounts(refObjects) {
+    if (refObjects && refObjects.length) {
+      const refObjectIds = refObjects.map(item => item.id);
+      const startOfTheYear = this.utilsService.startOfYear();
+      const startDate = this.utilsService.dateToString(startOfTheYear);
+      this.store.dispatch(actions.BatchTotalAmountAccounts({refObjectIds, startDate, endDate: null, provideMonthAmounts: false}));
+    }
+  }
 
   saveLayout() {
     this.animationEnds = true;
@@ -117,42 +129,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     setTimeout(() => this.animationEnds = false, 1000);
   }
 
-  getLinks(refObject) {
-    return refObject.childrenIds.map(item => (
-      {
-        id: 'id' + refObject.id + item,
-        source: '' + refObject.id,
-        target: '' + item,
-      }
-    ));
-  }
-
-  getNodes(refObject) {
-    return ({
-      id: `${refObject.id}`,
-      label: refObject.name || `${refObject.firstName} ${refObject.lastName ? refObject.lastName : ''}`,
-      type: refObject.nodeType
-    });
-  }
-
   ngOnInit() {
-  }
-
-  showGraph() {
-    let links = [];
-    const nodes = [];
-
-    this.refObjects.forEach((refObject: any) => {
-      nodes.push(this.getNodes(refObject));
-      if (refObject.childrenIds && refObject.childrenIds.length) {
-        links = [...links, ...this.getLinks(refObject)];
-      }
-    });
-
-    this.chartData = {
-      nodes,
-      links
-    };
   }
 
   private calculateDifference(event: ResizeEvent): number {

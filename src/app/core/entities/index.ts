@@ -115,9 +115,9 @@ function tree(entities, id) {
 export const getAccountsTotalsLoading = createSelector(getRefObjectsState, state => state.accountsTotalsLoading);
 export const getBalanceSheetItemsLoading = createSelector(getRefObjectsState, state => state.balanceSheetItemsTotalsLoading);
 export const getAccountTotals = createSelector(getRefObjectsState, state => state.accountTotals);
-export const getBalanceSheetTotals = createSelector(getRefObjectsState, state => state.balanceSheetTotals);
+export const getBalanceSheetTotals = createSelector(getRefObjectsState, state => state.accountCategories);
 export const getBalanceSheetTotalsByRefObjectId = createSelector(getBalanceSheetTotals,
-  (balanceSheetTotals, id) => balanceSheetTotals[id] ? balanceSheetTotals[id] : null
+  (accountCategories, id) => accountCategories[id] ? accountCategories[id] : null
 );
 export const getAccountTotalsByRefObjectId = createSelector(getAccountTotals,
   (accountTotals, id) => accountTotals[id] ? accountTotals[id] : null
@@ -152,7 +152,8 @@ export const getDebtorsAll = createSelector(getPartnersAll, partners =>
 export const getPartnersIsLoading = createSelector(getPartnersState, state => state.isLoading);
 
 export const getPartnersNameExists = createSelector(getPartnersAll,
-  (partners, {name, id}) => !!partners.find(partner => partner.name === name && partner.id !== id)
+  (partners, {name, id}) => !!partners.find(partner =>
+    (partner.name && partner.name.toLowerCase()) === (name && name.toLowerCase()) && partner.id !== id)
 );
 
 
@@ -166,7 +167,8 @@ export const getUsersRights = createSelector(getUsersState, state => state.users
 export const getRightsIsLoading = createSelector(getUsersState, state => state.isRightsLoading);
 
 export const getUsersNameExists = createSelector(getUsersAll,
-  (users, {username, id}) => !!users.find(user => user.username === username && user.id !== id)
+  (users, {username, id}) => !!users.find(user =>
+    (user.username && user.username.toLowerCase()) === (username && username.toLowerCase()) && user.id !== id)
 );
 
 // --- Payments ---

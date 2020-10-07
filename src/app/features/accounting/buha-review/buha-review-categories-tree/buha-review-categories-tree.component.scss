@@ -1,0 +1,59 @@
+:host {
+  ::ng-deep tree {
+    tree-internal {
+      width: 100%;
+      li {
+        line-height: 47px;
+        box-shadow: inset;
+        box-shadow: inset 0em 1px #eee;
+
+      }
+      ul {
+        box-shadow: inset 0em 1px #eee;
+        padding: 0 0 0 15px;
+        min-width: fit-content;
+      }
+      .tree {
+        &.rootless {
+         padding: 0;
+         margin: 0;
+        }
+        .node-value:hover:after {
+          width: 0;
+        }
+      }
+    }
+    .value-container {
+      font-family: Roboto, "Helvetica Neue", sans-serif;
+      font-size: 13px;
+      min-height: 47.78px;
+      max-height: 47.78px;
+      font-weight: 500;
+      display: block;
+      width: max-content;
+
+      .folding {
+        width: 18px;
+        padding: 0;
+        &.node-leaf:before{
+          content: '';
+        }
+        &:before {
+          font-size: 0.9em;
+        }
+      }
+    }
+  }
+  .tree-wrapper {
+    padding-top: 54px;
+    padding-right: .25em;
+    padding-left: .5em;
+    background-color: white;
+    width: 100%;
+  }
+  .tree-wrapper-scroller {
+    width: 100%;
+    overflow-x: scroll !important;
+  }
+
+}
