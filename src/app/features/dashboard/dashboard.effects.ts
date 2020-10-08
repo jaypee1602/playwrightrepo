@@ -7,6 +7,7 @@ import * as actions from './dashboard.actions';
 import {of} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
 
 const min = 0;
 const max = 600;
@@ -21,6 +22,11 @@ export class DashboardEffects {
       EntityActions.InfoUnitsActions.InfoUnitsLoad({infoUnits}),
       actions.loadInformationUnitsSuccess({infoUnits})
     ])
+  ));
+
+  uploadFileSuccess$ = createEffect(() => this.actions$.pipe(
+    ofType(FileUploadActions.uploadFilesSuccess),
+    map(() => actions.loadInformationUnits())
   ));
 
   getBatchTotalAmountAccounts$ = createEffect(() => this.actions$.pipe(
