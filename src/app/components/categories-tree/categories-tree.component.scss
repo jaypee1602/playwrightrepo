@@ -22,6 +22,9 @@
           .node-value:hover:after {
             width: 0;
           }
+          .node-value:after {
+            width: 0;
+          }
         }
       }
       .value-container {
@@ -79,6 +82,9 @@
            margin: 0;
           }
           .node-value:hover:after {
+            width: 0;
+          }
+          .node-value:after {
             width: 0;
           }
         }
