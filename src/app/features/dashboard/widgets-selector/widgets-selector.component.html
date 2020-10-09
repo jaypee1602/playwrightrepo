@@ -1,16 +1,15 @@
 <div class="widget-wrapper" [ngSwitch]="type">
-  <do-task-manager class="widget" *ngSwitchCase="'taskManager'" (onRemoveWidget)="onRemoveWidget.emit()"></do-task-manager>
-  <do-payment-accounts-sum class="widget" *ngSwitchCase="'paymentAccountsSum'" (onRemoveWidget)="onRemoveWidget.emit()"></do-payment-accounts-sum>
-  <do-organigram class="widget" *ngSwitchCase="'organigram'" (onRemoveWidget)="onRemoveWidget.emit()"></do-organigram>
-  <do-overview-chart class="widget" *ngSwitchCase="'overviewChart'" (onRemoveWidget)="onRemoveWidget.emit()"></do-overview-chart>
-  <do-open-positions class="widget" *ngSwitchCase="'openPositions'" (onRemoveWidget)="onRemoveWidget.emit()"></do-open-positions>
-  <do-guv class="widget" *ngSwitchCase="'guv'" (onRemoveWidget)="onRemoveWidget.emit()"></do-guv>
-  <do-bank-balance class="widget" *ngSwitchCase="'bankBalance'" (onRemoveWidget)="onRemoveWidget.emit()"></do-bank-balance>
-  <do-transactions-widget class="widget" *ngSwitchCase="'transactionsWidget'"
-                          (onRemoveWidget)="onRemoveWidget.emit()"></do-transactions-widget>
-  <do-liquidity class="widget" *ngSwitchCase="'liquidity'" (onRemoveWidget)="onRemoveWidget.emit()"></do-liquidity>
-  <do-partners-widget class="widget" *ngSwitchCase="'creditorsWidget'" [partnerType]="partnerType.creditor" (onRemoveWidget)="onRemoveWidget.emit()"></do-partners-widget>
-  <do-partners-widget class="widget" *ngSwitchCase="'debtorsWidget'" [partnerType]="partnerType.debtor" (onRemoveWidget)="onRemoveWidget.emit()"></do-partners-widget>
+  <do-task-manager class="widget" *ngSwitchCase="'taskManager'"></do-task-manager>
+  <do-payment-accounts-sum class="widget" *ngSwitchCase="'paymentAccountsSum'"></do-payment-accounts-sum>
+  <do-organigram class="widget" *ngSwitchCase="'organigram'"></do-organigram>
+  <do-overview-chart class="widget" *ngSwitchCase="'overviewChart'"></do-overview-chart>
+  <do-open-positions class="widget" *ngSwitchCase="'openPositions'"></do-open-positions>
+  <do-guv class="widget" *ngSwitchCase="'guv'"></do-guv>
+  <do-bank-balance class="widget" *ngSwitchCase="'bankBalance'"></do-bank-balance>
+  <do-transactions-widget class="widget" *ngSwitchCase="'transactionsWidget'"></do-transactions-widget>
+  <do-liquidity class="widget" *ngSwitchCase="'liquidity'"></do-liquidity>
+  <do-partners-widget class="widget" *ngSwitchCase="'creditorsWidget'" [partnerType]="partnerType.creditor"></do-partners-widget>
+  <do-partners-widget class="widget" *ngSwitchCase="'debtorsWidget'" [partnerType]="partnerType.debtor"></do-partners-widget>
   <div *ngSwitchDefault>Type is not supported</div>
   <ng-content></ng-content>
 </div>

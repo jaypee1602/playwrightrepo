@@ -1,12 +1,12 @@
-import {CategoriesTreeModule} from '../../components/categories-tree/categories-tree.component.module';
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {BrowserModule} from '@angular/platform-browser';
 import {DndModule} from 'ngx-drag-drop';
 import {DashboardComponent} from './dashboard.component';
 import {
-  MatBadgeModule,
-  MatCardModule,
+  MatBadgeModule, MatButtonModule,
+  MatCardModule, MatCheckboxModule,
+  MatDialogModule,
   MatPaginatorModule,
   MatProgressSpinnerModule,
   MatSortModule,
@@ -34,6 +34,9 @@ import {NotificationModule} from '@app/components/notification/notification.modu
 import {PaymentAccountsSumComponent} from './payment-accounts-sum/payment-accounts-sum.component';
 import {PartnersWidgetComponent} from './partners-widget/partners-widget.component';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
+import {CategoriesTreeModule} from '@app/components/categories-tree/categories-tree.component.module';
+import {AddWidgetsDialogComponent} from '@app/features/dashboard/add-widgets-dialog/add-widgets-dialog.component';
+import {FormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -49,7 +52,8 @@ import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-objec
     TaskManagerComponent,
     WidgetsSelectorComponent,
     PaymentAccountsSumComponent,
-    PartnersWidgetComponent
+    PartnersWidgetComponent,
+    AddWidgetsDialogComponent
   ],
   imports: [
     CommonModule,
@@ -64,6 +68,11 @@ import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-objec
     MatPaginatorModule,
     RouterModule,
     BrowserModule,
+    FormsModule,
+    MatSortModule,
+    MatDialogModule,
+    MatButtonModule,
+    MatCheckboxModule,
     ButtonModule,
     DndModule,
     ResizableModule,
@@ -71,7 +80,9 @@ import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-objec
     NotificationModule,
     RefObjectSelectModule,
     CategoriesTreeModule,
-    MatSortModule
+  ],
+  entryComponents: [
+    AddWidgetsDialogComponent
   ]
 })
 export class DashboardModule {

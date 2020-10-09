@@ -32,28 +32,4 @@ describe('CardViewComponent', () => {
     spectator.setInput('title', 'test title');
     expect(spectator.fixture).toMatchSnapshot();
   });
-
-  it('should match snapshot when showButton=true', () => {
-    spectator.setInput('showButton', true);
-    expect(spectator.fixture).toMatchSnapshot();
-  });
-
-  it('should match snapshot when showButton=false', () => {
-    spectator.setInput('showButton', false);
-    expect(spectator.fixture).toMatchSnapshot();
-  });
-
-  it('should react to star btn click', async () => {
-    spyOn(spectator.component.onRemoveWidget, 'emit');
-
-    const fixture = spectator.fixture;
-    spectator.setInput('showButton', true);
-    const inputElement = fixture.debugElement.query(By.css('button'));
-    inputElement.nativeElement.click();
-
-    await fixture.whenStable();
-    fixture.detectChanges();
-
-    expect(spectator.component.onRemoveWidget.emit).toHaveBeenCalledTimes(1);
-  });
 });

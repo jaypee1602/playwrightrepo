@@ -1,4 +1,4 @@
-<do-card-view title="Task Manager" [showButton]="true" (onRemoveWidget)="onRemoveWidget.emit()">
+<do-card-view title="Task Manager">
   <ng-container *ngIf="!(isLoading$ | async)">
     <strong>Aufgaben pro Nutzer</strong>
     <ul class="list">

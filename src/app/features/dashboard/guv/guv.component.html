@@ -1,19 +1,15 @@
-<do-card-view title="GuV" [showButton]="true" (onRemoveWidget)="onRemoveWidget.emit()">
-  <div class="row">
-    <div class="col-sm-9">
-      <do-ref-object-select-container
-        [autoSelectLastUsed]="true"
-        (onSelectRefObject)="handleSelectRefObject($event.id)">
-      </do-ref-object-select-container>
-    </div>
-  </div>
+<do-card-view title="GuV">
+  <do-ref-object-select-container
+    class="inline-select"
+    [autoSelectLastUsed]="true"
+    (onSelectRefObject)="handleSelectRefObject($event.id)">
+  </do-ref-object-select-container>
 
   <do-categories-tree
     openOnInit="true"
     showValue="true"
     compact="true"
     expansionDepth="2"
-    [accountCategories]="currentGuvTotals"
-  >
+    [accountCategories]="currentGuvTotals">
   </do-categories-tree>
 </do-card-view>
