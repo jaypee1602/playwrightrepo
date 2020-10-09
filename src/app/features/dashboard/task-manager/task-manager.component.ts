@@ -1,4 +1,4 @@
-import {Component, EventEmitter, OnInit, Output, OnDestroy} from '@angular/core';
+import {Component, OnInit, OnDestroy} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import * as actions from '../dashboard.actions';
@@ -24,8 +24,6 @@ export class TaskManagerComponent implements OnInit, OnDestroy {
     ascertainment: 0,
     toBeApproved: 0
   };
-
-  @Output() onRemoveWidget = new EventEmitter();
 
   constructor(
     private store: Store<State>

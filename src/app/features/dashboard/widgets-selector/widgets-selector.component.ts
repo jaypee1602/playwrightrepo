@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
+import {Component, Input} from '@angular/core';
 import {PartnerType} from '@app/core/models';
 
 @Component({
@@ -11,6 +11,4 @@ export class WidgetsSelectorComponent {
   partnerType = PartnerType;
 
   @Input() type: string;
-  @Output() onRemoveWidget = new EventEmitter();
-
 }

@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {Component, Input, OnDestroy, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Subscription} from 'rxjs';
@@ -35,8 +35,6 @@ export class PartnersWidgetComponent implements OnInit, OnDestroy {
     }
     this.title = type === PartnerType.creditor ? 'Kreditoren' : 'Debitoren';
   }
-
-  @Output() onRemoveWidget = new EventEmitter();
 
   constructor(
     private store: Store<State>,

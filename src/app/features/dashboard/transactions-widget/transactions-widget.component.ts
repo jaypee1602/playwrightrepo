@@ -1,4 +1,4 @@
-import {Component, EventEmitter, OnDestroy, OnInit, Output} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Observable, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
@@ -19,8 +19,6 @@ export class TransactionsWidgetComponent implements OnInit, OnDestroy {
   paymentId: number;
 
   private subscription: Subscription = new Subscription();
-
-  @Output() onRemoveWidget = new EventEmitter();
 
   constructor(
     private store: Store<State>

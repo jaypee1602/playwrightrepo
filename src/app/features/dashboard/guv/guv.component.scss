@@ -1,6 +1,19 @@
 :host {
-  ::ng-deep .tree-wrapper {
-    overflow-y: scroll;
-    max-height: 450px;
+  ::ng-deep {
+    .mat-card-content {
+      display: flex;
+      flex-direction: column;
+      max-height: 400px;
+      overflow-y: auto;
+
+      do-categories-tree {
+        flex: 1;
+        overflow-y: auto;
+      }
+    }
+
+    .mat-card-content .tree-wrapper .tree-wrapper-scroller {
+      overflow-x: auto !important;
+    }
   }
 }

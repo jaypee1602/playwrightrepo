@@ -1,4 +1,4 @@
-import {Component, EventEmitter, OnInit, Output} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Observable} from 'rxjs';
 import {RefObject} from '@app/core/models';
 import {Store} from '@ngrx/store';
@@ -15,8 +15,6 @@ export class OrganigramComponent implements OnInit {
   refObject$: Observable<RefObject>;
   chartData: any;
   refObjects: any;
-
-  @Output() onRemoveWidget = new EventEmitter();
 
   constructor(
     private store: Store<State>

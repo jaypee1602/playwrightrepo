@@ -1,4 +1,4 @@
-<do-card-view title="Bankbewegungen" [showButton]="true" (onRemoveWidget)="onRemoveWidget.emit()">
+<do-card-view title="Bankbewegungen">
   <div class="column-body has-table">
     <div *ngIf="transactions$ | async" class="grid-holder">
       <do-transactions-list

@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, Output, OnInit} from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 
 @Component({
   selector: 'do-card-view',
@@ -8,10 +8,6 @@ import {Component, EventEmitter, Input, Output, OnInit} from '@angular/core';
 export class CardViewComponent implements OnInit {
 
   @Input() public title: string;
-
-  @Input() public showButton: boolean;
-
-  @Output() onRemoveWidget = new EventEmitter();
 
   constructor() {
   }

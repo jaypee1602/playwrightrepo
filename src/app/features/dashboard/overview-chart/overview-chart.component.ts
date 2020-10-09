@@ -1,4 +1,4 @@
-import {Component, EventEmitter, OnInit, Output, ViewChild} from '@angular/core';
+import {Component, OnInit, ViewChild} from '@angular/core';
 import {ChartDataSets, ChartOptions} from 'chart.js';
 import {BaseChartDirective, Label} from 'ng2-charts';
 
@@ -7,6 +7,7 @@ import {BaseChartDirective, Label} from 'ng2-charts';
   templateUrl: './overview-chart.component.html'
 })
 export class OverviewChartComponent implements OnInit {
+
   lineChartData: ChartDataSets[] = [
     {data: [17, 23, 15, 14, 18, 19, 11], label: 'Net Income'},
     {data: [48, 36, 65, 67, 38, 36, 29], label: 'Expenses'},
@@ -45,8 +46,6 @@ export class OverviewChartComponent implements OnInit {
       ],
     },
   };
-
-  @Output() onRemoveWidget = new EventEmitter();
 
   @ViewChild(BaseChartDirective, {static: true}) chart: BaseChartDirective;
 

@@ -1,11 +1,11 @@
-import { Dictionary } from '@ngrx/entity';
-import { loadGuvAccounts } from './../../../core/entities/refObjects/refObjects.actions';
-import { TotalsDescriptor } from './../../../core/models/refObject.model';
-import {Component, EventEmitter, OnDestroy, OnInit, Output} from '@angular/core';
+import {Dictionary} from '@ngrx/entity';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Subscription} from 'rxjs';
-import {map, filter} from 'rxjs/operators';
+import {filter} from 'rxjs/operators';
+import {loadGuvAccounts} from '@app/core/entities/refObjects/refObjects.actions';
+import {TotalsDescriptor} from '@app/core/models/refObject.model';
 
 import { getGuvAccountTotals } from '@app/core/entities';
 
@@ -15,8 +15,6 @@ import { getGuvAccountTotals } from '@app/core/entities';
   styleUrls: ['./guv.component.scss']
 })
 export class GuvComponent implements OnInit, OnDestroy {
-
-  @Output() onRemoveWidget = new EventEmitter();
 
   private subscription: Subscription = new Subscription();
   guvTotals: Dictionary<TotalsDescriptor> = {};
