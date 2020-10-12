@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
-import {FilterSelectNames, Partner, RefObject, PartnerType, FilterNames, InformationUnit, User} from '@app/core/models';
+import {Partner, RefObject, PartnerType, InformationUnit, User} from '@app/core/models';
 import {Subject, Subscription} from 'rxjs';
 import {MatSort, MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
@@ -8,7 +8,7 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {getPartnersAll, getUsersAll} from '@app/core/entities';
 import {FormControl, FormGroup} from '@angular/forms';
-import {CATEGORIES_LABELS} from '@app/constants';
+import {CATEGORIES_LABELS, FilterSelectNames, FilterNames} from '@app/constants';
 
 @Component({
   selector: 'do-documents-grid',

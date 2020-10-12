@@ -1,8 +1,9 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
-import {Category, FilterSelectNames} from '@app/core/models';
 import {FormGroup} from '@angular/forms';
 import {Subject, Subscription} from 'rxjs';
 import {FloatLabelType} from '@angular/material';
+import {Category} from '@app/core/models';
+import {FilterSelectNames} from '@app/constants';
 
 @Component({
   selector: 'do-categories-select',

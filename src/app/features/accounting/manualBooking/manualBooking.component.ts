@@ -2,7 +2,7 @@ import {Observable, Subscription} from 'rxjs';
 import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {JournalEntry, Account, CostCenter, DateTypes, FilterNames, JournalEntryStatus} from '@app/core/models';
+import {JournalEntry, Account, CostCenter, DateTypes, JournalEntryStatus} from '@app/core/models';
 import * as actions from '../accounting.actions';
 import {getIsLoading, getJournalEntries} from '../accounting.selectors';
 import {ManualBookingFormComponent} from '@app/components/forms/manual-booking-form/manual-booking-form.component';
@@ -15,9 +15,9 @@ import {
   getRefObjectsAccountsLoading,
   getTaxAccounts
 } from '@app/core/entities';
-import {DATE_FORMATS_NO_DAYS} from '@app/constants';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
+import {DATE_FORMATS_NO_DAYS, FilterNames} from '@app/constants';
 
 @Component({
   selector: 'do-manual-booking',

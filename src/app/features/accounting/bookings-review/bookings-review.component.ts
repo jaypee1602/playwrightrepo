@@ -12,16 +12,16 @@ import {
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
-import {FilterNames, JournalEntry, JournalEntryStatus, RefObject, DateTypes, Partner} from '@app/core/models';
+import {JournalEntry, JournalEntryStatus, RefObject, DateTypes, Partner} from '@app/core/models';
 import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatDialog} from '@angular/material';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {ApiService, ConfirmDialogService, NotificationService} from '@app/core/services';
-import {DATE_FORMATS_NO_DAYS} from '@app/constants';
 import {ActivatedRoute} from '@angular/router';
 import * as unifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import * as actions from '@app/features/accounting/accounting.actions';
 import {EditJournalEntryDialogComponent} from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.component';
+import {DATE_FORMATS_NO_DAYS, FilterNames} from '@app/constants';
 
 
 @Component({
