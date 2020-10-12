@@ -1,7 +1,7 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {Subject, Subscription} from 'rxjs';
-import {FilterSelectNames, User} from '@app/core/models';
-import {STATUSES_LIST} from '@app/constants';
+import {User} from '@app/core/models';
+import {STATUSES_LIST, FilterSelectNames} from '@app/constants';
 
 @Component({
   selector: 'do-status-select',
