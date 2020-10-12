@@ -22,11 +22,7 @@ export class InfoUnitService {
   }
 
   save(infoUnit) {
-    const iu = infoUnit;
-    if (iu.accounting) {
-      iu.accounting.bookingIds = [];
-    }
-    const api$ = this.apiService.updateInfoUnit(iu).pipe(share());
+    const api$ = this.apiService.updateInfoUnit(infoUnit).pipe(share());
     api$.subscribe(response => this.store.dispatch(InfoUnitsActions.InfoUnitUpdate({infoUnit: response})));
     return api$;
   }
