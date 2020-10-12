@@ -6,7 +6,6 @@
         li {
           line-height: 47px;
           box-shadow: inset 0em 1px #eee;
-
         }
         ul {
           box-shadow: inset 0em 1px #eee;
@@ -115,10 +114,8 @@
           }
         }
 
-
         .folding.node-expanded + .node-value, .folding.node-collapsed + .node-value  {
           width:  calc(100% - 38px);
-
         }
         .folding {
           width: 0;

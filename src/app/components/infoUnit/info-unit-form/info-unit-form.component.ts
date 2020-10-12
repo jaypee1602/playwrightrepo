@@ -109,7 +109,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   @Input() set journalEntries(journalEntries: any) {
     if (journalEntries && this.isMultipleForm === false) {
       this.formService.setAccountingData(journalEntries, this.formGroup200);
-      this.isJournalEntries = true;
+      this.isJournalEntries = journalEntries.length;
     } else {
       this.isJournalEntries = false;
       // cleared form if we moved from infoUnit with journal entries
@@ -358,10 +358,13 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     if (
       ((this.formGroup100.touched && this.formGroup150.touched)
       || (this._infoUnit.status >= 150 && this._infoUnit.status <= 200)
-      ) && (!this.formGroup200.invalid || this._infoUnit.scheduledPayments && this._infoUnit.scheduledPayments.length)) {
+      ) && (
+        (!this.formGroup200.invalid && this.isJournalEntries)
+        || (this._infoUnit.scheduledPayments && this._infoUnit.scheduledPayments.length))
+    ) {
       return 200;
     }
-    if (this.formGroup100.touched && this.formGroup150.touched) {
+    if ((this.formGroup100.touched && this.formGroup150.touched) || this._infoUnit.partnerId) {
       return 150;
     }
     return 100;
@@ -369,7 +372,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   getJournalEntries() {
     const accountingData = { ...this.formGroupDetailsDates.value,  accounting: this.formAccounting.value };
-    if (this.formGroup200.valid) {
+    if (!this.formGroup200.invalid) {
       return this.getJournalEntriesFormData({ ...this.formGroup200.value, ...accountingData });
     }
     // creating blank journalEntry to store nothing if a partner not selected
@@ -380,7 +383,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     const partner = this.formGroup150.get('partner').value;
     return {
       value: this.formService.getAccountingData(source, partner, 'UPV'),
-      isFormChanged: this.form200IsChanged,
+      isFormChanged: this.formGroup200.touched,
     };
   }
 
@@ -501,23 +504,25 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   async saveInfoUnit(status: number, id?: number): Promise<any> {
+
     const formValues = this.getFormValues();
     const orphanedEntries = this.refObjectTypeWasChanged && status >= 200;
     const confirmed = orphanedEntries
       ? await this.confirmDialogService.open('Rechnungspositionen müssen dadurch neu eingegeben werden. Trotzdem fortfahren?').toPromise()
       : true;
-
+    const journalEntries  = this.getJournalEntries();
     if (orphanedEntries) {
       formValues.scheduledPayments = [];
     }
+    this.isJournalEntries = !!journalEntries.value.length && !orphanedEntries;
 
     if (confirmed) {
       return this.infoUnitService.saveInfoUnit(
         id ? {...this.getFormValues(), id } : this.getFormValues(),
-        this.getJournalEntries(),
+        journalEntries,
         this.getPartner(),
         this.isPartnerNameExist,
-        status,
+        !!journalEntries.value.length && !orphanedEntries ? Math.max(status, 200) : status,
         { clearJournalEntries : orphanedEntries }
       ).pipe(
         tap(() => this.storeLastFormData())
