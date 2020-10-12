@@ -1,3 +1,4 @@
+import { UtilsService } from '@app/core/services';
 import {Dictionary} from '@ngrx/entity';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
@@ -24,6 +25,7 @@ export class GuvComponent implements OnInit, OnDestroy {
 
   constructor(
     private store: Store<State>,
+    private utils: UtilsService
   ) {}
 
   ngOnInit() {
@@ -49,7 +51,11 @@ export class GuvComponent implements OnInit, OnDestroy {
   handleSelectRefObject(refObjectId) {
     if (this.selectedRefObjectId !== refObjectId) {
       this.selectedRefObjectId = refObjectId;
-      this.store.dispatch(loadGuvAccounts({ refObjectId, startDate: null, endDate: null }));
+      this.store.dispatch(loadGuvAccounts({
+        refObjectId,
+        startDate: this.utils.dateToString(this.utils.startOfYear()),
+        endDate: null
+      }));
       this.selectCurrentTotals();
     }
   }

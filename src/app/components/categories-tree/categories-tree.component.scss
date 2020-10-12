@@ -29,8 +29,8 @@
       .value-container {
         font-family: Roboto, "Helvetica Neue", sans-serif;
         font-size: 13px;
-        min-height: 47.78px;
-        max-height: 47.78px;
+        min-height: 48px;
+        max-height: 48px;
         font-weight: 500;
         display: block;
         width: max-content;
@@ -48,7 +48,7 @@
       }
     }
 
-    padding-top: 54px;
+    padding-top: 55px;
     padding-right: .25em;
     padding-left: .5em;
     background-color: white;
@@ -101,6 +101,7 @@
         }
         table.mini {
           min-width:  100%;
+          width:  100%;
 
           .value-cell {
             width: 90%;
