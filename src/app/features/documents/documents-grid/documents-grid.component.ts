@@ -124,10 +124,6 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
     return this.utilsService.getUsersNames(userIds, this.users);
   }
 
-  stringToDateFormatter(date: string): string {
-    return this.utilsService.stringToDateFormatter(date);
-  }
-
   handleFilter(filterValue, filterName) {
     if (filterName === FilterNames.category) {
       filterValue.forEach(item => item.id = item.name);
