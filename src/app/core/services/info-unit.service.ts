@@ -54,13 +54,16 @@ export class InfoUnitService {
       });
 
       const journalEntryIds = filteredJournalEntries.filter(item => item.id).map(item => item.id);
-      if (journalEntryIds && journalEntryIds.length) {
-        const initialObservable = clearJournalEntries
+
+      if (filteredJournalEntries.length) {
+        const createObservable = clearJournalEntries
           ? from(new Promise(resolve => resolve(true)))
           : this.createJournalEntries(infoUnit.id, filteredJournalEntries);
 
-        return initialObservable.pipe(
-            concatMap(() => this.deleteJournalEntries(journalEntryIds)
+        return createObservable.pipe(
+          concatMap(() => (!journalEntryIds.length
+            ? from(new Promise(resolve => resolve(true)))
+            : this.deleteJournalEntries(journalEntryIds))
               .pipe(
                 concatMap(() => this.save({
                   ...infoUnit,
@@ -71,20 +74,10 @@ export class InfoUnitService {
             )
           )
         );
-      } else {
-        if (filteredJournalEntries && filteredJournalEntries.length > 0) {
-          return this.createJournalEntries(infoUnit.id, filteredJournalEntries).pipe(
-            concatMap(() => {
-              return this.save({...infoUnit, partnerId, status});
-            })
-          );
-        } else {
-          return this.save({...infoUnit, partnerId, status});
-        }
       }
-    } else {
-      return this.save({...infoUnit, partnerId, status});
     }
+
+    return this.save({...infoUnit, partnerId, status});
   }
 
   deleteInfoUnit(id) {
