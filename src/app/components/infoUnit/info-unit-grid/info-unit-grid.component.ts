@@ -241,10 +241,6 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     return this.utilsService.getUsersNames(userIds, this.users);
   }
 
-  stringToDateFormatter(date: string): string {
-    return this.utilsService.stringToDateFormatter(date);
-  }
-
   /** Whether the number of selected elements matches the total number of rows. */
   isAllSelected() {
     if (!this.dataSource) {
