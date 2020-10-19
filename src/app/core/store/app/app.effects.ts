@@ -1,12 +1,11 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType, ROOT_EFFECTS_INIT} from '@ngrx/effects';
 import {map, filter, tap, concatMapTo, concatMap, withLatestFrom} from 'rxjs/operators';
-import * as WorkspaceActions from '../workspace/workspace.actions';
 import * as UserActions from '../user/user.actions';
 import {EntityActions, getRefObjectsAll} from '@app/core/entities/';
 import * as AuthActions from '../auth/auth.actions';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
-import * as InfoUnitCommentActions from '@app/components/infoUnit/info-unit-comment/info-unit-comment.actions';
+import * as UnifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import * as BankAccountingActions from '@app/features/bank-accounting/bank-accounting.actions';
 import * as AccountingActions from '@app/features/accounting/accounting.actions';
 import {NotificationService, StoreService} from '@app/core/services';
@@ -23,10 +22,9 @@ export class AppEffects {
     map(token => AuthActions.authSuccess({token}))
   ));
 
-  appLoadWorkspace$ = createEffect(() => this.actions$.pipe(
+  appLoadAfterAuthSuccess$ = createEffect(() => this.actions$.pipe(
     ofType(AuthActions.authSuccess),
     concatMapTo([
-      WorkspaceActions.loadWorkspace(),
       UserActions.MyUserLoad(),
       EntityActions.CategoriesActions.CategoriesLoad()
     ])
@@ -45,7 +43,7 @@ export class AppEffects {
     map(() => EntityActions.RefObjActions.initLoadCommonAccounts())
   ));
 
-  appLoadBookingAccounts$ = createEffect(() => this.actions$.pipe(
+  appLoadBatchSpecificBookingAccounts$ = createEffect(() => this.actions$.pipe(
     ofType(RefObjActions.initLoadCommonAccountsSuccess),
     withLatestFrom(this.store.select(getRefObjectsAll)),
     map(([accounts, refObjects]) => EntityActions.RefObjActions.batchBookingAccountsLoad({refObjects}))
@@ -74,7 +72,7 @@ export class AppEffects {
       EntityActions.PartnersActions.UpsertPartnerFail,
       EntityActions.PartnersActions.DeletePartnerFail,
       BankAccountingActions.createMatchingFail,
-      InfoUnitCommentActions.infoUnitCommentAddError,
+      UnifiedProcessViewActions.infoUnitCommentAddError,
       EntityActions.RefObjActions.DeleteRefObjectFail,
       EntityActions.CashBooksActions.UpsertCashBookFail,
       EntityActions.UsersActions.UpsertUserFail,

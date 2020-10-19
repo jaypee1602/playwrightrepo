@@ -7,12 +7,10 @@ import {environment} from '../../../environments/environment';
 
 import * as AuthActions from './auth/auth.actions';
 import * as auth from './auth';
-import * as workspace from './workspace';
 import * as user from './user';
 import * as app from './app';
 import * as unifiedProcessView from '@app/features/unifiedProcessView';
 import * as accounting from '@app/features/accounting';
-import * as infoUnitComments from '@app/components/infoUnit/info-unit-comment';
 import * as payments from '@app/features/settings/payments';
 import * as bankAccounting from '@app/features/bank-accounting';
 import * as dashboard from '@app/features/dashboard';
@@ -21,11 +19,9 @@ import {EntityState, EntityReducer, EntityEffects} from '@app/core/entities';
 export interface State {
   entity: EntityState;
   auth: auth.AuthState;
-  workspace: workspace.WorkspaceState;
   user: user.UserState;
   unifiedProcessView: unifiedProcessView.UnifiedProcessViewState;
   accounting: accounting.AccountingState;
-  infoUnitComments: infoUnitComments.InfoUnitCommentsState;
   payments: payments.PaymentsState;
   bankAccounting: bankAccounting.BankAccountingState;
   dashboard: dashboard.DashboardState;
@@ -34,13 +30,11 @@ export interface State {
 export const reducers: ActionReducerMap<State> = {
   entity: EntityReducer,
   auth: auth.reducer,
-  workspace: workspace.reducer,
   user: user.reducer,
   unifiedProcessView: unifiedProcessView.reducer,
   accounting: accounting.reducer,
   payments: payments.reducer,
   bankAccounting: bankAccounting.reducer,
-  infoUnitComments: infoUnitComments.reducer,
   dashboard: dashboard.reducer,
 };
 
@@ -62,11 +56,9 @@ export const effects = [
   ...EntityEffects,
   app.AppEffects,
   auth.AuthEffects,
-  workspace.WorkspaceEffects,
   user.UserEffects,
   unifiedProcessView.UnifiedProcessViewEffects,
   accounting.AccountingEffects,
-  infoUnitComments.InfoUnitCommentsEffects,
   payments.PaymentsEffects,
   bankAccounting.BankAccountingEffects,
   dashboard.DashboardEffects

@@ -13,11 +13,21 @@ import {
   loadJournalEntries,
   loadJournalEntriesSuccess,
   loadJournalEntriesFail,
+  infoUnitCommentAdd,
+  infoUnitCommentAddError,
+  infoUnitCommentAddSuccess,
+  infoUnitCommentDelete,
+  infoUnitCommentDeleteError,
+  infoUnitCommentDeleteSuccess,
+  infoUnitCommentsLoad,
+  infoUnitCommentsLoadError,
+  infoUnitCommentsLoadSuccess
 } from './unifiedProcessView.actions';
 import {EntityActions} from '@app/core/entities';
-import {generateMockJournalEntries} from '@app/core/models';
+import {generateMockComment, generateMockComments, generateMockJournalEntries, InformationUnitComment} from '@app/core/models';
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
+
 
 
 describe('UnifiedProcessViewEffects', () => {
@@ -26,6 +36,11 @@ describe('UnifiedProcessViewEffects', () => {
   let effects: UnifiedProcessViewEffects;
   let store: MockStore<{detailsForm: any}>;
 
+  const infoUnitId = 1;
+  const commentId = 1;
+  const commentText = 'text';
+  const comment: InformationUnitComment = generateMockComment();
+  const comments: InformationUnitComment[] = generateMockComments();
   const journalEntries = generateMockJournalEntries();
   const error = new Error('some error') as any;
 
@@ -138,6 +153,84 @@ describe('UnifiedProcessViewEffects', () => {
 
       const expected = cold('(a|)', {a: expectedAction});
       expect(effects.deleteJournalEntry$).toBeObservable(expected);
+    });
+  });
+
+  describe('getInfoUnitComments', () => {
+    it('should return an RefObjLoadSuccess action, with reference objects, on success', () => {
+      const action = infoUnitCommentsLoad({infoUnitId});
+      const outcome = infoUnitCommentsLoadSuccess({comments});
+
+      actions$ = hot('-a', {a: action});
+      const response = cold('-a|', {a: comments});
+      const expected = cold('--b', {b: outcome});
+      apiService.getInfoUnitComments = jest.fn(() => response);
+
+      expect(effects.getInfoUnitComments$).toBeObservable(expected);
+    });
+
+    it('should return an infoUnitCommentsLoadError action, with an error, on failure', () => {
+      const action = infoUnitCommentsLoad({infoUnitId});
+      const outcome = infoUnitCommentsLoadError({commentsErrorMessage: error});
+
+      actions$ = hot('-a', {a: action});
+      const response = cold('-#|', {}, error);
+      const expected = cold('--b', {b: outcome});
+      apiService.getInfoUnitComments = jest.fn(() => response);
+
+      expect(effects.getInfoUnitComments$).toBeObservable(expected);
+    });
+  });
+
+  describe('addInfoUnitComment', () => {
+    it('should return an infoUnitCommentAddSuccess action, with comment, on success', () => {
+      const action = infoUnitCommentAdd({infoUnitId, commentText});
+      const outcome = infoUnitCommentAddSuccess({comment});
+
+      actions$ = hot('-a', {a: action});
+      const response = cold('-a|', {a: comment});
+      const expected = cold('--b', {b: outcome});
+      apiService.commentInfoUnit = jest.fn(() => response);
+
+      expect(effects.addInfoUnitComment$).toBeObservable(expected);
+    });
+
+    it('should return an infoUnitCommentAddError action, with an error, on failure', () => {
+      const action = infoUnitCommentAdd({infoUnitId, commentText});
+      const outcome = infoUnitCommentAddError({commentsErrorMessage: error});
+
+      actions$ = hot('-a', {a: action});
+      const response = cold('-#|', {}, error);
+      const expected = cold('--b', {b: outcome});
+      apiService.commentInfoUnit = jest.fn(() => response);
+
+      expect(effects.addInfoUnitComment$).toBeObservable(expected);
+    });
+  });
+
+  describe('deleteInfoUnitComment', () => {
+    it('should return an infoUnitCommentDeleteSuccess action, with the id, on success', () => {
+      const action = infoUnitCommentDelete({infoUnitId, commentId});
+      const outcome = infoUnitCommentDeleteSuccess({commentId});
+
+      actions$ = hot('-a', {a: action});
+      const response = cold('-a|', {a: true});
+      const expected = cold('--b', {b: outcome});
+      apiService.deleteInfoUnitComment = jest.fn(() => response);
+
+      expect(effects.deleteInfoUnitComment$).toBeObservable(expected);
+    });
+
+    it('should return an infoUnitCommentDeleteError action, with an error, on failure', () => {
+      const action = infoUnitCommentDelete({infoUnitId, commentId});
+      const outcome = infoUnitCommentDeleteError({commentsErrorMessage: error});
+
+      actions$ = hot('-a', {a: action});
+      const response = cold('-#|', {}, error);
+      const expected = cold('--b', {b: outcome});
+      apiService.deleteInfoUnitComment = jest.fn(() => response);
+
+      expect(effects.deleteInfoUnitComment$).toBeObservable(expected);
     });
   });
 
