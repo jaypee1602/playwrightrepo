@@ -76,6 +76,40 @@ export class UnifiedProcessViewEffects {
     map(({infoUnitId}) => actions.loadJournalEntries({infoUnitId}))
   ));
 
+  getInfoUnitComments$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.infoUnitCommentsLoad),
+    switchMap(payload => {
+      return this.apiService.getInfoUnitComments(payload.infoUnitId).pipe(
+        map(comments => actions.infoUnitCommentsLoadSuccess({ comments })),
+        catchError(error =>
+          of(actions.infoUnitCommentsLoadError({ commentsErrorMessage: error && error.error ? error.error.message : error })))
+      );
+    })
+  ));
+
+  addInfoUnitComment$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.infoUnitCommentAdd),
+    switchMap(payload => {
+      return this.apiService.commentInfoUnit(payload.infoUnitId, payload.commentText).pipe(
+        map(comment => actions.infoUnitCommentAddSuccess({ comment })),
+        catchError(error =>
+          of(actions.infoUnitCommentAddError({ commentsErrorMessage: error && error.error ? error.error.message : error })))
+      );
+    })
+  ));
+
+  deleteInfoUnitComment$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.infoUnitCommentDelete),
+    switchMap(payload => {
+      return this.apiService.deleteInfoUnitComment(payload.infoUnitId, payload.commentId).pipe(
+        map(() => actions.infoUnitCommentDeleteSuccess({ commentId: payload.commentId })),
+        catchError(error => {
+          return of(actions.infoUnitCommentDeleteError({ commentsErrorMessage: error && error.error ? error.error.message : error }));
+        })
+      );
+    })
+  ));
+
   constructor(
     private actions$: Actions,
     private apiService: ApiService,

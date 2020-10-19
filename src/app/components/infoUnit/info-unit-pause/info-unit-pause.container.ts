@@ -2,10 +2,10 @@ import {Component, Input, OnInit} from '@angular/core';
 import {MatDialog} from '@angular/material';
 import {PauseDialogComponent} from './pause-dialog/pause-dialog.component';
 import {InfoUnitService, NotificationService} from '@app/core/services';
-import {InformationUnit} from '@app/core/models';
-import * as actions from '@app/components/infoUnit/info-unit-comment/info-unit-comment.actions';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+import * as UnifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
+import {InformationUnit} from '@app/core/models';
 
 @Component({
   selector: 'do-infoUnit-pause-container',
@@ -55,7 +55,7 @@ export class InfoUnitPauseContainer implements OnInit {
       ({commentText}) => {
         this.infoUnitService.save({id: this._infoUnit.id, paused: true}).subscribe(
           () => {
-            this.store.dispatch(actions.infoUnitCommentAdd({ infoUnitId: this._infoUnit.id, commentText }));
+            this.store.dispatch(UnifiedProcessViewActions.infoUnitCommentAdd({ infoUnitId: this._infoUnit.id, commentText }));
             dialogRef.componentInstance.onSaveClick.unsubscribe();
             return dialogRef.close();
           },
