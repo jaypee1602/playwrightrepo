@@ -46,9 +46,9 @@ export class JournalEntryPositionsSidesComponent implements OnInit {
   handlePositionsChange(side: 'debit' | 'credit', positions: Position[]) {
     const targetJournalEntry = {...this.journalEntry};
     if (side === 'debit') {
-      targetJournalEntry.debitPositions = positions;
+      targetJournalEntry.debitPositions = this.sanitizePositions(positions);
     } else {
-      targetJournalEntry.creditPositions = positions;
+      targetJournalEntry.creditPositions = this.sanitizePositions(positions);
     }
 
     this.currentJournalEntry = targetJournalEntry;
@@ -59,6 +59,12 @@ export class JournalEntryPositionsSidesComponent implements OnInit {
     if (this.sidesDifference === 0 && allPositionsHasAccount) {
       this.journalEntryIsChanged.emit(targetJournalEntry);
     }
+  }
+
+  private sanitizePositions(positions: Position[]): Position[] {
+    return positions.map(position => {
+      return { ...position, amount: this.utils.toMoneyPrecision(position.amount)};
+    });
   }
 
   private positionsHasAccount(positions: Position[]): boolean {
@@ -76,14 +82,16 @@ export class JournalEntryPositionsSidesComponent implements OnInit {
   }
 
   calculateSideDifference(journalEntry: JournalEntry) {
-    this.debitSideTotal = this.utils.toMoneyPrecision(journalEntry.debitPositions
-      .reduce((acc, position) => acc + position.amount, 0));
-    this.creditSideTotal = this.utils.toMoneyPrecision(journalEntry.creditPositions
-      .reduce((acc, position) => acc + position.amount, 0));
+    this.debitSideTotal = this.utils.toMoneyPrecision(
+      journalEntry.debitPositions.reduce((acc, position) => acc + position.amount, 0)
+    );
+    this.creditSideTotal = this.utils.toMoneyPrecision(
+      journalEntry.creditPositions.reduce((acc, position) => acc + position.amount, 0)
+    );
     this.sidesIsMatch = this.debitSideTotal === this.creditSideTotal;
     this.sidesDifference = this.utils.toMoneyPrecision(this.debitSideTotal - this.creditSideTotal);
-    this.debitSideDifference = this.utils.toMoneyPrecision(this.debitSideTotal - this.total);
-    this.creditSideDifference = this.utils.toMoneyPrecision(this.total - this.creditSideTotal);
+    this.debitSideDifference = this.utils.toMoneyPrecision(this.debitSideTotal - this.creditSideTotal);
+    this.creditSideDifference = this.utils.toMoneyPrecision(this.creditSideTotal - this.debitSideTotal);
   }
 
   private resetDiff() {

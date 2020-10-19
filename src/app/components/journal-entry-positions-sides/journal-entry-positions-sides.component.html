@@ -17,6 +17,7 @@
         mat-button
         class="mat-primary mat-button-base"
         (click)="handlePositionsAdd('debit')"
+        [disabled]="journalEntry?.creditPositions.length > 1"
       >
         +
       </button>
@@ -37,6 +38,7 @@
       <button
         mat-button
         class="mat-primary mat-button-base"
+        [disabled]="journalEntry?.debitPositions.length > 1"
         (click)="handlePositionsAdd('credit')"
       >
         +
