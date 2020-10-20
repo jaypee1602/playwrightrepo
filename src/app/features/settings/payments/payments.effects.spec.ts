@@ -40,8 +40,8 @@ describe('PaymentsEffects', () => {
 
   describe('deleteInformationUnitSuccess', () => {
     it('should dispatch a selectNextInformationUnit action', () => {
-      const action = actions.searchBanks({ searchText: 'asd' });
-      const expectedAction = actions.searchBanksSuccess({banks: []});
+      const action = actions.SearchBanks({ searchText: 'asd' });
+      const expectedAction = actions.SearchBanksSuccess({banks: []});
 
       actions$ = of(action);
 

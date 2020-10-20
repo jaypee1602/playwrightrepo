@@ -150,12 +150,16 @@ export class InfoUnitService {
     delete infoUnit.paymentAccount;
   }
 
-  getAllCostCenters(refObjectId) {
-    this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({refObjectId}));
-  }
-
   isCategoryOutgoing(category) {
     return category && category === Categories.OUTGOING_INVOICE;
+  }
+
+  getFileDataStreamUrl(id) {
+    return this.apiService.getFileDataStreamUrl(id);
+  }
+
+  getInformationUnitById(id) {
+    return this.apiService.getInformationUnitById(id);
   }
 
 }

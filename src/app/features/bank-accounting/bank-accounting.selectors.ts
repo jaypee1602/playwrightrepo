@@ -29,3 +29,8 @@ export const getPaymentsList = createSelector(
   getBankAccountingState,
   state => state.paymentsList
 );
+
+export const getIsLoadingBankData = createSelector(
+  getBankAccountingState,
+  state => state.isLoadingBankData
+);

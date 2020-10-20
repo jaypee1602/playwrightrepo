@@ -80,10 +80,10 @@ export class PaymentSchedulerFormComponent implements OnInit {
   costCenters2: CostCenter[];
 
   @Input()
-  defaultCost1: string = null;
+  defaultCost1: CostCenter = null;
 
   @Input()
-  defaultCost2: string = null;
+  defaultCost2: CostCenter = null;
 
   // temporary solution to prevent test errors with numberInput
   // TODO: change the numberInput implementation to fix tests

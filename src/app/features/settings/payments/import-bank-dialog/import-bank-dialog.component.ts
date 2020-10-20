@@ -30,7 +30,7 @@ export class ImportBankDialogComponent implements OnInit {
 
   handleSearchTextChange(searchText: string) {
     this.searchText = searchText;
-    this.store.dispatch(actions.searchBanks({ searchText }));
+    this.store.dispatch(actions.SearchBanks({ searchText }));
   }
 
   handleBankSelect(bankId: number) {

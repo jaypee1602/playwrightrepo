@@ -6,6 +6,8 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   confirmDialogService={[Function ConfirmDialogService]}
   cost1="null"
   cost2="null"
+  costCenters1={[Function Array]}
+  costCenters2={[Function Array]}
   detailsRegistrationPanelState="false"
   detailsRegistrationProceedBtn="undefined"
   form100IsChanged="false"
@@ -38,7 +40,6 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   previousFormsValueByForm={[Function Array]}
   processingUsers={[Function Array]}
   refObjectName=""
-  store={[Function Store]}
   subscription={[Function Subscription]}
   utils={[Function UtilsService]}
 >

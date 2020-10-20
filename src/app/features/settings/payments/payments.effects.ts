@@ -1,29 +1,57 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
-import {map, switchMap, catchError, takeUntil} from 'rxjs/operators';
-import { ApiService } from '@app/core/services';
+import { map, switchMap, catchError, takeUntil, flatMap } from 'rxjs/operators';
+import { ApiService, UtilsService } from '@app/core/services';
 import * as actions from './payments.actions';
+import { EntityActions } from '@app/core/entities';
 
 @Injectable()
 export class PaymentsEffects {
+
   getDataOnRefObjectSelect$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.searchBanks),
-    switchMap((payload) =>
+    ofType(actions.SearchBanks),
+    switchMap(payload =>
       this.apiService.searchBanks(payload.searchText).pipe(
-        map((data) => actions.searchBanksSuccess({ banks: data })),
-        catchError((error) => of(actions.searchBanksError({ error: error && error.error ? error.error.message : error }))),
+        map(data => actions.SearchBanksSuccess({ banks: data })),
+        catchError(error => of(actions.SearchBanksFail({ error: error && error.error ? error.error.message : error }))),
         takeUntil(
           this.actions$.pipe(
-            ofType(actions.clearSearch)
+            ofType(actions.ClearSearch)
           )
         )
       )
     )
   ));
 
+  importBank$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.ImportBank),
+    flatMap(({refObjectId, bankId}) => this.apiService.importBank(refObjectId, bankId).pipe(
+      catchError(errorData => {
+        if (errorData && errorData.status === 418) {
+          this.utilsService.handleTeapotError(errorData.error);
+        }
+        return of(actions.ImportBankFail({error: errorData && errorData.message ? errorData.message : errorData}));
+      })
+    ))
+  ));
+
+  loadBankData$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.LoadBankData),
+    flatMap(({id}) => this.apiService.getBankData(id).pipe(
+      map(() => actions.LoadBankDataSuccess()),
+      catchError(errorData => of(actions.LoadBankDataFail({error: errorData && errorData.message ? errorData.message : errorData})))
+    ))
+  ));
+
+  loadPayments$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.LoadBankDataSuccess),
+    map(() => EntityActions.PaymentsActions.PaymentsLoad())
+  ));
+
   constructor(
     private actions$: Actions,
-    private apiService: ApiService
+    private apiService: ApiService,
+    private utilsService: UtilsService
   ) { }
 }
