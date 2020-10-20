@@ -30,11 +30,11 @@
       </div>
       <div class="row">
         <div class="col-sm-3 no-right-padding">
-          <do-buha-review-categories-tree
+          <do-categories-tree
             (displayedCategoriesListChange)="displayedAccountCategories = $event"
             [accountCategories]="accountCategories[selectedRefObjectId]"
           >
-          </do-buha-review-categories-tree>
+          </do-categories-tree>
         </div>
         <div class="col-sm-9 no-left-padding">
           <do-buha-review-grid

@@ -4,7 +4,7 @@ import {State} from '@app/core/store';
 import {combineLatest, Subscription} from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 import {UtilsService} from '@app/core/services';
-import {TotalsDescriptor, Account, AccountTotalsDescriptor} from '@app/core/models';
+import {TotalsDescriptor, AccountTotalsDescriptor} from '@app/core/models';
 import {Dictionary} from '@ngrx/entity';
 import { RRule } from 'rrule';
 
@@ -13,8 +13,7 @@ import {
   getAccountsTotalsLoading,
   getBalanceSheetItemsLoading,
   getAccountTotalsByRefObjectId,
-  getBalanceSheetTotalsByRefObjectId,
-  getBookingAccounts
+  getBalanceSheetTotalsByRefObjectId
 } from '@app/core/entities';
 @Component({
   selector: 'do-buha-review',
@@ -26,7 +25,6 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
   displayedAccountCategories: Array<TotalsDescriptor>;
   accountCategories: Dictionary<Array<TotalsDescriptor>> = {};
   accountTotals: Dictionary<Array<AccountTotalsDescriptor>> = {};
-  bookingAccounts: Dictionary<Account[]> = {};
   datesList: Array<{ startDate: string; endDate: string; monthKey: string; }> = [];
   datesRange: { startDate: string; endDate: string; } = { startDate: null, endDate: null };
 
@@ -112,21 +110,13 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
           this.accountCategories[refObjectId] = data.map(item => ({...item, displayName: item.categoryName}));
         });
 
-      const bookingAccountsSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
-        .subscribe(data => this.bookingAccounts[refObjectId] = data);
-
       const accountsTotalsSubscription = this.store.select(getAccountTotalsByRefObjectId, refObjectId)
         .pipe(filter(x => !!x))
         .subscribe(data => {
-          const refObjAccounts = this.bookingAccounts[refObjectId];
-          this.accountTotals[refObjectId] = data.map((total: TotalsDescriptor) => {
-            const foundAccount = refObjAccounts.find(account => account.accountNumber === total.accountNumber);
-            return { ...total, displayName: foundAccount ? foundAccount.name : total.accountNumber + ''};
-          });
+          this.accountTotals[refObjectId] = data.map((total) => ({ ...total, displayName: total.accountName}));
         });
 
       this.subscription
-        .add(bookingAccountsSubscription)
         .add(accountsTotalsSubscription)
         .add(balanceTotalsSubscription);
     }

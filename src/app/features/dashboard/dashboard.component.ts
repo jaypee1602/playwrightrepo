@@ -3,6 +3,8 @@ import {Observable, Subscription} from 'rxjs';
 import {UserSettings} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+import {distinctUntilChanged} from 'rxjs/operators';
+import {MatDialog} from '@angular/material';
 import {getRefObjectsAll} from '@app/core/entities';
 import {DndDropEvent} from 'ngx-drag-drop';
 import {ResizeEvent} from 'angular-resizable-element';
@@ -10,16 +12,17 @@ import {ResizeEvent} from 'angular-resizable-element';
 import {polyfill} from 'mobile-drag-drop';
 // optional import of scroll behaviour
 import {scrollBehaviourDragImageTranslateOverride} from 'mobile-drag-drop/scroll-behaviour';
-import {NotificationService, UtilsService} from '@app/core/services';
+import {AddWidgetsDialogComponent} from './add-widgets-dialog/add-widgets-dialog.component';
+import {UtilsService} from '@app/core/services';
 import * as UserActions from '@app/core/store/user/user.actions';
 import {getUserSettingsIsLoading, getUserSettings} from '@app/core/store/user/user.selectors';
-import {distinctUntilChanged} from 'rxjs/operators';
 import * as actions from '@app/features/dashboard/dashboard.actions';
+import {WIDGETS_LIST} from '@app/constants';
 
 declare interface WidgetDescriptor {
   type: string;
   width: number;
-  disabled?: boolean;
+  orderIndex?: number;
 }
 
 @Component({
@@ -34,18 +37,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   widgetsList: WidgetDescriptor[] = [];
 
-  private defaultWidgetsList = [
-    {width: 1, type: 'taskManager'},
-    {width: 1, type: 'organigram'},
-    {width: 2, type: 'overviewChart'},
-    {width: 1, type: 'paymentAccountsSum'},
-    {width: 1, type: 'creditorsWidget'},
-    {width: 1, type: 'debtorsWidget'},
-    {width: 1, type: 'openPositions'},
-    {width: 1, type: 'guv'},
-    {width: 1, type: 'transactionsWidget'},
-    {width: 1, type: 'liquidity'},
-  ];
+  private defaultWidgetsList = WIDGETS_LIST;
 
   private userSettings: UserSettings = null;
 
@@ -55,16 +47,18 @@ export class DashboardComponent implements OnInit, OnDestroy {
     dndHorizontal: true
   };
 
-  draggingIsAllowed = false;
+  isEditMode = false;
   animationEnds = false;
   lastResizeDifference = 0;
+
+  removedWidgets = [];
 
   private subscription: Subscription = new Subscription();
 
   constructor(
     private store: Store<State>,
-    private notificationService: NotificationService,
-    private utilsService: UtilsService
+    private utilsService: UtilsService,
+    private dialog: MatDialog
   ) {
     this.userSettingsIsLoading$ = this.store.select(getUserSettingsIsLoading);
 
@@ -83,8 +77,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
         this.widgetsList = userSettings.widgets
           .sort((a, b) => a.orderIndex - b.orderIndex)
           .map(({width, type}) => ({ width, type }));
+        this.getRemovedWidgets();
       } else {
         this.widgetsList = this.defaultWidgetsList;
+        this.removedWidgets = [];
       }
       this.userSettings = userSettings;
     });
@@ -120,7 +116,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   saveLayout() {
     this.animationEnds = true;
-    this.draggingIsAllowed = false;
+    this.isEditMode = false;
     const userSettings = {
       ...this.userSettings,
       widgets: this.widgetsList.map(({width, type}, index) => ({ width, type, orderIndex: index }))
@@ -178,22 +174,26 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.widgetsList.splice(index, 0, event.data);
   }
 
-  onRemoveWidget(type, width, index) {
-    this.removeWidget(type);
-    const notificationSubscription = this.notificationService.openWidgetSnackBar('Widget entfernen').subscribe(({dismissedByAction}) => {
-      if (dismissedByAction) {
-        this.restoreWidget(type, width, index);
-      }
-    });
-    this.subscription.add(notificationSubscription);
-  }
-
-  removeWidget(type) {
+  onRemoveWidget(type) {
     this.widgetsList = this.widgetsList.filter(item => item.type !== type);
   }
 
-  restoreWidget(type, width, index) {
-    this.widgetsList.splice(index, 0, {width, type});
+  addWidget() {
+    const dialogRef = this.dialog.open(AddWidgetsDialogComponent, {
+      width: '450px',
+      panelClass: 'dialog-centered',
+      data: this.removedWidgets
+    });
+
+    const dialogSubscription = dialogRef.componentInstance.onSelectWidgets.subscribe(addedWidgets => {
+      this.widgetsList.push(...addedWidgets);
+      this.getRemovedWidgets();
+    });
+    this.subscription.add(dialogSubscription);
+  }
+
+  getRemovedWidgets() {
+    this.removedWidgets = this.defaultWidgetsList.filter(item => !this.widgetsList.map(widget => widget.type).includes(item.type));
   }
 
   ngOnDestroy() {

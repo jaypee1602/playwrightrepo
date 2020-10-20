@@ -1,22 +1,22 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BuhaReviewCategoriesTreeComponent } from './buha-review-categories-tree.component';
+import { CategoriesTreeComponent } from './categories-tree.component';
 import {TreeModule} from 'o-ngx-tree';
 
-describe('BuhaReviewCategoriesTreeComponent', () => {
-  let component: BuhaReviewCategoriesTreeComponent;
-  let fixture: ComponentFixture<BuhaReviewCategoriesTreeComponent>;
+describe('CategoriesTreeComponent', () => {
+  let component: CategoriesTreeComponent;
+  let fixture: ComponentFixture<CategoriesTreeComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ BuhaReviewCategoriesTreeComponent ],
+      declarations: [ CategoriesTreeComponent ],
       imports: [TreeModule]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(BuhaReviewCategoriesTreeComponent);
+    fixture = TestBed.createComponent(CategoriesTreeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

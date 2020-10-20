@@ -1,6 +1,7 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
-import {FilterSelectNames, User} from '@app/core/models';
 import {Subject, Subscription} from 'rxjs';
+import {User} from '@app/core/models';
+import {FilterSelectNames} from '@app/constants';
 
 @Component({
   selector: 'do-users-select',

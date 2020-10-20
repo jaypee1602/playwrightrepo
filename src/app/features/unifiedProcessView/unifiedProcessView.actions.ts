@@ -1,4 +1,5 @@
 import {createAction, props} from '@ngrx/store';
+import {InformationUnitComment} from '@app/core/models';
 
 export const loadInformationUnits = createAction(
   '[UnifiedProcessView] fetch Info units'
@@ -51,4 +52,49 @@ export const clearJournalEntries = createAction(
 export const deleteJournalEntry = createAction(
   '[UnifiedProcessView] Delete Journal Entry',
   props<{ entryId: number, infoUnitId: number }>()
+);
+
+export const infoUnitCommentsLoad = createAction(
+  '[InfoUnitComments API] Comments Load',
+  props<{ infoUnitId: number }>()
+);
+
+export const infoUnitCommentsLoadSuccess = createAction(
+  '[InfoUnitComments API] Comments Load Success',
+  props<{ comments: InformationUnitComment[] }>()
+);
+
+export const infoUnitCommentsLoadError = createAction(
+  '[InfoUnitComments API] Comments Load Error',
+  props<{ commentsErrorMessage: string }>()
+);
+
+export const infoUnitCommentAdd = createAction(
+  '[InfoUnitComments API] Comment Add',
+  props<{ infoUnitId: number, commentText: string }>()
+);
+
+export const infoUnitCommentAddSuccess = createAction(
+  '[InfoUnitComments API] Comment Add Success',
+  props<{ comment: InformationUnitComment }>()
+);
+
+export const infoUnitCommentAddError = createAction(
+  '[InfoUnitComments API] Comment Add Error',
+  props<{ commentsErrorMessage: string }>()
+);
+
+export const infoUnitCommentDelete = createAction(
+  '[InfoUnitComments API] Comment Delete',
+  props<{ infoUnitId: number, commentId: number }>()
+);
+
+export const infoUnitCommentDeleteSuccess = createAction(
+  '[InfoUnitComments API] Comment Delete Success',
+  props<{ commentId: number }>()
+);
+
+export const infoUnitCommentDeleteError = createAction(
+  '[InfoUnitComments API] Comment Delete Error',
+  props<{ commentsErrorMessage: string }>()
 );

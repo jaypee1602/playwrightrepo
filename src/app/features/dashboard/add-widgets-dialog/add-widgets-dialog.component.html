@@ -1,0 +1,25 @@
+<h1 mat-dialog-title>Add widgets</h1>
+<div mat-dialog-content class="text-left">
+  <ul class="widgets-list">
+    <li *ngFor="let widget of widgets">
+      <mat-checkbox [(ngModel)]="widget.selected">
+        <div><strong>{{widget.name}}</strong></div>
+        <i class="desc">{{widget.description}}</i>
+        <div class="image-wrap">
+          <img src="assets/images/widgets/{{widget.type}}.png" alt="Preview">
+        </div>
+      </mat-checkbox>
+    </li>
+  </ul>
+</div>
+<div mat-dialog-actions>
+  <button mat-raised-button mat-dialog-close>Abbrechen</button>
+  <button
+    mat-raised-button
+    mat-dialog-close
+    [disabled]="checkWidgetSelection()"
+    (click)="selectWidgets()"
+    color="primary">
+    Bestätigen
+  </button>
+</div>

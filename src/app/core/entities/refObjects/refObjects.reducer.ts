@@ -13,8 +13,8 @@ export interface RefObjectsState extends EntityState<RefObject> {
   accountsTotalsLoading: boolean;
   guvAccountsTotalsLoading: boolean;
   entities: Dictionary<RefObject>;
-  guvAccountTotals: Dictionary<AccountTotalsDescriptor>;
-  accountTotals: Dictionary<TotalsDescriptor[]>;
+  guvAccountTotals: Dictionary<TotalsDescriptor>;
+  accountTotals: Dictionary<AccountTotalsDescriptor[]>;
   accountCategories: Dictionary<TotalsDescriptor[]>;
   commonAccounts: Account[];
   taxAccounts: Account[];

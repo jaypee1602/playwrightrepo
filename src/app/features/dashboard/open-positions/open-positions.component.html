@@ -1,11 +1,11 @@
-<do-card-view title="Offene Posten" [showButton]="true" (onRemoveWidget)="onRemoveWidget.emit()">
+<do-card-view title="Offene Posten">
   <div>
     <div class="float-left">
-      <p><strong>Forderungen: </strong> 1,200.00€</p>
+      <p><strong>Forderungen: </strong>{{1200 | currency: 'EUR'}}</p>
     </div>
 
     <div class="float-right">
-      <p><strong>Verbindlichkeiten: </strong> 1,200.00€</p>
+      <p><strong>Verbindlichkeiten: </strong>{{1200 | currency: 'EUR'}}</p>
     </div>
   </div>
 

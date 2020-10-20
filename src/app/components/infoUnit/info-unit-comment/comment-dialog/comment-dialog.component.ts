@@ -1,9 +1,9 @@
 import {Component, OnDestroy, Output, Inject, EventEmitter, ViewChild, ElementRef, Optional} from '@angular/core';
 import {MAT_DIALOG_DATA} from '@angular/material/dialog';
 import {Observable, Subscription} from 'rxjs';
-import {InformationUnitComment, User} from '@app/core/models';
-import {CommentFormComponent} from '@app/components/forms/comment-form/comment-form.component'
 import Debounce from 'debounce-decorator';
+import {CommentFormComponent} from '@app/components/forms/comment-form/comment-form.component';
+import {InformationUnitComment, User} from '@app/core/models';
 
 declare interface DialogData {
   comments$: Observable<InformationUnitComment[]>;

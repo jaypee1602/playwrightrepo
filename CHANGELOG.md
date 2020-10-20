@@ -1,3 +1,33 @@
+## v0.6.0
+
+- Fixed grouping on filtering on the `Booking review` page
+- Fixed amount formatting and widget removing for the `Payment accounts balance` widget
+- Added `Partners` widgets
+- Removed `Bank balance` widget
+- Added global preloader for the common accounts
+- Added params and models to partners widgets
+- Added checking for not case sensitive partners and users names
+- Widgets height in the row was made equal to the highest one
+- Update `Task Manager` widget values after uploading documents
+- Added possibility to return removed widgets to dashboard again
+- BuHa review re-implemented
+- `GUV` widget added to dashboard
+- Tree component added
+- Totals API changed for booking accounts and categories
+- Confirmation and remove `journalEntry` on ref object change
+- Accounts reset and positions merge in manual booking details are fixed
+- Manual booking position details decimal values fix
+- Accounts filtration by `refObject` type and active partner removal
+- Added currency and date columns to bank transactions
+- Changed balance displaying and removed `type` column from bank accounts table
+- Added favicon
+- Refactored `accounts payments` page displaying
+- Added filtering for manual booking
+- Added invoice number and partner name to the journal entries grouping
+- Removed estates from cashbook creation/editing
+- Disabled nodeType changing on `refObject` editing
+- Added payment accounts filtering by `refObjectId` on the UPV page and uploading
+
 ## v0.5.0
 
 - Fixed saving `Detailerfassung` due to missing `document date`
@@ -11,7 +41,7 @@
 - Unused code cleanup
 - Added alphabetically sorting for partners select
 - Added edit/delete capabilities to the bookings review
-- Enable manual booking 'Save' button on editing when changing booking accounts
+- Enable manual booking `Save` button on editing when changing booking accounts
 - Added preview button and removed the possibility for edit/delete scheduled journal entries
 - Made `exported` journal entries not editable/deletable in the UPV
 - Fixed journal entries displaying bug

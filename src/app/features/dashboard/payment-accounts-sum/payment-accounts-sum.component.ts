@@ -1,4 +1,4 @@
-import {Component, EventEmitter, OnDestroy, OnInit, Output} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {combineLatest, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
@@ -22,8 +22,6 @@ export class PaymentAccountsSumComponent implements OnInit, OnDestroy {
 
   public paymentAccountsSumArray: PaymentAccountsSum[];
   public routesList: any;
-
-  @Output() onRemoveWidget = new EventEmitter();
 
   constructor(private store: Store<State>) {
     this.routesList = routesList;

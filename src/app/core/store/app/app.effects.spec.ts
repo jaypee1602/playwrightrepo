@@ -5,7 +5,6 @@ import {Observable, of} from 'rxjs';
 import {MatSnackBarModule} from '@angular/material';
 import {AppEffects} from './app.effects';
 import {NotificationService, StoreService} from '@app/core/services';
-import {loadWorkspace} from '@app/core/store/workspace';
 import {RefObjLoad} from '@app/core/entities/refObjects';
 import {CategoriesLoad} from '@app/core/entities/categories';
 import {authSuccess} from '@app/core/store/auth';
@@ -60,26 +59,25 @@ describe('AppEffects', () => {
     expect(effects).toBeTruthy();
   });
 
-  describe('appLoadWorkspace', () => {
-    it('should dispatch a loadWorkspace and CategoriesLoad actions', (done: any) => {
+  describe('appLoadAfterAuthSuccess', () => {
+    it('should dispatch MyUserLoad and CategoriesLoad actions', (done: any) => {
       const action = authSuccess({token});
-      const expectedAction1 = loadWorkspace();
-      const expectedAction2 = MyUserLoad();
-      const expectedAction3 = CategoriesLoad();
+      const expectedAction1 = MyUserLoad();
+      const expectedAction2 = CategoriesLoad();
 
       actions$ = of(action);
 
-      const expected = cold('(abc|)', {a: expectedAction1, b: expectedAction2, c: expectedAction3});
+      const expected = cold('(ab|)', {a: expectedAction1, b: expectedAction2});
 
-      effects.appLoadWorkspace$.subscribe(() => {
-        expect(effects.appLoadWorkspace$).toBeObservable(expected);
+      effects.appLoadAfterAuthSuccess$.subscribe(() => {
+        expect(effects.appLoadAfterAuthSuccess$).toBeObservable(expected);
         done();
       });
     });
   });
 
   describe('appLoadRefObject', () => {
-    it('should dispatch a RefObjLoad action', (done: any) => {
+    it('should dispatch RefObjLoad action', (done: any) => {
       const user: User = generateMockUser();
 
       const action = MyUserLoadSuccess({user});
@@ -97,7 +95,7 @@ describe('AppEffects', () => {
   });
 
   describe('appLoadUserRights', () => {
-    it('should dispatch a RefObjLoad action', (done: any) => {
+    it('should dispatch RefObjLoad action', (done: any) => {
       const user: User = generateMockUser();
 
       const action = MyUserLoadSuccess({user});

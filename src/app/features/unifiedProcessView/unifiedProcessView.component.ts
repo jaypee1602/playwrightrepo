@@ -1,9 +1,10 @@
-import {Observable, Subscription} from 'rxjs';
 import {Component, OnDestroy, OnInit, ViewChild, HostListener} from '@angular/core';
+import {Observable, of, Subscription} from 'rxjs';
+import {filter} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import Debounce from 'debounce-decorator';
-import {InformationUnit, JournalEntry, Partner, User, RefObject} from '@app/core/models';
+import {InformationUnit, JournalEntry, Partner, User, RefObject, CostCenter} from '@app/core/models';
 import * as actions from './unifiedProcessView.actions';
 import {
   getInformationUnits,
@@ -20,14 +21,14 @@ import {
   getInfoUnitIsBumped,
   getPartnersAll,
   getRefObjectsAccountsLoading,
-  getCommonAccountsLoading,
   getTaxAccounts,
   getUsersAll,
-  getRefObjectsAll
+  getRefObjectsAll,
+  getCostCenters1byRefObjectId,
+  getCostCenters2byRefObjectId,
+  EntityActions
 } from '@app/core/entities';
 import {canUpload} from '@app/core/store/user';
-import {UsersActions} from '@app/core/entities/users';
-import {PartnersActions} from '@app/core/entities/partners';
 
 @Component({
   selector: 'do-upv',
@@ -54,7 +55,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   accounts: Account[];
   taxAccounts: Account[];
   partners: Partner[];
-  commonAccountIsLoading = false;
+  costCenters1$: Observable<CostCenter[]>;
+  costCenters2$: Observable<CostCenter[]>;
 
   private subscription: Subscription = new Subscription();
   private refObjectSubscription: Subscription = new Subscription();
@@ -98,10 +100,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .subscribe(selectedMultipleInfoUnits => {
         this.selectedMultipleInfoUnits = selectedMultipleInfoUnits;
       });
-    const commonAccountsLoadingSubscription = store.select(getCommonAccountsLoading)
-      .subscribe(commonAccountIsLoading => {
-        this.commonAccountIsLoading = commonAccountIsLoading;
-      });
     const partnersSubscription = store.select(getPartnersAll)
       .subscribe(partners => {
         this.partners = partners;
@@ -123,7 +121,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .add(selectedMultipleInfoUnitsSubscription)
       .add(journalEntriesSubscription)
       .add(partnersSubscription)
-      .add(commonAccountsLoadingSubscription)
       .add(refObjectsSubscription)
       .add(infoUnitSubscription);
   }
@@ -140,8 +137,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.store.dispatch(PartnersActions.PartnersLoad());
-    this.store.dispatch(UsersActions.UsersLoad());
+    this.store.dispatch(EntityActions.PartnersActions.PartnersLoad());
+    this.store.dispatch(EntityActions.UsersActions.UsersLoad());
   }
 
   handleInitJournalEntries(selectedInfoUnit) {
@@ -156,7 +153,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     if (selectedInfoUnit.refObjectId) {
       const { refObjectId, partnerId } = selectedInfoUnit;
 
-      if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length && !this.commonAccountIsLoading) {
+      if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length) {
 
         this.refObjectSubscription.unsubscribe();
         this.subscribedRefObjectId = refObjectId;
@@ -167,27 +164,28 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           ).nodeType;
 
         const accountsSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
+          .pipe(filter(item => !!item))
           .subscribe(accounts => {
-            if (accounts && accounts.length) {
-              const targetAccountType = this.REF_OBJ_TO_ACCOUNT_TYPE_MAP[selectedRefObjectNodeType];
-              const infoUnitPartnerName = this.partners
-                ? (this.partners.find(partner => partner.id === partnerId) || { name : null }).name
-                : null;
+            const targetAccountType = this.REF_OBJ_TO_ACCOUNT_TYPE_MAP[selectedRefObjectNodeType];
+            const infoUnitPartnerName = this.partners
+              ? (this.partners.find(partner => partner.id === partnerId) || { name : null }).name
+              : null;
 
-              this.accounts = accounts.filter(
-                account =>
-                (targetAccountType && account[targetAccountType]) ||
-                  ((account.accountType === AccountType.CREDITOR ||
-                    account.accountType === AccountType.DEBTOR) &&
-                    account.name !== infoUnitPartnerName
-                  && account.accountNumber >= 5000)
-              );
-            }
+            this.accounts = accounts.filter(
+              account =>
+              (targetAccountType && account[targetAccountType]) ||
+                ((account.accountType === AccountType.CREDITOR ||
+                  account.accountType === AccountType.DEBTOR) &&
+                  account.name !== infoUnitPartnerName
+                && account.accountNumber >= 5000)
+            );
           });
 
         const taxAccountsSubscription = this.store.select(getTaxAccounts, {id: refObjectId})
           .subscribe(taxAccounts => this.taxAccounts = [...taxAccounts]);
-        this.refObjectSubscription.add(accountsSubscription).add(taxAccountsSubscription);
+        this.refObjectSubscription
+          .add(accountsSubscription)
+          .add(taxAccountsSubscription);
       }
     }
   }
@@ -292,7 +290,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   onSelectRefObject(refObjectId) {
-    if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length && !this.commonAccountIsLoading) {
+    if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length) {
       const selectedRefObjectNodeType = this.selectedInfoUnit && this.selectedInfoUnit.refObjectId
         ? this.refObjects.find(
           refObject => refObject.id === this.selectedInfoUnit.refObjectId
@@ -304,6 +302,19 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
       const isRefObjectTypeChanged = newRefObjectNodeType !== selectedRefObjectNodeType;
       this.refObjectTypeWasChanged = selectedRefObjectNodeType !== null && isRefObjectTypeChanged;
+    }
+    this.getCostCenters(refObjectId);
+  }
+
+  @Debounce(10)
+  getCostCenters(refObjectId) {
+    if (refObjectId) {
+      this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({refObjectId}));
+      this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
+      this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
+    } else {
+      this.costCenters1$ = of([]);
+      this.costCenters2$ = of([]);
     }
   }
 

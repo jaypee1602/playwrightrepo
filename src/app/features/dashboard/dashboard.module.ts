@@ -4,8 +4,9 @@ import {BrowserModule} from '@angular/platform-browser';
 import {DndModule} from 'ngx-drag-drop';
 import {DashboardComponent} from './dashboard.component';
 import {
-  MatBadgeModule,
-  MatCardModule,
+  MatBadgeModule, MatButtonModule,
+  MatCardModule, MatCheckboxModule,
+  MatDialogModule,
   MatPaginatorModule,
   MatProgressSpinnerModule,
   MatSortModule,
@@ -32,6 +33,10 @@ import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {NotificationModule} from '@app/components/notification/notification.module';
 import {PaymentAccountsSumComponent} from './payment-accounts-sum/payment-accounts-sum.component';
 import {PartnersWidgetComponent} from './partners-widget/partners-widget.component';
+import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
+import {CategoriesTreeModule} from '@app/components/categories-tree/categories-tree.component.module';
+import {AddWidgetsDialogComponent} from '@app/features/dashboard/add-widgets-dialog/add-widgets-dialog.component';
+import {FormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -47,7 +52,8 @@ import {PartnersWidgetComponent} from './partners-widget/partners-widget.compone
     TaskManagerComponent,
     WidgetsSelectorComponent,
     PaymentAccountsSumComponent,
-    PartnersWidgetComponent
+    PartnersWidgetComponent,
+    AddWidgetsDialogComponent
   ],
   imports: [
     CommonModule,
@@ -62,12 +68,21 @@ import {PartnersWidgetComponent} from './partners-widget/partners-widget.compone
     MatPaginatorModule,
     RouterModule,
     BrowserModule,
+    FormsModule,
+    MatSortModule,
+    MatDialogModule,
+    MatButtonModule,
+    MatCheckboxModule,
     ButtonModule,
     DndModule,
     ResizableModule,
     CardViewModule,
     NotificationModule,
-    MatSortModule
+    RefObjectSelectModule,
+    CategoriesTreeModule,
+  ],
+  entryComponents: [
+    AddWidgetsDialogComponent
   ]
 })
 export class DashboardModule {

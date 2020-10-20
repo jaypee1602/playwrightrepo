@@ -63,11 +63,6 @@ export const createPayment = createAction(
   props<{ finApiBankAccountId: number, payments: any[] }>()
 );
 
-export const createPaymentSuccess = createAction(
-  '[Payments API] Create Payment Success',
-  props<{ payment: any[] }>()
-);
-
 export const createPaymentFail = createAction(
   '[Payments API] Create Payment Fail',
   props<{ error: any }>()
@@ -84,5 +79,19 @@ export const getPaymentsSuccess = createAction(
 
 export const getPaymentsFail = createAction(
   '[Payments API] Get Payments Fail',
+  props<{ error: any }>()
+);
+
+export const loadBankData = createAction(
+  '[Pay InfoUnit page / Banks API] Load Bank Data',
+  props<{ id: number }>()
+);
+
+export const loadBankDataSuccess = createAction(
+  '[Pay InfoUnit page / Banks API] Load Bank Data Success'
+);
+
+export const loadBankDataFail = createAction(
+  '[Pay InfoUnit page / Banks API] Load Bank Data Fail',
   props<{ error: any }>()
 );

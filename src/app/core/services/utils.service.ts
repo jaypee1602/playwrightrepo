@@ -1,7 +1,7 @@
 import {Injectable} from '@angular/core';
 import moment, { Moment } from 'moment';
 import {CATEGORIES_LABELS} from '@app/constants';
-import {Categories} from '@app/core/models';
+import {CallbackData, Categories} from '@app/core/models';
 
 @Injectable({
   providedIn: 'root'
@@ -324,6 +324,12 @@ export class UtilsService {
       default:
         return '';
     }
+  }
+
+  handleTeapotError(callbackData: CallbackData) {
+    const id = callbackData.callbackUuid;
+    const url = `${callbackData.webFormUri}?redirectUrl=${window.location.href}?id=${id}`;
+    window.open(url, '_self');
   }
 
   compareObjects(value, other) {
