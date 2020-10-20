@@ -1,11 +1,6 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output
-} from '@angular/core';
-import {ApiService} from '@app/core/services/api.service';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import {InformationUnit} from '@app/core/models';
+import {InfoUnitService} from '@app/core/services';
 
 @Component({
   selector: 'do-infounit-file-preview',
@@ -17,13 +12,13 @@ export class InfoUnitFilePreviewComponent {
 
   @Input()
   set informationUnit(informationUnit: InformationUnit) {
-    this.previewFileUrl = informationUnit.fileData && this.apiService.getFileDataStreamUrl(informationUnit.fileData.id);
+    this.previewFileUrl = informationUnit.fileData && this.infoUnitService.getFileDataStreamUrl(informationUnit.fileData.id);
   }
 
   @Output() previewMode = new EventEmitter();
   @Output() next = new EventEmitter();
   @Output() previous = new EventEmitter();
 
-  constructor(private apiService: ApiService) {
+  constructor(private infoUnitService: InfoUnitService) {
   }
 }

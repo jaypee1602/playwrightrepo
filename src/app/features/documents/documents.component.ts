@@ -8,7 +8,7 @@ import {getIsLoading} from '@app/features/unifiedProcessView';
 import * as actions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {MatDialog} from '@angular/material';
-import {ApiService} from '@app/core/services';
+import {InfoUnitService} from '@app/core/services';
 
 @Component({
   selector: 'do-documents',
@@ -30,7 +30,7 @@ export class DocumentsComponent implements OnInit, OnDestroy {
   constructor(
     private store: Store<State>,
     private dialog: MatDialog,
-    private apiService: ApiService
+    private infoUnitService: InfoUnitService
   ) {
     store.select(getCategoriesAll).subscribe(categories => {
       if (categories.length) {
@@ -94,7 +94,7 @@ export class DocumentsComponent implements OnInit, OnDestroy {
   }
 
   onSelectInfoUnit(infoUnit) {
-    const previewFileUrl = infoUnit.fileData && this.apiService.getFileDataStreamUrl(infoUnit.fileData.id);
+    const previewFileUrl = infoUnit.fileData && this.infoUnitService.getFileDataStreamUrl(infoUnit.fileData.id);
     this.dialog.open(DocumentDialogComponent, {
       width: '900px',
       height: '90vh',

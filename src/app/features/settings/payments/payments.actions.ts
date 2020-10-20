@@ -1,22 +1,45 @@
 import { createAction, props } from '@ngrx/store';
 import { Bank } from '@app/core/models';
 
-
-export const searchBanks = createAction(
-  '[payments] search banks by string',
+export const SearchBanks = createAction(
+  '[Banks API] Search Banks',
   props<{ searchText: string }>()
 );
 
-export const searchBanksSuccess = createAction(
-  '[payments] search banks by string success',
+export const SearchBanksSuccess = createAction(
+  '[Banks API] Search Banks Success',
   props<{ banks: Bank[] }>()
 );
 
-export const searchBanksError = createAction(
-  '[payments] search banks by string error',
+export const SearchBanksFail = createAction(
+  '[Banks API] Search Banks Fail',
   props<{ error: any }>()
 );
 
-export const clearSearch = createAction(
-  '[payments] clear search'
+export const ClearSearch = createAction(
+  '[Import Banks] Clear Search'
+);
+
+export const ImportBank = createAction(
+  '[Banks API] Import Bank',
+  props<{ refObjectId: number, bankId: number }>()
+);
+
+export const ImportBankFail = createAction(
+  '[Banks API] Import Bank Fail',
+  props<{ error: any }>()
+);
+
+export const LoadBankData = createAction(
+  '[Banks API] Load Bank Data',
+  props<{ id: number }>()
+);
+
+export const LoadBankDataSuccess = createAction(
+  '[Banks API] Load Bank Data Success'
+);
+
+export const LoadBankDataFail = createAction(
+  '[Banks API] Load Bank Data Fail',
+  props<{ error: any }>()
 );

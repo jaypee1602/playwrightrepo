@@ -1,10 +1,10 @@
-import { filter } from 'rxjs/operators';
-import {Observable, Subscription} from 'rxjs';
 import {Component, OnDestroy, OnInit, ViewChild, HostListener} from '@angular/core';
+import {Observable, of, Subscription} from 'rxjs';
+import {filter} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import Debounce from 'debounce-decorator';
-import {InformationUnit, JournalEntry, Partner, User, RefObject} from '@app/core/models';
+import {InformationUnit, JournalEntry, Partner, User, RefObject, CostCenter} from '@app/core/models';
 import * as actions from './unifiedProcessView.actions';
 import {
   getInformationUnits,
@@ -23,11 +23,12 @@ import {
   getRefObjectsAccountsLoading,
   getTaxAccounts,
   getUsersAll,
-  getRefObjectsAll
+  getRefObjectsAll,
+  getCostCenters1byRefObjectId,
+  getCostCenters2byRefObjectId,
+  EntityActions
 } from '@app/core/entities';
 import {canUpload} from '@app/core/store/user';
-import {UsersActions} from '@app/core/entities/users';
-import {PartnersActions} from '@app/core/entities/partners';
 
 @Component({
   selector: 'do-upv',
@@ -54,6 +55,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   accounts: Account[];
   taxAccounts: Account[];
   partners: Partner[];
+  costCenters1$: Observable<CostCenter[]>;
+  costCenters2$: Observable<CostCenter[]>;
 
   private subscription: Subscription = new Subscription();
   private refObjectSubscription: Subscription = new Subscription();
@@ -134,8 +137,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.store.dispatch(PartnersActions.PartnersLoad());
-    this.store.dispatch(UsersActions.UsersLoad());
+    this.store.dispatch(EntityActions.PartnersActions.PartnersLoad());
+    this.store.dispatch(EntityActions.UsersActions.UsersLoad());
   }
 
   handleInitJournalEntries(selectedInfoUnit) {
@@ -299,6 +302,19 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
       const isRefObjectTypeChanged = newRefObjectNodeType !== selectedRefObjectNodeType;
       this.refObjectTypeWasChanged = selectedRefObjectNodeType !== null && isRefObjectTypeChanged;
+    }
+    this.getCostCenters(refObjectId);
+  }
+
+  @Debounce(10)
+  getCostCenters(refObjectId) {
+    if (refObjectId) {
+      this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({refObjectId}));
+      this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
+      this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
+    } else {
+      this.costCenters1$ = of([]);
+      this.costCenters2$ = of([]);
     }
   }
 
