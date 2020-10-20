@@ -215,7 +215,7 @@ export class UtilsService {
     }
   }
 
-  getUsersNames(ids, users) {
+  getUsersNames(ids, users): string {
     const usersArr = ids.map(id => {
       const user = users.find(item => item.id === id);
       return user && user.username;

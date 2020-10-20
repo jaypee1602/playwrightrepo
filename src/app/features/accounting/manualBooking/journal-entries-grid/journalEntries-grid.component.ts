@@ -1,6 +1,9 @@
+import { Dictionary } from '@ngrx/entity';
+import { take } from 'rxjs/operators';
+import { UserService } from '@app/core/services/user.service';
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {MatTableDataSource} from '@angular/material';
-import {Account, DateTypes, JournalEntryStatus} from '@app/core/models';
+import {Account, DateTypes, JournalEntryStatus, JournalEntry} from '@app/core/models';
 
 @Component({
   selector: 'do-journal-entries-grid',
@@ -12,14 +15,25 @@ export class JournalEntriesGridComponent implements OnInit {
   dataSource: any;
   displayedColumns: string[];
   journalEntryStatus = JournalEntryStatus;
+  creatorNames: Dictionary<string> = {};
 
   @Input() isLoading = false;
   @Input() dateType = DateTypes.serviceDateEnd;
 
-  @Input() set journalEntries(journalEntries) {
+  @Input() set journalEntries(journalEntries: JournalEntry[]) {
     if (journalEntries) {
-      this.displayedColumns = ['id', 'debit', 'credit', 'bookingDate', 'documentDate', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'status', 'editColumn', 'deleteColumn'];
-      this.initTable(journalEntries);
+      const creatorIds = journalEntries.map(entry => entry.createdBy);
+      this.userService.getUsersNamesArrayAsObservable(creatorIds)
+        .pipe(take(1))
+        .subscribe(
+          result => {
+            creatorIds.forEach((id, index) => {
+              this.creatorNames[id] = result[index] ? result[index] : id + '';
+            });
+            this.displayedColumns = ['id', 'debit', 'credit', 'bookingDate', 'documentDate', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'creatorName', 'status', 'editColumn', 'deleteColumn'];
+            this.initTable(journalEntries);
+          }
+        );
     }
   }
 
@@ -38,7 +52,7 @@ export class JournalEntriesGridComponent implements OnInit {
   @Output() onDeleteJournalEntry = new EventEmitter<number>();
   @Output() onEditJournalEntry = new EventEmitter<any>();
 
-  constructor() { }
+  constructor(private readonly userService: UserService) { }
 
   ngOnInit() { }
 
