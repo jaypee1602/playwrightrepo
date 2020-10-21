@@ -9,7 +9,7 @@ import * as BankActions from './payments.actions';
 import {getPaymentsAll, getPaymentsIsLoading, EntityActions} from '@app/core/entities';
 import {getIsLoadingBankData} from '@app/features/settings/payments/payments.selectors';
 import {ImportBankDialogComponent} from './import-bank-dialog/import-bank-dialog.component';
-import {PaymentAccount} from '@app/core/models';
+import {NodeTypeIds, PaymentAccount} from '@app/core/models';
 
 @Component({
   selector: 'do-payment',
@@ -23,6 +23,7 @@ export class PaymentsComponent implements OnInit, OnDestroy {
   isLoadingBankData$: Observable<boolean>;
   refObjectId: number;
   filterPaymentsValue: {refObjectId: number};
+  nodeTypeIds = NodeTypeIds;
 
   private paramId: string;
   private subscription: Subscription = new Subscription();

@@ -3,6 +3,7 @@
     <div class="column-head row">
       <div class="col-sm-3">
         <do-ref-object-select-container
+          [filterRefObjectType]="nodeTypeIds.RefEstate"
           (onSelectRefObject)="onSelectRefObject($event)"
           [allowUnInited]="true"
           [autoSelectLastUsed]="true">
@@ -21,6 +22,7 @@
           <span>Filter by</span>
           <do-ref-object-select-container
             class="inline-select select-margin"
+            [filterRefObjectType]="nodeTypeIds.RefEstate"
             [isEmptyValue]="true"
             (onSelectRefObject)="onFilterRefObject($event)">
           </do-ref-object-select-container>
