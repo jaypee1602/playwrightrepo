@@ -2,10 +2,9 @@ import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Observable, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {TransactionsActions} from '@app/core/entities/transactions';
-import {getPaging, getPaymentsAll, getTransactionsAll, getTransactionsIsLoading} from '@app/core/entities';
-import {PaymentsActions} from '@app/core/entities/payments';
-import {Paging} from '@app/core/models';
+import {getPaging, getPaymentsAll, EntityActions} from '@app/core/entities';
+import {PaymentsService} from '@app/core/services';
+import {Paging, Transaction} from '@app/core/models';
 
 @Component({
   selector: 'do-transactions-widget',
@@ -13,34 +12,50 @@ import {Paging} from '@app/core/models';
 })
 export class TransactionsWidgetComponent implements OnInit, OnDestroy {
 
-  transactions$: Observable<any[]>;
-  isLoading$: Observable<boolean>;
+  transactions: Transaction[] = [];
+  isLoading = false;
+  isPayments = true;
   paging$: Observable<Paging>;
-  paymentId: number;
 
   private subscription: Subscription = new Subscription();
 
   constructor(
-    private store: Store<State>
+    private store: Store<State>,
+    private paymentsService: PaymentsService
   ) {
-    this.transactions$ = this.store.select(getTransactionsAll);
-    this.isLoading$ = this.store.select(getTransactionsIsLoading);
     this.paging$ = this.store.select(getPaging);
   }
 
   ngOnInit() {
-    this.store.dispatch(PaymentsActions.PaymentsLoad());
+    this.store.dispatch(EntityActions.PaymentsActions.PaymentsLoad());
     const paymentsSubscription = this.store.select(getPaymentsAll).subscribe(payments => {
       if (payments && payments.length) {
-        this.paymentId = payments[0].id;
-        this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page: null, size: 5}));
+        this.getTransactions(payments);
+        this.isPayments = !!payments;
       }
     });
     this.subscription.add(paymentsSubscription);
   }
 
+  getTransactions(payments) {
+    this.isLoading = true;
+    const paymentIds = payments.map(payment => payment.id);
+    const transactionsSubscription = this.paymentsService.getTransactions(paymentIds).subscribe(
+      (data: any) => {
+        this.isLoading = false;
+        const transactionsArrays = data.map(item => item.transactions);
+        if (transactionsArrays && transactionsArrays.length) {
+          this.transactions = [].concat.apply([], transactionsArrays);
+          this.store.dispatch(EntityActions.TransactionsActions.TransactionsLoadSuccess({transactions: this.transactions, paging: null}));
+        }
+      },
+      () =>  this.isLoading = false
+    );
+    this.subscription.add(transactionsSubscription);
+  }
+
   onPaginate({page, size}) {
-    this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page, size}));
+    // this.store.dispatch(EntityActions.TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page, size}));
   }
 
   ngOnDestroy() {
