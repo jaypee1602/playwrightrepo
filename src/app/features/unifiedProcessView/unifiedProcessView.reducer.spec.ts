@@ -1,9 +1,6 @@
 import {reducer, initialState} from './unifiedProcessView.reducer';
 import {
   selectInformationUnit,
-  loadInformationUnits,
-  loadInformationUnitsSuccess,
-  deleteInformationUnitSuccess,
   loadJournalEntriesSuccess,
   clearJournalEntries,
   deleteJournalEntry,
@@ -51,49 +48,6 @@ describe('unifiedProcessView Reducer', () => {
       expect(result).toEqual({
         ...initialState,
         selectedInfoUnitId: id,
-      });
-    });
-  });
-
-  describe('[UnifiedProcessView] fetch Info units', () => {
-    it('should toggle isLoading in state', () => {
-      const action = loadInformationUnits();
-      const result = reducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        isLoading: true
-      });
-    });
-  });
-
-  describe('[UnifiedProcessView] fetch Info units success', () => {
-    it('should toggle isLoading in state, add infoUnitsIds to state', () => {
-      const action = loadInformationUnitsSuccess({infoUnitsIds});
-      const result = reducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        infoUnitsIds,
-        isLoading: false
-      });
-    });
-  });
-
-  describe('[UnifiedProcessView] after infoUnit deleted', () => {
-    it('should remove id from state', () => {
-      const action = deleteInformationUnitSuccess({id});
-      const state = reducer(initialState, loadInformationUnitsSuccess({infoUnitsIds}));
-      expect(state).toEqual({
-        ...initialState,
-        infoUnitsIds,
-        isLoading: false
-      });
-
-      const result = reducer(state, action);
-      expect(result).toEqual({
-        ...state,
-        infoUnitsIds: state.infoUnitsIds.filter(informationUnitId => informationUnitId !== id)
       });
     });
   });

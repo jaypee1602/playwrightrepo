@@ -6,9 +6,7 @@ import {ApiService} from '@app/core/services';
 import {Store} from '@ngrx/store';
 import {UnifiedProcessViewEffects} from './unifiedProcessView.effects';
 import {
-  loadInformationUnits,
   selectNextInformationUnit,
-  deleteInformationUnitSuccess,
   deleteJournalEntry,
   loadJournalEntries,
   loadJournalEntriesSuccess,
@@ -26,7 +24,6 @@ import {
 import {EntityActions} from '@app/core/entities';
 import {generateMockComment, generateMockComments, generateMockJournalEntries, InformationUnitComment} from '@app/core/models';
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
-import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
 
 
 
@@ -79,42 +76,6 @@ describe('UnifiedProcessViewEffects', () => {
 
       const expected = cold('(a|)', {a: expectedAction});
       expect(effects.deleteInformationUnitSuccess$).toBeObservable(expected);
-    });
-  });
-
-  describe('deleteInformationUnitSuccess2', () => {
-    it('should dispatch a deleteInformationUnitSuccess action', () => {
-      const action = EntityActions.InfoUnitsActions.InfoUnitDelete({id: 1});
-      const expectedAction = deleteInformationUnitSuccess({id: 1});
-
-      actions$ = of(action);
-
-      const expected = cold('(a|)', {a: expectedAction});
-      expect(effects.deleteInformationUnitSuccess2$).toBeObservable(expected);
-    });
-  });
-
-  describe('deleteInformationUnitSuccess2', () => {
-    it('should dispatch a deleteInformationUnitSuccess action', () => {
-      const action = EntityActions.InfoUnitsActions.InfoUnitDelete({id: 1});
-      const expectedAction = deleteInformationUnitSuccess({id: 1});
-
-      actions$ = of(action);
-
-      const expected = cold('(a|)', {a: expectedAction});
-      expect(effects.deleteInformationUnitSuccess2$).toBeObservable(expected);
-    });
-  });
-
-  describe('uploadFileSuccess', () => {
-    it('should dispatch a loadInformationUnits action', () => {
-      const action = FileUploadActions.uploadFilesSuccess({successMessage: 'message'});
-      const expectedAction = loadInformationUnits();
-
-      actions$ = of(action);
-
-      const expected = cold('(a|)', {a: expectedAction});
-      expect(effects.uploadFileSuccess$).toBeObservable(expected);
     });
   });
 
