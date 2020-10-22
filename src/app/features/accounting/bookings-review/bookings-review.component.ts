@@ -18,7 +18,6 @@ import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatDialog} from '@angula
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
 import {ActivatedRoute} from '@angular/router';
-import * as unifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import * as actions from '@app/features/accounting/accounting.actions';
 import {EditJournalEntryDialogComponent} from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.component';
 import {DATE_FORMATS_NO_DAYS, FilterNames} from '@app/constants';
@@ -76,7 +75,7 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.store.dispatch(EntityActions.JournalEntriesActions.JournalEntriesLoad());
-    this.store.dispatch(unifiedProcessViewActions.loadInformationUnits());
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
     this.store.dispatch(EntityActions.PartnersActions.PartnersLoad());
   }
 

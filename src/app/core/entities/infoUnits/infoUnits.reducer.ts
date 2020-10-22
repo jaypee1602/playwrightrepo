@@ -5,18 +5,22 @@ import {InfoUnitsActions} from './infoUnits.actions';
 
 
 export interface InfoUnitsState extends EntityState<InformationUnit> {
+  isLoading: boolean;
   isBumped: boolean;
 }
 export const adapter: EntityAdapter<InformationUnit> = createEntityAdapter<InformationUnit>();
 export const initialState: InfoUnitsState = adapter.getInitialState({
-  isBumped: false
+  isLoading: false,
+  isBumped: false,
 });
 
 const reducer = createReducer(
   initialState,
-  on(InfoUnitsActions.InfoUnitsLoad, (state, {infoUnits}) =>
-    adapter.upsertMany(infoUnits, state)
+  on(InfoUnitsActions.loadInfoUnits, state => ({...state, isLoading: true})),
+  on(InfoUnitsActions.loadInfoUnitsSuccess, (state, {infoUnits}) =>
+    adapter.upsertMany(infoUnits, {...state, isLoading: false})
   ),
+  on(InfoUnitsActions.loadInfoUnitsFail, state => ({...state, isLoading: false})),
   on(InfoUnitsActions.InfoUnitDelete, (state, {id}) =>
     adapter.removeOne(id, {...state, isBumped: false})
   ),

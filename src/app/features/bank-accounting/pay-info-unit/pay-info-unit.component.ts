@@ -3,10 +3,16 @@ import {Observable, Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {ActivatedRoute, Router} from '@angular/router';
+import {
+  getInfoUnitsByStatusRange,
+  getPartnersAll,
+  getPaymentsAll,
+  getPaymentsIsLoading,
+  EntityActions,
+  getInfoUnitsIsLoading
+} from '@app/core/entities';
 import * as actions from '../bank-accounting.actions';
 import {InformationUnit, Partner, PaymentAccount, RefObject, StatusToRights} from '@app/core/models';
-import {getInfoUnitsByStatusRange, getPartnersAll, getPaymentsAll, getPaymentsIsLoading, EntityActions} from '@app/core/entities';
-import {getInfoUnitsIsLoading} from '../bank-accounting.selectors';
 
 
 @Component({
@@ -57,7 +63,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.store.dispatch(actions.loadInformationUnits());
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
     this.store.dispatch(EntityActions.PaymentsActions.PaymentsLoad());
     this.store.dispatch(EntityActions.PartnersActions.PartnersLoad());
   }

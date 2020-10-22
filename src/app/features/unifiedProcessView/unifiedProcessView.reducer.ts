@@ -6,8 +6,6 @@ export interface UnifiedProcessViewState {
   selectedInfoUnitId: number;
   selectedMultipleInfoUnitIds: number[];
   previewMode: boolean;
-  isLoading: boolean;
-  infoUnitsIds: number[];
   journalEntries: any[] | null;
   isLoadingComments: boolean;
   isDeletingComment: boolean;
@@ -20,8 +18,6 @@ export const initialState: UnifiedProcessViewState = {
   selectedInfoUnitId: null,
   selectedMultipleInfoUnitIds: [],
   previewMode: false,
-  isLoading: false,
-  infoUnitsIds: [],
   journalEntries: null,
   isLoadingComments: false,
   isDeletingComment: false,
@@ -42,15 +38,6 @@ const unifiedProcessViewReducer = createReducer(
       selectedMultipleInfoUnitIds: [...state.selectedMultipleInfoUnitIds, id],
     })
   ),
-  on(actions.loadInformationUnits, state => ({...state, isLoading: true})),
-  on(actions.loadInformationUnitsSuccess, (state, {infoUnitsIds}) => ({...state, infoUnitsIds, isLoading: false})),
-  on(actions.deleteInformationUnitSuccess, (state, {id}) => (
-    {
-      ...state,
-      selectedMultipleInfoUnitIds: [],
-      infoUnitsIds: state.infoUnitsIds.filter(infoUnitId => infoUnitId !== id)
-    }
-  )),
   on(actions.loadJournalEntriesSuccess, (state, {journalEntries}) => ({
     ...state,
     journalEntries: journalEntries.filter(entry => entry.sourceType === 'UPV')

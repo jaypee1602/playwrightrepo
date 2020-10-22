@@ -6,13 +6,7 @@ import {State} from '@app/core/store';
 import Debounce from 'debounce-decorator';
 import {InformationUnit, JournalEntry, Partner, User, RefObject, CostCenter} from '@app/core/models';
 import * as actions from './unifiedProcessView.actions';
-import {
-  getInformationUnits,
-  getJournalEntries,
-  getSelectedInformationUnit,
-  getIsLoading,
-  getSelectedMultipleInformationUnits
-} from './unifiedProcessView.selectors';
+import {getJournalEntries, getSelectedInformationUnit, getSelectedMultipleInformationUnits} from './unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
 import {Account, AccountType} from '@app/core/models';
@@ -26,7 +20,9 @@ import {
   getRefObjectsAll,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
-  EntityActions
+  EntityActions,
+  getInfoUnitsAll,
+  getInfoUnitsIsLoading
 } from '@app/core/entities';
 import {canUpload} from '@app/core/store/user';
 
@@ -77,9 +73,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private confirmDialogService: ConfirmDialogService,
     private notificationService: NotificationService
   ) {
-    this.store.dispatch(actions.loadInformationUnits());
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
 
-    const infoUnitSubscription = store.select(getInformationUnits).subscribe((infoUnits: InformationUnit[]) => {
+    const infoUnitSubscription = store.select(getInfoUnitsAll).subscribe((infoUnits: InformationUnit[]) => {
       this.informationUnits = infoUnits.sort((a: any, b: any) => a.paused - b.paused);
       if (this.informationUnits.length && !this.selectedInfoUnit) {
         const id = this.informationUnits[0].id;
@@ -87,7 +83,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       }
     });
 
-    this.isLoading$ = store.select(getIsLoading);
+    this.isLoading$ = store.select(getInfoUnitsIsLoading);
     this.isLoadingAccounts$ = this.store.select(getRefObjectsAccountsLoading);
     this.canUpload$ = this.store.select(canUpload);
     this.isBumped$ = store.select(getInfoUnitIsBumped);
@@ -193,7 +189,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   confirmRedirect(): boolean | Observable<boolean> {
     if (this.infoUnitWasChanged) {
       return this.confirmDialogService
-        .open('You have unsaved changes in active infoUnit. Do you want to continue navigation and discard changes?')
+        .open('You have unsaved changes in active infoUnit. Do you want to continue navigation and discard changes?');
     } else {
       return true;
     }

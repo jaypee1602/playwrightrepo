@@ -6,11 +6,6 @@ export const getUnifiedProcessViewState = createFeatureSelector<UnifiedProcessVi
   'unifiedProcessView'
 );
 
-export const getInformationUnitsIds = createSelector(
-  getUnifiedProcessViewState,
-  state => state.infoUnitsIds
-);
-
 export const getSelectedInformationUnitId = createSelector(
   getUnifiedProcessViewState,
   state => state.selectedInfoUnitId
@@ -39,17 +34,6 @@ export const getSelectedMultipleInformationUnits = createSelector(
     });
     return result;
   }
-);
-
-export const getInformationUnits = createSelector(
-  getInformationUnitsIds,
-  getInfoUnitsEntities,
-  (ids, entities) => ids.map(id => entities[id]).filter(item => !!item)
-);
-
-export const getIsLoading = createSelector(
-  getUnifiedProcessViewState,
-  state => state.isLoading
 );
 
 export const getJournalEntries = createSelector(
