@@ -95,7 +95,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.isJournalEntries = false;
       this.handleProcessingUsers(this._users, this._infoUnit);
       this.storeLastFormData();
-      setTimeout(() => this.storeLastFormData(), 800);
     }
   }
 
@@ -109,11 +108,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.formGroup200.reset();
       this.formService.clearFormArray(this.formGroup200.get('positions') as FormArray);
     }
-    this.storeLastFormData();
-  }
-
-  @Input() set partners(partners: Partner[]) {
-    this.storeLastFormData();
+    setTimeout(() => this.storeLastFormData(), 0);
   }
 
   @Input() set users(users: User[]) {
@@ -179,6 +174,8 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         }
       });
 
+    const formDetailsDatesSubscription = this.formGroupDetailsDates.valueChanges
+      .subscribe(this.handleFormsChanges);
     const formGroup100Subscription = this.formGroup100.valueChanges
       .subscribe(this.handleFormsChanges);
     const formGroup150Subscription = this.formGroup150.valueChanges
@@ -187,6 +184,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       .subscribe(this.handleFormsChanges);
 
     this.subscription
+      .add(formDetailsDatesSubscription)
       .add(accountingSubscription)
       .add(formGroup100Subscription)
       .add(formGroup150Subscription)
@@ -235,7 +233,13 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   private getFormsDataAsAStringArray() {
     return [
-      this.formGroup100,
+      { value: {
+         ...this.formGroup100.value,
+         paymentMethod: this.paymentMethod,
+         selectedRefObjectId: this.selectedRefObjectId,
+         selectedCategory: this.selectedCategoryName
+        }
+      },
       this.formGroup150,
       this.formGroup200,
       this.formGroupDetailsDates
@@ -536,7 +540,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => {
       this.formGroup150[state]();
-      this.storeLastFormData();
     }, 100);
   }
 
@@ -546,7 +549,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.isDetailsPanelDisabled = state === 'disable';
       this.formAccounting[state]();
       this.formGroup200[state]();
-      this.storeLastFormData();
     }, 100);
   }
 
@@ -573,6 +575,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   selectRefObject(refObject) {
     this.refObjectName = refObject.name || refObject.firstName + ' ' + (refObject.lastName ? refObject.lastName : '');
     this.selectedRefObjectId = refObject.id;
+    this.handleFormsChanges();
     this.onSelectRefObject.emit(this.selectedRefObjectId);
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
     this.checkDetailsPanelState(this.selectedRefObjectId);
@@ -582,6 +585,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.checkPartnerPanelState(category);
     this.selectedCategoryName = category ? category.name : null;
 
+    this.handleFormsChanges();
     if (this._infoUnit && category !== this._infoUnit.category) {
       this.formGroup150.reset();
     }
