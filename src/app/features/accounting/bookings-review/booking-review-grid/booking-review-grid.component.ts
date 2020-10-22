@@ -6,6 +6,10 @@ import {Subscription} from 'rxjs';
 import {getBookingAccounts, getInfoUnitById} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+import { Dictionary } from '@ngrx/entity';
+import { take } from 'rxjs/operators';
+import { UserService } from '@app/core/services/user.service';
+
 
 interface GroupBy {
   informationUnitId: string;
@@ -21,11 +25,12 @@ interface GroupBy {
 export class BookingReviewGridComponent implements OnInit, OnDestroy {
 
   dataSource: any;
-  displayedColumns = ['id', 'previewColumn', 'debit', 'credit', 'bookingDate', 'documentDate', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'refObjectId', 'status', 'editColumn', 'deleteColumn'];
+  displayedColumns = ['id', 'previewColumn', 'debit', 'credit', 'bookingDate', 'documentDate', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'refObjectId', 'creatorName', 'status', 'editColumn', 'deleteColumn'];
   journalEntryStatus = JournalEntryStatus;
   _journalEntries: (JournalEntry | GroupBy)[] = [];
   headingDate = '';
   dateType: string;
+  creatorNames: Dictionary<string> = {};
 
   private subscription: Subscription = new Subscription();
 
@@ -36,6 +41,16 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
     this._journalEntries = group && group.journalEntries;
     this.dateType = group && group.type;
     if (this._journalEntries && this._journalEntries.length) {
+      const creatorIds = group.journalEntries.map(entry => entry.createdBy);
+      this.userService.getUsersNamesArrayAsObservable(creatorIds)
+        .pipe(take(1))
+        .subscribe(
+          result => {
+            creatorIds.forEach((id, index) => {
+              this.creatorNames[id] = result[index] ? result[index] : id + '';
+            });
+          }
+        );
       this.headingDate = group.date;
       const journalEntries = this.groupByInfoUnitId(this._journalEntries);
       this.initTable(journalEntries);
@@ -61,8 +76,9 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor(
-    private utilsService: UtilsService,
-    private store: Store<State>,
+    private readonly utilsService: UtilsService,
+    private readonly store: Store<State>,
+    private readonly userService: UserService
   ) {
   }
 
