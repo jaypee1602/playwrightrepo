@@ -11,6 +11,7 @@
         <span class="filter-label">Bezugsobjekt:</span>
         <do-ref-object-select-container
           class="inline-select"
+          [filterRefObjectType]="nodeTypeIds.RefEstate"
           [isEmptyValue]="true"
           (onSelectRefObject)="onSelectRefObjectFilter($event)">
         </do-ref-object-select-container>

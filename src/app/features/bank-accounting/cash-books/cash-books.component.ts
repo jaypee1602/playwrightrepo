@@ -4,7 +4,7 @@ import {getCashBooksAll, getCashBooksIsLoading, getRefObjectsAll} from '@app/cor
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
-import {CashBook, RefObject} from '@app/core/models';
+import {CashBook, NodeTypeIds, RefObject} from '@app/core/models';
 import {MatDialog} from '@angular/material';
 import {UpsertCashBookDialogComponent} from './upsert-cash-book-dialog/upsert-cash-book-dialog.component';
 
@@ -18,6 +18,7 @@ export class CashBooksComponent implements OnInit, OnDestroy {
   cashBooks$: Observable<CashBook[]>;
   isLoading$: Observable<boolean>;
   refObjects$: Observable<RefObject[]>;
+  nodeTypeIds = NodeTypeIds;
 
   filterCashBooksValue = {
     search: '',
