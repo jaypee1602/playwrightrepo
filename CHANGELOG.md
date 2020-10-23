@@ -1,3 +1,28 @@
+## v0.6.1
+
+- Fixed `Save` button state (enabled/disabled) when changing parents on the `refObjects` page
+- Change the ‘Nothing to display’ table massages to the ‘No Records Found!’
+- Moved FilterNames.models to constants
+- Removed clearing `bookingIds` for `infoUnits` on saving
+- Refactored date formatting for tables
+- Clean up store: removed `workspace` and moved `infoUnit` comments to UPV
+- Moved API calls from component to services
+- Refactored `infoUnits` store staff and make `infoUnit` dispatching from one place
+- Displayed all transactions for 'transactions' widget
+- Removed estate's `refObjects` from selects for bank importing and from ‘Payment accounts balance’ widget
+- Combined and moved manual bookings methods to forms service
+- Fixed console error when drop file to disabled drop area
+- At manual booking page, possibility to add `journalEntry` positions to some side is restricted if the other side already have multiple positions
+- 'Credit and debit side not summ up' bug fixed for manual booking page with multiple positions containing decimal values
+- Added `created by` columns in review and manual booking pages
+- Fixed bug with `journalEntries` not correctly removed on `refObject` type change in UPV
+- Added `user` service
+- Simplified data availability checks for UPV
+- Refactored `infoUnit` service
+- Removed account name calculation by account numbers on BuHa review page
+- Fixed the 'Weiter'/'Speichern' button behavior when it sometimes wasn't shown on changes in UPV
+
+
 ## v0.6.0
 
 - Fixed grouping on filtering on the `Booking review` page
