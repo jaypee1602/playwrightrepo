@@ -33,10 +33,8 @@ export class TokenInterceptor implements HttpInterceptor {
   }
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-    // attach token to all requests but requests to the auth token endpoint.
-    // don't inject token into external requests or the token retrieval endpoint
-    if (request.url.startsWith(environment.api.baseUrl)
-      && !(request.method === 'POST' && request.url.includes(environment.api.tokensApi))) {
+    // attach token to all requests but don't inject token into external requests or the token retrieval endpoint
+    if (request.url.startsWith(environment.api.baseUrl)) {
       return this.handleApiRequest(request, next);
     } else {
       return next.handle(request);
@@ -72,17 +70,7 @@ export class TokenInterceptor implements HttpInterceptor {
           if (err instanceof HttpErrorResponse) {
             console.error(err);
 
-            // FIXME: handle expired tokens?
-            if (
-              err.status === 401 ||
-              (err.status === 403 && (err.error.message === 'Token expired' || err.error.message === 'No such token'))
-            ) {
-              this.storeService.remove();
-              this.router.navigate([routesList.login]).then(() => window.location.reload());
-              // TODO: refresh token
-            } else {
-              return next.handle(request);
-            }
+            return next.handle(request);
           }
         }
       )
