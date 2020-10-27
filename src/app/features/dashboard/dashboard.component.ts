@@ -108,12 +108,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
     }
   }
 
+  // TODO: remove this method when auth would work
   getToken() {
     const token = this.oauthService.getAccessToken();
     console.log('getAccessToken', token);
     this.store.dispatch(AuthActions.authSuccess({token}));
   }
 
+  // TODO: remove this method when auth would work
   get() {
     const userSettings = {
       ...this.userSettings,

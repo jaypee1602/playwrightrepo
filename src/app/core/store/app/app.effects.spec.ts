@@ -14,7 +14,7 @@ import {MyUserLoad, MyUserLoadSuccess, UserRightsLoad} from '@app/core/store/use
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {OAuthService} from 'angular-oauth2-oidc';
+import {AuthService} from '@app/core/services/auth.service';
 
 describe('AppEffects', () => {
   let notificationService: NotificationService;
@@ -46,9 +46,9 @@ describe('AppEffects', () => {
           },
         },
         {
-          provide: OAuthService,
+          provide: AuthService,
           useValue: {
-            getAccessToken: jest.fn()
+            decodedAccessToken: jest.fn()
           },
         },
       ],
