@@ -16,6 +16,7 @@ import {selectToken} from '@app/core/store/auth/auth.selectors';
 import {routesList} from '@app/constants';
 import {Router} from '@angular/router';
 import {StoreService} from '@app/core/services';
+import {AuthService} from '@app/core/services/auth.service';
 
 /**
  * This class implements an interceptor for API calls providing authorization. It
@@ -29,6 +30,7 @@ export class TokenInterceptor implements HttpInterceptor {
     public store: Store<fromAuth.AuthState>,
     private router: Router,
     private storeService: StoreService,
+    private authService: AuthService,
   ) {
   }
 
@@ -47,7 +49,7 @@ export class TokenInterceptor implements HttpInterceptor {
    */
   handleApiRequest(request, next) {
     return this.store.pipe(
-      select(selectToken),
+      map(() => this.authService.decodedAccessToken || this.storeService.retrieve()),
       first(),
       filter(token => !!token),
       map(token => {
