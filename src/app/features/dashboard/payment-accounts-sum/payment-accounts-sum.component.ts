@@ -3,7 +3,7 @@ import {combineLatest, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {getPaymentsAll, getRefObjectsAll} from '@app/core/entities';
-import {PaymentAccount} from '@app/core/models';
+import {NodeTypeIds, PaymentAccount} from '@app/core/models';
 import {routesList} from '@app/constants';
 
 interface PaymentAccountsSum {
@@ -29,7 +29,11 @@ export class PaymentAccountsSumComponent implements OnInit, OnDestroy {
     const subscription = combineLatest(this.store.select(getRefObjectsAll), this.store.select(getPaymentsAll))
       .subscribe(([refList, payments]) => {
         this.paymentAccountsSumArray = [];
-        refList.forEach((refObject) => {
+        refList.forEach(refObject => {
+          // filter refObjects with RefEstate type
+          if (refObject.nodeType === NodeTypeIds.RefEstate) {
+            return;
+          }
           const refObjName = refObject.name ?
             refObject.name : `${refObject.firstName}${refObject.lastName ? ' ' + refObject.lastName : ''}`;
           const accounts = payments.filter(paymentAccount => paymentAccount.refObjectId === refObject.id);

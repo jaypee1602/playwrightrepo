@@ -11,8 +11,8 @@ export const authConfig: AuthConfig = {
   // URL of the SPA to redirect the user to after login
   redirectUri: window.location.origin,
 
-  clientId: env.KEYCLOAK_CLIENT_ID || "do24test",
-  dummyClientSecret: env.KEYCLOAK_CLIENT_SECRET || "21a36102-1371-4d3c-b7c1-36b2e1e1ae5d",
+  clientId: env.KEYCLOAK_CLIENT_ID ||  'do24test',
+  dummyClientSecret: env.KEYCLOAK_CLIENT_SECRET || '107d59d3-86ac-4ad8-b4ee-b4f7759ec0b9',
 
   // Just needed if your auth server demands a secret. In general, this
   // is a sign that the auth server is not configured with SPAs in mind

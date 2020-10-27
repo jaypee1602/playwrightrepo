@@ -3,7 +3,8 @@ import {FormGroup} from '@angular/forms';
 import {Subject, Subscription} from 'rxjs';
 import {FloatLabelType} from '@angular/material';
 import {ConfirmDialogService} from '@app/core/services';
-import {FilterSelectNames, RefObject} from '@app/core/models';
+import {RefObject} from '@app/core/models';
+import {FilterSelectNames} from '@app/constants';
 
 @Component({
   selector: 'do-ref-object-select',

@@ -3,7 +3,7 @@ import {MatDialog} from '@angular/material';
 import {InformationUnit} from '@app/core/models';
 import {InfoUnitService, NotificationService} from '@app/core/services';
 import {ForwardDialogComponent} from './forward-dialog/forward-dialog.component';
-import * as actions from '@app/components/infoUnit/info-unit-comment/info-unit-comment.actions';
+import * as UnifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 
@@ -40,7 +40,7 @@ export class InfoUnitForwardContainer implements OnInit {
         this.infoUnitService.save({id: this.infoUnit.id, processingUserIds, status: this.infoUnit.status}).subscribe(
           () => {
             if (commentText) {
-              this.store.dispatch(actions.infoUnitCommentAdd({ infoUnitId: this.infoUnit.id, commentText }));
+              this.store.dispatch(UnifiedProcessViewActions.infoUnitCommentAdd({ infoUnitId: this.infoUnit.id, commentText }));
             }
             dialogRef.componentInstance.onSaveClick.unsubscribe();
             return dialogRef.close();

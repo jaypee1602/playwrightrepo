@@ -12,16 +12,15 @@ import {
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
-import {FilterNames, JournalEntry, JournalEntryStatus, RefObject, DateTypes, Partner} from '@app/core/models';
+import {JournalEntry, JournalEntryStatus, RefObject, DateTypes, Partner} from '@app/core/models';
 import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatDialog} from '@angular/material';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
-import {ApiService, ConfirmDialogService, NotificationService} from '@app/core/services';
-import {DATE_FORMATS_NO_DAYS} from '@app/constants';
+import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
 import {ActivatedRoute} from '@angular/router';
-import * as unifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import * as actions from '@app/features/accounting/accounting.actions';
 import {EditJournalEntryDialogComponent} from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.component';
+import {DATE_FORMATS_NO_DAYS, FilterNames} from '@app/constants';
 
 
 @Component({
@@ -57,10 +56,10 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
   constructor(
     private store: Store<State>,
     private dialog: MatDialog,
-    private apiService: ApiService,
     private confirmDialogService: ConfirmDialogService,
     private notificationService: NotificationService,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private infoUnitService: InfoUnitService
   ) {
     const journalEntriesSubscription = this.store.select(getJournalEntriesAll).subscribe(journalEntries => {
       this.journalEntries = journalEntries;
@@ -76,7 +75,7 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.store.dispatch(EntityActions.JournalEntriesActions.JournalEntriesLoad());
-    this.store.dispatch(unifiedProcessViewActions.loadInformationUnits());
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
     this.store.dispatch(EntityActions.PartnersActions.PartnersLoad());
   }
 
@@ -142,8 +141,8 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
 
   onSelectForPreview(journalEntry: JournalEntry) {
     const {informationUnitId} = journalEntry;
-    const infoUnitSubscription = this.apiService.getInformationUnitById(informationUnitId).subscribe(infoUnit => {
-      const previewFileUrl = this.apiService.getFileDataStreamUrl(infoUnit.fileData.id);
+    const infoUnitSubscription = this.infoUnitService.getInformationUnitById(informationUnitId).subscribe(infoUnit => {
+      const previewFileUrl = this.infoUnitService.getFileDataStreamUrl(infoUnit.fileData.id);
       this.dialog.open(DocumentDialogComponent, {
         width: '900px',
         height: '90vh',

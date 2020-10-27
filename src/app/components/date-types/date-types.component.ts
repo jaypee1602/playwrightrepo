@@ -1,10 +1,10 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {FormControl, FormGroup} from '@angular/forms';
-import {DateTypes, FilterNames} from '@app/core/models';
-import {DATE_TYPES} from '@app/constants';
 import {Moment} from 'moment';
 import {MatDatepicker} from '@angular/material';
 import {Subscription} from 'rxjs';
+import {DateTypes} from '@app/core/models';
+import {DATE_TYPES, FilterNames} from '@app/constants';
 
 @Component({
   selector: 'do-date-types',

@@ -450,6 +450,38 @@ export class FormService {
     return partner;
   }
 
+  changeManualBookingTaxRate(taxBookingAccountId, taxAccounts, bookingFormGroup) {
+    const account = taxAccounts && taxAccounts.length && taxAccounts.find(taxAccount => taxAccount.id === taxBookingAccountId);
+    const taxRateValue = account && account.value;
+    const netto = bookingFormGroup.get('netto').value;
+    if (netto) {
+      const ustAmount = +(netto * (taxRateValue || 0)).toFixed(2);
+      bookingFormGroup.get('ustAmount').patchValue(ustAmount);
+    }
+  }
+
+  changeManualBookingNetto(netto, taxAccounts, bookingFormGroup) {
+    const taxBookingAccountId = bookingFormGroup.get('taxBookingAccountId').value;
+    const account = taxAccounts && taxAccounts.length && taxAccounts.find(taxAccount => taxAccount.id === taxBookingAccountId);
+    const taxRateValue = account && account.value;
+    let ustAmount;
+    if (account && account.accountNumber !== 1400) {
+      ustAmount = +(netto * taxRateValue).toFixed(2);
+    } else {
+      ustAmount = bookingFormGroup.get('ustAmount').value;
+    }
+    bookingFormGroup.get('ustAmount').patchValue(ustAmount);
+  }
+
+  checkManualBookingUstAmountState(taxBookingAccountId, bookingFormGroup) {
+    if (taxBookingAccountId) {
+      bookingFormGroup.controls.ustAmount.enable();
+    } else {
+      bookingFormGroup.controls.ustAmount.patchValue(null);
+      bookingFormGroup.controls.ustAmount.disable();
+    }
+  }
+
   clearFormArray(formArray: FormArray) {
     if (!formArray) {
       return;

@@ -84,9 +84,6 @@ export const getRefObjectsRootId = createSelector(getRefObjectsState, state => s
 export const getRefObjectsAll = createSelector(getRefObjectsState, RefObjectsSelectors.selectAll);
 export const getRefObjectsLoading = createSelector(getRefObjectsState, state => state.isLoading);
 export const getRefObjectsAccountsLoading = createSelector(getRefObjectsState, state => state.bookingAccountsLoading);
-export const getRefObjectsTree = createSelector(getRefObjectsState, getRefObjectsRootId,
-  (state, rootId) => tree(state.entities, rootId)
-);
 export const getCommonAccounts = createSelector(getRefObjectsState, state => state.commonAccounts);
 export const getCommonAccountsLoading = createSelector(getRefObjectsState, state => state.commonAccountsLoading);
 export const getTaxAccounts = createSelector(getRefObjectsState, state => state.taxAccounts);
@@ -106,10 +103,6 @@ export const getBookingAccounts = createSelector(
   }
 );
 
-function tree(entities, id) {
-  const node = entities[id];
-  return node && {...node, children: node.children.map(id => tree(entities, id))};
-}
 
 // Totals
 export const getAccountsTotalsLoading = createSelector(getRefObjectsState, state => state.accountsTotalsLoading);
@@ -136,6 +129,8 @@ export const getInfoUnitsAll = createSelector(getInfoUnitsState, InfoUnitsSelect
 export const getInfoUnitsByStatusRange = createSelector(getInfoUnitsAll,
   (infoUnits, range) => infoUnits.filter(infoUnit => infoUnit.status >= range.min && infoUnit.status <= range.max)
 );
+export const getInfoUnitsIsLoading = createSelector(getInfoUnitsState, state => state.isLoading);
+export const getInfoUnitsIds = createSelector(getInfoUnitsState, state => state.ids);
 export const getInfoUnitById = createSelector(getInfoUnitsAll,
   (infoUnits, id) => infoUnits.find(infoUnit => infoUnit.id === id)
 );

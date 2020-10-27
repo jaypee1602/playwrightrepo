@@ -7,8 +7,8 @@ import {State} from '@app/core/store';
 import {MatSort} from '@angular/material/sort';
 import {getPartnersAll, getRefObjectsAll, getUsersAll} from '@app/core/entities';
 import {UtilsService} from '@app/core/services';
-import {InformationUnit, Partner, RefObject, FilterSelectNames, FilterNames, PartnerType, User} from '@app/core/models';
-import {CATEGORIES_LABELS, TASK_STATUSES} from '@app/constants';
+import {InformationUnit, Partner, RefObject, PartnerType, User} from '@app/core/models';
+import {CATEGORIES_LABELS, TASK_STATUSES, FilterSelectNames, FilterNames} from '@app/constants';
 import {animate, state, style, transition, trigger} from '@angular/animations';
 import {ActivatedRoute} from '@angular/router';
 
@@ -239,10 +239,6 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
 
   getUsersNames(userIds) {
     return this.utilsService.getUsersNames(userIds, this.users);
-  }
-
-  stringToDateFormatter(date: string): string {
-    return this.utilsService.stringToDateFormatter(date);
   }
 
   /** Whether the number of selected elements matches the total number of rows. */

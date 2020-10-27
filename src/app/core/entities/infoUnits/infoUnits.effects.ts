@@ -1,11 +1,15 @@
 import {Injectable} from '@angular/core';
 import {NotificationService} from '@app/core/services/notification.service';
-import {map, filter, switchMap} from 'rxjs/operators';
+import {of} from 'rxjs';
+import {map, switchMap, flatMap, catchError} from 'rxjs/operators';
 import {Actions, createEffect, Effect, ofType} from '@ngrx/effects';
 import {InfoUnitsActions} from './infoUnits.actions';
+import {ApiService} from '@app/core/services/api.service';
 import {InformationUnit} from '../../models';
-import {of} from 'rxjs';
 
+
+const min = 0;
+const max = 600;
 
 @Injectable()
 export class InfoUnitsEffects {
@@ -13,8 +17,18 @@ export class InfoUnitsEffects {
   constructor(
     private notificationService: NotificationService,
     private actions$: Actions,
+    private apiService: ApiService
   ) {
   }
+
+  loadInformationUnits$ = createEffect(() => this.actions$.pipe(
+    ofType(InfoUnitsActions.loadInfoUnits),
+    flatMap(() => this.apiService.getInformationUnitsForStatusRange(min, max).pipe(
+      map(infoUnits => InfoUnitsActions.loadInfoUnitsSuccess({infoUnits})),
+      catchError(errorData =>
+        of(InfoUnitsActions.loadInfoUnitsFail({error: errorData.error && errorData.error.message || errorData.message || errorData})))
+    ))
+  ));
 
   // TODO: uncomment when we would use celebration
   // infoUnitUpdate$ = createEffect(() => this.actions$.pipe(

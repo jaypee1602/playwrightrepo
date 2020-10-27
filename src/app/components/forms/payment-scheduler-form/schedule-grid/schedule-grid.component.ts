@@ -1,4 +1,3 @@
-import { filter } from 'rxjs/operators';
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
@@ -113,10 +112,6 @@ export class ScheduleGridComponent implements OnInit {
   handleEntryDateChange(schedule: PaymentScheduleAugmented, event) {
     schedule.$newDate = this.utilsService.stringifyDate(event.value);
     this.detectChanges(schedule);
-  }
-
-  stringToDateFormatter(date: string): string {
-    return this.utilsService.stringToDateFormatter(date);
   }
 
   stringToDayFormatter(date: string): string {

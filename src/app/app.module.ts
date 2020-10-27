@@ -20,6 +20,7 @@ import {LoggedInGuard} from '@app/core/guards/loggedInGuard.guard';
 import {InitGuard} from '@app/core/guards/init.guard';
 import {LoaderModule} from '@app/components/loader/loader.module';
 import { OAuthModule } from 'angular-oauth2-oidc';
+import {AuthConfigModule} from '@app/auth/auth.module';
 
 @NgModule({
   declarations: [
@@ -37,6 +38,7 @@ import { OAuthModule } from 'angular-oauth2-oidc';
     DocumentsModule,
     UnifiedProcessViewModule,
     MatSnackBarModule,
+    AuthConfigModule,
     OAuthModule.forRoot()
   ],
   providers: [

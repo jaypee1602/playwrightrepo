@@ -1,12 +1,12 @@
-import {NotificationService} from '@app/core/services';
+import {ApiService, NotificationService} from '@app/core/services';
 import {Observable, of} from 'rxjs';
 import {async, TestBed} from '@angular/core/testing';
 import {provideMockActions} from '@ngrx/effects/testing';
-import {InfoUnitsEffects, InfoUnitUpdate, InfoUnitStatusBumped} from '@app/core/entities/infoUnits';
+import {InfoUnitsEffects, InfoUnitStatusBumped} from '@app/core/entities/infoUnits';
 import {InformationUnit, generateMockInfoUnit} from '@app/core/models/informationUnit.model';
 import {cold} from 'jest-marbles';
 
-describe('RefObjEffects', () => {
+describe('InfoUnitsEffects', () => {
   let notificationService: NotificationService;
   let actions$: Observable<any>;
   let effects: InfoUnitsEffects;
@@ -22,6 +22,12 @@ describe('RefObjEffects', () => {
           useValue: {
             celebrate: jest.fn()
           },
+        },
+        {
+          provide: ApiService,
+          useValue: {
+            getInformationUnitsForStatusRange: jest.fn()
+          }
         },
         provideMockActions(() => actions$)
       ],
