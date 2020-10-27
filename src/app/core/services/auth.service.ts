@@ -3,7 +3,7 @@ import { AuthConfig, NullValidationHandler, OAuthService } from 'angular-oauth2-
 import { filter } from 'rxjs/operators';
 
 @Injectable()
-export class AuthConfigService {
+export class AuthService {
     
     private _decodedAccessToken: any;
     private _decodedIDToken: any;
@@ -32,6 +32,7 @@ export class AuthConfigService {
         // continue initializing app or redirect to login-page
         
         this.oauthService.loadDiscoveryDocumentAndLogin().then(isLoggedIn => {
+          console.log('isLoggedIn', isLoggedIn);
           if (isLoggedIn) {
             this.oauthService.setupAutomaticSilentRefresh();
             resolveFn();
@@ -45,6 +46,7 @@ export class AuthConfigService {
     }
   
     private handleNewToken() {
+      console.log('handleNewToken');
       this._decodedAccessToken = this.oauthService.getAccessToken();
       this._decodedIDToken = this.oauthService.getIdToken();
     }

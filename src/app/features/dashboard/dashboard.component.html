@@ -1,7 +1,11 @@
 <div *ngIf="!(userSettingsIsLoading$ | async)" class="row full-height">
   <div class="col-sm-12 col-md-12 col-lg-12 column">
     <div class="column-head">
-      <h4>Dashboard</h4>
+      <h4>
+        Dashboard
+        <button mat-button (click)="getToken()">getToken</button>
+        <button mat-button (click)="get()">getWidgets</button>
+      </h4>
       <do-button *ngIf="isEditMode && removedWidgets.length" color="none" type="add" (click)="addWidget()"></do-button>
       <do-button *ngIf="!isEditMode" color="none" type="edit"
                  (click)="isEditMode = !isEditMode"></do-button>

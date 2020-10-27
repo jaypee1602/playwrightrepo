@@ -1,17 +1,13 @@
 import {Component, OnInit, Input} from '@angular/core';
 import {MatDialog} from '@angular/material';
-import {InformationUnit} from '@app/core/models';
 import {CommentDialogComponent} from './comment-dialog/comment-dialog.component';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import * as actions from './info-unit-comment.actions';
-import {
-  getIsCreating,
-  getComments,
-  getIsBusy
-} from './info-unit-comment.selectors';
+import * as actions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
+import {getIsCreatingComment, getComments, getIsBusy} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
 import {getUsersAll, getUsersIsLoading} from '@app/core/entities';
 import {getMyUserIsLoading, getMyUser} from '@app/core/store/user';
+import {InformationUnit} from '@app/core/models';
 
 @Component({
   selector: 'do-infoUnit-comment-container',
@@ -43,12 +39,12 @@ export class InfoUnitCommentContainer implements OnInit {
         myUserIsLoading$: this.store.select(getMyUserIsLoading),
         myUser$: this.store.select(getMyUser),
         isUsersLoading$: this.store.select(getUsersIsLoading),
-        isCreating$: this.store.select(getIsCreating)
+        isCreating$: this.store.select(getIsCreatingComment)
       }
     });
 
     const subscriptionClick = dialogRef.componentInstance.saveClick.subscribe(
-      (commentText) => {
+      commentText => {
         this.store.dispatch(actions.infoUnitCommentAdd({ infoUnitId, commentText }));
       },
     );

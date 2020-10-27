@@ -1,13 +1,10 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {switchMap, concatMap, map, catchError} from 'rxjs/operators';
-import {ApiService} from '@app/core/services';
-import {EntityActions} from '@app/core/entities';
+import {switchMap, map, catchError, flatMap} from 'rxjs/operators';
+import {ApiService, UtilsService} from '@app/core/services';
 import * as actions from './bank-accounting.actions';
 import {of} from 'rxjs';
 
-const min = 0;
-const max = 600;
 
 // TODO: remove when actual payments would be available
 const PAYMENTS_MOCK = [
@@ -122,15 +119,6 @@ const PAYMENTS_MOCK = [
 @Injectable()
 export class BankAccountingEffects {
 
-  loadInformationUnits$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.loadInformationUnits),
-    switchMap(() => this.apiService.getInformationUnitsForStatusRange(min, max)),
-    concatMap(infoUnits => [
-      EntityActions.InfoUnitsActions.InfoUnitsLoad({infoUnits}),
-      actions.loadInformationUnitsSuccess(),
-    ])
-  ));
-
   createMatching$ = createEffect(() => this.actions$.pipe(
     ofType(actions.createMatching),
     switchMap(({informationUnitIds, transactionIds}) => this.apiService.createMatching({informationUnitIds, transactionIds})),
@@ -155,8 +143,20 @@ export class BankAccountingEffects {
   createPayment$ = createEffect(() => this.actions$.pipe(
     ofType(actions.createPayment),
     switchMap(({finApiBankAccountId, payments}) => this.apiService.createPayment(finApiBankAccountId, payments).pipe(
-      map(payment => actions.createPaymentSuccess({payment})),
-      catchError(error => of(actions.createPaymentFail({error})))
+      catchError(errorData => {
+        if (errorData && errorData.status === 418) {
+          this.utilsService.handleTeapotError(errorData.error);
+        }
+        return of(actions.createPaymentFail({error: errorData && errorData.message ? errorData.message : errorData}))
+      })
+    ))
+  ));
+
+  loadBankData$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.loadBankData),
+    flatMap(({id}) => this.apiService.getBankData(id).pipe(
+      map(() => actions.loadBankDataSuccess()),
+      catchError(errorData => of(actions.loadBankDataFail({error: errorData && errorData.message ? errorData.message : errorData})))
     ))
   ));
 
@@ -174,7 +174,8 @@ export class BankAccountingEffects {
 
   constructor(
     private actions$: Actions,
-    private apiService: ApiService
+    private apiService: ApiService,
+    private utilsService: UtilsService,
   ) {
   }
 

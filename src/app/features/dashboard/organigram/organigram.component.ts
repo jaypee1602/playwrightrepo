@@ -1,9 +1,8 @@
 import {Component, OnInit} from '@angular/core';
-import {Observable} from 'rxjs';
 import {RefObject} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {getRefObjectsAll, getRefObjectsTree} from '@app/core/entities';
+import {getRefObjectsAll} from '@app/core/entities';
 
 @Component({
   selector: 'do-organigram',
@@ -12,14 +11,12 @@ import {getRefObjectsAll, getRefObjectsTree} from '@app/core/entities';
 })
 export class OrganigramComponent implements OnInit {
 
-  refObject$: Observable<RefObject>;
   chartData: any;
-  refObjects: any;
+  refObjects: RefObject[];
 
   constructor(
     private store: Store<State>
   ) {
-    this.refObject$ = this.store.select(getRefObjectsTree);
     this.store.select(getRefObjectsAll).subscribe(refList => {
       this.refObjects = refList;
       this.showGraph();

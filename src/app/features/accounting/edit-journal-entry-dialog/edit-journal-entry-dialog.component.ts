@@ -99,35 +99,15 @@ export class EditJournalEntryDialogComponent implements OnInit, OnDestroy {
   }
 
   changeTaxRate(taxBookingAccountId) {
-    const account = this.taxAccounts && this.taxAccounts.find(taxAccount => taxAccount.id === taxBookingAccountId);
-    const taxRateValue = account && account.value;
-    const netto = this.bookingFormGroup.get('netto').value;
-    if (netto) {
-      const ustAmount = +(netto * (taxRateValue || 0)).toFixed(2);
-      this.bookingFormGroup.get('ustAmount').patchValue(ustAmount);
-    }
+    this.formService.changeManualBookingTaxRate(taxBookingAccountId, this.taxAccounts, this.bookingFormGroup);
   }
 
   changeNetto(netto) {
-    const taxBookingAccountId = this.bookingFormGroup.get('taxBookingAccountId').value;
-    const account = this.taxAccounts && this.taxAccounts.find(taxAccount => taxAccount.id === taxBookingAccountId);
-    const taxRateValue = account && account.value;
-    let ustAmount;
-    if (account && account.accountNumber !== 1400) {
-      ustAmount = +(netto * taxRateValue).toFixed(2);
-    } else {
-      ustAmount = this.bookingFormGroup.get('ustAmount').value;
-    }
-    this.bookingFormGroup.get('ustAmount').patchValue(ustAmount);
+    this.formService.changeManualBookingNetto(netto, this.taxAccounts, this.bookingFormGroup);
   }
 
   checkUstAmountState(taxBookingAccountId) {
-    if (taxBookingAccountId) {
-      this.bookingFormGroup.controls.ustAmount.enable();
-    } else {
-      this.bookingFormGroup.controls.ustAmount.patchValue(null);
-      this.bookingFormGroup.controls.ustAmount.disable();
-    }
+    this.formService.checkManualBookingUstAmountState(taxBookingAccountId, this.bookingFormGroup);
   }
 
   updateJournalEntry() {

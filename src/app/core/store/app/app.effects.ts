@@ -1,32 +1,34 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType, ROOT_EFFECTS_INIT} from '@ngrx/effects';
 import {map, filter, tap, concatMapTo, concatMap, withLatestFrom} from 'rxjs/operators';
-import * as WorkspaceActions from '../workspace/workspace.actions';
 import * as UserActions from '../user/user.actions';
 import {EntityActions, getRefObjectsAll} from '@app/core/entities/';
 import * as AuthActions from '../auth/auth.actions';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
-import * as InfoUnitCommentActions from '@app/components/infoUnit/info-unit-comment/info-unit-comment.actions';
+import * as UnifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import * as BankAccountingActions from '@app/features/bank-accounting/bank-accounting.actions';
 import * as AccountingActions from '@app/features/accounting/accounting.actions';
 import {NotificationService, StoreService} from '@app/core/services';
 import {RefObjActions} from '@app/core/entities/refObjects';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+import {OAuthService} from 'angular-oauth2-oidc';
 
 @Injectable()
 export class AppEffects {
   init$ = createEffect(() => this.actions$.pipe(
     ofType(ROOT_EFFECTS_INIT),
-    map(() => this.storeService.retrieve()),
-    filter(token => !!token),
+    map(() => this.oauthService.getAccessToken()),
+    filter(token => {
+      console.log('token', token);
+      return !!token;
+    }),
     map(token => AuthActions.authSuccess({token}))
   ));
 
-  appLoadWorkspace$ = createEffect(() => this.actions$.pipe(
+  appLoadAfterAuthSuccess$ = createEffect(() => this.actions$.pipe(
     ofType(AuthActions.authSuccess),
     concatMapTo([
-      WorkspaceActions.loadWorkspace(),
       UserActions.MyUserLoad(),
       EntityActions.CategoriesActions.CategoriesLoad()
     ])
@@ -45,7 +47,7 @@ export class AppEffects {
     map(() => EntityActions.RefObjActions.initLoadCommonAccounts())
   ));
 
-  appLoadBookingAccounts$ = createEffect(() => this.actions$.pipe(
+  appLoadBatchSpecificBookingAccounts$ = createEffect(() => this.actions$.pipe(
     ofType(RefObjActions.initLoadCommonAccountsSuccess),
     withLatestFrom(this.store.select(getRefObjectsAll)),
     map(([accounts, refObjects]) => EntityActions.RefObjActions.batchBookingAccountsLoad({refObjects}))
@@ -56,6 +58,11 @@ export class AppEffects {
     concatMap(({refObjects}) => refObjects.map(
       refObject => EntityActions.RefObjActions.loadBookingAccounts({refObjectId: refObject.id}))
     )
+  ));
+
+  uploadFileSuccess$ = createEffect(() => this.actions$.pipe(
+    ofType(FileUploadActions.uploadFilesSuccess),
+    map(() => EntityActions.InfoUnitsActions.loadInfoUnits())
   ));
 
   appSuccessNotifications$ = createEffect(() => this.actions$.pipe(
@@ -74,7 +81,7 @@ export class AppEffects {
       EntityActions.PartnersActions.UpsertPartnerFail,
       EntityActions.PartnersActions.DeletePartnerFail,
       BankAccountingActions.createMatchingFail,
-      InfoUnitCommentActions.infoUnitCommentAddError,
+      UnifiedProcessViewActions.infoUnitCommentAddError,
       EntityActions.RefObjActions.DeleteRefObjectFail,
       EntityActions.CashBooksActions.UpsertCashBookFail,
       EntityActions.UsersActions.UpsertUserFail,
@@ -89,7 +96,8 @@ export class AppEffects {
     private store: Store<State>,
     private actions$: Actions,
     private storeService: StoreService,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+    private oauthService: OAuthService
   ) {
   }
 

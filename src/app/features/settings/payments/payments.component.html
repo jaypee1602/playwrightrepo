@@ -3,12 +3,13 @@
     <div class="column-head row">
       <div class="col-sm-3">
         <do-ref-object-select-container
+          [filterRefObjectType]="nodeTypeIds.RefEstate"
           (onSelectRefObject)="onSelectRefObject($event)"
           [allowUnInited]="true"
           [autoSelectLastUsed]="true">
         </do-ref-object-select-container>
       </div>
-      <button mat-raised-button class="button-ml" (click)="openDialog()" [disabled]="!refObjectId || loadingBankData">
+      <button mat-raised-button class="button-ml" (click)="openDialog()" [disabled]="!refObjectId || (isLoadingBankData$ | async)">
         Import Bank
       </button>
     </div>
@@ -17,23 +18,24 @@
         <h4>Payment accounts list</h4>
       </div>
       <div class="column-body has-table">
-        <div class="filter" *ngIf="!(isLoading$ | async) && payments.length && !loadingBankData">
+        <div class="filter" *ngIf="!(isLoading$ | async) && payments.length && !(isLoadingBankData$ | async)">
           <span>Filter by</span>
           <do-ref-object-select-container
             class="inline-select select-margin"
+            [filterRefObjectType]="nodeTypeIds.RefEstate"
             [isEmptyValue]="true"
             (onSelectRefObject)="onFilterRefObject($event)">
           </do-ref-object-select-container>
         </div>
         <do-payment-grid
           class="table-component"
-          *ngIf="!(isLoading$ | async) && payments.length && !loadingBankData"
+          *ngIf="!(isLoading$ | async) && payments.length && !(isLoadingBankData$ | async)"
           [payments]="payments"
           [isType]="true"
           [filter]="filterPaymentsValue">
         </do-payment-grid>
-        <mat-spinner *ngIf="(isLoading$ | async) || loadingBankData" [diameter]="40" class="centered-spinner"></mat-spinner>
-        <div *ngIf="!(isLoading$ | async) && !payments.length && !loadingBankData">
+        <mat-spinner *ngIf="(isLoading$ | async) || (isLoadingBankData$ | async)" [diameter]="40" class="centered-spinner"></mat-spinner>
+        <div *ngIf="!(isLoading$ | async) && !payments.length && !(isLoadingBankData$ | async)">
           Please import bank to display payment accounts!
         </div>
       </div>

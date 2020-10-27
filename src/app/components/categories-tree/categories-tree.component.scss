@@ -6,7 +6,6 @@
         li {
           line-height: 47px;
           box-shadow: inset 0em 1px #eee;
-
         }
         ul {
           box-shadow: inset 0em 1px #eee;
@@ -29,8 +28,8 @@
       .value-container {
         font-family: Roboto, "Helvetica Neue", sans-serif;
         font-size: 13px;
-        min-height: 47.78px;
-        max-height: 47.78px;
+        min-height: 48px;
+        max-height: 48px;
         font-weight: 500;
         display: block;
         width: max-content;
@@ -48,7 +47,7 @@
       }
     }
 
-    padding-top: 54px;
+    padding-top: 55px;
     padding-right: .25em;
     padding-left: .5em;
     background-color: white;
@@ -101,6 +100,7 @@
         }
         table.mini {
           min-width:  100%;
+          width:  100%;
 
           .value-cell {
             width: 90%;
@@ -114,10 +114,8 @@
           }
         }
 
-
         .folding.node-expanded + .node-value, .folding.node-collapsed + .node-value  {
           width:  calc(100% - 38px);
-
         }
         .folding {
           width: 0;

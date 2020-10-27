@@ -3,14 +3,13 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
 import {ActivatedRoute, Router} from '@angular/router';
+import Debounce from 'debounce-decorator';
 import {MatDialog} from '@angular/material';
-import {PaymentsActions} from '@app/core/entities/payments';
-import * as BankSearchActions from './payments.actions';
-import {getPaymentsAll, getPaymentsIsLoading} from '@app/core/entities';
-import {ApiService} from '@app/core/services';
+import * as BankActions from './payments.actions';
+import {getPaymentsAll, getPaymentsIsLoading, EntityActions} from '@app/core/entities';
+import {getIsLoadingBankData} from '@app/features/settings/payments/payments.selectors';
 import {ImportBankDialogComponent} from './import-bank-dialog/import-bank-dialog.component';
-import {PaymentAccount, CallbackData} from '@app/core/models';
-import {RefObjActions} from '@app/core/entities/refObjects';
+import {NodeTypeIds, PaymentAccount} from '@app/core/models';
 
 @Component({
   selector: 'do-payment',
@@ -21,64 +20,56 @@ export class PaymentsComponent implements OnInit, OnDestroy {
 
   payments: PaymentAccount[] = [];
   isLoading$: Observable<boolean>;
-  callbackData: CallbackData;
+  isLoadingBankData$: Observable<boolean>;
   refObjectId: number;
-  loadingBankData = false;
   filterPaymentsValue: {refObjectId: number};
+  nodeTypeIds = NodeTypeIds;
 
+  private paramId: string;
   private subscription: Subscription = new Subscription();
 
   constructor(
     private store: Store<State>,
-    private apiService: ApiService,
     private route: ActivatedRoute,
     private router: Router,
     private dialog: MatDialog
   ) {
     const routeSubscription = this.route.queryParams.subscribe( params => {
       if (params.id) {
-        this.getData(params.id);
+        this.paramId = params.id;
+        this.getBankData(params.id);
       }
     });
     this.subscription.add(routeSubscription);
     this.isLoading$ = this.store.select(getPaymentsIsLoading);
+    this.isLoadingBankData$ = this.store.select(getIsLoadingBankData);
   }
 
   ngOnInit() {
-    this.store.dispatch(PaymentsActions.PaymentsLoad());
+    this.store.dispatch(EntityActions.PaymentsActions.PaymentsLoad());
     const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => this.payments = payments));
     this.subscription.add(paymentsSubscription);
   }
 
   onSelectRefObject(refObject) {
     this.refObjectId = refObject.id;
+    this.getBookingAccounts(this.refObjectId);
+  }
+
+  @Debounce(20)
+  getBookingAccounts(refObjectId) {
+    if (this.paramId) {
+      this.store.dispatch(EntityActions.RefObjActions.loadBookingAccounts({refObjectId}));
+    }
   }
 
   importBank(bankId) {
-    const importBankSubscription = this.apiService.importBank(this.refObjectId, bankId).subscribe(
-      res => console.log('res', res),
-      errorData => {
-        if (errorData.status === 418) {
-          this.callbackData = errorData.error;
-          const id = this.callbackData.callbackUuid;
-          const url = `${this.callbackData.webFormUri}?redirectUrl=${window.location.href}?id=${id}`;
-          window.open(url, '_self');
-        }
-      }
-    );
-    this.subscription.add(importBankSubscription);
+    this.store.dispatch(BankActions.ImportBank(({refObjectId: this.refObjectId, bankId})));
   }
 
-  getData(id) {
-    this.loadingBankData = true;
+  getBankData(id) {
     this.router.navigate([], {relativeTo: this.route, queryParams: {}, queryParamsHandling: ''});
-    const getBankDataSubscription = this.apiService.getBankData(id)
-      .subscribe(() => {
-        this.loadingBankData = false;
-        this.store.dispatch(PaymentsActions.PaymentsLoad());
-        this.store.dispatch(RefObjActions.loadBookingAccounts({refObjectId: this.refObjectId}));
-      }, () => this.loadingBankData = false);
-    this.subscription.add(getBankDataSubscription);
+    this.store.dispatch(BankActions.LoadBankData({id}));
   }
 
   openDialog() {
@@ -90,7 +81,7 @@ export class PaymentsComponent implements OnInit, OnDestroy {
     const dialogSubscription = dialogRef.componentInstance.onImportBank.subscribe(bankId => this.importBank(bankId));
     const dialogSubscriptionClose = dialogRef.afterClosed().subscribe(result => {
       if (!result) {
-        this.store.dispatch(BankSearchActions.clearSearch());
+        this.store.dispatch(BankActions.ClearSearch());
       }
     });
     this.subscription.add(dialogSubscription).add(dialogSubscriptionClose);

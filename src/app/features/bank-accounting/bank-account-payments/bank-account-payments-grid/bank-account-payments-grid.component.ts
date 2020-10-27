@@ -51,10 +51,6 @@ export class BankAccountPaymentsGridComponent implements OnInit, OnDestroy {
     this.dataSource.sort = this.sort;
   }
 
-  stringToDateFormatter(date: string): string {
-    return this.utilsService.stringToDateFormatter(date);
-  }
-
   getRefObjectName(id) {
     return this.utilsService.getRefObjectName(id, this.refObjects);
   }

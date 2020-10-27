@@ -18,6 +18,7 @@ export interface JournalEntry {
   creditPositions: Position[];
   costCenter1Id: number;
   costCenter2Id: number;
+  createdBy?: number;
   documentDate?: string;
   preliminaryVatReturnDate?: string;
   serviceDateStart?: string;

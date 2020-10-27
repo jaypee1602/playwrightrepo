@@ -18,7 +18,8 @@ const routes: Routes = [
   },
   {
     path: '',
-    canActivate: [AuthGuard, InitGuard],
+    canActivate: [],
+    // canActivate: [AuthGuard, InitGuard],
     component: NavigationComponent,
     children: [
       {

@@ -38,7 +38,7 @@ export class FileUploadContainer implements OnInit, OnDestroy {
   }
 
   fileDropped(event) {
-    if (this.hasDropzone) {
+    if (this.hasDropzone && !this.disabled) {
       // makes sure that we dropping the supported file type
       const files = Array.from(event.dataTransfer.files).filter((file: { type: string; }) => this.SUPPORTED_TYPES.includes(file.type));
       if (files.length > 0) {

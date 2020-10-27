@@ -140,7 +140,8 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
       this.formData.at(index).patchValue({
         id: item.id,
         nodeType: item.nodeType,
-        parentIds: item.parentIds,
+        // clear parentIds array when refObject has only refRoot parent
+        parentIds: item.parentIds.length === 1 && item.parentIds[0] === 1 ? [] : item.parentIds,
         childrenIds: item.childrenIds,
         firstName: item.firstName,
         lastName: item.lastName,

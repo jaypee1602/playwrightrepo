@@ -1,14 +1,12 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {getCategoriesAll, getInfoUnitsAll, getRefObjectsAll} from '@app/core/entities';
-import {Categories, Category, InformationUnit, RefObject} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
-import {getIsLoading} from '@app/features/unifiedProcessView';
-import * as actions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
-import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {MatDialog} from '@angular/material';
-import {ApiService} from '@app/core/services';
+import {EntityActions, getCategoriesAll, getInfoUnitsAll, getRefObjectsAll, getInfoUnitsIsLoading} from '@app/core/entities';
+import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
+import {InfoUnitService} from '@app/core/services';
+import {Categories, Category, InformationUnit, RefObject} from '@app/core/models';
 
 @Component({
   selector: 'do-documents',
@@ -30,7 +28,7 @@ export class DocumentsComponent implements OnInit, OnDestroy {
   constructor(
     private store: Store<State>,
     private dialog: MatDialog,
-    private apiService: ApiService
+    private infoUnitService: InfoUnitService
   ) {
     store.select(getCategoriesAll).subscribe(categories => {
       if (categories.length) {
@@ -40,7 +38,7 @@ export class DocumentsComponent implements OnInit, OnDestroy {
       }
     });
 
-    this.isLoading$ = store.select(getIsLoading);
+    this.isLoading$ = store.select(getInfoUnitsIsLoading);
     this.refObjects$ = this.store.select(getRefObjectsAll);
 
     const infoUnitSubscription = this.store.select(getInfoUnitsAll).subscribe(infoUnits => {
@@ -54,7 +52,7 @@ export class DocumentsComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.store.dispatch(actions.loadInformationUnits());
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
   }
 
   getIconName(category) {
@@ -94,7 +92,7 @@ export class DocumentsComponent implements OnInit, OnDestroy {
   }
 
   onSelectInfoUnit(infoUnit) {
-    const previewFileUrl = infoUnit.fileData && this.apiService.getFileDataStreamUrl(infoUnit.fileData.id);
+    const previewFileUrl = infoUnit.fileData && this.infoUnitService.getFileDataStreamUrl(infoUnit.fileData.id);
     this.dialog.open(DocumentDialogComponent, {
       width: '900px',
       height: '90vh',

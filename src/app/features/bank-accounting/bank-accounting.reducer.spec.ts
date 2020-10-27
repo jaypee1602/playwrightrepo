@@ -1,8 +1,5 @@
 import {reducer, initialState} from './bank-accounting.reducer';
 import {
-  loadInformationUnits,
-  loadInformationUnitsSuccess,
-  loadInformationUnitsFail,
   createTransactionSuccess,
   loadCashBookTransactions,
   loadCashBookTransactionsSuccess,
@@ -12,7 +9,6 @@ import {
 
 describe('bankAccountingReducer Reducer', () => {
 
-  const infoUnitsIds = [1, 2];
   const cashBookTransaction = {
     bookingText: 'text',
     amount: 100,
@@ -27,42 +23,6 @@ describe('bankAccountingReducer Reducer', () => {
       const result = reducer(initialState, action);
 
       expect(result).toBe(initialState);
-    });
-  });
-
-  describe('[InformationUnits API] Fetch Info Units', () => {
-    it('should toggle isLoadingInfoUnits in state', () => {
-      const action = loadInformationUnits();
-      const result = reducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        isLoadingInfoUnits: true
-      });
-    });
-  });
-
-  describe('[InformationUnits API] Fetch Info Units Success', () => {
-    it('should toggle isLoadingInfoUnits in state, add infoUnits to state', () => {
-      const action = loadInformationUnitsSuccess();
-      const result = reducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        isLoadingInfoUnits: false
-      });
-    });
-  });
-
-  describe('[InformationUnits API] Fetch Info Units Fail', () => {
-    it('should toggle isLoadingInfoUnits in state on error', () => {
-      const action = loadInformationUnitsFail({error});
-      const result = reducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        isLoadingInfoUnits: false
-      });
     });
   });
 

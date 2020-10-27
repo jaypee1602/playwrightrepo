@@ -3,13 +3,16 @@ import {Observable, Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {ActivatedRoute, Router} from '@angular/router';
+import {
+  getInfoUnitsByStatusRange,
+  getPartnersAll,
+  getPaymentsAll,
+  getPaymentsIsLoading,
+  EntityActions,
+  getInfoUnitsIsLoading
+} from '@app/core/entities';
 import * as actions from '../bank-accounting.actions';
-import {InformationUnit, Partner, PaymentAccount, RefObject, StatusToRights, CallbackData} from '@app/core/models';
-import {getInfoUnitsIsLoading} from '../bank-accounting.selectors';
-import {getInfoUnitsByStatusRange, getPartnersAll, getPaymentsAll, getPaymentsIsLoading} from '@app/core/entities';
-import {PaymentsActions} from '@app/core/entities/payments';
-import {PartnersActions} from '@app/core/entities/partners';
-import {ApiService} from '@app/core/services';
+import {InformationUnit, Partner, PaymentAccount, RefObject, StatusToRights} from '@app/core/models';
 
 
 @Component({
@@ -31,13 +34,11 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   clearSelection: Subject<any> = new Subject();
   payments: any[];
   partners: Partner[] = [];
-  callbackData: CallbackData;
 
   private subscription: Subscription = new Subscription();
 
   constructor(
     private store: Store<State>,
-    private apiService: ApiService,
     private route: ActivatedRoute,
     private router: Router,
   ) {
@@ -55,16 +56,16 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
     const routeSubscription = this.route.queryParams.subscribe( params => {
       if (params.id) {
-        this.getData(params.id);
+        this.getBankData(params.id);
       }
     });
     this.subscription.add(routeSubscription);
   }
 
   ngOnInit() {
-    this.store.dispatch(actions.loadInformationUnits());
-    this.store.dispatch(PaymentsActions.PaymentsLoad());
-    this.store.dispatch(PartnersActions.PartnersLoad());
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
+    this.store.dispatch(EntityActions.PaymentsActions.PaymentsLoad());
+    this.store.dispatch(EntityActions.PartnersActions.PartnersLoad());
   }
 
   onSelectInfoUnits(infoUnits: InformationUnit[]) {
@@ -101,18 +102,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   }
 
   pay() {
-    const createPaymentSubscription = this.apiService.createPayment(this.selectedPayment.id, this.payments).subscribe(
-      res => console.log('res', res),
-      errorData => {
-        if (errorData.status === 418) {
-          this.callbackData = errorData.error;
-          const id = this.callbackData.callbackUuid;
-          const url = `${this.callbackData.webFormUri}?redirectUrl=${window.location.href}?id=${id}`;
-          window.open(url, '_self');
-        }
-      }
-    );
-    this.subscription.add(createPaymentSubscription);
+    this.store.dispatch(actions.createPayment({finApiBankAccountId: this.selectedPayment.id, payments: this.payments}));
   }
 
   onSelectRefObject(refObject) {
@@ -121,10 +111,9 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     this.handleFilterValues(this.selectedRefObject);
   }
 
-  getData(id) {
+  getBankData(id) {
     this.router.navigate([], {relativeTo: this.route, queryParams: {}, queryParamsHandling: ''});
-    const getBankDataSubscription = this.apiService.getBankData(id).subscribe();
-    this.subscription.add(getBankDataSubscription);
+    this.store.dispatch(actions.loadBankData({id}));
   }
 
   handleFilterValues(refObject) {

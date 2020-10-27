@@ -22,11 +22,7 @@ export class InfoUnitService {
   }
 
   save(infoUnit) {
-    const iu = infoUnit;
-    if (iu.accounting) {
-      iu.accounting.bookingIds = [];
-    }
-    const api$ = this.apiService.updateInfoUnit(iu).pipe(share());
+    const api$ = this.apiService.updateInfoUnit(infoUnit).pipe(share());
     api$.subscribe(response => this.store.dispatch(InfoUnitsActions.InfoUnitUpdate({infoUnit: response})));
     return api$;
   }
@@ -58,13 +54,16 @@ export class InfoUnitService {
       });
 
       const journalEntryIds = filteredJournalEntries.filter(item => item.id).map(item => item.id);
-      if (journalEntryIds && journalEntryIds.length) {
-        const initialObservable = clearJournalEntries
+
+      if (filteredJournalEntries.length) {
+        const createObservable = clearJournalEntries
           ? from(new Promise(resolve => resolve(true)))
           : this.createJournalEntries(infoUnit.id, filteredJournalEntries);
 
-        return initialObservable.pipe(
-            concatMap(() => this.deleteJournalEntries(journalEntryIds)
+        return createObservable.pipe(
+          concatMap(() => (!journalEntryIds.length
+            ? from(new Promise(resolve => resolve(true)))
+            : this.deleteJournalEntries(journalEntryIds))
               .pipe(
                 concatMap(() => this.save({
                   ...infoUnit,
@@ -75,20 +74,10 @@ export class InfoUnitService {
             )
           )
         );
-      } else {
-        if (filteredJournalEntries && filteredJournalEntries.length > 0) {
-          return this.createJournalEntries(infoUnit.id, filteredJournalEntries).pipe(
-            concatMap(() => {
-              return this.save({...infoUnit, partnerId, status});
-            })
-          );
-        } else {
-          return this.save({...infoUnit, partnerId, status});
-        }
       }
-    } else {
-      return this.save({...infoUnit, partnerId, status});
     }
+
+    return this.save({...infoUnit, partnerId, status});
   }
 
   deleteInfoUnit(id) {
@@ -161,12 +150,16 @@ export class InfoUnitService {
     delete infoUnit.paymentAccount;
   }
 
-  getAllCostCenters(refObjectId) {
-    this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({refObjectId}));
-  }
-
   isCategoryOutgoing(category) {
     return category && category === Categories.OUTGOING_INVOICE;
+  }
+
+  getFileDataStreamUrl(id) {
+    return this.apiService.getFileDataStreamUrl(id);
+  }
+
+  getInformationUnitById(id) {
+    return this.apiService.getInformationUnitById(id);
   }
 
 }

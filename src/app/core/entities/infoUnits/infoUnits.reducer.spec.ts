@@ -24,7 +24,7 @@ describe('RefObject Reducer', () => {
 
   describe('[InformationUnits API] Loaded Successfully', () => {
     it('should load InfoUnits to state', () => {
-      const action = InfoUnitsActions.InfoUnitsLoad({infoUnits});
+      const action = InfoUnitsActions.loadInfoUnitsSuccess({infoUnits});
       const result = InfoUnitsReducer(initialState, action);
 
       expect(result).toEqual({
@@ -45,7 +45,7 @@ describe('RefObject Reducer', () => {
     it('should remove InfoUnit from state', () => {
       const action = InfoUnitsActions.InfoUnitDelete({id});
 
-      const state = InfoUnitsReducer(initialState, InfoUnitsActions.InfoUnitsLoad({infoUnits: [infoUnit]}));
+      const state = InfoUnitsReducer(initialState, InfoUnitsActions.loadInfoUnitsSuccess({infoUnits: [infoUnit]}));
       expect(state).toEqual({
         ...initialState,
         entities: {
@@ -68,7 +68,7 @@ describe('RefObject Reducer', () => {
     it('should toggle isBumped in state', () => {
       const action = InfoUnitsActions.InfoUnitStatusBumped({infoUnit});
 
-      const state = InfoUnitsReducer(initialState, InfoUnitsActions.InfoUnitsLoad({infoUnits: [infoUnit]}));
+      const state = InfoUnitsReducer(initialState, InfoUnitsActions.loadInfoUnitsSuccess({infoUnits: [infoUnit]}));
       expect(state).toEqual({
         ...initialState,
         entities: {
@@ -91,7 +91,7 @@ describe('RefObject Reducer', () => {
     it('should update infoUnit in state', () => {
       const action = InfoUnitsActions.InfoUnitUpdate({infoUnit: updatedInfoUnit});
 
-      const state = InfoUnitsReducer(initialState, InfoUnitsActions.InfoUnitsLoad({infoUnits: [infoUnit]}));
+      const state = InfoUnitsReducer(initialState, InfoUnitsActions.loadInfoUnitsSuccess({infoUnits: [infoUnit]}));
       expect(state).toEqual({
         ...initialState,
         entities: {

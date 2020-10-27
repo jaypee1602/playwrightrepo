@@ -1,7 +1,8 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {FormGroup} from '@angular/forms';
 import {Subject, Subscription} from 'rxjs';
-import {FilterSelectNames, Partner} from '@app/core/models';
+import {Partner} from '@app/core/models';
+import {FilterSelectNames} from '@app/constants';
 
 @Component({
   selector: 'do-partners-select',
