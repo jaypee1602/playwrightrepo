@@ -1,3 +1,4 @@
+import { UserService } from './../../../core/services/user.service';
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
 import {MatTableDataSource} from '@angular/material';
@@ -5,9 +6,9 @@ import {Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {MatSort} from '@angular/material/sort';
-import {getPartnersAll, getRefObjectsAll, getUsersAll} from '@app/core/entities';
+import {getPartnersAll, getRefObjectsAll} from '@app/core/entities';
 import {UtilsService} from '@app/core/services';
-import {InformationUnit, Partner, RefObject, PartnerType, User} from '@app/core/models';
+import {InformationUnit, Partner, RefObject, PartnerType} from '@app/core/models';
 import {CATEGORIES_LABELS, TASK_STATUSES, FilterSelectNames, FilterNames} from '@app/constants';
 import {animate, state, style, transition, trigger} from '@angular/animations';
 import {ActivatedRoute} from '@angular/router';
@@ -37,7 +38,6 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   _isPreview = true;
   refObjects: RefObject[] = [];
   partners: Partner[] = [];
-  users: User[] = [];
   selectedRowIndexes = [];
   filterSelectNames = FilterSelectNames;
   openChanges: Subject<any> = new Subject();
@@ -136,9 +136,10 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor(
-    private route: ActivatedRoute,
-    private utilsService: UtilsService,
-    private store: Store<State>
+    private readonly route: ActivatedRoute,
+    private readonly utilsService: UtilsService,
+    private readonly store: Store<State>,
+    private readonly userService: UserService,
   ) {
     const partnersSubscription = this.store.select(getPartnersAll).subscribe(partners => {
       this.partners = partners;
@@ -146,10 +147,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     const refObjectsSubscription = this.store.select(getRefObjectsAll).subscribe(refObjects => {
       this.refObjects = refObjects;
     });
-    const usersSubscription = this.store.select(getUsersAll).subscribe(users => {
-      this.users = users;
-    });
-    this.subscription.add(partnersSubscription).add(refObjectsSubscription).add(usersSubscription);
+    this.subscription.add(partnersSubscription).add(refObjectsSubscription);
   }
 
   ngOnInit() {
@@ -238,7 +236,7 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   }
 
   getUsersNames(userIds) {
-    return this.utilsService.getUsersNames(userIds, this.users);
+    return this.userService.getUsersNamesAsObservable(userIds);
   }
 
   /** Whether the number of selected elements matches the total number of rows. */

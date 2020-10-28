@@ -27,7 +27,7 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
   sort="undefined"
   store={[Function Store]}
   subscription={[Function Subscription]}
-  users={[Function Array]}
+  userService={[Function UserService]}
   utilsService={[Function UtilsService]}
 >
   <table
@@ -1272,7 +1272,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   sort="undefined"
   store={[Function Store]}
   subscription={[Function Subscription]}
-  users={[Function Array]}
+  userService={[Function UserService]}
   utilsService={[Function UtilsService]}
 >
   <table

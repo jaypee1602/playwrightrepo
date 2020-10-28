@@ -1,12 +1,13 @@
+import { UserService } from '@app/core/services/user.service';
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
-import {Partner, RefObject, PartnerType, InformationUnit, User} from '@app/core/models';
+import {Partner, RefObject, PartnerType, InformationUnit} from '@app/core/models';
 import {Subject, Subscription} from 'rxjs';
 import {MatSort, MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {getPartnersAll, getUsersAll} from '@app/core/entities';
+import {getPartnersAll} from '@app/core/entities';
 import {FormControl, FormGroup} from '@angular/forms';
 import {CATEGORIES_LABELS, FilterSelectNames, FilterNames} from '@app/constants';
 
@@ -21,7 +22,6 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
   displayedColumns = ['status', 'previewColumn', 'created', 'partnerId', 'category', 'refObjectId', 'userIds'];
   selection = new SelectionModel<any>(true, []);
   partners: Partner[] = [];
-  users: User[] = [];
   filterSelectNames = FilterSelectNames;
   partnerType = PartnerType;
   openChanges: Subject<any> = new Subject();
@@ -66,16 +66,14 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor(
-    private utilsService: UtilsService,
-    private store: Store<State>
+    private readonly utilsService: UtilsService,
+    private readonly store: Store<State>,
+    private readonly userService: UserService,
   ) {
     const partnersSubscription = this.store.select(getPartnersAll).subscribe(partners => {
       this.partners = partners;
     });
-    const usersSubscription = this.store.select(getUsersAll).subscribe(users => {
-      this.users = users;
-    });
-    this.subscription.add(partnersSubscription).add(usersSubscription);
+    this.subscription.add(partnersSubscription);
   }
 
   ngOnInit() {
@@ -121,7 +119,7 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
   }
 
   getUsersNames(userIds) {
-    return this.utilsService.getUsersNames(userIds, this.users);
+    return this.userService.getUsersNamesAsObservable(userIds);
   }
 
   handleFilter(filterValue, filterName) {

@@ -9,6 +9,7 @@ import { UtilsService } from '@app/core/services';
 import { User } from '@app/core/models/user.model';
 import { getUsersAll, getUsersIsLoading } from '@app/core/entities';
 import { UsersActions } from '@app/core/entities/users';
+import { getMyUser, getMyUserIsLoading, getUserRightsIsLoading } from '@app/core/store/user';
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +18,9 @@ export class UserService {
 
   users: User[] = null;
   user$: BehaviorSubject<User[]> = new BehaviorSubject(null);
-
+  myUser$: BehaviorSubject<User> = new BehaviorSubject(null);
+  isLoadingMyUser$: BehaviorSubject<boolean> = new BehaviorSubject(null);
+  isLoadingUsers$: BehaviorSubject<boolean> = new BehaviorSubject(null);
   isLoading: boolean = null;
   isLoading$: Observable<boolean> = null;
 
@@ -31,17 +34,46 @@ export class UserService {
       this.users = users;
       this.user$.next(users);
     });
-
+    this.store.select(getMyUser).subscribe(myUser => {
+      this.myUser$.next(myUser);
+    });
     this.isLoading$ = this.store.select(getUsersIsLoading);
     this.store.select(getUsersIsLoading).subscribe(isLoading => this.isLoading = isLoading);
+    this.store.select(getMyUserIsLoading).subscribe(isLoadingMyUser => {
+      this.isLoadingMyUser$.next(isLoadingMyUser);
+    });
+    this.store.select(getUsersIsLoading).subscribe(isLoadingUsers => {
+      this.isLoadingUsers$.next(isLoadingUsers);
+    });
   }
 
   load() {
     this.store.dispatch(UsersActions.UsersLoad());
   }
 
+  delete(id: number) {
+    this.store.dispatch(UsersActions.DeleteUser({id}));
+  }
+
+  update(user: User) {
+    this.store.dispatch(UsersActions.UpsertUser({user}));
+  }
+
   getUsersNames(userIds: number[]) {
     return this.users ? this.utilsService.getUsersNames(userIds, this.users) : '';
+  }
+
+  getUsersAsObservable() {
+    return this.user$.pipe(
+      filter(users => !!users.length)
+    );
+  }
+
+  getUsersNamesAsObservable(userIds: number[]) {
+    return this.user$.pipe(
+      filter(users => !!users.length),
+      map(users => this.utilsService.getUsersNames(userIds, users))
+    );
   }
 
   getUsersNamesArrayAsObservable(userIds: number[]) {
