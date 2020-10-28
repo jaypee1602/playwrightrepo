@@ -19,6 +19,8 @@ import {DocumentsModule} from '@app/features/documents/documents.module';
 import {LoggedInGuard} from '@app/core/guards/loggedInGuard.guard';
 import {InitGuard} from '@app/core/guards/init.guard';
 import {LoaderModule} from '@app/components/loader/loader.module';
+import { OAuthModule } from 'angular-oauth2-oidc';
+import {AuthConfigModule} from '@app/auth/auth.module';
 
 @NgModule({
   declarations: [
@@ -35,7 +37,9 @@ import {LoaderModule} from '@app/components/loader/loader.module';
     DashboardModule,
     DocumentsModule,
     UnifiedProcessViewModule,
-    MatSnackBarModule
+    MatSnackBarModule,
+    AuthConfigModule,
+    OAuthModule.forRoot()
   ],
   providers: [
     InitGuard,

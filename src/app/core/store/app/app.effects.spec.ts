@@ -14,6 +14,7 @@ import {MyUserLoad, MyUserLoadSuccess, UserRightsLoad} from '@app/core/store/use
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+import {AuthService} from '@app/core/services/auth.service';
 
 describe('AppEffects', () => {
   let notificationService: NotificationService;
@@ -43,7 +44,13 @@ describe('AppEffects', () => {
           useValue: {
             open: jest.fn()
           },
-        }
+        },
+        {
+          provide: AuthService,
+          useValue: {
+            decodedAccessToken: jest.fn()
+          },
+        },
       ],
       imports: [
         MatSnackBarModule

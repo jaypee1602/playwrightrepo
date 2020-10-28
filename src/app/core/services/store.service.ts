@@ -8,7 +8,7 @@ export class StoreService {
   constructor() {
   }
 
-  private tokenKey = 'token';
+  private tokenKey = 'access_token';
 
   persist(key: string, data: any) {
     if (!key) {
