@@ -18,8 +18,6 @@ import * as UserActions from '@app/core/store/user/user.actions';
 import {getUserSettingsIsLoading, getUserSettings} from '@app/core/store/user/user.selectors';
 import * as actions from '@app/features/dashboard/dashboard.actions';
 import {WIDGETS_LIST} from '@app/constants';
-import {OAuthService} from 'angular-oauth2-oidc';
-import * as AuthActions from '@app/core/store/auth/auth.actions';
 
 declare interface WidgetDescriptor {
   type: string;
@@ -61,7 +59,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
     private store: Store<State>,
     private utilsService: UtilsService,
     private dialog: MatDialog,
-    private oauthService: OAuthService
   ) {
     this.userSettingsIsLoading$ = this.store.select(getUserSettingsIsLoading);
 
@@ -106,22 +103,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
       }, {passive: false});
     } catch (e) {
     }
-  }
-
-  // TODO: remove this method when auth would work
-  getToken() {
-    const token = this.oauthService.getAccessToken();
-    console.log('getAccessToken', token);
-    this.store.dispatch(AuthActions.authSuccess({token}));
-  }
-
-  // TODO: remove this method when auth would work
-  get() {
-    const userSettings = {
-      ...this.userSettings,
-      widgets: this.widgetsList.map(({width, type}, index) => ({ width, type, orderIndex: index }))
-    };
-    this.store.dispatch(UserActions.UserSettingsUpdate({userSettings}));
   }
 
   batchTotalAmountAccounts(refObjects) {
