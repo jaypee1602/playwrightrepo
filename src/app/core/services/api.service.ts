@@ -1,10 +1,7 @@
-import {Injectable, Injector} from '@angular/core';
-import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
+import {Injectable} from '@angular/core';
+import {HttpClient, HttpParams} from '@angular/common/http';
 import {combineLatest, Observable, zip} from 'rxjs';
 import {map} from 'rxjs/operators';
-import * as AuthSelectors from '@app/core/store/auth/auth.selectors';
 import {environment} from '../../../environments/environment';
 import {
   RefObject,
@@ -34,30 +31,11 @@ import {StoreService} from '@app/core/services/store.service';
   providedIn: 'root'
 })
 export class ApiService {
-  token: string;
 
   constructor(
     private http: HttpClient,
-    private injector: Injector,
-    private store: Store<State>,
     private storeService: StoreService
   ) {
-    this.store.select(AuthSelectors.selectToken).subscribe(token => this.token = token);
-  }
-
-  login(email: string, password: string) {
-    const httpOptions = {
-      headers: new HttpHeaders({
-        Authorization: 'Bearer ' + btoa('do24:do24eingang')
-      })
-    };
-
-    return this.http
-      .post<any>(
-        environment.api.tokensApi,
-        {email, password},
-        httpOptions
-      );
   }
 
   getWorkspace(): Observable<Workspace> {

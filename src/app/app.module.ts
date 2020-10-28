@@ -5,7 +5,6 @@ import {AppRoutingModule} from './app-routing.module';
 import {NavigationModule} from '@app/components/navigation/navigation.module';
 import {AppComponent} from './app.component';
 import {CoreModule} from './core/core.module';
-import {LoginModule} from './features/login/login.module';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {TokenInterceptor} from './core/interceptors/token.interceptor';
 import {HTTP_INTERCEPTORS} from '@angular/common/http';
@@ -16,10 +15,9 @@ import {MatSnackBarModule} from '@angular/material';
 import {DashboardModule} from './features/dashboard/dashboard.module';
 import {ErrorsInterceptor} from '@app/core/interceptors/errors.interceptor';
 import {DocumentsModule} from '@app/features/documents/documents.module';
-import {LoggedInGuard} from '@app/core/guards/loggedInGuard.guard';
 import {InitGuard} from '@app/core/guards/init.guard';
 import {LoaderModule} from '@app/components/loader/loader.module';
-import { OAuthModule } from 'angular-oauth2-oidc';
+import {OAuthModule} from 'angular-oauth2-oidc';
 import {AuthConfigModule} from '@app/auth/auth.module';
 
 @NgModule({
@@ -31,7 +29,6 @@ import {AuthConfigModule} from '@app/auth/auth.module';
     BrowserAnimationsModule,
     AppRoutingModule,
     CoreModule,
-    LoginModule,
     NavigationModule,
     LoaderModule,
     DashboardModule,
@@ -45,7 +42,6 @@ import {AuthConfigModule} from '@app/auth/auth.module';
     InitGuard,
     AuthGuard,
     AdminGuard,
-    LoggedInGuard,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: ErrorsInterceptor,

@@ -8,12 +8,10 @@ import {
   HttpErrorResponse
 } from '@angular/common/http';
 import {tap, map, switchMap, filter, first} from 'rxjs/operators';
-import {select, Store} from '@ngrx/store';
+import {Store} from '@ngrx/store';
 import * as fromAuth from '../store/auth';
 import {Observable} from 'rxjs';
 import {environment} from '../../../environments/environment';
-import {selectToken} from '@app/core/store/auth/auth.selectors';
-import {routesList} from '@app/constants';
 import {Router} from '@angular/router';
 import {StoreService} from '@app/core/services';
 import {AuthService} from '@app/core/services/auth.service';

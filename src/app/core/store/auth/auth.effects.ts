@@ -1,75 +1,24 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {map, catchError, exhaustMap, tap} from 'rxjs/operators';
-import {ApiService, StoreService} from '../../services';
+import {tap} from 'rxjs/operators';
 import * as AuthActions from './auth.actions';
-import {of} from 'rxjs';
-import {Router} from '@angular/router';
-import {select, Store} from '@ngrx/store';
-import {State} from '../index';
-import {selectRedirectUrl} from './auth.selectors';
-import {routesList} from '@app/constants';
+import {AuthService} from '@app/core/services/auth.service';
 
 
 @Injectable()
 export class AuthEffects {
 
-  login$ = createEffect(() => this.actions$.pipe(
-    ofType(AuthActions.loginStart),
-    exhaustMap(({email, password}) => {
-      return this.apiService.login(email, password).pipe(
-        map(payload => {
-          if (payload.token) {
-            return AuthActions.loginSuccess(payload);
-          }
-          throw new Error('unexpected condition: token not received');
-        }),
-        catchError(error => of(AuthActions.loginFailure({error})))
-      );
-    })
-  ));
-
-  loginSuccess$ = createEffect(() => this.actions$.pipe(
-    ofType(AuthActions.loginSuccess),
-    map(({token}) => {
-      this.storeService.store(token);
-      return AuthActions.authSuccess({token});
-    }))
-  );
-
-  redirectAfterLoginSuccess$ = createEffect(() => this.actions$.pipe(
-    ofType(AuthActions.loginSuccess),
+  logout$ = createEffect(() => this.actions$.pipe(
+    ofType(AuthActions.logout),
     tap(() => {
-        this.store.pipe(
-          select(selectRedirectUrl)).subscribe(
-          redirectUrl => {
-            const nextUrl = !redirectUrl || redirectUrl === `/${routesList.login}` ? '' : redirectUrl;
-            this.router.navigate([nextUrl]);
-          }
-        );
-      }
-    )), {dispatch: false});
-
-  loginRedirect$ = createEffect(() => this.actions$.pipe(
-    ofType(AuthActions.loginRedirect),
-    tap(() => this.router.navigate([routesList.login]))
-  ), {dispatch: false});
-
-  clearStoreAndRedirect$ = createEffect(() => this.actions$.pipe(
-    ofType(AuthActions.loginFailure, AuthActions.logout),
-    tap(() => {
-      this.storeService.remove();
-      this.router.navigate([routesList.login]);
+      this.authService.logout();
     })
   ), {dispatch: false});
 
 
   constructor(
     private actions$: Actions,
-    private router: Router,
-    private store: Store<State>,
-    private storeService: StoreService,
-    private apiService: ApiService,
+    private authService: AuthService
   ) {
   }
 
