@@ -16,7 +16,6 @@ import {
   getPartnersAll,
   getRefObjectsAccountsLoading,
   getTaxAccounts,
-  getUsersAll,
   getRefObjectsAll,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
@@ -37,7 +36,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   isBumped$: Observable<boolean>;
   canUpload$: Observable<boolean>;
   isLoadingAccounts$: Observable<boolean>;
-  users$: Observable<User[]>;
 
   informationUnits: InformationUnit[] = [];
   selectedInfoUnit: InformationUnit;
@@ -111,7 +109,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           this.handleInfoUnitSelection(this.selectedInfoUnit);
         }
       });
-    this.users$ = this.store.select(getUsersAll);
     this.subscription
       .add(selectedInfoUnitSubscription)
       .add(selectedMultipleInfoUnitsSubscription)

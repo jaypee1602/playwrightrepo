@@ -1,6 +1,6 @@
 <h1 mat-dialog-title>Kommentieren</h1>
 <div #inner mat-dialog-content class="text-left">
-  <ul *ngIf="users.length && myUser && !(data.isBusy$ | async)" class="comments-container">
+  <ul *ngIf="users.length && (this.myUser$ | async) && !(isBusy$ | async)" class="comments-container">
     <li *ngFor="let comment of comments">
       <div class="comment-details">
         <div class="username">{{usersById[comment.userId].username}}</div>
@@ -11,7 +11,7 @@
   </ul>
   <do-comment-form
     title="Anmerkung"
-    [isSending]="isBusy"
+    [isSending]="isBusy$ | async"
     (commentSubmit)="onSave($event)"
   ></do-comment-form>
 </div>

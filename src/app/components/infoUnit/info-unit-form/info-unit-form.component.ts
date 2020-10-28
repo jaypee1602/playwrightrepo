@@ -1,3 +1,4 @@
+import { UserService } from '@app/core/services/user.service';
 import {Component, OnInit, Input, Output, EventEmitter, OnDestroy, ViewChild} from '@angular/core';
 import Debounce from 'debounce-decorator';
 import {debounce} from 'debounce-decorator';
@@ -10,7 +11,6 @@ import {
   Account,
   InformationUnit,
   PaymentAccount,
-  Partner,
   PartnerType,
   CashBook,
   CostCenter,
@@ -30,7 +30,7 @@ import {CATEGORIES_LABELS} from '@app/constants';
 export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   _infoUnit: InformationUnit;
-  _users: User[] = [];
+  users: User[] = [];
   processingUsers: User[] = [];
   isMultipleForm = false;
 
@@ -93,7 +93,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.isBookingIds = !!infoUnits[0].accounting.bookingIds.length;
       this.isPaid = this._infoUnit.paid && !!this._infoUnit.paymentAccountId;
       this.isJournalEntries = false;
-      this.handleProcessingUsers(this._users, this._infoUnit);
+      this.handleProcessingUsers(this.users, this._infoUnit);
       this.storeLastFormData();
     }
   }
@@ -109,11 +109,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.formService.clearFormArray(this.formGroup200.get('positions') as FormArray);
     }
     setTimeout(() => this.storeLastFormData(), 0);
-  }
-
-  @Input() set users(users: User[]) {
-    this._users = users;
-    this.handleProcessingUsers(this._users, this._infoUnit);
   }
 
   @Input() accounts: Account[];
@@ -144,11 +139,17 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     private utils: UtilsService,
     private infoUnitService: InfoUnitService,
     private infoUnitPermissionsService: InfoUnitPermissionsService,
-    private confirmDialogService: ConfirmDialogService
+    private confirmDialogService: ConfirmDialogService,
+    private userService: UserService
   ) {
   }
 
   ngOnInit() {
+    const usersSubscription = this.userService.getUsersAsObservable().subscribe(users => {
+      this.users = users;
+      this.handleProcessingUsers(users, this._infoUnit);
+    });
+    this.subscription.add(usersSubscription);
   }
 
   createInitialForm() {

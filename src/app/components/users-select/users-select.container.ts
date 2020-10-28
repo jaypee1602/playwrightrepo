@@ -1,9 +1,7 @@
+import { UserService } from '@app/core/services/user.service';
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {Observable, Subject} from 'rxjs';
 import {User} from '@app/core/models';
-import {Store} from '@ngrx/store';
-import {getUsersAll, getUsersIsLoading} from '@app/core/entities';
-import {UsersState, UsersActions} from '@app/core/entities/users';
 
 @Component({
   selector: 'do-users-select-container',
@@ -21,12 +19,13 @@ export class UsersSelectContainer implements OnInit {
 
   @Output() onSelectUsers = new EventEmitter<User[]>();
 
-  constructor(private store: Store<UsersState>) {
-    this.users$ = this.store.select(getUsersAll);
-    this.isLoading$ = this.store.select(getUsersIsLoading);
+  constructor(
+    private readonly userService: UserService,
+    ) {
+    this.users$ = this.userService.user$;
+    this.isLoading$ = this.userService.isLoading$;
   }
 
   ngOnInit() {
-    this.store.dispatch(UsersActions.UsersLoad());
   }
 }

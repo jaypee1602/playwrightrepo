@@ -8,6 +8,10 @@ import { MAT_DIALOG_DATA } from '@angular/material';
 import { of } from 'rxjs';
 import {MatDialogModule} from '@angular/material';
 
+import { UserService } from '@app/core/services/user.service';
+import {StoreModule} from '@ngrx/store';
+import * as fromStore from '@app/core/store';
+
 const dialogData = {
   comments$: of([]),
   isBusy$: of(true),
@@ -26,13 +30,15 @@ describe('CommentDialogComponent', () => {
     TestBed.configureTestingModule({
       declarations: [CommentDialogComponent],
       imports: [
+        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         BrowserAnimationsModule,
         CommentFormModule,
         MatIconModule,
         MatDialogModule
       ],
       providers: [
-        { provide: MAT_DIALOG_DATA, useValue: dialogData }
+        { provide: MAT_DIALOG_DATA, useValue: dialogData },
+        UserService,
       ],
     })
       .compileComponents();

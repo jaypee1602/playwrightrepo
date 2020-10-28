@@ -71,7 +71,6 @@
         (isChanged)="handleInfoUnitChangedState($event)"
         [accounts]="accounts"
         [taxAccounts]="taxAccounts"
-        [users]="users$ | async"
         [isLoading]="isLoadingAccounts$ | async">
       </do-info-unit-form>
       <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">
