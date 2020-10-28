@@ -38,8 +38,8 @@ describe('PaymentsEffects', () => {
     expect(effects).toBeTruthy();
   });
 
-  describe('deleteInformationUnitSuccess', () => {
-    it('should dispatch a selectNextInformationUnit action', () => {
+  describe('getDataOnRefObjectSelect', () => {
+    it('should dispatch a SearchBanks action', () => {
       const action = actions.SearchBanks({ searchText: 'asd' });
       const expectedAction = actions.SearchBanksSuccess({banks: []});
 

@@ -1,13 +1,10 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {switchMap, concatMap, map, catchError, flatMap} from 'rxjs/operators';
+import {switchMap, map, catchError, flatMap} from 'rxjs/operators';
 import {ApiService, UtilsService} from '@app/core/services';
-import {EntityActions} from '@app/core/entities';
 import * as actions from './bank-accounting.actions';
 import {of} from 'rxjs';
 
-const min = 0;
-const max = 600;
 
 // TODO: remove when actual payments would be available
 const PAYMENTS_MOCK = [
@@ -121,15 +118,6 @@ const PAYMENTS_MOCK = [
 
 @Injectable()
 export class BankAccountingEffects {
-
-  loadInformationUnits$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.loadInformationUnits),
-    switchMap(() => this.apiService.getInformationUnitsForStatusRange(min, max)),
-    concatMap(infoUnits => [
-      EntityActions.InfoUnitsActions.InfoUnitsLoad({infoUnits}),
-      actions.loadInformationUnitsSuccess(),
-    ])
-  ));
 
   createMatching$ = createEffect(() => this.actions$.pipe(
     ofType(actions.createMatching),

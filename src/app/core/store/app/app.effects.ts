@@ -56,6 +56,11 @@ export class AppEffects {
     )
   ));
 
+  uploadFileSuccess$ = createEffect(() => this.actions$.pipe(
+    ofType(FileUploadActions.uploadFilesSuccess),
+    map(() => EntityActions.InfoUnitsActions.loadInfoUnits())
+  ));
+
   appSuccessNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(
       FileUploadActions.uploadFilesSuccess, EntityActions.PartnersActions.DeletePartnerSuccess,

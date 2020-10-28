@@ -62,7 +62,6 @@
         class="form-responsive"
         *ngIf="selectedInfoUnit"
         [informationUnits]="selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]"
-        [partners]="partners"
         [journalEntries]="journalEntries"
         [costCenters1]="costCenters1$ | async"
         [costCenters2]="costCenters2$ | async"

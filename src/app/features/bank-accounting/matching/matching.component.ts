@@ -3,6 +3,7 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Subject, Subscription} from 'rxjs';
 import {
+  EntityActions,
   getInfoUnitsAll,
   getPaymentsAll,
   getTransactionsAll
@@ -35,7 +36,7 @@ export class MatchingComponent implements OnInit, OnDestroy {
   constructor(
     private store: Store<State>
   ) {
-    this.store.dispatch(actions.loadInformationUnits());
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
     const infoUnitSubscription = this.store.select(getInfoUnitsAll).subscribe(infoUnits => {
       if (infoUnits.length) {
         this.informationUnits = infoUnits.filter(infoUnit => !infoUnit.txInfoUnitMatchings.length);
