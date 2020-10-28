@@ -28,6 +28,7 @@ import {
   AccountTotalsDescriptor,
   PaymentAccount
 } from '@app/core/models';
+import {StoreService} from '@app/core/services/store.service';
 
 @Injectable({
   providedIn: 'root'
@@ -38,7 +39,8 @@ export class ApiService {
   constructor(
     private http: HttpClient,
     private injector: Injector,
-    private store: Store<State>
+    private store: Store<State>,
+    private storeService: StoreService
   ) {
     this.store.select(AuthSelectors.selectToken).subscribe(token => this.token = token);
   }
@@ -89,7 +91,7 @@ export class ApiService {
   }
 
   getFileDataStreamUrl(id: string | number) {
-    return `${environment.api.filesApi}/${id}/download?auth_token=${this.token}`;
+    return `${environment.api.filesApi}/${id}/download?auth_token=${this.storeService.retrieve()}`;
   }
 
   getPartners(): Observable<Partner[]> {
