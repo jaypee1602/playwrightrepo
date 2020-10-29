@@ -8,7 +8,7 @@ export interface TotalsDescriptor {
   };
   accountNumber: number;
   children?: TotalsDescriptor[];
-  displayName?: string;
+  displayName?: string; // added for handling unique name
 }
 
 export interface AccountTotalsDescriptor {
@@ -20,7 +20,7 @@ export interface AccountTotalsDescriptor {
     [key: string]: number
   };
   currency?: string;
-  displayName?: string;
+  displayName?: string; // added for handling unique name
 }
 
 export enum NodeTypeIds {
@@ -48,7 +48,9 @@ export interface RefObject {
     accountIds: number[],
     balanceSheetItemIds?: number[]
   };
-  datevMandatorNumber?: number | string;
+  bankAccountIds?: number[];
+  cashBookIds?: number[];
+  datevMandatorNumber?: string;
   description: string;
   initialized?: boolean;
   name?: string;

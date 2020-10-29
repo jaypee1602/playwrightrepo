@@ -1,32 +1,34 @@
+import {PaymentAccountType} from './paymentAccount.model';
+
 export interface CashBook {
   id: number;
-  uuid: string;
-  created: string;
-  updated: string;
-  currency: string;
   name: string;
+  bookingAccountId: number;
   refObjectId: number;
+  balance: number;
+  currency: string;
+  accountType: PaymentAccountType.CASH_BOOK;
 }
 
 export function generateMockCashBooks(): CashBook[] {
   return [
     {
       id: 2566,
-      uuid: '39d47b6f-f32e-48a9-aa4d-b6b54d272613',
-      created: '2019-11-20T12:16:45Z',
-      updated: '2019-11-20T12:18:26Z',
       name: 'cashBook1',
+      bookingAccountId: 1,
+      refObjectId: 1,
+      balance: 100,
       currency: 'EUR',
-      refObjectId: 12
+      accountType: PaymentAccountType.CASH_BOOK
     },
     {
       id: 2567,
-      uuid: '239264ec-920b-488d-9afa-3fb98bcb6061',
-      created: '2019-11-20T12:18:11Z',
-      updated: '2019-11-20T12:19:26Z',
       name: 'cashBook2',
+      bookingAccountId: 2,
+      balance: 200,
+      refObjectId: 2,
       currency: 'EUR',
-      refObjectId: 12
+      accountType: PaymentAccountType.CASH_BOOK
     }
   ];
 }
@@ -34,11 +36,11 @@ export function generateMockCashBooks(): CashBook[] {
 export function generateMockCashBook(): CashBook {
   return {
     id: 2568,
-    uuid: '5053ddab-bebb-4170-aa18-a54fab677f6c',
-    created: '2019-11-20T12:20:45Z',
-    updated: null,
     name: 'cashBook3',
+    bookingAccountId: 1,
+    refObjectId: 1,
+    balance: 100,
     currency: 'EUR',
-    refObjectId: 12
+    accountType: PaymentAccountType.CASH_BOOK
   };
 }

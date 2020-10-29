@@ -1,6 +1,6 @@
 export interface CostCenter {
   id?: number;
-  name?: string;
+  name: string;
   refObjectId?: number;
   isCostCenter1?: boolean;
   datevReference?: string;
