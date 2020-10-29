@@ -1,18 +1,16 @@
 import { AuthConfig } from 'angular-oauth2-oidc';
-
-const baseUrl = env.KEYCLOAK_BASE_URL || 'http://localhost:28080';
-const keycloakRealm = env.KEYCLOAK_REALM || 'master';
+import { environment } from 'src/environments/environment';
 
 
 export const authConfig: AuthConfig = {
   // Url of the Identity Provider
-  issuer: baseUrl + '/auth/realms/master',
+  issuer: `${environment.api.baseUrl}/realms/master`,
 
   // URL of the SPA to redirect the user to after login
   redirectUri: window.location.origin,
 
-  clientId: env.KEYCLOAK_CLIENT_ID ||  'do24test',
-  dummyClientSecret: env.KEYCLOAK_CLIENT_SECRET || '107d59d3-86ac-4ad8-b4ee-b4f7759ec0b9',
+  clientId: `${environment.keycloak.keycloakClientId}`,
+  dummyClientSecret: `${environment.keycloak.keycloakClientSecret}`,
 
   // Just needed if your auth server demands a secret. In general, this
   // is a sign that the auth server is not configured with SPAs in mind
@@ -20,6 +18,7 @@ export const authConfig: AuthConfig = {
   // such applications.
   // dummyClientSecret: 'secret',
   responseType: 'code',
+  requireHttps: false,
 
   // set the scope for the permissions the client should request
   // The first four are defined by OIDC.
