@@ -41,25 +41,12 @@ describe('AccountsSelectComponent', () => {
     spyOn(spectator.component.onSelect, 'emit');
     const accounts: Partial<Account[]> = [{
       id: 123,
-      balanceSheetItem: {
-        name: 'some name',
-        accounts: [345, 567],
-        refObjectId: 666,
-        id: 1
-      },
-      created: '2019-01-01 00:00:00',
       name: 'acc name',
       accountNumber: 123
     }, {
       id: 123,
-      balanceSheetItem: {
-        name: 'zzzz',
-        accounts: [345, 567],
-        refObjectId: 666,
-        id: 2
-      },
-      created: '2019-01-01 00:00:00',
-      name: 'xxxx'
+      name: 'xxxx',
+      accountNumber: 124
     }];
     spectator.setInput('formGroup', fb.group({
       accountNumber: [null, Validators.max(1000)],

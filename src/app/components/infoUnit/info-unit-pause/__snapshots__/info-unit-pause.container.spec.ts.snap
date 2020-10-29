@@ -5,7 +5,7 @@ exports[`InfoUnitPauseContainer should match snapshot with refObjects 1`] = `
   _infoUnit={[Function Object]}
   dialog={[Function MatDialog]}
   infoUnitService={[Function InfoUnitService]}
-  isPaused="undefined"
+  isPaused="false"
   notificationService={[Function NotificationService]}
   store={[Function Store]}
 >

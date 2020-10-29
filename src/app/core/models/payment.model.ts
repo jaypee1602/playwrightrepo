@@ -13,9 +13,6 @@ export interface PaymentTransaction {
 
 export interface Payment {
   id?: number;
-  uuid?: string;
-  created?: string;
-  updated?: string;
   finApiId: number;
   finApiBankAccountId: number;
   finApiBankAccount?: PaymentAccount;
@@ -27,7 +24,6 @@ export interface Payment {
   requestDate?: string;
   executionDate?: string;
   submitted?: boolean;
-  bookings?: any[];
   payments?: PaymentTransaction[];
 }
 

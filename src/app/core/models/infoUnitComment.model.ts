@@ -1,10 +1,10 @@
 export interface InformationUnitComment {
-  id?: number;
+  id: number;
   comment: string;
-  userId?: number;
-  uuid?: string;
-  created?: string;
-  updated?: string;
+  userId: number;
+  uuid: string;
+  created: string;
+  updated: string;
 }
 
 export function generateMockComments(): InformationUnitComment[] {
