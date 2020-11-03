@@ -58,7 +58,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
   constructor(
     private store: Store<State>,
     private utilsService: UtilsService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
   ) {
     this.userSettingsIsLoading$ = this.store.select(getUserSettingsIsLoading);
 

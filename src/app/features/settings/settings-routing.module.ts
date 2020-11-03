@@ -13,7 +13,7 @@ import {CostCentersComponent} from './cost-centers/cost-centers.component';
 const routes: Routes = [
   {
     path: '',
-    canActivate: [AuthGuard],
+    // canActivate: [AuthGuard],
     children: [
       {
         path: routesList.refObjects,

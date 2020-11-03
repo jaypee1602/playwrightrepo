@@ -12,7 +12,7 @@ import {TransactionsContainer} from './transactions/transactions.container';
 const routes: Routes = [
   {
     path: '',
-    canActivate: [AuthGuard],
+    // canActivate: [AuthGuard],
     children: [
       {
         path: routesList.transactions,

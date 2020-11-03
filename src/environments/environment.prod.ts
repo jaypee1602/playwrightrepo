@@ -1,5 +1,5 @@
-const baseUrl = env.BASE_URL || 'http://18.196.100.136:2368';
-const apiVersion = env.API_VERSION || 'api/v1';
+const baseUrl = '${BACKEND_BASE_URL}' || 'http://18.196.100.136:2368';
+const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 const apiUrl = env.API_URL || `${baseUrl}/${apiVersion}`;
 
 export const environment = {
@@ -20,7 +20,12 @@ export const environment = {
     partnersApi: `${apiUrl}/partners`,
     bankAccountsApi: `${apiUrl}/bankAccounts`,
     cashBooksApi: `${apiUrl}/cashBooks`,
-    widgetsApi: `${apiUrl}/settings/dashBoard/widgets`,
+    widgetsApi: `${apiUrl}/settings/dashboard/widgets`,
     paymentsApi: `${apiUrl}/payments`,
+  },
+  keycloak: {
+    keycloakBaseUrl: '${KEYCLOAK_BASE_URL}',
+    keycloakClientId: '${KEYCLOAK_CLIENT_ID}',
+    keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}'
   }
 };

@@ -14,13 +14,3 @@ export const isLoggedIn = createSelector(
   selectAuthState,
   authState => authState.isLoggedIn
 );
-
-export const errorMessage = createSelector(
-  selectAuthState,
-  authState => authState.errorMessage
-);
-
-export const selectRedirectUrl = createSelector(
-  selectAuthState,
-  authState => authState.redirectUrl
-);

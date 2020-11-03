@@ -11,7 +11,9 @@ export class AppComponent {
 
   isLoading$: Observable<boolean>;
 
-  constructor(private loaderService: LoaderService) {
+  constructor(
+    private loaderService: LoaderService,
+  ) {
     this.isLoading$ = this.loaderService.isLoading;
   }
 }

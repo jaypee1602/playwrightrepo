@@ -2,8 +2,9 @@
 // `ng build --prod` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
-const baseUrl = env.BASE_URL || 'http://localhost:2368';
-const apiVersion = env.API_VERSION || 'api/v1';
+// Don't push changes to this variables
+const baseUrl = '${BACKEND_BASE_URL}' || 'http://18.196.100.136:2368';
+const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 const apiUrl = env.API_URL || `${baseUrl}/${apiVersion}`;
 
 export const environment = {
@@ -24,8 +25,14 @@ export const environment = {
     partnersApi: `${apiUrl}/partners`,
     bankAccountsApi: `${apiUrl}/bankAccounts`,
     cashBooksApi: `${apiUrl}/cashBooks`,
-    widgetsApi: `${apiUrl}/settings/dashBoard/widgets`,
+    widgetsApi: `${apiUrl}/settings/dashboard/widgets`,
     paymentsApi: `${apiUrl}/payments`,
+  },
+  // Don't push changes to this variables
+  keycloak: {
+    keycloakBaseUrl: '${KEYCLOAK_BASE_URL}',
+    keycloakClientId: '${KEYCLOAK_CLIENT_ID}',
+    keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}'
   }
 };
 
