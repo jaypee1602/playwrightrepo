@@ -5,7 +5,7 @@ import {InformationUnitComment} from '@app/core/models';
 export interface UnifiedProcessViewState {
   selectedInfoUnitId: number;
   selectedMultipleInfoUnitIds: number[];
-  previewMode: boolean;
+  isPreviewMode: boolean;
   journalEntries: any[] | null;
   isLoadingComments: boolean;
   isDeletingComment: boolean;
@@ -17,7 +17,7 @@ export interface UnifiedProcessViewState {
 export const initialState: UnifiedProcessViewState = {
   selectedInfoUnitId: null,
   selectedMultipleInfoUnitIds: [],
-  previewMode: false,
+  isPreviewMode: false,
   journalEntries: null,
   isLoadingComments: false,
   isDeletingComment: false,

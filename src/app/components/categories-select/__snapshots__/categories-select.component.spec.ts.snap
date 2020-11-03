@@ -1,12 +1,12 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`CategoriesSelectComponent should match snapshot with horizontalFields=false 1`] = `
+exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields=false 1`] = `
 <do-categories-select
   _categoryId={[Function String]}
   _formGroup={[Function FormGroup]}
   categories={[Function Array]}
   filterSelectNames={[Function Object]}
-  horizontalFields="false"
+  isHorizontalFields="false"
   onSelectCategory={[Function EventEmitter]}
   onSelectSubCategory={[Function EventEmitter]}
   select={[Function MatSelect]}
@@ -252,13 +252,13 @@ exports[`CategoriesSelectComponent should match snapshot with horizontalFields=f
 </do-categories-select>
 `;
 
-exports[`CategoriesSelectComponent should match snapshot with horizontalFields=true 1`] = `
+exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields=true 1`] = `
 <do-categories-select
   _categoryId={[Function String]}
   _formGroup={[Function FormGroup]}
   categories={[Function Array]}
   filterSelectNames={[Function Object]}
-  horizontalFields={[Function Boolean]}
+  isHorizontalFields={[Function Boolean]}
   onSelectCategory={[Function EventEmitter]}
   onSelectSubCategory={[Function EventEmitter]}
   select={[Function MatSelect]}
