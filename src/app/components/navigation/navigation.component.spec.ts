@@ -1,3 +1,4 @@
+import { TranslateModule } from '@ngx-translate/core';
 import {LayoutModule} from '@angular/cdk/layout';
 import {NoopAnimationsModule} from '@angular/platform-browser/animations';
 import {
@@ -26,6 +27,7 @@ describe('NavigationComponent', () => {
       StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
       RouterTestingModule,
       LayoutModule,
+      TranslateModule.forRoot(),
       MatButtonModule,
       MatIconModule,
       MatListModule,

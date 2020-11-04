@@ -1,3 +1,4 @@
+import { TranslateModule } from '@ngx-translate/core';
 import { ManualBookingFormComponent } from './manual-booking-form.component';
 
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
@@ -12,7 +13,10 @@ registerLocaleData(localeDe);
 describe('ManualBookingFormComponent', () => {
   const createComponent = createComponentFactory({
     component: ManualBookingFormComponent,
-    imports: [ManualBookingFormModule],
+    imports: [
+      ManualBookingFormModule,
+      TranslateModule.forRoot(),
+    ],
     declareComponent: false,
   });
 

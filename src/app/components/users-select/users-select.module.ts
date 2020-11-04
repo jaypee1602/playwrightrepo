@@ -1,9 +1,7 @@
 import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
-import {MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
-import {ReactiveFormsModule} from '@angular/forms';
 import {UsersSelectComponent} from './users-select.component';
 import {UsersSelectContainer} from './users-select.container';
+import { SharedModule } from '@app/shared/shared.module';
 
 @NgModule({
   declarations: [
@@ -11,10 +9,7 @@ import {UsersSelectContainer} from './users-select.container';
     UsersSelectContainer
   ],
   imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    MatSelectModule,
-    MatProgressSpinnerModule
+    SharedModule
   ],
   exports: [
     UsersSelectContainer

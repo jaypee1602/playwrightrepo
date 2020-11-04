@@ -1,23 +1,11 @@
 import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
 import {CashBooksComponent} from './cash-books.component';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
-import {
-  MatButtonModule,
-  MatDialogModule,
-  MatIconModule,
-  MatInputModule,
-  MatProgressSpinnerModule,
-  MatSelectModule,
-  MatSortModule,
-  MatTableModule
-} from '@angular/material';
-import {ReactiveFormsModule} from '@angular/forms';
 import {CashBooksGridComponent} from './cash-books-grid/cash-books-grid.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {CashBookFieldsComponent} from './cash-book-fields/cash-book-fields.component';
-import {RouterModule} from '@angular/router';
 import {UpsertCashBookDialogComponent} from './upsert-cash-book-dialog/upsert-cash-book-dialog.component';
+import { SharedModule } from '@app/shared/shared.module';
 
 @NgModule({
   declarations: [
@@ -30,17 +18,7 @@ import {UpsertCashBookDialogComponent} from './upsert-cash-book-dialog/upsert-ca
     UpsertCashBookDialogComponent
   ],
   imports: [
-    CommonModule,
-    RouterModule,
-    ReactiveFormsModule,
-    MatInputModule,
-    MatButtonModule,
-    MatProgressSpinnerModule,
-    MatSelectModule,
-    MatTableModule,
-    MatIconModule,
-    MatDialogModule,
-    MatSortModule,
+    SharedModule,
     RefObjectSelectModule,
     CardViewModule
   ],

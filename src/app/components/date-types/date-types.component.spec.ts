@@ -1,10 +1,9 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {DateTypesComponent} from './date-types.component';
-import {ReactiveFormsModule} from '@angular/forms';
-import {MatChipsModule, MatDatepickerModule, MatInputModule, MatNativeDateModule, MatSelectModule} from '@angular/material';
-import {DirectivesModule} from '@app/core/directives/directives.module';
+import {MatNativeDateModule} from '@angular/material';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import { SharedTestModule } from '@app/shared/shared.module';
 
 describe('DateTypesComponent', () => {
   let component: DateTypesComponent;
@@ -15,12 +14,7 @@ describe('DateTypesComponent', () => {
       declarations: [DateTypesComponent],
       imports: [
         BrowserAnimationsModule,
-        ReactiveFormsModule,
-        MatInputModule,
-        MatSelectModule,
-        MatDatepickerModule,
-        MatChipsModule,
-        DirectivesModule,
+        SharedTestModule.forRoot(),
         MatNativeDateModule
       ]
     })

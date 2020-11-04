@@ -1,15 +1,11 @@
 import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
 import {MonthSelectComponent} from './month-select.component';
-import {MatSelectModule} from '@angular/material';
-import {ReactiveFormsModule} from '@angular/forms';
+import { SharedModule } from '@app/shared/shared.module';
 
 @NgModule({
   declarations: [MonthSelectComponent],
   imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    MatSelectModule
+    SharedModule
   ],
   exports: [
     MonthSelectComponent

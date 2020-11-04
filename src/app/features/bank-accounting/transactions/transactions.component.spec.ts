@@ -3,14 +3,7 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 import {TransactionsComponent} from './transactions.component';
 import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
 import {
-  MatButtonModule,
-  MatCheckboxModule,
-  MatIconModule,
-  MatInputModule,
-  MatPaginatorModule,
-  MatProgressSpinnerModule,
-  MatSelectModule,
-  MatTableModule
+  MatDialogModule,
 } from '@angular/material';
 import {TransactionsGridComponent} from '@app/features/bank-accounting/transactions/transactions-grid/transactions-grid.component';
 import {StoreModule} from '@ngrx/store';
@@ -21,6 +14,7 @@ import {RouterModule} from '@angular/router';
 import {APP_BASE_HREF} from '@angular/common';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {HttpClientModule} from '@angular/common/http';
+import { SharedTestModule } from '@app/shared/shared.module';
 
 describe('TransactionsComponent', () => {
   let component: TransactionsComponent;
@@ -36,16 +30,10 @@ describe('TransactionsComponent', () => {
         HttpClientModule,
         RouterModule.forRoot([]),
         BrowserAnimationsModule,
-        MatIconModule,
-        MatButtonModule,
-        MatTableModule,
-        MatProgressSpinnerModule,
+        SharedTestModule.forRoot(),
+        MatDialogModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         PaymentMethodSelectModule,
-        MatCheckboxModule,
-        MatInputModule,
-        MatSelectModule,
-        MatPaginatorModule,
         CashBookDetailsModule,
         RefObjectSelectModule
       ],

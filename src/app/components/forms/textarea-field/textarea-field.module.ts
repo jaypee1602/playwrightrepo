@@ -1,18 +1,12 @@
 import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
 import {TextareaFieldComponent} from './textarea-field.component';
-import {MatInputModule} from '@angular/material';
-import {ReactiveFormsModule} from '@angular/forms';
+import { SharedModule } from '@app/shared/shared.module';
 
 @NgModule({
   declarations: [
     TextareaFieldComponent
   ],
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    MatInputModule
-  ],
+  imports: [SharedModule],
   exports: [
     TextareaFieldComponent
   ]

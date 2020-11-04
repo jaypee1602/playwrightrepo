@@ -1,20 +1,10 @@
 import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
 import {RefObjectsComponent} from './refObjects.components';
 import {ButtonModule} from '@app/components/button/button.module';
-import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {
-  MatButtonModule,
-  MatCardModule,
-  MatIconModule,
-  MatInputModule,
-  MatProgressSpinnerModule,
-  MatSelectModule,
-  MatTooltipModule
-} from '@angular/material';
 import {NgxGraphModule} from '@swimlane/ngx-graph';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {ChartComponent} from './chart/chart.component';
+import { SharedModule } from '@app/shared/shared.module';
 
 @NgModule({
   declarations: [
@@ -22,19 +12,10 @@ import {ChartComponent} from './chart/chart.component';
     ChartComponent
   ],
   imports: [
-    CommonModule,
-    ReactiveFormsModule,
+    SharedModule,
     ButtonModule,
-    FormsModule,
-    MatCardModule,
-    MatButtonModule,
-    MatSelectModule,
-    MatInputModule,
     NgxGraphModule,
     CardViewModule,
-    MatIconModule,
-    MatTooltipModule,
-    MatProgressSpinnerModule
   ],
   exports: [
     RefObjectsComponent,

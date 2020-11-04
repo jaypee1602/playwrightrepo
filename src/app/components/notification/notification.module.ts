@@ -1,8 +1,7 @@
 import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
 import {NotificationComponent} from './notification.component';
-import {MatProgressBarModule} from '@angular/material';
 import {ButtonModule} from '@app/components/button/button.module';
+import { SharedModule } from '@app/shared/shared.module';
 
 @NgModule({
   declarations: [
@@ -12,8 +11,7 @@ import {ButtonModule} from '@app/components/button/button.module';
     NotificationComponent
   ],
   imports: [
-    CommonModule,
-    MatProgressBarModule,
+    SharedModule,
     ButtonModule
   ],
   exports: [

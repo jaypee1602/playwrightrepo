@@ -1,6 +1,6 @@
-import {ConfirmDialogService} from '@app/core/services';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import {PartnersSelectComponent} from './partners-select.component';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 
 import {PartnersSelectModule} from './partners-select.module';
 import {FormBuilder, FormGroup} from '@angular/forms';

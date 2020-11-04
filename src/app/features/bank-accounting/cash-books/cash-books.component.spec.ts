@@ -1,8 +1,7 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {CashBooksComponent} from './cash-books.component';
-import {ReactiveFormsModule} from '@angular/forms';
-import {MatButtonModule, MatIconModule, MatInputModule, MatProgressSpinnerModule, MatSelectModule, MatTableModule} from '@angular/material';
+import {MatDialogModule} from '@angular/material';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {CashBookFieldsComponent} from './cash-book-fields/cash-book-fields.component';
@@ -12,36 +11,32 @@ import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {RouterModule} from '@angular/router';
 import {APP_BASE_HREF} from '@angular/common';
+import { SharedTestModule } from '@app/shared/shared.module';
 
 describe('CashBooksComponent', () => {
   let component: CashBooksComponent;
   let fixture: ComponentFixture<CashBooksComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       declarations: [
         CashBooksComponent,
         CashBookFieldsComponent,
         CashBooksGridComponent,
       ],
       imports: [
-        ReactiveFormsModule,
+        SharedTestModule.forRoot(),
         RouterModule.forRoot([]),
         BrowserAnimationsModule,
-        MatInputModule,
-        MatButtonModule,
-        MatProgressSpinnerModule,
-        MatSelectModule,
-        MatTableModule,
-        MatIconModule,
         RefObjectSelectModule,
         CardViewModule,
+        MatDialogModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
       ],
       providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })
       .compileComponents();
-  }));
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(CashBooksComponent);

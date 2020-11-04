@@ -1,14 +1,14 @@
 import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
 import {InfoUnitStatusStepperComponent} from './info-unit-status-stepper.component';
 import {MatStepperModule} from '@angular/material';
+import { SharedModule } from '@app/shared/shared.module';
 
 @NgModule({
   declarations: [
     InfoUnitStatusStepperComponent
   ],
   imports: [
-    CommonModule,
+    SharedModule,
     MatStepperModule
   ],
   exports: [

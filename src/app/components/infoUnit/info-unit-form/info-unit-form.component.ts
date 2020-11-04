@@ -6,7 +6,8 @@ import {Subscription} from 'rxjs';
 import {tap} from 'rxjs/operators';
 import {MatButton} from '@angular/material';
 import {FormGroup, FormControl, FormArray} from '@angular/forms';
-import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService, ConfirmDialogService} from '@app/core/services';
+import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService} from '@app/core/services';
+
 import {
   Account,
   InformationUnit,
@@ -21,6 +22,7 @@ import {
 } from '@app/core/models';
 import hash from 'hash-it';
 import {CATEGORIES_LABELS} from '@app/constants';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 
 @Component({
   selector: 'do-info-unit-form',
@@ -507,7 +509,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     const formValues = this.getFormValues();
     const orphanedEntries = this.refObjectTypeWasChanged && status >= 200;
     const confirmed = orphanedEntries
-      ? await this.confirmDialogService.open('Rechnungspositionen müssen dadurch neu eingegeben werden. Trotzdem fortfahren?').toPromise()
+      ? await this.confirmDialogService.open('dialoguesText.confirmRefObjectChange').toPromise()
       : true;
     const journalEntries  = this.getJournalEntries();
     if (orphanedEntries) {

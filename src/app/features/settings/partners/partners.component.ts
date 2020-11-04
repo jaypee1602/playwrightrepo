@@ -5,7 +5,8 @@ import {PartnersActions} from '@app/core/entities/partners';
 import {getPartnersAll, getPartnersIsLoading} from '@app/core/entities';
 import {Observable, Subscription} from 'rxjs';
 import {Partner, PartnerType} from '@app/core/models';
-import {ConfirmDialogService} from '@app/core/services';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+
 
 @Component({
   selector: 'do-partners',

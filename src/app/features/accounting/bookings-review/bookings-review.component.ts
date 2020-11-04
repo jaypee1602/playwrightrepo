@@ -16,7 +16,8 @@ import {JournalEntry, JournalEntryStatus, RefObject, DateTypes, Partner} from '@
 import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatDialog} from '@angular/material';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
-import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
+import {InfoUnitService, NotificationService} from '@app/core/services';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {ActivatedRoute} from '@angular/router';
 import * as actions from '@app/features/accounting/accounting.actions';
 import {EditJournalEntryDialogComponent} from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.component';

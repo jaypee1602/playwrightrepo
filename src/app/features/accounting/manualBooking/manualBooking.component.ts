@@ -6,7 +6,8 @@ import {JournalEntry, Account, CostCenter, DateTypes, JournalEntryStatus} from '
 import * as actions from '../accounting.actions';
 import {getIsLoading, getJournalEntries} from '../accounting.selectors';
 import {ManualBookingFormComponent} from '@app/components/forms/manual-booking-form/manual-booking-form.component';
-import {ConfirmDialogService, NotificationService} from '@app/core/services';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import {NotificationService} from '@app/core/services';
 import {
   EntityActions,
   getBookingAccounts,

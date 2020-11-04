@@ -1,5 +1,5 @@
 import {CommentFormComponent} from './comment-form.component';
-import {ConfirmDialogService} from '@app/core/services';
+import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 
 import {CommentFormModule} from './comment-form.module';

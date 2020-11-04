@@ -1,19 +1,13 @@
 import { NumberInputComponent } from './number-input.component';
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { MatInputModule } from '@angular/material';
-import { FormsModule } from '@angular/forms';
-import { CommaToDecimalDirective } from '@app/core/directives/comma-to-decimal.directive';
+import { SharedModule } from '@app/shared/shared.module';
 
 @NgModule({
   declarations: [
-    NumberInputComponent,
-    CommaToDecimalDirective
+    NumberInputComponent
   ],
   imports: [
-    CommonModule,
-    FormsModule,
-    MatInputModule
+    SharedModule
   ],
   exports: [
     NumberInputComponent

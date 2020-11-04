@@ -1,0 +1,20 @@
+export const en = {
+  actions: {
+    create: 'Create',
+    login: 'Login',
+    register: 'Register',
+    reset: 'Reset',
+    loading: 'Loading',
+    next: 'Next',
+    back: 'Back',
+    yes: 'Yes',
+    no: 'No',
+    complete: 'Complete',
+    close: 'Close',
+    cancel: 'Cancel',
+    confirm: 'Confirm',
+    ok: 'Okay',
+    send: 'Send',
+    save: 'Save',
+  },
+};

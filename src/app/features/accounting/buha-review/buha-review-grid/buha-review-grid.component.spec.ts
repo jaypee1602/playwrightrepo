@@ -1,9 +1,8 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {BuhaReviewGridComponent} from './buha-review-grid.component';
-import {MatIconModule, MatTableModule} from '@angular/material';
-import {PipesModule} from '@app/core/pipes/pipes.module';
-import {RouterModule} from '@angular/router';
+import { SharedTestModule } from '@app/shared/shared.module';
+
 
 describe('BuhaReviewGridComponent', () => {
   let component: BuhaReviewGridComponent;
@@ -11,12 +10,7 @@ describe('BuhaReviewGridComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      imports: [
-        MatTableModule,
-        PipesModule,
-        MatIconModule,
-        RouterModule
-      ],
+      imports: [SharedTestModule.forRoot()],
       declarations: [BuhaReviewGridComponent]
     })
       .compileComponents();

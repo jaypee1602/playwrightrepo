@@ -1,23 +1,18 @@
 import { async, TestBed } from '@angular/core/testing';
 
 import { NumberInputComponent } from './number-input.component';
-import { CommonModule } from '@angular/common';
-import {MatInputModule} from '@angular/material';
-import { FormsModule } from '@angular/forms';
-import { CommaToDecimalDirective } from '@app/core/directives/comma-to-decimal.directive';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import { SharedTestModule } from '@app/shared/shared.module';
+
 
 describe('NumberInputComponent', () => {
   beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [
-        NumberInputComponent,
-        CommaToDecimalDirective
+        NumberInputComponent
       ],
       imports: [
-        CommonModule,
-        MatInputModule,
-        FormsModule
+        SharedTestModule.forRoot()
       ]
     })
     .compileComponents();
@@ -25,9 +20,7 @@ describe('NumberInputComponent', () => {
   const createComponent = createComponentFactory({
     component: NumberInputComponent,
     imports: [
-      CommonModule,
-      MatInputModule,
-      FormsModule
+      SharedTestModule.forRoot()
     ],
   });
 

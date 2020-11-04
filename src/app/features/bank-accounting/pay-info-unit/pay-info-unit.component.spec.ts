@@ -2,7 +2,7 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {PayInfoUnitComponent} from './pay-info-unit.component';
 import {InfoUnitGridModule} from '@app/components/infoUnit/info-unit-grid/info-unit-grid.module';
-import {MatProgressSpinnerModule} from '@angular/material';
+import {MatDialogModule} from '@angular/material';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {RouterModule} from '@angular/router';
@@ -11,6 +11,7 @@ import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-objec
 import {PaymentsModule} from '@app/features/settings/payments/payments.module';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {HttpClientModule} from '@angular/common/http';
+import { SharedTestModule } from '@app/shared/shared.module';
 
 describe('PayInfoUnitComponent', () => {
   let component: PayInfoUnitComponent;
@@ -23,7 +24,8 @@ describe('PayInfoUnitComponent', () => {
         HttpClientModule,
         BrowserAnimationsModule,
         RouterModule.forRoot([]),
-        MatProgressSpinnerModule,
+        SharedTestModule.forRoot(),
+        MatDialogModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         InfoUnitGridModule,
         PaymentsModule,

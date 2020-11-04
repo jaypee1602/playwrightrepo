@@ -1,17 +1,13 @@
 import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
 import {CostCentersSelectComponent} from './cost-centers-select.component';
-import {MatSelectModule} from '@angular/material';
-import {ReactiveFormsModule} from '@angular/forms';
+import { SharedModule } from '@app/shared/shared.module';
 
 @NgModule({
   declarations: [
     CostCentersSelectComponent
   ],
   imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    MatSelectModule
+    SharedModule
   ],
   exports: [
     CostCentersSelectComponent

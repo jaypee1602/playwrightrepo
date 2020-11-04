@@ -23,7 +23,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
       class="cdk-visually-hidden cdk-focus-trap-anchor"
     />
     <mat-sidenav
-      class="sidenav mat-drawer mat-sidenav ng-tns-c9-0 ng-trigger ng-trigger-transform mat-drawer-side mat-sidenav-fixed ng-star-inserted"
+      class="sidenav mat-drawer mat-sidenav ng-tns-c10-0 ng-trigger ng-trigger-transform mat-drawer-side mat-sidenav-fixed ng-star-inserted"
       fixedinviewport=""
       ng-reflect-fixed-in-viewport=""
       ng-reflect-mode="side"
@@ -371,7 +371,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             />
           </button>
           <mat-menu
-            class="ng-tns-c15-1"
+            class="ng-tns-c16-1"
           >
             
           </mat-menu>
@@ -414,7 +414,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             />
           </button>
           <mat-menu
-            class="ng-tns-c15-2"
+            class="ng-tns-c16-2"
           >
             
           </mat-menu>
@@ -457,7 +457,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             />
           </button>
           <mat-menu
-            class="ng-tns-c15-3"
+            class="ng-tns-c16-3"
           >
             
           </mat-menu>

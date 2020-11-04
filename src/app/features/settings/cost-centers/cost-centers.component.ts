@@ -4,7 +4,7 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {EntityActions, getCostCenters1byRefObjectId, getCostCenters2byRefObjectId, getCostCentersIsLoading} from '@app/core/entities';
 import {combineLatest, Observable, Subscription} from 'rxjs';
-import {ConfirmDialogService} from '@app/core/services';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 
 @Component({
   selector: 'do-cost-centers',
