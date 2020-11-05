@@ -50,7 +50,7 @@ export class CategoriesSelectComponent implements OnInit, OnDestroy {
     }
   }
 
-  @Input() horizontalFields: boolean;
+  @Input() isHorizontalFields: boolean;
   @Input() onlyCategory: boolean;
   @Input() floatLabel: FloatLabelType;
   @Input() isEmptyValue: boolean;

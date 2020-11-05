@@ -24,7 +24,7 @@ export class ConfirmDialogService {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       maxWidth: '450px',
       panelClass: 'dialog-centered',
-      data: { text: title, confirmButtonLabel, infoMode: true }
+      data: { text: title, confirmButtonLabel, isInfoMode: true }
     });
     return dialogRef.afterClosed();
   }
