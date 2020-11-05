@@ -21,7 +21,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
 
   minDate: Date;
   maxDate: Date;
-  detailsIsVisible = false;
+  isDetailsVisible = false;
   useStoredJournalEntry = false;
   ignoreJournalEntryOnce = false;
 
@@ -108,7 +108,7 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     this.clearDates();
     this.currentJournalEntry = null;
     this.useStoredJournalEntry = false;
-    this.detailsIsVisible = false;
+    this.isDetailsVisible = false;
   }
 
   changeBookingDate(value) {

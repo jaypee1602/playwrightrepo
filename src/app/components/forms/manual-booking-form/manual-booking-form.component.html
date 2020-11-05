@@ -193,7 +193,7 @@
       </div>
     </div>
     <do-journal-entry-positions-sides
-      *ngIf="detailsIsVisible"
+      *ngIf="isDetailsVisible"
       [journalEntry]="currentJournalEntry"
       [accounts]="accounts"
       [total]="summ.netto + summ.ust"
@@ -216,9 +216,9 @@
     </button>
     <button mat-raised-button
       color="primary"
-      (click)="detailsIsVisible = !detailsIsVisible"
+      (click)="isDetailsVisible = !isDetailsVisible"
       [disabled]="bookingFormGroup.invalid">
-        {{detailsIsVisible ? ('actions.hideDetails' | translate ) : ('actions.showDetails' | translate)}}
+        {{isDetailsVisible ? ('actions.hideDetails' | translate ) : ('actions.showDetails' | translate)}}
     </button>
   </div>
 </mat-card>

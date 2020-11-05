@@ -17,7 +17,7 @@ export class CategoriesSelectContainer implements OnInit {
 
   @Input() categoryId: string;
   @Input() subCategoryId: string;
-  @Input() horizontalFields: boolean;
+  @Input() isHorizontalFields: boolean;
   @Input() onlyCategory: boolean;
   @Input() floatLabel: FloatLabelType;
   @Input() isEmptyValue: boolean;

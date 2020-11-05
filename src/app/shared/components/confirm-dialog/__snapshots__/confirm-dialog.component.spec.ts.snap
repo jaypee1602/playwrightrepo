@@ -1,11 +1,11 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`ConfirmDialogComponent should match snapshot with dialogData.infoMode = false 1`] = `
+exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode = false 1`] = `
 <do-confirm-dialog
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
   dialogData={[Function Object]}
-  infoMode="false"
+  isInfoMode="false"
   linkObj="undefined"
   routesList={[Function Object]}
   title={[Function String]}
@@ -71,12 +71,12 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.infoMode =
 </do-confirm-dialog>
 `;
 
-exports[`ConfirmDialogComponent should match snapshot with dialogData.infoMode = true 1`] = `
+exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode = true 1`] = `
 <do-confirm-dialog
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
   dialogData={[Function Object]}
-  infoMode={[Function Boolean]}
+  isInfoMode={[Function Boolean]}
   linkObj="undefined"
   routesList={[Function Object]}
   title={[Function String]}
@@ -124,7 +124,7 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
   dialogData={[Function Object]}
-  infoMode="undefined"
+  isInfoMode="undefined"
   linkObj="undefined"
   routesList={[Function Object]}
   title="undefined"

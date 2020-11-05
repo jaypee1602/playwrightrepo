@@ -7,7 +7,7 @@ declare interface DialogData {
   linkObj: {linkText: string, linkParam: string, helpText: string};
   confirmButtonLabel?: string;
   cancelButtonLabel?: string;
-  infoMode?: boolean;
+  isInfoMode?: boolean;
 }
 
 @Component({
@@ -20,13 +20,13 @@ export class ConfirmDialogComponent implements OnInit {
   linkObj = {linkText: '', linkParam: '', helpText: ''};
   confirmButtonLabel = 'Bestätigen';
   cancelButtonLabel = 'Abbrechen';
-  infoMode: boolean;
+  isInfoMode: boolean;
   routesList = routesList;
 
   constructor(@Inject(MAT_DIALOG_DATA) public dialogData: DialogData) {
     this.title = dialogData.text;
     this.linkObj = dialogData.linkObj;
-    this.infoMode = dialogData.infoMode;
+    this.isInfoMode = dialogData.isInfoMode;
     this.confirmButtonLabel = dialogData.confirmButtonLabel ? dialogData.confirmButtonLabel : this.confirmButtonLabel;
     this.cancelButtonLabel = dialogData.cancelButtonLabel ? dialogData.cancelButtonLabel : this.cancelButtonLabel;
   }
