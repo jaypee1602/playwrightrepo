@@ -1,10 +1,9 @@
-import { UserService } from '@app/core/services/user.service';
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
 import {Partner, RefObject, PartnerType, InformationUnit} from '@app/core/models';
 import {Subject, Subscription} from 'rxjs';
 import {MatSort, MatTableDataSource} from '@angular/material';
-import {UtilsService} from '@app/core/services';
+import {UtilsService, UserService} from '@app/core/services';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {getPartnersAll} from '@app/core/entities';

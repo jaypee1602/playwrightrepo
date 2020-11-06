@@ -2,7 +2,7 @@ import {JournalEntriesGridComponent} from './journalEntries-grid.component';
 import {MatIconModule, MatInputModule, MatTableModule, MatCardModule, MatChipsModule} from '@angular/material';
 import {PositionsGridComponent} from '@app/components/positions-grid/positions-grid.component';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import { UserService } from '@app/core/services/user.service';
+import {UserService} from '@app/core/services/user.service';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 

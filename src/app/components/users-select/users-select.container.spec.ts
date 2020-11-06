@@ -1,11 +1,10 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
+import {StoreModule} from '@ngrx/store';
+import {UserService} from '@app/core/services/user.service';
 import {UsersSelectContainer} from './users-select.container';
 import {UsersSelectComponent} from './users-select.component';
-
-import { UserService } from '@app/core/services/user.service';
-import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 
 describe('UsersSelectContainer', () => {
