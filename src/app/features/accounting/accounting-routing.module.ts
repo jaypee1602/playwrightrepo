@@ -9,7 +9,7 @@ import { routesList } from '@app/constants';
 const routes: Routes = [
   {
     path: '',
-    // canActivate: [AuthGuard],
+    canActivate: [AuthGuard],
     children: [
       {
         path: routesList.manualBooking,

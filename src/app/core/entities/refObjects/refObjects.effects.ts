@@ -1,10 +1,9 @@
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
-import {catchError, concatMap, map, mergeMap, switchMap, takeUntil} from 'rxjs/operators';
+import {catchError, concatMap, map, mergeMap, switchMap} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {ApiService} from '@app/core/services/api.service';
 import {RefObjActions} from './refObjects.actions';
-import {logout} from '@app/core/store/auth/auth.actions';
 
 @Injectable()
 export class RefObjEffects {
@@ -71,11 +70,6 @@ export class RefObjEffects {
     mergeMap(({refObjectId}) => this.apiService.getAccountsByRefObjectId(refObjectId).pipe(
       map(({accounts}) => RefObjActions.loadBookingAccountsSuccess({refObjectId, accounts})),
       catchError(error => of(RefObjActions.loadBookingAccountsFail({error}))),
-      takeUntil(
-        this.actions$.pipe(
-          ofType(logout)
-        )
-      ),
     )),
   ));
 
@@ -84,11 +78,6 @@ export class RefObjEffects {
     mergeMap(({refObjectId, startDate, endDate}) => this.apiService.getAccountAmounts(refObjectId, startDate, endDate).pipe(
       map((totals) => RefObjActions.loadBookingAccountsTotalsSuccess({refObjectId, totals, startDate, endDate })),
       catchError(error => of(RefObjActions.loadBookingAccountsTotalsFail({error}))),
-      takeUntil(
-        this.actions$.pipe(
-          ofType(logout)
-        )
-      ),
     )),
   ));
 
@@ -97,11 +86,6 @@ export class RefObjEffects {
     mergeMap(({refObjectId, startDate, endDate}) => this.apiService.getAccountCategoriesAmounts(refObjectId, startDate, endDate).pipe(
       map((totals) => RefObjActions.loadAccountCategoriesSuccess({refObjectId, totals, startDate, endDate })),
       catchError(error => of(RefObjActions.loadAccountCategoriesFail({error}))),
-      takeUntil(
-        this.actions$.pipe(
-          ofType(logout)
-        )
-      ),
     )),
   ));
 
@@ -110,11 +94,6 @@ export class RefObjEffects {
     mergeMap(({refObjectId, startDate, endDate}) => this.apiService.getGuvAmounts(refObjectId, startDate, endDate).pipe(
       map((totals) => RefObjActions.loadGuvAccountsSuccess({ refObjectId, totals, startDate, endDate })),
       catchError(error => of(RefObjActions.loadGuvAccountsFail({error}))),
-      takeUntil(
-        this.actions$.pipe(
-          ofType(logout)
-        )
-      ),
     )),
   ));
 
