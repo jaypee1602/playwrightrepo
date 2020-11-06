@@ -9,3 +9,4 @@ export * from './currency-list.constants';
 export * from './date-types.constants';
 export * from './widgets.constants';
 export * from './filter-names.constants';
+export * from './partner-panel-names.constants';

@@ -1,4 +1,4 @@
-import { UserService } from '@app/core/services/user.service';
+import {UserService} from '@app/core/services/user.service';
 import {Component, OnInit, Input, Output, EventEmitter, OnDestroy, ViewChild} from '@angular/core';
 import Debounce from 'debounce-decorator';
 import {debounce} from 'debounce-decorator';
@@ -21,8 +21,8 @@ import {
   PaymentAccountObj,
 } from '@app/core/models';
 import hash from 'hash-it';
-import {CATEGORIES_LABELS} from '@app/constants';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import {CATEGORIES_LABELS, PARTNER_PANEL_NAMES} from '@app/constants';
+import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 
 @Component({
   selector: 'do-info-unit-form',
@@ -64,6 +64,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   selectedRefObjectId: number;
   selectedCategoryName: string;
+  partnerPanelName: string;
   hasAscertainmentRights = false;
   hasValidateRights = false;
   hasApprovePaymentsRights = false;
@@ -273,6 +274,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.formGroup200.patchValue(infoUnit);
     this.formGroupDetailsDates.patchValue(infoUnit);
     this.selectedCategoryName = infoUnit.category;
+    this.partnerPanelName = this.getPartnerPanelName(this.selectedCategoryName);
     this.selectedRefObjectId = infoUnit.refObjectId;
     this.checkPartnerPanelState(this.selectedCategoryName);
   }
@@ -587,12 +589,17 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   onChangeCategory(category) {
     this.checkPartnerPanelState(category);
     this.selectedCategoryName = category ? category.name : null;
+    this.partnerPanelName = this.getPartnerPanelName(this.selectedCategoryName);
 
     this.handleFormsChanges();
     if (this._infoUnit && category !== this._infoUnit.category) {
       this.formGroup150.reset();
     }
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+  }
+
+  getPartnerPanelName(category: string) {
+    return PARTNER_PANEL_NAMES[category] || PARTNER_PANEL_NAMES.DEFAULT_NAME;
   }
 
   getCategoryLabel(category: string) {
