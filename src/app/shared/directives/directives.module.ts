@@ -6,7 +6,7 @@ import { AppDragDropDirective } from './app-drag-drop/app-drag-drop.directive';
 import { CommaToDecimalDirective } from './comma-to-decimal/comma-to-decimal.directive';
 
 const DIRECTIVES_TO_EXPORT = [
-  // ValidationErrorDirective,
+  ValidationErrorDirective,
   MaskDateDirective,
   AppDragDropDirective,
   CommaToDecimalDirective,
