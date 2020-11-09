@@ -1,3 +1,19 @@
+## v0.7.0
+
+- Cleaned up models to match API
+- Fixed bug when `Weiter` button is disabled when creating two or more journal entries position
+- Refactor login and remove unused code
+- Added logout
+- Handle auth when localStorage is empty and store doesn't have token
+- Handle 401 unauthorized responses
+- Renamed some boolean vars
+- Fixed user admin page showing
+- Added naming for `partner` panel on UPV
+- Added user service instead of direct user subscriptions / actions
+- Added internationalization support for templates and components
+- Shared module added to share services / directives / components across the app
+- Keycloak integration performed
+
 ## v0.6.1
 
 - Fixed `Save` button state (enabled/disabled) when changing parents on the `refObjects` page
