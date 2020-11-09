@@ -1,8 +1,8 @@
-import { Dictionary } from '@ngrx/entity';
-import { take } from 'rxjs/operators';
-import { UserService } from '@app/core/services/user.service';
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {Dictionary} from '@ngrx/entity';
+import {take} from 'rxjs/operators';
 import {MatTableDataSource} from '@angular/material';
+import {UserService} from '@app/core/services/user.service';
 import {Account, DateTypes, JournalEntryStatus, JournalEntry} from '@app/core/models';
 
 @Component({

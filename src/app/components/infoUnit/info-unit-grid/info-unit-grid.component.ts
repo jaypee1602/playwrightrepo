@@ -1,4 +1,3 @@
-import { UserService } from './../../../core/services/user.service';
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
 import {MatTableDataSource} from '@angular/material';
@@ -7,7 +6,7 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {MatSort} from '@angular/material/sort';
 import {getPartnersAll, getRefObjectsAll} from '@app/core/entities';
-import {UtilsService} from '@app/core/services';
+import {UtilsService, UserService} from '@app/core/services';
 import {InformationUnit, Partner, RefObject, PartnerType} from '@app/core/models';
 import {CATEGORIES_LABELS, TASK_STATUSES, FilterSelectNames, FilterNames} from '@app/constants';
 import {animate, state, style, transition, trigger} from '@angular/animations';

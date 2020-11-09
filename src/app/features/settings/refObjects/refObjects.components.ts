@@ -1,4 +1,3 @@
-import { UserService } from '@app/core/services/user.service';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {BehaviorSubject, Observable, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
@@ -6,8 +5,8 @@ import {State} from '@app/core/store';
 import {NodeTypeIds, RefObject, User, UserRights} from '@app/core/models';
 import {getRefObjectsAll, getRefObjectsLoading} from '@app/core/entities';
 import {RefObjActions} from '@app/core/entities/refObjects';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import {ApiService} from '@app/core/services';
+import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import {ApiService, UserService} from '@app/core/services';
 import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {getUserRights} from '@app/core/store/user';
 import * as UserActions from '@app/core/store/user/user.actions';

@@ -1,8 +1,8 @@
-import { UserService } from '@app/core/services/user.service';
 import {Component, OnDestroy, Output, Inject, EventEmitter, ViewChild, ElementRef, Optional} from '@angular/core';
 import {MAT_DIALOG_DATA} from '@angular/material/dialog';
-import { Observable, Subscription } from 'rxjs';
+import {Observable, Subscription} from 'rxjs';
 import Debounce from 'debounce-decorator';
+import {UserService} from '@app/core/services/user.service';
 import {CommentFormComponent} from '@app/components/forms/comment-form/comment-form.component';
 import {InformationUnitComment, User} from '@app/core/models';
 

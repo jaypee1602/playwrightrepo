@@ -1,10 +1,10 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
-import {BookingReviewGridComponent} from './booking-review-grid.component';
 import {MatChipsModule, MatIconModule, MatTableModule} from '@angular/material';
-import {PositionsGridModule} from '@app/components/positions-grid/positions-grid.module';
-import { UserService } from '@app/core/services/user.service';
 import {StoreModule} from '@ngrx/store';
+import {UserService} from '@app/core/services/user.service';
+import {BookingReviewGridComponent} from './booking-review-grid.component';
+import {PositionsGridModule} from '@app/components/positions-grid/positions-grid.module';
 import * as fromStore from '@app/core/store';
 
 describe('BookingReviewGridComponent', () => {

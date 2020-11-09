@@ -1,6 +1,6 @@
-import { UserService } from '@app/core/services/user.service';
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {Observable, Subject} from 'rxjs';
+import {UserService} from '@app/core/services/user.service';
 import {User} from '@app/core/models';
 
 @Component({

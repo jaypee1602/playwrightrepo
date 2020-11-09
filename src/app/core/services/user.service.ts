@@ -4,12 +4,12 @@ import { map, filter } from 'rxjs/operators';
 
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { UtilsService } from '@app/core/services';
+import { UtilsService } from '@app/core/services/utils.service';
 
 import { User } from '@app/core/models/user.model';
 import { getUsersAll, getUsersIsLoading } from '@app/core/entities';
 import { UsersActions } from '@app/core/entities/users';
-import { getMyUser, getMyUserIsLoading, getUserRightsIsLoading } from '@app/core/store/user';
+import { getMyUser, getMyUserIsLoading } from '@app/core/store/user';
 
 @Injectable({
   providedIn: 'root'

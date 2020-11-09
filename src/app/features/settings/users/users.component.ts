@@ -1,12 +1,12 @@
-import { UserService } from '@app/core/services/user.service';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {Observable, Subscription} from 'rxjs';
-import {User} from '@app/core/models';
+import {UserService} from '@app/core/services/user.service';
+import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {getUserRightsIsLoading, isUserAdmin} from '@app/core/store/user';
 import {ActivatedRoute} from '@angular/router';
+import {User} from '@app/core/models';
 
 @Component({
   selector: 'do-users',

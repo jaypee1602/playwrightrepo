@@ -1,13 +1,13 @@
-import { UserService } from './../../core/services/user.service';
 import {Component} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable} from 'rxjs';
 import {map} from 'rxjs/operators';
 import {BreakpointObserver, Breakpoints} from '@angular/cdk/layout';
-import {routesList} from '@app/constants';
+import {UserService} from '@app/core/services/user.service';
 import {canUpload, isUserAdmin} from '@app/core/store/user';
 import {logout} from '@app/core/store/auth/auth.actions';
+import {routesList} from '@app/constants';
 import {User} from '@app/core/models';
 
 @Component({
