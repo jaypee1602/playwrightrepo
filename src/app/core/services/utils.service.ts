@@ -225,14 +225,14 @@ export class UtilsService {
 
   filterByStatus(infoUnit, filterStatuses) {
     const infoUnitStatus = infoUnit.status;
-    if (infoUnitStatus > 200 && infoUnitStatus < 600) {
+    if (infoUnitStatus === 50 && !(infoUnit.category && infoUnit.refObjectId)) {
+      return filterStatuses.includes(50);
+    } else if ((infoUnitStatus > 50 && infoUnitStatus <= 150) || (infoUnitStatus === 50 && infoUnit.category && infoUnit.refObjectId)) {
+      return filterStatuses.includes(150);
+    } else if (infoUnitStatus > 200 && infoUnitStatus < 600) {
       return filterStatuses.includes(599);
     } else if (infoUnitStatus >= 600) {
       return filterStatuses.includes(600);
-    } else if (infoUnitStatus === 50 && !(infoUnit.category && infoUnit.refObjectId)) {
-      return filterStatuses.includes(50);
-    } else if (infoUnitStatus === 50 && (infoUnit.category || infoUnit.refObjectId)) {
-      return filterStatuses.includes(150);
     } else {
       return filterStatuses.includes(infoUnitStatus);
     }
@@ -301,7 +301,7 @@ export class UtilsService {
   }
 
   getCategory(category) {
-    return category === Categories.CONTRACT ? 'CONTRACTS' : 'INVOICES';
+    return category ? category === Categories.CONTRACT ? 'CONTRACTS' : 'INVOICES' : null;
   }
 
   getRefObjectType(id, refObjects) {
