@@ -1,0 +1,20 @@
+import { UtilsService } from './utils.service';
+import { TestBed } from '@angular/core/testing';
+import { PartnerService } from './partner.service';
+import {StoreModule} from '@ngrx/store';
+import * as fromStore from '@app/core/store';
+
+
+describe('Service: Partner', () => {
+  beforeEach(() => TestBed.configureTestingModule({
+    providers: [UtilsService],
+    imports: [
+      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
+    ]
+  }));
+
+  it('should be created', () => {
+    const service: PartnerService = TestBed.get(PartnerService);
+    expect(service).toBeTruthy();
+  });
+});

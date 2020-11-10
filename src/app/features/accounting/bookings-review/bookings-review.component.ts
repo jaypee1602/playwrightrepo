@@ -1,3 +1,4 @@
+import { PartnerService } from './../../../core/services/partner.service';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {
   EntityActions,
@@ -5,14 +6,14 @@ import {
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
   getJournalEntriesAll,
-  getJournalEntriesIsLoading, getPartnersAll,
+  getJournalEntriesIsLoading,
   getRefObjectsAccountsLoading,
   getRefObjectsAll, getTaxAccounts
 } from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
-import {JournalEntry, JournalEntryStatus, RefObject, DateTypes, Partner} from '@app/core/models';
+import {JournalEntry, JournalEntryStatus, RefObject, DateTypes} from '@app/core/models';
 import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatDialog} from '@angular/material';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
@@ -39,7 +40,6 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
   groupedJournalEntries: {date: string, journalEntries: JournalEntry[], type: DateTypes}[] = [];
   isLoading$: Observable<boolean>;
   refObjects$: Observable<RefObject[]>;
-  partners$: Observable<Partner[]>;
 
   filterValues = {
     [FilterNames.refObjectId]: '',
@@ -60,7 +60,8 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
     private confirmDialogService: ConfirmDialogService,
     private notificationService: NotificationService,
     private route: ActivatedRoute,
-    private infoUnitService: InfoUnitService
+    private infoUnitService: InfoUnitService,
+    public partnerService: PartnerService,
   ) {
     const journalEntriesSubscription = this.store.select(getJournalEntriesAll).subscribe(journalEntries => {
       this.journalEntries = journalEntries;
@@ -69,7 +70,6 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
     this.subscription.add(journalEntriesSubscription);
     this.isLoading$ = store.select(getJournalEntriesIsLoading);
     this.refObjects$ = this.store.select(getRefObjectsAll);
-    this.partners$ = store.select(getPartnersAll);
 
     this.setParamDate();
   }
@@ -77,7 +77,6 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.store.dispatch(EntityActions.JournalEntriesActions.JournalEntriesLoad());
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
-    this.store.dispatch(EntityActions.PartnersActions.PartnersLoad());
   }
 
   groupJournalEntries(journalEntries: JournalEntry[], type: DateTypes) {
