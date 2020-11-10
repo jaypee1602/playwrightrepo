@@ -1,13 +1,12 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {ConfirmDialogService} from '@app/core/services';
-import {UsersActions} from '@app/core/entities/users';
-import {getUsersIsLoading, getUsersAll, EntityActions} from '@app/core/entities';
 import {Observable, Subscription} from 'rxjs';
-import {User} from '@app/core/models';
-import {getMyUserIsLoading, getUserRightsIsLoading, isUserAdmin} from '@app/core/store/user';
+import {UserService} from '@app/core/services/user.service';
+import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import {getUserRightsIsLoading, isUserAdmin} from '@app/core/store/user';
 import {ActivatedRoute} from '@angular/router';
+import {User} from '@app/core/models';
 
 @Component({
   selector: 'do-users',
@@ -27,20 +26,20 @@ export class UsersComponent implements OnInit, OnDestroy {
   private subscription: Subscription = new Subscription();
 
   constructor(
-    private store: Store<State>,
-    private confirmDialogService: ConfirmDialogService,
-    private route: ActivatedRoute
+    private readonly store: Store<State>,
+    private readonly confirmDialogService: ConfirmDialogService,
+    private readonly route: ActivatedRoute,
+    private readonly userService: UserService
   ) {
-    this.isLoadingMyUser$ = this.store.select(getMyUserIsLoading);
+    this.isLoadingMyUser$ = this.userService.isLoadingMyUser$;
+    this.isLoadingUsers$ = this.userService.isLoadingUsers$;
     this.isLoadingUserRights$ = this.store.select(getUserRightsIsLoading);
     this.isUserAdmin$ = this.store.select(isUserAdmin);
-    this.isLoadingUsers$ = this.store.select(getUsersIsLoading);
-    const usersSubscription = this.store.select(getUsersAll).subscribe(users => {
-      if (users && users.length) {
-        this.users = users;
-        if (this.paramSelectedUserId) {
-          this.selectedUser = this.users.find(item => item.id === this.paramSelectedUserId);
-        }
+
+    const usersSubscription = this.userService.getUsersAsObservable().subscribe(users => {
+      this.users = users;
+      if (this.paramSelectedUserId) {
+        this.selectedUser = this.users.find(item => item.id === this.paramSelectedUserId);
       }
     });
     const routeSubscription = this.route.queryParams.subscribe(params => {
@@ -52,9 +51,7 @@ export class UsersComponent implements OnInit, OnDestroy {
     this.subscription.add(usersSubscription).add(routeSubscription);
   }
 
-  ngOnInit() {
-    this.store.dispatch(UsersActions.UsersLoad());
-  }
+  ngOnInit() {}
 
   onSelectUserForEdit(user) {
     this.selectedUser = user;
@@ -78,7 +75,7 @@ export class UsersComponent implements OnInit, OnDestroy {
 
   deleteUser(result: boolean, id: number) {
     if (result) {
-      this.store.dispatch(EntityActions.UsersActions.DeleteUser({id}));
+      this.userService.delete(id);
       this.checkDeletedUser(id);
     }
   }
@@ -90,7 +87,7 @@ export class UsersComponent implements OnInit, OnDestroy {
   }
 
   onUpsertUser(user) {
-    this.store.dispatch(EntityActions.UsersActions.UpsertUser({user}));
+    this.userService.update(user);
   }
 
   onResetForm() {

@@ -3,17 +3,36 @@ export interface Workspace {
   uuid: string;
   created: string;
   updated: string;
+  name: string;
   finApiUserId: string;
   finApiUserMail: string;
   finApiUserPass: string;
   finApiUserToken: string;
-  name: string;
+  workspaceSettings?: WorkspaceSettings;
   userIds: number[];
   partnerIds: number[];
   informationUnitIds: number[];
   refObjectIds: number[];
   refRootId: number;
   fileIds: number[];
+}
+
+interface WorkspaceSettings {
+  id: number;
+  uuid: string;
+  created: string;
+  updated: string;
+  categoryPermissionSettingsList: CategoryPermissionSettingsList[];
+}
+
+
+interface CategoryPermissionSettingsList {
+  id: number;
+  uuid: string;
+  created: string;
+  updated: string;
+  category: string;
+  refObjectId: number;
 }
 
 export function generateMockWorkspace(): Workspace {

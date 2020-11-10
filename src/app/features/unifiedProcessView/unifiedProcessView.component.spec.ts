@@ -9,12 +9,12 @@ import {InfoUnitForwardModule} from '@app/components/infoUnit/info-unit-forward/
 import {InfoUnitCommentModule} from '@app/components/infoUnit/info-unit-comment/info-unit-comment.module';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import {HttpClientModule} from '@angular/common/http';
-import {MatProgressSpinnerModule, MatSnackBarModule} from '@angular/material';
 import {InfoUnitPauseModule} from '@app/components/infoUnit/info-unit-pause/info-unit-pause.module';
 import {FileUploadModule} from '@app/components/file-upload/file-upload.module';
 import {RouterModule} from '@angular/router';
 import {APP_BASE_HREF} from '@angular/common';
+import { SharedTestModule } from '@app/shared/shared.module';
+import { MatDialogModule, MatSnackBarModule } from '@angular/material';
 
 describe('UnifiedProcessViewComponent', () => {
   let component: UnifiedProcessViewComponent;
@@ -24,7 +24,9 @@ describe('UnifiedProcessViewComponent', () => {
     TestBed.configureTestingModule({
       declarations: [UnifiedProcessViewComponent],
       imports: [
-        HttpClientModule,
+        SharedTestModule.forRoot(),
+        MatDialogModule,
+        MatSnackBarModule,
         RouterModule.forRoot([]),
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         InfoUnitFilePreviewModule,
@@ -34,8 +36,6 @@ describe('UnifiedProcessViewComponent', () => {
         InfoUnitCommentModule,
         InfoUnitPauseModule,
         ButtonModule,
-        MatSnackBarModule,
-        MatProgressSpinnerModule,
         FileUploadModule
       ],
       providers: [{provide: APP_BASE_HREF, useValue : '/' }]

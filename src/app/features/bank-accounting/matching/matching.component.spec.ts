@@ -4,12 +4,7 @@ import {MatchingComponent} from './matching.component';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {TransactionsModule} from '@app/features/bank-accounting/transactions/transactions.module';
 import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
-import {
-  MatBadgeModule,
-  MatButtonModule,
-  MatChipsModule,
-  MatProgressSpinnerModule
-} from '@angular/material';
+import { MatDialogModule } from '@angular/material';
 import {InfoUnitGridModule} from '@app/components/infoUnit/info-unit-grid/info-unit-grid.module';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
@@ -18,6 +13,7 @@ import {CashBookDetailsModule} from '@app/features/bank-accounting/cash-book-det
 import {HttpClientModule} from '@angular/common/http';
 import {RouterModule} from '@angular/router';
 import {APP_BASE_HREF} from '@angular/common';
+import { SharedTestModule } from '@app/shared/shared.module';
 
 describe('MatchingComponent', () => {
   let component: MatchingComponent;
@@ -31,11 +27,9 @@ describe('MatchingComponent', () => {
       imports: [
         HttpClientModule,
         RouterModule.forRoot([]),
+        SharedTestModule.forRoot(),
+        MatDialogModule,
         BrowserAnimationsModule,
-        MatChipsModule,
-        MatBadgeModule,
-        MatProgressSpinnerModule,
-        MatButtonModule,
         RefObjectSelectModule,
         TransactionsModule,
         PaymentMethodSelectModule,

@@ -1,3 +1,6 @@
+import { CustomTranslateLoader } from './../i18n/custom-translate-loader';
+import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
+import { SharedModule } from '@app/shared/shared.module';
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {StoreModule} from '@ngrx/store';
@@ -13,6 +16,13 @@ import * as fromStore from './store';
     CommonModule,
     HttpClientModule,
     StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useClass: CustomTranslateLoader,
+      },
+    }),
+    SharedModule.forRoot(),
     StoreDevtoolsModule.instrument({
       maxAge: 25, // Retains last 25 states
       logOnly: environment.production, // Restrict extension to log-only mode

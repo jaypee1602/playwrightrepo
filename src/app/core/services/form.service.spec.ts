@@ -3,7 +3,7 @@ import {TestBed} from '@angular/core/testing';
 import {FormService} from './form.service';
 import {FormBuilder, ReactiveFormsModule} from '@angular/forms';
 
-describe('ConfirmDialogService', () => {
+describe('FormService', () => {
   beforeEach(() => TestBed.configureTestingModule({
     imports: [
       ReactiveFormsModule

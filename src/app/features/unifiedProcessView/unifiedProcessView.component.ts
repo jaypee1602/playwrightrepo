@@ -8,7 +8,8 @@ import {InformationUnit, JournalEntry, Partner, User, RefObject, CostCenter} fro
 import * as actions from './unifiedProcessView.actions';
 import {getJournalEntries, getSelectedInformationUnit, getSelectedMultipleInformationUnits} from './unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
-import {ConfirmDialogService, InfoUnitService, NotificationService} from '@app/core/services';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import {InfoUnitService, NotificationService} from '@app/core/services';
 import {Account, AccountType} from '@app/core/models';
 import {
   getBookingAccounts,
@@ -16,7 +17,6 @@ import {
   getPartnersAll,
   getRefObjectsAccountsLoading,
   getTaxAccounts,
-  getUsersAll,
   getRefObjectsAll,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
@@ -37,7 +37,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   isBumped$: Observable<boolean>;
   canUpload$: Observable<boolean>;
   isLoadingAccounts$: Observable<boolean>;
-  users$: Observable<User[]>;
 
   informationUnits: InformationUnit[] = [];
   selectedInfoUnit: InformationUnit;
@@ -111,7 +110,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           this.handleInfoUnitSelection(this.selectedInfoUnit);
         }
       });
-    this.users$ = this.store.select(getUsersAll);
     this.subscription
       .add(selectedInfoUnitSubscription)
       .add(selectedMultipleInfoUnitsSubscription)

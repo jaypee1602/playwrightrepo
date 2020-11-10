@@ -1,18 +1,15 @@
 import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
 import {InfoUnitFilePreviewComponent} from './info-unit-file-preview.component';
 import {FilePreviewModule} from '@app/components/file-preview/file-preview.module';
-import {MatButtonModule, MatIconModule} from '@angular/material';
+import { SharedModule } from '@app/shared/shared.module';
 
 @NgModule({
   declarations: [
     InfoUnitFilePreviewComponent
   ],
   imports: [
-    CommonModule,
-    FilePreviewModule,
-    MatButtonModule,
-    MatIconModule
+    SharedModule,
+    FilePreviewModule
   ],
   exports: [
     InfoUnitFilePreviewComponent

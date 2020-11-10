@@ -4,9 +4,12 @@ import {CommentDialogComponent} from './comment-dialog.component';
 import {CommentFormModule} from '@app/components/forms/comment-form/comment-form.module';
 import {MatIconModule} from '@angular/material';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import { MAT_DIALOG_DATA } from '@angular/material';
-import { of } from 'rxjs';
-import {MatDialogModule} from '@angular/material';
+import {MAT_DIALOG_DATA, MatDialogModule} from '@angular/material';
+import {of} from 'rxjs';
+
+import {UserService} from '@app/core/services/user.service';
+import {StoreModule} from '@ngrx/store';
+import * as fromStore from '@app/core/store';
 
 const dialogData = {
   comments$: of([]),
@@ -26,13 +29,15 @@ describe('CommentDialogComponent', () => {
     TestBed.configureTestingModule({
       declarations: [CommentDialogComponent],
       imports: [
+        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         BrowserAnimationsModule,
         CommentFormModule,
         MatIconModule,
         MatDialogModule
       ],
       providers: [
-        { provide: MAT_DIALOG_DATA, useValue: dialogData }
+        { provide: MAT_DIALOG_DATA, useValue: dialogData },
+        UserService,
       ],
     })
       .compileComponents();

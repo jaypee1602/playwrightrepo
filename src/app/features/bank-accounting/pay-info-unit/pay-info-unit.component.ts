@@ -71,7 +71,7 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
   onSelectInfoUnits(infoUnits: InformationUnit[]) {
     if (infoUnits && infoUnits.length) {
       this.totalAmount = infoUnits.reduce((initAmount, el) => initAmount + el.accounting.totalAmount, 0);
-      this.payments = infoUnits.map(item => ({
+      this.payments = infoUnits.map((item: any) => ({
         informationUnitId: item.id,
         simpleBankAccountId: item.partnerId && this.getSimpleBankAccountId(item.partnerId),
         recipient: this.getPartnerName(item.partnerId),

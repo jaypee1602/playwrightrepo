@@ -5,12 +5,12 @@ import {Subscription} from 'rxjs';
 import {tap} from 'rxjs/operators';
 import {MatButton} from '@angular/material';
 import {FormGroup, FormControl, FormArray} from '@angular/forms';
-import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService, ConfirmDialogService} from '@app/core/services';
+import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService, UserService} from '@app/core/services';
+
 import {
   Account,
   InformationUnit,
   PaymentAccount,
-  Partner,
   PartnerType,
   CashBook,
   CostCenter,
@@ -20,7 +20,8 @@ import {
   PaymentAccountObj,
 } from '@app/core/models';
 import hash from 'hash-it';
-import {CATEGORIES_LABELS} from '@app/constants';
+import {CATEGORIES_LABELS, PARTNER_PANEL_NAMES} from '@app/constants';
+import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 
 @Component({
   selector: 'do-info-unit-form',
@@ -30,7 +31,7 @@ import {CATEGORIES_LABELS} from '@app/constants';
 export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   _infoUnit: InformationUnit;
-  _users: User[] = [];
+  users: User[] = [];
   processingUsers: User[] = [];
   isMultipleForm = false;
 
@@ -62,6 +63,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   selectedRefObjectId: number;
   selectedCategoryName: string;
+  partnerPanelName: string;
   hasAscertainmentRights = false;
   hasValidateRights = false;
   hasApprovePaymentsRights = false;
@@ -93,7 +95,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.isBookingIds = !!infoUnits[0].accounting.bookingIds.length;
       this.isPaid = this._infoUnit.paid && !!this._infoUnit.paymentAccountId;
       this.isJournalEntries = false;
-      this.handleProcessingUsers(this._users, this._infoUnit);
+      this.handleProcessingUsers(this.users, this._infoUnit);
       this.storeLastFormData();
     }
   }
@@ -109,11 +111,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.formService.clearFormArray(this.formGroup200.get('positions') as FormArray);
     }
     setTimeout(() => this.storeLastFormData(), 0);
-  }
-
-  @Input() set users(users: User[]) {
-    this._users = users;
-    this.handleProcessingUsers(this._users, this._infoUnit);
   }
 
   @Input() accounts: Account[];
@@ -144,11 +141,17 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     private utils: UtilsService,
     private infoUnitService: InfoUnitService,
     private infoUnitPermissionsService: InfoUnitPermissionsService,
-    private confirmDialogService: ConfirmDialogService
+    private confirmDialogService: ConfirmDialogService,
+    private userService: UserService
   ) {
   }
 
   ngOnInit() {
+    const usersSubscription = this.userService.getUsersAsObservable().subscribe(users => {
+      this.users = users;
+      this.handleProcessingUsers(users, this._infoUnit);
+    });
+    this.subscription.add(usersSubscription);
   }
 
   createInitialForm() {
@@ -270,6 +273,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.formGroup200.patchValue(infoUnit);
     this.formGroupDetailsDates.patchValue(infoUnit);
     this.selectedCategoryName = infoUnit.category;
+    this.partnerPanelName = this.getPartnerPanelName(this.selectedCategoryName);
     this.selectedRefObjectId = infoUnit.refObjectId;
     this.checkPartnerPanelState(this.selectedCategoryName);
   }
@@ -506,7 +510,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     const formValues = this.getFormValues();
     const orphanedEntries = this.refObjectTypeWasChanged && status >= 200;
     const confirmed = orphanedEntries
-      ? await this.confirmDialogService.open('Rechnungspositionen müssen dadurch neu eingegeben werden. Trotzdem fortfahren?').toPromise()
+      ? await this.confirmDialogService.open('dialoguesText.confirmRefObjectChange').toPromise()
       : true;
     const journalEntries  = this.getJournalEntries();
     if (orphanedEntries) {
@@ -584,12 +588,17 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   onChangeCategory(category) {
     this.checkPartnerPanelState(category);
     this.selectedCategoryName = category ? category.name : null;
+    this.partnerPanelName = this.getPartnerPanelName(this.selectedCategoryName);
 
     this.handleFormsChanges();
     if (this._infoUnit && category !== this._infoUnit.category) {
       this.formGroup150.reset();
     }
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+  }
+
+  getPartnerPanelName(category: string) {
+    return PARTNER_PANEL_NAMES[category] || PARTNER_PANEL_NAMES.DEFAULT_NAME;
   }
 
   getCategoryLabel(category: string) {

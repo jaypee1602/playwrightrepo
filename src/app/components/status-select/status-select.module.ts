@@ -1,13 +1,11 @@
 import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
 import {StatusSelectComponent} from './status-select.component';
-import {MatSelectModule} from '@angular/material';
+import { SharedModule } from '@app/shared/shared.module';
 
 @NgModule({
   declarations: [StatusSelectComponent],
   imports: [
-    CommonModule,
-    MatSelectModule
+    SharedModule
   ],
   exports: [
     StatusSelectComponent

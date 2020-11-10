@@ -4,7 +4,7 @@ import { environment } from 'src/environments/environment';
 
 export const authConfig: AuthConfig = {
   // Url of the Identity Provider
-  issuer: `${environment.api.baseUrl}/realms/master`,
+  issuer: `${environment.keycloak.keycloakBaseUrl}/realms/master`,
 
   // URL of the SPA to redirect the user to after login
   redirectUri: window.location.origin,

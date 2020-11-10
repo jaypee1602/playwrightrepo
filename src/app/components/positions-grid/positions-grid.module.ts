@@ -1,15 +1,13 @@
 import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
 import {PositionsGridComponent} from './positions-grid.component';
-import {MatTableModule} from '@angular/material';
+import { SharedModule } from '@app/shared/shared.module';
 
 @NgModule({
   declarations: [
     PositionsGridComponent
   ],
   imports: [
-    CommonModule,
-    MatTableModule
+    SharedModule
   ],
   exports: [
     PositionsGridComponent

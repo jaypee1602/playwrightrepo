@@ -1,9 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import {TestBed} from '@angular/core/testing';
 
-import { UserService } from './user.service';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { UtilsService } from '@app/core/services';
+import {UtilsService, UserService} from '@app/core/services';
 
 describe('UserService', () => {
   beforeEach(() => TestBed.configureTestingModule({

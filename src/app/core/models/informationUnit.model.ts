@@ -1,34 +1,31 @@
-import {FileData} from './fileData.model';
-import {Accounting} from './accounting.model';
-import {TxInfoUnitMatchings} from './transaction.model';
-import {PaymentAccountType} from './paymentAccount.model';
+import {FileData, Accounting, PaymentSchedule, PaymentExecuted, TxInfoUnitMatchings, PaymentAccountType} from '@app/core/models';
 
 export interface InformationUnit {
   id: number;
   workspaceId: number;
   created: string;
   updated: string;
-  status: number;
+  fileData: FileData;
+  description: string;
   category: string;
   subCategory: string;
-  description: string;
-  paid: boolean;
   refObjectId: number;
-  fileData: FileData;
-  processingUserIds: number[];
   accounting: Accounting;
+  status: number;
+  paid: boolean;
   relevantForTaxes: boolean;
+  paused: boolean;
   invoiceNumber: string;
   partnerId: number;
   txInfoUnitMatchings: TxInfoUnitMatchings[];
-  paymentAccountId?: number;
+  paymentAccountId: number;
   paymentAccountType?: PaymentAccountType;
-  statusChanges?: any[];
-  paused?: boolean;
+  statusChanges: any[];
   costCenter1Id: number;
   costCenter2Id: number;
-
-  [propName: string]: any;
+  scheduledPayments?: PaymentSchedule[];
+  executedPayments?: PaymentExecuted[];
+  processingUserIds: number[];
 }
 
 export function generateMockInfoUnits(): InformationUnit[] {
@@ -57,6 +54,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
     status: 300,
     paid: false,
     relevantForTaxes: false,
+    paused: false,
     invoiceNumber: null,
     partnerId: null,
     txInfoUnitMatchings: [],
@@ -103,6 +101,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
     status: 300,
     paid: false,
     relevantForTaxes: false,
+    paused: false,
     invoiceNumber: null,
     partnerId: null,
     txInfoUnitMatchings: [],
@@ -153,6 +152,7 @@ export function generateMockInfoUnit(): InformationUnit {
     status: 300,
     paid: false,
     relevantForTaxes: false,
+    paused: false,
     invoiceNumber: null,
     partnerId: null,
     txInfoUnitMatchings: [],

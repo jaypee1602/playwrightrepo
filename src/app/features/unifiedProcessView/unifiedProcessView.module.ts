@@ -1,5 +1,4 @@
 import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
 import {UnifiedProcessViewComponent} from './unifiedProcessView.component';
 import {FilePreviewModule} from '@app/components/file-preview/file-preview.module';
 import {InfoUnitGridModule} from '@app/components/infoUnit/info-unit-grid/info-unit-grid.module';
@@ -10,15 +9,14 @@ import {InfoUnitForwardModule} from '@app/components/infoUnit/info-unit-forward/
 import {InfoUnitPauseModule} from '@app/components/infoUnit/info-unit-pause/info-unit-pause.module';
 import {ButtonModule} from '@app/components/button/button.module';
 import {FileUploadModule} from '@app/components/file-upload/file-upload.module';
-import {MatProgressSpinnerModule} from '@angular/material';
+import { SharedModule } from '@app/shared/shared.module';
 
 @NgModule({
   declarations: [
     UnifiedProcessViewComponent
   ],
   imports: [
-    CommonModule,
-    MatProgressSpinnerModule,
+    SharedModule,
     FilePreviewModule,
     InfoUnitGridModule,
     InfoUnitFilePreviewModule,

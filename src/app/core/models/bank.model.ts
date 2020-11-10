@@ -1,14 +1,11 @@
 export interface Bank {
-  id?: number;
+  id: number;
   name: string;
-  bic?: string;
-  blz?: string;
-  location?: string;
-  city?: string;
-  popularity?: number;
-  health?: number;
-  lastCommunicationAttempt?: string;
-  lastSuccessfulCommunication?: string;
+  bic: string;
+  blz: string;
+  location: string;
+  city: string;
+  isTestBank?: boolean;
+  popularity: number;
   testBank?: boolean;
-  supported?: boolean;
 }

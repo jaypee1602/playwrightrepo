@@ -1,11 +1,12 @@
 import {RefObjectSelectComponent} from './ref-object-select.component';
-import {ConfirmDialogService} from '@app/core/services';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 
 import {RefObjectSelectModule} from './ref-object-select.module';
 import {refObjectsMocksArray} from '@app/mocks';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import { By } from '@angular/platform-browser';
+import { SharedTestModule } from '@app/shared/shared.module';
 
 const fb = new FormBuilder();
 const formGroup: FormGroup = fb.group({
@@ -15,7 +16,7 @@ const formGroup: FormGroup = fb.group({
 describe('RefObjectSelectComponent', () => {
   const createComponent = createComponentFactory({
     component: RefObjectSelectComponent,
-    imports: [RefObjectSelectModule],
+    imports: [RefObjectSelectModule, SharedTestModule.forRoot()],
     mocks: [ConfirmDialogService],
     declareComponent: false,
   });

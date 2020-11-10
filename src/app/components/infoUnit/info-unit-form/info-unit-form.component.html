@@ -77,7 +77,7 @@
     (closed)="partnerPanelState = false">
     <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()">
       <mat-panel-title (click)="$event.stopPropagation()">
-        <h5>Vertragspartner</h5>
+        <h5>{{partnerPanelName}}</h5>
         <do-partners-select-container
           class="partner-select"
           [selectedId]="formGroup150.controls.partnerId.value"

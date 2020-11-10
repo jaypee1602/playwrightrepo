@@ -4,7 +4,7 @@ export * from './utils.service';
 export * from './notification.service';
 export * from './info-unit.service';
 export * from './info-unit-permissions.service';
-export * from './confirm-dialog.service';
 export * from './payments.service';
 export * from './form.service';
 export * from './loader.service';
+export * from './user.service';

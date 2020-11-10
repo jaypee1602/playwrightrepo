@@ -1,24 +1,25 @@
 import {Injectable} from '@angular/core';
 import {AuthConfig, NullValidationHandler, OAuthService} from 'angular-oauth2-oidc';
 import {filter} from 'rxjs/operators';
+import {Store} from '@ngrx/store';
+import {State} from '@app/core/store';
+import * as AuthActions from '@app/core/store/auth/auth.actions';
+import {selectToken} from '@app/core/store/auth/auth.selectors';
+
 
 @Injectable()
 export class AuthService {
 
   private _decodedAccessToken: any;
-  private _decodedIDToken: any;
 
   get decodedAccessToken() {
     return this._decodedAccessToken;
   }
 
-  get decodedIDToken() {
-    return this._decodedIDToken;
-  }
-
   constructor(
     private readonly oauthService: OAuthService,
-    private readonly authConfig: AuthConfig
+    private readonly authConfig: AuthConfig,
+    private store: Store<State>
   ) {
   }
 
@@ -31,15 +32,17 @@ export class AuthService {
 
       // subscribe to token events
       this.oauthService.events
-        .pipe(filter((e: any) => {
-          return e.type === 'token_received';
-        }))
+        .pipe(filter(e => e.type === 'token_received'))
         .subscribe(() => this.handleNewToken());
+
+      this.oauthService.events
+        .pipe(filter(e => ['session_terminated', 'session_error'].includes(e.type)))
+        .subscribe(() => this.logout());
 
       // continue initializing app or redirect to login-page
       this.oauthService.loadDiscoveryDocumentAndLogin().then(isLoggedIn => {
-        console.log('isLoggedIn', isLoggedIn);
         if (isLoggedIn) {
+          this.handleLoggedInIfEmptyStorage();
           this.oauthService.setupAutomaticSilentRefresh();
           resolveFn();
         } else {
@@ -51,9 +54,15 @@ export class AuthService {
   }
 
   private handleNewToken() {
-    console.log('handleNewToken');
     this._decodedAccessToken = this.oauthService.getAccessToken();
-    this._decodedIDToken = this.oauthService.getIdToken();
+  }
+
+  private handleLoggedInIfEmptyStorage() {
+    this.store.select(selectToken).subscribe(token => {
+      if (!token) {
+        this.store.dispatch(AuthActions.authSuccess({token: this.decodedAccessToken}));
+      }
+    });
   }
 
   logout() {

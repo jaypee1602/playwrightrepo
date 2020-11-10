@@ -13,24 +13,25 @@ export interface JournalEntryAccounting {
 }
 
 export interface JournalEntry {
-  currency: string;
-  debitPositions: Position[];
-  creditPositions: Position[];
-  costCenter1Id: number;
-  costCenter2Id: number;
-  createdBy?: number;
-  documentDate?: string;
-  preliminaryVatReturnDate?: string;
-  serviceDateStart?: string;
-  serviceDateEnd?: string;
-  sourceType?: JournalEntrySourceType;
-  uuid?: string;
   id?: number;
+  uuid?: string;
   created?: string;
   updated?: string;
   refObjectId?: number;
   informationUnitId?: number;
+  createdBy?: number;
+  bookingDate?: string;
+  currency: string;
+  documentDate?: string;
+  costCenter1Id: number;
+  costCenter2Id: number;
+  serviceDateStart?: string;
+  serviceDateEnd?: string;
+  sourceType?: JournalEntrySourceType;
   status?: JournalEntryStatus;
+  preliminaryVatReturnDate?: string;
+  debitPositions: Position[];
+  creditPositions: Position[];
 }
 
 export enum JournalEntryStatus {

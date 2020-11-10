@@ -2,7 +2,7 @@ import {Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, Si
 import {FormGroup} from '@angular/forms';
 import {Subject, Subscription} from 'rxjs';
 import {FloatLabelType} from '@angular/material';
-import {ConfirmDialogService} from '@app/core/services';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {RefObject} from '@app/core/models';
 import {FilterSelectNames} from '@app/constants';
 

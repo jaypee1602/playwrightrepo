@@ -4,7 +4,8 @@ import {cold, hot} from 'jest-marbles';
 import {Observable, of} from 'rxjs';
 import {MatDialogModule} from '@angular/material';
 import {RefObjEffects} from './refObjects.effects';
-import {ApiService, ConfirmDialogService} from '@app/core/services';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import {ApiService} from '@app/core/services';
 import {
   RefObjLoad,
   RefObjLoadSuccess,

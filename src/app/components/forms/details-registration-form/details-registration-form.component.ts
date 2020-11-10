@@ -35,6 +35,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
   ];
 
   _formGroup: FormGroup;
+  _accountingData: JournalEntryAccounting = null;
 
   private subscription: Subscription = new Subscription();
 
@@ -92,6 +93,8 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
       if (!accounting) {
         return;
       }
+
+      this._accountingData = {...accounting};
 
       const {serviceDateStart, serviceDateEnd} = accounting;
       const {year, month} = accounting && accounting.preliminaryVatReturnDate;
@@ -176,7 +179,7 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
     const costCenter2Id = this._defaultCost2 && this._defaultCost2.id;
     this.formPositions.push(this.position);
     const index = this.formPositions.length - 1;
-    this.formPositions.at(index).patchValue({...this.formAccounting.value, costCenter1Id, costCenter2Id});
+    this.formPositions.at(index).patchValue({...this._accountingData, costCenter1Id, costCenter2Id});
     // add focus to the last 'accounts' input
     setTimeout(() => {
       this.el.nativeElement.querySelector('.position-row:last-child .accounts-input').focus();

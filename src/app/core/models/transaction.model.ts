@@ -16,6 +16,9 @@ export interface Transaction {
   typeCodeSwift: string;
   sepaPurposeCode: string;
   primanota: string;
+  isPotentialDuplicate?: boolean;
+  isAdjustingEntry?: boolean;
+  isNew?: boolean;
   importDate: string;
   endToEndReference: string;
   compensationAmount: number;
@@ -23,13 +26,14 @@ export interface Transaction {
   differentCreditor: string;
   differentDebtor: string;
   txInfoUnitMatchings: TxInfoUnitMatchings[];
+  bankTxStatus?: number;
   id: number;
   uuid: string;
   created: string;
   updated: string;
-  new: boolean;
-  potentialDuplicate: boolean;
-  adjustingEntry: boolean;
+  new?: boolean;
+  potentialDuplicate?: boolean;
+  adjustingEntry?: boolean;
 }
 
 interface Counterpart {

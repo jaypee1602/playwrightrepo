@@ -2,11 +2,10 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 import {CategoriesTreeModule} from '../../../components/categories-tree/categories-tree.component.module';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
-import {StoreModule} from '@ngrx/store';
-import * as fromStore from '@app/core/store';
 
 import {GuvComponent} from './guv.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 
 describe('GuvComponent', () => {
   let component: GuvComponent;
@@ -19,7 +18,7 @@ describe('GuvComponent', () => {
         CardViewModule,
         RefObjectSelectModule,
         NoopAnimationsModule,
-        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+        SharedTestModule.forRoot(),
         CategoriesTreeModule
       ]
     })

@@ -5,14 +5,15 @@ import {State} from '@app/core/store';
 import {NodeTypeIds, RefObject, User, UserRights} from '@app/core/models';
 import {getRefObjectsAll, getRefObjectsLoading} from '@app/core/entities';
 import {RefObjActions} from '@app/core/entities/refObjects';
-import {ApiService, ConfirmDialogService} from '@app/core/services';
+import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import {ApiService, UserService} from '@app/core/services';
 import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {getMyUser, getUserRights} from '@app/core/store/user';
+import {getUserRights} from '@app/core/store/user';
 import * as UserActions from '@app/core/store/user/user.actions';
 import Debounce from 'debounce-decorator';
 
 @Component({
-  selector: 'do-refObjects',
+  selector: 'do-ref-objects',
   templateUrl: './refObjects.component.html',
   styleUrls: ['./refObjects.component.scss']
 })
@@ -44,7 +45,8 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
     private store: Store<State>,
     private confirmDialogService: ConfirmDialogService,
     private fb: FormBuilder,
-    private apiService: ApiService
+    private apiService: ApiService,
+    private readonly userService: UserService
   ) {
 
     this.formGroup = this.fb.group({
@@ -52,7 +54,7 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
     });
 
     this.isLoading$ = this.store.select(getRefObjectsLoading);
-    const myUserSubscription = this.store.select(getMyUser).subscribe(user => this.myUser = user);
+    const myUserSubscription = this.userService.myUser$.subscribe(user => this.myUser = user);
     const userRightsSubscription = this.store.select(getUserRights).subscribe(userRights => this.userRights = userRights);
     const refObjectsSubscription = this.store.select(getRefObjectsAll).subscribe(refObjects => {
       this.refObjects = refObjects;

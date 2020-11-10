@@ -26,7 +26,7 @@ describe('TransactionsListComponent', () => {
 
   beforeEach(() => spectator = createComponent());
 
-  const transactions: Transaction[] = generateMockTransactions();
+  const transactions: Partial<Transaction>[] = generateMockTransactions();
   const paging = {
     currentPageNumber: 1,
     hasPreviousPage: false,

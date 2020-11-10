@@ -13,7 +13,7 @@ export class CashBookFieldsComponent implements OnInit {
   currencyList = CURRENCY_LIST;
   nodeTypeIds = NodeTypeIds;
 
-  @Input() horizontalFields: boolean;
+  @Input() isHorizontalFields: boolean;
 
   @Input() formGroup: FormGroup;
 

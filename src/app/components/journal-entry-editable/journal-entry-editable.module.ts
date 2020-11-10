@@ -1,19 +1,15 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { JournalEntryEditableComponent } from './journal-entry-editable.component';
-import { ReactiveFormsModule } from '@angular/forms';
-import { MatProgressSpinnerModule } from '@angular/material';
 import { DetailsRegistrationFormModule } from '@app/components/forms/details-registration-form/details-registration-form.module';
+import { SharedModule } from '@app/shared/shared.module';
 
 @NgModule({
   declarations: [
     JournalEntryEditableComponent
   ],
   imports: [
-    CommonModule,
-    ReactiveFormsModule,
+    SharedModule,
     DetailsRegistrationFormModule,
-    MatProgressSpinnerModule,
   ],
   exports: [
     JournalEntryEditableComponent

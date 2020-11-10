@@ -29,16 +29,16 @@ describe('CategoriesSelectComponent', () => {
     expect(spectator.component).toBeTruthy();
   });
 
-  it('should match snapshot with horizontalFields=true', () => {
-    spectator.setInput('horizontalFields', true);
+  it('should match snapshot with isHorizontalFields=true', () => {
+    spectator.setInput('isHorizontalFields', true);
     const categories = [{name: 'test', children: []}];
     spectator.setInput('categories', categories);
     spectator.setInput('categoryId', 'test');
     expect(spectator.fixture).toMatchSnapshot();
   });
 
-  it('should match snapshot with horizontalFields=false', () => {
-    spectator.setInput('horizontalFields', false);
+  it('should match snapshot with isHorizontalFields=false', () => {
+    spectator.setInput('isHorizontalFields', false);
     const categories = [{name: 'test', children: []}];
     spectator.setInput('categories', categories);
     spectator.setInput('categoryId', 'test');
@@ -49,7 +49,7 @@ describe('CategoriesSelectComponent', () => {
     spyOn(spectator.component.onSelectCategory, 'emit');
     spyOn(spectator.component.onSelectSubCategory, 'emit');
 
-    spectator.setInput('horizontalFields', false);
+    spectator.setInput('isHorizontalFields', false);
     const cat1 = {name: 'test name', subCategories: []};
     const cat2 = {name: 'another name', subCategories: [cat1]};
     const categories = [cat2];

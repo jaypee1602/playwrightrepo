@@ -5,8 +5,6 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import * as actions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import {getIsCreatingComment, getComments, getIsBusy} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
-import {getUsersAll, getUsersIsLoading} from '@app/core/entities';
-import {getMyUserIsLoading, getMyUser} from '@app/core/store/user';
 import {InformationUnit} from '@app/core/models';
 
 @Component({
@@ -35,10 +33,6 @@ export class InfoUnitCommentContainer implements OnInit {
       data: {
         comments$: this.store.select(getComments),
         isBusy$: this.store.select(getIsBusy),
-        users$: this.store.select(getUsersAll),
-        myUserIsLoading$: this.store.select(getMyUserIsLoading),
-        myUser$: this.store.select(getMyUser),
-        isUsersLoading$: this.store.select(getUsersIsLoading),
         isCreating$: this.store.select(getIsCreatingComment)
       }
     });

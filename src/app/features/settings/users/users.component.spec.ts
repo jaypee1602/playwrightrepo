@@ -1,18 +1,12 @@
+import { SharedTestModule } from '@app/shared/shared.module';
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {UsersComponent} from './users.component';
 import {UsersGridComponent} from './users-grid/users-grid.component';
 import {UpsertUserComponent} from './upsert-user/upsert-user.component';
-import {ReactiveFormsModule} from '@angular/forms';
 import {
-  MatButtonModule,
-  MatCheckboxModule,
+  MatDialog,
   MatDialogModule,
-  MatIconModule,
-  MatInputModule,
-  MatProgressSpinnerModule,
-  MatSelectModule,
-  MatTableModule
 } from '@angular/material';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {StoreModule} from '@ngrx/store';
@@ -34,18 +28,11 @@ describe('UsersComponent', () => {
       ],
       imports: [
         BrowserAnimationsModule,
-        ReactiveFormsModule,
+        MatDialogModule,
         RouterModule.forRoot([]),
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
-        MatTableModule,
-        MatInputModule,
-        MatButtonModule,
-        MatIconModule,
-        MatProgressSpinnerModule,
-        CardViewModule,
-        MatCheckboxModule,
-        MatDialogModule,
-        MatSelectModule
+        SharedTestModule.forRoot(),
+        CardViewModule
       ],
       providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })

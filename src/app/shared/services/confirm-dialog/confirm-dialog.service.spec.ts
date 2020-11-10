@@ -1,12 +1,12 @@
+import { SharedTestModule } from '@app/shared/shared.module';
 import {TestBed} from '@angular/core/testing';
 
 import {ConfirmDialogService} from './confirm-dialog.service';
-import {MatDialogModule} from '@angular/material';
 
 describe('ConfirmDialogService', () => {
   beforeEach(() => TestBed.configureTestingModule({
     imports: [
-      MatDialogModule
+      SharedTestModule.forRoot()
     ]
   }));
 

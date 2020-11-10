@@ -6,14 +6,10 @@ WORKDIR /usr/share/nginx/html
 COPY dist/do24/ .
 
 
-RUN echo "mainFileName=\"\$(ls /usr/share/nginx/html/main-es2015*.js)\" && \ 
-          envsubst '\$BACKEND_BASE_URL \$KEYCLOAK_BASE_URL \$KEYCLOAK_CLIENT_ID \$KEYCLOAK_CLIENT_SECRET \$BACKEND_API_VERSION' < \${mainFileName} > main.tmp && \ 
-          mv main.tmp \${mainFileName}" > run.sh
-
-RUN echo "mainFileName=\"\$(ls /usr/share/nginx/html/main-es5*.js)\" && \ 
-          envsubst '\$BACKEND_BASE_URL \$KEYCLOAK_BASE_URL \$KEYCLOAK_CLIENT_ID \$KEYCLOAK_CLIENT_SECRET \$BACKEND_API_VERSION' < \${mainFileName} > main.tmp && \ 
-          mv main.tmp \${mainFileName}" >> run.sh
-
-RUN echo "nginx -g 'daemon off;'" >> run.sh
+RUN echo "mainFileName=\"\$(ls /usr/share/nginx/html/main-es2015*.js)\" && \
+          envsubst '\$BACKEND_BASE_URL \$KEYCLOAK_BASE_URL \$KEYCLOAK_CLIENT_ID \$KEYCLOAK_CLIENT_SECRET \$BACKEND_API_VERSION' < \${mainFileName} > main.tmp && \
+          mv main.tmp \${mainFileName} && mainFileName=\"\$(ls /usr/share/nginx/html/main-es5*.js)\" && \
+          envsubst '\$BACKEND_BASE_URL \$KEYCLOAK_BASE_URL \$KEYCLOAK_CLIENT_ID \$KEYCLOAK_CLIENT_SECRET \$BACKEND_API_VERSION' < \${mainFileName} > main.tmp && \
+          mv main.tmp \${mainFileName} && nginx -g 'daemon off;'" > run.sh
 
 ENTRYPOINT ["sh", "run.sh"]

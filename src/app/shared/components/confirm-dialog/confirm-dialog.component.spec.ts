@@ -29,7 +29,7 @@ describe('ConfirmDialogComponent', () => {
     text: 'test text',
     confirmButtonLabel: 'confirm button label',
     cancelButtonLabel: 'cancel button label',
-    infoMode: true,
+    isInfoMode: true,
   };
   const createComponent = createComponentFactory({
     component: ConfirmDialogComponent,
@@ -44,7 +44,7 @@ describe('ConfirmDialogComponent', () => {
     ],
   });
 
-  it('should match snapshot with dialogData.infoMode = true', () => {
+  it('should match snapshot with dialogData.isInfoMode = true', () => {
     const spectator = createComponent();
     expect(spectator.fixture).toMatchSnapshot();
   });
@@ -55,7 +55,7 @@ describe('ConfirmDialogComponent', () => {
     text: 'test text',
     confirmButtonLabel: 'confirm button label',
     cancelButtonLabel: 'cancel button label',
-    infoMode: false,
+    isInfoMode: false,
   };
   const createComponent = createComponentFactory({
     component: ConfirmDialogComponent,
@@ -70,7 +70,7 @@ describe('ConfirmDialogComponent', () => {
     ],
   });
 
-  it('should match snapshot with dialogData.infoMode = false', () => {
+  it('should match snapshot with dialogData.isInfoMode = false', () => {
     const spectator = createComponent();
     expect(spectator.fixture).toMatchSnapshot();
   });

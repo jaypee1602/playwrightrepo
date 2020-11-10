@@ -1,19 +1,21 @@
 import {Address} from './refObject.model';
 
 export interface Partner {
-  uuid?: string;
-  created?: string;
-  updated?: string;
   id?: number;
+  type?: PartnerType.creditor | PartnerType.debtor;
   name?: string;
   companyName?: string;
   vatId?: string;
   taxId?: string;
-  address?: Address;
-  bankConnections?: any;
   bookingAccountId?: number;
-  simpleBankAccountId?: number;
-  type?: PartnerType.creditor | PartnerType.debtor;
+  address?: Address;
+  bankConnections?: BankConnection[];
+}
+
+interface BankConnection {
+  id: number;
+  iban: string;
+  preferred: boolean;
 }
 
 export enum PartnerType {

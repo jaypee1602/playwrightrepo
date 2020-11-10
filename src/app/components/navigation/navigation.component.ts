@@ -4,9 +4,10 @@ import {State} from '@app/core/store';
 import {Observable} from 'rxjs';
 import {map} from 'rxjs/operators';
 import {BreakpointObserver, Breakpoints} from '@angular/cdk/layout';
-import {routesList} from '@app/constants';
-import {canUpload, getMyUser, isUserAdmin} from '@app/core/store/user';
+import {UserService} from '@app/core/services/user.service';
+import {canUpload, isUserAdmin} from '@app/core/store/user';
 import {logout} from '@app/core/store/auth/auth.actions';
+import {routesList} from '@app/constants';
 import {User} from '@app/core/models';
 
 @Component({
@@ -27,11 +28,12 @@ export class NavigationComponent {
     );
 
   constructor(
-    private store: Store<State>,
-    private breakpointObserver: BreakpointObserver
+    private readonly store: Store<State>,
+    private readonly breakpointObserver: BreakpointObserver,
+    private readonly userService: UserService
   ) {
     this.routesList = routesList;
-    this.user$ = this.store.select(getMyUser);
+    this.user$ = this.userService.myUser$;
     this.canUpload$ = this.store.select(canUpload);
     this.isUserAdmin$ = this.store.select(isUserAdmin);
   }
