@@ -2,7 +2,7 @@ import {Component, OnInit, OnDestroy} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
-import {EntityActions, getInfoUnitsIsLoading, getInfoUnitsAll} from '@app/core/entities';
+import {EntityActions, getInfoUnitsIsLoading, getInfoUnitsByStatusRange} from '@app/core/entities';
 import {InformationUnit} from '@app/core/models';
 import {routesList, TASK_STATUSES} from '@app/constants';
 
@@ -30,7 +30,7 @@ export class TaskManagerComponent implements OnInit, OnDestroy {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
     this.isLoading$ = this.store.select(getInfoUnitsIsLoading);
 
-    const infoUnitsSubscription = this.store.select(getInfoUnitsAll)
+    const infoUnitsSubscription = this.store.select(getInfoUnitsByStatusRange, {min: 0, max: 499})
       .subscribe((infoUnits: InformationUnit[]) => {
         if (infoUnits && infoUnits.length) {
           this.count = infoUnits.reduce((acc, {status}) => {

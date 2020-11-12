@@ -21,8 +21,8 @@ import {
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
   EntityActions,
-  getInfoUnitsAll,
-  getInfoUnitsIsLoading
+  getInfoUnitsIsLoading,
+  getInfoUnitsByStatusRange
 } from '@app/core/entities';
 import {canUpload} from '@app/core/store/user';
 
@@ -73,8 +73,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private partnerService: PartnerService,
   ) {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
-
-    const infoUnitSubscription = store.select(getInfoUnitsAll).subscribe((infoUnits: InformationUnit[]) => {
+    const infoUnitSubscription = store.select(getInfoUnitsByStatusRange, {min: 0, max: 499}).subscribe((infoUnits: InformationUnit[]) => {
       this.informationUnits = infoUnits.sort((a: any, b: any) => a.paused - b.paused);
       if (this.informationUnits.length && !this.selectedInfoUnit) {
         const id = this.informationUnits[0].id;
