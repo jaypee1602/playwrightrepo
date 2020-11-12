@@ -1,10 +1,7 @@
+import { PartnerService } from './../../../core/services/partner.service';
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
-import {PartnersActions} from '@app/core/entities/partners';
-import {getPartnersAll, getPartnersIsLoading} from '@app/core/entities';
 import {Observable, Subscription} from 'rxjs';
-import {Partner, PartnerType} from '@app/core/models';
+import { Partner } from '@app/core/models';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 
 
@@ -24,31 +21,25 @@ export class PartnersComponent implements OnInit, OnDestroy {
   private subscription: Subscription = new Subscription();
 
   constructor(
-    private store: Store<State>,
-    private confirmDialogService: ConfirmDialogService
+    private confirmDialogService: ConfirmDialogService,
+    private partnerService: PartnerService
   ) {
-    this.isLoadingPartners$ = this.store.select(getPartnersIsLoading);
+    this.isLoadingPartners$ = this.partnerService.isLoading$;
 
-    const partnersSubscription = this.store.select(getPartnersAll).subscribe(partners => {
-      this.partners = partners;
-      if (this.partners.length) {
-        this.creditors = [];
-        this.debtors = [];
-        this.partners.forEach(partner => {
-          if (partner.type === PartnerType.creditor) {
-            this.creditors.push(partner);
-          } else {
-            this.debtors.push(partner);
-          }
-        });
-      }
+    const debtorsSubscription = this.partnerService.debtors$
+      .subscribe(debtors => this.debtors = debtors);
+    const creditorsSubscription = this.partnerService.creditors$
+      .subscribe(creditors => this.creditors = creditors);
+    const partnersSubscription = this.partnerService.partners$
+      .subscribe(partners => this.partners = partners);
 
-    });
-    this.subscription.add(partnersSubscription);
+    this.subscription
+      .add(debtorsSubscription)
+      .add(creditorsSubscription)
+      .add(partnersSubscription);
   }
 
   ngOnInit() {
-    this.store.dispatch(PartnersActions.PartnersLoad());
   }
 
   onSelectPartnerForEdit(partner) {
@@ -56,7 +47,7 @@ export class PartnersComponent implements OnInit, OnDestroy {
   }
 
   onUpsertPartner(partner: Partner) {
-    this.store.dispatch(PartnersActions.UpsertPartner({partner}));
+    this.partnerService.upsertPartner(partner);
   }
 
   onDeletePartner(partner) {
@@ -65,7 +56,7 @@ export class PartnersComponent implements OnInit, OnDestroy {
       .open('Wollen Sie den Vertragspartner wirklich löschen?')
       .subscribe(result => {
         if (result) {
-          this.store.dispatch(PartnersActions.DeletePartner({id}));
+          this.partnerService.deletePartner(id);
           this.checkDeletedPartner(id);
         }
       });

@@ -15,8 +15,9 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
   isSelectedInfoUnitSend="false"
   onSelectInfoUnits={[Function EventEmitter]}
   openChanges={[Function Subject]}
+  partnerService={[Function PartnerService]}
   partnerType={[Function Object]}
-  partners={[Function Array]}
+  partners="null"
   previewMode={[Function EventEmitter]}
   refObjects={[Function Array]}
   route={[Function ActivatedRoute]}
@@ -387,7 +388,6 @@ exports[`InfoUnitGridComponent should match snapshot with refObjects 1`] = `
                 ng-reflect-is-loading="true"
                 ng-reflect-multiple="true"
                 ng-reflect-open-changes="[object Object]"
-                ng-reflect-partners=""
                 ng-reflect-title="Filter by partner"
               >
                 
@@ -1260,8 +1260,9 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   isSelectedInfoUnitSend="false"
   onSelectInfoUnits={[Function EventEmitter]}
   openChanges={[Function Subject]}
+  partnerService={[Function PartnerService]}
   partnerType={[Function Object]}
-  partners={[Function Array]}
+  partners="null"
   previewMode={[Function EventEmitter]}
   refObjects={[Function Array]}
   route={[Function ActivatedRoute]}
@@ -1632,7 +1633,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 ng-reflect-is-loading="true"
                 ng-reflect-multiple="true"
                 ng-reflect-open-changes="[object Object]"
-                ng-reflect-partners=""
                 ng-reflect-title="Filter by partner"
               >
                 

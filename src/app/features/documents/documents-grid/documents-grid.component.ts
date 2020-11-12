@@ -1,12 +1,10 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
+import { PartnerService } from './../../../core/services/partner.service';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
 import {Partner, RefObject, PartnerType, InformationUnit} from '@app/core/models';
-import {Subject, Subscription} from 'rxjs';
+import {Subject} from 'rxjs';
 import {MatSort, MatTableDataSource} from '@angular/material';
 import {UtilsService, UserService} from '@app/core/services';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
-import {getPartnersAll} from '@app/core/entities';
 import {FormControl, FormGroup} from '@angular/forms';
 import {CATEGORIES_LABELS, FilterSelectNames, FilterNames} from '@app/constants';
 
@@ -15,7 +13,7 @@ import {CATEGORIES_LABELS, FilterSelectNames, FilterNames} from '@app/constants'
   templateUrl: './documents-grid.component.html',
   styleUrls: ['./documents-grid.component.scss']
 })
-export class DocumentsGridComponent implements OnInit, OnDestroy {
+export class DocumentsGridComponent implements OnInit {
 
   dataSource: any;
   displayedColumns = ['status', 'previewColumn', 'created', 'partnerId', 'category', 'refObjectId', 'userIds'];
@@ -41,8 +39,6 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
     toDate: new FormControl(),
   });
 
-  private subscription: Subscription = new Subscription();
-
   @Input() refObjects: RefObject[];
 
   @Input() set informationUnits(informationUnits) {
@@ -66,13 +62,9 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
 
   constructor(
     private readonly utilsService: UtilsService,
-    private readonly store: Store<State>,
     private readonly userService: UserService,
+    private readonly partnerService: PartnerService,
   ) {
-    const partnersSubscription = this.store.select(getPartnersAll).subscribe(partners => {
-      this.partners = partners;
-    });
-    this.subscription.add(partnersSubscription);
   }
 
   ngOnInit() {
@@ -110,7 +102,7 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
   }
 
   getPartnerName(id) {
-    return this.utilsService.getPartnerName(id, this.partners);
+    return this.partnerService.getPartnerName(id);
   }
 
   getCategoryLabel(category) {
@@ -148,9 +140,5 @@ export class DocumentsGridComponent implements OnInit, OnDestroy {
 
   selectInfoUnit(infoUnit: InformationUnit) {
     this.onSelectInfoUnit.emit(infoUnit);
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 }

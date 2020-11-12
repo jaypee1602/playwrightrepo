@@ -49,7 +49,7 @@ export enum UserPermissionsEnum {
   ADMINISTRATION = 'ADMINISTRATION',
 }
 
-export enum StatusToRights {
+export enum RightsToStatus {
   'INFO_UNIT_PRE_ASCERTAINMENT' = 150,
   'INFO_UNIT_ASCERTAINMENT' = 200,
   'INFO_UNIT_VALIDATE' = 400,
