@@ -12,7 +12,7 @@ import {
   getInfoUnitsIsLoading
 } from '@app/core/entities';
 import * as actions from '../bank-accounting.actions';
-import {InformationUnit, PaymentAccount, RefObject, StatusToRights} from '@app/core/models';
+import {InformationUnit, PaymentAccount, RefObject, RightsToStatus} from '@app/core/models';
 
 
 @Component({
@@ -43,8 +43,8 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     private partnerService: PartnerService
   ) {
     this.informationUnits$ = this.store.select(getInfoUnitsByStatusRange, {
-      min: StatusToRights.INFO_UNIT_APPROVE_PAYMENT,
-      max: StatusToRights.INFO_UNIT_PAY
+      min: RightsToStatus.INFO_UNIT_APPROVE_PAYMENT,
+      max: RightsToStatus.INFO_UNIT_PAY
     });
     const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments =>
       this.paymentAccounts = payments.filter(payment => payment.type === 'Checking')
