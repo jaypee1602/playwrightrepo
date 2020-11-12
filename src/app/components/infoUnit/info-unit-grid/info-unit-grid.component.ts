@@ -1,3 +1,4 @@
+import { PartnerService } from './../../../core/services/partner.service';
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
 import {MatTableDataSource} from '@angular/material';
@@ -5,7 +6,7 @@ import {Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {MatSort} from '@angular/material/sort';
-import {getPartnersAll, getRefObjectsAll} from '@app/core/entities';
+import {getRefObjectsAll} from '@app/core/entities';
 import {UtilsService, UserService} from '@app/core/services';
 import {InformationUnit, Partner, RefObject, PartnerType} from '@app/core/models';
 import {CATEGORIES_LABELS, TASK_STATUSES, FilterSelectNames, FilterNames} from '@app/constants';
@@ -139,8 +140,9 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     private readonly utilsService: UtilsService,
     private readonly store: Store<State>,
     private readonly userService: UserService,
+    private readonly partnerService: PartnerService,
   ) {
-    const partnersSubscription = this.store.select(getPartnersAll).subscribe(partners => {
+    const partnersSubscription = this.partnerService.partners$.subscribe(partners => {
       this.partners = partners;
     });
     const refObjectsSubscription = this.store.select(getRefObjectsAll).subscribe(refObjects => {
