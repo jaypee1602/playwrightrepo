@@ -5,7 +5,7 @@
   <div class="users-list" *ngIf="!isMultipleForm && processingUsers.length">
     <span class="users-list-label">Processing users:</span>
     <mat-chip-list>
-      <mat-chip *ngFor="let user of processingUsers" disableRipple>{{user.username}}</mat-chip>
+      <mat-chip *ngFor="let user of processingUsers" disableRipple>{{user.email}}</mat-chip>
     </mat-chip-list>
   </div>
 

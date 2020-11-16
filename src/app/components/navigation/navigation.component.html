@@ -25,7 +25,7 @@
       </div>
       <div class="header-btns-right">
         <a routerLink="/settings/{{routesList.users}}" class="link" [queryParams]="{id: (user$ | async)?.id}">
-          {{(user$ | async)?.username}}
+          {{(user$ | async)?.email}}
         </a>
         <do-button type="logout" class="header-btn" (click)="logout()"></do-button>
       </div>

@@ -17,6 +17,6 @@ export class UsersNamesPipe implements PipeTransform {
     if (usersIds && !usersIds.length) {
       return null;
     }
-    return this.userService.getUsersNames(usersIds);
+    return this.userService.getUsersEmails(usersIds);
   }
 }
