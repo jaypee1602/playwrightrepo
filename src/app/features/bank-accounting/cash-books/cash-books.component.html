@@ -20,7 +20,6 @@
     <do-cash-books-grid
       class="table-component"
       [cashBooks]="cashBooks$ | async"
-      [refObjects]="refObjects$ | async"
       [filter]="filterCashBooksValue"
       (onSelectCashBookForEdit)="openDialog($event)">
     </do-cash-books-grid>

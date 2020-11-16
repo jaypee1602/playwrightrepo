@@ -1,7 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {MatSort, MatTableDataSource} from '@angular/material';
-import {RefObject} from '@app/core/models';
-import {UtilsService} from '@app/core/services';
 
 @Component({
   selector: 'do-cash-books-grid',
@@ -21,8 +19,6 @@ export class CashBooksGridComponent implements OnInit {
     }
   }
 
-  @Input() refObjects: RefObject[];
-
   @Input() set filter(filterValue) {
     if (filterValue && (filterValue.search || filterValue.refObjectId)) {
       this.dataSource.filter = filterValue;
@@ -37,7 +33,7 @@ export class CashBooksGridComponent implements OnInit {
 
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
-  constructor(private utilsService: UtilsService) {
+  constructor() {
   }
 
   ngOnInit() {
@@ -55,9 +51,5 @@ export class CashBooksGridComponent implements OnInit {
   onSelectCashBook(cashBook) {
     this.onSelectCashBookForEdit.emit(cashBook);
     this.selectedRowIndex = cashBook.id;
-  }
-
-  getRefObjectName(id) {
-    return this.utilsService.getRefObjectName(id, this.refObjects);
   }
 }

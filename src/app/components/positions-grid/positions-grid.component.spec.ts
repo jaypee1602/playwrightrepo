@@ -1,7 +1,7 @@
 import {PositionsGridComponent} from './positions-grid.component';
-import {MatIconModule, MatTableModule} from '@angular/material';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {Position} from '@app/core/models';
+import {SharedTestModule} from '@app/shared/shared.module';
 
 describe('PositionsGridComponent', () => {
 
@@ -9,8 +9,7 @@ describe('PositionsGridComponent', () => {
     component: PositionsGridComponent,
     declarations: [PositionsGridComponent],
     imports: [
-      MatTableModule,
-      MatIconModule
+      SharedTestModule.forRoot()
     ]
   });
 

@@ -34,8 +34,7 @@ export class PaymentAccountsSumComponent implements OnInit, OnDestroy {
           if (refObject.nodeType === NodeTypeIds.RefEstate) {
             return;
           }
-          const refObjName = refObject.name ?
-            refObject.name : `${refObject.firstName}${refObject.lastName ? ' ' + refObject.lastName : ''}`;
+          const refObjName = refObject.name || `${refObject.firstName}${refObject.lastName ? ' ' + refObject.lastName : ''}`;
           const accounts = payments.filter(paymentAccount => paymentAccount.refObjectId === refObject.id);
           this.paymentAccountsSumArray.push({
             refObjectName: refObjName,

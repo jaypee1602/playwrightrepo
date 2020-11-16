@@ -7,12 +7,11 @@
     <div class="column-body no-hidden no-flex" *ngIf="!(isLoading$ | async)">
       <div class="stacks-list">
         <div class="stack"
-           matRipple
            *ngFor="let category of categories"
            [ngClass]="{disabled: category.name === allCatName ? !informationUnits.length : !category.count, selected: category.name === selectedCategory?.name}"
            (click)="selectCategory(category)">
           <div class="stack-img">
-            <mat-icon>{{getIconName(category.name)}}</mat-icon>
+            <mat-icon>{{category.name | documentIconName}}</mat-icon>
           </div>
           <div class="stack-text">
             <div class="stack-title">
@@ -30,7 +29,7 @@
         </div>
       </div>
     </div>
-    <mat-spinner *ngIf="(isLoading$ | async)" [diameter]="40" class="centered-spinner"></mat-spinner>
+    <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
 
     <ng-container *ngIf="filteredInfoUnits?.length">
       <div class="column-head">
@@ -40,7 +39,6 @@
         <do-documents-grid
           *ngIf="!(isLoading$ | async) && filteredInfoUnits.length"
           [informationUnits]="filteredInfoUnits"
-          [refObjects]="refObjects$ | async"
           (onSelectInfoUnit)="onSelectInfoUnit($event)">
         </do-documents-grid>
       </div>

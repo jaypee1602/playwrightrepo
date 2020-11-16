@@ -2,11 +2,8 @@ import {Component, Input, OnDestroy, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Subscription} from 'rxjs';
-import {distinctUntilChanged} from 'rxjs/operators';
 import {getCreditorsTotalAmount, getDebtorsTotalAmount} from '../dashboard.selectors';
-import {getRefObjectsAll} from '@app/core/entities';
-import {UtilsService} from '@app/core/services';
-import {AccountTotalsDescriptor, PartnerType, RefObject} from '@app/core/models';
+import {AccountTotalsDescriptor, PartnerType} from '@app/core/models';
 
 @Component({
   selector: 'do-partners-widget',
@@ -15,7 +12,6 @@ import {AccountTotalsDescriptor, PartnerType, RefObject} from '@app/core/models'
 })
 export class PartnersWidgetComponent implements OnInit, OnDestroy {
 
-  refObjects: RefObject[];
   totalAmountAccounts: {refObjectId: number, amountCalculations: AccountTotalsDescriptor[]}[] = [];
   title: string;
 
@@ -37,21 +33,11 @@ export class PartnersWidgetComponent implements OnInit, OnDestroy {
   }
 
   constructor(
-    private store: Store<State>,
-    private utilsService: UtilsService
+    private store: Store<State>
   ) {
   }
 
-  getRefObjectName(id) {
-    return this.utilsService.getRefObjectName(id, this.refObjects);
-  }
-
   ngOnInit() {
-    // compare with distinctUntilChanged to avoid double calls
-    const refObjectsSubscription = this.store.select(getRefObjectsAll)
-      .pipe(distinctUntilChanged((prev, curr) => prev.length === curr.length))
-      .subscribe(refObjects => this.refObjects = refObjects);
-    this.subscription.add(refObjectsSubscription);
   }
 
   ngOnDestroy() {

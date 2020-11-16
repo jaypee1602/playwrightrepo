@@ -93,7 +93,7 @@
             <div mat-sort-header class="sort-text">Bezug</div>
           </div>
         </th>
-        <td mat-cell *matCellDef="let journalEntry">{{getRefObjectName(journalEntry?.refObjectId)}}</td>
+        <td mat-cell *matCellDef="let journalEntry">{{journalEntry?.refObjectId | refObjectName | async}}</td>
       </ng-container>
 
       <!-- Creator Column -->
@@ -162,7 +162,7 @@
             <strong>#{{(getInfoUnit(groupBy?.informationUnitId) | async)?.invoiceNumber}}</strong> /
           </ng-container>
           <ng-container *ngIf="(getInfoUnit(groupBy?.informationUnitId) | async)?.partnerId">
-            <strong>{{getPartnerName((getInfoUnit(groupBy?.informationUnitId) | async)?.partnerId)}}</strong> /
+            <strong>{{(getInfoUnit(groupBy?.informationUnitId) | async)?.partnerId | partnerName | async}}</strong> /
           </ng-container>
           <strong>{{(getInfoUnit(groupBy?.informationUnitId) | async)?.fileData?.originalFileName || 'Manuelle Buchung'}}</strong>
         </td>

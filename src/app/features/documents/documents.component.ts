@@ -3,10 +3,10 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
 import {MatDialog} from '@angular/material';
-import {EntityActions, getCategoriesAll, getInfoUnitsAll, getRefObjectsAll, getInfoUnitsIsLoading} from '@app/core/entities';
+import {EntityActions, getCategoriesAll, getInfoUnitsAll, getInfoUnitsIsLoading} from '@app/core/entities';
 import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {InfoUnitService} from '@app/core/services';
-import {Categories, Category, InformationUnit, RefObject} from '@app/core/models';
+import {Category, InformationUnit, ALL_CATEGORIES_NAME} from '@app/core/models';
 
 @Component({
   selector: 'do-documents',
@@ -16,12 +16,11 @@ import {Categories, Category, InformationUnit, RefObject} from '@app/core/models
 export class DocumentsComponent implements OnInit, OnDestroy {
 
   categories: Category[] = [];
-  refObjects$: Observable<RefObject[]>;
   informationUnits: InformationUnit[] = [];
   filteredInfoUnits: InformationUnit[];
   isLoading$: Observable<boolean>;
   selectedCategory: Category;
-  allCatName = 'Alle Dokumente';
+  allCatName = ALL_CATEGORIES_NAME;
 
   private subscription: Subscription = new Subscription();
 
@@ -39,7 +38,6 @@ export class DocumentsComponent implements OnInit, OnDestroy {
     });
 
     this.isLoading$ = store.select(getInfoUnitsIsLoading);
-    this.refObjects$ = this.store.select(getRefObjectsAll);
 
     const infoUnitSubscription = this.store.select(getInfoUnitsAll).subscribe(infoUnits => {
       this.informationUnits = infoUnits;
@@ -53,21 +51,6 @@ export class DocumentsComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
-  }
-
-  getIconName(category) {
-    switch (category) {
-      case this.allCatName:
-        return 'library_books';
-      case Categories.INCOMING_INVOICE:
-        return 'note_add';
-      case Categories.OUTGOING_INVOICE:
-        return 'menu_book';
-      case Categories.CONTRACT:
-        return 'storage';
-      default:
-        return '';
-    }
   }
 
   getInfoUnitsCount(infoUnits) {

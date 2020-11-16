@@ -1,11 +1,12 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {BankAccountPaymentsGridComponent} from './bank-account-payments-grid.component';
-import {MatChipsModule, MatIconModule, MatTableModule} from '@angular/material';
 import {PositionsGridModule} from '@app/components/positions-grid/positions-grid.module';
+import {SharedTestModule} from '@app/shared/shared.module';
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 
 
-describe('BookingReviewGridComponent', () => {
+describe('BankAccountPaymentsGridComponent', () => {
   let component: BankAccountPaymentsGridComponent;
   let fixture: ComponentFixture<BankAccountPaymentsGridComponent>;
 
@@ -13,9 +14,8 @@ describe('BookingReviewGridComponent', () => {
     TestBed.configureTestingModule({
       declarations: [BankAccountPaymentsGridComponent],
       imports: [
-        MatTableModule,
-        MatIconModule,
-        MatChipsModule,
+        BrowserAnimationsModule,
+        SharedTestModule.forRoot(),
         PositionsGridModule
       ]
     })

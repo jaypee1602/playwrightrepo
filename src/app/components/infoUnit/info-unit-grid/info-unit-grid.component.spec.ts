@@ -1,7 +1,5 @@
-import { SharedTestModule } from './../../../shared/shared.module';
-import {
-  MatDialogModule
-} from '@angular/material';
+import {SharedTestModule} from '@app/shared/shared.module';
+import {MatDialogModule} from '@angular/material';
 import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
 import {APP_BASE_HREF} from '@angular/common';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
@@ -11,7 +9,6 @@ import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-objec
 import {ButtonModule} from '@app/components/button/button.module';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import {generateMockRefObjects} from '@app/core/models';
 import {UsersSelectModule} from '@app/components/users-select/users-select.module';
 import {StatusSelectModule} from '@app/components/status-select/status-select.module';
 import {RouterModule} from '@angular/router';
@@ -42,12 +39,6 @@ describe('InfoUnitGridComponent', () => {
   });
 
   it('should match snapshot without params', () => {
-    expect(spectator.fixture).toMatchSnapshot();
-  });
-
-  it('should match snapshot with refObjects', () => {
-    spectator.setInput('refObjects', generateMockRefObjects());
-
     expect(spectator.fixture).toMatchSnapshot();
   });
 });
