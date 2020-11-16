@@ -1,4 +1,3 @@
-import { PartnerService } from './../../../core/services/partner.service';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {
   EntityActions,
@@ -8,12 +7,12 @@ import {
   getJournalEntriesAll,
   getJournalEntriesIsLoading,
   getRefObjectsAccountsLoading,
-  getRefObjectsAll, getTaxAccounts
+  getTaxAccounts
 } from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
-import {JournalEntry, JournalEntryStatus, RefObject, DateTypes} from '@app/core/models';
+import {JournalEntry, JournalEntryStatus, DateTypes} from '@app/core/models';
 import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatDialog} from '@angular/material';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
@@ -39,7 +38,6 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
   journalEntries: JournalEntry[] = [];
   groupedJournalEntries: {date: string, journalEntries: JournalEntry[], type: DateTypes}[] = [];
   isLoading$: Observable<boolean>;
-  refObjects$: Observable<RefObject[]>;
 
   filterValues = {
     [FilterNames.refObjectId]: '',
@@ -60,8 +58,7 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
     private confirmDialogService: ConfirmDialogService,
     private notificationService: NotificationService,
     private route: ActivatedRoute,
-    private infoUnitService: InfoUnitService,
-    public partnerService: PartnerService,
+    private infoUnitService: InfoUnitService
   ) {
     const journalEntriesSubscription = this.store.select(getJournalEntriesAll).subscribe(journalEntries => {
       this.journalEntries = journalEntries;
@@ -69,7 +66,6 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
     });
     this.subscription.add(journalEntriesSubscription);
     this.isLoading$ = store.select(getJournalEntriesIsLoading);
-    this.refObjects$ = this.store.select(getRefObjectsAll);
 
     this.setParamDate();
   }

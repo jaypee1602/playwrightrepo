@@ -20,7 +20,6 @@ import {
   PaymentAccountObj,
 } from '@app/core/models';
 import hash from 'hash-it';
-import {CATEGORIES_LABELS, PARTNER_PANEL_NAMES} from '@app/constants';
 import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 
 @Component({
@@ -63,7 +62,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   selectedRefObjectId: number;
   selectedCategoryName: string;
-  partnerPanelName: string;
   hasAscertainmentRights = false;
   hasValidateRights = false;
   hasApprovePaymentsRights = false;
@@ -273,7 +271,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.formGroup200.patchValue(infoUnit);
     this.formGroupDetailsDates.patchValue(infoUnit);
     this.selectedCategoryName = infoUnit.category;
-    this.partnerPanelName = this.getPartnerPanelName(this.selectedCategoryName);
     this.selectedRefObjectId = infoUnit.refObjectId;
     this.checkPartnerPanelState(this.selectedCategoryName);
   }
@@ -577,7 +574,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   selectRefObject(refObject) {
-    this.refObjectName = refObject.name || refObject.firstName + ' ' + (refObject.lastName ? refObject.lastName : '');
+    this.refObjectName = refObject.name || `${refObject.firstName}${refObject.lastName ? ' ' + refObject.lastName : ''}`;
     this.selectedRefObjectId = refObject.id;
     this.handleFormsChanges();
     this.onSelectRefObject.emit(this.selectedRefObjectId);
@@ -588,21 +585,12 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   onChangeCategory(category) {
     this.checkPartnerPanelState(category);
     this.selectedCategoryName = category ? category.name : null;
-    this.partnerPanelName = this.getPartnerPanelName(this.selectedCategoryName);
 
     this.handleFormsChanges();
     if (this._infoUnit && category !== this._infoUnit.category) {
       this.formGroup150.reset();
     }
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
-  }
-
-  getPartnerPanelName(category: string) {
-    return PARTNER_PANEL_NAMES[category] || PARTNER_PANEL_NAMES.DEFAULT_NAME;
-  }
-
-  getCategoryLabel(category: string) {
-    return CATEGORIES_LABELS[category] || '';
   }
 
   selectPaymentMethod(method) {
@@ -680,11 +668,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.hasValidateRights = this.infoUnitPermissionsService.checkValidateRights();
     this.hasApprovePaymentsRights = this.infoUnitPermissionsService.checkApprovePaymentsRights();
     this.hasPayRights = this.infoUnitPermissionsService.checkPayRights();
-  }
-
-  getCostCenterName(costListName, costId) {
-    const cost = this[costListName].find(item => item.id === costId);
-    return cost && cost.name;
   }
 
   handleProcessingUsers(users, infoUnit) {

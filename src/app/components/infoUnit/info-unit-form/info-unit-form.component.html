@@ -30,7 +30,7 @@
               <mat-icon>monetization_on</mat-icon>{{cost2?.name}}
             </div>
             <div *ngIf="formGroup100.get('category').value" class="summary-item" matTooltip="Kategorie">
-              <mat-icon>category</mat-icon>{{getCategoryLabel(formGroup100.get('category').value)}}
+              <mat-icon>category</mat-icon>{{formGroup100.get('category').value | categoryName}}
             </div>
             <div class="summary-item" matTooltip="Bezahlt">
               <mat-icon>money</mat-icon>{{formGroup100.get('paid').value ? 'bezahlt' : 'nicht bezahlt'}}
@@ -77,7 +77,7 @@
     (closed)="partnerPanelState = false">
     <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()">
       <mat-panel-title (click)="$event.stopPropagation()">
-        <h5>{{partnerPanelName}}</h5>
+        <h5>{{formGroup100.controls.category.value | partnerPanelName}}</h5>
         <do-partners-select-container
           class="partner-select"
           [selectedId]="formGroup150.controls.partnerId.value"
@@ -143,12 +143,12 @@
           </mat-panel-title>
           <div class="summary">
             <div *ngIf="formAccounting.get('documentDate').value" class="summary-item" matTooltip="Rechnungsdatum">
-              <mat-icon>today</mat-icon>{{formatDate(formAccounting.get('documentDate').value)}}
+              <mat-icon>today</mat-icon>{{formAccounting.get('documentDate').value | date}}
             </div>
             <div *ngIf="formAccounting.get('serviceDateStart').value" class="summary-item" matTooltip="Leistungsdatum">
-              <mat-icon>date_range</mat-icon>{{formatDate(formAccounting.get('serviceDateStart').value)}}
+              <mat-icon>date_range</mat-icon>{{formAccounting.get('serviceDateStart').value | date}}
               <ng-container *ngIf="formAccounting.get('serviceDateEnd').value">
-                &mdash; {{formatDate(formAccounting.get('serviceDateEnd').value)}}
+                &mdash; {{formAccounting.get('serviceDateEnd').value | date}}
               </ng-container>
             </div>
             <div *ngIf="formGroup200.get('invoiceNumber').value" class="summary-item" matTooltip="Rechnungsnummer">
@@ -175,11 +175,11 @@
                     </div>
                     <div *ngIf="position.controls.costCenter1Id.value">
                       <span class="fake-label">Kost1 - </span>
-                      {{getCostCenterName('costCenters1', position.controls.costCenter1Id.value)}}
+                      {{position.controls.costCenter1Id.value | costCenterName: costCenters2}}
                     </div>
                     <div *ngIf="position.controls.costCenter2Id.value">
                       <span class="fake-label">Kost2 - </span>
-                      {{getCostCenterName('costCenters2', position.controls.costCenter2Id.value)}}
+                      {{position.controls.costCenter2Id.value | costCenterName: costCenters2}}
                     </div>
                   </div>
                 </div>

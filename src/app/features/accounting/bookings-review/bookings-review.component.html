@@ -23,8 +23,6 @@
       <div *ngFor="let group of groupedJournalEntries">
         <do-booking-review-grid
           [journalEntries]="group"
-          [refObjects]="refObjects$ | async"
-          [partners]="partnerService.partners$ | async"
           [filter]="filterValues"
           (onSelectForPreview)="onSelectForPreview($event)"
           (onSelectForUpdate)="onSelectForUpdate($event)"

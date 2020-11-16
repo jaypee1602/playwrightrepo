@@ -1,5 +1,4 @@
-import {Payment, RefObject} from '@app/core/models';
-import {getRefObjectsAll} from '@app/core/entities';
+import {Payment} from '@app/core/models';
 import {Component, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
@@ -21,7 +20,6 @@ export class BankAccountPaymentsComponent implements OnInit {
 
   isPaymentsLoading$: Observable<boolean>;
   paymentsList$: Observable<Payment[]>;
-  refObjects$: Observable<RefObject[]>;
 
   filterPaymentsValues: FilterValues;
   paymentId: number;
@@ -34,7 +32,6 @@ export class BankAccountPaymentsComponent implements OnInit {
   ) {
     this.paymentsList$ = store.select(getPaymentsList);
     this.isPaymentsLoading$ = store.select(getIsLoadingPayments);
-    this.refObjects$ = store.select(getRefObjectsAll);
   }
 
   ngOnInit() {

@@ -67,7 +67,7 @@
                   <mat-option
                     *ngFor="let parent of getInitRefObjectsList(refObject.controls.id.value)"
                     [value]="parent.id">
-                    {{getName(parent)}}
+                    {{parent.name || parent.firstName + (parent.lastName ? ' ' + parent.lastName : '')}}
                   </mat-option>
                 </mat-select>
               </mat-form-field>

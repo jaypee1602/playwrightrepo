@@ -9,7 +9,7 @@
   <!-- Account Column -->
   <ng-container matColumnDef="account">
     <th mat-header-cell *matHeaderCellDef>Konto</th>
-    <td mat-cell *matCellDef="let position"> {{getAccountName(position?.bookingAccountId)}} / {{position?.bookingAccountId}}</td>
+    <td mat-cell *matCellDef="let position"> {{position?.bookingAccountId | accountName: accountsList}} / {{position?.bookingAccountId}}</td>
   </ng-container>
 
   <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
