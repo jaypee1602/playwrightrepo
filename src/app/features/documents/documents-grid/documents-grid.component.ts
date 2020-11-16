@@ -3,7 +3,7 @@ import {SelectionModel} from '@angular/cdk/collections';
 import {PartnerType, InformationUnit} from '@app/core/models';
 import {Subject} from 'rxjs';
 import {MatSort, MatTableDataSource} from '@angular/material';
-import {UtilsService, UserService} from '@app/core/services';
+import {UtilsService} from '@app/core/services';
 import {FormControl, FormGroup} from '@angular/forms';
 import {FilterSelectNames, FilterNames} from '@app/constants';
 
@@ -57,8 +57,7 @@ export class DocumentsGridComponent implements OnInit {
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor(
-    private readonly utilsService: UtilsService,
-    private readonly userService: UserService
+    private readonly utilsService: UtilsService
   ) {
   }
 
@@ -86,10 +85,6 @@ export class DocumentsGridComponent implements OnInit {
     };
     this.dataSource.sort = this.sort;
     this.dataSource.filter = this.filterValues;
-  }
-
-  getUsersNames(userIds) {
-    return this.userService.getUsersNamesAsObservable(userIds);
   }
 
   handleFilter(filterValue, filterName) {
