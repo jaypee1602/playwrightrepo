@@ -179,7 +179,7 @@
           </do-users-select-container>
         </div>
       </th>
-      <td mat-cell *matCellDef="let element">{{getUsersNames(element?.processingUserIds) | async}}</td>
+      <td mat-cell *matCellDef="let element">{{element?.processingUserIds | usersNamesPipe}}</td>
     </ng-container>
 
     <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
