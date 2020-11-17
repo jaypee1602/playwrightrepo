@@ -10,12 +10,11 @@ import {Partner} from '@app/core/models';
 export class PartnersGridComponent implements OnInit {
 
   dataSource: any;
-  displayedColumns: string[];
+  displayedColumns = ['name', 'companyName', 'country', 'editColumn', 'deleteColumn'];;
   selectedRowIndex = -1;
 
   @Input() set partners(partners) {
     if (partners) {
-      this.displayedColumns = ['name', 'companyName', 'country', 'editColumn', 'deleteColumn'];
       this.initTable(partners);
     }
   }
