@@ -222,6 +222,14 @@ export class UtilsService {
     return usersArr.join(', ');
   }
 
+  getUsersEmails(ids, users): string {
+    const usersArr = ids.map(id => {
+      const user = users.find(item => item.id === id);
+      return user && user.email;
+    });
+    return usersArr.join(', ');
+  }
+
   filterByStatus(infoUnit, filterStatuses) {
     const infoUnitStatus = infoUnit.status;
     if (infoUnitStatus === 50 && !(infoUnit.category && infoUnit.refObjectId)) {

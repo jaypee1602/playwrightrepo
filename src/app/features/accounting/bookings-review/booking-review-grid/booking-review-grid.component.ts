@@ -38,7 +38,7 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
     this.dateType = group && group.type;
     if (this._journalEntries && this._journalEntries.length) {
       const creatorIds = group.journalEntries.map(entry => entry.createdBy);
-      this.userService.getUsersNamesArrayAsObservable(creatorIds)
+      this.userService.getUsersEmailsArrayAsObservable(creatorIds)
         .pipe(take(1))
         .subscribe(
           result => {

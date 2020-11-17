@@ -59,8 +59,8 @@ export class UserService {
     this.store.dispatch(UsersActions.UpsertUser({user}));
   }
 
-  getUsersNames(userIds: number[]) {
-    return this.users ? this.utilsService.getUsersNames(userIds, this.users) : '';
+  getUsersEmails(userIds: number[]) {
+    return this.users ? this.utilsService.getUsersEmails(userIds, this.users) : '';
   }
 
   getUsersAsObservable() {
@@ -76,12 +76,12 @@ export class UserService {
     );
   }
 
-  getUsersNamesArrayAsObservable(userIds: number[]) {
+  getUsersEmailsArrayAsObservable(userIds: number[]) {
     return this.user$.pipe(
       filter(users => !!users.length),
       map(users => userIds.map(id => {
           const user = users.find(item => item.id === id);
-          return user && user.username;
+          return user && user.email;
         })
       )
     );
