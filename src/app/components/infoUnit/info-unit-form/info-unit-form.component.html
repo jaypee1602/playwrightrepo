@@ -75,32 +75,49 @@
     [expanded]="partnerPanelState || isMultipleForm"
     (opened)="partnerPanelState = true"
     (closed)="partnerPanelState = false">
-    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()">
-      <mat-panel-title (click)="$event.stopPropagation()">
-        <h5>{{formGroup100.controls.category.value | partnerPanelName}}</h5>
-        <do-partners-select-container
-          class="partner-select"
-          [selectedId]="formGroup150.controls.partnerId.value"
-          [partnerType]="isCategoryOutgoing(formGroup100.controls.category.value) ? partnerType.debtor : partnerType.creditor"
-          (onSelect)="setPartner($event)"
-          [formGroup]="formGroup150">
-        </do-partners-select-container>
-        <div class="collapse-buttons">
-          <button
-            mat-icon-button
-            [disabled]="!formGroup150.controls.partnerId.value || !formGroup150.controls.partner"
-            (click)="partnerPanelState = true"
-            matTooltip="Bearbeiten">
-            <mat-icon>edit</mat-icon>
-          </button>
-          <button *ngIf="formGroup100.controls.category.value" mat-icon-button (click)="addNewPartner()" matTooltip="Neu hinzufügen">
-            <mat-icon>add</mat-icon>
-          </button>
-          <button *ngIf="!formGroup100.controls.category.value" mat-icon-button (click)="highlightRequiredFields()" matTooltip="Neu hinzufügen">
-            <mat-icon>add</mat-icon>
-          </button>
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="*" expandedHeight="40px">
+      <div class="panel-header-outer" (click)="$event.stopPropagation()">
+        <div class="panel-header-inner">
+          <mat-panel-title (click)="$event.stopPropagation()" class="const-title-height">
+            <h5>{{formGroup100.controls.category.value | partnerPanelName}}</h5>
+            <do-partners-select-container
+              class="partner-select"
+              [selectedId]="formGroup150.controls.partnerId.value"
+              [partnerType]="isCategoryOutgoing(formGroup100.controls.category.value) ? partnerType.debtor : partnerType.creditor"
+              (onSelect)="setPartner($event)"
+              [formGroup]="formGroup150">
+            </do-partners-select-container>
+            <div class="collapse-buttons">
+              <button
+                mat-icon-button
+                [disabled]="!formGroup150.controls.partnerId.value || !formGroup150.controls.partner"
+                (click)="partnerPanelState = true"
+                matTooltip="Bearbeiten">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button *ngIf="formGroup100.controls.category.value" mat-icon-button (click)="addNewPartner()" matTooltip="Neu hinzufügen">
+                <mat-icon>add</mat-icon>
+              </button>
+              <button *ngIf="!formGroup100.controls.category.value" mat-icon-button (click)="highlightRequiredFields()" matTooltip="Neu hinzufügen">
+                <mat-icon>add</mat-icon>
+              </button>
+            </div>
+          </mat-panel-title>
+          <div class="summary">
+            <div *ngIf="formPartner.controls.name.value" class="summary-item" matTooltip="Ansprechpartner">
+              <mat-icon>person</mat-icon>{{formPartner.controls.name.value}}
+            </div>
+            <div *ngIf="formPartner.controls.company.value" class="summary-item" matTooltip="Firma">
+              <mat-icon>apartment</mat-icon>{{formPartner.controls.company.value}}
+            </div>
+            <div *ngIf="formPartner.controls.phone1.value" class="summary-item" matTooltip="Telefonnummer">
+              <mat-icon>phone</mat-icon>{{formPartner.controls.phone1.value}}
+            </div>
+            <div *ngIf="formPartner.controls.email.value" class="summary-item" matTooltip="Email">
+              <mat-icon>email</mat-icon>{{formPartner.controls.email.value}}
+            </div>
+          </div>
         </div>
-
         <div *ngIf="!isMultipleForm" class="buttons-holder">
           <button
             *ngIf="_infoUnit.status < 150"
@@ -115,14 +132,7 @@
             Speichern
           </button>
         </div>
-
-<!--        <button-->
-<!--          *ngIf="!isMultipleForm"-->
-<!--          mat-raised-button (click)="proceed(150)" color="primary"-->
-<!--          [disabled]="formGroup100.invalid || _infoUnit.status >= 150 || checkValidation(formGroup150)">-->
-<!--          Weiter-->
-<!--        </button>-->
-      </mat-panel-title>
+      </div>
     </mat-expansion-panel-header>
     <do-partner-fields-container
       [formGroup]="formGroup150.controls.partner"

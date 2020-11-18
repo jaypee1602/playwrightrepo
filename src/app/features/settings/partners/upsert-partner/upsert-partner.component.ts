@@ -45,10 +45,7 @@ export class UpsertPartnerComponent implements OnInit {
   }
 
   setPartner(partner) {
-    this.formGroup.patchValue({
-      ...partner,
-      address: partner.address || {}
-    });
+    this.formGroup.patchValue(partner);
     this.formService.setPartnerBankConnections(partner, this.formGroup);
   }
 
