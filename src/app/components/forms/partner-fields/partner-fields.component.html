@@ -1,33 +1,27 @@
 <div *ngIf="_formGroup" [formGroup]="_formGroup" class="grid-sm">
   <div class="row">
     <mat-form-field class="full-width-field col-sm-6">
-      <input formControlName="name" matInput placeholder="Name*" class="input-name">
+      <input formControlName="name" matInput placeholder="Ansprechpartner*" class="input-name">
     </mat-form-field>
 
     <mat-form-field class="full-width-field col-sm-6">
-      <input formControlName="companyName" matInput placeholder="Firma">
+      <input formControlName="company" matInput placeholder="Firma">
     </mat-form-field>
 
     <mat-form-field class="full-width-field col-sm-6">
-      <input formControlName="taxId" matInput placeholder="Steuer-Id">
+      <input formControlName="phone1" matInput placeholder="Telefonnummer 1">
     </mat-form-field>
 
     <mat-form-field class="full-width-field col-sm-6">
-      <input formControlName="vatId" matInput placeholder="USt-Id">
-    </mat-form-field>
-  </div>
-
-  <div [formGroup]="_formGroup.controls.address" class="row">
-    <mat-form-field class="full-width-field col-sm-6">
-      <input formControlName="country" matInput placeholder="Land">
+      <input formControlName="phone2" matInput placeholder="Telefonnummer 2">
     </mat-form-field>
 
     <mat-form-field class="full-width-field col-sm-6">
-      <input formControlName="county" matInput placeholder="Bundesland">
+      <input formControlName="email" matInput placeholder="Email">
     </mat-form-field>
 
     <mat-form-field class="full-width-field col-sm-6">
-      <input formControlName="city" matInput placeholder="Stadt">
+      <input formControlName="street" matInput placeholder="Straße">
     </mat-form-field>
 
     <mat-form-field class="full-width-field col-sm-6">
@@ -35,42 +29,60 @@
     </mat-form-field>
 
     <mat-form-field class="full-width-field col-sm-6">
-      <input formControlName="addressLine1" matInput placeholder="Anschrift">
+      <input formControlName="city" matInput placeholder="Stadt">
     </mat-form-field>
 
     <mat-form-field class="full-width-field col-sm-6">
-      <input formControlName="addressLine2" matInput placeholder="Adresszusatz">
+      <input formControlName="vatId" matInput placeholder="USt-ID">
+    </mat-form-field>
+
+    <mat-form-field class="full-width-field col-sm-6">
+      <input formControlName="vatId2" matInput placeholder="USt-ID 2">
+    </mat-form-field>
+
+    <mat-form-field class="full-width-field col-sm-6">
+      <input formControlName="taxNo" matInput placeholder="Steuernummer">
+    </mat-form-field>
+
+    <mat-form-field class="full-width-field col-sm-6">
+      <input formControlName="notes" matInput placeholder="Bemerkungen">
     </mat-form-field>
   </div>
 
-  <ng-container *ngIf="_formGroup.controls.bankConnections">
-    <div class="row" formArrayName="bankConnections" *ngFor="let bankConnection of _formGroup.controls.bankConnections.controls; index as i">
-      <div [formGroupName]="i" class="col-sm-6 iban-col">
-        <mat-form-field class="iban-field">
-          <input formControlName="iban" matInput placeholder="IBAN" [value]="bankConnection.controls.iban.value">
-        </mat-form-field>
-        <mat-icon *ngIf="_formGroup.controls.bankConnections.controls.length > 1"
-                  (click)="removeIbanFormItem(i)" class="icon-btn remove-btn" matTooltip="Remove">
-          close
-        </mat-icon>
+  <div class="row">
+    <div class="col-sm-6" *ngIf="_formGroup.controls.bankConnections">
+      <div class="row" formArrayName="bankConnections" *ngFor="let bankConnection of _formGroup.controls.bankConnections.controls; index as i">
+        <div [formGroupName]="i" class="col-sm-12 iban-col">
+          <mat-form-field class="iban-field">
+            <input formControlName="iban" matInput placeholder="IBAN" [value]="bankConnection.controls.iban.value">
+          </mat-form-field>
+          <mat-icon *ngIf="_formGroup.controls.bankConnections.controls.length > 1"
+                    (click)="removeIbanFormItem(i)" class="icon-btn remove-btn" matTooltip="Remove">
+            close
+          </mat-icon>
+        </div>
       </div>
+
+      <div class="row" *ngIf="checkConnections(_formGroup.controls.bankConnections.value)">
+        <mat-form-field class="full-width-field col-sm-12">
+          <mat-label>Bevorzugte Bankverbindung</mat-label>
+          <mat-select [value]="_formGroup.controls.preferredIban.value" formControlName="preferredIban">
+            <mat-option *ngFor="let connection of filterConnections(_formGroup.controls.bankConnections.value)" [value]="connection.iban">
+              {{connection.iban}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <mat-icon (click)="addIbanFormItem()" class="icon-btn add-btn" matTooltip="Add IBAN">
+        add
+      </mat-icon>
     </div>
 
-    <div class="row" *ngIf="checkConnections(_formGroup.controls.bankConnections.value)">
-      <mat-form-field class="full-width-field col-sm-6">
-        <mat-label>Bevorzugte Bankverbindung</mat-label>
-        <mat-select [value]="_formGroup.controls.preferredIban.value" formControlName="preferredIban">
-          <mat-option *ngFor="let connection of filterConnections(_formGroup.controls.bankConnections.value)" [value]="connection.iban">
-            {{connection.iban}}
-          </mat-option>
-        </mat-select>
-      </mat-form-field>
+    <div class="col-sm-6 col-text-field" *ngIf="_formGroup.controls.bookingAccountId.value">
+      <span class="fake-label">Booking account number: </span> {{_formGroup.controls.bookingAccountId.value}}
     </div>
-
-    <mat-icon (click)="addIbanFormItem()" class="icon-btn add-btn" matTooltip="Add IBAN">
-      add
-    </mat-icon>
-  </ng-container>
+  </div>
 </div>
 
 <div class="error-msg" *ngIf="isNameExist">

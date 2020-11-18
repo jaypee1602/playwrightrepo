@@ -200,6 +200,10 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     return this.formGroupDetailsDates.get('accounting') as FormGroup;
   }
 
+  get formPartner() {
+    return this.formGroup150.get('partner') as FormGroup;
+  }
+
   private detectCommonRefObjects(iuArray: InformationUnit[] = []) {
     return iuArray.reduce((acc, item) => {
       return acc > -1 && acc === item.refObjectId ? acc :  null;
@@ -405,10 +409,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   setPartner(partner) {
     if (partner) {
       const partnerForm = this.formGroup150.controls.partner as FormGroup;
-      partnerForm.patchValue({
-        ...partner,
-        address: partner.address || {}
-      });
+      partnerForm.patchValue(partner);
       this.formService.setPartnerBankConnections(partner, partnerForm);
     }
   }

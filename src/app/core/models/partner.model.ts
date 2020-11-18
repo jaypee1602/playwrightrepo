@@ -1,14 +1,20 @@
-import {Address} from './refObject.model';
-
 export interface Partner {
   id?: number;
   type?: PartnerType.creditor | PartnerType.debtor;
   name?: string;
-  companyName?: string;
+  company?: string;
+  email?: string;
+  phone1?: string;
+  phone2?: string;
+  city?: string;
+  street?: string;
+  zip?: string;
+  taxNo?: string;
   vatId?: string;
+  vatId2?: string;
   taxId?: string;
+  notes?: string;
   bookingAccountId?: number;
-  address?: Address;
   bankConnections?: BankConnection[];
 }
 
@@ -34,14 +40,6 @@ export function generateMockPartners() {
       companyName: null,
       vatId: null,
       taxId: null,
-      address: {
-        addressLine1: null,
-        addressLine2: null,
-        city: null,
-        zip: null,
-        county: null,
-        country: null
-      },
       bankConnections: [],
       id: 10003
     },
@@ -53,14 +51,6 @@ export function generateMockPartners() {
       companyName: null,
       vatId: null,
       taxId: null,
-      address: {
-        addressLine1: null,
-        addressLine2: null,
-        city: null,
-        zip: null,
-        county: null,
-        country: null
-      },
       bankConnections: [],
       id: 10004
     }
@@ -76,14 +66,6 @@ export function generateMockPartner() {
     companyName: null,
     vatId: null,
     taxId: null,
-    address: {
-      addressLine1: null,
-      addressLine2: null,
-      city: null,
-      zip: null,
-      county: null,
-      country: null
-    },
     bankConnections: [],
     id: 10003
   };

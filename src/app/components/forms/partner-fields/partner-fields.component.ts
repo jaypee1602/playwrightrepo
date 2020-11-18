@@ -19,7 +19,7 @@ export class PartnerFieldsComponent implements OnInit, OnDestroy {
   @Input() set formGroup(formGroup: FormGroup) {
     this._formGroup = formGroup;
     this.setPreferredIban(formGroup);
-  };
+  }
 
   constructor(private fb: FormBuilder) {
   }

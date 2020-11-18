@@ -10,7 +10,7 @@ import {Partner} from '@app/core/models';
 export class PartnersGridComponent implements OnInit {
 
   dataSource: any;
-  displayedColumns = ['name', 'companyName', 'country', 'editColumn', 'deleteColumn'];;
+  displayedColumns = ['name', 'company', 'email', 'editColumn', 'deleteColumn'];;
   selectedRowIndex = -1;
 
   @Input() set partners(partners) {
