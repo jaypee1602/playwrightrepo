@@ -1,15 +1,11 @@
-import { PartnerService } from './../../../core/services/partner.service';
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
 import {MatTableDataSource} from '@angular/material';
 import {Subject, Subscription} from 'rxjs';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
 import {MatSort} from '@angular/material/sort';
-import {getRefObjectsAll} from '@app/core/entities';
-import {UtilsService, UserService} from '@app/core/services';
-import {InformationUnit, Partner, RefObject, PartnerType} from '@app/core/models';
-import {CATEGORIES_LABELS, TASK_STATUSES, FilterSelectNames, FilterNames} from '@app/constants';
+import {UtilsService} from '@app/core/services';
+import {InformationUnit, PartnerType} from '@app/core/models';
+import {TASK_STATUSES, FilterSelectNames, FilterNames} from '@app/constants';
 import {animate, state, style, transition, trigger} from '@angular/animations';
 import {ActivatedRoute} from '@angular/router';
 
@@ -36,8 +32,6 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   _isPaused = false;
   _isExpanded = false;
   _isPreview = true;
-  refObjects: RefObject[] = [];
-  partners: Partner[] = [];
   selectedRowIndexes = [];
   filterSelectNames = FilterSelectNames;
   openChanges: Subject<any> = new Subject();
@@ -137,18 +131,8 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
 
   constructor(
     private readonly route: ActivatedRoute,
-    private readonly utilsService: UtilsService,
-    private readonly store: Store<State>,
-    private readonly userService: UserService,
-    private readonly partnerService: PartnerService,
+    private readonly utilsService: UtilsService
   ) {
-    const partnersSubscription = this.partnerService.partners$.subscribe(partners => {
-      this.partners = partners;
-    });
-    const refObjectsSubscription = this.store.select(getRefObjectsAll).subscribe(refObjects => {
-      this.refObjects = refObjects;
-    });
-    this.subscription.add(partnersSubscription).add(refObjectsSubscription);
   }
 
   ngOnInit() {
@@ -220,26 +204,6 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     this.subscription.add(routeSubscription);
   }
 
-  getIconName(category, refObjectId, status) {
-    return this.utilsService.getIconName(category, refObjectId, this.refObjects, status);
-  }
-
-  getRefObjectName(id) {
-    return this.utilsService.getRefObjectName(id, this.refObjects);
-  }
-
-  getPartnerName(id) {
-    return this.utilsService.getPartnerName(id, this.partners);
-  }
-
-  getCategoryLabel(category) {
-    return CATEGORIES_LABELS[category] || '';
-  }
-
-  getUsersNames(userIds) {
-    return this.userService.getUsersNamesAsObservable(userIds);
-  }
-
   /** Whether the number of selected elements matches the total number of rows. */
   isAllSelected() {
     if (!this.dataSource) {
@@ -272,9 +236,6 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   toggle(row) {
     this.selection.toggle(row);
     this.emitInfoUnits();
-  }
-
-  deleteInfoUnit(infoUnit) {
   }
 
   emitInfoUnits() {

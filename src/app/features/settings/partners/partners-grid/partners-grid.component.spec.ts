@@ -38,7 +38,6 @@ describe('PartnersGridComponent', () => {
 
     spectator.setInput('partners', null);
 
-    expect(component.displayedColumns).toBeUndefined();
     expect(component.dataSource).toBeUndefined();
   });
 });

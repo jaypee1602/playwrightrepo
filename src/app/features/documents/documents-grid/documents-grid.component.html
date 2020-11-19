@@ -21,10 +21,7 @@
       </th>
       <td mat-cell *matCellDef="let element">
       <span class="status-img">
-        <ng-container *ngIf="getIconName(element?.category, element?.refObjectId, element?.status); else placeholder">
-          <img src="assets/images/icons/status/{{getIconName(element?.category, element?.refObjectId, element?.status)}}.svg">
-        </ng-container>
-        <ng-template #placeholder><img src="assets/images/icons/status/status_00.svg"></ng-template>
+        <img src="assets/images/icons/status/{{element?.refObjectId | statusIconName : element?.category : element?.status | async}}.svg" alt="Status Image">
       </span>
       </td>
     </ng-container>
@@ -110,7 +107,7 @@
         </div>
       </th>
       <td mat-cell *matCellDef="let element">
-        {{getPartnerName(element?.partnerId)}}
+        {{element?.partnerId | partnerName | async}}
       </td>
     </ng-container>
 
@@ -135,7 +132,7 @@
           </do-categories-select-container>
         </div>
       </th>
-      <td mat-cell *matCellDef="let element">{{getCategoryLabel(element?.category)}}</td>
+      <td mat-cell *matCellDef="let element">{{element?.category | categoryName}}</td>
     </ng-container>
 
     <!-- RefObject Column -->
@@ -159,7 +156,7 @@
           </do-ref-object-select-container>
         </div>
       </th>
-      <td mat-cell *matCellDef="let element">{{getRefObjectName(element?.refObjectId)}}</td>
+      <td mat-cell *matCellDef="let element">{{element?.refObjectId | refObjectName | async}}</td>
     </ng-container>
 
     <!-- Users Column -->
@@ -182,7 +179,7 @@
           </do-users-select-container>
         </div>
       </th>
-      <td mat-cell *matCellDef="let element">{{getUsersNames(element?.processingUserIds) | async}}</td>
+      <td mat-cell *matCellDef="let element">{{element?.processingUserIds | usersNamesPipe}}</td>
     </ng-container>
 
     <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>

@@ -27,8 +27,7 @@
             class="table-component"
             *ngIf="!(isPaymentsLoading$ | async)"
             [filter]="filterPaymentsValues"
-            [payments]="paymentsList$ | async"
-            [refObjects]="refObjects$ | async">
+            [payments]="paymentsList$ | async">
           </do-bank-account-payments-grid>
         </div>
         <mat-spinner *ngIf="isPaymentsLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>

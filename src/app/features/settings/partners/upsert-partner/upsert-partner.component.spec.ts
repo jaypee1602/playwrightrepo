@@ -16,14 +16,6 @@ const formGroup: FormGroup = fb.group({
   companyName: [null],
   vatId: [null],
   taxId: [null],
-  address: fb.group({
-    addressLine1: [null],
-    addressLine2: [null],
-    city: [null],
-    zip: [null],
-    county: [null],
-    country: [null]
-  }),
 });
 
 describe('UpsertPartnerComponent', () => {

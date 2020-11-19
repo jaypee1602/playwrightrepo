@@ -27,10 +27,4 @@ export class PositionsGridComponent implements OnInit {
 
   ngOnInit() { }
 
-  getAccountName(id) {
-    if (id && this.accountsList && this.accountsList.length) {
-      const account = this.accountsList.find(item => item.id === id);
-      return account && account.name;
-    }
-  }
 }

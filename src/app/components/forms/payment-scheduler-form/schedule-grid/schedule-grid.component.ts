@@ -114,10 +114,6 @@ export class ScheduleGridComponent implements OnInit {
     this.detectChanges(schedule);
   }
 
-  stringToDayFormatter(date: string): string {
-    return this.utilsService.stringToDateOfTheWeek(date);
-  }
-
   deleteEntry(entry: PaymentSchedule) {
     this.deleteScheduleItem.emit(entry);
   }

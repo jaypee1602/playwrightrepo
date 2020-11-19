@@ -121,10 +121,6 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
     this.formData.push(this.refObjectFormItem);
   }
 
-  getName(refObject) {
-    return refObject.name || (refObject.firstName + ' ' + (refObject.lastName ? refObject.lastName : ''));
-  }
-
   selectRefObjectType(nodeType, index) {
     this.setValidators(nodeType, index);
   }
@@ -261,7 +257,7 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
   getNodes(refObject) {
     return ({
       id: `${refObject.id}`,
-      label: refObject.name || `${refObject.firstName} ${refObject.lastName ? refObject.lastName : ''}`,
+      label: refObject.name || `${refObject.firstName}${refObject.lastName ? ' ' + refObject.lastName : ''}`,
       type: refObject.nodeType
     });
   }

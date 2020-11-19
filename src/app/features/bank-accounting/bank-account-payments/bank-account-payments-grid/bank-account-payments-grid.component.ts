@@ -1,7 +1,6 @@
 import {Component, Input, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {MatSort, MatTableDataSource} from '@angular/material';
-import {Payment, RefObject} from '@app/core/models';
-import {UtilsService} from '@app/core/services';
+import {Payment} from '@app/core/models';
 import {Subscription} from 'rxjs';
 
 @Component({
@@ -15,8 +14,6 @@ export class BankAccountPaymentsGridComponent implements OnInit, OnDestroy {
   displayedColumns = ['type', 'id', 'submitted', 'amount', 'requestDate', 'executionDate', 'updated', 'refObjectId', 'status'];
 
   private subscription: Subscription = new Subscription();
-
-  @Input() refObjects: RefObject[];
 
   @Input() set payments(payments: Payment[]) {
     this.initTable(payments);
@@ -35,7 +32,6 @@ export class BankAccountPaymentsGridComponent implements OnInit, OnDestroy {
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor(
-    private utilsService: UtilsService,
   ) {
   }
 
@@ -49,10 +45,6 @@ export class BankAccountPaymentsGridComponent implements OnInit, OnDestroy {
         payment.finApiBankAccount.refObjectId && payment.finApiBankAccount.refObjectId === filter.refObjectId;
     };
     this.dataSource.sort = this.sort;
-  }
-
-  getRefObjectName(id) {
-    return this.utilsService.getRefObjectName(id, this.refObjects);
   }
 
   ngOnDestroy() {

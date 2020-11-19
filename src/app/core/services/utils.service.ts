@@ -203,8 +203,7 @@ export class UtilsService {
   getRefObjectName(id, refObjects) {
     if (id) {
       const refObject = refObjects && refObjects.find(item => item.id === id);
-      return refObject ?
-        refObject.name ? refObject.name : refObject.firstName + ' ' + (refObject.lastName ? refObject.lastName : '') : null;
+      return refObject ? refObject.name || `${refObject.firstName}${refObject.lastName ? ' ' + refObject.lastName : ''}` : null;
     }
   }
 
@@ -219,6 +218,14 @@ export class UtilsService {
     const usersArr = ids.map(id => {
       const user = users.find(item => item.id === id);
       return user && user.username;
+    });
+    return usersArr.join(', ');
+  }
+
+  getUsersEmails(ids, users): string {
+    const usersArr = ids.map(id => {
+      const user = users.find(item => item.id === id);
+      return user && user.email;
     });
     return usersArr.join(', ');
   }
@@ -296,7 +303,7 @@ export class UtilsService {
     if (categoryType && refObjectType && statusType) {
       return `${categoryType}_${refObjectType}_${statusType}`;
     } else {
-      return null;
+      return 'status_00';
     }
   }
 

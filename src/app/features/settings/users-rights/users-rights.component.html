@@ -100,7 +100,7 @@
                 placeholder="+ User"
                 secondaryPlaceholder="Add users"
                 [identifyBy]="'id'"
-                [displayBy]="'username'"
+                [displayBy]="'email'"
                 [ngModel]="formattedUsersRights.refObjectRights[selectedRefObjectId] &&
                 formattedUsersRights.refObjectRights[selectedRefObjectId][permission.id]"
                 (ngModelChange)="onPermissionChange($event, permission.id, 'refObjectRights')"
@@ -109,7 +109,7 @@
                 <tag-input-dropdown
                   [focusFirstElement]="true"
                   [identifyBy]="'id'"
-                  [displayBy]="'username'"
+                  [displayBy]="'email'"
                   [showDropdownIfEmpty]="showDropdowns"
                   [autocompleteItems]="users"
                 >
@@ -146,7 +146,7 @@
                 placeholder="+ User"
                 secondaryPlaceholder="Add users"
                 [identifyBy]="'id'"
-                [displayBy]="'username'"
+                [displayBy]="'email'"
                 [ngModel]="formattedUsersRights.paymentAccountRights[selectedPaymentAccountId] &&
                   formattedUsersRights.paymentAccountRights[selectedPaymentAccountId][permission.id]"
                 (ngModelChange)="onPermissionChange($event, permission.id, 'paymentAccountRights')"
@@ -154,7 +154,7 @@
                 [disable]="!(selectedPaymentAccountId)">
                 <tag-input-dropdown
                   [identifyBy]="'id'"
-                  [displayBy]="'username'"
+                  [displayBy]="'email'"
                   [showDropdownIfEmpty]="true"
                   [autocompleteItems]="users"
                 >

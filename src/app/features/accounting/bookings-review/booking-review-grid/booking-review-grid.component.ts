@@ -7,7 +7,7 @@ import {Dictionary} from '@ngrx/entity';
 import {take} from 'rxjs/operators';
 import {Subscription} from 'rxjs';
 import {UtilsService, UserService} from '@app/core/services';
-import {JournalEntry, JournalEntryStatus, RefObject, DateTypes, Partner} from '@app/core/models';
+import {JournalEntry, JournalEntryStatus, DateTypes} from '@app/core/models';
 
 
 interface GroupBy {
@@ -33,15 +33,12 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
 
   private subscription: Subscription = new Subscription();
 
-  @Input() refObjects: RefObject[];
-  @Input() partners: Partner[];
-
   @Input() set journalEntries(group: {date: string, journalEntries: JournalEntry[], type: DateTypes}) {
     this._journalEntries = group && group.journalEntries;
     this.dateType = group && group.type;
     if (this._journalEntries && this._journalEntries.length) {
       const creatorIds = group.journalEntries.map(entry => entry.createdBy);
-      this.userService.getUsersNamesArrayAsObservable(creatorIds)
+      this.userService.getUsersEmailsArrayAsObservable(creatorIds)
         .pipe(take(1))
         .subscribe(
           result => {
@@ -109,10 +106,6 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
     this.onSelectForPreview.emit(journalEntry);
   }
 
-  getRefObjectName(id) {
-    return this.utilsService.getRefObjectName(id, this.refObjects);
-  }
-
   update(journalEntry: JournalEntry) {
     this.onSelectForUpdate.emit(journalEntry);
   }
@@ -123,10 +116,6 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
 
   getInfoUnit(id) {
     return this.store.select(getInfoUnitById, id);
-  }
-
-  getPartnerName(id) {
-    return this.utilsService.getPartnerName(id, this.partners);
   }
 
   isGroup(item) {

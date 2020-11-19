@@ -20,7 +20,7 @@
         <mat-label>Nutzerrechte übernehmen von</mat-label>
         <mat-select formControlName="copyRightsFromUserWithId">
           <mat-option>Keine Auswahl</mat-option>
-          <mat-option *ngFor="let user of filteredUsers" [value]="user.id">{{user.username}}</mat-option>
+          <mat-option *ngFor="let user of filteredUsers" [value]="user.id">{{user.email}}</mat-option>
         </mat-select>
         <mat-spinner *ngIf="isLoadingUsers" [diameter]="25" class="spinner"></mat-spinner>
       </mat-form-field>

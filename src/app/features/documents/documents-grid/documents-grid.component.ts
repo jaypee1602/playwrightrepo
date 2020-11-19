@@ -1,12 +1,11 @@
-import { PartnerService } from './../../../core/services/partner.service';
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
-import {Partner, RefObject, PartnerType, InformationUnit} from '@app/core/models';
+import {PartnerType, InformationUnit} from '@app/core/models';
 import {Subject} from 'rxjs';
 import {MatSort, MatTableDataSource} from '@angular/material';
-import {UtilsService, UserService} from '@app/core/services';
+import {UtilsService} from '@app/core/services';
 import {FormControl, FormGroup} from '@angular/forms';
-import {CATEGORIES_LABELS, FilterSelectNames, FilterNames} from '@app/constants';
+import {FilterSelectNames, FilterNames} from '@app/constants';
 
 @Component({
   selector: 'do-documents-grid',
@@ -18,7 +17,6 @@ export class DocumentsGridComponent implements OnInit {
   dataSource: any;
   displayedColumns = ['status', 'previewColumn', 'created', 'partnerId', 'category', 'refObjectId', 'userIds'];
   selection = new SelectionModel<any>(true, []);
-  partners: Partner[] = [];
   filterSelectNames = FilterSelectNames;
   partnerType = PartnerType;
   openChanges: Subject<any> = new Subject();
@@ -38,8 +36,6 @@ export class DocumentsGridComponent implements OnInit {
     fromDate: new FormControl(),
     toDate: new FormControl(),
   });
-
-  @Input() refObjects: RefObject[];
 
   @Input() set informationUnits(informationUnits) {
     if (informationUnits) {
@@ -61,9 +57,7 @@ export class DocumentsGridComponent implements OnInit {
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor(
-    private readonly utilsService: UtilsService,
-    private readonly userService: UserService,
-    private readonly partnerService: PartnerService,
+    private readonly utilsService: UtilsService
   ) {
   }
 
@@ -91,26 +85,6 @@ export class DocumentsGridComponent implements OnInit {
     };
     this.dataSource.sort = this.sort;
     this.dataSource.filter = this.filterValues;
-  }
-
-  getIconName(category, refObjectId, status) {
-    return this.utilsService.getIconName(category, refObjectId, this.refObjects, status);
-  }
-
-  getRefObjectName(id) {
-    return this.utilsService.getRefObjectName(id, this.refObjects);
-  }
-
-  getPartnerName(id) {
-    return this.partnerService.getPartnerName(id);
-  }
-
-  getCategoryLabel(category) {
-    return CATEGORIES_LABELS[category] || '';
-  }
-
-  getUsersNames(userIds) {
-    return this.userService.getUsersNamesAsObservable(userIds);
   }
 
   handleFilter(filterValue, filterName) {

@@ -104,18 +104,18 @@ export class FormService {
     return this.fb.group({
       id: [null],
       name: [null, Validators.required],
-      companyName: [null],
+      company: [null],
+      email: [null],
+      phone1: [null],
+      phone2: [null],
+      city: [null],
+      zip: [null],
+      street: [null],
+      taxNo: [null],
       vatId: [null],
-      taxId: [null],
+      vatId2: [null],
+      notes: [null],
       bookingAccountId: [null],
-      address: this.fb.group({
-        addressLine1: [null],
-        addressLine2: [null],
-        city: [null],
-        zip: [null],
-        county: [null],
-        country: [null]
-      }),
       preferredIban: [null],  // added custom control to handle preferred IBAN value
       bankConnections: this.fb.array([
         this.bankConnectionFormItem

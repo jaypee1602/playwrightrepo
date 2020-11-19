@@ -4,6 +4,7 @@ import {PartnersWidgetComponent} from './partners-widget.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
+import {SharedTestModule} from '@app/shared/shared.module';
 
 describe('PartnersWidgetComponent', () => {
   let component: PartnersWidgetComponent;
@@ -13,6 +14,7 @@ describe('PartnersWidgetComponent', () => {
     TestBed.configureTestingModule({
       declarations: [PartnersWidgetComponent],
       imports: [
+        SharedTestModule.forRoot(),
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         CardViewModule
       ]
