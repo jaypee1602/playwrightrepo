@@ -33,6 +33,7 @@ export class CostCentersGridComponent implements OnInit {
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource.sort = this.sort;
   }
 
   onSelectCostCenter(costCenter) {

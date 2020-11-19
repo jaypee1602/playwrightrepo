@@ -1,0 +1,34 @@
+import { JournalEntriesExportModule } from './journal-entries-export.module';
+import { JournalEntriesExportComponent } from './journal-entries-export.component';
+
+import {StoreModule} from '@ngrx/store';
+import * as fromStore from '@app/core/store';
+
+import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
+
+describe('JournalEntriesExportComponent', () => {
+  const createComponent = createComponentFactory({
+    component: JournalEntriesExportComponent,
+    imports: [
+      JournalEntriesExportModule,
+      SharedTestModule.forRoot(),
+      TranslateModule.forRoot(),
+      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
+    ],
+    declareComponent: false,
+  });
+
+  let spectator: Spectator<JournalEntriesExportComponent>;
+
+  beforeEach(() => spectator = createComponent({
+    props: { }
+  }));
+
+  it('should create the app', () => {
+    const app = spectator.component;
+    expect(app).toBeTruthy();
+  });
+
+});

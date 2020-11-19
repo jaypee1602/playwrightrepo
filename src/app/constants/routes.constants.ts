@@ -20,4 +20,5 @@ export const routesList = {
   costCenters: 'cost-centers',
   bankAccountPayments: 'bank-account-payments',
   bookingsReview: 'bookings-review',
+  journalEntriesExport: 'journal-entries-export',
 };

@@ -1,3 +1,4 @@
+import { UtilsService } from './../../services/utils.service';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {catchError, map, mergeMap, switchMap} from 'rxjs/operators';
@@ -7,6 +8,48 @@ import {JournalEntriesActions} from './journalEntries.actions';
 
 @Injectable()
 export class JournalEntriesEffects {
+
+  createExportContainer$ = createEffect(() => this.actions$.pipe(
+    ofType(JournalEntriesActions.CreateNewExportContainer),
+    mergeMap(({ refObjectId, yearMonth }) => this.apiService.createJournalEntryExportContainer(refObjectId, yearMonth)
+    .pipe(
+      map(journalEntryContainer => JournalEntriesActions.CreateNewExportContainerSuccess({journalEntryContainer})),
+      catchError(error => of(JournalEntriesActions.CreateNewExportContainerFail({error})))
+    ))
+  ));
+
+  getExportContainerCsv$ = createEffect(() => this.actions$.pipe(
+    ofType(JournalEntriesActions.CreateNewExportContainerSuccess, JournalEntriesActions.SaveExportContainerCsv),
+    mergeMap(({ journalEntryContainer }) =>
+      this.apiService.getJournalEntryExportCsvString(journalEntryContainer.refObjectId, journalEntryContainer.id)
+    .pipe(
+      map(csv => {
+        return JournalEntriesActions.GetExportContainerCsvSuccess({csv, journalEntryContainer})}
+      ),
+      catchError(error => of(JournalEntriesActions.GetExportContainerCsvFail({error})))
+    ))
+  ));
+
+  saveCsvAsFile$ = createEffect(() => this.actions$.pipe(
+    ofType(JournalEntriesActions.GetExportContainerCsvSuccess),
+    mergeMap(({ csv, journalEntryContainer }) =>
+      this.utilsService.saveStringAsFile(csv, `${journalEntryContainer.refObjectId}_${journalEntryContainer.dateExported}.csv`)
+    .pipe(
+      map(data => {
+        return JournalEntriesActions.SaveExportContainerCsvSuccess({})}
+      ),
+      catchError(error => of(JournalEntriesActions.SaveExportContainerCsvFail({error})))
+    ))
+  ));
+
+  loadExportContainers$ = createEffect(() => this.actions$.pipe(
+    ofType(JournalEntriesActions.LoadExportContainers),
+    mergeMap(({ refObjectId }) => this.apiService.getJournalEntryExportContainers(refObjectId)
+    .pipe(
+      map(journalEntryContainers => JournalEntriesActions.LoadExportContainersSuccess({journalEntryContainers})),
+      catchError(error => of(JournalEntriesActions.LoadExportContainersFail({error})))
+    ))
+  ));
 
   loadJournalEntries$ = createEffect(() => this.actions$.pipe(
     ofType(JournalEntriesActions.JournalEntriesLoad),
@@ -34,7 +77,8 @@ export class JournalEntriesEffects {
 
   constructor(
     private actions$: Actions,
-    private apiService: ApiService
+    private apiService: ApiService,
+    private utilsService: UtilsService
   ) {
   }
 
