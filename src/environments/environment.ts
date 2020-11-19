@@ -17,6 +17,7 @@ export const environment = {
     userRightsApi: `${apiUrl}/userRights`,
     workspaceApi: `${apiUrl}/workspace`,
     informationUnitsApi: `${apiUrl}/informationUnits`,
+    journalEntryExportContainers: `${apiUrl}/journalEntryExportContainers`,
     filesApi: `${apiUrl}/files`,
     refObjectsApi: `${apiUrl}/referenceObjects`,
     banksApi: `${apiUrl}/banks`,

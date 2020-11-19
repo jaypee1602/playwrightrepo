@@ -1,3 +1,4 @@
+import { JournalEntryExportContainer } from './../../models/exportContainer.model';
 import {Action, createReducer, on} from '@ngrx/store';
 import {EntityState, createEntityAdapter, EntityAdapter} from '@ngrx/entity';
 import {JournalEntry} from '@app/core/models';
@@ -8,10 +9,14 @@ import * as AccountingActions from '@app/features/accounting/accounting.actions'
 
 export interface JournalEntriesState extends EntityState<JournalEntry> {
   isLoading: boolean;
+  exportContainersIsLoading: boolean;
+  exportContainers: JournalEntryExportContainer[];
 }
 export const adapter: EntityAdapter<JournalEntry> = createEntityAdapter<JournalEntry>();
 export const initialState: JournalEntriesState = adapter.getInitialState({
-  isLoading: false
+  isLoading: false,
+  exportContainersIsLoading: false,
+  exportContainers: null
 });
 
 const reducer = createReducer(
@@ -33,6 +38,22 @@ const reducer = createReducer(
   on(JournalEntriesActions.UpdateJournalEntriesSuccess, (state, {journalEntries}) =>
     adapter.upsertMany(journalEntries, {...state})
   ),
+  on(JournalEntriesActions.CreateNewExportContainer, state => ({...state, exportContainersIsLoading: true})),
+  on(JournalEntriesActions.LoadExportContainers, state => ({...state, exportContainers: [], exportContainersIsLoading: true})),
+  on(JournalEntriesActions.CreateNewExportContainerSuccess, (state, {journalEntryContainer}) =>
+    ({...state,
+      exportContainers: state.exportContainers
+        ? [...state.exportContainers, journalEntryContainer]
+        : [journalEntryContainer],
+      exportContainersIsLoading: false
+    })),
+  on(JournalEntriesActions.LoadExportContainersSuccess, (state, {journalEntryContainers}) =>
+    ({...state, exportContainers: journalEntryContainers, exportContainersIsLoading: false})),
+  on(JournalEntriesActions.LoadExportContainersFail, JournalEntriesActions.CreateNewExportContainer,
+    state => ({...state, exportContainersIsLoading: false})),
+  on(JournalEntriesActions.LoadExportContainersSuccess, (state, {journalEntryContainers}) =>
+    ({...state, journalEntryContainers, exportContainersIsLoading: false})),
+
 );
 
 export function JournalEntriesReducer(state: JournalEntriesState, action: Action) {

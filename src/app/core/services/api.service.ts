@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {HttpClient, HttpParams} from '@angular/common/http';
+import {HttpClient, HttpHeaders, HttpParams} from '@angular/common/http';
 import {combineLatest, Observable, zip} from 'rxjs';
 import {map} from 'rxjs/operators';
 import {environment} from '../../../environments/environment';
@@ -23,6 +23,7 @@ import {
   Payment,
   TotalsDescriptor,
   AccountTotalsDescriptor,
+  JournalEntryExportContainer,
   PaymentAccount
 } from '@app/core/models';
 import {StoreService} from '@app/core/services/store.service';
@@ -183,6 +184,32 @@ export class ApiService {
     }
     return this.http.get(`${environment.api.refObjectsApi}/${refObjectId}/accounts/amounts`, {params})
       .pipe(map((data: { amountCalculations: AccountTotalsDescriptor[] }) => ({refObjectId, amountCalculations: data.amountCalculations})));
+  }
+
+  getJournalEntryExportCsvString(refObjectId: number, exportContainerId: number): Observable<string> {
+    const params = new HttpParams().set('refObjectId', refObjectId + '');
+    const headers = new HttpHeaders().set('Content-Type', 'text/plain; charset=utf-8');
+    return this.http.get<string>(
+      `${environment.api.journalEntryExportContainers}/download/${exportContainerId}`,
+      {params, headers, responseType: 'text' as 'json'}
+    );
+  }
+
+  getJournalEntryExportContainers(refObjectId: number) {
+    let params = new HttpParams();
+    params = params.set('refObjectId', refObjectId + '');
+
+    return this.http.get<{exportContainers: JournalEntryExportContainer[]}>(environment.api.journalEntryExportContainers, {params})
+      .pipe(map((data: { exportContainers: JournalEntryExportContainer[] }) => data.exportContainers));
+  }
+
+  createJournalEntryExportContainer(refObjectId: number, yearMonth: string) {
+    const params = new HttpParams()
+      .set('refObjectId', refObjectId + '')
+      .set('yearMonth', yearMonth);
+
+    return this.http.post<{ exportContainer: JournalEntryExportContainer }>(environment.api.journalEntryExportContainers, null, {params})
+      .pipe(map((data: { exportContainer: JournalEntryExportContainer }) => data.exportContainer));
   }
 
   updateBatchUsersRights(usersRights: UserRights[]): Observable<UserRights[]> {

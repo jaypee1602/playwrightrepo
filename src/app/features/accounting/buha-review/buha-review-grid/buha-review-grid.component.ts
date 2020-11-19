@@ -86,6 +86,7 @@ export class BuhaReviewGridComponent implements OnInit {
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource.sort = this.sort;
   }
 
 }
