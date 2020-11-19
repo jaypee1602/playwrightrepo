@@ -213,3 +213,5 @@ export const getJournalEntriesState = createSelector(getEntityState, (state: Ent
 
 export const getJournalEntriesAll = createSelector(getJournalEntriesState, JournalEntriesSelectors.selectAll);
 export const getJournalEntriesIsLoading = createSelector(getJournalEntriesState, state => state.isLoading);
+export const getJournalEntriesExportContainersIsLoading = createSelector(getJournalEntriesState, state => state.exportContainersIsLoading);
+export const getJournalEntriesExportContainers = createSelector(getJournalEntriesState, state => state.exportContainers);

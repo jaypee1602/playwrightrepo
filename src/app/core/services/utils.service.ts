@@ -1,7 +1,9 @@
+import { Observable, from } from 'rxjs';
 import {Injectable} from '@angular/core';
 import moment, { Moment } from 'moment';
 import {CATEGORIES_LABELS} from '@app/constants';
 import {CallbackData, Categories} from '@app/core/models';
+import { saveAs } from 'file-saver';
 
 @Injectable({
   providedIn: 'root'
@@ -60,6 +62,17 @@ export class UtilsService {
   }
 
   /**
+   * Download provided string as a file
+   */
+  saveStringAsFile(str: string, fileName: string): Observable<any> {
+    return from(new Promise(resolve => {
+      const blob = new Blob([str], {type: 'text/plain;charset=utf-8'});
+      saveAs(blob, fileName);
+      resolve(true);
+    }));
+  }
+
+  /**
    * Provide number representation of value limited to 2 decimals
    * @@param value - number to limit
    */
@@ -96,6 +109,14 @@ export class UtilsService {
    */
   dateToString(date: Date): string {
     return moment(date).format('YYYY-MM-DD');
+  }
+
+  /**
+   * Converts a date to 'YYYY-MM' format
+   * @param date - Date object
+   */
+  dateToStringOfYearAndMonth(date: Date): string {
+    return moment(date).format('YYYY-MM');
   }
 
   /**

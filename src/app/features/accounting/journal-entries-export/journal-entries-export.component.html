@@ -1,0 +1,56 @@
+<div class="column-head" >
+  <h4 translate>views.exportJournalEntry.title</h4>
+</div>
+<div class="column-body has-table">
+  <div class="row">
+    <div class="col-sm-4">
+      <do-ref-object-select-container
+        [isEmptyValue]="true"
+        (onSelectRefObject)="onSelectRefObject($event)">
+      </do-ref-object-select-container>
+    </div>
+    <div class="col-sm-4">
+      <mat-form-field class="date-field">
+        <mat-label translate>views.exportJournalEntry.dateLabel</mat-label>
+        <input
+          matInput
+          doMaskDate
+          [noDays]="true"
+          [(ngModel)]="selectedMonth"
+          [matDatepicker]="fromDate"
+          [max]="now"
+          placeholder="mm.yyyy"
+        >
+        <mat-datepicker-toggle matSuffix [for]="fromDate"></mat-datepicker-toggle>
+        <mat-datepicker
+          #fromDate
+          startView="multi-year"
+          (monthSelected)="onMonthSelect($event, fromDate)">
+        </mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-4">
+      <button
+        class="button-ml"
+        mat-raised-button
+        color="primary"
+        [disabled]="!selectedMonth || !selectedRefObjectId"
+        (click)="export()"
+      >
+        <span translate>views.exportJournalEntry.exportButtonLabel</span>
+      </button>
+  </div>
+  </div>
+
+  <do-journal-entries-export-containers-grid
+    *ngIf="selectedRefObjectId"
+    (download)="handleDownload($event)"
+    [journalEntries]="journalEntries"
+    [accounts]="accounts"
+    [exportContainers]="journalEntryExportService.exportContainers$ | async"
+  >
+  </do-journal-entries-export-containers-grid>
+
+</div>
+

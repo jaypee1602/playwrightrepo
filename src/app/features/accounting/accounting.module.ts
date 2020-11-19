@@ -1,3 +1,4 @@
+import { JournalEntriesExportModule } from './journal-entries-export/journal-entries-export.module';
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {AccountingRoutingModule} from './accounting-routing.module';
@@ -14,6 +15,7 @@ import {EditJournalEntryDialogModule} from './edit-journal-entry-dialog/edit-jou
     ManualBookingModule,
     BuhaReviewModule,
     BookingsReviewModule,
+    JournalEntriesExportModule,
     EditJournalEntryDialogModule
   ]
 })

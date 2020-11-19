@@ -1,11 +1,19 @@
 export const de = {
   labels: {
     none: 'keine',
+    noRecords: 'No Records Found!'
   },
   views: {
     dialogues: {
       confirmButtonLabel: 'Bestätigen',
       cancelButtonLabel: 'Abbrechen',
+    },
+    exportJournalEntry: {
+      title: 'Export Journal Entires',
+      exportButtonLabel: 'Export Month',
+      dateLabel: 'Date',
+      exportedMonth: 'Exported month',
+      created: 'Created',
     },
   },
   dialoguesText: {
@@ -17,6 +25,8 @@ export const de = {
     reset: 'Zurücksetzen',
     hideDetails: 'Hide details',
     showDetails: 'Show details',
+    expand: 'Expand',
+    download: 'Download',
   },
   journalEntry: {
     netAmount: 'NET amount',

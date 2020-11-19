@@ -18,6 +18,7 @@ export class JournalEntriesGridComponent implements OnInit {
   creatorNames: Dictionary<string> = {};
 
   @Input() isLoading = false;
+  @Input() hideControls = false;
   @Input() dateType = DateTypes.serviceDateEnd;
 
   @Input() set journalEntries(journalEntries: JournalEntry[]) {
@@ -30,7 +31,9 @@ export class JournalEntriesGridComponent implements OnInit {
             creatorIds.forEach((id, index) => {
               this.creatorNames[id] = result[index] ? result[index] : id + '';
             });
-            this.displayedColumns = ['id', 'debit', 'credit', 'bookingDate', 'documentDate', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'creatorName', 'status', 'editColumn', 'deleteColumn'];
+            this.displayedColumns = this.hideControls
+              ? ['id', 'debit', 'credit', 'bookingDate', 'documentDate', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'creatorName', 'status']
+              : ['id', 'debit', 'credit', 'bookingDate', 'documentDate', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'creatorName', 'status', 'editColumn', 'deleteColumn'];
             this.initTable(journalEntries);
           }
         );

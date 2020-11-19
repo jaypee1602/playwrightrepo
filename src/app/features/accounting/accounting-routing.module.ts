@@ -1,3 +1,4 @@
+import { JournalEntriesExportComponent } from './journal-entries-export/journal-entries-export.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { AuthGuard } from '@app/core/guards/auth.guard';
@@ -22,6 +23,10 @@ const routes: Routes = [
       {
         path: routesList.bookingsReview,
         component: BookingsReviewComponent
+      },
+      {
+        path: routesList.journalEntriesExport,
+        component: JournalEntriesExportComponent
       }
     ]
   }
