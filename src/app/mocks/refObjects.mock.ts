@@ -31,6 +31,6 @@ export const refObjectsMocksArray: RefObject[] = [
   {
     ...data,
     id: 3,
-    initialized: false
+    isInitialized: false
   }
 ];

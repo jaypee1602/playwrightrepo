@@ -12,11 +12,11 @@
         *ngFor="let refObject of refObjects"
         class="test-ref-option"
         [value]="refObject.id"
-        [disabled]="!refObject.initialized && !allowUnInited"
+        [disabled]="!refObject.isInitialized && !allowUnInited"
       >
         <span>{{refObject.name || refObject.firstName + (refObject.lastName ? ' ' + refObject.lastName : '')}}</span>
         <do-button
-          *ngIf="!refObject.initialized && !allowUnInited"
+          *ngIf="!refObject.isInitialized && !allowUnInited"
           type="notInited"
           (click)="openInfoDialog()"
         ></do-button>
