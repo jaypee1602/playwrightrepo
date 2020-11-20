@@ -44,7 +44,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   cost1: CostCenter = null;
   cost2: CostCenter = null;
   isPartnerNameExist = false;
-  refObjectName = '';
   paymentMethod: PaymentAccount | CashBook;
   totalNetto: number | null;
   isBookingIds = false;
@@ -575,7 +574,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   selectRefObject(refObject) {
-    this.refObjectName = refObject.name || `${refObject.firstName}${refObject.lastName ? ' ' + refObject.lastName : ''}`;
     this.selectedRefObjectId = refObject.id;
     this.handleFormsChanges();
     this.onSelectRefObject.emit(this.selectedRefObjectId);

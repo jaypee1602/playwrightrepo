@@ -20,8 +20,8 @@
             <h5>Vorerfassung</h5>
           </mat-panel-title>
           <div class="summary">
-            <div *ngIf="formGroup100.get('refObjectId').value && refObjectName" class="summary-item" matTooltip="Bezugsobjekt">
-              <mat-icon>account_tree</mat-icon>{{refObjectName}}
+            <div *ngIf="formGroup100.get('refObjectId').value" class="summary-item" matTooltip="Bezugsobjekt">
+              <mat-icon>account_tree</mat-icon>{{formGroup100.get('refObjectId').value | refObjectName | async}}
             </div>
             <div *ngIf="cost1?.name" class="summary-item" matTooltip="Kost1">
               <mat-icon>monetization_on</mat-icon>{{cost1?.name}}
