@@ -52,7 +52,7 @@ export interface RefObject {
   cashBookIds?: number[];
   datevMandatorNumber?: string;
   description: string;
-  initialized?: boolean;
+  isInitialized?: boolean;
   name?: string;
   firstName?: string;
   lastName?: string;
