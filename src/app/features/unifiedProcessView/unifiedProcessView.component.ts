@@ -5,6 +5,7 @@ import {filter} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import Debounce from 'debounce-decorator';
+import {ActivatedRoute} from '@angular/router';
 import {InformationUnit, JournalEntry, Partner, User, RefObject, CostCenter} from '@app/core/models';
 import * as actions from './unifiedProcessView.actions';
 import {getJournalEntries, getSelectedInformationUnit, getSelectedMultipleInformationUnits} from './unifiedProcessView.selectors';
@@ -51,6 +52,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   taxAccounts: Account[];
   costCenters1$: Observable<CostCenter[]>;
   costCenters2$: Observable<CostCenter[]>;
+  paramInfoUnitId: number;
 
   private subscription: Subscription = new Subscription();
   private refObjectSubscription: Subscription = new Subscription();
@@ -71,13 +73,13 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private confirmDialogService: ConfirmDialogService,
     private notificationService: NotificationService,
     private partnerService: PartnerService,
+    private route: ActivatedRoute
   ) {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
     const infoUnitSubscription = store.select(getInfoUnitsByStatusRange, {min: 0, max: 499}).subscribe((infoUnits: InformationUnit[]) => {
       this.informationUnits = infoUnits.sort((a: any, b: any) => a.paused - b.paused);
       if (this.informationUnits.length && !this.selectedInfoUnit) {
-        const id = this.informationUnits[0].id;
-        this.store.dispatch(actions.selectInformationUnit({id}));
+        this.store.dispatch(actions.selectInformationUnit({id: this.paramInfoUnitId || this.informationUnits[0].id}));
       }
     });
 
@@ -105,12 +107,19 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           this.handleInfoUnitSelection(this.selectedInfoUnit);
         }
       });
+    const routeSubscription = this.route.queryParams.subscribe(params => {
+      if (params.infoUnitId) {
+        this.paramInfoUnitId = params.infoUnitId;
+        this.store.dispatch(actions.selectInformationUnit({id: this.paramInfoUnitId}));
+      }
+    });
     this.subscription
       .add(selectedInfoUnitSubscription)
       .add(selectedMultipleInfoUnitsSubscription)
       .add(journalEntriesSubscription)
       .add(refObjectsSubscription)
-      .add(infoUnitSubscription);
+      .add(infoUnitSubscription)
+      .add(routeSubscription);
   }
 
   @HostListener('window:beforeunload', ['$event'])

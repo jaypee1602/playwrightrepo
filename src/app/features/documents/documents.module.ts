@@ -9,11 +9,12 @@ import {DocumentDialogModule} from '@app/components/document-dialog/document-dia
 import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {StatusSelectModule} from '@app/components/status-select/status-select.module';
 import {UsersSelectModule} from '@app/components/users-select/users-select.module';
-import { SharedModule } from '@app/shared/shared.module';
+import {SharedModule} from '@app/shared/shared.module';
+import {SummaryDialogComponent} from './summary-dialog/summary-dialog.component';
 
 @NgModule({
-  declarations: [DocumentsComponent, DocumentsGridComponent],
-  entryComponents: [DocumentDialogComponent],
+  declarations: [DocumentsComponent, DocumentsGridComponent, SummaryDialogComponent],
+  entryComponents: [DocumentDialogComponent, SummaryDialogComponent],
   imports: [
     SharedModule,
     CategoriesSelectModule,
