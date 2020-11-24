@@ -31,7 +31,6 @@ export class DetailsRegistrationDatesComponent implements OnInit {
     this.clearDates();
   }
 
-  @Input() isLoading: boolean;
   @Input() disabled: boolean;
 
   @Output() onFocusOut = new EventEmitter();

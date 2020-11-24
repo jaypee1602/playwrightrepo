@@ -3,8 +3,20 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
 import {MatDialog} from '@angular/material';
-import {EntityActions, getCategoriesAll, getInfoUnitsAll, getInfoUnitsIsLoading} from '@app/core/entities';
+import {
+  EntityActions,
+  getBookingAccounts,
+  getCategoriesAll,
+  getCostCenters1byRefObjectId,
+  getCostCenters2byRefObjectId,
+  getInfoUnitsAll,
+  getInfoUnitsIsLoading,
+} from '@app/core/entities';
+import * as DocumentsActions from './documents.actions';
+import {getJournalEntries} from './documents.selectors';
 import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
+import {SummaryDialogComponent} from '@app/features/documents/summary-dialog/summary-dialog.component';
+import {PartnerService} from '@app/core/services/partner.service';
 import {InfoUnitService} from '@app/core/services';
 import {Category, InformationUnit, ALL_CATEGORIES_NAME} from '@app/core/models';
 
@@ -27,7 +39,8 @@ export class DocumentsComponent implements OnInit, OnDestroy {
   constructor(
     private store: Store<State>,
     private dialog: MatDialog,
-    private infoUnitService: InfoUnitService
+    private infoUnitService: InfoUnitService,
+    private partnerService: PartnerService
   ) {
     store.select(getCategoriesAll).subscribe(categories => {
       if (categories.length) {
@@ -64,7 +77,6 @@ export class DocumentsComponent implements OnInit, OnDestroy {
     } else {
       this.categories.forEach((item: any) => delete item.count);
     }
-
   }
 
   selectCategory(category?) {
@@ -74,13 +86,35 @@ export class DocumentsComponent implements OnInit, OnDestroy {
       this.informationUnits.filter(item => item.category === category.name);
   }
 
-  onSelectInfoUnit(infoUnit) {
+  onPreviewDocument(infoUnit) {
     const previewFileUrl = infoUnit.fileData && this.infoUnitService.getFileDataStreamUrl(infoUnit.fileData.id);
     this.dialog.open(DocumentDialogComponent, {
       width: '900px',
       height: '90vh',
       panelClass: ['dialog-centered', 'dialog-no-padding', 'dialog-visible'],
       data: previewFileUrl
+    });
+  }
+
+  onDisplaySummary(infoUnit) {
+    const {id, refObjectId, costCenter1Id, costCenter2Id, partnerId, accounting} = infoUnit;
+    if (costCenter1Id || costCenter2Id) {
+      this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({refObjectId}));
+    }
+    if (refObjectId && accounting.bookingIds.length) {
+      this.store.dispatch(DocumentsActions.getJournalEntriesByInfoUnitId({infoUnitId: id}));
+    }
+    this.dialog.open(SummaryDialogComponent, {
+      width: '650px',
+      panelClass: ['dialog-centered'],
+      data: {
+        infoUnit,
+        costCenters1$: refObjectId && costCenter1Id ? this.store.select(getCostCenters1byRefObjectId, refObjectId) : null,
+        costCenters2$: refObjectId && costCenter2Id ? this.store.select(getCostCenters2byRefObjectId, refObjectId) : null,
+        partner: partnerId ? this.partnerService.getPartnerByID(partnerId) : null,
+        journalEntries$: refObjectId && accounting.bookingIds.length ? this.store.select(getJournalEntries) : null,
+        accounts$: refObjectId && accounting.bookingIds.length ? this.store.select(getBookingAccounts, {id: refObjectId}) : null,
+      }
     });
   }
 

@@ -5,7 +5,7 @@ import {Subject} from 'rxjs';
 import {MatSort, MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
 import {FormControl, FormGroup} from '@angular/forms';
-import {FilterSelectNames, FilterNames} from '@app/constants';
+import {FilterSelectNames, FilterNames, routesList} from '@app/constants';
 
 @Component({
   selector: 'do-documents-grid',
@@ -15,12 +15,13 @@ import {FilterSelectNames, FilterNames} from '@app/constants';
 export class DocumentsGridComponent implements OnInit {
 
   dataSource: any;
-  displayedColumns = ['status', 'previewColumn', 'created', 'partnerId', 'category', 'refObjectId', 'userIds'];
+  displayedColumns = ['status', 'previewColumn', 'created', 'partnerId', 'category', 'refObjectId', 'userIds', 'infoColumn', 'editColumn'];
   selection = new SelectionModel<any>(true, []);
   filterSelectNames = FilterSelectNames;
   partnerType = PartnerType;
   openChanges: Subject<any> = new Subject();
   filterNames = FilterNames;
+  routesList = routesList;
 
   filterValues = {
     [FilterNames.category]: [],
@@ -53,7 +54,8 @@ export class DocumentsGridComponent implements OnInit {
     }
   }
 
-  @Output() onSelectInfoUnit = new EventEmitter();
+  @Output() onPreviewDocument = new EventEmitter();
+  @Output() onDisplaySummary = new EventEmitter();
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
   constructor(
@@ -112,7 +114,11 @@ export class DocumentsGridComponent implements OnInit {
     this.dataSource.filter = this.filterValues;
   }
 
-  selectInfoUnit(infoUnit: InformationUnit) {
-    this.onSelectInfoUnit.emit(infoUnit);
+  previewDocument(infoUnit: InformationUnit) {
+    this.onPreviewDocument.emit(infoUnit);
+  }
+
+  displaySummary(infoUnit) {
+    this.onDisplaySummary.emit(infoUnit);
   }
 }

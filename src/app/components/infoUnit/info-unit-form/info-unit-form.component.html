@@ -169,12 +169,10 @@
               <div [formGroup]="formGroup200" class="positions-holder">
                 <div formArrayName="positions" *ngFor="let position of formGroup200.get('positions').controls; let i = index;">
                   <div [formGroupName]="i" class="position-item">
-                    <div *ngIf="position.controls.kontoName.value && !isLoading">
+                    <div *ngIf="position.controls.kontoName.value">
                       <span class="fake-label">konto</span>
                       - {{position.controls.kontoName.value}} / {{position.controls.konto.value}}
                     </div>
-                    <mat-spinner *ngIf="isLoading" [diameter]="18" class="spinner-inline"></mat-spinner>
-
                     <div *ngIf="position.controls.netto.value">
                       <span class="fake-label">netto - </span>
                       <span class="no-wrap">{{position.controls.netto.value}} {{formAccounting.get('currency').value}}</span>
@@ -185,7 +183,7 @@
                     </div>
                     <div *ngIf="position.controls.costCenter1Id.value">
                       <span class="fake-label">Kost1 - </span>
-                      {{position.controls.costCenter1Id.value | costCenterName: costCenters2}}
+                      {{position.controls.costCenter1Id.value | costCenterName: costCenters1}}
                     </div>
                     <div *ngIf="position.controls.costCenter2Id.value">
                       <span class="fake-label">Kost2 - </span>
@@ -241,7 +239,6 @@
     <do-details-registration-dates
       class="grid-sm"
       [formGroup]="formGroupDetailsDates"
-      [isLoading]="isLoading"
       [disabled]="isDetailsPanelDisabled"
       (onFocusOut)="onFocusOutDetailsRegistration()">
     </do-details-registration-dates>

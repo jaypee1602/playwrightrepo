@@ -143,6 +143,7 @@ button:focus {
 .mat-table {
   width: 100%;
   border-collapse: separate;
+  .mat-column-infoColumn,
   .mat-column-cancelColumn,
   .mat-column-deleteColumn,
   .mat-column-editColumn {
@@ -610,4 +611,43 @@ button.button-ml {
 .ref-object-name {
   font-size: 16px;
   margin-bottom: 10px;
+}
+
+.summary {
+  font-size: 11px;
+  display: flex;
+  margin: 10px -10px 0;
+  flex-wrap: wrap;
+  .mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    margin-right: 4px;
+  }
+}
+
+.summary-item {
+  padding: 0 10px 4px;
+  display: flex;
+  align-items: center;
+  &.wide {
+    flex: 0 0 100%;
+    align-items: start;
+    margin-top: 5px;
+    .mat-icon {
+      margin-top: -2px;
+    }
+  }
+}
+
+.positions-holder {
+  flex: 1;
+}
+
+.position-item {
+  display: flex;
+  margin: 0 -10px;
+  > div {
+    padding: 0 10px 5px;
+  }
 }
