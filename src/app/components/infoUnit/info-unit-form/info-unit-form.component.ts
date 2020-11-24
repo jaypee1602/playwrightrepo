@@ -1,5 +1,4 @@
 import {Component, OnInit, Input, Output, EventEmitter, OnDestroy, ViewChild} from '@angular/core';
-import Debounce from 'debounce-decorator';
 import {debounce} from 'debounce-decorator';
 import {Subscription} from 'rxjs';
 import {tap} from 'rxjs/operators';
@@ -107,7 +106,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.formGroup200.reset();
       this.formService.clearFormArray(this.formGroup200.get('positions') as FormArray);
     }
-    setTimeout(() => this.storeLastFormData(), 0);
+    setTimeout(() => this.storeLastFormData(), 10);
   }
 
   @Input() accounts: Account[];
@@ -127,8 +126,8 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   private handleFormsChanges = debounce(() => {
     this.formChanged = this.isMultipleForm ? false : this.wasSomeFormsDataChanged();
     this.form100IsChanged = this.wasFormDataChanged(0);
-    this.form150IsChanged = this.wasFormDataChanged(1);
-    this.form200IsChanged = this.wasFormDataChanged(2);
+    this.form150IsChanged = this.wasFormDataChanged(1) && this.formGroup150.touched;
+    this.form200IsChanged = this.wasFormDataChanged(2) && this.formGroup200.touched;
     this.formDetailsDatesIsChanged = this.wasFormDataChanged(3);
     this.isChanged.emit(this.formChanged);
   }, 10);
@@ -225,7 +224,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }, infoUnitsCopy[0].partnerId);
   }
 
-  @Debounce(20)
   private storeLastFormData() {
     this.previousFormsValueByForm = this.getFormsDataAsAStringArray();
     this.handleFormsChanges();
@@ -251,9 +249,15 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   private wasSomeFormsDataChanged() {
+    const someWasTouched = [
+      this.formGroup100.touched,
+      this.formGroup150.touched,
+      this.formGroup200.touched,
+      this.formGroupDetailsDates.touched
+    ].some(val => val);
     return this.previousFormsValueByForm.every(val => val === null)
       ? false
-      : this.previousFormsValueByForm.join('') !== this.getFormsDataAsAString();
+      : (this.previousFormsValueByForm.join('') !== this.getFormsDataAsAString()) && someWasTouched;
   }
 
   private wasFormDataChanged(form: 0 | 1 | 2 | 3) {
