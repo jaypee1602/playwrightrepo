@@ -80,7 +80,7 @@
     </div>
 
     <div class="col-sm-6 col-text-field" *ngIf="_formGroup.controls.bookingAccountId.value">
-      <span class="fake-label">Booking account number: </span> {{_formGroup.controls.bookingAccountId.value}}
+      <span class="fake-label">Booking account number: </span> {{_formGroup.controls.bookingAccountId.value | accountNumber | async}}
     </div>
   </div>
 </div>
