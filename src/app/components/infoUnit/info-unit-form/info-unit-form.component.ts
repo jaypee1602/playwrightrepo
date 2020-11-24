@@ -409,9 +409,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.infoUnitService.deleteJournalEntry(entryId, this._infoUnit.id);
   }
 
+  @Debounce(20)
   setPartner(partner) {
     if (partner) {
       const partnerForm = this.formGroup150.controls.partner as FormGroup;
+      partnerForm.reset();
       partnerForm.patchValue(partner);
       this.formService.setPartnerBankConnections(partner, partnerForm);
     }

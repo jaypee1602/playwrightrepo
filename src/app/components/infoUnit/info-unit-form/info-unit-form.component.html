@@ -135,7 +135,7 @@
       </div>
     </mat-expansion-panel-header>
     <do-partner-fields-container
-      [formGroup]="formGroup150.controls.partner"
+      [formGroup]="formPartner"
       (onChangeName)="changePartnerName($event)">
     </do-partner-fields-container>
   </mat-expansion-panel>
@@ -294,9 +294,8 @@
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5>Bankdaten</h5>
         <div class="panel-info">
-          <div>Net: {{totalNetto}}</div>
-          <div>IBAN: {{paymentMethod?.iban}}</div>
-          <div>BIC:</div>
+          <div>Betrag: {{totalNetto}}</div>
+          <div>IBAN: {{formPartner.controls.preferredIban.value}}</div>
         </div>
         <button
           *ngIf="hasApprovePaymentsRights"
