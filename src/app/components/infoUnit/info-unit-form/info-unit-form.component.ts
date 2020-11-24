@@ -1,4 +1,5 @@
 import {Component, OnInit, Input, Output, EventEmitter, OnDestroy, ViewChild} from '@angular/core';
+import Debounce from 'debounce-decorator';
 import {debounce} from 'debounce-decorator';
 import {Subscription} from 'rxjs';
 import {tap} from 'rxjs/operators';

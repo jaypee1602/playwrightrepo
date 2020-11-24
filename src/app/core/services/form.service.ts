@@ -192,6 +192,9 @@ export class FormService {
   getAccountingData(form, partner = null, sourceType: JournalEntrySourceType = null) {
 
     const {positions} = form;
+    if (!positions) {
+      return [];
+    }
     const {documentDate, currency} = form.accounting;
     const journalEntries: JournalEntry[] = [];
 
@@ -394,12 +397,12 @@ export class FormService {
   checkUstAmountState(linesFormArray, item, i) {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => {
-      if (item.debitPositions[1] && item.debitPositions[1].bookingAccountId) {
+      if (item.debitPositions[1] && item.debitPositions[1].bookingAccountId && item.status !== JournalEntryStatus.EXPORTED) {
         linesFormArray.at(i).get('ust').enable();
       } else {
         linesFormArray.at(i).get('ust').disable();
       }
-    }, 500);
+    }, 200);
   }
 
   checkJournalEntryStatus(linesFormArray, item, i) {
