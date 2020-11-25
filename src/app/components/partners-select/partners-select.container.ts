@@ -3,6 +3,7 @@ import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angula
 import {Observable, Subject, Subscription} from 'rxjs';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {Partner, PartnerType} from '@app/core/models';
+import { takeWhile, filter } from 'rxjs/operators';
 
 @Component({
   selector: 'do-partners-select-container',
@@ -34,6 +35,10 @@ export class PartnersSelectContainer implements OnInit, OnDestroy {
   @Input() set partnerType(type: PartnerType) {
     this.selectedType = type;
     const partnersSubscription = this.partnerService.getPartnersObservableByType(type)
+    .pipe(
+      filter(val => !!val),
+      takeWhile(() => type === this.selectedType)
+    )
     .subscribe(partners => {
       this.partners = partners;
     });
