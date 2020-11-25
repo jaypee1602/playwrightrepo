@@ -581,6 +581,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   selectRefObject(refObject) {
+    if (this.selectedRefObjectId && refObject && this.selectedRefObjectId !== refObject.id) {
+      this.clearCostCenters();
+    }
     this.selectedRefObjectId = refObject.id;
     this.handleFormsChanges();
     this.onSelectRefObject.emit(this.selectedRefObjectId);
@@ -622,6 +625,14 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   onChangeCost2(cost) {
     this.cost2 = cost;
+  }
+
+  clearCostCenters() {
+    const costCenter1Id = this.formGroup100.controls.costCenter1Id;
+    const costCenter2Id = this.formGroup100.controls.costCenter2Id;
+    costCenter1Id.patchValue(null);
+    costCenter2Id.patchValue(null);
+    this.clearCostsValues();
   }
 
   clearCostsValues() {
