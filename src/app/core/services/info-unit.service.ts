@@ -43,7 +43,7 @@ export class InfoUnitService {
     const partnerId = partner && partner.id;
 
     if (status >= 200 && ((journalEntries.isFormChanged && (infoUnit.refObjectId === journalEntries.value[0].refObjectId)) ||
-      (infoUnit.refObjectId !== journalEntries.value[0].refObjectId))) {
+      (infoUnit.refObjectId !== (journalEntries.value[0] && journalEntries.value[0].refObjectId)))) {
 
       // filter invalid positions and exported journal entries
       const filteredJournalEntries = journalEntries.value.filter(item =>

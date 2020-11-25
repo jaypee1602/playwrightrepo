@@ -1,7 +1,7 @@
 import { PartnerService } from './../../core/services/partner.service';
 import {Component, OnDestroy, OnInit, ViewChild, HostListener} from '@angular/core';
 import {Observable, of, Subscription} from 'rxjs';
-import {filter} from 'rxjs/operators';
+import {distinctUntilChanged, filter} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import Debounce from 'debounce-decorator';
@@ -100,7 +100,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .subscribe(journalEntries => {
         this.journalEntries = journalEntries || [];
       });
+    // compare with distinctUntilChanged to avoid multiple calls
     const refObjectsSubscription = store.select(getRefObjectsAll)
+      .pipe(distinctUntilChanged((prev, curr) => prev.length === curr.length))
       .subscribe(refObjects => {
         this.refObjects = refObjects;
         if (this.selectedInfoUnit) {
