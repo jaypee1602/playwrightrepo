@@ -73,7 +73,6 @@ describe('RefObjectSelectComponent', () => {
     }];
     spectator.setInput('refObjects', refObjects);
     spectator.setInput('formGroup', formGroup);
-    spectator.setInput('allowUnInited', true);
 
     const debugElement = spectator.fixture.debugElement;
     const matSelect = debugElement.query(By.css('.mat-select-trigger')).nativeElement;

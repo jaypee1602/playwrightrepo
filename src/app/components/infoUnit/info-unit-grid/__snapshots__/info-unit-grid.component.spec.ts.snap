@@ -851,7 +851,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             >
               <do-ref-object-select
                 class="ng-untouched ng-pristine ng-valid"
-                ng-reflect-allow-un-inited="false"
                 ng-reflect-form="[object Object]"
                 ng-reflect-form-group="[object Object]"
                 ng-reflect-is-empty-value="true"
