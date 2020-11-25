@@ -1,6 +1,6 @@
 <div *ngIf="_formGroup" [formGroup]="_formGroup">
   <div class="row">
-    <div class="col-sm-6">
+    <div class="col-sm-7">
       <div class="row">
         <div class="col-sm-5">
           <mat-form-field class="full-width-field">
@@ -20,36 +20,45 @@
                 </mat-select>
               </mat-form-field>
             </div>
-            <div class="col-sm-7">
+            <div class="col-sm-6">
               <mat-form-field class="full-width-field">
-                <mat-label>Fällig*</mat-label>
+                <mat-label>Rechnungsdatum*</mat-label>
                 <input
                   matInput
                   doMaskDate
-                  [matDatepicker]="dueDatePicker"
+                  [matDatepicker]="documentDatePicker"
                   placeholder="tt.mm.yyyy"
-                  formControlName="dueDate">
-                <mat-datepicker-toggle matSuffix [for]="dueDatePicker"></mat-datepicker-toggle>
-                <mat-datepicker #dueDatePicker></mat-datepicker>
+                  (dateChange)="changeDocumentDate($event.value)"
+                  formControlName="documentDate"
+                >
+                <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
+                <mat-datepicker [startAt]="formAccounting.controls.documentDate.value" #documentDatePicker></mat-datepicker>
               </mat-form-field>
             </div>
+
           </div>
         </div>
       </div>
     </div>
 
-    <div class="col-sm-6" formGroupName="accounting">
+    <div class="col-sm-5" formGroupName="accounting">
       <div class="row">
-        <div class="col-sm-6">
+        <div class="col-sm-5">
           <mat-form-field class="full-width-field">
-            <mat-label>Rechnungsdatum*</mat-label>
-            <input matInput doMaskDate [matDatepicker]="documentDatePicker" placeholder="tt.mm.yyyy"
-                   (dateChange)="changeDocumentDate($event.value)" formControlName="documentDate">
-            <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
-            <mat-datepicker [startAt]="formAccounting.controls.documentDate.value" #documentDatePicker></mat-datepicker>
+            <mat-label>Fällig*</mat-label>
+            <input
+              matInput
+              doMaskDate
+              [matDatepicker]="dueDatePicker"
+              placeholder="tt.mm.yyyy"
+              formControlName="dueDate"
+              (dateChange)="changeDueDate($event.value)"
+            >
+            <mat-datepicker-toggle matSuffix [for]="dueDatePicker"></mat-datepicker-toggle>
+            <mat-datepicker #dueDatePicker></mat-datepicker>
           </mat-form-field>
         </div>
-        <div class="col-sm-6">
+        <div class="col-sm-7">
           <do-month-select
             [formGroup]="formAccounting.controls.preliminaryVatReturnDate">
           </do-month-select>

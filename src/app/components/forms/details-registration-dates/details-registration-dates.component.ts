@@ -52,6 +52,13 @@ export class DetailsRegistrationDatesComponent implements OnInit {
     }
   }
 
+  changeDueDate(value) {
+    if (!this.formAccounting.value.documentDate) {
+      this.formAccounting.controls.documentDate.patchValue(value);
+      this.changeDocumentDate(value);
+    }
+  }
+
   clearDates() {
     this.minDate = null;
     this.maxDate = null;
