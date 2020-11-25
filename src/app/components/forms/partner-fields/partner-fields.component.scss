@@ -21,6 +21,11 @@
 
 .add-btn {
   margin: 0 0 20px -2px;
+  display: flex;
+}
+
+.add-label {
+  cursor: pointer;
 }
 
 .col-text-field {
