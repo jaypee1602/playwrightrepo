@@ -152,7 +152,7 @@ export const getPartnersIsLoading = createSelector(getPartnersState, state => st
 
 export const getPartnersNameExists = createSelector(getPartnersAll,
   (partners, {name, id}) => !!partners.find(partner =>
-    (partner.name && partner.name.toLowerCase()) === (name && name.toLowerCase()) && partner.id !== id)
+    (partner.company && partner.company.toLowerCase()) === (name && name.toLowerCase()) && partner.id !== id)
 );
 
 

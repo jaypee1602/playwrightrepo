@@ -8,7 +8,7 @@
       [multiple]="multiple"
       formControlName="partnerId">
       <mat-option *ngIf="isEmptyValue && !multiple">Keine Auswahl</mat-option>
-      <mat-option *ngFor="let partner of _partners" [value]="partner.id">{{partner.name}}</mat-option>
+      <mat-option *ngFor="let partner of _partners" [value]="partner.id">{{partner.company}}</mat-option>
     </mat-select>
     <mat-spinner *ngIf="isLoading" [diameter]="25" class="spinner"></mat-spinner>
   </mat-form-field>

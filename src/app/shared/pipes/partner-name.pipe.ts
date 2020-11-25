@@ -22,7 +22,7 @@ export class PartnerNamePipe implements PipeTransform {
     return this.partnerService.partners$.pipe(
       map(partners => {
         const partner = partners && partners.find(item => item.id === id);
-        return partner ? partner.name : null;
+        return partner ? partner.company : null;
       })
     );
   }

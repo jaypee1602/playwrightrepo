@@ -22,11 +22,11 @@
 
   <h5>{{infoUnit?.category | partnerPanelName}}</h5>
   <div class="summary">
-    <div *ngIf="partner?.name" class="summary-item" matTooltip="Ansprechpartner">
-      <mat-icon>person</mat-icon>{{partner?.name}}
-    </div>
     <div *ngIf="partner?.company" class="summary-item" matTooltip="Firma">
       <mat-icon>apartment</mat-icon>{{partner?.company}}
+    </div>
+    <div *ngIf="partner?.name" class="summary-item" matTooltip="Ansprechpartner">
+      <mat-icon>person</mat-icon>{{partner?.name}}
     </div>
     <div *ngIf="partner?.phone1" class="summary-item" matTooltip="Telefonnummer">
       <mat-icon>phone</mat-icon>{{partner?.phone1}}
