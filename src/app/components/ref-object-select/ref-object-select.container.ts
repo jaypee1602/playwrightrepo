@@ -23,7 +23,6 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
   private subscription: Subscription = new Subscription();
   private storedRefObjectKey = 'lastUsedRefObjectId';
 
-  @Input() allowUnInited = false;
   @Input() selectedId: number | string;
   @Input() floatLabel: FloatLabelType;
   @Input() isEmptyValue: boolean;

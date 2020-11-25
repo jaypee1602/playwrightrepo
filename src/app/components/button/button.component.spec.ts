@@ -23,11 +23,6 @@ describe('ButtonComponent', () => {
     expect(spectator.fixture).toMatchSnapshot();
   });
 
-  it('should match snapshot with type from hashMap', () => {
-    spectator.setInput('type', 'notInited');
-    expect(spectator.fixture).toMatchSnapshot();
-  });
-
   it('should match snapshot when disabled', () => {
     spectator.setInput('disabled', true);
     expect(spectator.fixture).toMatchSnapshot();

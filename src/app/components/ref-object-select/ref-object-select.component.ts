@@ -2,14 +2,12 @@ import {Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, Si
 import {FormGroup} from '@angular/forms';
 import {Subject, Subscription} from 'rxjs';
 import {FloatLabelType} from '@angular/material';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {RefObject} from '@app/core/models';
 import {FilterSelectNames} from '@app/constants';
 
 @Component({
   selector: 'do-ref-object-select',
-  templateUrl: './ref-object-select.component.html',
-  styleUrls: ['./ref-object-select.component.scss']
+  templateUrl: './ref-object-select.component.html'
 })
 export class RefObjectSelectComponent implements OnInit, OnChanges, OnDestroy {
 
@@ -18,7 +16,6 @@ export class RefObjectSelectComponent implements OnInit, OnChanges, OnDestroy {
 
   private subscription: Subscription = new Subscription();
 
-  @Input() allowUnInited = false;
   @Input() refObjects: RefObject[];
 
   @Input() set disabled(value) {
@@ -62,7 +59,7 @@ export class RefObjectSelectComponent implements OnInit, OnChanges, OnDestroy {
   @ViewChild('select', {static: false}) select;
 
 
-  constructor(private confirmDialogService: ConfirmDialogService) {
+  constructor() {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -79,11 +76,6 @@ export class RefObjectSelectComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   ngOnInit() {
-  }
-
-  openInfoDialog() {
-    const dialogRef = this.confirmDialogService.info('Bezugsobjekt wird eingerichtet', 'Ok');
-    dialogRef.subscribe(() => {});
   }
 
   selectRefObject(refObjectId) {

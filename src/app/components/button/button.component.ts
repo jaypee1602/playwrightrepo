@@ -16,12 +16,7 @@ export class ButtonComponent implements OnInit {
     mail: 'Inbox',
     comment: 'Kommentieren',
     settings: 'Settings',
-    notInited: 'Bezugsobjekt wird eingerichtet',
     star: 'Remove widget',
-  };
-
-  signsByType = {
-    notInited: 'help',
   };
 
   @Input() type: string;
