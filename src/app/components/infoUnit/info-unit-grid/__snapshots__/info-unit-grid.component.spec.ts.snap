@@ -383,6 +383,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 ng-reflect-is-loading="true"
                 ng-reflect-multiple="true"
                 ng-reflect-open-changes="[object Object]"
+                ng-reflect-partners=""
                 ng-reflect-title="Filter by partner"
               >
                 
