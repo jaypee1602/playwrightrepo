@@ -103,8 +103,8 @@ export class FormService {
   getBlankPartnerForm() {
     return this.fb.group({
       id: [null],
-      name: [null, Validators.required],
-      company: [null],
+      company: [null, Validators.required],
+      name: [null],
       email: [null],
       phone1: [null],
       phone2: [null],

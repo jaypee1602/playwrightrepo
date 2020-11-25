@@ -104,11 +104,11 @@
             </div>
           </mat-panel-title>
           <div class="summary">
-            <div *ngIf="formPartner.controls.name.value" class="summary-item" matTooltip="Ansprechpartner">
-              <mat-icon>person</mat-icon>{{formPartner.controls.name.value}}
-            </div>
             <div *ngIf="formPartner.controls.company.value" class="summary-item" matTooltip="Firma">
               <mat-icon>apartment</mat-icon>{{formPartner.controls.company.value}}
+            </div>
+            <div *ngIf="formPartner.controls.name.value" class="summary-item" matTooltip="Ansprechpartner">
+              <mat-icon>person</mat-icon>{{formPartner.controls.name.value}}
             </div>
             <div *ngIf="formPartner.controls.phone1.value" class="summary-item" matTooltip="Telefonnummer">
               <mat-icon>phone</mat-icon>{{formPartner.controls.phone1.value}}

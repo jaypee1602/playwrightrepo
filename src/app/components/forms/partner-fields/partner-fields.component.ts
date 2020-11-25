@@ -10,7 +10,7 @@ import {Subscription} from 'rxjs';
 export class PartnerFieldsComponent implements OnInit, OnDestroy {
 
   _formGroup: FormGroup;
-  errorMsg = 'A partner with that name already exists';
+  errorMsg = 'A partner with that company name already exists';
 
   private subscription: Subscription = new Subscription();
 
