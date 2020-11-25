@@ -1,7 +1,7 @@
 import { PartnerService } from './../../core/services/partner.service';
 import {Component, OnDestroy, OnInit, ViewChild, HostListener} from '@angular/core';
 import {Observable, of, Subscription} from 'rxjs';
-import {distinctUntilChanged, filter} from 'rxjs/operators';
+import {distinctUntilChanged, filter, takeWhile} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import Debounce from 'debounce-decorator';
@@ -55,7 +55,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   paramInfoUnitId: number;
 
   private subscription: Subscription = new Subscription();
-  private refObjectSubscription: Subscription = new Subscription();
   private subscribedRefObjectId: number = null;
 
   private REF_OBJ_TO_ACCOUNT_TYPE_MAP = {
@@ -153,7 +152,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
       if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length) {
 
-        this.refObjectSubscription.unsubscribe();
         this.subscribedRefObjectId = refObjectId;
         this.refObjectTypeWasChanged = false;
 
@@ -161,8 +159,11 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
             refObject => refObject.id === refObjectId
           ).nodeType;
 
-        const accountsSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
-          .pipe(filter(item => !!item))
+        this.store.select(getBookingAccounts, {id: refObjectId})
+          .pipe(
+            takeWhile(() => this.subscribedRefObjectId === refObjectId),
+            filter(item => !!item)
+          )
           .subscribe(accounts => {
             const targetAccountType = this.REF_OBJ_TO_ACCOUNT_TYPE_MAP[selectedRefObjectNodeType];
             const infoUnitPartnerName = this.partnerService.getPartnerName(partnerId);
@@ -177,11 +178,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
             );
           });
 
-        const taxAccountsSubscription = this.store.select(getTaxAccounts, {id: refObjectId})
+        this.store.select(getTaxAccounts, {id: refObjectId})
+          .pipe(takeWhile(() => this.subscribedRefObjectId === refObjectId))
           .subscribe(taxAccounts => this.taxAccounts = [...taxAccounts]);
-        this.refObjectSubscription
-          .add(accountsSubscription)
-          .add(taxAccountsSubscription);
       }
     }
   }
@@ -325,6 +324,5 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.store.dispatch(actions.selectInformationUnit({id: null}));
     this.subscription.unsubscribe();
-    this.refObjectSubscription.unsubscribe();
   }
 }

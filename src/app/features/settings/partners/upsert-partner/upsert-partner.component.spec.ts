@@ -1,3 +1,4 @@
+import { TranslateModule } from '@ngx-translate/core';
 import {UpsertPartnerComponent} from './upsert-partner.component';
 import {PartnerFieldsModule} from '@app/components/forms/partner-fields/partner-fields.module';
 import {StoreModule} from '@ngrx/store';
@@ -27,6 +28,7 @@ describe('UpsertPartnerComponent', () => {
       ReactiveFormsModule,
       FormsModule,
       MatRadioModule,
+      TranslateModule.forRoot(),
       StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
       PartnerFieldsModule
     ]
