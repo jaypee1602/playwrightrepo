@@ -1,7 +1,5 @@
 <ng-container *ngIf="_infoUnit || isMultipleForm">
 
-  <do-info-unit-status-stepper *ngIf="!isMultipleForm" [status]="_infoUnit.status"></do-info-unit-status-stepper>
-
   <div class="users-list" *ngIf="!isMultipleForm && processingUsers.length">
     <span class="users-list-label">Processing users:</span>
     <mat-chip-list>
