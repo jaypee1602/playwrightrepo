@@ -34,7 +34,7 @@ export class PartnerFieldsContainer implements OnInit, OnDestroy {
 
   checkNameExistOnTyping() {
     const nameExistsSubscription = combineLatest(
-      this.form.get('name').valueChanges,
+      this.form.get('company').valueChanges,
       this.form.get('id').valueChanges.pipe(
         startWith(this.form.get('id').value)
       )

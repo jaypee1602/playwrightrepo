@@ -39,7 +39,8 @@
         <do-documents-grid
           *ngIf="!(isLoading$ | async) && filteredInfoUnits.length"
           [informationUnits]="filteredInfoUnits"
-          (onSelectInfoUnit)="onSelectInfoUnit($event)">
+          (onDisplaySummary)="onDisplaySummary($event)"
+          (onPreviewDocument)="onPreviewDocument($event)">
         </do-documents-grid>
       </div>
     </ng-container>

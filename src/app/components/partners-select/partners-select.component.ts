@@ -20,7 +20,7 @@ export class PartnersSelectComponent implements OnInit, OnDestroy {
   @Input() set partners(partners: Partner[]) {
     this._partners = partners;
     if (partners) {
-      this._partners.sort((a, b) => a.name.localeCompare(b.name));
+      this._partners.sort((a, b) => a.company.localeCompare(b.company));
       // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
       setTimeout(() => this.selectPartner(this._selectedId), 10);
     }

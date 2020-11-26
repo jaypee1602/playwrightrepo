@@ -104,11 +104,11 @@
             </div>
           </mat-panel-title>
           <div class="summary">
-            <div *ngIf="formPartner.controls.name.value" class="summary-item" matTooltip="Ansprechpartner">
-              <mat-icon>person</mat-icon>{{formPartner.controls.name.value}}
-            </div>
             <div *ngIf="formPartner.controls.company.value" class="summary-item" matTooltip="Firma">
               <mat-icon>apartment</mat-icon>{{formPartner.controls.company.value}}
+            </div>
+            <div *ngIf="formPartner.controls.name.value" class="summary-item" matTooltip="Ansprechpartner">
+              <mat-icon>person</mat-icon>{{formPartner.controls.name.value}}
             </div>
             <div *ngIf="formPartner.controls.phone1.value" class="summary-item" matTooltip="Telefonnummer">
               <mat-icon>phone</mat-icon>{{formPartner.controls.phone1.value}}
@@ -135,7 +135,7 @@
       </div>
     </mat-expansion-panel-header>
     <do-partner-fields-container
-      [formGroup]="formGroup150.controls.partner"
+      [formGroup]="formPartner"
       (onChangeName)="changePartnerName($event)">
     </do-partner-fields-container>
   </mat-expansion-panel>
@@ -169,12 +169,10 @@
               <div [formGroup]="formGroup200" class="positions-holder">
                 <div formArrayName="positions" *ngFor="let position of formGroup200.get('positions').controls; let i = index;">
                   <div [formGroupName]="i" class="position-item">
-                    <div *ngIf="position.controls.kontoName.value && !isLoading">
+                    <div *ngIf="position.controls.kontoName.value">
                       <span class="fake-label">konto</span>
                       - {{position.controls.kontoName.value}} / {{position.controls.konto.value}}
                     </div>
-                    <mat-spinner *ngIf="isLoading" [diameter]="18" class="spinner-inline"></mat-spinner>
-
                     <div *ngIf="position.controls.netto.value">
                       <span class="fake-label">netto - </span>
                       <span class="no-wrap">{{position.controls.netto.value}} {{formAccounting.get('currency').value}}</span>
@@ -185,7 +183,7 @@
                     </div>
                     <div *ngIf="position.controls.costCenter1Id.value">
                       <span class="fake-label">Kost1 - </span>
-                      {{position.controls.costCenter1Id.value | costCenterName: costCenters2}}
+                      {{position.controls.costCenter1Id.value | costCenterName: costCenters1}}
                     </div>
                     <div *ngIf="position.controls.costCenter2Id.value">
                       <span class="fake-label">Kost2 - </span>
@@ -241,7 +239,6 @@
     <do-details-registration-dates
       class="grid-sm"
       [formGroup]="formGroupDetailsDates"
-      [isLoading]="isLoading"
       [disabled]="isDetailsPanelDisabled"
       (onFocusOut)="onFocusOutDetailsRegistration()">
     </do-details-registration-dates>
@@ -297,9 +294,8 @@
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5>Bankdaten</h5>
         <div class="panel-info">
-          <div>Net: {{totalNetto}}</div>
-          <div>IBAN: {{paymentMethod?.iban}}</div>
-          <div>BIC:</div>
+          <div>Betrag: {{totalNetto}}</div>
+          <div>IBAN: {{formPartner.controls.preferredIban.value}}</div>
         </div>
         <button
           *ngIf="hasApprovePaymentsRights"

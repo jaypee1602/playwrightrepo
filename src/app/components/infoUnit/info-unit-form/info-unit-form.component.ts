@@ -107,7 +107,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.formGroup200.reset();
       this.formService.clearFormArray(this.formGroup200.get('positions') as FormArray);
     }
-    setTimeout(() => this.storeLastFormData(), 0);
+    setTimeout(() => this.storeLastFormData(), 10);
   }
 
   @Input() accounts: Account[];
@@ -127,8 +127,8 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   private handleFormsChanges = debounce(() => {
     this.formChanged = this.isMultipleForm ? false : this.wasSomeFormsDataChanged();
     this.form100IsChanged = this.wasFormDataChanged(0);
-    this.form150IsChanged = this.wasFormDataChanged(1);
-    this.form200IsChanged = this.wasFormDataChanged(2);
+    this.form150IsChanged = this.wasFormDataChanged(1) && this.formGroup150.touched;
+    this.form200IsChanged = this.wasFormDataChanged(2) && this.formGroup200.touched;
     this.formDetailsDatesIsChanged = this.wasFormDataChanged(3);
     this.isChanged.emit(this.formChanged);
   }, 10);
@@ -225,7 +225,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     }, infoUnitsCopy[0].partnerId);
   }
 
-  @Debounce(20)
   private storeLastFormData() {
     this.previousFormsValueByForm = this.getFormsDataAsAStringArray();
     this.handleFormsChanges();
@@ -251,9 +250,15 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   private wasSomeFormsDataChanged() {
+    const someWasTouched = [
+      this.formGroup100.touched,
+      this.formGroup150.touched,
+      this.formGroup200.touched,
+      this.formGroupDetailsDates.touched
+    ].some(val => val);
     return this.previousFormsValueByForm.every(val => val === null)
       ? false
-      : this.previousFormsValueByForm.join('') !== this.getFormsDataAsAString();
+      : (this.previousFormsValueByForm.join('') !== this.getFormsDataAsAString()) && someWasTouched;
   }
 
   private wasFormDataChanged(form: 0 | 1 | 2 | 3) {
@@ -405,9 +410,11 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.infoUnitService.deleteJournalEntry(entryId, this._infoUnit.id);
   }
 
+  @Debounce(20)
   setPartner(partner) {
     if (partner) {
       const partnerForm = this.formGroup150.controls.partner as FormGroup;
+      partnerForm.reset();
       partnerForm.patchValue(partner);
       this.formService.setPartnerBankConnections(partner, partnerForm);
     }
@@ -574,6 +581,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   selectRefObject(refObject) {
+    if (this.selectedRefObjectId && refObject && this.selectedRefObjectId !== refObject.id) {
+      this.clearCostCenters();
+    }
     this.selectedRefObjectId = refObject.id;
     this.handleFormsChanges();
     this.onSelectRefObject.emit(this.selectedRefObjectId);
@@ -615,6 +625,14 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
 
   onChangeCost2(cost) {
     this.cost2 = cost;
+  }
+
+  clearCostCenters() {
+    const costCenter1Id = this.formGroup100.controls.costCenter1Id;
+    const costCenter2Id = this.formGroup100.controls.costCenter2Id;
+    costCenter1Id.patchValue(null);
+    costCenter2Id.patchValue(null);
+    this.clearCostsValues();
   }
 
   clearCostsValues() {

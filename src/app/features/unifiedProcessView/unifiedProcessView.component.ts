@@ -1,10 +1,11 @@
 import { PartnerService } from './../../core/services/partner.service';
 import {Component, OnDestroy, OnInit, ViewChild, HostListener} from '@angular/core';
 import {Observable, of, Subscription} from 'rxjs';
-import {filter} from 'rxjs/operators';
+import {distinctUntilChanged, filter, takeWhile} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import Debounce from 'debounce-decorator';
+import {ActivatedRoute} from '@angular/router';
 import {InformationUnit, JournalEntry, Partner, User, RefObject, CostCenter} from '@app/core/models';
 import * as actions from './unifiedProcessView.actions';
 import {getJournalEntries, getSelectedInformationUnit, getSelectedMultipleInformationUnits} from './unifiedProcessView.selectors';
@@ -51,9 +52,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   taxAccounts: Account[];
   costCenters1$: Observable<CostCenter[]>;
   costCenters2$: Observable<CostCenter[]>;
+  paramInfoUnitId: number;
 
   private subscription: Subscription = new Subscription();
-  private refObjectSubscription: Subscription = new Subscription();
   private subscribedRefObjectId: number = null;
 
   private REF_OBJ_TO_ACCOUNT_TYPE_MAP = {
@@ -71,13 +72,13 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private confirmDialogService: ConfirmDialogService,
     private notificationService: NotificationService,
     private partnerService: PartnerService,
+    private route: ActivatedRoute
   ) {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
     const infoUnitSubscription = store.select(getInfoUnitsByStatusRange, {min: 0, max: 499}).subscribe((infoUnits: InformationUnit[]) => {
       this.informationUnits = infoUnits.sort((a: any, b: any) => a.paused - b.paused);
       if (this.informationUnits.length && !this.selectedInfoUnit) {
-        const id = this.informationUnits[0].id;
-        this.store.dispatch(actions.selectInformationUnit({id}));
+        this.store.dispatch(actions.selectInformationUnit({id: this.paramInfoUnitId || this.informationUnits[0].id}));
       }
     });
 
@@ -98,19 +99,28 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .subscribe(journalEntries => {
         this.journalEntries = journalEntries || [];
       });
+    // compare with distinctUntilChanged to avoid multiple calls
     const refObjectsSubscription = store.select(getRefObjectsAll)
+      .pipe(distinctUntilChanged((prev, curr) => prev.length === curr.length))
       .subscribe(refObjects => {
         this.refObjects = refObjects;
         if (this.selectedInfoUnit) {
           this.handleInfoUnitSelection(this.selectedInfoUnit);
         }
       });
+    const routeSubscription = this.route.queryParams.subscribe(params => {
+      if (params.infoUnitId) {
+        this.paramInfoUnitId = params.infoUnitId;
+        this.store.dispatch(actions.selectInformationUnit({id: this.paramInfoUnitId}));
+      }
+    });
     this.subscription
       .add(selectedInfoUnitSubscription)
       .add(selectedMultipleInfoUnitsSubscription)
       .add(journalEntriesSubscription)
       .add(refObjectsSubscription)
-      .add(infoUnitSubscription);
+      .add(infoUnitSubscription)
+      .add(routeSubscription);
   }
 
   @HostListener('window:beforeunload', ['$event'])
@@ -142,7 +152,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
       if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length) {
 
-        this.refObjectSubscription.unsubscribe();
         this.subscribedRefObjectId = refObjectId;
         this.refObjectTypeWasChanged = false;
 
@@ -150,8 +159,11 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
             refObject => refObject.id === refObjectId
           ).nodeType;
 
-        const accountsSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
-          .pipe(filter(item => !!item))
+        this.store.select(getBookingAccounts, {id: refObjectId})
+          .pipe(
+            takeWhile(() => this.subscribedRefObjectId === refObjectId),
+            filter(item => !!item)
+          )
           .subscribe(accounts => {
             const targetAccountType = this.REF_OBJ_TO_ACCOUNT_TYPE_MAP[selectedRefObjectNodeType];
             const infoUnitPartnerName = this.partnerService.getPartnerName(partnerId);
@@ -166,11 +178,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
             );
           });
 
-        const taxAccountsSubscription = this.store.select(getTaxAccounts, {id: refObjectId})
+        this.store.select(getTaxAccounts, {id: refObjectId})
+          .pipe(takeWhile(() => this.subscribedRefObjectId === refObjectId))
           .subscribe(taxAccounts => this.taxAccounts = [...taxAccounts]);
-        this.refObjectSubscription
-          .add(accountsSubscription)
-          .add(taxAccountsSubscription);
       }
     }
   }
@@ -314,6 +324,5 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     this.store.dispatch(actions.selectInformationUnit({id: null}));
     this.subscription.unsubscribe();
-    this.refObjectSubscription.unsubscribe();
   }
 }

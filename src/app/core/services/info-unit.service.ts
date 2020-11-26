@@ -29,7 +29,7 @@ export class InfoUnitService {
 
   saveInfoUnit(infoUnit, journalEntries, partner, isPartnerNameExist, status, settings?) {
     this.clearInfoUnitProps(infoUnit);
-    if (partner.value.name && !partner.value.id && !isPartnerNameExist) {
+    if (partner.value.company && !partner.value.id && !isPartnerNameExist) {
       return this.createPartner(infoUnit, partner, journalEntries, status);
     } else if (partner.value.id && partner.isFormChanged) {
       return this.updatePartner(infoUnit, partner, journalEntries, status);
@@ -43,7 +43,7 @@ export class InfoUnitService {
     const partnerId = partner && partner.id;
 
     if (status >= 200 && ((journalEntries.isFormChanged && (infoUnit.refObjectId === journalEntries.value[0].refObjectId)) ||
-      (infoUnit.refObjectId !== journalEntries.value[0].refObjectId))) {
+      (infoUnit.refObjectId !== (journalEntries.value[0] && journalEntries.value[0].refObjectId)))) {
 
       // filter invalid positions and exported journal entries
       const filteredJournalEntries = journalEntries.value.filter(item =>

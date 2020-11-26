@@ -1,3 +1,4 @@
+import { TranslateModule } from '@ngx-translate/core';
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {PartnersComponent} from './partners.component';
@@ -22,6 +23,7 @@ describe('PartnersComponent', () => {
       imports: [
         BrowserAnimationsModule,
         SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
         PartnerFieldsModule,
         CardViewModule
       ]

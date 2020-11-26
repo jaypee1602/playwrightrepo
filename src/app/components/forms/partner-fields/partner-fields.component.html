@@ -1,11 +1,11 @@
 <div *ngIf="_formGroup" [formGroup]="_formGroup" class="grid-sm">
   <div class="row">
     <mat-form-field class="full-width-field col-sm-6">
-      <input formControlName="name" matInput placeholder="Ansprechpartner*" class="input-name">
+      <input formControlName="company" matInput placeholder="Firma*">
     </mat-form-field>
 
     <mat-form-field class="full-width-field col-sm-6">
-      <input formControlName="company" matInput placeholder="Firma">
+      <input formControlName="name" matInput placeholder="Ansprechpartner" class="input-name">
     </mat-form-field>
 
     <mat-form-field class="full-width-field col-sm-6">
@@ -73,14 +73,14 @@
           </mat-select>
         </mat-form-field>
       </div>
-
-      <mat-icon (click)="addIbanFormItem()" class="icon-btn add-btn" matTooltip="Add IBAN">
-        add
-      </mat-icon>
+      <span class="add-btn">
+        <mat-icon class="icon-btn" (click)="addIbanFormItem()" matTooltip="Add IBAN">add</mat-icon>
+        <div translate class="add-label" (click)="addIbanFormItem()">views.partner.addIban</div>
+      </span>
     </div>
 
     <div class="col-sm-6 col-text-field" *ngIf="_formGroup.controls.bookingAccountId.value">
-      <span class="fake-label">Booking account number: </span> {{_formGroup.controls.bookingAccountId.value}}
+      <span class="fake-label">Booking account number: </span> {{_formGroup.controls.bookingAccountId.value | accountNumber | async}}
     </div>
   </div>
 </div>

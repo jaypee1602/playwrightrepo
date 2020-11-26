@@ -52,11 +52,4 @@ describe('DetailsRegistrationDatesComponent', () => {
     expect(spectator.fixture).toMatchSnapshot();
   });
 
-  it('should match snapshot when isLoading=true', () => {
-    spectator.setInput({
-      isLoading: true
-    });
-    expect(spectator.fixture).toMatchSnapshot();
-  });
-
 });

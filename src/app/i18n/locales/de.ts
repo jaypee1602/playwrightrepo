@@ -15,6 +15,9 @@ export const de = {
       exportedMonth: 'Exported month',
       created: 'Created',
     },
+    partner: {
+      addIban: 'Add IBAN'
+    }
   },
   dialoguesText: {
     confirmRefObjectChange: 'Rechnungspositionen müssen dadurch neu eingegeben werden. Trotzdem fortfahren?',

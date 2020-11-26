@@ -1,3 +1,26 @@
+## v0.7.1
+
+- Fixed status filtration
+- Removed function calls from Angular template expressions
+- Fixed displaying partners table with no partners
+- Users names are replaced by emails
+- Refactored partner model and the way it displayed in UPV
+- Added summary for documents
+- Bank panel refactored
+- Fixed JE multiple calls and error on saving when JE are exported
+- Removed `isInitialized` property support by `refObject`s
+- Fixed appending  “help” string to the `refObject`'s name
+- Fixed displaying booking account number for the partner panel
+- Added export `journalEntry` page with month selector and CSV download on export
+- Exported containers table with ability to re-download CSV is added for export Journal Entry page
+- Added ability to expand an export container in the table and see included Journal Entries at export Journal Entry page
+- “Add IBAN” text is added next to plus icon in partner panel
+- Fix UPV change detection bug that cause the display of confirmation modal when switching `infoUnits` on UPV
+- Document date is now pre-filled with the due date
+- Automatically preselecting `refObject` on the export Journal Entry page
+- Fixed incorrect partners list in the 'partner' panel after changed and saved a category
+- Partner service is added and integrated
+
 ## v0.7.0
 
 - Cleaned up models to match API

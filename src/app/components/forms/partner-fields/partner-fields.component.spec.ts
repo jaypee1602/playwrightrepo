@@ -2,7 +2,8 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {PartnerFieldsComponent} from './partner-fields.component';
 import {ReactiveFormsModule} from '@angular/forms';
-import {MatIconModule, MatInputModule, MatSelectModule, MatTooltipModule} from '@angular/material';
+import {SharedTestModule} from '@app/shared/shared.module';
+import {APP_BASE_HREF} from '@angular/common';
 
 describe('PartnerFieldsComponent', () => {
   let component: PartnerFieldsComponent;
@@ -13,11 +14,9 @@ describe('PartnerFieldsComponent', () => {
       declarations: [PartnerFieldsComponent],
       imports: [
         ReactiveFormsModule,
-        MatInputModule,
-        MatSelectModule,
-        MatTooltipModule,
-        MatIconModule
-      ]
+        SharedTestModule
+      ],
+      providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })
       .compileComponents();
   }));

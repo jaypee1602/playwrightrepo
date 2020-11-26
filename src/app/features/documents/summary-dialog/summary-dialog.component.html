@@ -1,0 +1,86 @@
+<h1 mat-dialog-title>Summary</h1>
+<div mat-dialog-content class="text-left">
+  <h5>Vorerfassung</h5>
+  <div class="summary">
+    <div *ngIf="infoUnit?.refObjectId" class="summary-item" matTooltip="Bezugsobjekt">
+      <mat-icon>account_tree</mat-icon>{{infoUnit?.refObjectId | refObjectName | async}}
+    </div>
+    <div *ngIf="infoUnit?.costCenter1Id" class="summary-item" matTooltip="Kost1">
+      <mat-icon>monetization_on</mat-icon>{{infoUnit?.costCenter1Id | costCenterName: (costCenters1$ | async)}}
+    </div>
+    <div *ngIf="infoUnit?.costCenter2Id" class="summary-item" matTooltip="Kost2">
+      <mat-icon>monetization_on</mat-icon>{{infoUnit?.costCenter2Id | costCenterName: (costCenters2$ | async)}}
+    </div>
+
+    <div *ngIf="infoUnit?.category" class="summary-item" matTooltip="Kategorie">
+      <mat-icon>category</mat-icon>{{infoUnit?.category | categoryName}}
+    </div>
+    <div class="summary-item" matTooltip="Bezahlt">
+      <mat-icon>money</mat-icon>{{infoUnit?.paid ? 'bezahlt' : 'nicht bezahlt'}}
+    </div>
+  </div>
+
+  <h5>{{infoUnit?.category | partnerPanelName}}</h5>
+  <div class="summary">
+    <div *ngIf="partner?.company" class="summary-item" matTooltip="Firma">
+      <mat-icon>apartment</mat-icon>{{partner?.company}}
+    </div>
+    <div *ngIf="partner?.name" class="summary-item" matTooltip="Ansprechpartner">
+      <mat-icon>person</mat-icon>{{partner?.name}}
+    </div>
+    <div *ngIf="partner?.phone1" class="summary-item" matTooltip="Telefonnummer">
+      <mat-icon>phone</mat-icon>{{partner?.phone1}}
+    </div>
+    <div *ngIf="partner?.email" class="summary-item" matTooltip="Email">
+      <mat-icon>email</mat-icon>{{partner?.email}}
+    </div>
+  </div>
+
+  <h5>Detailerfassung</h5>
+  <div class="summary">
+    <div *ngIf="infoUnit?.accounting?.documentDate" class="summary-item" matTooltip="Rechnungsdatum">
+      <mat-icon>today</mat-icon>{{infoUnit?.accounting?.documentDate | date}}
+    </div>
+    <div *ngIf="infoUnit?.accounting?.serviceDateStart" class="summary-item" matTooltip="Leistungsdatum">
+      <mat-icon>date_range</mat-icon>{{infoUnit?.accounting?.serviceDateStart | date}}
+      <ng-container *ngIf="infoUnit?.accounting?.serviceDateEnd">
+        &mdash; {{infoUnit?.accounting?.serviceDateEnd | date}}
+      </ng-container>
+    </div>
+    <div *ngIf="infoUnit?.invoiceNumber" class="summary-item" matTooltip="Rechnungsnummer">
+      <mat-icon>looks_one</mat-icon>{{infoUnit?.invoiceNumber}}
+    </div>
+    <div *ngIf="journalEntries.length" class="summary-item wide">
+      <mat-icon matTooltip="Positions">format_list_numbered</mat-icon>
+      <div class="positions-holder">
+        <div *ngFor="let position of journalEntries">
+          <div class="position-item">
+            <div *ngIf="position?.konto">
+              <span class="fake-label">konto</span>
+              - {{position?.konto | accountName: (accounts$ | async)}} / {{position?.konto}}
+            </div>
+            <div *ngIf="position?.netto">
+              <span class="fake-label">netto - </span>
+              <span class="no-wrap">{{position?.netto}} {{position?.currency}}</span>
+            </div>
+            <div *ngIf="position?.betrag">
+              <span class="fake-label">betrag - </span>
+              <span class="no-wrap">{{position?.betrag}} {{position?.currency}}</span>
+            </div>
+            <div *ngIf="position?.costCenter1Id">
+              <span class="fake-label">Kost1 - </span>
+              {{position?.costCenter1Id | costCenterName: (costCenters1$ | async)}}
+            </div>
+            <div *ngIf="position?.costCenter2Id">
+              <span class="fake-label">Kost2 - </span>
+              {{position?.costCenter2Id | costCenterName: (costCenters2$ | async)}}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div mat-dialog-actions>
+  <button mat-raised-button mat-dialog-close>Abbrechen</button>
+</div>

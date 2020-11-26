@@ -1,11 +1,6 @@
-import {
-  ActionReducer,
-  ActionReducerMap,
-  MetaReducer
-} from '@ngrx/store';
+import {ActionReducer, ActionReducerMap, MetaReducer} from '@ngrx/store';
 import {environment} from '../../../environments/environment';
 
-import * as AuthActions from './auth/auth.actions';
 import * as auth from './auth';
 import * as user from './user';
 import * as app from './app';
@@ -14,6 +9,7 @@ import * as accounting from '@app/features/accounting';
 import * as payments from '@app/features/settings/payments';
 import * as bankAccounting from '@app/features/bank-accounting';
 import * as dashboard from '@app/features/dashboard';
+import * as documents from '@app/features/documents';
 import {EntityState, EntityReducer, EntityEffects} from '@app/core/entities';
 
 export interface State {
@@ -25,6 +21,7 @@ export interface State {
   payments: payments.PaymentsState;
   bankAccounting: bankAccounting.BankAccountingState;
   dashboard: dashboard.DashboardState;
+  documents: documents.DocumentsState;
 }
 
 export const reducers: ActionReducerMap<State> = {
@@ -36,6 +33,7 @@ export const reducers: ActionReducerMap<State> = {
   payments: payments.reducer,
   bankAccounting: bankAccounting.reducer,
   dashboard: dashboard.reducer,
+  documents: documents.reducer,
 };
 
 // console.log all actions
@@ -56,5 +54,6 @@ export const effects = [
   accounting.AccountingEffects,
   payments.PaymentsEffects,
   bankAccounting.BankAccountingEffects,
-  dashboard.DashboardEffects
+  dashboard.DashboardEffects,
+  documents.DocumentsEffects
 ];

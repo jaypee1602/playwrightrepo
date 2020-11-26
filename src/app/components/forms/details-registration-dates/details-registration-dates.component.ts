@@ -31,7 +31,6 @@ export class DetailsRegistrationDatesComponent implements OnInit {
     this.clearDates();
   }
 
-  @Input() isLoading: boolean;
   @Input() disabled: boolean;
 
   @Output() onFocusOut = new EventEmitter();
@@ -50,6 +49,13 @@ export class DetailsRegistrationDatesComponent implements OnInit {
     if (!this.minDate && !(this.maxDate && this.maxDate < value)) {
       this.minDate = value;
       this.formAccounting.controls.serviceDateStart.patchValue(value);
+    }
+  }
+
+  changeDueDate(value) {
+    if (!this.formAccounting.value.documentDate) {
+      this.formAccounting.controls.documentDate.patchValue(value);
+      this.changeDocumentDate(value);
     }
   }
 

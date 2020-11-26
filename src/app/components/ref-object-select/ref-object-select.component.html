@@ -11,15 +11,8 @@
       <mat-option
         *ngFor="let refObject of refObjects"
         class="test-ref-option"
-        [value]="refObject.id"
-        [disabled]="!refObject.isInitialized && !allowUnInited"
-      >
+        [value]="refObject.id">
         <span>{{refObject.name || refObject.firstName + (refObject.lastName ? ' ' + refObject.lastName : '')}}</span>
-        <do-button
-          *ngIf="!refObject.isInitialized && !allowUnInited"
-          type="notInited"
-          (click)="openInfoDialog()"
-        ></do-button>
       </mat-option>
     </mat-select>
     <mat-spinner *ngIf="isLoading" [diameter]="25" class="spinner"></mat-spinner>
