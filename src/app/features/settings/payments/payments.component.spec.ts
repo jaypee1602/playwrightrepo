@@ -9,6 +9,7 @@ import {HttpClientModule} from '@angular/common/http';
 import {RouterModule} from '@angular/router';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {BankSearchSelectModule} from '@app/components/bank-search/bank-search-select.module';
+import {ButtonModule} from '@app/components/button/button.module';
 
 describe('PaymentComponent', () => {
   let component: PaymentsComponent;
@@ -27,7 +28,8 @@ describe('PaymentComponent', () => {
         RefObjectSelectModule,
         HttpClientModule,
         BankSearchSelectModule,
-        RouterModule.forRoot([])
+        RouterModule.forRoot([]),
+        ButtonModule
       ]
     })
       .compileComponents();

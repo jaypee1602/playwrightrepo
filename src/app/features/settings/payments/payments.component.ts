@@ -22,7 +22,6 @@ export class PaymentsComponent implements OnInit, OnDestroy {
   isLoading$: Observable<boolean>;
   isLoadingBankData$: Observable<boolean>;
   refObjectId: number;
-  filterPaymentsValue: {refObjectId: number};
   nodeTypeIds = NodeTypeIds;
 
   private paramId: string;
@@ -85,14 +84,6 @@ export class PaymentsComponent implements OnInit, OnDestroy {
       }
     });
     this.subscription.add(dialogSubscription).add(dialogSubscriptionClose);
-  }
-
-  onFilterRefObject(refObject) {
-    if (refObject) {
-      this.filterPaymentsValue = {refObjectId: refObject.id};
-    } else {
-      this.filterPaymentsValue = null;
-    }
   }
 
   ngOnDestroy() {

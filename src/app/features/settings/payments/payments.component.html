@@ -17,21 +17,11 @@
         <h4>Payment accounts list</h4>
       </div>
       <div class="column-body has-table">
-        <div class="filter" *ngIf="!(isLoading$ | async) && payments.length && !(isLoadingBankData$ | async)">
-          <span>Filter by</span>
-          <do-ref-object-select-container
-            class="inline-select select-margin"
-            [filterRefObjectType]="nodeTypeIds.RefEstate"
-            [isEmptyValue]="true"
-            (onSelectRefObject)="onFilterRefObject($event)">
-          </do-ref-object-select-container>
-        </div>
         <do-payment-grid
           class="table-component"
           *ngIf="!(isLoading$ | async) && payments.length && !(isLoadingBankData$ | async)"
           [payments]="payments"
-          [isType]="true"
-          [filter]="filterPaymentsValue">
+          [isType]="true">
         </do-payment-grid>
         <mat-spinner *ngIf="(isLoading$ | async) || (isLoadingBankData$ | async)" [diameter]="40" class="centered-spinner"></mat-spinner>
         <div *ngIf="!(isLoading$ | async) && !payments.length && !(isLoadingBankData$ | async)">
