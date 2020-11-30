@@ -318,7 +318,12 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     if (selectedInfoUnit) {
       this.handleInitJournalEntries(selectedInfoUnit);
       this.handleInitAccounts(selectedInfoUnit);
+      this.getComments(selectedInfoUnit);
     }
+  }
+
+  getComments(selectedInfoUnit) {
+    this.store.dispatch(actions.infoUnitCommentsLoad({infoUnitId: selectedInfoUnit.id}));
   }
 
   ngOnDestroy() {
