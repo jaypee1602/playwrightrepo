@@ -279,10 +279,17 @@
         (onFocusOut)="onFocusOutDetailsRegistration()">
       </do-details-registration-form>
       <div class="proceed-buttons" *ngIf="hasValidateRights">
-        <button mat-raised-button (click)="proceed(300)" color="primary" [disabled]="_infoUnit.status < 200">
+        <div class="status-changes" *ngIf="_infoUnit.status >= 300">
+          Erfassung geprüft von: <strong>{{[statusChange300?.executingUserId] | usersNames}}</strong> | {{statusChange300.created | date:'dd.MM.yyyy HH:mm'}}
+          <br>
+          <ng-container *ngIf="_infoUnit.status >= 400">
+            Leistung bestätigt von: <strong>{{[statusChange400?.executingUserId] | usersNames}}</strong> | {{statusChange400.created | date:'dd.MM.yyyy HH:mm'}}
+          </ng-container>
+        </div>
+        <button mat-raised-button *ngIf="_infoUnit.status < 300" (click)="proceed(300)" color="primary" [disabled]="_infoUnit.status < 200">
           Erfassung geprüft
         </button>
-        <button mat-raised-button (click)="proceed(400)" color="primary" [disabled]="_infoUnit.status < 200">
+        <button mat-raised-button *ngIf="_infoUnit.status < 400" (click)="proceed(400)" color="primary" [disabled]="_infoUnit.status < 200">
           Leistungsbestätigung
         </button>
       </div>

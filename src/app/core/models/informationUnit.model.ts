@@ -20,13 +20,28 @@ export interface InformationUnit {
   txInfoUnitMatchings: TxInfoUnitMatchings[];
   paymentAccountId: number;
   paymentAccountType?: PaymentAccountType;
-  statusChanges: any[];
+  statusChanges: StatusChanges[];
   costCenter1Id: number;
   costCenter2Id: number;
   scheduledPayments?: PaymentSchedule[];
   executedPayments?: PaymentExecuted[];
   processingUserIds: number[];
 }
+
+export interface StatusChanges {
+  id: number;
+  uuid: string;
+  created: string;
+  updated: string;
+  executed: string;
+  changedBySystemEvent: boolean;
+  oldStatus: number;
+  newStatus: number;
+  note: string;
+  executingUserId: number;
+  informationUnitId: number;
+}
+
 
 export function generateMockInfoUnits(): InformationUnit[] {
   return [{
@@ -66,7 +81,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
       created: '2019-10-28T10:36:04Z',
       updated: null,
       executed: null,
-      executingUser: 234,
+      executingUserId: 234,
       changedBySystemEvent: true,
       oldStatus: null,
       newStatus: 300,
@@ -113,7 +128,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
       created: '2019-10-28T10:36:04Z',
       updated: null,
       executed: null,
-      executingUser: 234,
+      executingUserId: 234,
       changedBySystemEvent: true,
       oldStatus: null,
       newStatus: 300,
@@ -164,7 +179,7 @@ export function generateMockInfoUnit(): InformationUnit {
       created: '2019-10-28T10:36:04Z',
       updated: null,
       executed: null,
-      executingUser: 234,
+      executingUserId: 234,
       changedBySystemEvent: true,
       oldStatus: null,
       newStatus: 300,
