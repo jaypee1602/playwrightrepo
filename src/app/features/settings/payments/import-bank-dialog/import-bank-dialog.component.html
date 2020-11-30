@@ -1,8 +1,14 @@
 <h1 mat-dialog-title>Bankverbindung importieren</h1>
 <div mat-dialog-content class="text-left">
+  <do-ref-object-select-container
+    [filterRefObjectType]="nodeTypeIds.RefEstate"
+    (onSelectRefObject)="onSelectRefObject($event)"
+    [autoSelectLastUsed]="true">
+  </do-ref-object-select-container>
   <do-bank-search-select
     label="Banks search"
     [banks]="banks$ | async"
+    [disabled]="!refObjectId"
     [isLoading]="isBanksLoading$ | async"
     (searchTextChange)="handleSearchTextChange($event)"
     (bankSelect)="handleBankSelect($event)">

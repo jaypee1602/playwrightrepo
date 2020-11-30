@@ -46,7 +46,7 @@ export class AppEffects {
   ));
 
   appLoadBatchSpecificBookingAccounts$ = createEffect(() => this.actions$.pipe(
-    ofType(RefObjActions.initLoadCommonAccountsSuccess),
+    ofType(RefObjActions.initLoadCommonAccountsSuccess, RefObjActions.getAllSpecificAccounts),
     withLatestFrom(this.store.select(getRefObjectsAll)),
     map(([accounts, refObjects]) => EntityActions.RefObjActions.batchBookingAccountsLoad({refObjects}))
   ));

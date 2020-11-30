@@ -3,8 +3,9 @@
   [items]="banks"
   [displayFn]="displayFn"
   [isLoading]="isLoading"
+  [disabled]="disabled"
   [label]="label"
   [options]="options"
   (selectedItemChange)="handleBankSelect($event)"
-  (searchTextChange)="handleSearchTextChange($event)"
-></do-generic-type-ahead-select>
+  (searchTextChange)="handleSearchTextChange($event)">
+</do-generic-type-ahead-select>

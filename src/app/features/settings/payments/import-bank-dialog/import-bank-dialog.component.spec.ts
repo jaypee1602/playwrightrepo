@@ -1,13 +1,13 @@
 import {TestBed} from '@angular/core/testing';
 import {ImportBankDialogComponent} from './import-bank-dialog.component';
 import {BankSearchSelectModule} from '@app/components/bank-search/bank-search-select.module';
-import {Store, StoreModule} from '@ngrx/store';
+import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {MatDialogModule, MatDialogRef} from '@angular/material';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {By} from '@angular/platform-browser';
-import * as actions from '@app/features/settings/payments/payments.actions';
+import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 
 describe('ImportBankDialogComponent', () => {
 
@@ -23,6 +23,7 @@ describe('ImportBankDialogComponent', () => {
       BankSearchSelectModule,
       MatDialogModule,
       StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      RefObjectSelectModule
     ],
     providers: [
       {
