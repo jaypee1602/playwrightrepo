@@ -135,7 +135,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.store.dispatch(EntityActions.UsersActions.UsersLoad());
   }
 
   handleInitJournalEntries(selectedInfoUnit) {
