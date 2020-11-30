@@ -1,5 +1,4 @@
 import {InfoUnitFormComponent} from './info-unit-form.component';
-import {InfoUnitStatusStepperModule} from '@app/components/infoUnit/info-unit-status-stepper/info-unit-status-stepper.module';
 import {MatDialogModule} from '@angular/material';
 import {PreRegistrationFormModule} from '@app/components/forms/pre-registration-form/pre-registration-form.module';
 import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
@@ -20,7 +19,6 @@ describe('InfoUnitFormComponent', () => {
   const createComponent = createComponentFactory({
     component: InfoUnitFormComponent,
     imports: [
-      InfoUnitStatusStepperModule,
       SharedTestModule.forRoot(),
       PartnerFieldsModule,
       DetailsRegistrationFormModule,
