@@ -1,6 +1,6 @@
 import {Injectable} from '@angular/core';
-import {Actions, createEffect, ofType, ROOT_EFFECTS_INIT} from '@ngrx/effects';
-import {map, filter, tap, concatMapTo, concatMap, withLatestFrom} from 'rxjs/operators';
+import {Actions, createEffect, ofType} from '@ngrx/effects';
+import {map, tap, concatMapTo, concatMap, withLatestFrom} from 'rxjs/operators';
 import * as UserActions from '../user/user.actions';
 import {EntityActions, getRefObjectsAll} from '@app/core/entities/';
 import * as AuthActions from '../auth/auth.actions';
@@ -8,7 +8,7 @@ import * as FileUploadActions from '@app/core/store/file-upload/file-upload.acti
 import * as UnifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import * as BankAccountingActions from '@app/features/bank-accounting/bank-accounting.actions';
 import * as AccountingActions from '@app/features/accounting/accounting.actions';
-import {NotificationService, StoreService} from '@app/core/services';
+import {NotificationService} from '@app/core/services';
 import {RefObjActions} from '@app/core/entities/refObjects';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
@@ -16,13 +16,6 @@ import {State} from '@app/core/store';
 
 @Injectable()
 export class AppEffects {
-
-  init$ = createEffect(() => this.actions$.pipe(
-    ofType(ROOT_EFFECTS_INIT),
-    map(() => this.storeService.retrieve()),
-    filter(token => !!token),
-    map(token => AuthActions.authSuccess({token}))
-  ));
 
   appLoadAfterAuthSuccess$ = createEffect(() => this.actions$.pipe(
     ofType(AuthActions.authSuccess),
@@ -93,7 +86,6 @@ export class AppEffects {
   constructor(
     private store: Store<State>,
     private actions$: Actions,
-    private storeService: StoreService,
     private notificationService: NotificationService
   ) {
   }
