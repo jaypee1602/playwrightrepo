@@ -1,20 +1,11 @@
 <div class="row full-height">
   <div class="col-sm-12 column">
-    <div class="column-head row">
-      <div class="col-sm-3">
-        <do-ref-object-select-container
-          [filterRefObjectType]="nodeTypeIds.RefEstate"
-          (onSelectRefObject)="onSelectRefObject($event)"
-          [autoSelectLastUsed]="true">
-        </do-ref-object-select-container>
-      </div>
-      <button mat-raised-button class="button-ml" (click)="openDialog()" [disabled]="!refObjectId || (isLoadingBankData$ | async)">
-        Import Bank
-      </button>
-    </div>
     <div class="column-body has-table">
       <div class="column-head flex-h-center">
         <h4>Payment accounts list</h4>
+        <button mat-raised-button color="primary" class="button-ml" (click)="openDialog()" [disabled]="isLoadingBankData$ | async">
+          Import Bank
+        </button>
       </div>
       <div class="column-body has-table">
         <do-payment-grid

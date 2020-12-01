@@ -80,8 +80,12 @@ export const loadBookingAccountsFail = createAction(
   props<{ error: any }>()
 );
 
+export const getAllSpecificAccounts = createAction(
+  '[RefObjects API] Start Fetching Specific Booking Accounts'
+);
+
 export const batchBookingAccountsLoad = createAction(
-  '[RefObjects API] Start Fetching Specific Booking Accounts',
+  '[RefObjects API] Fetch Specific Booking Accounts',
   props<{ refObjects: RefObject[] }>()
 );
 
@@ -163,6 +167,7 @@ export const RefObjLoadAfterBatchSaving = createAction(
 );
 
 export const RefObjActions = {
+  getAllSpecificAccounts,
   batchBookingAccountsLoad,
   initLoadCommonAccounts,
   initLoadCommonAccountsSuccess,

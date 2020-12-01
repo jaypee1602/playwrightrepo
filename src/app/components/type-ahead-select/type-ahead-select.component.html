@@ -6,6 +6,7 @@
       type="text"
       autocomplete="off"
       class="type-ahead-input"
+      [disabled]="disabled"
       [placeholder]="placeholder"
       [(ngModel)]="searchString"
       (ngModelChange)="handleSearchChange()"
