@@ -12,7 +12,7 @@
                 [isLoading]="isLoading"
                 [accounts]="_accounts"
                 fieldName="konto"
-                label="Konto*">
+                label="{{'journalEntry.account' | translate}}*">
               </do-accounts-select>
             </div>
           </div>
@@ -21,7 +21,7 @@
           <div class="row">
             <div class="col-sm-3">
               <mat-form-field class="full-width-field">
-                <mat-label>netto*</mat-label>
+                <mat-label><span translate>journalEntry.netto</span>*</mat-label>
                 <do-number-input
                   formControlName="netto"
                   [decimal]="true"
@@ -31,11 +31,11 @@
             </div>
             <div class="col-sm-3">
               <mat-form-field class="full-width-field">
-                <mat-label>USt %</mat-label>
+                <mat-label><span translate>journalEntry.vat</span> %</mat-label>
                 <mat-select (selectionChange)="changeTaxRate($event.source.value, i)"
                             [(value)]="position.controls.taxBookingAccountId.value"
                             formControlName="taxBookingAccountId">
-                  <mat-option [value]="null">keine</mat-option>
+                  <mat-option [value]="null"><span translate>labels.none</span></mat-option>
                   <mat-option *ngFor="let tax of taxAccounts" [value]="tax.id">
                     {{tax.label}}
                   </mat-option>
@@ -44,7 +44,7 @@
             </div>
             <div class="col-sm-3">
               <mat-form-field class="full-width-field no-wrap">
-                <mat-label>USt-Betrag</mat-label>
+                <mat-label translate>journalEntry.ustAmount</mat-label>
                 <do-number-input
                   [decimal]="true"
                   (input)="changeUst($event.target.value, i)"
@@ -54,8 +54,13 @@
             </div>
             <div class="col-sm-3">
               <mat-form-field class="full-width-field">
-                <mat-label>Betrag</mat-label>
-                <input matInput [value]="position.controls.betrag.value" readonly formControlName="betrag">
+                <mat-label translate>journalEntry.betrag</mat-label>
+                <input
+                  matInput
+                  [value]="position.controls.betrag.value"
+                  readonly
+                  formControlName="betrag"
+                >
               </mat-form-field>
             </div>
           </div>
@@ -65,13 +70,17 @@
           <div class="row">
             <div class="col-sm-8">
               <mat-form-field class="full-width-field">
-                <mat-label>Buchungstext 1</mat-label>
-                <input matInput [value]="position.controls.bookingNote1.value" formControlName="bookingNote1">
+                <mat-label translate>journalEntry.bookingNote1</mat-label>
+                <input
+                  matInput
+                  [value]="position.controls.bookingNote1.value"
+                  formControlName="bookingNote1"
+                >
               </mat-form-field>
             </div>
             <div class="col-sm-4 toggle-block">
               <mat-slide-toggle
-                matTooltip="Erweitert"
+                matTooltip="{{'actions.advanced' | translate}}"
                 formControlName="isAdvanced"
                 color="primary">
               </mat-slide-toggle>
@@ -85,7 +94,7 @@
                 mat-icon-button
                 disableRipple
                 class="icon-btn remove-btn"
-                matTooltip="Remove">
+                matTooltip="{{'actions.remove' | translate}}">
           <mat-icon>close</mat-icon>
         </button>
       </div>
@@ -101,7 +110,7 @@
               <div class="row">
                 <div class="col-sm-6">
                   <mat-form-field class="full-width-field">
-                    <mat-label>von*</mat-label>
+                    <mat-label><span translate>journalEntry.serviceDateStart</span>*</mat-label>
                     <input
                       matInput
                       doMaskDate
@@ -115,7 +124,7 @@
                 </div>
                 <div class="col-sm-6">
                   <mat-form-field class="full-width-field">
-                    <mat-label>bis</mat-label>
+                    <mat-label translate>journalEntry.serviceDateEnd</mat-label>
                     <input
                       matInput
                       doMaskDate
@@ -144,7 +153,7 @@
                 </div>
                 <div class="col-sm-4">
                   <mat-form-field class="full-width-field">
-                    <mat-label>Buchungstext 2</mat-label>
+                    <mat-label translate>journalEntry.bookingNote2</mat-label>
                     <input matInput [value]="position.controls.bookingNote2.value" formControlName="bookingNote2">
                   </mat-form-field>
                 </div>
@@ -163,23 +172,23 @@
             mat-icon-button
             disableRipple
             class="icon-btn"
-            matTooltip="Add">
+            matTooltip="{{'actions.add'}}">
       <mat-icon>add</mat-icon>
     </button>
   </div>
   <div class="col-sm-6" [ngClass]="{disabled: isDisabled}">
     <mat-divider class="divider divider-mt"></mat-divider>
     <div class="row">
-      <div class="col-sm-6">
-        Netto
+      <div translate class="col-sm-6">
+        journalEntry.Net
       </div>
       <div class="col-sm-6">
         {{summ.netto | customcurrency: formAccounting.controls.currency.value}}
       </div>
     </div>
     <div class="row">
-      <div class="col-sm-6">
-        USt
+      <div translate class="col-sm-6">
+        journalEntry.vat
       </div>
       <div class="col-sm-6">
         {{summ.ust || 0 | customcurrency: formAccounting.controls.currency.value}}
@@ -187,8 +196,8 @@
     </div>
     <mat-divider class="divider"></mat-divider>
     <div class="row">
-      <div class="col-sm-6">
-        Brutto
+      <div translate class="col-sm-6">
+        journalEntry.brutto
       </div>
       <div class="col-sm-6">
         {{(summ.netto + summ.ust || 0) | customcurrency: formAccounting.controls.currency.value}}

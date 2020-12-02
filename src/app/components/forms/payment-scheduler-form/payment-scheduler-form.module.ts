@@ -12,7 +12,7 @@ import { SharedModule } from '@app/shared/shared.module';
     PaymentSchedulerFormComponent
   ],
   imports: [
-    SharedModule,
+    SharedModule.forRoot(),
     ScheduleGridModule,
     DetailsRegistrationFormModule,
     CostCentersSelectModule,

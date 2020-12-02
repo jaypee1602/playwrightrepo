@@ -4,7 +4,7 @@
       <div class="row">
         <div class="col-sm-5">
           <mat-form-field class="full-width-field">
-            <mat-label>Rechnungsnummer</mat-label>
+            <mat-label translate>journalEntry.invoiceNumber</mat-label>
             <input matInput formControlName="invoiceNumber">
           </mat-form-field>
         </div>
@@ -12,7 +12,7 @@
           <div class="row">
             <div class="col-sm-5">
               <mat-form-field class="full-width-field">
-                <mat-label>Währung*</mat-label>
+                <mat-label><span translate>journalEntry.currency</span>*</mat-label>
                 <mat-select [value]="formAccounting.controls.currency.value" formControlName="currency">
                   <mat-option *ngFor="let currency of currencyList" [value]="currency.name">
                     {{currency.name}}
@@ -22,7 +22,9 @@
             </div>
             <div class="col-sm-6">
               <mat-form-field class="full-width-field">
-                <mat-label>Rechnungsdatum*</mat-label>
+                <mat-label>
+                  <span translate>journalEntry.documentDate</span>*
+                </mat-label>
                 <input
                   matInput
                   doMaskDate
@@ -32,7 +34,10 @@
                   formControlName="documentDate"
                 >
                 <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
-                <mat-datepicker [startAt]="formAccounting.controls.documentDate.value" #documentDatePicker></mat-datepicker>
+                <mat-datepicker
+                  [startAt]="formAccounting.controls.documentDate.value"
+                  #documentDatePicker>
+                </mat-datepicker>
               </mat-form-field>
             </div>
 
@@ -45,7 +50,7 @@
       <div class="row">
         <div class="col-sm-5">
           <mat-form-field class="full-width-field">
-            <mat-label>Fällig*</mat-label>
+            <mat-label><span translate>journalEntry.dueDate</span>*</mat-label>
             <input
               matInput
               doMaskDate
@@ -66,11 +71,15 @@
       </div>
       <div class="row centered-row">
         <div class="col-sm-4">
-          <span class="fake-label">Leistungsdatum</span>
+          <span class="fake-label">
+            <span translate>journalEntry.serviceDates</span>
+          </span>
         </div>
         <div class="col-sm-4">
           <mat-form-field class="full-width-field">
-            <mat-label>von*</mat-label>
+            <mat-label>
+              <span translate>journalEntry.serviceDateStart</span>*
+            </mat-label>
             <input
               matInput
               doMaskDate
@@ -85,7 +94,7 @@
         </div>
         <div class="col-sm-4">
           <mat-form-field class="full-width-field">
-            <mat-label>bis</mat-label>
+            <mat-label translate>journalEntry.serviceDateEnd</mat-label>
             <input
               matInput
               doMaskDate

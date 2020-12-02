@@ -63,8 +63,10 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                         
                         <mat-label
                           class="ng-star-inserted"
+                          ng-reflect-translate=""
+                          translate=""
                         >
-                          Rechnungsnummer
+                          journalEntry.invoiceNumber
                         </mat-label>
                         
                         
@@ -183,7 +185,13 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                             <mat-label
                               class="ng-star-inserted"
                             >
-                              Währung*
+                              <span
+                                ng-reflect-translate=""
+                                translate=""
+                              >
+                                journalEntry.currency
+                              </span>
+                              *
                             </mat-label>
                             
                             
@@ -268,7 +276,13 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                             <mat-label
                               class="ng-star-inserted"
                             >
-                              Rechnungsdatum*
+                              <span
+                                ng-reflect-translate=""
+                                translate=""
+                              >
+                                journalEntry.documentDate
+                              </span>
+                              * 
                             </mat-label>
                             
                             
@@ -413,7 +427,13 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                         <mat-label
                           class="ng-star-inserted"
                         >
-                          Fällig*
+                          <span
+                            ng-reflect-translate=""
+                            translate=""
+                          >
+                            journalEntry.dueDate
+                          </span>
+                          *
                         </mat-label>
                         
                         
@@ -726,7 +746,12 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
             <span
               class="fake-label"
             >
-              Leistungsdatum
+              <span
+                ng-reflect-translate=""
+                translate=""
+              >
+                journalEntry.serviceDates
+              </span>
             </span>
           </div>
           <div
@@ -778,7 +803,13 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                         <mat-label
                           class="ng-star-inserted"
                         >
-                          von*
+                          <span
+                            ng-reflect-translate=""
+                            translate=""
+                          >
+                            journalEntry.serviceDateStart
+                          </span>
+                          * 
                         </mat-label>
                         
                         
@@ -910,8 +941,10 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                         
                         <mat-label
                           class="ng-star-inserted"
+                          ng-reflect-translate=""
+                          translate=""
                         >
-                          bis
+                          journalEntry.serviceDateEnd
                         </mat-label>
                         
                         

@@ -100,7 +100,7 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                   <mat-label
                     class="ng-star-inserted"
                   >
-                    Kategorie wählen
+                    views.categorySelect.selectCategory
                   </mat-label>
                   
                   
@@ -211,8 +211,10 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                   
                   <mat-label
                     class="ng-star-inserted"
+                    ng-reflect-translate=""
+                    translate=""
                   >
-                    Unterkategorie wählen
+                    views.categorySelect.subCategory
                   </mat-label>
                   
                   
@@ -353,7 +355,7 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                   <mat-label
                     class="ng-star-inserted"
                   >
-                    Kategorie wählen
+                    views.categorySelect.selectCategory
                   </mat-label>
                   
                   
@@ -464,8 +466,10 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                   
                   <mat-label
                     class="ng-star-inserted"
+                    ng-reflect-translate=""
+                    translate=""
                   >
-                    Unterkategorie wählen
+                    views.categorySelect.subCategory
                   </mat-label>
                   
                   

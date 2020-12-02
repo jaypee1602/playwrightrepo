@@ -1,7 +1,7 @@
 <form [formGroup]="dateForm">
   <span class="date-item">
     <mat-form-field class="date-types-field">
-      <mat-label>Date type</mat-label>
+      <mat-label translate>views.dateTypes.dateTypes</mat-label>
       <mat-select (selectionChange)="selectDateType($event.value)" formControlName="dateType">
         <mat-option *ngFor="let date of dateTypes" [value]="date.id">
           {{date.name}}
@@ -10,9 +10,9 @@
     </mat-form-field>
   </span>
   <span class="date-item">
-    <span class="filter-label">Filter:</span>
+    <span class="filter-label">{{'labels.filter' | translate}}:</span>
     <mat-form-field class="date-field">
-      <mat-label>From Date</mat-label>
+      <mat-label translate>views.dateTypes.fromDate</mat-label>
       <input
         matInput
         doMaskDate
@@ -29,7 +29,7 @@
       </mat-datepicker>
     </mat-form-field>
     <mat-form-field class="date-field">
-      <mat-label>To Date</mat-label>
+      <mat-label translate>views.dateTypes.toDate</mat-label>
       <input
         matInput
         doMaskDate

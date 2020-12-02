@@ -1,15 +1,21 @@
-<h1 mat-dialog-title>Pause</h1>
+<h1 mat-dialog-title><span translate>views.dialogues.pause</span></h1>
 <div mat-dialog-content class="text-left">
-  <do-textarea-field title="Anmerkung" (onCommentChange)="onCommentChange($event.target.value)"></do-textarea-field>
+  <do-textarea-field
+    title="{{'views.dialogues.annotation' | translate}}"
+    (onCommentChange)="onCommentChange($event.target.value)"
+  ></do-textarea-field>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>Abbrechen</button>
+  <button mat-raised-button mat-dialog-close>
+    <span translate>views.dialogues.cancelButtonLabel</span>
+  </button>
   <button
     mat-raised-button
     class="save-btn"
     color="primary"
     (click)="onSave()"
     [disabled]="!commentText.length"
-  >Bestätigen
+  >
+    <span translate>views.dialogues.confirmButtonLabel</span>
   </button>
 </div>

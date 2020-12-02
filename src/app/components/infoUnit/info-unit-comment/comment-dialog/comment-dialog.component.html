@@ -1,4 +1,4 @@
-<h1 mat-dialog-title>Kommentieren</h1>
+<h1 mat-dialog-title><span translate>views.dialogues.comment</span></h1>
 <div #inner mat-dialog-content class="text-left">
   <ul *ngIf="users.length && (this.myUser$ | async) && !(isBusy$ | async)" class="comments-container">
     <li *ngFor="let comment of comments">
@@ -10,11 +10,13 @@
     </li>
   </ul>
   <do-comment-form
-    title="Anmerkung"
+    title="{{'views.dialogues.annotation' | translate}}"
     [isSending]="isBusy$ | async"
     (commentSubmit)="onSave($event)"
   ></do-comment-form>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>Abbrechen</button>
+  <button mat-raised-button mat-dialog-close>
+    <span translate>views.dialogues.cancelButtonLabel</span>
+  </button>
 </div>

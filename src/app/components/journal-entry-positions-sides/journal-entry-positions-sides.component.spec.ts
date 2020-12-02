@@ -1,3 +1,4 @@
+import { TranslateModule } from '@ngx-translate/core';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 
 import { JournalEntryPositionsSidesComponent } from './journal-entry-positions-sides.component';
@@ -11,7 +12,10 @@ registerLocaleData(localeDe);
 describe('JournalEntryPositionsSidesComponent', () => {
   const createComponent = createComponentFactory({
     component: JournalEntryPositionsSidesComponent,
-    imports: [JournalEntryPositionsSidesModule],
+    imports: [
+      JournalEntryPositionsSidesModule,
+      TranslateModule.forRoot(),
+    ],
     declareComponent: false,
   });
 

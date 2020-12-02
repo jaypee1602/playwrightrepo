@@ -1,3 +1,5 @@
+import { TranslateModule } from '@ngx-translate/core';
+import { SharedTestModule } from './../../shared/shared.module';
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 import {provideMockStore} from '@ngrx/store/testing';
 import {ReactiveFormsModule} from '@angular/forms';
@@ -22,9 +24,8 @@ describe('CategoriesSelectContainer', () => {
       ],
       imports: [
         BrowserAnimationsModule,
-        ReactiveFormsModule,
-        MatFormFieldModule,
-        MatSelectModule
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
       ],
       providers: [
         provideMockStore({
