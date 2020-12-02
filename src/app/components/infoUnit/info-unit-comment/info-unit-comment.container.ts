@@ -3,22 +3,26 @@ import {MatDialog} from '@angular/material';
 import {CommentDialogComponent} from './comment-dialog/comment-dialog.component';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+import {Observable} from 'rxjs';
 import * as actions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import {getIsCreatingComment, getComments, getIsBusy} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
-import {InformationUnit} from '@app/core/models';
+import {InformationUnit, InformationUnitComment} from '@app/core/models';
 
 @Component({
   selector: 'do-infoUnit-comment-container',
-  templateUrl: './info-unit-comment.container.html'
+  templateUrl: './info-unit-comment.container.html',
+  styleUrls: ['./info-unit-comment.container.scss']
 })
 export class InfoUnitCommentContainer implements OnInit {
 
   @Input() infoUnit: InformationUnit;
+  comments$: Observable<InformationUnitComment[]>;
 
   constructor(
     private dialog: MatDialog,
     private readonly store: Store<State>,
   ) {
+    this.comments$ = this.store.select(getComments);
   }
 
   ngOnInit() {
@@ -26,12 +30,11 @@ export class InfoUnitCommentContainer implements OnInit {
 
   openDialog() {
     const infoUnitId = this.infoUnit.id;
-    this.store.dispatch(actions.infoUnitCommentsLoad({ infoUnitId }));
     const dialogRef = this.dialog.open(CommentDialogComponent, {
       width: '450px',
       panelClass: 'dialog-centered',
       data: {
-        comments$: this.store.select(getComments),
+        comments$: this.comments$,
         isBusy$: this.store.select(getIsBusy),
         isCreating$: this.store.select(getIsCreatingComment)
       }

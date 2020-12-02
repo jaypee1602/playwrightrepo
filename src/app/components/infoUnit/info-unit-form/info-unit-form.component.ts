@@ -18,6 +18,7 @@ import {
   JournalEntryAccounting,
   PaymentSchedule,
   PaymentAccountObj,
+  StatusChanges,
 } from '@app/core/models';
 import hash from 'hash-it';
 import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
@@ -72,6 +73,9 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   form200IsChanged = false;
   formDetailsDatesIsChanged = false;
 
+  statusChange300: StatusChanges = null;
+  statusChange400: StatusChanges = null;
+
   private subscription: Subscription = new Subscription();
   private previousFormsValueByForm: number[] = [null, null, null];
 
@@ -93,6 +97,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.isPaid = this._infoUnit.paid && !!this._infoUnit.paymentAccountId;
       this.isJournalEntries = false;
       this.handleProcessingUsers(this.users, this._infoUnit);
+      this.statusChanges(this._infoUnit);
       this.storeLastFormData();
     }
   }
@@ -690,6 +695,17 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   handleProcessingUsers(users, infoUnit) {
     if (users && users.length && infoUnit && infoUnit.processingUserIds) {
       this.processingUsers = users.filter(item => infoUnit.processingUserIds.includes(item.id));
+    }
+  }
+
+  statusChanges(infoUnit) {
+    if (infoUnit && infoUnit.status >= 300) {
+      const statusChanges = infoUnit.statusChanges;
+      this.statusChange300 = statusChanges.find(item => item.newStatus === 300);
+      this.statusChange400 = statusChanges.find(item => item.newStatus === 400);
+    } else {
+      this.statusChange300 = null;
+      this.statusChange400 = null;
     }
   }
 

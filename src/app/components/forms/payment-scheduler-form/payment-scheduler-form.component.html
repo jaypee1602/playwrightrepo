@@ -6,12 +6,12 @@
       [disabled]="disabled"
       color="primary"
     >
-      Schedule payments
+      <span translate>views.scheduledPayments.schedulePayments</span>
     </mat-slide-toggle>
   </div>
   <div *ngIf="scheduledPayments.length" class="col-sm-6">
     <button mat-button [disabled]="!scheduled"  (click)="removeSchedule()">
-      Remove scheduled payments
+      <span translate>views.scheduledPayments.removeScheduledPayments</span>
     </button>
   </div>
 </div>
@@ -24,11 +24,11 @@
           (change)="validate()"
           color="primary"
         >
-          Schedule until date
+          <span translate>views.scheduledPayments.scheduleUntilDate</span>
         </mat-slide-toggle>
       </div>
       <mat-form-field class="col-sm-4">
-        <mat-label>von*</mat-label>
+        <mat-label><span translate>views.scheduledPayments.startDate</span>*</mat-label>
         <input
           matInput
           doMaskDate
@@ -42,7 +42,7 @@
         <mat-datepicker #serviceDateStartPicker></mat-datepicker>
       </mat-form-field>
       <mat-form-field *ngIf="endDateMode"  class="col-sm-4">
-        <mat-label>end date*</mat-label>
+        <mat-label><span translate>views.scheduledPayments.endDate</span>*</mat-label>
         <input
           matInput
           doMaskDate
@@ -57,7 +57,7 @@
       </mat-form-field>
       <div *ngIf="!isTesting && !endDateMode"  class="col-sm-4">
         <mat-form-field class="full-width-field">
-          <mat-label>Occurrences*</mat-label>
+          <mat-label><span translate>views.scheduledPayments.occurrences</span>*</mat-label>
           <do-number-input
             [(ngModel)]="occurrences"
             (input)="validate()"
@@ -68,14 +68,14 @@
     <div class="row">
       <div *ngIf="!isTesting"  class="col-sm-2">
         <mat-form-field class="full-width-field">
-          <mat-label>Every</mat-label>
+          <mat-label translate>views.scheduledPayments.every</mat-label>
           <do-number-input [(ngModel)]="every"></do-number-input>
         </mat-form-field>
       </div>
 
       <div class="col-sm-4">
         <mat-form-field class="full-width-field">
-          <mat-label>Time unit</mat-label>
+          <mat-label translate>views.scheduledPayments.timeUnit</mat-label>
           <mat-select
             (selectionChange)="onTimeUnitChange($event)"
             [(ngModel)]="activeTimeUnit"
@@ -92,7 +92,7 @@
         class="col-sm-4"
       >
         <mat-form-field class="full-width-field">
-          <mat-label>On</mat-label>
+          <mat-label translate>views.scheduledPayments.monthWeek</mat-label>
           <mat-select [(ngModel)]="monthWeek">
             <mat-option *ngFor="let week of weeksList" [value]="week.value">
               {{week.label}}
@@ -149,10 +149,11 @@
     <div class="row">
       <div class="action-buttons col-sm-8">
         <button mat-raised-button
-            color="primary"
-            (click)="createSchedule()"
-            [disabled]="!isValid || !newPositionsFormGroup.valid || disabled">
-          Create schedule
+          color="primary"
+          (click)="createSchedule()"
+          [disabled]="!isValid || !newPositionsFormGroup.valid || disabled"
+        >
+          <mat-label translate>views.scheduledPayments.createSchedule</mat-label>
         </button>
       </div>
     </div>

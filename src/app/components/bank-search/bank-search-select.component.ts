@@ -19,6 +19,7 @@ export class BankSearchSelectComponent implements OnInit {
   @Input() isLoading: boolean;
   @Input() label: string;
   @Input() banks: Bank[];
+  @Input() disabled: boolean;
 
   @Output() bankSelect = new EventEmitter<number>();
   @Output() searchTextChange = new EventEmitter<string>();

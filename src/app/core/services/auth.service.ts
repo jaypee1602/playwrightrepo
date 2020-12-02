@@ -4,7 +4,6 @@ import {filter} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import * as AuthActions from '@app/core/store/auth/auth.actions';
-import {selectToken} from '@app/core/store/auth/auth.selectors';
 
 
 @Injectable()
@@ -28,6 +27,7 @@ export class AuthService {
       // setup oauthService
       this.oauthService.configure(this.authConfig);
       this.oauthService.setStorage(localStorage);
+      this.oauthService.setupAutomaticSilentRefresh();
       this.oauthService.tokenValidationHandler = new NullValidationHandler();
 
       // subscribe to token events
@@ -42,12 +42,8 @@ export class AuthService {
       // continue initializing app or redirect to login-page
       this.oauthService.loadDiscoveryDocumentAndLogin().then(isLoggedIn => {
         if (isLoggedIn) {
-          this.handleLoggedInIfEmptyStorage();
-          this.oauthService.setupAutomaticSilentRefresh();
+          this.handleLoggedIn();
           resolveFn();
-        } else {
-          this.oauthService.initCodeFlow();
-          rejectFn();
         }
       });
     });
@@ -57,12 +53,8 @@ export class AuthService {
     this._decodedAccessToken = this.oauthService.getAccessToken();
   }
 
-  private handleLoggedInIfEmptyStorage() {
-    this.store.select(selectToken).subscribe(token => {
-      if (!token) {
-        this.store.dispatch(AuthActions.authSuccess({token: this.decodedAccessToken}));
-      }
-    });
+  private handleLoggedIn() {
+    this.store.dispatch(AuthActions.authSuccess({token: this.decodedAccessToken}));
   }
 
   logout() {

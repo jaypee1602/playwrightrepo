@@ -4,7 +4,7 @@ import {cold} from 'jest-marbles';
 import {Observable, of} from 'rxjs';
 import {MatSnackBarModule} from '@angular/material';
 import {AppEffects} from './app.effects';
-import {NotificationService, StoreService} from '@app/core/services';
+import {NotificationService} from '@app/core/services';
 import {RefObjLoad} from '@app/core/entities/refObjects';
 import {CategoriesLoad} from '@app/core/entities/categories';
 import {authSuccess} from '@app/core/store/auth';
@@ -33,12 +33,6 @@ describe('AppEffects', () => {
         AppEffects,
         provideMockActions(() => actions$),
         provideMockStore(),
-        {
-          provide: StoreService,
-          useValue: {
-            retrieve: jest.fn()
-          },
-        },
         {
           provide: NotificationService,
           useValue: {

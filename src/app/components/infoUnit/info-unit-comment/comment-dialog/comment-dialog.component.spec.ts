@@ -1,3 +1,5 @@
+import { TranslateModule } from '@ngx-translate/core';
+import { SharedTestModule } from './../../../../shared/shared.module';
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {CommentDialogComponent} from './comment-dialog.component';
@@ -32,8 +34,8 @@ describe('CommentDialogComponent', () => {
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         BrowserAnimationsModule,
         CommentFormModule,
-        MatIconModule,
-        MatDialogModule
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
       ],
       providers: [
         { provide: MAT_DIALOG_DATA, useValue: dialogData },

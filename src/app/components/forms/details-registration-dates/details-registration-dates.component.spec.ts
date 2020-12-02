@@ -1,3 +1,5 @@
+import { TranslateModule } from '@ngx-translate/core';
+import { SharedTestModule } from './../../../shared/shared.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 
 import {DetailsRegistrationDatesComponent} from './details-registration-dates.component';
@@ -31,6 +33,8 @@ describe('DetailsRegistrationDatesComponent', () => {
     component: DetailsRegistrationDatesComponent,
     imports: [
       DetailsRegistrationDatesModule,
+      SharedTestModule.forRoot(),
+      TranslateModule.forRoot(),
     ],
     declareComponent: false,
   });

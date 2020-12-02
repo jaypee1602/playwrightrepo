@@ -1,3 +1,4 @@
+import { TranslateModule } from '@ngx-translate/core';
 import {SharedTestModule} from '@app/shared/shared.module';
 import {MatDialogModule} from '@angular/material';
 import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
@@ -19,6 +20,7 @@ describe('InfoUnitGridComponent', () => {
     imports: [
       RouterModule.forRoot([]),
       SharedTestModule.forRoot(),
+      TranslateModule.forRoot(),
       CategoriesSelectModule,
       RefObjectSelectModule,
       PartnersSelectModule,

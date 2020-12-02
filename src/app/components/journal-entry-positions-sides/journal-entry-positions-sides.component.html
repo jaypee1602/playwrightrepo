@@ -1,9 +1,9 @@
 
-<h5>Booking positions</h5>
+<h5 translate>views.positionsSides.bookingPositions</h5>
 
 <div class="row">
   <div class="col-sm-6">
-    <h6>Debit</h6>
+    <h6 translate>views.positionsSides.debit</h6>
     <do-journal-entry-positions-list
       [positions]="journalEntry?.debitPositions"
       [otherSidePositions]="journalEntry?.creditPositions"
@@ -25,7 +25,7 @@
   </div>
 
   <div class="col-sm-6">
-    <h6>Credit</h6>
+    <h6 translate>views.positionsSides.credit</h6>
     <do-journal-entry-positions-list
       [positions]="journalEntry?.creditPositions"
       [otherSidePositions]="journalEntry?.debitPositions"
@@ -55,7 +55,9 @@
       negative: sidesDifference < 0
     }"
   >
-    <strong>Sides difference:</strong>
+    <strong>
+      <span translate>views.positionsSides.sidesDifference</span>:
+    </strong>
     <span class="number">{{sidesDifference}}</span>
   </div>
 </div>
@@ -63,21 +65,29 @@
 <div class="row" *ngIf="!sidesIsMatch" >
   <div class="col-sm-6">
     <div class="inner-spans">
-      <strong>Debit total:</strong>
+      <strong>
+        <span translate>views.positionsSides.debitTotal</span>:
+      </strong>
       <span class="number">{{debitSideTotal}}</span>
     </div>
     <div class="inner-spans">
-      <strong>Debit difference:</strong>
+      <strong>
+        <span translate>views.positionsSides.debitDifference</span>:
+      </strong>
       <span class="number">{{debitSideDifference}}</span>
     </div>
   </div>
   <div class="col-sm-6">
     <div class="inner-spans">
-      <strong>Credit total:</strong>
+      <strong>
+        <span translate>views.positionsSides.creditTotal</span>:
+      </strong>
       <span class="number">{{creditSideTotal}}</span>
     </div>
     <div class="inner-spans">
-      <strong>Credit difference:</strong>
+      <strong>
+        <span translate>views.positionsSides.creditDifference</span>:
+      </strong>
       <span class="number">{{creditSideDifference}}</span>
     </div>
   </div>

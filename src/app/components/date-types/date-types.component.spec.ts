@@ -1,3 +1,4 @@
+import { TranslateModule } from '@ngx-translate/core';
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {DateTypesComponent} from './date-types.component';
@@ -15,6 +16,7 @@ describe('DateTypesComponent', () => {
       imports: [
         BrowserAnimationsModule,
         SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
         MatNativeDateModule
       ]
     })

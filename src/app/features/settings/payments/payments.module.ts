@@ -5,7 +5,8 @@ import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {BankSearchSelectModule} from '@app/components/bank-search/bank-search-select.module';
 import {ImportBankDialogComponent} from './import-bank-dialog/import-bank-dialog.component';
-import { SharedModule } from '@app/shared/shared.module';
+import {SharedModule} from '@app/shared/shared.module';
+import {ButtonModule} from '@app/components/button/button.module';
 
 @NgModule({
   declarations: [
@@ -21,6 +22,7 @@ import { SharedModule } from '@app/shared/shared.module';
     CardViewModule,
     RefObjectSelectModule,
     BankSearchSelectModule,
+    ButtonModule
   ],
   exports: [
     PaymentsComponent,

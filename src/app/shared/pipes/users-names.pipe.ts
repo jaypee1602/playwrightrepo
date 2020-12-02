@@ -3,7 +3,7 @@ import {UserService} from '@app/core/services/user.service';
 
 
 @Pipe({
-  name: 'usersNamesPipe',
+  name: 'usersNames',
 })
 
 export class UsersNamesPipe implements PipeTransform {

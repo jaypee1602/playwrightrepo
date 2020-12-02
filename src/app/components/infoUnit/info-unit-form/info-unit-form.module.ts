@@ -9,7 +9,6 @@ import {DetailsRegistrationFormModule} from '@app/components/forms/details-regis
 import {DetailsRegistrationDatesModule} from '@app/components/forms/details-registration-dates/details-registration-dates.module';
 import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
 import {PartnerFieldsModule} from '@app/components/forms/partner-fields/partner-fields.module';
-import {InfoUnitStatusStepperModule} from '@app/components/infoUnit/info-unit-status-stepper/info-unit-status-stepper.module';
 import {ScheduleGridModule} from '../../forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
 import { SharedModule } from '@app/shared/shared.module';
 
@@ -31,7 +30,6 @@ import { SharedModule } from '@app/shared/shared.module';
     PaymentSchedulerFormModule,
     DetailsRegistrationDatesModule,
     ScheduleGridModule,
-    InfoUnitStatusStepperModule
   ],
   exports: [
     InfoUnitFormComponent
