@@ -1,3 +1,15 @@
+## v0.7.2
+
+- Changed partner mandatory field
+- Added comments count on the UPV page
+- Removed `infoUnit` status stepper
+- Displayed status changes on the ‘Detailerfassung’ panel
+- Refactored bank import view
+- Fixed case when invalid token is sometimes sent to the backend
+- Hide aborting import bank error
+- First iteration of components translation
+
+
 ## v0.7.1
 
 - Fixed status filtration
@@ -21,6 +33,7 @@
 - Fixed incorrect partners list in the 'partner' panel after changed and saved a category
 - Partner service is added and integrated
 
+
 ## v0.7.0
 
 - Cleaned up models to match API
@@ -36,6 +49,7 @@
 - Added internationalization support for templates and components
 - Shared module added to share services / directives / components across the app
 - Keycloak integration performed
+
 
 ## v0.6.1
 
