@@ -7,7 +7,7 @@ export const authConfig: AuthConfig = {
   issuer: `${environment.keycloak.keycloakBaseUrl}/realms/master`,
 
   // URL of the SPA to redirect the user to after login
-  redirectUri: window.location.origin,
+  redirectUri: window.location.origin + window.location.pathname,
 
   clientId: `${environment.keycloak.keycloakClientId}`,
   dummyClientSecret: `${environment.keycloak.keycloakClientSecret}`,
