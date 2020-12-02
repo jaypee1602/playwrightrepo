@@ -1,9 +1,8 @@
+import { TranslateModule } from '@ngx-translate/core';
 import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
-import {MatSelectModule} from '@angular/material';
-import {ReactiveFormsModule} from '@angular/forms';
 import {CategoriesSelectComponent} from './categories-select.component';
 import {CategoriesSelectContainer} from './categories-select.container';
+import { SharedModule } from '@app/shared/shared.module';
 
 
 @NgModule({
@@ -12,9 +11,7 @@ import {CategoriesSelectContainer} from './categories-select.container';
     CategoriesSelectContainer
   ],
   imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    MatSelectModule
+    SharedModule.forRoot()
   ],
   exports: [
     CategoriesSelectContainer

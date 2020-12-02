@@ -1,3 +1,5 @@
+import { TranslateModule } from '@ngx-translate/core';
+import { SharedTestModule } from './../../../shared/shared.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 
 import {DetailsRegistrationFormComponent} from './details-registration-form.component';
@@ -32,6 +34,8 @@ describe('DetailsRegistrationFormComponent', () => {
     component: DetailsRegistrationFormComponent,
     imports: [
       DetailsRegistrationFormModule,
+      SharedTestModule.forRoot(),
+      TranslateModule.forRoot(),
     ],
     declareComponent: false,
   });

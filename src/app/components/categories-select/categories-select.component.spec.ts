@@ -1,17 +1,16 @@
+import { TranslateModule } from '@ngx-translate/core';
+import { SharedTestModule } from './../../shared/shared.module';
 import {CategoriesSelectComponent} from './categories-select.component';
-import {MatSelectModule} from '@angular/material';
-import {FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
+import {FormControl, FormGroup} from '@angular/forms';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {CommonModule} from '@angular/common';
 import {By} from '@angular/platform-browser';
 
 describe('CategoriesSelectComponent', () => {
   const createComponent = createComponentFactory({
     component: CategoriesSelectComponent,
     imports: [
-      CommonModule,
-      ReactiveFormsModule,
-      MatSelectModule
+      SharedTestModule.forRoot(),
+      TranslateModule.forRoot()
     ],
   });
 

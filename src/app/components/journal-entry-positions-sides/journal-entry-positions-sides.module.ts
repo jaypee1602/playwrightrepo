@@ -10,7 +10,7 @@ import { SharedModule } from '@app/shared/shared.module';
   ],
   imports: [
     JournalEntryPositionsListModule,
-    SharedModule
+    SharedModule.forRoot()
   ],
   exports: [
     JournalEntryPositionsSidesComponent

@@ -1,3 +1,5 @@
+import { TranslateModule } from '@ngx-translate/core';
+import { SharedTestModule } from './../../../../shared/shared.module';
 import {PauseDialogComponent} from './pause-dialog.component';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
@@ -11,6 +13,8 @@ describe('PauseDialogComponent', () => {
     declarations: [PauseDialogComponent],
     imports: [
       BrowserAnimationsModule,
+      SharedTestModule.forRoot(),
+      TranslateModule.forRoot(),
       TextareaFieldModule
     ]
   });
