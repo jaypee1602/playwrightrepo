@@ -7,8 +7,9 @@ import {
   HttpErrorResponse
 } from '@angular/common/http';
 import {catchError} from 'rxjs/operators';
-import {Observable, of} from 'rxjs';
+import {Observable} from 'rxjs';
 import {NotificationService} from '@app/core/services';
+import {HIDDEN_ERROR_MESSAGES} from '@app/constants';
 
 
 @Injectable()
@@ -19,7 +20,8 @@ export class ErrorsInterceptor implements HttpInterceptor {
     return next.handle(req)
       .pipe(
         catchError((err: any) => {
-          if (err instanceof HttpErrorResponse && err.status !== 418) {
+          if (err instanceof HttpErrorResponse && err.status !== 418
+            && (err.error && err.error.message && !HIDDEN_ERROR_MESSAGES.includes(err.error.message))) {
             try {
               this.notificationService.open(
                 err.error && err.error.message || err.message, 'Fail', 'snackbar-fail'
