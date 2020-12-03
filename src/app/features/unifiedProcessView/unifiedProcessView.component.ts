@@ -58,9 +58,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   private subscribedRefObjectId: number = null;
 
   private REF_OBJ_TO_ACCOUNT_TYPE_MAP = {
-    REF_PERSON: 'refPersonAccount',
-    REF_ESTATE: 'refEstateAccount',
-    REF_ENTERPRISE: 'refEnterpriseAccount'
+    REF_PERSON: 'isRefPersonAccount',
+    REF_ESTATE: 'isRefEstateAccount',
+    REF_ENTERPRISE: 'isRefEnterpriseAccount'
   };
 
   @ViewChild(InfoUnitFormComponent, {static: false})
@@ -158,7 +158,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
             refObject => refObject.id === refObjectId
           ).nodeType;
 
-        this.store.select(getBookingAccounts, {id: refObjectId})
+        const accountSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
           .pipe(
             takeWhile(() => this.subscribedRefObjectId === refObjectId),
             filter(item => !!item)
@@ -176,10 +176,13 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
                 && account.accountNumber >= 5000)
             );
           });
-
-        this.store.select(getTaxAccounts, {id: refObjectId})
+        const taxAccountSubscription = this.store.select(getTaxAccounts, {id: refObjectId})
           .pipe(takeWhile(() => this.subscribedRefObjectId === refObjectId))
           .subscribe(taxAccounts => this.taxAccounts = [...taxAccounts]);
+
+        this.subscription
+          .add(accountSubscription)
+          .add(taxAccountSubscription)
       }
     }
   }
