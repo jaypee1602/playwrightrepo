@@ -37,7 +37,8 @@ export class PartnerFieldsComponent implements OnInit, OnDestroy {
 
   get bankConnectionFormItem() {
     return this.fb.group({
-      iban: [null]
+      iban: [null],
+      aliasName: [null]
     });
   }
 

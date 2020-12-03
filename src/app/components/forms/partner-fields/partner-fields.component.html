@@ -53,9 +53,18 @@
     <div class="col-sm-6" *ngIf="_formGroup.controls.bankConnections">
       <div class="row" formArrayName="bankConnections" *ngFor="let bankConnection of _formGroup.controls.bankConnections.controls; index as i">
         <div [formGroupName]="i" class="col-sm-12 iban-col">
-          <mat-form-field class="iban-field">
-            <input formControlName="iban" matInput placeholder="IBAN" [value]="bankConnection.controls.iban.value">
-          </mat-form-field>
+          <div class="row iban-fields">
+            <div class="col-sm-7">
+              <mat-form-field class="full-width-field">
+                <input formControlName="iban" matInput placeholder="IBAN" [value]="bankConnection.controls.iban.value">
+              </mat-form-field>
+            </div>
+            <div class="col-sm-5">
+              <mat-form-field class="full-width-field">
+                <input formControlName="aliasName" matInput placeholder="{{'views.partner.aliasName' | translate}}" [value]="bankConnection.controls.aliasName.value">
+              </mat-form-field>
+            </div>
+          </div>
           <mat-icon *ngIf="_formGroup.controls.bankConnections.controls.length > 1"
                     (click)="removeIbanFormItem(i)" class="icon-btn remove-btn" matTooltip="{{'actions.remove' | translate}}">
             close
@@ -68,7 +77,7 @@
           <mat-label translate>views.partner.preferredIban</mat-label>
           <mat-select [value]="_formGroup.controls.preferredIban.value" formControlName="preferredIban">
             <mat-option *ngFor="let connection of filterConnections(_formGroup.controls.bankConnections.value)" [value]="connection.iban">
-              {{connection.iban}}
+              {{connection.aliasName}} <ng-container *ngIf="connection.aliasName">/</ng-container> {{connection.iban}}
             </mat-option>
           </mat-select>
         </mat-form-field>
