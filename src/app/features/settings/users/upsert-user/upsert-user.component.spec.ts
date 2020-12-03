@@ -1,5 +1,5 @@
 import {UpsertUserComponent} from './upsert-user.component';
-import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {ReactiveFormsModule} from '@angular/forms';
 import {MatCheckboxModule, MatFormFieldModule, MatInputModule, MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
@@ -8,16 +8,6 @@ import {UsersSelectModule} from '@app/components/users-select/users-select.modul
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {generateMockUser, generateMockUsers, User} from '@app/core/models';
 import {By} from '@angular/platform-browser';
-
-const fb = new FormBuilder();
-const formGroup: FormGroup = fb.group({
-  id: [''],
-  username: [''],
-  password: [''],
-  email: [''],
-  enabled: [''],
-  copyRightsFromUserWithId: ['']
-});
 
 describe('UpsertUserComponent', () => {
 

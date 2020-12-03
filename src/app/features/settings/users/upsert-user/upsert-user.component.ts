@@ -27,7 +27,6 @@ export class UpsertUserComponent implements OnInit, OnDestroy {
 
   @Input() set user(user: User) {
     this.formGroup.reset();
-    this.formGroup.controls.password.clearValidators();
     this._user = user;
     if (user) {
       this.formGroup.patchValue(user);
@@ -51,8 +50,9 @@ export class UpsertUserComponent implements OnInit, OnDestroy {
   ) {
     this.formGroup = this.fb.group({
       id: [''],
-      username: ['', Validators.required],
-      password: ['', Validators.required],
+      firstName: ['', Validators.required],
+      lastName: ['', Validators.required],
+      username: [''],
       email: ['', [Validators.required, Validators.pattern(EMAIL_PATTERN)]],
       copyRightsFromUserWithId: ['']
     });
