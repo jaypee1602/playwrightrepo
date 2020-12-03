@@ -1,4 +1,3 @@
-import { PartnerService } from './../../core/services/partner.service';
 import {Component, OnDestroy, OnInit, ViewChild, HostListener} from '@angular/core';
 import {Observable, of, Subscription} from 'rxjs';
 import {distinctUntilChanged, filter, takeWhile} from 'rxjs/operators';
@@ -6,13 +5,11 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import Debounce from 'debounce-decorator';
 import {ActivatedRoute} from '@angular/router';
-import {InformationUnit, JournalEntry, Partner, User, RefObject, CostCenter} from '@app/core/models';
 import * as actions from './unifiedProcessView.actions';
 import {getJournalEntries, getSelectedInformationUnit, getSelectedMultipleInformationUnits} from './unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import {InfoUnitService, NotificationService} from '@app/core/services';
-import {Account, AccountType} from '@app/core/models';
+import {InfoUnitService, NotificationService, PartnerService} from '@app/core/services';
 import {
   getBookingAccounts,
   getInfoUnitIsBumped,
@@ -26,6 +23,8 @@ import {
   getInfoUnitsByStatusRange
 } from '@app/core/entities';
 import {canUpload} from '@app/core/store/user';
+import {InformationUnit, JournalEntry, RefObject, CostCenter, Account, AccountType} from '@app/core/models';
+
 
 @Component({
   selector: 'do-upv',

@@ -1,7 +1,7 @@
 import {Pipe, PipeTransform} from '@angular/core';
 import {Observable} from 'rxjs';
 import {map} from 'rxjs/operators';
-import {PartnerService} from '@app/core/services/partner.service';
+import {PartnerService} from '@app/core/services';
 
 
 @Pipe({

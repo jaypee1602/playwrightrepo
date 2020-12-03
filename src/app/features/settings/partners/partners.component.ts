@@ -1,8 +1,8 @@
-import { PartnerService } from './../../../core/services/partner.service';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Observable, Subscription} from 'rxjs';
-import { Partner } from '@app/core/models';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import {PartnerService} from '@app/core/services';
+import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import {Partner} from '@app/core/models';
 
 
 @Component({

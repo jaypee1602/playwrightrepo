@@ -1,7 +1,7 @@
 import { Partner, PartnerType } from './../models/partner.model';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { map, filter } from 'rxjs/operators';
+import { filter } from 'rxjs/operators';
 
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';

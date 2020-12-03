@@ -45,6 +45,7 @@
   </div>
 
   <do-journal-entries-export-containers-grid
+    class="table-component"
     *ngIf="selectedRefObjectId"
     (download)="handleDownload($event)"
     [journalEntries]="journalEntries"
