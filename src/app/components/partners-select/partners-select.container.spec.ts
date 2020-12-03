@@ -1,7 +1,7 @@
-import { SharedTestModule } from './../../shared/shared.module';
-import { PartnerService } from './../../core/services/partner.service';
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {SharedTestModule} from '@app/shared/shared.module';
+import {PartnerService} from '@app/core/services';
 import {PartnersSelectContainer} from './partners-select.container';
 import {PartnersSelectComponent} from './partners-select.component';
 import {FormBuilder} from '@angular/forms';

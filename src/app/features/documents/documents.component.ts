@@ -16,8 +16,7 @@ import * as DocumentsActions from './documents.actions';
 import {getJournalEntries} from './documents.selectors';
 import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {SummaryDialogComponent} from '@app/features/documents/summary-dialog/summary-dialog.component';
-import {PartnerService} from '@app/core/services/partner.service';
-import {InfoUnitService} from '@app/core/services';
+import {InfoUnitService, PartnerService} from '@app/core/services';
 import {Category, InformationUnit, ALL_CATEGORIES_NAME} from '@app/core/models';
 
 @Component({

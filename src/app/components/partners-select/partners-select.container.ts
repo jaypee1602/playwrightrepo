@@ -1,9 +1,9 @@
-import { PartnerService } from './../../core/services/partner.service';
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
 import {Observable, Subject, Subscription} from 'rxjs';
 import {FormBuilder, FormGroup} from '@angular/forms';
+import {takeWhile, filter} from 'rxjs/operators';
+import {PartnerService} from '@app/core/services';
 import {Partner, PartnerType} from '@app/core/models';
-import { takeWhile, filter } from 'rxjs/operators';
 
 @Component({
   selector: 'do-partners-select-container',

@@ -1,9 +1,9 @@
-import { PartnerService } from './../../../core/services/partner.service';
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {Observable, Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {ActivatedRoute, Router} from '@angular/router';
+import {PartnerService} from '@app/core/services';
 import {
   getInfoUnitsByStatusRange,
   getPaymentsAll,
