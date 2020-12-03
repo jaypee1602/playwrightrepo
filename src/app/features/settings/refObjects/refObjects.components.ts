@@ -11,6 +11,7 @@ import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {getUserRights} from '@app/core/store/user';
 import * as UserActions from '@app/core/store/user/user.actions';
 import Debounce from 'debounce-decorator';
+import {distinctUntilChanged} from 'rxjs/operators';
 
 @Component({
   selector: 'do-ref-objects',
@@ -56,7 +57,8 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
     this.isLoading$ = this.store.select(getRefObjectsLoading);
     const myUserSubscription = this.userService.myUser$.subscribe(user => this.myUser = user);
     const userRightsSubscription = this.store.select(getUserRights).subscribe(userRights => this.userRights = userRights);
-    const refObjectsSubscription = this.store.select(getRefObjectsAll).subscribe(refObjects => {
+    // compare with distinctUntilChanged to avoid multiple calls (because of bookingAccounts adding to refObjects)
+    const refObjectsSubscription = this.store.select(getRefObjectsAll).pipe(distinctUntilChanged(this.compareChanges)).subscribe(refObjects => {
       this.refObjects = refObjects;
       this.checkPermission(refObjects);
       this.showGraph();
@@ -80,6 +82,25 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
 
   getRefObjectGroup(index): FormGroup {
     return this.formData.controls[index] as FormGroup;
+  }
+
+  compareChanges(prev: RefObject[], curr: RefObject[]) {
+    // compare for changes only fields which we can change on current page
+    const newPrev = prev.map(item => ({
+      firstName: item.firstName,
+      lastName: item.lastName,
+      name: item.name,
+      parentIds: item.parentIds,
+      childrenIds: item.childrenIds
+    }));
+    const currNew = curr.map(item => ({
+      firstName: item.firstName,
+      lastName: item.lastName,
+      name: item.name,
+      parentIds: item.parentIds,
+      childrenIds: item.childrenIds
+    }));
+    return JSON.stringify(newPrev) === JSON.stringify(currNew);
   }
 
   @Debounce(5)
