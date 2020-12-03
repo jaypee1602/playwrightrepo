@@ -67,6 +67,7 @@ export const de = {
       name: 'Ansprechpartner',
       company: 'Firma',
       bookingAccountId: 'Booking account number: ',
+      aliasName: 'IBAN name'
     },
     infoUnitGrid: {
       status: 'Status',

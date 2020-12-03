@@ -149,6 +149,7 @@ export class FormService {
   get bankConnectionFormItem() {
     return this.fb.group({
       iban: [null],
+      aliasName: [null]
     });
   }
 
@@ -420,7 +421,8 @@ export class FormService {
     partner.bankConnections.forEach((item, index) => {
       bankConnectionsForm.push(this.bankConnectionFormItem);
       bankConnectionsForm.at(index).patchValue({
-        iban: item.iban
+        iban: item.iban,
+        aliasName: item.aliasName
       });
     });
     const preferred = partner.bankConnections.find(item => item.preferred);
