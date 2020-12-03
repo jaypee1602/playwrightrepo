@@ -66,8 +66,8 @@ export const de = {
       zip: 'PLZ',
       name: 'Ansprechpartner',
       company: 'Firma',
-      bookingAccountId: 'Booking account number: ',
-      aliasName: 'IBAN name'
+      bookingAccountId: 'Buchungskontonummer: ',
+      aliasName: 'Kontenname'
     },
     infoUnitGrid: {
       status: 'Status',
