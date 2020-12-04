@@ -1,7 +1,6 @@
 import { Partner, PartnerType } from './../models/partner.model';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { filter } from 'rxjs/operators';
 
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
@@ -18,9 +17,9 @@ export class PartnerService {
   isLoading$: Observable<boolean> = null;
 
   partners: Partner[] = [];
-  partners$: BehaviorSubject<Partner[]> = new BehaviorSubject(null);
-  debtors$: BehaviorSubject<Partner[]> = new BehaviorSubject(null);
-  creditors$: BehaviorSubject<Partner[]> = new BehaviorSubject(null);
+  partners$: BehaviorSubject<Partner[]> = new BehaviorSubject([]);
+  debtors$: BehaviorSubject<Partner[]> = new BehaviorSubject([]);
+  creditors$: BehaviorSubject<Partner[]> = new BehaviorSubject([]);
 
 
   constructor(
@@ -31,20 +30,9 @@ export class PartnerService {
     this.store.select(getPartnersIsLoading)
       .subscribe(isLoading => this.isLoading = isLoading);
 
-    this.store.select(getCreditorsAll)
-      .pipe(filter(partners => !!partners.length))
-      .subscribe(creditors => {
-        this.creditors$.next(creditors);
-      });
-
-    this.store.select(getDebtorsAll)
-      .pipe(filter(partners => !!partners.length))
-      .subscribe(debtors => {
-        this.debtors$.next(debtors);
-      });
-
+    this.store.select(getCreditorsAll).subscribe(creditors => this.creditors$.next(creditors));
+    this.store.select(getDebtorsAll).subscribe(debtors => this.debtors$.next(debtors));
     this.store.select(getPartnersAll)
-      .pipe(filter(partners => !!partners.length))
       .subscribe(partners => {
         this.partners$.next(partners);
         this.partners = partners;
