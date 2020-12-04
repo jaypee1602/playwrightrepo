@@ -107,5 +107,5 @@
 </table>
 <div *ngIf="showDots" class="dots">. . .</div>
 <span *ngIf="nextSchedule" class="next-schedule">
-    {{nextSchedule?.executionDateTime}} - {{nextSchedule?.$amount | currency: nextSchedule?.journalEntries[0].currency}}
+    {{nextSchedule?.executionDateTime | date}} - {{nextSchedule?.$amount | currency: nextSchedule?.journalEntries[0].currency}}
 </span>

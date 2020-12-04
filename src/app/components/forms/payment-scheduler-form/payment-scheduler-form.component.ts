@@ -1,3 +1,4 @@
+import { map } from 'rxjs/operators';
 import {Component, Input, OnInit, EventEmitter, Output} from '@angular/core';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
@@ -5,7 +6,7 @@ import {DATE_FORMATS} from '@app/constants';
 import { RRule } from 'rrule';
 import {PaymentSchedule, Account, Partner, CostCenter, JournalEntryAccounting} from '@app/core/models';
 import {UtilsService} from '@app/core/services';
-import {FormGroup} from '@angular/forms';
+import { FormGroup, FormArray } from '@angular/forms';
 import {FormService} from '@app/core/services';
 
 @Component({
@@ -60,6 +61,25 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   minDate: Date = new Date();
   maxDate: Date;
+
+  _accountingData: JournalEntryAccounting;
+
+  @Input() set accountingData(accounting: JournalEntryAccounting) {
+    if (!accounting) {
+      return;
+    }
+
+    this._accountingData = { ...accounting };
+
+    const {serviceDateStart, serviceDateEnd} = accounting;
+    if (serviceDateStart) {
+      this.startDate = new Date(serviceDateStart);
+      this.minDate = new Date(serviceDateStart);
+    }
+    if (serviceDateEnd) {
+      this.endDate = new Date(serviceDateEnd);
+    }
+  }
 
   @Input()
   isLoading = false;
@@ -128,9 +148,6 @@ export class PaymentSchedulerFormComponent implements OnInit {
   }
 
   @Input()
-  accountingData: JournalEntryAccounting;
-
-  @Input()
   partner: Partner;
 
   @Output()
@@ -144,6 +161,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
     private formService: FormService
   ) {
     this.newPositionsFormGroup = this.formService.getBlankDetailsForm(true);
+    this.patchStartDate();
   }
 
   ngOnInit() {
@@ -237,7 +255,8 @@ export class PaymentSchedulerFormComponent implements OnInit {
       scheduledPayments.pop();
     }
 
-    const target = scheduledPayments.map(item => this.utilsService.removeEmptyFieldsFromObject(item) as PaymentSchedule)
+    const target = scheduledPayments
+      .map(item => this.utilsService.removeEmptyFieldsFromObject(item) as PaymentSchedule);
     this.paymentScheduled.emit(target);
   }
 
@@ -271,6 +290,18 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   onDayChange(e) {
     this.validate();
+  }
+
+  private patchStartDate() {
+    const value = this.newPositionsFormGroup.value;
+    value.positions = value.positions.map(position => ({ ...position, serviceDateStart: this.startDate }));
+
+    this.newPositionsFormGroup.patchValue(value);
+  }
+
+  handleStartDateChange(e) {
+    this.minDate = e.value;
+    this.patchStartDate();
   }
 
   onScheduledChange() {

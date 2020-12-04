@@ -36,7 +36,7 @@
           [(ngModel)]="startDate"
           [min]="today"
           [max]="maxDate"
-          (dateChange)="minDate = $event.value"
+          (dateChange)="handleStartDateChange($event)"
           placeholder="tt.mm.yyyy">
         <mat-datepicker-toggle matSuffix [for]="serviceDateStartPicker"></mat-datepicker-toggle>
         <mat-datepicker #serviceDateStartPicker></mat-datepicker>
@@ -143,6 +143,7 @@
       (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
       [accounts]="accounts"
       [taxAccounts]="taxAccounts"
+      [accountingData]="_accountingData"
       [isLoading]="isLoading">
     </do-details-registration-form>
 
