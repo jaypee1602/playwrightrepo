@@ -1,13 +1,25 @@
 ## v0.7.2
 
+- Bank panel changes
+- Fixed JE multiple calls and error on saving when JE are exported
+- Removed everything related to the refObject ‘isInitialized’
+- Fixed appending  “help” string to the refObject name
+- Fixed displaying booking account number for the partner panel
 - Changed partner mandatory field
 - Added comments count on the UPV page
 - Removed `infoUnit` status stepper
 - Displayed status changes on the ‘Detailerfassung’ panel
 - Refactored bank import view
-- Fixed case when invalid token is sometimes sent to the backend
+- Fixed case when invalid token sometimes sent to the backend
 - Hide aborting import bank error
 - First iteration of components translation
+- Fixed ‘Add refObject' button disabling when trying to add new refObject
+- Added an alias name to the simple bank connection
+- Fixed the issue when bank booking account appears twice in manual booking
+- Fixed inability to delete last partner
+- Provide user first and last name on editing and creation
+- Fixed displaying booking accounts for a refPerson on the UPV
+- Fixed schedule payments dates
 
 
 ## v0.7.1
