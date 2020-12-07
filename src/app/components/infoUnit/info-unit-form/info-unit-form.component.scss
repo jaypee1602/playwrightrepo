@@ -44,6 +44,7 @@
   align-items: center;
   display: flex;
   height: 100%;
+  cursor: default;
 }
 
 .panel-header-inner {
@@ -52,7 +53,6 @@
   flex: 1;
   height: 100%;
   padding-top: 10px;
-  cursor: default;
 }
 
 .same-height {
