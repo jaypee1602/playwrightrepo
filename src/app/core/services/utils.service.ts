@@ -355,8 +355,8 @@ export class UtilsService {
   }
 
   handleTeapotError(callbackData: CallbackData) {
-    const id = callbackData.callbackUuid;
-    const url = `${callbackData.webFormUri}?redirectUrl=${window.location.href}?id=${id}`;
+    const {webFormUri, callbackUuid} = callbackData;
+    const url = `${webFormUri}?redirectUrl=${window.location.href}?callbackUuid=${callbackUuid}`;
     window.open(url, '_self');
   }
 
