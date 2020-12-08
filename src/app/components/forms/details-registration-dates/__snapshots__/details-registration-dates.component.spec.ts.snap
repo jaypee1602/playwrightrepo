@@ -16,7 +16,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
       class="row"
     >
       <div
-        class="col-sm-7"
+        class="col-sm-6"
       >
         <div
           class="row"
@@ -111,7 +111,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
               class="row"
             >
               <div
-                class="col-sm-5"
+                class="col-sm-4"
               >
                 <mat-form-field
                   class="full-width-field mat-form-field ng-tns-c7-1 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
@@ -228,7 +228,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                 </mat-form-field>
               </div>
               <div
-                class="col-sm-6"
+                class="col-sm-8"
               >
                 <mat-form-field
                   class="full-width-field mat-form-field ng-tns-c7-3 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-invalid _mat-animation-noopable"
@@ -371,7 +371,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
         </div>
       </div>
       <div
-        class="col-sm-5 ng-untouched ng-pristine ng-invalid"
+        class="col-sm-6 ng-untouched ng-pristine ng-invalid"
         formgroupname="accounting"
         ng-reflect-name="accounting"
       >
