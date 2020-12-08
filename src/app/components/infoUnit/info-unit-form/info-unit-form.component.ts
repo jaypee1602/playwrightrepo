@@ -132,7 +132,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   private handleFormsChanges = debounce(() => {
     this.formChanged = this.isMultipleForm ? false : this.wasSomeFormsDataChanged();
     this.form100IsChanged = this.wasFormDataChanged(0);
-    this.form150IsChanged = this.wasFormDataChanged(1) && this.formGroup150.touched;
+    this.form150IsChanged = this.wasFormDataChanged(1) && (this.formGroup150.touched || this.formGroup150.dirty);
     this.form200IsChanged = this.wasFormDataChanged(2) && this.formGroup200.touched;
     this.formDetailsDatesIsChanged = this.wasFormDataChanged(3);
     this.isChanged.emit(this.formChanged);
@@ -466,7 +466,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         this.validateAllFormFields(this.formGroup100);
       }
     } else if (status === 150) {
-      if (this.formGroup100.valid && this.formGroup150.controls.partner.get('name').valid) {
+      if (this.formGroup100.valid && this.formGroup150.controls.partner.get('company').valid) {
         this.saveInfoUnit(status);
       } else {
         if (this.formGroup100.invalid) {
@@ -479,7 +479,7 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         }
       }
     } else if (status === 200) {
-      if (this.formGroup100.valid && this.formGroup150.controls.partner.get('name').valid && this.formGroup200.valid) {
+      if (this.formGroup100.valid && this.formGroup150.controls.partner.get('company').valid && this.formGroup200.valid) {
         this.saveInfoUnit(status);
       } else {
         if (this.formGroup100.invalid) {
@@ -669,12 +669,12 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     if (this.isBookingIds) {
       if (form.controls.partnerId) {
         return !(this.isJournalEntries && (this.formGroup150.controls.partnerId.value ||
-          this.formGroup150.controls.partner.get('name').valid));
+          this.formGroup150.controls.partner.get('company').valid));
       }
       return !(this.isJournalEntries && form.valid);
     } else {
       if (form.controls.partnerId) {
-        return !(this.formGroup150.controls.partnerId.value || this.formGroup150.controls.partner.get('name').valid);
+        return !(this.formGroup150.controls.partnerId.value || this.formGroup150.controls.partner.get('company').valid);
       }
       return form.invalid;
     }
