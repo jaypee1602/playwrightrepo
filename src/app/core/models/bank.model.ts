@@ -7,5 +7,4 @@ export interface Bank {
   city: string;
   isTestBank?: boolean;
   popularity: number;
-  testBank?: boolean;
 }
