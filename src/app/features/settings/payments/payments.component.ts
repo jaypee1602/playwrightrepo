@@ -4,6 +4,7 @@ import {State} from '@app/core/store';
 import {Observable, Subscription} from 'rxjs';
 import {ActivatedRoute, Router} from '@angular/router';
 import {MatDialog} from '@angular/material';
+import {StoreService} from '@app/core/services';
 import * as BankActions from './payments.actions';
 import {getPaymentsAll, getPaymentsIsLoading, EntityActions} from '@app/core/entities';
 import {getIsLoadingBankData} from '@app/features/settings/payments/payments.selectors';
@@ -27,17 +28,19 @@ export class PaymentsComponent implements OnInit, OnDestroy {
     private store: Store<State>,
     private route: ActivatedRoute,
     private router: Router,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private storeService: StoreService,
   ) {
     const routeSubscription = this.route.queryParams.subscribe( params => {
-      if (params.id) {
-        this.getBankData(params.id);
+      if (params.callbackUuid) {
+        this.getBankData(params.callbackUuid);
       }
     });
     const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => this.payments = payments));
     this.subscription.add(routeSubscription).add(paymentsSubscription);
     this.isLoading$ = this.store.select(getPaymentsIsLoading);
     this.isLoadingBankData$ = this.store.select(getIsLoadingBankData);
+    this.checkForCallbackAfterAuth();
   }
 
   ngOnInit() {
@@ -67,6 +70,13 @@ export class PaymentsComponent implements OnInit, OnDestroy {
       }
     });
     this.subscription.add(dialogSubscription).add(dialogSubscriptionClose);
+  }
+
+  checkForCallbackAfterAuth() {
+    const callbackUuid = this.storeService.getPersisted('callbackUuid');
+    if (callbackUuid) {
+      this.getBankData(callbackUuid);
+    }
   }
 
   ngOnDestroy() {

@@ -3,7 +3,7 @@ import {Observable, Subject, Subscription} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {ActivatedRoute, Router} from '@angular/router';
-import {PartnerService} from '@app/core/services';
+import {PartnerService, StoreService} from '@app/core/services';
 import {
   getInfoUnitsByStatusRange,
   getPaymentsAll,
@@ -40,7 +40,8 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     private store: Store<State>,
     private route: ActivatedRoute,
     private router: Router,
-    private partnerService: PartnerService
+    private partnerService: PartnerService,
+    private storeService: StoreService,
   ) {
     this.informationUnits$ = this.store.select(getInfoUnitsByStatusRange, {
       min: RightsToStatus.INFO_UNIT_APPROVE_PAYMENT,
@@ -49,16 +50,16 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments =>
       this.paymentAccounts = payments.filter(payment => payment.type === 'Checking')
     ));
-    this.subscription.add(paymentsSubscription);
     this.isLoadingInfoUnits$ = store.select(getInfoUnitsIsLoading);
     this.isLoadingPayments$ = store.select(getPaymentsIsLoading);
 
     const routeSubscription = this.route.queryParams.subscribe( params => {
-      if (params.id) {
-        this.getBankData(params.id);
+      if (params.callbackUuid) {
+        this.getBankData(params.callbackUuid);
       }
     });
-    this.subscription.add(routeSubscription);
+    this.subscription.add(paymentsSubscription).add(routeSubscription);
+    this.checkForCallbackAfterAuth();
   }
 
   ngOnInit() {
@@ -123,6 +124,13 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
     this.clearSelection.next();
     this.totalAmount = null;
     this.selectedPayment = null;
+  }
+
+  checkForCallbackAfterAuth() {
+    const callbackUuid = this.storeService.getPersisted('callbackUuid');
+    if (callbackUuid) {
+      this.getBankData(callbackUuid);
+    }
   }
 
   ngOnDestroy() {

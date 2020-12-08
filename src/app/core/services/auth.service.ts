@@ -4,6 +4,7 @@ import {filter} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import * as AuthActions from '@app/core/store/auth/auth.actions';
+import {StoreService} from '@app/core/services/store.service';
 
 
 @Injectable()
@@ -18,7 +19,8 @@ export class AuthService {
   constructor(
     private readonly oauthService: OAuthService,
     private readonly authConfig: AuthConfig,
-    private store: Store<State>
+    private store: Store<State>,
+    private storeService: StoreService
   ) {
   }
 
@@ -44,6 +46,9 @@ export class AuthService {
         if (isLoggedIn) {
           this.handleLoggedIn();
           resolveFn();
+        } else {
+          this.checkQueryParam();
+          this.oauthService.refreshToken();
         }
       });
     });
@@ -55,6 +60,13 @@ export class AuthService {
 
   private handleLoggedIn() {
     this.store.dispatch(AuthActions.authSuccess({token: this.decodedAccessToken}));
+  }
+
+  checkQueryParam() {
+    if (location.search) {
+      const callbackUuid = location.search.split('=')[1];
+      this.storeService.persist('callbackUuid', callbackUuid);
+    }
   }
 
   logout() {
