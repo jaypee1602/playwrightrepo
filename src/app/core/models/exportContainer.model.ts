@@ -5,5 +5,6 @@ export interface JournalEntryExportContainer {
   uuid?: string;
   created?: string;
   updated?: string;
+  index?: number;
   journalEntryIds?: number[];
 }
