@@ -10,6 +10,8 @@ import { MatDatepicker } from '@angular/material';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import * as actions from '../accounting.actions';
 import {getJournalEntries} from '../accounting.selectors';
+import {UtilsService} from '@app/core/services';
+
 @Component({
   selector: 'do-journal-entries-export',
   templateUrl: './journal-entries-export.component.html',
@@ -22,11 +24,13 @@ export class JournalEntriesExportComponent implements OnInit, OnDestroy {
   selectedMonth: Date;
   selectedRefObjectId: number;
   journalEntries: JournalEntry[];
+  currentJournalEntries: JournalEntry[];
   readonly now = new Date();
   accounts: Account[] = [];
 
   constructor(
     public journalEntryExportService: JournalEntryExportService,
+    public utilsService: UtilsService,
     private store: Store<State>
   ) { }
 
@@ -40,6 +44,7 @@ export class JournalEntriesExportComponent implements OnInit, OnDestroy {
   onMonthSelect(date: Date, datepicker: MatDatepicker<Moment>) {
     this.selectedMonth = date;
     datepicker.close();
+    this.populateExportJournalEntries();
   }
 
   handleDownload(exportContainer: JournalEntryExportContainer) {
@@ -58,6 +63,7 @@ export class JournalEntriesExportComponent implements OnInit, OnDestroy {
         .pipe(takeWhile(() => this.selectedRefObjectId === id))
         .subscribe(journalEntries => {
           this.journalEntries = journalEntries;
+          this.populateExportJournalEntries();
         });
       const accountsSubscription = this.store.select(getBookingAccounts, {id})
         .pipe(takeWhile(() => this.selectedRefObjectId === id))
@@ -67,6 +73,14 @@ export class JournalEntriesExportComponent implements OnInit, OnDestroy {
         .add(jeSubscription)
         .add(accountsSubscription);
     }
+  }
+
+  populateExportJournalEntries() {
+    if (!this.selectedMonth || !this.journalEntries) {
+      return;
+    }
+    const yearMonth = this.utilsService.dateToStringOfYearAndMonth(this.selectedMonth);
+    this.currentJournalEntries = this.journalEntries.filter(je => je.preliminaryVatReturnDate === yearMonth);
   }
 
   ngOnDestroy() {

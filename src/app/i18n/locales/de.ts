@@ -45,6 +45,8 @@ export const de = {
       comment: 'Kommentieren'
     },
     exportJournalEntry: {
+      readyForExport: 'Ready for Export',
+      exportedContainers: 'Current Exports',
       title: 'Export Journal Entries',
       exportButtonLabel: 'Export Month',
       dateLabel: 'Date',
