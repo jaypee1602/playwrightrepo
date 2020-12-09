@@ -1,4 +1,5 @@
 import {Directive, ElementRef, HostListener, Input} from '@angular/core';
+import {NgControl} from '@angular/forms';
 
 @Directive({
   selector: '[doCommaToDecimal]'
@@ -34,7 +35,10 @@ export class CommaToDecimalDirective {
     this.replaceRegExp = allowNegativeNumbers ? /(?!^-)[^0-9]/g : /[^0-9]/g;
   }
 
-  constructor(public el: ElementRef) {
+  constructor(
+    public el: ElementRef,
+    private ngControl: NgControl
+  ) {
     this.inputElement = el.nativeElement;
   }
 
@@ -98,35 +102,10 @@ export class CommaToDecimalDirective {
     }
   }
 
-  countDecimal() {
-    this.decimalCounter = this.inputElement.value.split('.').length - 1;
-  }
-
   @HostListener('paste', ['$event'])
   onPaste(event) {
-    const pastedInput: string = event.clipboardData.getData('text/plain');
-    let pasted = false;
-    if (this.isValidDecimal(pastedInput) && this.isPointInsertPossible()) {
-      pasted = document.execCommand(
-        'insertText',
-        false,
-        pastedInput.replace(/[,]/g, '.').replace(this.replaceRegExpDots, '')
-      );
-    } else {
-      pasted = document.execCommand(
-        'insertText',
-        false,
-        pastedInput.replace(this.replaceRegExp, '')
-      );
-    }
-    if (pasted) {
-      event.preventDefault();
-    } else {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(pastedInput);
-        document.execCommand('paste');
-      }
-    }
+    const pastedInput = event.clipboardData.getData('text/plain');
+    this.handleInputReplacing(pastedInput, event);
   }
 
   @HostListener('blur')
@@ -141,33 +120,15 @@ export class CommaToDecimalDirective {
   onDrop(event) {
     const textData = event.dataTransfer.getData('text');
     this.inputElement.focus();
-
-    let pasted = false;
-    if (this.isValidDecimal(textData) && this.isPointInsertPossible()) {
-      pasted = document.execCommand(
-        'insertText',
-        false,
-        textData.replace(/[,]/g, '.').replace(this.replaceRegExpDots, '')
-      );
-    } else {
-      pasted = document.execCommand(
-        'insertText',
-        false,
-        textData.replace(this.replaceRegExp, '')
-      );
-    }
-    if (pasted) {
-      event.preventDefault();
-    } else {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(textData);
-        document.execCommand('paste');
-      }
-    }
+    this.handleInputReplacing(textData, event);
     this.onKeyUp();
   }
 
-  isValidDecimal(val: string): boolean {
+  private countDecimal() {
+    this.decimalCounter = this.inputElement.value.split('.').length - 1;
+  }
+
+  private isValidDecimal(val: string): boolean {
     return val.replace(/[,]/g, '.').split('.').length <= 2;
   }
 
@@ -193,5 +154,34 @@ export class CommaToDecimalDirective {
     const selectionStart = this.inputElement.selectionStart;
     const selectionEnd = this.inputElement.selectionEnd;
     return value.substr(selectionStart, selectionEnd).length === value.length;
+  }
+
+  private handleInputReplacing(inputData: string, event) {
+    let pasted = false;
+    if (this.isValidDecimal(inputData) && this.isPointInsertPossible()) {
+      const replacedInput = inputData.replace(/[,]/g, '.').replace(this.replaceRegExpDots, '');
+      if (document.execCommand('insertText')) {
+        pasted = document.execCommand('insertText', false, replacedInput);
+      } else {
+        pasted = true;
+        this.ngControl.control.setValue(replacedInput);
+      }
+    } else {
+      const replacedInput = inputData.replace(this.replaceRegExp, '');
+      if (document.execCommand('insertText')) {
+        pasted = document.execCommand('insertText', false, replacedInput);
+      } else {
+        pasted = true;
+        this.ngControl.control.setValue(replacedInput);
+      }
+    }
+    if (pasted) {
+      event.preventDefault();
+    } else {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(inputData);
+        document.execCommand('paste');
+      }
+    }
   }
 }
