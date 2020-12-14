@@ -60,6 +60,8 @@
           <mat-label><span translate>views.scheduledPayments.occurrences</span>*</mat-label>
           <do-number-input
             [(ngModel)]="occurrences"
+            (drop)="validate()"
+            (paste)="validate()"
             (input)="validate()"
           ></do-number-input>
         </mat-form-field>

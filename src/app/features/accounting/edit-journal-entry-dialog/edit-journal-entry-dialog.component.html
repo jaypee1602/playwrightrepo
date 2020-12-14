@@ -106,6 +106,8 @@
               <do-number-input
                 [decimal]="true"
                 formControlName="netto"
+                (drop)="changeNetto($event.target.value)"
+                (paste)="changeNetto($event.target.value)"
                 (input)="changeNetto($event.target.value)">
               </do-number-input>
             </mat-form-field>

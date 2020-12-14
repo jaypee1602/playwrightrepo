@@ -9,6 +9,8 @@
       <do-number-input
         [decimal]="true"
         [value]="position?.amount"
+        (drop)="handleAmountChange(position, +$event.target.value)"
+        (paste)="handleAmountChange(position, +$event.target.value)"
         (input)="handleAmountChange(position, +$event.target.value)">
       </do-number-input>
       </td>
