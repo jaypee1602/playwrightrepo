@@ -13,4 +13,8 @@ export class LanguageService {
     this.translate.setDefaultLang(this.defaultLanguage);
     this.translate.use(this.defaultLanguage);
   }
+
+  getMonthByNumber(month: number) {
+    return this.translate.instant(`month.${month}`);
+  }
 }

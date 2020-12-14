@@ -1,3 +1,4 @@
+import { LanguageService } from '@app/shared/services/language/language.service';
 import { UtilsService } from './../../services/utils.service';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
@@ -32,14 +33,15 @@ export class JournalEntriesEffects {
 
   saveCsvAsFile$ = createEffect(() => this.actions$.pipe(
     ofType(JournalEntriesActions.GetExportContainerCsvSuccess),
-    mergeMap(({ csv, journalEntryContainer }) =>
-      this.utilsService.saveStringAsFile(csv, `${journalEntryContainer.refObjectId}_${journalEntryContainer.dateExported}.csv`)
-    .pipe(
-      map(data => {
-        return JournalEntriesActions.SaveExportContainerCsvSuccess({})}
-      ),
-      catchError(error => of(JournalEntriesActions.SaveExportContainerCsvFail({error})))
-    ))
+    mergeMap(({ csv, journalEntryContainer }) => {
+      const monthString = journalEntryContainer.dateExported.split('-')[1];
+      const monthName = this.languageService.getMonthByNumber(parseInt(monthString, 10));
+      return this.utilsService.saveStringAsFile(csv, `${monthName}_${journalEntryContainer.index}.csv`)
+        .pipe(
+          map(data => JournalEntriesActions.SaveExportContainerCsvSuccess({})),
+          catchError(error => of(JournalEntriesActions.SaveExportContainerCsvFail({error})))
+        );
+    })
   ));
 
   loadExportContainers$ = createEffect(() => this.actions$.pipe(
@@ -78,7 +80,8 @@ export class JournalEntriesEffects {
   constructor(
     private actions$: Actions,
     private apiService: ApiService,
-    private utilsService: UtilsService
+    private utilsService: UtilsService,
+    private languageService: LanguageService
   ) {
   }
 
