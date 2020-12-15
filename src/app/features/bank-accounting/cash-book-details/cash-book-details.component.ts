@@ -1,5 +1,5 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
-import {Observable, Subscription} from 'rxjs';
+import {Component, OnInit} from '@angular/core';
+import {Observable} from 'rxjs';
 import {ActivatedRoute} from '@angular/router';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Store} from '@ngrx/store';
@@ -13,8 +13,9 @@ import {getCashBookById, getCashBooksAll} from '@app/core/entities';
 import {CashBooksActions} from '@app/core/entities/cashBooks';
 import {CancelTransactionDialogComponent} from './cancel-transaction-dialog/cancel-transaction-dialog.component';
 import {DATE_FORMATS} from '@app/constants';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
-
+@UntilDestroy()
 @Component({
   selector: 'do-cash-book-details',
   templateUrl: './cash-book-details.component.html',
@@ -23,7 +24,7 @@ import {DATE_FORMATS} from '@app/constants';
     {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
   ]
 })
-export class CashBookDetailsComponent implements OnInit, OnDestroy {
+export class CashBookDetailsComponent implements OnInit {
 
   formGroup: FormGroup;
   transactions$: Observable<CashBookTransaction[]>;
@@ -31,8 +32,6 @@ export class CashBookDetailsComponent implements OnInit, OnDestroy {
   isLoading$: Observable<boolean>;
   currency: string;
   cashBookId: number;
-
-  private subscription: Subscription = new Subscription();
 
   constructor(
     private route: ActivatedRoute,
@@ -45,16 +44,17 @@ export class CashBookDetailsComponent implements OnInit, OnDestroy {
       amount: [null, Validators.required],
       valueDate: [null, Validators.required]
     });
-    const routeSubscription = this.route.queryParams.subscribe(params => {
-      this.transactions$ = this.store.select(getCashBookTransactions);
-      this.isLoading$ = this.store.select(getCashBookTransactionsIsLoading);
-      if (params.id) {
-        this.handleIsId(params.id);
-      } else {
-        this.handleNoId();
-      }
-    });
-    this.subscription.add(routeSubscription);
+    this.route.queryParams
+      .pipe(untilDestroyed(this))
+      .subscribe(params => {
+        this.transactions$ = this.store.select(getCashBookTransactions);
+        this.isLoading$ = this.store.select(getCashBookTransactionsIsLoading);
+        if (params.id) {
+          this.handleIsId(params.id);
+        } else {
+          this.handleNoId();
+        }
+      });
   }
 
   ngOnInit() {
@@ -63,10 +63,11 @@ export class CashBookDetailsComponent implements OnInit, OnDestroy {
   handleIsId(id) {
     this.cashBookId = id;
     this.store.dispatch(CashBooksActions.CashBooksLoad());
-    const subscription = this.store.select(getCashBookById, Number(id)).subscribe(data => {
-      this.currency = data && data.currency;
-    });
-    subscription.unsubscribe();
+    this.store.select(getCashBookById, Number(id))
+      .pipe(untilDestroyed(this))
+      .subscribe(data => {
+        this.currency = data && data.currency;
+      });
     this.store.dispatch(actions.loadCashBookTransactions({cashBookId: this.cashBookId}));
   }
 
@@ -87,10 +88,11 @@ export class CashBookDetailsComponent implements OnInit, OnDestroy {
   onSelectCashBook(cashBookId) {
     this.cashBookId = cashBookId;
     this.store.dispatch(CashBooksActions.CashBooksLoad());
-    const subscription = this.store.select(getCashBookById, Number(cashBookId)).subscribe(data => {
-      this.currency = data && data.currency;
-    });
-    subscription.unsubscribe();
+    this.store.select(getCashBookById, Number(cashBookId))
+      .subscribe(data => {
+        this.currency = data && data.currency;
+      })
+      .unsubscribe();
     this.store.dispatch(actions.loadCashBookTransactions({cashBookId}));
   }
 
@@ -100,21 +102,19 @@ export class CashBookDetailsComponent implements OnInit, OnDestroy {
       panelClass: 'dialog-centered'
     });
 
-    dialogRef.componentInstance.onCancelTransactionClick.subscribe(
-      ({cancelText}) => {
-        const {cashBookId, valueDate, amount} = transaction;
-        const cashBookTransaction = {
-          valueDate,
-          amount: -amount,
-          bookingText: `Storno: ${cancelText}`
-        };
-        this.store.dispatch(actions.createTransaction({cashBookTransaction, cashBookId}));
-      },
-    );
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
-  }
+    dialogRef.componentInstance.onCancelTransactionClick
+      .pipe(untilDestroyed(this))
+      .subscribe(
+        ({cancelText}) => {
+          const {cashBookId, valueDate, amount} = transaction;
+          const cashBookTransaction = {
+            valueDate,
+            amount: -amount,
+            bookingText: `Storno: ${cancelText}`
+          };
+          this.store.dispatch(actions.createTransaction({cashBookTransaction, cashBookId}));
+        },
+      );
+    }
 
 }

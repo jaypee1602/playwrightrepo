@@ -1,19 +1,17 @@
 import {Component, Input, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {MatSort, MatTableDataSource} from '@angular/material';
 import {Payment} from '@app/core/models';
-import {Subscription} from 'rxjs';
 
 @Component({
   selector: 'do-bank-account-payments-grid',
   templateUrl: './bank-account-payments-grid.component.html',
   styleUrls: ['./bank-account-payments-grid.component.scss']
 })
-export class BankAccountPaymentsGridComponent implements OnInit, OnDestroy {
+export class BankAccountPaymentsGridComponent implements OnInit {
 
   dataSource: any;
   displayedColumns = ['type', 'id', 'submitted', 'amount', 'requestDate', 'executionDate', 'updated', 'refObjectId', 'status'];
 
-  private subscription: Subscription = new Subscription();
 
   @Input() set payments(payments: Payment[]) {
     this.initTable(payments);
@@ -46,9 +44,4 @@ export class BankAccountPaymentsGridComponent implements OnInit, OnDestroy {
     };
     this.dataSource.sort = this.sort;
   }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
-  }
-
 }

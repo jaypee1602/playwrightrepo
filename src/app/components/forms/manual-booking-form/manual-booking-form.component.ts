@@ -1,13 +1,14 @@
 import Debounce from 'debounce-decorator';
-import {Component, Input, OnInit, EventEmitter, Output, OnDestroy} from '@angular/core';
+import {Component, Input, OnInit, EventEmitter, Output} from '@angular/core';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {JournalEntry, Account, CostCenter} from '@app/core/models';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {CURRENCY_LIST, DATE_FORMATS} from '@app/constants';
-import {Subscription} from 'rxjs';
 import {FormService, UtilsService} from '@app/core/services';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-manual-booking-form',
   templateUrl: './manual-booking-form.component.html',
@@ -17,7 +18,7 @@ import {FormService, UtilsService} from '@app/core/services';
     {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
   ]
 })
-export class ManualBookingFormComponent implements OnInit, OnDestroy {
+export class ManualBookingFormComponent implements OnInit {
 
   minDate: Date;
   maxDate: Date;
@@ -35,7 +36,6 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
   bookingFormGroup: FormGroup;
   currentJournalEntry: JournalEntry;
 
-  private subscription: Subscription = new Subscription();
 
   @Input() accounts: Account[] = [];
 
@@ -72,7 +72,8 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.createInitialForm();
-    const formSubscription = this.bookingFormGroup.valueChanges
+    this.bookingFormGroup.valueChanges
+      .pipe(untilDestroyed(this))
       .subscribe(value => {
         const { netto, taxBookingAccountId, ustAmount } = value;
         const account = this.taxAccounts && this.taxAccounts.find(taxAccount => taxAccount.id === taxBookingAccountId);
@@ -84,12 +85,13 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
         }
         this.makeCurrentJournalEntry();
       });
-    this.subscription.add(formSubscription);
 
-    this.bookingFormGroup.get('taxBookingAccountId').valueChanges.subscribe(value => {
-      this.checkUstAmountState(value);
-      this.makeCurrentJournalEntry();
-    });
+    this.bookingFormGroup.get('taxBookingAccountId').valueChanges
+      .pipe(untilDestroyed(this))
+      .subscribe(value => {
+        this.checkUstAmountState(value);
+        this.makeCurrentJournalEntry();
+      });
   }
 
   createInitialForm() {
@@ -169,7 +171,4 @@ export class ManualBookingFormComponent implements OnInit, OnDestroy {
     this.maxDate = null;
   }
 
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
-  }
 }

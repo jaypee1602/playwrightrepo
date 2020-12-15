@@ -1,7 +1,5 @@
+import { RefObjectService } from './../../core/services/ref-object.service';
 import {Pipe, PipeTransform} from '@angular/core';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
-import {getRefObjectsAll} from '@app/core/entities';
 import {Observable} from 'rxjs';
 import {distinctUntilChanged, map} from 'rxjs/operators';
 
@@ -13,7 +11,7 @@ import {distinctUntilChanged, map} from 'rxjs/operators';
 export class RefObjectNamePipe implements PipeTransform {
 
   constructor(
-    private store: Store<State>
+    private refObjectService: RefObjectService
   ) {
   }
 
@@ -21,7 +19,7 @@ export class RefObjectNamePipe implements PipeTransform {
     if (!id) {
       return null;
     }
-    return this.store.select(getRefObjectsAll).pipe(
+    return this.refObjectService.refObjects$.pipe(
       distinctUntilChanged((prev, curr) => prev.length === curr.length), // compare with distinctUntilChanged to avoid double calls
       map(refObjects => {
         const refObject = refObjects && refObjects.find(item => item.id === id);

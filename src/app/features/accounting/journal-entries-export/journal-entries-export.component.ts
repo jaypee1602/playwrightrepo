@@ -1,5 +1,4 @@
 import { takeWhile } from 'rxjs/operators';
-import { Subscription } from 'rxjs';
 import { getBookingAccounts } from './../../../core/entities/index';
 import { JournalEntry, Account, JournalEntryExportContainer } from '@app/core/models';
 import { Store } from '@ngrx/store';
@@ -7,19 +6,21 @@ import { State } from '@app/core/store';
 import { JournalEntryExportService } from './../../../core/services/journal-entry-export.service';
 import { Moment } from 'moment';
 import { MatDatepicker } from '@angular/material';
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import * as actions from '../accounting.actions';
 import {getJournalEntries} from '../accounting.selectors';
 import {UtilsService} from '@app/core/services';
 
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+
+@UntilDestroy()
 @Component({
   selector: 'do-journal-entries-export',
   templateUrl: './journal-entries-export.component.html',
   styleUrls: ['./journal-entries-export.component.scss']
 })
-export class JournalEntriesExportComponent implements OnInit, OnDestroy {
+export class JournalEntriesExportComponent implements OnInit {
 
-  private subscription: Subscription = new Subscription();
 
   selectedMonth: Date;
   selectedRefObjectId: number;
@@ -59,19 +60,17 @@ export class JournalEntriesExportComponent implements OnInit, OnDestroy {
       this.journalEntryExportService.load(this.selectedRefObjectId);
       this.store.dispatch(actions.getJournalEntriesByRefObject({ refObjectId: id }));
 
-      const jeSubscription = this.store.select(getJournalEntries)
+      this.store.select(getJournalEntries)
+        .pipe(untilDestroyed(this))
         .pipe(takeWhile(() => this.selectedRefObjectId === id))
         .subscribe(journalEntries => {
           this.journalEntries = journalEntries;
           this.populateExportJournalEntries();
         });
-      const accountsSubscription = this.store.select(getBookingAccounts, {id})
+      this.store.select(getBookingAccounts, {id})
+        .pipe(untilDestroyed(this))
         .pipe(takeWhile(() => this.selectedRefObjectId === id))
         .subscribe(accounts => this.accounts = [...accounts]);
-
-      this.subscription
-        .add(jeSubscription)
-        .add(accountsSubscription);
     }
   }
 
@@ -83,7 +82,4 @@ export class JournalEntriesExportComponent implements OnInit, OnDestroy {
     this.currentJournalEntries = this.journalEntries.filter(je => je.preliminaryVatReturnDate === yearMonth);
   }
 
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
-  }
 }

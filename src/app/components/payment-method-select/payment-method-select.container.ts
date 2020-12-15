@@ -1,24 +1,24 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {CashBook, PaymentAccount, PaymentAccountObj} from '@app/core/models';
 import {FormBuilder, FormGroup} from '@angular/forms';
-import {combineLatest, Subscription} from 'rxjs';
+import {combineLatest} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {getCashBooksAll, getPaymentsAll} from '@app/core/entities';
 import {PaymentsActions} from '@app/core/entities/payments';
 import {CashBooksActions} from '@app/core/entities/cashBooks';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-payment-method-select-container',
   templateUrl: './payment-method-select.container.html'
 })
-export class PaymentMethodSelectContainer implements OnInit, OnDestroy {
+export class PaymentMethodSelectContainer implements OnInit {
 
   _formGroup: FormGroup;
   paymentAccounts$: any;
   cashBookAccounts: CashBook[] = [];
-
-  private subscription: Subscription = new Subscription();
 
   @Input() selectedValue: PaymentAccountObj;
 
@@ -61,8 +61,10 @@ export class PaymentMethodSelectContainer implements OnInit, OnDestroy {
   }
 
   getCashBookAccounts() {
-    const cashBooksSubscription = this.store.select(getCashBooksAll).subscribe(cashBooks => this.cashBookAccounts = cashBooks);
-    this.subscription.add(cashBooksSubscription);
+    this.store.select(getCashBooksAll)
+      .pipe(untilDestroyed(this))
+      .subscribe(cashBooks => this.cashBookAccounts = cashBooks);
+
     if (this.cashBookAccounts && !this.cashBookAccounts.length) {
       this.store.dispatch(CashBooksActions.CashBooksLoad());
     }
@@ -70,10 +72,6 @@ export class PaymentMethodSelectContainer implements OnInit, OnDestroy {
 
   getAllPaymentAccounts() {
     this.paymentAccounts$ = combineLatest([this.store.select(getPaymentsAll), this.store.select(getCashBooksAll)]);
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

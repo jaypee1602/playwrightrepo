@@ -1,7 +1,7 @@
 <do-ref-object-select
   [refObjects]="_refObjects"
   [disabled]="disabled"
-  [isLoading]="isLoading$ | async"
+  [isLoading]="refObjectService.isLoading$ | async"
   [selectedId]="selectedId"
   (onSelectRefObject)="handleSelectRefObject($event)"
   [floatLabel]="floatLabel"

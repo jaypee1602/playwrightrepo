@@ -1,14 +1,16 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
 import {MatTableDataSource} from '@angular/material';
-import {Subject, Subscription} from 'rxjs';
+import {Subject} from 'rxjs';
 import {MatSort} from '@angular/material/sort';
 import {UtilsService} from '@app/core/services';
 import {InformationUnit, PartnerType} from '@app/core/models';
 import {TASK_STATUSES, FilterSelectNames, FilterNames} from '@app/constants';
 import {animate, state, style, transition, trigger} from '@angular/animations';
 import {ActivatedRoute} from '@angular/router';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-infounit-grid',
   templateUrl: './info-unit-grid.component.html',
@@ -21,7 +23,7 @@ import {ActivatedRoute} from '@angular/router';
     ]),
   ],
 })
-export class InfoUnitGridComponent implements OnInit, OnDestroy {
+export class InfoUnitGridComponent implements OnInit {
 
   dataSource: any;
   displayedColumns = ['status', 'previewColumn', 'created', 'partnerId', 'category', 'refObjectId', 'userIds'];
@@ -49,7 +51,6 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     [FilterNames.statusId]: []
   };
 
-  private subscription: Subscription = new Subscription();
 
   @Input() selectedInformationUnit: InformationUnit;
 
@@ -184,24 +185,25 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
   }
 
   handleRoute() {
-    const routeSubscription = this.route.queryParams.subscribe(params => {
-      if (params.userId) {
-        const filterName = FilterNames.userId;
-        this.handleFilter([{id: +params.userId}], filterName);
-      }
-      if (params.status) {
-        const filterName = FilterNames.statusId;
-        const status = params.status;
-        if (status === TASK_STATUSES.preAscertainment) {
-          this.handleFilter([{id: 50}, {id: 150}], filterName);
-        } else if (status === TASK_STATUSES.ascertainment) {
-          this.handleFilter([{id: 200}], filterName);
-        } else if (status === TASK_STATUSES.toBeApproved) {
-          this.handleFilter([{id: 599}], filterName);
+    this.route.queryParams
+      .pipe(untilDestroyed(this))
+      .subscribe(params => {
+        if (params.userId) {
+          const filterName = FilterNames.userId;
+          this.handleFilter([{id: +params.userId}], filterName);
         }
-      }
-    });
-    this.subscription.add(routeSubscription);
+        if (params.status) {
+          const filterName = FilterNames.statusId;
+          const status = params.status;
+          if (status === TASK_STATUSES.preAscertainment) {
+            this.handleFilter([{id: 50}, {id: 150}], filterName);
+          } else if (status === TASK_STATUSES.ascertainment) {
+            this.handleFilter([{id: 200}], filterName);
+          } else if (status === TASK_STATUSES.toBeApproved) {
+            this.handleFilter([{id: 599}], filterName);
+          }
+        }
+      });
   }
 
   /** Whether the number of selected elements matches the total number of rows. */
@@ -272,10 +274,6 @@ export class InfoUnitGridComponent implements OnInit, OnDestroy {
     if (infoUnits.some(item => item.purpose)) {
       infoUnits.forEach((item: any) => delete item.purpose);
     }
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

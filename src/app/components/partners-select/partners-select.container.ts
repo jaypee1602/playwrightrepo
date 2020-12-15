@@ -1,22 +1,22 @@
 import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
-import {Observable, Subject, Subscription} from 'rxjs';
+import {Observable, Subject} from 'rxjs';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {takeWhile, filter} from 'rxjs/operators';
 import {PartnerService} from '@app/core/services';
 import {Partner, PartnerType} from '@app/core/models';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-partners-select-container',
   templateUrl: './partners-select.container.html'
 })
-export class PartnersSelectContainer implements OnInit, OnDestroy {
+export class PartnersSelectContainer implements OnInit {
 
   partners: Partner[] = [];
   isLoading$: Observable<boolean>;
   _formGroup: FormGroup;
   selectedType: PartnerType;
-
-  private subscription: Subscription = new Subscription();
 
   @Input() selectedId: string;
   @Input() isEmptyValue: boolean;
@@ -34,15 +34,15 @@ export class PartnersSelectContainer implements OnInit, OnDestroy {
 
   @Input() set partnerType(type: PartnerType) {
     this.selectedType = type;
-    const partnersSubscription = this.partnerService.getPartnersObservableByType(type)
+    this.partnerService.getPartnersObservableByType(type)
     .pipe(
+      untilDestroyed(this),
       filter(val => !!val),
       takeWhile(() => type === this.selectedType)
     )
     .subscribe(partners => {
       this.partners = partners;
     });
-    this.subscription.add(partnersSubscription);
   }
 
   constructor(
@@ -56,10 +56,6 @@ export class PartnersSelectContainer implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

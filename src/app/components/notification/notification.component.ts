@@ -1,13 +1,15 @@
-import {Component, OnInit, Inject, OnDestroy} from '@angular/core';
+import {Component, OnInit, Inject} from '@angular/core';
 import {MAT_SNACK_BAR_DATA, MatSnackBarRef} from '@angular/material';
-import {interval, Observable, Subscription} from 'rxjs';
+import {interval, Subscription} from 'rxjs';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-notification',
   templateUrl: './notification.component.html',
   styleUrls: ['./notification.component.scss'],
 })
-export class NotificationComponent implements OnInit, OnDestroy {
+export class NotificationComponent implements OnInit {
 
   duration: number;
   action: string;
@@ -22,13 +24,15 @@ export class NotificationComponent implements OnInit, OnDestroy {
     this.duration = data.duration / 1000;
 
     const timer$ = interval(50);
-    this.timerSubscription = timer$.subscribe(sec => {
-      this.value = sec * 5 / this.duration;
-      if (sec === this.duration * 20) {
-        this.snackBarRef.dismiss();
-        this.timerSubscription.unsubscribe();
-      }
-    });
+    this.timerSubscription = timer$
+      .pipe(untilDestroyed(this))
+      .subscribe(sec => {
+        this.value = sec * 5 / this.duration;
+        if (sec === this.duration * 20) {
+          this.snackBarRef.dismiss();
+          this.timerSubscription.unsubscribe();
+        }
+      });
   }
 
   ngOnInit() {
@@ -36,10 +40,6 @@ export class NotificationComponent implements OnInit, OnDestroy {
 
   dismissWithAction() {
     this.snackBarRef.dismissWithAction();
-    this.timerSubscription.unsubscribe();
-  }
-
-  ngOnDestroy() {
     this.timerSubscription.unsubscribe();
   }
 

@@ -3,14 +3,15 @@ import {User} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {UsersActions, UsersState} from '@app/core/entities/users';
 import {getRightsIsLoading, getUsersAll, getUsersRights} from '@app/core/entities';
-import {Observable, Subscription} from 'rxjs';
+import {Observable} from 'rxjs';
 import {UserPermissionsEnum, UserRefObjPermissionsEnum, UserRights} from '@app/core/models';
-
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 interface FormattedUsersRights {
   refObjectRights: {[refObjId: number]: {[permission: string]: User[]}};
   paymentAccountRights: {[paymentAccountId: number]: {[permission: string]: User[]}};
 }
 
+@UntilDestroy()
 @Component({
   selector: 'do-users',
   templateUrl: './users-rights.component.html',
@@ -25,7 +26,6 @@ export class UsersRightsComponent implements OnInit {
   isRightsLoading$: Observable<boolean>;
 
   isPaymentAccRightsLoading = false;
-  private subscription: Subscription = new Subscription();
   arePermissionsChanged = false;
   showDropdowns = false;
 
@@ -93,23 +93,22 @@ export class UsersRightsComponent implements OnInit {
   ) {
 
     this.isRightsLoading$ = this.store.select(getRightsIsLoading);
-    const usersSubscription = this.store.select(getUsersAll)
+    this.store.select(getUsersAll)
+      .pipe(untilDestroyed(this))
       .subscribe(users => {
         this.users = users;
         if (users && users.length) {
           this.dispatchBatchUsersRightsLoad(this.users);
         }
       });
-    const usersRightsSubscription = this.store.select(getUsersRights)
+    this.store.select(getUsersRights)
+      .pipe(untilDestroyed(this))
       .subscribe(usersRights => {
         if (usersRights && usersRights.length) {
           this.originalUsersRights = usersRights;
           this.populateFormattedUserRights(usersRights);
         }
       });
-    this.subscription
-      .add(usersSubscription)
-      .add(usersRightsSubscription);
   }
 
   ngOnInit() {

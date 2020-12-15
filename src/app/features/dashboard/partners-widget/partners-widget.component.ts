@@ -1,33 +1,34 @@
-import {Component, Input, OnDestroy, OnInit} from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Subscription} from 'rxjs';
 import {getCreditorsTotalAmount, getDebtorsTotalAmount} from '../dashboard.selectors';
 import {AccountTotalsDescriptor, PartnerType} from '@app/core/models';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-partners-widget',
   templateUrl: './partners-widget.component.html',
   styleUrls: ['./partners-widget.component.scss']
 })
-export class PartnersWidgetComponent implements OnInit, OnDestroy {
+export class PartnersWidgetComponent implements OnInit {
 
   totalAmountAccounts: {refObjectId: number, amountCalculations: AccountTotalsDescriptor[]}[] = [];
   title: string;
 
-  private subscription: Subscription = new Subscription();
-
   @Input() set partnerType(type: PartnerType) {
     if (type === PartnerType.creditor) {
-      const creditorsSubscription = this.store.select(getCreditorsTotalAmount).subscribe(creditorAccounts => {
-        this.totalAmountAccounts = creditorAccounts;
-      });
-      this.subscription.add(creditorsSubscription);
+      this.store.select(getCreditorsTotalAmount)
+        .pipe(untilDestroyed(this))
+        .subscribe(creditorAccounts => {
+          this.totalAmountAccounts = creditorAccounts;
+        });
     } else {
-      const debtorsSubscription = this.store.select(getDebtorsTotalAmount).subscribe(debtorAccounts => {
-        this.totalAmountAccounts = debtorAccounts;
-      });
-      this.subscription.add(debtorsSubscription);
+      this.store.select(getDebtorsTotalAmount)
+        .pipe(untilDestroyed(this))
+        .subscribe(debtorAccounts => {
+          this.totalAmountAccounts = debtorAccounts;
+        });
     }
     this.title = type === PartnerType.creditor ? 'Kreditoren' : 'Debitoren';
   }
@@ -38,10 +39,6 @@ export class PartnersWidgetComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

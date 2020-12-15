@@ -1,12 +1,13 @@
-import {Component, EventEmitter, Input, OnInit, Output, ElementRef, OnDestroy} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ElementRef} from '@angular/core';
 import {FormArray, FormGroup} from '@angular/forms';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
-import {Subscription} from 'rxjs';
 import {Account, CostCenter, JournalEntryAccounting} from '@app/core/models';
 import {DATE_FORMATS} from '@app/constants';
 import {FormService} from '@app/core/services';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-details-registration-form',
   templateUrl: './details-registration-form.component.html',
@@ -16,7 +17,7 @@ import {FormService} from '@app/core/services';
     {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
   ]
 })
-export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
+export class DetailsRegistrationFormComponent implements OnInit {
 
   isDisabled = false;
 
@@ -37,7 +38,6 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
   _formGroup: FormGroup;
   _accountingData: JournalEntryAccounting = null;
 
-  private subscription: Subscription = new Subscription();
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
@@ -45,7 +45,8 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
 
       this.disableFirstPositionUstAmount();
 
-      const positionsSubscription = this.formPositions.valueChanges
+      this.formPositions.valueChanges
+        .pipe(untilDestroyed(this))
         .subscribe(() => {
           this.summ = this.formPositions.getRawValue().reduce((initSumm, {netto, ust}) => {
             const summ = {
@@ -56,7 +57,6 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
             return summ;
           }, {netto: 0, ust: 0});
         });
-      this.subscription.add(positionsSubscription);
     }
   }
 
@@ -239,7 +239,4 @@ export class DetailsRegistrationFormComponent implements OnInit, OnDestroy {
     }
   }
 
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
-  }
 }

@@ -1,7 +1,6 @@
-import {Component, OnInit, Input, Output, EventEmitter, OnDestroy, ViewChild} from '@angular/core';
+import {Component, OnInit, Input, Output, EventEmitter, ViewChild} from '@angular/core';
 import Debounce from 'debounce-decorator';
 import {debounce} from 'debounce-decorator';
-import {Subscription} from 'rxjs';
 import {tap} from 'rxjs/operators';
 import {MatButton} from '@angular/material';
 import {FormGroup, FormControl, FormArray} from '@angular/forms';
@@ -22,13 +21,15 @@ import {
 } from '@app/core/models';
 import hash from 'hash-it';
 import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-info-unit-form',
   templateUrl: './info-unit-form.component.html',
   styleUrls: ['./info-unit-form.component.scss']
 })
-export class InfoUnitFormComponent implements OnInit, OnDestroy {
+export class InfoUnitFormComponent implements OnInit {
 
   _infoUnit: InformationUnit;
   users: User[] = [];
@@ -76,7 +77,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   statusChange300: StatusChanges = null;
   statusChange400: StatusChanges = null;
 
-  private subscription: Subscription = new Subscription();
   private previousFormsValueByForm: number[] = [null, null, null];
 
   @Input()
@@ -149,11 +149,12 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    const usersSubscription = this.userService.getUsersAsObservable().subscribe(users => {
-      this.users = users;
-      this.handleProcessingUsers(users, this._infoUnit);
-    });
-    this.subscription.add(usersSubscription);
+    this.userService.getUsersAsObservable()
+      .pipe(untilDestroyed(this))
+      .subscribe(users => {
+        this.users = users;
+        this.handleProcessingUsers(users, this._infoUnit);
+      });
   }
 
   createInitialForm() {
@@ -169,7 +170,8 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
     this.form150IsChanged = false;
     this.form200IsChanged = false;
 
-    const accountingSubscription = this.formAccounting.valueChanges
+    this.formAccounting.valueChanges
+      .pipe(untilDestroyed(this))
       .subscribe((value: JournalEntryAccounting) => {
         if (value) {
           this.accountingData = {...value};
@@ -179,21 +181,18 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
         }
       });
 
-    const formDetailsDatesSubscription = this.formGroupDetailsDates.valueChanges
+    this.formGroupDetailsDates.valueChanges
+      .pipe(untilDestroyed(this))
       .subscribe(this.handleFormsChanges);
-    const formGroup100Subscription = this.formGroup100.valueChanges
+    this.formGroup100.valueChanges
+      .pipe(untilDestroyed(this))
       .subscribe(this.handleFormsChanges);
-    const formGroup150Subscription = this.formGroup150.valueChanges
+    this.formGroup150.valueChanges
+      .pipe(untilDestroyed(this))
       .subscribe(this.handleFormsChanges);
-    const formGroup200Subscription = this.formGroup200.valueChanges
+    this.formGroup200.valueChanges
+      .pipe(untilDestroyed(this))
       .subscribe(this.handleFormsChanges);
-
-    this.subscription
-      .add(formDetailsDatesSubscription)
-      .add(accountingSubscription)
-      .add(formGroup100Subscription)
-      .add(formGroup150Subscription)
-      .add(formGroup200Subscription);
   }
 
   get position() {
@@ -707,10 +706,6 @@ export class InfoUnitFormComponent implements OnInit, OnDestroy {
       this.statusChange300 = null;
       this.statusChange400 = null;
     }
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

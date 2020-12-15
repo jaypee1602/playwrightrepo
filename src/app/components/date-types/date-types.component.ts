@@ -1,19 +1,18 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormControl, FormGroup} from '@angular/forms';
 import {Moment} from 'moment';
 import {MatDatepicker} from '@angular/material';
-import {Subscription} from 'rxjs';
 import {DateTypes} from '@app/core/models';
 import {DATE_TYPES, FilterNames} from '@app/constants';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-date-types',
   templateUrl: './date-types.component.html',
   styleUrls: ['./date-types.component.scss']
 })
-export class DateTypesComponent implements OnInit, OnDestroy {
-
-  private subscription: Subscription = new Subscription();
+export class DateTypesComponent implements OnInit {
 
   dateForm = new FormGroup({
     dateType: new FormControl(DateTypes.serviceDateEnd),
@@ -68,19 +67,18 @@ export class DateTypesComponent implements OnInit, OnDestroy {
   }
 
   filterDateSubscription() {
-    const fromDateSubscription = this.dateForm.get([FilterNames.fromDate]).valueChanges.subscribe(fromDateValue => {
-      this.filterValues = {...this.filterValues, fromDate: fromDateValue ? new Date(fromDateValue) : null};
-      this.onFilter.emit(this.filterValues);
-    });
-    const toDateSubscription = this.dateForm.get([FilterNames.toDate]).valueChanges.subscribe(toDateValue => {
-      this.filterValues = {...this.filterValues, toDate: toDateValue ? new Date(toDateValue) : null};
-      this.onFilter.emit(this.filterValues);
-    });
-    this.subscription.add(fromDateSubscription).add(toDateSubscription);
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
+    this.dateForm.get([FilterNames.fromDate]).valueChanges
+      .pipe(untilDestroyed(this))
+      .subscribe(fromDateValue => {
+        this.filterValues = {...this.filterValues, fromDate: fromDateValue ? new Date(fromDateValue) : null};
+        this.onFilter.emit(this.filterValues);
+      });
+    this.dateForm.get([FilterNames.toDate]).valueChanges
+      .pipe(untilDestroyed(this))
+      .subscribe(toDateValue => {
+        this.filterValues = {...this.filterValues, toDate: toDateValue ? new Date(toDateValue) : null};
+        this.onFilter.emit(this.filterValues);
+      });
   }
 
 }

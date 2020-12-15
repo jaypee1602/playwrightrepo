@@ -1,11 +1,10 @@
+import { RefObjectService } from '@app/core/services/ref-object.service';
 import {Component, OnDestroy, OnInit} from '@angular/core';
-import {Observable, Subscription} from 'rxjs';
+import {Observable, pipe} from 'rxjs';
 import {UserSettings} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {distinctUntilChanged} from 'rxjs/operators';
 import {MatDialog} from '@angular/material';
-import {getRefObjectsAll} from '@app/core/entities';
 import {DndDropEvent} from 'ngx-drag-drop';
 import {ResizeEvent} from 'angular-resizable-element';
 
@@ -18,6 +17,7 @@ import * as UserActions from '@app/core/store/user/user.actions';
 import {getUserSettingsIsLoading, getUserSettings} from '@app/core/store/user/user.selectors';
 import * as actions from '@app/features/dashboard/dashboard.actions';
 import {WIDGETS_LIST} from '@app/constants';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 declare interface WidgetDescriptor {
   type: string;
@@ -25,12 +25,13 @@ declare interface WidgetDescriptor {
   orderIndex?: number;
 }
 
+@UntilDestroy()
 @Component({
   selector: 'do-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
 })
-export class DashboardComponent implements OnInit, OnDestroy {
+export class DashboardComponent implements OnInit {
 
   userSettingsIsLoading$: Observable<boolean>;
   refObjects: any;
@@ -53,23 +54,20 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   removedWidgets = [];
 
-  private subscription: Subscription = new Subscription();
-
   constructor(
     private store: Store<State>,
     private utilsService: UtilsService,
     private dialog: MatDialog,
+    private refObjectService: RefObjectService,
   ) {
     this.userSettingsIsLoading$ = this.store.select(getUserSettingsIsLoading);
 
-    // compare with distinctUntilChanged to avoid double calls
-    const refObjectsSubscription = this.store.select(getRefObjectsAll)
-      .pipe(distinctUntilChanged((prev, curr) => prev.length === curr.length))
-      .subscribe(refObjects => {
-        this.refObjects = refObjects;
-        this.batchTotalAmountAccounts(this.refObjects);
-      });
-    const settingsSubscription = this.store.select(getUserSettings).subscribe(userSettings => {
+    this.refObjects = this.refObjectService.refObjects;
+    this.batchTotalAmountAccounts(this.refObjects);
+
+    this.store.select(getUserSettings)
+      .pipe(untilDestroyed(this))
+      .subscribe(userSettings => {
       if (!userSettings) {
         return;
       }
@@ -85,10 +83,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
       this.userSettings = userSettings;
     });
     this.store.dispatch(UserActions.UserSettingsLoad({}));
-
-    this.subscription
-      .add(refObjectsSubscription)
-      .add(settingsSubscription);
 
 
     // DnD mobile support
@@ -185,18 +179,15 @@ export class DashboardComponent implements OnInit, OnDestroy {
       data: this.removedWidgets
     });
 
-    const dialogSubscription = dialogRef.componentInstance.onSelectWidgets.subscribe(addedWidgets => {
-      this.widgetsList.push(...addedWidgets);
-      this.getRemovedWidgets();
-    });
-    this.subscription.add(dialogSubscription);
+    dialogRef.componentInstance.onSelectWidgets
+      .pipe(untilDestroyed(this))
+      .subscribe(addedWidgets => {
+        this.widgetsList.push(...addedWidgets);
+        this.getRemovedWidgets();
+      });
   }
 
   getRemovedWidgets() {
     this.removedWidgets = this.defaultWidgetsList.filter(item => !this.widgetsList.map(widget => widget.type).includes(item.type));
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 }

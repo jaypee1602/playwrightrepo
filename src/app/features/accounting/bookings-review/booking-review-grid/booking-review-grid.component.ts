@@ -1,14 +1,13 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {MatSort, MatTableDataSource} from '@angular/material';
 import {getBookingAccounts, getInfoUnitById} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Dictionary} from '@ngrx/entity';
 import {take} from 'rxjs/operators';
-import {Subscription} from 'rxjs';
 import {UtilsService, UserService} from '@app/core/services';
 import {JournalEntry, JournalEntryStatus, DateTypes} from '@app/core/models';
-
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 interface GroupBy {
   informationUnitId: string;
@@ -16,12 +15,13 @@ interface GroupBy {
   ids: number[];
 }
 
+@UntilDestroy()
 @Component({
   selector: 'do-booking-review-grid',
   templateUrl: './booking-review-grid.component.html',
   styleUrls: ['./booking-review-grid.component.scss']
 })
-export class BookingReviewGridComponent implements OnInit, OnDestroy {
+export class BookingReviewGridComponent implements OnInit {
 
   dataSource: any;
   displayedColumns = ['id', 'previewColumn', 'debit', 'credit', 'bookingDate', 'documentDate', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'refObjectId', 'creatorName', 'status', 'editColumn', 'deleteColumn'];
@@ -31,7 +31,6 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
   dateType: string;
   creatorNames: Dictionary<string> = {};
 
-  private subscription: Subscription = new Subscription();
 
   @Input() set journalEntries(group: {date: string, journalEntries: JournalEntry[], type: DateTypes}) {
     this._journalEntries = group && group.journalEntries;
@@ -39,6 +38,7 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
     if (this._journalEntries && this._journalEntries.length) {
       const creatorIds = group.journalEntries.map(entry => entry.createdBy);
       this.userService.getUsersEmailsArrayAsObservable(creatorIds)
+        .pipe(untilDestroyed(this))
         .pipe(take(1))
         .subscribe(
           result => {
@@ -179,10 +179,6 @@ export class BookingReviewGridComponent implements OnInit, OnDestroy {
 
   editEntry(journalEntry) {
     this.onEditJournalEntry.emit(journalEntry);
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

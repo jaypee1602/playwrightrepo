@@ -1,17 +1,17 @@
 import { AfterViewInit, Directive, ElementRef, HostListener, Input, OnDestroy } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import moment from 'moment';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Directive({
   selector: 'mat-error[doValidationError]',
 })
-export class ValidationErrorDirective implements AfterViewInit, OnDestroy {
+export class ValidationErrorDirective implements AfterViewInit {
 
   @Input() private doValidationError: AbstractControl;
-  private subscription = new Subject();
 
   constructor(private el: ElementRef<HTMLElement>, private translate: TranslateService) {}
 
@@ -22,10 +22,12 @@ export class ValidationErrorDirective implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit() {
     this.checkValidStatus();
-    this.doValidationError.valueChanges.pipe(takeUntil(this.subscription)).subscribe(() => {
-      this.checkValidStatus();
-      this.doValidationError.markAsTouched();
-    });
+    this.doValidationError.valueChanges
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        this.checkValidStatus();
+        this.doValidationError.markAsTouched();
+      });
   }
 
   checkValidStatus() {
@@ -40,7 +42,7 @@ export class ValidationErrorDirective implements AfterViewInit, OnDestroy {
   setErrorTranslation(key: string, params: any) {
     this.translate
       .get(`validations.${key}`, this.getValidationParams(key, params))
-      .pipe(takeUntil(this.subscription))
+      .pipe(untilDestroyed(this))
       .subscribe(res => {
         this.el.nativeElement.innerText = res;
       });
@@ -55,10 +57,5 @@ export class ValidationErrorDirective implements AfterViewInit, OnDestroy {
       default:
         return params;
     }
-  }
-
-  ngOnDestroy() {
-    this.subscription.next();
-    this.subscription.complete();
   }
 }

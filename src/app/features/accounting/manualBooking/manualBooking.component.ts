@@ -1,5 +1,5 @@
-import {Observable, Subscription} from 'rxjs';
-import {Component, ElementRef, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Observable} from 'rxjs';
+import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {JournalEntry, Account, CostCenter, DateTypes, JournalEntryStatus} from '@app/core/models';
@@ -19,7 +19,9 @@ import {
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DATE_FORMATS_NO_DAYS, FilterNames} from '@app/constants';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-manual-booking',
   templateUrl: './manualBooking.component.html',
@@ -29,8 +31,7 @@ import {DATE_FORMATS_NO_DAYS, FilterNames} from '@app/constants';
     {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS_NO_DAYS},
   ]
 })
-export class ManualBookingComponent implements OnInit, OnDestroy {
-  private subscription: Subscription = new Subscription();
+export class ManualBookingComponent implements OnInit {
 
   selectedRefObjectId: number;
   isLoading = false;
@@ -68,15 +69,17 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
     private confirmDialogService: ConfirmDialogService,
     private el: ElementRef
   ) {
-    const accountsLoadingSubscription = store.select(getRefObjectsAccountsLoading)
+    store.select(getRefObjectsAccountsLoading)
+      .pipe(untilDestroyed(this))
       .subscribe(isLoading => {
         if (!isLoading && !!this.selectedRefObjectId) {
           this.getBookingAccounts(this.selectedRefObjectId);
         }
         this.isLoadingAccounts = isLoading;
       });
-    store.select(getIsLoading).subscribe(isLoading => this.isLoading = isLoading);
-    this.subscription.add(accountsLoadingSubscription);
+    store.select(getIsLoading)
+      .pipe(untilDestroyed(this))
+      .subscribe(isLoading => this.isLoading = isLoading);
   }
 
   ngOnInit() { }
@@ -106,11 +109,12 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
   }
 
   getBookingAccounts(id) {
-    const accountsSubscription = this.store.select(getBookingAccounts, {id})
+    this.store.select(getBookingAccounts, {id})
+      .pipe(untilDestroyed(this))
       .subscribe(accounts => this.accounts = [...accounts]);
-    const taxAccountsSubscription = this.store.select(getTaxAccounts, {id})
+    this.store.select(getTaxAccounts, {id})
+      .pipe(untilDestroyed(this))
       .subscribe(taxAccounts => this.taxAccounts = [...taxAccounts]);
-    this.subscription.add(accountsSubscription).add(taxAccountsSubscription);
   }
 
   handleDeleteJournalEntry(entryId) {
@@ -125,7 +129,9 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
             }
           }
         )
-    ).subscribe(() => null);
+    )
+    .pipe(untilDestroyed(this))
+    .subscribe(() => null);
   }
 
   handleEditJournalEntry(journalEntry) {
@@ -161,7 +167,4 @@ export class ManualBookingComponent implements OnInit, OnDestroy {
     this.dateType = dateType;
   }
 
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
-  }
 }
