@@ -141,10 +141,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     }
   }
 
-  handleInitAccounts(selectedInfoUnit) {
-    if (selectedInfoUnit.refObjectId) {
-      const { refObjectId, partnerId } = selectedInfoUnit;
-
+  handleInitAccounts() {
+    const { refObjectId } = this.selectedInfoUnit;
+    if (refObjectId) {
       if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length) {
 
         this.subscribedRefObjectId = refObjectId;
@@ -162,7 +161,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           )
           .subscribe(accounts => {
             const targetAccountType = this.REF_OBJ_TO_ACCOUNT_TYPE_MAP[selectedRefObjectNodeType];
-            const infoUnitPartnerName = this.partnerService.getPartnerName(partnerId);
+            const infoUnitPartnerName = this.partnerService.getPartnerName(this.selectedInfoUnit.partnerId);
 
             this.accounts = accounts.filter(
               account =>
@@ -314,7 +313,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   private handleInfoUnitSelection(selectedInfoUnit) {
     if (selectedInfoUnit) {
       this.handleInitJournalEntries(selectedInfoUnit);
-      this.handleInitAccounts(selectedInfoUnit);
+      this.handleInitAccounts();
       this.getComments(selectedInfoUnit);
     }
   }
