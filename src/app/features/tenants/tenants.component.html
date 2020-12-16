@@ -1,0 +1,34 @@
+<div class="container">
+  <div class="logo">
+    <img src="assets/images/logo.svg" alt="DigitalOffice24"/>
+  </div>
+  <ng-container *ngIf="tenantList?.length; else noTenants">
+    <div class="title text-center">
+      <h1 *ngIf="!showNavigation"><strong>Bitte wählen Sie ein Projekt</strong></h1>
+      <h1 *ngIf="showNavigation">Projekt ändern oder zum
+        <a routerLink="/{{routesList.dashboard}}" class="link link-underline">
+          Dashboard
+        </a> gehen
+      </h1>
+    </div>
+    <div class="middle">
+      <div class="form-block">
+        <do-tenant-select
+          [tenants]="tenantList"
+          [selectedTenant]="selectedTenant"
+          (onSelectTenant)="onSelectTenant($event)">
+        </do-tenant-select>
+      </div>
+      <div class="form-btn">
+        <button class="btn btn-primary btn-block btn-lg" [disabled]="!selectedTenant" (click)="setTenant()">Speichern</button>
+      </div>
+    </div>
+  </ng-container>
+  <ng-template #noTenants>
+    <div class="title text-center">
+      <h1>You don't have any projects!</h1>
+    </div>
+  </ng-template>
+
+  <do-button type="logout" class="header-btn" (click)="logout()"></do-button>
+</div>

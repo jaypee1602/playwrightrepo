@@ -31,9 +31,6 @@ export interface Transaction {
   uuid: string;
   created: string;
   updated: string;
-  new?: boolean;
-  potentialDuplicate?: boolean;
-  adjustingEntry?: boolean;
 }
 
 interface Counterpart {

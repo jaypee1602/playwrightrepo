@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
-import { map, switchMap, catchError, takeUntil, flatMap, concatMapTo } from 'rxjs/operators';
-import { ApiService, UtilsService } from '@app/core/services';
+import {map, switchMap, catchError, takeUntil, flatMap, concatMapTo, tap} from 'rxjs/operators';
+import {ApiService, StoreService, UtilsService} from '@app/core/services';
 import * as actions from './payments.actions';
 import { EntityActions } from '@app/core/entities';
 
@@ -41,7 +41,8 @@ export class PaymentsEffects {
     flatMap(({id}) => this.apiService.getBankData(id).pipe(
       map(() => actions.LoadBankDataSuccess()),
       catchError(errorData => of(actions.LoadBankDataFail({error: errorData && errorData.message ? errorData.message : errorData})))
-    ))
+    )),
+    tap(() => this.storeService.removePersisted('callbackUuid'))
   ));
 
   loadPayments$ = createEffect(() => this.actions$.pipe(
@@ -55,6 +56,7 @@ export class PaymentsEffects {
   constructor(
     private actions$: Actions,
     private apiService: ApiService,
-    private utilsService: UtilsService
+    private utilsService: UtilsService,
+    private storeService: StoreService
   ) { }
 }

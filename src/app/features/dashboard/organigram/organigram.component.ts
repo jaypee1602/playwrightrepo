@@ -1,8 +1,6 @@
+import { RefObjectService } from './../../../core/services/ref-object.service';
 import {Component, OnInit} from '@angular/core';
 import {RefObject} from '@app/core/models';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
-import {getRefObjectsAll} from '@app/core/entities';
 
 @Component({
   selector: 'do-organigram',
@@ -15,12 +13,10 @@ export class OrganigramComponent implements OnInit {
   refObjects: RefObject[];
 
   constructor(
-    private store: Store<State>
+    private refObjectService: RefObjectService
   ) {
-    this.store.select(getRefObjectsAll).subscribe(refList => {
-      this.refObjects = refList;
-      this.showGraph();
-    });
+    this.refObjects = this.refObjectService.refObjects;
+    this.showGraph();
   }
 
   getLinks(refObject) {

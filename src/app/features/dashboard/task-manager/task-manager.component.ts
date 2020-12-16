@@ -1,19 +1,20 @@
-import {Component, OnInit, OnDestroy} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable, Subscription} from 'rxjs';
+import {Observable} from 'rxjs';
 import {EntityActions, getInfoUnitsIsLoading, getInfoUnitsByStatusRange} from '@app/core/entities';
 import {InformationUnit} from '@app/core/models';
 import {routesList, TASK_STATUSES} from '@app/constants';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-task-manager',
   templateUrl: './task-manager.component.html',
   styleUrls: ['./task-manager.component.scss']
 })
-export class TaskManagerComponent implements OnInit, OnDestroy {
+export class TaskManagerComponent implements OnInit {
   isLoading$: Observable<boolean>;
-  private subscription: Subscription = new Subscription();
 
   routesList = routesList;
   taskStatuses = TASK_STATUSES;
@@ -30,7 +31,8 @@ export class TaskManagerComponent implements OnInit, OnDestroy {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
     this.isLoading$ = this.store.select(getInfoUnitsIsLoading);
 
-    const infoUnitsSubscription = this.store.select(getInfoUnitsByStatusRange, {min: 0, max: 499})
+    this.store.select(getInfoUnitsByStatusRange, {min: 0, max: 499})
+      .pipe(untilDestroyed(this))
       .subscribe((infoUnits: InformationUnit[]) => {
         if (infoUnits && infoUnits.length) {
           this.count = infoUnits.reduce((acc, {status}) => {
@@ -49,14 +51,9 @@ export class TaskManagerComponent implements OnInit, OnDestroy {
           });
         }
       });
-    this.subscription.add(infoUnitsSubscription);
   }
 
   ngOnInit() {
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

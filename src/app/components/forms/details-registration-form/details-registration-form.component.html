@@ -21,10 +21,12 @@
           <div class="row">
             <div class="col-sm-3">
               <mat-form-field class="full-width-field">
-                <mat-label><span translate>journalEntry.netto</span>*</mat-label>
+                <mat-label><span translate>journalEntry.net</span>*</mat-label>
                 <do-number-input
                   formControlName="netto"
                   [decimal]="true"
+                  (drop)="changeNetto($event.target.value, i)"
+                  (paste)="changeNetto($event.target.value, i)"
                   (input)="changeNetto($event.target.value, i)">
                 </do-number-input>
               </mat-form-field>
@@ -47,6 +49,8 @@
                 <mat-label translate>journalEntry.ustAmount</mat-label>
                 <do-number-input
                   [decimal]="true"
+                  (drop)="changeUst($event.target.value, i)"
+                  (paste)="changeUst($event.target.value, i)"
                   (input)="changeUst($event.target.value, i)"
                   formControlName="ust"
                 ></do-number-input>

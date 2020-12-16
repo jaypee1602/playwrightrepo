@@ -1,7 +1,7 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Subject, Subscription} from 'rxjs';
+import {Subject} from 'rxjs';
 import {
   EntityActions,
   getInfoUnitsAll,
@@ -10,13 +10,15 @@ import {
 } from '@app/core/entities';
 import * as actions from '../bank-accounting.actions';
 import {InformationUnit, Transaction} from '@app/core/models';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-matching',
   templateUrl: './matching.component.html',
   styleUrls: ['./matching.component.scss']
 })
-export class MatchingComponent implements OnInit, OnDestroy {
+export class MatchingComponent implements OnInit {
 
   informationUnits: InformationUnit[];
   filteredInformationUnits: InformationUnit[];
@@ -31,29 +33,33 @@ export class MatchingComponent implements OnInit, OnDestroy {
   selectedTransactions: Transaction[];
   clearSelection: Subject<any> = new Subject();
 
-  private subscription: Subscription = new Subscription();
 
   constructor(
     private store: Store<State>
   ) {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
-    const infoUnitSubscription = this.store.select(getInfoUnitsAll).subscribe(infoUnits => {
-      if (infoUnits.length) {
-        this.informationUnits = infoUnits.filter(infoUnit => !infoUnit.txInfoUnitMatchings.length);
-        this.filteredInformationUnits = infoUnits.filter(infoUnit => infoUnit.txInfoUnitMatchings.length);
-        this.getCategoriesList(infoUnits);
-      }
-    });
-    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => {
-        if (payments && payments.length) {
-          this.isPayments = !!payments;
+    this.store.select(getInfoUnitsAll)
+      .pipe(untilDestroyed(this))
+      .subscribe(infoUnits => {
+        if (infoUnits.length) {
+          this.informationUnits = infoUnits.filter(infoUnit => !infoUnit.txInfoUnitMatchings.length);
+          this.filteredInformationUnits = infoUnits.filter(infoUnit => infoUnit.txInfoUnitMatchings.length);
+          this.getCategoriesList(infoUnits);
         }
-      }
-    ));
-    const transactionSubscription = this.store.select(getTransactionsAll).subscribe(transactions =>
-      this.transactions = transactions
-    );
-    this.subscription.add(infoUnitSubscription).add(paymentsSubscription).add(transactionSubscription);
+      });
+    this.store.select(getPaymentsAll)
+      .pipe(untilDestroyed(this))
+      .subscribe((payments => {
+          if (payments && payments.length) {
+            this.isPayments = !!payments;
+          }
+        }
+      ));
+    this.store.select(getTransactionsAll)
+      .pipe(untilDestroyed(this))
+      .subscribe(transactions =>
+        this.transactions = transactions
+      );
   }
 
   ngOnInit() {
@@ -120,10 +126,6 @@ export class MatchingComponent implements OnInit, OnDestroy {
     this.selectedTransactions = this.transactions.filter((item) => {
       return transactionIds.indexOf(item.id) !== -1;
     });
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

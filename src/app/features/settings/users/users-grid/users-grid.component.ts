@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {Partner} from '@app/core/models';
+import {User} from '@app/core/models';
 import {MatSort, MatTableDataSource} from '@angular/material';
 
 @Component({
@@ -10,7 +10,7 @@ export class UsersGridComponent implements OnInit {
 
   dataSource: any;
   selectedRowIndex = -1;
-  displayedColumns = ['username', 'email', 'editColumn', 'deleteColumn'];
+  displayedColumns = ['username', 'firstName', 'lastName', 'email', 'editColumn', 'deleteColumn'];
   _canManageUsers = true;
 
   @Input() set users(users) {
@@ -36,12 +36,12 @@ export class UsersGridComponent implements OnInit {
   @Input() set canManageUsers(canManageUsers: boolean) {
     if (!canManageUsers) {
       this._canManageUsers = false;
-      this.displayedColumns = ['username', 'email'];
+      this.displayedColumns = ['username', 'firstName', 'lastName', 'email'];
     }
   }
 
-  @Output() onSelectUserForEdit = new EventEmitter<Partner>();
-  @Output() onDeleteUser = new EventEmitter<Partner>();
+  @Output() onSelectUserForEdit = new EventEmitter<User>();
+  @Output() onDeleteUser = new EventEmitter<User>();
 
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 

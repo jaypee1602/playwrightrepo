@@ -1,10 +1,14 @@
 export interface User {
   id: number;
   uuid: string;
+  firstName?: string;
+  lastName?: string;
   username: string;
   email: string;
   enabled: boolean;
   processingInformationUnitIds?: number[];
+  userRightsDTO?: any;
+  userSettings?: any;
 }
 
 export function generateMockUsers(): User[] {

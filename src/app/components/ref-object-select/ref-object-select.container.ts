@@ -1,26 +1,24 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import { RefObjectService } from '@app/core/services/ref-object.service';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {NodeTypeIds, RefObject} from '@app/core/models';
-import {Store} from '@ngrx/store';
-import {Observable, Subject, Subscription} from 'rxjs';
+import {Subject} from 'rxjs';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {FloatLabelType} from '@angular/material';
-import {getRefObjectsAll, getRefObjectsLoading} from '@app/core/entities';
-import {RefObjectsState} from '@app/core/entities/refObjects';
 import {StoreService} from '@app/core/services';
 import {distinctUntilChanged} from 'rxjs/operators';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-ref-object-select-container',
   templateUrl: './ref-object-select.container.html'
 })
-export class RefObjectSelectContainer implements OnInit, OnDestroy {
+export class RefObjectSelectContainer implements OnInit {
 
-  isLoading$: Observable<boolean>;
   _formGroup: FormGroup;
   _refObjects: RefObject[] = [];
   nodeType: NodeTypeIds;
 
-  private subscription: Subscription = new Subscription();
   private storedRefObjectKey = 'lastUsedRefObjectId';
 
   @Input() selectedId: number | string;
@@ -46,21 +44,22 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
   }
 
   constructor(
-    private store: Store<RefObjectsState>,
     private storeService: StoreService,
-    private fb: FormBuilder
+    private fb: FormBuilder,
+    public refObjectService: RefObjectService,
   ) {
     // compare with distinctUntilChanged to avoid double calls
-    const refObjectsSubscription = this.store.select(getRefObjectsAll)
-      .pipe(distinctUntilChanged((prev, curr) => prev.length === curr.length))
+    this.refObjectService.refObjects$
+      .pipe(
+        untilDestroyed(this),
+        distinctUntilChanged((prev, curr) => prev.length === curr.length)
+      )
       .subscribe(refObjects => {
         this._refObjects = refObjects;
         this.filterRefObjectsByType();
         this.tryToDetectLastSelected();
       });
 
-    this.subscription.add(refObjectsSubscription);
-    this.isLoading$ = this.store.select(getRefObjectsLoading);
     this._formGroup = this.fb.group({
       refObjectId: ['']
     });
@@ -68,10 +67,6 @@ export class RefObjectSelectContainer implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.tryToDetectLastSelected();
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
   filterRefObjectsByType() {

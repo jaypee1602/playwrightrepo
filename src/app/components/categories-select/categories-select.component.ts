@@ -1,15 +1,17 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {Subject, Subscription} from 'rxjs';
+import {Subject} from 'rxjs';
 import {FloatLabelType} from '@angular/material';
 import {Category} from '@app/core/models';
 import {FilterSelectNames} from '@app/constants';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-categories-select',
   templateUrl: './categories-select.component.html'
 })
-export class CategoriesSelectComponent implements OnInit, OnDestroy {
+export class CategoriesSelectComponent implements OnInit {
 
   subCategories = [];
   _categoryId: string;
@@ -17,7 +19,6 @@ export class CategoriesSelectComponent implements OnInit, OnDestroy {
   _formGroup: FormGroup;
   filterSelectNames = FilterSelectNames;
 
-  private subscription: Subscription = new Subscription();
 
   @Input() categories: Category[];
 
@@ -41,12 +42,13 @@ export class CategoriesSelectComponent implements OnInit, OnDestroy {
 
   @Input() set openChanges(openChanges: Subject<any>) {
     if (openChanges) {
-      const nameSubscription = openChanges.subscribe(name => {
-        if (name === this.filterSelectNames.category) {
-          this.select.open();
-        }
-      });
-      this.subscription.add(nameSubscription);
+      openChanges
+        .pipe(untilDestroyed(this))
+        .subscribe(name => {
+          if (name === this.filterSelectNames.category) {
+            this.select.open();
+          }
+        });
     }
   }
 
@@ -104,7 +106,4 @@ export class CategoriesSelectComponent implements OnInit, OnDestroy {
     setTimeout(() => this._formGroup.controls.subCategory[state](), 10);
   }
 
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
-  }
 }

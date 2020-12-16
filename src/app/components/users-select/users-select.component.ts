@@ -1,16 +1,17 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
-import {Subject, Subscription} from 'rxjs';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {Subject} from 'rxjs';
 import {User} from '@app/core/models';
 import {FilterSelectNames} from '@app/constants';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-users-select',
   templateUrl: './users-select.component.html'
 })
-export class UsersSelectComponent implements OnInit, OnDestroy {
+export class UsersSelectComponent implements OnInit {
 
   filterSelectNames = FilterSelectNames;
-  private subscription: Subscription = new Subscription();
 
   @ViewChild('select', {static: false}) select;
 
@@ -22,12 +23,13 @@ export class UsersSelectComponent implements OnInit, OnDestroy {
 
   @Input() set openChanges(openChanges: Subject<any>) {
     if (openChanges) {
-      const nameSubscription = openChanges.subscribe(name => {
-        if (name === this.filterSelectNames.user) {
-          this.select.open();
-        }
-      });
-      this.subscription.add(nameSubscription);
+      openChanges
+        .pipe(untilDestroyed(this))
+        .subscribe(name => {
+          if (name === this.filterSelectNames.user) {
+            this.select.open();
+          }
+        });
     }
   }
 
@@ -42,10 +44,6 @@ export class UsersSelectComponent implements OnInit, OnDestroy {
   selectUsers(userIds) {
     const users = userIds.map(id => this.users && this.users.find(item => item.id === id));
     this.onSelectUsers.emit(users);
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

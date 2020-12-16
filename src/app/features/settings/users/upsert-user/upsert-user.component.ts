@@ -1,19 +1,21 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {User} from '@app/core/models';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {combineLatest, Subscription} from 'rxjs';
+import {combineLatest} from 'rxjs';
 import {startWith, switchMap} from 'rxjs/operators';
 import {getUsersNameExists} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {EMAIL_PATTERN} from '@app/constants';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-upsert-user',
   templateUrl: './upsert-user.component.html',
   styleUrls: ['./upsert-user.component.scss']
 })
-export class UpsertUserComponent implements OnInit, OnDestroy {
+export class UpsertUserComponent implements OnInit {
 
   formGroup: FormGroup;
   isNameExist = false;
@@ -21,13 +23,10 @@ export class UpsertUserComponent implements OnInit, OnDestroy {
   _users: User[];
   filteredUsers: User[];
 
-  private subscription: Subscription = new Subscription();
-
   @Input() isLoadingUsers: boolean;
 
   @Input() set user(user: User) {
     this.formGroup.reset();
-    this.formGroup.controls.password.clearValidators();
     this._user = user;
     if (user) {
       this.formGroup.patchValue(user);
@@ -51,19 +50,20 @@ export class UpsertUserComponent implements OnInit, OnDestroy {
   ) {
     this.formGroup = this.fb.group({
       id: [''],
-      username: ['', Validators.required],
-      password: ['', Validators.required],
+      firstName: ['', Validators.required],
+      lastName: ['', Validators.required],
+      username: [''],
       email: ['', [Validators.required, Validators.pattern(EMAIL_PATTERN)]],
       copyRightsFromUserWithId: ['']
     });
 
-    const nameExistsSubscription = combineLatest(
+    combineLatest(
       this.formGroup.get('username').valueChanges,
       this.formGroup.get('id').valueChanges.pipe(startWith(this.formGroup.get('id').value))
     )
       .pipe(switchMap(([username, id]) => this.store.select(getUsersNameExists, {username, id})))
+      .pipe(untilDestroyed(this))
       .subscribe(result => this.isNameExist = result);
-    this.subscription.add(nameExistsSubscription);
   }
 
   ngOnInit() {
@@ -83,10 +83,6 @@ export class UpsertUserComponent implements OnInit, OnDestroy {
     this.onResetForm.emit();
     this._user = null;
     this.filteredUsers = this._users;
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

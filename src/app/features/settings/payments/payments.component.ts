@@ -1,43 +1,49 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable, Subscription} from 'rxjs';
+import {Observable} from 'rxjs';
 import {ActivatedRoute, Router} from '@angular/router';
 import {MatDialog} from '@angular/material';
+import {StoreService} from '@app/core/services';
 import * as BankActions from './payments.actions';
 import {getPaymentsAll, getPaymentsIsLoading, EntityActions} from '@app/core/entities';
 import {getIsLoadingBankData} from '@app/features/settings/payments/payments.selectors';
 import {ImportBankDialogComponent} from './import-bank-dialog/import-bank-dialog.component';
 import {PaymentAccount} from '@app/core/models';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-payment',
   templateUrl: './payments.component.html',
   styleUrls: ['./payments.component.scss']
 })
-export class PaymentsComponent implements OnInit, OnDestroy {
+export class PaymentsComponent implements OnInit {
 
   payments: PaymentAccount[] = [];
   isLoading$: Observable<boolean>;
   isLoadingBankData$: Observable<boolean>;
 
-  private subscription: Subscription = new Subscription();
-
   constructor(
     private store: Store<State>,
     private route: ActivatedRoute,
     private router: Router,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private storeService: StoreService,
   ) {
-    const routeSubscription = this.route.queryParams.subscribe( params => {
-      if (params.id) {
-        this.getBankData(params.id);
-      }
-    });
-    const paymentsSubscription = this.store.select(getPaymentsAll).subscribe((payments => this.payments = payments));
-    this.subscription.add(routeSubscription).add(paymentsSubscription);
+    this.route.queryParams
+      .pipe(untilDestroyed(this))
+      .subscribe( params => {
+        if (params.callbackUuid) {
+          this.getBankData(params.callbackUuid);
+        }
+      });
+    this.store.select(getPaymentsAll)
+      .pipe(untilDestroyed(this))
+      .subscribe((payments => this.payments = payments));
     this.isLoading$ = this.store.select(getPaymentsIsLoading);
     this.isLoadingBankData$ = this.store.select(getIsLoadingBankData);
+    this.checkForCallbackAfterAuth();
   }
 
   ngOnInit() {
@@ -59,18 +65,23 @@ export class PaymentsComponent implements OnInit, OnDestroy {
       panelClass: 'dialog-centered'
     });
 
-    const dialogSubscription = dialogRef.componentInstance.onImportBank
+    dialogRef.componentInstance.onImportBank
+      .pipe(untilDestroyed(this))
       .subscribe(({bankId, refObjectId}) => this.importBank(bankId, refObjectId));
-    const dialogSubscriptionClose = dialogRef.afterClosed().subscribe(result => {
-      if (!result) {
-        this.store.dispatch(BankActions.ClearSearch());
-      }
-    });
-    this.subscription.add(dialogSubscription).add(dialogSubscriptionClose);
+    dialogRef.afterClosed()
+      .pipe(untilDestroyed(this))
+      .subscribe(result => {
+        if (!result) {
+          this.store.dispatch(BankActions.ClearSearch());
+        }
+      });
   }
 
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
+  checkForCallbackAfterAuth() {
+    const callbackUuid = this.storeService.getPersisted('callbackUuid');
+    if (callbackUuid) {
+      this.getBankData(callbackUuid);
+    }
   }
 
 }

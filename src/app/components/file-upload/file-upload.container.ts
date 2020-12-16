@@ -1,20 +1,20 @@
-import {Component, Input, OnDestroy, OnInit} from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import {MatDialog, MatDialogRef} from '@angular/material';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {UploadDialogComponent} from './upload-dialog/upload-dialog.component';
 import * as actions from '@app/core/store/file-upload/file-upload.actions';
 import {InfoUnitService} from '@app/core/services';
-import {Subscription} from 'rxjs';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-file-upload-container',
   templateUrl: './file-upload.container.html',
   styleUrls: ['./file-upload.container.scss']
 })
-export class FileUploadContainer implements OnInit, OnDestroy {
+export class FileUploadContainer implements OnInit {
 
-  private subscription: Subscription = new Subscription();
   private dialogRef: MatDialogRef<UploadDialogComponent>;
   private SUPPORTED_TYPES = [
     'application/pdf',
@@ -58,25 +58,24 @@ export class FileUploadContainer implements OnInit, OnDestroy {
       panelClass: 'dialog-centered'
     });
 
-    this.dialogRef.componentInstance.afterUpload.subscribe(({success, updateData, error}) => {
-      if (success) {
-        if (updateData.paid) {
-          const {infoUnitIds, paid, paymentAccountId, paymentAccountType} = updateData;
-          const saveInfoUnitSubscription = this.infoUnitService.saveInfoUnits(infoUnitIds, {paid, paymentAccountId, paymentAccountType})
-            .subscribe(() => this.store.dispatch(actions.uploadFilesSuccess({successMessage: 'Uploaded successfully'})));
-          this.subscription.add(saveInfoUnitSubscription);
+    this.dialogRef.componentInstance.afterUpload
+      .pipe(untilDestroyed(this))
+      .subscribe(({success, updateData, error}) => {
+        if (success) {
+          if (updateData.paid) {
+            const {infoUnitIds, paid, paymentAccountId, paymentAccountType} = updateData;
+            this.infoUnitService.saveInfoUnits(infoUnitIds, {paid, paymentAccountId, paymentAccountType})
+              .pipe(untilDestroyed(this))
+              .subscribe(() => this.store.dispatch(actions.uploadFilesSuccess({successMessage: 'Uploaded successfully'})));
+          } else {
+            this.store.dispatch(actions.uploadFilesSuccess({successMessage: 'Uploaded successfully'}));
+          }
         } else {
-          this.store.dispatch(actions.uploadFilesSuccess({successMessage: 'Uploaded successfully'}));
+          this.store.dispatch(actions.uploadFilesFail({error: error.message}));
         }
-      } else {
-        this.store.dispatch(actions.uploadFilesFail({error: error.message}));
-      }
 
-      this.dialogRef.close();
-    });
+        this.dialogRef.close();
+      });
   }
 
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
-  }
 }

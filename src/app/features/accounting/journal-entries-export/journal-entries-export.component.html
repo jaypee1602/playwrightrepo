@@ -1,4 +1,6 @@
-<div class="column-head" >
+
+<div class="full-height col-flex">
+  <div class="column-head">
   <h4 translate>views.exportJournalEntry.title</h4>
 </div>
 <div class="column-body has-table">
@@ -43,8 +45,23 @@
       </button>
   </div>
   </div>
+  <ng-container *ngIf="currentJournalEntries && currentJournalEntries.length">
+    <div class="column-head">
+      <h5 translate>views.exportJournalEntry.readyForExport</h5>
+    </div>
+    <do-journal-entries-grid
+      [hideControls]=true
+      [journalEntries]="currentJournalEntries"
+      [accountsList]="accounts"
+      [isLoading]="false">
+    </do-journal-entries-grid>
+  </ng-container>
 
+  <div class="column-head">
+    <h5 translate>views.exportJournalEntry.exportedContainers</h5>
+  </div>
   <do-journal-entries-export-containers-grid
+    class="table-component"
     *ngIf="selectedRefObjectId"
     (download)="handleDownload($event)"
     [journalEntries]="journalEntries"
@@ -52,6 +69,7 @@
     [exportContainers]="journalEntryExportService.exportContainers$ | async"
   >
   </do-journal-entries-export-containers-grid>
-
 </div>
+</div>
+
 

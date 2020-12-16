@@ -1,7 +1,7 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable, Subscription} from 'rxjs';
+import {Observable} from 'rxjs';
 import {MatDialog} from '@angular/material';
 import {
   EntityActions,
@@ -16,16 +16,17 @@ import * as DocumentsActions from './documents.actions';
 import {getJournalEntries} from './documents.selectors';
 import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {SummaryDialogComponent} from '@app/features/documents/summary-dialog/summary-dialog.component';
-import {PartnerService} from '@app/core/services/partner.service';
-import {InfoUnitService} from '@app/core/services';
+import {InfoUnitService, PartnerService} from '@app/core/services';
 import {Category, InformationUnit, ALL_CATEGORIES_NAME} from '@app/core/models';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-documents',
   templateUrl: './documents.component.html',
   styleUrls: ['./documents.component.scss']
 })
-export class DocumentsComponent implements OnInit, OnDestroy {
+export class DocumentsComponent implements OnInit {
 
   categories: Category[] = [];
   informationUnits: InformationUnit[] = [];
@@ -34,7 +35,6 @@ export class DocumentsComponent implements OnInit, OnDestroy {
   selectedCategory: Category;
   allCatName = ALL_CATEGORIES_NAME;
 
-  private subscription: Subscription = new Subscription();
 
   constructor(
     private store: Store<State>,
@@ -42,24 +42,27 @@ export class DocumentsComponent implements OnInit, OnDestroy {
     private infoUnitService: InfoUnitService,
     private partnerService: PartnerService
   ) {
-    store.select(getCategoriesAll).subscribe(categories => {
-      if (categories.length) {
-        this.categories = [...categories];
-        const allCategoriesItem: Partial<Category> = {name: this.allCatName, label: this.allCatName};
-        this.categories.unshift(allCategoriesItem);
-      }
-    });
+    store.select(getCategoriesAll)
+      .pipe(untilDestroyed(this))
+      .subscribe(categories => {
+        if (categories.length) {
+          this.categories = [...categories];
+          const allCategoriesItem: Partial<Category> = {name: this.allCatName, label: this.allCatName};
+          this.categories.unshift(allCategoriesItem);
+        }
+      });
 
     this.isLoading$ = store.select(getInfoUnitsIsLoading);
 
-    const infoUnitSubscription = this.store.select(getInfoUnitsAll).subscribe(infoUnits => {
-      this.informationUnits = infoUnits;
-      if (this.selectedCategory) {
-        this.selectCategory(this.selectedCategory);
-      }
-      this.getInfoUnitsCount(infoUnits);
-    });
-    this.subscription.add(infoUnitSubscription);
+    this.store.select(getInfoUnitsAll)
+      .pipe(untilDestroyed(this))
+      .subscribe(infoUnits => {
+        this.informationUnits = infoUnits;
+        if (this.selectedCategory) {
+          this.selectCategory(this.selectedCategory);
+        }
+        this.getInfoUnitsCount(infoUnits);
+      });
   }
 
   ngOnInit() {
@@ -116,10 +119,6 @@ export class DocumentsComponent implements OnInit, OnDestroy {
         accounts$: refObjectId && accounting.bookingIds.length ? this.store.select(getBookingAccounts, {id: refObjectId}) : null,
       }
     });
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

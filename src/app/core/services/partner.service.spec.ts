@@ -1,6 +1,6 @@
-import { UtilsService } from './utils.service';
-import { TestBed } from '@angular/core/testing';
-import { PartnerService } from './partner.service';
+import {UtilsService} from './utils.service';
+import {TestBed} from '@angular/core/testing';
+import {PartnerService} from './partner.service';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 

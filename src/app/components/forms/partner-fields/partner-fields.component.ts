@@ -1,18 +1,18 @@
-import {Component, Input, OnDestroy, OnInit} from '@angular/core';
+import {Component, Input, OnInit} from '@angular/core';
 import {FormArray, FormBuilder, FormControl, FormGroup} from '@angular/forms';
-import {Subscription} from 'rxjs';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-partner-fields',
   templateUrl: './partner-fields.component.html',
   styleUrls: ['./partner-fields.component.scss']
 })
-export class PartnerFieldsComponent implements OnInit, OnDestroy {
+export class PartnerFieldsComponent implements OnInit {
 
   _formGroup: FormGroup;
   errorMsg = 'A partner with that company name already exists';
 
-  private subscription: Subscription = new Subscription();
 
   @Input() public isNameExist: boolean;
 
@@ -37,22 +37,24 @@ export class PartnerFieldsComponent implements OnInit, OnDestroy {
 
   get bankConnectionFormItem() {
     return this.fb.group({
-      iban: [null]
+      iban: [null],
+      aliasName: [null]
     });
   }
 
   setPreferredIban(formGroup) {
     if (formGroup && formGroup.controls.bankConnections) {
-      const bankConnectionSubscription = this.formBankConnections.valueChanges.subscribe(connections => {
-        if (!this.checkConnections(connections)) {
-          this.formPreferredIban.patchValue(null);
-        }
-        if (connections.length === 1) {
-          const iban = connections[0].iban;
-          this.formPreferredIban.patchValue(iban);
-        }
-      });
-      this.subscription.add(bankConnectionSubscription);
+      this.formBankConnections.valueChanges
+        .pipe(untilDestroyed(this))
+        .subscribe(connections => {
+          if (!this.checkConnections(connections)) {
+            this.formPreferredIban.patchValue(null);
+          }
+          if (connections.length === 1) {
+            const iban = connections[0].iban;
+            this.formPreferredIban.patchValue(iban);
+          }
+        });
     }
   }
 
@@ -73,7 +75,4 @@ export class PartnerFieldsComponent implements OnInit, OnDestroy {
     this.formBankConnections.removeAt(index);
   }
 
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
-  }
 }

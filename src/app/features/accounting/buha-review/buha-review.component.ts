@@ -1,7 +1,7 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {combineLatest, Subscription} from 'rxjs';
+import {combineLatest} from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 import {UtilsService} from '@app/core/services';
 import {TotalsDescriptor, AccountTotalsDescriptor} from '@app/core/models';
@@ -15,12 +15,15 @@ import {
   getAccountTotalsByRefObjectId,
   getBalanceSheetTotalsByRefObjectId
 } from '@app/core/entities';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+
+@UntilDestroy()
 @Component({
   selector: 'do-buha-review',
   templateUrl: './buha-review.component.html',
   styleUrls: ['./buha-review.component.scss']
 })
-export class BuhaReviewComponent implements OnInit, OnDestroy {
+export class BuhaReviewComponent implements OnInit {
 
   displayedAccountCategories: Array<TotalsDescriptor>;
   accountCategories: Dictionary<Array<TotalsDescriptor>> = {};
@@ -31,7 +34,6 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
   isLoading: boolean;
   selectedRefObjectId: number;
 
-  private subscription: Subscription = new Subscription();
   subscribedToRefObject: number[] = [];
 
   constructor(
@@ -43,11 +45,10 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
     const accountsTotalsLoadingSubscription = this.store.select(getAccountsTotalsLoading);
     const balanceSheetItemsLoadingSubscription = this.store.select(getBalanceSheetItemsLoading);
 
-    const loadingStateSubscription = combineLatest( accountsTotalsLoadingSubscription, balanceSheetItemsLoadingSubscription)
+    combineLatest( accountsTotalsLoadingSubscription, balanceSheetItemsLoadingSubscription)
       .pipe(map(([accountsTotalsIsLoading, balanceSheetItemsIsLoading]) => accountsTotalsIsLoading || balanceSheetItemsIsLoading))
+      .pipe(untilDestroyed(this))
       .subscribe((result) => this.isLoading = result);
-
-    this.subscription.add(loadingStateSubscription);
   }
 
   // creates a list of dates with a first and a last days of the month
@@ -104,26 +105,20 @@ export class BuhaReviewComponent implements OnInit, OnDestroy {
     if (!this.subscribedToRefObject.includes(refObjectId)) {
       this.subscribedToRefObject.push(refObjectId);
 
-      const balanceTotalsSubscription = this.store.select(getBalanceSheetTotalsByRefObjectId, refObjectId)
+      this.store.select(getBalanceSheetTotalsByRefObjectId, refObjectId)
+        .pipe(untilDestroyed(this))
         .pipe(filter(x => !!x))
         .subscribe(data => {
           this.accountCategories[refObjectId] = data.map(item => ({...item, displayName: item.categoryName}));
         });
 
-      const accountsTotalsSubscription = this.store.select(getAccountTotalsByRefObjectId, refObjectId)
+      this.store.select(getAccountTotalsByRefObjectId, refObjectId)
+        .pipe(untilDestroyed(this))
         .pipe(filter(x => !!x))
         .subscribe(data => {
           this.accountTotals[refObjectId] = data.map((total) => ({ ...total, displayName: total.accountName}));
         });
-
-      this.subscription
-        .add(accountsTotalsSubscription)
-        .add(balanceTotalsSubscription);
     }
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

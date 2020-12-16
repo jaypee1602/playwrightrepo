@@ -1,3 +1,6 @@
+import { LanguageService } from '@app/shared/services/language/language.service';
+import { TranslateService, TranslateModule } from '@ngx-translate/core';
+import { SharedTestModule } from './../../../shared/shared.module';
 import {TestBed} from '@angular/core/testing';
 import {provideMockActions} from '@ngrx/effects/testing';
 import {cold, hot} from 'jest-marbles';
@@ -24,8 +27,13 @@ describe('JournalEntriesEffects', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
+      imports: [
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot()
+      ],
       providers: [
         JournalEntriesEffects,
+        LanguageService,
         {
           provide: ApiService,
           useValue: {

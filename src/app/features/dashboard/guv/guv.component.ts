@@ -1,23 +1,22 @@
 import { UtilsService } from '@app/core/services';
 import {Dictionary} from '@ngrx/entity';
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Subscription} from 'rxjs';
 import {filter} from 'rxjs/operators';
 import {loadGuvAccounts} from '@app/core/entities/refObjects/refObjects.actions';
 import {TotalsDescriptor} from '@app/core/models/refObject.model';
-
 import { getGuvAccountTotals } from '@app/core/entities';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-guv',
   templateUrl: './guv.component.html',
   styleUrls: ['./guv.component.scss']
 })
-export class GuvComponent implements OnInit, OnDestroy {
+export class GuvComponent implements OnInit {
 
-  private subscription: Subscription = new Subscription();
   guvTotals: Dictionary<TotalsDescriptor> = {};
   currentGuvTotals: TotalsDescriptor[] = [];
   selectedRefObjectId: number;
@@ -29,17 +28,15 @@ export class GuvComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit() {
-    const accountsTotalsSubscription = this.store.select(getGuvAccountTotals)
-      .pipe(filter(x => !!x))
+    this.store.select(getGuvAccountTotals)
+      .pipe(
+        filter(x => !!x),
+        untilDestroyed(this)
+      )
       .subscribe(data => {
         this.guvTotals = data;
         this.selectCurrentTotals();
       });
-    this.subscription.add(accountsTotalsSubscription);
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
   private selectCurrentTotals() {

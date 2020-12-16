@@ -1,17 +1,19 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {CostCenter} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {EntityActions, getCostCenters1byRefObjectId, getCostCenters2byRefObjectId, getCostCentersIsLoading} from '@app/core/entities';
-import {combineLatest, Observable, Subscription} from 'rxjs';
+import {combineLatest, Observable} from 'rxjs';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-cost-centers',
   templateUrl: './cost-centers.component.html',
   styleUrls: ['./cost-centers.component.scss']
 })
-export class CostCentersComponent implements OnInit, OnDestroy {
+export class CostCentersComponent implements OnInit {
 
   selectedCostCenter: CostCenter;
   costCenters1: CostCenter[];
@@ -19,7 +21,6 @@ export class CostCentersComponent implements OnInit, OnDestroy {
   isLoading$: Observable<boolean>;
   selectedRefObjectId: number;
 
-  private subscription: Subscription = new Subscription();
 
   constructor(
     private store: Store<State>,
@@ -40,20 +41,21 @@ export class CostCentersComponent implements OnInit, OnDestroy {
     this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({refObjectId}));
 
     this.isLoading$ = this.store.select(getCostCentersIsLoading);
-    const costCentersSubscription = combineLatest(
+    combineLatest(
       [this.store.select(getCostCenters1byRefObjectId, refObjectId), this.store.select(getCostCenters2byRefObjectId, refObjectId)]
     )
+      .pipe(untilDestroyed(this))
       .subscribe(([costCenters1, costCenters2]) => {
         this.costCenters1 = costCenters1;
         this.costCenters2 = costCenters2;
       });
-    this.subscription.add(costCentersSubscription);
   }
 
   onDeleteCostCenter(costCenterId) {
     const refObjectId = this.selectedRefObjectId;
     this.confirmDialogService
       .open('Wollen Sie den Kostenstelle wirklich löschen?')
+      .pipe(untilDestroyed(this))
       .subscribe(result => {
         if (result) {
           this.store.dispatch(EntityActions.CostCentersActions.DeleteCostCenter({refObjectId, costCenterId}));
@@ -78,10 +80,6 @@ export class CostCentersComponent implements OnInit, OnDestroy {
 
   onResetForm() {
     this.selectedCostCenter = null;
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

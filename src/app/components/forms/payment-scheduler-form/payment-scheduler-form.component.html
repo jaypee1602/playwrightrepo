@@ -36,7 +36,7 @@
           [(ngModel)]="startDate"
           [min]="today"
           [max]="maxDate"
-          (dateChange)="minDate = $event.value"
+          (dateChange)="handleStartDateChange($event)"
           placeholder="tt.mm.yyyy">
         <mat-datepicker-toggle matSuffix [for]="serviceDateStartPicker"></mat-datepicker-toggle>
         <mat-datepicker #serviceDateStartPicker></mat-datepicker>
@@ -60,6 +60,8 @@
           <mat-label><span translate>views.scheduledPayments.occurrences</span>*</mat-label>
           <do-number-input
             [(ngModel)]="occurrences"
+            (drop)="validate()"
+            (paste)="validate()"
             (input)="validate()"
           ></do-number-input>
         </mat-form-field>
@@ -143,6 +145,7 @@
       (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
       [accounts]="accounts"
       [taxAccounts]="taxAccounts"
+      [accountingData]="_accountingData"
       [isLoading]="isLoading">
     </do-details-registration-form>
 

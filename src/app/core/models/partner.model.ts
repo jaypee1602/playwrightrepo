@@ -22,6 +22,7 @@ interface BankConnection {
   id: number;
   iban: string;
   preferred: boolean;
+  aliasName: string;
 }
 
 export enum PartnerType {

@@ -1,3 +1,4 @@
+import { RefObjectService } from './../../../../core/services/ref-object.service';
 import {CashBooksGridComponent} from './cash-books-grid.component';
 import {RouterModule} from '@angular/router';
 import {APP_BASE_HREF} from '@angular/common';
@@ -5,15 +6,22 @@ import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {CashBook, generateMockCashBooks} from '@app/core/models';
 import {SharedTestModule} from '@app/shared/shared.module';
 
+import {StoreModule} from '@ngrx/store';
+import * as fromStore from '@app/core/store';
+
 describe('CashBooksGridComponent', () => {
 
   const createComponent = createComponentFactory({
     component: CashBooksGridComponent,
     imports: [
       SharedTestModule.forRoot(),
-      RouterModule.forRoot([])
+      RouterModule.forRoot([]),
+      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
     ],
-    providers: [{provide: APP_BASE_HREF, useValue : '/' }]
+    providers: [
+      {provide: APP_BASE_HREF, useValue : '/' },
+      RefObjectService
+    ]
   });
 
   let spectator: Spectator<CashBooksGridComponent>;

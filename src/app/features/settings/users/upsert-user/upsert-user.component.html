@@ -2,17 +2,22 @@
   <div class="row">
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <input formControlName="username" matInput placeholder="Username">
+        <input formControlName="firstName" matInput placeholder="First Name">
       </mat-form-field>
     </div>
-    <div class="col-sm-6" *ngIf="!_user?.id">
+    <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <input formControlName="password" matInput placeholder="Password">
+        <input formControlName="lastName" matInput placeholder="Last Name">
       </mat-form-field>
     </div>
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
         <input formControlName="email" matInput placeholder="E-Mail">
+      </mat-form-field>
+    </div>
+    <div class="col-sm-6">
+      <mat-form-field class="full-width-field">
+        <input formControlName="username" matInput placeholder="Username">
       </mat-form-field>
     </div>
     <div class="col-sm-6">

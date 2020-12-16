@@ -1,23 +1,25 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
-import {BehaviorSubject, Observable, Subscription} from 'rxjs';
+import { RefObjectService } from './../../../core/services/ref-object.service';
+import {Component, OnInit} from '@angular/core';
+import { BehaviorSubject, Observable } from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {NodeTypeIds, RefObject, User, UserRights} from '@app/core/models';
-import {getRefObjectsAll, getRefObjectsLoading} from '@app/core/entities';
-import {RefObjActions} from '@app/core/entities/refObjects';
 import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {ApiService, UserService} from '@app/core/services';
 import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {getUserRights} from '@app/core/store/user';
 import * as UserActions from '@app/core/store/user/user.actions';
 import Debounce from 'debounce-decorator';
+import {distinctUntilChanged} from 'rxjs/operators';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-ref-objects',
   templateUrl: './refObjects.component.html',
   styleUrls: ['./refObjects.component.scss']
 })
-export class RefObjectsComponent implements OnInit, OnDestroy {
+export class RefObjectsComponent implements OnInit {
 
   isLoading$: Observable<boolean>;
   chartData: any;
@@ -39,13 +41,12 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
   myUser: User;
   userRights: UserRights;
 
-  private subscription: Subscription = new Subscription();
-
   constructor(
     private store: Store<State>,
     private confirmDialogService: ConfirmDialogService,
     private fb: FormBuilder,
     private apiService: ApiService,
+    private refObjectService: RefObjectService,
     private readonly userService: UserService
   ) {
 
@@ -53,25 +54,37 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
       refObjects: this.fb.array([])
     });
 
-    this.isLoading$ = this.store.select(getRefObjectsLoading);
-    const myUserSubscription = this.userService.myUser$.subscribe(user => this.myUser = user);
-    const userRightsSubscription = this.store.select(getUserRights).subscribe(userRights => this.userRights = userRights);
-    const refObjectsSubscription = this.store.select(getRefObjectsAll).subscribe(refObjects => {
-      this.refObjects = refObjects;
-      this.checkPermission(refObjects);
-      this.showGraph();
-      this.setRefObjects(this.refObjects);
-    });
-    this.subscription.add(refObjectsSubscription).add(userRightsSubscription).add(myUserSubscription);
+    this.isLoading$ = this.refObjectService.isLoading$;
+    this.userService.myUser$
+      .pipe(untilDestroyed(this))
+      .subscribe(user => this.myUser = user);
+
+    this.store.select(getUserRights)
+      .pipe(untilDestroyed(this))
+      .subscribe(userRights => this.userRights = userRights);
+
+    // compare with distinctUntilChanged to avoid multiple calls (because of bookingAccounts adding to refObjects)
+    this.refObjectService.refObjects$
+      .pipe(
+        untilDestroyed(this),
+        distinctUntilChanged(this.compareChanges)
+      )
+      .subscribe(refObjects => {
+        this.refObjects = refObjects;
+        this.checkPermission(refObjects);
+        this.showGraph();
+        this.setRefObjects(this.refObjects);
+      });
   }
 
   ngOnInit() {
-    const formSubscription = this.formGroup.valueChanges.subscribe(() => {
+    this.formGroup.valueChanges
+    .pipe(untilDestroyed(this))
+    .subscribe(() => {
       if (this.formGroup.dirty) {
         this.getFormsDiff(this.formGroup.getRawValue());
       }
     });
-    this.subscription.add(formSubscription);
   }
 
   get formData() {
@@ -80,6 +93,25 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
 
   getRefObjectGroup(index): FormGroup {
     return this.formData.controls[index] as FormGroup;
+  }
+
+  compareChanges(prev: RefObject[], curr: RefObject[]) {
+    // compare for changes only fields which we can change on current page
+    const newPrev = prev.map(item => ({
+      firstName: item.firstName,
+      lastName: item.lastName,
+      name: item.name,
+      parentIds: item.parentIds,
+      childrenIds: item.childrenIds
+    }));
+    const currNew = curr.map(item => ({
+      firstName: item.firstName,
+      lastName: item.lastName,
+      name: item.name,
+      parentIds: item.parentIds,
+      childrenIds: item.childrenIds
+    }));
+    return JSON.stringify(newPrev) === JSON.stringify(currNew);
   }
 
   @Debounce(5)
@@ -170,16 +202,18 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
 
     this.addMissedChildrenIds();
 
-    this.apiService.saveBatchRefObjects(this.refObjectsForSave).subscribe(refObjects => {
-      this.isAction = false;
-      this.isAddBtnDisabled = false;
-      if (refObjects) {
-        this.store.dispatch(RefObjActions.RefObjLoadAfterBatchSaving());
-      }
-    }, () => {
-      this.isAction = false;
-      this.isAddBtnDisabled = false;
-    });
+    this.apiService.saveBatchRefObjects(this.refObjectsForSave)
+      .pipe(untilDestroyed(this))
+      .subscribe(refObjects => {
+        this.isAction = false;
+        this.isAddBtnDisabled = false;
+        if (refObjects) {
+          this.refObjectService.reload();
+        }
+      }, () => {
+        this.isAction = false;
+        this.isAddBtnDisabled = false;
+      });
   }
 
   /**
@@ -217,14 +251,14 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
   }
 
   onDeleteRefObject(refObject) {
-    const dialogSubscription = this.confirmDialogService
+    this.confirmDialogService
       .open('Wollen Sie das Bezugsobjekte wirklich löschen?')
+      .pipe(untilDestroyed(this))
       .subscribe(result => {
         if (result) {
-          this.store.dispatch(RefObjActions.DeleteRefObject({id: refObject.id}));
+          this.refObjectService.deleteRefObject(refObject.id);
         }
       });
-    this.subscription.add(dialogSubscription);
   }
 
   showGraph() {
@@ -260,9 +294,5 @@ export class RefObjectsComponent implements OnInit, OnDestroy {
       label: refObject.name || `${refObject.firstName}${refObject.lastName ? ' ' + refObject.lastName : ''}`,
       type: refObject.nodeType
     });
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 }
