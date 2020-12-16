@@ -7,7 +7,10 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
   isHandset$={[Function Observable]}
   isUserAdmin$={[Function Store]}
   routesList={[Function Object]}
+  selectedTenant="null"
   store={[Function Store]}
+  tenantList={[Function Array]}
+  tenantsService={[Function TenantsService]}
   user$={[Function BehaviorSubject]}
   userService={[Function UserService]}
 >
@@ -42,7 +45,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           >
             <img
               alt="DigitalOffice24"
-              src="assets/images/DO24_Logo_sideways.svg"
+              src="assets/images/logo.svg"
             />
           </div>
         </mat-toolbar>
@@ -91,7 +94,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
         >
           <img
             alt="DigitalOffice24"
-            src="assets/images/DO24_Logo_sideways.svg"
+            src="assets/images/logo.svg"
           />
         </div>
         <div
@@ -217,6 +220,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
         <div
           class="header-btns-right"
         >
+          
           <a
             class="link"
             href="/settings/users"

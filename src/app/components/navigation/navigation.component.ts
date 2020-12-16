@@ -9,7 +9,10 @@ import {canUpload, isUserAdmin} from '@app/core/store/user';
 import {logout} from '@app/core/store/auth/auth.actions';
 import {routesList} from '@app/constants';
 import {User} from '@app/core/models';
+import {TenantsService} from '@app/core/services';
+import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-navigation',
   templateUrl: './navigation.component.html',
@@ -21,6 +24,8 @@ export class NavigationComponent {
   user$: Observable<User>;
   canUpload$: Observable<boolean>;
   isUserAdmin$: Observable<boolean>;
+  selectedTenant: string;
+  tenantList: string[] = [];
 
   isHandset$: Observable<boolean> = this.breakpointObserver.observe(Breakpoints.Handset)
     .pipe(
@@ -30,16 +35,22 @@ export class NavigationComponent {
   constructor(
     private readonly store: Store<State>,
     private readonly breakpointObserver: BreakpointObserver,
-    private readonly userService: UserService
+    private readonly userService: UserService,
+    private readonly tenantsService: TenantsService
   ) {
     this.routesList = routesList;
     this.user$ = this.userService.myUser$;
     this.canUpload$ = this.store.select(canUpload);
     this.isUserAdmin$ = this.store.select(isUserAdmin);
+    tenantsService.tenantList$.pipe(untilDestroyed(this)).subscribe(tenantList => this.tenantList = tenantList);
+    this.selectedTenant = tenantsService.getTenant();
   }
 
   logout() {
     this.store.dispatch(logout());
   }
 
+  onSelectTenant(tenant) {
+    this.tenantsService.setTenant(tenant);
+  }
 }

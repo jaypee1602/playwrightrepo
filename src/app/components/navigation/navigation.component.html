@@ -4,7 +4,7 @@
                [mode]="(isHandset$ | async) ? 'over' : 'side'">
     <mat-toolbar>
       <div class="logo">
-        <img src="assets/images/DO24_Logo_sideways.svg" alt="DigitalOffice24">
+        <img src="assets/images/logo.svg" alt="DigitalOffice24">
       </div>
     </mat-toolbar>
     <mat-nav-list>
@@ -14,7 +14,7 @@
   <mat-sidenav-content>
     <header class="header">
       <div class="logo">
-        <img src="assets/images/DO24_Logo_sideways.svg" alt="DigitalOffice24"/>
+        <img src="assets/images/logo.svg" alt="DigitalOffice24"/>
       </div>
       <div class="header-btns-middle">
         <do-file-upload-container class="header-btn" [disabled]="!(canUpload$ | async)"></do-file-upload-container>
@@ -24,6 +24,13 @@
         <do-button type="mail" class="header-btn"></do-button>
       </div>
       <div class="header-btns-right">
+        <do-tenant-select
+          *ngIf="tenantList?.length > 1"
+          class="tenant-select-sm"
+          [tenants]="tenantList"
+          [selectedTenant]="selectedTenant"
+          (onSelectTenant)="onSelectTenant($event)">
+        </do-tenant-select>
         <a routerLink="/settings/{{routesList.users}}" class="link" [queryParams]="{id: (user$ | async)?.id}">
           {{(user$ | async)?.email}}
         </a>

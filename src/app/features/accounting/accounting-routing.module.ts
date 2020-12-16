@@ -1,7 +1,6 @@
 import { JournalEntriesExportComponent } from './journal-entries-export/journal-entries-export.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { AuthGuard } from '@app/core/guards/auth.guard';
 import { ManualBookingComponent } from './manualBooking/manualBooking.component';
 import { BuhaReviewComponent } from './buha-review/buha-review.component';
 import { BookingsReviewComponent } from './bookings-review/bookings-review.component';
@@ -10,7 +9,7 @@ import { routesList } from '@app/constants';
 const routes: Routes = [
   {
     path: '',
-    canActivate: [AuthGuard],
+    canActivate: [],
     children: [
       {
         path: routesList.manualBooking,

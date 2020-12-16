@@ -1,6 +1,5 @@
 import {NgModule} from '@angular/core';
 import {Routes, RouterModule} from '@angular/router';
-import {AuthGuard} from '@app/core/guards/auth.guard';
 import {AdminGuard} from '@app/core/guards/admin.guard';
 import {routesList} from '@app/constants';
 import {RefObjectsComponent} from './refObjects/refObjects.components';
@@ -13,7 +12,7 @@ import {CostCentersComponent} from './cost-centers/cost-centers.component';
 const routes: Routes = [
   {
     path: '',
-    canActivate: [AuthGuard],
+    canActivate: [],
     children: [
       {
         path: routesList.refObjects,

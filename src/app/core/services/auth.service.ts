@@ -4,7 +4,7 @@ import {filter} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import * as AuthActions from '@app/core/store/auth/auth.actions';
-import {StoreService} from '@app/core/services/store.service';
+import {StoreService, TenantsService} from '@app/core/services';
 
 
 @Injectable()
@@ -20,7 +20,8 @@ export class AuthService {
     private readonly oauthService: OAuthService,
     private readonly authConfig: AuthConfig,
     private store: Store<State>,
-    private storeService: StoreService
+    private tenantsService: TenantsService,
+    private storeService: StoreService,
   ) {
   }
 
@@ -59,7 +60,10 @@ export class AuthService {
   }
 
   private handleLoggedIn() {
-    this.store.dispatch(AuthActions.authSuccess({token: this.decodedAccessToken}));
+    const token = this.oauthService.getAccessToken();
+    this.tenantsService.setTenantData(token)
+      .then(() => this.store.dispatch(AuthActions.authSuccess({token})))
+      .catch(() => {});
   }
 
   checkQueryParam() {

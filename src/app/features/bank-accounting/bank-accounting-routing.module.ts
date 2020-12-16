@@ -1,6 +1,5 @@
 import {NgModule} from '@angular/core';
 import {Routes, RouterModule} from '@angular/router';
-import {AuthGuard} from '@app/core/guards/auth.guard';
 import {MatchingComponent} from './matching/matching.component';
 import {PayInfoUnitComponent} from './pay-info-unit/pay-info-unit.component';
 import {CashBooksComponent} from './cash-books/cash-books.component';
@@ -12,7 +11,7 @@ import {TransactionsContainer} from './transactions/transactions.container';
 const routes: Routes = [
   {
     path: '',
-    canActivate: [AuthGuard],
+    canActivate: [],
     children: [
       {
         path: routesList.transactions,

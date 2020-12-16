@@ -1,0 +1,74 @@
+@import '../../scss/variables.scss';
+
+:host {
+  display: block;
+  height: 100%;
+  background: url('/assets/images/bg.png') repeat center #f9f9fb;
+  color: $primary-color;
+  overflow-y: auto;
+
+  ::ng-deep {
+    .mat-form-field {
+      width: 100%;
+    }
+  }
+}
+
+.logo {
+  padding: 82px 0 78px;
+  text-align: center;
+  img {
+    height: 53px;
+    width: 161px;
+  }
+}
+
+.middle {
+  max-width: 420px;
+  margin: 0 auto;
+  padding-block: 50px;
+}
+
+.form-block {
+  background-color: #fff;
+  border: 1px solid $primary-color;
+  padding: 27px;
+  border-radius: 8px;
+  margin-bottom: 51px;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 26px;
+
+  h1 {
+    font-size: 21px;
+    margin: 19px 0 9px;
+  }
+}
+
+.form-btn {
+  padding: 0 18px;
+
+  .btn-primary {
+    padding: 16px 12px;
+    border-radius: 5px;
+    font-size: 20px;
+    color: #fff;
+    background: $primary-color;
+    border-color: $primary-color;
+    font-weight: normal;
+
+    &.disabled,
+    &:disabled {
+      opacity: .75;
+    }
+  }
+}
+
+.header-btn {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+}
