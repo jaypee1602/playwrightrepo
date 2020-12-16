@@ -1,21 +1,21 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {Subject, Subscription} from 'rxjs';
+import {Subject} from 'rxjs';
 import {Partner} from '@app/core/models';
 import {FilterSelectNames} from '@app/constants';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-partners-select',
   templateUrl: './partners-select.component.html',
   styleUrls: ['./partners-select.component.scss']
 })
-export class PartnersSelectComponent implements OnInit, OnDestroy {
+export class PartnersSelectComponent implements OnInit {
 
   _selectedId: string;
   _partners: Partner[] = [];
   filterSelectNames = FilterSelectNames;
-
-  private subscription: Subscription = new Subscription();
 
   @Input() set partners(partners: Partner[]) {
     this._partners = partners;
@@ -36,12 +36,13 @@ export class PartnersSelectComponent implements OnInit, OnDestroy {
 
   @Input() set openChanges(openChanges: Subject<any>) {
     if (openChanges) {
-      const nameSubscription = openChanges.subscribe(name => {
+      openChanges
+      .pipe(untilDestroyed(this))
+      .subscribe(name => {
         if (name === this.filterSelectNames.partner) {
           this.select.open();
         }
       });
-      this.subscription.add(nameSubscription);
     }
   }
 
@@ -76,7 +77,4 @@ export class PartnersSelectComponent implements OnInit, OnDestroy {
     }
   }
 
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
-  }
 }

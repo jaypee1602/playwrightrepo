@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {
   EntityActions,
   getBookingAccounts,
@@ -11,7 +11,7 @@ import {
 } from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable, Subscription} from 'rxjs';
+import {Observable} from 'rxjs';
 import {JournalEntry, JournalEntryStatus, DateTypes} from '@app/core/models';
 import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatDialog} from '@angular/material';
@@ -22,8 +22,9 @@ import {ActivatedRoute} from '@angular/router';
 import * as actions from '@app/features/accounting/accounting.actions';
 import {EditJournalEntryDialogComponent} from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.component';
 import {DATE_FORMATS_NO_DAYS, FilterNames} from '@app/constants';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
-
+@UntilDestroy()
 @Component({
   selector: 'do-bookings-review',
   templateUrl: './bookings-review.component.html',
@@ -33,7 +34,7 @@ import {DATE_FORMATS_NO_DAYS, FilterNames} from '@app/constants';
     {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS_NO_DAYS},
   ]
 })
-export class BookingsReviewComponent implements OnInit, OnDestroy {
+export class BookingsReviewComponent implements OnInit {
 
   journalEntries: JournalEntry[] = [];
   groupedJournalEntries: {date: string, journalEntries: JournalEntry[], type: DateTypes}[] = [];
@@ -50,8 +51,6 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
     [FilterNames.toDate]: null
   };
 
-  private subscription: Subscription = new Subscription();
-
   constructor(
     private store: Store<State>,
     private dialog: MatDialog,
@@ -60,11 +59,12 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private infoUnitService: InfoUnitService
   ) {
-    const journalEntriesSubscription = this.store.select(getJournalEntriesAll).subscribe(journalEntries => {
-      this.journalEntries = journalEntries;
-      this.groupJournalEntries(this.journalEntries, DateTypes.serviceDateEnd);
-    });
-    this.subscription.add(journalEntriesSubscription);
+    this.store.select(getJournalEntriesAll)
+      .pipe(untilDestroyed(this))
+      .subscribe(journalEntries => {
+        this.journalEntries = journalEntries;
+        this.groupJournalEntries(this.journalEntries, DateTypes.serviceDateEnd);
+      });
     this.isLoading$ = store.select(getJournalEntriesIsLoading);
 
     this.setParamDate();
@@ -123,30 +123,32 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
   }
 
   setParamDate() {
-    const routeSubscription = this.route.queryParams.subscribe( params => {
-      if (params.date) {
-        const [year, month] = params.date.split('-');
-        const startDate = month ? params.date : new Date(+year, 0);
-        const endDate = new Date(+year, +month || 12, 0);
-        this.paramDate = {fromDate: new Date(startDate), toDate: new Date(endDate)};
-        this.filterValues = {...this.filterValues, ...this.paramDate};
-      }
-    });
-    this.subscription.add(routeSubscription);
+    this.route.queryParams
+      .pipe(untilDestroyed(this))
+      .subscribe( params => {
+        if (params.date) {
+          const [year, month] = params.date.split('-');
+          const startDate = month ? params.date : new Date(+year, 0);
+          const endDate = new Date(+year, +month || 12, 0);
+          this.paramDate = {fromDate: new Date(startDate), toDate: new Date(endDate)};
+          this.filterValues = {...this.filterValues, ...this.paramDate};
+        }
+      });
   }
 
   onSelectForPreview(journalEntry: JournalEntry) {
     const {informationUnitId} = journalEntry;
-    const infoUnitSubscription = this.infoUnitService.getInformationUnitById(informationUnitId).subscribe(infoUnit => {
-      const previewFileUrl = this.infoUnitService.getFileDataStreamUrl(infoUnit.fileData.id);
-      this.dialog.open(DocumentDialogComponent, {
-        width: '900px',
-        height: '90vh',
-        panelClass: ['dialog-centered', 'dialog-no-padding', 'dialog-visible'],
-        data: previewFileUrl
+    this.infoUnitService.getInformationUnitById(informationUnitId)
+      .pipe(untilDestroyed(this))
+      .subscribe(infoUnit => {
+        const previewFileUrl = this.infoUnitService.getFileDataStreamUrl(infoUnit.fileData.id);
+        this.dialog.open(DocumentDialogComponent, {
+          width: '900px',
+          height: '90vh',
+          panelClass: ['dialog-centered', 'dialog-no-padding', 'dialog-visible'],
+          data: previewFileUrl
+        });
       });
-    });
-    this.subscription.add(infoUnitSubscription);
   }
 
   onSelectForUpdate(journalEntry: JournalEntry) {
@@ -165,15 +167,15 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
   }
 
   onExport(journalEntries) {
-    const saveDialogSubscription = this.confirmDialogService
+    this.confirmDialogService
       .open('Are you sure you want to continue?')
+      .pipe(untilDestroyed(this))
       .subscribe(result => {
         if (result) {
           const mappedJournalEntries = this.mapForExport([...journalEntries]);
           this.store.dispatch(EntityActions.JournalEntriesActions.UpdateJournalEntries({journalEntries: mappedJournalEntries}));
         }
       });
-    this.subscription.add(saveDialogSubscription);
   }
 
   mapForReview(journalEntries) {
@@ -199,7 +201,9 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
             }
           }
         )
-    ).subscribe(() => null);
+    )
+    .pipe(untilDestroyed(this))
+    .subscribe(() => null);
   }
 
   editJournalEntry(journalEntry) {
@@ -218,18 +222,15 @@ export class BookingsReviewComponent implements OnInit, OnDestroy {
       }
     });
 
-    const dialogSubscription = dialogRef.componentInstance.onUpdateJournalEntry.subscribe(updatedEntry => {
-      this.store.dispatch(actions.updateManualBooking({ journalEntry: updatedEntry, refObjectId: updatedEntry.refObjectId }));
-    });
-    this.subscription.add(dialogSubscription);
+    dialogRef.componentInstance.onUpdateJournalEntry
+      .pipe(untilDestroyed(this))
+      .subscribe(updatedEntry => {
+        this.store.dispatch(actions.updateManualBooking({ journalEntry: updatedEntry, refObjectId: updatedEntry.refObjectId }));
+      });
   }
 
   getCostCenters(refObjectId) {
     this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({refObjectId}));
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

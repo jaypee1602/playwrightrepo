@@ -1,18 +1,19 @@
-import {Component, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild} from '@angular/core';
-import {Subject, Subscription} from 'rxjs';
+import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import {Subject} from 'rxjs';
 import {User} from '@app/core/models';
 import {STATUSES_LIST, FilterSelectNames} from '@app/constants';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-status-select',
   templateUrl: './status-select.component.html'
 })
-export class StatusSelectComponent implements OnInit, OnDestroy {
+export class StatusSelectComponent implements OnInit {
 
   filterSelectNames = FilterSelectNames;
   statuses = STATUSES_LIST;
 
-  private subscription: Subscription = new Subscription();
 
   @ViewChild('select', {static: false}) select;
 
@@ -20,12 +21,13 @@ export class StatusSelectComponent implements OnInit, OnDestroy {
 
   @Input() set openChanges(openChanges: Subject<any>) {
     if (openChanges) {
-      const nameSubscription = openChanges.subscribe(name => {
-        if (name === this.filterSelectNames.status) {
-          this.select.open();
-        }
-      });
-      this.subscription.add(nameSubscription);
+      openChanges
+        .pipe(untilDestroyed(this))
+        .subscribe(name => {
+          if (name === this.filterSelectNames.status) {
+            this.select.open();
+          }
+        });
     }
   }
 
@@ -40,10 +42,6 @@ export class StatusSelectComponent implements OnInit, OnDestroy {
   selectStatuses(ids) {
     const statuses = ids.map(id => this.statuses.find(item => item.id === id));
     this.onSelectStatuses.emit(statuses);
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

@@ -1,6 +1,7 @@
+import { RefObjectService } from './../../core/services/ref-object.service';
 import {Component, OnDestroy, OnInit, ViewChild, HostListener} from '@angular/core';
-import {Observable, of, Subscription} from 'rxjs';
-import {distinctUntilChanged, filter, takeWhile} from 'rxjs/operators';
+import {Observable, of} from 'rxjs';
+import {filter, takeWhile} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import Debounce from 'debounce-decorator';
@@ -13,9 +14,7 @@ import {InfoUnitService, NotificationService, PartnerService} from '@app/core/se
 import {
   getBookingAccounts,
   getInfoUnitIsBumped,
-  getRefObjectsAccountsLoading,
   getTaxAccounts,
-  getRefObjectsAll,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
   EntityActions,
@@ -24,8 +23,9 @@ import {
 } from '@app/core/entities';
 import {canUpload} from '@app/core/store/user';
 import {InformationUnit, JournalEntry, RefObject, CostCenter, Account, AccountType} from '@app/core/models';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
-
+@UntilDestroy()
 @Component({
   selector: 'do-upv',
   templateUrl: './unifiedProcessView.component.html',
@@ -53,7 +53,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   costCenters2$: Observable<CostCenter[]>;
   paramInfoUnitId: number;
 
-  private subscription: Subscription = new Subscription();
   private subscribedRefObjectId: number = null;
 
   private REF_OBJ_TO_ACCOUNT_TYPE_MAP = {
@@ -71,55 +70,53 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private confirmDialogService: ConfirmDialogService,
     private notificationService: NotificationService,
     private partnerService: PartnerService,
+    private refObjectService: RefObjectService,
     private route: ActivatedRoute
   ) {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
-    const infoUnitSubscription = store.select(getInfoUnitsByStatusRange, {min: 0, max: 499}).subscribe((infoUnits: InformationUnit[]) => {
-      this.informationUnits = infoUnits.sort((a: any, b: any) => a.paused - b.paused);
-      if (this.informationUnits.length && !this.selectedInfoUnit) {
-        this.store.dispatch(actions.selectInformationUnit({id: this.paramInfoUnitId || this.informationUnits[0].id}));
-      }
-    });
+    store.select(getInfoUnitsByStatusRange, {min: 0, max: 499})
+      .pipe(untilDestroyed(this))
+      .subscribe((infoUnits: InformationUnit[]) => {
+        this.informationUnits = infoUnits.sort((a: any, b: any) => a.paused - b.paused);
+        if (this.informationUnits.length && !this.selectedInfoUnit) {
+          this.store.dispatch(actions.selectInformationUnit({id: this.paramInfoUnitId || this.informationUnits[0].id}));
+        }
+      });
 
     this.isLoading$ = store.select(getInfoUnitsIsLoading);
-    this.isLoadingAccounts$ = this.store.select(getRefObjectsAccountsLoading);
+    this.isLoadingAccounts$ = this.refObjectService.isLoadingRefObjAccounts$;
     this.canUpload$ = this.store.select(canUpload);
     this.isBumped$ = store.select(getInfoUnitIsBumped);
-    const selectedInfoUnitSubscription = store.select(getSelectedInformationUnit)
+    store.select(getSelectedInformationUnit)
+      .pipe(untilDestroyed(this))
       .subscribe(selectedInfoUnit => {
         this.selectedInfoUnit = selectedInfoUnit;
         this.handleInfoUnitSelection(this.selectedInfoUnit);
       });
-    const selectedMultipleInfoUnitsSubscription = store.select(getSelectedMultipleInformationUnits)
+    store.select(getSelectedMultipleInformationUnits)
+      .pipe(untilDestroyed(this))
       .subscribe(selectedMultipleInfoUnits => {
         this.selectedMultipleInfoUnits = selectedMultipleInfoUnits;
       });
-    const journalEntriesSubscription = store.select(getJournalEntries)
+    store.select(getJournalEntries)
+      .pipe(untilDestroyed(this))
       .subscribe(journalEntries => {
         this.journalEntries = journalEntries || [];
       });
-    // compare with distinctUntilChanged to avoid multiple calls
-    const refObjectsSubscription = store.select(getRefObjectsAll)
-      .pipe(distinctUntilChanged((prev, curr) => prev.length === curr.length))
-      .subscribe(refObjects => {
-        this.refObjects = refObjects;
-        if (this.selectedInfoUnit) {
-          this.handleInfoUnitSelection(this.selectedInfoUnit);
+
+    this.refObjects = this.refObjectService.refObjects;
+    if (this.selectedInfoUnit) {
+      this.handleInfoUnitSelection(this.selectedInfoUnit);
+    }
+
+    this.route.queryParams
+      .pipe(untilDestroyed(this))
+      .subscribe(params => {
+        if (params.infoUnitId) {
+          this.paramInfoUnitId = params.infoUnitId;
+          this.store.dispatch(actions.selectInformationUnit({id: this.paramInfoUnitId}));
         }
       });
-    const routeSubscription = this.route.queryParams.subscribe(params => {
-      if (params.infoUnitId) {
-        this.paramInfoUnitId = params.infoUnitId;
-        this.store.dispatch(actions.selectInformationUnit({id: this.paramInfoUnitId}));
-      }
-    });
-    this.subscription
-      .add(selectedInfoUnitSubscription)
-      .add(selectedMultipleInfoUnitsSubscription)
-      .add(journalEntriesSubscription)
-      .add(refObjectsSubscription)
-      .add(infoUnitSubscription)
-      .add(routeSubscription);
   }
 
   @HostListener('window:beforeunload', ['$event'])
@@ -157,8 +154,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
             refObject => refObject.id === refObjectId
           ).nodeType;
 
-        const accountSubscription = this.store.select(getBookingAccounts, {id: refObjectId})
+        this.store.select(getBookingAccounts, {id: refObjectId})
           .pipe(
+            untilDestroyed(this),
             takeWhile(() => this.subscribedRefObjectId === refObjectId),
             filter(item => !!item)
           )
@@ -175,13 +173,12 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
                 && account.accountNumber >= 5000)
             );
           });
-        const taxAccountSubscription = this.store.select(getTaxAccounts, {id: refObjectId})
-          .pipe(takeWhile(() => this.subscribedRefObjectId === refObjectId))
+        this.store.select(getTaxAccounts, {id: refObjectId})
+          .pipe(
+            takeWhile(() => this.subscribedRefObjectId === refObjectId),
+            untilDestroyed(this)
+          )
           .subscribe(taxAccounts => this.taxAccounts = [...taxAccounts]);
-
-        this.subscription
-          .add(accountSubscription)
-          .add(taxAccountSubscription)
       }
     }
   }
@@ -197,14 +194,14 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   selectInfoUnit(informationUnit: InformationUnit) {
     if (this.infoUnitWasChanged) {
-      const saveDialogSubscription = this.confirmDialogService
+      this.confirmDialogService
         .open('You have unsaved changes in active infoUnit. Do you want to continue and discard changes?')
+        .pipe(untilDestroyed(this))
         .subscribe(result => {
           if (result) {
             this.selectSingleInfoUnit(informationUnit);
           }
         });
-      this.subscription.add(saveDialogSubscription);
     } else {
       this.selectSingleInfoUnit(informationUnit);
     }
@@ -243,15 +240,15 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   saveInfoUnit() {
     if (this.selectedMultipleInfoUnits.length > 1) {
-      const saveDialogSubscription = this.confirmDialogService
+      this.confirmDialogService
         .open('Any changes will be applied to all selected infoUnits. Existing data will be overridden. Do you want to continue?')
+        .pipe(untilDestroyed(this))
         .subscribe(result => {
           if (result) {
             if (this.infoUnitForm.getJournalEntries().isFormChanged && this.journalEntries && this.journalEntries.length > 0) {
-              const deleteJournalEntriesSub =
                 this.infoUnitService.deleteJournalEntries(this.journalEntries.map(journalEntry => journalEntry.id))
-                .subscribe(() => {});
-              this.subscription.add(deleteJournalEntriesSub);
+                  .pipe(untilDestroyed(this))
+                  .subscribe(() => {});
             }
             this.selectedMultipleInfoUnits.forEach(infoUnit => {
               this.infoUnitForm.saveInfoUnit(
@@ -266,7 +263,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
             });
           }
         });
-      this.subscription.add(saveDialogSubscription);
     } else {
       this.infoUnitForm.saveInfoUnit(this.infoUnitForm.getCurrentFormStatus())
         .then(() => this.notificationService.open('Information units are saved successfully'))
@@ -329,6 +325,5 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.store.dispatch(actions.selectInformationUnit({id: null}));
-    this.subscription.unsubscribe();
   }
 }

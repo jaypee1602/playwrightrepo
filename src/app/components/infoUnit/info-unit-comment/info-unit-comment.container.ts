@@ -3,11 +3,13 @@ import {MatDialog} from '@angular/material';
 import {CommentDialogComponent} from './comment-dialog/comment-dialog.component';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable} from 'rxjs';
+import { Observable } from 'rxjs';
 import * as actions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import {getIsCreatingComment, getComments, getIsBusy} from '@app/features/unifiedProcessView/unifiedProcessView.selectors';
 import {InformationUnit, InformationUnitComment} from '@app/core/models';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-infoUnit-comment-container',
   templateUrl: './info-unit-comment.container.html',
@@ -40,14 +42,18 @@ export class InfoUnitCommentContainer implements OnInit {
       }
     });
 
-    const subscriptionClick = dialogRef.componentInstance.saveClick.subscribe(
-      commentText => {
-        this.store.dispatch(actions.infoUnitCommentAdd({ infoUnitId, commentText }));
-      },
-    );
-    const subscriptionClose = dialogRef.afterClosed().subscribe(() => {
-      subscriptionClick.unsubscribe();
-      subscriptionClose.unsubscribe();
-    });
+    const subscriptionClick = dialogRef.componentInstance.saveClick
+      .pipe(untilDestroyed(this))
+      .subscribe(
+        commentText => {
+          this.store.dispatch(actions.infoUnitCommentAdd({ infoUnitId, commentText }));
+        },
+      );
+    const subscriptionClose = dialogRef.afterClosed()
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        subscriptionClick.unsubscribe();
+        subscriptionClose.unsubscribe();
+      });
   }
 }

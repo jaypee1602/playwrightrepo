@@ -1,20 +1,20 @@
-import {Component, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges, ViewChild} from '@angular/core';
+import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {Subject, Subscription} from 'rxjs';
+import {Subject} from 'rxjs';
 import {FloatLabelType} from '@angular/material';
 import {RefObject} from '@app/core/models';
 import {FilterSelectNames} from '@app/constants';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-ref-object-select',
   templateUrl: './ref-object-select.component.html'
 })
-export class RefObjectSelectComponent implements OnInit, OnChanges, OnDestroy {
+export class RefObjectSelectComponent implements OnInit, OnChanges {
 
   filterSelectNames = FilterSelectNames;
   _selectedId: number | string;
-
-  private subscription: Subscription = new Subscription();
 
   @Input() refObjects: RefObject[];
 
@@ -38,12 +38,13 @@ export class RefObjectSelectComponent implements OnInit, OnChanges, OnDestroy {
 
   @Input() set openChanges(openChanges: Subject<any>) {
     if (openChanges) {
-      const nameSubscription = openChanges.subscribe(name => {
-        if (name === this.filterSelectNames.refObject) {
-          this.select.open();
-        }
-      });
-      this.subscription.add(nameSubscription);
+      openChanges
+        .pipe(untilDestroyed(this))
+        .subscribe(name => {
+          if (name === this.filterSelectNames.refObject) {
+            this.select.open();
+          }
+        });
     }
   }
 
@@ -91,10 +92,6 @@ export class RefObjectSelectComponent implements OnInit, OnChanges, OnDestroy {
     } else {
       return this.refObjects.find(refObject => refObject.id === refObjectId);
     }
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

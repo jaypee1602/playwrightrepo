@@ -1,19 +1,21 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {CashBooksActions} from '@app/core/entities/cashBooks';
 import {getCashBooksAll, getCashBooksIsLoading} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable, Subscription} from 'rxjs';
+import {Observable} from 'rxjs';
 import {CashBook, NodeTypeIds} from '@app/core/models';
 import {MatDialog} from '@angular/material';
 import {UpsertCashBookDialogComponent} from './upsert-cash-book-dialog/upsert-cash-book-dialog.component';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-cash-books',
   templateUrl: './cash-books.component.html',
   styleUrls: ['./cash-books.component.scss']
 })
-export class CashBooksComponent implements OnInit, OnDestroy {
+export class CashBooksComponent implements OnInit {
 
   cashBooks$: Observable<CashBook[]>;
   isLoading$: Observable<boolean>;
@@ -23,8 +25,6 @@ export class CashBooksComponent implements OnInit, OnDestroy {
     search: '',
     refObjectId: ''
   };
-
-  private subscription: Subscription = new Subscription();
 
   constructor(
     private store: Store<State>,
@@ -54,19 +54,16 @@ export class CashBooksComponent implements OnInit, OnDestroy {
       data: cashBook
     });
 
-    const dialogSubscription = dialogRef.componentInstance.onUpsertCashBook.subscribe(cashBook => {
-      this.store.dispatch(CashBooksActions.UpsertCashBook({cashBook}));
-    });
-    this.subscription.add(dialogSubscription);
+    dialogRef.componentInstance.onUpsertCashBook
+      .pipe(untilDestroyed(this))
+      .subscribe(cashBook => {
+        this.store.dispatch(CashBooksActions.UpsertCashBook({cashBook}));
+      });
   }
 
   applyFilter(filterValue) {
     const refObjectId = this.filterCashBooksValue && this.filterCashBooksValue.refObjectId || '';
     this.filterCashBooksValue = {...{search: filterValue.trim().toLowerCase(), refObjectId}};
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

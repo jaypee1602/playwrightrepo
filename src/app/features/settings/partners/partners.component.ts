@@ -1,16 +1,17 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
-import {Observable, Subscription} from 'rxjs';
+import {Component, OnInit} from '@angular/core';
+import {Observable} from 'rxjs';
 import {PartnerService} from '@app/core/services';
 import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {Partner} from '@app/core/models';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
-
+@UntilDestroy()
 @Component({
   selector: 'do-partners',
   templateUrl: './partners.component.html',
   styleUrls: ['./partners.component.scss']
 })
-export class PartnersComponent implements OnInit, OnDestroy {
+export class PartnersComponent implements OnInit {
 
   partners: Partner[] = [];
   creditors: Partner[] = [];
@@ -18,7 +19,6 @@ export class PartnersComponent implements OnInit, OnDestroy {
   isLoadingPartners$: Observable<boolean>;
   selectedPartner: Partner;
 
-  private subscription: Subscription = new Subscription();
 
   constructor(
     private confirmDialogService: ConfirmDialogService,
@@ -26,17 +26,17 @@ export class PartnersComponent implements OnInit, OnDestroy {
   ) {
     this.isLoadingPartners$ = this.partnerService.isLoading$;
 
-    const debtorsSubscription = this.partnerService.debtors$
+    this.partnerService.debtors$
+      .pipe(untilDestroyed(this))
       .subscribe(debtors => this.debtors = debtors);
-    const creditorsSubscription = this.partnerService.creditors$
-      .subscribe(creditors => this.creditors = creditors);
-    const partnersSubscription = this.partnerService.partners$
-      .subscribe(partners => this.partners = partners);
 
-    this.subscription
-      .add(debtorsSubscription)
-      .add(creditorsSubscription)
-      .add(partnersSubscription);
+    this.partnerService.creditors$
+      .pipe(untilDestroyed(this))
+      .subscribe(creditors => this.creditors = creditors);
+
+    this.partnerService.partners$
+      .pipe(untilDestroyed(this))
+      .subscribe(partners => this.partners = partners);
   }
 
   ngOnInit() {
@@ -54,6 +54,7 @@ export class PartnersComponent implements OnInit, OnDestroy {
     const {id} = partner;
     this.confirmDialogService
       .open('Wollen Sie den Vertragspartner wirklich löschen?')
+      .pipe(untilDestroyed(this))
       .subscribe(result => {
         if (result) {
           this.partnerService.deletePartner(id);
@@ -70,10 +71,6 @@ export class PartnersComponent implements OnInit, OnDestroy {
 
   onResetForm() {
     this.selectedPartner = null;
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

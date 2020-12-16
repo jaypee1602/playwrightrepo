@@ -7,7 +7,6 @@ exports[`FileUploadContainer should match snapshot without params 1`] = `
   hasDropzone="false"
   infoUnitService={[Function InfoUnitService]}
   store={[Function Store]}
-  subscription={[Function Subscription]}
 >
   <do-button
     ng-reflect-type="note_add"

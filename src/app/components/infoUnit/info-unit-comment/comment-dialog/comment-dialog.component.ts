@@ -1,10 +1,11 @@
-import {Component, OnDestroy, Output, Inject, EventEmitter, ViewChild, ElementRef, Optional} from '@angular/core';
+import {Component, Output, Inject, EventEmitter, ViewChild, ElementRef, Optional} from '@angular/core';
 import {MAT_DIALOG_DATA} from '@angular/material/dialog';
-import {Observable, Subscription} from 'rxjs';
+import {Observable} from 'rxjs';
 import Debounce from 'debounce-decorator';
 import {UserService} from '@app/core/services/user.service';
 import {CommentFormComponent} from '@app/components/forms/comment-form/comment-form.component';
 import {InformationUnitComment, User} from '@app/core/models';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 declare interface DialogData {
   comments$: Observable<InformationUnitComment[]>;
@@ -12,12 +13,13 @@ declare interface DialogData {
   isCreating$: Observable<boolean>;
 }
 
+@UntilDestroy()
 @Component({
   selector: 'do-comment-dialog',
   templateUrl: './comment-dialog.component.html',
   styleUrls: ['./comment-dialog.component.scss']
 })
-export class CommentDialogComponent implements OnDestroy {
+export class CommentDialogComponent {
 
   comments: InformationUnitComment[] = [];
   users: User[] = [];
@@ -25,7 +27,6 @@ export class CommentDialogComponent implements OnDestroy {
   myUser$: Observable<User>;
   isBusy$: Observable<boolean>;
 
-  private subscriptions: Subscription[] = [];
   private isSending = false;
   private preventScroll = false;
 
@@ -42,38 +43,40 @@ export class CommentDialogComponent implements OnDestroy {
     if (data) {
 
       this.isBusy$ = data.isBusy$;
-      this.subscriptions = [
 
-        data.comments$.subscribe(comments => {
+      data.comments$
+        .pipe(untilDestroyed(this))
+        .subscribe(comments => {
           this.comments = comments;
           this.scrollIntoView();
-        }),
+        });
 
-        data.isCreating$.subscribe(isSending => {
+      data.isCreating$
+        .pipe(untilDestroyed(this))
+        .subscribe(isSending => {
           if (this.isSending && !isSending) {
             this.input.reset();
             this.isSending = false;
           }
-        }),
+        });
 
-        this.userService.user$.subscribe(users => {
+      this.userService.user$
+        .pipe(untilDestroyed(this))
+        .subscribe(users => {
           this.scrollIntoView();
           this.users = users;
           this.usersById = users.reduce((acc, user: User) => {
             acc[user.id] = user;
             return acc;
           }, {});
-        }),
+        });
 
-        this.userService.myUser$.subscribe(user => {
+      this.userService.myUser$
+        .pipe(untilDestroyed(this))
+        .subscribe(user => {
           this.scrollIntoView();
-        }),
-      ];
+        });
     }
-  }
-
-  ngOnDestroy() {
-    this.subscriptions.forEach(subscription => subscription.unsubscribe());
   }
 
   onSave = (note) => {

@@ -1,11 +1,12 @@
-import {Component, EventEmitter, Inject, OnDestroy, OnInit, Optional, Output} from '@angular/core';
+import {Component, EventEmitter, Inject, OnInit, Optional, Output} from '@angular/core';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MAT_DIALOG_DATA} from '@angular/material';
-import {FormBuilder, FormGroup} from '@angular/forms';
+import {FormGroup} from '@angular/forms';
 import {FormService, UtilsService} from '@app/core/services';
-import {Observable, Subscription} from 'rxjs';
+import {Observable} from 'rxjs';
 import {Account, CostCenter, JournalEntry} from '@app/core/models';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {CURRENCY_LIST, DATE_FORMATS} from '@app/constants';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 declare interface DialogData {
   accounts$: Observable<Account[]>;
@@ -16,6 +17,7 @@ declare interface DialogData {
   journalEntry: JournalEntry;
 }
 
+@UntilDestroy()
 @Component({
   selector: 'do-edit-journal-entry-dialog',
   templateUrl: './edit-journal-entry-dialog.component.html',
@@ -25,7 +27,7 @@ declare interface DialogData {
     {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
   ]
 })
-export class EditJournalEntryDialogComponent implements OnInit, OnDestroy {
+export class EditJournalEntryDialogComponent implements OnInit {
 
   bookingFormGroup: FormGroup;
 
@@ -45,21 +47,20 @@ export class EditJournalEntryDialogComponent implements OnInit, OnDestroy {
   // TODO: change the numberInput implementation to fix tests
   isTesting = false;
 
-  private subscription: Subscription = new Subscription();
 
   @Output() onUpdateJournalEntry = new EventEmitter<JournalEntry>();
 
   constructor(
     @Optional() @Inject(MAT_DIALOG_DATA) public dialogData: DialogData,
-    private fb: FormBuilder,
     private formService: FormService,
     private utilsService: UtilsService
   ) {
     this.createInitialForm();
     this.calculateSum();
     if (dialogData) {
-      const taxAccountsSubscription = dialogData.taxAccounts$.subscribe(taxAccounts => this.taxAccounts = taxAccounts);
-      this.subscription.add(taxAccountsSubscription);
+      dialogData.taxAccounts$
+        .pipe(untilDestroyed(this))
+        .subscribe(taxAccounts => this.taxAccounts = taxAccounts);
       this.setJournalEntry(dialogData.journalEntry);
     }
   }
@@ -73,7 +74,8 @@ export class EditJournalEntryDialogComponent implements OnInit, OnDestroy {
   }
 
   calculateSum() {
-    const formSubscription = this.bookingFormGroup.valueChanges
+    this.bookingFormGroup.valueChanges
+      .pipe(untilDestroyed(this))
       .subscribe(value => {
         const { netto, taxBookingAccountId, ustAmount } = value;
         const account = this.taxAccounts && this.taxAccounts.find(taxAccount => taxAccount.id === taxBookingAccountId);
@@ -84,11 +86,12 @@ export class EditJournalEntryDialogComponent implements OnInit, OnDestroy {
           };
         }
       });
-    this.subscription.add(formSubscription);
 
-    this.bookingFormGroup.get('taxBookingAccountId').valueChanges.subscribe(value => {
-      this.checkUstAmountState(value);
-    });
+    this.bookingFormGroup.get('taxBookingAccountId').valueChanges
+      .pipe(untilDestroyed(this))
+      .subscribe(value => {
+        this.checkUstAmountState(value);
+      });
   }
 
   changeBookingDate(value) {
@@ -124,10 +127,6 @@ export class EditJournalEntryDialogComponent implements OnInit, OnDestroy {
     this.bookingFormGroup.patchValue(newJournalEntry);
     this.minDate = this.utilsService.dateStringToObject(journalEntry.serviceDateStart);
     this.maxDate = this.utilsService.dateStringToObject(journalEntry.serviceDateEnd);
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }

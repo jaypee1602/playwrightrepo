@@ -1,18 +1,20 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable, Subscription} from 'rxjs';
+import {Observable} from 'rxjs';
 import {UserService} from '@app/core/services/user.service';
 import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {getUserRightsIsLoading, isUserAdmin} from '@app/core/store/user';
 import {ActivatedRoute} from '@angular/router';
 import {User} from '@app/core/models';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-users',
   templateUrl: './users.component.html'
 })
-export class UsersComponent implements OnInit, OnDestroy {
+export class UsersComponent implements OnInit {
 
   users: User[] = [];
   isLoadingUsers$: Observable<boolean>;
@@ -23,7 +25,6 @@ export class UsersComponent implements OnInit, OnDestroy {
   isLoadingUserRights$: Observable<boolean>;
   isLoadingMyUser$: Observable<boolean>;
 
-  private subscription: Subscription = new Subscription();
 
   constructor(
     private readonly store: Store<State>,
@@ -36,19 +37,22 @@ export class UsersComponent implements OnInit, OnDestroy {
     this.isLoadingUserRights$ = this.store.select(getUserRightsIsLoading);
     this.isUserAdmin$ = this.store.select(isUserAdmin);
 
-    const usersSubscription = this.userService.getUsersAsObservable().subscribe(users => {
+    this.userService.getUsersAsObservable()
+    .pipe(untilDestroyed(this))
+    .subscribe(users => {
       this.users = users;
       if (this.paramSelectedUserId) {
         this.selectedUser = this.users.find(item => item.id === this.paramSelectedUserId);
       }
     });
-    const routeSubscription = this.route.queryParams.subscribe(params => {
+    this.route.queryParams
+    .pipe(untilDestroyed(this))
+    .subscribe(params => {
       if (params.id) {
         this.paramSelectedUserId = Number(params.id);
         this.selectedUser = this.users.find(item => item.id === this.paramSelectedUserId);
       }
     });
-    this.subscription.add(usersSubscription).add(routeSubscription);
   }
 
   ngOnInit() {}
@@ -97,10 +101,6 @@ export class UsersComponent implements OnInit, OnDestroy {
 
   applyFilter(filterValue) {
     this.filterUsersValue = filterValue.trim().toLowerCase();
-  }
-
-  ngOnDestroy() {
-    this.subscription.unsubscribe();
   }
 
 }
