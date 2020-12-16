@@ -53,7 +53,7 @@ export class PartnersComponent implements OnInit {
   onDeletePartner(partner) {
     const {id} = partner;
     this.confirmDialogService
-      .open('Wollen Sie den Vertragspartner wirklich löschen?')
+      .open('views.dialogues.deletePartner')
       .pipe(untilDestroyed(this))
       .subscribe(result => {
         if (result) {

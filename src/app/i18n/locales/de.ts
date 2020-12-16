@@ -51,12 +51,32 @@ export const de = {
       monthWeek: 'On',
       createSchedule: 'Create schedule',
     },
+    notifications: {
+      infoUnitSaveSuccess: 'Information units are saved successfully',
+      infoUnitDeleteSuccess: 'Information unit deleted successfully',
+      infoUnitStatusBumped: 'Congratulations, you have ended your job with Info Unit',
+      journalEntryDeleteSuccess: 'Journal entry successfully removed',
+      journalEntryDeleteFail: 'Journal entry remove failed',
+      error: 'An error occurred',
+    },
     dialogues: {
       confirmButtonLabel: 'Bestätigen',
       cancelButtonLabel: 'Abbrechen',
       pause: 'Pause',
       annotation: 'Anmerkung',
-      comment: 'Kommentieren'
+      comment: 'Kommentieren',
+      confirmContinue: 'Are you sure you want to continue?',
+      deleteInfoUnits: 'Wollen Sie das Dokument wirklich löschen?',
+      deleteJournalEntry: 'Wollen Sie die Buchung wirklich löschen?',
+      confirmMultipleInfoUnitsChange: 'Any changes will be applied to all selected infoUnits. Existing data will be overridden. Do you want to continue?',
+      confirmUnsavedInfoUnitChange: 'You have unsaved changes in active infoUnit. Do you want to continue and discard changes?',
+      confirmRefObjectChange: 'Rechnungspositionen müssen dadurch neu eingegeben werden. Trotzdem fortfahren?',
+      deleteCostCenter: 'Wollen Sie den Kostenstelle wirklich löschen?',
+      deletePartner: 'Wollen Sie den Vertragspartner wirklich löschen?',
+      deleteRefObject: 'Wollen Sie das Bezugsobjekte wirklich löschen?',
+      deleteUser: 'Wollen Sie den Nutzer wirklich löschen?',
+      deleteUserWithLink: 'De you really want to delete the user with',
+      deleteUserLinkText: 'processing information units',
     },
     exportJournalEntry: {
       readyForExport: 'Ready for Export',
@@ -95,9 +115,6 @@ export const de = {
       users: 'Users',
       purpose: 'Purpose',
     }
-  },
-  dialoguesText: {
-    confirmRefObjectChange: 'Rechnungspositionen müssen dadurch neu eingegeben werden. Trotzdem fortfahren?',
   },
   actions: {
     create: 'Erstellen',

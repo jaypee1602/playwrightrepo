@@ -52,7 +52,12 @@ export class ConfirmDialogService {
         text: this.translateService.instant(title),
         confirmButtonLabel: this.translateService.instant(confirmButtonLabel),
         cancelButtonLabel: this.translateService.instant(cancelButtonLabel),
-        linkObj
+        linkObj: {
+          ...linkObj,
+          linkText: linkObj.linkText
+            ? this.translateService.instant(linkObj.linkText)
+            : linkObj.linkText
+        }
       }
     });
     return dialogRef.afterClosed();

@@ -54,7 +54,7 @@ export class CostCentersComponent implements OnInit {
   onDeleteCostCenter(costCenterId) {
     const refObjectId = this.selectedRefObjectId;
     this.confirmDialogService
-      .open('Wollen Sie den Kostenstelle wirklich löschen?')
+      .open('views.dialogues.deleteCostCenter')
       .pipe(untilDestroyed(this))
       .subscribe(result => {
         if (result) {

@@ -46,7 +46,7 @@ export class InfoUnitsEffects {
   infoUnitStatusBumped$ = this.actions$.pipe(
     ofType(InfoUnitsActions.InfoUnitStatusBumped),
     switchMap(() => {
-      this.notificationService.celebrate('Congratulations, you have ended your job with Info Unit');
+      this.notificationService.celebrate('views.notifications.infoUnitStatusBumped');
       return of({});
     })
   );

@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import {Injectable, NgZone} from '@angular/core';
 import {MatSnackBar, MatSnackBarRef} from '@angular/material';
 import {NotificationComponent} from '@app/components/notification/notification.component';
@@ -12,13 +13,18 @@ export class NotificationService {
 
   constructor(
     public snackBar: MatSnackBar,
-    private zone: NgZone
+    private zone: NgZone,
+    private translateService: TranslateService
   ) {
   }
 
   open(message, action = 'Success', panelClass = 'snackbar-success', duration = 3000) {
     this.zone.run(() => {
-      this.snackBar.open(message, action, {duration, panelClass});
+      this.snackBar.open(
+        this.translateService.instant(message),
+        action,
+        {duration, panelClass}
+      );
     });
   }
 
@@ -31,7 +37,7 @@ export class NotificationService {
   }
 
   celebrate(message, action = 'Success', panelClass = 'snackbar-success', duration = 3000) {
-    this.open(message, action, panelClass, duration);
+    this.open(this.translateService.instant(message), action, panelClass, duration);
     this.confeti();
   }
 
