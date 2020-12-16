@@ -21,4 +21,5 @@ export const routesList = {
   bankAccountPayments: 'bank-account-payments',
   bookingsReview: 'bookings-review',
   journalEntriesExport: 'journal-entries-export',
+  tenants: 'tenants',
 };

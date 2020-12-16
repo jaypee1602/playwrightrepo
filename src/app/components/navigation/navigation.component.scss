@@ -1,3 +1,18 @@
+:host {
+  .tenant-select-sm {
+    margin-right: 25px;
+    ::ng-deep {
+      .mat-select-value {
+        max-width: 100%;
+      }
+      .mat-form-field-infix,
+      .full-width-field {
+        width: auto;
+      }
+    }
+  }
+}
+
 .header {
   padding: 0 15px;
   display: flex;

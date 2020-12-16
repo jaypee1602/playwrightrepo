@@ -154,7 +154,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                     <div
                       class="mat-form-field-infix"
                     >
-                      s 
                       <mat-select
                         aria-disabled="false"
                         aria-invalid="false"

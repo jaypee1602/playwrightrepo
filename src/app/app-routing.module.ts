@@ -3,15 +3,17 @@ import { Routes, RouterModule } from '@angular/router';
 import { routesList } from './constants';
 import { AuthGuard } from './core/guards/auth.guard';
 import { InitGuard } from '@app/core/guards/init.guard';
+import { TenantGuard } from '@app/core/guards/tenant.guard';
 import { NavigationComponent } from '@app/components/navigation/navigation.component';
 import { UnifiedProcessViewComponent } from './features/unifiedProcessView/unifiedProcessView.component';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { DocumentsComponent } from './features/documents/documents.component';
+import { TenantsComponent } from './features/tenants/tenants.component';
 
 const routes: Routes = [
   {
     path: '',
-    canActivate: [AuthGuard, InitGuard],
+    canActivate: [AuthGuard, InitGuard, TenantGuard],
     component: NavigationComponent,
     children: [
       {
@@ -45,6 +47,10 @@ const routes: Routes = [
         loadChildren: './features/bank-accounting/bank-accounting.module#BankAccountingModule'
       }
     ]
+  },
+  {
+    path: routesList.tenants,
+    component: TenantsComponent
   },
   {path: '**', redirectTo: routesList.dashboard}
 ];

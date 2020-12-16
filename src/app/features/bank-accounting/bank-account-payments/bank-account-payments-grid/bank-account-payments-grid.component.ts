@@ -1,4 +1,4 @@
-import {Component, Input, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, Input, OnInit, ViewChild} from '@angular/core';
 import {MatSort, MatTableDataSource} from '@angular/material';
 import {Payment} from '@app/core/models';
 
@@ -11,7 +11,6 @@ export class BankAccountPaymentsGridComponent implements OnInit {
 
   dataSource: any;
   displayedColumns = ['type', 'id', 'submitted', 'amount', 'requestDate', 'executionDate', 'updated', 'refObjectId', 'status'];
-
 
   @Input() set payments(payments: Payment[]) {
     this.initTable(payments);
