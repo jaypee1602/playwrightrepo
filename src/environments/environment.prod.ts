@@ -1,11 +1,13 @@
 let baseUrl = '${BACKEND_BASE_URL}';
+const baseName = '${BACKEND_BASE_NAME}';
+const baseTLD = '${BACKEND_BASE_TLD}';
+const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 
 const getApiUrl = () => {
   if (!baseUrl) {
     const namespaceId = localStorage.getItem('tenant');
-    baseUrl = '${BACKEND_BASE_NAME}' + `-${namespaceId}.` + '${BACKEND_BASE_TLD}';
+    baseUrl = `${baseName}-${namespaceId}.${baseTLD}`;
   }
-  const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
   return env.API_URL || `${baseUrl}/${apiVersion}`;
 };
 
