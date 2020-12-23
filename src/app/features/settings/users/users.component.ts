@@ -66,13 +66,13 @@ export class UsersComponent implements OnInit {
     if (processingInformationUnitIds && processingInformationUnitIds.length) {
       this.confirmDialogService
         .openWithLink(
-          'De you really want to delete the user with',
-          {linkText: 'processing information units', linkParam: id, helpText: '?'}
+          'views.dialogues.deleteUserWithLink',
+          {linkText: 'views.dialogues.deleteUserLinkText', linkParam: id, helpText: '?'}
         )
         .subscribe(result => this.deleteUser(result, id));
     } else {
       this.confirmDialogService
-        .open('Wollen Sie den Nutzer wirklich löschen?')
+        .open('views.dialogues.deleteUser')
         .subscribe(result => this.deleteUser(result, id));
     }
   }

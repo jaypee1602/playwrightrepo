@@ -1,28 +1,24 @@
-import {
-  MAT_SNACK_BAR_DATA,
-  MatButtonModule,
-  MatDialogModule, MatSnackBar,
-} from '@angular/material';
-import {CommonModule} from '@angular/common';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import { SharedTestModule } from './../../../shared/shared.module';
+import { MAT_SNACK_BAR_DATA, MatSnackBar } from '@angular/material';
 import {ButtonModule} from '@app/components/button/button.module';
+import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {generateMockInfoUnit} from '@app/core/models';
 import {InfoUnitPauseContainer} from '@app/components/infoUnit/info-unit-pause/info-unit-pause.container';
 import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
 import {HttpClientModule} from '@angular/common/http';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('InfoUnitPauseContainer', () => {
   const createComponent = createComponentFactory({
     component: InfoUnitPauseContainer,
     imports: [
       HttpClientModule,
-      CommonModule,
-      MatDialogModule,
-      MatButtonModule,
-      ButtonModule,
       TextareaFieldModule,
+      ButtonModule,
+      SharedTestModule.forRoot(),
+      TranslateModule.forRoot(),
       StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
     ],
     providers: [{

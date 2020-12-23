@@ -185,7 +185,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   confirmRedirect(): boolean | Observable<boolean> {
     if (this.infoUnitWasChanged) {
       return this.confirmDialogService
-        .open('You have unsaved changes in active infoUnit. Do you want to continue navigation and discard changes?');
+        .open('views.dialogues.confirmUnsavedInfoUnitChange');
     } else {
       return true;
     }
@@ -194,7 +194,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   selectInfoUnit(informationUnit: InformationUnit) {
     if (this.infoUnitWasChanged) {
       this.confirmDialogService
-        .open('You have unsaved changes in active infoUnit. Do you want to continue and discard changes?')
+        .open('views.dialogues.confirmUnsavedInfoUnitChange')
         .pipe(untilDestroyed(this))
         .subscribe(result => {
           if (result) {
@@ -230,9 +230,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   deleteInfoUnits(infoUnits) {
     this.confirmDialogService
-      .afterConfirm('Wollen Sie das Dokument wirklich löschen?', () => this.infoUnitService.deleteInfoUnits(infoUnits))
+      .afterConfirm('views.dialogues.deleteInfoUnits', () => this.infoUnitService.deleteInfoUnits(infoUnits))
       .subscribe(
-        () => this.notificationService.open('Information unit deleted successfully'),
+        () => this.notificationService.open('views.notifications.infoUnitDeleteSuccess'),
         error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
       );
   }
@@ -240,7 +240,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   saveInfoUnit() {
     if (this.selectedMultipleInfoUnits.length > 1) {
       this.confirmDialogService
-        .open('Any changes will be applied to all selected infoUnits. Existing data will be overridden. Do you want to continue?')
+        .open('views.dialogues.confirmMultipleInfoUnitsChange')
         .pipe(untilDestroyed(this))
         .subscribe(result => {
           if (result) {
@@ -254,7 +254,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
                 this.infoUnitForm.getCurrentFormStatus() > infoUnit.status ? this.infoUnitForm.getCurrentFormStatus() : infoUnit.status,
                 infoUnit.id
               )
-                .then(() => this.notificationService.open('Information units are saved successfully'))
+                .then(() => this.notificationService.open('views.notifications.infoUnitSaveSuccess'))
                 .catch(
                   errorData => errorData ? this.notificationService.open(
                     errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail') : null
@@ -264,7 +264,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         });
     } else {
       this.infoUnitForm.saveInfoUnit(this.infoUnitForm.getCurrentFormStatus())
-        .then(() => this.notificationService.open('Information units are saved successfully'))
+        .then(() => this.notificationService.open('views.notifications.infoUnitSaveSuccess'))
         .catch(
           errorData => errorData ? this.notificationService.open(
             errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail') : null
