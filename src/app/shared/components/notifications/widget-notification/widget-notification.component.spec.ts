@@ -1,11 +1,11 @@
-import {NotificationComponent} from './notification.component';
+import {WidgetNotificationComponent} from './widget-notification.component';
 import {ButtonModule} from '@app/components/button/button.module';
 import {MAT_SNACK_BAR_DATA, MatProgressBarModule, MatSnackBarRef} from '@angular/material';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 
 describe('NotificationComponent', () => {
   const createComponent = createComponentFactory({
-    component: NotificationComponent,
+    component: WidgetNotificationComponent,
     imports: [
       ButtonModule,
       MatProgressBarModule
@@ -19,7 +19,7 @@ describe('NotificationComponent', () => {
     }]
   });
 
-  let spectator: Spectator<NotificationComponent>;
+  let spectator: Spectator<WidgetNotificationComponent>;
 
   beforeEach(() => spectator = createComponent());
 
@@ -30,7 +30,7 @@ describe('NotificationComponent', () => {
 
 describe('NotificationComponent', () => {
   const createComponent = createComponentFactory({
-    component: NotificationComponent,
+    component: WidgetNotificationComponent,
     imports: [
       ButtonModule,
       MatProgressBarModule
@@ -44,7 +44,7 @@ describe('NotificationComponent', () => {
     }]
   });
 
-  let spectator: Spectator<NotificationComponent>;
+  let spectator: Spectator<WidgetNotificationComponent>;
 
   beforeEach(() => spectator = createComponent());
 

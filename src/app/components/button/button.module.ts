@@ -1,13 +1,17 @@
 import {NgModule} from '@angular/core';
 import {ButtonComponent} from './button.component';
-import { SharedModule } from '@app/shared/shared.module';
+import {CommonModule} from '@angular/common';
+import {MatButtonModule, MatIconModule, MatTooltipModule} from '@angular/material';
 
 @NgModule({
   declarations: [
     ButtonComponent
   ],
   imports: [
-    SharedModule
+    CommonModule,
+    MatTooltipModule,
+    MatButtonModule,
+    MatIconModule
   ],
   exports: [
     ButtonComponent
