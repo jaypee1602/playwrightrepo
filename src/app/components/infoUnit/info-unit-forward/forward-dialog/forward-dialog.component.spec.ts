@@ -1,25 +1,23 @@
+import { SharedTestModule } from './../../../../shared/shared.module';
 import {ForwardDialogComponent} from './forward-dialog.component';
 import {UsersSelectModule} from '@app/components/users-select/users-select.module';
 import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {ReactiveFormsModule} from '@angular/forms';
-import {MatFormFieldModule, MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {By} from '@angular/platform-browser';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('ForwardDialogComponent', () => {
 
   const createComponent = createComponentFactory({
     component: ForwardDialogComponent,
     imports: [
-      ReactiveFormsModule,
-      MatFormFieldModule,
-      MatProgressSpinnerModule,
-      MatSelectModule,
       TextareaFieldModule,
       UsersSelectModule,
+      SharedTestModule.forRoot(),
       StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      TranslateModule.forRoot()
     ],
     declarations: [ForwardDialogComponent],
   });

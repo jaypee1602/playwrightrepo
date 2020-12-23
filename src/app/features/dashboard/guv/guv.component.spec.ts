@@ -6,6 +6,7 @@ import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-objec
 import {GuvComponent} from './guv.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('GuvComponent', () => {
   let component: GuvComponent;
@@ -19,6 +20,7 @@ describe('GuvComponent', () => {
         RefObjectSelectModule,
         NoopAnimationsModule,
         SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
         CategoriesTreeModule
       ]
     })

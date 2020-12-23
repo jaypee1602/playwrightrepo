@@ -12,6 +12,7 @@ import {APP_BASE_HREF} from '@angular/common';
 import {DateTypesModule} from '@app/components/date-types/date-types.module';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { MatDialogModule, MatSnackBarModule } from '@angular/material';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('BookingsReviewComponent', () => {
   let component: BookingsReviewComponent;
@@ -31,6 +32,7 @@ describe('BookingsReviewComponent', () => {
         MatDialogModule,
         RefObjectSelectModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+        TranslateModule.forRoot(),
         PositionsGridModule,
         DateTypesModule
       ],

@@ -1,19 +1,19 @@
 <div class="row full-height">
   <div class="col-sm-12 col-md-12 col-lg-12 column">
     <div class="column-head">
-      <h4>Banks accounts payments</h4>
+      <h4 translate>views.bankAccountPayments.bankAccountsPayments</h4>
     </div>
     <div class="column-body has-table">
       <div class="payments-content">
         <div class="filter d-flex">
           <div class="filter-select-holder">
-            <span>Filter by </span>
+            <span translate>labels.filterBy</span>
             <do-payment-method-select-container
               class="inline-select select-margin"
               (onSelectPaymentAccount)="onSelectPaymentAccount($event?.id)"
               [selectedValue]="selectedPayment">
             </do-payment-method-select-container>
-            or
+              <span translate>labels.or</span>
             <do-ref-object-select-container
               class="inline-select select-margin"
               [selectedId]="selectedRefObjectId"

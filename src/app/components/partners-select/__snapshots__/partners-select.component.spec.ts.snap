@@ -112,7 +112,7 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
                 <mat-label
                   class="ng-star-inserted"
                 >
-                  Bestehenden Partner auswählen
+                  views.partner.selectExistingPartner
                 </mat-label>
                 
                 
@@ -257,7 +257,7 @@ exports[`PartnersSelectComponent should see select options 1`] = `
                 <mat-label
                   class="ng-star-inserted"
                 >
-                  Bestehenden Partner auswählen
+                  views.partner.selectExistingPartner
                 </mat-label>
                 
                 

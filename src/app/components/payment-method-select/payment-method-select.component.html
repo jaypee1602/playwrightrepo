@@ -1,10 +1,12 @@
 <div *ngIf="_formGroup" [formGroup]="_formGroup">
   <mat-form-field class="full-width-field">
-    <mat-label>Payment accounts</mat-label>
+    <mat-label translate>views.payment.paymentAccounts</mat-label>
     <mat-select (selectionChange)="selectPaymentMethod($event.value)" matTooltipPosition="above"
                 [matTooltip]="_disabled ? null : tooltip"
                 formControlName="paymentAccount">
-      <mat-option [value]="null">Keine Auswahl</mat-option>
+      <mat-option [value]="null">
+        <span translate>labels.isEmptyValue</span>
+      </mat-option>
       <mat-option *ngFor="let account of _paymentAccounts" [value]="account">
         {{account.name}}
       </mat-option>

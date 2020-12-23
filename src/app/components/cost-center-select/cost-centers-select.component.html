@@ -1,9 +1,11 @@
 <div class="row" *ngIf="_formGroup" [formGroup]="_formGroup">
   <div class="col-sm-6">
     <mat-form-field class="full-width-field">
-      <mat-label>Kost1</mat-label>
+      <mat-label translate>journalEntry.cost1</mat-label>
       <mat-select (selectionChange)="selectCost1($event.value)" [(value)]="selectedCost1Id" [formControlName]="controlNameCost1">
-        <mat-option [value]="null">Keine Auswahl</mat-option>
+        <mat-option [value]="null">
+          <span translate>labels.isEmptyValue</span>
+        </mat-option>
         <mat-option *ngFor="let cost of _costCenters1" [value]="cost.id">
           {{cost.name}}
         </mat-option>
@@ -13,9 +15,11 @@
 
   <div class="col-sm-6">
     <mat-form-field class="full-width-field">
-      <mat-label>Kost2</mat-label>
+      <mat-label translate>journalEntry.cost2</mat-label>
       <mat-select (selectionChange)="selectCost2($event.value)" [(value)]="selectedCost2Id" [formControlName]="controlNameCost2">
-        <mat-option [value]="null">Keine Auswahl</mat-option>
+        <mat-option [value]="null">
+          <span translate>labels.isEmptyValue</span>
+        </mat-option>
         <mat-option *ngFor="let cost of _costCenters2" [value]="cost.id">
           {{cost.name}}
         </mat-option>

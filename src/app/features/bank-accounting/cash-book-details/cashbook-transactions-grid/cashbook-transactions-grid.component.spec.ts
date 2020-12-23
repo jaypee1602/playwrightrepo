@@ -1,15 +1,16 @@
+import { SharedTestModule } from './../../../../shared/shared.module';
 import {CashbookTransactionsGridComponent} from './cashbook-transactions-grid.component';
-import {MatIconModule, MatTableModule} from '@angular/material';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {generateMockTransactions, Transaction} from '@app/core/models';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('TransactionsGridComponent', () => {
 
   const createComponent = createComponentFactory({
     component: CashbookTransactionsGridComponent,
     imports: [
-      MatTableModule,
-      MatIconModule
+      SharedTestModule.forRoot(),
+      TranslateModule.forRoot(),
     ]
   });
 

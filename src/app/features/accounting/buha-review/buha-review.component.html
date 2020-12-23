@@ -1,5 +1,5 @@
 <div class="column-head" *ngIf="!isLoading" >
-  <h4>BuHa review</h4>
+    <h4 translate>views.buhaReview.buhaReview</h4>
 </div>
 <div class="column-body has-table">
   <div class="row">
@@ -14,7 +14,7 @@
     <ng-container>
       <div class="row">
         <div class="col-sm-12">
-          <h5>Accounts totals</h5>
+          <h5 translate>views.buhaReview.accountsTotals</h5>
           <do-buha-review-grid
             class="table-component"
             [totals]="accountTotals[selectedRefObjectId]"
@@ -25,7 +25,7 @@
       </div>
       <div class="row">
         <div class="col-sm-12">
-          <h5>Balance sheet items totals</h5>
+          <h5 translate>views.buhaReview.balanceSheetItemsTotals</h5>
         </div>
       </div>
       <div class="row">

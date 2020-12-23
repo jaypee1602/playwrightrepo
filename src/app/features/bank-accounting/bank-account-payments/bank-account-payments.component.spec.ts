@@ -10,6 +10,7 @@ import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {NoopAnimationsModule} from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 
 describe('BankAccountPaymentsComponent', () => {
@@ -24,6 +25,7 @@ describe('BankAccountPaymentsComponent', () => {
         RefObjectSelectModule,
         NoopAnimationsModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+        TranslateModule.forRoot(),
         PaymentMethodSelectModule
       ],
       declarations: [ BankAccountPaymentsComponent, BankAccountPaymentsGridComponent ]

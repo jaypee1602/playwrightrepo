@@ -14,6 +14,7 @@ import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {RouterModule} from '@angular/router';
 import {APP_BASE_HREF} from '@angular/common';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('UsersComponent', () => {
   let component: UsersComponent;
@@ -32,6 +33,7 @@ describe('UsersComponent', () => {
         RouterModule.forRoot([]),
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
         CardViewModule
       ],
       providers: [{provide: APP_BASE_HREF, useValue : '/' }]

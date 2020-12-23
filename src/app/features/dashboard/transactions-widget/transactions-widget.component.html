@@ -1,4 +1,4 @@
-<do-card-view title="Bankbewegungen">
+<do-card-view title="{{('views.dashBoard.transactions' | translate)}}">
   <div class="column-body has-table">
     <ng-container *ngIf="isPayments">
       <div class="grid-holder">
@@ -14,7 +14,7 @@
       </div>
     </ng-container>
     <div *ngIf="!isPayments">
-      Go to the <a routerLink="/settings/payment-methods" class="link">payment methods</a> page for importing bank!
+      <span translate>views.transactions.goTo</span> <a routerLink="/settings/payment-methods" class="link"><span translate>views.transactions.paymentMethodsPage</span></a> <span translate>views.dashBoard.forImportingBank</span>
     </div>
   </div>
 </do-card-view>

@@ -1,4 +1,6 @@
-<h1 mat-dialog-title>Update</h1>
+<h1 mat-dialog-title>
+  <span translate>actions.update</span>
+</h1>
 <div mat-dialog-content>
   <div [formGroup]="bookingFormGroup" class="grid-sm">
     <div class="row">
@@ -8,7 +10,7 @@
             <div class="row">
               <div class="col-sm-5">
                 <mat-form-field class="full-width-field">
-                  <mat-label>WKZ</mat-label>
+                  <mat-label translate>journalEntry.currencyShirt</mat-label>
                   <mat-select formControlName="currency">
                     <mat-option *ngFor="let currency of currencyList" [value]="currency.value">
                       {{currency.name}}
@@ -18,7 +20,7 @@
               </div>
               <div class="col-sm-7">
                 <mat-form-field class="full-width-field">
-                  <mat-label>Rechnungsdatum*</mat-label>
+                  <mat-label><span translate>journalEntry.documentDate</span>*</mat-label>
                   <input matInput doMaskDate [matDatepicker]="documentDatePicker" placeholder="tt.mm.yyyy"
                          (dateChange)="changeBookingDate($event.value)" formControlName="documentDate">
                   <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
@@ -38,11 +40,11 @@
       <div class="col-sm-12">
         <div class="row centered-row">
           <div class="col-sm-4 text-right">
-            <span class="fake-label">Leistungsdatum</span>
+            <span class="fake-label"><span translate>journalEntry.serviceDates</span></span>
           </div>
           <div class="col-sm-4">
             <mat-form-field class="full-width-field">
-              <mat-label>von*</mat-label>
+              <mat-label><span translate>journalEntry.serviceDateStart</span>*</mat-label>
               <input
                 matInput
                 doMaskDate
@@ -57,7 +59,7 @@
           </div>
           <div class="col-sm-4">
             <mat-form-field class="full-width-field">
-              <mat-label>bis</mat-label>
+              <mat-label><span translate>journalEntry.serviceDateEnd</span></mat-label>
               <input
                 doMaskDate
                 matInput
@@ -82,7 +84,7 @@
               [accounts]="dialogData?.accounts$ | async"
               [filterAccountId]="bookingFormGroup.controls.gegenKonto.value"
               fieldName="konto"
-              label="Konto*">
+              label="{{('journalEntry.account' | translate) + '*'}}">
             </do-accounts-select>
           </div>
           <div class="col-sm-6">
@@ -92,7 +94,7 @@
               [accounts]="dialogData?.accounts$ | async"
               [filterAccountId]="bookingFormGroup.controls.konto.value"
               fieldName="gegenKonto"
-              label="Gegenkonto*">
+              label="{{('journalEntry.outgoingAccount' | translate) + '*'}}">
             </do-accounts-select>
           </div>
         </div>
@@ -102,7 +104,7 @@
         <div class="row">
           <div *ngIf="!isTesting" class="col-sm-4">
             <mat-form-field class="full-width-field">
-              <mat-label>netto*</mat-label>
+              <mat-label><span translate>journalEntry.net</span>*</mat-label>
               <do-number-input
                 [decimal]="true"
                 formControlName="netto"
@@ -114,9 +116,9 @@
           </div>
           <div class="col-sm-4">
             <mat-form-field class="full-width-field">
-              <mat-label>USt %</mat-label>
+              <mat-label><span translate>journalEntry.vat</span> %</mat-label>
               <mat-select formControlName="taxBookingAccountId" (selectionChange)="changeTaxRate($event.source.value)">
-                <mat-option [value]="null">keine</mat-option>
+                <mat-option [value]="null"><span translate>labels.none</span></mat-option>
                 <mat-option *ngFor="let tax of (dialogData?.taxAccounts$ | async)" [value]="tax.id">
                   {{tax.label}}
                 </mat-option>
@@ -125,7 +127,7 @@
           </div>
           <div *ngIf="!isTesting" class="col-sm-4">
             <mat-form-field class="full-width-field no-wrap">
-              <mat-label>USt-Betrag</mat-label>
+              <mat-label translate>journalEntry.ustAmount</mat-label>
               <do-number-input
                 [decimal]="true"
                 formControlName="ustAmount">
@@ -151,13 +153,13 @@
         <div class="row">
           <div class="col-sm-6">
             <mat-form-field class="full-width-field">
-              <mat-label>Buchungstext 1</mat-label>
+              <mat-label translate>journalEntry.bookingNote1</mat-label>
               <input matInput formControlName="bookingNote1">
             </mat-form-field>
           </div>
           <div class="col-sm-6">
             <mat-form-field class="full-width-field">
-              <mat-label>Buchungstext 2</mat-label>
+              <mat-label translate>journalEntry.bookingNote2</mat-label>
               <input matInput formControlName="bookingNote2">
             </mat-form-field>
           </div>
@@ -167,13 +169,13 @@
       <div class="col-sm-6 offset-6 totals">
         <div *ngIf="bookingFormGroup.controls.taxBookingAccountId.value" class="row">
           <div class="col-sm-6">
-            NET amount
+            <span translate>journalEntry.netAmount</span>
           </div>
           <div class="col-sm-6">
             {{summ.netto | customcurrency: bookingFormGroup.controls.currency.value}}
           </div>
           <div class="col-sm-6">
-            VAT amount
+            <span translate>journalEntry.vatAmount</span>
           </div>
           <div class="col-sm-6">
             {{summ.ust | customcurrency: bookingFormGroup.controls.currency.value}}
@@ -182,7 +184,7 @@
         <mat-divider *ngIf="bookingFormGroup.controls.taxBookingAccountId.value" class="divider"></mat-divider>
         <div class="row">
           <div class="col-sm-6">
-            Total
+            <span translate>journalEntry.total</span>
           </div>
           <div class="col-sm-6">
             {{(summ.netto + summ.ust) | customcurrency: bookingFormGroup.controls.currency.value}}
@@ -200,7 +202,9 @@
           class="save-btn"
           (click)="updateJournalEntry()"
           [disabled]="bookingFormGroup.pristine || bookingFormGroup.invalid">
-    Speichern
+    <span translate>actions.save</span>
   </button>
-  <button mat-raised-button mat-dialog-close>Abbrechen</button>
+  <button mat-raised-button mat-dialog-close>
+    <span translate>actions.cancel</span>
+  </button>
 </div>

@@ -1,5 +1,5 @@
 <div class="column-head">
-  <h4>Manuelle Buchung</h4>
+  <h4 translate>views.manualBooking.manualBooking</h4>
 </div>
 <div class="column-body">
   <div class="row">
@@ -30,9 +30,11 @@
 
       <div class="filter-select-holder">
         <mat-form-field class="date-types-field">
-          <mat-label>Status</mat-label>
+          <mat-label translate>journalEntry.status</mat-label>
           <mat-select (selectionChange)="onChangeStatus($event.value)">
-            <mat-option [value]="null">Keine Auswahl</mat-option>
+            <mat-option [value]="null">
+              <span translate>labels.isEmptyValue</span>
+            </mat-option>
             <mat-option *ngFor="let status of journalEntryStatuses" [value]="status.name">
               {{status.name}}
             </mat-option>

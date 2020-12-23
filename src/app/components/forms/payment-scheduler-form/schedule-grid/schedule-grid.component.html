@@ -7,25 +7,33 @@
 
   <!-- Created Column -->
   <ng-container matColumnDef="executionDateTime">
-    <th mat-header-cell *matHeaderCellDef>Datum</th>
+    <th mat-header-cell *matHeaderCellDef>
+      <mat-label translate>labels.date</mat-label>
+    </th>
     <td mat-cell *matCellDef="let element">{{element?.executionDateTime | date}} </td>
   </ng-container>
 
   <!-- Created Column -->
   <ng-container matColumnDef="dayOfTheWeek">
-    <th mat-header-cell *matHeaderCellDef>Day</th>
+    <th mat-header-cell *matHeaderCellDef>
+      <mat-label translate>labels.day</mat-label>
+    </th>
     <td mat-cell *matCellDef="let element">{{element?.executionDateTime | date: 'EEE'}}</td>
   </ng-container>
 
   <!-- Amount Column -->
   <ng-container matColumnDef="amount">
-    <th mat-header-cell *matHeaderCellDef>Amount</th>
+    <th mat-header-cell *matHeaderCellDef>
+      <mat-label translate>journalEntry.amount</mat-label>
+    </th>
     <td mat-cell *matCellDef="let element">{{element?.$amount ? (element?.$amount | currency: element?.journalEntries[0].currency) : null}}</td>
   </ng-container>
 
   <!-- Delete Column -->
   <ng-container matColumnDef="deleteColumn">
-    <th mat-header-cell *matHeaderCellDef>Remove</th>
+    <th mat-header-cell *matHeaderCellDef>
+      <span translate>actions.remove</span>
+    </th>
     <td mat-cell *matCellDef="let element">
       <button
         mat-icon-button
@@ -38,7 +46,9 @@
 
   <!-- Edit Column -->
   <ng-container matColumnDef="editColumn">
-    <th mat-header-cell *matHeaderCellDef>Expand</th>
+    <th mat-header-cell *matHeaderCellDef>
+      <span translate>actions.expand</span>
+    </th>
     <td mat-cell *matCellDef="let entry">
       <button mat-icon-button (click)="entry.$expanded = !entry.$expanded">
         <mat-icon>{{entry.$expanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}}</mat-icon>
@@ -54,7 +64,7 @@
         <div class="expandible-description">
 
           <mat-form-field>
-            <mat-label>Execution date</mat-label>
+            <mat-label translate>journalEntry.executionDate</mat-label>
             <input
               matInput
               doMaskDate
@@ -87,7 +97,7 @@
                   color="primary"
                   (click)="save(entry)"
                   [disabled]="!entry.$isChanged || disabled">
-                Update
+                <span translate>actions.update</span>
               </button>
             </div>
           </div>

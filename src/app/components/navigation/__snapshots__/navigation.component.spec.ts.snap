@@ -73,7 +73,12 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               <div
                 class="mat-list-text"
               />
-              UnifiedProcessView
+              <span
+                ng-reflect-translate=""
+                translate=""
+              >
+                navigation.upv
+              </span>
             </div>
           </a>
         </mat-nav-list>
@@ -292,7 +297,12 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 ng-reflect-font-set="fas"
                 role="img"
               />
-              Dashboard 
+              <span
+                ng-reflect-translate=""
+                translate=""
+              >
+                navigation.dashboard
+              </span>
             </span>
             <div
               class="mat-button-ripple mat-ripple"
@@ -323,7 +333,12 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 ng-reflect-font-set="fas"
                 role="img"
               />
-              Dokumente 
+              <span
+                ng-reflect-translate=""
+                translate=""
+              >
+                navigation.documents
+              </span>
             </span>
             <div
               class="mat-button-ripple mat-ripple"
@@ -354,7 +369,12 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 ng-reflect-font-set="fas"
                 role="img"
               />
-              Buchhaltung 
+              <span
+                ng-reflect-translate=""
+                translate=""
+              >
+                navigation.accounting
+              </span>
               <mat-icon
                 aria-hidden="true"
                 class="mat-icon notranslate material-icons mat-icon-no-color"
@@ -397,7 +417,12 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 ng-reflect-font-set="fas"
                 role="img"
               />
-              Finanzen 
+              <span
+                ng-reflect-translate=""
+                translate=""
+              >
+                navigation.bankAccounting
+              </span>
               <mat-icon
                 aria-hidden="true"
                 class="mat-icon notranslate material-icons mat-icon-no-color"
@@ -440,7 +465,12 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 ng-reflect-font-set="fas"
                 role="img"
               />
-              Einstellungen 
+              <span
+                ng-reflect-translate=""
+                translate=""
+              >
+                navigation.settings
+              </span>
               <mat-icon
                 aria-hidden="true"
                 class="mat-icon notranslate material-icons mat-icon-no-color"

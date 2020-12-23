@@ -1,9 +1,9 @@
+import { SharedTestModule } from './../../../../shared/shared.module';
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {CashBookFieldsComponent} from './cash-book-fields.component';
-import {ReactiveFormsModule} from '@angular/forms';
-import {MatInputModule, MatSelectModule} from '@angular/material';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('CashBookFieldsComponent', () => {
   let component: CashBookFieldsComponent;
@@ -13,9 +13,8 @@ describe('CashBookFieldsComponent', () => {
     TestBed.configureTestingModule({
       declarations: [CashBookFieldsComponent],
       imports: [
-        ReactiveFormsModule,
-        MatInputModule,
-        MatSelectModule,
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
         RefObjectSelectModule
       ]
     })
