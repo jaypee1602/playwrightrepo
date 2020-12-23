@@ -54,7 +54,7 @@ export class UpsertUserComponent implements OnInit {
       lastName: ['', Validators.required],
       username: [''],
       email: ['', [Validators.required, Validators.pattern(EMAIL_PATTERN)]],
-      copyRightsFromUserWithId: ['']
+      userRightsDTO: ['']
     });
 
     combineLatest(
