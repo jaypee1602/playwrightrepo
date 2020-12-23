@@ -3,8 +3,8 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable} from 'rxjs';
 import {ActivatedRoute, Router} from '@angular/router';
-import {MatDialog} from '@angular/material';
-import {StoreService} from '@app/core/services';
+import {MatDialog, MatSnackBarRef} from '@angular/material';
+import {NotificationService, StoreService} from '@app/core/services';
 import * as BankActions from './payments.actions';
 import {getPaymentsAll, getPaymentsIsLoading, EntityActions} from '@app/core/entities';
 import {getIsLoadingBankData} from '@app/features/settings/payments/payments.selectors';
@@ -22,7 +22,8 @@ export class PaymentsComponent implements OnInit {
 
   payments: PaymentAccount[] = [];
   isLoading$: Observable<boolean>;
-  isLoadingBankData$: Observable<boolean>;
+  isLoadingBankData: boolean;
+  snackBarRef: MatSnackBarRef<any>;
 
   constructor(
     private store: Store<State>,
@@ -30,6 +31,7 @@ export class PaymentsComponent implements OnInit {
     private router: Router,
     private dialog: MatDialog,
     private storeService: StoreService,
+    private notificationService: NotificationService
   ) {
     this.route.queryParams
       .pipe(untilDestroyed(this))
@@ -42,7 +44,16 @@ export class PaymentsComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((payments => this.payments = payments));
     this.isLoading$ = this.store.select(getPaymentsIsLoading);
-    this.isLoadingBankData$ = this.store.select(getIsLoadingBankData);
+    this.store.select(getIsLoadingBankData).pipe(untilDestroyed(this)).subscribe(isLoadingBankData => {
+      this.isLoadingBankData = isLoadingBankData;
+      if (isLoadingBankData) {
+        this.snackBarRef = this.notificationService.openRequestNotification();
+      } else {
+        if (this.snackBarRef) {
+          this.snackBarRef.dismiss();
+        }
+      }
+    });
     this.checkForCallbackAfterAuth();
   }
 

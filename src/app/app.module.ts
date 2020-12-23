@@ -13,7 +13,6 @@ import {AuthGuard} from './core/guards/auth.guard';
 import {InitGuard} from '@app/core/guards/init.guard';
 import {AdminGuard} from '@app/core/guards/admin.guard';
 import {UnifiedProcessViewModule} from './features/unifiedProcessView/unifiedProcessView.module';
-import {MatSnackBarModule} from '@angular/material';
 import {DashboardModule} from './features/dashboard/dashboard.module';
 import {ErrorsInterceptor} from '@app/core/interceptors/errors.interceptor';
 import {DocumentsModule} from '@app/features/documents/documents.module';
@@ -37,7 +36,6 @@ import {AuthConfigModule} from '@app/auth/auth.module';
     DocumentsModule,
     UnifiedProcessViewModule,
     TenantsModule,
-    MatSnackBarModule,
     AuthConfigModule,
     OAuthModule.forRoot()
   ],

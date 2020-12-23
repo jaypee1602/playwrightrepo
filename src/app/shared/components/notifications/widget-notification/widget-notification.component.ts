@@ -6,10 +6,10 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 @UntilDestroy()
 @Component({
   selector: 'do-notification',
-  templateUrl: './notification.component.html',
-  styleUrls: ['./notification.component.scss'],
+  templateUrl: './widget-notification.component.html',
+  styleUrls: ['./widget-notification.component.scss'],
 })
-export class NotificationComponent implements OnInit {
+export class WidgetNotificationComponent implements OnInit {
 
   duration: number;
   action: string;
@@ -18,7 +18,7 @@ export class NotificationComponent implements OnInit {
 
   constructor(
     @Inject(MAT_SNACK_BAR_DATA) public data: any,
-    private snackBarRef: MatSnackBarRef<NotificationComponent>
+    private snackBarRef: MatSnackBarRef<WidgetNotificationComponent>
   ) {
     this.action = data.action;
     this.duration = data.duration / 1000;

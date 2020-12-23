@@ -1,7 +1,9 @@
 import {Injectable, NgZone} from '@angular/core';
 import {MatSnackBar, MatSnackBarRef} from '@angular/material';
-import {NotificationComponent} from '@app/components/notification/notification.component';
+import {MatSnackBarConfig} from '@angular/material/snack-bar';
 import * as confetti from 'canvas-confetti';
+import {WidgetNotificationComponent} from '@app/shared/components/notifications/widget-notification/widget-notification.component';
+import {RequestNotificationComponent} from '@app/shared/components/notifications/request-notification/request-notification.component';
 
 @Injectable({
   providedIn: 'root'
@@ -22,12 +24,17 @@ export class NotificationService {
     });
   }
 
-  openWidgetSnackBar(action, panelClass = 'action-snackbar', duration = 25000) {
+  openWidgetNotification(action, panelClass = 'action-snackbar', duration = 25000) {
     const data = {duration, action};
     this.zone.run(() => {
-      this.widgetSnackBarRef = this.snackBar.openFromComponent(NotificationComponent, {panelClass, data});
+      this.widgetSnackBarRef = this.snackBar.openFromComponent(WidgetNotificationComponent, {panelClass, data});
     });
     return this.widgetSnackBarRef.afterDismissed();
+  }
+
+  openRequestNotification() {
+    const option: Partial<MatSnackBarConfig> = {horizontalPosition: 'right', verticalPosition: 'bottom'};
+    return this.snackBar.openFromComponent(RequestNotificationComponent, option);
   }
 
   celebrate(message, action = 'Success', panelClass = 'snackbar-success', duration = 3000) {
