@@ -2,6 +2,7 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {BuhaReviewGridComponent} from './buha-review-grid.component';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 
 describe('BuhaReviewGridComponent', () => {
@@ -10,7 +11,10 @@ describe('BuhaReviewGridComponent', () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      imports: [SharedTestModule.forRoot()],
+      imports: [
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot()
+      ],
       declarations: [BuhaReviewGridComponent]
     })
       .compileComponents();

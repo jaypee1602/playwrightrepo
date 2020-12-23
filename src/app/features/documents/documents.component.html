@@ -2,7 +2,7 @@
   <div class="col-sm-12 col-md-12 col-lg-12 column">
 
     <div class="column-head">
-      <h4>Meine Dokumente</h4>
+      <h4 translate>labels.myDocuments</h4>
     </div>
     <div class="column-body no-hidden no-flex" *ngIf="!(isLoading$ | async)">
       <div class="stacks-list">
@@ -19,11 +19,17 @@
             </div>
             <ng-container *ngIf="category.name !== allCatName; else allCatItem">
               <small>
-                {{category.count ? category.count === 1 ? '1 Dokument' : category.count + ' Dokumente' : '0 Dokumente'}}
+                {{category.count
+                  ? category.count === 1
+                    ? '1 ' + ('labels.document' | translate)
+                    : category.count + ' ' + ('labels.documentPlural' | translate)
+                  : '0 ' + ('labels.documentPlural' | translate)}}
               </small>
             </ng-container>
             <ng-template #allCatItem>
-              <small>{{informationUnits.length === 1 ? '1 Dokument' : informationUnits.length + ' Dokumente'}}</small>
+              <small>{{informationUnits.length === 1
+                ? '1 ' + ('labels.document' | translate)
+                : informationUnits.length + ' ' + ('labels.documentPlural' | translate)}}</small>
             </ng-template>
           </div>
         </div>

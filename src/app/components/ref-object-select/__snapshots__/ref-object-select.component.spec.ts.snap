@@ -108,7 +108,7 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
                 <mat-label
                   class="ng-star-inserted"
                 >
-                  Bezugsobjekt
+                  basicEntities.referenceObject
                 </mat-label>
                 
                 

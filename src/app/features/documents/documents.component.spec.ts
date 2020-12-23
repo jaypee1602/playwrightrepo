@@ -9,6 +9,7 @@ import {FilePreviewModule} from '@app/components/file-preview/file-preview.modul
 import {UsersSelectModule} from '@app/components/users-select/users-select.module';
 import {StatusSelectModule} from '@app/components/status-select/status-select.module';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('DocumentsComponent', () => {
   let component: DocumentsComponent;
@@ -25,6 +26,7 @@ describe('DocumentsComponent', () => {
         PartnersSelectModule,
         UsersSelectModule,
         StatusSelectModule,
+        TranslateModule.forRoot(),
         FilePreviewModule
       ]
     })

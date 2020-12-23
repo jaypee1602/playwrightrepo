@@ -12,6 +12,7 @@ import {PaymentsModule} from '@app/features/settings/payments/payments.module';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {HttpClientModule} from '@angular/common/http';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('PayInfoUnitComponent', () => {
   let component: PayInfoUnitComponent;
@@ -29,6 +30,7 @@ describe('PayInfoUnitComponent', () => {
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         InfoUnitGridModule,
         PaymentsModule,
+        TranslateModule.forRoot(),
         RefObjectSelectModule
       ],
       providers: [{provide: APP_BASE_HREF, useValue : '/' }]

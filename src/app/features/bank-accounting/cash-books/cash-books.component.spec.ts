@@ -12,6 +12,7 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {RouterModule} from '@angular/router';
 import {APP_BASE_HREF} from '@angular/common';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('CashBooksComponent', () => {
   let component: CashBooksComponent;
@@ -31,7 +32,8 @@ describe('CashBooksComponent', () => {
         RefObjectSelectModule,
         CardViewModule,
         MatDialogModule,
-        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
+        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+        TranslateModule.forRoot()
       ],
       providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })

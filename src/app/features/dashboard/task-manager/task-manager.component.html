@@ -1,35 +1,35 @@
-<do-card-view title="Task Manager">
+<do-card-view title="{{('views.dashBoard.taskManager' | translate)}}">
   <ng-container *ngIf="!(isLoading$ | async)">
-    <strong>Aufgaben pro Nutzer</strong>
+    <strong translate>views.dashBoard.tasksPerUser</strong>
     <ul class="list">
       <li>
         <ng-container *ngIf="count.preAscertainment > 0; else noPreAscertainment">
           <a routerLink="/{{routesList.unifiedProcessView}}" class="link" [queryParams]="{status: taskStatuses.preAscertainment}">
-            Vorerfassung <span class="inline-badge">{{count.preAscertainment}}</span>
+            <span translate>views.dashBoard.preRegistration </span><span class="inline-badge">{{count.preAscertainment}}</span>
           </a>
         </ng-container>
         <ng-template #noPreAscertainment>
-          Vorerfassung <span class="inline-badge">{{count.preAscertainment}}</span>
+         <span translate>views.dashBoard.preRegistration </span><span class="inline-badge">{{count.preAscertainment}}</span>
         </ng-template>
       </li>
       <li>
         <ng-container *ngIf="count.ascertainment > 0; else noAscertainment">
           <a routerLink="/{{routesList.unifiedProcessView}}" class="link" [queryParams]="{status: taskStatuses.ascertainment}">
-            Detailerfassung <span class="inline-badge">{{count.ascertainment}}</span>
+            <span translate>views.dashBoard.detailsRecording </span><span class="inline-badge">{{count.ascertainment}}</span>
           </a>
         </ng-container>
         <ng-template #noAscertainment>
-          Detailerfassung <span class="inline-badge">{{count.ascertainment}}</span>
+          <span translate>views.dashBoard.detailsRecording </span><span class="inline-badge">{{count.ascertainment}}</span>
         </ng-template>
       </li>
       <li>
         <ng-container *ngIf="count.toBeApproved > 0; else noToBeApproved">
           <a routerLink="/{{routesList.unifiedProcessView}}" class="link" [queryParams]="{status: taskStatuses.toBeApproved}">
-            Freigabe <span class="inline-badge">{{count.toBeApproved}}</span>
+            <span translate>basicEntities.release </span><span class="inline-badge">{{count.toBeApproved}}</span>
           </a>
         </ng-container>
         <ng-template #noToBeApproved>
-          Freigabe <span class="inline-badge">{{count.toBeApproved}}</span>
+          <span translate>basicEntities.release </span><span class="inline-badge">{{count.toBeApproved}}</span>
         </ng-template>
       </li>
     </ul>

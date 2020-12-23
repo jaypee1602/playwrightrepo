@@ -1,20 +1,28 @@
-<h1 mat-dialog-title>Weiterleiten</h1>
+<h1 mat-dialog-title>
+  <span translate>infoUnit.forward</span>
+</h1>
 <div mat-dialog-content class="text-left">
   <do-users-select-container
-    [title]="'Weiterleiten an'"
+    title="{{('infoUnit.forwardTo' | translate)}}"
     [multiple]="true"
     [selectedUserIds]="selectedProcessingUserIds"
     (onSelectUsers)="onSelectUsers($event)">
   </do-users-select-container>
-  <do-textarea-field title="Anmerkung" (onCommentChange)="onCommentChange($event.target.value)"></do-textarea-field>
+  <do-textarea-field
+    title="{{('labels.annotation' | translate)}}"
+    (onCommentChange)="onCommentChange($event.target.value)">
+  </do-textarea-field>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>Abbrechen</button>
+  <button mat-raised-button mat-dialog-close>
+    <span translate>actions.cancel</span>
+  </button>
   <button
     class="save-btn"
     mat-raised-button
     color="primary"
     (click)="onSave()"
-  >Weiterleiten
+  >
+    <span translate>infoUnit.forward</span>
   </button>
 </div>

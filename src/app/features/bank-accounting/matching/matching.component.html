@@ -1,7 +1,7 @@
 <div class="row">
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <div class="column-head">
-      <h4>Belege</h4>
+      <h4 translate>views.matching.confirmingPapers</h4>
     </div>
     <div class="column-body has-table info-units-list">
       <div class="filter has-btn">
@@ -49,7 +49,7 @@
   </div>
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <div class="column-head">
-      <h4>Transaktionen</h4>
+      <h4 translate>basicEntities.transactions</h4>
     </div>
     <div class="column-body has-table">
       <do-transactions
@@ -67,7 +67,7 @@
     (click)="createMatching()"
     color="primary"
     [disabled]="!(infoUnitIds.length && transactionIds.length)">
-    Create Matching
+      <span translate>views.matching.createMatching</span>
   </button>
 </div>
 
@@ -75,7 +75,7 @@
 <div class="row row-mb">
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <div class="column-head">
-      <h4>Passende Belege</h4>
+      <h4 translate>views.matching.approvedConfirmingPapers</h4>
     </div>
     <div class="column-body has-table info-units-list">
       <do-infounit-grid
@@ -90,7 +90,7 @@
   </div>
   <div class="col-sm-12 col-md-6 col-lg-6 column" *ngIf="selectedTransactions?.length">
     <div class="column-head">
-      <h4>Übereinstimmende Transaktionen</h4>
+      <h4 translate>views.matching.selectedTransactions</h4>
     </div>
     <div class="column-body has-table">
       <do-transactions-grid

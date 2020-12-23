@@ -11,6 +11,7 @@ import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {BankSearchSelectModule} from '@app/components/bank-search/bank-search-select.module';
 import {ButtonModule} from '@app/components/button/button.module';
 import {MatSnackBarModule} from '@angular/material';
+import {TranslateModule} from '@ngx-translate/core';
 
 describe('PaymentComponent', () => {
   let component: PaymentsComponent;
@@ -30,8 +31,9 @@ describe('PaymentComponent', () => {
         HttpClientModule,
         BankSearchSelectModule,
         RouterModule.forRoot([]),
-        ButtonModule,
-        MatSnackBarModule
+        TranslateModule.forRoot(),
+        MatSnackBarModule,
+        ButtonModule
       ]
     })
       .compileComponents();

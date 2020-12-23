@@ -97,8 +97,9 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
                 
                 <mat-label
                   class="ng-star-inserted"
+                  translate=""
                 >
-                  Payment accounts
+                  views.payment.paymentAccounts
                 </mat-label>
                 
                 

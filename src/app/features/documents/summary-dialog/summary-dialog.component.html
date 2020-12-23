@@ -1,53 +1,63 @@
-<h1 mat-dialog-title>Summary</h1>
+<h1 mat-dialog-title>
+  <span translate>labels.summary</span>
+</h1>
 <div mat-dialog-content class="text-left">
-  <h5>Vorerfassung</h5>
+  <h5 translate>views.dashBoard.preRegistration</h5>
   <div class="summary">
-    <div *ngIf="infoUnit?.refObjectId" class="summary-item" matTooltip="Bezugsobjekt">
+    <div *ngIf="infoUnit?.refObjectId" class="summary-item"
+      matTooltip="{{('basicEntities.referenceObject' | translate)}}"
+    >
       <mat-icon>account_tree</mat-icon>{{infoUnit?.refObjectId | refObjectName | async}}
     </div>
-    <div *ngIf="infoUnit?.costCenter1Id" class="summary-item" matTooltip="Kost1">
+    <div *ngIf="infoUnit?.costCenter1Id" class="summary-item"
+      matTooltip="{{('journalEntry.cost1' | translate)}}"
+    >
       <mat-icon>monetization_on</mat-icon>{{infoUnit?.costCenter1Id | costCenterName: (costCenters1$ | async)}}
     </div>
-    <div *ngIf="infoUnit?.costCenter2Id" class="summary-item" matTooltip="Kost2">
+    <div *ngIf="infoUnit?.costCenter2Id" class="summary-item"
+      matTooltip="{{('journalEntry.cost2' | translate)}}"
+    >
       <mat-icon>monetization_on</mat-icon>{{infoUnit?.costCenter2Id | costCenterName: (costCenters2$ | async)}}
     </div>
 
-    <div *ngIf="infoUnit?.category" class="summary-item" matTooltip="Kategorie">
+    <div *ngIf="infoUnit?.category" class="summary-item"
+      matTooltip="{{('basicEntities.category' | translate)}}"
+    >
       <mat-icon>category</mat-icon>{{infoUnit?.category | categoryName}}
     </div>
-    <div class="summary-item" matTooltip="Bezahlt">
-      <mat-icon>money</mat-icon>{{infoUnit?.paid ? 'bezahlt' : 'nicht bezahlt'}}
+    <div class="summary-item" matTooltip="{{('labels.Paid' | translate)}}">
+      <mat-icon>money</mat-icon>{{infoUnit?.paid ? ('labels.paid' | translate) : ('labels.notPaid' | translate)}}
     </div>
   </div>
 
   <h5>{{infoUnit?.category | partnerPanelName}}</h5>
   <div class="summary">
-    <div *ngIf="partner?.company" class="summary-item" matTooltip="Firma">
+    <div *ngIf="partner?.company" class="summary-item" matTooltip="{{('views.partner.company' | translate)}}">
       <mat-icon>apartment</mat-icon>{{partner?.company}}
     </div>
-    <div *ngIf="partner?.name" class="summary-item" matTooltip="Ansprechpartner">
+    <div *ngIf="partner?.name" class="summary-item" matTooltip="{{('views.partner.name' | translate)}}">
       <mat-icon>person</mat-icon>{{partner?.name}}
     </div>
-    <div *ngIf="partner?.phone1" class="summary-item" matTooltip="Telefonnummer">
+    <div *ngIf="partner?.phone1" class="summary-item" matTooltip="{{('views.partner.phone' | translate)}}">
       <mat-icon>phone</mat-icon>{{partner?.phone1}}
     </div>
-    <div *ngIf="partner?.email" class="summary-item" matTooltip="Email">
+    <div *ngIf="partner?.email" class="summary-item" matTooltip="{{('views.partner.email' | translate)}}">
       <mat-icon>email</mat-icon>{{partner?.email}}
     </div>
   </div>
 
-  <h5>Detailerfassung</h5>
+  <h5 translate>views.dashBoard.detailsRecording</h5>
   <div class="summary">
-    <div *ngIf="infoUnit?.accounting?.documentDate" class="summary-item" matTooltip="Rechnungsdatum">
+    <div *ngIf="infoUnit?.accounting?.documentDate" class="summary-item" matTooltip="{{('journalEntry.documentDate' | translate)}}">
       <mat-icon>today</mat-icon>{{infoUnit?.accounting?.documentDate | date}}
     </div>
-    <div *ngIf="infoUnit?.accounting?.serviceDateStart" class="summary-item" matTooltip="Leistungsdatum">
+    <div *ngIf="infoUnit?.accounting?.serviceDateStart" class="summary-item" matTooltip="{{('journalEntry.serviceDates' | translate)}}">
       <mat-icon>date_range</mat-icon>{{infoUnit?.accounting?.serviceDateStart | date}}
       <ng-container *ngIf="infoUnit?.accounting?.serviceDateEnd">
         &mdash; {{infoUnit?.accounting?.serviceDateEnd | date}}
       </ng-container>
     </div>
-    <div *ngIf="infoUnit?.invoiceNumber" class="summary-item" matTooltip="Rechnungsnummer">
+    <div *ngIf="infoUnit?.invoiceNumber" class="summary-item" matTooltip="{{('journalEntry.invoiceNumber' | translate)}}">
       <mat-icon>looks_one</mat-icon>{{infoUnit?.invoiceNumber}}
     </div>
     <div *ngIf="journalEntries.length" class="summary-item wide">
@@ -56,23 +66,23 @@
         <div *ngFor="let position of journalEntries">
           <div class="position-item">
             <div *ngIf="position?.konto">
-              <span class="fake-label">konto</span>
+              <span class="fake-label"><span translate>journalEntry.account</span></span>
               - {{position?.konto | accountName: (accounts$ | async)}} / {{position?.konto}}
             </div>
             <div *ngIf="position?.netto">
-              <span class="fake-label">netto - </span>
+              <span class="fake-label"><span translate>journalEntry.Net</span> - </span>
               <span class="no-wrap">{{position?.netto}} {{position?.currency}}</span>
             </div>
             <div *ngIf="position?.betrag">
-              <span class="fake-label">betrag - </span>
+              <span class="fake-label"><span translate>journalEntry.amount</span> - </span>
               <span class="no-wrap">{{position?.betrag}} {{position?.currency}}</span>
             </div>
             <div *ngIf="position?.costCenter1Id">
-              <span class="fake-label">Kost1 - </span>
+              <span class="fake-label"><span translate>journalEntry.cost1</span> - </span>
               {{position?.costCenter1Id | costCenterName: (costCenters1$ | async)}}
             </div>
             <div *ngIf="position?.costCenter2Id">
-              <span class="fake-label">Kost2 - </span>
+              <span class="fake-label"><span translate>journalEntry.cost2</span> - </span>
               {{position?.costCenter2Id | costCenterName: (costCenters2$ | async)}}
             </div>
           </div>
@@ -82,5 +92,7 @@
   </div>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>Abbrechen</button>
+  <button mat-raised-button mat-dialog-close>
+    <span translate>actions.cancel</span>
+  </button>
 </div>

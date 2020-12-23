@@ -1,8 +1,9 @@
+import { SharedTestModule } from './../../../shared/shared.module';
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {LiquidityComponent} from './liquidity.component';
-import {CommonModule} from '@angular/common';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('LiquidityComponent', () => {
   let component: LiquidityComponent;
@@ -12,7 +13,8 @@ describe('LiquidityComponent', () => {
     TestBed.configureTestingModule({
       declarations: [LiquidityComponent],
       imports: [
-        CommonModule,
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
         CardViewModule
       ]
     })

@@ -5,6 +5,7 @@ import {CashBookFieldsComponent} from '@app/features/bank-accounting/cash-books/
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 
 describe('CreateCashBookDialogComponent', () => {
@@ -20,6 +21,7 @@ describe('CreateCashBookDialogComponent', () => {
       imports: [
         BrowserAnimationsModule,
         SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
         RefObjectSelectModule,
       ]
     })

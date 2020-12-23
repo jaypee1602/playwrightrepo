@@ -8,6 +8,7 @@ import {MatDialogModule, MatDialogRef} from '@angular/material';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {By} from '@angular/platform-browser';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('ImportBankDialogComponent', () => {
 
@@ -23,6 +24,7 @@ describe('ImportBankDialogComponent', () => {
       BankSearchSelectModule,
       MatDialogModule,
       StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      TranslateModule.forRoot(),
       RefObjectSelectModule
     ],
     providers: [

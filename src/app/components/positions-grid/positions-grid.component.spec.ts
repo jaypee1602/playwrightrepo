@@ -2,6 +2,7 @@ import {PositionsGridComponent} from './positions-grid.component';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {Position} from '@app/core/models';
 import {SharedTestModule} from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('PositionsGridComponent', () => {
 
@@ -9,7 +10,8 @@ describe('PositionsGridComponent', () => {
     component: PositionsGridComponent,
     declarations: [PositionsGridComponent],
     imports: [
-      SharedTestModule.forRoot()
+      SharedTestModule.forRoot(),
+      TranslateModule.forRoot()
     ]
   });
 
