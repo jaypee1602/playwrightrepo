@@ -199,7 +199,7 @@
                 </div>
               </div>
             </div>
-            <div *ngIf="_infoUnit.scheduledPayments && _infoUnit.scheduledPayments.length" class="summary-item wide" matTooltip="{{'infoUnit.scheduledPayment' | translate}}">
+            <div *ngIf="_infoUnit.scheduledPayments && _infoUnit.scheduledPayments.length" class="summary-item" matTooltip="{{'infoUnit.scheduledPayment' | translate}}">
                 <mat-icon>access_alarm</mat-icon>
                 <do-schedule-grid
                   viewMode="next-schedule"
