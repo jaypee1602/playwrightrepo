@@ -1,9 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { routesList } from './constants';
-import { AuthGuard } from './core/guards/auth.guard';
-import { InitGuard } from '@app/core/guards/init.guard';
-import { TenantGuard } from '@app/core/guards/tenant.guard';
+import { AuthGuard, InitGuard, TenantGuard } from './core/guards';
 import { NavigationComponent } from '@app/components/navigation/navigation.component';
 import { UnifiedProcessViewComponent } from './features/unifiedProcessView/unifiedProcessView.component';
 import { DashboardComponent } from './features/dashboard/dashboard.component';

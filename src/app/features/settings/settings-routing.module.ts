@@ -1,6 +1,6 @@
 import {NgModule} from '@angular/core';
 import {Routes, RouterModule} from '@angular/router';
-import {AdminGuard} from '@app/core/guards/admin.guard';
+import {AdminGuard} from '@app/core/guards';
 import {routesList} from '@app/constants';
 import {RefObjectsComponent} from './refObjects/refObjects.components';
 import {PartnersComponent} from './partners/partners.component';
