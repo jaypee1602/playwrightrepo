@@ -122,6 +122,15 @@
   padding: 0 55px;
 }
 
+a.mat-button:hover {
+  text-decoration: none;
+  color: #fff;
+}
+
+a.active {
+  background: #1b649e;
+}
+
 // Media queries
 // Large devices (desktops, less than 1600px)
 @media (max-width: 1599.98px) {

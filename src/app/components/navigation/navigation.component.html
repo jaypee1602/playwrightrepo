@@ -49,15 +49,15 @@
         <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
       </button>
       <div class="menu">
-        <button mat-button routerLink="/{{routesList.dashboard}}">
+        <a mat-button routerLink="/{{routesList.dashboard}}" routerLinkActive="active">
           <mat-icon fontSet="fas" fontIcon="fa-home"></mat-icon>
           <span translate>navigation.dashboard</span>
-        </button>
+        </a>
 
-        <button mat-button routerLink="/{{routesList.documents}}">
+        <a mat-button routerLink="/{{routesList.documents}}" routerLinkActive="active">
           <mat-icon fontSet="fas" fontIcon="fa-file-contract"></mat-icon>
           <span translate>navigation.documents</span>
-        </button>
+        </a>
 
         <button mat-button [matMenuTriggerFor]="accounting">
           <mat-icon fontSet="fas" fontIcon="fa-book-reader"></mat-icon>
