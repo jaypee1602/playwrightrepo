@@ -3,7 +3,8 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 import {SummaryDialogComponent} from './summary-dialog.component';
 import {SharedTestModule} from '@app/shared/shared.module';
 import {MAT_DIALOG_DATA} from '@angular/material/dialog';
-import { TranslateModule } from '@ngx-translate/core';
+import {TranslateModule} from '@ngx-translate/core';
+import {ScheduleGridModule} from '@app/components/forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
 
 describe('SummaryDialogComponent', () => {
   let component: SummaryDialogComponent;
@@ -14,7 +15,8 @@ describe('SummaryDialogComponent', () => {
       declarations: [SummaryDialogComponent],
       imports: [
         SharedTestModule.forRoot(),
-        TranslateModule.forRoot()
+        TranslateModule.forRoot(),
+        ScheduleGridModule
       ],
       providers: [
         {provide: MAT_DIALOG_DATA, useValue: {}},
