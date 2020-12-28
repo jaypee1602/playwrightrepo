@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {User} from '@app/core/models';
+import {User, UserRights} from '@app/core/models';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {combineLatest} from 'rxjs';
 import {startWith, switchMap} from 'rxjs/operators';
@@ -7,7 +7,8 @@ import {getUsersNameExists} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {EMAIL_PATTERN} from '@app/constants';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {ApiService} from '@app/core/services';
 
 @UntilDestroy()
 @Component({
@@ -22,6 +23,8 @@ export class UpsertUserComponent implements OnInit {
   _user: User;
   _users: User[];
   filteredUsers: User[];
+  isUserRightsLoading = false;
+  selectedUserId = null;
 
   @Input() isLoadingUsers: boolean;
 
@@ -46,7 +49,8 @@ export class UpsertUserComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private store: Store<State>
+    private store: Store<State>,
+    private apiService: ApiService
   ) {
     this.formGroup = this.fb.group({
       id: [''],
@@ -78,11 +82,27 @@ export class UpsertUserComponent implements OnInit {
     this.resetForm();
   }
 
+  selectUser(userId) {
+    if (!userId) {
+      this.formGroup.controls.userRightsDTO.patchValue(null);
+      return;
+    }
+    this.selectedUserId = userId;
+    this.isUserRightsLoading = true;
+    this.apiService.getUserRights(userId).subscribe((userRights: UserRights) => {
+      const {paymentAccountRights, refObjectRights, roles} = userRights;
+      this.formGroup.controls.userRightsDTO.patchValue({paymentAccountRights, refObjectRights, roles});
+      this.isUserRightsLoading = false;
+    },
+      () => this.isUserRightsLoading = false);
+  }
+
   resetForm() {
     this.formGroup.reset();
     this.onResetForm.emit();
     this._user = null;
     this.filteredUsers = this._users;
+    this.selectedUserId = null;
   }
 
 }
