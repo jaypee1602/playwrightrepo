@@ -279,10 +279,14 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
         <div
           class="menu"
         >
-          <button
+          <a
+            aria-disabled="false"
             class="mat-button mat-button-base _mat-animation-noopable"
+            href="/dashboard"
             mat-button=""
             ng-reflect-router-link="/dashboard"
+            ng-reflect-router-link-active="active"
+            routerlinkactive="active"
             tabindex="0"
           >
             <span
@@ -309,16 +313,20 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               matripple=""
               ng-reflect-centered="false"
               ng-reflect-disabled="false"
-              ng-reflect-trigger="[object HTMLButtonElement]"
+              ng-reflect-trigger="http://localhost/dashboard"
             />
             <div
               class="mat-button-focus-overlay"
             />
-          </button>
-          <button
+          </a>
+          <a
+            aria-disabled="false"
             class="mat-button mat-button-base _mat-animation-noopable"
+            href="/documents"
             mat-button=""
             ng-reflect-router-link="/documents"
+            ng-reflect-router-link-active="active"
+            routerlinkactive="active"
             tabindex="0"
           >
             <span
@@ -345,12 +353,12 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               matripple=""
               ng-reflect-centered="false"
               ng-reflect-disabled="false"
-              ng-reflect-trigger="[object HTMLButtonElement]"
+              ng-reflect-trigger="http://localhost/documents"
             />
             <div
               class="mat-button-focus-overlay"
             />
-          </button>
+          </a>
           <button
             aria-haspopup="true"
             class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
