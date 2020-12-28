@@ -13,11 +13,12 @@ th.mat-header-cell {
 
 td.mat-column-name,
 td.mat-column-purpose {
-  width: 27.5%;
+  width: 25%;
 }
 
+td.mat-column-bankName,
 td.mat-column-date,
 td.mat-column-amount,
 td.mat-column-assign {
-  width: 15%;
+  width: 12.5%;
 }

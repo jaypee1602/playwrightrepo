@@ -13,7 +13,7 @@ import {Subject} from 'rxjs';
 export class TransactionsGridComponent implements OnInit {
 
   dataSource: any;
-  displayedColumns = ['name', 'purpose', 'date', 'amount', 'assign'];
+  displayedColumns = ['name', 'purpose', 'bankAccountName', 'date', 'amount', 'assign'];
   selection = new SelectionModel<any>(true, []);
   _isSelection = false;
   _isDeletable = false;
