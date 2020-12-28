@@ -11,6 +11,7 @@ import {StatusSelectModule} from '@app/components/status-select/status-select.mo
 import {UsersSelectModule} from '@app/components/users-select/users-select.module';
 import {SharedModule} from '@app/shared/shared.module';
 import {SummaryDialogComponent} from './summary-dialog/summary-dialog.component';
+import {ScheduleGridModule} from '@app/components/forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
 
 @NgModule({
   declarations: [DocumentsComponent, DocumentsGridComponent, SummaryDialogComponent],
@@ -23,7 +24,8 @@ import {SummaryDialogComponent} from './summary-dialog/summary-dialog.component'
     UsersSelectModule,
     StatusSelectModule,
     ButtonModule,
-    DocumentDialogModule
+    DocumentDialogModule,
+    ScheduleGridModule
   ]
 })
 export class DocumentsModule {

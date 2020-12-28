@@ -30,7 +30,7 @@
     </div>
   </div>
 
-  <h5>{{infoUnit?.category | partnerPanelName}}</h5>
+  <h5 *ngIf="partner?.company">{{infoUnit?.category | partnerPanelName}}</h5>
   <div class="summary">
     <div *ngIf="partner?.company" class="summary-item" matTooltip="{{('views.partner.company' | translate)}}">
       <mat-icon>apartment</mat-icon>{{partner?.company}}
@@ -46,7 +46,7 @@
     </div>
   </div>
 
-  <h5 translate>views.dashBoard.detailsRecording</h5>
+  <h5 *ngIf="infoUnit?.accounting?.serviceDateStart || infoUnit?.accounting?.documentDate || journalEntries.length || infoUnit?.scheduledPayments.length" translate>views.dashBoard.detailsRecording</h5>
   <div class="summary">
     <div *ngIf="infoUnit?.accounting?.documentDate" class="summary-item" matTooltip="{{('journalEntry.documentDate' | translate)}}">
       <mat-icon>today</mat-icon>{{infoUnit?.accounting?.documentDate | date}}
@@ -60,8 +60,8 @@
     <div *ngIf="infoUnit?.invoiceNumber" class="summary-item" matTooltip="{{('journalEntry.invoiceNumber' | translate)}}">
       <mat-icon>looks_one</mat-icon>{{infoUnit?.invoiceNumber}}
     </div>
-    <div *ngIf="journalEntries.length" class="summary-item wide">
-      <mat-icon matTooltip="Positions">format_list_numbered</mat-icon>
+    <div *ngIf="journalEntries.length" class="summary-item wide" matTooltip="Positions">
+      <mat-icon>format_list_numbered</mat-icon>
       <div class="positions-holder">
         <div *ngFor="let position of journalEntries">
           <div class="position-item">
@@ -88,6 +88,10 @@
           </div>
         </div>
       </div>
+    </div>
+    <div *ngIf="infoUnit?.scheduledPayments.length" class="summary-item" matTooltip="{{'infoUnit.scheduledPayment' | translate}}">
+      <mat-icon>access_alarm</mat-icon>
+      <do-schedule-grid viewMode="next-schedule" [scheduleItemsArray]="infoUnit.scheduledPayments"></do-schedule-grid>
     </div>
   </div>
 </div>

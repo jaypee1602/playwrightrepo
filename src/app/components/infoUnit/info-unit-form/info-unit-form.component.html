@@ -170,8 +170,8 @@
             <div *ngIf="formGroup200.get('invoiceNumber').value" class="summary-item" matTooltip="{{'journalEntry.invoiceNumber' | translate}}">
               <mat-icon>looks_one</mat-icon>{{formGroup200.get('invoiceNumber').value}}
             </div>
-            <div *ngIf="!!formGroup200.get('positions').controls[0].get('konto').value" class="summary-item wide">
-              <mat-icon matTooltip="Positions">format_list_numbered</mat-icon>
+            <div *ngIf="!!formGroup200.get('positions').controls[0].get('konto').value" class="summary-item wide" matTooltip="Positions">
+              <mat-icon>format_list_numbered</mat-icon>
               <div [formGroup]="formGroup200" class="positions-holder">
                 <div formArrayName="positions" *ngFor="let position of formGroup200.get('positions').controls; let i = index;">
                   <div [formGroupName]="i" class="position-item">

@@ -8,8 +8,9 @@ import {PartnersSelectModule} from '@app/components/partners-select/partners-sel
 import {FilePreviewModule} from '@app/components/file-preview/file-preview.module';
 import {UsersSelectModule} from '@app/components/users-select/users-select.module';
 import {StatusSelectModule} from '@app/components/status-select/status-select.module';
-import { SharedTestModule } from '@app/shared/shared.module';
-import { TranslateModule } from '@ngx-translate/core';
+import {SharedTestModule} from '@app/shared/shared.module';
+import {TranslateModule} from '@ngx-translate/core';
+import {ScheduleGridModule} from '@app/components/forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
 
 describe('DocumentsComponent', () => {
   let component: DocumentsComponent;
@@ -27,7 +28,8 @@ describe('DocumentsComponent', () => {
         UsersSelectModule,
         StatusSelectModule,
         TranslateModule.forRoot(),
-        FilePreviewModule
+        FilePreviewModule,
+        ScheduleGridModule
       ]
     })
       .compileComponents();
