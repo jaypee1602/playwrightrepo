@@ -148,6 +148,7 @@ export const de = {
       goTo: 'Go to the',
       paymentMethodsPage: 'payment methods page',
       forChoosingPaymentAccounts: 'for choosing payment accounts!',
+      bankAccountName: 'Kontenname'
     },
     payInfoUnit: {
       numbers: 'Zahlen',
