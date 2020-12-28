@@ -17,17 +17,12 @@
     </div>
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <input formControlName="username" matInput placeholder="{{'views.user.username' | translate}}">
-      </mat-form-field>
-    </div>
-    <div class="col-sm-6">
-      <mat-form-field class="full-width-field">
         <mat-label translate>views.user.cloneUserRights</mat-label>
-        <mat-select formControlName="userRightsDTO">
+        <mat-select (selectionChange)="selectUser($event.value)" [value]="selectedUserId">
           <mat-option>
             <span translate>labels.isEmptyValue</span>
           </mat-option>
-          <mat-option *ngFor="let user of filteredUsers" [value]="user.userRightsDTO">{{user.email}}</mat-option>
+          <mat-option *ngFor="let user of filteredUsers" [value]="user.id">{{user.email}}</mat-option>
         </mat-select>
         <mat-spinner *ngIf="isLoadingUsers" [diameter]="25" class="spinner"></mat-spinner>
       </mat-form-field>
@@ -50,14 +45,14 @@
           mat-raised-button
           color="primary"
           (click)="upsertUser()"
-          [disabled]="!formGroup.valid || isNameExist">
+          [disabled]="!formGroup.valid || isNameExist || isUserRightsLoading">
     <span translate>views.user.addUser</span>
   </button>
   <ng-container *ngIf="formGroup.controls.id.value">
     <button mat-raised-button
             color="primary"
             (click)="upsertUser()"
-            [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist">
+            [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist || isUserRightsLoading">
       <span translate>actions.save</span>
     </button>
     <button mat-raised-button
