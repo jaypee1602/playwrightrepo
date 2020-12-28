@@ -3,6 +3,7 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 import {SummaryDialogComponent} from './summary-dialog.component';
 import {SharedTestModule} from '@app/shared/shared.module';
 import {MAT_DIALOG_DATA} from '@angular/material/dialog';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('SummaryDialogComponent', () => {
   let component: SummaryDialogComponent;
@@ -11,7 +12,10 @@ describe('SummaryDialogComponent', () => {
   beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [SummaryDialogComponent],
-      imports: [SharedTestModule.forRoot()],
+      imports: [
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot()
+      ],
       providers: [
         {provide: MAT_DIALOG_DATA, useValue: {}},
       ],

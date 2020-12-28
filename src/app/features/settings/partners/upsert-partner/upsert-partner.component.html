@@ -4,8 +4,12 @@
   class="radio-group"
   aria-label="Select an option"
   color="primary">
-  <mat-radio-button [value]="partnerType.creditor">Kreditoren</mat-radio-button>
-  <mat-radio-button [value]="partnerType.debtor">Debitoren</mat-radio-button>
+  <mat-radio-button [value]="partnerType.creditor">
+      <span translate>views.partner.creditor</span>
+  </mat-radio-button>
+  <mat-radio-button [value]="partnerType.debtor">
+      <span translate>views.partner.debtor</span>
+  </mat-radio-button>
 </mat-radio-group>
 
 <do-partner-fields-container
@@ -20,18 +24,18 @@
           color="primary"
           (click)="upsertPartner()"
           [disabled]="!formGroup.valid || isNameExist">
-    Erstellen
+    <span translate>actions.create</span>
   </button>
   <ng-container *ngIf="formGroup.controls.id.value">
     <button mat-raised-button
             color="primary"
             (click)="upsertPartner()"
             [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist">
-      Speichern
+      <span translate>actions.save</span>
     </button>
     <button mat-raised-button
             (click)="resetForm()">
-      Abbrechen
+      <span translate>actions.cancel</span>
     </button>
   </ng-container>
 </div>

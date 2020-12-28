@@ -27,7 +27,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
                 err.error && err.error.message || err.message, 'Fail', 'snackbar-fail'
               );
             } catch (e) {
-              this.notificationService.open('An error occurred', 'Fail', 'snackbar-fail');
+              this.notificationService.open('views.notifications.error', 'Fail', 'snackbar-fail');
             }
           }
           throw err;

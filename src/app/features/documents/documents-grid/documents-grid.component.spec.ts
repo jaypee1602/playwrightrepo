@@ -8,6 +8,7 @@ import {UsersSelectModule} from '@app/components/users-select/users-select.modul
 import {StatusSelectModule} from '@app/components/status-select/status-select.module';
 import { SharedTestModule } from '@app/shared/shared.module';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('DocumentsGridComponent', () => {
   let component: DocumentsGridComponent;
@@ -21,6 +22,7 @@ describe('DocumentsGridComponent', () => {
         BrowserAnimationsModule,
         ButtonModule,
         RefObjectSelectModule,
+        TranslateModule.forRoot(),
         CategoriesSelectModule,
         PartnersSelectModule,
         UsersSelectModule,

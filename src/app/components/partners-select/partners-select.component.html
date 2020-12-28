@@ -1,13 +1,15 @@
 <div class="panel-select" *ngIf="formGroup" [formGroup]="formGroup">
   <mat-form-field class="full-width-field" floatLabel="never">
-    <mat-label>{{title ? title : 'Bestehenden Partner auswählen'}}</mat-label>
+    <mat-label>{{title ? title : ('views.partner.selectExistingPartner' | translate)}}</mat-label>
     <mat-select
       #select
       (selectionChange)="selectPartner($event.value)"
       [(value)]="_selectedId"
       [multiple]="multiple"
       formControlName="partnerId">
-      <mat-option *ngIf="isEmptyValue && !multiple">Keine Auswahl</mat-option>
+      <mat-option *ngIf="isEmptyValue && !multiple">
+        <span translate>labels.isEmptyValue</span>
+      </mat-option>
       <mat-option *ngFor="let partner of _partners" [value]="partner.id">{{partner.company}}</mat-option>
     </mat-select>
     <mat-spinner *ngIf="isLoading" [diameter]="25" class="spinner"></mat-spinner>

@@ -3,12 +3,20 @@
     <div class="row">
       <div class="col-sm-6">
         <mat-form-field class="full-width-field">
-          <input formControlName="name" matInput placeholder="Name*">
+          <input
+            formControlName="name"
+            matInput
+            placeholder="{{('basicEntities.name' | translate)}}*"
+          >
         </mat-form-field>
       </div>
       <div class="col-sm-6">
         <mat-form-field class="full-width-field">
-          <input formControlName="datevReference" matInput placeholder="Datev-Alias">
+          <input
+            formControlName="datevReference"
+            matInput
+            placeholder="{{('views.costCenter.datevReference' | translate)}}"
+          >
         </mat-form-field>
       </div>
     </div>
@@ -19,8 +27,12 @@
       class="radio-group"
       aria-label="Select an option"
       color="primary">
-      <mat-radio-button [value]="true">Kostenstellen 1</mat-radio-button>
-      <mat-radio-button [value]="false">Kostenstellen 2</mat-radio-button>
+      <mat-radio-button [value]="true">
+        <span translate>views.costCenter.costCenter</span> 1
+      </mat-radio-button>
+      <mat-radio-button [value]="false">
+        <span translate>views.costCenter.costCenter</span> 2
+      </mat-radio-button>
     </mat-radio-group>
   </div>
 </div>
@@ -32,18 +44,18 @@
           color="primary"
           (click)="upsertCostCenter()"
           [disabled]="!formGroup.valid">
-    Erstellen
+    <span translate>actions.create</span>
   </button>
   <ng-container *ngIf="formGroup.controls.id.value">
     <button mat-raised-button
             color="primary"
             (click)="upsertCostCenter()"
             [disabled]="!formGroup.dirty || !formGroup.valid">
-      Speichern
+      <span translate>actions.save</span>
     </button>
     <button mat-raised-button
             (click)="resetForm()">
-      Abbrechen
+      <span translate>actions.cancel</span>
     </button>
   </ng-container>
 </div>

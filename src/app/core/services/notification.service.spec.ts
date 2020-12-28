@@ -1,11 +1,13 @@
+import { SharedTestModule } from './../../shared/shared.module';
 import {TestBed} from '@angular/core/testing';
 
 import {NotificationService} from './notification.service';
 import {MatSnackBarModule} from '@angular/material';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('NotificationService', () => {
   beforeEach(() => TestBed.configureTestingModule({
-    imports: [MatSnackBarModule]
+    imports: [MatSnackBarModule, SharedTestModule.forRoot(), TranslateModule.forRoot()]
   }));
 
   it('should be created', () => {

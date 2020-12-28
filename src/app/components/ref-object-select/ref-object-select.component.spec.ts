@@ -7,6 +7,7 @@ import {refObjectsMocksArray} from '@app/mocks';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 const fb = new FormBuilder();
 const formGroup: FormGroup = fb.group({
@@ -16,7 +17,11 @@ const formGroup: FormGroup = fb.group({
 describe('RefObjectSelectComponent', () => {
   const createComponent = createComponentFactory({
     component: RefObjectSelectComponent,
-    imports: [RefObjectSelectModule, SharedTestModule.forRoot()],
+    imports: [
+      RefObjectSelectModule,
+      SharedTestModule.forRoot(),
+      TranslateModule.forRoot()
+    ],
     mocks: [ConfirmDialogService],
     declareComponent: false,
   });

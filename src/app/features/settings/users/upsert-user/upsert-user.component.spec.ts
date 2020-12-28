@@ -1,6 +1,5 @@
+import { SharedTestModule } from './../../../../shared/shared.module';
 import {UpsertUserComponent} from './upsert-user.component';
-import {ReactiveFormsModule} from '@angular/forms';
-import {MatCheckboxModule, MatFormFieldModule, MatInputModule, MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
@@ -8,6 +7,7 @@ import {UsersSelectModule} from '@app/components/users-select/users-select.modul
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {generateMockUser, generateMockUsers, User} from '@app/core/models';
 import {By} from '@angular/platform-browser';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('UpsertUserComponent', () => {
 
@@ -16,13 +16,9 @@ describe('UpsertUserComponent', () => {
     declarations: [UpsertUserComponent],
     imports: [
       BrowserAnimationsModule,
+      SharedTestModule.forRoot(),
+      TranslateModule.forRoot(),
       StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
-      ReactiveFormsModule,
-      MatFormFieldModule,
-      MatCheckboxModule,
-      MatInputModule,
-      MatSelectModule,
-      MatProgressSpinnerModule,
       UsersSelectModule
     ]
   });

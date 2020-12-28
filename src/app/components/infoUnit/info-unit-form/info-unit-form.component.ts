@@ -518,7 +518,7 @@ export class InfoUnitFormComponent implements OnInit {
     const formValues = this.getFormValues();
     const orphanedEntries = this.refObjectTypeWasChanged && status >= 200;
     const confirmed = orphanedEntries
-      ? await this.confirmDialogService.open('dialoguesText.confirmRefObjectChange').toPromise()
+      ? await this.confirmDialogService.open('views.dialogues.confirmRefObjectChange').toPromise()
       : true;
     const journalEntries  = this.getJournalEntries();
     if (orphanedEntries) {

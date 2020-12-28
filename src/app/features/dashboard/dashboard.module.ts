@@ -19,13 +19,12 @@ import {TaskManagerComponent} from './task-manager/task-manager.component';
 import {ButtonModule} from '@app/components/button/button.module';
 import {ResizableModule} from 'angular-resizable-element';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
-import {NotificationModule} from '@app/components/notification/notification.module';
 import {PaymentAccountsSumComponent} from './payment-accounts-sum/payment-accounts-sum.component';
 import {PartnersWidgetComponent} from './partners-widget/partners-widget.component';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {CategoriesTreeModule} from '@app/components/categories-tree/categories-tree.component.module';
 import {AddWidgetsDialogComponent} from '@app/features/dashboard/add-widgets-dialog/add-widgets-dialog.component';
-import { SharedModule } from '@app/shared/shared.module';
+import {SharedModule} from '@app/shared/shared.module';
 
 
 @NgModule({
@@ -56,7 +55,6 @@ import { SharedModule } from '@app/shared/shared.module';
     DndModule,
     ResizableModule,
     CardViewModule,
-    NotificationModule,
     RefObjectSelectModule,
     CategoriesTreeModule,
   ],

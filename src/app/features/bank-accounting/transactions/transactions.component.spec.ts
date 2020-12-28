@@ -15,6 +15,7 @@ import {APP_BASE_HREF} from '@angular/common';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {HttpClientModule} from '@angular/common/http';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('TransactionsComponent', () => {
   let component: TransactionsComponent;
@@ -35,6 +36,7 @@ describe('TransactionsComponent', () => {
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
         PaymentMethodSelectModule,
         CashBookDetailsModule,
+        TranslateModule.forRoot(),
         RefObjectSelectModule
       ],
       providers: [{provide: APP_BASE_HREF, useValue : '/' }]

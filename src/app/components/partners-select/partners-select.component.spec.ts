@@ -1,3 +1,4 @@
+import { SharedTestModule } from './../../shared/shared.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import {PartnersSelectComponent} from './partners-select.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
@@ -7,6 +8,7 @@ import {FormBuilder, FormGroup} from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import {fakeAsync} from '@angular/core/testing';
 import {generateMockPartner} from '@app/core/models';
+import { TranslateModule } from '@ngx-translate/core';
 
 const fb = new FormBuilder();
 const formGroup: FormGroup = fb.group({
@@ -16,7 +18,11 @@ const formGroup: FormGroup = fb.group({
 describe('PartnersSelectComponent', () => {
   const createComponent = createComponentFactory({
     component: PartnersSelectComponent,
-    imports: [PartnersSelectModule],
+    imports: [
+      PartnersSelectModule,
+      SharedTestModule.forRoot(),
+      TranslateModule.forRoot(),
+    ],
     mocks: [ConfirmDialogService],
     declareComponent: false,
   });

@@ -13,6 +13,7 @@ import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {HttpClientModule} from '@angular/common/http';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('UserRightsComponent', () => {
   let component: UsersRightsComponent;
@@ -30,7 +31,8 @@ describe('UserRightsComponent', () => {
         ButtonModule,
         HttpClientModule,
         BrowserAnimationsModule,
-        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
+        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+        TranslateModule.forRoot(),
       ]
     })
       .compileComponents();

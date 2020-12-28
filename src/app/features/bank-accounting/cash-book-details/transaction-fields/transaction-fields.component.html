@@ -2,7 +2,9 @@
   <div class="row">
     <div class="col-sm-6" *ngIf="cashBooks && cashBooks.length">
       <mat-form-field class="full-width-field">
-        <mat-label>Kassenbücher</mat-label>
+        <mat-label translate>
+          basicEntities.cashbook
+        </mat-label>
         <mat-select (selectionChange)="onSelectCashBook.emit($event.value)" formControlName="cashBookId">
           <mat-option *ngFor="let cashBook of cashBooks" [value]="cashBook.id">
             {{cashBook.name}}
@@ -12,13 +14,17 @@
     </div>
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <mat-label>Buchungtext</mat-label>
+        <mat-label translate>
+          journalEntry.bookingText
+        </mat-label>
         <input matInput formControlName="bookingText">
       </mat-form-field>
     </div>
     <div class="col-sm-3">
       <mat-form-field class="full-width-field">
-        <mat-label>Betrag</mat-label>
+        <mat-label translate>
+          journalEntry.amount
+        </mat-label>
         <do-number-input
           [decimal]="true"
           [allowNegativeNumbers]="true"
@@ -28,7 +34,9 @@
     </div>
     <div class="col-sm-3">
       <mat-form-field class="full-width-field">
-        <mat-label>Datum</mat-label>
+        <mat-label translate>
+          labels.date
+        </mat-label>
         <input matInput doMaskDate [matDatepicker]="datePicker" placeholder="tt.mm.yyyy" formControlName="valueDate">
         <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
         <mat-datepicker #datePicker></mat-datepicker>

@@ -168,7 +168,7 @@ export class BookingsReviewComponent implements OnInit {
 
   onExport(journalEntries) {
     this.confirmDialogService
-      .open('Are you sure you want to continue?')
+      .open('views.dialogues.confirmContinue')
       .pipe(untilDestroyed(this))
       .subscribe(result => {
         if (result) {
@@ -191,13 +191,13 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   deleteJournalEntry(entryId) {
-    this.confirmDialogService.afterConfirm('Wollen Sie die Buchung wirklich löschen?', () =>
+    this.confirmDialogService.afterConfirm('views.dialogues.deleteJournalEntry', () =>
       new Promise((resolve) => this.store.dispatch(actions.deleteJournalEntry({entryId, resolve})))
         .then(success => {
             if (success) {
-              this.notificationService.open('Journal entry successfully removed');
+              this.notificationService.open('views.notifications.journalEntryDeleteSuccess');
             } else {
-              this.notificationService.open('Journal entry remove failed', 'Fail', 'snackbar-fail');
+              this.notificationService.open('views.notifications.journalEntryDeleteFail', 'Fail', 'snackbar-fail');
             }
           }
         )

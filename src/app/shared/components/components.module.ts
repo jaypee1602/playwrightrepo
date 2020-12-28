@@ -1,8 +1,9 @@
 import { RouterModule } from '@angular/router';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import {ConfirmDialogComponent} from './confirm-dialog/confirm-dialog.component';
 import { MatButtonModule, MatDialogModule } from '@angular/material';
+import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
+import { NotificationsModule } from './notifications/notifications.module';
 
 const COMPONENTS_TO_EXPORT = [
   ConfirmDialogComponent,
@@ -15,7 +16,8 @@ const COMPONENTS_TO_EXPORT = [
     CommonModule,
     MatDialogModule,
     MatButtonModule,
-    RouterModule
+    RouterModule,
+    NotificationsModule
   ],
 })
 export class ComponentsModule {}

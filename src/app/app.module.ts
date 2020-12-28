@@ -8,12 +8,8 @@ import {CoreModule} from './core/core.module';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {TokenInterceptor} from './core/interceptors/token.interceptor';
 import {HTTP_INTERCEPTORS} from '@angular/common/http';
-import {TenantGuard} from '@app/core/guards/tenant.guard';
-import {AuthGuard} from './core/guards/auth.guard';
-import {InitGuard} from '@app/core/guards/init.guard';
-import {AdminGuard} from '@app/core/guards/admin.guard';
+import {AuthGuard, InitGuard, TenantGuard, AdminGuard} from '@app/core/guards';
 import {UnifiedProcessViewModule} from './features/unifiedProcessView/unifiedProcessView.module';
-import {MatSnackBarModule} from '@angular/material';
 import {DashboardModule} from './features/dashboard/dashboard.module';
 import {ErrorsInterceptor} from '@app/core/interceptors/errors.interceptor';
 import {DocumentsModule} from '@app/features/documents/documents.module';
@@ -37,7 +33,6 @@ import {AuthConfigModule} from '@app/auth/auth.module';
     DocumentsModule,
     UnifiedProcessViewModule,
     TenantsModule,
-    MatSnackBarModule,
     AuthConfigModule,
     OAuthModule.forRoot()
   ],

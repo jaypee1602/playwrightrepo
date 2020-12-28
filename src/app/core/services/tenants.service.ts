@@ -25,8 +25,11 @@ export class TenantsService {
     const tenantList = Object.keys(resource_access).filter(item => item !== 'account').sort();
     this.tenantList$.next(tenantList);
 
+    console.log('tenantList', tenantList);
+
     return new Promise((resolveFn, rejectFn) => {
       if (tenantList && tenantList.length > 1) {
+        console.log(1);
         const tenantFromStore = this.storeService.getPersisted('tenant');
         if (tenantFromStore) {
           const isExist = tenantList.includes(tenantFromStore);
@@ -42,11 +45,13 @@ export class TenantsService {
           rejectFn();
         }
       } else if (tenantList && tenantList.length === 1) {
+        console.log(2);
         const tenant = tenantList[0];
         this.setTenant(tenant, false);
         this.hasTenant$.next(true);
         resolveFn();
       } else {
+        console.log(3);
         this.removeTenant();
         this.hasTenant$.next(false);
         rejectFn();

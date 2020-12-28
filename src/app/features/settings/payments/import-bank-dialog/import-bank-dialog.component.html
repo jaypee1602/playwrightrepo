@@ -1,4 +1,6 @@
-<h1 mat-dialog-title>Bankverbindung importieren</h1>
+<h1 mat-dialog-title>
+  <span translate>views.importBank.importBank</span>
+</h1>
 <div mat-dialog-content class="text-left">
   <do-ref-object-select-container
     [filterRefObjectType]="nodeTypeIds.RefEstate"
@@ -15,7 +17,9 @@
   </do-bank-search-select>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>Abbrechen</button>
+  <button mat-raised-button mat-dialog-close>
+    <span translate>actions.cancel</span>
+  </button>
   <button
     mat-raised-button
     [mat-dialog-close]="true"
@@ -23,6 +27,6 @@
     color="primary"
     [disabled]="!selectedBankId"
     (click)="importBank()">
-    Bestätigen
+    <span translate>actions.save</span>
   </button>
 </div>

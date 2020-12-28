@@ -38,12 +38,15 @@ export const reducers: ActionReducerMap<State> = {
 
 // console.log all actions
 export function debug(reducer: ActionReducer<any>): ActionReducer<any> {
-  return (state: State, action: any) => reducer(state, action);
+  return (state: State, action: any) => {
+    console.log('action', action);
+    return reducer(state, action);
+  };
 }
 
 export const metaReducers: MetaReducer<State>[] = !environment.production
   ? [debug]
-  : [];
+  : [debug];
 
 export const effects = [
   ...EntityEffects,

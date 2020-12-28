@@ -5,7 +5,9 @@
     <ng-container matColumnDef="status">
       <th mat-header-cell *matHeaderCellDef>
         <div class="filter-head">
-          <div mat-sort-header class="sort-text">Status</div>
+          <div mat-sort-header class="sort-text">
+            <span translate>journalEntry.status</span>
+          </div>
           <do-button
             [class.filtering]="filterValues[filterNames.statusId].length"
             [color]="filterValues[filterNames.statusId].length ? 'primary' : null"
@@ -28,7 +30,9 @@
 
     <!-- Preview Column -->
     <ng-container matColumnDef="previewColumn">
-      <th mat-header-cell *matHeaderCellDef>Vorschau</th>
+      <th mat-header-cell *matHeaderCellDef>
+        <span translate>actions.preview</span>
+      </th>
       <td mat-cell *matCellDef="let infoUnit">
         <button mat-icon-button (click)="previewDocument(infoUnit);">
           <mat-icon>remove_red_eye</mat-icon>
@@ -40,7 +44,9 @@
     <ng-container matColumnDef="created">
       <th mat-header-cell *matHeaderCellDef>
         <div class="filter-head">
-          <div mat-sort-header class="sort-text">Datum</div>
+          <div mat-sort-header class="sort-text">
+            <span translate>labels.date</span>
+          </div>
           <form class="hidden" [formGroup]="dateForm">
             <mat-form-field>
               <input matInput
@@ -88,7 +94,9 @@
     <ng-container matColumnDef="partnerId">
       <th mat-header-cell *matHeaderCellDef>
         <div class="filter-head">
-          <div mat-sort-header class="sort-text">Partner</div>
+          <div mat-sort-header class="sort-text">
+            <span translate>basicEntities.partner</span>
+          </div>
           <do-button
             [class.filtering]="filterValues[filterNames.partnerId].length"
             [color]="filterValues[filterNames.partnerId].length ? 'primary' : null"
@@ -115,7 +123,9 @@
     <ng-container matColumnDef="category">
       <th mat-header-cell *matHeaderCellDef>
         <div class="filter-head">
-          <div mat-sort-header class="sort-text">Kategorie</div>
+          <div mat-sort-header class="sort-text">
+            <span translate>basicEntities.category</span>
+          </div>
           <do-button
             [class.filtering]="filterValues[filterNames.category].length"
             [color]="filterValues[filterNames.category].length ? 'primary' : null"
@@ -139,7 +149,9 @@
     <ng-container matColumnDef="refObjectId">
       <th mat-header-cell *matHeaderCellDef>
         <div class="filter-head">
-          <div mat-sort-header class="sort-text">Bezug</div>
+          <div mat-sort-header class="sort-text">
+            <span translate>basicEntities.refObject</span>
+          </div>
           <do-button
             [class.filtering]="filterValues[filterNames.refObjectId].length"
             [color]="filterValues[filterNames.refObjectId].length ? 'primary' : null"
@@ -163,7 +175,9 @@
     <ng-container matColumnDef="userIds">
       <th mat-header-cell *matHeaderCellDef>
         <div class="filter-head">
-          <div mat-sort-header class="sort-text">Users</div>
+          <div mat-sort-header class="sort-text">
+            <span translate>basicEntities.users</span>
+          </div>
           <do-button
             [class.filtering]="filterValues[filterNames.userId].length"
             [color]="filterValues[filterNames.userId].length ? 'primary' : null"
@@ -184,7 +198,9 @@
 
     <!-- Info Column -->
     <ng-container matColumnDef="infoColumn">
-      <th mat-header-cell *matHeaderCellDef>Info</th>
+      <th mat-header-cell *matHeaderCellDef>
+        <span translate>actions.info</span>
+      </th>
       <td mat-cell *matCellDef="let infoUnit">
         <button mat-icon-button (click)="displaySummary(infoUnit)">
           <mat-icon>info</mat-icon>
@@ -194,7 +210,9 @@
 
     <!-- Edit Column -->
     <ng-container matColumnDef="editColumn">
-      <th mat-header-cell *matHeaderCellDef>Edit</th>
+      <th mat-header-cell *matHeaderCellDef>
+        <span translate>actions.edit</span>
+      </th>
       <td mat-cell *matCellDef="let infoUnit">
         <button mat-icon-button routerLink="/{{routesList.unifiedProcessView}}" [queryParams]="{infoUnitId: infoUnit?.id}">
           <mat-icon>edit</mat-icon>
@@ -207,6 +225,6 @@
         class="table-row"></tr>
   </table>
   <div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length">
-    No Records Found!
+    <span translate>labels.noRecords</span>
   </div>
 </div>

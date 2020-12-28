@@ -14,8 +14,9 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
   >
     <h5
       class="notification-title"
+      translate=""
     >
-      Aktion Rückgängig machen
+      undoAction.undoAction
     </h5>
   </div><div
     class="notification-content"
@@ -23,8 +24,10 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
     <div
       class="notification-text"
     >
-      <span>
-        Rückgängig machen von
+      <span
+        translate=""
+      >
+        labels.undoFrom
       </span>
       
       
@@ -134,8 +137,9 @@ exports[`NotificationComponent should match snapshot without params 1`] = `
   >
     <h5
       class="notification-title"
+      translate=""
     >
-      Aktion Rückgängig machen
+      undoAction.undoAction
     </h5>
   </div><div
     class="notification-content"
@@ -143,8 +147,10 @@ exports[`NotificationComponent should match snapshot without params 1`] = `
     <div
       class="notification-text"
     >
-      <span>
-        Rückgängig machen von
+      <span
+        translate=""
+      >
+        labels.undoFrom
       </span>
       
     </div>

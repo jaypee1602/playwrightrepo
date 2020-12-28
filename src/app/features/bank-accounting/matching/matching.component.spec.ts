@@ -14,6 +14,7 @@ import {HttpClientModule} from '@angular/common/http';
 import {RouterModule} from '@angular/router';
 import {APP_BASE_HREF} from '@angular/common';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('MatchingComponent', () => {
   let component: MatchingComponent;
@@ -35,6 +36,7 @@ describe('MatchingComponent', () => {
         PaymentMethodSelectModule,
         InfoUnitGridModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+        TranslateModule.forRoot(),
         CashBookDetailsModule
       ],
       providers: [{provide: APP_BASE_HREF, useValue : '/' }]

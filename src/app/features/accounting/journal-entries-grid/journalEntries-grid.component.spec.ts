@@ -5,6 +5,7 @@ import {UserService} from '@app/core/services/user.service';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {SharedTestModule} from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('JournalEntriesGridComponent', () => {
 
@@ -14,7 +15,8 @@ describe('JournalEntriesGridComponent', () => {
     providers: [UserService],
     imports: [
       StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
-      SharedTestModule.forRoot()
+      SharedTestModule.forRoot(),
+      TranslateModule.forRoot()
     ]
   });
 

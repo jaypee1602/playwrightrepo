@@ -1,8 +1,8 @@
+import { SharedTestModule } from './../../../../shared/shared.module';
 import {UpsertCostCenterComponent} from './upsert-cost-center.component';
-import {MatInputModule, MatProgressSpinnerModule, MatRadioModule} from '@angular/material';
-import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('UpsertCostCenterComponent', () => {
 
@@ -11,11 +11,8 @@ describe('UpsertCostCenterComponent', () => {
     declarations: [UpsertCostCenterComponent],
     imports: [
       BrowserAnimationsModule,
-      ReactiveFormsModule,
-      FormsModule,
-      MatRadioModule,
-      MatProgressSpinnerModule,
-      MatInputModule
+      SharedTestModule.forRoot(),
+      TranslateModule.forRoot()
     ]
   });
 

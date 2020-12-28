@@ -1,7 +1,7 @@
 <div class="row full-height">
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <div class="column-head">
-      <h4>Bezugsobjekte</h4>
+      <h4 translate>basicEntities.referenceObject</h4>
       <button mat-raised-button
               *ngIf="refObjects.length || formData.controls.length"
               class="save-ref-obj-btn"
@@ -9,7 +9,7 @@
               (click)="saveRefObjects()"
               [disabled]="formGroup.pristine || formGroup.invalid || !refObjectsForSave.length ||
                 (isLoading$ | async) || isAction">
-        Save
+        <span translate>actions.save</span>
       </button>
     </div>
     <div class="column-body">
@@ -21,7 +21,7 @@
           <div class="row" [formGroupName]="i">
             <div class="col-sm-6">
               <mat-form-field class="full-width-field">
-                <mat-label>Node Type</mat-label>
+                <mat-label translate>views.refObject.nodeType</mat-label>
                 <mat-select (selectionChange)="selectRefObjectType($event.value, i)"
                             [(value)]="refObject.controls.nodeType.value"
                             formControlName="nodeType">
@@ -36,14 +36,14 @@
                   <div class="col-sm-6">
                     <mat-form-field class="full-width-field">
                       <input matInput
-                             placeholder="First Name"
+                             placeholder="{{('views.refObject.firstName' | translate)}}"
                              [value]="refObject.controls.firstName.value || ''" formControlName="firstName">
                     </mat-form-field>
                   </div>
                   <div class="col-sm-6">
                     <mat-form-field class="full-width-field">
                       <input matInput
-                             placeholder="Last Name"
+                             placeholder="{{('views.refObject.lastName' | translate)}}"
                              [value]="refObject.controls.lastName.value || ''"
                              formControlName="lastName">
                     </mat-form-field>
@@ -54,7 +54,7 @@
               <ng-template #fieldName>
                 <mat-form-field class="full-width-field">
                   <input matInput
-                         placeholder="Name"
+                         placeholder="{{('basicEntities.name' | translate)}}"
                          [value]="refObject.controls.name.value || ''" formControlName="name">
                 </mat-form-field>
               </ng-template>
@@ -62,7 +62,7 @@
             </div>
             <div class="col-sm-6">
               <mat-form-field class="full-width-field">
-                <mat-label>Parents</mat-label>
+                <mat-label translate>views.refObject.parents</mat-label>
                 <mat-select [(value)]="refObject.controls.parentIds.value" multiple formControlName="parentIds">
                   <mat-option
                     *ngFor="let parent of getInitRefObjectsList(refObject.controls.id.value)"
@@ -75,7 +75,10 @@
           </div>
           <div class="panel-control-btn">
             <span
-              [matTooltip]="refObject.controls.bookingIds?.value?.length ? 'Cannot delete booked reference object': 'Delete'">
+              [matTooltip]="refObject.controls.bookingIds?.value?.length
+                ? ('views.refObject.unableToDeleteBooked' | translate)
+                : ('actions.remove' | translate)"
+            >
               <button mat-icon-button
                       (click)="deleteRefObjectFormItem(refObject, i)"
                       [disabled]="!!refObject.controls.bookingIds?.value?.length">
@@ -85,7 +88,7 @@
           </div>
         </do-card-view>
       </div>
-      <span [matTooltip]="!isAddBtnDisabled ? 'Add' : ''">
+      <span [matTooltip]="!isAddBtnDisabled ? ('actions.add' | translate) : ''">
         <button mat-icon-button
           [disabled]="isAddBtnDisabled"
           (click)="addRefObjectFormItem()"
@@ -105,7 +108,7 @@
 
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <div class="column-head">
-      <h4>Bezugssystem</h4>
+      <h4 translate>views.refObject.refSystem</h4>
     </div>
     <div class="column-body overflow-hidden">
       <do-chart [chartData]="chartData"></do-chart>

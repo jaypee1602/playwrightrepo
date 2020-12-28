@@ -8,6 +8,7 @@ import {SharedTestModule} from '@app/shared/shared.module';
 
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('CashBooksGridComponent', () => {
 
@@ -17,6 +18,7 @@ describe('CashBooksGridComponent', () => {
       SharedTestModule.forRoot(),
       RouterModule.forRoot([]),
       StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      TranslateModule.forRoot(),
     ],
     providers: [
       {provide: APP_BASE_HREF, useValue : '/' },

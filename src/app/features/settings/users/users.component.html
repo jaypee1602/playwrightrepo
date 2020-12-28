@@ -7,12 +7,12 @@
   <ng-container *ngIf="!(isLoadingUserRights$ | async) && !(isLoadingMyUser$ | async)">
     <div class="col-sm-12 column" [ngClass]="{'col-md-6 col-lg-6': isUserAdmin$ | async}">
       <div class="column-head">
-        <h4>Nutzer</h4>
+        <h4 translate>views.user.user</h4>
       </div>
       <div class="column-body has-table">
         <ng-container *ngIf="!(isLoadingUsers$ | async) && users.length">
           <mat-form-field class="align-self-start">
-            <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Suche">
+            <input matInput (keyup)="applyFilter($event.target.value)" placeholder="{{'actions.search' | translate}}">
           </mat-form-field>
           <do-users-grid
             class="table-component"
@@ -30,8 +30,8 @@
 
     <div class="col-sm-12 col-md-6 col-lg-6 column" *ngIf="isUserAdmin$ | async">
       <div class="column-head">
-        <h4 *ngIf="selectedUser">Bearbeiten</h4>
-        <h4 *ngIf="!selectedUser">Neu hinzufügen</h4>
+        <h4 *ngIf="selectedUser" translate>actions.toEdit</h4>
+        <h4 *ngIf="!selectedUser" translate>actions.addNew</h4>
       </div>
       <div class="column-body">
         <do-card-view>

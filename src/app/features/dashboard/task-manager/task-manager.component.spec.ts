@@ -1,11 +1,12 @@
+import { SharedTestModule } from './../../../shared/shared.module';
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {TaskManagerComponent} from './task-manager.component';
-import {MatSnackBarModule, MatProgressSpinnerModule} from '@angular/material';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {RouterModule} from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('TaskManagerComponent', () => {
   let component: TaskManagerComponent;
@@ -17,8 +18,8 @@ describe('TaskManagerComponent', () => {
       imports: [
         RouterModule,
         CardViewModule,
-        MatSnackBarModule,
-        MatProgressSpinnerModule,
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
       ]
     })

@@ -1,11 +1,15 @@
 <div class="row full-height">
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <div class="column-head">
-      <h4>Kreditoren/Debitoren</h4>
+      <h4>
+        <span translate>views.partner.creditor</span>
+        /
+        <span translate>views.partner.debtor</span>
+      </h4>
     </div>
     <div class="column-body has-table no-hidden">
       <mat-tab-group *ngIf="!(isLoadingPartners$ | async)">
-        <mat-tab label="Alle">
+        <mat-tab label="{{('labels.all' | translate)}}">
           <do-partners-grid
             class="table-component"
             [partners]="partners"
@@ -14,7 +18,7 @@
             (onDeletePartner)="onDeletePartner($event)">
           </do-partners-grid>
         </mat-tab>
-        <mat-tab label="Kreditoren">
+        <mat-tab label="{{('views.partner.creditor' | translate)}}">
           <do-partners-grid
             class="table-component"
             [partners]="creditors"
@@ -23,7 +27,7 @@
             (onDeletePartner)="onDeletePartner($event)">
           </do-partners-grid>
         </mat-tab>
-        <mat-tab label="Debitoren">
+        <mat-tab label="{{('views.partner.debtor' | translate)}}">
           <do-partners-grid
             class="table-component"
             [partners]="debtors"
@@ -43,8 +47,12 @@
 
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <div class="column-head column-head-mb">
-      <h4 *ngIf="selectedPartner">Bearbeiten</h4>
-      <h4 *ngIf="!selectedPartner">Neu hinzufügen</h4>
+      <h4 *ngIf="selectedPartner">
+        <span translate>actions.toEdit</span>
+      </h4>
+      <h4 *ngIf="!selectedPartner">
+        <span translate>actions.addNew</span>
+      </h4>
     </div>
     <div class="column-body">
       <do-card-view>

@@ -252,7 +252,7 @@ export class RefObjectsComponent implements OnInit {
 
   onDeleteRefObject(refObject) {
     this.confirmDialogService
-      .open('Wollen Sie das Bezugsobjekte wirklich löschen?')
+      .open('views.dialogues.deleteRefObject')
       .pipe(untilDestroyed(this))
       .subscribe(result => {
         if (result) {

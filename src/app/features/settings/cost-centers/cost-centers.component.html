@@ -1,5 +1,5 @@
 <div class="column-head">
-  <h4>Kostenstellen</h4>
+  <h4 translate>views.costCenter.costCenter</h4>
 </div>
 <div class="column-body has-table">
   <div class="row">
@@ -15,7 +15,7 @@
       <div class="col-sm-6">
         <div class="row">
           <div class="col-sm-6">
-            <h5>Kostenstellen 1</h5>
+            <h5><span translate>views.costCenter.costCenter</span> 1</h5>
             <do-cost-centers-grid
               class="table-component"
               [costCenters]="costCenters1"
@@ -24,7 +24,7 @@
             </do-cost-centers-grid>
           </div>
           <div class="col-sm-6">
-            <h5>Kostenstellen 2</h5>
+            <h5><span translate>views.costCenter.costCenter</span> 2</h5>
             <do-cost-centers-grid
               class="table-component"
               [costCenters]="costCenters2"
@@ -35,8 +35,12 @@
         </div>
       </div>
       <div class="col-sm-6">
-        <h5 *ngIf="selectedCostCenter">Bearbeiten</h5>
-        <h5 *ngIf="!selectedCostCenter">Neu hinzufügen</h5>
+        <h5 *ngIf="selectedCostCenter">
+          <span translate>actions.toEdit</span>
+        </h5>
+        <h5 *ngIf="!selectedCostCenter">
+          <span translate>actions.addNew</span>
+        </h5>
         <do-card-view>
           <do-upsert-cost-center
             [costCenter]="selectedCostCenter"

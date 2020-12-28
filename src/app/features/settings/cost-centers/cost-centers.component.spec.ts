@@ -10,6 +10,7 @@ import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('CostCentersComponent', () => {
   let component: CostCentersComponent;
@@ -25,6 +26,7 @@ describe('CostCentersComponent', () => {
         CardViewModule,
         CardViewModule,
         StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+        TranslateModule.forRoot()
       ],
       declarations: [
         CostCentersComponent,

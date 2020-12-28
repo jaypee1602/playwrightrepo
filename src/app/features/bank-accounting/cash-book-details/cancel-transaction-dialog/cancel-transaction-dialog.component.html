@@ -1,9 +1,11 @@
-<h1 mat-dialog-title>Storno</h1>
+<h1 mat-dialog-title translate>actions.cancellation</h1>
 <div mat-dialog-content class="text-left">
   <do-textarea-field title="Stornierung Text" (onCommentChange)="onCommentChange($event)"></do-textarea-field>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>Abbrechen</button>
+  <button mat-raised-button mat-dialog-close>
+    <span translate>actions.cancel</span>
+  </button>
   <button
     mat-raised-button
     mat-dialog-close
@@ -11,6 +13,7 @@
     color="primary"
     (click)="onSave()"
     [disabled]="!cancelText.length"
-  >Bestätigen
+  >
+    <span translate>actions.save</span>
   </button>
 </div>

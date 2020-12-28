@@ -37,7 +37,7 @@
   <div class="row">
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <mat-label>Beschreibung</mat-label>
+        <mat-label translate>labels.description</mat-label>
         <textarea matInput
           cdkTextareaAutosize
           #autosize="cdkTextareaAutosize"
@@ -54,7 +54,7 @@
           color="primary"
           formControlName="paid"
           (change)="changePaid($event.checked)">
-          bezahlt
+          <span translate>labels.paid</span>
         </mat-checkbox>
       </div>
     </div>

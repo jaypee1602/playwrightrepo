@@ -2,30 +2,32 @@
   <div class="row">
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <input formControlName="firstName" matInput placeholder="First Name">
+        <input formControlName="firstName" matInput placeholder="{{'views.user.firstName' | translate}}">
       </mat-form-field>
     </div>
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <input formControlName="lastName" matInput placeholder="Last Name">
+        <input formControlName="lastName" matInput placeholder="{{'views.user.lastName' | translate}}">
       </mat-form-field>
     </div>
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <input formControlName="email" matInput placeholder="E-Mail">
+        <input formControlName="email" matInput placeholder="{{'views.user.email' | translate}}">
       </mat-form-field>
     </div>
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <input formControlName="username" matInput placeholder="Username">
+        <input formControlName="username" matInput placeholder="{{'views.user.username' | translate}}">
       </mat-form-field>
     </div>
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <mat-label>Nutzerrechte übernehmen von</mat-label>
-        <mat-select formControlName="copyRightsFromUserWithId">
-          <mat-option>Keine Auswahl</mat-option>
-          <mat-option *ngFor="let user of filteredUsers" [value]="user.id">{{user.email}}</mat-option>
+        <mat-label translate>views.user.cloneUserRights</mat-label>
+        <mat-select formControlName="userRightsDTO">
+          <mat-option>
+            <span translate>labels.isEmptyValue</span>
+          </mat-option>
+          <mat-option *ngFor="let user of filteredUsers" [value]="user.userRightsDTO">{{user.email}}</mat-option>
         </mat-select>
         <mat-spinner *ngIf="isLoadingUsers" [diameter]="25" class="spinner"></mat-spinner>
       </mat-form-field>
@@ -34,10 +36,12 @@
 </div>
 
 <div class="error-msg" *ngIf="isNameExist">
-  A user with that name already exists
+  <span translate>views.user.alreadyExist</span>
 </div>
 <div class="error-msg" *ngIf="(email.invalid && email.touched) || email.dirty">
-  <ng-container *ngIf="email.errors?.pattern">Please provide a valid email address</ng-container>
+  <ng-container *ngIf="email.errors?.pattern">
+    <span translate>views.user.invalidEmail</span>
+  </ng-container>
 </div>
 
 <div class="form-buttons">
@@ -47,18 +51,18 @@
           color="primary"
           (click)="upsertUser()"
           [disabled]="!formGroup.valid || isNameExist">
-    Add user
+    <span translate>views.user.addUser</span>
   </button>
   <ng-container *ngIf="formGroup.controls.id.value">
     <button mat-raised-button
             color="primary"
             (click)="upsertUser()"
             [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist">
-      Save
+      <span translate>actions.save</span>
     </button>
     <button mat-raised-button
             (click)="resetForm()">
-      Cancel
+      <span translate>actions.cancel</span>
     </button>
   </ng-container>
 </div>

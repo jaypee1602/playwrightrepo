@@ -1,14 +1,14 @@
 <div class="full-height col-flex">
   <div class="column-head flex-h-center">
-    <h4>Kassenbücher</h4>
+    <h4 translate>basicEntities.cashbook</h4>
   </div>
   <div class="column-body has-table" *ngIf="!(isLoading$ | async)">
     <div class="filter d-flex">
       <mat-form-field>
-        <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Suche">
+        <input matInput (keyup)="applyFilter($event.target.value)" placeholder="{{('actions.search' | translate)}}">
       </mat-form-field>
       <div class="filter-select-holder">
-        <span class="filter-label">Bezugsobjekt:</span>
+        <span class="filter-label"><span translate>basicEntities.referenceObject</span>:</span>
         <do-ref-object-select-container
           class="inline-select"
           [filterRefObjectType]="nodeTypeIds.RefEstate"
@@ -25,7 +25,7 @@
     </do-cash-books-grid>
     <div class="table-buttons">
       <button mat-raised-button color="primary" (click)="openDialog()">
-        Neues Kassenbuch erstellen
+        <span translate>views.cashBook.newCashbook</span>
       </button>
     </div>
   </div>

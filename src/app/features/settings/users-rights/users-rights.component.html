@@ -1,7 +1,7 @@
 <div class="row full-height">
   <div class="col-sm-12 col-md-8 col-lg-8 offset-2 column">
     <div class="column-head">
-      <h4>Nutzerrechteverwaltung</h4>
+      <h4 translate>views.user.userRightsManagement</h4>
     </div>
     <div class="column-body">
       <div class="first-row-container">
@@ -19,10 +19,11 @@
           mat-raised-button
           color="primary"
           (click)="onSave()"
-        >Speichern
+        >
+          <span translate>actions.save</span>
         </button>
       </div>
-      <div class="categories-grid">
+      <!-- <div class="categories-grid">
         <div class="category-column">
           <div class="header">
             Kategorie
@@ -67,7 +68,7 @@
             +
           </button>
         </div>
-      </div>
+      </div> -->
 
       <mat-button-toggle-group
         [disabled]="!selectedRefObjectId"
@@ -96,8 +97,8 @@
 
               <tag-input
                 class="tag-input"
-                placeholder="+ User"
-                secondaryPlaceholder="Add users"
+                placeholder="+ {{'views.user.user' | translate}}"
+                secondaryPlaceholder="{{'views.user.addUsers' | translate}}"
                 [identifyBy]="'id'"
                 [displayBy]="'email'"
                 [ngModel]="formattedUsersRights.refObjectRights[selectedRefObjectId] &&
@@ -142,8 +143,8 @@
 
               <tag-input
                 class="tag-input"
-                placeholder="+ User"
-                secondaryPlaceholder="Add users"
+                placeholder="+ {{'views.user.user' | translate}}"
+                secondaryPlaceholder="{{'views.user.addUsers' | translate}}"
                 [identifyBy]="'id'"
                 [displayBy]="'email'"
                 [ngModel]="formattedUsersRights.paymentAccountRights[selectedPaymentAccountId] &&
