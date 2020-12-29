@@ -148,6 +148,7 @@ export const de = {
       goTo: 'Go to the',
       paymentMethodsPage: 'payment methods page',
       forChoosingPaymentAccounts: 'for choosing payment accounts!',
+      bankAccountName: 'Kontenname'
     },
     payInfoUnit: {
       numbers: 'Zahlen',
@@ -260,7 +261,7 @@ export const de = {
       deletePartner: 'Wollen Sie den Vertragspartner wirklich löschen?',
       deleteRefObject: 'Wollen Sie das Bezugsobjekte wirklich löschen?',
       deleteUser: 'Wollen Sie den Nutzer wirklich löschen?',
-      deleteUserWithLink: 'De you really want to delete the user with',
+      deleteUserWithLink: 'Do you really want to delete the user with',
       deleteUserLinkText: 'processing information units',
     },
     exportJournalEntry: {

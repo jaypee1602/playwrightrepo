@@ -170,8 +170,8 @@
             <div *ngIf="formGroup200.get('invoiceNumber').value" class="summary-item" matTooltip="{{'journalEntry.invoiceNumber' | translate}}">
               <mat-icon>looks_one</mat-icon>{{formGroup200.get('invoiceNumber').value}}
             </div>
-            <div *ngIf="!!formGroup200.get('positions').controls[0].get('konto').value" class="summary-item wide">
-              <mat-icon matTooltip="Positions">format_list_numbered</mat-icon>
+            <div *ngIf="!!formGroup200.get('positions').controls[0].get('konto').value" class="summary-item wide" matTooltip="Positions">
+              <mat-icon>format_list_numbered</mat-icon>
               <div [formGroup]="formGroup200" class="positions-holder">
                 <div formArrayName="positions" *ngFor="let position of formGroup200.get('positions').controls; let i = index;">
                   <div [formGroupName]="i" class="position-item">
@@ -286,10 +286,12 @@
       </do-details-registration-form>
       <div class="proceed-buttons" *ngIf="hasValidateRights">
         <div class="status-changes" *ngIf="_infoUnit.status >= 300">
-          <span translate>infoUnit.registrationCheckedBy</span>: <strong>{{[statusChange300?.executingUserId] | usersNames}}</strong> | {{statusChange300.created | date:'dd.MM.yyyy HH:mm'}}
-          <br>
-          <ng-container *ngIf="_infoUnit.status >= 400">
-            <span translate>infoUnit.performanceConfirmedBy</span>: <strong>{{[statusChange400?.executingUserId] | usersNames}}</strong> | {{statusChange400.created | date:'dd.MM.yyyy HH:mm'}}
+          <ng-container *ngIf="statusChange300?.created">
+            <span translate>infoUnit.registrationCheckedBy</span>: <strong>{{[statusChange300?.executingUserId] | usersNames}}</strong> | {{statusChange300?.created | date:'dd.MM.yyyy HH:mm'}}
+            <br>
+          </ng-container>
+          <ng-container *ngIf="_infoUnit.status >= 400 && statusChange400?.created">
+            <span translate>infoUnit.performanceConfirmedBy</span>: <strong>{{[statusChange400?.executingUserId] | usersNames}}</strong> | {{statusChange400?.created | date:'dd.MM.yyyy HH:mm'}}
           </ng-container>
         </div>
         <button mat-raised-button *ngIf="_infoUnit.status < 300" (click)="proceed(300)" color="primary" [disabled]="_infoUnit.status < 200">

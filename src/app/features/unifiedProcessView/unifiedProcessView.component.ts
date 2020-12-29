@@ -78,8 +78,13 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       .pipe(untilDestroyed(this))
       .subscribe((infoUnits: InformationUnit[]) => {
         this.informationUnits = infoUnits.sort((a: any, b: any) => a.paused - b.paused);
+        // Set selectedInfoUnit to first one infoUnit if there are infoUnits and no selectedInfoUnit
         if (this.informationUnits.length && !this.selectedInfoUnit) {
           this.store.dispatch(actions.selectInformationUnit({id: this.paramInfoUnitId || this.informationUnits[0].id}));
+        }
+        // Set selectedInfoUnit to null if no infoUnits and there is selectedInfoUnit
+        if (!this.informationUnits.length && this.selectedInfoUnit) {
+          this.store.dispatch(actions.selectInformationUnit({id: null}));
         }
       });
 
@@ -231,8 +236,15 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   deleteInfoUnits(infoUnits) {
     this.confirmDialogService
       .afterConfirm('views.dialogues.deleteInfoUnits', () => this.infoUnitService.deleteInfoUnits(infoUnits))
-      .subscribe(
-        () => this.notificationService.open('views.notifications.infoUnitDeleteSuccess'),
+      .subscribe(() => {
+          // Set selectedInfoUnit to null if no infoUnits and set to first one infoUnit otherwise
+          if (!this.informationUnits.length) {
+            this.store.dispatch(actions.selectInformationUnit({id: null}));
+          } else {
+            this.store.dispatch(actions.selectInformationUnit({id: this.informationUnits[0].id}));
+          }
+          return this.notificationService.open('views.notifications.infoUnitDeleteSuccess');
+        },
         error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
       );
   }

@@ -3,10 +3,10 @@
     <div class="column-head flex-h-center">
       <div class="jumbotron text-center">
         <ng-container *ngIf="isBumped$ | async; else uploadText" class="text-center">
-          <a href><span translate>views.infoUnit.contactNewClerk</span></a>
+          <a href><span translate>infoUnit.contactNewClerk</span></a>
         </ng-container>
         <ng-template #uploadText>
-          <span translate>views.infoUnit.uploadText</span>
+          <span translate>infoUnit.uploadText</span>
           <do-file-upload-container [disabled]="!(canUpload$ | async)" [hasDropzone]="true"></do-file-upload-container>
         </ng-template>
       </div>
@@ -76,12 +76,12 @@
       <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">
         <h5>
           <ng-container *ngIf="isBumped$ | async; else selectText" class="text-center">
-          <a href><span translate>views.infoUnit.contactNewClerk</span></a>
+          <a href><span translate>infoUnit.contactNewClerk</span></a>
         </ng-container>
           <ng-template #selectText>
-            <span translate>views.infoUnit.selectAnEntryFromTheTable</span>
+            <span translate>infoUnit.selectAnEntryFromTheTable</span>
             <br>
-            <span translate>views.infoUnit.toEditTheCorrespondingDoc</span>
+            <span translate>infoUnit.toEditTheCorrespondingDoc</span>
           </ng-template>
         </h5>
       </div>

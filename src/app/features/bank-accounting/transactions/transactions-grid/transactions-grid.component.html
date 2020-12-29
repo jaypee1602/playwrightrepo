@@ -28,6 +28,14 @@
     <td mat-cell *matCellDef="let element"> {{element?.counterpart?.name}} </td>
   </ng-container>
 
+  <!-- Bank Column -->
+  <ng-container matColumnDef="bankAccountName">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+      <span translate>views.transactions.bankAccountName</span>
+    </th>
+    <td mat-cell *matCellDef="let element"> {{element?.account?.name}} </td>
+  </ng-container>
+
   <!-- Purpose Column -->
   <ng-container matColumnDef="purpose">
     <th mat-header-cell *matHeaderCellDef mat-sort-header>
