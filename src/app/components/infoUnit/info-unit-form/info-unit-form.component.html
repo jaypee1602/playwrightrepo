@@ -286,10 +286,12 @@
       </do-details-registration-form>
       <div class="proceed-buttons" *ngIf="hasValidateRights">
         <div class="status-changes" *ngIf="_infoUnit.status >= 300">
-          <span translate>infoUnit.registrationCheckedBy</span>: <strong>{{[statusChange300?.executingUserId] | usersNames}}</strong> | {{statusChange300.created | date:'dd.MM.yyyy HH:mm'}}
-          <br>
-          <ng-container *ngIf="_infoUnit.status >= 400">
-            <span translate>infoUnit.performanceConfirmedBy</span>: <strong>{{[statusChange400?.executingUserId] | usersNames}}</strong> | {{statusChange400.created | date:'dd.MM.yyyy HH:mm'}}
+          <ng-container *ngIf="statusChange300?.created">
+            <span translate>infoUnit.registrationCheckedBy</span>: <strong>{{[statusChange300?.executingUserId] | usersNames}}</strong> | {{statusChange300?.created | date:'dd.MM.yyyy HH:mm'}}
+            <br>
+          </ng-container>
+          <ng-container *ngIf="_infoUnit.status >= 400 && statusChange400?.created">
+            <span translate>infoUnit.performanceConfirmedBy</span>: <strong>{{[statusChange400?.executingUserId] | usersNames}}</strong> | {{statusChange400?.created | date:'dd.MM.yyyy HH:mm'}}
           </ng-container>
         </div>
         <button mat-raised-button *ngIf="_infoUnit.status < 300" (click)="proceed(300)" color="primary" [disabled]="_infoUnit.status < 200">

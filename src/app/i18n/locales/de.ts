@@ -260,7 +260,7 @@ export const de = {
       deletePartner: 'Wollen Sie den Vertragspartner wirklich löschen?',
       deleteRefObject: 'Wollen Sie das Bezugsobjekte wirklich löschen?',
       deleteUser: 'Wollen Sie den Nutzer wirklich löschen?',
-      deleteUserWithLink: 'De you really want to delete the user with',
+      deleteUserWithLink: 'Do you really want to delete the user with',
       deleteUserLinkText: 'processing information units',
     },
     exportJournalEntry: {
