@@ -1,7 +1,7 @@
+import { SharedTestModule } from './../../shared/shared.module';
 import {FileUploadContainer} from './file-upload.container';
 import { MatDialogModule } from '@angular/material';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {ButtonModule} from '@app/components/button/button.module';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {HttpClientModule} from '@angular/common/http';
@@ -11,8 +11,8 @@ describe('FileUploadContainer', () => {
     component: FileUploadContainer,
     imports: [
       StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      SharedTestModule.forRoot(),
       MatDialogModule,
-      ButtonModule,
       HttpClientModule
     ],
   });

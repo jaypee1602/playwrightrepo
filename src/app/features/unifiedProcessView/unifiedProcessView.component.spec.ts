@@ -4,7 +4,6 @@ import {UnifiedProcessViewComponent} from './unifiedProcessView.component';
 import {InfoUnitGridModule} from '@app/components/infoUnit/info-unit-grid/info-unit-grid.module';
 import {InfoUnitFormModule} from '@app/components/infoUnit/info-unit-form/info-unit-form.module';
 import {InfoUnitFilePreviewModule} from '@app/components/infoUnit/info-unit-file-preview/info-unit-file-preview.module';
-import {ButtonModule} from '@app/components/button/button.module';
 import {InfoUnitForwardModule} from '@app/components/infoUnit/info-unit-forward/info-unit-forward.module';
 import {InfoUnitCommentModule} from '@app/components/infoUnit/info-unit-comment/info-unit-comment.module';
 import {StoreModule} from '@ngrx/store';
@@ -35,7 +34,6 @@ describe('UnifiedProcessViewComponent', () => {
         InfoUnitForwardModule,
         InfoUnitCommentModule,
         InfoUnitPauseModule,
-        ButtonModule,
         FileUploadModule
       ],
       providers: [{provide: APP_BASE_HREF, useValue : '/' }]

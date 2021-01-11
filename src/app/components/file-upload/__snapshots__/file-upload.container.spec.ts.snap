@@ -6,7 +6,7 @@ exports[`FileUploadContainer should match snapshot without params 1`] = `
   dialogService={[Function MatDialog]}
   hasDropzone="false"
   infoUnitService={[Function InfoUnitService]}
-  store={[Function Store]}
+  store={[Function MockStore]}
 >
   <do-button
     ng-reflect-type="note_add"
