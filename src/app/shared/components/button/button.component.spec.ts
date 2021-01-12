@@ -1,11 +1,11 @@
+import { ComponentsModule } from './../components.module';
 import {ButtonComponent} from './button.component';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import {ButtonModule} from './button.module';
 
 describe('ButtonComponent', () => {
   const createComponent = createComponentFactory({
     component: ButtonComponent,
-    imports: [ButtonModule],
+    imports: [ComponentsModule],
     declareComponent: false,
   });
 

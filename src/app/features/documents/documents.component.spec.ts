@@ -2,7 +2,6 @@ import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 import {DocumentsComponent} from './documents.component';
 import {DocumentsGridComponent} from '@app/features/documents/documents-grid/documents-grid.component';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
-import {ButtonModule} from '@app/components/button/button.module';
 import {CategoriesSelectModule} from '@app/components/categories-select/categories-select.module';
 import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
 import {FilePreviewModule} from '@app/components/file-preview/file-preview.module';
@@ -22,7 +21,6 @@ describe('DocumentsComponent', () => {
       imports: [
         SharedTestModule.forRoot(),
         RefObjectSelectModule,
-        ButtonModule,
         CategoriesSelectModule,
         PartnersSelectModule,
         UsersSelectModule,

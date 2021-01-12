@@ -8,7 +8,6 @@ import * as fromStore from '@app/core/store';
 import {HttpClientModule} from '@angular/common/http';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {InfoUnitForwardContainer} from '@app/components/infoUnit/info-unit-forward/info-unit-forward.container';
-import {ButtonModule} from '@app/components/button/button.module';
 import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
 import {UsersSelectModule} from '@app/components/users-select/users-select.module';
 import {generateMockInfoUnit} from '@app/core/models';
@@ -18,7 +17,6 @@ describe('InfoUnitForwardContainer', () => {
   const createComponent = createComponentFactory({
     component: InfoUnitForwardContainer,
     imports: [
-      ButtonModule,
       TextareaFieldModule,
       UsersSelectModule,
       SharedTestModule.forRoot(),
