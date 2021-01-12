@@ -16,7 +16,7 @@ export class TransactionsWidgetComponent implements OnInit {
 
   transactions: Transaction[] = [];
   isLoading = false;
-  isPayments = true;
+  isPayments = false;
   paging$: Observable<Paging>;
 
 

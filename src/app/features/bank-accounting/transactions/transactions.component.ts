@@ -26,7 +26,7 @@ export class TransactionsComponent implements OnInit {
   paymentId: number;
   refObjectId: number;
   currency: string;
-  isPayments = true;
+  isPayments = false;
   selectedPaymentValue: PaymentAccountObj | '';
   selectedRefObjectId: string;
   filterTransactionsValues: FilterValues;
