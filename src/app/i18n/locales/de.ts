@@ -60,7 +60,7 @@ export const de = {
     processingUsers: 'Processing users',
     detailsRecording: 'Detailerfassung',
     scheduledPayment: 'Scheduled payment',
-    bankDate: 'Bankdaten',
+    bankData: 'Bankdaten',
     registrationChecked: 'Erfassung geprüft',
     registrationCheckedBy: 'Erfassung geprüft von',
     performanceConfirmedBy: 'Leistung bestätigt von',

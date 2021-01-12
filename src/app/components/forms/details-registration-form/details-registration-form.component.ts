@@ -53,7 +53,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
               netto: initSumm.netto + netto,
               ust: initSumm.ust + ust
             };
-            this.onChangeNetto.emit(summ.netto);
+            this.onChangeTotalAmount.emit(summ.netto + summ.ust);
             return summ;
           }, {netto: 0, ust: 0});
         });
@@ -128,7 +128,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
   }
 
   @Output() onDeleteJournalEntry = new EventEmitter<number>();
-  @Output() onChangeNetto = new EventEmitter<number>();
+  @Output() onChangeTotalAmount = new EventEmitter<number>();
   @Output() onFocusOut = new EventEmitter();
 
   constructor(
