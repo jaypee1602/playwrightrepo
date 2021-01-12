@@ -1,17 +1,12 @@
+import { SharedTestModule } from './../../shared/shared.module';
 import {CardViewComponent} from './card-view.component';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {By} from '@angular/platform-browser';
-import {CommonModule} from '@angular/common';
-import {MatCardModule} from '@angular/material';
-import {ButtonModule} from '@app/components/button/button.module';
 
 describe('CardViewComponent', () => {
   const createComponent = createComponentFactory({
     component: CardViewComponent,
     imports: [
-      CommonModule,
-      MatCardModule,
-      ButtonModule,
+      SharedTestModule.forRoot()
     ],
   });
 

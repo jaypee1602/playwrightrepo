@@ -1,6 +1,5 @@
 import { SharedTestModule } from './../../../shared/shared.module';
 import { MAT_SNACK_BAR_DATA, MatSnackBar } from '@angular/material';
-import {ButtonModule} from '@app/components/button/button.module';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
@@ -16,7 +15,6 @@ describe('InfoUnitPauseContainer', () => {
     imports: [
       HttpClientModule,
       TextareaFieldModule,
-      ButtonModule,
       SharedTestModule.forRoot(),
       TranslateModule.forRoot(),
       StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),

@@ -1,6 +1,5 @@
 import {NgModule} from '@angular/core';
 import {RefObjectsComponent} from './refObjects.components';
-import {ButtonModule} from '@app/components/button/button.module';
 import {NgxGraphModule} from '@swimlane/ngx-graph';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {ChartComponent} from './chart/chart.component';
@@ -13,7 +12,6 @@ import { SharedModule } from '@app/shared/shared.module';
   ],
   imports: [
     SharedModule,
-    ButtonModule,
     NgxGraphModule,
     CardViewModule,
   ],

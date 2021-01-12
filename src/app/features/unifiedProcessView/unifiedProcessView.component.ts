@@ -81,6 +81,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         // Set selectedInfoUnit to first one infoUnit if there are infoUnits and no selectedInfoUnit
         if (this.informationUnits.length && !this.selectedInfoUnit) {
           this.store.dispatch(actions.selectInformationUnit({id: this.paramInfoUnitId || this.informationUnits[0].id}));
+          if (!this.paramInfoUnitId) {
+            this.selectedInfoUnit = this.informationUnits[0];
+          }
         }
         // Set selectedInfoUnit to null if no infoUnits and there is selectedInfoUnit
         if (!this.informationUnits.length && this.selectedInfoUnit) {

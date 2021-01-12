@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { ScheduleGridComponent } from './schedule-grid.component';
-import { ButtonModule } from '@app/components/button/button.module';
 import { DetailsRegistrationFormModule } from '@app/components/forms/details-registration-form/details-registration-form.module';
 import { JournalEntryEditableModule } from '@app/components/journal-entry-editable/journal-entry-editable.module';
 import { SharedModule } from '@app/shared/shared.module';
@@ -15,8 +14,7 @@ import { SharedModule } from '@app/shared/shared.module';
     SharedModule,
     BrowserAnimationsModule,
     DetailsRegistrationFormModule,
-    JournalEntryEditableModule,
-    ButtonModule
+    JournalEntryEditableModule
   ],
   exports: [
     ScheduleGridComponent

@@ -1,3 +1,33 @@
+## v0.7.3
+
+- Fixed importing bank when token is expired
+- Fixed hiding for ‘Save’ button on the ‘Partner’ panel
+- Disable controls buttons for exported JE
+- Changed ‘Detailerfassung’ grid layout
+- Removed unused models properties
+- Customize the keycloak theme
+- Fixed pasting and dropping numbers with comma into inputs
+- Replaced accountNumber for creditor and debtor total amounts
+- Added possibility to manage multi tenancy
+- Displayed importing bank notification
+- Added user creation with cloning user rights
+- Disabled Redux DevTools for production
+- Change navigation buttons tag (from button to link)
+- Refactored guards importing
+- Made scheduled payment title on the UPV not so wide
+- Refactor documents summary (added scheduled payments summary, hide titles when no appropriate content, fix tooltip length for JE)
+- Added bank account name to the payment transactions table
+- Cleared content from previous selected `InfoUnit`
+- Button module moved to shared
+- Texts are replaced by i18n keys added for all templates
+- i18n translations are added for dialogues and notifications
+- Created / selected partner is filter out from accounts list
+- Exported `journalEntries` list is displayed before exporting
+- Export containers naming changed
+- Schedule payments dates fixed
+- Booking accounts display fixed to support API changes
+
+
 ## v0.7.2
 
 - Bank panel changes
