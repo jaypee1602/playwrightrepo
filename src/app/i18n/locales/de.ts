@@ -108,7 +108,6 @@ export const de = {
       preRegistration: 'Vorerfassung',
       detailsRecording: 'Detailerfassung',
       transactions: 'Bankbewegungen',
-      forImportingBank: 'for importing bank!',
       purpose: 'Verweis',
     },
     costCenter: {
@@ -145,9 +144,9 @@ export const de = {
     },
     transactions: {
       purpose: 'Verweis',
-      goTo: 'Go to the',
+      goTo: 'Please go to the',
       paymentMethodsPage: 'payment methods page',
-      forChoosingPaymentAccounts: 'for choosing payment accounts!',
+      toImportBank: 'to import bank!',
       bankAccountName: 'Kontenname'
     },
     payInfoUnit: {

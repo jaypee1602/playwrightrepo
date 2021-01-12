@@ -6,7 +6,7 @@
       [selectedValue]="selectedPaymentValue"
       (onSelectPaymentAccount)="onSelectPaymentAccount($event)">
     </do-payment-method-select-container>
-      <span translate>labels.or</span>
+    <span translate>labels.or</span>
     <do-ref-object-select-container
       class="inline-select select-margin"
       (onSelectRefObject)="onSelectRefObject($event)"
@@ -31,6 +31,8 @@
   </div>
   <mat-spinner *ngIf="isLoading" [diameter]="40" class="centered-spinner"></mat-spinner>
 </ng-container>
-<div *ngIf="!isPayments">
-  <span translate>views.transactions.goTo</span> <a routerLink="/settings/payment-methods" class="link"><span translate>views.transactions.paymentMethodsPage</span></a> <span translate>views.transactions.forChoosingPaymentAccounts</span>
+<div *ngIf="!isPayments && !isLoading">
+  <span translate>views.transactions.goTo&ensp;</span>
+  <a routerLink="/settings/payment-methods" class="link"><span translate>views.transactions.paymentMethodsPage</span></a>
+  <span translate>&ensp;views.transactions.toImportBank</span>
 </div>

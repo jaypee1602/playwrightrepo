@@ -13,7 +13,7 @@ import {Subject} from 'rxjs';
 export class TransactionsGridComponent implements OnInit {
 
   dataSource: any;
-  displayedColumns = ['name', 'purpose', 'bankAccountName', 'date', 'amount', 'assign'];
+  displayedColumns = ['name', 'purpose', 'bankAccountName', 'valueDate', 'amount', 'assign'];
   selection = new SelectionModel<any>(true, []);
   _isSelection = false;
   _isDeletable = false;
@@ -76,14 +76,14 @@ export class TransactionsGridComponent implements OnInit {
   @Input() set isSelection(isSelection: boolean) {
     if (isSelection) {
       this._isSelection = true;
-      this.displayedColumns = ['select', 'name', 'purpose', 'date', 'amount', 'assign'];
+      this.displayedColumns = ['select', 'name', 'purpose', 'valueDate', 'amount', 'assign'];
     }
   }
 
   @Input() set isDeletable(isDeletable: boolean) {
     if (isDeletable) {
       this._isDeletable = true;
-      this.displayedColumns = ['name', 'purpose', 'date', 'amount', 'assign', 'deleteColumn' ];
+      this.displayedColumns = ['name', 'purpose', 'valueDate', 'amount', 'assign', 'deleteColumn' ];
     }
   }
 
