@@ -47,7 +47,7 @@ export class InfoUnitFormComponent implements OnInit {
   cost2: CostCenter = null;
   isPartnerNameExist = false;
   paymentMethod: PaymentAccount | CashBook;
-  totalNetto: number | null;
+  totalAmount: number | null;
   isBookingIds = false;
   isPaid = false;
   isInScheduledPaymentMode = false;
@@ -92,7 +92,7 @@ export class InfoUnitFormComponent implements OnInit {
       this.handleUserRights(this._infoUnit.refObjectId, this._infoUnit.category);
       this.updateForm(infoUnits[0]);
       this.checkInfoUnitStatus(infoUnits[0].status);
-      this.totalNetto = null;
+      this.totalAmount = null;
       this.isBookingIds = !!infoUnits[0].accounting.bookingIds.length;
       this.isPaid = this._infoUnit.paid && !!this._infoUnit.paymentAccountId;
       this.isJournalEntries = false;
@@ -644,11 +644,11 @@ export class InfoUnitFormComponent implements OnInit {
     this.cost2 = null;
   }
 
-  getTotalNetto(netto) {
-    if (netto === 0) {
+  getTotalAmount(amount) {
+    if (amount === 0) {
       return;
     }
-    this.totalNetto = netto;
+    this.totalAmount = amount;
   }
 
   onFocusOutPreRegistration() {
