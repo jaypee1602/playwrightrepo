@@ -22,7 +22,7 @@ import {
   getInfoUnitsByStatusRange
 } from '@app/core/entities';
 import {canUpload} from '@app/core/store/user';
-import {InformationUnit, JournalEntry, RefObject, CostCenter, Account, AccountType} from '@app/core/models';
+import {InformationUnit, JournalEntry, RefObject, CostCenter, Account, AccountType, RightsToStatus} from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -74,7 +74,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute
   ) {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
-    store.select(getInfoUnitsByStatusRange, {min: 0, max: 499})
+    store.select(getInfoUnitsByStatusRange, {min: 0, max: RightsToStatus.INFO_UNIT_APPROVE_PAYMENT})
       .pipe(untilDestroyed(this))
       .subscribe((infoUnits: InformationUnit[]) => {
         this.informationUnits = infoUnits.sort((a: any, b: any) => a.paused - b.paused);

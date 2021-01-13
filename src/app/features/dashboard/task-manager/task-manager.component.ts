@@ -3,7 +3,7 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable} from 'rxjs';
 import {EntityActions, getInfoUnitsIsLoading, getInfoUnitsByStatusRange} from '@app/core/entities';
-import {InformationUnit} from '@app/core/models';
+import {InformationUnit, RightsToStatus} from '@app/core/models';
 import {routesList, TASK_STATUSES} from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -31,7 +31,7 @@ export class TaskManagerComponent implements OnInit {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
     this.isLoading$ = this.store.select(getInfoUnitsIsLoading);
 
-    this.store.select(getInfoUnitsByStatusRange, {min: 0, max: 499})
+    this.store.select(getInfoUnitsByStatusRange, {min: 0, max: RightsToStatus.INFO_UNIT_APPROVE_PAYMENT})
       .pipe(untilDestroyed(this))
       .subscribe((infoUnits: InformationUnit[]) => {
         if (infoUnits && infoUnits.length) {
