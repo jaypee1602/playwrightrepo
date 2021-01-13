@@ -9,7 +9,8 @@ export enum WIDGET_NAME {
   openPositions = 'openPositions',
   guv = 'guv',
   transactionsWidget = 'transactionsWidget',
-  liquidity = 'liquidity'
+  liquidity = 'liquidity',
+  bankBalance = 'bankBalance'
 }
 
 export const WIDGETS_LIST = [

@@ -98,7 +98,7 @@ export const de = {
       guv: 'GuV',
       liquidity: 'Liquidität',
       openPositions: 'Offene Posten',
-      requirements: 'Forderungen',
+      demands: 'Forderbungen',
       liabilities: 'Verbindlichkeiten',
       organigram: 'Organigramm',
       overview: 'Übersicht',
