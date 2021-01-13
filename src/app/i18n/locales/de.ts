@@ -352,7 +352,7 @@ export const de = {
     createdBy: 'Creator',
     status: 'Status',
     currency: 'Währung',
-    currencyShirt: 'Wkz',
+    currencyShort: 'Wkz',
     debt: 'Soll',
     credit: 'Haben',
     journalEntryId: 'Buchungsnummer',
