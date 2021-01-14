@@ -11,7 +11,7 @@ import {getUserRights} from '@app/core/store/user';
 import * as UserActions from '@app/core/store/user/user.actions';
 import Debounce from 'debounce-decorator';
 import {distinctUntilChanged} from 'rxjs/operators';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 
 @UntilDestroy()
 @Component({
@@ -102,14 +102,18 @@ export class RefObjectsComponent implements OnInit {
       lastName: item.lastName,
       name: item.name,
       parentIds: item.parentIds,
-      childrenIds: item.childrenIds
+      childrenIds: item.childrenIds,
+      consultantNumber: item.consultantNumber,
+      clientNumber: item.clientNumber,
     }));
     const currNew = curr.map(item => ({
       firstName: item.firstName,
       lastName: item.lastName,
       name: item.name,
       parentIds: item.parentIds,
-      childrenIds: item.childrenIds
+      childrenIds: item.childrenIds,
+      consultantNumber: item.consultantNumber,
+      clientNumber: item.clientNumber,
     }));
     return JSON.stringify(newPrev) === JSON.stringify(currNew);
   }
@@ -134,6 +138,8 @@ export class RefObjectsComponent implements OnInit {
       firstName: [null],
       lastName: [null],
       name: [null, Validators.required],
+      consultantNumber: [null, [Validators.min(1001), Validators.max(9999)]],
+      clientNumber: [null, [Validators.min(10), Validators.max(9999)]],
       parentIds: [[]],
       childrenIds: [[]],
       bookingIds: [[]],

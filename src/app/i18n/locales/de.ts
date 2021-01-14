@@ -139,6 +139,8 @@ export const de = {
       nodeType: 'Node Type',
       parents: 'Parents',
       refSystem: 'Bezugssystem',
+      consultantNumber: 'Consultant Number',
+      clientNumber: 'Client Number',
     },
     manualBooking: {
       manualBooking: 'Manuelle Buchung',
@@ -306,6 +308,11 @@ export const de = {
       refObject: 'Bezug',
       users: 'Users',
       purpose: 'Purpose',
+    },
+    documents: {
+      paid: 'Als beglichen erfasst',
+      notPaid: 'nicht bezahlt',
+      notPaidMore600Status: 'Beglichen',
     }
   },
   actions: {
