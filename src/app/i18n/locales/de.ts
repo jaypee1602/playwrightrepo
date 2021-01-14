@@ -155,6 +155,7 @@ export const de = {
       confirmingPapers: 'Belege',
       noPaymentAccounts: 'Please import bank to display payment accounts!',
       noInfoUnitsWithRequiredStatus: 'No information units with the required status',
+      bankAccountsList: 'Bankverbindungen',
     },
     payment: {
       type: 'Type',
