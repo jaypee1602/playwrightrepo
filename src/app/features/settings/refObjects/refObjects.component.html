@@ -71,6 +71,25 @@
                   </mat-option>
                 </mat-select>
               </mat-form-field>
+
+              <div class="row">
+                <div class="col-sm-6">
+                  <mat-form-field class="full-width-field">
+                    <input matInput
+                           type="number"
+                           placeholder="{{('views.refObject.consultantNumber' | translate)}}"
+                           [value]="refObject.controls.consultantNumber.value || ''" formControlName="consultantNumber">
+                  </mat-form-field>
+                </div>
+                <div class="col-sm-6">
+                  <mat-form-field class="full-width-field">
+                    <input matInput
+                           type="number"
+                           placeholder="{{('views.refObject.clientNumber' | translate)}}"
+                           [value]="refObject.controls.clientNumber.value || ''" formControlName="clientNumber">
+                  </mat-form-field>
+                </div>
+              </div>
             </div>
           </div>
           <div class="panel-control-btn">
