@@ -26,7 +26,8 @@
       <mat-icon>category</mat-icon>{{infoUnit?.category | categoryName}}
     </div>
     <div class="summary-item" matTooltip="{{('labels.Paid' | translate)}}">
-      <mat-icon>money</mat-icon>{{infoUnit?.paid ? ('labels.paid' | translate) : ('labels.notPaid' | translate)}}
+      <mat-icon>money</mat-icon>
+      {{infoUnit?.paid ? ('views.documents.paid' | translate) : infoUnit?.status >= 600 ? ('views.documents.notPaidMore600Status' | translate) : ('views.documents.notPaid' | translate)}}
     </div>
   </div>
 

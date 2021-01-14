@@ -303,6 +303,11 @@ export const de = {
       refObject: 'Bezug',
       users: 'Users',
       purpose: 'Purpose',
+    },
+    documents: {
+      paid: 'Als beglichen erfasst',
+      notPaid: 'nicht bezahlt',
+      notPaidMore600Status: 'Beglichen',
     }
   },
   actions: {
