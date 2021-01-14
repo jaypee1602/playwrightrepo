@@ -138,6 +138,8 @@ export const de = {
       nodeType: 'Node Type',
       parents: 'Parents',
       refSystem: 'Bezugssystem',
+      consultantNumber: 'Consultant Number',
+      clientNumber: 'Client Number',
     },
     manualBooking: {
       manualBooking: 'Manuelle Buchung',
