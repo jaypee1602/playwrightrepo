@@ -65,6 +65,7 @@ export const de = {
     registrationCheckedBy: 'Erfassung geprüft von',
     performanceConfirmedBy: 'Leistung bestätigt von',
     performanceConfirmation: 'Leistungsbestätigung',
+    paymentAccount: 'Payment account',
   },
   labels: {
     none: 'keine',
@@ -293,6 +294,7 @@ export const de = {
       creditor: 'Kreditoren',
       debtor: 'Debitoren',
       selectExistingPartner: 'Bestehenden Partner auswählen',
+      iban: 'IBAN',
     },
     infoUnitGrid: {
       status: 'Status',
