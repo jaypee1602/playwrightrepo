@@ -304,7 +304,7 @@
     </ng-container>
   </mat-expansion-panel>
 
-  <mat-expansion-panel *ngIf="hasPayRights && !isMultipleForm && !isPaid" [hideToggle]="true" class="panel-no-toggle">
+  <mat-expansion-panel *ngIf="hasPayRights && !isMultipleForm" [hideToggle]="true" class="panel-no-toggle">
     <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="48px" expandedHeight="48px">
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5 translate>infoUnit.bankData</h5>
@@ -312,10 +312,11 @@
           <div>
             <span translate>journalEntry.amount</span>: {{totalAmount | customcurrency: formAccounting.controls.currency.value}}
           </div>
-          <div>IBAN: {{formPartner.controls.preferredIban.value}}</div>
+          <div *ngIf="!isPaid"><span translate>views.partner.iban</span>: {{formPartner.controls.preferredIban.value}}</div>
+          <div *ngIf="isPaid"><span translate>infoUnit.paymentAccount</span>: {{paymentAccountObj | paymentAccountName | async}}</div>
         </div>
         <button
-          *ngIf="hasApprovePaymentsRights"
+          *ngIf="hasApprovePaymentsRights && !isPaid"
           mat-raised-button
           color="primary"
           (click)="proceed(500)"

@@ -47,6 +47,10 @@
   cursor: default;
 }
 
+.mat-expansion-panel-header:not([aria-disabled=true]) {
+  cursor: default;
+}
+
 .panel-header-inner {
   display: flex;
   flex-direction: column;

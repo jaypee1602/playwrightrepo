@@ -10,6 +10,7 @@ import {CostCenterNamePipe} from './cost-center-name.pipe';
 import {StatusIconNamePipe} from './status-icon-name.pipe';
 import {PartnerPanelNamePipe} from './partner-panel-name.pipe';
 import {AccountNumberPipe} from './account-number.pipe';
+import {PaymentAccountNamePipe} from './payment-number-name.pipe';
 
 @NgModule({
   declarations: [
@@ -23,7 +24,8 @@ import {AccountNumberPipe} from './account-number.pipe';
     CostCenterNamePipe,
     StatusIconNamePipe,
     PartnerPanelNamePipe,
-    AccountNumberPipe
+    AccountNumberPipe,
+    PaymentAccountNamePipe
   ],
   exports: [
     CustomCurrencyPipe,
@@ -36,7 +38,8 @@ import {AccountNumberPipe} from './account-number.pipe';
     CostCenterNamePipe,
     StatusIconNamePipe,
     PartnerPanelNamePipe,
-    AccountNumberPipe
+    AccountNumberPipe,
+    PaymentAccountNamePipe
   ]
 })
 export class PipesModule { }
