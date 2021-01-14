@@ -1,3 +1,19 @@
+## v0.7.4
+
+- Fixed UPV “ERROR TypeError: n.statusChange300 is undefined” error which breaks the UI
+- Display an account number on the ‘bookings review’ page
+- Fixed UStVA displaying on the ‘bookings review’ page
+- Refactored transactions layout and fixed bank transactions date sorting
+- Filtered infoUnits with status 600 from ‘pay-info-unit’ page
+- Implement ‘Offene Posten’ widget
+- Revamp “bank panel” in the UPV
+- Fixed wrong translation string used in payments
+- Added possibility to change the BuHa review's year
+- Export date is replaced with semantic for export container table
+- Added `consultantNumber` and `clientNumber` fields to `refObject` creation/editing
+- Changed paid text for documents summary
+
+
 ## v0.7.3
 
 - Fixed importing bank when token is expired
