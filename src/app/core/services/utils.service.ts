@@ -120,6 +120,22 @@ export class UtilsService {
   }
 
   /**
+   * Converts a date to number year representation format
+   * @param date - Date object
+   */
+  dateToYearAsNumber(date: Date): number {
+    return Number.parseInt(moment(date).format('YYYY'), 10);
+  }
+
+  /**
+   * Converts a year number to date
+   * @param date - Date object
+   */
+  yearNumberToDate(year: number): Date {
+    return moment(year, 'YYYY').toDate();
+  }
+
+  /**
    * Converts a date to 'YYY-MM-DDTHH:mm:ssZ' format
    * @param dateString - ISO date string
    */
@@ -209,8 +225,8 @@ export class UtilsService {
   /**
    * Returns Date for the beginning of the current year
    */
-  startOfYear(): Date {
-    return moment().startOf('day').startOf('year').toDate();
+  startOfYear(date?: Date): Date {
+    return (date ? moment(date) : moment()).startOf('day').startOf('year').toDate();
   }
 
   /**
@@ -219,6 +235,14 @@ export class UtilsService {
    */
   dateToEndOfMonth(date: Date): Date {
     return moment(date).endOf('month').toDate();
+  }
+
+  /**
+   * Switch date to an end of a year
+   * @param date - date Object
+   */
+  dateToEndOfYear(date: Date): Date {
+    return moment(date).endOf('year').toDate();
   }
 
   getRefObjectName(id, refObjects) {

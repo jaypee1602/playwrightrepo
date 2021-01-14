@@ -31,6 +31,12 @@ export class BuhaReviewComponent implements OnInit {
   datesList: Array<{ startDate: string; endDate: string; monthKey: string; }> = [];
   datesRange: { startDate: string; endDate: string; } = { startDate: null, endDate: null };
 
+  endDate: Date;
+  startDate: Date;
+
+  readonly currentYear = this.utilsService.dateToYearAsNumber(this.utilsService.today());
+  activeYear = this.utilsService.dateToYearAsNumber(this.utilsService.today());
+
   isLoading: boolean;
   selectedRefObjectId: number;
 
@@ -38,7 +44,9 @@ export class BuhaReviewComponent implements OnInit {
 
   constructor(
     private store: Store<State>,
-    private utilsService: UtilsService) {
+    private utilsService: UtilsService
+  ) {
+    this.calculateDatesRange();
   }
 
   ngOnInit() {
@@ -54,18 +62,15 @@ export class BuhaReviewComponent implements OnInit {
   // creates a list of dates with a first and a last days of the month
   // from beginning of a year until the current month
   createDatesList() {
-    const today = this.utilsService.today();
-    const startOfTheYear = this.utilsService.startOfYear();
-
-    this.datesRange.startDate = this.utilsService.dateToString(startOfTheYear);
-    this.datesRange.endDate = this.utilsService.dateToString(today);
+    this.datesRange.startDate = this.utilsService.dateToString(this.startDate);
+    this.datesRange.endDate = this.utilsService.dateToString(this.endDate);
 
     const ruleObject: any = {
       freq: RRule.MONTHLY,
       bymonthday: -1,
       interval: 1,
-      dtstart: startOfTheYear,
-      until: today
+      dtstart: this.startDate,
+      until: this.endDate
     };
 
     const rule = new RRule(ruleObject);
@@ -77,7 +82,7 @@ export class BuhaReviewComponent implements OnInit {
       return { startDate, endDate, monthKey };
     });
 
-    datesArray[datesArray.length - 1].endDate = this.utilsService.dateToString(today);
+    datesArray[datesArray.length - 1].endDate = this.utilsService.dateToString(this.endDate);
 
     this.datesList = datesArray;
     this.fetchTotalsForDateList();
@@ -88,6 +93,21 @@ export class BuhaReviewComponent implements OnInit {
 
     this.store.dispatch(RefObjActions.loadBookingAccountsTotals(queueObject));
     this.store.dispatch(RefObjActions.loadAccountCategories(queueObject));
+  }
+
+  private calculateDatesRange() {
+    this.startDate = this.utilsService.startOfYear(
+      this.utilsService.yearNumberToDate(this.activeYear)
+    );
+    this.endDate = this.activeYear === this.currentYear
+      ? this.utilsService.today()
+      : this.utilsService.dateToEndOfYear(this.utilsService.yearNumberToDate(this.activeYear));
+  }
+
+  changeYear(diff: number) {
+    this.activeYear = this.activeYear + diff;
+    this.calculateDatesRange();
+    this.createDatesList();
   }
 
   handleSelectRefObject(refObjectId) {

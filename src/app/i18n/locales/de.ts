@@ -60,11 +60,12 @@ export const de = {
     processingUsers: 'Processing users',
     detailsRecording: 'Detailerfassung',
     scheduledPayment: 'Scheduled payment',
-    bankDate: 'Bankdaten',
+    bankData: 'Bankdaten',
     registrationChecked: 'Erfassung geprüft',
     registrationCheckedBy: 'Erfassung geprüft von',
     performanceConfirmedBy: 'Leistung bestätigt von',
     performanceConfirmation: 'Leistungsbestätigung',
+    paymentAccount: 'Payment account',
   },
   labels: {
     none: 'keine',
@@ -98,7 +99,7 @@ export const de = {
       guv: 'GuV',
       liquidity: 'Liquidität',
       openPositions: 'Offene Posten',
-      requirements: 'Forderungen',
+      demands: 'Forderbungen',
       liabilities: 'Verbindlichkeiten',
       organigram: 'Organigramm',
       overview: 'Übersicht',
@@ -108,7 +109,6 @@ export const de = {
       preRegistration: 'Vorerfassung',
       detailsRecording: 'Detailerfassung',
       transactions: 'Bankbewegungen',
-      forImportingBank: 'for importing bank!',
       purpose: 'Verweis',
     },
     costCenter: {
@@ -145,9 +145,9 @@ export const de = {
     },
     transactions: {
       purpose: 'Verweis',
-      goTo: 'Go to the',
+      goTo: 'Please go to the',
       paymentMethodsPage: 'payment methods page',
-      forChoosingPaymentAccounts: 'for choosing payment accounts!',
+      toImportBank: 'to import bank!',
       bankAccountName: 'Kontenname'
     },
     payInfoUnit: {
@@ -155,6 +155,7 @@ export const de = {
       confirmingPapers: 'Belege',
       noPaymentAccounts: 'Please import bank to display payment accounts!',
       noInfoUnitsWithRequiredStatus: 'No information units with the required status',
+      bankAccountsList: 'Bankverbindungen',
     },
     payment: {
       type: 'Type',
@@ -294,6 +295,7 @@ export const de = {
       creditor: 'Kreditoren',
       debtor: 'Debitoren',
       selectExistingPartner: 'Bestehenden Partner auswählen',
+      iban: 'IBAN',
     },
     infoUnitGrid: {
       status: 'Status',
@@ -353,7 +355,7 @@ export const de = {
     createdBy: 'Creator',
     status: 'Status',
     currency: 'Währung',
-    currencyShirt: 'Wkz',
+    currencyShort: 'Wkz',
     debt: 'Soll',
     credit: 'Haben',
     journalEntryId: 'Buchungsnummer',

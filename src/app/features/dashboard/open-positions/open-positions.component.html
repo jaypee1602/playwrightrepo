@@ -1,18 +1,17 @@
 <do-card-view title="{{('views.dashBoard.openPositions' | translate)}}">
   <div>
     <div class="float-left">
-      <p><strong><span translate>views.dashBoard.requirements</span>: </strong>{{1200 | currency: 'EUR'}}</p>
+      <p><strong><span translate>views.dashBoard.liabilities</span>: </strong>{{creditorsTotalAmountAccounts | currency: 'EUR'}}</p>
     </div>
-
     <div class="float-right">
-      <p><strong><span translate>views.dashBoard.liabilities</span>: </strong>{{1200 | currency: 'EUR'}}</p>
+      <p><strong><span translate>views.dashBoard.demands</span>: </strong>{{debtorsTotalAmountAccounts | currency: 'EUR'}}</p>
     </div>
   </div>
 
   <canvas baseChart
-          [data]="doughnutChartData"
+          [data]="[creditorsTotalAmountAccounts, debtorsTotalAmountAccounts]"
           [labels]="doughnutChartLabels"
-          [chartType]="doughnutChartType">
+          [chartType]="'doughnut'">
   </canvas>
 </do-card-view>
 
