@@ -23,7 +23,7 @@ export class JournalEntriesGridComponent implements OnInit {
 
   @Input() set journalEntries(journalEntries: JournalEntry[]) {
     if (journalEntries) {
-      const creatorIds = journalEntries.map(entry => entry.createdBy);
+      const creatorIds = journalEntries.map(entry => entry && entry.createdBy);
       this.userService.getUsersEmailsArrayAsObservable(creatorIds)
         .pipe(take(1))
         .subscribe(

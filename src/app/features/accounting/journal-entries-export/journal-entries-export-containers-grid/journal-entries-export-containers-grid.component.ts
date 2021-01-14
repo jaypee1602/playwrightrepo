@@ -1,3 +1,4 @@
+import { JournalEntryExportService } from './../../../../core/services/journal-entry-export.service';
 import { JournalEntry, JournalEntryExportContainer, Account } from '@app/core/models';
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {MatSort, MatTableDataSource} from '@angular/material';
@@ -5,6 +6,7 @@ import {animate, state, style, transition, trigger} from '@angular/animations';
 
 interface JournalEntryExportContainerAugmented extends JournalEntryExportContainer {
   $expanded?: boolean;
+  $name?: string;
   $populatedJournalEntries?: JournalEntry[];
 }
 
@@ -32,6 +34,7 @@ export class JournalEntriesExportContainersGridComponent implements OnInit {
     if (exportContainers) {
       this._exportContainers = exportContainers;
       this.displayedColumns = ['dateExported', 'createdColumn', 'downloadColumn', 'expandColumn'];
+      this.addSemanticContainerName();
       this.populateJournalEntries();
     }
   }
@@ -51,7 +54,9 @@ export class JournalEntriesExportContainersGridComponent implements OnInit {
 
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
-  constructor() {
+  constructor(
+    private journalEntryExportService: JournalEntryExportService
+  ) {
   }
 
   ngOnInit() {
@@ -59,12 +64,27 @@ export class JournalEntriesExportContainersGridComponent implements OnInit {
 
   startDownload(container: JournalEntryExportContainerAugmented) {
     delete container.$expanded;
+    delete container.$name;
     this.download.emit(container as JournalEntryExportContainer);
   }
 
   private initTable(data = this._exportContainers) {
     this.dataSource = new MatTableDataSource<any>(data);
     this.dataSource.sort = this.sort;
+  }
+
+  private addSemanticContainerName() {
+    if (!this._exportContainers) {
+      return;
+    }
+
+    this._exportContainers = this._exportContainers
+      .map(container => {
+        return {
+          ...container,
+          $name: this.journalEntryExportService.getContainerName(container)
+        };
+      });
   }
 
   private populateJournalEntries() {

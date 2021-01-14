@@ -15,6 +15,6 @@ export class LanguageService {
   }
 
   getMonthByNumber(month: number) {
-    return this.translate.instant(`month.${month}`);
+    return this.translate.instant(`months.${month}`);
   }
 }

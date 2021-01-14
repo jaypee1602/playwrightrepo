@@ -13,7 +13,7 @@
     <th mat-header-cell *matHeaderCellDef mat-sort-header>
       <span translate>views.exportJournalEntry.exportedMonth</span>
     </th>
-    <td mat-cell *matCellDef="let container"> {{container?.dateExported}} </td>
+    <td mat-cell *matCellDef="let container"> {{container?.$name}} </td>
   </ng-container>
 
   <!-- Download Column -->
