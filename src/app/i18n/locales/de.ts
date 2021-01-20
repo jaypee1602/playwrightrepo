@@ -65,7 +65,7 @@ export const de = {
     registrationCheckedBy: 'Erfassung geprüft von',
     performanceConfirmedBy: 'Leistung bestätigt von',
     performanceConfirmation: 'Leistungsbestätigung',
-    paymentAccount: 'Payment account',
+    paymentAccount: 'Gezahlt mit',
   },
   labels: {
     none: 'keine',
@@ -83,7 +83,9 @@ export const de = {
     summary: 'Summary',
     Paid: 'Bezahlt',
     paid: 'bezahlt',
-    notPaid: 'nicht bezahlt',
+    notPaid: 'Nicht bezahlt',
+    paidSummary: 'Als beglichen erfasst',
+    notPaidMore600Status: 'Beglichen',
     myDocuments: 'Meine Dokumente',
     document: 'Dokument',
     documentPlural: 'Dokumente',
@@ -309,11 +311,6 @@ export const de = {
       users: 'Users',
       purpose: 'Purpose',
     },
-    documents: {
-      paid: 'Als beglichen erfasst',
-      notPaid: 'nicht bezahlt',
-      notPaidMore600Status: 'Beglichen',
-    }
   },
   actions: {
     create: 'Erstellen',
