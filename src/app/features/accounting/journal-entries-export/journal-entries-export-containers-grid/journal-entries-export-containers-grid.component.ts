@@ -64,7 +64,6 @@ export class JournalEntriesExportContainersGridComponent implements OnInit {
 
   startDownload(container: JournalEntryExportContainerAugmented) {
     delete container.$expanded;
-    delete container.$name;
     this.download.emit(container as JournalEntryExportContainer);
   }
 

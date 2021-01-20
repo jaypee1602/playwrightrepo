@@ -4,7 +4,6 @@ import { LanguageService } from '../../shared/services/language/language.service
 import { BehaviorSubject, Observable } from 'rxjs';
 
 import { Injectable } from '@angular/core';
-import { UtilsService } from '../services/utils.service';
 
 import { JournalEntryExportContainer } from '../../core/models';
 import { getJournalEntriesExportContainersIsLoading, getJournalEntriesExportContainers } from '../../core/entities';
@@ -19,7 +18,6 @@ export class JournalEntryExportService {
   isLoading$: Observable<boolean> = null;
 
   constructor(
-    private utilsService: UtilsService,
     private languageService: LanguageService,
     private store: Store<State>
   ) {
@@ -35,8 +33,7 @@ export class JournalEntryExportService {
     return `${monthName}_${container.index}`;
   }
 
-  export(date: Date, refObjectId) {
-    const yearMonth = this.utilsService.dateToStringOfYearAndMonth(date);
+  export(yearMonth: string, refObjectId) {
     this.store.dispatch(JournalEntriesActions.CreateNewExportContainer({refObjectId, yearMonth}));
   }
 

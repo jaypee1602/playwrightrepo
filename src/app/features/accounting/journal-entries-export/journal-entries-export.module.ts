@@ -1,3 +1,4 @@
+import { JournalEntriesExportReviewGridComponent } from './journal-entries-export-review-grid/journal-entries-export-review-grid.component';
 import { JournalEntriesGridModule } from '../journal-entries-grid/journalEntries-grid.component.module';
 import { JournalEntriesExportContainersGridComponent } from './journal-entries-export-containers-grid/journal-entries-export-containers-grid.component';
 import { RefObjectSelectModule } from './../../../components/ref-object-select/ref-object-select.module';
@@ -13,6 +14,10 @@ import { SharedModule } from '@app/shared/shared.module';
     RefObjectSelectModule,
     JournalEntriesGridModule
   ],
-  declarations: [JournalEntriesExportComponent, JournalEntriesExportContainersGridComponent]
+  declarations: [
+    JournalEntriesExportComponent,
+    JournalEntriesExportContainersGridComponent,
+    JournalEntriesExportReviewGridComponent,
+  ]
 })
 export class JournalEntriesExportModule { }

@@ -57,7 +57,7 @@ export class RefObjectSelectContainer implements OnInit {
       .subscribe(refObjects => {
         this._refObjects = refObjects;
         this.filterRefObjectsByType();
-        this.tryToDetectLastSelected();
+        this.tryToDetectSelected();
       });
 
     this._formGroup = this.fb.group({
@@ -66,7 +66,7 @@ export class RefObjectSelectContainer implements OnInit {
   }
 
   ngOnInit() {
-    this.tryToDetectLastSelected();
+    this.tryToDetectSelected();
   }
 
   filterRefObjectsByType() {
@@ -83,15 +83,22 @@ export class RefObjectSelectContainer implements OnInit {
     this.onSelectRefObject.emit(event);
   }
 
-  private tryToDetectLastSelected() {
-    if (this.autoSelectLastUsed && this._refObjects) {
-      const lastId: number = +this.storeService.getPersisted(this.storedRefObjectKey);
-      const lastRefObject = this._refObjects.find(refObject => refObject.id === lastId);
+  private tryToDetectSelected() {
+    // reselect persisted if i auto select mode or select provided refObject matching selectedId
+    if (this._refObjects && (this.autoSelectLastUsed || this.selectedId)) {
+      const targetId: number = this.selectedId
+        ? +this.selectedId
+        : +this.storeService.getPersisted(this.storedRefObjectKey);
+      const targetRefObject = this._refObjects.find(refObject => refObject.id === targetId);
 
-      if (lastRefObject) {
+      if (targetRefObject) {
         setTimeout(() => {
-          this.selectedId = lastRefObject.id;
-          this.onSelectRefObject.emit(lastRefObject);
+          this.selectedId = targetRefObject.id;
+          this._formGroup.patchValue({ refObjectId: targetRefObject.id});
+          // no need to emit select event if selected id already provided
+          if (!this.selectedId) {
+            this.onSelectRefObject.emit(targetRefObject);
+          }
         }, 20);
       }
     }
