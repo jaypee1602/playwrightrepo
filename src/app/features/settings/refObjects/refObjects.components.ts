@@ -12,6 +12,7 @@ import * as UserActions from '@app/core/store/user/user.actions';
 import Debounce from 'debounce-decorator';
 import {distinctUntilChanged} from 'rxjs/operators';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {CLIENT_NUMBER_PATTERN, CONSULTANT_NUMBER_PATTERN} from '@app/constants';
 
 @UntilDestroy()
 @Component({
@@ -138,8 +139,8 @@ export class RefObjectsComponent implements OnInit {
       firstName: [null],
       lastName: [null],
       name: [null, Validators.required],
-      consultantNumber: [null, [Validators.min(1001), Validators.max(9999)]],
-      clientNumber: [null, [Validators.min(10), Validators.max(9999)]],
+      consultantNumber: [null, [Validators.pattern(CONSULTANT_NUMBER_PATTERN)]],
+      clientNumber: [null, [Validators.pattern(CLIENT_NUMBER_PATTERN)]],
       parentIds: [[]],
       childrenIds: [[]],
       bookingIds: [[]],
@@ -182,7 +183,10 @@ export class RefObjectsComponent implements OnInit {
         firstName: item.firstName,
         lastName: item.lastName,
         name: item.name,
-        bookingIds: item.bookingIds
+        bookingIds: item.bookingIds,
+        // set this fields to null for hiding this value from inputs (default value 0)
+        consultantNumber: item.consultantNumber || null,
+        clientNumber: item.clientNumber || null,
       });
       this.getRefObjectGroup(index).controls.nodeType.disable();
     });
@@ -204,7 +208,16 @@ export class RefObjectsComponent implements OnInit {
   saveRefObjects() {
     this.isAction = true;
     // delete 'bookingIds' property to avoid api error 'Invalid request body. Either empty or erroneous json.'
-    this.refObjectsForSave.forEach(item => delete item.bookingIds);
+    this.refObjectsForSave.forEach(item => {
+      delete item.bookingIds;
+      // set this fields to 0 because it's default value this fields
+      if (!item.consultantNumber) {
+        item.consultantNumber = 0;
+      }
+      if (!item.clientNumber) {
+        item.clientNumber = 0;
+      }
+    });
 
     this.addMissedChildrenIds();
 
