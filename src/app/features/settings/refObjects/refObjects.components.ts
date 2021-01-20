@@ -185,8 +185,8 @@ export class RefObjectsComponent implements OnInit {
         name: item.name,
         bookingIds: item.bookingIds,
         // set this fields to null for hiding this value from inputs (default value 0)
-        consultantNumber: item.consultantNumber || null,
-        clientNumber: item.clientNumber || null,
+        consultantNumber: item.consultantNumber,
+        clientNumber: item.clientNumber,
       });
       this.getRefObjectGroup(index).controls.nodeType.disable();
     });
@@ -196,28 +196,22 @@ export class RefObjectsComponent implements OnInit {
   setValidators(nodeType, index) {
     if (nodeType === NodeTypeIds.RefPerson) {
       this.getRefObjectGroup(index).controls.firstName.setValidators([Validators.required]);
+      this.getRefObjectGroup(index).controls.lastName.setValidators([Validators.required]);
       this.getRefObjectGroup(index).controls.name.setValidators(null);
     } else {
       this.getRefObjectGroup(index).controls.firstName.setValidators(null);
+      this.getRefObjectGroup(index).controls.lastName.setValidators(null);
       this.getRefObjectGroup(index).controls.name.setValidators([Validators.required]);
     }
     this.getRefObjectGroup(index).controls.firstName.updateValueAndValidity();
+    this.getRefObjectGroup(index).controls.lastName.updateValueAndValidity();
     this.getRefObjectGroup(index).controls.name.updateValueAndValidity();
   }
 
   saveRefObjects() {
     this.isAction = true;
     // delete 'bookingIds' property to avoid api error 'Invalid request body. Either empty or erroneous json.'
-    this.refObjectsForSave.forEach(item => {
-      delete item.bookingIds;
-      // set this fields to 0 because it's default value this fields
-      if (!item.consultantNumber) {
-        item.consultantNumber = 0;
-      }
-      if (!item.clientNumber) {
-        item.clientNumber = 0;
-      }
-    });
+    this.refObjectsForSave.forEach(item => delete item.bookingIds);
 
     this.addMissedChildrenIds();
 
