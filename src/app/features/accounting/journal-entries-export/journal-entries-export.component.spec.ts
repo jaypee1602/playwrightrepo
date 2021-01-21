@@ -1,3 +1,4 @@
+import { RouterModule } from '@angular/router';
 import { JournalEntriesExportModule } from './journal-entries-export.module';
 import { JournalEntriesExportComponent } from './journal-entries-export.component';
 
@@ -15,6 +16,7 @@ describe('JournalEntriesExportComponent', () => {
       JournalEntriesExportModule,
       SharedTestModule.forRoot(),
       TranslateModule.forRoot(),
+      RouterModule.forRoot([]),
       StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
     ],
     declareComponent: false,

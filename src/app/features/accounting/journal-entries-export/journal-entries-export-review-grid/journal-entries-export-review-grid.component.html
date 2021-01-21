@@ -1,0 +1,66 @@
+<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows>
+
+  <!-- Created Column -->
+  <ng-container matColumnDef="yearMonthColumn">
+    <th mat-header-cell *matHeaderCellDef>
+      <span translate>Review month</span>
+    </th>
+    <td mat-cell *matCellDef="let review"> {{review?.$name}} </td>
+  </ng-container>
+
+  <!-- Created Column -->
+  <ng-container matColumnDef="exportedColumn">
+    <th mat-header-cell *matHeaderCellDef>
+      <span translate>Journal Entries exported</span>
+    </th>
+    <td mat-cell
+      *matCellDef="let review"
+      [ngClass]="{
+        selected: viewMode === 'exported' && yearMonth === review.yearMonth,
+        'selectable': review.exported !== 0
+      }"
+      (click)="setSelection('exported', review)"
+    > {{review?.exported}} </td>
+  </ng-container>
+
+  <!-- Exported Date Column -->
+  <ng-container matColumnDef="availableColumn">
+    <th mat-header-cell *matHeaderCellDef>
+      <span translate>Journal Entries available</span>
+    </th>
+    <td mat-cell
+      *matCellDef="let review"
+      [ngClass]="{
+        selected: viewMode === 'available' && yearMonth === review.yearMonth,
+        selectable: review.available !== 0
+      }"
+      (click)="setSelection('available', review)"
+    > {{review?.available}} </td>
+  </ng-container>
+
+  <!-- Exported Date Column -->
+  <ng-container matColumnDef="containersColumn">
+    <th mat-header-cell *matHeaderCellDef>
+      <span translate>Export containers</span>
+    </th>
+    <td mat-cell
+      *matCellDef="let review"
+      [ngClass]="{
+        selected: viewMode === 'containers' && yearMonth === review.yearMonth,
+        selectable: review.containers !== 0
+      }"
+      (click)="setSelection('containers', review)"
+    > {{review?.containers}} </td>
+  </ng-container>
+
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+  <tr mat-row *matRowDef="let costCenter; columns: displayedColumns" class="table-row"></tr>
+</table>
+<div
+  *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length"
+  class="empty-table-msg"
+  translate
+>
+  labels.noRecords
+</div>

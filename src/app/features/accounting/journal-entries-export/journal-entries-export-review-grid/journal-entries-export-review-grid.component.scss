@@ -1,0 +1,37 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  table {
+    .table-row {
+      user-select: none;
+    }
+
+    .expandible-description {
+      width: 100%;
+    }
+
+    .expandible-row td {
+      border-bottom-width: 0;
+      border-top-width: 0;
+    }
+    td, th {
+      padding-left: 2em;
+    }
+    td.selected {
+      background-color: #ddd;
+    }
+    td.selectable {
+      cursor: pointer;
+    }
+  }
+
+  tr.example-detail-row {
+    height: 0;
+  }
+
+  .expandible-detail {
+    overflow: hidden;
+    display: flex;
+  }
+}
