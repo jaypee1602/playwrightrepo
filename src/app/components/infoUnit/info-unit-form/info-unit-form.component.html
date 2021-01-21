@@ -316,7 +316,7 @@
           <div *ngIf="isPaid"><span translate>infoUnit.paymentAccount</span>: {{paymentAccountObj | paymentAccountName | async}}</div>
         </div>
         <button
-          *ngIf="hasApprovePaymentsRights && !isPaid"
+          *ngIf="hasApprovePaymentsRights"
           mat-raised-button
           color="primary"
           (click)="proceed(500)"
