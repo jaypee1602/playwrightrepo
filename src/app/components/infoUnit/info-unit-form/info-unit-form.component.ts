@@ -94,7 +94,7 @@ export class InfoUnitFormComponent implements OnInit {
       this.checkInfoUnitStatus(infoUnits[0].status);
       this.totalAmount = null;
       this.isBookingIds = !!infoUnits[0].accounting.bookingIds.length;
-      this.isPaid = this._infoUnit.paid && !!this._infoUnit.paymentAccountId;
+      this.isPaid = this._infoUnit.paid;
       this.isJournalEntries = false;
       this.handleProcessingUsers(this.users, this._infoUnit);
       this.statusChanges(this._infoUnit);
