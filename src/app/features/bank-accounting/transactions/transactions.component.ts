@@ -77,9 +77,6 @@ export class TransactionsComponent implements OnInit {
           const transactionsArrays = data.map(item => item.transactions);
           if (transactionsArrays && transactionsArrays.length) {
             this.transactions = [].concat.apply([], transactionsArrays);
-            // TODO: remove this two lines (this lines only for filtering view) when import bank API would import more that one bank
-            this.transactions[0].account.id = 2;
-            this.transactions[2].account.refObjectId = 1;
             this.store.dispatch(EntityActions.TransactionsActions.TransactionsLoadSuccess({transactions: this.transactions, paging: null}));
             if (this.paramPaymentId) {
               this.selectedPaymentValue = {type: PaymentAccountType.BANK_ACCOUNT, id: this.paramPaymentId};
