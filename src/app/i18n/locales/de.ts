@@ -334,6 +334,7 @@ export const de = {
     addNew: 'Neu hinzufügen',
     continue: 'Weiter',
     share: 'Freigeben',
+    refresh: 'Refresh',
   },
   journalEntry: {
     advanced: 'Erweitert',

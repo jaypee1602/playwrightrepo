@@ -7,13 +7,15 @@ export interface PaymentsState {
   errorMessage: any;
   banks: Bank[];
   isLoadingBankData: boolean;
+  isLoadingRefreshConnection: boolean;
 }
 
 export const initialState: PaymentsState = {
   isSearchingBanks: false,
   errorMessage: null,
   banks: [],
-  isLoadingBankData: false
+  isLoadingBankData: false,
+  isLoadingRefreshConnection: false,
 };
 
 const paymentsReducer = createReducer(
@@ -24,6 +26,9 @@ const paymentsReducer = createReducer(
   on(actions.SearchBanksFail, (state, { error }) => ({ ...state, errorMessage: error, isSearchingBanks: false })),
   on(actions.LoadBankData, state => ({ ...state, isLoadingBankData: true })),
   on(actions.LoadBankDataSuccess, actions.LoadBankDataFail, state => ({ ...state, isLoadingBankData: false })),
+  on(actions.RefreshBankConnection, state => ({ ...state, isLoadingRefreshConnection: true })),
+  on(actions.RefreshBankConnectionSuccess, state => ({ ...state, isLoadingRefreshConnection: false })),
+  on(actions.RefreshBankConnectionFail, state => ({ ...state, isLoadingRefreshConnection: false })),
 );
 
 export function reducer(state: PaymentsState, action: Action) {

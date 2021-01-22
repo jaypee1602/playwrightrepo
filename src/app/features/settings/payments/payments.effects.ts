@@ -53,6 +53,14 @@ export class PaymentsEffects {
     ])
   ));
 
+  RefreshBankConnections$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.RefreshBankConnection),
+    flatMap(({id}) => this.apiService.refreshBankConnections(id).pipe(
+      map(() => actions.RefreshBankConnectionSuccess()),
+      catchError(errorData => of(actions.RefreshBankConnectionFail({error: errorData && errorData.message ? errorData.message : errorData})))
+    )),
+  ));
+
   constructor(
     private actions$: Actions,
     private apiService: ApiService,
