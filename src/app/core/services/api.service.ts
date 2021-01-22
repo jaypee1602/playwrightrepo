@@ -451,6 +451,10 @@ export class ApiService {
     return this.http.get<any>(environment.api.banksApi + '/callback/' + id);
   }
 
+  refreshBankConnections(id) {
+    return this.http.get<any>(environment.api.banksApi + '/connection/update/' + id);
+  }
+
   searchBanks(searchText: string) {
     const params = new HttpParams().append('searchText', searchText);
     return this.http.get<{ results: Bank[] }>(environment.api.banksApi + '/search', {params}).pipe(
