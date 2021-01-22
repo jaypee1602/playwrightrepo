@@ -56,7 +56,7 @@
           <div class="row iban-fields">
             <div class="col-sm-7">
               <mat-form-field class="full-width-field">
-                <input formControlName="iban" matInput placeholder="IBAN" [value]="bankConnection.controls.iban.value">
+                <input formControlName="iban" matInput placeholder="{{'views.partner.iban' | translate}}" [value]="bankConnection.controls.iban.value">
               </mat-form-field>
             </div>
             <div class="col-sm-5">
@@ -84,7 +84,7 @@
       </div>
       <span class="add-btn">
         <mat-icon class="icon-btn" (click)="addIbanFormItem()" matTooltip="Add IBAN">add</mat-icon>
-        <div translate class="add-label" (click)="addIbanFormItem()">views.partner.addIban</div>
+        <span translate class="add-label" (click)="addIbanFormItem()">views.partner.addIban</span>
       </span>
     </div>
 

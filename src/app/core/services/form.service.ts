@@ -436,16 +436,16 @@ export class FormService {
     const partner = partnerForm.value;
     const bankConnectionsForm = partnerForm.get('bankConnections') as FormArray;
     if (bankConnectionsForm) {
-      // filter duplicates and items without IBAN
+      // filter duplicates and items without IBAN, replaced spaces
       const filteredConnections = bankConnectionsForm.value.filter((obj, pos, arr) => {
-        return obj.iban && arr.map(mapObj => mapObj.iban).indexOf(obj.iban) === pos;
+        return obj.iban && arr.map(mapObj => mapObj.iban = mapObj.iban.replace(/\s/g, '')).indexOf(obj.iban) === pos;
       });
       // Set preferred value
       partner.bankConnections = filteredConnections;
       const preferredIban = partnerForm.get('preferredIban').value;
       if (preferredIban) {
         partner.bankConnections = filteredConnections.map(item => {
-          if (item.iban === preferredIban) {
+          if (item.iban === preferredIban.replace(/\s/g, '')) {
             item.preferred = true;
           }
           return item;
