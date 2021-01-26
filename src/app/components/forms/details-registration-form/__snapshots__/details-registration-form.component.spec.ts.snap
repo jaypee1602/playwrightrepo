@@ -86,7 +86,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
         <div
           class="col-sm-6"
         >
-           0.00 € 
+           0.00 null 
         </div>
       </div>
       <div
@@ -102,7 +102,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
         <div
           class="col-sm-6"
         >
-           0.00 € 
+           0.00 null 
         </div>
       </div>
       <mat-divider
@@ -123,7 +123,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
         <div
           class="col-sm-6"
         >
-           0.00 € 
+           0.00 null 
         </div>
       </div>
     </div>
@@ -216,7 +216,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
         <div
           class="col-sm-6"
         >
-           0.00 € 
+           0.00 null 
         </div>
       </div>
       <div
@@ -232,7 +232,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
         <div
           class="col-sm-6"
         >
-           0.00 € 
+           0.00 null 
         </div>
       </div>
       <mat-divider
@@ -253,7 +253,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
         <div
           class="col-sm-6"
         >
-           0.00 € 
+           0.00 null 
         </div>
       </div>
     </div>
@@ -345,7 +345,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
         <div
           class="col-sm-6"
         >
-           0.00 € 
+           0.00 null 
         </div>
       </div>
       <div
@@ -361,7 +361,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
         <div
           class="col-sm-6"
         >
-           0.00 € 
+           0.00 null 
         </div>
       </div>
       <mat-divider
@@ -382,7 +382,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
         <div
           class="col-sm-6"
         >
-           0.00 € 
+           0.00 null 
         </div>
       </div>
     </div>

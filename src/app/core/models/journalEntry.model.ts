@@ -3,6 +3,8 @@ import {Position} from './position.model';
 export type JournalEntrySourceType = 'MANUAL_BOOKING' | 'UPV' | 'UPV_SCHEDULED_PAYMENTS';
 
 export interface JournalEntryAccounting {
+  currency?: string;
+  dueDate?: string;
   documentDate?: string;
   serviceDateStart?: string;
   serviceDateEnd?: string;

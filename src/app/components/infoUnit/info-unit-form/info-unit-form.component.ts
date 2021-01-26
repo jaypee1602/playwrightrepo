@@ -3,7 +3,7 @@ import Debounce from 'debounce-decorator';
 import {debounce} from 'debounce-decorator';
 import {tap} from 'rxjs/operators';
 import {MatButton} from '@angular/material';
-import {FormGroup, FormControl, FormArray} from '@angular/forms';
+import {FormGroup, FormControl, FormArray, Validators} from '@angular/forms';
 import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService, UserService} from '@app/core/services';
 
 import {
@@ -203,6 +203,10 @@ export class InfoUnitFormComponent implements OnInit {
     return this.formGroupDetailsDates.get('accounting') as FormGroup;
   }
 
+  get formContract() {
+    return this.formGroupDetailsDates.get('contract') as FormGroup;
+  }
+
   get formPartner() {
     return this.formGroup150.get('partner') as FormGroup;
   }
@@ -275,6 +279,14 @@ export class InfoUnitFormComponent implements OnInit {
   // @Debounce(50)
   updateForm(iu) {
     const infoUnit = {...iu};
+    // TODO: remove this when backend will return on init contract object instead null
+    if (!infoUnit.contract) {
+      infoUnit.contract = {
+        latestTerminationDate: null,
+        resubmissionDate: null,
+        contractNumber: null,
+      };
+    }
     this.paymentAccountObj = {type: infoUnit.paymentAccountType, id: infoUnit.paymentAccountId};
     this.formGroup100.patchValue(infoUnit);
     this.formGroup150.patchValue(infoUnit);
@@ -285,6 +297,7 @@ export class InfoUnitFormComponent implements OnInit {
     this.selectedCategoryName = infoUnit.category;
     this.selectedRefObjectId = infoUnit.refObjectId;
     this.checkPartnerPanelState(this.selectedCategoryName);
+    this.handleCategoryType(this.selectedCategoryName);
   }
 
   updateFormOnMultipleSelection(infoUnits) {
@@ -340,7 +353,7 @@ export class InfoUnitFormComponent implements OnInit {
     const { status, scheduledPayments } = this._infoUnit;
 
     if (status >= 150) {
-      const {invoiceNumber} = this.formGroupDetailsDates.value;
+      const {invoiceNumber, notes, contract} = this.formGroupDetailsDates.value;
       const {
         currency,
         documentDate,
@@ -357,7 +370,7 @@ export class InfoUnitFormComponent implements OnInit {
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd)
       };
-      return {...this.formGroup100.value, accounting, invoiceNumber, scheduledPayments};
+      return {...this.formGroup100.value, notes, contract, accounting, invoiceNumber, scheduledPayments};
     }
     return {...this.formGroup100.value, accounting: {}};
   }
@@ -560,6 +573,9 @@ export class InfoUnitFormComponent implements OnInit {
     setTimeout(() => {
       this.isDetailsPanelDisabled = state === 'disable';
       this.formAccounting[state]();
+      if (this.formContract) {
+        this.formContract[state]();
+      }
       this.formGroup200[state]();
     }, 100);
   }
@@ -603,7 +619,28 @@ export class InfoUnitFormComponent implements OnInit {
     if (this._infoUnit && category !== this._infoUnit.category) {
       this.formGroup150.reset();
     }
+    this.handleCategoryType(this.selectedCategoryName);
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+  }
+
+  handleCategoryType(categoryName) {
+    if (this.infoUnitService.isCategoryContract(categoryName)) {
+      this.formGroupDetailsDates.addControl('contract', this.formService.getBlankContract());
+      this.formGroupDetailsDates.addControl('notes', new FormControl(null));
+      this.formGroupDetailsDates.removeControl('invoiceNumber');
+      this.formAccounting.controls.dueDate.clearValidators();
+      this.formAccounting.controls.preliminaryVatReturnDate.clearValidators();
+    } else {
+      if (!this.formGroupDetailsDates.get('invoiceNumber')) {
+        this.formGroupDetailsDates.addControl('invoiceNumber', new FormControl(null));
+      }
+      this.formGroupDetailsDates.removeControl('contract');
+      this.formGroupDetailsDates.removeControl('notes');
+      this.formAccounting.controls.dueDate.setValidators([Validators.required]);
+      this.formAccounting.controls.preliminaryVatReturnDate.setValidators([Validators.required]);
+    }
+    this.formAccounting.controls.dueDate.updateValueAndValidity();
+    this.formAccounting.controls.preliminaryVatReturnDate.updateValueAndValidity();
   }
 
   selectPaymentMethod(method) {

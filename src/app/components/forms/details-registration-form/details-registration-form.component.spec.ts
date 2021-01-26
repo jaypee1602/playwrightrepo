@@ -13,7 +13,6 @@ registerLocaleData(localeDe);
 const fb = new FormBuilder();
 
 const formGroup: FormGroup = fb.group({
-  invoiceNumber: [null],
   accounting: fb.group({
     dueDate: [null, Validators.required],
     documentDate: [null, Validators.required],

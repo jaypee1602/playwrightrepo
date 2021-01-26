@@ -38,17 +38,18 @@ export class FormService {
   }
 
   getBlankDetailsForm(schedulerMode?: boolean) {
+    // TODO: check if we need commented fields here
     return this.fb.group({
-      invoiceNumber: [null],
+      // invoiceNumber: [null],
       accounting: this.fb.group({
-        dueDate: [null],
+        // dueDate: [null],
         documentDate: [null],
         preliminaryVatReturnDate: this.fb.group({
           year: [null],
           month: [null]
         }),
-        serviceDateStart: [null],
-        serviceDateEnd: [null],
+        // serviceDateStart: [null],
+        // serviceDateEnd: [null],
         currency: ['EUR'],
       }),
       positions: this.fb.array([
@@ -71,6 +72,14 @@ export class FormService {
         serviceDateEnd: [null],
         currency: ['EUR', Validators.required],
       })
+    });
+  }
+
+  getBlankContract() {
+    return this.fb.group({
+      latestTerminationDate: [null],
+      resubmissionDate: [null],
+      contractNumber: [null],
     });
   }
 

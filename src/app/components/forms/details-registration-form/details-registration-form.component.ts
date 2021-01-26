@@ -140,10 +140,6 @@ export class DetailsRegistrationFormComponent implements OnInit {
   ngOnInit() {
   }
 
-  get formAccounting() {
-    return this._formGroup.get('accounting') as FormGroup;
-  }
-
   get formPositions() {
     return this._formGroup.get('positions') as FormArray;
   }

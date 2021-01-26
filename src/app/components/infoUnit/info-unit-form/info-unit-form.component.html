@@ -167,8 +167,11 @@
                 &mdash; {{formAccounting.get('serviceDateEnd').value | date}}
               </ng-container>
             </div>
-            <div *ngIf="formGroup200.get('invoiceNumber').value" class="summary-item" matTooltip="{{'journalEntry.invoiceNumber' | translate}}">
-              <mat-icon>looks_one</mat-icon>{{formGroup200.get('invoiceNumber').value}}
+            <div *ngIf="formGroupDetailsDates.get('invoiceNumber')?.value" class="summary-item" matTooltip="{{'journalEntry.invoiceNumber' | translate}}">
+              <mat-icon>looks_one</mat-icon>{{formGroupDetailsDates.get('invoiceNumber').value}}
+            </div>
+            <div *ngIf="formContract?.get('contractNumber')?.value" class="summary-item" matTooltip="{{'infoUnit.contractNumber' | translate}}">
+              <mat-icon>looks_one</mat-icon>{{formContract.get('contractNumber').value}}
             </div>
             <div *ngIf="!!formGroup200.get('positions').controls[0].get('konto').value" class="summary-item wide" matTooltip="Positions">
               <mat-icon>format_list_numbered</mat-icon>

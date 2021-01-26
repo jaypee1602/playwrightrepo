@@ -21,11 +21,12 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
         <div
           class="row"
         >
+          
           <div
-            class="col-sm-5"
+            class="col-sm-5 ng-star-inserted"
           >
             <mat-form-field
-              class="full-width-field mat-form-field ng-tns-c7-0 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+              class="full-width-field mat-form-field ng-tns-c7-6 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
             >
               <div
                 class="mat-form-field-wrapper"
@@ -43,7 +44,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                       aria-required="false"
                       class="mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-untouched ng-pristine ng-valid"
                       formcontrolname="invoiceNumber"
-                      id="mat-input-5"
+                      id="mat-input-9"
                       matinput=""
                       ng-reflect-name="invoiceNumber"
                     />
@@ -52,10 +53,10 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                     >
                       
                       <label
-                        aria-owns="mat-input-5"
-                        class="mat-form-field-label ng-tns-c7-0 mat-empty mat-form-field-empty ng-star-inserted"
-                        for="mat-input-5"
-                        id="mat-form-field-label-17"
+                        aria-owns="mat-input-9"
+                        class="mat-form-field-label ng-tns-c7-6 mat-empty mat-form-field-empty ng-star-inserted"
+                        for="mat-input-9"
+                        id="mat-form-field-label-27"
                         ng-reflect-disabled="true"
                         ng-reflect-ng-switch="true"
                       >
@@ -77,7 +78,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                 </div>
                 
                 <div
-                  class="mat-form-field-underline ng-tns-c7-0 ng-star-inserted"
+                  class="mat-form-field-underline ng-tns-c7-6 ng-star-inserted"
                 >
                   <span
                     class="mat-form-field-ripple"
@@ -90,7 +91,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                   
                   
                   <div
-                    class="mat-form-field-hint-wrapper ng-tns-c7-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                    class="mat-form-field-hint-wrapper ng-tns-c7-6 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
                     style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                   >
                     
@@ -102,6 +103,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
               </div>
             </mat-form-field>
           </div>
+          
           <div
             class="col-sm-7 ng-untouched ng-pristine ng-invalid"
             formgroupname="accounting"
@@ -114,7 +116,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                 class="col-sm-4"
               >
                 <mat-form-field
-                  class="full-width-field mat-form-field ng-tns-c7-1 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+                  class="full-width-field mat-form-field ng-tns-c7-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
                 >
                   <div
                     class="mat-form-field-wrapper"
@@ -130,10 +132,10 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                         <mat-select
                           aria-disabled="false"
                           aria-invalid="false"
-                          aria-labelledby="mat-form-field-label-19"
+                          aria-labelledby="mat-form-field-label-17"
                           aria-multiselectable="false"
                           aria-required="false"
-                          class="mat-select ng-tns-c8-2 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+                          class="mat-select ng-tns-c8-1 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
                           formcontrolname="currency"
                           id="mat-select-3"
                           ng-reflect-name="currency"
@@ -152,7 +154,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                             >
                               
                               <span
-                                class="mat-select-placeholder ng-tns-c8-2 ng-star-inserted"
+                                class="mat-select-placeholder ng-tns-c8-1 ng-star-inserted"
                               >
                                  
                               </span>
@@ -174,9 +176,9 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                           
                           <label
                             aria-owns="mat-select-3"
-                            class="mat-form-field-label ng-tns-c7-1 mat-empty mat-form-field-empty ng-star-inserted"
+                            class="mat-form-field-label ng-tns-c7-0 mat-empty mat-form-field-empty ng-star-inserted"
                             for="mat-select-3"
-                            id="mat-form-field-label-19"
+                            id="mat-form-field-label-17"
                             ng-reflect-disabled="true"
                             ng-reflect-ng-switch="true"
                           >
@@ -202,7 +204,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                     </div>
                     
                     <div
-                      class="mat-form-field-underline ng-tns-c7-1 ng-star-inserted"
+                      class="mat-form-field-underline ng-tns-c7-0 ng-star-inserted"
                     >
                       <span
                         class="mat-form-field-ripple"
@@ -215,7 +217,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                       
                       
                       <div
-                        class="mat-form-field-hint-wrapper ng-tns-c7-1 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                        class="mat-form-field-hint-wrapper ng-tns-c7-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
                         style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                       >
                         
@@ -231,7 +233,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                 class="col-sm-8"
               >
                 <mat-form-field
-                  class="full-width-field mat-form-field ng-tns-c7-3 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-invalid _mat-animation-noopable"
+                  class="full-width-field mat-form-field ng-tns-c7-2 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-invalid _mat-animation-noopable"
                 >
                   <div
                     class="mat-form-field-wrapper"
@@ -251,7 +253,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                           class="mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-untouched ng-pristine ng-invalid"
                           domaskdate=""
                           formcontrolname="documentDate"
-                          id="mat-input-6"
+                          id="mat-input-5"
                           matinput=""
                           ng-reflect-mat-datepicker="[object Object]"
                           ng-reflect-name="documentDate"
@@ -264,10 +266,10 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                         >
                           
                           <label
-                            aria-owns="mat-input-6"
-                            class="mat-form-field-label ng-tns-c7-3 mat-empty mat-form-field-empty ng-star-inserted"
-                            for="mat-input-6"
-                            id="mat-form-field-label-21"
+                            aria-owns="mat-input-5"
+                            class="mat-form-field-label ng-tns-c7-2 mat-empty mat-form-field-empty ng-star-inserted"
+                            for="mat-input-5"
+                            id="mat-form-field-label-19"
                             ng-reflect-disabled="true"
                             ng-reflect-ng-switch="true"
                           >
@@ -276,13 +278,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                             <mat-label
                               class="ng-star-inserted"
                             >
-                              <span
-                                ng-reflect-translate=""
-                                translate=""
-                              >
-                                journalEntry.documentDate
-                              </span>
-                              * 
+                               journalEntry.documentDate* 
                             </mat-label>
                             
                             
@@ -291,7 +287,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                       </div>
                       
                       <div
-                        class="mat-form-field-suffix ng-tns-c7-3 ng-star-inserted"
+                        class="mat-form-field-suffix ng-tns-c7-2 ng-star-inserted"
                       >
                         <mat-datepicker-toggle
                           class="mat-datepicker-toggle"
@@ -341,7 +337,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                     </div>
                     
                     <div
-                      class="mat-form-field-underline ng-tns-c7-3 ng-star-inserted"
+                      class="mat-form-field-underline ng-tns-c7-2 ng-star-inserted"
                     >
                       <span
                         class="mat-form-field-ripple"
@@ -354,7 +350,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                       
                       
                       <div
-                        class="mat-form-field-hint-wrapper ng-tns-c7-3 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                        class="mat-form-field-hint-wrapper ng-tns-c7-2 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
                         style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                       >
                         
@@ -369,20 +365,21 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
             </div>
           </div>
         </div>
+        
       </div>
       <div
-        class="col-sm-6 ng-untouched ng-pristine ng-invalid"
-        formgroupname="accounting"
-        ng-reflect-name="accounting"
+        class="col-sm-6"
       >
         <div
-          class="row"
+          class="row ng-untouched ng-pristine ng-invalid"
+          formgroupname="accounting"
+          ng-reflect-name="accounting"
         >
           <div
             class="col-sm-5"
           >
             <mat-form-field
-              class="full-width-field mat-form-field ng-tns-c7-4 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-invalid _mat-animation-noopable"
+              class="full-width-field mat-form-field ng-tns-c7-3 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-invalid _mat-animation-noopable"
             >
               <div
                 class="mat-form-field-wrapper"
@@ -402,7 +399,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                       class="mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-untouched ng-pristine ng-invalid"
                       domaskdate=""
                       formcontrolname="dueDate"
-                      id="mat-input-7"
+                      id="mat-input-6"
                       matinput=""
                       ng-reflect-mat-datepicker="[object Object]"
                       ng-reflect-name="dueDate"
@@ -415,10 +412,10 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                     >
                       
                       <label
-                        aria-owns="mat-input-7"
-                        class="mat-form-field-label ng-tns-c7-4 mat-empty mat-form-field-empty ng-star-inserted"
-                        for="mat-input-7"
-                        id="mat-form-field-label-23"
+                        aria-owns="mat-input-6"
+                        class="mat-form-field-label ng-tns-c7-3 mat-empty mat-form-field-empty ng-star-inserted"
+                        for="mat-input-6"
+                        id="mat-form-field-label-21"
                         ng-reflect-disabled="true"
                         ng-reflect-ng-switch="true"
                       >
@@ -433,6 +430,8 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                           >
                             journalEntry.dueDate
                           </span>
+                          
+                          
                           *
                         </mat-label>
                         
@@ -442,7 +441,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                   </div>
                   
                   <div
-                    class="mat-form-field-suffix ng-tns-c7-4 ng-star-inserted"
+                    class="mat-form-field-suffix ng-tns-c7-3 ng-star-inserted"
                   >
                     <mat-datepicker-toggle
                       class="mat-datepicker-toggle"
@@ -492,7 +491,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                 </div>
                 
                 <div
-                  class="mat-form-field-underline ng-tns-c7-4 ng-star-inserted"
+                  class="mat-form-field-underline ng-tns-c7-3 ng-star-inserted"
                 >
                   <span
                     class="mat-form-field-ripple"
@@ -505,7 +504,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                   
                   
                   <div
-                    class="mat-form-field-hint-wrapper ng-tns-c7-4 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                    class="mat-form-field-hint-wrapper ng-tns-c7-3 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
                     style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                   >
                     
@@ -524,6 +523,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
               class="ng-untouched ng-pristine ng-invalid"
               ng-reflect-form="[object Object]"
               ng-reflect-form-group="[object Object]"
+              ng-reflect-label=""
             >
               
               <div
@@ -738,7 +738,9 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
           </div>
         </div>
         <div
-          class="row centered-row"
+          class="row centered-row ng-untouched ng-pristine ng-invalid"
+          formgroupname="accounting"
+          ng-reflect-name="accounting"
         >
           <div
             class="col-sm-4"
@@ -746,19 +748,14 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
             <span
               class="fake-label"
             >
-              <span
-                ng-reflect-translate=""
-                translate=""
-              >
-                journalEntry.serviceDates
-              </span>
+               journalEntry.serviceDates 
             </span>
           </div>
           <div
             class="col-sm-4"
           >
             <mat-form-field
-              class="full-width-field mat-form-field ng-tns-c7-5 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-invalid _mat-animation-noopable"
+              class="full-width-field mat-form-field ng-tns-c7-4 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-invalid _mat-animation-noopable"
             >
               <div
                 class="mat-form-field-wrapper"
@@ -778,10 +775,149 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                       class="mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-untouched ng-pristine ng-invalid"
                       domaskdate=""
                       formcontrolname="serviceDateStart"
-                      id="mat-input-8"
+                      id="mat-input-7"
                       matinput=""
                       ng-reflect-mat-datepicker="[object Object]"
                       ng-reflect-name="serviceDateStart"
+                      ng-reflect-placeholder="tt.mm.yyyy"
+                      placeholder="tt.mm.yyyy"
+                    />
+                    <mat-datepicker />
+                    <span
+                      class="mat-form-field-label-wrapper"
+                    >
+                      
+                      <label
+                        aria-owns="mat-input-7"
+                        class="mat-form-field-label ng-tns-c7-4 mat-empty mat-form-field-empty ng-star-inserted"
+                        for="mat-input-7"
+                        id="mat-form-field-label-23"
+                        ng-reflect-disabled="true"
+                        ng-reflect-ng-switch="true"
+                      >
+                        
+                        
+                        <mat-label
+                          class="ng-star-inserted"
+                        >
+                          <span
+                            ng-reflect-translate=""
+                            translate=""
+                          >
+                            journalEntry.serviceDateStart
+                          </span>
+                          * 
+                        </mat-label>
+                        
+                        
+                      </label>
+                    </span>
+                  </div>
+                  
+                  <div
+                    class="mat-form-field-suffix ng-tns-c7-4 ng-star-inserted"
+                  >
+                    <mat-datepicker-toggle
+                      class="mat-datepicker-toggle"
+                      matsuffix=""
+                      ng-reflect-datepicker="[object Object]"
+                      tabindex="-1"
+                    >
+                      <button
+                        aria-haspopup="dialog"
+                        aria-label="Open calendar"
+                        class="mat-icon-button mat-button-base _mat-animation-noopable"
+                        mat-icon-button=""
+                        ng-reflect-disabled="false"
+                        tabindex="0"
+                        type="button"
+                      >
+                        <span
+                          class="mat-button-wrapper"
+                        >
+                          
+                          <svg
+                            class="mat-datepicker-toggle-default-icon ng-star-inserted"
+                            fill="currentColor"
+                            focusable="false"
+                            height="24px"
+                            viewBox="0 0 24 24"
+                            width="24px"
+                          >
+                            <path
+                              d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"
+                            />
+                          </svg>
+                        </span>
+                        <div
+                          class="mat-button-ripple mat-ripple mat-button-ripple-round"
+                          matripple=""
+                          ng-reflect-centered="true"
+                          ng-reflect-disabled="false"
+                          ng-reflect-trigger="[object HTMLButtonElement]"
+                        />
+                        <div
+                          class="mat-button-focus-overlay"
+                        />
+                      </button>
+                    </mat-datepicker-toggle>
+                  </div>
+                </div>
+                
+                <div
+                  class="mat-form-field-underline ng-tns-c7-4 ng-star-inserted"
+                >
+                  <span
+                    class="mat-form-field-ripple"
+                  />
+                </div>
+                <div
+                  class="mat-form-field-subscript-wrapper"
+                  ng-reflect-ng-switch="hint"
+                >
+                  
+                  
+                  <div
+                    class="mat-form-field-hint-wrapper ng-tns-c7-4 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+                    style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+                  >
+                    
+                    <div
+                      class="mat-form-field-hint-spacer"
+                    />
+                  </div>
+                </div>
+              </div>
+            </mat-form-field>
+          </div>
+          <div
+            class="col-sm-4"
+          >
+            <mat-form-field
+              class="full-width-field mat-form-field ng-tns-c7-5 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+            >
+              <div
+                class="mat-form-field-wrapper"
+              >
+                <div
+                  class="mat-form-field-flex"
+                >
+                  
+                  
+                  <div
+                    class="mat-form-field-infix"
+                  >
+                    <input
+                      aria-haspopup="dialog"
+                      aria-invalid="false"
+                      aria-required="false"
+                      class="mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-untouched ng-pristine ng-valid"
+                      domaskdate=""
+                      formcontrolname="serviceDateEnd"
+                      id="mat-input-8"
+                      matinput=""
+                      ng-reflect-mat-datepicker="[object Object]"
+                      ng-reflect-name="serviceDateEnd"
                       ng-reflect-placeholder="tt.mm.yyyy"
                       placeholder="tt.mm.yyyy"
                     />
@@ -802,14 +938,10 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                         
                         <mat-label
                           class="ng-star-inserted"
+                          ng-reflect-translate=""
+                          translate=""
                         >
-                          <span
-                            ng-reflect-translate=""
-                            translate=""
-                          >
-                            journalEntry.serviceDateStart
-                          </span>
-                          * 
+                          journalEntry.serviceDateEnd
                         </mat-label>
                         
                         
@@ -893,142 +1025,8 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
               </div>
             </mat-form-field>
           </div>
-          <div
-            class="col-sm-4"
-          >
-            <mat-form-field
-              class="full-width-field mat-form-field ng-tns-c7-6 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
-            >
-              <div
-                class="mat-form-field-wrapper"
-              >
-                <div
-                  class="mat-form-field-flex"
-                >
-                  
-                  
-                  <div
-                    class="mat-form-field-infix"
-                  >
-                    <input
-                      aria-haspopup="dialog"
-                      aria-invalid="false"
-                      aria-required="false"
-                      class="mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-untouched ng-pristine ng-valid"
-                      domaskdate=""
-                      formcontrolname="serviceDateEnd"
-                      id="mat-input-9"
-                      matinput=""
-                      ng-reflect-mat-datepicker="[object Object]"
-                      ng-reflect-name="serviceDateEnd"
-                      ng-reflect-placeholder="tt.mm.yyyy"
-                      placeholder="tt.mm.yyyy"
-                    />
-                    <mat-datepicker />
-                    <span
-                      class="mat-form-field-label-wrapper"
-                    >
-                      
-                      <label
-                        aria-owns="mat-input-9"
-                        class="mat-form-field-label ng-tns-c7-6 mat-empty mat-form-field-empty ng-star-inserted"
-                        for="mat-input-9"
-                        id="mat-form-field-label-27"
-                        ng-reflect-disabled="true"
-                        ng-reflect-ng-switch="true"
-                      >
-                        
-                        
-                        <mat-label
-                          class="ng-star-inserted"
-                          ng-reflect-translate=""
-                          translate=""
-                        >
-                          journalEntry.serviceDateEnd
-                        </mat-label>
-                        
-                        
-                      </label>
-                    </span>
-                  </div>
-                  
-                  <div
-                    class="mat-form-field-suffix ng-tns-c7-6 ng-star-inserted"
-                  >
-                    <mat-datepicker-toggle
-                      class="mat-datepicker-toggle"
-                      matsuffix=""
-                      ng-reflect-datepicker="[object Object]"
-                      tabindex="-1"
-                    >
-                      <button
-                        aria-haspopup="dialog"
-                        aria-label="Open calendar"
-                        class="mat-icon-button mat-button-base _mat-animation-noopable"
-                        mat-icon-button=""
-                        ng-reflect-disabled="false"
-                        tabindex="0"
-                        type="button"
-                      >
-                        <span
-                          class="mat-button-wrapper"
-                        >
-                          
-                          <svg
-                            class="mat-datepicker-toggle-default-icon ng-star-inserted"
-                            fill="currentColor"
-                            focusable="false"
-                            height="24px"
-                            viewBox="0 0 24 24"
-                            width="24px"
-                          >
-                            <path
-                              d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"
-                            />
-                          </svg>
-                        </span>
-                        <div
-                          class="mat-button-ripple mat-ripple mat-button-ripple-round"
-                          matripple=""
-                          ng-reflect-centered="true"
-                          ng-reflect-disabled="false"
-                          ng-reflect-trigger="[object HTMLButtonElement]"
-                        />
-                        <div
-                          class="mat-button-focus-overlay"
-                        />
-                      </button>
-                    </mat-datepicker-toggle>
-                  </div>
-                </div>
-                
-                <div
-                  class="mat-form-field-underline ng-tns-c7-6 ng-star-inserted"
-                >
-                  <span
-                    class="mat-form-field-ripple"
-                  />
-                </div>
-                <div
-                  class="mat-form-field-subscript-wrapper"
-                  ng-reflect-ng-switch="hint"
-                >
-                  
-                  
-                  <div
-                    class="mat-form-field-hint-wrapper ng-tns-c7-6 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
-                    style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
-                  >
-                    
-                    <div
-                      class="mat-form-field-hint-spacer"
-                    />
-                  </div>
-                </div>
-              </div>
-            </mat-form-field>
-          </div>
         </div>
+        
       </div>
     </div>
     <mat-divider

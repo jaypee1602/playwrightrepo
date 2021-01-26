@@ -4,7 +4,7 @@ import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material'
 import {DATE_FORMATS} from '@app/constants';
 import {Account, JournalEntry, JournalEntrySourceType, Partner, CostCenter} from '@app/core/models';
 import {FormGroup} from '@angular/forms';
-import {FormService, UtilsService} from '@app/core/services';
+import {FormService} from '@app/core/services';
 
 @Component({
   selector: 'do-journal-entry-editable',
@@ -33,7 +33,7 @@ export class JournalEntryEditableComponent implements OnInit {
     }
   }
 
-  @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: { day: string; month: string; }) {
+  @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: { year: string; month: string; }) {
     if (this.entryFormGroup) {
       this.entryFormGroup.patchValue({
         accounting: { preliminaryVatReturnDate }
@@ -84,8 +84,7 @@ export class JournalEntryEditableComponent implements OnInit {
   journalEntryChange = new EventEmitter<JournalEntry>();
 
   constructor(
-    private formService: FormService,
-    private utilsService: UtilsService,
+    private formService: FormService
   ) {
     this.entryFormGroup = this.formService.getBlankDetailsForm(true);
   }
@@ -115,7 +114,7 @@ export class JournalEntryEditableComponent implements OnInit {
       this.partner,
       this.journalEntrySourceType
     );
-    const source = this.currentEntry ? this.currentEntry : {};
+    const source = this.currentEntry || {};
     return Object.assign({}, source, changed);
   }
 }
