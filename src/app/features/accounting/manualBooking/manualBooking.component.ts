@@ -114,7 +114,11 @@ export class ManualBookingComponent implements OnInit {
       .subscribe(accounts => this.accounts = [...accounts]);
     this.store.select(getTaxAccounts, {id})
       .pipe(untilDestroyed(this))
-      .subscribe(taxAccounts => this.taxAccounts = [...taxAccounts]);
+      .subscribe(taxAccounts => {
+        console.log(taxAccounts);
+
+        this.taxAccounts = [...taxAccounts]
+      });
   }
 
   handleDeleteJournalEntry(entryId) {
