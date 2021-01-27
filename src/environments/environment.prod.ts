@@ -15,7 +15,7 @@ const getApiUrl = () => {
 
 export const environment = {
   production: true,
-  get api() {
+  api() {
     return ({
       baseUrl,
       accountsApi: `${getApiUrl()}/accounts`,
