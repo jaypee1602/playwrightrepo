@@ -184,7 +184,6 @@ export class RefObjectsComponent implements OnInit {
         lastName: item.lastName,
         name: item.name,
         bookingIds: item.bookingIds,
-        // set this fields to null for hiding this value from inputs (default value 0)
         consultantNumber: item.consultantNumber,
         clientNumber: item.clientNumber,
       });
@@ -197,10 +196,10 @@ export class RefObjectsComponent implements OnInit {
     if (nodeType === NodeTypeIds.RefPerson) {
       this.getRefObjectGroup(index).controls.firstName.setValidators([Validators.required]);
       this.getRefObjectGroup(index).controls.lastName.setValidators([Validators.required]);
-      this.getRefObjectGroup(index).controls.name.setValidators(null);
+      this.getRefObjectGroup(index).controls.name.clearValidators();
     } else {
-      this.getRefObjectGroup(index).controls.firstName.setValidators(null);
-      this.getRefObjectGroup(index).controls.lastName.setValidators(null);
+      this.getRefObjectGroup(index).controls.firstName.clearValidators();
+      this.getRefObjectGroup(index).controls.lastName.clearValidators();
       this.getRefObjectGroup(index).controls.name.setValidators([Validators.required]);
     }
     this.getRefObjectGroup(index).controls.firstName.updateValueAndValidity();

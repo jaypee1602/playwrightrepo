@@ -187,7 +187,7 @@
         journalEntry.Net
       </div>
       <div class="col-sm-6">
-        {{summ.netto | customcurrency: formAccounting.controls.currency.value}}
+        {{summ.netto | customcurrency: _accountingData?.currency}}
       </div>
     </div>
     <div class="row">
@@ -195,7 +195,7 @@
         journalEntry.vat
       </div>
       <div class="col-sm-6">
-        {{summ.ust || 0 | customcurrency: formAccounting.controls.currency.value}}
+        {{summ.ust || 0 | customcurrency: _accountingData?.currency}}
       </div>
     </div>
     <mat-divider class="divider"></mat-divider>
@@ -204,7 +204,7 @@
         journalEntry.brutto
       </div>
       <div class="col-sm-6">
-        {{(summ.netto + summ.ust || 0) | customcurrency: formAccounting.controls.currency.value}}
+        {{(summ.netto + summ.ust || 0) | customcurrency: _accountingData?.currency}}
       </div>
     </div>
   </div>

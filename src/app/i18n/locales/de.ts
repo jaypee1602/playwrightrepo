@@ -66,6 +66,12 @@ export const de = {
     performanceConfirmedBy: 'Leistung bestätigt von',
     performanceConfirmation: 'Leistungsbestätigung',
     paymentAccount: 'Gezahlt mit',
+    contractNumber: 'Vertragsnummer',
+    contractDocumentDate: 'Vertragsdatum',
+    contractServiceDates: 'Vertragslaufzeit',
+    latestTerminationDate: 'Kündigungsdatum',
+    resubmissionDate: 'Wiedervorlagedatum',
+    notes: 'Anmerkungen',
   },
   labels: {
     none: 'keine',

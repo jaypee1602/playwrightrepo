@@ -2,6 +2,7 @@ import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormGroup} from '@angular/forms';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
+import moment from 'moment';
 import {DATE_FORMATS} from '@app/constants';
 
 @Component({
@@ -17,6 +18,7 @@ export class DetailsRegistrationDatesComponent implements OnInit {
 
   minDate: Date;
   maxDate: Date;
+  resubmissionDate: Date;
 
   currencyList = [
     { id: 1, name: 'EUR'}
@@ -45,6 +47,10 @@ export class DetailsRegistrationDatesComponent implements OnInit {
     return this._formGroup.get('accounting') as FormGroup;
   }
 
+  get formContract() {
+    return this._formGroup.get('contract') as FormGroup;
+  }
+
   changeDocumentDate(value) {
     if (!this.minDate && !(this.maxDate && this.maxDate < value)) {
       this.minDate = value;
@@ -56,6 +62,18 @@ export class DetailsRegistrationDatesComponent implements OnInit {
     if (!this.formAccounting.value.documentDate) {
       this.formAccounting.controls.documentDate.patchValue(value);
       this.changeDocumentDate(value);
+    }
+  }
+
+  changeTerminationDate() {
+    this.resubmissionDate = null;
+    this.formContract.controls.resubmissionDate.patchValue(null);
+  }
+
+  setMaxResubmissionDate(date) {
+    if (date) {
+      // max resubmissionDate = latestTerminationDate - 14 days
+      return moment(date).subtract(14, 'd').format('YYYY-MM-DD');
     }
   }
 

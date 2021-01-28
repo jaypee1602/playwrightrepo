@@ -154,6 +154,10 @@ export class InfoUnitService {
     return category && category === Categories.OUTGOING_INVOICE;
   }
 
+  isCategoryContract(category) {
+    return category && category === Categories.CONTRACT;
+  }
+
   getFileDataStreamUrl(id) {
     return this.apiService.getFileDataStreamUrl(id);
   }
