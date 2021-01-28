@@ -284,6 +284,9 @@
         (onChangeTotalAmount)="getTotalAmount($event)"
         (onFocusOut)="onFocusOutDetailsRegistration()">
       </do-details-registration-form>
+      <h6 *ngIf="isFilledFromOCR" >
+        Warning! Entry Values was pre-field by uploaded documents OCR
+      </h6>
       <div class="proceed-buttons" *ngIf="hasValidateRights">
         <div class="status-changes" *ngIf="_infoUnit.status >= 300">
           <ng-container *ngIf="statusChange300?.created">

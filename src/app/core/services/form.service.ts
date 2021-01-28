@@ -1,3 +1,5 @@
+import { TaxAccountsNumbers } from './../../constants/tax-accounts-numbers.constants';
+import { LineItem, LineItemList } from './../models/lineItem.model';
 import {JournalEntry, Position, JournalEntrySourceType, JournalEntryStatus} from '@app/core/models';
 import {Injectable} from '@angular/core';
 import {FormBuilder, Validators, FormArray, FormGroup} from '@angular/forms';
@@ -55,6 +57,45 @@ export class FormService {
         this.getPaymentPosition(schedulerMode)
       ])
     });
+  }
+
+  private prePopulatePosition({ amount, amountExVat, title, vatAmount }: LineItemList) {
+    let taxBookingAccountId;
+
+    if (vatAmount) {
+      const percent = (vatAmount / amountExVat).toFixed(2)
+
+      if (percent === '0.19') {
+        taxBookingAccountId = TaxAccountsNumbers['19%'];
+      } else if (percent === '0.07') {
+        taxBookingAccountId = TaxAccountsNumbers['7%'];
+      } else {
+        taxBookingAccountId = TaxAccountsNumbers.eigene;
+      }
+    }
+
+    return {
+      betrag: amount / 100,
+      netto: amountExVat / 100,
+      bookingNote1: title,
+      ust: vatAmount ? vatAmount / 100 : null,
+      taxBookingAccountId
+    };
+  }
+
+  getPrePopulatedDetailsForm(lineItems: LineItem[]) {
+    const flattedArray: LineItemList[] = lineItems
+      .reduce((acc, {lineItemList}) => {
+        return [...acc, ...lineItemList];
+      }, []);
+
+    const positions = flattedArray.map(lineItemList => this.prePopulatePosition(lineItemList));
+
+    const form = this.getBlankDetailsForm();
+    const linesFormArray = form.get('positions') as FormArray;
+    linesFormArray.patchValue(positions);
+
+    return form;
   }
 
   getBlankDetailsAccounting(schedulerMode?: boolean) {
@@ -155,13 +196,14 @@ export class FormService {
 
   setAccountingData(journalEntries, detailsFormGroup: FormGroup, schedulerMode?: boolean) {
     const linesFormArray = detailsFormGroup.get('positions') as FormArray;
+
+    linesFormArray.controls = [];
+
     if (!(journalEntries && journalEntries.length)) {
-      linesFormArray.controls = [];
       linesFormArray.push(this.getPaymentPosition(schedulerMode));
       return;
     }
 
-    linesFormArray.controls = [];
     journalEntries.forEach((item, i) => {
       linesFormArray.push(this.getPaymentPosition(schedulerMode));
       item.debitPositions = item.debitPositions || [{}];
@@ -207,21 +249,18 @@ export class FormService {
         bookingNote2: item.bookingNote2,
       }] as Position[];
 
-      let debitPositions;
-      const debitPositionLeft = {
+      const debitPositions = [{
         amount: item.netto ? +item.netto.toFixed(2) : null,
         bookingAccountId: item.konto,
         bookingNote1: item.bookingNote1,
         bookingNote2: item.bookingNote2,
-      };
+      }] as Position[];
+
       if (item.taxBookingAccountId) {
-        const debitPositionRight = {
+        debitPositions.push({
           amount: item.ust && +item.ust.toFixed(2),
           bookingAccountId: item.taxBookingAccountId
-        };
-        debitPositions = [debitPositionLeft, debitPositionRight];
-      } else {
-        debitPositions = [debitPositionLeft];
+        });
       }
 
       journalEntries.push({
@@ -298,7 +337,7 @@ export class FormService {
     };
   }
 
-  getJournalEntry(form, ust) {
+  getJournalEntry(form: FormGroup, ust: number) {
     if (form.invalid) {
       return;
     }
@@ -465,7 +504,7 @@ export class FormService {
     }
   }
 
-  changeManualBookingNetto(netto, taxAccounts, bookingFormGroup) {
+  changeManualBookingNetto(netto: number, taxAccounts, bookingFormGroup: FormGroup) {
     const taxBookingAccountId = bookingFormGroup.get('taxBookingAccountId').value;
     const account = taxAccounts && taxAccounts.length && taxAccounts.find(taxAccount => taxAccount.id === taxBookingAccountId);
     const taxRateValue = account && account.value;
@@ -478,7 +517,7 @@ export class FormService {
     bookingFormGroup.get('ustAmount').patchValue(ustAmount);
   }
 
-  checkManualBookingUstAmountState(taxBookingAccountId, bookingFormGroup) {
+  checkManualBookingUstAmountState(taxBookingAccountId: number, bookingFormGroup: FormGroup) {
     if (taxBookingAccountId) {
       bookingFormGroup.controls.ustAmount.enable();
     } else {

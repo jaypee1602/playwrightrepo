@@ -1,3 +1,4 @@
+import { TaxAccountsNumbers } from './../../../constants/tax-accounts-numbers.constants';
 import {Action, createReducer, on} from '@ngrx/store';
 import {EntityState, createEntityAdapter, EntityAdapter, Dictionary} from '@ngrx/entity';
 import {Account, RefObject, TotalsDescriptor, AccountTotalsDescriptor} from '@app/core/models';
@@ -133,20 +134,20 @@ const reducer = createReducer(
 );
 
 function setTaxAccounting(accounts) {
-  const taxAccount = accounts.find(item => item.accountNumber === 1400);
-  const taxAccount19 = accounts.find(item => item.accountNumber === 1406);
-  const taxAccount7 = accounts.find(item => item.accountNumber === 1401);
+  const taxAccount = accounts.find(item => item.accountNumber === TaxAccountsNumbers.eigene);
+  const taxAccount19 = accounts.find(item => item.accountNumber === TaxAccountsNumbers['19%']);
+  const taxAccount7 = accounts.find(item => item.accountNumber === TaxAccountsNumbers['7%']);
   const taxAccounts = [{...taxAccount}, {...taxAccount19}, {...taxAccount7}];
 
   // added value and label fields for handling tax accounts percents
   taxAccounts.forEach(account => {
-    if (account.accountNumber === 1400) {
+    if (account.accountNumber === TaxAccountsNumbers.eigene) {
       account.value = null;
       account.label = 'eigene';
-    } else if (account.accountNumber === 1406) {
+    } else if (account.accountNumber === TaxAccountsNumbers['19%']) {
       account.value = 0.19;
       account.label = '19%';
-    } else if (account.accountNumber === 1401) {
+    } else if (account.accountNumber === TaxAccountsNumbers['7%']) {
       account.value = 0.07;
       account.label = '7%';
     }
