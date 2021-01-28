@@ -32,6 +32,7 @@ export class MonthSelectComponent implements OnInit {
   @Input() formGroup: FormGroup;
   @Input() label: string;
   @Input() controlName: string;
+  @Input() isEmptyValue: boolean;
 
   constructor() {
   }

@@ -523,6 +523,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
               class="ng-untouched ng-pristine ng-invalid"
               ng-reflect-form="[object Object]"
               ng-reflect-form-group="[object Object]"
+              ng-reflect-is-empty-value="false"
               ng-reflect-label=""
             >
               
@@ -552,6 +553,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                           <mat-select
                             aria-disabled="false"
                             aria-invalid="false"
+                            aria-label=""
                             aria-labelledby="mat-form-field-label-29"
                             aria-multiselectable="false"
                             aria-required="false"
@@ -559,6 +561,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                             formcontrolname="year"
                             id="mat-select-4"
                             ng-reflect-name="year"
+                            ng-reflect-placeholder=""
                             role="listbox"
                             tabindex="0"
                           >
@@ -646,7 +649,9 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                   class="col-sm-7"
                 >
                   <mat-form-field
-                    class="full-width-field mat-form-field ng-tns-c7-9 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-hide-placeholder ng-untouched ng-pristine ng-invalid _mat-animation-noopable"
+                    class="full-width-field mat-form-field ng-tns-c7-9 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-should-float mat-form-field-has-label ng-untouched ng-pristine ng-invalid _mat-animation-noopable"
+                    floatlabel="always"
+                    ng-reflect-float-label="always"
                   >
                     <div
                       class="mat-form-field-wrapper"
@@ -662,12 +667,15 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                           <mat-select
                             aria-disabled="false"
                             aria-invalid="false"
+                            aria-label=""
+                            aria-labelledby="mat-form-field-label-31"
                             aria-multiselectable="false"
                             aria-required="false"
                             class="mat-select ng-tns-c8-10 ng-untouched ng-pristine ng-invalid mat-select-empty ng-star-inserted"
                             formcontrolname="month"
                             id="mat-select-5"
                             ng-reflect-name="month"
+                            ng-reflect-placeholder=""
                             role="listbox"
                             tabindex="0"
                           >
@@ -702,6 +710,22 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                             class="mat-form-field-label-wrapper"
                           >
                             
+                            <label
+                              aria-owns="mat-select-5"
+                              class="mat-form-field-label ng-tns-c7-9 ng-star-inserted"
+                              for="mat-select-5"
+                              id="mat-form-field-label-31"
+                              ng-reflect-disabled="true"
+                              ng-reflect-ng-switch="true"
+                            >
+                              
+                              
+                              <mat-label
+                                class="ng-star-inserted"
+                              />
+                              
+                              
+                            </label>
                           </span>
                         </div>
                         
