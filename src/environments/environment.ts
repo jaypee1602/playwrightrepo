@@ -5,31 +5,36 @@
 // Don't push changes to this variables
 const baseUrl = '${BACKEND_BASE_URL}' || 'http://18.196.100.136:2368';
 const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
-const apiUrl = env.API_URL || `${baseUrl}/${apiVersion}`;
+
+const getApiUrl = () => {
+  const namespaceId = localStorage.getItem('tenant');
+  return env.API_URL || `${baseUrl}/${apiVersion}`;
+};
 
 export const environment = {
   production: false,
-  api: {
-    baseUrl,
-    accountsApi: `${apiUrl}/accounts`,
-    tokensApi: `${apiUrl}/tokens`,
-    usersApi: `${apiUrl}/users`,
-    userRightsApi: `${apiUrl}/userRights`,
-    workspaceApi: `${apiUrl}/workspace`,
-    informationUnitsApi: `${apiUrl}/informationUnits`,
-    journalEntryExportContainers: `${apiUrl}/journalEntryExportContainers`,
-    filesApi: `${apiUrl}/files`,
-    refObjectsApi: `${apiUrl}/referenceObjects`,
-    banksApi: `${apiUrl}/banks`,
-    matchingApi: `${apiUrl}/txMatchings`,
-    journalEntriesApi: `${apiUrl}/journalEntries`,
-    partnersApi: `${apiUrl}/partners`,
-    bankAccountsApi: `${apiUrl}/bankAccounts`,
-    cashBooksApi: `${apiUrl}/cashBooks`,
-    widgetsApi: `${apiUrl}/settings/dashboard/widgets`,
-    paymentsApi: `${apiUrl}/payments`,
+  api() {
+    return ({
+      baseUrl,
+      accountsApi: `${getApiUrl()}/accounts`,
+      tokensApi: `${getApiUrl()}/tokens`,
+      usersApi: `${getApiUrl()}/users`,
+      userRightsApi: `${getApiUrl()}/userRights`,
+      workspaceApi: `${getApiUrl()}/workspace`,
+      informationUnitsApi: `${getApiUrl()}/informationUnits`,
+      journalEntryExportContainers: `${getApiUrl()}/journalEntryExportContainers`,
+      filesApi: `${getApiUrl()}/files`,
+      refObjectsApi: `${getApiUrl()}/referenceObjects`,
+      banksApi: `${getApiUrl()}/banks`,
+      matchingApi: `${getApiUrl()}/txMatchings`,
+      journalEntriesApi: `${getApiUrl()}/journalEntries`,
+      partnersApi: `${getApiUrl()}/partners`,
+      bankAccountsApi: `${getApiUrl()}/bankAccounts`,
+      cashBooksApi: `${getApiUrl()}/cashBooks`,
+      widgetsApi: `${getApiUrl()}/settings/dashboard/widgets`,
+      paymentsApi: `${getApiUrl()}/payments`,
+    });
   },
-  // Don't push changes to this variables
   keycloak: {
     keycloakBaseUrl: '${KEYCLOAK_BASE_URL}',
     keycloakClientId: '${KEYCLOAK_CLIENT_ID}',
