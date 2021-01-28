@@ -74,15 +74,15 @@ export class PaymentsComponent implements OnInit {
 
     const newPayments = [...payments];
     const groups = newPayments.reduce((result, curr) => {
-      (result[curr.bankConnection.bankName] = result[curr.bankConnection.bankName] || []).push(curr);
+      (result[curr.bankConnection.bankConnectionId] = result[curr.bankConnection.bankConnectionId] || []).push(curr);
       return result;
     }, {});
 
     // add array format
-    this.groupedBookingAccounts = Object.keys(groups).map(bankName => ({
-      bankName,
-      bankConnectionId: groups[bankName][0].bankConnection.bankConnectionId,
-      payments: groups[bankName]
+    this.groupedBookingAccounts = Object.keys(groups).map(bankConnectionId => ({
+      bankName: groups[bankConnectionId][0].bankConnection.bankName,
+      bankConnectionId,
+      payments: groups[bankConnectionId]
     }));
   }
 
