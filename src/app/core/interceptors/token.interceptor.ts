@@ -34,7 +34,7 @@ export class TokenInterceptor implements HttpInterceptor {
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     // attach token to all requests but don't inject token into external requests or the token retrieval endpoint
-    if (request.url.startsWith(environment.api.baseUrl)) {
+    if (request.url.startsWith(environment.api().baseUrl)) {
       return this.handleApiRequest(request, next);
     } else {
       return next.handle(request);

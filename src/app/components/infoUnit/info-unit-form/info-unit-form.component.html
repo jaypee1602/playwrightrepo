@@ -31,7 +31,7 @@
               <mat-icon>category</mat-icon>{{formGroup100.get('category').value | categoryName}}
             </div>
             <div class="summary-item" matTooltip="{{'labels.Paid' | translate}}">
-              <mat-icon>money</mat-icon>{{formGroup100.get('paid').value ? ('labels.paid' | translate) : ('labels.notPaid' | translate)}}
+              <mat-icon>money</mat-icon>{{formGroup100.get('paid').value ? ('labels.paidSummary' | translate) : ('labels.notPaid' | translate)}}
             </div>
           </div>
         </div>
@@ -167,8 +167,11 @@
                 &mdash; {{formAccounting.get('serviceDateEnd').value | date}}
               </ng-container>
             </div>
-            <div *ngIf="formGroup200.get('invoiceNumber').value" class="summary-item" matTooltip="{{'journalEntry.invoiceNumber' | translate}}">
-              <mat-icon>looks_one</mat-icon>{{formGroup200.get('invoiceNumber').value}}
+            <div *ngIf="formGroupDetailsDates.get('invoiceNumber')?.value" class="summary-item" matTooltip="{{'journalEntry.invoiceNumber' | translate}}">
+              <mat-icon>looks_one</mat-icon>{{formGroupDetailsDates.get('invoiceNumber').value}}
+            </div>
+            <div *ngIf="formContract?.get('contractNumber')?.value" class="summary-item" matTooltip="{{'infoUnit.contractNumber' | translate}}">
+              <mat-icon>looks_one</mat-icon>{{formContract.get('contractNumber').value}}
             </div>
             <div *ngIf="!!formGroup200.get('positions').controls[0].get('konto').value" class="summary-item wide" matTooltip="Positions">
               <mat-icon>format_list_numbered</mat-icon>
@@ -284,6 +287,9 @@
         (onChangeTotalAmount)="getTotalAmount($event)"
         (onFocusOut)="onFocusOutDetailsRegistration()">
       </do-details-registration-form>
+      <h6 *ngIf="isFilledFromOCR" >
+        Warning! Entry Values was pre-field by uploaded documents OCR
+      </h6>
       <div class="proceed-buttons" *ngIf="hasValidateRights">
         <div class="status-changes" *ngIf="_infoUnit.status >= 300">
           <ng-container *ngIf="statusChange300?.created">
@@ -316,7 +322,7 @@
           <div *ngIf="isPaid"><span translate>infoUnit.paymentAccount</span>: {{paymentAccountObj | paymentAccountName | async}}</div>
         </div>
         <button
-          *ngIf="hasApprovePaymentsRights && !isPaid"
+          *ngIf="hasApprovePaymentsRights"
           mat-raised-button
           color="primary"
           (click)="proceed(500)"

@@ -8,15 +8,28 @@
         </button>
       </div>
       <div class="column-body has-table">
-        <do-payment-grid
-          class="table-component"
-          *ngIf="!(isLoading$ | async) && payments.length"
-          [payments]="payments"
-          [isType]="true">
-        </do-payment-grid>
+        <div *ngFor="let group of groupedBookingAccounts">
+          <h5 class="table-heading">{{group?.bankName}}</h5>
+          <do-payment-grid
+            class="table-component"
+            *ngIf="!(isLoading$ | async) && payments.length"
+            [payments]="group?.payments"
+            [isType]="true">
+          </do-payment-grid>
+          <div class="table-btns">
+            <button
+              [disabled]="(isLoading$ | async) || (isLoadingRefreshConnection$ | async)"
+              mat-raised-button (click)="refreshBankConnection(group?.bankConnectionId)" color="primary">
+              <span translate>actions.refresh</span>
+            </button>
+          </div>
+        </div>
         <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
         <div *ngIf="!(isLoading$ | async) && !payments.length">
           <span translate>views.payment.pleaseImportBank</span>
+        </div>
+        <div class="loading-shade" *ngIf="isLoadingRefreshConnection$ | async">
+          <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
         </div>
       </div>
     </div>

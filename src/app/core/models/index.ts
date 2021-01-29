@@ -23,3 +23,4 @@ export * from './payment.model';
 export * from './fileData.model';
 export * from './accounting.model';
 export * from './exportContainer.model';
+export * from './lineItem.model';

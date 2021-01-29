@@ -12,6 +12,7 @@ import * as UserActions from '@app/core/store/user/user.actions';
 import Debounce from 'debounce-decorator';
 import {distinctUntilChanged} from 'rxjs/operators';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import {CLIENT_NUMBER_PATTERN, CONSULTANT_NUMBER_PATTERN} from '@app/constants';
 
 @UntilDestroy()
 @Component({
@@ -138,8 +139,8 @@ export class RefObjectsComponent implements OnInit {
       firstName: [null],
       lastName: [null],
       name: [null, Validators.required],
-      consultantNumber: [null, [Validators.min(1001), Validators.max(9999)]],
-      clientNumber: [null, [Validators.min(10), Validators.max(9999)]],
+      consultantNumber: [null, [Validators.pattern(CONSULTANT_NUMBER_PATTERN)]],
+      clientNumber: [null, [Validators.pattern(CLIENT_NUMBER_PATTERN)]],
       parentIds: [[]],
       childrenIds: [[]],
       bookingIds: [[]],
@@ -182,7 +183,9 @@ export class RefObjectsComponent implements OnInit {
         firstName: item.firstName,
         lastName: item.lastName,
         name: item.name,
-        bookingIds: item.bookingIds
+        bookingIds: item.bookingIds,
+        consultantNumber: item.consultantNumber,
+        clientNumber: item.clientNumber,
       });
       this.getRefObjectGroup(index).controls.nodeType.disable();
     });
@@ -192,12 +195,15 @@ export class RefObjectsComponent implements OnInit {
   setValidators(nodeType, index) {
     if (nodeType === NodeTypeIds.RefPerson) {
       this.getRefObjectGroup(index).controls.firstName.setValidators([Validators.required]);
-      this.getRefObjectGroup(index).controls.name.setValidators(null);
+      this.getRefObjectGroup(index).controls.lastName.setValidators([Validators.required]);
+      this.getRefObjectGroup(index).controls.name.clearValidators();
     } else {
-      this.getRefObjectGroup(index).controls.firstName.setValidators(null);
+      this.getRefObjectGroup(index).controls.firstName.clearValidators();
+      this.getRefObjectGroup(index).controls.lastName.clearValidators();
       this.getRefObjectGroup(index).controls.name.setValidators([Validators.required]);
     }
     this.getRefObjectGroup(index).controls.firstName.updateValueAndValidity();
+    this.getRefObjectGroup(index).controls.lastName.updateValueAndValidity();
     this.getRefObjectGroup(index).controls.name.updateValueAndValidity();
   }
 

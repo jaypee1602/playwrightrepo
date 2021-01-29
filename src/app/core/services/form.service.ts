@@ -1,3 +1,5 @@
+import { TaxAccountsNumbers } from './../../constants/tax-accounts-numbers.constants';
+import { LineItem, LineItemList } from './../models/lineItem.model';
 import {JournalEntry, Position, JournalEntrySourceType, JournalEntryStatus} from '@app/core/models';
 import {Injectable} from '@angular/core';
 import {FormBuilder, Validators, FormArray, FormGroup} from '@angular/forms';
@@ -38,17 +40,18 @@ export class FormService {
   }
 
   getBlankDetailsForm(schedulerMode?: boolean) {
+    // TODO: check if we need commented fields here
     return this.fb.group({
-      invoiceNumber: [null],
+      // invoiceNumber: [null],
       accounting: this.fb.group({
-        dueDate: [null],
+        // dueDate: [null],
         documentDate: [null],
         preliminaryVatReturnDate: this.fb.group({
           year: [null],
           month: [null]
         }),
-        serviceDateStart: [null],
-        serviceDateEnd: [null],
+        // serviceDateStart: [null],
+        // serviceDateEnd: [null],
         currency: ['EUR'],
       }),
       positions: this.fb.array([
@@ -57,20 +60,67 @@ export class FormService {
     });
   }
 
-  getBlankDetailsAccounting(schedulerMode?: boolean) {
+  private prePopulatePosition({ amount, amountExVat, title, vatAmount }: LineItemList) {
+    let taxBookingAccountId;
+
+    if (vatAmount) {
+      const percent = (vatAmount / amountExVat).toFixed(2)
+
+      if (percent === '0.19') {
+        taxBookingAccountId = TaxAccountsNumbers['19%'];
+      } else if (percent === '0.07') {
+        taxBookingAccountId = TaxAccountsNumbers['7%'];
+      } else {
+        taxBookingAccountId = TaxAccountsNumbers.eigene;
+      }
+    }
+
+    return {
+      betrag: amount / 100,
+      netto: amountExVat / 100,
+      bookingNote1: title,
+      ust: vatAmount ? vatAmount / 100 : null,
+      taxBookingAccountId
+    };
+  }
+
+  getPrePopulatedDetailsForm(lineItems: LineItem[]) {
+    const flattedArray: LineItemList[] = lineItems
+      .reduce((acc, {lineItemList}) => {
+        return [...acc, ...lineItemList];
+      }, []);
+
+    const positions = flattedArray.map(lineItemList => this.prePopulatePosition(lineItemList));
+
+    const form = this.getBlankDetailsForm();
+    const linesFormArray = form.get('positions') as FormArray;
+    linesFormArray.patchValue(positions);
+
+    return form;
+  }
+
+  getBlankDetailsAccounting() {
     return this.fb.group({
       invoiceNumber: [null],
       accounting: this.fb.group({
         documentDate: [null, Validators.required],
-        dueDate: [null, schedulerMode ? null : Validators.required],
+        dueDate: [null, Validators.required],
         preliminaryVatReturnDate: this.fb.group({
           year: [null, Validators.required],
           month: [null, Validators.required]
         }),
-        serviceDateStart: [null, schedulerMode ? null : Validators.required],
+        serviceDateStart: [null, Validators.required],
         serviceDateEnd: [null],
         currency: ['EUR', Validators.required],
       })
+    });
+  }
+
+  getBlankContract() {
+    return this.fb.group({
+      latestTerminationDate: [null],
+      resubmissionDate: [null],
+      contractNumber: [null],
     });
   }
 
@@ -155,13 +205,14 @@ export class FormService {
 
   setAccountingData(journalEntries, detailsFormGroup: FormGroup, schedulerMode?: boolean) {
     const linesFormArray = detailsFormGroup.get('positions') as FormArray;
+
+    linesFormArray.controls = [];
+
     if (!(journalEntries && journalEntries.length)) {
-      linesFormArray.controls = [];
       linesFormArray.push(this.getPaymentPosition(schedulerMode));
       return;
     }
 
-    linesFormArray.controls = [];
     journalEntries.forEach((item, i) => {
       linesFormArray.push(this.getPaymentPosition(schedulerMode));
       item.debitPositions = item.debitPositions || [{}];
@@ -207,21 +258,18 @@ export class FormService {
         bookingNote2: item.bookingNote2,
       }] as Position[];
 
-      let debitPositions;
-      const debitPositionLeft = {
+      const debitPositions = [{
         amount: item.netto ? +item.netto.toFixed(2) : null,
         bookingAccountId: item.konto,
         bookingNote1: item.bookingNote1,
         bookingNote2: item.bookingNote2,
-      };
+      }] as Position[];
+
       if (item.taxBookingAccountId) {
-        const debitPositionRight = {
+        debitPositions.push({
           amount: item.ust && +item.ust.toFixed(2),
           bookingAccountId: item.taxBookingAccountId
-        };
-        debitPositions = [debitPositionLeft, debitPositionRight];
-      } else {
-        debitPositions = [debitPositionLeft];
+        });
       }
 
       journalEntries.push({
@@ -298,7 +346,7 @@ export class FormService {
     };
   }
 
-  getJournalEntry(form, ust) {
+  getJournalEntry(form: FormGroup, ust: number) {
     if (form.invalid) {
       return;
     }
@@ -436,16 +484,16 @@ export class FormService {
     const partner = partnerForm.value;
     const bankConnectionsForm = partnerForm.get('bankConnections') as FormArray;
     if (bankConnectionsForm) {
-      // filter duplicates and items without IBAN
+      // filter duplicates and items without IBAN, replaced spaces
       const filteredConnections = bankConnectionsForm.value.filter((obj, pos, arr) => {
-        return obj.iban && arr.map(mapObj => mapObj.iban).indexOf(obj.iban) === pos;
+        return obj.iban && arr.map(mapObj => mapObj.iban = mapObj.iban.replace(/\s/g, '')).indexOf(obj.iban) === pos;
       });
       // Set preferred value
       partner.bankConnections = filteredConnections;
       const preferredIban = partnerForm.get('preferredIban').value;
       if (preferredIban) {
         partner.bankConnections = filteredConnections.map(item => {
-          if (item.iban === preferredIban) {
+          if (item.iban === preferredIban.replace(/\s/g, '')) {
             item.preferred = true;
           }
           return item;
@@ -465,7 +513,7 @@ export class FormService {
     }
   }
 
-  changeManualBookingNetto(netto, taxAccounts, bookingFormGroup) {
+  changeManualBookingNetto(netto: number, taxAccounts, bookingFormGroup: FormGroup) {
     const taxBookingAccountId = bookingFormGroup.get('taxBookingAccountId').value;
     const account = taxAccounts && taxAccounts.length && taxAccounts.find(taxAccount => taxAccount.id === taxBookingAccountId);
     const taxRateValue = account && account.value;
@@ -478,7 +526,7 @@ export class FormService {
     bookingFormGroup.get('ustAmount').patchValue(ustAmount);
   }
 
-  checkManualBookingUstAmountState(taxBookingAccountId, bookingFormGroup) {
+  checkManualBookingUstAmountState(taxBookingAccountId: number, bookingFormGroup: FormGroup) {
     if (taxBookingAccountId) {
       bookingFormGroup.controls.ustAmount.enable();
     } else {

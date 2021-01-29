@@ -7,7 +7,7 @@ import {MatDialog, MatSnackBarRef} from '@angular/material';
 import {NotificationService, StoreService} from '@app/core/services';
 import * as BankActions from './payments.actions';
 import {getPaymentsAll, getPaymentsIsLoading, EntityActions} from '@app/core/entities';
-import {getIsLoadingBankData} from '@app/features/settings/payments/payments.selectors';
+import {getIsLoadingBankData, getIsLoadingRefreshConnection} from '@app/features/settings/payments/payments.selectors';
 import {ImportBankDialogComponent} from './import-bank-dialog/import-bank-dialog.component';
 import {PaymentAccount} from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -23,7 +23,9 @@ export class PaymentsComponent implements OnInit {
   payments: PaymentAccount[] = [];
   isLoading$: Observable<boolean>;
   isLoadingBankData: boolean;
+  isLoadingRefreshConnection$: Observable<boolean>;
   snackBarRef: MatSnackBarRef<any>;
+  groupedBookingAccounts: {bankName: string, bankConnectionId: string, payments: PaymentAccount[]}[] = [];
 
   constructor(
     private store: Store<State>,
@@ -42,7 +44,10 @@ export class PaymentsComponent implements OnInit {
       });
     this.store.select(getPaymentsAll)
       .pipe(untilDestroyed(this))
-      .subscribe((payments => this.payments = payments));
+      .subscribe((payments => {
+        this.groupBookingAccounts(payments);
+        this.payments = payments;
+      }));
     this.isLoading$ = this.store.select(getPaymentsIsLoading);
     this.store.select(getIsLoadingBankData).pipe(untilDestroyed(this)).subscribe(isLoadingBankData => {
       this.isLoadingBankData = isLoadingBankData;
@@ -54,11 +59,31 @@ export class PaymentsComponent implements OnInit {
         }
       }
     });
+    this.isLoadingRefreshConnection$ = this.store.select(getIsLoadingRefreshConnection);
     this.checkForCallbackAfterAuth();
   }
 
   ngOnInit() {
     this.store.dispatch(EntityActions.PaymentsActions.PaymentsLoad());
+  }
+
+  groupBookingAccounts(payments) {
+    if (payments && !payments.length) {
+      return;
+    }
+
+    const newPayments = [...payments];
+    const groups = newPayments.reduce((result, curr) => {
+      (result[curr.bankConnection.bankConnectionId] = result[curr.bankConnection.bankConnectionId] || []).push(curr);
+      return result;
+    }, {});
+
+    // add array format
+    this.groupedBookingAccounts = Object.keys(groups).map(bankConnectionId => ({
+      bankName: groups[bankConnectionId][0].bankConnection.bankName,
+      bankConnectionId,
+      payments: groups[bankConnectionId]
+    }));
   }
 
   importBank(bankId, refObjectId) {
@@ -93,6 +118,10 @@ export class PaymentsComponent implements OnInit {
     if (callbackUuid) {
       this.getBankData(callbackUuid);
     }
+  }
+
+  refreshBankConnection(id) {
+    this.store.dispatch(BankActions.RefreshBankConnection(({id})));
   }
 
 }

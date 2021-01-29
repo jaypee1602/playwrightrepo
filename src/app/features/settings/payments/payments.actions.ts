@@ -43,3 +43,17 @@ export const LoadBankDataFail = createAction(
   '[Banks API] Load Bank Data Fail',
   props<{ error: any }>()
 );
+
+export const RefreshBankConnection = createAction(
+  '[Banks API] Refresh Bank Connections',
+  props<{ id: number }>()
+);
+
+export const RefreshBankConnectionSuccess = createAction(
+  '[Banks API] Refresh Bank Connections Success'
+);
+
+export const RefreshBankConnectionFail = createAction(
+  '[Banks API] Refresh Bank Connections Fail',
+  props<{ error: any }>()
+);

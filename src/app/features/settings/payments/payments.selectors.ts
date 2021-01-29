@@ -19,3 +19,8 @@ export const getIsLoadingBankData = createSelector(
   getPaymentsState,
   state => state.isLoadingBankData
 );
+
+export const getIsLoadingRefreshConnection = createSelector(
+  getPaymentsState,
+  state => state.isLoadingRefreshConnection
+);

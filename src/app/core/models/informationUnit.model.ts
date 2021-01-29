@@ -1,3 +1,4 @@
+import { LineItem } from './lineItem.model';
 import {FileData, Accounting, PaymentSchedule, PaymentExecuted, TxInfoUnitMatchings, PaymentAccountType} from '@app/core/models';
 
 export interface InformationUnit {
@@ -17,6 +18,7 @@ export interface InformationUnit {
   paused: boolean;
   invoiceNumber: string;
   partnerId: number;
+  lineItems?: LineItem[]
   txInfoUnitMatchings: TxInfoUnitMatchings[];
   paymentAccountId: number;
   paymentAccountType?: PaymentAccountType;

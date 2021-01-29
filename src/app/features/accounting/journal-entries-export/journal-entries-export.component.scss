@@ -1,0 +1,11 @@
+:host {
+  .column-head.export {
+    h5 {
+      display: flex;
+      flex: 1;
+    }
+    .export-button {
+      display: flex;
+    }
+  }
+}

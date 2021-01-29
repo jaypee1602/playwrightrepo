@@ -14,7 +14,7 @@ export class OpenPositionsComponent implements OnInit {
 
   creditorsTotalAmountAccounts = 0;
   debtorsTotalAmountAccounts = 0;
-  doughnutChartLabels = ['Verbindlichkeiten', 'Forderbungen'];
+  doughnutChartLabels = ['Verbindlichkeiten', 'Forderungen'];
 
   constructor(private store: Store<State>) {
     store.select(getCreditorsTotalAmount)
