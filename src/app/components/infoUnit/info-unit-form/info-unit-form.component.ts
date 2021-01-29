@@ -640,23 +640,34 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   handleCategoryType(categoryName) {
+    const dueDate = this.formAccounting.get('dueDate');
+    const year = this.formAccounting.controls.preliminaryVatReturnDate.get('year');
+    const month = this.formAccounting.controls.preliminaryVatReturnDate.get('month');
     if (this.infoUnitService.isCategoryContract(categoryName)) {
       this.formGroupDetailsDates.addControl('contract', this.formService.getBlankContract());
       this.formGroupDetailsDates.addControl('notes', new FormControl(null));
       this.formGroupDetailsDates.removeControl('invoiceNumber');
-      this.formAccounting.controls.dueDate.clearValidators();
-      this.formAccounting.controls.preliminaryVatReturnDate.clearValidators();
+      dueDate.clearValidators();
+      year.clearValidators();
+      month.clearValidators();
     } else {
       if (!this.formGroupDetailsDates.get('invoiceNumber')) {
         this.formGroupDetailsDates.addControl('invoiceNumber', new FormControl(null));
       }
       this.formGroupDetailsDates.removeControl('contract');
       this.formGroupDetailsDates.removeControl('notes');
-      this.formAccounting.controls.dueDate.setValidators([Validators.required]);
-      this.formAccounting.controls.preliminaryVatReturnDate.setValidators([Validators.required]);
+      dueDate.setValidators([Validators.required]);
+      year.setValidators([Validators.required]);
+      month.setValidators([Validators.required]);
+      if (!year.value || !month.value) {
+        // this._infoUnit.accounting.preliminaryVatReturnDate - this date set (object mutation) in the updateForm method
+        const value = this._infoUnit.accounting.preliminaryVatReturnDate || this.formService.getCurrYearMonth();
+        this.formAccounting.controls.preliminaryVatReturnDate.patchValue(value);
+      }
     }
-    this.formAccounting.controls.dueDate.updateValueAndValidity();
-    this.formAccounting.controls.preliminaryVatReturnDate.updateValueAndValidity();
+    dueDate.updateValueAndValidity();
+    year.updateValueAndValidity();
+    month.updateValueAndValidity();
   }
 
   selectPaymentMethod(method) {

@@ -110,6 +110,7 @@
         </div>
         <div class="col-sm-7">
           <do-month-select
+            [isEmptyValue]="!!formContract"
             [label]="formContract ? ('journalEntry.preliminaryVatReturnDate' | translate) : ''"
             [formGroup]="formAccounting.controls.preliminaryVatReturnDate">
           </do-month-select>

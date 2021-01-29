@@ -99,17 +99,17 @@ export class FormService {
     return form;
   }
 
-  getBlankDetailsAccounting(schedulerMode?: boolean) {
+  getBlankDetailsAccounting() {
     return this.fb.group({
       invoiceNumber: [null],
       accounting: this.fb.group({
         documentDate: [null, Validators.required],
-        dueDate: [null, schedulerMode ? null : Validators.required],
+        dueDate: [null, Validators.required],
         preliminaryVatReturnDate: this.fb.group({
           year: [null, Validators.required],
           month: [null, Validators.required]
         }),
-        serviceDateStart: [null, schedulerMode ? null : Validators.required],
+        serviceDateStart: [null, Validators.required],
         serviceDateEnd: [null],
         currency: ['EUR', Validators.required],
       })
