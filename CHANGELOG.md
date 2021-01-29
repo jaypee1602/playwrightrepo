@@ -1,3 +1,18 @@
+## v0.7.5
+
+- Refactored paid displaying
+- Made RefPerson.lastName mandatory and refactored `consultantNumber` and `clientNumber` fields saving/updating
+- Added possibility to update bank connection
+- Displayed ‘Freigeben’ button
+- Fixed transaction console error
+- Fixed some typos
+- Replaced white space for ibans
+- Implemented contract infoUnits
+- Added possibility to clear `preliminaryVatReturnDate` if this field is not mandatory
+- Added journalEntries pre-fill by OCR lines
+- Export journal entries page implementation changed to multiple tables view
+
+
 ## v0.7.4
 
 - Fixed UPV “ERROR TypeError: n.statusChange300 is undefined” error which breaks the UI
