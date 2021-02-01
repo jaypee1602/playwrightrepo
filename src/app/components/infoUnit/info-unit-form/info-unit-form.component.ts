@@ -399,7 +399,7 @@ export class InfoUnitFormComponent implements OnInit {
       ((this.formGroup100.touched && this.formGroup150.touched)
       || (this._infoUnit.status >= 150 && this._infoUnit.status <= 200)
       ) && (
-        (!this.formGroup200.invalid && this.isJournalEntries)
+        ((!this.formGroup200.invalid || this.formGroup200.touched) && this.isJournalEntries)
         || (this._infoUnit.scheduledPayments && this._infoUnit.scheduledPayments.length))
     ) {
       return 200;
@@ -506,7 +506,7 @@ export class InfoUnitFormComponent implements OnInit {
           this.checkPartnerSelectStatus();
         }
       }
-    } else if (status === 200) {
+    } else if (status >= 200) {
       if (this.formGroup100.valid && this.formGroup150.controls.partner.get('company').valid && this.formGroup200.valid) {
         this.saveInfoUnit(status);
       } else {
@@ -514,18 +514,34 @@ export class InfoUnitFormComponent implements OnInit {
           this.preRegistrationPanelState = true;
           this.validateAllFormFields(this.formGroup100);
         }
-        if (this.formGroup150.invalid) {
-          this.validateAllFormFields(this.formGroup150);
-          this.checkPartnerSelectStatus();
-        }
-        if (this.formGroup200.invalid) {
-          this.detailsRegistrationPanelState = true;
-          this.validateAllFormFields(this.formGroup200);
-        }
+        this.validateFromPreAscertainmentFields();
       }
     } else {
       this.saveInfoUnit(status);
     }
+  }
+
+  validateFromPreAscertainmentFields() {
+    if (this.formGroup150.invalid) {
+      this.validateAllFormFields(this.formGroup150);
+      this.checkPartnerSelectStatus();
+    }
+    if (this.formGroup200.invalid) {
+      this.detailsRegistrationPanelState = true;
+      this.validateAllFormFields(this.formGroup200);
+    }
+    if (this.formGroupDetailsDates.invalid) {
+      this.detailsRegistrationPanelState = true;
+      this.validateAllFormFields(this.formGroupDetailsDates);
+    }
+  }
+
+  canSaveInfoUnit(status) {
+    if (status >= 150) {
+      this.validateFromPreAscertainmentFields();
+      return this.formGroup150.valid && (this.formGroup200.disabled || this.formGroup200.valid) && this.formGroupDetailsDates.valid;
+    }
+    return true;
   }
 
   handlePaymentScheduleUpdate(scheduledPayments: PaymentSchedule[]) {
