@@ -295,14 +295,6 @@ export class InfoUnitFormComponent implements OnInit {
 
   private updateForm(iu) {
     const infoUnit = {...iu};
-    // TODO: remove this when backend will return on init contract object instead null
-    if (!infoUnit.contract) {
-      infoUnit.contract = {
-        latestTerminationDate: null,
-        resubmissionDate: null,
-        contractNumber: null,
-      };
-    }
     this.paymentAccountObj = {type: infoUnit.paymentAccountType, id: infoUnit.paymentAccountId};
     this.formGroup100.patchValue(infoUnit);
     this.formGroup150.patchValue(infoUnit);
