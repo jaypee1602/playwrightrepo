@@ -53,12 +53,24 @@ export class PaymentsEffects {
     ])
   ));
 
-  RefreshBankConnections$ = createEffect(() => this.actions$.pipe(
+  RefreshBankConnection$ = createEffect(() => this.actions$.pipe(
     ofType(actions.RefreshBankConnection),
     flatMap(({id}) => this.apiService.refreshBankConnections(id).pipe(
       map(() => actions.RefreshBankConnectionSuccess()),
-      catchError(errorData => of(actions.RefreshBankConnectionFail({error: errorData && errorData.message ? errorData.message : errorData})))
+      catchError(errorData => {
+        if (errorData && errorData.status === 418) {
+          this.utilsService.handleTeapotError(errorData.error);
+        }
+        return of(actions.RefreshBankConnectionFail({error: errorData && errorData.message ? errorData.message : errorData}));
+      })
     )),
+  ));
+
+  RefreshBankConnectionSuccess$ = createEffect(() => this.actions$.pipe(
+    ofType(actions.RefreshBankConnectionSuccess),
+    concatMapTo([
+      EntityActions.PaymentsActions.PaymentsLoad()
+    ])
   ));
 
   constructor(
