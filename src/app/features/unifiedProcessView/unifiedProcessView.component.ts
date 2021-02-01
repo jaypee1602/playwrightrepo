@@ -278,7 +278,11 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
           }
         });
     } else {
-      this.infoUnitForm.saveInfoUnit(this.infoUnitForm.getCurrentFormStatus())
+      const status = this.infoUnitForm.getCurrentFormStatus();
+      if (!this.infoUnitForm.canSaveInfoUnit(status)) {
+        return;
+      }
+      this.infoUnitForm.saveInfoUnit(status)
         .then(() => this.notificationService.open('views.notifications.infoUnitSaveSuccess'))
         .catch(
           errorData => errorData ? this.notificationService.open(
