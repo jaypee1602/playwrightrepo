@@ -4,20 +4,15 @@ import {TransactionFieldsComponent} from './transaction-fields/transaction-field
 import {CashbookTransactionsGridComponent} from './cashbook-transactions-grid/cashbook-transactions-grid.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {
-  MatDatepickerModule,
-  MatIconModule,
-  MatInputModule,
-  MatProgressSpinnerModule,
-  MatSelectModule,
-  MatTableModule
+  MatDatepickerModule
 } from '@angular/material';
-import {ReactiveFormsModule} from '@angular/forms';
 import {NumberInputModule} from '@app/components/number-input/number-input.module';
 import {RouterModule} from '@angular/router';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {APP_BASE_HREF} from '@angular/common';
+import { SharedTestModule } from '@app/shared/shared.module';
 
 
 describe('CashBookDetailsComponent', () => {
@@ -26,15 +21,9 @@ describe('CashBookDetailsComponent', () => {
     component: CashBookDetailsComponent,
     imports: [
       BrowserAnimationsModule,
-      ReactiveFormsModule,
       RouterModule.forRoot([]),
-      MatInputModule,
-      MatSelectModule,
-      MatProgressSpinnerModule,
-      MatSelectModule,
+      SharedTestModule.forRoot(),
       MatDatepickerModule,
-      MatIconModule,
-      MatTableModule,
       CardViewModule,
       NumberInputModule,
       StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})

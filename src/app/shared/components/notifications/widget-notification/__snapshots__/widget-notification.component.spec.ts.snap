@@ -14,6 +14,7 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
   >
     <h5
       class="notification-title"
+      ng-reflect-translate=""
       translate=""
     >
       undoAction.undoAction
@@ -25,6 +26,7 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
       class="notification-text"
     >
       <span
+        ng-reflect-translate=""
         translate=""
       >
         labels.undoFrom
@@ -137,6 +139,7 @@ exports[`NotificationComponent should match snapshot without params 1`] = `
   >
     <h5
       class="notification-title"
+      ng-reflect-translate=""
       translate=""
     >
       undoAction.undoAction
@@ -148,6 +151,7 @@ exports[`NotificationComponent should match snapshot without params 1`] = `
       class="notification-text"
     >
       <span
+        ng-reflect-translate=""
         translate=""
       >
         labels.undoFrom

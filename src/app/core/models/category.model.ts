@@ -10,8 +10,6 @@ export enum Categories {
   CONTRACT = 'CONTRACT',
 }
 
-export const ALL_CATEGORIES_NAME = 'Alle Dokumente';
-
 export function generateMockCategories(): Category[] {
   return [
     {

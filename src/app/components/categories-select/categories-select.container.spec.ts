@@ -2,8 +2,6 @@ import { TranslateModule } from '@ngx-translate/core';
 import { SharedTestModule } from './../../shared/shared.module';
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 import {provideMockStore} from '@ngrx/store/testing';
-import {ReactiveFormsModule} from '@angular/forms';
-import {MatFormFieldModule, MatSelectModule} from '@angular/material';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {FormBuilder} from '@angular/forms';
 import {CategoriesSelectContainer} from './categories-select.container';

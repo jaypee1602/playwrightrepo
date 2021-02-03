@@ -1,9 +1,9 @@
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {TransactionFieldsComponent} from './transaction-fields.component';
-import {ReactiveFormsModule} from '@angular/forms';
-import {MatDatepickerModule, MatInputModule, MatSelectModule} from '@angular/material';
+import {MatDatepickerModule} from '@angular/material';
 import {NumberInputModule} from '@app/components/number-input/number-input.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 
 describe('TransactionFieldsComponent', () => {
   let component: TransactionFieldsComponent;
@@ -13,11 +13,8 @@ describe('TransactionFieldsComponent', () => {
     TestBed.configureTestingModule({
       declarations: [TransactionFieldsComponent],
       imports: [
-        ReactiveFormsModule,
-        MatInputModule,
-        MatSelectModule,
-        NumberInputModule,
-        MatDatepickerModule
+        SharedTestModule.forRoot(),
+        NumberInputModule
       ]
     })
       .compileComponents();

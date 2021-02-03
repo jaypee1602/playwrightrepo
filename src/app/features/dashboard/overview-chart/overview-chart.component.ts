@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import {Component, OnInit, ViewChild} from '@angular/core';
 import {ChartDataSets, ChartOptions} from 'chart.js';
 import {BaseChartDirective, Label} from 'ng2-charts';
@@ -9,12 +10,12 @@ import {BaseChartDirective, Label} from 'ng2-charts';
 export class OverviewChartComponent implements OnInit {
 
   lineChartData: ChartDataSets[] = [
-    {data: [17, 23, 15, 14, 18, 19, 11], label: 'Net Income'},
-    {data: [48, 36, 65, 67, 38, 36, 29], label: 'Expenses'},
-    {data: [65, 59, 80, 81, 56, 55, 40], label: 'Income'}
+    {data: [17, 23, 15, 14, 18, 19, 11], label: this.translate('views.dashBoard.netIncome')},
+    {data: [48, 36, 65, 67, 38, 36, 29], label: this.translate('views.dashBoard.expenses')},
+    {data: [65, 59, 80, 81, 56, 55, 40], label: this.translate('views.dashBoard.income')}
   ];
 
-  lineChartLabels: Label[] = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
+  lineChartLabels: Label[] = [this.translate('months.1'), this.translate('months.2'), this.translate('months.3'), this.translate('months.4'), this.translate('months.5'), this.translate('months.6'), this.translate('months.7')];
   lineChartLegend = true;
   lineChartType = 'line';
 
@@ -57,7 +58,11 @@ export class OverviewChartComponent implements OnInit {
     console.log(event, active);
   }
 
-  constructor() {
+  translate(key: string): string {
+    return this.translateService.instant(key);
+  }
+
+  constructor(private translateService: TranslateService) {
   }
 
   ngOnInit() {

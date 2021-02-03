@@ -1,3 +1,4 @@
+import { TranslateModule } from '@ngx-translate/core';
 import {TestBed} from '@angular/core/testing';
 import {provideMockActions} from '@ngrx/effects/testing';
 import {cold, hot} from 'jest-marbles';
@@ -22,6 +23,7 @@ import {
 } from './refObjects.actions';
 import {RefObject, generateMockRefObjects, generateMockRefObject} from '@app/core/models/refObject.model';
 import {generateMockAccounts} from '@app/core/models';
+import { SharedTestModule } from '@app/shared/shared.module';
 
 
 describe('RefObjEffects', () => {
@@ -56,7 +58,9 @@ describe('RefObjEffects', () => {
         provideMockActions(() => actions$)
       ],
       imports: [
-        MatDialogModule
+        MatDialogModule,
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot()
       ]
     });
 

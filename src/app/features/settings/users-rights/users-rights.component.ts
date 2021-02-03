@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import {Component, OnInit} from '@angular/core';
 import {User} from '@app/core/models';
 import {Store} from '@ngrx/store';
@@ -38,58 +39,148 @@ export class UsersRightsComponent implements OnInit {
   selectedPermissionsType = 'general';
 
   permisionTypesList = [
-    {id: 'general', name: 'General'},
-    {id: 'contract', name: 'Vertrag'},
-    {id: 'incoming', name: 'Eingangsrechnung'},
-    {id: 'outgoing', name: 'Ausgangsrechnung'},
+    {
+      id: 'general',
+      name: this.translateService.instant('views.permissions.general')
+    },
+
+    {
+      id: 'contract',
+      name: this.translateService.instant('views.permissions.contract')
+    },
+
+    {
+      id: 'incoming',
+      name: this.translateService.instant('views.permissions.incomingInvoice')
+    },
+
+    {
+      id: 'outgoing',
+      name: this.translateService.instant('views.permissions.outgoingInvoice')
+    },
   ];
 
   refObjectPermissionsList = [
     // it's commented because we not allow to explicitly grant administrative rights to anyone except admin
-    // {id: UserRefObjPermissionsEnum.ADMINISTRATION, name: 'Administrate'},
-    {id: UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT, name: 'Vorerfassung'},
-    {id: UserRefObjPermissionsEnum.INFO_UNIT_ASCERTAINMENT, name: 'Detailerfassung'},
-    {id: UserRefObjPermissionsEnum.INFO_UNIT_VALIDATE, name: 'RE-Prüfung'},
-    {id: UserRefObjPermissionsEnum.INFO_UNIT_APPROVE_PAYMENT, name: 'Freigabe'},
-    {id: UserRefObjPermissionsEnum.INFO_UNIT_PAY, name: 'Zahlung'},
-    {id: UserRefObjPermissionsEnum.INFO_UNIT_REVIEW, name: 'Auswertung'},
-    {id: UserRefObjPermissionsEnum.INFO_UNIT_EXPORT, name: 'BuHa-Review'},
+    {
+      id: UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT,
+      name: this.translateService.instant('views.permissions.preRecording')
+    },
+    {
+      id: UserRefObjPermissionsEnum.INFO_UNIT_ASCERTAINMENT,
+      name: this.translateService.instant('views.permissions.detailedEntry')
+    },
+    {
+      id: UserRefObjPermissionsEnum.INFO_UNIT_VALIDATE,
+      name: this.translateService.instant('views.permissions.invoiceVerification')
+    },
+    {
+      id: UserRefObjPermissionsEnum.INFO_UNIT_APPROVE_PAYMENT,
+      name: this.translateService.instant('views.permissions.share')
+    },
+    {
+      id: UserRefObjPermissionsEnum.INFO_UNIT_PAY,
+      name: this.translateService.instant('views.permissions.payment')
+    },
+    {
+      id: UserRefObjPermissionsEnum.INFO_UNIT_REVIEW,
+      name: this.translateService.instant('views.permissions.auswertung')
+    },
+    {
+      id: UserRefObjPermissionsEnum.INFO_UNIT_EXPORT,
+      name: this.translateService.instant('views.permissions.buHaReview')
+    },
   ];
 
   incomingInvoicePermissionsList = [
-    {id: UserRefObjPermissionsEnum.INCOMING_INVOICE_PRE_ASCERTAINMENT, name: 'Vorerfassung'},
-    {id: UserRefObjPermissionsEnum.INCOMING_INVOICE_ASCERTAINMENT, name: 'Detailerfassung'},
-    {id: UserRefObjPermissionsEnum.INCOMING_INVOICE_VALIDATE, name: 'RE-Prüfung'},
-    {id: UserRefObjPermissionsEnum.INCOMING_INVOICE_APPROVE_PAYMENT, name: 'Freigabe'},
-    {id: UserRefObjPermissionsEnum.INCOMING_INVOICE_PAY, name: 'Zahlung'},
+    {
+      id: UserRefObjPermissionsEnum.INCOMING_INVOICE_PRE_ASCERTAINMENT,
+      name: this.translateService.instant('views.permissions.preRecording')
+    },
+    {
+      id: UserRefObjPermissionsEnum.INCOMING_INVOICE_ASCERTAINMENT,
+      name: this.translateService.instant('views.permissions.detailedEntry')
+    },
+    {
+      id: UserRefObjPermissionsEnum.INCOMING_INVOICE_VALIDATE,
+      name: this.translateService.instant('views.permissions.invoiceVerification')
+    },
+    {
+      id: UserRefObjPermissionsEnum.INCOMING_INVOICE_APPROVE_PAYMENT,
+      name: this.translateService.instant('views.permissions.share')
+    },
+    {
+      id: UserRefObjPermissionsEnum.INCOMING_INVOICE_PAY,
+      name: this.translateService.instant('views.permissions.payment')
+    },
   ];
 
   outgoingInvoicePermissionsList = [
-    {id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_PRE_ASCERTAINMENT, name: 'Vorerfassung'},
-    {id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_ASCERTAINMENT, name: 'Detailerfassung'},
-    {id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_VALIDATE, name: 'RE-Prüfung'},
-    {id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_APPROVE_PAYMENT, name: 'Freigabe'},
+    {
+      id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_PRE_ASCERTAINMENT,
+      name: this.translateService.instant('views.permissions.preRecording')
+    },
+    {
+      id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_ASCERTAINMENT,
+      name: this.translateService.instant('views.permissions.detailedEntry')
+    },
+    {
+      id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_VALIDATE,
+      name: this.translateService.instant('views.permissions.invoiceVerification')
+    },
+    {
+      id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_APPROVE_PAYMENT,
+      name: this.translateService.instant('views.permissions.share')
+    },
   ];
 
   contractPermissionsList = [
-    {id: UserRefObjPermissionsEnum.CONTRACT_PRE_ASCERTAINMENT, name: 'Vorerfassung'},
-    {id: UserRefObjPermissionsEnum.CONTRACT_ASCERTAINMENT, name: 'Detailerfassung'},
-    {id: UserRefObjPermissionsEnum.CONTRACT_VALIDATE, name: 'RE-Prüfung'},
-    {id: UserRefObjPermissionsEnum.CONTRACT_APPROVE_PAYMENT, name: 'Freigabe'},
-    {id: UserRefObjPermissionsEnum.CONTRACT_PAY, name: 'Zahlung'},
+    {
+      id: UserRefObjPermissionsEnum.CONTRACT_PRE_ASCERTAINMENT,
+      name: this.translateService.instant('views.permissions.preRecording')
+    },
+    {
+      id: UserRefObjPermissionsEnum.CONTRACT_ASCERTAINMENT,
+      name: this.translateService.instant('views.permissions.detailedEntry')
+    },
+    {
+      id: UserRefObjPermissionsEnum.CONTRACT_VALIDATE,
+      name: this.translateService.instant('views.permissions.invoiceVerification')
+    },
+    {
+      id: UserRefObjPermissionsEnum.CONTRACT_APPROVE_PAYMENT,
+      name: this.translateService.instant('views.permissions.share')
+    },
+    {
+      id: UserRefObjPermissionsEnum.CONTRACT_PAY,
+      name: this.translateService.instant('views.permissions.payment')
+    },
   ];
 
   permissionsList = [
-    {id: UserPermissionsEnum.READ, name: 'Read'},
-    {id: UserPermissionsEnum.WRITE, name: 'Write'},
-    {id: UserPermissionsEnum.CREATE, name: 'Create'},
-    {id: UserPermissionsEnum.DELETE, name: 'Delete'},
+    {
+      id: UserPermissionsEnum.READ,
+      name: this.translateService.instant('views.permissions.read')
+    },
+    {
+      id: UserPermissionsEnum.WRITE,
+      name: this.translateService.instant('views.permissions.write')
+    },
+    {
+      id: UserPermissionsEnum.CREATE,
+      name: this.translateService.instant('views.permissions.create')
+    },
+    {
+      id: UserPermissionsEnum.DELETE,
+      name: this.translateService.instant('views.permissions.delete')
+    },
     // it's commented because we not allow to explicitly grant administrative rights to anyone except admin
     // {id: UserPermissionsEnum.ADMINISTRATION, name: 'Administrate'},
   ];
 
   constructor(
-    private store: Store<UsersState>
+    private store: Store<UsersState>,
+    private translateService: TranslateService
   ) {
 
     this.isRightsLoading$ = this.store.select(getRightsIsLoading);

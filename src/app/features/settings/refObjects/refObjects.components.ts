@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { RefObjectService } from './../../../core/services/ref-object.service';
 import {Component, OnInit} from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
@@ -32,9 +33,9 @@ export class RefObjectsComponent implements OnInit {
   isAddBtnDisabled = false;
 
   refObjectTypes = [
-    {label: 'Enterprise', id: NodeTypeIds.RefEnterprise},
-    {label: 'Person', id: NodeTypeIds.RefPerson},
-    {label: 'Estate', id: NodeTypeIds.RefEstate}
+    {label: this.translateService.instant('views.refObject.enterprise'), id: NodeTypeIds.RefEnterprise},
+    {label: this.translateService.instant('views.refObject.person'), id: NodeTypeIds.RefPerson},
+    {label: this.translateService.instant('views.refObject.estate'), id: NodeTypeIds.RefEstate}
   ];
 
   refObjects: RefObject[];
@@ -48,7 +49,8 @@ export class RefObjectsComponent implements OnInit {
     private fb: FormBuilder,
     private apiService: ApiService,
     private refObjectService: RefObjectService,
-    private readonly userService: UserService
+    private translateService: TranslateService,
+    private readonly userService: UserService,
   ) {
 
     this.formGroup = this.fb.group({

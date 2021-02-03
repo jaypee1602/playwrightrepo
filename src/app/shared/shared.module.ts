@@ -155,7 +155,7 @@ export class SharedTestModule {
 
   static forRoot(): ModuleWithProviders<SharedTestModule> {
     return {
-      ngModule: SharedModule,
+      ngModule: SharedTestModule,
       providers: [
         LanguageService,
         TranslateService,

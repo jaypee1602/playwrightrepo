@@ -1,5 +1,5 @@
+import { GenericTypeAheadSelectComponent } from './../../shared/components/type-ahead-select/type-ahead-select.component';
 import {Component, Input, Output, OnInit, ViewChild, EventEmitter} from '@angular/core';
-import {GenericTypeAheadSelectComponent} from '../type-ahead-select/type-ahead-select.component';
 import { Bank } from '@app/core/models';
 
 @Component({

@@ -1,14 +1,14 @@
+import { TranslateModule } from '@ngx-translate/core';
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 import {Store} from '@ngrx/store';
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
-import {ReactiveFormsModule} from '@angular/forms';
-import {MatFormFieldModule, MatSelectModule, MatTooltipModule} from '@angular/material';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {FormBuilder} from '@angular/forms';
 import {PaymentMethodSelectContainer} from './payment-method-select.container';
 import {PaymentMethodSelectComponent} from './payment-method-select.component';
 import * as fromPayments from '@app/core/entities/payments';
 import {getPaymentsAll} from '@app/core/entities';
+import { SharedTestModule } from '@app/shared/shared.module';
 
 
 describe('PaymentMethodSelectContainer', () => {
@@ -25,10 +25,8 @@ describe('PaymentMethodSelectContainer', () => {
       ],
       imports: [
         BrowserAnimationsModule,
-        ReactiveFormsModule,
-        MatFormFieldModule,
-        MatSelectModule,
-        MatTooltipModule
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot()
       ],
       providers: [
         provideMockStore({

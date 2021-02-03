@@ -1,3 +1,4 @@
+import { TranslateModule } from '@ngx-translate/core';
 import {TestBed} from '@angular/core/testing';
 
 import {StoreModule} from '@ngrx/store';
@@ -8,7 +9,8 @@ describe('UserService', () => {
   beforeEach(() => TestBed.configureTestingModule({
     providers: [UtilsService],
     imports: [
-      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
+      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      TranslateModule.forRoot()
     ]
   }));
 
