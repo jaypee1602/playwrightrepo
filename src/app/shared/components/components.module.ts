@@ -1,7 +1,6 @@
 import { TranslateModule } from '@ngx-translate/core';
 import { AccountsSelectComponent } from './accounts-select/accounts-select.component';
 import { MatInputModule } from '@angular/material/input';
-import { MatSelectModule } from '@angular/material/select';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { GenericTypeAheadSelectComponent } from './type-ahead-select/type-ahead-select.component';
 import { ButtonComponent } from './button/button.component';
@@ -41,7 +40,7 @@ const COMPONENTS_TO_EXPORT = [
     MatProgressBarModule,
     MatTooltipModule,
     MatIconModule,
-    TranslateModule.forRoot(),
+    TranslateModule,
     MatProgressSpinnerModule,
   ],
 })
