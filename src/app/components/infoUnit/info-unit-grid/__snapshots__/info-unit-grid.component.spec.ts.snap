@@ -108,9 +108,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               type="filter_list"
             >
               <button
-                class="mat-icon-button mat-button-base _mat-animation-noopable"
+                class="mat-icon-button mat-button-base"
                 mat-icon-button=""
-                style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
               >
                 <span
                   class="mat-button-wrapper"
@@ -141,7 +140,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               ng-reflect-selected-status-ids=""
             >
               <mat-form-field
-                class="full-width-field mat-form-field ng-tns-c18-7 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-hide-placeholder _mat-animation-noopable"
+                class="full-width-field mat-form-field ng-tns-c18-7 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-hide-placeholder"
               >
                 <div
                   class="mat-form-field-wrapper"
@@ -362,9 +361,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               type="filter_list"
             >
               <button
-                class="mat-icon-button mat-button-base _mat-animation-noopable"
+                class="mat-icon-button mat-button-base"
                 mat-icon-button=""
-                style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
               >
                 <span
                   class="mat-button-wrapper"
@@ -414,7 +412,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                   ng-reflect-form="[object Object]"
                 >
                   <mat-form-field
-                    class="full-width-field mat-form-field ng-tns-c18-9 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+                    class="full-width-field mat-form-field ng-tns-c18-9 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
                     floatlabel="never"
                     ng-reflect-float-label="never"
                   >
@@ -472,7 +470,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                           </mat-select>
                           
                           <mat-spinner
-                            class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation _mat-animation-noopable ng-star-inserted"
+                            class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation ng-star-inserted"
                             mode="indeterminate"
                             ng-reflect-diameter="25"
                             role="progressbar"
@@ -618,9 +616,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               type="filter_list"
             >
               <button
-                class="mat-icon-button mat-button-base _mat-animation-noopable"
+                class="mat-icon-button mat-button-base"
                 mat-icon-button=""
-                style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
               >
                 <span
                   class="mat-button-wrapper"
@@ -672,7 +669,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                     ng-reflect-ng-class="[object Object]"
                   >
                     <mat-form-field
-                      class="full-width-field mat-form-field ng-tns-c18-11 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+                      class="full-width-field mat-form-field ng-tns-c18-11 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
                     >
                       <div
                         class="mat-form-field-wrapper"
@@ -850,9 +847,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               type="filter_list"
             >
               <button
-                class="mat-icon-button mat-button-base _mat-animation-noopable"
+                class="mat-icon-button mat-button-base"
                 mat-icon-button=""
-                style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
               >
                 <span
                   class="mat-button-wrapper"
@@ -901,7 +897,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 >
                   
                   <mat-form-field
-                    class="full-width-field mat-form-field ng-tns-c18-13 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable ng-star-inserted"
+                    class="full-width-field mat-form-field ng-tns-c18-13 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid ng-star-inserted"
                   >
                     <div
                       class="mat-form-field-wrapper"
@@ -1078,9 +1074,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               type="filter_list"
             >
               <button
-                class="mat-icon-button mat-button-base _mat-animation-noopable"
+                class="mat-icon-button mat-button-base"
                 mat-icon-button=""
-                style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
               >
                 <span
                   class="mat-button-wrapper"
@@ -1121,7 +1116,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 ng-reflect-users=""
               >
                 <mat-form-field
-                  class="full-width-field mat-form-field ng-tns-c18-15 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder mat-form-field-disabled _mat-animation-noopable"
+                  class="full-width-field mat-form-field ng-tns-c18-15 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder mat-form-field-disabled"
                 >
                   <div
                     class="mat-form-field-wrapper"
@@ -1177,7 +1172,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                         </mat-select>
                         
                         <mat-spinner
-                          class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation _mat-animation-noopable ng-star-inserted"
+                          class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation ng-star-inserted"
                           mode="indeterminate"
                           ng-reflect-diameter="25"
                           role="progressbar"

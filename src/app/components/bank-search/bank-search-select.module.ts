@@ -1,7 +1,6 @@
 import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
 import {BankSearchSelectComponent} from './bank-search-select.component';
-import {GenericTypeAheadSelectModule} from '../type-ahead-select/type-ahead-select.module';
+import { SharedModule } from '@app/shared/shared.module';
 
 
 @NgModule({
@@ -9,8 +8,7 @@ import {GenericTypeAheadSelectModule} from '../type-ahead-select/type-ahead-sele
     BankSearchSelectComponent
   ],
   imports: [
-    CommonModule,
-    GenericTypeAheadSelectModule
+    SharedModule
   ],
   exports: [
     BankSearchSelectComponent

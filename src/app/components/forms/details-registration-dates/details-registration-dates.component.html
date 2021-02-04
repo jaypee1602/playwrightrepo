@@ -112,6 +112,7 @@
           <do-month-select
             [isEmptyValue]="!!formContract"
             [label]="formContract ? ('journalEntry.preliminaryVatReturnDate' | translate) : ''"
+            [monthLabel]="formContract ? ('journalEntry.monthOfService' | translate) : ('journalEntry.vatPeriod' | translate)"
             [formGroup]="formAccounting.controls.preliminaryVatReturnDate">
           </do-month-select>
         </div>

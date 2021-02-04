@@ -3,13 +3,15 @@ import {TestBed} from '@angular/core/testing';
 import {PartnerService} from './partner.service';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
+import { SharedTestModule } from '@app/shared/shared.module';
 
 
 describe('Service: Partner', () => {
   beforeEach(() => TestBed.configureTestingModule({
     providers: [UtilsService],
     imports: [
-      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
+      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      SharedTestModule.forRoot()
     ]
   }));
 

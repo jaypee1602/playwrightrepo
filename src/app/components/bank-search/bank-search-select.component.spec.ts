@@ -1,12 +1,12 @@
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 
 import {BankSearchSelectComponent} from './bank-search-select.component';
-import {GenericTypeAheadSelectModule} from '../type-ahead-select/type-ahead-select.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 
 describe('BankSearchSelectComponent', () => {
   const createComponent = createComponentFactory({
     component: BankSearchSelectComponent,
-    imports: [GenericTypeAheadSelectModule],
+    imports: [SharedTestModule.forRoot()],
   });
 
   let spectator: Spectator<BankSearchSelectComponent>;

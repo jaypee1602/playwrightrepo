@@ -1,12 +1,15 @@
+import { TranslateService } from '@ngx-translate/core';
 import {Pipe, PipeTransform} from '@angular/core';
-import {CATEGORIES_LABELS} from '@app/constants';
 
 @Pipe({
   name: 'categoryName',
 })
 
 export class CategoryNamePipe implements PipeTransform {
+  constructor(private translateService: TranslateService) {
+  }
+
   transform(category: string): string {
-    return CATEGORIES_LABELS[category] || '';
+    return this.translateService.instant(`categoriesLabels.${category}`) || '';
   }
 }

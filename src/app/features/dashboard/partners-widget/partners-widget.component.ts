@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import {Component, Input, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
@@ -30,11 +31,14 @@ export class PartnersWidgetComponent implements OnInit {
           this.totalAmountAccounts = debtorAccounts;
         });
     }
-    this.title = type === PartnerType.creditor ? 'Kreditoren' : 'Debitoren';
+    this.title = type === PartnerType.creditor
+      ? this.translateService.instant('views.dashBoard.creditors')
+      : 'Debitoren';
   }
 
   constructor(
-    private store: Store<State>
+    private store: Store<State>,
+    private translateService: TranslateService
   ) {
   }
 

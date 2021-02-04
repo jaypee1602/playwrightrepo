@@ -1,18 +1,18 @@
+import { TranslateModule } from '@ngx-translate/core';
 import {PaymentMethodSelectComponent} from './payment-method-select.component';
-import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule} from '@angular/forms';
-import {MatSelectModule, MatTooltipModule} from '@angular/material';
+import {FormBuilder, FormControl, FormGroup} from '@angular/forms';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {By} from '@angular/platform-browser';
 import {fakeAsync, tick} from '@angular/core/testing';
 import {generateMockPaymentAccount, PaymentAccount} from '@app/core/models/paymentAccount.model';
+import { SharedTestModule } from '@app/shared/shared.module';
 
 describe('PaymentMethodSelectComponent', () => {
   const createComponent = createComponentFactory({
     component: PaymentMethodSelectComponent,
     imports: [
-      ReactiveFormsModule,
-      MatSelectModule,
-      MatTooltipModule
+      SharedTestModule.forRoot(),
+      TranslateModule.forRoot()
     ],
     providers: [
       FormBuilder

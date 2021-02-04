@@ -26,7 +26,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
             class="col-sm-5 ng-star-inserted"
           >
             <mat-form-field
-              class="full-width-field mat-form-field ng-tns-c7-6 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+              class="full-width-field mat-form-field ng-tns-c7-6 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
             >
               <div
                 class="mat-form-field-wrapper"
@@ -116,7 +116,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                 class="col-sm-4"
               >
                 <mat-form-field
-                  class="full-width-field mat-form-field ng-tns-c7-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+                  class="full-width-field mat-form-field ng-tns-c7-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
                 >
                   <div
                     class="mat-form-field-wrapper"
@@ -233,7 +233,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                 class="col-sm-8"
               >
                 <mat-form-field
-                  class="full-width-field mat-form-field ng-tns-c7-2 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-invalid _mat-animation-noopable"
+                  class="full-width-field mat-form-field ng-tns-c7-2 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-invalid"
                 >
                   <div
                     class="mat-form-field-wrapper"
@@ -298,7 +298,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                           <button
                             aria-haspopup="dialog"
                             aria-label="Open calendar"
-                            class="mat-icon-button mat-button-base _mat-animation-noopable"
+                            class="mat-icon-button mat-button-base"
                             mat-icon-button=""
                             ng-reflect-disabled="false"
                             tabindex="0"
@@ -379,7 +379,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
             class="col-sm-5"
           >
             <mat-form-field
-              class="full-width-field mat-form-field ng-tns-c7-3 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-invalid _mat-animation-noopable"
+              class="full-width-field mat-form-field ng-tns-c7-3 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-invalid"
             >
               <div
                 class="mat-form-field-wrapper"
@@ -452,7 +452,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                       <button
                         aria-haspopup="dialog"
                         aria-label="Open calendar"
-                        class="mat-icon-button mat-button-base _mat-animation-noopable"
+                        class="mat-icon-button mat-button-base"
                         mat-icon-button=""
                         ng-reflect-disabled="false"
                         tabindex="0"
@@ -525,6 +525,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
               ng-reflect-form-group="[object Object]"
               ng-reflect-is-empty-value="false"
               ng-reflect-label=""
+              ng-reflect-month-label="journalEntry.vatPeriod"
             >
               
               <div
@@ -535,7 +536,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                   class="col-sm-5"
                 >
                   <mat-form-field
-                    class="full-width-field mat-form-field ng-tns-c7-7 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-should-float mat-form-field-has-label ng-untouched ng-pristine ng-invalid _mat-animation-noopable"
+                    class="full-width-field mat-form-field ng-tns-c7-7 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-should-float mat-form-field-has-label ng-untouched ng-pristine ng-invalid"
                     floatlabel="always"
                     ng-reflect-float-label="always"
                   >
@@ -649,7 +650,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                   class="col-sm-7"
                 >
                   <mat-form-field
-                    class="full-width-field mat-form-field ng-tns-c7-9 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-should-float mat-form-field-has-label ng-untouched ng-pristine ng-invalid _mat-animation-noopable"
+                    class="full-width-field mat-form-field ng-tns-c7-9 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-should-float mat-form-field-has-label ng-untouched ng-pristine ng-invalid"
                     floatlabel="always"
                     ng-reflect-float-label="always"
                   >
@@ -722,7 +723,9 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                               
                               <mat-label
                                 class="ng-star-inserted"
-                              />
+                              >
+                                journalEntry.vatPeriod
+                              </mat-label>
                               
                               
                             </label>
@@ -779,7 +782,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
             class="col-sm-4"
           >
             <mat-form-field
-              class="full-width-field mat-form-field ng-tns-c7-4 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-invalid _mat-animation-noopable"
+              class="full-width-field mat-form-field ng-tns-c7-4 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-invalid"
             >
               <div
                 class="mat-form-field-wrapper"
@@ -850,7 +853,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                       <button
                         aria-haspopup="dialog"
                         aria-label="Open calendar"
-                        class="mat-icon-button mat-button-base _mat-animation-noopable"
+                        class="mat-icon-button mat-button-base"
                         mat-icon-button=""
                         ng-reflect-disabled="false"
                         tabindex="0"
@@ -918,7 +921,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
             class="col-sm-4"
           >
             <mat-form-field
-              class="full-width-field mat-form-field ng-tns-c7-5 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+              class="full-width-field mat-form-field ng-tns-c7-5 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
             >
               <div
                 class="mat-form-field-wrapper"
@@ -985,7 +988,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                       <button
                         aria-haspopup="dialog"
                         aria-label="Open calendar"
-                        class="mat-icon-button mat-button-base _mat-animation-noopable"
+                        class="mat-icon-button mat-button-base"
                         mat-icon-button=""
                         ng-reflect-disabled="false"
                         tabindex="0"

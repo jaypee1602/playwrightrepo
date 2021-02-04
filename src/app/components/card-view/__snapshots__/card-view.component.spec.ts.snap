@@ -5,7 +5,7 @@ exports[`CardViewComponent should match snapshot with title 1`] = `
   title={[Function String]}
 >
   <mat-card
-    class="mat-card _mat-animation-noopable"
+    class="mat-card"
   >
     <mat-card-header
       class="mat-card-header"
@@ -34,7 +34,7 @@ exports[`CardViewComponent should match snapshot with title 1`] = `
 exports[`CardViewComponent should match snapshot without params 1`] = `
 <do-card-view>
   <mat-card
-    class="mat-card _mat-animation-noopable"
+    class="mat-card"
   >
     <mat-card-header
       class="mat-card-header"

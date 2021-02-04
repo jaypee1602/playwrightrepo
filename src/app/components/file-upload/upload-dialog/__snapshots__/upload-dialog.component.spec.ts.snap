@@ -19,7 +19,6 @@ exports[`UploadDialogComponent should match snapshot without params 1`] = `
       mat-icon-button=""
       ng-reflect-color="primary"
       ng-reflect-message="Upload"
-      style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
     >
       <span
         class="mat-button-wrapper"

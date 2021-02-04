@@ -14,7 +14,7 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
     ng-reflect-form="[object Object]"
   >
     <mat-form-field
-      class="full-width-field mat-form-field ng-tns-c8-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+      class="full-width-field mat-form-field ng-tns-c8-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
       floatlabel="never"
       ng-reflect-float-label="never"
     >
@@ -71,7 +71,7 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
             </mat-select>
             
             <mat-spinner
-              class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation _mat-animation-noopable ng-star-inserted"
+              class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation ng-star-inserted"
               mode="indeterminate"
               ng-reflect-diameter="25"
               role="progressbar"
@@ -176,7 +176,7 @@ exports[`PartnersSelectComponent should see select options 1`] = `
     ng-reflect-form="[object Object]"
   >
     <mat-form-field
-      class="full-width-field mat-form-field ng-tns-c12-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder ng-valid _mat-animation-noopable mat-focused ng-touched ng-dirty"
+      class="full-width-field mat-form-field ng-tns-c12-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder ng-valid mat-focused ng-touched ng-dirty"
       floatlabel="never"
       ng-reflect-float-label="never"
     >

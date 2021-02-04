@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import {Component, Input, OnInit} from '@angular/core';
 import {FormGroup} from '@angular/forms';
 
@@ -15,26 +16,27 @@ export class MonthSelectComponent implements OnInit {
   ];
 
   monthsList = [
-    { name: 'Januar', value: '01' },
-    { name: 'Februar', value: '02' },
-    { name: 'März', value: '03' },
-    { name: 'April', value: '04' },
-    { name: 'Mai', value: '05' },
-    { name: 'Juni', value: '06' },
-    { name: 'Juli', value: '07' },
-    { name: 'August', value: '08' },
-    { name: 'September', value: '09' },
-    { name: 'Oktober', value: '10' },
-    { name: 'November', value: '11' },
-    { name: 'Dezember', value: '12' },
+    { name: this.translateService.instant('months.1'), value: '01' },
+    { name: this.translateService.instant('months.2'), value: '02' },
+    { name: this.translateService.instant('months.3'), value: '03' },
+    { name: this.translateService.instant('months.4'), value: '04' },
+    { name: this.translateService.instant('months.5'), value: '05' },
+    { name: this.translateService.instant('months.6'), value: '06' },
+    { name: this.translateService.instant('months.7'), value: '07' },
+    { name: this.translateService.instant('months.8'), value: '08' },
+    { name: this.translateService.instant('months.9'), value: '09' },
+    { name: this.translateService.instant('months.10'), value: '10' },
+    { name: this.translateService.instant('months.11'), value: '11' },
+    { name: this.translateService.instant('months.12'), value: '12' },
   ];
 
   @Input() formGroup: FormGroup;
   @Input() label: string;
+  @Input() monthLabel = '';
   @Input() controlName: string;
   @Input() isEmptyValue: boolean;
 
-  constructor() {
+  constructor(private translateService: TranslateService) {
   }
 
   ngOnInit() {
