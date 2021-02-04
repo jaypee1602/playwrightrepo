@@ -1,3 +1,4 @@
+import { TranslateModule } from '@ngx-translate/core';
 import { ComponentsModule } from './../../components.module';
 import {WidgetNotificationComponent} from './widget-notification.component';
 import {MAT_SNACK_BAR_DATA, MatSnackBarRef} from '@angular/material';
@@ -7,7 +8,8 @@ describe('NotificationComponent', () => {
   const createComponent = createComponentFactory({
     component: WidgetNotificationComponent,
     imports: [
-      ComponentsModule
+      ComponentsModule,
+      TranslateModule.forRoot()
     ],
     providers: [{
       provide: MatSnackBarRef,
@@ -32,7 +34,8 @@ describe('NotificationComponent', () => {
   const createComponent = createComponentFactory({
     component: WidgetNotificationComponent,
     imports: [
-      ComponentsModule
+      ComponentsModule,
+      TranslateModule.forRoot()
     ],
     providers: [{
       provide: MatSnackBarRef,
