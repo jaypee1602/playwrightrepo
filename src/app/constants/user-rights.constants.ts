@@ -6,6 +6,9 @@ export const RIGHTS_FOR_FILE_UPLOAD = [
 
 export const USER_ADMIN = 'USER_ADMIN';
 
+// TODO: check if its correct name
+export const REFOBJECT_ADMIN = 'REFOBJECT_ADMIN';
+
 // Specific permissions for reference objects
 export const RIGHTS_FOR_PRE_ASCERTAINMENT = [
   UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT,
