@@ -44,6 +44,11 @@ export interface StatusChanges {
   informationUnitId: number;
 }
 
+export enum MatchingStatus {
+  'TO_BE_MATCHED' = 650,
+  'PARTIALLY_MATCHED' = 660,
+  'MATCHED' = 675,
+}
 
 export function generateMockInfoUnits(): InformationUnit[] {
   return [{
