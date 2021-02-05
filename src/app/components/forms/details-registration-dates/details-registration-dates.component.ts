@@ -52,7 +52,7 @@ export class DetailsRegistrationDatesComponent implements OnInit {
   }
 
   changeDocumentDate(value) {
-    if (!this.minDate && !(this.maxDate && this.maxDate < value)) {
+    if (!this.minDate && value && !(this.maxDate && this.maxDate < value)) {
       this.minDate = value;
       this.formAccounting.controls.serviceDateStart.patchValue(value);
     }
