@@ -29,7 +29,7 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
   >
     
     <mat-form-field
-      class="full-width-field mat-form-field ng-tns-c13-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label ng-valid _mat-animation-noopable ng-star-inserted mat-form-field-should-float mat-focused ng-touched ng-dirty"
+      class="full-width-field mat-form-field ng-tns-c13-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label ng-valid ng-star-inserted mat-form-field-should-float mat-focused ng-touched ng-dirty"
     >
       <div
         class="mat-form-field-wrapper"

@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import { Observable, from } from 'rxjs';
 import {Injectable} from '@angular/core';
 import moment, { Moment } from 'moment';
@@ -10,7 +11,7 @@ import { saveAs } from 'file-saver';
 })
 export class UtilsService {
 
-  constructor() {
+  constructor(private translateService: TranslateService) {
   }
 
 
@@ -298,35 +299,35 @@ export class UtilsService {
     categories.forEach(category => {
       switch (category.name) {
         case 'INCOMING_INVOICE':
-          category.label = CATEGORIES_LABELS.INCOMING_INVOICE;
+          category.label = this.translateService.instant('categoriesLabels.INCOMING_INVOICE');
           break;
         case 'OUTGOING_INVOICE':
-          category.label = CATEGORIES_LABELS.OUTGOING_INVOICE;
+          category.label = this.translateService.instant('categoriesLabels.OUTGOING_INVOICE');
           break;
         case 'CONTRACT':
-          category.label = CATEGORIES_LABELS.CONTRACT;
+          category.label = this.translateService.instant('categoriesLabels.CONTRACT');
           category.subCategories.forEach(subCategory => {
             switch (subCategory.name) {
               case 'LEASE_CONTRACT':
-                subCategory.label = CATEGORIES_LABELS.LEASE_CONTRACT;
+                subCategory.label = this.translateService.instant('categoriesLabels.LEASE_CONTRACT');
                 break;
               case 'SERVICE_CONTRACT':
-                subCategory.label = CATEGORIES_LABELS.SERVICE_CONTRACT;
+                subCategory.label = this.translateService.instant('categoriesLabels.SERVICE_CONTRACT');
                 break;
               case 'PURCHASE_CONTRACT':
-                subCategory.label = CATEGORIES_LABELS.PURCHASE_CONTRACT;
+                subCategory.label = this.translateService.instant('categoriesLabels.PURCHASE_CONTRACT');
                 break;
               case 'WORK_CONTRACT':
-                subCategory.label = CATEGORIES_LABELS.WORK_CONTRACT;
+                subCategory.label = this.translateService.instant('categoriesLabels.WORK_CONTRACT');
                 break;
               case 'LEASING_CONTRACT':
-                subCategory.label = CATEGORIES_LABELS.LEASING_CONTRACT;
+                subCategory.label = this.translateService.instant('categoriesLabels.LEASING_CONTRACT');
                 break;
               case 'LOAN_CONTRACT':
-                subCategory.label = CATEGORIES_LABELS.LOAN_CONTRACT;
+                subCategory.label = this.translateService.instant('categoriesLabels.LOAN_CONTRACT');
                 break;
               case 'OTHER_CONTRACT':
-                subCategory.label = CATEGORIES_LABELS.OTHER_CONTRACT;
+                subCategory.label = this.translateService.instant('categoriesLabels.OTHER_CONTRACT');
                 break;
               default:
                 subCategory.label = '';

@@ -1,4 +1,3 @@
-import { TranslateModule } from '@ngx-translate/core';
 import {NgModule} from '@angular/core';
 import {CategoriesSelectComponent} from './categories-select.component';
 import {CategoriesSelectContainer} from './categories-select.container';

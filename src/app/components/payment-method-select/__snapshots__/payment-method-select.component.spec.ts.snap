@@ -24,7 +24,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
     ng-reflect-form="[object Object]"
   >
     <mat-form-field
-      class="full-width-field mat-form-field ng-tns-c6-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+      class="full-width-field mat-form-field ng-tns-c6-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
     >
       <div
         class="mat-form-field-wrapper"
@@ -51,7 +51,6 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
               ng-reflect-name="paymentAccount"
               ng-reflect-position="above"
               role="listbox"
-              style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
               tabindex="0"
             >
               <div
@@ -97,6 +96,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
                 
                 <mat-label
                   class="ng-star-inserted"
+                  ng-reflect-translate=""
                   translate=""
                 >
                   views.payment.paymentAccounts

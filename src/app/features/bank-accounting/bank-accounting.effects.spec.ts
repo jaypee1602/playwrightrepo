@@ -1,3 +1,4 @@
+import { TranslateModule } from '@ngx-translate/core';
 import {Observable} from 'rxjs';
 import {TestBed} from '@angular/core/testing';
 import {provideMockActions} from '@ngrx/effects/testing';
@@ -46,7 +47,8 @@ describe('RefObjEffects', () => {
         provideMockActions(() => actions$)
       ],
       imports: [
-        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
+        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+        TranslateModule.forRoot()
       ]
     });
 

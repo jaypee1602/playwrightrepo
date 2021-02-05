@@ -1,3 +1,4 @@
+import { TranslateModule } from '@ngx-translate/core';
 import { JournalEntryEditableComponent } from './journal-entry-editable.component';
 
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
@@ -7,7 +8,10 @@ import {JournalEntryEditableModule} from './journal-entry-editable.module';
 describe('JournalEntryEditableComponent', () => {
   const createComponent = createComponentFactory({
     component: JournalEntryEditableComponent,
-    imports: [JournalEntryEditableModule],
+    imports: [
+      JournalEntryEditableModule,
+      TranslateModule.forRoot()
+    ],
     declareComponent: false,
   });
 

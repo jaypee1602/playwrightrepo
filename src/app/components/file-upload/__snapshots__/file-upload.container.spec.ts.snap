@@ -15,11 +15,10 @@ exports[`FileUploadContainer should match snapshot without params 1`] = `
     <button
       aria-describedby="cdk-describedby-message-1"
       cdk-describedby-host=""
-      class="mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
+      class="mat-icon-button mat-button-base mat-primary"
       mat-icon-button=""
       ng-reflect-color="primary"
       ng-reflect-message="Upload"
-      style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
     >
       <span
         class="mat-button-wrapper"

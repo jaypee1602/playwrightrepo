@@ -32,7 +32,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
       <button
         aria-describedby="cdk-describedby-message-3"
         cdk-describedby-host=""
-        class="icon-btn mat-icon-button mat-button-base _mat-animation-noopable"
+        class="icon-btn mat-icon-button mat-button-base"
         disableripple=""
         mat-icon-button=""
         ng-reflect-disable-ripple=""
@@ -162,7 +162,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
       <button
         aria-describedby="cdk-describedby-message-2"
         cdk-describedby-host=""
-        class="icon-btn mat-icon-button mat-button-base _mat-animation-noopable"
+        class="icon-btn mat-icon-button mat-button-base"
         disableripple=""
         mat-icon-button=""
         ng-reflect-disable-ripple=""
@@ -291,7 +291,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
       <button
         aria-describedby="cdk-describedby-message-1"
         cdk-describedby-host=""
-        class="icon-btn mat-icon-button mat-button-base _mat-animation-noopable"
+        class="icon-btn mat-icon-button mat-button-base"
         disableripple=""
         mat-icon-button=""
         ng-reflect-disable-ripple=""

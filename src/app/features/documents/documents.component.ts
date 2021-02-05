@@ -1,3 +1,4 @@
+import { TranslateService } from '@ngx-translate/core';
 import {Component, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
@@ -17,7 +18,7 @@ import {getJournalEntries} from './documents.selectors';
 import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {SummaryDialogComponent} from '@app/features/documents/summary-dialog/summary-dialog.component';
 import {InfoUnitService, PartnerService} from '@app/core/services';
-import {Category, InformationUnit, ALL_CATEGORIES_NAME} from '@app/core/models';
+import {Category, InformationUnit} from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -33,14 +34,15 @@ export class DocumentsComponent implements OnInit {
   filteredInfoUnits: InformationUnit[];
   isLoading$: Observable<boolean>;
   selectedCategory: Category;
-  allCatName = ALL_CATEGORIES_NAME;
+  allCatName = this.translateService.instant('categoriesLabels.ALL_CATEGORIES_NAME');
 
 
   constructor(
     private store: Store<State>,
     private dialog: MatDialog,
     private infoUnitService: InfoUnitService,
-    private partnerService: PartnerService
+    private partnerService: PartnerService,
+    private translateService: TranslateService
   ) {
     store.select(getCategoriesAll)
       .pipe(untilDestroyed(this))

@@ -111,21 +111,21 @@
           <a mat-menu-item routerLink="/settings/{{routesList.refObjects}}" routerLinkActive="active-link">
             <span translate>navigation.refObjects</span>
           </a>
-          <a mat-menu-item routerLink="/settings/{{routesList.partners}}" routerLinkActive="active-link">
-            <span translate>navigation.partners</span>
-          </a>
-          <a mat-menu-item routerLink="/settings/{{routesList.payments}}" routerLinkActive="active-link">
-            <span translate>navigation.payments</span>
-          </a>
-          <a mat-menu-item routerLink="/settings/{{routesList.costCenters}}" routerLinkActive="active-link">
-            <span translate>navigation.costCenters</span>
-          </a>
           <a mat-menu-item routerLink="/settings/{{routesList.users}}" routerLinkActive="active-link">
             <span translate>navigation.users</span>
           </a>
           <a mat-menu-item routerLink="/settings/{{routesList.usersRights}}" routerLinkActive="active-link"
              *ngIf="isUserAdmin$ | async">
             <span translate>navigation.usersRights</span>
+          </a>
+          <a mat-menu-item routerLink="/settings/{{routesList.payments}}" routerLinkActive="active-link">
+            <span translate>navigation.payments</span>
+          </a>
+          <a mat-menu-item routerLink="/settings/{{routesList.partners}}" routerLinkActive="active-link">
+            <span translate>navigation.partners</span>
+          </a>
+          <a mat-menu-item routerLink="/settings/{{routesList.costCenters}}" routerLinkActive="active-link">
+            <span translate>navigation.costCenters</span>
           </a>
         </mat-menu>
       </div>

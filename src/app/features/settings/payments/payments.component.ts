@@ -74,7 +74,7 @@ export class PaymentsComponent implements OnInit {
 
     const newPayments = [...payments];
     const groups = newPayments.reduce((result, curr) => {
-      (result[curr.bankConnection.bankConnectionId] = result[curr.bankConnection.bankConnectionId] || []).push(curr);
+      (result[curr.bankConnection.id] = result[curr.bankConnection.id] || []).push(curr);
       return result;
     }, {});
 

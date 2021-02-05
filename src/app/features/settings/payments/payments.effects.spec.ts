@@ -1,3 +1,4 @@
+import { TranslateModule } from '@ngx-translate/core';
 import {ApiService} from '@app/core/services';
 import {Observable, of} from 'rxjs';
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
@@ -7,6 +8,7 @@ import {Store} from '@ngrx/store';
 import {cold} from 'jest-marbles';
 import {PaymentsEffects} from '@app/features/settings/payments/payments.effects';
 import * as actions from '@app/features/settings/payments/payments.actions';
+import { SharedTestModule } from '@app/shared/shared.module';
 
 describe('PaymentsEffects', () => {
   let apiService: ApiService;
@@ -16,6 +18,10 @@ describe('PaymentsEffects', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
+      imports: [
+        SharedTestModule.forRoot(),
+        TranslateModule.forRoot(),
+      ],
       providers: [
         PaymentsEffects,
         {

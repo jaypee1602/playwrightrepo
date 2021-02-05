@@ -1,3 +1,4 @@
+import { TranslateModule } from '@ngx-translate/core';
 import {TestBed} from '@angular/core/testing';
 import {provideMockActions} from '@ngrx/effects/testing';
 import {cold, hot} from 'jest-marbles';
@@ -26,6 +27,9 @@ describe('CategoriesEffects', () => {
           }
         },
         provideMockActions(() => actions$)
+      ],
+      imports: [
+        TranslateModule.forRoot()
       ]
     });
 

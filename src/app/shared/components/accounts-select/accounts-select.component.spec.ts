@@ -1,23 +1,24 @@
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatInputModule } from '@angular/material/input';
+import { TranslateModule } from '@ngx-translate/core';
 import { AccountsSelectComponent } from './accounts-select.component';
-import { MatProgressSpinnerModule, MatSelectModule, MatAutocompleteModule, MatInputModule } from '@angular/material';
-import {ReactiveFormsModule, FormsModule, FormBuilder, Validators} from '@angular/forms';
+import { FormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {CommonModule} from '@angular/common';
 import {inject} from '@angular/core/testing';
 import {By} from '@angular/platform-browser';
 import {Account} from '@app/core/models';
+import { MatAutocompleteModule } from '@angular/material';
 
 describe('AccountsSelectComponent', () => {
   const createComponent = createComponentFactory({
     component: AccountsSelectComponent,
     imports: [
-      CommonModule,
+      MatAutocompleteModule,
       FormsModule,
       ReactiveFormsModule,
-      MatSelectModule,
       MatInputModule,
-      MatAutocompleteModule,
-      MatProgressSpinnerModule
+      MatProgressSpinnerModule,
+      TranslateModule.forRoot()
     ],
     providers: [
       FormBuilder

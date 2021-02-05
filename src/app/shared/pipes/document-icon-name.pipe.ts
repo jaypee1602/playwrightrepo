@@ -1,5 +1,6 @@
+import { TranslateService } from '@ngx-translate/core';
 import {Pipe, PipeTransform} from '@angular/core';
-import {ALL_CATEGORIES_NAME, Categories} from '@app/core/models';
+import {Categories} from '@app/core/models';
 
 
 @Pipe({
@@ -8,12 +9,12 @@ import {ALL_CATEGORIES_NAME, Categories} from '@app/core/models';
 
 export class DocumentIconNamePipe implements PipeTransform {
 
-  constructor() {
+  constructor(private translateService: TranslateService) {
   }
 
   transform(categoryName: string): string {
     switch (categoryName) {
-      case ALL_CATEGORIES_NAME:
+      case this.translateService.instant('categoriesLabels.ALL_CATEGORIES_NAME'):
         return 'library_books';
       case Categories.INCOMING_INVOICE:
         return 'note_add';

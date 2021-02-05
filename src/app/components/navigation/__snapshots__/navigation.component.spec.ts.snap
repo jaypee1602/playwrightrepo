@@ -117,13 +117,12 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               <button
                 aria-describedby="cdk-describedby-message-2"
                 cdk-describedby-host=""
-                class="mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
+                class="mat-icon-button mat-button-base mat-primary"
                 disabled="true"
                 mat-icon-button=""
                 ng-reflect-color="primary"
                 ng-reflect-disabled="true"
                 ng-reflect-message="Upload"
-                style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
               >
                 <span
                   class="mat-button-wrapper"
@@ -152,7 +151,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           </do-file-upload-container>
           <a
             aria-disabled="false"
-            class="header-btn mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
+            class="header-btn mat-icon-button mat-button-base mat-primary"
             color="primary"
             href="/upv"
             mat-icon-button=""
@@ -192,11 +191,10 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <button
               aria-describedby="cdk-describedby-message-3"
               cdk-describedby-host=""
-              class="mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
+              class="mat-icon-button mat-button-base mat-primary"
               mat-icon-button=""
               ng-reflect-color="primary"
               ng-reflect-message="Inbox"
-              style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
             >
               <span
                 class="mat-button-wrapper"
@@ -240,10 +238,9 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             type="logout"
           >
             <button
-              class="mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
+              class="mat-icon-button mat-button-base mat-primary"
               mat-icon-button=""
               ng-reflect-color="primary"
-              style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
             >
               <span
                 class="mat-button-wrapper"
@@ -281,7 +278,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
         >
           <a
             aria-disabled="false"
-            class="mat-button mat-button-base _mat-animation-noopable"
+            class="mat-button mat-button-base"
             href="/dashboard"
             mat-button=""
             ng-reflect-router-link="/dashboard"
@@ -321,7 +318,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           </a>
           <a
             aria-disabled="false"
-            class="mat-button mat-button-base _mat-animation-noopable"
+            class="mat-button mat-button-base"
             href="/documents"
             mat-button=""
             ng-reflect-router-link="/documents"
@@ -361,7 +358,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           </a>
           <button
             aria-haspopup="true"
-            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
+            class="mat-menu-trigger mat-button mat-button-base"
             mat-button=""
             ng-reflect-menu="[object Object]"
           >
@@ -409,7 +406,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           </mat-menu>
           <button
             aria-haspopup="true"
-            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
+            class="mat-menu-trigger mat-button mat-button-base"
             mat-button=""
             ng-reflect-menu="[object Object]"
           >
@@ -457,7 +454,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           </mat-menu>
           <button
             aria-haspopup="true"
-            class="mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
+            class="mat-menu-trigger mat-button mat-button-base"
             mat-button=""
             ng-reflect-menu="[object Object]"
           >
