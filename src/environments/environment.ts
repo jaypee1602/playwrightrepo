@@ -8,7 +8,7 @@ const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 
 const getApiUrl = () => {
   const namespaceId = localStorage.getItem('tenant');
-  return env.API_URL || `${baseUrl}/${apiVersion}`;
+  return env.API_URL || baseUrl + "/" + apiVersion;
 };
 
 export const environment = {
