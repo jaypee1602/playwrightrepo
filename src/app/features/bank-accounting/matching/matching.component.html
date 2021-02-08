@@ -37,9 +37,8 @@
 <!--        </div>-->
       </div>
       <do-infounit-grid
-        *ngIf="informationUnits"
         class="table-component"
-        [informationUnits]="informationUnits"
+        [informationUnits]="notMatchedInfoUnits"
         [filter]="filterInfoUnitsValues"
         [isSelection]="true"
         [clearSelection]="clearSelection"
@@ -79,11 +78,10 @@
     </div>
     <div class="column-body has-table info-units-list">
       <do-infounit-grid
-        *ngIf="informationUnits"
         class="table-component"
         [isPreview]="false"
         [isDeletable]="true"
-        [informationUnits]="filteredInformationUnits"
+        [informationUnits]="matchedInfoUnits"
         (selectInfoUnit)="selectMatchedInfoUnit($event)">
       </do-infounit-grid>
     </div>

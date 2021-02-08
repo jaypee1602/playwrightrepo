@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Subject} from 'rxjs';
+import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import {
   EntityActions,
   getInfoUnitsAll,
@@ -9,8 +10,7 @@ import {
   getTransactionsAll
 } from '@app/core/entities';
 import * as actions from '../bank-accounting.actions';
-import {InformationUnit, Transaction} from '@app/core/models';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import {InformationUnit, MatchingStatus, Transaction} from '@app/core/models';
 
 @UntilDestroy()
 @Component({
@@ -20,8 +20,8 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 })
 export class MatchingComponent implements OnInit {
 
-  informationUnits: InformationUnit[];
-  filteredInformationUnits: InformationUnit[];
+  notMatchedInfoUnits: InformationUnit[];
+  matchedInfoUnits: InformationUnit[];
   categoriesFilterList = [];
   filterInfoUnitsValues: object;
   selectedFilterCategory = '';
@@ -42,9 +42,10 @@ export class MatchingComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe(infoUnits => {
         if (infoUnits.length) {
-          this.informationUnits = infoUnits.filter(infoUnit => !infoUnit.txInfoUnitMatchings.length);
-          this.filteredInformationUnits = infoUnits.filter(infoUnit => infoUnit.txInfoUnitMatchings.length);
-          this.getCategoriesList(infoUnits);
+          this.notMatchedInfoUnits = infoUnits
+            .filter(infoUnit => infoUnit.status >= MatchingStatus.TO_BE_MATCHED && infoUnit.status <= MatchingStatus.PARTIALLY_MATCHED);
+          this.matchedInfoUnits = infoUnits.filter(infoUnit => infoUnit.status === MatchingStatus.MATCHED);
+          // this.getCategoriesList(infoUnits);
         }
       });
     this.store.select(getPaymentsAll)

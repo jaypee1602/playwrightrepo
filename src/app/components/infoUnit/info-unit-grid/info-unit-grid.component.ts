@@ -242,7 +242,7 @@ export class InfoUnitGridComponent implements OnInit {
 
   emitInfoUnits() {
     const infoUnitsSelected = this.selection.selected;
-    const infoUnitsFiltered = this.dataSource.filteredData;
+    const infoUnitsFiltered = this.dataSource && this.dataSource.filteredData;
     const infoUnits = this.utilsService.filterArrayByArray(infoUnitsSelected, infoUnitsFiltered);
     this.onSelectInfoUnits.emit(infoUnits);
   }
