@@ -73,11 +73,11 @@
       <mat-button-toggle-group
         [disabled]="!selectedRefObjectId"
         name="permissionsTypes"
-        aria-label="Permisions for"
+        aria-label="Permissions for"
         [(ngModel)]="selectedPermissionsType"
       >
-        <mat-button-toggle *ngFor="let permision of permisionTypesList" [value]="permision.id">
-          {{permision.name}}
+        <mat-button-toggle *ngFor="let permission of permissionTypesList" [value]="permission.id">
+          {{permission.name}}
         </mat-button-toggle>
       </mat-button-toggle-group>
 

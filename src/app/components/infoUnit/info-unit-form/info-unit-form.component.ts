@@ -643,14 +643,13 @@ export class InfoUnitFormComponent implements OnInit {
 
   onChangeCategory(category) {
     this.checkPartnerPanelState(category);
-    this.selectedCategoryName = category ? category.name : null;
-
-    this.handleFormsChanges();
-    if (this._infoUnit && category !== this._infoUnit.category) {
+    if (this.infoUnitService.isCategoryTypeChanged(this.selectedCategoryName, category ? category.name : null)) {
       this.formGroup150.reset();
     }
-    this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+    this.selectedCategoryName = category ? category.name : null;
+    this.handleFormsChanges();
     this.handleCategoryType(this.selectedCategoryName);
+    this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
   }
 
   handleCategoryType(categoryName) {
@@ -758,8 +757,8 @@ export class InfoUnitFormComponent implements OnInit {
     }
   }
 
-  isCategoryOutgoing(category) {
-    return this.infoUnitService.isCategoryOutgoing(category);
+  isDebtor(category) {
+    return this.infoUnitService.isDebtor(category);
   }
 
   handleUserRights(refObjectId, category) {
