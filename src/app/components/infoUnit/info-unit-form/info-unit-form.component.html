@@ -81,7 +81,7 @@
             <do-partners-select-container
               class="partner-select"
               [selectedId]="formGroup150.controls.partnerId.value"
-              [partnerType]="isCategoryOutgoing(formGroup100.controls.category.value) ? partnerType.debtor : partnerType.creditor"
+              [partnerType]="isDebtor(formGroup100.controls.category.value) ? partnerType.debtor : partnerType.creditor"
               (onSelect)="setPartner($event)"
               [formGroup]="formGroup150">
             </do-partners-select-container>

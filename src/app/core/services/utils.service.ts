@@ -304,41 +304,50 @@ export class UtilsService {
         case 'OUTGOING_INVOICE':
           category.label = this.translateService.instant('categoriesLabels.OUTGOING_INVOICE');
           break;
-        case 'CONTRACT':
-          category.label = this.translateService.instant('categoriesLabels.CONTRACT');
-          category.subCategories.forEach(subCategory => {
-            switch (subCategory.name) {
-              case 'LEASE_CONTRACT':
-                subCategory.label = this.translateService.instant('categoriesLabels.LEASE_CONTRACT');
-                break;
-              case 'SERVICE_CONTRACT':
-                subCategory.label = this.translateService.instant('categoriesLabels.SERVICE_CONTRACT');
-                break;
-              case 'PURCHASE_CONTRACT':
-                subCategory.label = this.translateService.instant('categoriesLabels.PURCHASE_CONTRACT');
-                break;
-              case 'WORK_CONTRACT':
-                subCategory.label = this.translateService.instant('categoriesLabels.WORK_CONTRACT');
-                break;
-              case 'LEASING_CONTRACT':
-                subCategory.label = this.translateService.instant('categoriesLabels.LEASING_CONTRACT');
-                break;
-              case 'LOAN_CONTRACT':
-                subCategory.label = this.translateService.instant('categoriesLabels.LOAN_CONTRACT');
-                break;
-              case 'OTHER_CONTRACT':
-                subCategory.label = this.translateService.instant('categoriesLabels.OTHER_CONTRACT');
-                break;
-              default:
-                subCategory.label = '';
-            }
-          });
+        case 'CREDIT_CONTRACT':
+          category.label = CATEGORIES_LABELS.CREDIT_CONTRACT;
+          category.subCategories = this.mapSubCategories(category.subCategories);
+          break;
+        case 'DEBIT_CONTRACT':
+          category.label = CATEGORIES_LABELS.DEBIT_CONTRACT;
+          category.subCategories = this.mapSubCategories(category.subCategories);
           break;
         default:
           category.label = '';
       }
     });
     return categories;
+  }
+
+  mapSubCategories(subCategories) {
+    subCategories.forEach(subCategory => {
+      switch (subCategory.name) {
+        case 'LEASE_CONTRACT':
+          subCategory.label = CATEGORIES_LABELS.LEASE_CONTRACT;
+          break;
+        case 'SERVICE_CONTRACT':
+          subCategory.label = CATEGORIES_LABELS.SERVICE_CONTRACT;
+          break;
+        case 'PURCHASE_CONTRACT':
+          subCategory.label = CATEGORIES_LABELS.PURCHASE_CONTRACT;
+          break;
+        case 'WORK_CONTRACT':
+          subCategory.label = CATEGORIES_LABELS.WORK_CONTRACT;
+          break;
+        case 'LEASING_CONTRACT':
+          subCategory.label = CATEGORIES_LABELS.LEASING_CONTRACT;
+          break;
+        case 'LOAN_CONTRACT':
+          subCategory.label = CATEGORIES_LABELS.LOAN_CONTRACT;
+          break;
+        case 'OTHER_CONTRACT':
+          subCategory.label = CATEGORIES_LABELS.OTHER_CONTRACT;
+          break;
+        default:
+          subCategory.label = '';
+      }
+    });
+    return subCategories;
   }
 
 
@@ -354,7 +363,7 @@ export class UtilsService {
   }
 
   getCategory(category) {
-    return category ? category === Categories.CONTRACT ? 'CONTRACTS' : 'INVOICES' : null;
+    return category ? category === Categories.DEBIT_CONTRACT || category === Categories.CREDIT_CONTRACT ? 'CONTRACTS' : 'INVOICES' : null;
   }
 
   getRefObjectType(id, refObjects) {

@@ -110,7 +110,7 @@ export class InfoUnitPermissionsService {
     if (this.categoryPermissions && this.categoryPermissions.length) {
       if (this.category === Categories.INCOMING_INVOICE) {
         return this.checkPermissionsAgainstArray(incomingCheckArray) && mainCheckResults;
-      } else if (this.category === Categories.CONTRACT) {
+      } else if (this.category === Categories.DEBIT_CONTRACT || this.category === Categories.CREDIT_CONTRACT) {
         return this.checkPermissionsAgainstArray(contractCheckArray) && mainCheckResults;
       } else {
         return mainCheckResults;

@@ -7,7 +7,8 @@ export interface Category {
 export enum Categories {
   INCOMING_INVOICE = 'INCOMING_INVOICE',
   OUTGOING_INVOICE = 'OUTGOING_INVOICE',
-  CONTRACT = 'CONTRACT',
+  CREDIT_CONTRACT = 'CREDIT_CONTRACT',
+  DEBIT_CONTRACT = 'DEBIT_CONTRACT',
 }
 
 export function generateMockCategories(): Category[] {
@@ -19,7 +20,7 @@ export function generateMockCategories(): Category[] {
       name: 'OUTGOING_INVOICE',
       subCategories: []
     }, {
-      name: 'CONTRACT',
+      name: 'CREDIT_CONTRACT',
       subCategories: [{
         name: 'LEASE_CONTRACT',
         subCategories: []

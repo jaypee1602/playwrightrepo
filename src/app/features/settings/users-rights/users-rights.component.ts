@@ -38,7 +38,7 @@ export class UsersRightsComponent implements OnInit {
 
   selectedPermissionsType = 'general';
 
-  permisionTypesList = [
+  permissionTypesList = [
     {
       id: 'general',
       name: this.translateService.instant('views.permissions.general')
