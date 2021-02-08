@@ -40,6 +40,6 @@ export class PaymentAccountNamePipe implements PipeTransform {
 
   handleAccount(paymentAccountObj, accounts) {
     const account = accounts && accounts.find(item => item.id === paymentAccountObj.id);
-    return account ? account.name : null;
+    return account ? account.aliasName || account.name : null;
   }
 }

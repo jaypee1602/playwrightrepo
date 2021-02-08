@@ -8,7 +8,7 @@
         <span translate>labels.isEmptyValue</span>
       </mat-option>
       <mat-option *ngFor="let account of _paymentAccounts" [value]="account">
-        {{account.name}}
+        {{account.aliasName || account.name}}
       </mat-option>
     </mat-select>
   </mat-form-field>
