@@ -2,7 +2,6 @@ import { TranslateService } from '@ngx-translate/core';
 import { Observable, from } from 'rxjs';
 import {Injectable} from '@angular/core';
 import moment, { Moment } from 'moment';
-import {CATEGORIES_LABELS} from '@app/constants';
 import {CallbackData, Categories} from '@app/core/models';
 import { saveAs } from 'file-saver';
 
@@ -305,11 +304,11 @@ export class UtilsService {
           category.label = this.translateService.instant('categoriesLabels.OUTGOING_INVOICE');
           break;
         case 'CREDIT_CONTRACT':
-          category.label = CATEGORIES_LABELS.CREDIT_CONTRACT;
+          category.label = this.translateService.instant('categoriesLabels.CREDIT_CONTRACT');
           category.subCategories = this.mapSubCategories(category.subCategories);
           break;
         case 'DEBIT_CONTRACT':
-          category.label = CATEGORIES_LABELS.DEBIT_CONTRACT;
+          category.label = this.translateService.instant('categoriesLabels.DEBIT_CONTRACT');
           category.subCategories = this.mapSubCategories(category.subCategories);
           break;
         default:
@@ -323,25 +322,25 @@ export class UtilsService {
     subCategories.forEach(subCategory => {
       switch (subCategory.name) {
         case 'LEASE_CONTRACT':
-          subCategory.label = CATEGORIES_LABELS.LEASE_CONTRACT;
+          subCategory.label = this.translateService.instant('categoriesLabels.LEASE_CONTRACT');
           break;
         case 'SERVICE_CONTRACT':
-          subCategory.label = CATEGORIES_LABELS.SERVICE_CONTRACT;
+          subCategory.label = this.translateService.instant('categoriesLabels.SERVICE_CONTRACT');
           break;
         case 'PURCHASE_CONTRACT':
-          subCategory.label = CATEGORIES_LABELS.PURCHASE_CONTRACT;
+          subCategory.label = this.translateService.instant('categoriesLabels.PURCHASE_CONTRACT');
           break;
         case 'WORK_CONTRACT':
-          subCategory.label = CATEGORIES_LABELS.WORK_CONTRACT;
+          subCategory.label = this.translateService.instant('categoriesLabels.WORK_CONTRACT');
           break;
         case 'LEASING_CONTRACT':
-          subCategory.label = CATEGORIES_LABELS.LEASING_CONTRACT;
+          subCategory.label = this.translateService.instant('categoriesLabels.LEASING_CONTRACT');
           break;
         case 'LOAN_CONTRACT':
-          subCategory.label = CATEGORIES_LABELS.LOAN_CONTRACT;
+          subCategory.label = this.translateService.instant('categoriesLabels.LOAN_CONTRACT');
           break;
         case 'OTHER_CONTRACT':
-          subCategory.label = CATEGORIES_LABELS.OTHER_CONTRACT;
+          subCategory.label = this.translateService.instant('categoriesLabels.OTHER_CONTRACT');
           break;
         default:
           subCategory.label = '';
