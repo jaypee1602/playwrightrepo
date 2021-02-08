@@ -68,6 +68,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
       ng-reflect-klass="col-sm-6"
       ng-reflect-ng-class="[object Object]"
     >
+      
+      
       <mat-divider
         aria-orientation="horizontal"
         class="divider divider-mt mat-divider mat-divider-horizontal"
@@ -115,8 +117,6 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
       >
         <div
           class="col-sm-6"
-          ng-reflect-translate=""
-          translate=""
         >
            journalEntry.brutto 
         </div>
@@ -198,6 +198,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
       ng-reflect-klass="col-sm-6"
       ng-reflect-ng-class="[object Object]"
     >
+      
+      
       <mat-divider
         aria-orientation="horizontal"
         class="divider divider-mt mat-divider mat-divider-horizontal"
@@ -245,8 +247,6 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
       >
         <div
           class="col-sm-6"
-          ng-reflect-translate=""
-          translate=""
         >
            journalEntry.brutto 
         </div>
@@ -327,6 +327,8 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
       ng-reflect-klass="col-sm-6"
       ng-reflect-ng-class="[object Object]"
     >
+      
+      
       <mat-divider
         aria-orientation="horizontal"
         class="divider divider-mt mat-divider mat-divider-horizontal"
@@ -374,8 +376,6 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
       >
         <div
           class="col-sm-6"
-          ng-reflect-translate=""
-          translate=""
         >
            journalEntry.brutto 
         </div>

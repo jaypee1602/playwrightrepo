@@ -2,8 +2,9 @@ import {Component, EventEmitter, Inject, OnInit, Optional, Output} from '@angula
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MAT_DIALOG_DATA} from '@angular/material';
 import {FormGroup} from '@angular/forms';
 import {FormService, UtilsService} from '@app/core/services';
+import {RefObjectService} from '@app/core/services/ref-object.service';
 import {Observable} from 'rxjs';
-import {Account, CostCenter, JournalEntry} from '@app/core/models';
+import {Account, CostCenter, JournalEntry, NodeTypeIds} from '@app/core/models';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {CURRENCY_LIST, DATE_FORMATS} from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -42,6 +43,7 @@ export class EditJournalEntryDialogComponent implements OnInit {
   };
 
   currencyList = CURRENCY_LIST;
+  isRefObjectTypePerson = false;
 
   // temporary solution to prevent test errors with numberInput
   // TODO: change the numberInput implementation to fix tests
@@ -53,7 +55,8 @@ export class EditJournalEntryDialogComponent implements OnInit {
   constructor(
     @Optional() @Inject(MAT_DIALOG_DATA) public dialogData: DialogData,
     private formService: FormService,
-    private utilsService: UtilsService
+    private utilsService: UtilsService,
+    private refObjectService: RefObjectService
   ) {
     this.createInitialForm();
     this.calculateSum();
@@ -123,6 +126,7 @@ export class EditJournalEntryDialogComponent implements OnInit {
     if (!this.bookingFormGroup || !journalEntry) {
       return;
     }
+    this.isRefObjectTypePerson = this.refObjectService.getRefObjectType(journalEntry.refObjectId) === NodeTypeIds.RefPerson;
     const newJournalEntry = this.formService.setJournalEntry(journalEntry, this.taxAccounts);
     this.bookingFormGroup.patchValue(newJournalEntry);
     this.minDate = this.utilsService.dateStringToObject(journalEntry.serviceDateStart);
