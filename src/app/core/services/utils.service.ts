@@ -358,10 +358,11 @@ export class UtilsService {
   }
 
   getRefObjectType(id, refObjects) {
-    if (id) {
-      const refObject = refObjects && refObjects.find(item => item.id === id);
-      return refObject && refObject.nodeType;
+    if (!id) {
+      return null;
     }
+    const refObject = refObjects && refObjects.find(item => item.id === id);
+    return refObject && refObject.nodeType;
   }
 
   getStatusType(status) {

@@ -111,6 +111,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
   isTesting = false;
 
   @Input() taxAccounts: Account[];
+  @Input() isRefObjectTypePerson: boolean;
 
   @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: any) {
     this.newPositionsFormGroup.patchValue({

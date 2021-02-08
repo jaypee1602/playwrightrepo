@@ -2,9 +2,10 @@ import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges
 import {FormGroup} from '@angular/forms';
 import {Subject} from 'rxjs';
 import {FloatLabelType} from '@angular/material';
+import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import Debounce from 'debounce-decorator';
 import {RefObject} from '@app/core/models';
 import {FilterSelectNames} from '@app/constants';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
 @Component({
@@ -79,6 +80,7 @@ export class RefObjectSelectComponent implements OnInit, OnChanges {
   ngOnInit() {
   }
 
+  @Debounce(20) // selectionChange called twice
   selectRefObject(refObjectId) {
     const refObject = this.getSelectedRefObject(refObjectId);
     this.onSelectRefObject.emit(refObject);

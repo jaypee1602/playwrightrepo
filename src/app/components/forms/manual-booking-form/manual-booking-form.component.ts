@@ -43,6 +43,8 @@ export class ManualBookingFormComponent implements OnInit {
 
   @Input() isLoading = false;
 
+  @Input() isRefObjectTypePerson: boolean;
+
   // temporary solution to prevent test errors with numberInput
   // TODO: change the numberInput implementation to fix tests
   @Input() isTesting = false;

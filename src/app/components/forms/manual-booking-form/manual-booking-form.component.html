@@ -17,7 +17,7 @@
             <div class="col-sm-2">
               <div class="stretch-right-15">
                 <mat-form-field class="full-width-field">
-                  <mat-label>{{('journalEntry.documentDate' | translate)}}*</mat-label>
+                  <mat-label>{{'journalEntry.documentDate' | translate}}*</mat-label>
                   <input matInput doMaskDate [matDatepicker]="documentDatePicker" placeholder="tt.mm.yyyy"
                          (dateChange)="changeBookingDate($event.value)" formControlName="documentDate">
                   <mat-datepicker-toggle matSuffix [for]="documentDatePicker"></mat-datepicker-toggle>
@@ -39,7 +39,7 @@
                 </div>
                 <div class="col-sm-4">
                   <mat-form-field class="full-width-field">
-                    <mat-label>{{('journalEntry.serviceDateStart' | translate)}}*</mat-label>
+                    <mat-label>{{'journalEntry.serviceDateStart' | translate}}*</mat-label>
                     <input
                       matInput
                       doMaskDate
@@ -82,7 +82,7 @@
                     [accounts]="accounts"
                     [filterAccountId]="bookingFormGroup.controls.gegenKonto.value"
                     fieldName="konto"
-                    label="{{('journalEntry.account' | translate)}}*">
+                    label="{{'journalEntry.account' | translate}}*">
                   </do-accounts-select>
                 </div>
                 <div class="col-sm-6">
@@ -92,7 +92,7 @@
                     [accounts]="accounts"
                     [filterAccountId]="bookingFormGroup.controls.konto.value"
                     fieldName="gegenKonto"
-                    label="{{('journalEntry.outgoingAccount' | translate)}}*">
+                    label="{{'journalEntry.outgoingAccount' | translate}}*">
                   </do-accounts-select>
                 </div>
               </div>
@@ -101,19 +101,19 @@
               <div class="row">
                 <div *ngIf="!isTesting" class="col-sm-4">
                   <mat-form-field class="full-width-field">
-                    <mat-label>{{('journalEntry.net' | translate)}}*</mat-label>
+                    <mat-label>{{(isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.net') | translate}}*</mat-label>
                     <do-number-input
                       [decimal]="true"
-                      formControlName="{{('journalEntry.net' | translate)}}"
+                      formControlName="netto"
                       (drop)="changeNetto($event.target.value)"
                       (paste)="changeNetto($event.target.value)"
                       (input)="changeNetto($event.target.value)">
                     </do-number-input>
                   </mat-form-field>
                 </div>
-                <div class="col-sm-4">
+                <div class="col-sm-4" *ngIf="!isRefObjectTypePerson">
                   <mat-form-field class="full-width-field">
-                    <mat-label>{{('journalEntry.vat' | translate)}} %</mat-label>
+                    <mat-label>{{'journalEntry.vat' | translate}} %</mat-label>
                     <mat-select formControlName="taxBookingAccountId" (selectionChange)="changeTaxRate($event.source.value)">
                       <mat-option [value]="null"><span translate>labels.none</span></mat-option>
                       <mat-option *ngFor="let tax of taxAccounts" [value]="tax.id">
@@ -122,7 +122,7 @@
                     </mat-select>
                   </mat-form-field>
                 </div>
-                <div *ngIf="!isTesting" class="col-sm-4">
+                <div *ngIf="!isTesting && !isRefObjectTypePerson" class="col-sm-4">
                   <mat-form-field class="full-width-field no-wrap">
                     <mat-label translate>journalEntry.ustAmount</mat-label>
                     <do-number-input
@@ -152,13 +152,13 @@
             </div>
             <div class="col-sm-4">
               <mat-form-field class="full-width-field">
-                <mat-label>{{('journalEntry.bookingText' | translate)}} 1</mat-label>
+                <mat-label>{{'journalEntry.bookingText' | translate}} 1</mat-label>
                 <input matInput formControlName="bookingNote1">
               </mat-form-field>
             </div>
             <div class="col-sm-4">
               <mat-form-field class="full-width-field">
-                <mat-label>{{('journalEntry.bookingText' | translate)}} 2</mat-label>
+                <mat-label>{{'journalEntry.bookingText' | translate}} 2</mat-label>
                 <input matInput formControlName="bookingNote2">
               </mat-form-field>
             </div>

@@ -45,6 +45,10 @@ export class RefObjectService {
     return this.utilsService.getRefObjectName(id, this.refObjects);
   }
 
+  getRefObjectType(id: number): string {
+    return this.utilsService.getRefObjectType(id, this.refObjects);
+  }
+
   getRefObjectByID(id: number): RefObject {
     return this.refObjects.find(refObject => refObject.id === id);
   }

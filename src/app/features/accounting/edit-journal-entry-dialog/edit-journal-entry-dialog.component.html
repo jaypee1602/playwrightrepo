@@ -104,7 +104,7 @@
         <div class="row">
           <div *ngIf="!isTesting" class="col-sm-4">
             <mat-form-field class="full-width-field">
-              <mat-label><span translate>journalEntry.net</span>*</mat-label>
+              <mat-label>{{(isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.net') | translate}}*</mat-label>
               <do-number-input
                 [decimal]="true"
                 formControlName="netto"
@@ -114,7 +114,7 @@
               </do-number-input>
             </mat-form-field>
           </div>
-          <div class="col-sm-4">
+          <div class="col-sm-4" *ngIf="!isRefObjectTypePerson">
             <mat-form-field class="full-width-field">
               <mat-label><span translate>journalEntry.vat</span> %</mat-label>
               <mat-select formControlName="taxBookingAccountId" (selectionChange)="changeTaxRate($event.source.value)">
@@ -125,7 +125,7 @@
               </mat-select>
             </mat-form-field>
           </div>
-          <div *ngIf="!isTesting" class="col-sm-4">
+          <div *ngIf="!isTesting && !isRefObjectTypePerson" class="col-sm-4">
             <mat-form-field class="full-width-field no-wrap">
               <mat-label translate>journalEntry.ustAmount</mat-label>
               <do-number-input

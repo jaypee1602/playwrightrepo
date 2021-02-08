@@ -301,15 +301,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   onSelectRefObject(refObjectId) {
     if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length) {
-      const selectedRefObjectNodeType = this.selectedInfoUnit && this.selectedInfoUnit.refObjectId
-        ? this.refObjects.find(
-          refObject => refObject.id === this.selectedInfoUnit.refObjectId
-        ).nodeType
-        : null;
-      const newRefObjectNodeType = this.selectedInfoUnit
-        ? this.refObjects.find(refObject => refObject.id === refObjectId).nodeType
-        : null;
-
+      const selectedRefObjectNodeType = this.selectedInfoUnit && this.refObjectService.getRefObjectType(this.selectedInfoUnit.refObjectId);
+      const newRefObjectNodeType = this.selectedInfoUnit && this.refObjectService.getRefObjectType(refObjectId);
       const isRefObjectTypeChanged = newRefObjectNodeType !== selectedRefObjectNodeType;
       this.refObjectTypeWasChanged = selectedRefObjectNodeType !== null && isRefObjectTypeChanged;
     }

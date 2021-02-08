@@ -6,7 +6,7 @@
     <div class="col-sm-3">
       <do-ref-object-select-container
         [autoSelectLastUsed]="true"
-        (onSelectRefObject)="handleSelectRefObject($event.id)">
+        (onSelectRefObject)="handleSelectRefObject($event)">
       </do-ref-object-select-container>
     </div>
   </div>
@@ -16,6 +16,7 @@
       [taxAccounts]="taxAccounts"
       [costCenters1]="costCenters1$ | async"
       [costCenters2]="costCenters2$ | async"
+      [isRefObjectTypePerson]="isRefObjectTypePerson"
       [journalEntry]="selectedJournalEntry"
       (onUpsertJournalEntry)="upsertJournalEntry($event)"
       [isLoading]="isLoadingAccounts"
