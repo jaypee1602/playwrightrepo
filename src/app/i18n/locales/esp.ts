@@ -17,6 +17,8 @@ export const esp = {
     INCOMING_INVOICE: 'Factura recibida',
     OUTGOING_INVOICE: 'Factura emitidas',
     CONTRACT: 'Tratado',
+    CREDIT_CONTRACT: 'CREDIT_CONTRACT',
+    DEBIT_CONTRACT: 'DEBIT_CONTRACT',
     LEASE_CONTRACT: 'Miet-/Pachtvertrag',
     SERVICE_CONTRACT: 'Dienstleistungsvertrag',
     PURCHASE_CONTRACT: 'Kaufvertrag',
