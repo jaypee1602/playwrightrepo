@@ -1,6 +1,7 @@
 export interface PaymentAccount {
   id?: number;
   name?: string;
+  aliasName?: string;
   refObjectId?: number;
   bookingAccountId?: number;
   finApiId?: number;
