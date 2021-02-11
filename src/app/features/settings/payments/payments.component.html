@@ -18,6 +18,7 @@
           </do-payment-grid>
           <div class="table-btns">
             <button
+              *ngIf="isUserRefObjectAdmin$ | async"
               [disabled]="(isLoading$ | async) || (isLoadingRefreshConnection$ | async)"
               mat-raised-button (click)="refreshBankConnection(group?.bankConnectionId)" color="primary">
               <span translate>actions.refresh</span>
