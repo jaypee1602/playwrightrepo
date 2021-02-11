@@ -12,6 +12,7 @@ import * as fromStore from '@app/core/store';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {HttpClientModule} from '@angular/common/http';
 import {TenantSelectModule} from '@app/components/tenant-select/tenant-select.module';
+import {TasksNotificationsModule} from '@app/components/tasks-notifications/tasks-notifications.module';
 
 describe('NavigationComponent', () => {
   const createComponent = createComponentFactory({
@@ -26,7 +27,8 @@ describe('NavigationComponent', () => {
       MatSidenavModule,
       FileUploadModule,
       HttpClientModule,
-      TenantSelectModule
+      TenantSelectModule,
+      TasksNotificationsModule
     ],
   });
 
