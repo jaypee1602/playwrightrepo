@@ -299,18 +299,20 @@ export class InfoUnitFormComponent implements OnInit {
 
   private updateForm(iu) {
     const infoUnit = {...iu};
-    this.paymentAccountObj = {type: infoUnit.paymentAccountType, id: infoUnit.paymentAccountId};
-    this.formGroup100.patchValue(infoUnit);
-    this.formGroup150.patchValue(infoUnit);
-    infoUnit.accounting.preliminaryVatReturnDate =
-      this.formService.setPreliminaryVatReturnDate(infoUnit.accounting.preliminaryVatReturnDate);
-    this.formGroup200.patchValue(infoUnit);
-    this.formGroupDetailsDates.patchValue(infoUnit);
     this.selectedCategoryName = infoUnit.category;
     this.selectedRefObjectId = infoUnit.refObjectId;
-    this.checkPartnerPanelState(this.selectedCategoryName);
+    this.paymentAccountObj = {type: infoUnit.paymentAccountType, id: infoUnit.paymentAccountId};
+    infoUnit.accounting.preliminaryVatReturnDate =
+      this.formService.setPreliminaryVatReturnDate(infoUnit.accounting.preliminaryVatReturnDate);
+    
     this.handleCategoryType(this.selectedCategoryName);
     this.handleRefObjectType(this.refObjectService.getRefObjectByID(this.selectedRefObjectId));
+    this.checkPartnerPanelState(this.selectedCategoryName);
+  
+    this.formGroup100.patchValue(infoUnit);
+    this.formGroup150.patchValue(infoUnit);
+    this.formGroup200.patchValue(infoUnit);
+    this.formGroupDetailsDates.patchValue(infoUnit);
   }
 
   updateFormOnMultipleSelection(infoUnits) {
@@ -681,6 +683,10 @@ export class InfoUnitFormComponent implements OnInit {
     dueDate.updateValueAndValidity();
     year.updateValueAndValidity();
     month.updateValueAndValidity();
+
+    // prefill values if category changed from not contract to contract and infoUnit has contract fields
+    const {contract, notes} = this._infoUnit;
+    this.formGroupDetailsDates.patchValue({notes, contract});
   }
 
   handleRefObjectType(refObject: RefObject) {

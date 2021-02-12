@@ -12,6 +12,7 @@ export interface InformationUnit {
   subCategory: string;
   refObjectId: number;
   accounting: Accounting;
+  contract?: Contract;
   status: number;
   paid: boolean;
   relevantForTaxes: boolean;
@@ -28,8 +29,13 @@ export interface InformationUnit {
   scheduledPayments?: PaymentSchedule[];
   executedPayments?: PaymentExecuted[];
   processingUserIds: number[];
+  notes?: string;
 }
-
+export interface Contract {
+  latestTerminationDate:	string;
+  resubmissionDate: string;
+  contractNumber:	string;
+}
 export interface StatusChanges {
   id: number;
   uuid: string;
