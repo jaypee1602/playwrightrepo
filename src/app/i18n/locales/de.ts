@@ -429,5 +429,11 @@ export const de = {
     bookingNote2: 'Buchungstext 2',
     cost1: 'Kost1',
     cost2: 'Kost2',
+  },
+  tasksNotifications: {
+    assignRefObject: {
+      title: 'Reference object assigning',
+      text: 'Please assign reference object to bank account!'
+    }
   }
 };

@@ -447,6 +447,7 @@ button.button-ml {
   margin-left: 10px;
 }
 
+.opened.mat-primary .mat-button-ripple,
 .filtering .mat-primary .mat-button-ripple {
   opacity: .1;
   background-color: rgb(63, 81, 181);
