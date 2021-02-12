@@ -7,6 +7,7 @@ import {MatDialog, MatSnackBarRef} from '@angular/material';
 import {NotificationService, StoreService} from '@app/core/services';
 import * as BankActions from './payments.actions';
 import {getPaymentsAll, getPaymentsIsLoading, EntityActions} from '@app/core/entities';
+import {isRefObjectAdmin} from '@app/core/store/user';
 import {getIsLoadingBankData, getIsLoadingRefreshConnection} from '@app/features/settings/payments/payments.selectors';
 import {ImportBankDialogComponent} from './import-bank-dialog/import-bank-dialog.component';
 import {PaymentAccount} from '@app/core/models';
@@ -24,6 +25,7 @@ export class PaymentsComponent implements OnInit {
   isLoading$: Observable<boolean>;
   isLoadingBankData: boolean;
   isLoadingRefreshConnection$: Observable<boolean>;
+  isUserRefObjectAdmin$: Observable<boolean>;
   snackBarRef: MatSnackBarRef<any>;
   groupedBookingAccounts: {bankName: string, bankConnectionId: string, payments: PaymentAccount[]}[] = [];
 
@@ -60,6 +62,7 @@ export class PaymentsComponent implements OnInit {
       }
     });
     this.isLoadingRefreshConnection$ = this.store.select(getIsLoadingRefreshConnection);
+    this.isUserRefObjectAdmin$ = this.store.select(isRefObjectAdmin);
     this.checkForCallbackAfterAuth();
   }
 
