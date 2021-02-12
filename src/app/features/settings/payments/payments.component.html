@@ -14,7 +14,9 @@
             class="table-component"
             *ngIf="!(isLoading$ | async) && payments.length"
             [payments]="group?.payments"
-            [isType]="true">
+            [isEditable]="true"
+            [isType]="true"
+            (onEditPayment)="onEditPayment($event)">
           </do-payment-grid>
           <div class="table-btns">
             <button

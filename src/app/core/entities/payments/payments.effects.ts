@@ -3,7 +3,6 @@ import {of} from 'rxjs';
 import {catchError, map, switchMap} from 'rxjs/operators';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
 import {ApiService} from '@app/core/services/api.service';
-import {TasksNotificationsService} from '@app/core/services/tasks-notifications.service';
 import {PaymentsActions} from './payments.actions';
 
 @Injectable()
@@ -13,17 +12,21 @@ export class PaymentsEffects {
   loadPayments$ = createEffect(() => this.actions$.pipe(
     ofType(PaymentsActions.PaymentsLoad),
     switchMap(() => this.apiService.getPaymentAccounts()),
-    map(payments => {
-      this.tasksNotificationsService.checkRefObjectAssigning(payments);
-      return PaymentsActions.PaymentsLoadSuccess({payments})
-    }),
+    map(payments => PaymentsActions.PaymentsLoadSuccess({payments})),
     catchError(error => of(PaymentsActions.PaymentsLoadFail({error})))
+  ));
+
+  updatePayment$ = createEffect(() => this.actions$.pipe(
+    ofType(PaymentsActions.UpdatePayment),
+    switchMap(({id, aliasName, refObjectId}) => this.apiService.updatePayment(id, aliasName, refObjectId).pipe(
+      map(payment => PaymentsActions.UpdatePaymentSuccess({payment})),
+      catchError(error => of(PaymentsActions.UpdatePaymentFail({error})))
+    ))
   ));
 
   constructor(
     private actions$: Actions,
     private apiService: ApiService,
-    private tasksNotificationsService: TasksNotificationsService
   ) {
   }
 

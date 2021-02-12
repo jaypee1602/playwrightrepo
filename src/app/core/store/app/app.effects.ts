@@ -1,16 +1,16 @@
 import {Injectable} from '@angular/core';
 import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {map, tap, concatMapTo, concatMap, withLatestFrom} from 'rxjs/operators';
+import {map, tap, concatMapTo, concatMap, withLatestFrom, mergeMap, distinctUntilChanged} from 'rxjs/operators';
 import * as UserActions from '../user/user.actions';
-import {EntityActions, getRefObjectsAll} from '@app/core/entities/';
+import {EntityActions, getRefObjectsAll, getPaymentsAll} from '@app/core/entities/';
 import * as AuthActions from '../auth/auth.actions';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
 import * as UnifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import * as BankAccountingActions from '@app/features/bank-accounting/bank-accounting.actions';
 import * as AccountingActions from '@app/features/accounting/accounting.actions';
-import {NotificationService} from '@app/core/services';
+import {NotificationService, TasksNotificationsService} from '@app/core/services';
 import {RefObjActions} from '@app/core/entities/refObjects';
-import {Store} from '@ngrx/store';
+import {Store, select} from '@ngrx/store';
 import {State} from '@app/core/store';
 
 
@@ -56,6 +56,21 @@ export class AppEffects {
     map(() => EntityActions.InfoUnitsActions.loadInfoUnits())
   ));
 
+  callCheckRefObjectAssigning$ = createEffect(() => this.actions$.pipe(
+    ofType(EntityActions.PaymentsActions.UpdatePaymentSuccess, EntityActions.PaymentsActions.PaymentsLoadSuccess),
+    mergeMap(() =>
+      this.store.pipe(
+        select(getPaymentsAll),
+        distinctUntilChanged((prev, curr) => prev.length === curr.length), // compare with distinctUntilChanged to avoid double calls
+        map((payments) => EntityActions.PaymentsActions.CheckRefObjectAssigning({payments}))
+      )),
+  ));
+
+  checkRefObjectAssigning$ = createEffect(() => this.actions$.pipe(
+    ofType(EntityActions.PaymentsActions.CheckRefObjectAssigning),
+    tap(({payments}) => this.tasksNotificationsService.checkRefObjectAssigning(payments)),
+  ), {dispatch: false});
+
   appSuccessNotifications$ = createEffect(() => this.actions$.pipe(
     ofType(
       FileUploadActions.uploadFilesSuccess, EntityActions.PartnersActions.DeletePartnerSuccess,
@@ -86,7 +101,8 @@ export class AppEffects {
   constructor(
     private store: Store<State>,
     private actions$: Actions,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+    private tasksNotificationsService: TasksNotificationsService
   ) {
   }
 

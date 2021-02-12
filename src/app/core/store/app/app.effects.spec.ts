@@ -14,6 +14,7 @@ import {MyUserLoad, MyUserLoadSuccess, UserRightsLoad} from '@app/core/store/use
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
+import {TranslateModule} from '@ngx-translate/core';
 
 
 describe('AppEffects', () => {
@@ -41,7 +42,8 @@ describe('AppEffects', () => {
         },
       ],
       imports: [
-        MatSnackBarModule
+        MatSnackBarModule,
+        TranslateModule.forRoot()
       ]
     });
 

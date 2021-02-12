@@ -10,7 +10,6 @@ import {
   PaymentsLoadFail
 } from './payments.actions';
 import {PaymentAccount, generateMockPaymentAccounts} from '@app/core/models/paymentAccount.model';
-import {TranslateModule} from '@ngx-translate/core';
 
 
 describe('PaymentsEffects', () => {
@@ -32,9 +31,6 @@ describe('PaymentsEffects', () => {
         },
         provideMockActions(() => actions$),
       ],
-      imports: [
-        TranslateModule.forRoot()
-      ]
     });
 
     apiService = TestBed.get(ApiService);
