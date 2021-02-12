@@ -22,7 +22,7 @@ export const ClearSearch = createAction(
 
 export const ImportBank = createAction(
   '[Banks API] Import Bank',
-  props<{ refObjectId: number, bankId: number }>()
+  props<{bankId: number }>()
 );
 
 export const ImportBankFail = createAction(

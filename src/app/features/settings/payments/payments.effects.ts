@@ -26,7 +26,7 @@ export class PaymentsEffects {
 
   importBank$ = createEffect(() => this.actions$.pipe(
     ofType(actions.ImportBank),
-    flatMap(({refObjectId, bankId}) => this.apiService.importBank(refObjectId, bankId).pipe(
+    flatMap(({bankId}) => this.apiService.importBank(bankId).pipe(
       catchError(errorData => {
         if (errorData && errorData.status === 418) {
           this.utilsService.handleTeapotError(errorData.error);

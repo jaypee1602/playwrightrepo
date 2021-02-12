@@ -12,11 +12,14 @@ import {FilterNames, FilterSelectNames} from '@app/constants';
 export class PaymentsGridComponent implements OnInit {
 
   dataSource: any;
-  displayedColumns = ['name', 'refObjectId', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance'];
+  displayedColumns = ['name', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance', 'refObjectId'];
   selectedRowIndex = -1;
   selection = new SelectionModel<any>(false, []);
   _isSelection = false;
   _isType = false;
+  _isEditable = false;
+  aliasName = {};
+  refObjectId = {};
 
   filterSelectNames = FilterSelectNames;
   filterNames = FilterNames;
@@ -57,11 +60,20 @@ export class PaymentsGridComponent implements OnInit {
   @Input() set isType(isType: boolean) {
     if (isType) {
       this._isType = true;
-      this.displayedColumns = ['name', 'refObjectId', 'type', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance'];
+      this.displayedColumns = ['name', 'type', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance', 'refObjectId'];
+    }
+  }
+
+  @Input() set isEditable(isEditable: boolean) {
+    if (isEditable) {
+      this._isEditable = true;
+      this.displayedColumns.push('aliasName');
+      this.displayedColumns.push('editColumn');
     }
   }
 
   @Output() onSelectPayment = new EventEmitter();
+  @Output() onEditPayment = new EventEmitter();
 
   @ViewChild(MatSort, {static: true}) sort: MatSort;
 
@@ -101,6 +113,10 @@ export class PaymentsGridComponent implements OnInit {
 
   onSelect(payment) {
     this.selectedRowIndex = payment.id;
+  }
+
+  onEditBankAccount(id, aliasName, refObjectId) {
+    this.onEditPayment.emit({id, aliasName, refObjectId})
   }
 
 }

@@ -683,10 +683,6 @@ export class InfoUnitFormComponent implements OnInit {
     dueDate.updateValueAndValidity();
     year.updateValueAndValidity();
     month.updateValueAndValidity();
-
-    // prefill values if category changed from not contract to contract and infoUnit has contract fields
-    const {contract, notes} = this._infoUnit;
-    this.formGroupDetailsDates.patchValue({notes, contract});
   }
 
   handleRefObjectType(refObject: RefObject) {

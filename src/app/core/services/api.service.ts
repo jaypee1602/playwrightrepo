@@ -443,8 +443,8 @@ export class ApiService {
     return this.http.get<any>(environment.api().bankAccountsApi + '/' + bankAccountId + '/transactions', httpOptions);
   }
 
-  importBank(refObjectId: number, bankId: number) {
-    return this.http.post<any>(environment.api().banksApi + '/import', {refObjectId, bankId});
+  importBank(bankId: number) {
+    return this.http.post<any>(environment.api().banksApi + '/import', {bankId});
   }
 
   getBankData(id) {
@@ -531,6 +531,11 @@ export class ApiService {
     return this.http.get(environment.api().paymentsApi, {params}).pipe(
       map((data: any) => data.finApiPaymentList)
     );
+  }
+
+  updatePayment(id, aliasName, refObjectId): Observable<Payment> {
+    return this.http.put<Partial<Payment>>(environment.api().bankAccountsApi + '/' + id, {aliasName, refObjectId})
+      .pipe(map((data: any) => data.bankAccount));
   }
 }
 

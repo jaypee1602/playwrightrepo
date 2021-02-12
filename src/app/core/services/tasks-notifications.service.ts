@@ -36,7 +36,7 @@ export class TasksNotificationsService {
   }
 
   checkRefObjectAssigning(payments) {
-    const needsAssign = payments.some(item => item.status === 'ACTIVATED');
+    const needsAssign = payments.some(item => item.status === 'IMPORTED');
     if (needsAssign) {
       this.addTask({
         title: this.translateService.instant('tasksNotifications.assignRefObject.title'), 

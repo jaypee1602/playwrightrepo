@@ -17,6 +17,8 @@ export interface PaymentAccount {
   availableFunds?: number;
   accountType?: AccountType;
   new?: boolean;
+  inUse?: boolean;
+  status?: string;
 }
 
 export enum PaymentAccountType {
