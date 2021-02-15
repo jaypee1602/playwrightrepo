@@ -67,7 +67,6 @@ export class PaymentsComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.store.dispatch(EntityActions.PaymentsActions.PaymentsLoad());
   }
 
   groupBookingAccounts(payments) {

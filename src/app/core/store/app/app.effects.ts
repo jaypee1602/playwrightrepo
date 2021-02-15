@@ -21,7 +21,8 @@ export class AppEffects {
     ofType(AuthActions.authSuccess),
     concatMapTo([
       UserActions.MyUserLoad(),
-      EntityActions.CategoriesActions.CategoriesLoad()
+      EntityActions.CategoriesActions.CategoriesLoad(),
+      EntityActions.PaymentsActions.PaymentsLoad()
     ])
   ));
 
@@ -62,7 +63,7 @@ export class AppEffects {
       this.store.pipe(
         select(getPaymentsAll),
         distinctUntilChanged((prev, curr) => prev.length === curr.length), // compare with distinctUntilChanged to avoid double calls
-        map((payments) => EntityActions.PaymentsActions.CheckRefObjectAssigning({payments}))
+        map(payments => EntityActions.PaymentsActions.CheckRefObjectAssigning({payments}))
       )),
   ));
 

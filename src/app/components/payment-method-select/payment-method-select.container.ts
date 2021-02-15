@@ -5,7 +5,6 @@ import {combineLatest} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {getCashBooksAll, getPaymentsAll} from '@app/core/entities';
-import {PaymentsActions} from '@app/core/entities/payments';
 import {CashBooksActions} from '@app/core/entities/cashBooks';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -53,7 +52,6 @@ export class PaymentMethodSelectContainer implements OnInit {
   }
 
   ngOnInit() {
-    this.store.dispatch(PaymentsActions.PaymentsLoad());
   }
 
   getBankAccounts() {

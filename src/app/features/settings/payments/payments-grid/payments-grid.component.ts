@@ -29,8 +29,10 @@ export class PaymentsGridComponent implements OnInit {
   };
 
   @Input() set payments(payments) {
-    if (payments) {
-      this.initTable(payments);
+    if (payments && payments.length) {
+      const newPayments = payments.map(a => Object.assign({}, a));
+      newPayments.forEach((item, i) => (this.aliasName[i] = item.aliasName)); // set initial aliasNames to ngModel
+      this.initTable(newPayments);
     }
   }
 
@@ -116,7 +118,7 @@ export class PaymentsGridComponent implements OnInit {
   }
 
   onEditBankAccount(id, aliasName, refObjectId) {
-    this.onEditPayment.emit({id, aliasName, refObjectId})
+    this.onEditPayment.emit({id, aliasName, refObjectId});
   }
 
 }
