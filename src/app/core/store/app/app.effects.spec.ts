@@ -5,10 +5,8 @@ import {Observable, of} from 'rxjs';
 import {MatSnackBarModule} from '@angular/material';
 import {AppEffects} from './app.effects';
 import {NotificationService} from '@app/core/services';
-import {RefObjLoad} from '@app/core/entities/refObjects';
-import {CategoriesLoad} from '@app/core/entities/categories';
 import {authSuccess} from '@app/core/store/auth';
-import {EntityActions} from '@app/core/entities/';
+import {EntityActions} from '@app/core/entities';
 import {generateMockUser, User} from '@app/core/models';
 import {MyUserLoad, MyUserLoadSuccess, UserRightsLoad} from '@app/core/store/user';
 import {MockStore, provideMockStore} from '@ngrx/store/testing';
@@ -60,11 +58,12 @@ describe('AppEffects', () => {
     it('should dispatch MyUserLoad and CategoriesLoad actions', (done: any) => {
       const action = authSuccess({token});
       const expectedAction1 = MyUserLoad();
-      const expectedAction2 = CategoriesLoad();
+      const expectedAction2 = EntityActions.CategoriesActions.CategoriesLoad();
+      const expectedAction3 = EntityActions.PaymentsActions.PaymentsLoad();
 
       actions$ = of(action);
 
-      const expected = cold('(ab|)', {a: expectedAction1, b: expectedAction2});
+      const expected = cold('(abc|)', {a: expectedAction1, b: expectedAction2, c: expectedAction3});
 
       effects.appLoadAfterAuthSuccess$.subscribe(() => {
         expect(effects.appLoadAfterAuthSuccess$).toBeObservable(expected);
@@ -78,7 +77,7 @@ describe('AppEffects', () => {
       const user: User = generateMockUser();
 
       const action = MyUserLoadSuccess({user});
-      const expectedAction = RefObjLoad();
+      const expectedAction = EntityActions.RefObjActions.RefObjLoad();
 
       actions$ = of(action);
 

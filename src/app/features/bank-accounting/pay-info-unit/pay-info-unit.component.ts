@@ -67,7 +67,6 @@ export class PayInfoUnitComponent implements OnInit {
 
   ngOnInit() {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
-    this.store.dispatch(EntityActions.PaymentsActions.PaymentsLoad());
   }
 
   onSelectInfoUnits(infoUnits: InformationUnit[]) {

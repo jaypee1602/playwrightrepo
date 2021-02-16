@@ -419,9 +419,14 @@ export class ApiService {
   }
 
   getPaymentAccounts() {
-    return this.http.get<any>(environment.api().bankAccountsApi).pipe(
+    return this.http.get<PaymentAccount[]>(environment.api().bankAccountsApi).pipe(
       map((data: any) => data.bankAccounts)
     );
+  }
+
+  updatePaymentAccount(id, aliasName, refObjectId) {
+    return this.http.put<Partial<PaymentAccount>>(environment.api().bankAccountsApi + '/' + id, {aliasName, refObjectId})
+      .pipe(map((data: any) => data.bankAccount));
   }
 
   getPaymentAccountsOfRefObject(refObjectId) {
@@ -531,11 +536,6 @@ export class ApiService {
     return this.http.get(environment.api().paymentsApi, {params}).pipe(
       map((data: any) => data.finApiPaymentList)
     );
-  }
-
-  updatePayment(id, aliasName, refObjectId): Observable<Payment> {
-    return this.http.put<Partial<Payment>>(environment.api().bankAccountsApi + '/' + id, {aliasName, refObjectId})
-      .pipe(map((data: any) => data.bankAccount));
   }
 }
 
