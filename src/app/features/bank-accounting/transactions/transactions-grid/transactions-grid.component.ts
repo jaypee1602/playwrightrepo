@@ -1,7 +1,7 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {MatPaginator, MatSort, MatTableDataSource, PageEvent} from '@angular/material';
 import {SelectionModel} from '@angular/cdk/collections';
-import {Paging} from '@app/core/models';
+import {Paging, PaymentAccount} from '@app/core/models';
 import {UtilsService} from '@app/core/services';
 import {Subject} from 'rxjs';
 
@@ -56,6 +56,8 @@ export class TransactionsGridComponent implements OnInit {
     }
   }
 
+  @Input() paymentAccounts: PaymentAccount[];
+
   @Input() set paging(paging: Paging) {
     if (paging) {
       this.setPagination(1800, paging.currentPageNumber, paging.pageSize);
@@ -106,8 +108,7 @@ export class TransactionsGridComponent implements OnInit {
   initTable(transactions) {
     this.dataSource = new MatTableDataSource<any>(transactions);
     this.dataSource.filterPredicate = (transaction, filter) => {
-      return transaction.account.id && transaction.account.id === filter.paymentId ||
-        transaction.account.refObjectId && transaction.account.refObjectId === filter.refObjectId;
+      return transaction.accountId === filter.paymentId || this.getAssignedRefObjectId(transaction.accountId) === filter.refObjectId;
     };
     this.dataSource.paginator = this.paginator;
     this.dataSource.sortingDataAccessor = (item, property) => {
@@ -143,6 +144,11 @@ export class TransactionsGridComponent implements OnInit {
     const transactionsFiltered = this.dataSource.filteredData;
     const transactionIds = this.utilsService.filterArrayByArray(transactionsSelected, transactionsFiltered).map(item => item.id);
     this.onSelectTransactions.emit(transactionIds);
+  }
+
+  getAssignedRefObjectId(accountId) {
+    const account = this.paymentAccounts.find(item => item.id === accountId);
+    return account ? account.refObjectId : null;
   }
 
   deleteTransaction(transaction) {

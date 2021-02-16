@@ -10,7 +10,7 @@ import {
   getTransactionsAll
 } from '@app/core/entities';
 import * as actions from '../bank-accounting.actions';
-import {InformationUnit, MatchingStatus, Transaction} from '@app/core/models';
+import {InformationUnit, MatchingStatus, PaymentAccount, Transaction} from '@app/core/models';
 
 @UntilDestroy()
 @Component({
@@ -25,7 +25,7 @@ export class MatchingComponent implements OnInit {
   categoriesFilterList = [];
   filterInfoUnitsValues: object;
   selectedFilterCategory = '';
-  isPayments = true;
+  payments: PaymentAccount[] = [];
   selectedId: string;
   transactionIds: number[] = [];
   infoUnitIds: number[] = [];
@@ -52,7 +52,7 @@ export class MatchingComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((payments => {
           if (payments && payments.length) {
-            this.isPayments = !!payments;
+            this.payments = [...payments];
           }
         }
       ));

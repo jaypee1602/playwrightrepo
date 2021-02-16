@@ -3,7 +3,7 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable, Subject} from 'rxjs';
 import {getPaymentsAll, EntityActions} from '@app/core/entities';
-import {Paging, PaymentAccountObj, Transaction, PaymentAccountType} from '@app/core/models';
+import {Paging, PaymentAccountObj, Transaction, PaymentAccountType, PaymentAccount} from '@app/core/models';
 import {PaymentsService} from '@app/core/services';
 import {ActivatedRoute} from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -26,7 +26,7 @@ export class TransactionsComponent implements OnInit {
   paymentId: number;
   refObjectId: number;
   currency: string;
-  isPayments = false;
+  payments: PaymentAccount[] = [];
   selectedPaymentValue: PaymentAccountObj | '';
   selectedRefObjectId: string;
   filterTransactionsValues: FilterValues;
@@ -49,7 +49,7 @@ export class TransactionsComponent implements OnInit {
         payments => {
           if (payments && payments.length) {
             this.getTransactions(payments);
-            this.isPayments = !!payments;
+            this.payments = [...payments];
           }
         }
       ));
