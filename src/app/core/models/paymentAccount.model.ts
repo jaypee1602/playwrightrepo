@@ -1,6 +1,7 @@
 export interface PaymentAccount {
   id?: number;
   name?: string;
+  aliasName?: string;
   refObjectId?: number;
   bookingAccountId?: number;
   finApiId?: number;
@@ -16,6 +17,8 @@ export interface PaymentAccount {
   availableFunds?: number;
   accountType?: AccountType;
   new?: boolean;
+  inUse?: boolean;
+  status?: string;
 }
 
 export enum PaymentAccountType {

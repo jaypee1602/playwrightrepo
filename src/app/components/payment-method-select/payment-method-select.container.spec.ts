@@ -52,12 +52,4 @@ describe('PaymentMethodSelectContainer', () => {
   it('should create', () => {
     expect(instance).toBeTruthy();
   });
-
-  it('should dispatch a payments load on init', () => {
-    const action = fromPayments.PaymentsActions.PaymentsLoad();
-
-    fixture.detectChanges();
-
-    expect(store.dispatch).toHaveBeenCalledWith(action);
-  });
 });

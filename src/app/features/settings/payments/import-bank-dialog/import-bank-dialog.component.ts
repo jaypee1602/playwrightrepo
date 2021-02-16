@@ -1,6 +1,6 @@
 import {Component, EventEmitter, OnInit, Output} from '@angular/core';
 import {Observable} from 'rxjs';
-import {Bank, NodeTypeIds} from '@app/core/models';
+import {Bank} from '@app/core/models';
 import {getBanks, getIsLoadingBanks} from '@app/features/settings/payments';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
@@ -16,9 +16,7 @@ export class ImportBankDialogComponent implements OnInit {
   banks$: Observable<Bank[]>;
   isBanksLoading$: Observable<boolean>;
   selectedBankId: number;
-  refObjectId: number;
   searchText = '';
-  nodeTypeIds = NodeTypeIds;
 
   @Output() onImportBank = new EventEmitter<any>();
 
@@ -39,12 +37,8 @@ export class ImportBankDialogComponent implements OnInit {
     this.selectedBankId = bankId;
   }
 
-  onSelectRefObject(refObject) {
-    this.refObjectId = refObject.id;
-  }
-
   importBank() {
-    this.onImportBank.emit({bankId: this.selectedBankId, refObjectId: this.refObjectId});
+    this.onImportBank.emit({bankId: this.selectedBankId});
   }
 
 }

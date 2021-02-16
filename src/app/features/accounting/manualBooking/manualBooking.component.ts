@@ -2,7 +2,7 @@ import {Observable} from 'rxjs';
 import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {JournalEntry, Account, CostCenter, DateTypes, JournalEntryStatus} from '@app/core/models';
+import {JournalEntry, Account, CostCenter, DateTypes, JournalEntryStatus, NodeTypeIds} from '@app/core/models';
 import * as actions from '../accounting.actions';
 import {getIsLoading, getJournalEntries} from '../accounting.selectors';
 import {ManualBookingFormComponent} from '@app/components/forms/manual-booking-form/manual-booking-form.component';
@@ -37,6 +37,7 @@ export class ManualBookingComponent implements OnInit {
   isLoading = false;
   errorMessage: string;
   isLoadingAccounts = false;
+  isRefObjectTypePerson = false;
 
   accounts: Account[] = [];
   taxAccounts: Account[] = [];
@@ -92,7 +93,8 @@ export class ManualBookingComponent implements OnInit {
     }
   }
 
-  handleSelectRefObject(id) {
+  handleSelectRefObject(refObject) {
+    const {id} = refObject;
     if (this.selectedRefObjectId !== id) {
       this.selectedRefObjectId = id;
       this.getCostCenters(id);
@@ -100,6 +102,7 @@ export class ManualBookingComponent implements OnInit {
       this.store.dispatch(actions.getJournalEntriesByRefObject({ refObjectId: id }));
       this.journalEntries$ = this.store.select(getJournalEntries);
     }
+    this.isRefObjectTypePerson = refObject && refObject.nodeType === NodeTypeIds.RefPerson;
   }
 
   getCostCenters(refObjectId) {

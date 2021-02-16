@@ -28,7 +28,6 @@ export class TransactionsWidgetComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.store.dispatch(EntityActions.PaymentsActions.PaymentsLoad());
     this.store.select(getPaymentsAll)
       .pipe(untilDestroyed(this))
       .subscribe(payments => {

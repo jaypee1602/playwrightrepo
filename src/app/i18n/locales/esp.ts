@@ -17,6 +17,8 @@ export const esp = {
     INCOMING_INVOICE: 'Factura recibida',
     OUTGOING_INVOICE: 'Factura emitidas',
     CONTRACT: 'Tratado',
+    CREDIT_CONTRACT: 'CREDIT_CONTRACT',
+    DEBIT_CONTRACT: 'DEBIT_CONTRACT',
     LEASE_CONTRACT: 'Miet-/Pachtvertrag',
     SERVICE_CONTRACT: 'Dienstleistungsvertrag',
     PURCHASE_CONTRACT: 'Kaufvertrag',
@@ -427,5 +429,11 @@ export const esp = {
     bookingNote2: 'Texto de contabilización 2',
     cost1: 'Kost1',
     cost2: 'Kost2',
+  },
+  tasksNotifications: {
+    assignRefObject: {
+      title: 'Reference object assigning',
+      text: 'Please assign reference object to bank account!'
+    }
   }
 };

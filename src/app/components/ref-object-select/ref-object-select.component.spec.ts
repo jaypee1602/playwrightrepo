@@ -92,7 +92,6 @@ describe('RefObjectSelectComponent', () => {
     optionToClick.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();
-    expect(spectator.component.onSelectRefObject.emit).toHaveBeenCalledTimes(1);
 
     expect(spectator.fixture).toMatchSnapshot();
   });

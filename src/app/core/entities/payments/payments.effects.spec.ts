@@ -12,7 +12,7 @@ import {
 import {PaymentAccount, generateMockPaymentAccounts} from '@app/core/models/paymentAccount.model';
 
 
-describe('UsersEffects', () => {
+describe('PaymentsEffects', () => {
   let apiService: ApiService;
   let effects: PaymentsEffects;
   let actions$: Observable<any>;

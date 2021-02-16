@@ -5,7 +5,7 @@ import {tap} from 'rxjs/operators';
 import {MatButton} from '@angular/material';
 import {FormGroup, FormControl, FormArray, Validators} from '@angular/forms';
 import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService, UserService} from '@app/core/services';
-
+import {RefObjectService} from '@app/core/services/ref-object.service';
 import {
   Account,
   InformationUnit,
@@ -18,6 +18,8 @@ import {
   PaymentSchedule,
   PaymentAccountObj,
   StatusChanges,
+  RefObject,
+  NodeTypeIds,
 } from '@app/core/models';
 import hash from 'hash-it';
 import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
@@ -65,6 +67,7 @@ export class InfoUnitFormComponent implements OnInit {
   isInScheduledPaymentMode = false;
   isJournalEntries = false;
   isDetailsPanelDisabled = false;
+  isRefObjectTypePerson = false;
 
   partnerPanelState = false;
   preRegistrationPanelState = false;
@@ -146,7 +149,8 @@ export class InfoUnitFormComponent implements OnInit {
     private infoUnitService: InfoUnitService,
     private infoUnitPermissionsService: InfoUnitPermissionsService,
     private confirmDialogService: ConfirmDialogService,
-    private userService: UserService
+    private userService: UserService,
+    private refObjectService: RefObjectService,
   ) {
   }
 
@@ -191,8 +195,8 @@ export class InfoUnitFormComponent implements OnInit {
       .subscribe(this.handleFormsChanges);
   }
 
-  get position() {
-    return this.formService.getPaymentPosition();
+  get formPositions() {
+    return this.formGroup200.get('positions') as FormArray;
   }
 
   get formAccounting() {
@@ -295,17 +299,20 @@ export class InfoUnitFormComponent implements OnInit {
 
   private updateForm(iu) {
     const infoUnit = {...iu};
-    this.paymentAccountObj = {type: infoUnit.paymentAccountType, id: infoUnit.paymentAccountId};
-    this.formGroup100.patchValue(infoUnit);
-    this.formGroup150.patchValue(infoUnit);
-    infoUnit.accounting.preliminaryVatReturnDate =
-      this.formService.setPreliminaryVatReturnDate(infoUnit.accounting.preliminaryVatReturnDate);
-    this.formGroup200.patchValue(infoUnit);
-    this.formGroupDetailsDates.patchValue(infoUnit);
     this.selectedCategoryName = infoUnit.category;
     this.selectedRefObjectId = infoUnit.refObjectId;
-    this.checkPartnerPanelState(this.selectedCategoryName);
+    this.paymentAccountObj = {type: infoUnit.paymentAccountType, id: infoUnit.paymentAccountId};
+    infoUnit.accounting.preliminaryVatReturnDate =
+      this.formService.setPreliminaryVatReturnDate(infoUnit.accounting.preliminaryVatReturnDate);
+    
     this.handleCategoryType(this.selectedCategoryName);
+    this.handleRefObjectType(this.refObjectService.getRefObjectByID(this.selectedRefObjectId));
+    this.checkPartnerPanelState(this.selectedCategoryName);
+  
+    this.formGroup100.patchValue(infoUnit);
+    this.formGroup150.patchValue(infoUnit);
+    this.formGroup200.patchValue(infoUnit);
+    this.formGroupDetailsDates.patchValue(infoUnit);
   }
 
   updateFormOnMultipleSelection(infoUnits) {
@@ -529,7 +536,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   canSaveInfoUnit(status) {
-    if (status >= 150) {
+    if (status >= 200) {
       this.validateFromPreAscertainmentFields();
       return this.formGroup150.valid && (this.formGroup200.disabled || this.formGroup200.valid) && this.formGroupDetailsDates.valid;
     }
@@ -633,16 +640,16 @@ export class InfoUnitFormComponent implements OnInit {
     this.onSelectRefObject.emit(this.selectedRefObjectId);
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
     this.checkDetailsPanelState(this.selectedRefObjectId);
+    this.handleRefObjectType(refObject);
   }
 
   onChangeCategory(category) {
     this.checkPartnerPanelState(category);
-    this.selectedCategoryName = category ? category.name : null;
-
-    this.handleFormsChanges();
-    if (this._infoUnit && category !== this._infoUnit.category) {
+    if (this.infoUnitService.isCategoryTypeChanged(this.selectedCategoryName, category ? category.name : null)) {
       this.formGroup150.reset();
     }
+    this.selectedCategoryName = category ? category.name : null;
+    this.handleFormsChanges();
     this.handleCategoryType(this.selectedCategoryName);
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
   }
@@ -676,6 +683,10 @@ export class InfoUnitFormComponent implements OnInit {
     dueDate.updateValueAndValidity();
     year.updateValueAndValidity();
     month.updateValueAndValidity();
+  }
+
+  handleRefObjectType(refObject: RefObject) {
+    this.isRefObjectTypePerson = refObject && refObject.nodeType === NodeTypeIds.RefPerson;
   }
 
   selectPaymentMethod(method) {
@@ -717,9 +728,6 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   getTotalAmount(amount) {
-    if (amount === 0) {
-      return;
-    }
     this.totalAmount = amount;
   }
 
@@ -751,8 +759,8 @@ export class InfoUnitFormComponent implements OnInit {
     }
   }
 
-  isCategoryOutgoing(category) {
-    return this.infoUnitService.isCategoryOutgoing(category);
+  isDebtor(category) {
+    return this.infoUnitService.isDebtor(category);
   }
 
   handleUserRights(refObjectId, category) {

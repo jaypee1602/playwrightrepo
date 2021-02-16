@@ -16,9 +16,17 @@ export class PaymentsEffects {
     catchError(error => of(PaymentsActions.PaymentsLoadFail({error})))
   ));
 
+  updatePayment$ = createEffect(() => this.actions$.pipe(
+    ofType(PaymentsActions.UpdatePayment),
+    switchMap(({id, aliasName, refObjectId}) => this.apiService.updatePaymentAccount(id, aliasName, refObjectId).pipe(
+      map(payment => PaymentsActions.UpdatePaymentSuccess({payment})),
+      catchError(error => of(PaymentsActions.UpdatePaymentFail({error})))
+    ))
+  ));
+
   constructor(
     private actions$: Actions,
-    private apiService: ApiService
+    private apiService: ApiService,
   ) {
   }
 

@@ -125,8 +125,7 @@ export class InfoUnitService {
   }
 
   createPartner(infoUnit, partner, journalEntries, status) {
-    const isDebtor = this.isCategoryOutgoing(infoUnit.category);
-    const type = isDebtor ? PartnerType.debtor : PartnerType.creditor;
+    const type = this.isDebtor(infoUnit.category) ? PartnerType.debtor : PartnerType.creditor;
     return this.apiService.createPartner({...partner.value, type}).pipe(
       switchMap(createdPartner => {
           this.store.dispatch(PartnersActions.UpsertPartnerSuccess({partner: createdPartner}));
@@ -150,12 +149,16 @@ export class InfoUnitService {
     delete infoUnit.paymentAccount;
   }
 
-  isCategoryOutgoing(category) {
-    return category && category === Categories.OUTGOING_INVOICE;
+  isDebtor(category) {
+    return category && category === Categories.OUTGOING_INVOICE || category === Categories.DEBIT_CONTRACT;
   }
 
   isCategoryContract(category) {
-    return category && category === Categories.CONTRACT;
+    return category && category === Categories.CREDIT_CONTRACT || category === Categories.DEBIT_CONTRACT;
+  }
+
+  isCategoryTypeChanged(cat1, cat2) {
+    return this.isDebtor(cat1) && !this.isDebtor(cat2) || this.isDebtor(cat2) && !this.isDebtor(cat1);
   }
 
   getFileDataStreamUrl(id) {

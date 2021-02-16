@@ -9,7 +9,7 @@
       <li *ngFor="let paymentAccount of paymentAccountsSum.paymentAccounts">
         <a routerLink="/bank-accounting/{{routesList.transactions}}"
            [queryParams]="{accId: paymentAccount.id}">
-          <div>{{paymentAccount.name}}</div>
+          <div>{{paymentAccount.aliasName || paymentAccount.name}}</div>
           <div [ngClass]="{
             'text-success': paymentAccount.balance > 0,
             'text-danger': paymentAccount.balance < 0

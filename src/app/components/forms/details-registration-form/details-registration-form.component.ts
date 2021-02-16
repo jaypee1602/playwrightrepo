@@ -114,7 +114,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
 
   @Input() taxAccounts: Account[];
   @Input() isLoading: boolean;
-
+  @Input() isRefObjectTypePerson: boolean;
 
   @Input() set disabled(disabled: boolean) {
     this.isDisabled = disabled;

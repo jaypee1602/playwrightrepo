@@ -14,10 +14,13 @@
             class="table-component"
             *ngIf="!(isLoading$ | async) && payments.length"
             [payments]="group?.payments"
-            [isType]="true">
+            [isEditable]="true"
+            [isType]="true"
+            (onEditPayment)="onEditPayment($event)">
           </do-payment-grid>
           <div class="table-btns">
             <button
+              *ngIf="isUserRefObjectAdmin$ | async"
               [disabled]="(isLoading$ | async) || (isLoadingRefreshConnection$ | async)"
               mat-raised-button (click)="refreshBankConnection(group?.bankConnectionId)" color="primary">
               <span translate>actions.refresh</span>

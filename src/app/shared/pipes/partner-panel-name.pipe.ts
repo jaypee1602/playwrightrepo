@@ -11,7 +11,7 @@ export class PartnerPanelNamePipe implements PipeTransform {
   }
 
   transform(category: string): string {
-    return this.translateService.instant(PARTNER_PANEL_NAMES[category])
+    return PARTNER_PANEL_NAMES[category] && this.translateService.instant(PARTNER_PANEL_NAMES[category])
       || this.translateService.instant(PARTNER_PANEL_NAMES.DEFAULT_NAME);
   }
 }

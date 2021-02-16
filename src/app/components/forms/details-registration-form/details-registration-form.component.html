@@ -1,5 +1,5 @@
 <div *ngIf="_formGroup" [formGroup]="_formGroup">
-  <div formArrayName="positions" *ngFor="let position of _formGroup.get('positions').controls; let i = index;"
+  <div formArrayName="positions" *ngFor="let position of formPositions.controls; let i = index;"
        class="position-row">
     <div [formGroupName]="i">
       <div class="row">
@@ -7,7 +7,7 @@
           <div class="row">
             <div class="col-sm-12">
               <do-accounts-select
-                [disabled]="isDisabled || _formGroup.get('positions').at(i).disabled"
+                [disabled]="isDisabled || formPositions.at(i).disabled"
                 [formGroup]="position"
                 [isLoading]="isLoading"
                 [accounts]="_accounts"
@@ -21,7 +21,7 @@
           <div class="row">
             <div class="col-sm-3">
               <mat-form-field class="full-width-field">
-                <mat-label><span translate>journalEntry.net</span>*</mat-label>
+                <mat-label>{{(isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.net') | translate}}*</mat-label>
                 <do-number-input
                   formControlName="netto"
                   [decimal]="true"
@@ -31,7 +31,7 @@
                 </do-number-input>
               </mat-form-field>
             </div>
-            <div class="col-sm-3">
+            <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
               <mat-form-field class="full-width-field">
                 <mat-label><span translate>journalEntry.vat</span> %</mat-label>
                 <mat-select (selectionChange)="changeTaxRate($event.source.value, i)"
@@ -44,7 +44,7 @@
                 </mat-select>
               </mat-form-field>
             </div>
-            <div class="col-sm-3">
+            <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
               <mat-form-field class="full-width-field no-wrap">
                 <mat-label translate>journalEntry.ustAmount</mat-label>
                 <do-number-input
@@ -56,7 +56,7 @@
                 ></do-number-input>
               </mat-form-field>
             </div>
-            <div class="col-sm-3">
+            <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
               <mat-form-field class="full-width-field">
                 <mat-label translate>journalEntry.amount</mat-label>
                 <input
@@ -92,9 +92,9 @@
           </div>
         </div>
 
-        <button *ngIf="_formGroup.get('positions').controls.length > 1"
+        <button *ngIf="formPositions.controls.length > 1"
                 (click)="removePosition(position, i)"
-                [disabled]="_formGroup.get('positions').at(i).disabled"
+                [disabled]="formPositions.at(i).disabled"
                 mat-icon-button
                 disableRipple
                 class="icon-btn remove-btn"
@@ -176,32 +176,34 @@
             mat-icon-button
             disableRipple
             class="icon-btn"
-            matTooltip="{{'actions.add'}}">
+            matTooltip="{{'actions.add' | translate}}">
       <mat-icon>add</mat-icon>
     </button>
   </div>
   <div class="col-sm-6" [ngClass]="{disabled: isDisabled}">
-    <mat-divider class="divider divider-mt"></mat-divider>
-    <div class="row">
-      <div translate class="col-sm-6">
-        journalEntry.Net
+    <ng-container *ngIf="!isRefObjectTypePerson">
+      <mat-divider class="divider divider-mt"></mat-divider>
+      <div class="row">
+        <div translate class="col-sm-6">
+          journalEntry.Net
+        </div>
+        <div class="col-sm-6">
+          {{summ.netto | customcurrency: _accountingData?.currency}}
+        </div>
       </div>
-      <div class="col-sm-6">
-        {{summ.netto | customcurrency: _accountingData?.currency}}
+      <div class="row">
+        <div translate class="col-sm-6">
+          journalEntry.vat
+        </div>
+        <div class="col-sm-6">
+          {{summ.ust || 0 | customcurrency: _accountingData?.currency}}
+        </div>
       </div>
-    </div>
-    <div class="row">
-      <div translate class="col-sm-6">
-        journalEntry.vat
-      </div>
-      <div class="col-sm-6">
-        {{summ.ust || 0 | customcurrency: _accountingData?.currency}}
-      </div>
-    </div>
+    </ng-container>
     <mat-divider class="divider"></mat-divider>
     <div class="row">
-      <div translate class="col-sm-6">
-        journalEntry.brutto
+      <div class="col-sm-6">
+        {{(isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.brutto') | translate}}
       </div>
       <div class="col-sm-6">
         {{(summ.netto + summ.ust || 0) | customcurrency: _accountingData?.currency}}
