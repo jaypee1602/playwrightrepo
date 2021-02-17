@@ -34,6 +34,7 @@ export class GuvComponent implements OnInit {
         untilDestroyed(this)
       )
       .subscribe(data => {
+        this.utils.sortCategoryAccounts(Object.values(data));
         this.guvTotals = data;
         this.selectCurrentTotals();
       });

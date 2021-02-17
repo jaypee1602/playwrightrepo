@@ -9,6 +9,7 @@ export interface TotalsDescriptor {
   accountNumber: number;
   children?: TotalsDescriptor[];
   displayName?: string; // added for handling unique name
+  position?: number;
 }
 
 export interface AccountTotalsDescriptor {
@@ -21,6 +22,7 @@ export interface AccountTotalsDescriptor {
   };
   currency?: string;
   displayName?: string; // added for handling unique name
+  position?: number;
 }
 
 export enum NodeTypeIds {
