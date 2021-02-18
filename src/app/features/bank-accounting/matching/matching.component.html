@@ -93,6 +93,7 @@
     <div class="column-body has-table">
       <do-transactions-grid
         class="table-component"
+        [paymentAccounts]="payments"
         [isDeletable]="true"
         [transactions]="selectedTransactions">
       </do-transactions-grid>

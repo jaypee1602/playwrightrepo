@@ -15,7 +15,7 @@
     </do-ref-object-select-container>
   </div>
 </div>
-<ng-container *ngIf="isPayments">
+<ng-container *ngIf="payments.length">
   <div class="grid-holder">
     <do-transactions-grid
       class="table-component"
@@ -24,6 +24,7 @@
       [isSelection]="isSelection"
       [filter]="filterTransactionsValues"
       [paging]="paging$ | async"
+      [paymentAccounts]="payments"
       [clearSelection]="clearSelection"
       (onPaginate)="onPaginate($event)"
       (onSelectTransactions)="onSelectTransactions.emit($event)">
@@ -31,7 +32,7 @@
   </div>
   <mat-spinner *ngIf="isLoading" [diameter]="40" class="centered-spinner"></mat-spinner>
 </ng-container>
-<div *ngIf="!isPayments && !isLoading">
+<div *ngIf="!payments.length && !isLoading">
   <span translate>views.transactions.goTo&ensp;</span>
   <a routerLink="/settings/payment-methods" class="link"><span translate>views.transactions.paymentMethodsPage</span></a>
   <span translate>&ensp;views.transactions.toImportBank</span>

@@ -2,6 +2,7 @@ import {PaymentAccount} from './paymentAccount.model';
 
 export interface Transaction {
   finApiId: number;
+  accountId?: number;
   account: PaymentAccount;
   counterpart: Counterpart;
   category: Category;
