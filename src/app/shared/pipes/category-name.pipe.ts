@@ -10,6 +10,6 @@ export class CategoryNamePipe implements PipeTransform {
   }
 
   transform(category: string): string {
-    return this.translateService.instant(`categoriesLabels.${category}`) || '';
+    return category && this.translateService.instant(`categoriesLabels.${category}`);
   }
 }
