@@ -26,6 +26,8 @@ export class JournalEntryEditableComponent implements OnInit {
   @Input()
   accounts: Account[] = [];
 
+  @Input() isRefObjectTypePerson: boolean;
+
   @Input() set journalEntry(journalEntry: JournalEntry) {
     if (journalEntry) {
       this.currentEntry = journalEntry;

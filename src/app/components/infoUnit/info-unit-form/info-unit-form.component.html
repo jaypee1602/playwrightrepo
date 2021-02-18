@@ -252,6 +252,30 @@
       (onFocusOut)="onFocusOutDetailsRegistration()">
     </do-details-registration-dates>
 
+    <ng-container *ngIf="!isInScheduledPaymentMode">
+      <do-details-registration-form
+        class="grid-sm"
+        [formGroup]="formGroup200"
+        [costCenters1]="costCenters1"
+        [costCenters2]="costCenters2"
+        [defaultCost1]="cost1"
+        [defaultCost2]="cost2"
+        (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
+        [accounts]="accounts"
+        [taxAccounts]="taxAccounts"
+        [isLoading]="isLoading"
+        [isRefObjectTypePerson]="isRefObjectTypePerson"
+        [disabled]="isDetailsPanelDisabled || formGroupDetailsDates.invalid"
+        [accountingData]="accountingData"
+        (onChangeTotalAmount)="getTotalAmount($event)"
+        (onFocusOut)="onFocusOutDetailsRegistration()">
+      </do-details-registration-form>
+
+      <h6 *ngIf="isFilledFromOCR">
+        Warning! Entry Values was pre-field by uploaded documents OCR
+      </h6>
+    </ng-container>
+
     <do-payment-scheduler-form
       (scheduledModeToggled)="isInScheduledPaymentMode = $event"
       (paymentScheduled)="handlePaymentScheduleUpdate($event)"
@@ -271,45 +295,30 @@
       [scheduledArray]="_infoUnit.scheduledPayments"
     ></do-payment-scheduler-form>
 
-    <ng-container *ngIf="!isInScheduledPaymentMode">
-      <do-details-registration-form
-        class="grid-sm"
-        [formGroup]="formGroup200"
-        [costCenters1]="costCenters1"
-        [costCenters2]="costCenters2"
-        [defaultCost1]="cost1"
-        [defaultCost2]="cost2"
-        (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
-        [accounts]="accounts"
-        [taxAccounts]="taxAccounts"
-        [isLoading]="isLoading"
-        [isRefObjectTypePerson]="isRefObjectTypePerson"
-        [disabled]="isDetailsPanelDisabled || formGroupDetailsDates.invalid"
-        [accountingData]="accountingData"
-        (onChangeTotalAmount)="getTotalAmount($event)"
-        (onFocusOut)="onFocusOutDetailsRegistration()">
-      </do-details-registration-form>
-      <h6 *ngIf="isFilledFromOCR" >
-        Warning! Entry Values was pre-field by uploaded documents OCR
-      </h6>
-      <div class="proceed-buttons" *ngIf="hasValidateRights">
-        <div class="status-changes" *ngIf="_infoUnit.status >= 300">
-          <ng-container *ngIf="statusChange300?.created">
-            <span translate>infoUnit.registrationCheckedBy</span>: <strong>{{[statusChange300?.executingUserId] | usersNames}}</strong> | {{statusChange300?.created | date:'dd.MM.yyyy HH:mm'}}
-            <br>
-          </ng-container>
-          <ng-container *ngIf="_infoUnit.status >= 400 && statusChange400?.created">
-            <span translate>infoUnit.performanceConfirmedBy</span>: <strong>{{[statusChange400?.executingUserId] | usersNames}}</strong> | {{statusChange400?.created | date:'dd.MM.yyyy HH:mm'}}
-          </ng-container>
-        </div>
-        <button mat-raised-button *ngIf="_infoUnit.status < 300" (click)="proceed(300)" color="primary" [disabled]="_infoUnit.status < 200">
-          <span translate>infoUnit.registrationChecked</span>
-        </button>
-        <button mat-raised-button *ngIf="_infoUnit.status < 400" (click)="proceed(400)" color="primary" [disabled]="_infoUnit.status < 200">
-          <span translate>infoUnit.performanceConfirmation</span>
-        </button>
+    <div class="proceed-buttons" *ngIf="hasValidateRights">
+      <div class="status-changes" *ngIf="_infoUnit.status >= 300">
+        <ng-container *ngIf="statusChange300?.created">
+          <span translate>infoUnit.registrationCheckedBy</span>: <strong>{{[statusChange300?.executingUserId] | usersNames}}</strong> | {{statusChange300?.created | date:'dd.MM.yyyy HH:mm'}}
+          <br>
+        </ng-container>
+        <ng-container *ngIf="_infoUnit.status >= 400 && statusChange400?.created">
+          <span translate>infoUnit.performanceConfirmedBy</span>: <strong>{{[statusChange400?.executingUserId] | usersNames}}</strong> | {{statusChange400?.created | date:'dd.MM.yyyy HH:mm'}}
+        </ng-container>
       </div>
-    </ng-container>
+      <button mat-raised-button
+        *ngIf="!isInScheduledPaymentMode"
+        color="primary"
+        (click)="isInScheduledPaymentMode = true"
+      >
+        <mat-label translate>views.scheduledPayments.addSchedule</mat-label>
+      </button>
+      <button mat-raised-button *ngIf="_infoUnit.status < 300" (click)="proceed(300)" color="primary" [disabled]="_infoUnit.status < 200">
+        <span translate>infoUnit.registrationChecked</span>
+      </button>
+      <button mat-raised-button *ngIf="_infoUnit.status < 400" (click)="proceed(400)" color="primary" [disabled]="_infoUnit.status < 200">
+        <span translate>infoUnit.performanceConfirmation</span>
+      </button>
+    </div>
   </mat-expansion-panel>
 
   <mat-expansion-panel *ngIf="hasPayRights && !isMultipleForm" [hideToggle]="true" class="panel-no-toggle">
