@@ -129,6 +129,7 @@ export class BuhaReviewComponent implements OnInit {
         .pipe(untilDestroyed(this))
         .pipe(filter(x => !!x))
         .subscribe(data => {
+          this.utilsService.sortCategoryAccounts(data);
           this.accountCategories[refObjectId] = data.map(item => ({...item, displayName: item.categoryName}));
         });
 
@@ -136,6 +137,7 @@ export class BuhaReviewComponent implements OnInit {
         .pipe(untilDestroyed(this))
         .pipe(filter(x => !!x))
         .subscribe(data => {
+          data.sort((a, b) => a.accountNumber - b.accountNumber);
           this.accountTotals[refObjectId] = data.map((total) => ({ ...total, displayName: total.accountName}));
         });
     }

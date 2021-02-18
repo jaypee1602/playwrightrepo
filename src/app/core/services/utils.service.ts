@@ -403,6 +403,15 @@ export class UtilsService {
     window.open(url, '_self');
   }
 
+  sortCategoryAccounts(arr) {
+    arr.sort((a, b) => a.position - b.position);
+    for (const item of arr) {
+      if (item.children && item.children.length) {
+        this.sortCategoryAccounts(item.children);
+      }
+    }
+  }
+
   compareObjects(value, other) {
     // Get the value type
     const type = Object.prototype.toString.call(value);
