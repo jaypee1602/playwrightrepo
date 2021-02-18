@@ -9,6 +9,7 @@ interface PaymentScheduleAugmented extends PaymentSchedule {
   $expanded?: boolean;
   $isChanged?: boolean;
   $amount?: number;
+  $accountName?: string;
   $newDate?: string;
   $newValue?: JournalEntry;
 }
@@ -34,10 +35,22 @@ export class ScheduleGridComponent implements OnInit {
   showDots = false;
   journalEntryStatus = JournalEntryStatus;
   nextSchedule: PaymentScheduleAugmented;
+  private _scheduleItemsArray: PaymentScheduleAugmented[];
 
-  @Input() accounts: Account[];
+  private _accounts: Account[];
+  @Input()
+  public get accounts(): Account[] {
+    return this._accounts;
+  }
+  public set accounts(value: Account[]) {
+    this._accounts = value;
+    if (value && value.length) {
+      this.populateScheduleAccount();
+    }
+  }
   @Input() partner: Partner;
   @Input() taxAccounts: Account[];
+  @Input() isRefObjectTypePerson: boolean;
 
   @Input()
   costCenters1: CostCenter[];
@@ -62,11 +75,11 @@ export class ScheduleGridComponent implements OnInit {
       if (this.viewMode === 'next-schedule') {
         const now = Date.now();
         const nextSchedule = scheduleItemsArray
-        .filter(schedule => this.utilsService.dateStringToMilliseconds(schedule.executionDateTime) > now)
-        .sort((a, b) =>
-        this.utilsService.dateStringToMilliseconds(a.executionDateTime) -
-        this.utilsService.dateStringToMilliseconds(b.executionDateTime)
-        )[0];
+          .filter(schedule => this.utilsService.dateStringToMilliseconds(schedule.executionDateTime) > now)
+          .sort((a, b) =>
+            this.utilsService.dateStringToMilliseconds(a.executionDateTime) -
+            this.utilsService.dateStringToMilliseconds(b.executionDateTime)
+          )[0];
 
         if (nextSchedule) {
           this.populateScheduleAmount(nextSchedule);
@@ -89,10 +102,13 @@ export class ScheduleGridComponent implements OnInit {
         }
         targetItemsArray.forEach(this.populateScheduleAmount);
       } else {
-        this.displayedColumns = ['dayOfTheWeek', 'executionDateTime', 'editColumn', 'deleteColumn'];
+        targetItemsArray.forEach(this.populateScheduleAmount);
+        this.populateScheduleAccount(targetItemsArray);
+        this.displayedColumns = ['executionDateTime', 'accountName', 'amount', 'bookingText', 'editColumn', 'deleteColumn'];
         this.showDots = false;
       }
 
+      this._scheduleItemsArray = targetItemsArray;
       this.initTable(targetItemsArray);
     }
   }
@@ -121,9 +137,10 @@ export class ScheduleGridComponent implements OnInit {
   save(schedule: PaymentScheduleAugmented) {
     const newSchedule = {
       executionDateTime: schedule.$newDate ? schedule.$newDate : schedule.executionDateTime,
-      journalEntries: [schedule.$newValue]
+      journalEntries: schedule.$newValue ? [schedule.$newValue] : schedule.journalEntries
     };
     this.updateScheduleItem.emit(newSchedule as PaymentSchedule);
+    schedule.$isChanged = false;
   }
 
   initTable(data) {
@@ -135,6 +152,8 @@ export class ScheduleGridComponent implements OnInit {
       const positionCopy = {...position};
       delete positionCopy.id;
       delete positionCopy.credit;
+      delete positionCopy.created;
+      delete positionCopy.uuid;
       return positionCopy;
     };
     const copy = {...entry};
@@ -152,11 +171,13 @@ export class ScheduleGridComponent implements OnInit {
   }
 
   private detectChanges(schedule: PaymentScheduleAugmented) {
-    schedule.$isChanged = !isEqual(this.cleanUpJournalEntry(schedule.journalEntries[0]), this.cleanUpJournalEntry(schedule.$newValue));
-    if (schedule.$newDate) {
-      const oldDate = this.utilsService.fullDateStringToDateOnly(schedule.executionDateTime);
-      schedule.$isChanged = schedule.$isChanged || oldDate !== this.utilsService.fullDateStringToDateOnly(schedule.$newDate);
-    }
+    setTimeout(() => {
+      schedule.$isChanged = !isEqual(this.cleanUpJournalEntry(schedule.journalEntries[0]), this.cleanUpJournalEntry(schedule.$newValue));
+      if (schedule.$newDate) {
+        const oldDate = this.utilsService.fullDateStringToDateOnly(schedule.executionDateTime);
+        schedule.$isChanged = schedule.$isChanged || oldDate !== this.utilsService.fullDateStringToDateOnly(schedule.$newDate);
+      }
+    });
   }
 
   private populateScheduleAmount(schedule: PaymentScheduleAugmented) {
@@ -164,6 +185,19 @@ export class ScheduleGridComponent implements OnInit {
       const current = entry.debitPositions.reduce((accum, position) => accum + position.amount, 0);
       return current + acc;
     }, 0);
+  }
+
+  private populateScheduleAccount(scheduledItems: PaymentScheduleAugmented[] = this._scheduleItemsArray) {
+    if (!this.accounts || !scheduledItems) {
+      return;
+    }
+
+    scheduledItems.forEach(schedule => {
+      const accountId = schedule.journalEntries[0].debitPositions[0].bookingAccountId;
+      const account = (this.accounts || []).find(acc => acc.id === accountId);
+      schedule.$accountName = account ? account.name : '';
+    });
+    this.initTable(scheduledItems);
   }
 
   journalEntryChangeHandler(newEntry: JournalEntry, schedule: PaymentScheduleAugmented) {

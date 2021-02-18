@@ -283,14 +283,18 @@ export const en = {
     scheduledPayments: {
       schedulePayments: 'Schedule payments',
       removeScheduledPayments: 'Remove scheduled payments',
-      scheduleUntilDate: 'Schedule until date',
-      startDate: 'von',
-      endDate: 'end date',
+      startDate: 'Start Datum',
       occurrences: 'Occurrences',
       every: 'Every',
-      timeUnit: 'Time unit',
-      monthWeek: 'On',
+      timeUnit: 'Turnus',
       createSchedule: 'Create schedule',
+      dueDateDay: 'Fälligkeit',
+      secondBookingDate: 'Erste Wiederholung',
+      lastBookingDate: 'Letzte Wiederholung',
+      firstExecutionDate: 'Erste Fälligkeit',
+      secondExecutionDate: 'Zweite Fälligkeit',
+      lastExecutionDate: 'Letzte Fälligkeit',
+      addSchedule: 'Add Scheduled Payment'
     },
     notifications: {
       infoUnitSaveSuccess: 'Information units are saved successfully',

@@ -4,6 +4,7 @@ import {Injectable} from '@angular/core';
 import moment, { Moment } from 'moment';
 import {CallbackData, Categories} from '@app/core/models';
 import { saveAs } from 'file-saver';
+import { startOf } from 'ngx-bootstrap';
 
 @Injectable({
   providedIn: 'root'
@@ -227,6 +228,14 @@ export class UtilsService {
    */
   startOfYear(date?: Date): Date {
     return (date ? moment(date) : moment()).startOf('day').startOf('year').toDate();
+  }
+
+  /**
+   * Switch date to the start of a particular day of month
+   * @param date - date Object
+   */
+  dateToParticularDayOfMonth(date: Date, day: number): Date {
+    return moment(date).startOf('month').startOf('day').set('date', day).toDate();
   }
 
   /**
