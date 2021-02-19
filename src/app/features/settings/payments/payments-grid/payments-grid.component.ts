@@ -12,8 +12,7 @@ import {FilterNames, FilterSelectNames} from '@app/constants';
 export class PaymentsGridComponent implements OnInit {
 
   dataSource: any;
-  displayedColumns = ['name', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance', 'refObjectId'];
-  selectedRowIndex = -1;
+  displayedColumns = ['aliasName', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance', 'refObjectId'];
   selection = new SelectionModel<any>(false, []);
   _isSelection = false;
   _isType = false;
@@ -62,14 +61,16 @@ export class PaymentsGridComponent implements OnInit {
   @Input() set isType(isType: boolean) {
     if (isType) {
       this._isType = true;
-      this.displayedColumns = ['name', 'type', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance', 'refObjectId'];
+      this.displayedColumns = ['aliasName', 'type', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance', 'refObjectId'];
     }
   }
 
   @Input() set isEditable(isEditable: boolean) {
     if (isEditable) {
       this._isEditable = true;
-      this.displayedColumns.push('aliasName');
+      this.displayedColumns.unshift('name');
+      this.displayedColumns.splice(this.displayedColumns.indexOf('aliasName'), 1);
+      this.displayedColumns.push('editAliasName');
       this.displayedColumns.push('editColumn');
     }
   }
@@ -111,10 +112,6 @@ export class PaymentsGridComponent implements OnInit {
   toggle(row) {
     this.selection.toggle(row);
     this.onSelectPayment.emit(this.selection.selected);
-  }
-
-  onSelect(payment) {
-    this.selectedRowIndex = payment.id;
   }
 
   onEditBankAccount(id, aliasName, refObjectId) {
