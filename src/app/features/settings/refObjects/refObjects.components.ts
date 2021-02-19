@@ -74,7 +74,7 @@ export class RefObjectsComponent implements OnInit {
       )
       .subscribe(refObjects => {
         this.refObjects = refObjects;
-        this.checkPermission(refObjects);
+        this.getPermissions(refObjects);
         this.showGraph();
         this.setRefObjects(this.refObjects);
       });
@@ -243,15 +243,9 @@ export class RefObjectsComponent implements OnInit {
     });
   }
 
-  checkPermission(refObjects) {
-    if (refObjects && refObjects.length) {
-      if (this.userRights && !this.userRights.refObjectRights.length) {
-        this.store.dispatch(UserActions.UserRightsLoad({user: this.myUser}));
-      }
-    } else {
-      if (this.userRights && this.userRights.refObjectRights.length) {
-        this.store.dispatch(UserActions.UserRightsLoad({user: this.myUser}));
-      }
+  getPermissions(refObjects) {
+    if (refObjects && refObjects.length && this.userRights) {
+      this.store.dispatch(UserActions.UserRightsLoad({user: this.myUser}));
     }
   }
 

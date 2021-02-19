@@ -30,14 +30,15 @@
   <ng-container *ngIf="currentJournalEntries && currentJournalEntries.length">
     <div *ngIf="viewMode === 'available'; else exportedJE"  class="column-head export">
       <h5 translate>views.exportJournalEntry.readyForExport</h5>
-      <button
-        mat-raised-button
-        color="primary"
-        [disabled]="!yearMonth || !selectedRefObjectId"
-        (click)="export()"
-      >
+      <span matTooltip="{{canExport ? ('views.exportJournalEntry.exportButtonTooltipText' | translate) : null}}">
+        <button
+          mat-raised-button
+          color="primary"
+          [disabled]="canExport || !yearMonth || !selectedRefObjectId"
+          (click)="export()">
         <span translate>views.exportJournalEntry.exportButtonLabel</span>
       </button>
+      </span>
     </div>
     <ng-template #exportedJE>
       <div class="column-head export">

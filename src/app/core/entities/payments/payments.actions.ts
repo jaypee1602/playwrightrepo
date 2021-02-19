@@ -29,12 +29,7 @@ export const UpdatePaymentFail = createAction(
   props<{ error: any }>()
 );
 
-export const CheckRefObjectAssigning = createAction(
-  '[Payments] Check RefObject Assigning',
-  props<{ payments: any[] }>()
-);
-
 export const PaymentsActions = {
   PaymentsLoad, PaymentsLoadSuccess, PaymentsLoadFail,
-  UpdatePayment, UpdatePaymentSuccess, UpdatePaymentFail, CheckRefObjectAssigning
+  UpdatePayment, UpdatePaymentSuccess, UpdatePaymentFail,
 };

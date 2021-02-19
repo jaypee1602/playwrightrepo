@@ -35,6 +35,7 @@ export class JournalEntriesExportComponent implements OnInit {
   exportContainers: JournalEntryExportContainer[] = null;
   filteredContainers: JournalEntryExportContainer[] = null;
   exportReportsArray: ExportReport[] = [];
+  canExport = true;
 
 
   // private readonly journalEntryStatus = journalEntryStatus;
@@ -82,6 +83,7 @@ export class JournalEntriesExportComponent implements OnInit {
   }
 
   handleSelectRefObject(refObject: RefObject) {
+    this.canExport = refObject && !refObject.clientNumber && !refObject.consultantNumber;
     if (refObject && this.selectedRefObjectId !== refObject.id) {
       const { id } = refObject;
       this.onSelectRefObject(id);

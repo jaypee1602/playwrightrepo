@@ -35,17 +35,29 @@ export class TasksNotificationsService {
     this.tasks$.next(this.tasks);
   }
 
-  checkRefObjectAssigning(payments) {
+  checkRefObjectsAssigning(payments) {
     const needsAssign = payments.some(item => item.status === 'IMPORTED');
     if (needsAssign) {
       this.addTask({
-        title: this.translateService.instant('tasksNotifications.assignRefObject.title'), 
-        url: '/settings/' + routesList.payments, 
-        text: this.translateService.instant('tasksNotifications.assignRefObject.text'), 
+        title: this.translateService.instant('tasksNotifications.assignRefObject.title'),
+        url: '/settings/' + routesList.payments,
+        text: this.translateService.instant('tasksNotifications.assignRefObject.text'),
       });
     } else {
       this.removeTask(this.translateService.instant('tasksNotifications.assignRefObject.title'));
     }
   }
 
+  checkRefObjectsFields(refObjects) {
+    const areFieldsMissing = refObjects.some(item => !item.clientNumber && !item.consultantNumber);
+    if (areFieldsMissing) {
+      this.addTask({
+        title: this.translateService.instant('tasksNotifications.refObjectMissingFields.title'),
+        url: '/settings/' + routesList.refObjects,
+        text: this.translateService.instant('tasksNotifications.refObjectMissingFields.text'),
+      });
+    } else {
+      this.removeTask(this.translateService.instant('tasksNotifications.refObjectMissingFields.title'));
+    }
+  }
 }
