@@ -92,6 +92,7 @@
               [formGroup]="bookingFormGroup"
               [isLoading]="dialogData?.isLoadingAccounts$ | async"
               [accounts]="dialogData?.accounts$ | async"
+              [disabled]="targetAccountIsDisabled"
               [filterAccountId]="bookingFormGroup.controls.konto.value"
               fieldName="gegenKonto"
               label="{{('journalEntry.outgoingAccount' | translate) + '*'}}">

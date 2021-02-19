@@ -1,3 +1,4 @@
+import { JournalEntryStatus } from './../../../core/models/journalEntry.model';
 import {Component, EventEmitter, Inject, OnInit, Optional, Output} from '@angular/core';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MAT_DIALOG_DATA} from '@angular/material';
 import {FormGroup} from '@angular/forms';
@@ -31,6 +32,8 @@ declare interface DialogData {
 export class EditJournalEntryDialogComponent implements OnInit {
 
   bookingFormGroup: FormGroup;
+  journalEntryStatus = JournalEntryStatus;
+  targetAccountIsDisabled = false;
 
   minDate: Date | string;
   maxDate: Date | string;
@@ -122,6 +125,22 @@ export class EditJournalEntryDialogComponent implements OnInit {
     this.onUpdateJournalEntry.emit(journalEntry);
   }
 
+  private detectJournalEntryEditableFields(je: JournalEntry, form: FormGroup) {
+    this.targetAccountIsDisabled = je.sourceType !== 'MANUAL_BOOKING';
+
+    if (je.status === this.journalEntryStatus.APPROVED) {
+      form.disable();
+      form.controls.konto.enable();
+      form.controls.netto.enable();
+      form.controls.taxBookingAccountId.enable();
+      form.controls.ustAmount.enable();
+    }
+    else if (je.sourceType === 'MATCHING') {
+      form.disable();
+      form.controls.konto.enable();
+    }
+  }
+
   setJournalEntry(journalEntry) {
     if (!this.bookingFormGroup || !journalEntry) {
       return;
@@ -129,6 +148,8 @@ export class EditJournalEntryDialogComponent implements OnInit {
     this.isRefObjectTypePerson = this.refObjectService.getRefObjectType(journalEntry.refObjectId) === NodeTypeIds.RefPerson;
     const newJournalEntry = this.formService.setJournalEntry(journalEntry, this.taxAccounts);
     this.bookingFormGroup.patchValue(newJournalEntry);
+
+    this.detectJournalEntryEditableFields(journalEntry, this.bookingFormGroup);
     this.minDate = this.utilsService.dateStringToObject(journalEntry.serviceDateStart);
     this.maxDate = this.utilsService.dateStringToObject(journalEntry.serviceDateEnd);
   }

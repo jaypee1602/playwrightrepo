@@ -366,7 +366,7 @@ export class FormService {
       bookingNote1,
       bookingNote2,
       preliminaryVatReturnDate
-    } = form.value;
+    } = form.getRawValue();
 
     const debitPositions: Position[] = [];
     const creditPositions: Position[] = [];
