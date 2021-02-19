@@ -523,8 +523,8 @@ export class ApiService {
     return this.http.delete(environment.api().refObjectsApi + '/' + refObjectId + '/costCenters' + '/' + costCenterId);
   }
 
-  createPayment(finApiBankAccountId, payments): Observable<any> {
-    return this.http.post<any>(environment.api().paymentsApi, {finApiBankAccountId, payments})
+  createPayment(finApiBankAccountId, positions): Observable<any> {
+    return this.http.post<any>(environment.api().paymentsApi, {finApiBankAccountId, positions})
       .pipe(map((data: any) => data.payment));
   }
 
