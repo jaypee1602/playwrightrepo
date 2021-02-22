@@ -1,10 +1,12 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {PaymentAccount, PaymentAccountObj, AccountType} from '@app/core/models';
+import {PaymentAccount, PaymentAccountObj, AccountType, PaymentAccountStatus} from '@app/core/models';
 
 @Component({
   selector: 'do-payment-method-select',
-  templateUrl: './payment-method-select.component.html'
+  templateUrl: './payment-method-select.component.html',
+  styleUrls: ['./payment-method-select.component.scss']
+
 })
 export class PaymentMethodSelectComponent implements OnInit {
 
@@ -15,6 +17,9 @@ export class PaymentMethodSelectComponent implements OnInit {
 
   _paymentAccounts: PaymentAccount[] = [];
   _selectedValue: PaymentAccountObj;
+
+  accountType = AccountType;
+  accountStatus = PaymentAccountStatus;
 
   private refObjectId: number;
   private originalPaymentAccounts: PaymentAccount[] = [];

@@ -223,7 +223,8 @@ export const en = {
       paymentAccounts: 'Bank account',
       importBank: 'Import Bank',
       pleaseImportBank: 'Please import bank to display payment accounts!',
-      aliasName: 'Alias name'
+      aliasName: 'Alias name',
+      pleaseAssignRefObject: 'Please assign reference object to the account!',
     },
     matching: {
       createMatching: 'Create Matching',

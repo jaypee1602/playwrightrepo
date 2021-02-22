@@ -2,7 +2,7 @@ import {Injectable} from '@angular/core';
 import {BehaviorSubject} from 'rxjs';
 import {TranslateService} from '@ngx-translate/core';
 import {routesList} from '@app/constants';
-import {Task} from '@app/core/models';
+import {Task, PaymentAccountStatus} from '@app/core/models';
 
 @Injectable({
   providedIn: 'root'
@@ -36,7 +36,7 @@ export class TasksNotificationsService {
   }
 
   checkRefObjectsAssigning(payments) {
-    const needsAssign = payments.some(item => item.status === 'IMPORTED');
+    const needsAssign = payments.some(item => item.status === PaymentAccountStatus.IMPORTED);
     if (needsAssign) {
       this.addTask({
         title: this.translateService.instant('tasksNotifications.assignRefObject.title'),
