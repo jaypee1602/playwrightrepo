@@ -332,6 +332,7 @@ export const esp = {
       dateLabel: 'Date',
       exportedMonth: 'Exported month',
       created: 'Created',
+      exportButtonTooltipText: 'Please provide client and consultant numbers to the selected reference object',
     },
     partner: {
       addIban: 'Añade el IBAN',
@@ -437,8 +438,12 @@ export const esp = {
   },
   tasksNotifications: {
     assignRefObject: {
-      title: 'Reference object assigning',
+      title: 'Bank accounts assigning',
       text: 'Please assign reference object to bank account!'
+    },
+    refObjectMissingFields: {
+      title: 'Reference object fields missing',
+      text: 'Please fill consultant and client numbers!'
     }
   }
 };
