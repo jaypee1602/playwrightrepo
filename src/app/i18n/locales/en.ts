@@ -13,6 +13,15 @@ export const en = {
     11: 'November',
     12: 'December',
   },
+  paginator: {
+    itemsPerPageLabel: 'Items per page',
+    nextPageLabel: 'Next page',
+    previousPageLabel: 'Previous page',
+    firstPageLabel: 'First page',
+    lastPageLabel: 'Last page',
+    rangePageLabel1: '{{length}} of {{length}}',
+    rangePageLabel2: '{{startIndex}}-{{endIndex}} of {{length}}',
+  },
   categoriesLabels: {
     INCOMING_INVOICE: 'Incoming invoice',
     OUTGOING_INVOICE: 'Outgoing invoice',

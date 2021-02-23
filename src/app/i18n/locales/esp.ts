@@ -13,6 +13,15 @@ export const esp = {
     11: 'Noviembre',
     12: 'Diciembre',
   },
+  paginator: {
+    itemsPerPageLabel: 'Elementos por página',
+    nextPageLabel: 'next page',
+    previousPageLabel: 'previous page',
+    firstPageLabel: 'first page',
+    lastPageLabel: 'last page',
+    rangePageLabel1: '{{length}} de {{length}}',
+    rangePageLabel2: '{{startIndex}}-{{endIndex}} de {{length}}',
+  },
   categoriesLabels: {
     INCOMING_INVOICE: 'Factura recibida',
     OUTGOING_INVOICE: 'Factura emitidas',
