@@ -117,7 +117,7 @@ export class CategoriesTreeComponent {
             <td class="value-cell">${total.categoryName}:</td>
             <td class="number-cell">${total.totalAmount}</td>
           </tr>
-        <table>`;
+        </table>`;
       const templates = this.showValue ? { node: template, leaf: template } : {};
 
       return {

@@ -79,6 +79,7 @@ export class PayInfoUnitComponent implements OnInit {
         purpose: item.purpose || item.invoiceNumber
       }));
     } else {
+      this.payments = [];
       this.totalAmount = null;
     }
   }

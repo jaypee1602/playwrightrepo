@@ -22,7 +22,6 @@ export class BuhaReviewGridComponent implements OnInit {
 
   dataSource: any;
   displayedColumns: string[];
-  selectedRowIndex = -1;
   valuesList: Array<{ [key: string]: number | string; name: string }> = [];
 
   _datesList: DateListItem[];

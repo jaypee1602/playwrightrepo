@@ -246,7 +246,7 @@
   <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
   <tr mat-row *matRowDef="let infoUnit; columns: displayedColumns;"
       class="table-row"
-      [class.selected]="infoUnit.id === selectedInformationUnit?.id || (selectedRowIndexes.indexOf(infoUnit.id) > -1)"
+      [class.selected]="_isSelection && selection.isSelected(infoUnit) || (infoUnit.id === selectedInformationUnit?.id || (isShiftPressed && selectedRowIndexes.indexOf(infoUnit.id) > -1))"
       [class.paused]="infoUnit.paused"
       (click)="onInfoUnitClickHandler($event, infoUnit)"
       (dblclick)="onSetPreviewMode(infoUnit)"></tr>

@@ -42,6 +42,7 @@ export class InfoUnitGridComponent implements OnInit {
   _infoUnits: InformationUnit[];
   selectedId: number;
   isSelectedInfoUnitSend = false;
+  isShiftPressed = false;
 
   filterValues = {
     [FilterNames.category]: [],
@@ -141,6 +142,7 @@ export class InfoUnitGridComponent implements OnInit {
 
   onInfoUnitClickHandler(event, infoUnit: InformationUnit) {
     if (event.shiftKey && this.selectedInformationUnit && !this.selectedRowIndexes.includes(infoUnit.id)) {
+      this.isShiftPressed = true;
       if (!this.isSelectedInfoUnitSend) {
         this.onMultipleInfoUnitsSelect(this.selectedInformationUnit);
         this.isSelectedInfoUnitSend = true;
