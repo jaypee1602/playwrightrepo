@@ -49,7 +49,7 @@ export class BookingReviewGridComponent implements OnInit {
         );
       this.headingDate = group.date;
       const journalEntries = this.groupByInfoUnitId(this._journalEntries);
-      this.initTable(journalEntries);
+      this.initTable(this.detectEntriesIsEditable(journalEntries));
     }
   }
 
@@ -179,6 +179,37 @@ export class BookingReviewGridComponent implements OnInit {
 
   editEntry(journalEntry) {
     this.onEditJournalEntry.emit(journalEntry);
+  }
+
+  private detectEntriesIsEditable(entries: JournalEntry[]) {
+    return entries.map(entry => {
+      let $isEditable = false;
+      switch (entry.sourceType) {
+        case 'MANUAL_BOOKING': {
+          $isEditable = true;
+          break;
+        }
+        case 'MATCHING': {
+          $isEditable = true;
+          break;
+        }
+        case 'UPV' : {
+          if (entry.status === this.journalEntryStatus.EXPORTED || entry.status === this.journalEntryStatus.PAID) {
+            break;
+          }
+          $isEditable = true;
+          break;
+        }
+        case 'UPV_SCHEDULED_PAYMENTS' : {
+          if (entry.status === this.journalEntryStatus.EXPORTED || entry.status === this.journalEntryStatus.PAID) {
+            break;
+          }
+          $isEditable = true;
+          break;
+        }
+      }
+      return { ...entry, $isEditable };
+    })
   }
 
 }

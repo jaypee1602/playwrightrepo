@@ -1,6 +1,6 @@
 import {Position} from './position.model';
 
-export type JournalEntrySourceType = 'MANUAL_BOOKING' | 'UPV' | 'UPV_SCHEDULED_PAYMENTS';
+export type JournalEntrySourceType = 'MANUAL_BOOKING' | 'UPV' | 'UPV_SCHEDULED_PAYMENTS' | 'MATCHING' | 'IMPORT';
 
 export interface JournalEntryAccounting {
   currency?: string;
@@ -40,6 +40,8 @@ export enum JournalEntryStatus {
   CREATED = 'CREATED',
   REVIEWED = 'REVIEWED',
   EXPORTED = 'EXPORTED',
+  PAID = 'PAID',
+  APPROVED = ' APPROVED',
 }
 
 export enum DateTypes {
