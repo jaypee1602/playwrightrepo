@@ -1,5 +1,7 @@
+import { PaginatorI18n } from './../i18n/paginator-i18n';
+import { MatPaginatorIntl } from '@angular/material';
 import { CustomTranslateLoader } from './../i18n/custom-translate-loader';
-import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
+import { TranslateModule, TranslateLoader, TranslateService } from '@ngx-translate/core';
 import { SharedModule } from '@app/shared/shared.module';
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
@@ -29,6 +31,13 @@ import * as fromStore from './store';
       logOnly: environment.production, // Restrict extension to log-only mode
     }) : [],
     EffectsModule.forRoot(fromStore.effects)
+  ],
+  providers: [
+    {
+      provide: MatPaginatorIntl, deps: [TranslateService],
+      useFactory: (translateService: TranslateService) =>
+        new PaginatorI18n(translateService).getPaginatorIntl()
+    }
   ]
 })
 export class CoreModule {
