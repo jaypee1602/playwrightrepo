@@ -4,6 +4,8 @@ exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1
 <do-payment-method-select
   _disabled={[Function Boolean]}
   _paymentAccounts={[Function Array]}
+  accountStatus={[Function Object]}
+  accountType={[Function Object]}
   onSelectPaymentAccount={[Function EventEmitter]}
   originalPaymentAccounts={[Function Array]}
 >
@@ -15,6 +17,8 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
 <do-payment-method-select
   _formGroup={[Function FormGroup]}
   _paymentAccounts={[Function Array]}
+  accountStatus={[Function Object]}
+  accountType={[Function Object]}
   onSelectPaymentAccount={[Function EventEmitter]}
   originalPaymentAccounts={[Function Array]}
   tooltip={[Function String]}
@@ -24,7 +28,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
     ng-reflect-form="[object Object]"
   >
     <mat-form-field
-      class="full-width-field mat-form-field ng-tns-c6-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+      class="full-width-field mat-form-field ng-tns-c8-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
     >
       <div
         class="mat-form-field-wrapper"
@@ -43,7 +47,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
               aria-labelledby="mat-form-field-label-1"
               aria-multiselectable="false"
               aria-required="false"
-              class="mat-select ng-tns-c7-1 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+              class="mat-select ng-tns-c9-1 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
               formcontrolname="paymentAccount"
               id="mat-select-0"
               mattooltipposition="above"
@@ -64,7 +68,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
                 >
                   
                   <span
-                    class="mat-select-placeholder ng-tns-c7-1 ng-star-inserted"
+                    class="mat-select-placeholder ng-tns-c9-1 ng-star-inserted"
                   >
                      
                   </span>
@@ -86,7 +90,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
               
               <label
                 aria-owns="mat-select-0"
-                class="mat-form-field-label ng-tns-c6-0 mat-empty mat-form-field-empty ng-star-inserted"
+                class="mat-form-field-label ng-tns-c8-0 mat-empty mat-form-field-empty ng-star-inserted"
                 for="mat-select-0"
                 id="mat-form-field-label-1"
                 ng-reflect-disabled="true"
@@ -110,7 +114,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
         </div>
         
         <div
-          class="mat-form-field-underline ng-tns-c6-0 ng-star-inserted"
+          class="mat-form-field-underline ng-tns-c8-0 ng-star-inserted"
         >
           <span
             class="mat-form-field-ripple"
@@ -123,7 +127,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
           
           
           <div
-            class="mat-form-field-hint-wrapper ng-tns-c6-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+            class="mat-form-field-hint-wrapper ng-tns-c8-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
             style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
           >
             
@@ -141,6 +145,8 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
 exports[`PaymentMethodSelectComponent should match snapshot without params 1`] = `
 <do-payment-method-select
   _paymentAccounts={[Function Array]}
+  accountStatus={[Function Object]}
+  accountType={[Function Object]}
   onSelectPaymentAccount={[Function EventEmitter]}
   originalPaymentAccounts={[Function Array]}
 >

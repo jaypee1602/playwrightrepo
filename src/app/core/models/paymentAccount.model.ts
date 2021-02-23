@@ -35,6 +35,11 @@ export enum AccountType {
   REF_OBJECT = 'REF_OBJECT'
 }
 
+export enum PaymentAccountStatus {
+  ACTIVATED = 'ACTIVATED',
+  IMPORTED = 'IMPORTED',
+}
+
 export interface PaymentAccountObj {
   type: PaymentAccountType;
   id: number;
