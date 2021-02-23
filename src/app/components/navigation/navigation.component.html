@@ -26,7 +26,12 @@
         <do-button type="mail" class="header-btn"></do-button>
       </div>
       <div class="header-btns-right">
-        <do-tasks-notifications *ngIf="isUserRefObjectAdmin$ | async"></do-tasks-notifications>
+        <do-tasks-notifications
+          #tasksNotificationsComponent
+          *ngIf="isUserRefObjectAdmin$ | async"
+          doClickOutside
+          (clickOutside)="closeTaskNotification(tasksNotificationsComponent)">
+        </do-tasks-notifications>
         <do-tenant-select
           *ngIf="tenantList?.length > 1"
           class="tenant-select-sm"
