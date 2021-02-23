@@ -146,7 +146,7 @@
   <tr mat-row *matRowDef="let payment; columns: displayedColumns"
       class="table-row"
       (click)="toggle(payment)"
-      [class.selected]="selection.isSelected(payment)"></tr>
+      [class.selected]="_isSelection && selection.isSelected(payment)"></tr>
 </table>
 <div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length">
   <span translate>labels.noRecords</span>
