@@ -55,4 +55,10 @@ export class NavigationComponent {
   onSelectTenant(tenant) {
     this.tenantsService.setTenant(tenant);
   }
+
+  closeTaskNotification(tasksNotificationsComponent) {
+    if (tasksNotificationsComponent && tasksNotificationsComponent.isOpened) {
+      tasksNotificationsComponent.isOpened = false;
+    }
+  }
 }
