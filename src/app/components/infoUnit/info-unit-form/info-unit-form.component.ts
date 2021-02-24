@@ -385,9 +385,9 @@ export class InfoUnitFormComponent implements OnInit {
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd)
       };
-      return {...this.formGroup100.value, notes, contract, accounting, invoiceNumber, scheduledPayments};
+      return {...this.formGroup100.getRawValue(), notes, contract, accounting, invoiceNumber, scheduledPayments};
     }
-    return {...this.formGroup100.value, accounting: {}};
+    return {...this.formGroup100.getRawValue(), accounting: {}};
   }
 
   getCurrentFormStatus() {

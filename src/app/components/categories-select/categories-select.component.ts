@@ -97,7 +97,10 @@ export class CategoriesSelectComponent implements OnInit {
     } else {
       this.subCategories = [];
       this.setSubCategoryState('disable');
-      this.onSelectSubCat(null);
+      if (this._formGroup) {
+        this.onSelectSubCat(null);
+        this._formGroup.controls.subCategory.patchValue(null);
+      }
     }
   }
 
