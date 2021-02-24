@@ -8,9 +8,6 @@ import {ApiService} from '@app/core/services/api.service';
 import {InformationUnit} from '../../models';
 
 
-const min = 0;
-const max = 600;
-
 @Injectable()
 export class InfoUnitsEffects {
 
@@ -23,7 +20,7 @@ export class InfoUnitsEffects {
 
   loadInformationUnits$ = createEffect(() => this.actions$.pipe(
     ofType(InfoUnitsActions.loadInfoUnits),
-    flatMap(() => this.apiService.getInformationUnitsForStatusRange(min, max).pipe(
+    flatMap(() => this.apiService.getInformationUnitsForStatusRange().pipe(
       map(infoUnits => InfoUnitsActions.loadInfoUnitsSuccess({infoUnits})),
       catchError(errorData =>
         of(InfoUnitsActions.loadInfoUnitsFail({error: errorData.error && errorData.error.message || errorData.message || errorData})))

@@ -51,15 +51,15 @@ export class ApiService {
     );
   }
 
-  getInformationUnitsForStatusRange(min: number, max: number): Observable<InformationUnit[]> {
-    const httpParams = new HttpParams()
-      .set('minStatus', min.toString())
-      .set('maxStatus', max.toString());
-
-    const httpOptions = {
-      params: httpParams
-    };
-    return this.http.get<InformationUnit>(environment.api().informationUnitsApi, httpOptions).pipe(
+  getInformationUnitsForStatusRange(min?: number, max?: number): Observable<InformationUnit[]> {
+    let params = new HttpParams();
+    if (min && min.toString()) {
+      params = params.set('minStatus', min.toString());
+    }
+    if (max) {
+      params = params.set('maxStatus', max.toString());
+    }
+    return this.http.get<InformationUnit>(environment.api().informationUnitsApi, {params}).pipe(
       map((data: any) => data.informationUnits)
     );
   }
