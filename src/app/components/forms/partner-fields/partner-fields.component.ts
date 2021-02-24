@@ -11,10 +11,8 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 export class PartnerFieldsComponent implements OnInit {
 
   _formGroup: FormGroup;
-  errorMsg = 'A partner with that company name already exists';
 
-
-  @Input() public isNameExist: boolean;
+  @Input() isNameExist: boolean;
 
   @Input() set formGroup(formGroup: FormGroup) {
     this._formGroup = formGroup;

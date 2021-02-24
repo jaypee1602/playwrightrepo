@@ -366,6 +366,7 @@ export const esp = {
       debtor: 'Deudor',
       selectExistingPartner: 'Bestehenden Partner auswählen',
       iban: 'Añade el IBAN',
+      alreadyExist: 'A partner with that company name already exists',
     },
     partnerPanelNames: {
       outgoingInvoice: 'Kunde',
