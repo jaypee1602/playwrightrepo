@@ -304,11 +304,11 @@ export class InfoUnitFormComponent implements OnInit {
     this.paymentAccountObj = {type: infoUnit.paymentAccountType, id: infoUnit.paymentAccountId};
     infoUnit.accounting.preliminaryVatReturnDate =
       this.formService.setPreliminaryVatReturnDate(infoUnit.accounting.preliminaryVatReturnDate);
-    
+
     this.handleCategoryType(this.selectedCategoryName);
     this.handleRefObjectType(this.refObjectService.getRefObjectByID(this.selectedRefObjectId));
     this.checkPartnerPanelState(this.selectedCategoryName);
-  
+
     this.formGroup100.patchValue(infoUnit);
     this.formGroup150.patchValue(infoUnit);
     this.formGroup200.patchValue(infoUnit);
@@ -385,9 +385,9 @@ export class InfoUnitFormComponent implements OnInit {
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd)
       };
-      return {...this.formGroup100.value, notes, contract, accounting, invoiceNumber, scheduledPayments};
+      return {...this.formGroup100.getRawValue(), notes, contract, accounting, invoiceNumber, scheduledPayments};
     }
-    return {...this.formGroup100.value, accounting: {}};
+    return {...this.formGroup100.getRawValue(), accounting: {}};
   }
 
   getCurrentFormStatus() {
