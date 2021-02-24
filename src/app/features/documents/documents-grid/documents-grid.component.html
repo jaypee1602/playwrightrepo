@@ -214,7 +214,7 @@
         <span translate>actions.edit</span>
       </th>
       <td mat-cell *matCellDef="let infoUnit">
-        <button mat-icon-button routerLink="/{{routesList.unifiedProcessView}}" [queryParams]="{infoUnitId: infoUnit?.id}">
+        <button [disabled]="infoUnit?.status >= 500" mat-icon-button routerLink="/{{routesList.unifiedProcessView}}" [queryParams]="{infoUnitId: infoUnit?.id}">
           <mat-icon>edit</mat-icon>
         </button>
       </td>

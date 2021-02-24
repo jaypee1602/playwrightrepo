@@ -80,8 +80,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         this.informationUnits = infoUnits.sort((a: any, b: any) => a.paused - b.paused);
         // Set selectedInfoUnit to first one infoUnit if there are infoUnits and no selectedInfoUnit
         if (this.informationUnits.length && !this.selectedInfoUnit) {
-          this.store.dispatch(actions.selectInformationUnit({id: this.paramInfoUnitId || this.informationUnits[0].id}));
-          if (!this.paramInfoUnitId) {
+          const paramInfoUnitId = this.informationUnits.some(item => item.id === this.paramInfoUnitId) ? this.paramInfoUnitId : null;
+          this.store.dispatch(actions.selectInformationUnit({id: paramInfoUnitId || this.informationUnits[0].id}));
+          if (!paramInfoUnitId) {
             this.selectedInfoUnit = this.informationUnits[0];
           }
         }
@@ -120,8 +121,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.route.queryParams
       .pipe(untilDestroyed(this))
       .subscribe(params => {
-        if (params.infoUnitId) {
-          this.paramInfoUnitId = params.infoUnitId;
+        this.paramInfoUnitId = +params.infoUnitId;
+        if (this.informationUnits.some(item => item.id === this.paramInfoUnitId)) {
           this.store.dispatch(actions.selectInformationUnit({id: this.paramInfoUnitId}));
         }
       });
