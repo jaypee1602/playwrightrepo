@@ -1,6 +1,5 @@
-import { RefObjectService } from '@app/core/services/ref-object.service';
-import {Component, OnDestroy, OnInit} from '@angular/core';
-import {Observable, pipe} from 'rxjs';
+import {Component, OnInit} from '@angular/core';
+import {Observable} from 'rxjs';
 import {UserSettings} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
@@ -12,7 +11,7 @@ import {polyfill} from 'mobile-drag-drop';
 // optional import of scroll behaviour
 import {scrollBehaviourDragImageTranslateOverride} from 'mobile-drag-drop/scroll-behaviour';
 import {AddWidgetsDialogComponent} from './add-widgets-dialog/add-widgets-dialog.component';
-import {UtilsService} from '@app/core/services';
+import {UtilsService, RefObjectService} from '@app/core/services';
 import * as UserActions from '@app/core/store/user/user.actions';
 import {getUserSettingsIsLoading, getUserSettings} from '@app/core/store/user/user.selectors';
 import * as actions from '@app/features/dashboard/dashboard.actions';

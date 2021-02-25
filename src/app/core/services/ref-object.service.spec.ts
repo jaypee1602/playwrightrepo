@@ -1,7 +1,6 @@
-import { TranslateModule } from '@ngx-translate/core';
-import {UtilsService} from './utils.service';
+import {TranslateModule} from '@ngx-translate/core';
 import {TestBed} from '@angular/core/testing';
-import {RefObjectService} from './ref-object.service';
+import {UtilsService, RefObjectService} from '@app/core/services';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 

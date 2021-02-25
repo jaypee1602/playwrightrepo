@@ -1,4 +1,4 @@
-import { RefObjectService } from './../../../../core/services/ref-object.service';
+import {RefObjectService} from '@app/core/services';
 import {CashBooksGridComponent} from './cash-books-grid.component';
 import {RouterModule} from '@angular/router';
 import {APP_BASE_HREF} from '@angular/common';

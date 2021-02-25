@@ -1,4 +1,4 @@
-import { RefObject } from '../models/refObject.model';
+import { RefObject } from '../models';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 

@@ -1,4 +1,4 @@
-import { RefObjectService } from './../../core/services/ref-object.service';
+import {RefObjectService} from '@app/core/services';
 import {Pipe, PipeTransform} from '@angular/core';
 import {Observable} from 'rxjs';
 import {distinctUntilChanged, map} from 'rxjs/operators';

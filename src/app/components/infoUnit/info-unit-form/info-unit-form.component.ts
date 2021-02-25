@@ -4,8 +4,7 @@ import {debounce} from 'debounce-decorator';
 import {tap} from 'rxjs/operators';
 import {MatButton} from '@angular/material';
 import {FormGroup, FormControl, FormArray, Validators} from '@angular/forms';
-import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService, UserService} from '@app/core/services';
-import {RefObjectService} from '@app/core/services/ref-object.service';
+import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService, UserService, RefObjectService} from '@app/core/services';
 import {
   Account,
   InformationUnit,

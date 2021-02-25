@@ -1,10 +1,9 @@
-import { RefObjectService } from '@app/core/services/ref-object.service';
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {NodeTypeIds, RefObject} from '@app/core/models';
 import {Subject} from 'rxjs';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {FloatLabelType} from '@angular/material';
-import {StoreService} from '@app/core/services';
+import {StoreService, RefObjectService} from '@app/core/services';
 import {distinctUntilChanged} from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
