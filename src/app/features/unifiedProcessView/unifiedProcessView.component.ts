@@ -1,4 +1,3 @@
-import { RefObjectService } from './../../core/services/ref-object.service';
 import {Component, OnDestroy, OnInit, ViewChild, HostListener} from '@angular/core';
 import {Observable, of} from 'rxjs';
 import {filter, takeWhile} from 'rxjs/operators';
@@ -10,7 +9,7 @@ import * as actions from './unifiedProcessView.actions';
 import {getJournalEntries, getSelectedInformationUnit, getSelectedMultipleInformationUnits} from './unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import {InfoUnitService, NotificationService, PartnerService} from '@app/core/services';
+import {InfoUnitService, NotificationService, PartnerService, RefObjectService} from '@app/core/services';
 import {
   getBookingAccounts,
   getInfoUnitIsBumped,

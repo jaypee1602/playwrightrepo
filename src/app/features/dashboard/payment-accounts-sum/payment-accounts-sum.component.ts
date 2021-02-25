@@ -1,4 +1,4 @@
-import { RefObjectService } from './../../../core/services/ref-object.service';
+import {RefObjectService} from '@app/core/services';
 import {Component, OnInit} from '@angular/core';
 import {combineLatest} from 'rxjs';
 import {Store} from '@ngrx/store';

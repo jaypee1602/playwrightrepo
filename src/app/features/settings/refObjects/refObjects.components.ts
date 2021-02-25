@@ -1,12 +1,11 @@
-import { TranslateService } from '@ngx-translate/core';
-import { RefObjectService } from './../../../core/services/ref-object.service';
+import {TranslateService} from '@ngx-translate/core';
 import {Component, OnInit} from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
+import {BehaviorSubject, Observable} from 'rxjs';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {NodeTypeIds, RefObject, User, UserRights} from '@app/core/models';
 import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import {ApiService, UserService} from '@app/core/services';
+import {ApiService, UserService, RefObjectService} from '@app/core/services';
 import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {getUserRights} from '@app/core/store/user';
 import * as UserActions from '@app/core/store/user/user.actions';

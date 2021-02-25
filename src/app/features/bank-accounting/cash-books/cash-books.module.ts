@@ -1,4 +1,3 @@
-import { RefObjectService } from './../../../core/services/ref-object.service';
 import {NgModule} from '@angular/core';
 import {CashBooksComponent} from './cash-books.component';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';

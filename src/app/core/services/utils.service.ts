@@ -4,7 +4,6 @@ import {Injectable} from '@angular/core';
 import moment, { Moment } from 'moment';
 import {CallbackData, Categories} from '@app/core/models';
 import { saveAs } from 'file-saver';
-import { startOf } from 'ngx-bootstrap';
 
 @Injectable({
   providedIn: 'root'
