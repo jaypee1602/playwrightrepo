@@ -46,7 +46,10 @@
   <div class="col-lg-12 col-xl-6 column column-min-height">
     <div class="column-head text-right">
       <div class="buttons-icon" *ngIf="selectedInfoUnit">
-        <do-button type="save" (click)="saveInfoUnit()"></do-button>
+        <button mat-icon-button color="primary"
+                (click)="saveInfoUnit()" [matTooltip]="'Speichern'" [disabled]="isInfoUnitUpdating$ | async">
+          <mat-icon>save</mat-icon>
+        </button>
         <do-infoUnit-pause-container *ngIf="!selectedMultipleInfoUnits.length" [infoUnit]="selectedInfoUnit">
         </do-infoUnit-pause-container>
         <do-infoUnit-forward-container *ngIf="!selectedMultipleInfoUnits.length" [infoUnit]="selectedInfoUnit">
@@ -71,7 +74,8 @@
         (isChanged)="handleInfoUnitChangedState($event)"
         [accounts]="accounts"
         [taxAccounts]="taxAccounts"
-        [isLoading]="isLoadingAccounts$ | async">
+        [isLoading]="isLoadingAccounts$ | async"
+        [isUpdating]="isInfoUnitUpdating$ | async">
       </do-info-unit-form>
       <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">
         <h5>

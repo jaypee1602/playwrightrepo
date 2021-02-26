@@ -23,11 +23,14 @@ export class InfoUnitService {
 
   save(infoUnit) {
     const api$ = this.apiService.updateInfoUnit(infoUnit).pipe(share());
-    api$.subscribe(response => this.store.dispatch(InfoUnitsActions.InfoUnitUpdate({infoUnit: response})));
+    api$.subscribe(
+      response => this.store.dispatch(InfoUnitsActions.InfoUnitUpdateSuccess({infoUnit: response})),
+      error => this.store.dispatch(InfoUnitsActions.InfoUnitUpdateFail({error})));
     return api$;
   }
 
   saveInfoUnit(infoUnit, journalEntries, partner, isPartnerNameExist, status, settings?) {
+    this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
     this.clearInfoUnitProps(infoUnit);
     if (partner.value.company && !partner.value.id && !isPartnerNameExist) {
       return this.createPartner(infoUnit, partner, journalEntries, status);

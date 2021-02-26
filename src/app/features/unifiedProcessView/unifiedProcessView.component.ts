@@ -18,7 +18,8 @@ import {
   getCostCenters2byRefObjectId,
   EntityActions,
   getInfoUnitsIsLoading,
-  getInfoUnitsByStatusRange
+  getInfoUnitsByStatusRange,
+  getInfoUnitIsUpdating
 } from '@app/core/entities';
 import {canUpload} from '@app/core/store/user';
 import {InformationUnit, JournalEntry, RefObject, CostCenter, Account, AccountType, RightsToStatus} from '@app/core/models';
@@ -33,6 +34,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   isLoading$: Observable<boolean>;
+  isInfoUnitUpdating$: Observable<boolean>;
   isBumped$: Observable<boolean>;
   canUpload$: Observable<boolean>;
   isLoadingAccounts$: Observable<boolean>;
@@ -92,6 +94,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       });
 
     this.isLoading$ = store.select(getInfoUnitsIsLoading);
+    this.isInfoUnitUpdating$ = store.select(getInfoUnitIsUpdating);
     this.isLoadingAccounts$ = this.refObjectService.isLoadingRefObjAccounts$;
     this.canUpload$ = this.store.select(canUpload);
     this.isBumped$ = store.select(getInfoUnitIsBumped);
@@ -240,16 +243,10 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     this.confirmDialogService
       .afterConfirm('views.dialogues.deleteInfoUnits', () => this.infoUnitService.deleteInfoUnits(infoUnits))
       .subscribe(() => {
-          // Set selectedInfoUnit to null if no infoUnits and set to first one infoUnit otherwise
-          if (!this.informationUnits.length) {
-            this.store.dispatch(actions.selectInformationUnit({id: null}));
-          } else {
-            this.store.dispatch(actions.selectInformationUnit({id: this.informationUnits[0].id}));
-          }
-          return this.notificationService.open('views.notifications.infoUnitDeleteSuccess');
-        },
-        error => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail')
-      );
+        // Set selectedInfoUnit to null if no infoUnits and set to first one infoUnit otherwise
+        this.store.dispatch(actions.selectInformationUnit({id: this.informationUnits.length ? this.informationUnits[0].id : null}));
+        return this.notificationService.open('views.notifications.infoUnitDeleteSuccess');
+      });
   }
 
   saveInfoUnit() {
@@ -269,11 +266,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
                 this.infoUnitForm.getCurrentFormStatus() > infoUnit.status ? this.infoUnitForm.getCurrentFormStatus() : infoUnit.status,
                 infoUnit.id
               )
-                .then(() => this.notificationService.open('views.notifications.infoUnitSaveSuccess'))
-                .catch(
-                  errorData => errorData ? this.notificationService.open(
-                    errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail') : null
-                );
+                .then(() => this.notificationService.open('views.notifications.infoUnitSaveSuccess'));
             });
           }
         });
@@ -283,11 +276,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
         return;
       }
       this.infoUnitForm.saveInfoUnit(status)
-        .then(() => this.notificationService.open('views.notifications.infoUnitSaveSuccess'))
-        .catch(
-          errorData => errorData ? this.notificationService.open(
-            errorData.error && errorData.error.message || errorData.message || errorData, 'Fail', 'snackbar-fail') : null
-        );
+        .then(() => this.notificationService.open('views.notifications.infoUnitSaveSuccess'));
     }
   }
 

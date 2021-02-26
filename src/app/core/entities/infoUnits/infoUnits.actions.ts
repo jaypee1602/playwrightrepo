@@ -22,8 +22,17 @@ export const InfoUnitDelete = createAction(
 );
 
 export const InfoUnitUpdate = createAction(
-  '[InformationUnits Entity] Update',
+  '[InformationUnits API] InfoUnit Update',
+);
+
+export const InfoUnitUpdateSuccess = createAction(
+  '[InformationUnits API] InfoUnit Update Success',
   props<{ infoUnit: InformationUnit }>()
+);
+
+export const InfoUnitUpdateFail = createAction(
+  '[InformationUnits API] InfoUnit Update Fail',
+  props<{ error: any }>()
 );
 
 export const InfoUnitStatusBumped = createAction(
@@ -38,5 +47,7 @@ export const InfoUnitsActions = {
   loadInfoUnitsFail,
   InfoUnitDelete,
   InfoUnitUpdate,
+  InfoUnitUpdateSuccess,
+  InfoUnitUpdateFail,
   InfoUnitStatusBumped,
 };
