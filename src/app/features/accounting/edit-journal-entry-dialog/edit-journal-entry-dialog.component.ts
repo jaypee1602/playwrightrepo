@@ -48,11 +48,6 @@ export class EditJournalEntryDialogComponent implements OnInit {
   currencyList = CURRENCY_LIST;
   isRefObjectTypePerson = false;
 
-  // temporary solution to prevent test errors with numberInput
-  // TODO: change the numberInput implementation to fix tests
-  isTesting = false;
-
-
   @Output() onUpdateJournalEntry = new EventEmitter<JournalEntry>();
 
   constructor(

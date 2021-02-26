@@ -9,6 +9,7 @@
       placeholder="{{'actions.pickOne' | translate}}"
       [disabled]="disabled"
       [(ngModel)]="searchString"
+      [errorStateMatcher]="errorMatcher"
       (ngModelChange)="filter()"
       [matAutocomplete]="auto"
     >

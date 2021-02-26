@@ -1,13 +1,15 @@
 import { Component, Input, OnDestroy, Optional, Self, ElementRef, HostBinding } from '@angular/core';
-import { ControlValueAccessor, NgControl } from '@angular/forms';
+import { ControlValueAccessor, NgControl, FormControl, FormGroupDirective, NgForm } from '@angular/forms';
 import { MatFormFieldControl } from '@angular/material/form-field';
 import { Subject } from 'rxjs';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
+import { ErrorStateMatcher } from '@angular/material';
 
 @Component({
   selector: 'do-number-input',
   templateUrl: './number-input.component.html',
+  styleUrls: ['./number-input.component.scss'],
   providers: [
     { provide: MatFormFieldControl, useExisting: NumberInputComponent }
   ]
@@ -21,6 +23,7 @@ export class NumberInputComponent implements ControlValueAccessor, MatFormFieldC
   stateChanges = new Subject<void>();
   describedBy = '';
   controlType = 'number-input';
+  errorMatcher: ErrorStateMatcher = null;
 
   set val(value) {
     this._value = value;
@@ -42,10 +45,11 @@ export class NumberInputComponent implements ControlValueAccessor, MatFormFieldC
 
   private _value: number;
   private _placeholder: string;
-  private _required = false;
+  private _required = null;
 
   @HostBinding() id = `number-input-${NumberInputComponent.nextId++}`;
 
+  @Input() label = '';
   @Input() decimal: boolean;
   @Input() allowNegativeNumbers: boolean;
 
@@ -100,6 +104,17 @@ export class NumberInputComponent implements ControlValueAccessor, MatFormFieldC
     this.onTouched = fn;
   }
 
+  private getErrorMatcher() {
+    const isErrorState = (localControl: FormControl | null, form: FormGroupDirective | NgForm | null): boolean  => {
+      const isSubmitted = form && form.submitted;
+      const control = this.ngControl ? this.ngControl.control : localControl;
+
+      return !!(control && control.invalid && (control.dirty || control.touched || isSubmitted));
+    };
+
+    return { isErrorState };
+  }
+
   constructor(
     private _focusMonitor: FocusMonitor,
     private _elementRef: ElementRef<HTMLElement>,
@@ -116,6 +131,7 @@ export class NumberInputComponent implements ControlValueAccessor, MatFormFieldC
     if (this.ngControl != null) {
       this.ngControl.valueAccessor = this;
     }
+    this.errorMatcher = this.getErrorMatcher();
   }
 
   ngOnDestroy() {

@@ -1,12 +1,16 @@
-<input
-  matInput
-  doCommaToDecimal
-  type="text"
-  inputmode="decimal"
-  [(ngModel)]="val"
-  [decimal]="decimal"
-  [allowNegativeNumbers]="allowNegativeNumbers"
-  [disabled]="disabled"
-  [required]="required"
-  (blur)="onTouched()"
->
+<mat-form-field>
+  <mat-label>{{label}}</mat-label>
+  <input
+    matInput
+    doCommaToDecimal
+    type="text"
+    inputmode="decimal"
+    [(ngModel)]="val"
+    [decimal]="decimal"
+    [allowNegativeNumbers]="allowNegativeNumbers"
+    [errorStateMatcher]="errorMatcher"
+    [disabled]="disabled"
+    [required]="required"
+    (blur)="onTouched()"
+  >
+</mat-form-field>

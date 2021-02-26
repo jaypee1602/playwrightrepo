@@ -25,9 +25,6 @@ describe('ManualBookingFormComponent', () => {
   let spectator: Spectator<ManualBookingFormComponent>;
 
   beforeEach(() => spectator = createComponent({
-    props: {
-      isTesting: true
-    }
   }));
 
   it('should create the app', () => {
