@@ -1,4 +1,4 @@
-import { SharedTestModule } from './../../shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import {FileUploadContainer} from './file-upload.container';
 import { MatDialogModule } from '@angular/material';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';

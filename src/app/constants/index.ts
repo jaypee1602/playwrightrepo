@@ -9,3 +9,4 @@ export * from './widgets.constants';
 export * from './filter-names.constants';
 export * from './partner-panel-names.constants';
 export * from './error-messages.constants';
+export * from './tax-accounts-numbers.constants';

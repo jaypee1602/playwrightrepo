@@ -1,6 +1,6 @@
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
-import {CategoriesTreeModule} from '../../../components/categories-tree/categories-tree.component.module';
+import {CategoriesTreeModule} from '@app/components/categories-tree/categories-tree.component.module';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 
 import {GuvComponent} from './guv.component';

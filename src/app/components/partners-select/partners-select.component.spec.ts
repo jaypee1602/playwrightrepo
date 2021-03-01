@@ -1,4 +1,4 @@
-import { SharedTestModule } from './../../shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import {PartnersSelectComponent} from './partners-select.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';

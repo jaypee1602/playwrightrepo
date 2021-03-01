@@ -1,4 +1,4 @@
-import { UtilsService } from './../../core/services/utils.service';
+import { UtilsService } from '@app/core/services/utils.service';
 import { JournalEntry, Account, Position } from '@app/core/models';
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 

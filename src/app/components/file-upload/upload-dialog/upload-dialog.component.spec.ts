@@ -1,4 +1,4 @@
-import { SharedTestModule } from './../../../shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import {UploadDialogComponent} from './upload-dialog.component';
 import {CategoriesSelectModule} from '@app/components/categories-select/categories-select.module';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';

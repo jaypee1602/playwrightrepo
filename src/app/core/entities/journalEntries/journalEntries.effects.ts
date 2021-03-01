@@ -1,5 +1,5 @@
 import { LanguageService } from '@app/shared/services/language/language.service';
-import { UtilsService } from './../../services/utils.service';
+import { UtilsService } from '@app/core/services/utils.service';
 import {Injectable} from '@angular/core';
 import {of} from 'rxjs';
 import {catchError, map, mergeMap, switchMap} from 'rxjs/operators';

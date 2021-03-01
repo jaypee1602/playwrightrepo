@@ -1,4 +1,4 @@
-import { SharedTestModule } from './../../../../shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import {CashbookTransactionsGridComponent} from './cashbook-transactions-grid.component';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {generateMockTransactions, Transaction} from '@app/core/models';

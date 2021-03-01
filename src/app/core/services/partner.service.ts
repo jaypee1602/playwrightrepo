@@ -1,4 +1,4 @@
-import { Partner, PartnerType } from './../models/partner.model';
+import { Partner, PartnerType } from './../models';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 

@@ -1,4 +1,4 @@
-import { SharedTestModule } from './../../shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import {CardViewComponent} from './card-view.component';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 

@@ -1,4 +1,4 @@
-import { SharedTestModule } from './../../../../shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import {UpsertUserComponent} from './upsert-user.component';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';

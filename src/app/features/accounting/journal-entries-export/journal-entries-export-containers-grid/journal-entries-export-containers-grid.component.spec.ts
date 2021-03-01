@@ -1,5 +1,5 @@
 import { TranslateModule } from '@ngx-translate/core';
-import { SharedTestModule } from './../../../../shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {JournalEntriesExportContainersGridComponent} from './journal-entries-export-containers-grid.component';

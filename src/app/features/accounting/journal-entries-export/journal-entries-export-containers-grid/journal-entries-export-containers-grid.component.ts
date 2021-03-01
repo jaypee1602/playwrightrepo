@@ -1,4 +1,4 @@
-import { JournalEntryExportService } from './../../../../core/services/journal-entry-export.service';
+import { JournalEntryExportService } from '@app/core/services/journal-entry-export.service';
 import { JournalEntry, JournalEntryExportContainer, Account } from '@app/core/models';
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {MatSort, MatTableDataSource} from '@angular/material';

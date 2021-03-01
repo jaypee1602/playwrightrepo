@@ -1,8 +1,8 @@
-import { TaxAccountsNumbers } from './../../../constants/tax-accounts-numbers.constants';
 import {Action, createReducer, on} from '@ngrx/store';
 import {EntityState, createEntityAdapter, EntityAdapter, Dictionary} from '@ngrx/entity';
-import {Account, RefObject, TotalsDescriptor, AccountTotalsDescriptor} from '@app/core/models';
 import {RefObjActions} from './refObjects.actions';
+import {Account, RefObject, TotalsDescriptor, AccountTotalsDescriptor} from '@app/core/models';
+import {TaxAccountsNumbers} from '@app/constants';
 
 
 export interface RefObjectsState extends EntityState<RefObject> {
