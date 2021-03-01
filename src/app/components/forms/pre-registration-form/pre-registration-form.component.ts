@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, Output, OnInit, ChangeDetectionStrategy} from '@angular/core';
 import {FormGroup} from '@angular/forms';
-import {Category, PaymentAccount, RefObject, CostCenter, PaymentAccountObj} from '@app/core/models';
+import {Category, PaymentAccount, RefObject, CostCenter, PaymentAccountObj, InfoUnitStatus} from '@app/core/models';
 
 @Component({
   selector: 'do-pre-registration-form',
@@ -10,6 +10,7 @@ import {Category, PaymentAccount, RefObject, CostCenter, PaymentAccountObj} from
 export class PreRegistrationFormComponent implements OnInit {
 
   refObjectIdFromAccount: number;
+  infoUnitStatus = InfoUnitStatus;
 
   @Input() formGroup: FormGroup;
   @Input() costCenters1: CostCenter[] = [];

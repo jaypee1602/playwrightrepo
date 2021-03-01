@@ -39,14 +39,14 @@
         <div *ngIf="!isMultipleForm" class="buttons-holder">
           <button
             #preRegistrationProceedBtn
-            *ngIf="_infoUnit.status < 100"
+            *ngIf="_infoUnit.status < status.PRE_ASCERTAINED"
             [disabled]="checkValidation(formGroup100) || isUpdating"
-            mat-raised-button (click)="proceed(100)" color="primary">
+            mat-raised-button (click)="proceed(status.PRE_ASCERTAINED)" color="primary">
               <span translate>actions.continue</span>
           </button>
 
           <button
-            *ngIf="_infoUnit.status >= 100 && form100IsChanged && !checkValidation(formGroup100)"
+            *ngIf="_infoUnit.status >= status.PRE_ASCERTAINED && form100IsChanged && !checkValidation(formGroup100)"
             [disabled]="isUpdating"
             mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
               <span translate>actions.save</span>
@@ -127,14 +127,14 @@
         </div>
         <div *ngIf="!isMultipleForm" class="buttons-holder">
           <button
-            *ngIf="_infoUnit.status < 150"
-            mat-raised-button (click)="proceed(150)" color="primary"
-            [disabled]="checkValidation(formGroup150) || isUpdating">
+            *ngIf="_infoUnit.status < status.PRE_ASCERTAINED_HAS_PARTNER"
+            [disabled]="checkValidation(formGroup150) || isUpdating"
+            mat-raised-button (click)="proceed(status.PRE_ASCERTAINED_HAS_PARTNER)" color="primary">
               <span translate>actions.continue</span>
           </button>
 
           <button
-            *ngIf="_infoUnit.status >= 150 && form150IsChanged && !checkValidation(formGroup150)"
+            *ngIf="_infoUnit.status >= status.PRE_ASCERTAINED_HAS_PARTNER && form150IsChanged && !checkValidation(formGroup150)"
             [disabled]="isUpdating"
             mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
               <span translate>actions.save</span>
@@ -216,16 +216,16 @@
         <div class="buttons-holder">
           <button
             #detailsRegistrationProceedBtn
-            *ngIf="_infoUnit.status < 200"
+            *ngIf="_infoUnit.status < status.ASCERTAINED"
             mat-raised-button
-            (click)="proceed(200)"
+            (click)="proceed(status.ASCERTAINED)"
             color="primary"
             [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200) || !form200IsChanged || formGroupDetailsDates.invalid || isUpdating">
               <span translate>actions.continue</span>
           </button>
 
           <button
-            *ngIf="_infoUnit.status >= 200
+            *ngIf="_infoUnit.status >= status.ASCERTAINED
               && ((formDetailsDatesIsChanged && !formGroupDetailsDates.invalid)
               || (form200IsChanged && !checkValidation(formGroup200)))"
             [disabled]="isUpdating"
@@ -289,12 +289,12 @@
     ></do-payment-scheduler-form>
 
     <div class="proceed-buttons" *ngIf="hasValidateRights">
-      <div class="status-changes" *ngIf="_infoUnit.status >= 300">
+      <div class="status-changes" *ngIf="_infoUnit.status >= status.ASCERTAINMENT_VALIDATED">
         <ng-container *ngIf="statusChange300?.created">
           <span translate>infoUnit.registrationCheckedBy</span>: <strong>{{[statusChange300?.executingUserId] | usersNames}}</strong> | {{statusChange300?.created | date:'dd.MM.yyyy HH:mm'}}
           <br>
         </ng-container>
-        <ng-container *ngIf="_infoUnit.status >= 400 && statusChange400?.created">
+        <ng-container *ngIf="_infoUnit.status >= status.SERVICE_VALIDATED && statusChange400?.created">
           <span translate>infoUnit.performanceConfirmedBy</span>: <strong>{{[statusChange400?.executingUserId] | usersNames}}</strong> | {{statusChange400?.created | date:'dd.MM.yyyy HH:mm'}}
         </ng-container>
       </div>
@@ -304,10 +304,16 @@
         (click)="isInScheduledPaymentMode = true">
         <mat-label translate>views.scheduledPayments.addSchedule</mat-label>
       </button>
-      <button mat-raised-button *ngIf="_infoUnit.status < 300" (click)="proceed(300)" color="primary"[disabled]="_infoUnit.status < 200 || isUpdating">
+      <button mat-raised-button
+              *ngIf="_infoUnit.status < status.ASCERTAINMENT_VALIDATED"
+              (click)="proceed(status.ASCERTAINMENT_VALIDATED)"
+              color="primary"[disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
         <span translate>infoUnit.registrationChecked</span>
       </button>
-      <button mat-raised-button *ngIf="_infoUnit.status < 400" (click)="proceed(400)" color="primary" [disabled]="_infoUnit.status < 200 || isUpdating">
+      <button mat-raised-button
+              *ngIf="_infoUnit.status < status.SERVICE_VALIDATED"
+              (click)="proceed(status.SERVICE_VALIDATED)"
+              color="primary" [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
         <span translate>infoUnit.performanceConfirmation</span>
       </button>
     </div>
@@ -328,8 +334,8 @@
           *ngIf="hasApprovePaymentsRights"
           mat-raised-button
           color="primary"
-          (click)="proceed(500)"
-          [disabled]="_infoUnit.status < 200 || isUpdating">
+          (click)="proceed(status.PAYMENT_APPROVED)"
+          [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
           <span translate>actions.share</span>
         </button>
       </mat-panel-title>

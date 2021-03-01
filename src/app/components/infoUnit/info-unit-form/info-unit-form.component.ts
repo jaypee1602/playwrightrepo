@@ -20,6 +20,7 @@ import {
   RefObject,
   NodeTypeIds,
   JournalEntrySourceType,
+  InfoUnitStatus,
 } from '@app/core/models';
 import hash from 'hash-it';
 import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
@@ -82,6 +83,7 @@ export class InfoUnitFormComponent implements OnInit {
 
   statusChange300: StatusChanges = null;
   statusChange400: StatusChanges = null;
+  status = InfoUnitStatus;
 
 
   @Input()
@@ -216,7 +218,7 @@ export class InfoUnitFormComponent implements OnInit {
     if (!this.isJournalEntries) {
       const { status, lineItems } = this._infoUnit;
 
-      this.isFilledFromOCR = !!(status < 200 && lineItems && lineItems.length);
+      this.isFilledFromOCR = !!(status < InfoUnitStatus.ASCERTAINED && lineItems && lineItems.length);
       this.formGroup200 = this.isFilledFromOCR
         ? this.formService.getPrePopulatedDetailsForm(lineItems)
         : this.formService.getBlankDetailsForm();
@@ -336,22 +338,22 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   checkInfoUnitStatus(status) {
-    if (status < 100) {
+    if (status < InfoUnitStatus.PRE_ASCERTAINED) {
       this.preRegistrationPanelState = true;
       this.partnerPanelState = false;
       this.detailsRegistrationPanelState = false;
     }
-    if ((100 <= status) && (status < 150)) {
+    if ((InfoUnitStatus.PRE_ASCERTAINED <= status) && (status < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER)) {
       // here we don't set 'partnerPanelState' to 'true',
       // because we can select partner from dropdown without collapsing panel
       this.preRegistrationPanelState = false;
       this.detailsRegistrationPanelState = false;
     }
-    if ((150 <= status) && (status < 200)) {
+    if ((InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER <= status) && (status < InfoUnitStatus.ASCERTAINED)) {
       this.preRegistrationPanelState = false;
       this.detailsRegistrationPanelState = true;
     }
-    if (status >= 200 && !this.isJournalEntries) {
+    if (status >= InfoUnitStatus.ASCERTAINED && !this.isJournalEntries) {
       this.detailsRegistrationPanelState = false;
       this.partnerPanelState = false;
     }
@@ -368,7 +370,7 @@ export class InfoUnitFormComponent implements OnInit {
   private getFormValues() {
     const { status, scheduledPayments } = this._infoUnit;
 
-    if (status >= 150) {
+    if (status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
       const {invoiceNumber, notes, contract} = this.formGroupDetailsDates.value;
       const {
         currency,
@@ -392,22 +394,22 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   getCurrentFormStatus() {
-    if (this._infoUnit.status > 200) {
+    if (this._infoUnit.status > InfoUnitStatus.ASCERTAINED) {
       return this._infoUnit.status;
     }
     if (
       ((this.formGroup100.touched && this.formGroup150.touched)
-      || (this._infoUnit.status >= 150 && this._infoUnit.status <= 200)
+      || (this._infoUnit.status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER && this._infoUnit.status <= InfoUnitStatus.ASCERTAINED)
       ) && (
         ((!this.formGroup200.invalid || this.formGroup200.touched) && this.isJournalEntries)
         || (this._infoUnit.scheduledPayments && this._infoUnit.scheduledPayments.length))
     ) {
-      return 200;
+      return InfoUnitStatus.ASCERTAINED;
     }
     if ((this.formGroup100.touched && this.formGroup150.touched) || this._infoUnit.partnerId) {
-      return 150;
+      return InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER;
     }
-    return 100;
+    return InfoUnitStatus.PRE_ASCERTAINED;
   }
 
   getJournalEntries() {
@@ -486,14 +488,14 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   proceed(status) {
-    if (status === 100) {
+    if (status === InfoUnitStatus.PRE_ASCERTAINED) {
       if (this.formGroup100.valid) {
         this.saveInfoUnit(status);
       } else {
         this.preRegistrationPanelState = true;
         this.validateAllFormFields(this.formGroup100);
       }
-    } else if (status === 150) {
+    } else if (status === InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
       if (this.formGroup100.valid && this.formGroup150.controls.partner.get('company').valid) {
         this.saveInfoUnit(status);
       } else {
@@ -506,7 +508,7 @@ export class InfoUnitFormComponent implements OnInit {
           this.checkPartnerSelectStatus();
         }
       }
-    } else if (status >= 200) {
+    } else if (status >= InfoUnitStatus.ASCERTAINED) {
       if (this.formGroup100.valid && this.formGroup150.controls.partner.get('company').valid && this.formGroup200.valid) {
         this.saveInfoUnit(status);
       } else {
@@ -537,7 +539,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   canSaveInfoUnit(status) {
-    if (status >= 200) {
+    if (status >= InfoUnitStatus.ASCERTAINED) {
       this.validateFromPreAscertainmentFields();
       return this.formGroup150.valid && (this.formGroup200.disabled || this.formGroup200.valid) && this.formGroupDetailsDates.valid;
     }
@@ -547,8 +549,8 @@ export class InfoUnitFormComponent implements OnInit {
   handlePaymentScheduleUpdate(scheduledPayments: PaymentSchedule[]) {
     const { id } = this._infoUnit;
     const status = (scheduledPayments.length || this.isJournalEntries)
-      ? Math.max(this._infoUnit.status, 200)
-      : 150;
+      ? Math.max(this._infoUnit.status, InfoUnitStatus.ASCERTAINED)
+      : InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER;
 
     this.infoUnitService.save({
       ...this.getFormValues(),
@@ -561,7 +563,7 @@ export class InfoUnitFormComponent implements OnInit {
   async saveInfoUnit(status: number, id?: number): Promise<any> {
 
     const formValues = this.getFormValues();
-    const orphanedEntries = this.refObjectTypeWasChanged && status >= 200;
+    const orphanedEntries = this.refObjectTypeWasChanged && status >= InfoUnitStatus.ASCERTAINED;
     const confirmed = orphanedEntries
       ? await this.confirmDialogService.open('views.dialogues.confirmRefObjectChange').toPromise()
       : true;
@@ -583,7 +585,7 @@ export class InfoUnitFormComponent implements OnInit {
         journalEntries,
         partner,
         this.isPartnerNameExist,
-        !!journalEntries.value.length && !orphanedEntries ? Math.max(status, 200) : status,
+        !!journalEntries.value.length && !orphanedEntries ? Math.max(status, InfoUnitStatus.ASCERTAINED) : status,
         { clearJournalEntries : orphanedEntries }
       ).pipe(
         tap(() => this.storeLastFormData())
@@ -623,11 +625,11 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   checkDetailsPanelStateByStatus(status: number) {
-    status < 150 ? this.setDetailsPanelState('disable') : this.setDetailsPanelState('enable');
+    status < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER ? this.setDetailsPanelState('disable') : this.setDetailsPanelState('enable');
   }
 
   checkDetailsPanelState(selectedRefObjectId: number) {
-    if (this._infoUnit.status >= 150) {
+    if (this._infoUnit.status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
       this._infoUnit && this._infoUnit.refObjectId !== selectedRefObjectId ?
         this.setDetailsPanelState('disable') : this.setDetailsPanelState('enable');
     }
@@ -785,10 +787,10 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   statusChanges(infoUnit) {
-    if (infoUnit && infoUnit.status >= 300) {
+    if (infoUnit && infoUnit.status >= InfoUnitStatus.ASCERTAINMENT_VALIDATED) {
       const statusChanges = infoUnit.statusChanges;
-      this.statusChange300 = statusChanges.find(item => item.newStatus === 300);
-      this.statusChange400 = statusChanges.find(item => item.newStatus === 400);
+      this.statusChange300 = statusChanges.find(item => item.newStatus === InfoUnitStatus.ASCERTAINMENT_VALIDATED);
+      this.statusChange400 = statusChanges.find(item => item.newStatus === InfoUnitStatus.SERVICE_VALIDATED);
     } else {
       this.statusChange300 = null;
       this.statusChange400 = null;

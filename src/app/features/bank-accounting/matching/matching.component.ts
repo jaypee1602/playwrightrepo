@@ -10,7 +10,7 @@ import {
   getTransactionsAll
 } from '@app/core/entities';
 import * as actions from '../bank-accounting.actions';
-import {InformationUnit, MatchingStatus, PaymentAccount, Transaction} from '@app/core/models';
+import {InformationUnit, InfoUnitMatchingStatus, PaymentAccount, Transaction} from '@app/core/models';
 
 @UntilDestroy()
 @Component({
@@ -43,8 +43,9 @@ export class MatchingComponent implements OnInit {
       .subscribe(infoUnits => {
         if (infoUnits.length) {
           this.notMatchedInfoUnits = infoUnits
-            .filter(infoUnit => infoUnit.status >= MatchingStatus.TO_BE_MATCHED && infoUnit.status <= MatchingStatus.PARTIALLY_MATCHED);
-          this.matchedInfoUnits = infoUnits.filter(infoUnit => infoUnit.status === MatchingStatus.MATCHED);
+            .filter(infoUnit => infoUnit.status >= InfoUnitMatchingStatus.TO_BE_MATCHED &&
+              infoUnit.status <= InfoUnitMatchingStatus.PARTIALLY_MATCHED);
+          this.matchedInfoUnits = infoUnits.filter(infoUnit => infoUnit.status === InfoUnitMatchingStatus.MATCHED);
           // this.getCategoriesList(infoUnits);
         }
       });

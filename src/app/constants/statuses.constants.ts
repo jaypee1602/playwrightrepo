@@ -1,9 +1,13 @@
+import {InfoUnitStatus} from '@app/core/models';
+
+export const LESS_PAID_STATUS_ID = 599;
+
 export const STATUSES_LIST = [
-  {id: 50, name: 'status_00'},
-  {id: 150, name: 'status_01'},
-  {id: 200, name: 'status_02'},
-  {id: 599, name: 'status_03'},
-  {id: 600, name: 'status_04'}
+  {id: InfoUnitStatus.UPLOADED, name: 'status_00'},
+  {id: InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER, name: 'status_01'},
+  {id: InfoUnitStatus.ASCERTAINED, name: 'status_02'},
+  {id: LESS_PAID_STATUS_ID, name: 'status_03'},
+  {id: InfoUnitStatus.PAID, name: 'status_04'}
 ];
 
 export enum TASK_STATUSES {

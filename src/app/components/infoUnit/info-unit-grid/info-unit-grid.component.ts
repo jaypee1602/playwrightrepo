@@ -4,8 +4,8 @@ import {MatTableDataSource} from '@angular/material';
 import {Subject} from 'rxjs';
 import {MatSort} from '@angular/material/sort';
 import {UtilsService} from '@app/core/services';
-import {InformationUnit, PartnerType} from '@app/core/models';
-import {TASK_STATUSES, FilterSelectNames, FilterNames} from '@app/constants';
+import {InformationUnit, PartnerType, InfoUnitStatus} from '@app/core/models';
+import {TASK_STATUSES, FilterSelectNames, FilterNames, LESS_PAID_STATUS_ID} from '@app/constants';
 import {animate, state, style, transition, trigger} from '@angular/animations';
 import {ActivatedRoute} from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -198,11 +198,11 @@ export class InfoUnitGridComponent implements OnInit {
           const filterName = FilterNames.statusId;
           const status = params.status;
           if (status === TASK_STATUSES.preAscertainment) {
-            this.handleFilter([{id: 50}, {id: 150}], filterName);
+            this.handleFilter([{id: InfoUnitStatus.UPLOADED}, {id: InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER}], filterName);
           } else if (status === TASK_STATUSES.ascertainment) {
-            this.handleFilter([{id: 200}], filterName);
+            this.handleFilter([{id: InfoUnitStatus.ASCERTAINED}], filterName);
           } else if (status === TASK_STATUSES.toBeApproved) {
-            this.handleFilter([{id: 599}], filterName);
+            this.handleFilter([{id: LESS_PAID_STATUS_ID}], filterName);
           }
         }
       });
