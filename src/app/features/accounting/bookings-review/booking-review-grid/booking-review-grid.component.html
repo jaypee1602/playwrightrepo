@@ -187,13 +187,13 @@
 
       <ng-container matColumnDef="groupHeader">
         <td colspan="999" mat-cell *matCellDef="let groupBy">
-          <ng-container *ngIf="(getInfoUnit(groupBy?.informationUnitId) | async)?.invoiceNumber">
-            <strong>#{{(getInfoUnit(groupBy?.informationUnitId) | async)?.invoiceNumber}}</strong> /
+          <ng-container *ngIf="groupBy?.infoUnit?.invoiceNumber">
+            <strong>#{{groupBy?.infoUnit?.invoiceNumber}}</strong> /
           </ng-container>
-          <ng-container *ngIf="(getInfoUnit(groupBy?.informationUnitId) | async)?.partnerId">
-            <strong>{{(getInfoUnit(groupBy?.informationUnitId) | async)?.partnerId | partnerName | async}}</strong> /
+          <ng-container *ngIf="groupBy?.infoUnit?.partnerId">
+            <strong>{{groupBy?.infoUnit?.partnerId | partnerName | async}}</strong> /
           </ng-container>
-          <strong>{{(getInfoUnit(groupBy?.informationUnitId) | async)?.fileData?.originalFileName || 'Manuelle Buchung'}}</strong>
+          <strong>{{groupBy?.infoUnit?.fileData?.originalFileName || 'Manuelle Buchung'}}</strong>
         </td>
       </ng-container>
 
@@ -211,12 +211,6 @@
       [disabled]="!checkReviewed()"
       mat-raised-button (click)="review()" color="primary">
       <span translate>labels.reviewPerMonth</span>
-    </button>
-
-    <button
-      [disabled]="!checkExported()"
-      mat-raised-button (click)="export()" color="primary">
-      <span translate>labels.exportPerMonth</span>
     </button>
   </div>
 </ng-container>

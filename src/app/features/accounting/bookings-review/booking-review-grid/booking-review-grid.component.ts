@@ -1,13 +1,13 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {MatSort, MatTableDataSource} from '@angular/material';
-import {getBookingAccounts, getInfoUnitById} from '@app/core/entities';
+import {getBookingAccounts} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Dictionary} from '@ngrx/entity';
 import {take} from 'rxjs/operators';
 import {UtilsService, UserService} from '@app/core/services';
-import {JournalEntry, JournalEntryStatus, DateTypes} from '@app/core/models';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import {JournalEntry, JournalEntryStatus, DateTypes, InformationUnit} from '@app/core/models';
+import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 
 interface GroupBy {
   informationUnitId: string;
@@ -31,6 +31,7 @@ export class BookingReviewGridComponent implements OnInit {
   dateType: string;
   creatorNames: Dictionary<string> = {};
 
+  @Input() infoUnits: InformationUnit[];
 
   @Input() set journalEntries(group: {date: string, journalEntries: JournalEntry[], type: DateTypes}) {
     this._journalEntries = group && group.journalEntries;
@@ -66,7 +67,6 @@ export class BookingReviewGridComponent implements OnInit {
   @Output() onSelectForPreview = new EventEmitter<JournalEntry>();
   @Output() onSelectForUpdate = new EventEmitter<JournalEntry>();
   @Output() onReview = new EventEmitter<JournalEntry[]>();
-  @Output() onExport = new EventEmitter<JournalEntry[]>();
   @Output() onDeleteJournalEntry = new EventEmitter<number>();
   @Output() onEditJournalEntry = new EventEmitter<any>();
   @ViewChild(MatSort, {static: true}) sort: MatSort;
@@ -114,10 +114,6 @@ export class BookingReviewGridComponent implements OnInit {
     return this.store.select(getBookingAccounts, {id});
   }
 
-  getInfoUnit(id) {
-    return this.store.select(getInfoUnitById, id);
-  }
-
   isGroup(item) {
     return item.isGroupBy && this.checkGroupRow(item);
   }
@@ -136,16 +132,11 @@ export class BookingReviewGridComponent implements OnInit {
     const uniqueIds = newJournalEntries.map(item => item.informationUnitId)
       .filter((value, index, arr) => arr.indexOf(value) === index);
 
-    // added object<GroupBy> before sorted and grouped by informationUnitId journal entries
-    for (let i = 0; i < uniqueIds.length; i++) {
-      const index = newJournalEntries.findIndex(item => item.informationUnitId === uniqueIds[i]);
-      newJournalEntries.splice(index, 0, {informationUnitId: uniqueIds[i], isGroupBy: true} as GroupBy);
-    }
     for (let i = 0; i < uniqueIds.length; i++) {
       const allJournalEntriesForIU = newJournalEntries.filter(item => item.informationUnitId === uniqueIds[i]);
       const ids = allJournalEntriesForIU.map(item => item.id);
       const groupByObj = {
-        informationUnitId: uniqueIds[i],
+        infoUnit: this.infoUnits.find(item => item.id === uniqueIds[i]),
         ids,
         isGroupBy: true
       };
@@ -159,18 +150,9 @@ export class BookingReviewGridComponent implements OnInit {
     this.onReview.emit(this.dataSource.filteredData);
   }
 
-  export() {
-    this.onExport.emit(this.dataSource.filteredData);
-  }
-
   checkReviewed() {
     // filtered by id because we have objects for grouping (GroupBy interface)
     return this.dataSource.filteredData.filter(item => item.id).some(item => item.status === JournalEntryStatus.CREATED);
-  }
-
-  checkExported() {
-    // filtered by id because we have objects for grouping (GroupBy interface)
-    return this.dataSource.filteredData.filter(item => item.id).some(item => item.status !== JournalEntryStatus.EXPORTED);
   }
 
   deleteEntry(journalEntry) {
@@ -185,31 +167,20 @@ export class BookingReviewGridComponent implements OnInit {
     return entries.map(entry => {
       let $isEditable = false;
       switch (entry.sourceType) {
-        case 'MANUAL_BOOKING': {
+        case 'MANUAL_BOOKING':
+        case 'MATCHING':
           $isEditable = true;
           break;
-        }
-        case 'MATCHING': {
-          $isEditable = true;
-          break;
-        }
-        case 'UPV' : {
+        case 'UPV':
+        case 'UPV_SCHEDULED_PAYMENTS':
           if (entry.status === this.journalEntryStatus.EXPORTED || entry.status === this.journalEntryStatus.PAID) {
             break;
           }
           $isEditable = true;
           break;
-        }
-        case 'UPV_SCHEDULED_PAYMENTS' : {
-          if (entry.status === this.journalEntryStatus.EXPORTED || entry.status === this.journalEntryStatus.PAID) {
-            break;
-          }
-          $isEditable = true;
-          break;
-        }
       }
       return { ...entry, $isEditable };
-    })
+    });
   }
 
 }

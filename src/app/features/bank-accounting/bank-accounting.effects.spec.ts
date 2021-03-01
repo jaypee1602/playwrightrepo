@@ -39,7 +39,6 @@ describe('RefObjEffects', () => {
           provide: ApiService,
           useValue: {
             createMatching: jest.fn(),
-            getInformationUnitById: jest.fn(),
             createCashBookTransaction: jest.fn(),
             getCashBookTransactions: jest.fn()
           },
