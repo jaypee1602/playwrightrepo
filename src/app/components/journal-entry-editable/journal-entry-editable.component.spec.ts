@@ -18,9 +18,6 @@ describe('JournalEntryEditableComponent', () => {
   let spectator: Spectator<JournalEntryEditableComponent>;
 
   beforeEach(() => spectator = createComponent({
-    props: {
-      isTesting: true
-    }
   }));
 
   it('should create the app', () => {

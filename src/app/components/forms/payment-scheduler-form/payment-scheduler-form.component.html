@@ -33,17 +33,16 @@
       </mat-form-field>
     </div>
 
-    <div *ngIf="!isTesting"  class="col-sm-4">
-      <mat-form-field class="full-width-field">
-        <mat-label><span translate>views.scheduledPayments.occurrences</span>*</mat-label>
-        <do-number-input
-          [(ngModel)]="occurrences"
-          [disabled]="endDateMode"
-          (drop)="onTimeUnitChange()"
-          (paste)="onTimeUnitChange()"
-          (input)="onTimeUnitChange()"
-        ></do-number-input>
-      </mat-form-field>
+    <div class="col-sm-4">
+      <do-number-input
+        class="full-width-field"
+        label="{{'views.scheduledPayments.occurrences' | translate}}*"
+        [(ngModel)]="occurrences"
+        [disabled]="endDateMode"
+        (drop)="onTimeUnitChange()"
+        (paste)="onTimeUnitChange()"
+        (input)="onTimeUnitChange()"
+      ></do-number-input>
     </div>
 
     <div class="col-sm-4">

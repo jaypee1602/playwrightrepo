@@ -106,11 +106,6 @@ export class PaymentSchedulerFormComponent implements OnInit {
   @Input()
   defaultCost2: CostCenter = null;
 
-  // temporary solution to prevent test errors with numberInput
-  // TODO: change the numberInput implementation to fix tests
-  @Input()
-  isTesting = false;
-
   @Input() taxAccounts: Account[];
   @Input() isRefObjectTypePerson: boolean;
 

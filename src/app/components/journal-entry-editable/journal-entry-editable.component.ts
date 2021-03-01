@@ -72,11 +72,6 @@ export class JournalEntryEditableComponent implements OnInit {
   @Input()
   costCenters2: CostCenter[];
 
-  // temporary solution to prevent test errors with numberInput
-  // TODO: change the numberInput implementation to fix tests
-  @Input()
-  isTesting = false;
-
   @Input()
   partner: Partner;
 

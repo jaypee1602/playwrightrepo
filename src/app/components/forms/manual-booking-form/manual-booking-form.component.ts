@@ -45,10 +45,6 @@ export class ManualBookingFormComponent implements OnInit {
 
   @Input() isRefObjectTypePerson: boolean;
 
-  // temporary solution to prevent test errors with numberInput
-  // TODO: change the numberInput implementation to fix tests
-  @Input() isTesting = false;
-
   @Input() costCenters1: CostCenter[] = [];
   @Input() costCenters2: CostCenter[] = [];
 

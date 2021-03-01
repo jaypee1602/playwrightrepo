@@ -21,16 +21,13 @@
       </mat-form-field>
     </div>
     <div class="col-sm-3">
-      <mat-form-field class="full-width-field">
-        <mat-label translate>
-          journalEntry.amount
-        </mat-label>
-        <do-number-input
-          [decimal]="true"
-          [allowNegativeNumbers]="true"
-          formControlName="amount"
-        ></do-number-input>
-      </mat-form-field>
+      <do-number-input
+        class="full-width-field"
+        label="{{'journalEntry.amount' | translate}}"
+        [decimal]="true"
+        [allowNegativeNumbers]="true"
+        formControlName="amount"
+      ></do-number-input>
     </div>
     <div class="col-sm-3">
       <mat-form-field class="full-width-field">

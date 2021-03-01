@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { Account } from '@app/core/models';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, FormControl, FormGroupDirective, NgForm } from '@angular/forms';
+import { ErrorStateMatcher } from '@angular/material';
 
 @Component({
   selector: 'do-accounts-select',
@@ -12,6 +13,7 @@ export class AccountsSelectComponent implements OnInit, OnChanges {
   _accounts: Account[] = [];
   _initAccounts: Account[] = [];
   _formGroup: FormGroup;
+  errorMatcher: ErrorStateMatcher = null;
 
   filteredOptions: Account[] = [];
 
@@ -88,7 +90,9 @@ export class AccountsSelectComponent implements OnInit, OnChanges {
     }
   }
 
-  ngOnInit() { }
+  ngOnInit() {
+    this.errorMatcher = this.getErrorMatcher();
+  }
 
   selectAccount(account: Account) {
     if (account) {
@@ -119,6 +123,19 @@ export class AccountsSelectComponent implements OnInit, OnChanges {
     if (!value.length) {
       this._formGroup.patchValue({ [this.fieldName]: null });
     }
+  }
+
+  private getErrorMatcher() {
+    const isErrorState = (localControl: FormControl | null, form: FormGroupDirective | NgForm | null): boolean  => {
+      const isSubmitted = form && form.submitted;
+
+      const formControl = this._formGroup && this._formGroup.controls[this.fieldName];
+      const control = formControl ? formControl : localControl;
+
+      return !!(control && control.invalid && (localControl.dirty || localControl.touched || isSubmitted));
+    };
+
+    return { isErrorState };
   }
 
   private detectSelectedAccount() {

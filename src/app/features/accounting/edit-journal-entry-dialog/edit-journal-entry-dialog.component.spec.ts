@@ -22,9 +22,6 @@ describe('EditJournalEntryDialogComponent', () => {
   let spectator: Spectator<EditJournalEntryDialogComponent>;
 
   beforeEach(() => spectator = createComponent({
-    props: {
-      isTesting: true
-    }
   }));
 
   it('should create the app', () => {

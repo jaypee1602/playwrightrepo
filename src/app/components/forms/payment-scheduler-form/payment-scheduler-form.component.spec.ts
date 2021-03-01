@@ -18,9 +18,6 @@ describe('PaymentSchedulerFormComponent', () => {
   let spectator: Spectator<PaymentSchedulerFormComponent>;
 
   beforeEach(() => spectator = createComponent({
-    props: {
-      isTesting: true
-    }
   }));
 
   it('should create the app', () => {

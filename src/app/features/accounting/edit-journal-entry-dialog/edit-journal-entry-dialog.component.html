@@ -103,17 +103,16 @@
 
       <div class="col-sm-12">
         <div class="row">
-          <div *ngIf="!isTesting" class="col-sm-4">
-            <mat-form-field class="full-width-field">
-              <mat-label>{{(isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.net') | translate}}*</mat-label>
-              <do-number-input
-                [decimal]="true"
-                formControlName="netto"
-                (drop)="changeNetto($event.target.value)"
-                (paste)="changeNetto($event.target.value)"
-                (input)="changeNetto($event.target.value)">
-              </do-number-input>
-            </mat-form-field>
+          <div class="col-sm-4">
+            <do-number-input
+              class="full-width-field"
+              label="{{(isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.net') | translate}}*"
+              [decimal]="true"
+              formControlName="netto"
+              (drop)="changeNetto($event.target.value)"
+              (paste)="changeNetto($event.target.value)"
+              (input)="changeNetto($event.target.value)">
+            </do-number-input>
           </div>
           <div class="col-sm-4" *ngIf="!isRefObjectTypePerson">
             <mat-form-field class="full-width-field">
@@ -126,14 +125,13 @@
               </mat-select>
             </mat-form-field>
           </div>
-          <div *ngIf="!isTesting && !isRefObjectTypePerson" class="col-sm-4">
-            <mat-form-field class="full-width-field no-wrap">
-              <mat-label translate>journalEntry.ustAmount</mat-label>
-              <do-number-input
-                [decimal]="true"
-                formControlName="ustAmount">
-              </do-number-input>
-            </mat-form-field>
+          <div *ngIf="!isRefObjectTypePerson" class="col-sm-4">
+            <do-number-input
+              class="full-width-field no-wrap"
+              label="{{'journalEntry.ustAmount' | translate}}"
+              [decimal]="true"
+              formControlName="ustAmount">
+            </do-number-input>
           </div>
         </div>
       </div>
