@@ -1,7 +1,6 @@
-import { JournalEntryExportContainer } from './../../models/exportContainer.model';
 import {Action, createReducer, on} from '@ngrx/store';
 import {EntityState, createEntityAdapter, EntityAdapter} from '@ngrx/entity';
-import {JournalEntry} from '@app/core/models';
+import {JournalEntry, JournalEntryExportContainer} from '@app/core/models';
 import {JournalEntriesActions} from './journalEntries.actions';
 import * as unifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import * as AccountingActions from '@app/features/accounting/accounting.actions';

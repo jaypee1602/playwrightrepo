@@ -1,4 +1,4 @@
-import { SharedTestModule } from './../../shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import {TestBed} from '@angular/core/testing';
 
 import {NotificationService} from './notification.service';

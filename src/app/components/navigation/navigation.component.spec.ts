@@ -1,4 +1,4 @@
-import { SharedTestModule } from './../../shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import {LayoutModule} from '@angular/cdk/layout';
 import {NoopAnimationsModule} from '@angular/platform-browser/animations';

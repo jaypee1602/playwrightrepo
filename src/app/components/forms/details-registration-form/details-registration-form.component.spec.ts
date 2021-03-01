@@ -1,5 +1,5 @@
 import { TranslateModule } from '@ngx-translate/core';
-import { SharedTestModule } from './../../../shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 
 import {DetailsRegistrationFormComponent} from './details-registration-form.component';

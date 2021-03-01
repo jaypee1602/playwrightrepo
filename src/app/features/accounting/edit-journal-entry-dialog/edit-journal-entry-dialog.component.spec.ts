@@ -1,4 +1,4 @@
-import { SharedTestModule } from './../../../shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import { EditJournalEntryDialogComponent } from './edit-journal-entry-dialog.component';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import { registerLocaleData } from '@angular/common';

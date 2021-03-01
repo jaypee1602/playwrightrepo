@@ -1,4 +1,4 @@
-import { SharedTestModule } from './../../../shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import {async, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {TaskManagerComponent} from './task-manager.component';

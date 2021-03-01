@@ -1,4 +1,4 @@
-import { SharedTestModule } from './../../../../shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import {ForwardDialogComponent} from './forward-dialog.component';
 import {UsersSelectModule} from '@app/components/users-select/users-select.module';
 import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';

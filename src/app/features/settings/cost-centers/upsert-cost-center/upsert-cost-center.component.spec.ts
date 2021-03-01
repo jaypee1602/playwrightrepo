@@ -1,4 +1,4 @@
-import { SharedTestModule } from './../../../../shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import {UpsertCostCenterComponent} from './upsert-cost-center.component';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';

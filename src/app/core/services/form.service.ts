@@ -1,9 +1,8 @@
-import { TaxAccountsNumbers } from './../../constants/tax-accounts-numbers.constants';
-import { LineItem, LineItemList } from './../models/lineItem.model';
-import {JournalEntry, Position, JournalEntrySourceType, JournalEntryStatus} from '@app/core/models';
 import {Injectable} from '@angular/core';
 import {FormBuilder, Validators, FormArray, FormGroup} from '@angular/forms';
 import {UtilsService} from '@app/core/services/utils.service';
+import {JournalEntry, Position, JournalEntrySourceType, JournalEntryStatus, LineItem, LineItemList} from '@app/core/models';
+import {TaxAccountsNumbers} from '@app/constants';
 
 @Injectable({
   providedIn: 'root'

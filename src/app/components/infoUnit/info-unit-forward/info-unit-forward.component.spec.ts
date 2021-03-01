@@ -1,4 +1,4 @@
-import { SharedTestModule } from './../../../shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import {
   MAT_SNACK_BAR_DATA,
   MatSnackBar,

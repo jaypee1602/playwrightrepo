@@ -14,7 +14,7 @@ import {TransactionsActions, TransactionsReducer, TransactionsState, Transaction
 import {CashBooksActions, CashBooksReducer, CashBooksState, CashBooksEffects, CashBooksSelectors} from './cashBooks';
 import {CostCentersActions, CostCentersReducer, CostCentersState, CostCentersEffects, CostCentersSelectors} from './costCenters';
 import {JournalEntriesActions, JournalEntriesReducer, JournalEntriesState, JournalEntriesEffects, JournalEntriesSelectors} from './journalEntries';
-import {PartnerType} from '../models/partner.model';
+import {PartnerType} from '@app/core/models';
 
 export interface EntityState {
   categories: CategoriesState;
