@@ -122,6 +122,7 @@ export class InfoUnitFormComponent implements OnInit {
   @Input() accounts: Account[];
   @Input() taxAccounts: Account[];
   @Input() isLoading: boolean;
+  @Input() isUpdating: boolean;
   @Input() refObjectTypeWasChanged: boolean;
   @Input() costCenters1: CostCenter[] = [];
   @Input() costCenters2: CostCenter[] = [];

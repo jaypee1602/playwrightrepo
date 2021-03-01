@@ -87,9 +87,9 @@ describe('RefObject Reducer', () => {
     });
   });
 
-  describe('[InformationUnits Entity] Update', () => {
+  describe('[InformationUnits Entity] InfoUnit Update Success', () => {
     it('should update infoUnit in state', () => {
-      const action = InfoUnitsActions.InfoUnitUpdate({infoUnit: updatedInfoUnit});
+      const action = InfoUnitsActions.InfoUnitUpdateSuccess({infoUnit: updatedInfoUnit});
 
       const state = InfoUnitsReducer(initialState, InfoUnitsActions.loadInfoUnitsSuccess({infoUnits: [infoUnit]}));
       expect(state).toEqual({
