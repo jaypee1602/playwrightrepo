@@ -1,8 +1,8 @@
-import { JournalEntryExportService } from '@app/core/services/journal-entry-export.service';
-import { JournalEntry, JournalEntryExportContainer, Account } from '@app/core/models';
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {MatSort, MatTableDataSource} from '@angular/material';
 import {animate, state, style, transition, trigger} from '@angular/animations';
+import {JournalEntryExportService} from '@app/core/services';
+import {JournalEntry, JournalEntryExportContainer, Account} from '@app/core/models';
 
 interface JournalEntryExportContainerAugmented extends JournalEntryExportContainer {
   $expanded?: boolean;

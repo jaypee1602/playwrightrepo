@@ -41,7 +41,7 @@ export enum JournalEntryStatus {
   REVIEWED = 'REVIEWED',
   EXPORTED = 'EXPORTED',
   PAID = 'PAID',
-  APPROVED = ' APPROVED',
+  APPROVED = 'APPROVED',
 }
 
 export enum DateTypes {

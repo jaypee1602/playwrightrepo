@@ -4,6 +4,9 @@ import {
   getBookingAccounts,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
+  getInfoUnitById,
+  getInfoUnitsAll,
+  getInfoUnitsIsLoading,
   getJournalEntriesAll,
   getJournalEntriesIsLoading,
   getRefObjectsAccountsLoading,
@@ -11,18 +14,19 @@ import {
 } from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {Observable} from 'rxjs';
-import {JournalEntry, JournalEntryStatus, DateTypes} from '@app/core/models';
-import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
+import {combineLatest, Observable} from 'rxjs';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MatDialog} from '@angular/material';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
-import {InfoUnitService, NotificationService} from '@app/core/services';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {ActivatedRoute} from '@angular/router';
-import * as actions from '@app/features/accounting/accounting.actions';
+import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {EditJournalEntryDialogComponent} from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.component';
+import * as actions from '@app/features/accounting/accounting.actions';
+import {InfoUnitService, NotificationService} from '@app/core/services';
+import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import {JournalEntry, JournalEntryStatus, DateTypes, InformationUnit} from '@app/core/models';
 import {DATE_FORMATS_NO_DAYS, FilterNames} from '@app/constants';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import {distinctUntilChanged} from 'rxjs/operators';
 
 @UntilDestroy()
 @Component({
@@ -37,8 +41,10 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 export class BookingsReviewComponent implements OnInit {
 
   journalEntries: JournalEntry[] = [];
+  infoUnits: InformationUnit[] = [];
   groupedJournalEntries: {date: string, journalEntries: JournalEntry[], type: DateTypes}[] = [];
-  isLoading$: Observable<boolean>;
+  isLoadingInfoUnits$: Observable<boolean>;
+  isLoadingJournalEntries$: Observable<boolean>;
 
   filterValues = {
     [FilterNames.refObjectId]: '',
@@ -59,13 +65,22 @@ export class BookingsReviewComponent implements OnInit {
     private route: ActivatedRoute,
     private infoUnitService: InfoUnitService
   ) {
-    this.store.select(getJournalEntriesAll)
+    this.isLoadingInfoUnits$ = store.select(getJournalEntriesIsLoading);
+    this.isLoadingJournalEntries$ = store.select(getInfoUnitsIsLoading);
+
+    combineLatest(this.store.select(getInfoUnitsAll), this.store.select(getJournalEntriesAll))
       .pipe(untilDestroyed(this))
-      .subscribe(journalEntries => {
-        this.journalEntries = journalEntries;
+      .subscribe(([infoUnits, journalEntries]) => {
+        if (infoUnits && !infoUnits.length || journalEntries && !journalEntries.length) {
+          return;
+        }
+        this.infoUnits = [...infoUnits];
+        this.journalEntries = [...journalEntries].filter(journalEntry => {
+          const infoUnit = this.infoUnits.find(item => item.id === journalEntry.informationUnitId);
+          return journalEntry.sourceType !== 'UPV' || journalEntry.sourceType === 'UPV' && infoUnit && infoUnit.status >= 500;
+        });
         this.groupJournalEntries(this.journalEntries, DateTypes.serviceDateEnd);
       });
-    this.isLoading$ = store.select(getJournalEntriesIsLoading);
 
     this.setParamDate();
   }
@@ -138,7 +153,7 @@ export class BookingsReviewComponent implements OnInit {
 
   onSelectForPreview(journalEntry: JournalEntry) {
     const {informationUnitId} = journalEntry;
-    this.infoUnitService.getInformationUnitById(informationUnitId)
+    this.store.select(getInfoUnitById, informationUnitId)
       .pipe(untilDestroyed(this))
       .subscribe(infoUnit => {
         const previewFileUrl = this.infoUnitService.getFileDataStreamUrl(infoUnit.fileData.id);
@@ -166,28 +181,10 @@ export class BookingsReviewComponent implements OnInit {
     this.store.dispatch(EntityActions.JournalEntriesActions.UpdateJournalEntries({journalEntries: mappedJournalEntries}));
   }
 
-  onExport(journalEntries) {
-    this.confirmDialogService
-      .open('views.dialogues.confirmContinue')
-      .pipe(untilDestroyed(this))
-      .subscribe(result => {
-        if (result) {
-          const mappedJournalEntries = this.mapForExport([...journalEntries]);
-          this.store.dispatch(EntityActions.JournalEntriesActions.UpdateJournalEntries({journalEntries: mappedJournalEntries}));
-        }
-      });
-  }
-
   mapForReview(journalEntries) {
     // filtered by id because we have objects for grouping (GroupBy interface)
     const createdJournalEntries = journalEntries.filter(item => item.id && item.status === JournalEntryStatus.CREATED);
     return createdJournalEntries.map(item => ({id: item.id, status: JournalEntryStatus.REVIEWED}));
-  }
-
-  mapForExport(journalEntries) {
-    // filtered by id because we have objects for grouping (GroupBy interface)
-    const notExportedJournalEntries = journalEntries.filter(item => item.id && item.status !== JournalEntryStatus.EXPORTED);
-    return notExportedJournalEntries.map(item => ({id: item.id, status: JournalEntryStatus.EXPORTED}));
   }
 
   deleteJournalEntry(entryId) {

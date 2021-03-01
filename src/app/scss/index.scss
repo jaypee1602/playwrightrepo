@@ -190,7 +190,7 @@ button:focus {
   }
 }
 
-.table-label {
+.table-label.mat-chip {
   cursor: pointer;
   font-size: 13px;
   min-width: 100px;
@@ -604,7 +604,7 @@ button.button-ml {
 
 .no-click {
   pointer-events: none;
-  &:focus::after {
+  &.mat-standard-chip:focus::after {
     opacity: 0;
   }
 }

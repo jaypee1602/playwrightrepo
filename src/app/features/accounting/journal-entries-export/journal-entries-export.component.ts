@@ -1,16 +1,14 @@
 import { ExportReport, ViewModes } from './@types/journal-entries-export.model';
-import { JournalEntryStatus } from './../../../core/models/journalEntry.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { takeWhile } from 'rxjs/operators';
-import { getBookingAccounts } from './../../../core/entities/index';
-import { JournalEntry, Account, JournalEntryExportContainer, RefObject } from '@app/core/models';
+import { getBookingAccounts } from '@app/core/entities';
+import { JournalEntry, Account, JournalEntryExportContainer, RefObject, JournalEntryStatus } from '@app/core/models';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { JournalEntryExportService } from './../../../core/services/journal-entry-export.service';
 import { Component, OnInit } from '@angular/core';
 import * as actions from '../accounting.actions';
 import {getJournalEntries} from '../accounting.selectors';
-import {UtilsService} from '@app/core/services';
+import {UtilsService, JournalEntryExportService} from '@app/core/services';
 import { RRule } from 'rrule';
 
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -23,7 +21,6 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 })
 export class JournalEntriesExportComponent implements OnInit {
 
-  selectedMonth: Date;
   selectedRefObjectId: number;
   journalEntries: JournalEntry[];
   currentJournalEntries: JournalEntry[];
@@ -36,9 +33,6 @@ export class JournalEntriesExportComponent implements OnInit {
   filteredContainers: JournalEntryExportContainer[] = null;
   exportReportsArray: ExportReport[] = [];
   canExport = true;
-
-
-  // private readonly journalEntryStatus = journalEntryStatus;
 
   constructor(
     public journalEntryExportService: JournalEntryExportService,
@@ -62,13 +56,13 @@ export class JournalEntriesExportComponent implements OnInit {
           this.onSelectRefObject(parseInt(refObjectId, 10));
         }
       });
-      this.journalEntryExportService.exportContainers$
-        .pipe(untilDestroyed(this))
-        .subscribe(containers => {
-          this.exportContainers = containers;
-          this.buildExportReportsArray();
-          this.filterExportContainers();
-        });
+    this.journalEntryExportService.exportContainers$
+      .pipe(untilDestroyed(this))
+      .subscribe(containers => {
+        this.exportContainers = containers;
+        this.buildExportReportsArray();
+        this.filterExportContainers();
+      });
   }
 
   ngOnInit() {
@@ -101,7 +95,8 @@ export class JournalEntriesExportComponent implements OnInit {
         .pipe(untilDestroyed(this))
         .pipe(takeWhile(() => this.selectedRefObjectId === id))
         .subscribe(journalEntries => {
-          this.journalEntries = journalEntries;
+          this.journalEntries = journalEntries
+            .filter(item => item.status === JournalEntryStatus.REVIEWED || item.status === JournalEntryStatus.EXPORTED);
           this.buildDatesArray();
           this.buildExportReportsArray();
           this.populateExportJournalEntries();
@@ -158,7 +153,7 @@ export class JournalEntriesExportComponent implements OnInit {
     if (!this.journalEntries || !this.exportContainers) {
       return;
     }
-    const reportArray = this.datesArray.map(yearMonth => {
+    this.exportReportsArray = this.datesArray.map(yearMonth => {
       const journalEntries = this.filterJournalEntriesByYearMonth(yearMonth);
       const containers = this.filterExportContainersByYearMonth(yearMonth);
       let exportedCount = 0;
@@ -172,9 +167,8 @@ export class JournalEntriesExportComponent implements OnInit {
         available: availableCount,
         containers: containers.length,
         yearMonth
-      }
+      };
     });
-    this.exportReportsArray = reportArray;
   }
 
   private filterExportContainers() {

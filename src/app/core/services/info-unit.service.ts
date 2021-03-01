@@ -168,8 +168,4 @@ export class InfoUnitService {
     return this.apiService.getFileDataStreamUrl(id);
   }
 
-  getInformationUnitById(id) {
-    return this.apiService.getInformationUnitById(id);
-  }
-
 }
