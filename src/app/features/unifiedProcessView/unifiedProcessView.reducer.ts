@@ -1,6 +1,6 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import * as actions from './unifiedProcessView.actions';
-import {InformationUnitComment, JournalEntry} from '@app/core/models';
+import {InformationUnitComment, JournalEntry, JournalEntrySourceType} from '@app/core/models';
 
 export interface UnifiedProcessViewState {
   selectedInfoUnitId: number;
@@ -40,7 +40,7 @@ const unifiedProcessViewReducer = createReducer(
   ),
   on(actions.loadJournalEntriesSuccess, (state, {journalEntries}) => ({
     ...state,
-    journalEntries: journalEntries.filter(entry => entry.sourceType === 'UPV')
+    journalEntries: journalEntries.filter(entry => entry.sourceType === JournalEntrySourceType.UPV)
   })),
   on(actions.loadJournalEntriesFail, (state) => ({...state, journalEntries: null})),
   on(actions.clearJournalEntries, state => ({...state, journalEntries: null })),

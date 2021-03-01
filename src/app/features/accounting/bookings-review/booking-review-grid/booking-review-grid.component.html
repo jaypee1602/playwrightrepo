@@ -19,7 +19,7 @@
         </th>
         <td mat-cell *matCellDef="let journalEntry">
           <button
-            *ngIf="journalEntry.sourceType !== 'MANUAL_BOOKING'"
+            *ngIf="journalEntry.sourceType !== journalEntrySourceType.MANUAL_BOOKING"
             mat-icon-button
             (click)="preview(journalEntry)"
           >
@@ -175,11 +175,11 @@
         <th mat-header-cell *matHeaderCellDef></th>
         <td mat-cell *matCellDef="let journalEntry">
           <button mat-icon-button (click)="deleteEntry(journalEntry)"
-                  *ngIf="journalEntry.sourceType === 'MANUAL_BOOKING'"
+                  *ngIf="journalEntry.sourceType === journalEntrySourceType.MANUAL_BOOKING"
                   [disabled]="journalEntry?.status === journalEntryStatus.EXPORTED">
             <mat-icon>delete</mat-icon>
           </button>
-          <button mat-icon-button disabled *ngIf="journalEntry.sourceType !== 'MANUAL_BOOKING'">
+          <button mat-icon-button disabled *ngIf="journalEntry.sourceType !== journalEntrySourceType.MANUAL_BOOKING">
             <mat-icon>delete</mat-icon>
           </button>
         </td>

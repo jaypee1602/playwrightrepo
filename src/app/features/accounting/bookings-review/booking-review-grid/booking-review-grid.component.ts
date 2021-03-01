@@ -6,7 +6,7 @@ import {State} from '@app/core/store';
 import {Dictionary} from '@ngrx/entity';
 import {take} from 'rxjs/operators';
 import {UtilsService, UserService} from '@app/core/services';
-import {JournalEntry, JournalEntryStatus, DateTypes, InformationUnit} from '@app/core/models';
+import {JournalEntry, JournalEntryStatus, DateTypes, InformationUnit, JournalEntrySourceType} from '@app/core/models';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 
 interface GroupBy {
@@ -26,6 +26,7 @@ export class BookingReviewGridComponent implements OnInit {
   dataSource: any;
   displayedColumns = ['id', 'previewColumn', 'debit', 'credit', 'bookingDate', 'documentDate', 'serviceDateStart', 'serviceDateEnd', 'preliminaryVatReturnDate', 'refObjectId', 'creatorName', 'status', 'editColumn', 'deleteColumn'];
   journalEntryStatus = JournalEntryStatus;
+  journalEntrySourceType = JournalEntrySourceType;
   _journalEntries: (JournalEntry | GroupBy)[] = [];
   headingDate = '';
   dateType: string;
@@ -167,13 +168,13 @@ export class BookingReviewGridComponent implements OnInit {
     return entries.map(entry => {
       let $isEditable = false;
       switch (entry.sourceType) {
-        case 'MANUAL_BOOKING':
-        case 'MATCHING':
+        case JournalEntrySourceType.MANUAL_BOOKING:
+        case JournalEntrySourceType.MATCHING:
           $isEditable = true;
           break;
-        case 'UPV':
-        case 'UPV_SCHEDULED_PAYMENTS':
-          if (entry.status === this.journalEntryStatus.EXPORTED || entry.status === this.journalEntryStatus.PAID) {
+        case JournalEntrySourceType.UPV:
+        case JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS:
+          if (entry.status === JournalEntryStatus.EXPORTED || entry.status === JournalEntryStatus.PAID) {
             break;
           }
           $isEditable = true;

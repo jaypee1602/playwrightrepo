@@ -1,6 +1,6 @@
 import {Action, createReducer, on} from '@ngrx/store';
 import * as actions from './documents.actions';
-import {JournalEntry} from '@app/core/models';
+import {JournalEntry, JournalEntrySourceType} from '@app/core/models';
 
 export interface DocumentsState {
   journalEntries: JournalEntry[];
@@ -15,7 +15,7 @@ const documentsReducer = createReducer(
   on(actions.getJournalEntriesByInfoUnitId, (state) => ({...state, journalEntries: null})),
   on(actions.getJournalEntriesByInfoUnitIdSuccess, (state, {journalEntries}) => ({
     ...state,
-    journalEntries: journalEntries.filter(entry => entry.sourceType === 'UPV')
+    journalEntries: journalEntries.filter(entry => entry.sourceType === JournalEntrySourceType.UPV)
   })),
   on(actions.getJournalEntriesByInfoUnitIdFail, (state) => ({...state, journalEntries: null})),
 );

@@ -3,7 +3,7 @@ import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
 import {DATE_FORMATS} from '@app/constants';
 import { RRule } from 'rrule';
-import {PaymentSchedule, Account, Partner, CostCenter, JournalEntryAccounting} from '@app/core/models';
+import {PaymentSchedule, Account, Partner, CostCenter, JournalEntryAccounting, JournalEntrySourceType} from '@app/core/models';
 import {UtilsService} from '@app/core/services';
 import { FormGroup } from '@angular/forms';
 import {FormService} from '@app/core/services';
@@ -275,7 +275,8 @@ export class PaymentSchedulerFormComponent implements OnInit {
     });
 
     const scheduledPayments = ISOdatesArray.map(({executionDateTime}) => ({
-      journalEntries: this.formService.getAccountingData(this.newPositionsFormGroup.value, this.partner, 'UPV_SCHEDULED_PAYMENTS'),
+      journalEntries:
+        this.formService.getAccountingData(this.newPositionsFormGroup.value, this.partner, JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS),
       executionDateTime
     }));
 

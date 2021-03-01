@@ -3,7 +3,7 @@ import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MAT_DIALOG_DATA} from '@
 import {FormGroup} from '@angular/forms';
 import {FormService, UtilsService, RefObjectService} from '@app/core/services';
 import {Observable} from 'rxjs';
-import {Account, CostCenter, JournalEntry, NodeTypeIds, JournalEntryStatus} from '@app/core/models';
+import {Account, CostCenter, JournalEntry, NodeTypeIds, JournalEntryStatus, JournalEntrySourceType} from '@app/core/models';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {CURRENCY_LIST, DATE_FORMATS} from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -119,7 +119,7 @@ export class EditJournalEntryDialogComponent implements OnInit {
   }
 
   private detectJournalEntryEditableFields(je: JournalEntry, form: FormGroup) {
-    this.targetAccountIsDisabled = je.sourceType !== 'MANUAL_BOOKING';
+    this.targetAccountIsDisabled = je.sourceType !== JournalEntrySourceType.MANUAL_BOOKING;
 
     if (je.status === this.journalEntryStatus.APPROVED) {
       form.disable();
@@ -127,8 +127,7 @@ export class EditJournalEntryDialogComponent implements OnInit {
       form.controls.netto.enable();
       form.controls.taxBookingAccountId.enable();
       form.controls.ustAmount.enable();
-    }
-    else if (je.sourceType === 'MATCHING') {
+    } else if (je.sourceType === JournalEntrySourceType.MATCHING) {
       form.disable();
       form.controls.konto.enable();
     }

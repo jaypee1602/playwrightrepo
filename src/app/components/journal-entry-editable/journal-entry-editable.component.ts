@@ -55,7 +55,7 @@ export class JournalEntryEditableComponent implements OnInit {
   disabled: boolean;
 
   @Input()
-  journalEntrySourceType: JournalEntrySourceType = 'UPV';
+  journalEntrySourceType: JournalEntrySourceType = JournalEntrySourceType.UPV;
 
   @Input()
   scheduled = false;
