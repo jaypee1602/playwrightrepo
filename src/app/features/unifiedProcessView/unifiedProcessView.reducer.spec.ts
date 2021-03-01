@@ -20,8 +20,7 @@ describe('unifiedProcessView Reducer', () => {
 
   const id = 1;
   const entryId = 1;
-  const infoUnitsIds = [1, 2];
-  const journalEntries = generateMockJournalEntries('UPV');
+  const journalEntries = generateMockJournalEntries();
 
   const infoUnitId = 1;
   const commentId = 1;

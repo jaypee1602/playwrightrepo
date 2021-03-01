@@ -7,12 +7,12 @@ import {
   deleteJournalEntrySuccess,
   getJournalEntriesByRefObjectError
 } from './accounting.actions';
-import {generateMockJournalEntries, generateMockJournalEntry} from '@app/core/models/journalEntry.model';
+import {generateMockJournalEntries, generateMockJournalEntry, JournalEntrySourceType} from '@app/core/models';
 
 describe('ManualBooking Reducer', () => {
 
-  const entry = generateMockJournalEntry('MANUAL_BOOKING');
-  const journalEntries = generateMockJournalEntries('MANUAL_BOOKING');
+  const entry = generateMockJournalEntry(JournalEntrySourceType.MANUAL_BOOKING);
+  const journalEntries = generateMockJournalEntries(JournalEntrySourceType.MANUAL_BOOKING);
   const refObjectId = 1;
   const error = new Error();
 

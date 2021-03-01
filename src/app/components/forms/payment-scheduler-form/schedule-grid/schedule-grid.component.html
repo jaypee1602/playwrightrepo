@@ -99,7 +99,7 @@
           </div>
 
           <do-journal-entry-editable
-            journalEntrySourceType="UPV_SCHEDULED_PAYMENTS"
+            [journalEntrySourceType]="journalEntrySourceType.UPV_SCHEDULED_PAYMENTS"
             [isRefObjectTypePerson]="isRefObjectTypePerson"
             [journalEntry]="entry?.journalEntries[0]"
             [accounts]="accounts"

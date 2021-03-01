@@ -401,7 +401,7 @@ export class FormService {
       currency,
       debitPositions,
       creditPositions,
-      sourceType: 'MANUAL_BOOKING'
+      sourceType: JournalEntrySourceType.MANUAL_BOOKING
     } as JournalEntry;
   }
 

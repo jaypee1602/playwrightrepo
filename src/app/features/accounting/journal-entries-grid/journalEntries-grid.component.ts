@@ -3,7 +3,7 @@ import {Dictionary} from '@ngrx/entity';
 import {take} from 'rxjs/operators';
 import {MatTableDataSource} from '@angular/material';
 import {UserService} from '@app/core/services/user.service';
-import {Account, DateTypes, JournalEntryStatus, JournalEntry} from '@app/core/models';
+import {Account, DateTypes, JournalEntryStatus, JournalEntry, JournalEntrySourceType} from '@app/core/models';
 
 @Component({
   selector: 'do-journal-entries-grid',
@@ -15,6 +15,7 @@ export class JournalEntriesGridComponent implements OnInit {
   dataSource: any;
   displayedColumns: string[];
   journalEntryStatus = JournalEntryStatus;
+  journalEntrySourceType = JournalEntrySourceType;
   creatorNames: Dictionary<string> = {};
 
   @Input() isLoading = false;

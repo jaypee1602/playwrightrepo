@@ -19,6 +19,7 @@ import {
   StatusChanges,
   RefObject,
   NodeTypeIds,
+  JournalEntrySourceType,
 } from '@app/core/models';
 import hash from 'hash-it';
 import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
@@ -421,7 +422,7 @@ export class InfoUnitFormComponent implements OnInit {
   private getJournalEntriesFormData(source) {
     const partner = this.formGroup150.get('partner').value;
     return {
-      value: this.formService.getAccountingData(source, partner, 'UPV'),
+      value: this.formService.getAccountingData(source, partner, JournalEntrySourceType.UPV),
       isFormChanged: this.formGroup200.touched,
     };
   }

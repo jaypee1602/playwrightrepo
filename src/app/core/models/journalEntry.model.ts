@@ -1,6 +1,12 @@
 import {Position} from './position.model';
 
-export type JournalEntrySourceType = 'MANUAL_BOOKING' | 'UPV' | 'UPV_SCHEDULED_PAYMENTS' | 'MATCHING' | 'IMPORT';
+export enum JournalEntrySourceType {
+  MANUAL_BOOKING = 'MANUAL_BOOKING',
+  UPV = 'UPV',
+  UPV_SCHEDULED_PAYMENTS = 'UPV_SCHEDULED_PAYMENTS',
+  MATCHING = 'MATCHING',
+  IMPORT = 'IMPORT',
+}
 
 export interface JournalEntryAccounting {
   currency?: string;
@@ -51,7 +57,7 @@ export enum DateTypes {
   documentDate = 'documentDate',
 }
 
-export function generateMockJournalEntry(sourceType: JournalEntrySourceType = 'UPV'): JournalEntry {
+export function generateMockJournalEntry(sourceType: JournalEntrySourceType = JournalEntrySourceType.UPV): JournalEntry {
   return {
     id: 275,
     uuid: 'c82d471e-0bca-4afd-b406-785e23645abc',
@@ -104,7 +110,7 @@ export function generateMockJournalEntry(sourceType: JournalEntrySourceType = 'U
   };
 }
 
-export function generateMockJournalEntries(sourceType: JournalEntrySourceType = 'UPV'): JournalEntry[] {
+export function generateMockJournalEntries(sourceType: JournalEntrySourceType = JournalEntrySourceType.UPV): JournalEntry[] {
   return [
     {
       id: 275,
