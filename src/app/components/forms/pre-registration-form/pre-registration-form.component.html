@@ -5,7 +5,7 @@
         (onSelectRefObject)="selectRefObject($event)"
         [selectedId]="formGroup.controls.refObjectId.value || refObjectIdFromAccount"
         [formGroup]="formGroup"
-        [disabled]="status >= 500"
+        [disabled]="status >= infoUnitStatus.PAYMENT_APPROVED"
       ></do-ref-object-select-container>
     </div>
     <div class="col-sm-6">

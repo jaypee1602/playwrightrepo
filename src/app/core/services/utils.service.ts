@@ -2,7 +2,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { Observable, from } from 'rxjs';
 import {Injectable} from '@angular/core';
 import moment, { Moment } from 'moment';
-import {CallbackData, Categories} from '@app/core/models';
+import {CallbackData, Categories, InfoUnitStatus} from '@app/core/models';
+import {LESS_PAID_STATUS_ID} from '@app/constants';
 import { saveAs } from 'file-saver';
 
 @Injectable({
@@ -285,14 +286,15 @@ export class UtilsService {
 
   filterByStatus(infoUnit, filterStatuses) {
     const infoUnitStatus = infoUnit.status;
-    if (infoUnitStatus === 50 && !(infoUnit.category && infoUnit.refObjectId)) {
-      return filterStatuses.includes(50);
-    } else if ((infoUnitStatus > 50 && infoUnitStatus <= 150) || (infoUnitStatus === 50 && infoUnit.category && infoUnit.refObjectId)) {
-      return filterStatuses.includes(150);
-    } else if (infoUnitStatus > 200 && infoUnitStatus < 600) {
-      return filterStatuses.includes(599);
-    } else if (infoUnitStatus >= 600) {
-      return filterStatuses.includes(600);
+    if (infoUnitStatus === InfoUnitStatus.UPLOADED && !(infoUnit.category && infoUnit.refObjectId)) {
+      return filterStatuses.includes(InfoUnitStatus.UPLOADED);
+    } else if ((infoUnitStatus > InfoUnitStatus.UPLOADED && infoUnitStatus <= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) ||
+        (infoUnitStatus === InfoUnitStatus.UPLOADED && infoUnit.category && infoUnit.refObjectId)) {
+      return filterStatuses.includes(InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER);
+    } else if (infoUnitStatus > InfoUnitStatus.ASCERTAINED && infoUnitStatus < InfoUnitStatus.PAID) {
+      return filterStatuses.includes(LESS_PAID_STATUS_ID);
+    } else if (infoUnitStatus >= InfoUnitStatus.PAID) {
+      return filterStatuses.includes(InfoUnitStatus.PAID);
     } else {
       return filterStatuses.includes(infoUnitStatus);
     }
@@ -383,13 +385,13 @@ export class UtilsService {
 
   getStatusType(status) {
     switch (true) {
-      case status <= 150:
+      case status <= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER:
         return '01';
-      case status <= 200:
+      case status <= InfoUnitStatus.ASCERTAINED:
         return '02';
-      case status < 600:
+      case status < InfoUnitStatus.PAID:
         return '03';
-      case status >= 600:
+      case status >= InfoUnitStatus.PAID:
         return '04';
       default:
         return '';

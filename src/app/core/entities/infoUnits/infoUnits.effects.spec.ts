@@ -3,7 +3,7 @@ import {Observable, of} from 'rxjs';
 import {async, TestBed} from '@angular/core/testing';
 import {provideMockActions} from '@ngrx/effects/testing';
 import {InfoUnitsEffects, InfoUnitStatusBumped} from '@app/core/entities/infoUnits';
-import {InformationUnit, generateMockInfoUnit} from '@app/core/models/informationUnit.model';
+import {InformationUnit, generateMockInfoUnit, InfoUnitStatus} from '@app/core/models';
 import {cold} from 'jest-marbles';
 
 describe('InfoUnitsEffects', () => {
@@ -89,18 +89,18 @@ describe('InfoUnitsEffects', () => {
   });
 
   describe('isStatusHigherThanAllowedToUser', () => {
-    it('should return false if infoUnit.status !== 200', async( () => {
-      effects.isStatusHigherThanAllowedToUser = jest.fn(iu => iu.status === 200);
+    it('should return false if infoUnit.status !== ASCERTAINED', async( () => {
+      effects.isStatusHigherThanAllowedToUser = jest.fn(iu => iu.status === InfoUnitStatus.ASCERTAINED);
 
-      infoUnit.status = 100;
+      infoUnit.status = InfoUnitStatus.PRE_ASCERTAINED;
 
       expect(effects.isStatusHigherThanAllowedToUser(infoUnit)).toBe(false);
     }));
 
-    it('should return true if infoUnit.status === 200', async( () => {
-      effects.isStatusHigherThanAllowedToUser = jest.fn(iu => iu.status === 200);
+    it('should return true if infoUnit.status === ASCERTAINED', async( () => {
+      effects.isStatusHigherThanAllowedToUser = jest.fn(iu => iu.status === InfoUnitStatus.ASCERTAINED);
 
-      infoUnit.status = 200;
+      infoUnit.status = InfoUnitStatus.ASCERTAINED;
 
       expect(effects.isStatusHigherThanAllowedToUser(infoUnit)).toBe(true);
     }));

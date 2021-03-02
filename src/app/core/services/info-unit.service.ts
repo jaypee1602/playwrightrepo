@@ -7,7 +7,7 @@ import {InfoUnitsActions} from '@app/core/entities/infoUnits';
 import * as unifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import { zip, from } from 'rxjs';
 import {EntityActions} from '@app/core/entities';
-import {Categories, JournalEntryStatus, PartnerType} from '@app/core/models';
+import {Categories, JournalEntryStatus, PartnerType, InfoUnitStatus} from '@app/core/models';
 import {PartnersActions} from '@app/core/entities/partners';
 
 @Injectable({
@@ -45,7 +45,8 @@ export class InfoUnitService {
     const { clearJournalEntries } = settings;
     const partnerId = partner && partner.id;
 
-    if (status >= 200 && ((journalEntries.isFormChanged && (infoUnit.refObjectId === journalEntries.value[0].refObjectId)) ||
+    if (status >= InfoUnitStatus.ASCERTAINED &&
+      ((journalEntries.isFormChanged && (infoUnit.refObjectId === journalEntries.value[0].refObjectId)) ||
       (infoUnit.refObjectId !== (journalEntries.value[0] && journalEntries.value[0].refObjectId)))) {
 
       // filter invalid positions and exported journal entries
@@ -71,7 +72,7 @@ export class InfoUnitService {
                 concatMap(() => this.save({
                   ...infoUnit,
                   partnerId,
-                  status: clearJournalEntries ? Math.min(150, status) : status
+                  status: clearJournalEntries ? Math.min(InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER, status) : status
                 })
               )
             )

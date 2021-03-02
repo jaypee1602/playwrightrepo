@@ -1,5 +1,4 @@
-import { LineItem } from './lineItem.model';
-import {FileData, Accounting, PaymentSchedule, PaymentExecuted, TxInfoUnitMatchings, PaymentAccountType} from '@app/core/models';
+import {FileData, Accounting, PaymentSchedule, PaymentExecuted, TxInfoUnitMatchings, PaymentAccountType, LineItem} from '@app/core/models';
 
 export interface InformationUnit {
   id: number;
@@ -19,7 +18,7 @@ export interface InformationUnit {
   paused: boolean;
   invoiceNumber: string;
   partnerId: number;
-  lineItems?: LineItem[]
+  lineItems?: LineItem[];
   txInfoUnitMatchings: TxInfoUnitMatchings[];
   paymentAccountId: number;
   paymentAccountType?: PaymentAccountType;
@@ -50,10 +49,24 @@ export interface StatusChanges {
   informationUnitId: number;
 }
 
-export enum MatchingStatus {
+export enum InfoUnitMatchingStatus {
   'TO_BE_MATCHED' = 650,
   'PARTIALLY_MATCHED' = 660,
   'MATCHED' = 675,
+}
+
+export enum InfoUnitStatus {
+  'CREATED' = 0,
+  'UPLOADED' = 50,
+  'PRE_ASCERTAINED' = 100,
+  'PRE_ASCERTAINED_HAS_PARTNER' = 150,
+  'ASCERTAINED' = 200,
+  'ASCERTAINMENT_VALIDATED' = 300,
+  'SERVICE_VALIDATED' = 400,
+  'PAYMENT_APPROVED' = 500,
+  'PAID' = 600,
+  'REVIEWED' = 700,
+  'EXPORTED' = 800
 }
 
 export function generateMockInfoUnits(): InformationUnit[] {

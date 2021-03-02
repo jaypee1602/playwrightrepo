@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
-import {PartnerType, InformationUnit} from '@app/core/models';
+import {PartnerType, InformationUnit, InfoUnitStatus} from '@app/core/models';
 import {Subject} from 'rxjs';
 import {MatSort, MatTableDataSource} from '@angular/material';
 import {UtilsService} from '@app/core/services';
@@ -21,6 +21,7 @@ export class DocumentsGridComponent implements OnInit {
   partnerType = PartnerType;
   openChanges: Subject<any> = new Subject();
   filterNames = FilterNames;
+  status = InfoUnitStatus;
   routesList = routesList;
 
   filterValues = {

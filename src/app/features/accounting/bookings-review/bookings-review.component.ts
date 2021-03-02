@@ -24,7 +24,7 @@ import {EditJournalEntryDialogComponent} from '@app/features/accounting/edit-jou
 import * as actions from '@app/features/accounting/accounting.actions';
 import {InfoUnitService, NotificationService} from '@app/core/services';
 import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import {JournalEntry, JournalEntryStatus, DateTypes, InformationUnit, JournalEntrySourceType} from '@app/core/models';
+import {JournalEntry, JournalEntryStatus, DateTypes, InformationUnit, JournalEntrySourceType, InfoUnitStatus} from '@app/core/models';
 import {DATE_FORMATS_NO_DAYS, FilterNames} from '@app/constants';
 
 @UntilDestroy()
@@ -77,7 +77,7 @@ export class BookingsReviewComponent implements OnInit {
         this.journalEntries = [...journalEntries].filter(journalEntry => {
           const infoUnit = this.infoUnits.find(item => item.id === journalEntry.informationUnitId);
           return journalEntry.sourceType !== JournalEntrySourceType.UPV ||
-            journalEntry.sourceType === JournalEntrySourceType.UPV && infoUnit && infoUnit.status >= 500;
+            journalEntry.sourceType === JournalEntrySourceType.UPV && infoUnit && infoUnit.status >= InfoUnitStatus.PAYMENT_APPROVED;
         });
         this.groupJournalEntries(this.journalEntries, DateTypes.serviceDateEnd);
       });

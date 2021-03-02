@@ -1,6 +1,6 @@
 import {Component, Inject, OnInit} from '@angular/core';
 import {MAT_DIALOG_DATA} from '@angular/material/dialog';
-import {CostCenter, InformationUnit, Partner, JournalEntry} from '@app/core/models';
+import {CostCenter, InformationUnit, Partner, JournalEntry, InfoUnitStatus} from '@app/core/models';
 import {Observable} from 'rxjs';
 
 declare interface DialogData {
@@ -25,6 +25,7 @@ export class SummaryDialogComponent implements OnInit {
   partner: Partner;
   journalEntries = [];
   accounts$: Observable<Account[]>;
+  status = InfoUnitStatus;
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public dialogData: DialogData

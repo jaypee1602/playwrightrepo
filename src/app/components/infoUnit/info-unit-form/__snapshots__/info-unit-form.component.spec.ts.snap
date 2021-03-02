@@ -41,6 +41,7 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   previousFormsValueByForm={[Function Array]}
   processingUsers={[Function Array]}
   refObjectService={[Function RefObjectService]}
+  status={[Function Object]}
   statusChange300="null"
   statusChange400="null"
   userService={[Function UserService]}

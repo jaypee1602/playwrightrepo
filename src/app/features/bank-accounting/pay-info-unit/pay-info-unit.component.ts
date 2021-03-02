@@ -12,7 +12,7 @@ import {
   getInfoUnitsIsLoading
 } from '@app/core/entities';
 import * as actions from '../bank-accounting.actions';
-import {InformationUnit, PaymentAccount, RefObject, RightsToStatus} from '@app/core/models';
+import {InformationUnit, PaymentAccount, RefObject, InfoUnitStatus} from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -44,8 +44,8 @@ export class PayInfoUnitComponent implements OnInit {
     private storeService: StoreService,
   ) {
     this.informationUnits$ = this.store.select(getInfoUnitsByStatusRange, {
-      min: RightsToStatus.INFO_UNIT_APPROVE_PAYMENT,
-      max: RightsToStatus.INFO_UNIT_PAY
+      min: InfoUnitStatus.PAYMENT_APPROVED,
+      max: InfoUnitStatus.PAID
     });
     this.store.select(getPaymentsAll)
       .pipe(untilDestroyed(this))
