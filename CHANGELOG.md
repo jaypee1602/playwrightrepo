@@ -1,3 +1,29 @@
+## v0.7.6
+
+- Refactored `bankAccounts` api calls, added disabling for `bankAccounts` ‘edit’ button
+- Fixed double transactions loading when navigate to the transactions page
+- Show `infoUnit` amount on the matching page
+- Fixed localization category name displaying
+- Added sorting for booking accounts and accounts categories
+- Displayed bank account alias name on the paying page
+- Handle missing client/consultant numbers in the refObject on export
+- Fixed highlighting and selections for all tables with selection
+- Disable bank accounts from select when accounts is not activated with tooltip explanation
+- Added closing ‘task-notifications’ on outside click
+- Fixed displaying ‘A partner exists’ error when create partner in the UPV
+- Fixed possibility to edit `infoUnit` with status >= 500 on the ‘UPV’ page
+- Fixed subCategory clearing
+- Refactored getting `infoUnit`s without statuses restriction
+- Refactored services importing
+- Fixed creating additional requests when fast double click on a save/proceed button
+- Filter JE on the ‘booking review’ and ‘export’ pages and refactored JE list on the ‘booking review’ page
+- Error state support and highlight for the number-input and account-selector components
+- `journalEntries` were made editable at the 'booking review' page
+- i18n support was added for pagination component
+- Scheduled payments component was re-worked
+
+
+
 ## v0.7.5
 
 - Refactored paid displaying
@@ -7,7 +33,7 @@
 - Fixed transaction console error
 - Fixed some typos
 - Replaced white space for ibans
-- Implemented contract infoUnits
+- Implemented contract `infoUnits`
 - Added possibility to clear `preliminaryVatReturnDate` if this field is not mandatory
 - Added journalEntries pre-fill by OCR lines
 - Export journal entries page implementation changed to multiple tables view
