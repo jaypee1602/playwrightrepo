@@ -45,8 +45,8 @@ describe('JournalEntriesEffects', () => {
       ],
     });
 
-    apiService = TestBed.get(ApiService);
-    effects = TestBed.get(JournalEntriesEffects);
+    apiService = TestBed.inject(ApiService);
+    effects = TestBed.inject(JournalEntriesEffects);
   });
 
   describe('loadJournalEntries', () => {

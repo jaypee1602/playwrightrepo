@@ -49,13 +49,11 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatMenuModule } from '@angular/material/menu';
 import { LayoutModule } from '@angular/cdk/layout';
-import {
-  MatExpansionModule,
-  MatChipsModule,
-  MatIconModule,
-  MatCheckboxModule,
-  MatDialogModule
-} from '@angular/material';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatIconModule } from '@angular/material/icon';
 
 // deps for tests
 import {StoreModule} from '@ngrx/store';
@@ -136,7 +134,7 @@ export class SharedModule {
   declarations: [],
   imports: [
     ...MODULES_TO_EXPORT,
-    RouterModule.forRoot([]),
+    RouterModule.forRoot([], { relativeLinkResolution: 'legacy' }),
     TranslateModule.forRoot(),
     StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
     BrowserAnimationsModule,

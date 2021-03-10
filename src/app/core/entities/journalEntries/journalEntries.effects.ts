@@ -38,7 +38,7 @@ export class JournalEntriesEffects {
       const monthName = this.languageService.getMonthByNumber(parseInt(monthString, 10));
       return this.utilsService.saveStringAsFile(csv, `${monthName}_${journalEntryContainer.index}.csv`)
         .pipe(
-          map(data => JournalEntriesActions.SaveExportContainerCsvSuccess({})),
+          map(data => JournalEntriesActions.SaveExportContainerCsvSuccess()),
           catchError(error => of(JournalEntriesActions.SaveExportContainerCsvFail({error})))
         );
     })

@@ -1,6 +1,6 @@
 import { Account, Position } from '@app/core/models';
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
-import { MatTableDataSource } from '@angular/material';
+import { MatTableDataSource } from '@angular/material/table';
 import { isEqual } from 'lodash';
 
 @Component({
@@ -15,7 +15,7 @@ export class JournalEntryPositionsListComponent implements OnInit {
   filteredAccounts: Account[];
   private positionsList: Position[];
 
-  @Input() accounts: Account[];
+  @Input() accounts: Account[] = [];
   @Input() currency: string;
 
   @Input() set positions(positions: Position[]) {

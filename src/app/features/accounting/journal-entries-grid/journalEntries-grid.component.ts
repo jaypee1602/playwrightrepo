@@ -1,7 +1,7 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {Dictionary} from '@ngrx/entity';
 import {take} from 'rxjs/operators';
-import {MatTableDataSource} from '@angular/material';
+import {MatTableDataSource} from '@angular/material/table';
 import {UserService} from '@app/core/services/user.service';
 import {Account, DateTypes, JournalEntryStatus, JournalEntry, JournalEntrySourceType} from '@app/core/models';
 
@@ -42,13 +42,10 @@ export class JournalEntriesGridComponent implements OnInit {
   }
 
   @Input() set filter(filterValue) {
-    if (filterValue && (filterValue.fromDate || filterValue.toDate || filterValue.statusId)) {
-      this.dataSource.filter = filterValue;
-    } else {
-      if (this.dataSource) {
-        this.dataSource.filter = '';
-      }
+    if (!this.dataSource) {
+      return;
     }
+    this.dataSource.filter = filterValue && (filterValue.fromDate || filterValue.toDate || filterValue.statusId) ? filterValue : '';
   }
 
   @Input() accountsList: Account[];

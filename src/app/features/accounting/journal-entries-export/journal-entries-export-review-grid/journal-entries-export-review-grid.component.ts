@@ -2,7 +2,7 @@ import { LanguageService } from '@app/shared/services/language/language.service'
 import { ViewModes } from './../@types/journal-entries-export.model';
 import { Router, ActivatedRoute } from '@angular/router';
 import {Component, Input, OnInit} from '@angular/core';
-import {MatTableDataSource} from '@angular/material';
+import { MatTableDataSource } from '@angular/material/table';
 import { ExportReport } from '../@types/journal-entries-export.model';
 
 declare interface ExportReportAugmented extends ExportReport {

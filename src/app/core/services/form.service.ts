@@ -214,21 +214,21 @@ export class FormService {
 
     journalEntries.forEach((item, i) => {
       linesFormArray.push(this.getPaymentPosition(schedulerMode));
-      item.debitPositions = item.debitPositions || [{}];
-      item.creditPositions = item.creditPositions || [{}];
+      const debitPositions = item.debitPositions || [{}];
+      const creditPositions = item.creditPositions || [{}];
       const target = {
         id: item.id,
-        konto: item.debitPositions[0].bookingAccountId,
-        netto: item.debitPositions[0].amount,
-        betrag: item.creditPositions[0].amount,
+        konto: debitPositions[0].bookingAccountId,
+        netto: debitPositions[0].amount,
+        betrag: creditPositions[0].amount,
         costCenter1Id: item.costCenter1Id,
         costCenter2Id: item.costCenter2Id,
         preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(item.preliminaryVatReturnDate),
-        taxBookingAccountId: item.debitPositions[1] && item.debitPositions[1].bookingAccountId,
-        ust: item.debitPositions[1] && item.debitPositions[1].amount,
+        taxBookingAccountId: debitPositions[1] && debitPositions[1].bookingAccountId,
+        ust: debitPositions[1] && debitPositions[1].amount,
         currency: item.currency,
-        bookingNote1: item.creditPositions[0].bookingNote1,
-        bookingNote2: item.creditPositions[0].bookingNote2,
+        bookingNote1: creditPositions[0].bookingNote1,
+        bookingNote2: creditPositions[0].bookingNote2,
         serviceDateStart: item.serviceDateStart,
         serviceDateEnd: item.serviceDateEnd,
         status: item.status
@@ -445,7 +445,8 @@ export class FormService {
   checkUstAmountState(linesFormArray, item, i) {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => {
-      if (item.debitPositions[1] && item.debitPositions[1].bookingAccountId && item.status !== JournalEntryStatus.EXPORTED) {
+      const debitPositions = item.debitPositions || [];
+      if (debitPositions[1] && debitPositions[1].bookingAccountId && item.status !== JournalEntryStatus.EXPORTED) {
         linesFormArray.at(i).get('ust').enable();
       } else {
         linesFormArray.at(i).get('ust').disable();

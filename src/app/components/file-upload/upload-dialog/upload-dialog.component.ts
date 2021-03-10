@@ -20,7 +20,7 @@ export class UploadDialogComponent implements OnInit {
   paymentAccountType: PaymentAccountType;
 
   @Output() afterUpload = new EventEmitter<any>();
-  @ViewChild('fileInput', {static: false}) fileInputRef: ElementRef;
+  @ViewChild('fileInput') fileInputRef: ElementRef;
 
   constructor(private apiService: ApiService) {
   }

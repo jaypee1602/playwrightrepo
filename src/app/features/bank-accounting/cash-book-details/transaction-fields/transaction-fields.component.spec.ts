@@ -1,7 +1,6 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {TransactionFieldsComponent} from './transaction-fields.component';
-import {MatDatepickerModule} from '@angular/material';
 import {NumberInputModule} from '@app/components/number-input/number-input.module';
 import { SharedTestModule } from '@app/shared/shared.module';
 
@@ -9,7 +8,7 @@ describe('TransactionFieldsComponent', () => {
   let component: TransactionFieldsComponent;
   let fixture: ComponentFixture<TransactionFieldsComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [TransactionFieldsComponent],
       imports: [

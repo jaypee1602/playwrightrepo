@@ -7,7 +7,7 @@ import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {inject} from '@angular/core/testing';
 import {By} from '@angular/platform-browser';
 import {Account} from '@app/core/models';
-import { MatAutocompleteModule } from '@angular/material';
+import {MatAutocompleteModule} from '@angular/material/autocomplete';
 
 describe('AccountsSelectComponent', () => {
   const createComponent = createComponentFactory({

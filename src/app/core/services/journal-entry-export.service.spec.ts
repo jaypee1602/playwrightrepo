@@ -20,7 +20,7 @@ describe('Service: JournalEntryExport', () => {
   });
 
   it('should be created', () => {
-    const service: JournalEntryExportService = TestBed.get(JournalEntryExportService);
+    const service: JournalEntryExportService = TestBed.inject(JournalEntryExportService);
     expect(service).toBeTruthy();
   });
 });

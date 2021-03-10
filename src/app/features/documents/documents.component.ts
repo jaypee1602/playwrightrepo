@@ -3,7 +3,7 @@ import {Component, OnInit} from '@angular/core';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable} from 'rxjs';
-import {MatDialog} from '@angular/material';
+import {MatDialog} from '@angular/material/dialog';
 import {
   EntityActions,
   getBookingAccounts,
@@ -78,7 +78,7 @@ export class DocumentsComponent implements OnInit {
       for (let i = 0; i < categories.length; i++) {
         counts[categories[i]] = 1 + (counts[categories[i]] || 0);
       }
-      this.categories.forEach((item: any) => item.count = counts[item.name]);
+      this.categories = this.categories.map((item: any) => ({...item, count: counts[item.name]}));
     } else {
       this.categories.forEach((item: any) => delete item.count);
     }

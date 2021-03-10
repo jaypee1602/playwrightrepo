@@ -405,7 +405,7 @@ export class UtilsService {
   }
 
   sortCategoryAccounts(arr) {
-    arr.sort((a, b) => a.position - b.position);
+    [...arr].sort((a, b) => a.position - b.position);
     for (const item of arr) {
       if (item.children && item.children.length) {
         this.sortCategoryAccounts(item.children);

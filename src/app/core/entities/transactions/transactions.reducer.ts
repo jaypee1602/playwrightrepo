@@ -18,7 +18,7 @@ const reducer = createReducer(
   initialState,
   on(TransactionsActions.TransactionsLoad, state => ({...state, isLoading: true})),
   on(TransactionsActions.TransactionsLoadSuccess, (state, {transactions, paging}) =>
-    adapter.addAll(transactions, {...state, isLoading: false, paging})
+    adapter.setAll(transactions, {...state, isLoading: false, paging})
   ),
   on(TransactionsActions.TransactionsLoadFail, state => ({...state, isLoading: false}))
 );

@@ -14,7 +14,7 @@ describe('InfoUnitService', () => {
   }));
 
   it('should be created', () => {
-    const service: InfoUnitService = TestBed.get(InfoUnitService);
+    const service: InfoUnitService = TestBed.inject(InfoUnitService);
     expect(service).toBeTruthy();
   });
 });

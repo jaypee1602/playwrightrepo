@@ -12,7 +12,7 @@ describe('InfoUnitPermissionsService', () => {
   }));
 
   it('should be created', () => {
-    const service: InfoUnitPermissionsService = TestBed.get(InfoUnitPermissionsService);
+    const service: InfoUnitPermissionsService = TestBed.inject(InfoUnitPermissionsService);
     expect(service).toBeTruthy();
   });
 });

@@ -1,6 +1,9 @@
 import { GenericTypeAheadSelectComponent } from './type-ahead-select.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { MatProgressSpinnerModule, MatSelectModule, MatAutocompleteModule, MatInputModule } from '@angular/material';
+import { MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { MatInputModule } from '@angular/material/input';
 import {ReactiveFormsModule, FormsModule, FormGroup, FormControl} from '@angular/forms';
 import {By} from '@angular/platform-browser';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';

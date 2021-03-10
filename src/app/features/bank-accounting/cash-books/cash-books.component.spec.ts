@@ -1,7 +1,7 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {CashBooksComponent} from './cash-books.component';
-import {MatDialogModule} from '@angular/material';
+import {MatDialogModule} from '@angular/material/dialog';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {CashBookFieldsComponent} from './cash-book-fields/cash-book-fields.component';

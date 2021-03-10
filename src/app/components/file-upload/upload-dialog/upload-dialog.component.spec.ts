@@ -2,7 +2,7 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import {UploadDialogComponent} from './upload-dialog.component';
 import {CategoriesSelectModule} from '@app/components/categories-select/categories-select.module';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
-import { MatDialogModule } from '@angular/material';
+import {MatDialogModule} from '@angular/material/dialog';
 import {HttpClientModule} from '@angular/common/http';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';

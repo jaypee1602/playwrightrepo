@@ -34,15 +34,15 @@ const routes: Routes = [
       },
       {
         path: routesList.settings,
-        loadChildren: './features/settings/settings.module#SettingsModule'
+        loadChildren: () => import('./features/settings/settings.module').then(m => m.SettingsModule)
       },
       {
         path: routesList.accounting,
-        loadChildren: './features/accounting/accounting.module#AccountingModule'
+        loadChildren: () => import('./features/accounting/accounting.module').then(m => m.AccountingModule)
       },
       {
         path: routesList.bankAccounting,
-        loadChildren: './features/bank-accounting/bank-accounting.module#BankAccountingModule'
+        loadChildren: () => import('./features/bank-accounting/bank-accounting.module').then(m => m.BankAccountingModule)
       }
     ]
   },
@@ -54,7 +54,7 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, { relativeLinkResolution: 'legacy' })],
   providers: [
     {
       provide: 'canDeactivateUPV',

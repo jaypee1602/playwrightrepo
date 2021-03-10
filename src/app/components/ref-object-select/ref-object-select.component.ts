@@ -1,7 +1,7 @@
 import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ViewChild} from '@angular/core';
 import {FormGroup} from '@angular/forms';
 import {Subject} from 'rxjs';
-import {FloatLabelType} from '@angular/material';
+import {FloatLabelType} from '@angular/material/form-field';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 import Debounce from 'debounce-decorator';
 import {RefObject} from '@app/core/models';
@@ -58,7 +58,7 @@ export class RefObjectSelectComponent implements OnInit, OnChanges {
 
   @Output() onSelectRefObject = new EventEmitter<RefObject | RefObject[]>();
 
-  @ViewChild('select', {static: false}) select;
+  @ViewChild('select') select;
 
 
   constructor() {

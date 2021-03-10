@@ -1,7 +1,8 @@
-import { MatDialogModule, MatSnackBarModule } from '@angular/material';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { TranslateModule } from '@ngx-translate/core';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { ManualBookingComponent } from './manualBooking.component';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
@@ -16,7 +17,7 @@ describe('ManualBookingComponent', () => {
   let component: ManualBookingComponent;
   let fixture: ComponentFixture<ManualBookingComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [
         ManualBookingComponent,

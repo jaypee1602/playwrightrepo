@@ -137,7 +137,7 @@ export class BuhaReviewComponent implements OnInit {
         .pipe(untilDestroyed(this))
         .pipe(filter(x => !!x))
         .subscribe(data => {
-          data.sort((a, b) => a.accountNumber - b.accountNumber);
+          [...data].sort((a, b) => a.accountNumber - b.accountNumber);
           this.accountTotals[refObjectId] = data.map((total) => ({ ...total, displayName: total.accountName}));
         });
     }

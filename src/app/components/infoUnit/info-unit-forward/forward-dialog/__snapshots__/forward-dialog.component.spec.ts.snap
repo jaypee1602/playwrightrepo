@@ -3,7 +3,7 @@
 exports[`ForwardDialogComponent should match snapshot 1`] = `
 <do-forward-dialog
   commentText=""
-  onSaveClick={[Function EventEmitter]}
+  onSaveClick={[Function EventEmitter_]}
   processingUserIds={[Function Array]}
   selectedProcessingUserIds="null"
 >
@@ -47,32 +47,34 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                 class="mat-form-field-infix"
               >
                 <mat-select
+                  aria-autocomplete="none"
                   aria-disabled="true"
+                  aria-expanded="false"
+                  aria-haspopup="true"
                   aria-invalid="false"
-                  aria-labelledby="mat-form-field-label-5"
-                  aria-multiselectable="true"
+                  aria-labelledby="mat-form-field-label-5 mat-select-value-3"
                   aria-required="false"
-                  class="mat-select ng-tns-c7-1 mat-select-disabled mat-select-empty ng-star-inserted"
-                  id="mat-select-1"
+                  class="mat-select ng-tns-c7-1 mat-select-disabled mat-select-empty mat-select-multiple ng-star-inserted"
+                  id="mat-select-2"
                   ng-reflect-disabled="true"
                   ng-reflect-multiple="true"
-                  role="listbox"
+                  role="combobox"
                   tabindex="-1"
                 >
                   <div
-                    aria-hidden="true"
                     cdk-overlay-origin=""
                     class="mat-select-trigger"
                   >
                     <div
                       class="mat-select-value"
+                      id="mat-select-value-3"
                       ng-reflect-ng-switch="true"
                     >
                       
                       <span
-                        class="mat-select-placeholder ng-tns-c7-1 ng-star-inserted"
+                        class="mat-select-placeholder mat-select-min-line ng-tns-c7-1 ng-star-inserted"
                       >
-                         
+                        
                       </span>
                       
                     </div>
@@ -117,9 +119,9 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                 >
                   
                   <label
-                    aria-owns="mat-select-1"
+                    aria-owns="mat-select-2"
                     class="mat-form-field-label ng-tns-c6-0 mat-empty mat-form-field-empty ng-star-inserted"
-                    for="mat-select-1"
+                    for="mat-select-2"
                     id="mat-form-field-label-5"
                     ng-reflect-disabled="true"
                     ng-reflect-ng-switch="true"
@@ -189,7 +191,7 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                 cdkautosizemaxrows="5"
                 cdkautosizeminrows="1"
                 cdktextareaautosize=""
-                class="cdk-textarea-autosize mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-untouched ng-pristine ng-valid"
+                class="cdk-textarea-autosize mat-input-element mat-form-field-autofill-control ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
                 id="mat-input-1"
                 matinput=""
                 ng-reflect-enabled=""
@@ -258,7 +260,7 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
     mat-dialog-actions=""
   >
     <button
-      class="mat-raised-button mat-button-base"
+      class="mat-focus-indicator mat-raised-button mat-button-base"
       mat-dialog-close=""
       mat-raised-button=""
       ng-reflect-dialog-result=""
@@ -274,19 +276,19 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
           actions.cancel
         </span>
       </span>
-      <div
+      <span
         class="mat-button-ripple mat-ripple"
         matripple=""
         ng-reflect-centered="false"
         ng-reflect-disabled="false"
         ng-reflect-trigger="[object HTMLButtonElement]"
       />
-      <div
+      <span
         class="mat-button-focus-overlay"
       />
     </button>
     <button
-      class="save-btn mat-raised-button mat-button-base mat-primary"
+      class="save-btn mat-focus-indicator mat-raised-button mat-button-base mat-primary"
       color="primary"
       mat-raised-button=""
       ng-reflect-color="primary"
@@ -301,14 +303,14 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
           infoUnit.forward
         </span>
       </span>
-      <div
+      <span
         class="mat-button-ripple mat-ripple"
         matripple=""
         ng-reflect-centered="false"
         ng-reflect-disabled="false"
         ng-reflect-trigger="[object HTMLButtonElement]"
       />
-      <div
+      <span
         class="mat-button-focus-overlay"
       />
     </button>

@@ -41,8 +41,8 @@ describe('PartnersEffects', () => {
       ],
     });
 
-    apiService = TestBed.get(ApiService);
-    effects = TestBed.get(PartnersEffects);
+    apiService = TestBed.inject(ApiService);
+    effects = TestBed.inject(PartnersEffects);
   });
 
   describe('loadPartners', () => {

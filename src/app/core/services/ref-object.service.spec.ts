@@ -15,7 +15,7 @@ describe('Service: RefObject', () => {
   }));
 
   it('should be created', () => {
-    const service: RefObjectService = TestBed.get(RefObjectService);
+    const service: RefObjectService = TestBed.inject(RefObjectService);
     expect(service).toBeTruthy();
   });
 });

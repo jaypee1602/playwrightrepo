@@ -1,5 +1,5 @@
 import {Component, Input, OnInit} from '@angular/core';
-import {MatDialog} from '@angular/material';
+import {MatDialog} from '@angular/material/dialog';
 import {PauseDialogComponent} from './pause-dialog/pause-dialog.component';
 import {InfoUnitService, NotificationService} from '@app/core/services';
 import {Store} from '@ngrx/store';

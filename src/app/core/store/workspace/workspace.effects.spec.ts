@@ -29,8 +29,8 @@ describe('WorkspaceEffects', () => {
       ],
     });
 
-    apiService = TestBed.get(ApiService);
-    effects = TestBed.get(WorkspaceEffects);
+    apiService = TestBed.inject(ApiService);
+    effects = TestBed.inject(WorkspaceEffects);
   });
 
   it('should be created', () => {

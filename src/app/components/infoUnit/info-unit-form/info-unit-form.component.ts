@@ -2,7 +2,7 @@ import {Component, OnInit, Input, Output, EventEmitter, ViewChild} from '@angula
 import Debounce from 'debounce-decorator';
 import {debounce} from 'debounce-decorator';
 import {tap} from 'rxjs/operators';
-import {MatButton} from '@angular/material';
+import {MatButton} from '@angular/material/button';
 import {FormGroup, FormControl, FormArray, Validators} from '@angular/forms';
 import {InfoUnitService, InfoUnitPermissionsService, FormService, UtilsService, UserService, RefObjectService} from '@app/core/services';
 import {
@@ -134,8 +134,8 @@ export class InfoUnitFormComponent implements OnInit {
   @Output() onChangePartnerName = new EventEmitter<boolean>();
   @Output() onSelectRefObject = new EventEmitter<number>();
 
-  @ViewChild('preRegistrationProceedBtn', {static: false}) preRegistrationProceedBtn: MatButton;
-  @ViewChild('detailsRegistrationProceedBtn', {static: false}) detailsRegistrationProceedBtn: MatButton;
+  @ViewChild('preRegistrationProceedBtn') preRegistrationProceedBtn: MatButton;
+  @ViewChild('detailsRegistrationProceedBtn') detailsRegistrationProceedBtn: MatButton;
 
   private handleFormsChanges = debounce(() => {
     this.formChanged = this.isMultipleForm ? false : this.wasSomeFormsDataChanged();
@@ -301,12 +301,12 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   private updateForm(iu) {
-    const infoUnit = {...iu};
+    const preliminaryVatReturnDate = this.formService.setPreliminaryVatReturnDate(iu.accounting.preliminaryVatReturnDate);
+    const accounting = {...iu.accounting, preliminaryVatReturnDate};
+    const infoUnit = {...iu, accounting};
     this.selectedCategoryName = infoUnit.category;
     this.selectedRefObjectId = infoUnit.refObjectId;
     this.paymentAccountObj = {type: infoUnit.paymentAccountType, id: infoUnit.paymentAccountId};
-    infoUnit.accounting.preliminaryVatReturnDate =
-      this.formService.setPreliminaryVatReturnDate(infoUnit.accounting.preliminaryVatReturnDate);
 
     this.handleCategoryType(this.selectedCategoryName);
     this.handleRefObjectType(this.refObjectService.getRefObjectByID(this.selectedRefObjectId));
@@ -684,9 +684,10 @@ export class InfoUnitFormComponent implements OnInit {
       year.setValidators([Validators.required]);
       month.setValidators([Validators.required]);
       if (!year.value || !month.value) {
-        // this._infoUnit.accounting.preliminaryVatReturnDate - this date set (object mutation) in the updateForm method
-        const value = this._infoUnit.accounting.preliminaryVatReturnDate || this.formService.getCurrYearMonth();
-        this.formAccounting.controls.preliminaryVatReturnDate.patchValue(value);
+        if (this._infoUnit.accounting.preliminaryVatReturnDate) {
+          const preliminaryVatReturnDate = this.formService.setPreliminaryVatReturnDate(this._infoUnit.accounting.preliminaryVatReturnDate);
+          this.formAccounting.controls.preliminaryVatReturnDate.patchValue(preliminaryVatReturnDate);
+        }
       }
     }
     dueDate.updateValueAndValidity();

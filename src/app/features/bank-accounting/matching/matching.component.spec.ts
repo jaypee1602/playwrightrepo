@@ -1,10 +1,10 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {MatchingComponent} from './matching.component';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {TransactionsModule} from '@app/features/bank-accounting/transactions/transactions.module';
 import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
-import { MatDialogModule } from '@angular/material';
+import { MatDialogModule } from '@angular/material/dialog';
 import {InfoUnitGridModule} from '@app/components/infoUnit/info-unit-grid/info-unit-grid.module';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
@@ -20,7 +20,7 @@ describe('MatchingComponent', () => {
   let component: MatchingComponent;
   let fixture: ComponentFixture<MatchingComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [
         MatchingComponent

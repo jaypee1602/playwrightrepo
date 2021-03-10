@@ -42,10 +42,9 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
       type="close"
     >
       <button
-        class="mat-icon-button mat-button-base mat-none _mat-animation-noopable"
+        class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-none _mat-animation-noopable"
         mat-icon-button=""
         ng-reflect-color="none"
-        style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
       >
         <span
           class="mat-button-wrapper"
@@ -53,19 +52,20 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
           <mat-icon
             aria-hidden="true"
             class="mat-icon notranslate material-icons mat-icon-no-color"
+            data-mat-icon-type="font"
             role="img"
           >
             close
           </mat-icon>
         </span>
-        <div
+        <span
           class="mat-button-ripple mat-ripple mat-button-ripple-round"
           matripple=""
           ng-reflect-centered="true"
           ng-reflect-disabled="false"
           ng-reflect-trigger="[object HTMLButtonElement]"
         />
-        <div
+        <span
           class="mat-button-focus-overlay"
         />
       </button>
@@ -116,7 +116,7 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
     <div
       class="mat-progress-bar-primary mat-progress-bar-fill mat-progress-bar-element"
       ng-reflect-ng-style="[object Object]"
-      style="transform: scaleX(0);"
+      style="transform: scale3d(0, 1, 1);"
     />
     <div
       class="mat-progress-bar-secondary mat-progress-bar-fill mat-progress-bar-element"
@@ -165,10 +165,9 @@ exports[`NotificationComponent should match snapshot without params 1`] = `
       type="close"
     >
       <button
-        class="mat-icon-button mat-button-base mat-none _mat-animation-noopable"
+        class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-none _mat-animation-noopable"
         mat-icon-button=""
         ng-reflect-color="none"
-        style="user-select: none; webkit-user-drag: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"
       >
         <span
           class="mat-button-wrapper"
@@ -176,19 +175,20 @@ exports[`NotificationComponent should match snapshot without params 1`] = `
           <mat-icon
             aria-hidden="true"
             class="mat-icon notranslate material-icons mat-icon-no-color"
+            data-mat-icon-type="font"
             role="img"
           >
             close
           </mat-icon>
         </span>
-        <div
+        <span
           class="mat-button-ripple mat-ripple mat-button-ripple-round"
           matripple=""
           ng-reflect-centered="true"
           ng-reflect-disabled="false"
           ng-reflect-trigger="[object HTMLButtonElement]"
         />
-        <div
+        <span
           class="mat-button-focus-overlay"
         />
       </button>
@@ -239,7 +239,7 @@ exports[`NotificationComponent should match snapshot without params 1`] = `
     <div
       class="mat-progress-bar-primary mat-progress-bar-fill mat-progress-bar-element"
       ng-reflect-ng-style="[object Object]"
-      style="transform: scaleX(0);"
+      style="transform: scale3d(0, 1, 1);"
     />
     <div
       class="mat-progress-bar-secondary mat-progress-bar-fill mat-progress-bar-element"

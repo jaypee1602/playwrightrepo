@@ -1,9 +1,10 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {PreRegistrationFormComponent} from './pre-registration-form.component';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {CostCentersSelectModule} from '@app/components/cost-center-select/cost-centers-select.module';
-import {MatCheckboxModule, MatInputModule} from '@angular/material';
+import {MatInputModule} from '@angular/material/input';
+import {MatCheckboxModule} from '@angular/material/checkbox';
 import {ReactiveFormsModule} from '@angular/forms';
 import {CategoriesSelectModule} from '@app/components/categories-select/categories-select.module';
 import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
@@ -12,7 +13,7 @@ describe('PreRegistrationFormComponent', () => {
   let component: PreRegistrationFormComponent;
   let fixture: ComponentFixture<PreRegistrationFormComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [PreRegistrationFormComponent],
       imports: [

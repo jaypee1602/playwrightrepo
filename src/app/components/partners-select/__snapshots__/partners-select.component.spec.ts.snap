@@ -6,7 +6,7 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
   filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
   isLoading={[Function Boolean]}
-  onSelect={[Function EventEmitter]}
+  onSelect={[Function EventEmitter_]}
   select={[Function MatSelect]}
 >
   <div
@@ -30,32 +30,34 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
             class="mat-form-field-infix"
           >
             <mat-select
+              aria-autocomplete="none"
               aria-disabled="false"
+              aria-expanded="false"
+              aria-haspopup="true"
               aria-invalid="false"
-              aria-labelledby="mat-form-field-label-1"
-              aria-multiselectable="false"
+              aria-labelledby="mat-form-field-label-1 mat-select-value-1"
               aria-required="false"
               class="mat-select ng-tns-c9-1 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
               formcontrolname="partnerId"
               id="mat-select-0"
               ng-reflect-name="partnerId"
-              role="listbox"
+              role="combobox"
               tabindex="0"
             >
               <div
-                aria-hidden="true"
                 cdk-overlay-origin=""
                 class="mat-select-trigger"
               >
                 <div
                   class="mat-select-value"
+                  id="mat-select-value-1"
                   ng-reflect-ng-switch="true"
                 >
                   
                   <span
-                    class="mat-select-placeholder ng-tns-c9-1 ng-star-inserted"
+                    class="mat-select-placeholder mat-select-min-line ng-tns-c9-1 ng-star-inserted"
                   >
-                     
+                    
                   </span>
                   
                 </div>
@@ -156,7 +158,7 @@ exports[`PartnersSelectComponent should match snapshot without params 1`] = `
   _partners={[Function Array]}
   filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
-  onSelect={[Function EventEmitter]}
+  onSelect={[Function EventEmitter_]}
 >
   
 </do-partners-select>
@@ -168,7 +170,7 @@ exports[`PartnersSelectComponent should see select options 1`] = `
   _selectedId={[Function Number]}
   filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
-  onSelect={[Function EventEmitter]}
+  onSelect={[Function EventEmitter_]}
   select={[Function MatSelect]}
 >
   <div
@@ -192,26 +194,28 @@ exports[`PartnersSelectComponent should see select options 1`] = `
             class="mat-form-field-infix"
           >
             <mat-select
+              aria-autocomplete="none"
               aria-disabled="false"
+              aria-expanded="false"
+              aria-haspopup="true"
               aria-invalid="false"
-              aria-labelledby="mat-form-field-label-3"
-              aria-multiselectable="false"
+              aria-labelledby="mat-form-field-label-3 mat-select-value-3"
               aria-required="false"
               class="mat-select ng-tns-c13-1 ng-valid ng-star-inserted ng-touched ng-dirty"
               formcontrolname="partnerId"
-              id="mat-select-1"
+              id="mat-select-2"
               ng-reflect-name="partnerId"
               ng-reflect-value="10003"
-              role="listbox"
+              role="combobox"
               tabindex="0"
             >
               <div
-                aria-hidden="true"
                 cdk-overlay-origin=""
                 class="mat-select-trigger"
               >
                 <div
                   class="mat-select-value"
+                  id="mat-select-value-3"
                   ng-reflect-ng-switch="false"
                 >
                   
@@ -222,9 +226,9 @@ exports[`PartnersSelectComponent should see select options 1`] = `
                   >
                     
                     <span
-                      class="ng-tns-c13-1 ng-star-inserted"
+                      class="mat-select-min-line ng-tns-c13-1 ng-star-inserted"
                     >
-                       
+                      
                     </span>
                     
                   </span>
@@ -245,9 +249,9 @@ exports[`PartnersSelectComponent should see select options 1`] = `
             >
               
               <label
-                aria-owns="mat-select-1"
+                aria-owns="mat-select-2"
                 class="mat-form-field-label ng-tns-c12-0 ng-star-inserted"
-                for="mat-select-1"
+                for="mat-select-2"
                 id="mat-form-field-label-3"
                 ng-reflect-disabled="true"
                 ng-reflect-ng-switch="true"

@@ -1,5 +1,5 @@
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 import {CategoriesTreeModule} from '@app/components/categories-tree/categories-tree.component.module';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 
@@ -12,7 +12,7 @@ describe('GuvComponent', () => {
   let component: GuvComponent;
   let fixture: ComponentFixture<GuvComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [GuvComponent],
       imports: [

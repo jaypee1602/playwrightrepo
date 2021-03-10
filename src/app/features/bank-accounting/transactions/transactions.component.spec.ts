@@ -1,10 +1,8 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {TransactionsComponent} from './transactions.component';
 import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
-import {
-  MatDialogModule,
-} from '@angular/material';
+import {MatDialogModule} from '@angular/material/dialog';
 import {TransactionsGridComponent} from '@app/features/bank-accounting/transactions/transactions-grid/transactions-grid.component';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
@@ -21,7 +19,7 @@ describe('TransactionsComponent', () => {
   let component: TransactionsComponent;
   let fixture: ComponentFixture<TransactionsComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [
         TransactionsComponent,

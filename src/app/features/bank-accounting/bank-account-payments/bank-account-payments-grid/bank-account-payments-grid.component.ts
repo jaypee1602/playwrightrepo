@@ -1,5 +1,6 @@
 import {Component, Input, OnInit, ViewChild} from '@angular/core';
-import {MatSort, MatTableDataSource} from '@angular/material';
+import {MatSort} from '@angular/material/sort';
+import {MatTableDataSource} from '@angular/material/table';
 import {Payment} from '@app/core/models';
 
 @Component({
@@ -17,13 +18,10 @@ export class BankAccountPaymentsGridComponent implements OnInit {
   }
 
   @Input() set filter(filterValue) {
-    if (filterValue && (filterValue.paymentId || filterValue.refObjectId)) {
-      this.dataSource.filter = filterValue;
-    } else {
-      if (this.dataSource) {
-        this.dataSource.filter = '';
-      }
+    if (!this.dataSource) {
+      return;
     }
+    this.dataSource.filter = filterValue && (filterValue.paymentId || filterValue.refObjectId) ? filterValue : '';
   }
 
   @ViewChild(MatSort, {static: true}) sort: MatSort;

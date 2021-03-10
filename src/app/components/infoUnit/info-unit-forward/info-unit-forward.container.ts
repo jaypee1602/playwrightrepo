@@ -1,5 +1,5 @@
 import {Component, OnInit, Input} from '@angular/core';
-import {MatDialog} from '@angular/material';
+import {MatDialog} from '@angular/material/dialog';
 import {InformationUnit} from '@app/core/models';
 import {InfoUnitService, NotificationService} from '@app/core/services';
 import {ForwardDialogComponent} from './forward-dialog/forward-dialog.component';

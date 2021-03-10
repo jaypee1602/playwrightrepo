@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {SummaryDialogComponent} from './summary-dialog.component';
 import {SharedTestModule} from '@app/shared/shared.module';
@@ -10,7 +10,7 @@ describe('SummaryDialogComponent', () => {
   let component: SummaryDialogComponent;
   let fixture: ComponentFixture<SummaryDialogComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [SummaryDialogComponent],
       imports: [

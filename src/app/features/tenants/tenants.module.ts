@@ -11,7 +11,7 @@ import { SharedModule } from '@app/shared/shared.module';
   ],
   imports: [
     SharedModule,
-    RouterModule.forRoot([]),
+    RouterModule.forRoot([], { relativeLinkResolution: 'legacy' }),
     TenantSelectModule
   ]
 })

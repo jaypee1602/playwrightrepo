@@ -1,7 +1,7 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {FormGroup} from '@angular/forms';
 import {Subject} from 'rxjs';
-import {FloatLabelType} from '@angular/material';
+import {FloatLabelType} from '@angular/material/form-field';
 import {Category} from '@app/core/models';
 import {FilterSelectNames} from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -62,7 +62,7 @@ export class CategoriesSelectComponent implements OnInit {
   @Output() onSelectCategory = new EventEmitter<Category | Category[]>();
   @Output() onSelectSubCategory = new EventEmitter<Category>();
 
-  @ViewChild('categorySelect', {static: false}) select;
+  @ViewChild('categorySelect') select;
 
   constructor() {
   }

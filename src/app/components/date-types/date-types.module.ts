@@ -1,6 +1,6 @@
 import {NgModule} from '@angular/core';
 import {DateTypesComponent} from './date-types.component';
-import {MatNativeDateModule} from '@angular/material';
+import {MatNativeDateModule} from '@angular/material/core';
 import { SharedModule } from '@app/shared/shared.module';
 
 @NgModule({

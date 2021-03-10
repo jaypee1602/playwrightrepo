@@ -39,12 +39,12 @@ export class SummaryDialogComponent implements OnInit {
       dialogData.journalEntries$.subscribe(journalEntries => {
         if (journalEntries && journalEntries.length) {
           journalEntries.forEach((item: any) => {
-            item.debitPositions = item.debitPositions || [{}];
-            item.creditPositions = item.creditPositions || [{}];
+            const debitPositions = item.debitPositions || [{}];
+            const creditPositions = item.creditPositions || [{}];
             const target = {
-              konto: item.debitPositions[0].bookingAccountId,
-              netto: item.debitPositions[0].amount,
-              betrag: item.creditPositions[0].amount,
+              konto: debitPositions[0].bookingAccountId,
+              netto: debitPositions[0].amount,
+              betrag: creditPositions[0].amount,
               costCenter1Id: item.costCenter1Id,
               costCenter2Id: item.costCenter2Id,
               currency: item.currency,

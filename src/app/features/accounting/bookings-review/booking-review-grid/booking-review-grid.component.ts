@@ -1,5 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {MatSort, MatTableDataSource} from '@angular/material';
+import {MatSort} from '@angular/material/sort';
+import {MatTableDataSource} from '@angular/material/table';
 import {getBookingAccounts} from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
@@ -32,7 +33,7 @@ export class BookingReviewGridComponent implements OnInit {
   dateType: string;
   creatorNames: Dictionary<string> = {};
 
-  @Input() infoUnits: InformationUnit[];
+  @Input() infoUnits: InformationUnit[] = [];
 
   @Input() set journalEntries(group: {date: string, journalEntries: JournalEntry[], type: DateTypes}) {
     this._journalEntries = group && group.journalEntries;
@@ -56,13 +57,10 @@ export class BookingReviewGridComponent implements OnInit {
   }
 
   @Input() set filter(filterValue) {
-    if (filterValue && (filterValue.fromDate || filterValue.toDate || filterValue.refObjectId)) {
-      this.dataSource.filter = filterValue;
-    } else {
-      if (this.dataSource) {
-        this.dataSource.filter = '';
-      }
+    if (!this.dataSource) {
+      return;
     }
+    this.dataSource.filter = filterValue && (filterValue.fromDate || filterValue.toDate || filterValue.refObjectId) ? filterValue : '';
   }
 
   @Output() onSelectForPreview = new EventEmitter<JournalEntry>();

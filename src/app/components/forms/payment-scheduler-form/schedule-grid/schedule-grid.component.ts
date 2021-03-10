@@ -1,12 +1,11 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {MatTableDataSource} from '@angular/material';
+import {MatTableDataSource} from '@angular/material/table';
 import {UtilsService} from '@app/core/services';
 import {PaymentSchedule, Account, JournalEntry, Partner, CostCenter, JournalEntryStatus, JournalEntrySourceType} from '@app/core/models';
 import {animate, state, style, transition, trigger} from '@angular/animations';
 import {isEqual} from 'lodash';
 
 interface PaymentScheduleAugmented extends PaymentSchedule {
-  $expanded?: boolean;
   $isChanged?: boolean;
   $amount?: number;
   $accountName?: string;
@@ -36,6 +35,7 @@ export class ScheduleGridComponent implements OnInit {
   journalEntryStatus = JournalEntryStatus;
   journalEntrySourceType = JournalEntrySourceType;
   nextSchedule: PaymentScheduleAugmented;
+  expandedElement: PaymentScheduleAugmented | null;
   private _scheduleItemsArray: PaymentScheduleAugmented[];
 
   private _accounts: Account[];
@@ -75,7 +75,8 @@ export class ScheduleGridComponent implements OnInit {
     if (scheduleItemsArray) {
       if (this.viewMode === 'next-schedule') {
         const now = Date.now();
-        const nextSchedule = scheduleItemsArray
+        // FIXME: dirty hack to get rid of 'object is not extensible' errors (see PaymentScheduleAugmented interface)
+        const nextSchedule = JSON.parse(JSON.stringify(scheduleItemsArray))
           .filter(schedule => this.utilsService.dateStringToMilliseconds(schedule.executionDateTime) > now)
           .sort((a, b) =>
             this.utilsService.dateStringToMilliseconds(a.executionDateTime) -

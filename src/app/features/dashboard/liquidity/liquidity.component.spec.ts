@@ -1,5 +1,5 @@
 import { SharedTestModule } from '@app/shared/shared.module';
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {LiquidityComponent} from './liquidity.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
@@ -9,7 +9,7 @@ describe('LiquidityComponent', () => {
   let component: LiquidityComponent;
   let fixture: ComponentFixture<LiquidityComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [LiquidityComponent],
       imports: [

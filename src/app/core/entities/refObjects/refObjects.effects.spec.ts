@@ -3,7 +3,7 @@ import {TestBed} from '@angular/core/testing';
 import {provideMockActions} from '@ngrx/effects/testing';
 import {cold, hot} from 'jest-marbles';
 import {Observable, of} from 'rxjs';
-import {MatDialogModule} from '@angular/material';
+import {MatDialogModule} from '@angular/material/dialog';
 import {RefObjEffects} from './refObjects.effects';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {ApiService} from '@app/core/services';
@@ -64,9 +64,9 @@ describe('RefObjEffects', () => {
       ]
     });
 
-    apiService = TestBed.get(ApiService);
-    confirmDialogService = TestBed.get(ConfirmDialogService);
-    effects = TestBed.get(RefObjEffects);
+    apiService = TestBed.inject(ApiService);
+    confirmDialogService = TestBed.inject(ConfirmDialogService);
+    effects = TestBed.inject(RefObjEffects);
   });
 
   it('should be created', () => {

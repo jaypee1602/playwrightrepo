@@ -34,8 +34,8 @@ describe('TransactionsEffects', () => {
       ],
     });
 
-    apiService = TestBed.get(ApiService);
-    effects = TestBed.get(TransactionsEffects);
+    apiService = TestBed.inject(ApiService);
+    effects = TestBed.inject(TransactionsEffects);
   });
 
   describe('TransactionsLoad', () => {

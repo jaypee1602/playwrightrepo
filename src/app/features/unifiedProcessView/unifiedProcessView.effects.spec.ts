@@ -3,7 +3,6 @@ import {TestBed} from '@angular/core/testing';
 import {provideMockActions} from '@ngrx/effects/testing';
 import {cold, hot} from 'jest-marbles';
 import {ApiService} from '@app/core/services';
-import {Store} from '@ngrx/store';
 import {UnifiedProcessViewEffects} from './unifiedProcessView.effects';
 import {
   selectNextInformationUnit,
@@ -23,7 +22,7 @@ import {
 } from './unifiedProcessView.actions';
 import {EntityActions} from '@app/core/entities';
 import {generateMockComment, generateMockComments, generateMockJournalEntries, InformationUnitComment} from '@app/core/models';
-import {MockStore, provideMockStore} from '@ngrx/store/testing';
+import {provideMockStore} from '@ngrx/store/testing';
 
 
 
@@ -31,7 +30,6 @@ describe('UnifiedProcessViewEffects', () => {
   let apiService: ApiService;
   let actions$: Observable<any>;
   let effects: UnifiedProcessViewEffects;
-  let store: MockStore<{detailsForm: any}>;
 
   const infoUnitId = 1;
   const commentId = 1;
@@ -58,9 +56,8 @@ describe('UnifiedProcessViewEffects', () => {
       ]
     });
 
-    apiService = TestBed.get(ApiService);
-    store = TestBed.get(Store);
-    effects = TestBed.get(UnifiedProcessViewEffects);
+    apiService = TestBed.inject(ApiService);
+    effects = TestBed.inject(UnifiedProcessViewEffects);
   });
 
   it('should be created', () => {

@@ -1,5 +1,6 @@
 import {Component, EventEmitter, Inject, OnInit, Optional, Output} from '@angular/core';
-import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE, MAT_DIALOG_DATA} from '@angular/material';
+import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/core';
+import {MAT_DIALOG_DATA} from '@angular/material/dialog';
 import {FormGroup} from '@angular/forms';
 import {FormService, UtilsService, RefObjectService} from '@app/core/services';
 import {Observable} from 'rxjs';

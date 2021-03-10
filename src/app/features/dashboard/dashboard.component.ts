@@ -3,7 +3,7 @@ import {Observable} from 'rxjs';
 import {UserSettings} from '@app/core/models';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import {MatDialog} from '@angular/material';
+import {MatDialog} from '@angular/material/dialog';
 import {DndDropEvent} from 'ngx-drag-drop';
 import {ResizeEvent} from 'angular-resizable-element';
 
@@ -71,7 +71,7 @@ export class DashboardComponent implements OnInit {
         return;
       }
       if (userSettings.widgets.length) {
-        this.widgetsList = userSettings.widgets
+        this.widgetsList = [...userSettings.widgets]
           .sort((a, b) => a.orderIndex - b.orderIndex)
           .map(({width, type}) => ({ width, type }));
         this.getRemovedWidgets();
@@ -81,7 +81,7 @@ export class DashboardComponent implements OnInit {
       }
       this.userSettings = userSettings;
     });
-    this.store.dispatch(UserActions.UserSettingsLoad({}));
+    this.store.dispatch(UserActions.UserSettingsLoad());
 
 
     // DnD mobile support

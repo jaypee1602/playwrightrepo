@@ -1,6 +1,6 @@
 import { SharedTestModule } from '@app/shared/shared.module';
 import {FileUploadContainer} from './file-upload.container';
-import { MatDialogModule } from '@angular/material';
+import {MatDialogModule} from '@angular/material/dialog';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';

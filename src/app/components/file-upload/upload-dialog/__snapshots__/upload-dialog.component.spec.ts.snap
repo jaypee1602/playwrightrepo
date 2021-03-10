@@ -15,7 +15,7 @@ exports[`UploadDialogComponent should match snapshot without params 1`] = `
     <button
       aria-describedby="cdk-describedby-message-1"
       cdk-describedby-host=""
-      class="mat-icon-button mat-button-base mat-primary"
+      class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary"
       mat-icon-button=""
       ng-reflect-color="primary"
       ng-reflect-message="Upload"
@@ -26,19 +26,20 @@ exports[`UploadDialogComponent should match snapshot without params 1`] = `
         <mat-icon
           aria-hidden="true"
           class="mat-icon notranslate material-icons mat-icon-no-color"
+          data-mat-icon-type="font"
           role="img"
         >
           note_add
         </mat-icon>
       </span>
-      <div
+      <span
         class="mat-button-ripple mat-ripple mat-button-ripple-round"
         matripple=""
         ng-reflect-centered="true"
         ng-reflect-disabled="false"
         ng-reflect-trigger="[object HTMLButtonElement]"
       />
-      <div
+      <span
         class="mat-button-focus-overlay"
       />
     </button>

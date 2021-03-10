@@ -11,7 +11,7 @@ describe('UtilsService', () => {
   }));
 
   it('should be created', () => {
-    const service: UtilsService = TestBed.get(UtilsService);
+    const service: UtilsService = TestBed.inject(UtilsService);
     expect(service).toBeTruthy();
   });
 });

@@ -14,7 +14,7 @@ describe('PaymentsService', () => {
   }));
 
   it('should be created', () => {
-    const service: PaymentsService = TestBed.get(PaymentsService);
+    const service: PaymentsService = TestBed.inject(PaymentsService);
     expect(service).toBeTruthy();
   });
 });

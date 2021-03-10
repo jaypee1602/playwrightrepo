@@ -6,7 +6,7 @@ import {BuhaReviewComponent} from './buha-review.component';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {BuhaReviewModule} from './buha-review.module';
 import { SharedTestModule } from '@app/shared/shared.module';
-import {MatDialogModule} from '@angular/material';
+import {MatDialogModule} from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
 
 describe('BuhaReviewComponent', () => {

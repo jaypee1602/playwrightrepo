@@ -1,5 +1,5 @@
 import { SharedTestModule } from '@app/shared/shared.module';
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {TaskManagerComponent} from './task-manager.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
@@ -12,7 +12,7 @@ describe('TaskManagerComponent', () => {
   let component: TaskManagerComponent;
   let fixture: ComponentFixture<TaskManagerComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [TaskManagerComponent],
       imports: [

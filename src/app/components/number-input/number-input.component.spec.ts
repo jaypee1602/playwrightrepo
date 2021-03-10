@@ -1,4 +1,4 @@
-import { async, TestBed } from '@angular/core/testing';
+import { waitForAsync, TestBed } from '@angular/core/testing';
 
 import { NumberInputComponent } from './number-input.component';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
@@ -6,7 +6,7 @@ import { SharedTestModule } from '@app/shared/shared.module';
 
 
 describe('NumberInputComponent', () => {
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [
         NumberInputComponent

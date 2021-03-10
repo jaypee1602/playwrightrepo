@@ -1,7 +1,8 @@
 import { TranslateModule } from '@ngx-translate/core';
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import {MatSelectModule} from '@angular/material/select';
 import {StoreModule} from '@ngrx/store';
 import {UserService} from '@app/core/services/user.service';
 import {UsersSelectContainer} from './users-select.container';
@@ -12,7 +13,7 @@ describe('UsersSelectContainer', () => {
   let fixture: ComponentFixture<UsersSelectContainer>;
   let instance: UsersSelectContainer;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [
         UsersSelectContainer,

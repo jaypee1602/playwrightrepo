@@ -1,8 +1,8 @@
 import { TranslateModule } from '@ngx-translate/core';
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {DateTypesComponent} from './date-types.component';
-import {MatNativeDateModule} from '@angular/material';
+import {MatNativeDateModule} from '@angular/material/core';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
 
@@ -10,7 +10,7 @@ describe('DateTypesComponent', () => {
   let component: DateTypesComponent;
   let fixture: ComponentFixture<DateTypesComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [DateTypesComponent],
       imports: [

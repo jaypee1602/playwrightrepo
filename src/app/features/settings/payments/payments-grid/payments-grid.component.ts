@@ -1,5 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {MatSort, MatTableDataSource} from '@angular/material';
+import {MatSort} from '@angular/material/sort';
+import {MatTableDataSource} from '@angular/material/table';
 import {SelectionModel} from '@angular/cdk/collections';
 import {Subject} from 'rxjs';
 import {FilterNames, FilterSelectNames} from '@app/constants';
@@ -15,7 +16,6 @@ export class PaymentsGridComponent implements OnInit {
   displayedColumns = ['aliasName', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance', 'refObjectId'];
   selection = new SelectionModel<any>(false, []);
   _isSelection = false;
-  _isType = false;
   _isEditable = false;
   aliasName = {};
   refObjectId = {};
@@ -36,13 +36,10 @@ export class PaymentsGridComponent implements OnInit {
   }
 
   @Input() set filter(filterValue) {
-    if (filterValue) {
-      this.dataSource.filter = filterValue;
-    } else {
-      if (this.dataSource) {
-        this.dataSource.filter = '';
-      }
+    if (!this.dataSource) {
+      return;
     }
+    this.dataSource.filter = filterValue || '';
   }
 
   @Input() set clearSelection(clearSelection: Subject<any>) {
@@ -60,8 +57,7 @@ export class PaymentsGridComponent implements OnInit {
 
   @Input() set isType(isType: boolean) {
     if (isType) {
-      this._isType = true;
-      this.displayedColumns = ['aliasName', 'type', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance', 'refObjectId'];
+      this.displayedColumns.splice(2, 0, 'type');
     }
   }
 
@@ -70,8 +66,7 @@ export class PaymentsGridComponent implements OnInit {
       this._isEditable = true;
       this.displayedColumns.unshift('name');
       this.displayedColumns.splice(this.displayedColumns.indexOf('aliasName'), 1);
-      this.displayedColumns.push('editAliasName');
-      this.displayedColumns.push('editColumn');
+      this.displayedColumns.push('editAliasName', 'editColumn');
     }
   }
 
