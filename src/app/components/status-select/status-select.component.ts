@@ -15,7 +15,7 @@ export class StatusSelectComponent implements OnInit {
   statuses = STATUSES_LIST;
 
 
-  @ViewChild('select', {static: false}) select;
+  @ViewChild('select') select;
 
   @Input() selectedStatusIds: number[];
 

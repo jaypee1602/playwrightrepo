@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {BuhaReviewGridComponent} from './buha-review-grid.component';
 import { SharedTestModule } from '@app/shared/shared.module';
@@ -9,7 +9,7 @@ describe('BuhaReviewGridComponent', () => {
   let component: BuhaReviewGridComponent;
   let fixture: ComponentFixture<BuhaReviewGridComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         SharedTestModule.forRoot(),

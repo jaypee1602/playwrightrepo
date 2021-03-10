@@ -1,14 +1,14 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {DocumentDialogComponent} from './document-dialog.component';
 import {FilePreviewModule} from '@app/components/file-preview/file-preview.module';
-import {MatIconModule} from '@angular/material';
+import {MatIconModule} from '@angular/material/icon';
 
 describe('DocumentDialogComponent', () => {
   let component: DocumentDialogComponent;
   let fixture: ComponentFixture<DocumentDialogComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [DocumentDialogComponent, DocumentDialogComponent],
       imports: [

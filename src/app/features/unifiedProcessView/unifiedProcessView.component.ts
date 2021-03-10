@@ -62,7 +62,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     REF_ENTERPRISE: 'isRefEnterpriseAccount'
   };
 
-  @ViewChild(InfoUnitFormComponent, {static: false})
+  @ViewChild(InfoUnitFormComponent)
   private infoUnitForm: InfoUnitFormComponent;
 
   constructor(
@@ -218,8 +218,9 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   }
 
   private selectSingleInfoUnit(informationUnit: InformationUnit) {
-    const {id} = informationUnit;
-    this.store.dispatch(actions.selectInformationUnit({id}));
+    if (this.selectedInfoUnit && informationUnit && this.selectedInfoUnit.id !== informationUnit.id) {
+      this.store.dispatch(actions.selectInformationUnit({id: informationUnit.id}));
+    }
   }
 
   selectMultipleInfoUnits(informationUnit: InformationUnit) {

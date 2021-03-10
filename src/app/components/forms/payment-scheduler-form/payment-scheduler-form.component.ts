@@ -1,6 +1,6 @@
 import {Component, Input, OnInit, EventEmitter, Output} from '@angular/core';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
-import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
+import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/core';
 import {DATE_FORMATS} from '@app/constants';
 import { RRule } from 'rrule';
 import {PaymentSchedule, Account, Partner, CostCenter, JournalEntryAccounting, JournalEntrySourceType} from '@app/core/models';

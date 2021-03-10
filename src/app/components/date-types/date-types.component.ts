@@ -1,7 +1,7 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormControl, FormGroup} from '@angular/forms';
 import {Moment} from 'moment';
-import {MatDatepicker} from '@angular/material';
+import {MatDatepicker} from '@angular/material/datepicker';
 import {DateTypes} from '@app/core/models';
 import {DATE_TYPES, FilterNames} from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';

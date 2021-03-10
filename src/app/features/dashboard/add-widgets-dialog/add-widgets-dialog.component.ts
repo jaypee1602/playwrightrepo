@@ -1,5 +1,5 @@
 import {Component, EventEmitter, Inject, OnInit, Optional, Output} from '@angular/core';
-import {MAT_DIALOG_DATA} from '@angular/material';
+import {MAT_DIALOG_DATA} from '@angular/material/dialog';
 import {WIDGET_NAME} from '@app/constants';
 
 @Component({

@@ -15,6 +15,9 @@ import { SharedModule } from '@app/shared/shared.module';
     MonthSelectModule,
     SharedModule
   ],
+  entryComponents: [
+    EditJournalEntryDialogComponent
+  ],
   exports: [
     EditJournalEntryDialogComponent
   ]

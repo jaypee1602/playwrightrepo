@@ -31,8 +31,8 @@ describe('AuthEffects', () => {
       ]
     });
 
-    authService = TestBed.get(AuthService);
-    effects = TestBed.get(AuthEffects);
+    authService = TestBed.inject(AuthService);
+    effects = TestBed.inject(AuthEffects);
   });
 
   it('should be created', () => {

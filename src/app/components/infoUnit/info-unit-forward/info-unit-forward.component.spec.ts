@@ -1,8 +1,5 @@
 import { SharedTestModule } from '@app/shared/shared.module';
-import {
-  MAT_SNACK_BAR_DATA,
-  MatSnackBar,
-} from '@angular/material';
+import {MAT_SNACK_BAR_DATA, MatSnackBar,} from '@angular/material/snack-bar';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {HttpClientModule} from '@angular/common/http';

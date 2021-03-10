@@ -1,9 +1,7 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {UsersRightsComponent} from './users-rights.component';
-import {
-  MatDialogModule
-} from '@angular/material';
+import {MatDialogModule} from '@angular/material/dialog';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
 import {TagInputModule} from 'ngx-chips';
@@ -18,7 +16,7 @@ describe('UserRightsComponent', () => {
   let component: UsersRightsComponent;
   let fixture: ComponentFixture<UsersRightsComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [UsersRightsComponent],
       imports: [

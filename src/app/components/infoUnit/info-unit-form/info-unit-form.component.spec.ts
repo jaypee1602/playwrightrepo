@@ -1,5 +1,5 @@
 import {InfoUnitFormComponent} from './info-unit-form.component';
-import {MatDialogModule} from '@angular/material';
+import {MatDialogModule} from '@angular/material/dialog';
 import {PreRegistrationFormModule} from '@app/components/forms/pre-registration-form/pre-registration-form.module';
 import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
 import {PartnerFieldsModule} from '@app/components/forms/partner-fields/partner-fields.module';

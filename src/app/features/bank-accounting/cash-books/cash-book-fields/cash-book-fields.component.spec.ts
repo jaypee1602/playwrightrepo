@@ -1,5 +1,5 @@
 import { SharedTestModule } from '@app/shared/shared.module';
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {CashBookFieldsComponent} from './cash-book-fields.component';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
@@ -9,7 +9,7 @@ describe('CashBookFieldsComponent', () => {
   let component: CashBookFieldsComponent;
   let fixture: ComponentFixture<CashBookFieldsComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [CashBookFieldsComponent],
       imports: [

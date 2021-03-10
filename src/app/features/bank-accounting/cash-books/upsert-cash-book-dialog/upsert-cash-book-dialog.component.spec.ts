@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {UpsertCashBookDialogComponent} from './upsert-cash-book-dialog.component';
 import {CashBookFieldsComponent} from '@app/features/bank-accounting/cash-books/cash-book-fields/cash-book-fields.component';
@@ -12,7 +12,7 @@ describe('CreateCashBookDialogComponent', () => {
   let component: UpsertCashBookDialogComponent;
   let fixture: ComponentFixture<UpsertCashBookDialogComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [
         UpsertCashBookDialogComponent,

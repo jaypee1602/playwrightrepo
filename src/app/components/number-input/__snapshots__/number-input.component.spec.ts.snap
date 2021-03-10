@@ -38,7 +38,7 @@ exports[`NumberInputComponent should match snapshot with inputs 1`] = `
           <input
             aria-invalid="false"
             aria-required="false"
-            class="mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-untouched ng-pristine ng-valid"
+            class="mat-input-element mat-form-field-autofill-control ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
             docommatodecimal=""
             id="mat-input-1"
             inputmode="decimal"

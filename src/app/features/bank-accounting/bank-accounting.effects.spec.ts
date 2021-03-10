@@ -51,8 +51,8 @@ describe('RefObjEffects', () => {
       ]
     });
 
-    apiService = TestBed.get(ApiService);
-    effects = TestBed.get(BankAccountingEffects);
+    apiService = TestBed.inject(ApiService);
+    effects = TestBed.inject(BankAccountingEffects);
   });
 
   it('should be created', () => {

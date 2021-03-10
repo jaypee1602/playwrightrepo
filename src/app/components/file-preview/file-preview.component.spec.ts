@@ -1,5 +1,5 @@
 import {FilePreviewComponent} from './file-preview.component';
-import {MatSelectModule} from '@angular/material';
+import {MatSelectModule} from '@angular/material/select';
 import { ReactiveFormsModule } from '@angular/forms';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {CommonModule} from '@angular/common';

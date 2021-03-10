@@ -1,6 +1,6 @@
 import { TranslateService } from '@ngx-translate/core';
 import {Injectable, NgZone} from '@angular/core';
-import {MatSnackBar, MatSnackBarRef} from '@angular/material';
+import {MatSnackBar, MatSnackBarRef} from '@angular/material/snack-bar';
 import {MatSnackBarConfig} from '@angular/material/snack-bar';
 import * as confetti from 'canvas-confetti';
 import {WidgetNotificationComponent} from '@app/shared/components/notifications/widget-notification/widget-notification.component';

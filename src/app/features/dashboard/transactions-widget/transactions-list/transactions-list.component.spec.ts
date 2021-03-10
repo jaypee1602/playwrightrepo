@@ -1,9 +1,7 @@
 import {TransactionsListComponent} from './transactions-list.component';
-import {
-  MatCardModule,
-  MatPaginatorModule,
-  MatTableModule
-} from '@angular/material';
+import {MatCardModule} from '@angular/material/card';
+import {MatPaginatorModule} from '@angular/material/paginator';
+import {MatTableModule} from '@angular/material/table';
 import {CommonModule} from '@angular/common';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';

@@ -46,8 +46,8 @@ describe('UsersEffects', () => {
       ]
     });
 
-    apiService = TestBed.get(ApiService);
-    effects = TestBed.get(UsersEffects);
+    apiService = TestBed.inject(ApiService);
+    effects = TestBed.inject(UsersEffects);
   });
 
   describe('loadUsers', () => {

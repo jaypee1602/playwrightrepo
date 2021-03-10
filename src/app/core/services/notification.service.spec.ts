@@ -2,7 +2,7 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import {TestBed} from '@angular/core/testing';
 
 import {NotificationService} from './notification.service';
-import {MatSnackBarModule} from '@angular/material';
+import {MatSnackBarModule} from '@angular/material/snack-bar';
 import { TranslateModule } from '@ngx-translate/core';
 
 describe('NotificationService', () => {
@@ -11,7 +11,7 @@ describe('NotificationService', () => {
   }));
 
   it('should be created', () => {
-    const service: NotificationService = TestBed.get(NotificationService);
+    const service: NotificationService = TestBed.inject(NotificationService);
     expect(service).toBeTruthy();
   });
 });

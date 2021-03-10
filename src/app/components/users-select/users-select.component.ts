@@ -13,7 +13,7 @@ export class UsersSelectComponent implements OnInit {
 
   filterSelectNames = FilterSelectNames;
 
-  @ViewChild('select', {static: false}) select;
+  @ViewChild('select') select;
 
   @Input() users: User[];
   @Input() isLoading: boolean;

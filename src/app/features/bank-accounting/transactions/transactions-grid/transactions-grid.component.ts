@@ -1,5 +1,7 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {MatPaginator, MatSort, MatTableDataSource, PageEvent} from '@angular/material';
+import {MatPaginator, PageEvent} from '@angular/material/paginator';
+import {MatSort} from '@angular/material/sort';
+import {MatTableDataSource} from '@angular/material/table';
 import {SelectionModel} from '@angular/cdk/collections';
 import {Paging, PaymentAccount} from '@app/core/models';
 import {UtilsService} from '@app/core/services';
@@ -65,27 +67,24 @@ export class TransactionsGridComponent implements OnInit {
   }
 
   @Input() set filter(filterValue) {
-    if (filterValue && (filterValue.paymentId || filterValue.refObjectId)) {
-      this.dataSource.filter = filterValue;
-    } else {
-      if (this.dataSource) {
-        this.dataSource.filter = '';
-      }
+    if (!this.dataSource) {
+      return;
     }
+    this.dataSource.filter = filterValue && (filterValue.paymentId || filterValue.refObjectId) ? filterValue : '';
     this.emitTransactions();
   }
 
   @Input() set isSelection(isSelection: boolean) {
     if (isSelection) {
       this._isSelection = true;
-      this.displayedColumns = ['select', 'name', 'purpose', 'valueDate', 'amount', 'assign'];
+      this.displayedColumns.unshift('select');
     }
   }
 
   @Input() set isDeletable(isDeletable: boolean) {
     if (isDeletable) {
       this._isDeletable = true;
-      this.displayedColumns = ['name', 'purpose', 'valueDate', 'amount', 'assign', 'deleteColumn' ];
+      this.displayedColumns.push('deleteColumn');
     }
   }
 

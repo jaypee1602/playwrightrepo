@@ -2,7 +2,7 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import {LayoutModule} from '@angular/cdk/layout';
 import {NoopAnimationsModule} from '@angular/platform-browser/animations';
-import { MatSidenavModule } from '@angular/material';
+import {MatSidenavModule} from '@angular/material/sidenav';
 
 import {NavigationComponent} from './navigation.component';
 import {FileUploadModule} from '@app/components/file-upload/file-upload.module';

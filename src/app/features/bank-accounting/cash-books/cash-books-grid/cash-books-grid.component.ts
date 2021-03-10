@@ -1,5 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {MatSort, MatTableDataSource} from '@angular/material';
+import {MatSort} from '@angular/material/sort';
+import {MatTableDataSource} from '@angular/material/table';
 
 @Component({
   selector: 'do-cash-books-grid',
@@ -20,13 +21,10 @@ export class CashBooksGridComponent implements OnInit {
   }
 
   @Input() set filter(filterValue) {
-    if (filterValue && (filterValue.search || filterValue.refObjectId)) {
-      this.dataSource.filter = filterValue;
-    } else {
-      if (this.dataSource) {
-        this.dataSource.filter = '';
-      }
+    if (!this.dataSource) {
+      return;
     }
+    this.dataSource.filter = filterValue && (filterValue.search || filterValue.refObjectId) ? filterValue : '';
   }
 
   @Output() onSelectCashBookForEdit = new EventEmitter<any>();

@@ -33,8 +33,8 @@ describe('CategoriesEffects', () => {
       ]
     });
 
-    apiService = TestBed.get(ApiService);
-    effects = TestBed.get(CategoriesEffects);
+    apiService = TestBed.inject(ApiService);
+    effects = TestBed.inject(CategoriesEffects);
   });
 
   describe('CategoriesLoad', () => {

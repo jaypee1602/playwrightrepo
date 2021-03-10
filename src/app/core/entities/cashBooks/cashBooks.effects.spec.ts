@@ -37,8 +37,8 @@ describe('CashBooksEffects', () => {
       ],
     });
 
-    apiService = TestBed.get(ApiService);
-    effects = TestBed.get(CashBooksEffects);
+    apiService = TestBed.inject(ApiService);
+    effects = TestBed.inject(CashBooksEffects);
   });
 
   describe('loadCashBooks', () => {

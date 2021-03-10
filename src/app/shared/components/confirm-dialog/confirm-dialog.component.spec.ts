@@ -1,6 +1,7 @@
 import {ConfirmDialogComponent} from './confirm-dialog.component';
-import {MatDialogModule, MatButtonModule, MAT_DIALOG_DATA} from '@angular/material';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import {MatDialogModule, MAT_DIALOG_DATA} from '@angular/material/dialog';
+import {MatButtonModule} from '@angular/material/button';
+import {createComponentFactory} from '@ngneat/spectator/jest';
 import {CommonModule} from '@angular/common';
 import {RouterTestingModule} from '@angular/router/testing';
 

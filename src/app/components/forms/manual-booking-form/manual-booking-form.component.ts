@@ -3,7 +3,7 @@ import {Component, Input, OnInit, EventEmitter, Output} from '@angular/core';
 import {FormBuilder, FormGroup} from '@angular/forms';
 import {JournalEntry, Account, CostCenter} from '@app/core/models';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
-import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
+import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/core';
 import {CURRENCY_LIST, DATE_FORMATS} from '@app/constants';
 import {FormService, UtilsService} from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';

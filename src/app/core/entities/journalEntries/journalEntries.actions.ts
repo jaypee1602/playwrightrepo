@@ -87,7 +87,6 @@ export const GetExportContainerCsvFail = createAction(
 
 export const SaveExportContainerCsvSuccess = createAction(
   '[Journal Entries API] Save Journal Entries Export Container CSV Success',
-  props<{}>()
 );
 
 export const SaveExportContainerCsv = createAction(

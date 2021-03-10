@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 import {DocumentsComponent} from './documents.component';
 import {DocumentsGridComponent} from '@app/features/documents/documents-grid/documents-grid.component';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
@@ -15,7 +15,7 @@ describe('DocumentsComponent', () => {
   let component: DocumentsComponent;
   let fixture: ComponentFixture<DocumentsComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [DocumentsComponent, DocumentsGridComponent],
       imports: [

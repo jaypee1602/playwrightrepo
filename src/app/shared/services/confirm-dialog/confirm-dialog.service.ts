@@ -1,6 +1,6 @@
 import { TranslateService } from '@ngx-translate/core';
 import {Injectable} from '@angular/core';
-import {MatDialog} from '@angular/material';
+import {MatDialog} from '@angular/material/dialog';
 import {filter, switchMap} from 'rxjs/operators';
 import {ConfirmDialogComponent} from '../../components/confirm-dialog/confirm-dialog.component';
 

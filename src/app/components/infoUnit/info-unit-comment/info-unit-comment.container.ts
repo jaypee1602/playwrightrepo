@@ -1,5 +1,5 @@
 import {Component, OnInit, Input} from '@angular/core';
-import {MatDialog} from '@angular/material';
+import {MatDialog} from '@angular/material/dialog';
 import {CommentDialogComponent} from './comment-dialog/comment-dialog.component';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';

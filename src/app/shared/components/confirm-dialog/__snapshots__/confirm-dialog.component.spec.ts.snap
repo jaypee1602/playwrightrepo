@@ -22,7 +22,7 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
   >
     
     <button
-      class="mat-raised-button mat-button-base _mat-animation-noopable"
+      class="mat-focus-indicator mat-raised-button mat-button-base _mat-animation-noopable"
       mat-dialog-close=""
       mat-raised-button=""
       ng-reflect-dialog-result=""
@@ -33,19 +33,19 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
       >
         cancel button label
       </span>
-      <div
+      <span
         class="mat-button-ripple mat-ripple"
         matripple=""
         ng-reflect-centered="false"
         ng-reflect-disabled="false"
         ng-reflect-trigger="[object HTMLButtonElement]"
       />
-      <div
+      <span
         class="mat-button-focus-overlay"
       />
     </button>
     <button
-      class="mat-raised-button mat-button-base mat-warn _mat-animation-noopable"
+      class="mat-focus-indicator mat-raised-button mat-button-base mat-warn _mat-animation-noopable"
       mat-raised-button=""
       ng-reflect-color="warn"
       ng-reflect-dialog-result="true"
@@ -56,14 +56,14 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
       >
         confirm button label
       </span>
-      <div
+      <span
         class="mat-button-ripple mat-ripple"
         matripple=""
         ng-reflect-centered="false"
         ng-reflect-disabled="false"
         ng-reflect-trigger="[object HTMLButtonElement]"
       />
-      <div
+      <span
         class="mat-button-focus-overlay"
       />
     </button>
@@ -93,7 +93,7 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
   >
     
     <button
-      class="mat-raised-button mat-button-base mat-primary _mat-animation-noopable"
+      class="mat-focus-indicator mat-raised-button mat-button-base mat-primary _mat-animation-noopable"
       mat-raised-button=""
       ng-reflect-color="primary"
       ng-reflect-dialog-result="true"
@@ -104,14 +104,14 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
       >
         confirm button label
       </span>
-      <div
+      <span
         class="mat-button-ripple mat-ripple"
         matripple=""
         ng-reflect-centered="false"
         ng-reflect-disabled="false"
         ng-reflect-trigger="[object HTMLButtonElement]"
       />
-      <div
+      <span
         class="mat-button-focus-overlay"
       />
     </button>
@@ -141,7 +141,7 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
   >
     
     <button
-      class="mat-raised-button mat-button-base _mat-animation-noopable"
+      class="mat-focus-indicator mat-raised-button mat-button-base _mat-animation-noopable"
       mat-dialog-close=""
       mat-raised-button=""
       ng-reflect-dialog-result=""
@@ -152,19 +152,19 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
       >
         Abbrechen
       </span>
-      <div
+      <span
         class="mat-button-ripple mat-ripple"
         matripple=""
         ng-reflect-centered="false"
         ng-reflect-disabled="false"
         ng-reflect-trigger="[object HTMLButtonElement]"
       />
-      <div
+      <span
         class="mat-button-focus-overlay"
       />
     </button>
     <button
-      class="mat-raised-button mat-button-base mat-warn _mat-animation-noopable"
+      class="mat-focus-indicator mat-raised-button mat-button-base mat-warn _mat-animation-noopable"
       mat-raised-button=""
       ng-reflect-color="warn"
       ng-reflect-dialog-result="true"
@@ -175,14 +175,14 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
       >
         Bestätigen
       </span>
-      <div
+      <span
         class="mat-button-ripple mat-ripple"
         matripple=""
         ng-reflect-centered="false"
         ng-reflect-disabled="false"
         ng-reflect-trigger="[object HTMLButtonElement]"
       />
-      <div
+      <span
         class="mat-button-focus-overlay"
       />
     </button>

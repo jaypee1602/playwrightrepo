@@ -14,7 +14,7 @@
   </ng-container>
 
   <!-- Name Column -->
-  <ng-container matColumnDef="name" *ngIf="_isEditable">
+  <ng-container matColumnDef="name">
     <th mat-header-cell *matHeaderCellDef mat-sort-header>
       <span translate>basicEntities.name</span>
     </th>
@@ -22,7 +22,7 @@
   </ng-container>
 
   <!-- Alias Name Column -->
-  <ng-container matColumnDef="aliasName" *ngIf="!_isEditable">
+  <ng-container matColumnDef="aliasName">
     <th mat-header-cell *matHeaderCellDef mat-sort-header>
       <span translate>views.payment.aliasName</span>
     </th>
@@ -30,7 +30,7 @@
   </ng-container>
 
   <!-- Type Column -->
-  <ng-container matColumnDef="type" *ngIf="_isType">
+  <ng-container matColumnDef="type">
     <th mat-header-cell *matHeaderCellDef mat-sort-header>
       <span translate>views.payment.type</span>
     </th>
@@ -102,22 +102,27 @@
       </div>
     </th>
     <td mat-cell *matCellDef="let element; let i = dataIndex">
-      <ng-container *ngIf="element?.inUse">
+      <ng-container *ngIf="!_isEditable">
         {{element?.refObjectId | refObjectName | async}}
       </ng-container>
-      <ng-container *ngIf="!element?.inUse && _isEditable">
-        <do-ref-object-select-container
-          class="inline-select"
-          [selectedId]="element?.refObjectId"
-          [floatLabel]="'never'"
-          (onSelectRefObject)="refObjectId[i]=$event?.id">
-        </do-ref-object-select-container>
+      <ng-container *ngIf="_isEditable">
+        <ng-container *ngIf="element?.inUse">
+          {{element?.refObjectId | refObjectName | async}}
+        </ng-container>
+        <ng-container *ngIf="!element?.inUse">
+          <do-ref-object-select-container
+            class="inline-select"
+            [selectedId]="element?.refObjectId"
+            [floatLabel]="'never'"
+            (onSelectRefObject)="refObjectId[i]=$event?.id">
+          </do-ref-object-select-container>
+        </ng-container>
       </ng-container>
     </td>
   </ng-container>
 
   <!-- Edit Alias Name Column -->
-  <ng-container matColumnDef="editAliasName" *ngIf="_isEditable">
+  <ng-container matColumnDef="editAliasName">
     <th mat-header-cell *matHeaderCellDef>
       <span translate>views.payment.aliasName</span>
     </th>
@@ -129,7 +134,7 @@
   </ng-container>
 
    <!-- Edit Column -->
-   <ng-container matColumnDef="editColumn" *ngIf="_isEditable">
+   <ng-container matColumnDef="editColumn">
     <th mat-header-cell *matHeaderCellDef>
       <span translate>actions.edit</span>
     </th>

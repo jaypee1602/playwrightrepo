@@ -1,13 +1,10 @@
 import { SharedTestModule } from '@app/shared/shared.module';
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {UsersComponent} from './users.component';
 import {UsersGridComponent} from './users-grid/users-grid.component';
 import {UpsertUserComponent} from './upsert-user/upsert-user.component';
-import {
-  MatDialog,
-  MatDialogModule,
-} from '@angular/material';
+import {MatDialogModule} from '@angular/material/dialog';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
 import {StoreModule} from '@ngrx/store';
 import * as fromStore from '@app/core/store';
@@ -20,7 +17,7 @@ describe('UsersComponent', () => {
   let component: UsersComponent;
   let fixture: ComponentFixture<UsersComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [
         UsersComponent,

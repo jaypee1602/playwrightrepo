@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {BankAccountPaymentsGridComponent} from './bank-account-payments-grid.component';
 import {PositionsGridModule} from '@app/components/positions-grid/positions-grid.module';
@@ -11,7 +11,7 @@ describe('BankAccountPaymentsGridComponent', () => {
   let component: BankAccountPaymentsGridComponent;
   let fixture: ComponentFixture<BankAccountPaymentsGridComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [BankAccountPaymentsGridComponent],
       imports: [

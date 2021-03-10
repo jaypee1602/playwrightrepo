@@ -50,8 +50,8 @@ describe('AccountingEffects', () => {
       ]
     });
 
-    apiService = TestBed.get(ApiService);
-    effects = TestBed.get(AccountingEffects);
+    apiService = TestBed.inject(ApiService);
+    effects = TestBed.inject(AccountingEffects);
   });
 
   it('should be created', () => {

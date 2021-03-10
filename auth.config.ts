@@ -1,5 +1,6 @@
 import { AuthConfig } from 'angular-oauth2-oidc';
 import { environment } from 'src/environments/environment';
+import { Injectable } from '@angular/core';
 
 
 export const authConfig: AuthConfig = {
@@ -30,6 +31,7 @@ export const authConfig: AuthConfig = {
 };
 
 
+@Injectable()
 export class OAuthModuleConfig {
   resourceServer: OAuthResourceServerConfig = {sendAccessToken: false};
 }

@@ -5,7 +5,7 @@ import {State} from '@app/core/store';
 import {getCategoriesAll} from '@app/core/entities';
 import {Category} from '@app/core/models';
 import {FormBuilder, FormGroup} from '@angular/forms';
-import {FloatLabelType} from '@angular/material';
+import {FloatLabelType} from '@angular/material/form-field';
 
 @Component({
   selector: 'do-categories-select-container',

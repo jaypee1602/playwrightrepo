@@ -1,6 +1,7 @@
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {MatProgressSpinnerModule, MatSelectModule} from '@angular/material';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import {MatSelectModule} from '@angular/material/select';
 import {By} from '@angular/platform-browser';
 import {UsersSelectComponent} from './users-select.component';
 import {generateMockUser, User} from '@app/core/models';

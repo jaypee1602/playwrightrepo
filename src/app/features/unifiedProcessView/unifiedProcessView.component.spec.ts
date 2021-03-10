@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {UnifiedProcessViewComponent} from './unifiedProcessView.component';
 import {InfoUnitGridModule} from '@app/components/infoUnit/info-unit-grid/info-unit-grid.module';
@@ -12,14 +12,15 @@ import {InfoUnitPauseModule} from '@app/components/infoUnit/info-unit-pause/info
 import {FileUploadModule} from '@app/components/file-upload/file-upload.module';
 import {RouterModule} from '@angular/router';
 import {APP_BASE_HREF} from '@angular/common';
-import { SharedTestModule } from '@app/shared/shared.module';
-import { MatDialogModule, MatSnackBarModule } from '@angular/material';
+import {SharedTestModule} from '@app/shared/shared.module';
+import {MatDialogModule} from '@angular/material/dialog';
+import {MatSnackBarModule} from '@angular/material/snack-bar';
 
 describe('UnifiedProcessViewComponent', () => {
   let component: UnifiedProcessViewComponent;
   let fixture: ComponentFixture<UnifiedProcessViewComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [UnifiedProcessViewComponent],
       imports: [

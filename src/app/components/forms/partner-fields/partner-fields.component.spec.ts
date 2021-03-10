@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {PartnerFieldsComponent} from './partner-fields.component';
 import {ReactiveFormsModule} from '@angular/forms';
@@ -9,7 +9,7 @@ describe('PartnerFieldsComponent', () => {
   let component: PartnerFieldsComponent;
   let fixture: ComponentFixture<PartnerFieldsComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [PartnerFieldsComponent],
       imports: [

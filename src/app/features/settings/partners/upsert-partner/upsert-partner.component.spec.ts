@@ -8,7 +8,7 @@ import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
 import {By} from '@angular/platform-browser';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {generateMockPartner, Partner} from '@app/core/models';
-import {MatRadioModule} from '@angular/material';
+import {MatRadioModule} from '@angular/material/radio';
 
 const fb = new FormBuilder();
 const formGroup: FormGroup = fb.group({

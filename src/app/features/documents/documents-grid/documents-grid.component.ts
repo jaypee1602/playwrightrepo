@@ -2,7 +2,8 @@ import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angula
 import {SelectionModel} from '@angular/cdk/collections';
 import {PartnerType, InformationUnit, InfoUnitStatus} from '@app/core/models';
 import {Subject} from 'rxjs';
-import {MatSort, MatTableDataSource} from '@angular/material';
+import {MatSort} from '@angular/material/sort';
+import {MatTableDataSource} from '@angular/material/table';
 import {UtilsService} from '@app/core/services';
 import {FormControl, FormGroup} from '@angular/forms';
 import {FilterSelectNames, FilterNames, routesList} from '@app/constants';
@@ -92,7 +93,7 @@ export class DocumentsGridComponent implements OnInit {
 
   handleFilter(filterValue, filterName) {
     if (filterName === FilterNames.category) {
-      filterValue.forEach(item => item.id = item.name);
+      filterValue = filterValue.map(item => ({...item, id: item.name}));
     }
     this.filterValues[filterName] = filterValue.map(item => item.id);
     this.dataSource.filter = this.filterValues;

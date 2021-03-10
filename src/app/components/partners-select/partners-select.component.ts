@@ -54,7 +54,7 @@ export class PartnersSelectComponent implements OnInit {
 
   @Output() onSelect = new EventEmitter<Partner | Partner[]>();
 
-  @ViewChild('select', {static: false}) select;
+  @ViewChild('select') select;
 
   constructor() {
   }

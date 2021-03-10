@@ -17,7 +17,7 @@ describe('LanguageService', () => {
       ],
       imports: [TranslateModule.forRoot()]
     });
-    service = TestBed.get(LanguageService);
+    service = TestBed.inject(LanguageService);
   });
 
   it('should be created', () => {

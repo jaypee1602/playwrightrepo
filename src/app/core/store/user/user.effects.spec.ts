@@ -30,8 +30,8 @@ describe('UserEffects', () => {
       ],
     });
 
-    apiService = TestBed.get(ApiService);
-    effects = TestBed.get(UserEffects);
+    apiService = TestBed.inject(ApiService);
+    effects = TestBed.inject(UserEffects);
   });
 
   it('should be created', () => {

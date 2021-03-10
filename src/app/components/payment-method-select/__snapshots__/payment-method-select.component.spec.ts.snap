@@ -6,7 +6,7 @@ exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
   accountType={[Function Object]}
-  onSelectPaymentAccount={[Function EventEmitter]}
+  onSelectPaymentAccount={[Function EventEmitter_]}
   originalPaymentAccounts={[Function Array]}
 >
   
@@ -19,7 +19,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
   accountType={[Function Object]}
-  onSelectPaymentAccount={[Function EventEmitter]}
+  onSelectPaymentAccount={[Function EventEmitter_]}
   originalPaymentAccounts={[Function Array]}
   tooltip={[Function String]}
 >
@@ -42,35 +42,37 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
             class="mat-form-field-infix"
           >
             <mat-select
+              aria-autocomplete="none"
               aria-disabled="false"
+              aria-expanded="false"
+              aria-haspopup="true"
               aria-invalid="false"
-              aria-labelledby="mat-form-field-label-1"
-              aria-multiselectable="false"
+              aria-labelledby="mat-form-field-label-1 mat-select-value-1"
               aria-required="false"
-              class="mat-select ng-tns-c9-1 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+              class="mat-select mat-tooltip-trigger ng-tns-c9-1 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
               formcontrolname="paymentAccount"
               id="mat-select-0"
               mattooltipposition="above"
               ng-reflect-message="test tooltip"
               ng-reflect-name="paymentAccount"
               ng-reflect-position="above"
-              role="listbox"
+              role="combobox"
               tabindex="0"
             >
               <div
-                aria-hidden="true"
                 cdk-overlay-origin=""
                 class="mat-select-trigger"
               >
                 <div
                   class="mat-select-value"
+                  id="mat-select-value-1"
                   ng-reflect-ng-switch="true"
                 >
                   
                   <span
-                    class="mat-select-placeholder ng-tns-c9-1 ng-star-inserted"
+                    class="mat-select-placeholder mat-select-min-line ng-tns-c9-1 ng-star-inserted"
                   >
-                     
+                    
                   </span>
                   
                 </div>
@@ -147,7 +149,7 @@ exports[`PaymentMethodSelectComponent should match snapshot without params 1`] =
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
   accountType={[Function Object]}
-  onSelectPaymentAccount={[Function EventEmitter]}
+  onSelectPaymentAccount={[Function EventEmitter_]}
   originalPaymentAccounts={[Function Array]}
 >
   

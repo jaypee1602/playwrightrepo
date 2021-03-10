@@ -1,8 +1,8 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BankAccountPaymentsComponent } from './bank-account-payments.component';
 
-import { MatDialogModule } from '@angular/material';
+import {MatDialogModule} from '@angular/material/dialog';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
 import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
 import {BankAccountPaymentsGridComponent} from './bank-account-payments-grid/bank-account-payments-grid.component';
@@ -17,7 +17,7 @@ describe('BankAccountPaymentsComponent', () => {
   let component: BankAccountPaymentsComponent;
   let fixture: ComponentFixture<BankAccountPaymentsComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         SharedTestModule.forRoot(),

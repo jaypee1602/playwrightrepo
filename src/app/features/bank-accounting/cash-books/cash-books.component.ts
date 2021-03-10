@@ -5,7 +5,7 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Observable} from 'rxjs';
 import {CashBook, NodeTypeIds} from '@app/core/models';
-import {MatDialog} from '@angular/material';
+import {MatDialog} from '@angular/material/dialog';
 import {UpsertCashBookDialogComponent} from './upsert-cash-book-dialog/upsert-cash-book-dialog.component';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 

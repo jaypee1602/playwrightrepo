@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {PartnersWidgetComponent} from './partners-widget.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
@@ -10,7 +10,7 @@ describe('PartnersWidgetComponent', () => {
   let component: PartnersWidgetComponent;
   let fixture: ComponentFixture<PartnersWidgetComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [PartnersWidgetComponent],
       imports: [

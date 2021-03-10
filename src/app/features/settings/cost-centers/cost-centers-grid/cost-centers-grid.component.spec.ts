@@ -1,13 +1,14 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {CostCentersGridComponent} from './cost-centers-grid.component';
-import {MatIconModule, MatTableModule} from '@angular/material';
+import {MatIconModule} from '@angular/material/icon';
+import {MatTableModule} from '@angular/material/table';
 
 describe('CostCentersGridComponent', () => {
   let component: CostCentersGridComponent;
   let fixture: ComponentFixture<CostCentersGridComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         MatTableModule,

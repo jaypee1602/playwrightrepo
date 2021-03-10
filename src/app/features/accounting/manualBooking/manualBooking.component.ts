@@ -16,7 +16,7 @@ import {
   getRefObjectsAccountsLoading,
   getTaxAccounts
 } from '@app/core/entities';
-import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
+import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/core';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
 import {DATE_FORMATS_NO_DAYS, FilterNames} from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -61,7 +61,7 @@ export class ManualBookingComponent implements OnInit {
 
   dateType = DateTypes.serviceDateEnd;
 
-  @ViewChild(ManualBookingFormComponent, {static: false})
+  @ViewChild(ManualBookingFormComponent)
   private manualBookingForm: ManualBookingFormComponent;
 
   constructor(

@@ -1,11 +1,11 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {MatSort, MatTableDataSource} from '@angular/material';
+import {MatSort} from '@angular/material/sort';
+import {MatTableDataSource} from '@angular/material/table';
 import {animate, state, style, transition, trigger} from '@angular/animations';
 import {JournalEntryExportService} from '@app/core/services';
 import {JournalEntry, JournalEntryExportContainer, Account} from '@app/core/models';
 
 interface JournalEntryExportContainerAugmented extends JournalEntryExportContainer {
-  $expanded?: boolean;
   $name?: string;
   $populatedJournalEntries?: JournalEntry[];
 }
@@ -26,6 +26,7 @@ export class JournalEntriesExportContainersGridComponent implements OnInit {
 
   dataSource: any;
   displayedColumns: string[];
+  expandedElement: JournalEntryExportContainerAugmented | null;
 
   private _exportContainers: JournalEntryExportContainerAugmented[] = null;
   private _journalEntries: JournalEntry[];
@@ -63,7 +64,6 @@ export class JournalEntriesExportContainersGridComponent implements OnInit {
   }
 
   startDownload(container: JournalEntryExportContainerAugmented) {
-    delete container.$expanded;
     this.download.emit(container as JournalEntryExportContainer);
   }
 

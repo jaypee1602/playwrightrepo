@@ -1,6 +1,6 @@
 import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
 import {SelectionModel} from '@angular/cdk/collections';
-import {MatTableDataSource} from '@angular/material';
+import {MatTableDataSource} from '@angular/material/table';
 import {Subject} from 'rxjs';
 import {MatSort} from '@angular/material/sort';
 import {UtilsService} from '@app/core/services';
@@ -28,6 +28,7 @@ export class InfoUnitGridComponent implements OnInit {
   dataSource: any;
   displayedColumns = ['status', 'previewColumn', 'created', 'partnerId', 'category', 'refObjectId', 'userIds'];
   selection = new SelectionModel<any>(true, []);
+  expandedElement: InformationUnit | null;
   _isSelection = false;
   _isDeletable = false;
   _isAmount = false;
@@ -251,7 +252,7 @@ export class InfoUnitGridComponent implements OnInit {
 
   handleFilter(filterValue, filterName) {
     if (filterName === FilterNames.category) {
-      filterValue.forEach(item => item.id = item.name);
+      filterValue = filterValue.map(item => ({...item, id: item.name}));
     }
     this.filterValues[filterName] = filterValue.map(item => item.id);
     this.dataSource.filter = this.filterValues;

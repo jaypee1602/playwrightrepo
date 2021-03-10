@@ -1,10 +1,9 @@
 import { TranslateModule } from '@ngx-translate/core';
 import {ApiService} from '@app/core/services';
 import {Observable, of} from 'rxjs';
-import {MockStore, provideMockStore} from '@ngrx/store/testing';
+import {provideMockStore} from '@ngrx/store/testing';
 import {TestBed} from '@angular/core/testing';
 import {provideMockActions} from '@ngrx/effects/testing';
-import {Store} from '@ngrx/store';
 import {cold} from 'jest-marbles';
 import {PaymentsEffects} from '@app/features/settings/payments/payments.effects';
 import * as actions from '@app/features/settings/payments/payments.actions';
@@ -14,7 +13,6 @@ describe('PaymentsEffects', () => {
   let apiService: ApiService;
   let actions$: Observable<any>;
   let effects: PaymentsEffects;
-  let store: MockStore<{ detailsForm: any }>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -35,9 +33,8 @@ describe('PaymentsEffects', () => {
       ]
     });
 
-    apiService = TestBed.get(ApiService);
-    store = TestBed.get(Store);
-    effects = TestBed.get(PaymentsEffects);
+    apiService = TestBed.inject(ApiService);
+    effects = TestBed.inject(PaymentsEffects);
   });
 
   it('should be created', () => {

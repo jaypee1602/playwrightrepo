@@ -1,6 +1,6 @@
 import { TranslateModule } from '@ngx-translate/core';
 import {SharedTestModule} from '@app/shared/shared.module';
-import {MatDialogModule} from '@angular/material';
+import {MatDialogModule} from '@angular/material/dialog';
 import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
 import {APP_BASE_HREF} from '@angular/common';
 import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';

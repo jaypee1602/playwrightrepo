@@ -1,12 +1,11 @@
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedTestModule } from '@app/shared/shared.module';
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {CommentDialogComponent} from './comment-dialog.component';
 import {CommentFormModule} from '@app/components/forms/comment-form/comment-form.module';
-import {MatIconModule} from '@angular/material';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {MAT_DIALOG_DATA, MatDialogModule} from '@angular/material';
+import {MAT_DIALOG_DATA} from '@angular/material/dialog';
 import {of} from 'rxjs';
 
 import {UserService} from '@app/core/services/user.service';
@@ -27,7 +26,7 @@ describe('CommentDialogComponent', () => {
   let component: CommentDialogComponent;
   let fixture: ComponentFixture<CommentDialogComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [CommentDialogComponent],
       imports: [

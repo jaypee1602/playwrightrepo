@@ -1,7 +1,7 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {CostCentersComponent} from './cost-centers.component';
-import { MatDialogModule } from '@angular/material';
+import { MatDialogModule } from '@angular/material/dialog';
 import {CostCentersGridComponent} from '@app/features/settings/cost-centers/cost-centers-grid/cost-centers-grid.component';
 import {UpsertCostCenterComponent} from '@app/features/settings/cost-centers/upsert-cost-center/upsert-cost-center.component';
 import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
@@ -16,7 +16,7 @@ describe('CostCentersComponent', () => {
   let component: CostCentersComponent;
   let fixture: ComponentFixture<CostCentersComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         BrowserAnimationsModule,

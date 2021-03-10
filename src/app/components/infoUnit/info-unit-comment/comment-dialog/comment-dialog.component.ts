@@ -30,8 +30,8 @@ export class CommentDialogComponent {
   private isSending = false;
   private preventScroll = false;
 
-  @ViewChild(CommentFormComponent, { static: false }) input;
-  @ViewChild('inner', { static: false }) innerContainer: ElementRef;
+  @ViewChild(CommentFormComponent) input;
+  @ViewChild('inner') innerContainer: ElementRef;
 
   @Output() saveClick = new EventEmitter<string>();
 

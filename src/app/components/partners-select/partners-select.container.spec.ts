@@ -1,4 +1,4 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {SharedTestModule} from '@app/shared/shared.module';
 import {PartnerService} from '@app/core/services';
@@ -13,7 +13,7 @@ describe('PartnersSelectContainer', () => {
   let instance: PartnersSelectContainer;
   const formBuilder: FormBuilder = new FormBuilder();
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [
         PartnersSelectContainer,

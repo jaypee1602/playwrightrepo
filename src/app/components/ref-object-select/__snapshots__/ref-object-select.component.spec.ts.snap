@@ -6,7 +6,7 @@ exports[`RefObjectSelectComponent should match snapshot without params 1`] = `
 <do-ref-object-select
   filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
-  onSelectRefObject={[Function EventEmitter]}
+  onSelectRefObject={[Function EventEmitter_]}
 >
   <div>
     
@@ -19,7 +19,7 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
   _selectedId={[Function Number]}
   filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
-  onSelectRefObject={[Function EventEmitter]}
+  onSelectRefObject={[Function EventEmitter_]}
   refObjects={[Function Array]}
   select={[Function MatSelect]}
 >
@@ -43,26 +43,28 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
             class="mat-form-field-infix"
           >
             <mat-select
+              aria-autocomplete="none"
               aria-disabled="false"
+              aria-expanded="false"
+              aria-haspopup="true"
               aria-invalid="false"
-              aria-labelledby="mat-form-field-label-3"
-              aria-multiselectable="false"
+              aria-labelledby="mat-form-field-label-3 mat-select-value-3"
               aria-required="false"
               class="mat-select ng-tns-c14-1 ng-valid ng-star-inserted ng-touched ng-dirty"
               formcontrolname="refObjectId"
-              id="mat-select-1"
+              id="mat-select-2"
               ng-reflect-name="refObjectId"
               ng-reflect-value="123"
-              role="listbox"
+              role="combobox"
               tabindex="0"
             >
               <div
-                aria-hidden="true"
                 cdk-overlay-origin=""
                 class="mat-select-trigger"
               >
                 <div
                   class="mat-select-value"
+                  id="mat-select-value-3"
                   ng-reflect-ng-switch="false"
                 >
                   
@@ -73,7 +75,7 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
                   >
                     
                     <span
-                      class="ng-tns-c14-1 ng-star-inserted"
+                      class="mat-select-min-line ng-tns-c14-1 ng-star-inserted"
                     >
                       undefined
                     </span>
@@ -96,9 +98,9 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
             >
               
               <label
-                aria-owns="mat-select-1"
+                aria-owns="mat-select-2"
                 class="mat-form-field-label ng-tns-c13-0 ng-star-inserted"
-                for="mat-select-1"
+                for="mat-select-2"
                 id="mat-form-field-label-3"
                 ng-reflect-disabled="true"
                 ng-reflect-ng-switch="true"

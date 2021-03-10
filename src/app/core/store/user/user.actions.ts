@@ -32,7 +32,6 @@ export const UserRightsLoadFail = createAction(
 
 export const UserSettingsLoad = createAction(
   '[Users API] Load User Settings',
-  props<{}>()
 );
 
 export const UserSettingsLoadSuccess = createAction(

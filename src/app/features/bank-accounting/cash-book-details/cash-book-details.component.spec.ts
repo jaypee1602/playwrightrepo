@@ -3,9 +3,7 @@ import {CashBookDetailsComponent} from './cash-book-details.component';
 import {TransactionFieldsComponent} from './transaction-fields/transaction-fields.component';
 import {CashbookTransactionsGridComponent} from './cashbook-transactions-grid/cashbook-transactions-grid.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
-import {
-  MatDatepickerModule
-} from '@angular/material';
+import {MatDatepickerModule} from '@angular/material/datepicker';
 import {NumberInputModule} from '@app/components/number-input/number-input.module';
 import {RouterModule} from '@angular/router';
 import {StoreModule} from '@ngrx/store';

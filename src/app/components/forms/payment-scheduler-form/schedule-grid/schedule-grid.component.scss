@@ -6,15 +6,10 @@
       cursor: pointer;
     }
 
-    .expandible-description {
+    .expandable-description {
       padding-top: 1em;
       margin-bottom: 0;
       width: 100%;
-    }
-
-    .expandible-row td {
-      border-bottom-width: 0;
-      border-top-width: 0;
     }
   }
 
@@ -43,7 +38,7 @@
     height: 0;
   }
 
-  .expandible-detail {
+  .expandable-detail {
     overflow: hidden;
     display: flex;
   }

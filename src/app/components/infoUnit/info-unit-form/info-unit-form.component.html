@@ -11,7 +11,7 @@
     [expanded]="preRegistrationPanelState || isMultipleForm"
     (opened)="preRegistrationPanelState = true"
     (closed)="preRegistrationPanelState = false">
-    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="*" expandedHeight="40px">
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="66px" expandedHeight="40px">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title>
@@ -74,7 +74,8 @@
     [expanded]="partnerPanelState || isMultipleForm"
     (opened)="partnerPanelState = true"
     (closed)="partnerPanelState = false">
-    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="*" expandedHeight="40px">
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()"
+                                [collapsedHeight]="formPartner.controls.company.value ? '66px': '48px'" expandedHeight="40px">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title (click)="$event.stopPropagation()" class="const-title-height">
@@ -153,13 +154,15 @@
     [expanded]="detailsRegistrationPanelState"
     (opened)="detailsRegistrationPanelState = true"
     (closed)="detailsRegistrationPanelState = false">
-    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="*" expandedHeight="40px">
+<!--    TODO: rewrite collapsedHeight calculation when will be loading for infoUnit selection-->
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()"
+                                [collapsedHeight]="summary.clientHeight && (summary.clientHeight + 44 + 'px')" expandedHeight="40px">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title>
             <h5 translate>infoUnit.detailsRecording</h5>
           </mat-panel-title>
-          <div class="summary">
+          <div class="summary" #summary>
             <div *ngIf="formAccounting.get('documentDate').value" class="summary-item" matTooltip="{{'journalEntry.documentDate' | translate}}">
               <mat-icon>today</mat-icon>{{formAccounting.get('documentDate').value | date}}
             </div>

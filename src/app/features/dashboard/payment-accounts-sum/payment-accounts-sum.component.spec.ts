@@ -1,5 +1,5 @@
 import { SharedTestModule } from '@app/shared/shared.module';
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PaymentAccountsSumComponent } from './payment-accounts-sum.component';
 import {CardViewModule} from '@app/components/card-view/card-view.module';
@@ -13,7 +13,7 @@ describe('PaymentAccountsSumComponent', () => {
   let component: PaymentAccountsSumComponent;
   let fixture: ComponentFixture<PaymentAccountsSumComponent>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ PaymentAccountsSumComponent ],
       imports: [
