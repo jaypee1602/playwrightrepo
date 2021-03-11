@@ -176,6 +176,7 @@
 
   <h4 translate>views.scheduledPayments.schedulePayments</h4>
   <do-schedule-grid
+    *ngIf="accounts && accounts.length"
     [accounts]="accounts"
     [scheduleItemsArray]="scheduledPayments"
     [isRefObjectTypePerson]="isRefObjectTypePerson"

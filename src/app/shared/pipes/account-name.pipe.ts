@@ -1,5 +1,5 @@
 import {Pipe, PipeTransform} from '@angular/core';
-import {Account} from '@app/core/models';
+import { AccountService } from '@app/core/services';
 
 
 @Pipe({
@@ -8,14 +8,12 @@ import {Account} from '@app/core/models';
 
 export class AccountNamePipe implements PipeTransform {
 
-  constructor() {
+  constructor(
+    private accountService: AccountService,
+  ) {
   }
 
-  transform(id: number, accountsList: Account[]): string {
-    if (!id && accountsList && !accountsList.length) {
-      return null;
-    }
-    const account = accountsList && accountsList.find(item => item.id === id);
-    return account && account.name;
+  transform(id: number): string {
+    return id ? this.accountService.getAccountNameString(id) : '';
   }
 }

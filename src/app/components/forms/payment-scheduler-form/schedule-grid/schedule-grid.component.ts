@@ -8,7 +8,6 @@ import {isEqual} from 'lodash';
 interface PaymentScheduleAugmented extends PaymentSchedule {
   $isChanged?: boolean;
   $amount?: number;
-  $accountName?: string;
   $newDate?: string;
   $newValue?: JournalEntry;
 }
@@ -45,9 +44,6 @@ export class ScheduleGridComponent implements OnInit {
   }
   public set accounts(value: Account[]) {
     this._accounts = value;
-    if (value && value.length) {
-      this.populateScheduleAccount();
-    }
   }
   @Input() partner: Partner;
   @Input() taxAccounts: Account[];
@@ -75,8 +71,7 @@ export class ScheduleGridComponent implements OnInit {
     if (scheduleItemsArray) {
       if (this.viewMode === 'next-schedule') {
         const now = Date.now();
-        // FIXME: dirty hack to get rid of 'object is not extensible' errors (see PaymentScheduleAugmented interface)
-        const nextSchedule = JSON.parse(JSON.stringify(scheduleItemsArray))
+        const nextSchedule = scheduleItemsArray
           .filter(schedule => this.utilsService.dateStringToMilliseconds(schedule.executionDateTime) > now)
           .sort((a, b) =>
             this.utilsService.dateStringToMilliseconds(a.executionDateTime) -
@@ -84,16 +79,15 @@ export class ScheduleGridComponent implements OnInit {
           )[0];
 
         if (nextSchedule) {
-          this.populateScheduleAmount(nextSchedule);
           this.nextSchedule = {
-            ...nextSchedule,
+            ...this.populateScheduleAmount(nextSchedule),
             executionDateTime: this.utilsService.fullDateStringToDateOnly(nextSchedule.executionDateTime)
           };
         }
         return;
       }
 
-      const targetItemsArray = [...scheduleItemsArray];
+      let targetItemsArray = [...scheduleItemsArray];
       if (this.viewMode === 'simple') {
         this.displayedColumns = ['executionDateTime', 'amount'];
         if (scheduleItemsArray.length > 10) {
@@ -102,10 +96,9 @@ export class ScheduleGridComponent implements OnInit {
         } else {
           this.showDots = false;
         }
-        targetItemsArray.forEach(this.populateScheduleAmount);
+        targetItemsArray = targetItemsArray.map(this.populateScheduleAmount);
       } else {
-        targetItemsArray.forEach(this.populateScheduleAmount);
-        this.populateScheduleAccount(targetItemsArray);
+        targetItemsArray = targetItemsArray.map(this.populateScheduleAmount);
         this.displayedColumns = ['executionDateTime', 'accountName', 'amount', 'bookingText', 'editColumn', 'deleteColumn'];
         this.showDots = false;
       }
@@ -183,23 +176,13 @@ export class ScheduleGridComponent implements OnInit {
   }
 
   private populateScheduleAmount(schedule: PaymentScheduleAugmented) {
-    schedule.$amount = schedule.journalEntries.reduce((acc, entry) => {
-      const current = entry.debitPositions.reduce((accum, position) => accum + position.amount, 0);
-      return current + acc;
-    }, 0);
-  }
-
-  private populateScheduleAccount(scheduledItems: PaymentScheduleAugmented[] = this._scheduleItemsArray) {
-    if (!this.accounts || !scheduledItems) {
-      return;
-    }
-
-    scheduledItems.forEach(schedule => {
-      const accountId = schedule.journalEntries[0].debitPositions[0].bookingAccountId;
-      const account = (this.accounts || []).find(acc => acc.id === accountId);
-      schedule.$accountName = account ? account.name : '';
-    });
-    this.initTable(scheduledItems);
+    return {
+      ...schedule,
+      $amount: schedule.journalEntries.reduce((acc, entry) => {
+        const current = entry.debitPositions.reduce((accum, position) => accum + position.amount, 0);
+        return current + acc;
+      }, 0)
+    };
   }
 
   journalEntryChangeHandler(newEntry: JournalEntry, schedule: PaymentScheduleAugmented) {

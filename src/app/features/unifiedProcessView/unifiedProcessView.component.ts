@@ -9,11 +9,9 @@ import * as actions from './unifiedProcessView.actions';
 import {getJournalEntries, getSelectedInformationUnit, getSelectedMultipleInformationUnits} from './unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import {InfoUnitService, NotificationService, PartnerService, RefObjectService} from '@app/core/services';
+import {AccountService, InfoUnitService, NotificationService, PartnerService, RefObjectService} from '@app/core/services';
 import {
-  getBookingAccounts,
   getInfoUnitIsBumped,
-  getTaxAccounts,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
   EntityActions,
@@ -72,6 +70,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     private notificationService: NotificationService,
     private partnerService: PartnerService,
     private refObjectService: RefObjectService,
+    private accountService: AccountService,
     private route: ActivatedRoute
   ) {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
@@ -152,7 +151,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     }
   }
 
-  handleInitAccounts() {
+  async handleInitAccounts() {
     const { refObjectId } = this.selectedInfoUnit;
     if (refObjectId) {
       if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length) {
@@ -164,7 +163,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
             refObject => refObject.id === refObjectId
           ).nodeType;
 
-        this.store.select(getBookingAccounts, {id: refObjectId})
+        this.accountService.getBookingAccounts(refObjectId)
           .pipe(
             untilDestroyed(this),
             takeWhile(() => this.subscribedRefObjectId === refObjectId),
@@ -183,12 +182,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
                 && account.accountNumber >= 5000)
             );
           });
-        this.store.select(getTaxAccounts, {id: refObjectId})
-          .pipe(
-            takeWhile(() => this.subscribedRefObjectId === refObjectId),
-            untilDestroyed(this)
-          )
-          .subscribe(taxAccounts => this.taxAccounts = [...taxAccounts]);
+
+        this.taxAccounts = await this.accountService.getTaxAccounts();
       }
     }
   }
@@ -243,6 +238,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   deleteInfoUnits(infoUnits) {
     this.confirmDialogService
       .afterConfirm('views.dialogues.deleteInfoUnits', () => this.infoUnitService.deleteInfoUnits(infoUnits))
+      .pipe(untilDestroyed(this))
       .subscribe(() => {
         // Set selectedInfoUnit to null if no infoUnits and set to first one infoUnit otherwise
         this.store.dispatch(actions.selectInformationUnit({id: this.informationUnits.length ? this.informationUnits[0].id : null}));

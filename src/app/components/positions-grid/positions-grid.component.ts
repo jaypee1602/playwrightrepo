@@ -1,6 +1,5 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {MatTableDataSource} from '@angular/material/table';
-import {Account} from '@app/core/models';
 
 @Component({
   selector: 'do-positions-grid',
@@ -11,8 +10,6 @@ export class PositionsGridComponent implements OnInit {
 
   dataSource: any;
   displayedColumns: string[];
-
-  @Input() accountsList: Account[];
 
   @Input() set positions(positions) {
     if (positions) {

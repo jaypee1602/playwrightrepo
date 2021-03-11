@@ -6,7 +6,7 @@ import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
 import {Dictionary} from '@ngrx/entity';
 import {take} from 'rxjs/operators';
-import {UtilsService, UserService} from '@app/core/services';
+import {UtilsService, UserService, AccountService} from '@app/core/services';
 import {JournalEntry, JournalEntryStatus, DateTypes, InformationUnit, JournalEntrySourceType} from '@app/core/models';
 import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
 
@@ -72,8 +72,8 @@ export class BookingReviewGridComponent implements OnInit {
 
   constructor(
     private readonly utilsService: UtilsService,
-    private readonly store: Store<State>,
-    private readonly userService: UserService
+    private readonly userService: UserService,
+    public accountService: AccountService,
   ) {
   }
 
@@ -107,10 +107,6 @@ export class BookingReviewGridComponent implements OnInit {
 
   update(journalEntry: JournalEntry) {
     this.onSelectForUpdate.emit(journalEntry);
-  }
-
-  getAccount(id) {
-    return this.store.select(getBookingAccounts, {id});
   }
 
   isGroup(item) {

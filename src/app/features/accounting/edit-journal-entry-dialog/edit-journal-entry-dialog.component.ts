@@ -1,3 +1,4 @@
+import { AccountService } from './../../../core/services/accounts.service';
 import {Component, EventEmitter, Inject, OnInit, Optional, Output} from '@angular/core';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/core';
 import {MAT_DIALOG_DATA} from '@angular/material/dialog';
@@ -10,12 +11,11 @@ import {CURRENCY_LIST, DATE_FORMATS} from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 declare interface DialogData {
-  accounts$: Observable<Account[]>;
-  isLoadingAccounts$: Observable<boolean>;
   taxAccounts$: Observable<Account[]>;
   costCenters1$: Observable<CostCenter[]>;
   costCenters2$: Observable<CostCenter[]>;
   journalEntry: JournalEntry;
+  refObjectId: number;
 }
 
 @UntilDestroy()
@@ -38,6 +38,7 @@ export class EditJournalEntryDialogComponent implements OnInit {
   maxDate: Date | string;
 
   taxAccounts: Account[] = [];
+  bookingAccounts$: Observable<Account[]>;
 
   summ = {
     netto: 0,
@@ -53,14 +54,13 @@ export class EditJournalEntryDialogComponent implements OnInit {
     @Optional() @Inject(MAT_DIALOG_DATA) public dialogData: DialogData,
     private formService: FormService,
     private utilsService: UtilsService,
-    private refObjectService: RefObjectService
+    private refObjectService: RefObjectService,
+    public accountService: AccountService,
   ) {
     this.createInitialForm();
     this.calculateSum();
     if (dialogData) {
-      dialogData.taxAccounts$
-        .pipe(untilDestroyed(this))
-        .subscribe(taxAccounts => this.taxAccounts = taxAccounts);
+      this.subscribeToAccounts();
       this.setJournalEntry(dialogData.journalEntry);
     }
   }
@@ -71,6 +71,11 @@ export class EditJournalEntryDialogComponent implements OnInit {
   createInitialForm() {
     this.bookingFormGroup = this.formService.getBlankBookingForm();
     this.formService.setDefaultBookingFormValues(this.bookingFormGroup);
+  }
+
+  private async subscribeToAccounts() {
+    this.bookingAccounts$ = this.accountService.getBookingAccounts(this.dialogData.refObjectId);
+    this.taxAccounts = await this.accountService.getTaxAccounts();
   }
 
   calculateSum() {

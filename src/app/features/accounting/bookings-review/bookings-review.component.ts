@@ -1,7 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {
   EntityActions,
-  getBookingAccounts,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
   getInfoUnitById,
@@ -9,8 +8,6 @@ import {
   getInfoUnitsIsLoading,
   getJournalEntriesAll,
   getJournalEntriesIsLoading,
-  getRefObjectsAccountsLoading,
-  getTaxAccounts
 } from '@app/core/entities';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
@@ -211,9 +208,7 @@ export class BookingsReviewComponent implements OnInit {
       width: '640px',
       panelClass: 'dialog-centered',
       data: {
-        accounts$: this.store.select(getBookingAccounts, {id: refObjectId}),
-        taxAccounts$: this.store.select(getTaxAccounts, {id: refObjectId}),
-        isLoadingAccounts$: this.store.select(getRefObjectsAccountsLoading),
+        refObjectId,
         costCenters1$: this.store.select(getCostCenters1byRefObjectId, refObjectId),
         costCenters2$: this.store.select(getCostCenters2byRefObjectId, refObjectId),
         journalEntry

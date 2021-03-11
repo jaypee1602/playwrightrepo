@@ -1,14 +1,13 @@
 import { ExportReport, ViewModes } from './@types/journal-entries-export.model';
 import { ActivatedRoute, Router } from '@angular/router';
 import { takeWhile } from 'rxjs/operators';
-import { getBookingAccounts } from '@app/core/entities';
 import { JournalEntry, Account, JournalEntryExportContainer, RefObject, JournalEntryStatus } from '@app/core/models';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Component, OnInit } from '@angular/core';
 import * as actions from '../accounting.actions';
 import {getJournalEntries} from '../accounting.selectors';
-import {UtilsService, JournalEntryExportService} from '@app/core/services';
+import {UtilsService, JournalEntryExportService, AccountService} from '@app/core/services';
 import { RRule } from 'rrule';
 
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -40,6 +39,7 @@ export class JournalEntriesExportComponent implements OnInit {
     private store: Store<State>,
     private route: ActivatedRoute,
     private router: Router,
+    private accountService: AccountService,
   ) {
     this.route.queryParams
       .pipe(untilDestroyed(this))
@@ -101,7 +101,7 @@ export class JournalEntriesExportComponent implements OnInit {
           this.buildExportReportsArray();
           this.populateExportJournalEntries();
         });
-      this.store.select(getBookingAccounts, {id})
+      this.accountService.getBookingAccounts(id)
         .pipe(untilDestroyed(this))
         .pipe(takeWhile(() => this.selectedRefObjectId === id))
         .subscribe(accounts => this.accounts = [...accounts]);
