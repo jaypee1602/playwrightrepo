@@ -68,7 +68,7 @@
           <div class="position-item">
             <div *ngIf="position?.konto">
               <span class="fake-label"><span translate>journalEntry.account</span></span>
-              - {{position?.konto | accountName: (accounts$ | async)}} / {{position?.konto}}
+              - {{position?.konto | accountName}} / {{position?.konto}}
             </div>
             <div *ngIf="position?.netto">
               <span class="fake-label"><span translate>journalEntry.Net</span> - </span>

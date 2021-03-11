@@ -24,7 +24,6 @@ export class SummaryDialogComponent implements OnInit {
   costCenters2$: Observable<CostCenter[]>;
   partner: Partner;
   journalEntries = [];
-  accounts$: Observable<Account[]>;
   status = InfoUnitStatus;
 
   constructor(
@@ -34,7 +33,6 @@ export class SummaryDialogComponent implements OnInit {
     this.costCenters1$ = dialogData.costCenters1$;
     this.costCenters2$ = dialogData.costCenters2$;
     this.partner = dialogData.partner;
-    this.accounts$ = dialogData.accounts$;
     if (dialogData && dialogData.journalEntries$) {
       dialogData.journalEntries$.subscribe(journalEntries => {
         if (journalEntries && journalEntries.length) {

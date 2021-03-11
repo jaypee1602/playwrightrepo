@@ -6,7 +6,6 @@ import {Observable} from 'rxjs';
 import {MatDialog} from '@angular/material/dialog';
 import {
   EntityActions,
-  getBookingAccounts,
   getCategoriesAll,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
@@ -17,7 +16,7 @@ import * as DocumentsActions from './documents.actions';
 import {getJournalEntries} from './documents.selectors';
 import {DocumentDialogComponent} from '@app/components/document-dialog/document-dialog.component';
 import {SummaryDialogComponent} from '@app/features/documents/summary-dialog/summary-dialog.component';
-import {InfoUnitService, PartnerService} from '@app/core/services';
+import {AccountService, InfoUnitService, PartnerService} from '@app/core/services';
 import {Category, InformationUnit} from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -42,6 +41,7 @@ export class DocumentsComponent implements OnInit {
     private dialog: MatDialog,
     private infoUnitService: InfoUnitService,
     private partnerService: PartnerService,
+    private accountService: AccountService,
     private translateService: TranslateService
   ) {
     store.select(getCategoriesAll)
@@ -117,8 +117,7 @@ export class DocumentsComponent implements OnInit {
         costCenters1$: refObjectId && costCenter1Id ? this.store.select(getCostCenters1byRefObjectId, refObjectId) : null,
         costCenters2$: refObjectId && costCenter2Id ? this.store.select(getCostCenters2byRefObjectId, refObjectId) : null,
         partner: partnerId ? this.partnerService.getPartnerByID(partnerId) : null,
-        journalEntries$: refObjectId && accounting.bookingIds.length ? this.store.select(getJournalEntries) : null,
-        accounts$: refObjectId && accounting.bookingIds.length ? this.store.select(getBookingAccounts, {id: refObjectId}) : null,
+        journalEntries$: refObjectId && accounting.bookingIds.length ? this.store.select(getJournalEntries) : null
       }
     });
   }

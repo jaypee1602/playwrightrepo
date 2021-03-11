@@ -36,7 +36,6 @@
         <td mat-cell *matCellDef="let journalEntry">
           <do-positions-grid
             [positions]="journalEntry?.debitPositions"
-            [accountsList]="getAccount(journalEntry.refObjectId) | async"
             [currency]="journalEntry?.currency"
             class="positions-grid">
           </do-positions-grid>
@@ -51,7 +50,6 @@
         <td mat-cell *matCellDef="let journalEntry">
           <do-positions-grid
             [positions]="journalEntry?.creditPositions"
-            [accountsList]="getAccount(journalEntry.refObjectId) | async"
             [currency]="journalEntry?.currency"
             class="positions-grid">
           </do-positions-grid>

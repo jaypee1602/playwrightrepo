@@ -80,8 +80,8 @@
           <div class="col-sm-6">
             <do-accounts-select
               [formGroup]="bookingFormGroup"
-              [isLoading]="dialogData?.isLoadingAccounts$ | async"
-              [accounts]="dialogData?.accounts$ | async"
+              [isLoading]="accountService.isLoadingBookingAccounts$ | async"
+              [accounts]="bookingAccounts$ | async"
               [filterAccountId]="bookingFormGroup.controls.gegenKonto.value"
               fieldName="konto"
               label="{{('journalEntry.account' | translate) + '*'}}">
@@ -90,8 +90,8 @@
           <div class="col-sm-6">
             <do-accounts-select
               [formGroup]="bookingFormGroup"
-              [isLoading]="dialogData?.isLoadingAccounts$ | async"
-              [accounts]="dialogData?.accounts$ | async"
+              [isLoading]="accountService.isLoadingBookingAccounts$ | async"
+              [accounts]="bookingAccounts$ | async"
               [disabled]="targetAccountIsDisabled"
               [filterAccountId]="bookingFormGroup.controls.konto.value"
               fieldName="gegenKonto"

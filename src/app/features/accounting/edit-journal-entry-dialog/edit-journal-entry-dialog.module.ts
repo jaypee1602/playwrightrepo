@@ -4,6 +4,7 @@ import {CostCentersSelectModule} from '@app/components/cost-center-select/cost-c
 import {NumberInputModule} from '@app/components/number-input/number-input.module';
 import {MonthSelectModule} from '@app/components/month-select/month-select.module';
 import { SharedModule } from '@app/shared/shared.module';
+import { AccountService } from '@app/core/services';
 
 @NgModule({
   declarations: [
@@ -20,7 +21,8 @@ import { SharedModule } from '@app/shared/shared.module';
   ],
   exports: [
     EditJournalEntryDialogComponent
-  ]
+  ],
+  providers: [AccountService]
 })
 export class EditJournalEntryDialogModule {
 }

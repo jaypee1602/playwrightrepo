@@ -19,7 +19,7 @@
       [isRefObjectTypePerson]="isRefObjectTypePerson"
       [journalEntry]="selectedJournalEntry"
       (onUpsertJournalEntry)="upsertJournalEntry($event)"
-      [isLoading]="isLoadingAccounts"
+      [isLoading]="accountService.isLoadingBookingAccounts$ | async"
       (onResetForm)="onResetForm()">
     </do-manual-booking-form>
 
@@ -46,7 +46,6 @@
 
     <do-journal-entries-grid
       [journalEntries]="journalEntries$ | async"
-      [accountsList]="accounts"
       [filter]="filterValues"
       [dateType]="dateType"
       (onEditJournalEntry)="handleEditJournalEntry($event)"

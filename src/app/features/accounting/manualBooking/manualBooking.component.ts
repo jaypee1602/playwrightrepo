@@ -1,3 +1,4 @@
+import { takeWhile } from 'rxjs/operators';
 import {Observable} from 'rxjs';
 import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {Store} from '@ngrx/store';
@@ -7,14 +8,11 @@ import * as actions from '../accounting.actions';
 import {getIsLoading, getJournalEntries} from '../accounting.selectors';
 import {ManualBookingFormComponent} from '@app/components/forms/manual-booking-form/manual-booking-form.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import {NotificationService} from '@app/core/services';
+import {AccountService, NotificationService} from '@app/core/services';
 import {
   EntityActions,
-  getBookingAccounts,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
-  getRefObjectsAccountsLoading,
-  getTaxAccounts
 } from '@app/core/entities';
 import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/core';
 import {MomentDateAdapter} from '@angular/material-moment-adapter';
@@ -36,7 +34,6 @@ export class ManualBookingComponent implements OnInit {
   selectedRefObjectId: number;
   isLoading = false;
   errorMessage: string;
-  isLoadingAccounts = false;
   isRefObjectTypePerson = false;
 
   accounts: Account[] = [];
@@ -68,16 +65,12 @@ export class ManualBookingComponent implements OnInit {
     private store: Store<State>,
     private notificationService: NotificationService,
     private confirmDialogService: ConfirmDialogService,
+    public accountService: AccountService,
     private el: ElementRef
   ) {
-    store.select(getRefObjectsAccountsLoading)
-      .pipe(untilDestroyed(this))
-      .subscribe(isLoading => {
-        if (!isLoading && !!this.selectedRefObjectId) {
-          this.getBookingAccounts(this.selectedRefObjectId);
-        }
-        this.isLoadingAccounts = isLoading;
-      });
+    this.accountService.getTaxAccounts()
+      .then(taxAccounts => this.taxAccounts = [...taxAccounts]);
+
     store.select(getIsLoading)
       .pipe(untilDestroyed(this))
       .subscribe(isLoading => this.isLoading = isLoading);
@@ -112,16 +105,12 @@ export class ManualBookingComponent implements OnInit {
   }
 
   getBookingAccounts(id) {
-    this.store.select(getBookingAccounts, {id})
-      .pipe(untilDestroyed(this))
+    this.accountService.getBookingAccounts(id)
+      .pipe(
+        takeWhile(() => id === this.selectedRefObjectId),
+        untilDestroyed(this)
+      )
       .subscribe(accounts => this.accounts = [...accounts]);
-    this.store.select(getTaxAccounts, {id})
-      .pipe(untilDestroyed(this))
-      .subscribe(taxAccounts => {
-        console.log(taxAccounts);
-
-        this.taxAccounts = [...taxAccounts]
-      });
   }
 
   handleDeleteJournalEntry(entryId) {
