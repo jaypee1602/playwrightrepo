@@ -77,21 +77,21 @@
               <div class="row">
                 <div class="col-sm-6">
                   <do-accounts-select
+                    formControlName="konto"
                     [formGroup]="bookingFormGroup"
                     [isLoading]="isLoading"
                     [accounts]="accounts"
                     [filterAccountId]="bookingFormGroup.controls.gegenKonto.value"
-                    fieldName="konto"
                     label="{{'journalEntry.account' | translate}}*">
                   </do-accounts-select>
                 </div>
                 <div class="col-sm-6">
                   <do-accounts-select
+                    formControlName="gegenKonto"
                     [formGroup]="bookingFormGroup"
                     [isLoading]="isLoading"
                     [accounts]="accounts"
                     [filterAccountId]="bookingFormGroup.controls.konto.value"
-                    fieldName="gegenKonto"
                     label="{{'journalEntry.outgoingAccount' | translate}}*">
                   </do-accounts-select>
                 </div>

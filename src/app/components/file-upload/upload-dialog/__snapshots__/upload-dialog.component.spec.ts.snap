@@ -3,6 +3,7 @@
 exports[`UploadDialogComponent should match snapshot without params 1`] = `
 <do-file-upload-container
   SUPPORTED_TYPES={[Function Array]}
+  __ngContext__={[Function LRootView]}
   dialogService={[Function MatDialog]}
   hasDropzone="false"
   infoUnitService={[Function InfoUnitService]}
@@ -33,7 +34,7 @@ exports[`UploadDialogComponent should match snapshot without params 1`] = `
         </mat-icon>
       </span>
       <span
-        class="mat-button-ripple mat-ripple mat-button-ripple-round"
+        class="mat-ripple mat-button-ripple mat-button-ripple-round"
         matripple=""
         ng-reflect-centered="true"
         ng-reflect-disabled="false"
@@ -43,6 +44,7 @@ exports[`UploadDialogComponent should match snapshot without params 1`] = `
         class="mat-button-focus-overlay"
       />
     </button>
+    
   </do-button>
 </do-file-upload-container>
 `;

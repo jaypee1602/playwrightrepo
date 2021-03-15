@@ -2,6 +2,7 @@
 
 exports[`NavigationComponent should match snapshot without params 1`] = `
 <do-navigation
+  __ngContext__={[Function LRootView]}
   breakpointObserver={[Function BreakpointObserver]}
   canUpload$={[Function Store]}
   isHandset$={[Function Observable]}
@@ -16,18 +17,18 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
   userService={[Function UserService]}
 >
   <mat-sidenav-container
-    class="sidenav-container mat-drawer-container mat-sidenav-container"
+    class="mat-drawer-container mat-sidenav-container sidenav-container"
   >
-    
     <div
       class="mat-drawer-backdrop ng-star-inserted"
     />
+    
     <div
       aria-hidden="true"
       class="cdk-visually-hidden cdk-focus-trap-anchor"
     />
     <mat-sidenav
-      class="sidenav mat-drawer mat-sidenav ng-tns-c9-0 ng-trigger ng-trigger-transform mat-drawer-side mat-sidenav-fixed ng-star-inserted"
+      class="mat-drawer mat-sidenav sidenav ng-tns-c246-0 ng-trigger ng-trigger-transform mat-drawer-side mat-sidenav-fixed ng-star-inserted"
       fixedinviewport=""
       ng-reflect-fixed-in-viewport=""
       ng-reflect-mode="side"
@@ -36,10 +37,10 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
       tabindex="-1"
     >
       <div
-        class="mat-drawer-inner-container"
+        class="mat-drawer-inner-container ng-tns-c246-0"
       >
         <mat-toolbar
-          class="mat-toolbar mat-toolbar-single-row"
+          class="mat-toolbar ng-tns-c246-0 mat-toolbar-single-row"
         >
           <div
             class="logo"
@@ -51,7 +52,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           </div>
         </mat-toolbar>
         <mat-nav-list
-          class="mat-nav-list mat-list-base"
+          class="mat-nav-list mat-list-base ng-tns-c246-0"
           role="navigation"
         >
           <a
@@ -66,7 +67,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               class="mat-list-item-content"
             >
               <div
-                class="mat-list-item-ripple mat-ripple"
+                class="mat-ripple mat-list-item-ripple"
                 mat-ripple=""
                 ng-reflect-disabled="false"
                 ng-reflect-trigger="http://localhost/upv"
@@ -138,7 +139,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                   </mat-icon>
                 </span>
                 <span
-                  class="mat-button-ripple mat-ripple mat-button-ripple-round"
+                  class="mat-ripple mat-button-ripple mat-button-ripple-round"
                   matripple=""
                   ng-reflect-centered="true"
                   ng-reflect-disabled="true"
@@ -148,12 +149,13 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                   class="mat-button-focus-overlay"
                 />
               </button>
+              
             </do-button>
             
           </do-file-upload-container>
           <a
             aria-disabled="false"
-            class="header-btn mat-focus-indicator mat-icon-button mat-button-base mat-primary"
+            class="mat-focus-indicator header-btn mat-icon-button mat-button-base mat-primary"
             color="primary"
             href="/upv"
             mat-icon-button=""
@@ -176,7 +178,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               </mat-icon>
             </span>
             <span
-              class="mat-button-ripple mat-ripple mat-button-ripple-round"
+              class="mat-ripple mat-button-ripple mat-button-ripple-round"
               matripple=""
               ng-reflect-centered="true"
               ng-reflect-disabled="false"
@@ -212,7 +214,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 </mat-icon>
               </span>
               <span
-                class="mat-button-ripple mat-ripple mat-button-ripple-round"
+                class="mat-ripple mat-button-ripple mat-button-ripple-round"
                 matripple=""
                 ng-reflect-centered="true"
                 ng-reflect-disabled="false"
@@ -222,6 +224,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 class="mat-button-focus-overlay"
               />
             </button>
+            
           </do-button>
         </div>
         <div
@@ -260,7 +263,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 </mat-icon>
               </span>
               <span
-                class="mat-button-ripple mat-ripple mat-button-ripple-round"
+                class="mat-ripple mat-button-ripple mat-button-ripple-round"
                 matripple=""
                 ng-reflect-centered="true"
                 ng-reflect-disabled="false"
@@ -270,6 +273,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 class="mat-button-focus-overlay"
               />
             </button>
+            
           </do-button>
         </div>
       </header>
@@ -315,7 +319,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               </span>
             </span>
             <span
-              class="mat-button-ripple mat-ripple"
+              class="mat-ripple mat-button-ripple"
               matripple=""
               ng-reflect-centered="false"
               ng-reflect-disabled="false"
@@ -358,7 +362,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               </span>
             </span>
             <span
-              class="mat-button-ripple mat-ripple"
+              class="mat-ripple mat-button-ripple"
               matripple=""
               ng-reflect-centered="false"
               ng-reflect-disabled="false"
@@ -405,7 +409,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               </mat-icon>
             </span>
             <span
-              class="mat-button-ripple mat-ripple"
+              class="mat-ripple mat-button-ripple"
               matripple=""
               ng-reflect-centered="false"
               ng-reflect-disabled="false"
@@ -415,8 +419,9 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               class="mat-button-focus-overlay"
             />
           </button>
+          
           <mat-menu
-            class="ng-tns-c15-1"
+            class="ng-tns-c223-1"
           >
             
           </mat-menu>
@@ -457,7 +462,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               </mat-icon>
             </span>
             <span
-              class="mat-button-ripple mat-ripple"
+              class="mat-ripple mat-button-ripple"
               matripple=""
               ng-reflect-centered="false"
               ng-reflect-disabled="false"
@@ -467,8 +472,9 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               class="mat-button-focus-overlay"
             />
           </button>
+          
           <mat-menu
-            class="ng-tns-c15-2"
+            class="ng-tns-c223-2"
           >
             
           </mat-menu>
@@ -509,7 +515,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               </mat-icon>
             </span>
             <span
-              class="mat-button-ripple mat-ripple"
+              class="mat-ripple mat-button-ripple"
               matripple=""
               ng-reflect-centered="false"
               ng-reflect-disabled="false"
@@ -519,8 +525,9 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               class="mat-button-focus-overlay"
             />
           </button>
+          
           <mat-menu
-            class="ng-tns-c15-3"
+            class="ng-tns-c223-3"
           >
             
           </mat-menu>
@@ -530,6 +537,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
         class="main-container"
       >
         <router-outlet />
+        
       </div>
     </mat-sidenav-content>
     

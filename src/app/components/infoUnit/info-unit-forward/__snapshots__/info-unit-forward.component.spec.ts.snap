@@ -2,6 +2,7 @@
 
 exports[`InfoUnitForwardContainer should match snapshot with infoUnits 1`] = `
 <do-infoUnit-forward-container
+  __ngContext__={[Function LRootView]}
   dialog={[Function MatDialog]}
   infoUnit={[Function Object]}
   infoUnitService={[Function InfoUnitService]}
@@ -33,7 +34,7 @@ exports[`InfoUnitForwardContainer should match snapshot with infoUnits 1`] = `
         </mat-icon>
       </span>
       <span
-        class="mat-button-ripple mat-ripple mat-button-ripple-round"
+        class="mat-ripple mat-button-ripple mat-button-ripple-round"
         matripple=""
         ng-reflect-centered="true"
         ng-reflect-disabled="false"
@@ -43,12 +44,14 @@ exports[`InfoUnitForwardContainer should match snapshot with infoUnits 1`] = `
         class="mat-button-focus-overlay"
       />
     </button>
+    
   </do-button>
 </do-infoUnit-forward-container>
 `;
 
 exports[`InfoUnitForwardContainer should match snapshot without params 1`] = `
 <do-infoUnit-forward-container
+  __ngContext__={[Function LRootView]}
   dialog={[Function MatDialog]}
   infoUnitService={[Function InfoUnitService]}
   notificationService={[Function NotificationService]}
@@ -79,7 +82,7 @@ exports[`InfoUnitForwardContainer should match snapshot without params 1`] = `
         </mat-icon>
       </span>
       <span
-        class="mat-button-ripple mat-ripple mat-button-ripple-round"
+        class="mat-ripple mat-button-ripple mat-button-ripple-round"
         matripple=""
         ng-reflect-centered="true"
         ng-reflect-disabled="false"
@@ -89,6 +92,7 @@ exports[`InfoUnitForwardContainer should match snapshot without params 1`] = `
         class="mat-button-focus-overlay"
       />
     </button>
+    
   </do-button>
 </do-infoUnit-forward-container>
 `;

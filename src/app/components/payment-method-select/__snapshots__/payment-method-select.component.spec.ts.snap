@@ -2,6 +2,7 @@
 
 exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1`] = `
 <do-payment-method-select
+  __ngContext__={[Function LRootView]}
   _disabled={[Function Boolean]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
@@ -15,6 +16,7 @@ exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1
 
 exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
 <do-payment-method-select
+  __ngContext__={[Function LRootView]}
   _formGroup={[Function FormGroup]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
@@ -28,18 +30,18 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
     ng-reflect-form="[object Object]"
   >
     <mat-form-field
-      class="full-width-field mat-form-field ng-tns-c8-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+      class="mat-form-field full-width-field ng-tns-c83-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
     >
       <div
-        class="mat-form-field-wrapper"
+        class="mat-form-field-wrapper ng-tns-c83-0"
       >
         <div
-          class="mat-form-field-flex"
+          class="mat-form-field-flex ng-tns-c83-0"
         >
           
           
           <div
-            class="mat-form-field-infix"
+            class="mat-form-field-infix ng-tns-c83-0"
           >
             <mat-select
               aria-autocomplete="none"
@@ -49,7 +51,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
               aria-invalid="false"
               aria-labelledby="mat-form-field-label-1 mat-select-value-1"
               aria-required="false"
-              class="mat-select mat-tooltip-trigger ng-tns-c9-1 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
+              class="mat-select mat-tooltip-trigger ng-tns-c132-1 ng-tns-c83-0 mat-select-empty ng-untouched ng-pristine ng-valid ng-star-inserted"
               formcontrolname="paymentAccount"
               id="mat-select-0"
               mattooltipposition="above"
@@ -61,47 +63,46 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
             >
               <div
                 cdk-overlay-origin=""
-                class="mat-select-trigger"
+                class="mat-select-trigger ng-tns-c132-1"
               >
                 <div
-                  class="mat-select-value"
+                  class="mat-select-value ng-tns-c132-1"
                   id="mat-select-value-1"
                   ng-reflect-ng-switch="true"
                 >
-                  
                   <span
-                    class="mat-select-placeholder mat-select-min-line ng-tns-c9-1 ng-star-inserted"
+                    class="mat-select-placeholder mat-select-min-line ng-tns-c132-1 ng-star-inserted"
                   >
                     
                   </span>
                   
+                  
                 </div>
                 <div
-                  class="mat-select-arrow-wrapper"
+                  class="mat-select-arrow-wrapper ng-tns-c132-1"
                 >
                   <div
-                    class="mat-select-arrow"
+                    class="mat-select-arrow ng-tns-c132-1"
                   />
                 </div>
               </div>
               
             </mat-select>
+            
             <span
-              class="mat-form-field-label-wrapper"
+              class="mat-form-field-label-wrapper ng-tns-c83-0"
             >
-              
               <label
                 aria-owns="mat-select-0"
-                class="mat-form-field-label ng-tns-c8-0 mat-empty mat-form-field-empty ng-star-inserted"
+                class="mat-form-field-label ng-tns-c83-0 mat-empty mat-form-field-empty ng-star-inserted"
                 for="mat-select-0"
                 id="mat-form-field-label-1"
                 ng-reflect-disabled="true"
                 ng-reflect-ng-switch="true"
               >
                 
-                
                 <mat-label
-                  class="ng-star-inserted"
+                  class="ng-tns-c83-0 ng-star-inserted"
                   ng-reflect-translate=""
                   translate=""
                 >
@@ -110,33 +111,34 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
                 
                 
               </label>
+              
             </span>
           </div>
           
         </div>
-        
         <div
-          class="mat-form-field-underline ng-tns-c8-0 ng-star-inserted"
+          class="mat-form-field-underline ng-tns-c83-0 ng-star-inserted"
         >
           <span
-            class="mat-form-field-ripple"
+            class="mat-form-field-ripple ng-tns-c83-0"
           />
         </div>
+        
         <div
-          class="mat-form-field-subscript-wrapper"
+          class="mat-form-field-subscript-wrapper ng-tns-c83-0"
           ng-reflect-ng-switch="hint"
         >
           
-          
           <div
-            class="mat-form-field-hint-wrapper ng-tns-c8-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+            class="mat-form-field-hint-wrapper ng-tns-c83-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
             style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
           >
             
             <div
-              class="mat-form-field-hint-spacer"
+              class="mat-form-field-hint-spacer ng-tns-c83-0"
             />
           </div>
+          
         </div>
       </div>
     </mat-form-field>
@@ -146,6 +148,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
 
 exports[`PaymentMethodSelectComponent should match snapshot without params 1`] = `
 <do-payment-method-select
+  __ngContext__={[Function LRootView]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
   accountType={[Function Object]}

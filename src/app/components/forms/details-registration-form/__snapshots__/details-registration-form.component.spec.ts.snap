@@ -2,6 +2,7 @@
 
 exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost1 and defaultCost2 are set 1`] = `
 <do-details-registration-form
+  __ngContext__={[Function LRootView]}
   _accountingData="null"
   _accounts={[Function Array]}
   _defaultCost1={[Function Object]}
@@ -32,7 +33,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
       <button
         aria-describedby="cdk-describedby-message-3"
         cdk-describedby-host=""
-        class="icon-btn mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base"
+        class="mat-focus-indicator mat-tooltip-trigger icon-btn mat-icon-button mat-button-base"
         disableripple=""
         mat-icon-button=""
         ng-reflect-disable-ripple=""
@@ -52,7 +53,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
           </mat-icon>
         </span>
         <span
-          class="mat-button-ripple mat-ripple mat-button-ripple-round"
+          class="mat-ripple mat-button-ripple mat-button-ripple-round"
           matripple=""
           ng-reflect-centered="true"
           ng-reflect-disabled="true"
@@ -62,17 +63,15 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
           class="mat-button-focus-overlay"
         />
       </button>
+      
     </div>
     <div
       class="col-sm-6"
-      ng-reflect-klass="col-sm-6"
       ng-reflect-ng-class="[object Object]"
     >
-      
-      
       <mat-divider
         aria-orientation="horizontal"
-        class="divider divider-mt mat-divider mat-divider-horizontal"
+        class="mat-divider divider divider-mt mat-divider-horizontal"
         role="separator"
       />
       <div
@@ -107,9 +106,11 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
            0.00 null 
         </div>
       </div>
+      
+      
       <mat-divider
         aria-orientation="horizontal"
-        class="divider mat-divider mat-divider-horizontal"
+        class="mat-divider divider mat-divider-horizontal"
         role="separator"
       />
       <div
@@ -133,6 +134,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
 
 exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=true 1`] = `
 <do-details-registration-form
+  __ngContext__={[Function LRootView]}
   _accountingData="null"
   _accounts={[Function Array]}
   _formGroup={[Function FormGroup]}
@@ -162,7 +164,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
       <button
         aria-describedby="cdk-describedby-message-2"
         cdk-describedby-host=""
-        class="icon-btn mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base"
+        class="mat-focus-indicator mat-tooltip-trigger icon-btn mat-icon-button mat-button-base"
         disableripple=""
         mat-icon-button=""
         ng-reflect-disable-ripple=""
@@ -182,7 +184,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
           </mat-icon>
         </span>
         <span
-          class="mat-button-ripple mat-ripple mat-button-ripple-round"
+          class="mat-ripple mat-button-ripple mat-button-ripple-round"
           matripple=""
           ng-reflect-centered="true"
           ng-reflect-disabled="true"
@@ -192,17 +194,15 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
           class="mat-button-focus-overlay"
         />
       </button>
+      
     </div>
     <div
       class="col-sm-6"
-      ng-reflect-klass="col-sm-6"
       ng-reflect-ng-class="[object Object]"
     >
-      
-      
       <mat-divider
         aria-orientation="horizontal"
-        class="divider divider-mt mat-divider mat-divider-horizontal"
+        class="mat-divider divider divider-mt mat-divider-horizontal"
         role="separator"
       />
       <div
@@ -237,9 +237,11 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
            0.00 null 
         </div>
       </div>
+      
+      
       <mat-divider
         aria-orientation="horizontal"
-        class="divider mat-divider mat-divider-horizontal"
+        class="mat-divider divider mat-divider-horizontal"
         role="separator"
       />
       <div
@@ -263,6 +265,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
 
 exports[`DetailsRegistrationFormComponent should match snapshot without params 1`] = `
 <do-details-registration-form
+  __ngContext__={[Function LRootView]}
   _accountingData="null"
   _accounts={[Function Array]}
   _formGroup={[Function FormGroup]}
@@ -291,7 +294,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
       <button
         aria-describedby="cdk-describedby-message-1"
         cdk-describedby-host=""
-        class="icon-btn mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base"
+        class="mat-focus-indicator mat-tooltip-trigger icon-btn mat-icon-button mat-button-base"
         disableripple=""
         mat-icon-button=""
         ng-reflect-disable-ripple=""
@@ -311,7 +314,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
           </mat-icon>
         </span>
         <span
-          class="mat-button-ripple mat-ripple mat-button-ripple-round"
+          class="mat-ripple mat-button-ripple mat-button-ripple-round"
           matripple=""
           ng-reflect-centered="true"
           ng-reflect-disabled="true"
@@ -321,17 +324,15 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
           class="mat-button-focus-overlay"
         />
       </button>
+      
     </div>
     <div
       class="col-sm-6"
-      ng-reflect-klass="col-sm-6"
       ng-reflect-ng-class="[object Object]"
     >
-      
-      
       <mat-divider
         aria-orientation="horizontal"
-        class="divider divider-mt mat-divider mat-divider-horizontal"
+        class="mat-divider divider divider-mt mat-divider-horizontal"
         role="separator"
       />
       <div
@@ -366,9 +367,11 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
            0.00 null 
         </div>
       </div>
+      
+      
       <mat-divider
         aria-orientation="horizontal"
-        class="divider mat-divider mat-divider-horizontal"
+        class="mat-divider divider mat-divider-horizontal"
         role="separator"
       />
       <div

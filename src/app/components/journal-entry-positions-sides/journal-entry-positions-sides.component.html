@@ -5,10 +5,10 @@
   <div class="col-sm-6">
     <h6 translate>views.positionsSides.debit</h6>
     <do-journal-entry-positions-list
+      [accounts]="accounts"
       [positions]="journalEntry?.debitPositions"
       [otherSidePositions]="journalEntry?.creditPositions"
       [currency]="journalEntry?.currency"
-      [accounts]="accounts"
       (positionsChanged)="handlePositionsChange('debit', $event)"
     >
     </do-journal-entry-positions-list>
@@ -27,10 +27,10 @@
   <div class="col-sm-6">
     <h6 translate>views.positionsSides.credit</h6>
     <do-journal-entry-positions-list
+      [accounts]="accounts"
       [positions]="journalEntry?.creditPositions"
       [otherSidePositions]="journalEntry?.debitPositions"
       [currency]="journalEntry?.currency"
-      [accounts]="accounts"
       (positionsChanged)="handlePositionsChange('credit', $event)"
     >
     </do-journal-entry-positions-list>
