@@ -365,7 +365,8 @@ export class PaymentSchedulerFormComponent implements OnInit {
   }
 
   handleScheduledPaymentDelete(scheduledPayment: PaymentSchedule) {
-    this.scheduledPayments = this.scheduledPayments.filter(payment => payment !== scheduledPayment);
+    this.scheduledPayments = this.scheduledPayments
+      .filter(payment => payment.id !== scheduledPayment.id);
     this.paymentScheduled.emit(this.scheduledPayments.map(this.scheduleItemSanitizer));
   }
 }
