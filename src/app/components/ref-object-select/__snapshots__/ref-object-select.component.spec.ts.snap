@@ -4,6 +4,7 @@ exports[`RefObjectSelectComponent should match snapshot with known type 1`] = `n
 
 exports[`RefObjectSelectComponent should match snapshot without params 1`] = `
 <do-ref-object-select
+  __ngContext__={[Function LRootView]}
   filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
   onSelectRefObject={[Function EventEmitter_]}
@@ -16,6 +17,7 @@ exports[`RefObjectSelectComponent should match snapshot without params 1`] = `
 
 exports[`RefObjectSelectComponent should see select options 1`] = `
 <do-ref-object-select
+  __ngContext__={[Function LRootView]}
   _selectedId={[Function Number]}
   filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
@@ -27,20 +29,19 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
     class="ng-valid ng-touched ng-dirty"
     ng-reflect-form="[object Object]"
   >
-    
     <mat-form-field
-      class="full-width-field mat-form-field ng-tns-c13-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label ng-valid ng-star-inserted mat-form-field-should-float mat-focused ng-touched ng-dirty"
+      class="mat-form-field full-width-field ng-tns-c90-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label ng-valid ng-star-inserted mat-form-field-should-float mat-focused ng-touched ng-dirty"
     >
       <div
-        class="mat-form-field-wrapper"
+        class="mat-form-field-wrapper ng-tns-c90-0"
       >
         <div
-          class="mat-form-field-flex"
+          class="mat-form-field-flex ng-tns-c90-0"
         >
           
           
           <div
-            class="mat-form-field-infix"
+            class="mat-form-field-infix ng-tns-c90-0"
           >
             <mat-select
               aria-autocomplete="none"
@@ -50,7 +51,7 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
               aria-invalid="false"
               aria-labelledby="mat-form-field-label-3 mat-select-value-3"
               aria-required="false"
-              class="mat-select ng-tns-c14-1 ng-valid ng-star-inserted ng-touched ng-dirty"
+              class="mat-select ng-tns-c132-1 ng-tns-c90-0 ng-valid ng-star-inserted ng-touched ng-dirty"
               formcontrolname="refObjectId"
               id="mat-select-2"
               ng-reflect-name="refObjectId"
@@ -60,33 +61,33 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
             >
               <div
                 cdk-overlay-origin=""
-                class="mat-select-trigger"
+                class="mat-select-trigger ng-tns-c132-1"
               >
                 <div
-                  class="mat-select-value"
+                  class="mat-select-value ng-tns-c132-1"
                   id="mat-select-value-3"
                   ng-reflect-ng-switch="false"
                 >
                   
-                  
                   <span
-                    class="mat-select-value-text ng-tns-c14-1 ng-star-inserted"
+                    class="mat-select-value-text ng-tns-c132-1 ng-star-inserted"
                     ng-reflect-ng-switch="false"
                   >
-                    
                     <span
-                      class="mat-select-min-line ng-tns-c14-1 ng-star-inserted"
+                      class="mat-select-min-line ng-tns-c132-1 ng-star-inserted"
                     >
                       undefined
                     </span>
                     
+                    
                   </span>
+                  
                 </div>
                 <div
-                  class="mat-select-arrow-wrapper"
+                  class="mat-select-arrow-wrapper ng-tns-c132-1"
                 >
                   <div
-                    class="mat-select-arrow"
+                    class="mat-select-arrow ng-tns-c132-1"
                   />
                 </div>
               </div>
@@ -94,57 +95,57 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
             </mat-select>
             
             <span
-              class="mat-form-field-label-wrapper"
+              class="mat-form-field-label-wrapper ng-tns-c90-0"
             >
-              
               <label
                 aria-owns="mat-select-2"
-                class="mat-form-field-label ng-tns-c13-0 ng-star-inserted"
+                class="mat-form-field-label ng-tns-c90-0 ng-star-inserted"
                 for="mat-select-2"
                 id="mat-form-field-label-3"
                 ng-reflect-disabled="true"
                 ng-reflect-ng-switch="true"
               >
                 
-                
                 <mat-label
-                  class="ng-star-inserted"
+                  class="ng-tns-c90-0 ng-star-inserted"
                 >
                   basicEntities.referenceObject
                 </mat-label>
                 
                 
               </label>
+              
             </span>
           </div>
           
         </div>
-        
         <div
-          class="mat-form-field-underline ng-tns-c13-0 ng-star-inserted"
+          class="mat-form-field-underline ng-tns-c90-0 ng-star-inserted"
         >
           <span
-            class="mat-form-field-ripple"
+            class="mat-form-field-ripple ng-tns-c90-0"
           />
         </div>
+        
         <div
-          class="mat-form-field-subscript-wrapper"
+          class="mat-form-field-subscript-wrapper ng-tns-c90-0"
           ng-reflect-ng-switch="hint"
         >
           
-          
           <div
-            class="mat-form-field-hint-wrapper ng-tns-c13-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+            class="mat-form-field-hint-wrapper ng-tns-c90-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
             style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
           >
             
             <div
-              class="mat-form-field-hint-spacer"
+              class="mat-form-field-hint-spacer ng-tns-c90-0"
             />
           </div>
+          
         </div>
       </div>
     </mat-form-field>
+    
   </div>
 </do-ref-object-select>
 `;

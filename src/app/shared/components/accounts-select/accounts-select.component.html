@@ -6,14 +6,22 @@
       matInput
       type="text"
       autocomplete="off"
-      placeholder="{{'actions.pickOne' | translate}}"
+      placeholder="{{(placeholder ||'actions.pickOne') | translate}}"
       [disabled]="disabled"
       [(ngModel)]="searchString"
       [errorStateMatcher]="errorMatcher"
       (ngModelChange)="filter()"
+      [required]="required"
+      (blur)="onTouched()"
       [matAutocomplete]="auto"
     >
-    <mat-autocomplete class="account-panel" [displayWith]="displayFn" panelWidth="30" (optionSelected)="selectAccount($event.option.value)" #auto="matAutocomplete">
+    <mat-autocomplete
+      class="account-panel"
+      [displayWith]="displayFn"
+      panelWidth="30"
+      (optionSelected)="selectAccount($event.option.value)"
+      #auto="matAutocomplete"
+    >
       <mat-option *ngFor="let account of filteredOptions" [value]="account">
         <div class="account-options-wrapper">
           <div class="option-account-name">{{account.name}}</div>

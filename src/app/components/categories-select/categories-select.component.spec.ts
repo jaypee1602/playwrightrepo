@@ -76,9 +76,9 @@ describe('CategoriesSelectComponent', () => {
     await spectator.fixture.whenStable();
 
     const optionsWithSubCategory = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
-    expect(optionsWithSubCategory.length).toEqual(3);
+    expect(optionsWithSubCategory.length).toEqual(1);
 
-    optionToClick = optionsWithSubCategory[2].nativeElement;
+    optionToClick = optionsWithSubCategory[0].nativeElement;
     optionToClick.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();

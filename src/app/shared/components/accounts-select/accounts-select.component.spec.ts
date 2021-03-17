@@ -38,7 +38,7 @@ describe('AccountsSelectComponent', () => {
   });
 
   it('should see filtered accounts in select', async () => {
-    spectator.setInput('fieldName', 'accountNumber');
+    spectator.setInput('formControlName', 'accountNumber');
     spyOn(spectator.component.onSelect, 'emit');
     const accounts: Partial<Account[]> = [{
       id: 123,
@@ -53,7 +53,7 @@ describe('AccountsSelectComponent', () => {
       accountNumber: [null, Validators.max(1000)],
     }));
     spectator.setInput('accounts', accounts);
-    spectator.setInput('selectedAccountId', 123);
+    spectator.setInput('value', 123);
 
     const fixture = spectator.fixture;
     const inputElement = fixture.debugElement.query(By.css('input'));

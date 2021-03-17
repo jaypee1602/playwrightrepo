@@ -92,7 +92,7 @@ export class ManualBookingFormComponent implements OnInit {
       });
   }
 
-  createInitialForm() {
+  private createInitialForm() {
     this.bookingFormGroup = this.formService.getBlankBookingForm();
     this.formService.setDefaultBookingFormValues(this.bookingFormGroup);
   }

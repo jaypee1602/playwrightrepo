@@ -2,6 +2,7 @@
 
 exports[`InfoUnitPauseContainer should match snapshot with refObjects 1`] = `
 <do-infoUnit-pause-container
+  __ngContext__={[Function LRootView]}
   _infoUnit={[Function Object]}
   dialog={[Function MatDialog]}
   infoUnitService={[Function InfoUnitService]}
@@ -35,7 +36,7 @@ exports[`InfoUnitPauseContainer should match snapshot with refObjects 1`] = `
         </mat-icon>
       </span>
       <span
-        class="mat-button-ripple mat-ripple mat-button-ripple-round"
+        class="mat-ripple mat-button-ripple mat-button-ripple-round"
         matripple=""
         ng-reflect-centered="true"
         ng-reflect-disabled="false"
@@ -45,12 +46,14 @@ exports[`InfoUnitPauseContainer should match snapshot with refObjects 1`] = `
         class="mat-button-focus-overlay"
       />
     </button>
+    
   </do-button>
 </do-infoUnit-pause-container>
 `;
 
 exports[`InfoUnitPauseContainer should match snapshot without params 1`] = `
 <do-infoUnit-pause-container
+  __ngContext__={[Function LRootView]}
   dialog={[Function MatDialog]}
   infoUnitService={[Function InfoUnitService]}
   notificationService={[Function NotificationService]}
@@ -82,7 +85,7 @@ exports[`InfoUnitPauseContainer should match snapshot without params 1`] = `
         </mat-icon>
       </span>
       <span
-        class="mat-button-ripple mat-ripple mat-button-ripple-round"
+        class="mat-ripple mat-button-ripple mat-button-ripple-round"
         matripple=""
         ng-reflect-centered="true"
         ng-reflect-disabled="false"
@@ -92,6 +95,7 @@ exports[`InfoUnitPauseContainer should match snapshot without params 1`] = `
         class="mat-button-focus-overlay"
       />
     </button>
+    
   </do-button>
 </do-infoUnit-pause-container>
 `;

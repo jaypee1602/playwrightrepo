@@ -7,11 +7,11 @@
           <div class="row">
             <div class="col-sm-12">
               <do-accounts-select
+                formControlName="konto"
                 [disabled]="isDisabled || formPositions.at(i).disabled"
                 [formGroup]="position"
                 [isLoading]="isLoading"
                 [accounts]="_accounts"
-                fieldName="konto"
                 label="{{'journalEntry.account' | translate}}*">
               </do-accounts-select>
             </div>

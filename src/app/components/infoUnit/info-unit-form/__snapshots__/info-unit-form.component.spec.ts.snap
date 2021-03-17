@@ -2,6 +2,7 @@
 
 exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
 <do-info-unit-form
+  __ngContext__={[Function LRootView]}
   confirmDialogService={[Function ConfirmDialogService]}
   cost1="null"
   cost2="null"
