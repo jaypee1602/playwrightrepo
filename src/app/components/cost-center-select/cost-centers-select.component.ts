@@ -42,20 +42,15 @@ export class CostCentersSelectComponent implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
     const currCost1 = changes.costCenters1 && changes.costCenters1.currentValue;
     const currCost2 = changes.costCenters2 && changes.costCenters2.currentValue;
     if (currCost1 && currCost1.length) {
       const id = changes.selectedCost1Id ? changes.selectedCost1Id.currentValue : this.selectedCost1Id;
-      if (id) {
-        setTimeout(() => this.selectCost1(id), 10);
-      }
+      this.selectCost1(id);
     }
     if (currCost2 && currCost2.length) {
       const id = changes.selectedCost2Id ? changes.selectedCost2Id.currentValue : this.selectedCost2Id;
-      if (id) {
-        setTimeout(() => this.selectCost2(id), 10);
-      }
+      this.selectCost1(id);
     }
   }
 

@@ -3,10 +3,15 @@ import {Observable, of} from 'rxjs';
 import {filter, takeWhile} from 'rxjs/operators';
 import {Store} from '@ngrx/store';
 import {State} from '@app/core/store';
-import Debounce from 'debounce-decorator';
 import {ActivatedRoute} from '@angular/router';
 import * as actions from './unifiedProcessView.actions';
-import {getJournalEntries, getSelectedInformationUnit, getSelectedMultipleInformationUnits} from './unifiedProcessView.selectors';
+import {
+  getIsLoadingComments,
+  getJournalEntries,
+  getSelectedInformationUnit,
+  getSelectedMultipleInformationUnits,
+  getIsJournalEntriesLoading,
+} from './unifiedProcessView.selectors';
 import {InfoUnitFormComponent} from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {AccountService, InfoUnitService, NotificationService, PartnerService, RefObjectService} from '@app/core/services';
@@ -17,7 +22,8 @@ import {
   EntityActions,
   getInfoUnitsIsLoading,
   getInfoUnitsByStatusRange,
-  getInfoUnitIsUpdating
+  getInfoUnitIsUpdating,
+  getCostCentersIsLoading,
 } from '@app/core/entities';
 import {canUpload} from '@app/core/store/user';
 import {InformationUnit, JournalEntry, RefObject, CostCenter, Account, AccountType, InfoUnitStatus} from '@app/core/models';
@@ -59,6 +65,12 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     REF_ESTATE: 'isRefEstateAccount',
     REF_ENTERPRISE: 'isRefEnterpriseAccount'
   };
+
+  infoUnitRequestsLoadings$ = [
+    this.store.select(getIsJournalEntriesLoading),
+    this.store.select(getCostCentersIsLoading),
+    this.store.select(getIsLoadingComments)
+  ];
 
   @ViewChild(InfoUnitFormComponent)
   private infoUnitForm: InfoUnitFormComponent;
@@ -277,10 +289,6 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     }
   }
 
-  onChangePartnerName(isExist) {
-    this.isPartnerNameExist = isExist;
-  }
-
   handleInfoUnitChangedState(isChanged) {
     this.infoUnitWasChanged = isChanged;
   }
@@ -292,10 +300,8 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       const isRefObjectTypeChanged = newRefObjectNodeType !== selectedRefObjectNodeType;
       this.refObjectTypeWasChanged = selectedRefObjectNodeType !== null && isRefObjectTypeChanged;
     }
-    this.getCostCenters(refObjectId);
   }
 
-  @Debounce(10)
   getCostCenters(refObjectId) {
     if (refObjectId) {
       this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({refObjectId}));
@@ -307,12 +313,12 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     }
   }
 
-  @Debounce(5)
   private handleInfoUnitSelection(selectedInfoUnit) {
     if (selectedInfoUnit) {
       this.handleInitJournalEntries(selectedInfoUnit);
       this.handleInitAccounts();
       this.getComments(selectedInfoUnit);
+      this.getCostCenters(selectedInfoUnit.refObjectId);
     }
   }
 

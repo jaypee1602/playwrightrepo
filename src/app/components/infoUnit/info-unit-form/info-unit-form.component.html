@@ -154,7 +154,7 @@
     [expanded]="detailsRegistrationPanelState"
     (opened)="detailsRegistrationPanelState = true"
     (closed)="detailsRegistrationPanelState = false">
-<!--    TODO: rewrite collapsedHeight calculation when will be loading for infoUnit selection-->
+<!--    TODO: rewrite collapsedHeight calculation to get rid of console ExpressionChangedAfterItHasBeenCheckedError error-->
     <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()"
                                 [collapsedHeight]="summary.clientHeight && (summary.clientHeight + 44 + 'px')" expandedHeight="40px">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">

@@ -1,5 +1,4 @@
 import {Component, OnInit, Input, Output, EventEmitter, ViewChild} from '@angular/core';
-import Debounce from 'debounce-decorator';
 import {debounce} from 'debounce-decorator';
 import {tap} from 'rxjs/operators';
 import {MatButton} from '@angular/material/button';
@@ -131,7 +130,6 @@ export class InfoUnitFormComponent implements OnInit {
   @Input() costCenters2: CostCenter[] = [];
 
   @Output() isChanged = new EventEmitter<boolean>();
-  @Output() onChangePartnerName = new EventEmitter<boolean>();
   @Output() onSelectRefObject = new EventEmitter<number>();
 
   @ViewChild('preRegistrationProceedBtn') preRegistrationProceedBtn: MatButton;
@@ -343,17 +341,18 @@ export class InfoUnitFormComponent implements OnInit {
       this.partnerPanelState = false;
       this.detailsRegistrationPanelState = false;
     }
-    if ((InfoUnitStatus.PRE_ASCERTAINED <= status) && (status < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER)) {
+    if ((status >= InfoUnitStatus.PRE_ASCERTAINED) && (status < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER)) {
       // here we don't set 'partnerPanelState' to 'true',
       // because we can select partner from dropdown without collapsing panel
       this.preRegistrationPanelState = false;
       this.detailsRegistrationPanelState = false;
     }
-    if ((InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER <= status) && (status < InfoUnitStatus.ASCERTAINED)) {
+    if ((status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) && (status < InfoUnitStatus.ASCERTAINED)) {
       this.preRegistrationPanelState = false;
       this.detailsRegistrationPanelState = true;
     }
     if (status >= InfoUnitStatus.ASCERTAINED && !this.isJournalEntries) {
+      this.preRegistrationPanelState = false;
       this.detailsRegistrationPanelState = false;
       this.partnerPanelState = false;
     }
@@ -445,7 +444,6 @@ export class InfoUnitFormComponent implements OnInit {
     this.infoUnitService.deleteJournalEntry(entryId, this._infoUnit.id);
   }
 
-  @Debounce(20)
   setPartner(partner) {
     if (partner) {
       const partnerForm = this.formGroup150.controls.partner as FormGroup;
@@ -636,7 +634,6 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   changePartnerName(isExist) {
-    this.onChangePartnerName.emit(isExist);
     this.isPartnerNameExist = isExist;
   }
 

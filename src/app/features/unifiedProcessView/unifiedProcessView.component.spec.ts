@@ -35,7 +35,7 @@ describe('UnifiedProcessViewComponent', () => {
         InfoUnitForwardModule,
         InfoUnitCommentModule,
         InfoUnitPauseModule,
-        FileUploadModule
+        FileUploadModule,
       ],
       providers: [{provide: APP_BASE_HREF, useValue : '/' }]
     })

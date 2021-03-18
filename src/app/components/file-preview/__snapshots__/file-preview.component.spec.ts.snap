@@ -2,7 +2,6 @@
 
 exports[`FilePreviewComponent should match snapshot with url param 1`] = `
 <do-file-preview
-  __ngContext__={[Function LRootView]}
   cleanUrl={[Function SafeResourceUrlImpl]}
   sanitizer={[Function DomSanitizerImpl]}
 >

@@ -61,27 +61,27 @@
       </div>
     </div>
     <div class="column-body relative">
-      <do-info-unit-form
-        class="form-responsive"
-        *ngIf="selectedInfoUnit"
-        [informationUnits]="selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]"
-        [journalEntries]="journalEntries"
-        [costCenters1]="costCenters1$ | async"
-        [costCenters2]="costCenters2$ | async"
-        [refObjectTypeWasChanged]="refObjectTypeWasChanged"
-        (onChangePartnerName)="onChangePartnerName($event)"
-        (onSelectRefObject)="onSelectRefObject($event)"
-        (isChanged)="handleInfoUnitChangedState($event)"
-        [accounts]="accounts"
-        [taxAccounts]="taxAccounts"
-        [isLoading]="isLoadingAccounts$ | async"
-        [isUpdating]="isInfoUnitUpdating$ | async">
-      </do-info-unit-form>
+      <do-loader *ngIf="selectedInfoUnit" [selectors]="infoUnitRequestsLoadings$">
+        <do-info-unit-form
+          class="form-responsive"
+          [informationUnits]="selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]"
+          [journalEntries]="journalEntries"
+          [costCenters1]="costCenters1$ | async"
+          [costCenters2]="costCenters2$ | async"
+          [refObjectTypeWasChanged]="refObjectTypeWasChanged"
+          (onSelectRefObject)="onSelectRefObject($event)"
+          (isChanged)="handleInfoUnitChangedState($event)"
+          [accounts]="accounts"
+          [taxAccounts]="taxAccounts"
+          [isLoading]="isLoadingAccounts$ | async"
+          [isUpdating]="isInfoUnitUpdating$ | async">
+        </do-info-unit-form>
+      </do-loader>
       <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">
         <h5>
           <ng-container *ngIf="isBumped$ | async; else selectText" class="text-center">
-          <a href><span translate>infoUnit.contactNewClerk</span></a>
-        </ng-container>
+            <a href><span translate>infoUnit.contactNewClerk</span></a>
+          </ng-container>
           <ng-template #selectText>
             <span translate>infoUnit.selectAnEntryFromTheTable</span>
             <br>

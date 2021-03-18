@@ -2,7 +2,6 @@
 
 exports[`ButtonComponent should match snapshot color param passed 1`] = `
 <do-button
-  __ngContext__={[Function LRootView]}
   color={[Function String]}
   tooltips={[Function Object]}
 >
@@ -24,7 +23,7 @@ exports[`ButtonComponent should match snapshot color param passed 1`] = `
       </mat-icon>
     </span>
     <span
-      class="mat-ripple mat-button-ripple mat-button-ripple-round"
+      class="mat-button-ripple mat-ripple mat-button-ripple-round"
       matripple=""
       ng-reflect-centered="true"
       ng-reflect-disabled="false"
@@ -39,7 +38,6 @@ exports[`ButtonComponent should match snapshot color param passed 1`] = `
 
 exports[`ButtonComponent should match snapshot when disabled 1`] = `
 <do-button
-  __ngContext__={[Function LRootView]}
   color={[Function String]}
   disabled={[Function Boolean]}
   tooltips={[Function Object]}
@@ -64,7 +62,7 @@ exports[`ButtonComponent should match snapshot when disabled 1`] = `
       </mat-icon>
     </span>
     <span
-      class="mat-ripple mat-button-ripple mat-button-ripple-round"
+      class="mat-button-ripple mat-ripple mat-button-ripple-round"
       matripple=""
       ng-reflect-centered="true"
       ng-reflect-disabled="true"
@@ -79,7 +77,6 @@ exports[`ButtonComponent should match snapshot when disabled 1`] = `
 
 exports[`ButtonComponent should match snapshot with known type 1`] = `
 <do-button
-  __ngContext__={[Function LRootView]}
   color={[Function String]}
   tooltips={[Function Object]}
   type={[Function String]}
@@ -103,7 +100,7 @@ exports[`ButtonComponent should match snapshot with known type 1`] = `
       </mat-icon>
     </span>
     <span
-      class="mat-ripple mat-button-ripple mat-button-ripple-round"
+      class="mat-button-ripple mat-ripple mat-button-ripple-round"
       matripple=""
       ng-reflect-centered="true"
       ng-reflect-disabled="false"

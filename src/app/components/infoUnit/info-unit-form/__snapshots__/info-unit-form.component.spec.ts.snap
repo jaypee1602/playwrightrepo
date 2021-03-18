@@ -2,7 +2,6 @@
 
 exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
 <do-info-unit-form
-  __ngContext__={[Function LRootView]}
   confirmDialogService={[Function ConfirmDialogService]}
   cost1="null"
   cost2="null"
@@ -33,7 +32,6 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   isPaid="false"
   isPartnerNameExist="false"
   isRefObjectTypePerson="false"
-  onChangePartnerName={[Function EventEmitter_]}
   onSelectRefObject={[Function EventEmitter_]}
   partnerPanelState="false"
   partnerType={[Function Object]}
