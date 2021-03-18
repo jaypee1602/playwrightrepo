@@ -31,6 +31,7 @@ export class CostCentersComponent implements OnInit {
   }
 
   handleSelectRefObject(refObjectId) {
+    this.onResetForm();
     this.selectedRefObjectId = refObjectId;
     if (refObjectId) {
       this.getCostCenters(refObjectId);
