@@ -15,6 +15,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
 import {RequestNotificationComponent} from './notifications/request-notification/request-notification.component';
 import {WidgetNotificationComponent} from './notifications/widget-notification/widget-notification.component';
+import {LoaderComponent} from '@app/components/loader/loader.component';
 
 import {MatProgressBarModule} from '@angular/material/progress-bar';
 import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
@@ -25,7 +26,8 @@ const COMPONENTS_TO_EXPORT = [
   WidgetNotificationComponent,
   RequestNotificationComponent,
   GenericTypeAheadSelectComponent,
-  AccountsSelectComponent
+  AccountsSelectComponent,
+  LoaderComponent
 ];
 
 @NgModule({

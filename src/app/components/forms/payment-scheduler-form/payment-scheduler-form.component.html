@@ -1,4 +1,3 @@
-
 <ng-container *ngIf="scheduled">
   <do-details-registration-form
     class="grid-sm"
@@ -15,8 +14,6 @@
     [accountingData]="_accountingData"
     [isLoading]="isLoading">
   </do-details-registration-form>
-
-  <!-- <mat-divider class="divider"></mat-divider> -->
 
   <div class="row">
     <div class="col-sm-4">
@@ -174,7 +171,7 @@
 
 <ng-container *ngIf="scheduledPayments.length">
 
-  <h4 translate>views.scheduledPayments.schedulePayments</h4>
+  <h5 translate>views.scheduledPayments.schedulePayments</h5>
   <do-schedule-grid
     *ngIf="accounts && accounts.length"
     [accounts]="accounts"

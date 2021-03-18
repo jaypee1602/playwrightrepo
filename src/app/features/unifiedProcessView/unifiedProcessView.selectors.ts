@@ -41,6 +41,11 @@ export const getJournalEntries = createSelector(
   state => state.journalEntries
 );
 
+export const getIsJournalEntriesLoading = createSelector(
+  getUnifiedProcessViewState,
+  state => state.isJournalEntriesLoading
+);
+
 export const getIsLoadingComments = createSelector(
   getUnifiedProcessViewState,
   state => state.isLoadingComments

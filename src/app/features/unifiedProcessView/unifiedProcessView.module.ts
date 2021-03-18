@@ -8,7 +8,7 @@ import {InfoUnitCommentModule} from '@app/components/infoUnit/info-unit-comment/
 import {InfoUnitForwardModule} from '@app/components/infoUnit/info-unit-forward/info-unit-forward.module';
 import {InfoUnitPauseModule} from '@app/components/infoUnit/info-unit-pause/info-unit-pause.module';
 import {FileUploadModule} from '@app/components/file-upload/file-upload.module';
-import { SharedModule } from '@app/shared/shared.module';
+import {SharedModule} from '@app/shared/shared.module';
 
 @NgModule({
   declarations: [

@@ -10,7 +10,7 @@ import * as payments from '@app/features/settings/payments';
 import * as bankAccounting from '@app/features/bank-accounting';
 import * as dashboard from '@app/features/dashboard';
 import * as documents from '@app/features/documents';
-import * as tasksNotifications from './tasts-notifications';
+import * as tasksNotifications from './tasks-notifications';
 import {EntityState, EntityReducer, EntityEffects} from '@app/core/entities';
 
 export interface State {

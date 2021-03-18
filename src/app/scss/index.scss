@@ -656,3 +656,15 @@ button.button-ml {
 .table-heading {
   margin-bottom: 20px;
 }
+
+.main-spinner {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}

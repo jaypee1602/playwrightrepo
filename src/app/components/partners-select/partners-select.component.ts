@@ -21,16 +21,14 @@ export class PartnersSelectComponent implements OnInit {
     this._partners = partners;
     if (partners) {
       this._partners.sort((a, b) => a.company.localeCompare(b.company));
-      // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
-      setTimeout(() => this.selectPartner(this._selectedId), 10);
+      this.selectPartner(this._selectedId);
     }
   }
 
   @Input() set selectedId(selectedId: string) {
     this._selectedId = selectedId;
     if (selectedId) {
-      // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
-      setTimeout(() => this.selectPartner(this._selectedId), 10);
+      this.selectPartner(this._selectedId);
     }
   }
 

@@ -2,7 +2,6 @@
 
 exports[`NotificationComponent should match snapshot with action name 1`] = `
 <do-notification
-  __ngContext__={[Function LRootView]}
   action={[Function String]}
   data={[Function Object]}
   duration="NaN"
@@ -32,9 +31,9 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
       >
         labels.undoFrom
       </span>
+      
+      
        'action name'
-      
-      
     </div>
     <do-button
       color="none"
@@ -60,7 +59,7 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
           </mat-icon>
         </span>
         <span
-          class="mat-ripple mat-button-ripple mat-button-ripple-round"
+          class="mat-button-ripple mat-ripple mat-button-ripple-round"
           matripple=""
           ng-reflect-centered="true"
           ng-reflect-disabled="false"
@@ -70,13 +69,12 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
           class="mat-button-focus-overlay"
         />
       </button>
-      
     </do-button>
   </div><mat-progress-bar
     aria-valuemax="100"
     aria-valuemin="0"
     aria-valuenow="0"
-    class="mat-progress-bar bottom-progress mat-accent _mat-animation-noopable"
+    class="bottom-progress mat-progress-bar mat-accent _mat-animation-noopable"
     color="accent"
     mode="determinate"
     ng-reflect-color="accent"
@@ -129,7 +127,6 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
 
 exports[`NotificationComponent should match snapshot without params 1`] = `
 <do-notification
-  __ngContext__={[Function LRootView]}
   action="undefined"
   data={[Function Object]}
   duration="NaN"
@@ -185,7 +182,7 @@ exports[`NotificationComponent should match snapshot without params 1`] = `
           </mat-icon>
         </span>
         <span
-          class="mat-ripple mat-button-ripple mat-button-ripple-round"
+          class="mat-button-ripple mat-ripple mat-button-ripple-round"
           matripple=""
           ng-reflect-centered="true"
           ng-reflect-disabled="false"
@@ -195,13 +192,12 @@ exports[`NotificationComponent should match snapshot without params 1`] = `
           class="mat-button-focus-overlay"
         />
       </button>
-      
     </do-button>
   </div><mat-progress-bar
     aria-valuemax="100"
     aria-valuemin="0"
     aria-valuenow="0"
-    class="mat-progress-bar bottom-progress mat-accent _mat-animation-noopable"
+    class="bottom-progress mat-progress-bar mat-accent _mat-animation-noopable"
     color="accent"
     mode="determinate"
     ng-reflect-color="accent"

@@ -7,6 +7,7 @@ export interface UnifiedProcessViewState {
   selectedMultipleInfoUnitIds: number[];
   isPreviewMode: boolean;
   journalEntries: JournalEntry[];
+  isJournalEntriesLoading: boolean;
   isLoadingComments: boolean;
   isDeletingComment: boolean;
   isCreatingComment: boolean;
@@ -19,6 +20,7 @@ export const initialState: UnifiedProcessViewState = {
   selectedMultipleInfoUnitIds: [],
   isPreviewMode: false,
   journalEntries: null,
+  isJournalEntriesLoading: false,
   isLoadingComments: false,
   isDeletingComment: false,
   isCreatingComment: false,
@@ -38,12 +40,14 @@ const unifiedProcessViewReducer = createReducer(
       selectedMultipleInfoUnitIds: [...state.selectedMultipleInfoUnitIds, id],
     })
   ),
+  on(actions.loadJournalEntries, state => ({ ...state, isJournalEntriesLoading: true })),
   on(actions.loadJournalEntriesSuccess, (state, {journalEntries}) => ({
     ...state,
+    isJournalEntriesLoading: false,
     journalEntries: journalEntries.filter(entry => entry.sourceType === JournalEntrySourceType.UPV)
   })),
-  on(actions.loadJournalEntriesFail, (state) => ({...state, journalEntries: null})),
-  on(actions.clearJournalEntries, state => ({...state, journalEntries: null })),
+  on(actions.loadJournalEntriesFail, (state) => ({...state, journalEntries: null, isJournalEntriesLoading: false})),
+  on(actions.clearJournalEntries, state => ({...state, journalEntries: null , isJournalEntriesLoading: false})),
   on(actions.deleteJournalEntry, (state, {entryId}) => ({
     ...state,
     journalEntries: state.journalEntries.filter(entry => entry.id !== entryId)

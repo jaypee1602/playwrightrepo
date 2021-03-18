@@ -13,9 +13,9 @@ import {DashboardModule} from './features/dashboard/dashboard.module';
 import {ErrorsInterceptor} from '@app/core/interceptors/errors.interceptor';
 import {DocumentsModule} from '@app/features/documents/documents.module';
 import {TenantsModule} from '@app/features/tenants/tenants.module';
-import {LoaderModule} from '@app/components/loader/loader.module';
 import {OAuthModule} from 'angular-oauth2-oidc';
 import {AuthConfigModule} from '@app/auth/auth.module';
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
 
 @NgModule({
   declarations: [
@@ -27,13 +27,13 @@ import {AuthConfigModule} from '@app/auth/auth.module';
     AppRoutingModule,
     CoreModule,
     NavigationModule,
-    LoaderModule,
     DashboardModule,
     DocumentsModule,
     UnifiedProcessViewModule,
     TenantsModule,
     AuthConfigModule,
-    OAuthModule.forRoot()
+    OAuthModule.forRoot(),
+    MatProgressSpinnerModule,
   ],
   providers: [
     InitGuard,

@@ -2,7 +2,6 @@
 
 exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode = false 1`] = `
 <do-confirm-dialog
-  __ngContext__={[Function LRootView]}
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
   dialogData={[Function Object]}
@@ -21,6 +20,7 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
     class="mat-dialog-actions"
     mat-dialog-actions=""
   >
+    
     <button
       class="mat-focus-indicator mat-raised-button mat-button-base _mat-animation-noopable"
       mat-dialog-close=""
@@ -34,7 +34,7 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
         cancel button label
       </span>
       <span
-        class="mat-ripple mat-button-ripple"
+        class="mat-button-ripple mat-ripple"
         matripple=""
         ng-reflect-centered="false"
         ng-reflect-disabled="false"
@@ -44,7 +44,6 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
         class="mat-button-focus-overlay"
       />
     </button>
-    
     <button
       class="mat-focus-indicator mat-raised-button mat-button-base mat-warn _mat-animation-noopable"
       mat-raised-button=""
@@ -58,7 +57,7 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
         confirm button label
       </span>
       <span
-        class="mat-ripple mat-button-ripple"
+        class="mat-button-ripple mat-ripple"
         matripple=""
         ng-reflect-centered="false"
         ng-reflect-disabled="false"
@@ -74,7 +73,6 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
 
 exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode = true 1`] = `
 <do-confirm-dialog
-  __ngContext__={[Function LRootView]}
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
   dialogData={[Function Object]}
@@ -107,7 +105,7 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
         confirm button label
       </span>
       <span
-        class="mat-ripple mat-button-ripple"
+        class="mat-button-ripple mat-ripple"
         matripple=""
         ng-reflect-centered="false"
         ng-reflect-disabled="false"
@@ -123,7 +121,6 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
 
 exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
 <do-confirm-dialog
-  __ngContext__={[Function LRootView]}
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
   dialogData={[Function Object]}
@@ -142,6 +139,7 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
     class="mat-dialog-actions"
     mat-dialog-actions=""
   >
+    
     <button
       class="mat-focus-indicator mat-raised-button mat-button-base _mat-animation-noopable"
       mat-dialog-close=""
@@ -155,7 +153,7 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
         Abbrechen
       </span>
       <span
-        class="mat-ripple mat-button-ripple"
+        class="mat-button-ripple mat-ripple"
         matripple=""
         ng-reflect-centered="false"
         ng-reflect-disabled="false"
@@ -165,7 +163,6 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
         class="mat-button-focus-overlay"
       />
     </button>
-    
     <button
       class="mat-focus-indicator mat-raised-button mat-button-base mat-warn _mat-animation-noopable"
       mat-raised-button=""
@@ -179,7 +176,7 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
         Bestätigen
       </span>
       <span
-        class="mat-ripple mat-button-ripple"
+        class="mat-button-ripple mat-ripple"
         matripple=""
         ng-reflect-centered="false"
         ng-reflect-disabled="false"
