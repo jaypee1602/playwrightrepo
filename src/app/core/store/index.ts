@@ -6,8 +6,12 @@ import * as payments from '@app/features/settings/payments';
 import * as bankAccounting from '@app/features/bank-accounting';
 import * as dashboard from '@app/features/dashboard';
 import * as documents from '@app/features/documents';
+import { EntityState, EntityReducer, EntityEffects } from '@app/core/entities';
+import { environment } from '../../../environments/environment';
+import * as auth from './auth';
+import * as app from './app';
+import * as user from './user';
 import * as tasksNotifications from './tasks-notifications';
-import {EntityState, EntityReducer, EntityEffects} from '@app/core/entities';
 
 export interface State {
   entity: EntityState;
