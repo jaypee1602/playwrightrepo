@@ -1,9 +1,7 @@
+/* eslint-disable max-classes-per-file */
 import { getUsersAll, getUsersIsLoading } from '@app/core/entities';
-import { ComponentsModule } from './components/components.module';
-import { DirectivesModule } from './directives/directives.module';
-import { PipesModule } from './pipes/pipes.module';
 import { OverlayModule } from '@angular/cdk/overlay';
-import { CommonModule } from '@angular/common';
+import { CommonModule, APP_BASE_HREF } from '@angular/common';
 import { HttpClientModule } from '@angular/common/http';
 import { ModuleWithProviders, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -38,10 +36,8 @@ import {
   USE_STORE,
   USE_EXTEND,
   DEFAULT_LANGUAGE,
- } from '@ngx-translate/core';
+} from '@ngx-translate/core';
 
-import { LanguageService } from './services/language/language.service';
-import { ConfirmDialogService } from './services/confirm-dialog/confirm-dialog.service';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatMomentDateModule } from '@angular/material-moment-adapter';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
@@ -56,12 +52,16 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { MatIconModule } from '@angular/material/icon';
 
 // deps for tests
-import {StoreModule} from '@ngrx/store';
+import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {APP_BASE_HREF} from '@angular/common';
-import {provideMockStore} from '@ngrx/store/testing';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
+import { provideMockStore } from '@ngrx/store/testing';
+import { ConfirmDialogService } from './services/confirm-dialog/confirm-dialog.service';
+import { LanguageService } from './services/language/language.service';
+import { PipesModule } from './pipes/pipes.module';
+import { DirectivesModule } from './directives/directives.module';
+import { ComponentsModule } from './components/components.module';
 
 const MODULES_TO_EXPORT = [
   CommonModule,
@@ -103,40 +103,26 @@ const MODULES_TO_EXPORT = [
 ];
 
 @NgModule({
-  declarations: [],
-  imports: [
-    ...MODULES_TO_EXPORT,
-    TranslateModule,
-    RouterModule,
-  ],
-  exports: [
-    ...MODULES_TO_EXPORT,
-    TranslateModule,
-    RouterModule,
-  ],
+  imports: [...MODULES_TO_EXPORT, TranslateModule, RouterModule],
+  exports: [...MODULES_TO_EXPORT, TranslateModule, RouterModule],
 })
 export class SharedModule {
-
-  constructor() {}
-
   static forRoot(): ModuleWithProviders<SharedModule> {
     return {
       ngModule: SharedModule,
-      providers: [
-        LanguageService,
-        ConfirmDialogService
-      ],
+      providers: [LanguageService, ConfirmDialogService],
     };
   }
 }
 
 @NgModule({
-  declarations: [],
   imports: [
     ...MODULES_TO_EXPORT,
     RouterModule.forRoot([], { relativeLinkResolution: 'legacy' }),
     TranslateModule.forRoot(),
-    StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+    StoreModule.forRoot(fromStore.reducers, {
+      metaReducers: fromStore.metaReducers,
+    }),
     BrowserAnimationsModule,
   ],
   exports: [
@@ -144,13 +130,10 @@ export class SharedModule {
     StoreModule,
     BrowserAnimationsModule,
     TranslateModule,
-    RouterModule
+    RouterModule,
   ],
 })
 export class SharedTestModule {
-
-  constructor() {}
-
   static forRoot(): ModuleWithProviders<SharedTestModule> {
     return {
       ngModule: SharedTestModule,
@@ -162,19 +145,23 @@ export class SharedTestModule {
         { provide: TranslateLoader, useValue: new TranslateFakeLoader() },
         { provide: TranslateCompiler, useValue: TranslateCompiler },
         { provide: TranslateParser, useValue: TranslateParser },
-        { provide: MissingTranslationHandler, useValue: MissingTranslationHandler },
+        {
+          provide: MissingTranslationHandler,
+          useValue: MissingTranslationHandler,
+        },
         { provide: USE_DEFAULT_LANG, useValue: () => {} },
         { provide: USE_STORE, useValue: () => {} },
         { provide: USE_EXTEND, useValue: () => {} },
         { provide: DEFAULT_LANGUAGE, useValue: () => 'de' },
-        { provide: APP_BASE_HREF, useValue : '/' },
+        { provide: APP_BASE_HREF, useValue: '/' },
         provideMockStore({
           selectors: [
-            {selector: getUsersAll, value: []},
-            {selector: getUsersIsLoading, value: false},
+            { selector: getUsersAll, value: [] },
+            { selector: getUsersIsLoading, value: false },
           ],
         }),
       ],
     };
   }
 }
+/* eslint-enable max-classes-per-file */

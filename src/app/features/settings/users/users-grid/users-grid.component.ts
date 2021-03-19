@@ -1,17 +1,32 @@
-import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {User} from '@app/core/models';
-import {MatSort} from '@angular/material/sort';
-import {MatTableDataSource} from '@angular/material/table';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  ViewChild,
+} from '@angular/core';
+import { User } from '@app/core/models';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'do-users-grid',
-  templateUrl: './users-grid.component.html'
+  templateUrl: './users-grid.component.html',
 })
-export class UsersGridComponent implements OnInit {
-
+export class UsersGridComponent {
   dataSource: any;
+
   selectedRowIndex = -1;
-  displayedColumns = ['username', 'firstName', 'lastName', 'email', 'editColumn', 'deleteColumn'];
+
+  displayedColumns = [
+    'username',
+    'firstName',
+    'lastName',
+    'email',
+    'editColumn',
+    'deleteColumn',
+  ];
+
   _canManageUsers = true;
 
   @Input() set users(users) {
@@ -39,15 +54,10 @@ export class UsersGridComponent implements OnInit {
   }
 
   @Output() onSelectUserForEdit = new EventEmitter<User>();
+
   @Output() onDeleteUser = new EventEmitter<User>();
 
-  @ViewChild(MatSort, {static: true}) sort: MatSort;
-
-  constructor() {
-  }
-
-  ngOnInit() {
-  }
+  @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);

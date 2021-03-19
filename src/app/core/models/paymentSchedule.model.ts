@@ -1,4 +1,4 @@
-import {JournalEntry} from './journalEntry.model';
+import { JournalEntry } from './journalEntry.model';
 
 export interface PaymentSchedule {
   id?: number;

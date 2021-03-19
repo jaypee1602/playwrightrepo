@@ -1,6 +1,6 @@
-import {Component, Input, OnInit} from '@angular/core';
-import {combineLatest} from 'rxjs';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
+import { Component, Input, OnInit } from '@angular/core';
+import { combineLatest } from 'rxjs';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
 @Component({
@@ -8,7 +8,6 @@ import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
   templateUrl: './loader.component.html',
 })
 export class LoaderComponent implements OnInit {
-
   isLoading = false;
 
   @Input() set selectors(selectorsArray) {
@@ -16,15 +15,12 @@ export class LoaderComponent implements OnInit {
       combineLatest(selectorsArray)
         .pipe(untilDestroyed(this))
         .subscribe((args) => {
-          this.isLoading = args.some(item => !!item);
+          this.isLoading = args.some((item) => !!item);
         });
     }
   }
 
-  constructor() {
-  }
+  constructor() {}
 
-  ngOnInit() {
-  }
-
+  ngOnInit() {}
 }

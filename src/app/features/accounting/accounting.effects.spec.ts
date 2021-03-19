@@ -1,9 +1,14 @@
-import {Observable} from 'rxjs';
-import {TestBed} from '@angular/core/testing';
-import {provideMockActions} from '@ngrx/effects/testing';
-import {cold, hot} from 'jest-marbles';
-import {ApiService} from '@app/core/services';
-import {AccountingEffects} from './accounting.effects';
+import { Observable } from 'rxjs';
+import { TestBed } from '@angular/core/testing';
+import { provideMockActions } from '@ngrx/effects/testing';
+import { cold, hot } from 'jest-marbles';
+import { ApiService } from '@app/core/services';
+import { StoreModule } from '@ngrx/store';
+import * as fromStore from '@app/core/store';
+import {
+  generateMockJournalEntry,
+  generateMockJournalEntries,
+} from '@app/core/models/journalEntry.model';
 import {
   addManualBooking,
   addManualBookingSuccess,
@@ -13,12 +18,9 @@ import {
   getJournalEntriesByRefObjectError,
   deleteJournalEntry,
   deleteJournalEntrySuccess,
-  deleteJournalEntryError
+  deleteJournalEntryError,
 } from './accounting.actions';
-import {StoreModule} from '@ngrx/store';
-import * as fromStore from '@app/core/store';
-import {generateMockJournalEntry, generateMockJournalEntries} from '@app/core/models/journalEntry.model';
-
+import { AccountingEffects } from './accounting.effects';
 
 describe('AccountingEffects', () => {
   let apiService: ApiService;
@@ -40,14 +42,16 @@ describe('AccountingEffects', () => {
           useValue: {
             createJournalEntryByRefObjectId: jest.fn(),
             getJournalEntriesByRefObjectId: jest.fn(),
-            deleteJournalEntry: jest.fn()
+            deleteJournalEntry: jest.fn(),
           },
         },
-        provideMockActions(() => actions$)
+        provideMockActions(() => actions$),
       ],
       imports: [
-        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
-      ]
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+      ],
     });
 
     apiService = TestBed.inject(ApiService);
@@ -60,24 +64,26 @@ describe('AccountingEffects', () => {
 
   describe('addManualBooking', () => {
     it('should return an getJournalEntriesByRefObject action, with refObjectId, on success', () => {
-      const action = addManualBooking({entry, refObjectId});
-      const outcome = addManualBookingSuccess({successMessage: 'Manual booking was successfully created'});
+      const action = addManualBooking({ entry, refObjectId });
+      const outcome = addManualBookingSuccess({
+        successMessage: 'Manual booking was successfully created',
+      });
 
-      actions$ = hot('-a---', {a: action});
-      const response = cold('-a|', {a: true});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a---', { a: action });
+      const response = cold('-a|', { a: true });
+      const expected = cold('--b', { b: outcome });
       apiService.createJournalEntryByRefObjectId = jest.fn(() => response);
 
       expect(effects.addManualBooking$).toBeObservable(expected);
     });
 
     it('should return an addManualBookingError action, with an error, on failure', () => {
-      const action = addManualBooking({entry, refObjectId});
-      const outcome = addManualBookingError({error});
+      const action = addManualBooking({ entry, refObjectId });
+      const outcome = addManualBookingError({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--b', {b: outcome});
+      const expected = cold('--b', { b: outcome });
       apiService.createJournalEntryByRefObjectId = jest.fn(() => response);
 
       expect(effects.addManualBooking$).toBeObservable(expected);
@@ -86,55 +92,57 @@ describe('AccountingEffects', () => {
 
   describe('getJournalEntriesOnRefObjectSelect', () => {
     it('should return an getJournalEntriesByRefObjectSuccess action, with journalEntries, on success', () => {
-      const action = getJournalEntriesByRefObject({refObjectId});
-      const outcome = getJournalEntriesByRefObjectSuccess({journalEntries});
+      const action = getJournalEntriesByRefObject({ refObjectId });
+      const outcome = getJournalEntriesByRefObjectSuccess({ journalEntries });
 
-      actions$ = hot('-a---', {a: action});
-      const response = cold('-a|', {a: {journalEntries}});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a---', { a: action });
+      const response = cold('-a|', { a: { journalEntries } });
+      const expected = cold('--b', { b: outcome });
       apiService.getJournalEntriesByRefObjectId = jest.fn(() => response);
 
-      expect(effects.getJournalEntriesOnRefObjectSelect$).toBeObservable(expected);
+      expect(effects.getJournalEntriesOnRefObjectSelect$).toBeObservable(
+        expected,
+      );
     });
 
     it('should return an getJournalEntriesByRefObjectError action, with an error, on failure', () => {
-      const action = getJournalEntriesByRefObject({refObjectId});
-      const outcome = getJournalEntriesByRefObjectError({error});
+      const action = getJournalEntriesByRefObject({ refObjectId });
+      const outcome = getJournalEntriesByRefObjectError({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--b', {b: outcome});
+      const expected = cold('--b', { b: outcome });
       apiService.getJournalEntriesByRefObjectId = jest.fn(() => response);
 
-      expect(effects.getJournalEntriesOnRefObjectSelect$).toBeObservable(expected);
+      expect(effects.getJournalEntriesOnRefObjectSelect$).toBeObservable(
+        expected,
+      );
     });
   });
 
   describe('deleteJournalEntry', () => {
     it('should return an deleteJournalEntrySuccess action, with entryId, on success', () => {
-      const action = deleteJournalEntry({entryId, resolve: () => null});
-      const outcome = deleteJournalEntrySuccess({entryId});
+      const action = deleteJournalEntry({ entryId, resolve: () => null });
+      const outcome = deleteJournalEntrySuccess({ entryId });
 
-      actions$ = hot('-a---', {a: action});
-      const response = cold('-a|', {a: true});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a---', { a: action });
+      const response = cold('-a|', { a: true });
+      const expected = cold('--b', { b: outcome });
       apiService.deleteJournalEntry = jest.fn(() => response);
 
       expect(effects.deleteJournalEntryById$).toBeObservable(expected);
     });
 
     it('should return an deleteJournalEntryError action, with an error, on failure', () => {
-      const action = deleteJournalEntry({entryId, resolve: () => null});
-      const outcome = deleteJournalEntryError({error});
+      const action = deleteJournalEntry({ entryId, resolve: () => null });
+      const outcome = deleteJournalEntryError({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--b', {b: outcome});
+      const expected = cold('--b', { b: outcome });
       apiService.deleteJournalEntry = jest.fn(() => response);
 
       expect(effects.deleteJournalEntryById$).toBeObservable(expected);
     });
   });
 });
-
-

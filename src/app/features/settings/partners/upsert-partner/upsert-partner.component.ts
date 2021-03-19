@@ -1,19 +1,21 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {FormArray, FormBuilder, FormGroup} from '@angular/forms';
-import {Partner, PartnerType} from '@app/core/models';
-import {FormService} from '@app/core/services';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { Partner, PartnerType } from '@app/core/models';
+import { FormService } from '@app/core/services';
 
 @Component({
   selector: 'do-upsert-partner',
-  templateUrl: './upsert-partner.component.html'
+  templateUrl: './upsert-partner.component.html',
 })
-
-export class UpsertPartnerComponent implements OnInit {
-
+export class UpsertPartnerComponent {
   formGroup: FormGroup;
+
   isNameExist = false;
+
   partnerType = PartnerType;
+
   selectedPartnerType: PartnerType = PartnerType.creditor;
+
   isRadioDisabled: boolean;
 
   @Input() set partner(partner: Partner) {
@@ -28,16 +30,11 @@ export class UpsertPartnerComponent implements OnInit {
   }
 
   @Output() onUpsertPartner = new EventEmitter<Partner>();
+
   @Output() onResetForm = new EventEmitter<Partner>();
 
-  constructor(
-    private fb: FormBuilder,
-    private formService: FormService
-  ) {
+  constructor(private fb: FormBuilder, private formService: FormService) {
     this.formGroup = this.formService.getBlankPartnerForm();
-  }
-
-  ngOnInit() {
   }
 
   get formBankConnections() {
@@ -52,7 +49,7 @@ export class UpsertPartnerComponent implements OnInit {
   upsertPartner() {
     const partner = this.formService.getPartnerBankConnections(this.formGroup);
     const type = this.selectedPartnerType;
-    this.onUpsertPartner.emit({...partner, type});
+    this.onUpsertPartner.emit({ ...partner, type });
     this.resetForm();
   }
 
@@ -66,5 +63,4 @@ export class UpsertPartnerComponent implements OnInit {
   isPartnerNameExist(isNameExist) {
     this.isNameExist = isNameExist;
   }
-
 }

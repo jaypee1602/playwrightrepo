@@ -1,8 +1,7 @@
-import {Action, createReducer, on} from '@ngrx/store';
-import {EntityState, createEntityAdapter, EntityAdapter} from '@ngrx/entity';
-import {User, UserRights} from '@app/core/models';
-import {UsersActions} from './users.actions';
-
+import { Action, createReducer, on } from '@ngrx/store';
+import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
+import { User, UserRights } from '@app/core/models';
+import { UsersActions } from './users.actions';
 
 export interface UsersState extends EntityState<User> {
   usersRights: UserRights[];
@@ -18,30 +17,49 @@ export const initialState: UsersState = adapter.getInitialState({
 
 const reducer = createReducer(
   initialState,
-  on(UsersActions.UsersLoad, state => ({...state, isLoading: true})),
-  on(UsersActions.UsersLoadSuccess, (state, {users}) =>
-    adapter.upsertMany(users, {...state, isLoading: false})
+  on(UsersActions.UsersLoad, (state) => ({ ...state, isLoading: true })),
+  on(UsersActions.UsersLoadSuccess, (state, { users }) =>
+    adapter.upsertMany(users, { ...state, isLoading: false }),
   ),
 
-  on(UsersActions.BatchUsersRightsLoad, state => ({...state, isRightsLoading: true})),
-  on(UsersActions.BatchUsersRightsLoadSuccess, (state, {rightsForUsers}) => {
-      return {...state, usersRights: rightsForUsers, isRightsLoading: false};
-  }),
-  on(UsersActions.BatchUsersRightsLoadFail, state => ({...state, isRightsLoading: false})),
+  on(UsersActions.BatchUsersRightsLoad, (state) => ({
+    ...state,
+    isRightsLoading: true,
+  })),
+  on(UsersActions.BatchUsersRightsLoadSuccess, (state, { rightsForUsers }) => ({
+    ...state,
+    usersRights: rightsForUsers,
+    isRightsLoading: false,
+  })),
+  on(UsersActions.BatchUsersRightsLoadFail, (state) => ({
+    ...state,
+    isRightsLoading: false,
+  })),
 
-  on(UsersActions.BatchUsersRightsUpdate, state => ({...state, isRightsLoading: true})),
-  on(UsersActions.BatchUsersRightsUpdateSuccess, (state, {rightsForUsers}) => {
-      return {...state, usersRights: rightsForUsers, isRightsLoading: false};
-  }),
-  on(UsersActions.BatchUsersRightsUpdateFail, state => ({...state, isRightsLoading: false})),
+  on(UsersActions.BatchUsersRightsUpdate, (state) => ({
+    ...state,
+    isRightsLoading: true,
+  })),
+  on(
+    UsersActions.BatchUsersRightsUpdateSuccess,
+    (state, { rightsForUsers }) => ({
+      ...state,
+      usersRights: rightsForUsers,
+      isRightsLoading: false,
+    }),
+  ),
+  on(UsersActions.BatchUsersRightsUpdateFail, (state) => ({
+    ...state,
+    isRightsLoading: false,
+  })),
 
-  on(UsersActions.UsersLoadFail, state => ({...state, isLoading: false})),
-  on(UsersActions.UpsertUserSuccess, (state, {user}) =>
-    adapter.upsertOne(user, {...state})
+  on(UsersActions.UsersLoadFail, (state) => ({ ...state, isLoading: false })),
+  on(UsersActions.UpsertUserSuccess, (state, { user }) =>
+    adapter.upsertOne(user, { ...state }),
   ),
 
-  on(UsersActions.DeleteUserSuccess, (state, {id}) =>
-    adapter.removeOne(id, state)
+  on(UsersActions.DeleteUserSuccess, (state, { id }) =>
+    adapter.removeOne(id, state),
   ),
 );
 

@@ -1,4 +1,10 @@
-import {reducer, initialState} from './unifiedProcessView.reducer';
+import {
+  generateMockComment,
+  generateMockComments,
+  generateMockJournalEntries,
+  InformationUnitComment,
+} from '@app/core/models';
+import { reducer, initialState } from './unifiedProcessView.reducer';
 import {
   selectInformationUnit,
   loadJournalEntriesSuccess,
@@ -12,12 +18,10 @@ import {
   infoUnitCommentAddSuccess,
   infoUnitCommentDeleteError,
   infoUnitCommentAdd,
-  infoUnitCommentAddError
+  infoUnitCommentAddError,
 } from './unifiedProcessView.actions';
-import {generateMockComment, generateMockComments, generateMockJournalEntries, InformationUnitComment} from '@app/core/models';
 
 describe('unifiedProcessView Reducer', () => {
-
   const id = 1;
   const entryId = 1;
   const journalEntries = generateMockJournalEntries();
@@ -41,7 +45,7 @@ describe('unifiedProcessView Reducer', () => {
 
   describe('[UnifiedProcessView] select infoUnit', () => {
     it('should add selectedInfoUnitId to state', () => {
-      const action = selectInformationUnit({id});
+      const action = selectInformationUnit({ id });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
@@ -53,12 +57,12 @@ describe('unifiedProcessView Reducer', () => {
 
   describe('[UnifiedProcessView] Fetch Journal Entries Successfully', () => {
     it('should add journalEntries to state', () => {
-      const action = loadJournalEntriesSuccess({journalEntries});
+      const action = loadJournalEntriesSuccess({ journalEntries });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        journalEntries
+        journalEntries,
       });
     });
   });
@@ -70,147 +74,157 @@ describe('unifiedProcessView Reducer', () => {
 
       expect(result).toEqual({
         ...initialState,
-        journalEntries: null
+        journalEntries: null,
       });
     });
   });
 
   describe('[UnifiedProcessView] Delete Journal Entry', () => {
     it('should remove id from state', () => {
-      const action = deleteJournalEntry({entryId, infoUnitId: 1});
-      const state = reducer(initialState, loadJournalEntriesSuccess({journalEntries}));
+      const action = deleteJournalEntry({ entryId, infoUnitId: 1 });
+      const state = reducer(
+        initialState,
+        loadJournalEntriesSuccess({ journalEntries }),
+      );
       expect(state).toEqual({
         ...initialState,
-        journalEntries
+        journalEntries,
       });
 
       const result = reducer(state, action);
       expect(result).toEqual({
         ...state,
-        journalEntries: state.journalEntries.filter(entry => entry.id !== entryId)
+        journalEntries: state.journalEntries.filter(
+          (entry) => entry.id !== entryId,
+        ),
       });
     });
   });
 
   describe('[InfoUnitComments API] Comments Load', () => {
     it('should toggle isLoadingComments in state', () => {
-      const action = infoUnitCommentsLoad({infoUnitId});
+      const action = infoUnitCommentsLoad({ infoUnitId });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
         commentsErrorMessage: null,
-        isLoadingComments: true
+        isLoadingComments: true,
       });
     });
   });
 
   describe('[InfoUnitComments API] Comments Load Success', () => {
     it('should load comments to state', () => {
-      const action = infoUnitCommentsLoadSuccess({comments});
+      const action = infoUnitCommentsLoadSuccess({ comments });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
         comments,
-        isLoadingComments: false
+        isLoadingComments: false,
       });
     });
   });
 
   describe('[InfoUnitComments API] Comments Load Error', () => {
     it('should add commentsErrorMessage to state on error', () => {
-      const action = infoUnitCommentsLoadError({commentsErrorMessage: error});
+      const action = infoUnitCommentsLoadError({ commentsErrorMessage: error });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
         commentsErrorMessage: error,
-        isLoadingComments: false
+        isLoadingComments: false,
       });
     });
   });
 
   describe('[InfoUnitComments API] Comment Delete', () => {
     it('should toggle isDeletingComment in state', () => {
-      const action = infoUnitCommentDelete({infoUnitId, commentId});
+      const action = infoUnitCommentDelete({ infoUnitId, commentId });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
         commentsErrorMessage: null,
-        isDeletingComment: true
+        isDeletingComment: true,
       });
     });
   });
 
   describe('[InfoUnitComments API] Comment Delete Success', () => {
     it('should remove comment from state', () => {
-      const action = infoUnitCommentDeleteSuccess({commentId});
-      const state = reducer(initialState, infoUnitCommentAddSuccess({comment}));
+      const action = infoUnitCommentDeleteSuccess({ commentId });
+      const state = reducer(
+        initialState,
+        infoUnitCommentAddSuccess({ comment }),
+      );
       expect(state).toEqual({
         ...initialState,
         comments: [...initialState.comments, comment],
-        isCreatingComment: false
+        isCreatingComment: false,
       });
 
       const result = reducer(state, action);
       expect(result).toEqual({
         ...initialState,
-        comments: state.comments.filter(item => item.id !== commentId),
-        isDeletingComment: false
+        comments: state.comments.filter((item) => item.id !== commentId),
+        isDeletingComment: false,
       });
     });
   });
 
   describe('[InfoUnitComments API] Comment Delete Error', () => {
     it('should add commentsErrorMessage to state on error', () => {
-      const action = infoUnitCommentDeleteError({commentsErrorMessage: error});
+      const action = infoUnitCommentDeleteError({
+        commentsErrorMessage: error,
+      });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
         commentsErrorMessage: error,
-        isDeletingComment: false
+        isDeletingComment: false,
       });
     });
   });
 
   describe('[InfoUnitComments API] Comment Add', () => {
     it('should toggle isCreatingComment in state', () => {
-      const action = infoUnitCommentAdd({infoUnitId, commentText});
+      const action = infoUnitCommentAdd({ infoUnitId, commentText });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
         commentsErrorMessage: null,
-        isCreatingComment: true
+        isCreatingComment: true,
       });
     });
   });
 
   describe('[InfoUnitComments API] Comment Add Success', () => {
     it('should add comment to state', () => {
-      const action = infoUnitCommentAddSuccess({comment});
+      const action = infoUnitCommentAddSuccess({ comment });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
         comments: [...initialState.comments, comment],
-        isCreatingComment: false
+        isCreatingComment: false,
       });
     });
   });
 
   describe('[InfoUnitComments API] Comment Add Error', () => {
     it('should add commentsErrorMessage to state on error', () => {
-      const action = infoUnitCommentAddError({commentsErrorMessage: error});
+      const action = infoUnitCommentAddError({ commentsErrorMessage: error });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
         commentsErrorMessage: error,
-        isCreatingComment: false
+        isCreatingComment: false,
       });
     });
   });

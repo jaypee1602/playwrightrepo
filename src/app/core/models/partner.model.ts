@@ -28,7 +28,7 @@ interface BankConnection {
 export enum PartnerType {
   creditor = 'CREDITOR',
   debtor = 'DEBTOR',
-  partner = 'PARTNER'
+  partner = 'PARTNER',
 }
 
 export function generateMockPartners() {
@@ -42,7 +42,7 @@ export function generateMockPartners() {
       vatId: null,
       taxId: null,
       bankConnections: [],
-      id: 10003
+      id: 10003,
     },
     {
       uuid: '84864ea0-8782-4040-b491-e2c0a082c07b',
@@ -53,8 +53,8 @@ export function generateMockPartners() {
       vatId: null,
       taxId: null,
       bankConnections: [],
-      id: 10004
-    }
+      id: 10004,
+    },
   ];
 }
 
@@ -68,6 +68,6 @@ export function generateMockPartner() {
     vatId: null,
     taxId: null,
     bankConnections: [],
-    id: 10003
+    id: 10003,
   };
 }

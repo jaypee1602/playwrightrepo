@@ -1,31 +1,29 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {Observable, Subject} from 'rxjs';
-import {UserService} from '@app/core/services/user.service';
-import {User} from '@app/core/models';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Observable, Subject } from 'rxjs';
+import { UserService } from '@app/core/services/user.service';
+import { User } from '@app/core/models';
 
 @Component({
   selector: 'do-users-select-container',
-  templateUrl: './users-select.container.html'
+  templateUrl: './users-select.container.html',
 })
-export class UsersSelectContainer implements OnInit {
-
+export class UsersSelectContainer {
   users$: Observable<User[]>;
+
   isLoading$: Observable<boolean>;
 
   @Input() selectedUserIds: number[];
+
   @Input() title: string;
+
   @Input() multiple: boolean;
+
   @Input() openChanges: Subject<any>;
 
   @Output() onSelectUsers = new EventEmitter<User[]>();
 
-  constructor(
-    private readonly userService: UserService,
-    ) {
+  constructor(private readonly userService: UserService) {
     this.users$ = this.userService.user$;
     this.isLoading$ = this.userService.isLoading$;
-  }
-
-  ngOnInit() {
   }
 }

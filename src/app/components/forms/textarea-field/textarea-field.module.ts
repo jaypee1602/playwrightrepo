@@ -1,15 +1,10 @@
-import {NgModule} from '@angular/core';
-import {TextareaFieldComponent} from './textarea-field.component';
+import { NgModule } from '@angular/core';
 import { SharedModule } from '@app/shared/shared.module';
+import { TextareaFieldComponent } from './textarea-field.component';
 
 @NgModule({
-  declarations: [
-    TextareaFieldComponent
-  ],
+  declarations: [TextareaFieldComponent],
   imports: [SharedModule],
-  exports: [
-    TextareaFieldComponent
-  ]
+  exports: [TextareaFieldComponent],
 })
-export class TextareaFieldModule {
-}
+export class TextareaFieldModule {}

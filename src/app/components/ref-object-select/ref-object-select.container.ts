@@ -1,32 +1,40 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {NodeTypeIds, RefObject} from '@app/core/models';
-import {Subject} from 'rxjs';
-import {FormBuilder, FormGroup} from '@angular/forms';
-import {FloatLabelType} from '@angular/material/form-field';
-import {StoreService, RefObjectService} from '@app/core/services';
-import {distinctUntilChanged} from 'rxjs/operators';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { NodeTypeIds, RefObject } from '@app/core/models';
+import { Subject } from 'rxjs';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { FloatLabelType } from '@angular/material/form-field';
+import { StoreService, RefObjectService } from '@app/core/services';
+import { distinctUntilChanged } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
 @Component({
   selector: 'do-ref-object-select-container',
-  templateUrl: './ref-object-select.container.html'
+  templateUrl: './ref-object-select.container.html',
 })
 export class RefObjectSelectContainer implements OnInit {
-
   _formGroup: FormGroup;
+
   _refObjects: RefObject[] = [];
+
   nodeType: NodeTypeIds;
 
   private storedRefObjectKey = 'lastUsedRefObjectId';
 
   @Input() selectedId: number | string;
+
   @Input() floatLabel: FloatLabelType;
+
   @Input() isEmptyValue: boolean;
+
   @Input() multiple: boolean;
+
   @Input() title: string;
+
   @Input() openChanges: Subject<any>;
+
   @Input() autoSelectLastUsed: boolean;
+
   @Input() disabled: boolean;
 
   @Output() onSelectRefObject = new EventEmitter<RefObject>();
@@ -51,16 +59,16 @@ export class RefObjectSelectContainer implements OnInit {
     this.refObjectService.refObjects$
       .pipe(
         untilDestroyed(this),
-        distinctUntilChanged((prev, curr) => prev.length === curr.length)
+        distinctUntilChanged((prev, curr) => prev.length === curr.length),
       )
-      .subscribe(refObjects => {
+      .subscribe((refObjects) => {
         this._refObjects = refObjects;
         this.filterRefObjectsByType();
         this.tryToDetectSelected();
       });
 
     this._formGroup = this.fb.group({
-      refObjectId: ['']
+      refObjectId: [''],
     });
   }
 
@@ -70,7 +78,9 @@ export class RefObjectSelectContainer implements OnInit {
 
   filterRefObjectsByType() {
     if (this.nodeType && this._refObjects && this._refObjects.length) {
-      this._refObjects = this._refObjects.filter(item => item.nodeType !== this.nodeType);
+      this._refObjects = this._refObjects.filter(
+        (item) => item.nodeType !== this.nodeType,
+      );
     }
   }
 
@@ -88,12 +98,14 @@ export class RefObjectSelectContainer implements OnInit {
       const targetId: number = this.selectedId
         ? +this.selectedId
         : +this.storeService.getPersisted(this.storedRefObjectKey);
-      const targetRefObject = this._refObjects.find(refObject => refObject.id === targetId);
+      const targetRefObject = this._refObjects.find(
+        (refObject) => refObject.id === targetId,
+      );
 
       if (targetRefObject) {
         setTimeout(() => {
           this.selectedId = targetRefObject.id;
-          this._formGroup.patchValue({ refObjectId: targetRefObject.id});
+          this._formGroup.patchValue({ refObjectId: targetRefObject.id });
           // no need to emit select event if selected id already provided
           if (!this.selectedId) {
             this.onSelectRefObject.emit(targetRefObject);
@@ -102,5 +114,4 @@ export class RefObjectSelectContainer implements OnInit {
       }
     }
   }
-
 }

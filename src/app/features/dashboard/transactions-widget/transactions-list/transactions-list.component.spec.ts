@@ -1,14 +1,13 @@
-import {TransactionsListComponent} from './transactions-list.component';
-import {MatCardModule} from '@angular/material/card';
-import {MatPaginatorModule} from '@angular/material/paginator';
-import {MatTableModule} from '@angular/material/table';
-import {CommonModule} from '@angular/common';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {generateMockTransactions, Transaction} from '@app/core/models';
+import { MatCardModule } from '@angular/material/card';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatTableModule } from '@angular/material/table';
+import { CommonModule } from '@angular/common';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { generateMockTransactions, Transaction } from '@app/core/models';
+import { TransactionsListComponent } from './transactions-list.component';
 
 describe('TransactionsListComponent', () => {
-
   const createComponent = createComponentFactory({
     component: TransactionsListComponent,
     imports: [
@@ -16,29 +15,29 @@ describe('TransactionsListComponent', () => {
       CommonModule,
       MatCardModule,
       MatTableModule,
-      MatPaginatorModule
-    ]
+      MatPaginatorModule,
+    ],
   });
 
   let spectator: Spectator<TransactionsListComponent>;
 
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => (spectator = createComponent()));
 
   const transactions: Partial<Transaction>[] = generateMockTransactions();
   const paging = {
     currentPageNumber: 1,
     hasPreviousPage: false,
     nextPageNumber: 2,
-    pageSize: 10
+    pageSize: 10,
   };
 
   it('should create', () => {
-    const component = spectator.component;
+    const { component } = spectator;
     expect(component).toBeTruthy();
   });
 
   it('should set values to table when transactions input is set', () => {
-    const component = spectator.component;
+    const { component } = spectator;
 
     spectator.setInput('transactions', transactions);
 
@@ -46,7 +45,7 @@ describe('TransactionsListComponent', () => {
   });
 
   it('should not set values to table when transactions=null', () => {
-    const component = spectator.component;
+    const { component } = spectator;
 
     spectator.setInput('transactions', null);
 
@@ -54,7 +53,7 @@ describe('TransactionsListComponent', () => {
   });
 
   it('should set values to table when paging input is set', () => {
-    const component = spectator.component;
+    const { component } = spectator;
 
     spectator.setInput('paging', paging);
 
@@ -63,7 +62,7 @@ describe('TransactionsListComponent', () => {
   });
 
   it('should not set values to table when paging=null', () => {
-    const component = spectator.component;
+    const { component } = spectator;
 
     spectator.setInput('paging', null);
 

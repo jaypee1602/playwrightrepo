@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { NavigationComponent } from '@app/components/navigation/navigation.component';
 import { routesList } from './constants';
 import { AuthGuard, InitGuard, TenantGuard } from './core/guards';
-import { NavigationComponent } from '@app/components/navigation/navigation.component';
 import { UnifiedProcessViewComponent } from './features/unifiedProcessView/unifiedProcessView.component';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { DocumentsComponent } from './features/documents/documents.component';
@@ -17,40 +17,49 @@ const routes: Routes = [
       {
         path: '',
         redirectTo: routesList.dashboard,
-        pathMatch: 'full'
+        pathMatch: 'full',
       },
       {
         path: routesList.dashboard,
-        component: DashboardComponent
+        component: DashboardComponent,
       },
       {
         path: routesList.documents,
-        component: DocumentsComponent
+        component: DocumentsComponent,
       },
       {
         path: routesList.unifiedProcessView,
         component: UnifiedProcessViewComponent,
-        canDeactivate: ['canDeactivateUPV']
+        canDeactivate: ['canDeactivateUPV'],
       },
       {
         path: routesList.settings,
-        loadChildren: () => import('./features/settings/settings.module').then(m => m.SettingsModule)
+        loadChildren: () =>
+          import('./features/settings/settings.module').then(
+            (m) => m.SettingsModule,
+          ),
       },
       {
         path: routesList.accounting,
-        loadChildren: () => import('./features/accounting/accounting.module').then(m => m.AccountingModule)
+        loadChildren: () =>
+          import('./features/accounting/accounting.module').then(
+            (m) => m.AccountingModule,
+          ),
       },
       {
         path: routesList.bankAccounting,
-        loadChildren: () => import('./features/bank-accounting/bank-accounting.module').then(m => m.BankAccountingModule)
-      }
-    ]
+        loadChildren: () =>
+          import('./features/bank-accounting/bank-accounting.module').then(
+            (m) => m.BankAccountingModule,
+          ),
+      },
+    ],
   },
   {
     path: routesList.tenants,
-    component: TenantsComponent
+    component: TenantsComponent,
   },
-  {path: '**', redirectTo: routesList.dashboard}
+  { path: '**', redirectTo: routesList.dashboard },
 ];
 
 @NgModule({
@@ -58,10 +67,10 @@ const routes: Routes = [
   providers: [
     {
       provide: 'canDeactivateUPV',
-      useValue: (component: UnifiedProcessViewComponent) => component.confirmRedirect()
-    }
+      useValue: (component: UnifiedProcessViewComponent) =>
+        component.confirmRedirect(),
+    },
   ],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule {
-}
+export class AppRoutingModule {}

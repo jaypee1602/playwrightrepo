@@ -1,43 +1,40 @@
-import {RefObjectService} from '@app/core/services';
-import {Component, OnInit} from '@angular/core';
-import {RefObject} from '@app/core/models';
+import { RefObjectService } from '@app/core/services';
+import { Component } from '@angular/core';
+import { RefObject } from '@app/core/models';
 
 @Component({
   selector: 'do-organigram',
   templateUrl: './organigram.component.html',
-  styleUrls: ['./organigram.component.scss']
+  styleUrls: ['./organigram.component.scss'],
 })
-export class OrganigramComponent implements OnInit {
-
+export class OrganigramComponent {
   chartData: any;
+
   refObjects: RefObject[];
 
-  constructor(
-    private refObjectService: RefObjectService
-  ) {
+  constructor(private refObjectService: RefObjectService) {
     this.refObjects = this.refObjectService.refObjects;
     this.showGraph();
   }
 
   getLinks(refObject) {
-    return refObject.childrenIds.map(item => (
-      {
-        id: 'id' + refObject.id + item,
-        source: '' + refObject.id,
-        target: '' + item,
-      }
-    ));
+    return refObject.childrenIds.map((item) => ({
+      id: `id${refObject.id}${item}`,
+      source: `${refObject.id}`,
+      target: `${item}`,
+    }));
   }
 
   getNodes(refObject) {
-    return ({
+    return {
       id: `${refObject.id}`,
-      label: refObject.name || `${refObject.firstName}${refObject.lastName ? ' ' + refObject.lastName : ''}`,
-      type: refObject.nodeType
-    });
-  }
-
-  ngOnInit() {
+      label:
+        refObject.name ||
+        `${refObject.firstName}${
+          refObject.lastName ? ` ${refObject.lastName}` : ''
+        }`,
+      type: refObject.nodeType,
+    };
   }
 
   showGraph() {
@@ -53,8 +50,7 @@ export class OrganigramComponent implements OnInit {
 
     this.chartData = {
       nodes,
-      links
+      links,
     };
   }
-
 }

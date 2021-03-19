@@ -54,7 +54,10 @@
         </do-infoUnit-pause-container>
         <do-infoUnit-forward-container *ngIf="!selectedMultipleInfoUnits.length" [infoUnit]="selectedInfoUnit">
         </do-infoUnit-forward-container>
-        <do-button type="delete" (click)="deleteInfoUnits(selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit])"></do-button>
+        <do-button
+          type="delete"
+          (click)="deleteInfoUnits(selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit])"
+        ></do-button>
         <do-infoUnit-comment-container
           *ngIf="!selectedMultipleInfoUnits.length"
           [infoUnit]="selectedInfoUnit"></do-infoUnit-comment-container>

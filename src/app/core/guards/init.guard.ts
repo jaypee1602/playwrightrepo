@@ -1,27 +1,31 @@
-import {Injectable} from '@angular/core';
-import {CanActivate} from '@angular/router';
-import {Observable, of} from 'rxjs';
-import {Store, select} from '@ngrx/store';
-import {catchError, finalize, skipWhile, switchMap, take} from 'rxjs/operators';
-import {State} from '@app/core/store';
-import {getCommonAccounts} from '@app/core/entities';
-import {LoaderService} from '@app/core/services';
+import { Injectable } from '@angular/core';
+import { CanActivate } from '@angular/router';
+import { Observable, of } from 'rxjs';
+import { Store, select } from '@ngrx/store';
+import {
+  catchError,
+  finalize,
+  skipWhile,
+  switchMap,
+  take,
+} from 'rxjs/operators';
+import { State } from '@app/core/store';
+import { getCommonAccounts } from '@app/core/entities';
+import { LoaderService } from '@app/core/services';
 
 @Injectable()
 export class InitGuard implements CanActivate {
-
   constructor(
     private store: Store<State>,
-    private loaderService: LoaderService
-  ) {
-  }
+    private loaderService: LoaderService,
+  ) {}
 
   getFromStore(): Observable<any> {
     this.loaderService.isLoading.next(true);
     return this.store.pipe(
       select(getCommonAccounts),
-      skipWhile(data => data && !data.length),
-      take(1)
+      skipWhile((data) => data && !data.length),
+      take(1),
     );
   }
 
@@ -29,7 +33,7 @@ export class InitGuard implements CanActivate {
     return this.getFromStore().pipe(
       switchMap(() => of(true)),
       catchError(() => of(false)),
-      finalize(() => this.loaderService.isLoading.next(false))
+      finalize(() => this.loaderService.isLoading.next(false)),
     );
   }
 }

@@ -12,37 +12,40 @@ import { UsersActions } from '@app/core/entities/users';
 import { getMyUser, getMyUserIsLoading } from '@app/core/store/user';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class UserService {
-
   users: User[] = null;
+
   user$: BehaviorSubject<User[]> = new BehaviorSubject(null);
+
   myUser$: BehaviorSubject<User> = new BehaviorSubject(null);
+
   isLoadingMyUser$: BehaviorSubject<boolean> = new BehaviorSubject(null);
+
   isLoadingUsers$: BehaviorSubject<boolean> = new BehaviorSubject(null);
+
   isLoading: boolean = null;
+
   isLoading$: Observable<boolean> = null;
 
-
-  constructor(
-    private utilsService: UtilsService,
-    private store: Store<State>
-  ) {
+  constructor(private utilsService: UtilsService, private store: Store<State>) {
     this.load();
-    this.store.select(getUsersAll).subscribe(users => {
+    this.store.select(getUsersAll).subscribe((users) => {
       this.users = users;
       this.user$.next(users);
     });
-    this.store.select(getMyUser).subscribe(myUser => {
+    this.store.select(getMyUser).subscribe((myUser) => {
       this.myUser$.next(myUser);
     });
     this.isLoading$ = this.store.select(getUsersIsLoading);
-    this.store.select(getUsersIsLoading).subscribe(isLoading => this.isLoading = isLoading);
-    this.store.select(getMyUserIsLoading).subscribe(isLoadingMyUser => {
+    this.store
+      .select(getUsersIsLoading)
+      .subscribe((isLoading) => (this.isLoading = isLoading));
+    this.store.select(getMyUserIsLoading).subscribe((isLoadingMyUser) => {
       this.isLoadingMyUser$.next(isLoadingMyUser);
     });
-    this.store.select(getUsersIsLoading).subscribe(isLoadingUsers => {
+    this.store.select(getUsersIsLoading).subscribe((isLoadingUsers) => {
       this.isLoadingUsers$.next(isLoadingUsers);
     });
   }
@@ -52,50 +55,53 @@ export class UserService {
   }
 
   delete(id: number) {
-    this.store.dispatch(UsersActions.DeleteUser({id}));
+    this.store.dispatch(UsersActions.DeleteUser({ id }));
   }
 
   update(user: User) {
-    this.store.dispatch(UsersActions.UpsertUser({user}));
+    this.store.dispatch(UsersActions.UpsertUser({ user }));
   }
 
   getUsersEmails(userIds: number[]) {
-    return this.users ? this.utilsService.getUsersEmails(userIds, this.users) : '';
+    return this.users
+      ? this.utilsService.getUsersEmails(userIds, this.users)
+      : '';
   }
 
   getUsersAsObservable() {
-    return this.user$.pipe(
-      filter(users => !!users.length)
-    );
+    return this.user$.pipe(filter((users) => !!users.length));
   }
 
   getUsersNamesAsObservable(userIds: number[]) {
     return this.user$.pipe(
-      filter(users => !!users.length),
-      map(users => this.utilsService.getUsersNames(userIds, users))
+      filter((users) => !!users.length),
+      map((users) => this.utilsService.getUsersNames(userIds, users)),
     );
   }
 
   getUsersEmailsArrayAsObservable(userIds: number[]) {
     return this.user$.pipe(
-      filter(users => !!users.length),
-      map(users => userIds.map(id => {
-          const user = users.find(item => item.id === id);
+      filter((users) => !!users.length),
+      map((users) =>
+        userIds.map((id) => {
+          const user = users.find((item) => item.id === id);
           return user && user.email;
-        })
-      )
+        }),
+      ),
     );
   }
 
   getUsersNameAsObservable(userId: number) {
-    return this.user$.pipe(map(users => {
-        const user = users.find(item => item.id === userId);
+    return this.user$.pipe(
+      map((users) => {
+        const user = users.find((item) => item.id === userId);
         return user ? user.username : null;
-    }));
+      }),
+    );
   }
 
   getUserName(userId: number) {
-    const user = this.users.find(item => item.id === userId);
+    const user = this.users.find((item) => item.id === userId);
     return user ? user.username : null;
   }
 }

@@ -1,9 +1,5 @@
-import {ActionReducer, ActionReducerMap, MetaReducer} from '@ngrx/store';
-import {environment} from '../../../environments/environment';
+import { ActionReducer, ActionReducerMap, MetaReducer } from '@ngrx/store';
 
-import * as auth from './auth';
-import * as user from './user';
-import * as app from './app';
 import * as unifiedProcessView from '@app/features/unifiedProcessView';
 import * as accounting from '@app/features/accounting';
 import * as payments from '@app/features/settings/payments';

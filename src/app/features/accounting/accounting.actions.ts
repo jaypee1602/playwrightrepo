@@ -1,63 +1,62 @@
 import { createAction, props } from '@ngrx/store';
 import { JournalEntry } from '@app/core/models';
 
-
 export const addManualBooking = createAction(
   '[manualBooking] add manual booking entry',
-  props<{ entry: JournalEntry, refObjectId: number }>()
+  props<{ entry: JournalEntry; refObjectId: number }>(),
 );
 
 export const addManualBookingSuccess = createAction(
   '[manualBooking] add manual booking entry success',
-  props<{ successMessage: string }>()
+  props<{ successMessage: string }>(),
 );
 
 export const addManualBookingError = createAction(
   '[manualBooking] add manual booking entry error',
-  props<{ error: any }>()
+  props<{ error: any }>(),
 );
 
 export const updateManualBooking = createAction(
   '[manualBooking] update manual booking entry',
-  props<{ journalEntry: Partial<JournalEntry>, refObjectId: number }>()
+  props<{ journalEntry: Partial<JournalEntry>; refObjectId: number }>(),
 );
 
 export const updateManualBookingSuccess = createAction(
   '[manualBooking] update manual booking entry success',
-  props<{ journalEntry: JournalEntry, successMessage: string }>()
+  props<{ journalEntry: JournalEntry; successMessage: string }>(),
 );
 
 export const updateManualBookingError = createAction(
   '[manualBooking] add manual booking entry error',
-  props<{ error: any }>()
+  props<{ error: any }>(),
 );
 
 export const deleteJournalEntry = createAction(
   '[Accounting] delete journal entry',
-  props<{ entryId: number, resolve: (success: boolean) => void }>()
+  props<{ entryId: number; resolve: (success: boolean) => void }>(),
 );
 
 export const deleteJournalEntrySuccess = createAction(
   '[Accounting] delete journal entry success',
-  props<{ entryId: number }>()
+  props<{ entryId: number }>(),
 );
 
 export const deleteJournalEntryError = createAction(
   '[Accounting] delete journal entry error',
-  props<{ error: any }>()
+  props<{ error: any }>(),
 );
 
 export const getJournalEntriesByRefObject = createAction(
   '[manualBooking] get journal entries on ref object select',
-  props<{ refObjectId: number }>()
+  props<{ refObjectId: number }>(),
 );
 
 export const getJournalEntriesByRefObjectSuccess = createAction(
   '[manualBooking] get journal entries on ref object select success',
-  props<{ journalEntries: JournalEntry[] }>()
+  props<{ journalEntries: JournalEntry[] }>(),
 );
 
 export const getJournalEntriesByRefObjectError = createAction(
   '[manualBooking] get journal entries on ref object select error',
-  props<{ error: any }>()
+  props<{ error: any }>(),
 );

@@ -1,31 +1,32 @@
-import {JournalEntriesGridComponent} from './journalEntries-grid.component';
-import {PositionsGridComponent} from '@app/components/positions-grid/positions-grid.component';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {UserService} from '@app/core/services/user.service';
-import {StoreModule} from '@ngrx/store';
+import { PositionsGridComponent } from '@app/components/positions-grid/positions-grid.component';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { UserService } from '@app/core/services/user.service';
+import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import {SharedTestModule} from '@app/shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { JournalEntriesGridComponent } from './journalEntries-grid.component';
 
 describe('JournalEntriesGridComponent', () => {
-
   const createComponent = createComponentFactory({
     component: JournalEntriesGridComponent,
     declarations: [JournalEntriesGridComponent, PositionsGridComponent],
     providers: [UserService],
     imports: [
-      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      StoreModule.forRoot(fromStore.reducers, {
+        metaReducers: fromStore.metaReducers,
+      }),
       SharedTestModule.forRoot(),
-      TranslateModule.forRoot()
-    ]
+      TranslateModule.forRoot(),
+    ],
   });
 
   let spectator: Spectator<JournalEntriesGridComponent>;
 
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => (spectator = createComponent()));
 
   it('should create', () => {
-    const component = spectator.component;
+    const { component } = spectator;
     expect(component).toBeTruthy();
   });
 });

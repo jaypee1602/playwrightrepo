@@ -1,4 +1,10 @@
-import { TranslateService, TranslateStore, TranslateLoader, TranslateCompiler, TranslateModule } from '@ngx-translate/core';
+import {
+  TranslateService,
+  TranslateStore,
+  TranslateLoader,
+  TranslateCompiler,
+  TranslateModule,
+} from '@ngx-translate/core';
 import { TestBed } from '@angular/core/testing';
 
 import { LanguageService } from './language.service';
@@ -13,9 +19,9 @@ describe('LanguageService', () => {
         TranslateService,
         TranslateStore,
         TranslateLoader,
-        TranslateCompiler
+        TranslateCompiler,
       ],
-      imports: [TranslateModule.forRoot()]
+      imports: [TranslateModule.forRoot()],
     });
     service = TestBed.inject(LanguageService);
   });

@@ -1,22 +1,23 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {CashBook, PaymentAccount, PaymentAccountObj} from '@app/core/models';
-import {FormBuilder, FormGroup} from '@angular/forms';
-import {combineLatest} from 'rxjs';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
-import {getCashBooksAll, getPaymentsAll} from '@app/core/entities';
-import {CashBooksActions} from '@app/core/entities/cashBooks';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { CashBook, PaymentAccount, PaymentAccountObj } from '@app/core/models';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { combineLatest } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
+import { getCashBooksAll, getPaymentsAll } from '@app/core/entities';
+import { CashBooksActions } from '@app/core/entities/cashBooks';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
 @Component({
   selector: 'do-payment-method-select-container',
-  templateUrl: './payment-method-select.container.html'
+  templateUrl: './payment-method-select.container.html',
 })
-export class PaymentMethodSelectContainer implements OnInit {
-
+export class PaymentMethodSelectContainer {
   _formGroup: FormGroup;
+
   paymentAccounts$: any;
+
   cashBookAccounts: CashBook[] = [];
 
   @Input() selectedValue: PaymentAccountObj;
@@ -24,6 +25,7 @@ export class PaymentMethodSelectContainer implements OnInit {
   @Input() disabled: boolean;
 
   @Input() tooltip: string;
+
   @Input() limitByRefObject: number;
 
   @Output() onSelectPaymentAccount = new EventEmitter<PaymentAccount>();
@@ -41,17 +43,11 @@ export class PaymentMethodSelectContainer implements OnInit {
     }
   }
 
-  constructor(
-    private fb: FormBuilder,
-    private store: Store<State>
-  ) {
+  constructor(private fb: FormBuilder, private store: Store<State>) {
     this.getBankAccounts();
     this._formGroup = this.fb.group({
-      paymentAccount: ['']
+      paymentAccount: [''],
     });
-  }
-
-  ngOnInit() {
   }
 
   getBankAccounts() {
@@ -59,9 +55,10 @@ export class PaymentMethodSelectContainer implements OnInit {
   }
 
   getCashBookAccounts() {
-    this.store.select(getCashBooksAll)
+    this.store
+      .select(getCashBooksAll)
       .pipe(untilDestroyed(this))
-      .subscribe(cashBooks => this.cashBookAccounts = cashBooks);
+      .subscribe((cashBooks) => (this.cashBookAccounts = cashBooks));
 
     if (this.cashBookAccounts && !this.cashBookAccounts.length) {
       this.store.dispatch(CashBooksActions.CashBooksLoad());
@@ -69,7 +66,9 @@ export class PaymentMethodSelectContainer implements OnInit {
   }
 
   getAllPaymentAccounts() {
-    this.paymentAccounts$ = combineLatest([this.store.select(getPaymentsAll), this.store.select(getCashBooksAll)]);
+    this.paymentAccounts$ = combineLatest([
+      this.store.select(getPaymentsAll),
+      this.store.select(getCashBooksAll),
+    ]);
   }
-
 }

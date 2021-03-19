@@ -2,25 +2,25 @@ import { createFeatureSelector, createSelector } from '@ngrx/store';
 import { PaymentsState } from './payments.reducer';
 
 export const getPaymentsState = createFeatureSelector<PaymentsState>(
-  'payments'
+  'payments',
 );
 
 export const getIsLoadingBanks = createSelector(
   getPaymentsState,
-  state => state.isSearchingBanks
+  (state) => state.isSearchingBanks,
 );
 
 export const getBanks = createSelector(
   getPaymentsState,
-  state => state.banks
+  (state) => state.banks,
 );
 
 export const getIsLoadingBankData = createSelector(
   getPaymentsState,
-  state => state.isLoadingBankData
+  (state) => state.isLoadingBankData,
 );
 
 export const getIsLoadingRefreshConnection = createSelector(
   getPaymentsState,
-  state => state.isLoadingRefreshConnection
+  (state) => state.isLoadingRefreshConnection,
 );

@@ -1,10 +1,10 @@
-import {Account} from '@app/core/models/account.model';
+import { Account } from '@app/core/models/account.model';
 
 export interface TotalsDescriptor {
   categoryName: string;
   totalAmount: number;
   monthlyAmounts: {
-    [key: string]: number
+    [key: string]: number;
   };
   accountNumber: number;
   children?: TotalsDescriptor[];
@@ -18,7 +18,7 @@ export interface AccountTotalsDescriptor {
   categoryName: string;
   totalAmount: number;
   monthlyAmounts: {
-    [key: string]: number
+    [key: string]: number;
   };
   currency?: string;
   displayName?: string; // added for handling unique name
@@ -28,7 +28,7 @@ export interface AccountTotalsDescriptor {
 export enum NodeTypeIds {
   RefEnterprise = 'REF_ENTERPRISE',
   RefPerson = 'REF_PERSON',
-  RefEstate = 'REF_ESTATE'
+  RefEstate = 'REF_ESTATE',
 }
 
 export interface Address {
@@ -47,8 +47,8 @@ export interface RefObject {
   updated: string;
   nodeType: string;
   accountingSystem: {
-    accountIds: number[],
-    balanceSheetItemIds?: number[]
+    accountIds: number[];
+    balanceSheetItemIds?: number[];
   };
   bankAccountIds?: number[];
   cashBookIds?: number[];
@@ -84,14 +84,14 @@ export function generateMockRefObjects(): RefObject[] {
       nodeType: 'REF_ROOT',
       accountingSystem: {
         accountIds: [],
-        balanceSheetItemIds: []
+        balanceSheetItemIds: [],
       },
       datevMandatorNumber: null,
       description: null,
       parentIds: [],
       childrenIds: [],
       bookingIds: [],
-      workspaceId: 12851
+      workspaceId: 12851,
     },
     {
       id: 11565,
@@ -101,7 +101,7 @@ export function generateMockRefObjects(): RefObject[] {
       nodeType: 'REF_PERSON',
       accountingSystem: {
         accountIds: [11567, 11568, 11569],
-        balanceSheetItemIds: [11566, 11575, 11577]
+        balanceSheetItemIds: [11566, 11575, 11577],
       },
       datevMandatorNumber: null,
       description: null,
@@ -113,15 +113,15 @@ export function generateMockRefObjects(): RefObject[] {
         city: 'Frankfurt',
         zip: '60311',
         county: 'Hessen',
-        country: 'Germany'
+        country: 'Germany',
       },
       taxId: 'psidg333',
       parentIds: [11561],
       childrenIds: [],
       bookingIds: [],
       paymentAccountIds: [],
-      workspaceId: 11562
-    }
+      workspaceId: 11562,
+    },
   ];
 }
 
@@ -134,7 +134,7 @@ export function generateMockRefObject(): RefObject {
     nodeType: 'REF_PERSON',
     accountingSystem: {
       accountIds: [11567, 11568, 11569],
-      balanceSheetItemIds: [11566, 11575, 11577]
+      balanceSheetItemIds: [11566, 11575, 11577],
     },
     datevMandatorNumber: null,
     description: null,
@@ -146,13 +146,13 @@ export function generateMockRefObject(): RefObject {
       city: 'Frankfurt',
       zip: '60311',
       county: 'Hessen',
-      country: 'Germany'
+      country: 'Germany',
     },
     taxId: 'psidg333',
     parentIds: [11561],
     childrenIds: [],
     bookingIds: [],
     paymentAccountIds: [],
-    workspaceId: 11562
+    workspaceId: 11562,
   };
 }

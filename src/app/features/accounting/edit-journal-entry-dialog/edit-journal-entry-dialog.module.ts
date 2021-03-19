@@ -1,28 +1,21 @@
-import {NgModule} from '@angular/core';
-import {EditJournalEntryDialogComponent} from './edit-journal-entry-dialog.component';
-import {CostCentersSelectModule} from '@app/components/cost-center-select/cost-centers-select.module';
-import {NumberInputModule} from '@app/components/number-input/number-input.module';
-import {MonthSelectModule} from '@app/components/month-select/month-select.module';
+import { NgModule } from '@angular/core';
+import { CostCentersSelectModule } from '@app/components/cost-center-select/cost-centers-select.module';
+import { NumberInputModule } from '@app/components/number-input/number-input.module';
+import { MonthSelectModule } from '@app/components/month-select/month-select.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { AccountService } from '@app/core/services';
+import { EditJournalEntryDialogComponent } from './edit-journal-entry-dialog.component';
 
 @NgModule({
-  declarations: [
-    EditJournalEntryDialogComponent
-  ],
+  declarations: [EditJournalEntryDialogComponent],
   imports: [
     NumberInputModule,
     CostCentersSelectModule,
     MonthSelectModule,
-    SharedModule
+    SharedModule,
   ],
-  entryComponents: [
-    EditJournalEntryDialogComponent
-  ],
-  exports: [
-    EditJournalEntryDialogComponent
-  ],
-  providers: [AccountService]
+  entryComponents: [EditJournalEntryDialogComponent],
+  exports: [EditJournalEntryDialogComponent],
+  providers: [AccountService],
 })
-export class EditJournalEntryDialogModule {
-}
+export class EditJournalEntryDialogModule {}

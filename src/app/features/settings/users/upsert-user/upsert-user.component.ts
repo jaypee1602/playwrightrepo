@@ -1,29 +1,34 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {User, UserRights} from '@app/core/models';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {combineLatest} from 'rxjs';
-import {startWith, switchMap} from 'rxjs/operators';
-import {getUsersNameExists} from '@app/core/entities';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
-import {EMAIL_PATTERN} from '@app/constants';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {ApiService} from '@app/core/services';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { User, UserRights } from '@app/core/models';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { combineLatest } from 'rxjs';
+import { startWith, switchMap } from 'rxjs/operators';
+import { getUsersNameExists } from '@app/core/entities';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
+import { EMAIL_PATTERN } from '@app/constants';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { ApiService } from '@app/core/services';
 
 @UntilDestroy()
 @Component({
   selector: 'do-upsert-user',
   templateUrl: './upsert-user.component.html',
-  styleUrls: ['./upsert-user.component.scss']
+  styleUrls: ['./upsert-user.component.scss'],
 })
-export class UpsertUserComponent implements OnInit {
-
+export class UpsertUserComponent {
   formGroup: FormGroup;
+
   isNameExist = false;
+
   _user: User;
+
   _users: User[];
+
   filteredUsers: User[];
+
   isUserRightsLoading = false;
+
   selectedUserId = null;
 
   @Input() isLoadingUsers: boolean;
@@ -33,7 +38,8 @@ export class UpsertUserComponent implements OnInit {
     this._user = user;
     if (user) {
       this.formGroup.patchValue(user);
-      this.filteredUsers = this._users && this._users.filter(item => item.id !== this._user.id);
+      this.filteredUsers =
+        this._users && this._users.filter((item) => item.id !== this._user.id);
     }
   }
 
@@ -45,12 +51,13 @@ export class UpsertUserComponent implements OnInit {
   }
 
   @Output() onUpsertUser = new EventEmitter<User>();
+
   @Output() onResetForm = new EventEmitter();
 
   constructor(
     private fb: FormBuilder,
     private store: Store<State>,
-    private apiService: ApiService
+    private apiService: ApiService,
   ) {
     this.formGroup = this.fb.group({
       id: [''],
@@ -58,19 +65,22 @@ export class UpsertUserComponent implements OnInit {
       lastName: ['', Validators.required],
       username: [''],
       email: ['', [Validators.required, Validators.pattern(EMAIL_PATTERN)]],
-      userRightsDTO: ['']
+      userRightsDTO: [''],
     });
 
-    combineLatest(
+    combineLatest([
       this.formGroup.get('username').valueChanges,
-      this.formGroup.get('id').valueChanges.pipe(startWith(this.formGroup.get('id').value))
-    )
-      .pipe(switchMap(([username, id]) => this.store.select(getUsersNameExists, {username, id})))
+      this.formGroup
+        .get('id')
+        .valueChanges.pipe(startWith(this.formGroup.get('id').value)),
+    ])
+      .pipe(
+        switchMap(([username, id]) =>
+          this.store.select(getUsersNameExists, { username, id }),
+        ),
+      )
       .pipe(untilDestroyed(this))
-      .subscribe(result => this.isNameExist = result);
-  }
-
-  ngOnInit() {
+      .subscribe((result) => (this.isNameExist = result));
   }
 
   get email() {
@@ -89,12 +99,18 @@ export class UpsertUserComponent implements OnInit {
     }
     this.selectedUserId = userId;
     this.isUserRightsLoading = true;
-    this.apiService.getUserRights(userId).subscribe((userRights: UserRights) => {
-      const {paymentAccountRights, refObjectRights, roles} = userRights;
-      this.formGroup.controls.userRightsDTO.patchValue({paymentAccountRights, refObjectRights, roles});
-      this.isUserRightsLoading = false;
-    },
-      () => this.isUserRightsLoading = false);
+    this.apiService.getUserRights(userId).subscribe(
+      (userRights: UserRights) => {
+        const { paymentAccountRights, refObjectRights, roles } = userRights;
+        this.formGroup.controls.userRightsDTO.patchValue({
+          paymentAccountRights,
+          refObjectRights,
+          roles,
+        });
+        this.isUserRightsLoading = false;
+      },
+      () => (this.isUserRightsLoading = false),
+    );
   }
 
   resetForm() {
@@ -104,5 +120,4 @@ export class UpsertUserComponent implements OnInit {
     this.filteredUsers = this._users;
     this.selectedUserId = null;
   }
-
 }

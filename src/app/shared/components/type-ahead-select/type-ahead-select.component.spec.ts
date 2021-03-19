@@ -1,12 +1,17 @@
-import { GenericTypeAheadSelectComponent } from './type-ahead-select.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatInputModule } from '@angular/material/input';
-import {ReactiveFormsModule, FormsModule, FormGroup, FormControl} from '@angular/forms';
-import {By} from '@angular/platform-browser';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import {
+  ReactiveFormsModule,
+  FormsModule,
+  FormGroup,
+  FormControl,
+} from '@angular/forms';
+import { By } from '@angular/platform-browser';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { GenericTypeAheadSelectComponent } from './type-ahead-select.component';
 
 describe('GenericTypeAheadSelectComponent', () => {
   const createComponent = createComponentFactory({
@@ -18,12 +23,12 @@ describe('GenericTypeAheadSelectComponent', () => {
       MatProgressSpinnerModule,
       MatAutocompleteModule,
       MatInputModule,
-      FormsModule
+      FormsModule,
     ],
   });
 
   let spectator: Spectator<GenericTypeAheadSelectComponent<any>>;
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => (spectator = createComponent()));
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();
@@ -44,25 +49,32 @@ describe('GenericTypeAheadSelectComponent', () => {
   it('should see items and emit select event', async () => {
     spyOn(spectator.component.selectedItemChange, 'emit');
     spectator.setInput('displayFn', (item) => item.name);
-    const items = [{name: 'item1'}, {name: 'item2'}];
-    spectator.setInput('formGroup', new FormGroup({
-      name: new FormControl(),
-    }));
+    const items = [{ name: 'item1' }, { name: 'item2' }];
+    spectator.setInput(
+      'formGroup',
+      new FormGroup({
+        name: new FormControl(),
+      }),
+    );
     spectator.setInput('items', items);
 
-    const fixture = spectator.fixture;
+    const { fixture } = spectator;
     const inputElement = fixture.debugElement.query(By.css('input'));
     inputElement.nativeElement.dispatchEvent(new Event('focusin'));
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const matOptions = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
+    const matOptions = spectator.fixture.debugElement.queryAll(
+      By.css('.mat-option-text'),
+    );
     expect(matOptions.length).toEqual(2);
 
     const optionToClick = matOptions[0].nativeElement;
     optionToClick.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();
-    expect(spectator.component.selectedItemChange.emit).toHaveBeenCalledTimes(1);
+    expect(spectator.component.selectedItemChange.emit).toHaveBeenCalledTimes(
+      1,
+    );
   });
 });

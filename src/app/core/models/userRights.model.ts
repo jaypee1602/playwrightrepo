@@ -54,24 +54,21 @@ export function generateMockUserRights(): UserRights {
     refObjectRights: [
       {
         refObjectId: 10,
-        permissions: []
-      }
+        permissions: [],
+      },
     ],
     paymentAccountRights: [
       {
         paymentAccountId: 1287,
-        permissions: []
+        permissions: [],
       },
       {
         paymentAccountId: 2565,
-        permissions: []
-      }
+        permissions: [],
+      },
     ],
-    roles: [
-      'WORKSPACE_ADMIN',
-      'WORKSPACE_ADMIN'
-    ],
-    userId: 8
+    roles: ['WORKSPACE_ADMIN', 'WORKSPACE_ADMIN'],
+    userId: 8,
   };
 }
 
@@ -81,24 +78,21 @@ export function generateMockUsersRights(): UserRights[] {
       refObjectRights: [
         {
           refObjectId: 10,
-          permissions: []
-        }
+          permissions: [],
+        },
       ],
       paymentAccountRights: [
         {
           paymentAccountId: 1287,
-          permissions: []
+          permissions: [],
         },
         {
           paymentAccountId: 2565,
-          permissions: []
-        }
+          permissions: [],
+        },
       ],
-      roles: [
-        'WORKSPACE_ADMIN',
-        'WORKSPACE_ADMIN'
-      ],
-      userId: 8
-    }
+      roles: ['WORKSPACE_ADMIN', 'WORKSPACE_ADMIN'],
+      userId: 8,
+    },
   ];
 }

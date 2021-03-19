@@ -15,22 +15,28 @@ export function generateMockCategories(): Category[] {
   return [
     {
       name: 'INCOMING_INVOICE',
-      subCategories: []
-    }, {
+      subCategories: [],
+    },
+    {
       name: 'OUTGOING_INVOICE',
-      subCategories: []
-    }, {
+      subCategories: [],
+    },
+    {
       name: 'CREDIT_CONTRACT',
-      subCategories: [{
-        name: 'LEASE_CONTRACT',
-        subCategories: []
-      }, {
-        name: 'SERVICE_CONTRACT',
-        subCategories: []
-      }, {
-        name: 'PURCHASE_CONTRACT',
-        subCategories: []
-      }]
-    }
+      subCategories: [
+        {
+          name: 'LEASE_CONTRACT',
+          subCategories: [],
+        },
+        {
+          name: 'SERVICE_CONTRACT',
+          subCategories: [],
+        },
+        {
+          name: 'PURCHASE_CONTRACT',
+          subCategories: [],
+        },
+      ],
+    },
   ];
 }

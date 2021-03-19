@@ -1,28 +1,28 @@
-import {Injectable} from '@angular/core';
+import { Injectable } from '@angular/core';
 import jwt_decode from 'jwt-decode';
-import {BehaviorSubject} from 'rxjs';
-import {StoreService} from '@app/core/services/store.service';
+import { BehaviorSubject } from 'rxjs';
+import { StoreService } from '@app/core/services/store.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class TenantsService {
-
   tenantList$ = new BehaviorSubject([]);
+
   hasTenant$ = new BehaviorSubject(false);
 
-  constructor(
-    private storeService: StoreService
-  ) { }
+  constructor(private storeService: StoreService) {}
 
-  setTenantData(token) {
+  setTenantData(token): Promise<void> {
     if (!token) {
       return;
     }
 
     const decoded: any = jwt_decode(token);
-    const {resource_access} = decoded;
-    const tenantList = Object.keys(resource_access).filter(item => item !== 'account').sort();
+    const { resource_access } = decoded; // eslint-disable-line
+    const tenantList = Object.keys(resource_access)
+      .filter((item) => item !== 'account')
+      .sort();
     this.tenantList$.next(tenantList);
 
     console.log('tenantList', tenantList);

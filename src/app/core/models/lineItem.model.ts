@@ -23,4 +23,3 @@ export interface LineItemList {
   sku?: string;
   vatCode?: string;
 }
-

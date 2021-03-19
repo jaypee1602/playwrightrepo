@@ -1,41 +1,39 @@
 import { SharedTestModule } from '@app/shared/shared.module';
-import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import {PaymentsComponent} from './payments.component';
-import {CardViewModule} from '@app/components/card-view/card-view.module';
-import {PaymentsGridComponent} from '@app/features/settings/payments/payments-grid/payments-grid.component';
-import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
-import {HttpClientModule} from '@angular/common/http';
-import {RouterModule} from '@angular/router';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {BankSearchSelectModule} from '@app/components/bank-search/bank-search-select.module';
-import {MatSnackBarModule} from '@angular/material/snack-bar';
-import {TranslateModule} from '@ngx-translate/core';
+import { CardViewModule } from '@app/components/card-view/card-view.module';
+import { PaymentsGridComponent } from '@app/features/settings/payments/payments-grid/payments-grid.component';
+import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
+import { HttpClientModule } from '@angular/common/http';
+import { RouterModule } from '@angular/router';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { BankSearchSelectModule } from '@app/components/bank-search/bank-search-select.module';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { TranslateModule } from '@ngx-translate/core';
+import { PaymentsComponent } from './payments.component';
 
 describe('PaymentComponent', () => {
   let component: PaymentsComponent;
   let fixture: ComponentFixture<PaymentsComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [
-        PaymentsComponent,
-        PaymentsGridComponent
-      ],
-      imports: [
-        SharedTestModule.forRoot(),
-        BrowserAnimationsModule,
-        CardViewModule,
-        RefObjectSelectModule,
-        HttpClientModule,
-        BankSearchSelectModule,
-        RouterModule.forRoot([]),
-        TranslateModule.forRoot(),
-        MatSnackBarModule
-      ]
-    })
-      .compileComponents();
-  }));
+  beforeEach(
+    waitForAsync(() => {
+      TestBed.configureTestingModule({
+        declarations: [PaymentsComponent, PaymentsGridComponent],
+        imports: [
+          SharedTestModule.forRoot(),
+          BrowserAnimationsModule,
+          CardViewModule,
+          RefObjectSelectModule,
+          HttpClientModule,
+          BankSearchSelectModule,
+          RouterModule.forRoot([]),
+          TranslateModule.forRoot(),
+          MatSnackBarModule,
+        ],
+      }).compileComponents();
+    }),
+  );
 
   beforeEach(() => {
     fixture = TestBed.createComponent(PaymentsComponent);

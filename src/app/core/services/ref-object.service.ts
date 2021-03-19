@@ -1,4 +1,3 @@
-import { RefObject } from '../models';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 
@@ -8,38 +7,36 @@ import { UtilsService } from '@app/core/services/utils.service';
 import {
   getRefObjectsAll,
   getRefObjectsLoading,
-  getRefObjectsAccountsLoading
+  getRefObjectsAccountsLoading,
 } from '@app/core/entities';
-import {RefObjActions} from '@app/core/entities/refObjects';
+import { RefObjActions } from '@app/core/entities/refObjects';
+import { RefObject } from '../models';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class RefObjectService {
-
   isLoading$: Observable<boolean> = null;
+
   isLoadingRefObjAccounts$: Observable<boolean> = null;
 
   refObjects: RefObject[] = [];
+
   refObjects$: BehaviorSubject<RefObject[]> = new BehaviorSubject([]);
 
-
-  constructor(
-    private utilsService: UtilsService,
-    private store: Store<State>
-  ) {
+  constructor(private utilsService: UtilsService, private store: Store<State>) {
     this.isLoading$ = this.store.select(getRefObjectsLoading);
-    this.isLoadingRefObjAccounts$ = this.store.select(getRefObjectsAccountsLoading);
+    this.isLoadingRefObjAccounts$ = this.store.select(
+      getRefObjectsAccountsLoading,
+    );
 
-    this.store.select(getRefObjectsAll)
-      .subscribe(refObjects => {
-        this.refObjects$.next(refObjects);
-        this.refObjects = refObjects;
-      });
+    this.store.select(getRefObjectsAll).subscribe((refObjects) => {
+      this.refObjects$.next(refObjects);
+      this.refObjects = refObjects;
+    });
 
     // this.store.dispatch(RefObjActions.RefObjLoad());
   }
-
 
   getRefObjectName(id: number): string {
     return this.utilsService.getRefObjectName(id, this.refObjects);
@@ -50,7 +47,7 @@ export class RefObjectService {
   }
 
   getRefObjectByID(id: number): RefObject {
-    return this.refObjects.find(refObject => refObject.id === id);
+    return this.refObjects.find((refObject) => refObject.id === id);
   }
 
   createRefObject(refObject: RefObject) {
@@ -68,5 +65,4 @@ export class RefObjectService {
   reload() {
     this.store.dispatch(RefObjActions.RefObjLoadAfterBatchSaving());
   }
-
 }

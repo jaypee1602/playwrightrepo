@@ -1,14 +1,35 @@
-import { AccountService } from './../../../core/services/accounts.service';
-import {Component, EventEmitter, Inject, OnInit, Optional, Output} from '@angular/core';
-import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/core';
-import {MAT_DIALOG_DATA} from '@angular/material/dialog';
-import {FormGroup} from '@angular/forms';
-import {FormService, UtilsService, RefObjectService} from '@app/core/services';
-import {Observable} from 'rxjs';
-import {Account, CostCenter, JournalEntry, NodeTypeIds, JournalEntryStatus, JournalEntrySourceType} from '@app/core/models';
-import {MomentDateAdapter} from '@angular/material-moment-adapter';
-import {CURRENCY_LIST, DATE_FORMATS} from '@app/constants';
+import {
+  Component,
+  EventEmitter,
+  Inject,
+  Optional,
+  Output,
+} from '@angular/core';
+import {
+  DateAdapter,
+  MAT_DATE_FORMATS,
+  MAT_DATE_LOCALE,
+} from '@angular/material/core';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { FormGroup } from '@angular/forms';
+import {
+  FormService,
+  UtilsService,
+  RefObjectService,
+} from '@app/core/services';
+import { Observable } from 'rxjs';
+import {
+  Account,
+  CostCenter,
+  JournalEntry,
+  NodeTypeIds,
+  JournalEntryStatus,
+  JournalEntrySourceType,
+} from '@app/core/models';
+import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { CURRENCY_LIST, DATE_FORMATS } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { AccountService } from '../../../core/services/accounts.service';
 
 declare interface DialogData {
   taxAccounts$: Observable<Account[]>;
@@ -24,28 +45,36 @@ declare interface DialogData {
   templateUrl: './edit-journal-entry-dialog.component.html',
   styleUrls: ['./edit-journal-entry-dialog.component.scss'],
   providers: [
-    {provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE]},
-    {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
-  ]
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE],
+    },
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
+  ],
 })
-export class EditJournalEntryDialogComponent implements OnInit {
-
+export class EditJournalEntryDialogComponent {
   bookingFormGroup: FormGroup;
+
   journalEntryStatus = JournalEntryStatus;
+
   targetAccountIsDisabled = false;
 
   minDate: Date | string;
+
   maxDate: Date | string;
 
   taxAccounts: Account[] = [];
+
   bookingAccounts$: Observable<Account[]>;
 
   summ = {
     netto: 0,
-    ust: 0
+    ust: 0,
   };
 
   currencyList = CURRENCY_LIST;
+
   isRefObjectTypePerson = false;
 
   @Output() onUpdateJournalEntry = new EventEmitter<JournalEntry>();
@@ -65,36 +94,40 @@ export class EditJournalEntryDialogComponent implements OnInit {
     }
   }
 
-  ngOnInit() {
-  }
-
   createInitialForm() {
     this.bookingFormGroup = this.formService.getBlankBookingForm();
     this.formService.setDefaultBookingFormValues(this.bookingFormGroup);
   }
 
   private async subscribeToAccounts() {
-    this.bookingAccounts$ = this.accountService.getBookingAccounts(this.dialogData.refObjectId);
+    this.bookingAccounts$ = this.accountService.getBookingAccounts(
+      this.dialogData.refObjectId,
+    );
     this.taxAccounts = await this.accountService.getTaxAccounts();
   }
 
   calculateSum() {
     this.bookingFormGroup.valueChanges
       .pipe(untilDestroyed(this))
-      .subscribe(value => {
+      .subscribe((value) => {
         const { netto, taxBookingAccountId, ustAmount } = value;
-        const account = this.taxAccounts && this.taxAccounts.find(taxAccount => taxAccount.id === taxBookingAccountId);
+        const account =
+          this.taxAccounts &&
+          this.taxAccounts.find(
+            (taxAccount) => taxAccount.id === taxBookingAccountId,
+          );
         if (netto) {
           this.summ = {
             netto,
-            ust: ustAmount ? ustAmount : netto * (account ? account.value : 0)
+            ust: ustAmount || netto * (account ? account.value : 0),
           };
         }
       });
 
-    this.bookingFormGroup.get('taxBookingAccountId').valueChanges
-      .pipe(untilDestroyed(this))
-      .subscribe(value => {
+    this.bookingFormGroup
+      .get('taxBookingAccountId')
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe((value) => {
         this.checkUstAmountState(value);
       });
   }
@@ -107,25 +140,40 @@ export class EditJournalEntryDialogComponent implements OnInit {
   }
 
   changeTaxRate(taxBookingAccountId) {
-    this.formService.changeManualBookingTaxRate(taxBookingAccountId, this.taxAccounts, this.bookingFormGroup);
+    this.formService.changeManualBookingTaxRate(
+      taxBookingAccountId,
+      this.taxAccounts,
+      this.bookingFormGroup,
+    );
   }
 
   changeNetto(netto) {
-    this.formService.changeManualBookingNetto(netto, this.taxAccounts, this.bookingFormGroup);
+    this.formService.changeManualBookingNetto(
+      netto,
+      this.taxAccounts,
+      this.bookingFormGroup,
+    );
   }
 
   checkUstAmountState(taxBookingAccountId) {
-    this.formService.checkManualBookingUstAmountState(taxBookingAccountId, this.bookingFormGroup);
+    this.formService.checkManualBookingUstAmountState(
+      taxBookingAccountId,
+      this.bookingFormGroup,
+    );
   }
 
   updateJournalEntry() {
-    const journalEntry = this.formService.getJournalEntry(this.bookingFormGroup, this.summ.ust);
+    const journalEntry = this.formService.getJournalEntry(
+      this.bookingFormGroup,
+      this.summ.ust,
+    );
     journalEntry.refObjectId = this.dialogData.journalEntry.refObjectId;
     this.onUpdateJournalEntry.emit(journalEntry);
   }
 
   private detectJournalEntryEditableFields(je: JournalEntry, form: FormGroup) {
-    this.targetAccountIsDisabled = je.sourceType !== JournalEntrySourceType.MANUAL_BOOKING;
+    this.targetAccountIsDisabled =
+      je.sourceType !== JournalEntrySourceType.MANUAL_BOOKING;
 
     if (je.status === this.journalEntryStatus.APPROVED) {
       form.disable();
@@ -143,13 +191,21 @@ export class EditJournalEntryDialogComponent implements OnInit {
     if (!this.bookingFormGroup || !journalEntry) {
       return;
     }
-    this.isRefObjectTypePerson = this.refObjectService.getRefObjectType(journalEntry.refObjectId) === NodeTypeIds.RefPerson;
-    const newJournalEntry = this.formService.setJournalEntry(journalEntry, this.taxAccounts);
+    this.isRefObjectTypePerson =
+      this.refObjectService.getRefObjectType(journalEntry.refObjectId) ===
+      NodeTypeIds.RefPerson;
+    const newJournalEntry = this.formService.setJournalEntry(
+      journalEntry,
+      this.taxAccounts,
+    );
     this.bookingFormGroup.patchValue(newJournalEntry);
 
     this.detectJournalEntryEditableFields(journalEntry, this.bookingFormGroup);
-    this.minDate = this.utilsService.dateStringToObject(journalEntry.serviceDateStart);
-    this.maxDate = this.utilsService.dateStringToObject(journalEntry.serviceDateEnd);
+    this.minDate = this.utilsService.dateStringToObject(
+      journalEntry.serviceDateStart,
+    );
+    this.maxDate = this.utilsService.dateStringToObject(
+      journalEntry.serviceDateEnd,
+    );
   }
-
 }

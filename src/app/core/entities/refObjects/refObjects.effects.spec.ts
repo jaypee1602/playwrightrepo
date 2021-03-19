@@ -1,12 +1,18 @@
 import { TranslateModule } from '@ngx-translate/core';
-import {TestBed} from '@angular/core/testing';
-import {provideMockActions} from '@ngrx/effects/testing';
-import {cold, hot} from 'jest-marbles';
-import {Observable, of} from 'rxjs';
-import {MatDialogModule} from '@angular/material/dialog';
-import {RefObjEffects} from './refObjects.effects';
+import { TestBed } from '@angular/core/testing';
+import { provideMockActions } from '@ngrx/effects/testing';
+import { cold, hot } from 'jest-marbles';
+import { Observable, of } from 'rxjs';
+import { MatDialogModule } from '@angular/material/dialog';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import {ApiService} from '@app/core/services';
+import { ApiService } from '@app/core/services';
+import {
+  RefObject,
+  generateMockRefObjects,
+  generateMockRefObject,
+} from '@app/core/models/refObject.model';
+import { generateMockAccounts } from '@app/core/models';
+import { SharedTestModule } from '@app/shared/shared.module';
 import {
   RefObjLoad,
   RefObjLoadSuccess,
@@ -19,12 +25,12 @@ import {
   DeleteRefObjectFail,
   UpdateRefObject,
   UpdateRefObjectSuccess,
-  UpdateRefObjectFail, loadBookingAccounts, loadBookingAccountsSuccess, loadBookingAccountsFail
+  UpdateRefObjectFail,
+  loadBookingAccounts,
+  loadBookingAccountsSuccess,
+  loadBookingAccountsFail,
 } from './refObjects.actions';
-import {RefObject, generateMockRefObjects, generateMockRefObject} from '@app/core/models/refObject.model';
-import {generateMockAccounts} from '@app/core/models';
-import { SharedTestModule } from '@app/shared/shared.module';
-
+import { RefObjEffects } from './refObjects.effects';
 
 describe('RefObjEffects', () => {
   let apiService: ApiService;
@@ -55,13 +61,13 @@ describe('RefObjEffects', () => {
             afterConfirm: jest.fn(() => of(true)),
           },
         },
-        provideMockActions(() => actions$)
+        provideMockActions(() => actions$),
       ],
       imports: [
         MatDialogModule,
         SharedTestModule.forRoot(),
-        TranslateModule.forRoot()
-      ]
+        TranslateModule.forRoot(),
+      ],
     });
 
     apiService = TestBed.inject(ApiService);
@@ -77,11 +83,11 @@ describe('RefObjEffects', () => {
     it('should return an RefObjLoadSuccess action, with reference objects, on success', () => {
       const refObjects: RefObject[] = generateMockRefObjects();
       const action = RefObjLoad();
-      const outcome = RefObjLoadSuccess({refObjects});
+      const outcome = RefObjLoadSuccess({ refObjects });
 
-      actions$ = hot('-a', {a: action});
-      const response = cold('-a|', {a: refObjects});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a', { a: action });
+      const response = cold('-a|', { a: refObjects });
+      const expected = cold('--b', { b: outcome });
       apiService.getAllRefObjects = jest.fn(() => response);
 
       expect(effects.loadRefObjects$).toBeObservable(expected);
@@ -89,11 +95,11 @@ describe('RefObjEffects', () => {
 
     it('should return an RefObjLoadFail action, with an error, on failure', () => {
       const action = RefObjLoad();
-      const outcome = RefObjLoadFail({error});
+      const outcome = RefObjLoadFail({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--(b|)', {b: outcome});
+      const expected = cold('--(b|)', { b: outcome });
       apiService.getAllRefObjects = jest.fn(() => response);
 
       expect(effects.loadRefObjects$).toBeObservable(expected);
@@ -103,12 +109,12 @@ describe('RefObjEffects', () => {
   describe('createRefObject', () => {
     it('should return an CreateRefObjectSuccess action, with the reference object, on success', () => {
       const refObject: RefObject = generateMockRefObject();
-      const action = CreateRefObject({refObject});
-      const outcome = CreateRefObjectSuccess({refObject});
+      const action = CreateRefObject({ refObject });
+      const outcome = CreateRefObjectSuccess({ refObject });
 
-      actions$ = hot('-a', {a: action});
-      const response = cold('-a|', {a: refObject});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a', { a: action });
+      const response = cold('-a|', { a: refObject });
+      const expected = cold('--b', { b: outcome });
       apiService.createRefObject = jest.fn(() => response);
 
       expect(effects.createRefObject$).toBeObservable(expected);
@@ -116,12 +122,12 @@ describe('RefObjEffects', () => {
 
     it('should return an CreateRefObjectFail action, with an error, on failure', () => {
       const refObject: RefObject = generateMockRefObject();
-      const action = CreateRefObject({refObject});
-      const outcome = CreateRefObjectFail({error});
+      const action = CreateRefObject({ refObject });
+      const outcome = CreateRefObjectFail({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--(b|)', {b: outcome});
+      const expected = cold('--(b|)', { b: outcome });
       apiService.createRefObject = jest.fn(() => response);
 
       expect(effects.createRefObject$).toBeObservable(expected);
@@ -131,14 +137,20 @@ describe('RefObjEffects', () => {
   describe('deleteRefObject', () => {
     it('should return an DeleteRefObjectSuccess action, with the id, on success', () => {
       const id = 1;
-      const action = DeleteRefObject({id});
-      const outcome = DeleteRefObjectSuccess({id, successMessage: 'Reference Object removed successfully'});
+      const action = DeleteRefObject({ id });
+      const outcome = DeleteRefObjectSuccess({
+        id,
+        successMessage: 'Reference Object removed successfully',
+      });
 
-      actions$ = hot('-a', {a: action});
-      const response = cold('-a|', {a: true});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a', { a: action });
+      const response = cold('-a|', { a: true });
+      const expected = cold('--b', { b: outcome });
 
-      confirmDialogService.afterConfirm('Wollen Sie das Bezugsobjekte wirklich löschen?', jest.fn());
+      confirmDialogService.afterConfirm(
+        'Wollen Sie das Bezugsobjekte wirklich löschen?',
+        jest.fn(),
+      );
       apiService.deleteRefObject = jest.fn(() => response);
 
       expect(effects.deleteRefObject$).toBeObservable(expected);
@@ -146,12 +158,12 @@ describe('RefObjEffects', () => {
 
     it('should return an DeleteRefObjectFail action, with an error, on failure', () => {
       const id = 1;
-      const action = DeleteRefObject({id});
-      const outcome = DeleteRefObjectFail({error});
+      const action = DeleteRefObject({ id });
+      const outcome = DeleteRefObjectFail({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--b', {b: outcome});
+      const expected = cold('--b', { b: outcome });
       apiService.deleteRefObject = jest.fn(() => response);
 
       expect(effects.deleteRefObject$).toBeObservable(expected);
@@ -161,12 +173,12 @@ describe('RefObjEffects', () => {
   describe('updateRefObject', () => {
     it('should return an UpdateRefObjectSuccess action, with the reference object, on success', () => {
       const refObject: RefObject = generateMockRefObject();
-      const action = UpdateRefObject({refObject});
-      const outcome = UpdateRefObjectSuccess({refObject});
+      const action = UpdateRefObject({ refObject });
+      const outcome = UpdateRefObjectSuccess({ refObject });
 
-      actions$ = hot('-a', {a: action});
-      const response = cold('-a|', {a: refObject});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a', { a: action });
+      const response = cold('-a|', { a: refObject });
+      const expected = cold('--b', { b: outcome });
       apiService.updateRefObject = jest.fn(() => response);
 
       expect(effects.updateRefObject$).toBeObservable(expected);
@@ -174,12 +186,12 @@ describe('RefObjEffects', () => {
 
     it('should return an UpdateRefObjectFail action, with an error, on failure', () => {
       const refObject: RefObject = generateMockRefObject();
-      const action = UpdateRefObject({refObject});
-      const outcome = UpdateRefObjectFail({error});
+      const action = UpdateRefObject({ refObject });
+      const outcome = UpdateRefObjectFail({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--(b|)', {b: outcome});
+      const expected = cold('--(b|)', { b: outcome });
       apiService.updateRefObject = jest.fn(() => response);
 
       expect(effects.updateRefObject$).toBeObservable(expected);
@@ -189,12 +201,12 @@ describe('RefObjEffects', () => {
   describe('loadRefObjectAfterAction', () => {
     it('should return an RefObjLoadFail action, with an error, on failure', () => {
       const refObject: RefObject = generateMockRefObject();
-      const action = CreateRefObjectSuccess({refObject});
-      const outcome = RefObjLoadFail({error});
+      const action = CreateRefObjectSuccess({ refObject });
+      const outcome = RefObjLoadFail({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--(b|)', {b: outcome});
+      const expected = cold('--(b|)', { b: outcome });
       apiService.getAllRefObjects = jest.fn(() => response);
 
       expect(effects.loadRefObjectAfterAction$).toBeObservable(expected);
@@ -203,24 +215,24 @@ describe('RefObjEffects', () => {
 
   describe('getBookingAccountsByRefObjectId', () => {
     it('should return an loadBookingAccountsSuccess action, with accounts, on success', () => {
-      const action = loadBookingAccounts({refObjectId: 1});
-      const outcome = loadBookingAccountsSuccess({refObjectId: 1, accounts});
+      const action = loadBookingAccounts({ refObjectId: 1 });
+      const outcome = loadBookingAccountsSuccess({ refObjectId: 1, accounts });
 
-      actions$ = hot('-a---', {a: action});
-      const response = cold('-a|', {a: {accounts}});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a---', { a: action });
+      const response = cold('-a|', { a: { accounts } });
+      const expected = cold('--b', { b: outcome });
       apiService.getAccountsByRefObjectId = jest.fn(() => response);
 
       expect(effects.getBookingAccountsByRefObjectId$).toBeObservable(expected);
     });
 
     it('should return an loadBookingAccountsFail action, with an error, on failure', () => {
-      const action = loadBookingAccounts({refObjectId: 1});
-      const outcome = loadBookingAccountsFail({error});
+      const action = loadBookingAccounts({ refObjectId: 1 });
+      const outcome = loadBookingAccountsFail({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--b', {b: outcome});
+      const expected = cold('--b', { b: outcome });
       apiService.getAccountsByRefObjectId = jest.fn(() => response);
 
       expect(effects.getBookingAccountsByRefObjectId$).toBeObservable(expected);

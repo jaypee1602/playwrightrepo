@@ -1,18 +1,10 @@
-import {Component, Input, OnInit} from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'do-card-view',
   templateUrl: './card-view.component.html',
-  styleUrls: ['./card-view.component.scss']
+  styleUrls: ['./card-view.component.scss'],
 })
-export class CardViewComponent implements OnInit {
-
+export class CardViewComponent {
   @Input() public title: string;
-
-  constructor() {
-  }
-
-  ngOnInit() {
-  }
-
 }

@@ -1,82 +1,130 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
-import {map, switchMap, catchError, takeUntil, flatMap, concatMapTo, tap} from 'rxjs/operators';
-import {ApiService, StoreService, UtilsService} from '@app/core/services';
-import * as actions from './payments.actions';
+import {
+  map,
+  switchMap,
+  catchError,
+  takeUntil,
+  flatMap,
+  concatMapTo,
+  tap,
+} from 'rxjs/operators';
+import { ApiService, StoreService, UtilsService } from '@app/core/services';
 import { EntityActions } from '@app/core/entities';
+import * as actions from './payments.actions';
 
 @Injectable()
 export class PaymentsEffects {
+  getDataOnRefObjectSelect$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.SearchBanks),
+      switchMap((payload) =>
+        this.apiService.searchBanks(payload.searchText).pipe(
+          map((data) => actions.SearchBanksSuccess({ banks: data })),
+          catchError((error) =>
+            of(
+              actions.SearchBanksFail({
+                error: error && error.error ? error.error.message : error,
+              }),
+            ),
+          ),
+          takeUntil(this.actions$.pipe(ofType(actions.ClearSearch))),
+        ),
+      ),
+    ),
+  );
 
-  getDataOnRefObjectSelect$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.SearchBanks),
-    switchMap(payload =>
-      this.apiService.searchBanks(payload.searchText).pipe(
-        map(data => actions.SearchBanksSuccess({ banks: data })),
-        catchError(error => of(actions.SearchBanksFail({ error: error && error.error ? error.error.message : error }))),
-        takeUntil(
-          this.actions$.pipe(
-            ofType(actions.ClearSearch)
-          )
-        )
-      )
-    )
-  ));
+  importBank$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.ImportBank),
+      flatMap(({ bankId }) =>
+        this.apiService.importBank(bankId).pipe(
+          catchError((errorData) => {
+            if (errorData && errorData.status === 418) {
+              this.utilsService.handleTeapotError(errorData.error);
+            }
+            return of(
+              actions.ImportBankFail({
+                error:
+                  errorData && errorData.message
+                    ? errorData.message
+                    : errorData,
+              }),
+            );
+          }),
+        ),
+      ),
+    ),
+  );
 
-  importBank$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.ImportBank),
-    flatMap(({bankId}) => this.apiService.importBank(bankId).pipe(
-      catchError(errorData => {
-        if (errorData && errorData.status === 418) {
-          this.utilsService.handleTeapotError(errorData.error);
-        }
-        return of(actions.ImportBankFail({error: errorData && errorData.message ? errorData.message : errorData}));
-      })
-    ))
-  ));
+  loadBankData$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.LoadBankData),
+      flatMap(({ id }) =>
+        this.apiService.getBankData(id).pipe(
+          map(() => actions.LoadBankDataSuccess()),
+          catchError((errorData) =>
+            of(
+              actions.LoadBankDataFail({
+                error:
+                  errorData && errorData.message
+                    ? errorData.message
+                    : errorData,
+              }),
+            ),
+          ),
+        ),
+      ),
+      tap(() => this.storeService.removePersisted('callbackUuid')),
+    ),
+  );
 
-  loadBankData$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.LoadBankData),
-    flatMap(({id}) => this.apiService.getBankData(id).pipe(
-      map(() => actions.LoadBankDataSuccess()),
-      catchError(errorData => of(actions.LoadBankDataFail({error: errorData && errorData.message ? errorData.message : errorData})))
-    )),
-    tap(() => this.storeService.removePersisted('callbackUuid'))
-  ));
+  loadPayments$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.LoadBankDataSuccess),
+      concatMapTo([
+        EntityActions.PaymentsActions.PaymentsLoad(),
+        EntityActions.RefObjActions.getAllSpecificAccounts(),
+      ]),
+    ),
+  );
 
-  loadPayments$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.LoadBankDataSuccess),
-    concatMapTo([
-      EntityActions.PaymentsActions.PaymentsLoad(),
-      EntityActions.RefObjActions.getAllSpecificAccounts()
-    ])
-  ));
+  RefreshBankConnection$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.RefreshBankConnection),
+      flatMap(({ id }) =>
+        this.apiService.refreshBankConnections(id).pipe(
+          map(() => actions.RefreshBankConnectionSuccess()),
+          catchError((errorData) => {
+            if (errorData && errorData.status === 418) {
+              this.utilsService.handleTeapotError(errorData.error);
+            }
+            return of(
+              actions.RefreshBankConnectionFail({
+                error:
+                  errorData && errorData.message
+                    ? errorData.message
+                    : errorData,
+              }),
+            );
+          }),
+        ),
+      ),
+    ),
+  );
 
-  RefreshBankConnection$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.RefreshBankConnection),
-    flatMap(({id}) => this.apiService.refreshBankConnections(id).pipe(
-      map(() => actions.RefreshBankConnectionSuccess()),
-      catchError(errorData => {
-        if (errorData && errorData.status === 418) {
-          this.utilsService.handleTeapotError(errorData.error);
-        }
-        return of(actions.RefreshBankConnectionFail({error: errorData && errorData.message ? errorData.message : errorData}));
-      })
-    )),
-  ));
-
-  RefreshBankConnectionSuccess$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.RefreshBankConnectionSuccess),
-    concatMapTo([
-      EntityActions.PaymentsActions.PaymentsLoad()
-    ])
-  ));
+  RefreshBankConnectionSuccess$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.RefreshBankConnectionSuccess),
+      concatMapTo([EntityActions.PaymentsActions.PaymentsLoad()]),
+    ),
+  );
 
   constructor(
     private actions$: Actions,
     private apiService: ApiService,
     private utilsService: UtilsService,
-    private storeService: StoreService
-  ) { }
+    private storeService: StoreService,
+  ) {}
 }

@@ -1,17 +1,17 @@
-import {RefObjectSelectComponent} from './ref-object-select.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 
-import {RefObjectSelectModule} from './ref-object-select.module';
-import {refObjectsMocksArray} from '@app/mocks';
-import {FormBuilder, FormGroup} from '@angular/forms';
+import { refObjectsMocksArray } from '@app/mocks';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { RefObjectSelectModule } from './ref-object-select.module';
+import { RefObjectSelectComponent } from './ref-object-select.component';
 
 const fb = new FormBuilder();
 const formGroup: FormGroup = fb.group({
-  refObjectId: ['']
+  refObjectId: [''],
 });
 
 describe('RefObjectSelectComponent', () => {
@@ -20,7 +20,7 @@ describe('RefObjectSelectComponent', () => {
     imports: [
       RefObjectSelectModule,
       SharedTestModule.forRoot(),
-      TranslateModule.forRoot()
+      TranslateModule.forRoot(),
     ],
     mocks: [ConfirmDialogService],
     declareComponent: false,
@@ -28,10 +28,13 @@ describe('RefObjectSelectComponent', () => {
 
   let spectator: Spectator<RefObjectSelectComponent>;
 
-  beforeEach(() => spectator = createComponent({
-    detectChanges: false, // skip initial change detection
-    props: {formGroup}
-  }));
+  beforeEach(
+    () =>
+      (spectator = createComponent({
+        detectChanges: false, // skip initial change detection
+        props: { formGroup },
+      })),
+  );
 
   it('should create the app', () => {
     const app = spectator.component;
@@ -46,46 +49,51 @@ describe('RefObjectSelectComponent', () => {
     spectator = createComponent({
       props: {
         formGroup,
-        refObjects: refObjectsMocksArray
-      }
+        refObjects: refObjectsMocksArray,
+      },
     });
     expect(spectator.query('#testSelect')).toMatchSnapshot();
   });
 
   it('should see select options', async () => {
     spyOn(spectator.component.onSelectRefObject, 'emit');
-    const refObjects = [{
-      id: 123,
-      uuid: 'uuid-123',
-      nodeType: 'nodeType',
-      created: '2019-01-01 00:00:00',
-      updated: '2019-01-01 00:00:00',
-      accountingSystem: {
-        accountIds: []
+    const refObjects = [
+      {
+        id: 123,
+        uuid: 'uuid-123',
+        nodeType: 'nodeType',
+        created: '2019-01-01 00:00:00',
+        updated: '2019-01-01 00:00:00',
+        accountingSystem: {
+          accountIds: [],
+        },
+        description: 'description',
+        address: {
+          addressLine1: 'addressLine1',
+          addressLine2: 'addressLine2',
+          city: 'city',
+          zip: 'zip',
+          county: 'county',
+          country: 'country',
+        },
+        parentIds: [],
+        childrenIds: [],
+        workspaceId: 444,
       },
-      description: 'description',
-      address: {
-        addressLine1: 'addressLine1',
-        addressLine2: 'addressLine2',
-        city: 'city',
-        zip: 'zip',
-        county: 'county',
-        country: 'country',
-      },
-      parentIds: [],
-      childrenIds: [],
-      workspaceId: 444,
-    }];
+    ];
     spectator.setInput('refObjects', refObjects);
     spectator.setInput('formGroup', formGroup);
 
-    const debugElement = spectator.fixture.debugElement;
-    const matSelect = debugElement.query(By.css('.mat-select-trigger')).nativeElement;
+    const { debugElement } = spectator.fixture;
+    const matSelect = debugElement.query(By.css('.mat-select-trigger'))
+      .nativeElement;
     matSelect.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();
 
-    const matOptions = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
+    const matOptions = spectator.fixture.debugElement.queryAll(
+      By.css('.mat-option-text'),
+    );
     expect(matOptions.length).toEqual(1);
 
     const optionToClick = matOptions[0].nativeElement;
@@ -96,4 +104,3 @@ describe('RefObjectSelectComponent', () => {
     expect(spectator.fixture).toMatchSnapshot();
   });
 });
-

@@ -2,25 +2,62 @@ import { MatFormFieldControl } from '@angular/material/form-field';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { Subject } from 'rxjs';
 import { coerceBooleanProperty } from '@angular/cdk/coercion';
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ElementRef, Optional, Self, OnDestroy, HostBinding } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  OnInit,
+  Output,
+  SimpleChanges,
+  ElementRef,
+  Optional,
+  Self,
+  OnDestroy,
+  HostBinding,
+} from '@angular/core';
 import { Account } from '@app/core/models';
-import { FormBuilder, FormGroup, FormControl, FormGroupDirective, NgForm, NgControl, ControlValueAccessor } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  FormControl,
+  FormGroupDirective,
+  NgForm,
+  NgControl,
+  ControlValueAccessor,
+} from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
 
 @Component({
   selector: 'do-accounts-select',
   templateUrl: './accounts-select.component.html',
-  styleUrls: ['./accounts-select.component.scss']
+  styleUrls: ['./accounts-select.component.scss'],
 })
-export class AccountsSelectComponent implements ControlValueAccessor, MatFormFieldControl<number>, OnDestroy,  OnInit, OnChanges {
+export class AccountsSelectComponent
+  implements
+    ControlValueAccessor,
+    MatFormFieldControl<number>,
+    OnDestroy,
+    OnInit,
+    OnChanges {
   static nextId = 0;
 
-  @HostBinding() id = `accounts-select-${AccountsSelectComponent.nextId++}`;
+  @HostBinding() id = `accounts-select-${AccountsSelectComponent.nextId}`;
 
   _accounts: Account[] = [];
+
   _initAccounts: Account[] = [];
+
   _formGroup: FormGroup;
+
+  private _value: number;
+
+  private _placeholder: string;
+
+  private _required = null;
+
   errorMatcher: ErrorStateMatcher = null;
+
   searchString: string | Account = '';
 
   filteredOptions: Account[] = [];
@@ -36,29 +73,32 @@ export class AccountsSelectComponent implements ControlValueAccessor, MatFormFie
     }
   }
 
-
   @Input() isLoading: boolean;
+
   @Input() filterAccountId: number;
+
   @Input() disabled: boolean;
+
   @Input() formControlName: string;
+
   @Input() label: string;
+
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
       this._formGroup = formGroup;
-      this._formGroup.valueChanges
-        .subscribe(value => {
-          const fieldValue = value[this.formControlName];
+      this._formGroup.valueChanges.subscribe((value) => {
+        const fieldValue = value[this.formControlName];
 
-          if (!fieldValue) {
-            this.searchString = '';
-          } else {
-            const account = this._accounts?.find(acc => acc.id === fieldValue);
-            if (account && this.searchString !== account.name) {
-              this.searchString = account;
-              this.selectAccountById(account.id, false);
-              this.filter();
-            }
+        if (!fieldValue) {
+          this.searchString = '';
+        } else {
+          const account = this._accounts?.find((acc) => acc.id === fieldValue);
+          if (account && this.searchString !== account.name) {
+            this.searchString = account;
+            this.selectAccountById(account.id, false);
+            this.filter();
           }
+        }
       });
       this.detectSelectedAccount();
     }
@@ -68,12 +108,17 @@ export class AccountsSelectComponent implements ControlValueAccessor, MatFormFie
 
   // FormFieldControl fields
   focused = false;
+
   errorState = false;
+
   stateChanges = new Subject<void>();
+
   describedBy = '';
+
   controlType = 'accounts-select';
 
   onTouched: () => void = () => {};
+
   onChanged: (_: any) => void = (_: any) => {};
 
   // FormFieldControl input fields
@@ -81,6 +126,7 @@ export class AccountsSelectComponent implements ControlValueAccessor, MatFormFie
   get value(): number {
     return Number(this._value);
   }
+
   set value(value: number) {
     this._value = value;
     this.selectAccountById(value);
@@ -88,17 +134,21 @@ export class AccountsSelectComponent implements ControlValueAccessor, MatFormFie
     this.onTouched();
     this.stateChanges.next();
   }
+
   get required(): boolean {
     return this._required;
   }
+
   set required(value: boolean) {
     this._required = coerceBooleanProperty(value);
     this.stateChanges.next();
   }
+
   @Input()
   get placeholder() {
     return this._placeholder;
   }
+
   set placeholder(plh) {
     this._placeholder = plh;
     this.stateChanges.next();
@@ -108,27 +158,27 @@ export class AccountsSelectComponent implements ControlValueAccessor, MatFormFie
   get empty() {
     return this._value === null || isNaN(this.value);
   }
+
   get shouldLabelFloat() {
     return this.focused || !this.empty;
   }
-
-  private _value: number;
-  private _placeholder: string;
-  private _required = null;
 
   // FormFieldControl methods
   writeValue(val) {
     this._value = val;
   }
+
   setDisabledState(isDisabled: boolean): void {
     this.disabled = isDisabled;
   }
+
   setDescribedByIds(ids: string[]) {
     this.describedBy = ids.join(' ');
   }
+
   onContainerClick(event: MouseEvent) {
     if ((event.target as Element).tagName.toLowerCase() !== 'input') {
-      this._elementRef.nativeElement.querySelector('input')!.focus();
+      this._elementRef.nativeElement.querySelector('input')?.focus();
     }
   }
 
@@ -136,6 +186,7 @@ export class AccountsSelectComponent implements ControlValueAccessor, MatFormFie
   registerOnChange(fn: any) {
     this.onChanged = fn;
   }
+
   registerOnTouched(fn: any) {
     this.onTouched = fn;
   }
@@ -144,13 +195,13 @@ export class AccountsSelectComponent implements ControlValueAccessor, MatFormFie
     private _focusMonitor: FocusMonitor,
     private _elementRef: ElementRef<HTMLElement>,
     @Optional() @Self() public ngControl: NgControl,
-    private fb: FormBuilder
-
+    private fb: FormBuilder,
   ) {
+    AccountsSelectComponent.nextId += 1;
     this._formGroup = this.fb.group({
-      [this.formControlName]: null
+      [this.formControlName]: null,
     });
-    _focusMonitor.monitor(_elementRef, true).subscribe(origin => {
+    _focusMonitor.monitor(_elementRef, true).subscribe((origin) => {
       this.focused = !!origin;
       this.stateChanges.next();
       if (!origin && !this._value && this._value !== 0) {
@@ -174,8 +225,12 @@ export class AccountsSelectComponent implements ControlValueAccessor, MatFormFie
     if (changes.filterAccountId && changes.filterAccountId.currentValue) {
       const filterAccountId = changes.filterAccountId.currentValue;
       if (this._accounts && this._accounts.length) {
-        this._accounts = this._accounts.filter(item => item.id !== filterAccountId);
-        this.filteredOptions = this.filteredOptions.filter(item => item.id !== filterAccountId);
+        this._accounts = this._accounts.filter(
+          (item) => item.id !== filterAccountId,
+        );
+        this.filteredOptions = this.filteredOptions.filter(
+          (item) => item.id !== filterAccountId,
+        );
       }
     } else {
       this._accounts = this._initAccounts;
@@ -203,9 +258,11 @@ export class AccountsSelectComponent implements ControlValueAccessor, MatFormFie
     if (typeof this.searchString === 'string') {
       const filterValue = this.searchString.toLowerCase();
 
-      this.filteredOptions = this._accounts.filter(option =>
-        (option.name || '').toLowerCase().includes(filterValue)
-        || (option.accountNumber + '').toLowerCase().includes(filterValue));
+      this.filteredOptions = this._accounts.filter(
+        (option) =>
+          (option.name || '').toLowerCase().includes(filterValue) ||
+          `${option.accountNumber}`.toLowerCase().includes(filterValue),
+      );
       this.clearValue(this.searchString);
     } else {
       this.filteredOptions = [this.searchString];
@@ -220,13 +277,19 @@ export class AccountsSelectComponent implements ControlValueAccessor, MatFormFie
 
   private getErrorMatcher() {
     return {
-      isErrorState: (localControl: FormControl | null, form: FormGroupDirective | NgForm | null): boolean  => {
+      isErrorState: (
+        localControl: FormControl | null,
+        form: FormGroupDirective | NgForm | null,
+      ): boolean => {
         const control = this.ngControl?.control
           ? this.ngControl.control
           : localControl;
 
-        return !!(control?.invalid && (control.dirty || control.touched || form?.submitted));
-      }
+        return !!(
+          control?.invalid &&
+          (control.dirty || control.touched || form?.submitted)
+        );
+      },
     };
   }
 
@@ -235,7 +298,9 @@ export class AccountsSelectComponent implements ControlValueAccessor, MatFormFie
     const accountNumber = val[this.formControlName];
 
     if (accountNumber) {
-      const selectedAccount = this._accounts.find(acc => acc.id === accountNumber);
+      const selectedAccount = this._accounts.find(
+        (acc) => acc.id === accountNumber,
+      );
       if (selectedAccount) {
         this.searchString = selectedAccount;
         this.setAccountName(selectedAccount);
@@ -245,7 +310,7 @@ export class AccountsSelectComponent implements ControlValueAccessor, MatFormFie
   }
 
   private selectAccountById(id: number, emit = true) {
-    const selectedAccount = this._accounts.find(acc => acc.id === id);
+    const selectedAccount = this._accounts.find((acc) => acc.id === id);
     const val = this._formGroup.getRawValue();
 
     if (val[this.formControlName] !== id) {
@@ -264,6 +329,9 @@ export class AccountsSelectComponent implements ControlValueAccessor, MatFormFie
 
   private setAccountName(account) {
     // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
-    setTimeout(() => this._formGroup.patchValue({kontoName: account.name}), 0);
+    setTimeout(
+      () => this._formGroup.patchValue({ kontoName: account.name }),
+      0,
+    );
   }
 }

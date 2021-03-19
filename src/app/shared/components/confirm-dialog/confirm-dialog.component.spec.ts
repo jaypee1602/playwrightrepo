@@ -1,9 +1,9 @@
-import {ConfirmDialogComponent} from './confirm-dialog.component';
-import {MatDialogModule, MAT_DIALOG_DATA} from '@angular/material/dialog';
-import {MatButtonModule} from '@angular/material/button';
-import {createComponentFactory} from '@ngneat/spectator/jest';
-import {CommonModule} from '@angular/common';
-import {RouterTestingModule} from '@angular/router/testing';
+import { MatDialogModule, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { createComponentFactory } from '@ngneat/spectator/jest';
+import { CommonModule } from '@angular/common';
+import { RouterTestingModule } from '@angular/router/testing';
+import { ConfirmDialogComponent } from './confirm-dialog.component';
 
 describe('ConfirmDialogComponent', () => {
   const createComponent = createComponentFactory({
@@ -12,11 +12,9 @@ describe('ConfirmDialogComponent', () => {
       CommonModule,
       RouterTestingModule,
       MatDialogModule,
-      MatButtonModule
+      MatButtonModule,
     ],
-    providers: [
-      { provide: MAT_DIALOG_DATA, useValue: {}},
-    ],
+    providers: [{ provide: MAT_DIALOG_DATA, useValue: {} }],
   });
 
   it('should match snapshot without dialogData', () => {
@@ -38,11 +36,9 @@ describe('ConfirmDialogComponent', () => {
       CommonModule,
       RouterTestingModule,
       MatDialogModule,
-      MatButtonModule
+      MatButtonModule,
     ],
-    providers: [
-      { provide: MAT_DIALOG_DATA, useValue: dialogData},
-    ],
+    providers: [{ provide: MAT_DIALOG_DATA, useValue: dialogData }],
   });
 
   it('should match snapshot with dialogData.isInfoMode = true', () => {
@@ -64,11 +60,9 @@ describe('ConfirmDialogComponent', () => {
       CommonModule,
       RouterTestingModule,
       MatDialogModule,
-      MatButtonModule
+      MatButtonModule,
     ],
-    providers: [
-      { provide: MAT_DIALOG_DATA, useValue: dialogData},
-    ],
+    providers: [{ provide: MAT_DIALOG_DATA, useValue: dialogData }],
   });
 
   it('should match snapshot with dialogData.isInfoMode = false', () => {

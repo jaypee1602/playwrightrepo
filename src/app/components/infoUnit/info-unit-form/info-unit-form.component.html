@@ -18,7 +18,11 @@
             <h5 translate>infoUnit.preRegistration</h5>
           </mat-panel-title>
           <div class="summary">
-            <div *ngIf="formGroup100.get('refObjectId').value" class="summary-item" matTooltip="{{'basicEntities.referenceObject' | translate}}">
+            <div
+              *ngIf="formGroup100.get('refObjectId').value"
+              class="summary-item"
+              matTooltip="{{'basicEntities.referenceObject' | translate}}"
+            >
               <mat-icon>account_tree</mat-icon>{{formGroup100.get('refObjectId').value | refObjectName | async}}
             </div>
             <div *ngIf="cost1?.name" class="summary-item" matTooltip="{{'journalEntry.cost1' | translate}}">
@@ -163,19 +167,35 @@
             <h5 translate>infoUnit.detailsRecording</h5>
           </mat-panel-title>
           <div class="summary" #summary>
-            <div *ngIf="formAccounting.get('documentDate').value" class="summary-item" matTooltip="{{'journalEntry.documentDate' | translate}}">
+            <div
+              *ngIf="formAccounting.get('documentDate').value"
+              class="summary-item"
+              matTooltip="{{'journalEntry.documentDate' | translate}}"
+            >
               <mat-icon>today</mat-icon>{{formAccounting.get('documentDate').value | date}}
             </div>
-            <div *ngIf="formAccounting.get('serviceDateStart').value" class="summary-item" matTooltip="{{'journalEntry.serviceDateStart' | translate}}">
+            <div
+              *ngIf="formAccounting.get('serviceDateStart').value"
+              class="summary-item"
+              matTooltip="{{'journalEntry.serviceDateStart' | translate}}"
+            >
               <mat-icon>date_range</mat-icon>{{formAccounting.get('serviceDateStart').value | date}}
               <ng-container *ngIf="formAccounting.get('serviceDateEnd').value">
                 &mdash; {{formAccounting.get('serviceDateEnd').value | date}}
               </ng-container>
             </div>
-            <div *ngIf="formGroupDetailsDates.get('invoiceNumber')?.value" class="summary-item" matTooltip="{{'journalEntry.invoiceNumber' | translate}}">
+            <div
+              *ngIf="formGroupDetailsDates.get('invoiceNumber')?.value"
+              class="summary-item"
+              matTooltip="{{'journalEntry.invoiceNumber' | translate}}"
+            >
               <mat-icon>looks_one</mat-icon>{{formGroupDetailsDates.get('invoiceNumber').value}}
             </div>
-            <div *ngIf="formContract?.get('contractNumber')?.value" class="summary-item" matTooltip="{{'infoUnit.contractNumber' | translate}}">
+            <div
+              *ngIf="formContract?.get('contractNumber')?.value"
+              class="summary-item"
+              matTooltip="{{'infoUnit.contractNumber' | translate}}"
+            >
               <mat-icon>looks_one</mat-icon>{{formContract.get('contractNumber').value}}
             </div>
             <div *ngIf="!!formPositions.controls[0].get('konto').value" class="summary-item wide" matTooltip="Positions">
@@ -207,7 +227,11 @@
                 </div>
               </div>
             </div>
-            <div *ngIf="_infoUnit.scheduledPayments && _infoUnit.scheduledPayments.length" class="summary-item" matTooltip="{{'infoUnit.scheduledPayment' | translate}}">
+            <div
+              *ngIf="_infoUnit.scheduledPayments && _infoUnit.scheduledPayments.length"
+              class="summary-item"
+              matTooltip="{{'infoUnit.scheduledPayment' | translate}}"
+            >
                 <mat-icon>access_alarm</mat-icon>
                 <do-schedule-grid
                   viewMode="next-schedule"
@@ -223,7 +247,8 @@
             mat-raised-button
             (click)="proceed(status.ASCERTAINED)"
             color="primary"
-            [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200) || !form200IsChanged || formGroupDetailsDates.invalid || isUpdating">
+            [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200) || !form200IsChanged || formGroupDetailsDates.invalid || isUpdating"
+          >
               <span translate>actions.continue</span>
           </button>
 
@@ -294,11 +319,15 @@
     <div class="proceed-buttons" *ngIf="hasValidateRights">
       <div class="status-changes" *ngIf="_infoUnit.status >= status.ASCERTAINMENT_VALIDATED">
         <ng-container *ngIf="statusChange300?.created">
-          <span translate>infoUnit.registrationCheckedBy</span>: <strong>{{[statusChange300?.executingUserId] | usersNames}}</strong> | {{statusChange300?.created | date:'dd.MM.yyyy HH:mm'}}
+          <span translate>infoUnit.registrationCheckedBy</span>: <strong>
+            {{[statusChange300?.executingUserId] | usersNames}}
+          </strong> | {{statusChange300?.created | date:'dd.MM.yyyy HH:mm'}}
           <br>
         </ng-container>
         <ng-container *ngIf="_infoUnit.status >= status.SERVICE_VALIDATED && statusChange400?.created">
-          <span translate>infoUnit.performanceConfirmedBy</span>: <strong>{{[statusChange400?.executingUserId] | usersNames}}</strong> | {{statusChange400?.created | date:'dd.MM.yyyy HH:mm'}}
+          <span translate>infoUnit.performanceConfirmedBy</span>: <strong>
+            {{[statusChange400?.executingUserId] | usersNames}}
+          </strong> | {{statusChange400?.created | date:'dd.MM.yyyy HH:mm'}}
         </ng-container>
       </div>
       <button mat-raised-button

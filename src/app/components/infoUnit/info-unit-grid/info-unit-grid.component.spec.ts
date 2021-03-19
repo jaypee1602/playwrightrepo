@@ -1,17 +1,17 @@
 import { TranslateModule } from '@ngx-translate/core';
-import {SharedTestModule} from '@app/shared/shared.module';
-import {MatDialogModule} from '@angular/material/dialog';
-import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
-import {APP_BASE_HREF} from '@angular/common';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {InfoUnitGridComponent} from '@app/components/infoUnit/info-unit-grid/info-unit-grid.component';
-import {CategoriesSelectModule} from '@app/components/categories-select/categories-select.module';
-import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
-import {StoreModule} from '@ngrx/store';
+import { SharedTestModule } from '@app/shared/shared.module';
+import { MatDialogModule } from '@angular/material/dialog';
+import { PartnersSelectModule } from '@app/components/partners-select/partners-select.module';
+import { APP_BASE_HREF } from '@angular/common';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { InfoUnitGridComponent } from '@app/components/infoUnit/info-unit-grid/info-unit-grid.component';
+import { CategoriesSelectModule } from '@app/components/categories-select/categories-select.module';
+import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
+import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import {UsersSelectModule} from '@app/components/users-select/users-select.module';
-import {StatusSelectModule} from '@app/components/status-select/status-select.module';
-import {RouterModule} from '@angular/router';
+import { UsersSelectModule } from '@app/components/users-select/users-select.module';
+import { StatusSelectModule } from '@app/components/status-select/status-select.module';
+import { RouterModule } from '@angular/router';
 
 describe('InfoUnitGridComponent', () => {
   const createComponent = createComponentFactory({
@@ -26,13 +26,15 @@ describe('InfoUnitGridComponent', () => {
       UsersSelectModule,
       StatusSelectModule,
       MatDialogModule,
-      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      StoreModule.forRoot(fromStore.reducers, {
+        metaReducers: fromStore.metaReducers,
+      }),
     ],
-    providers: [{provide: APP_BASE_HREF, useValue : '/' }]
+    providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
   });
 
   let spectator: Spectator<InfoUnitGridComponent>;
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => (spectator = createComponent()));
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();

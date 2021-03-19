@@ -1,10 +1,10 @@
-import { JournalEntriesExportComponent } from './journal-entries-export/journal-entries-export.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { routesList } from '@app/constants';
+import { JournalEntriesExportComponent } from './journal-entries-export/journal-entries-export.component';
 import { ManualBookingComponent } from './manualBooking/manualBooking.component';
 import { BuhaReviewComponent } from './buha-review/buha-review.component';
 import { BookingsReviewComponent } from './bookings-review/bookings-review.component';
-import { routesList } from '@app/constants';
 
 const routes: Routes = [
   {
@@ -13,27 +13,26 @@ const routes: Routes = [
     children: [
       {
         path: routesList.manualBooking,
-        component: ManualBookingComponent
+        component: ManualBookingComponent,
       },
       {
         path: routesList.buhaReview,
-        component: BuhaReviewComponent
+        component: BuhaReviewComponent,
       },
       {
         path: routesList.bookingsReview,
-        component: BookingsReviewComponent
+        component: BookingsReviewComponent,
       },
       {
         path: routesList.journalEntriesExport,
-        component: JournalEntriesExportComponent
-      }
-    ]
-  }
+        component: JournalEntriesExportComponent,
+      },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AccountingRoutingModule {
-}
+export class AccountingRoutingModule {}

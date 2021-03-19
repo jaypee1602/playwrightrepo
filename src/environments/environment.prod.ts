@@ -7,16 +7,16 @@ const getApiUrl = () => {
   if (!baseUrl) {
     const namespaceId = localStorage.getItem('tenant');
     console.log('namespaceId', namespaceId);
-    baseUrl = baseName + "-" + namespaceId + "." + baseTLD;
+    baseUrl = `${baseName}-${namespaceId}.${baseTLD}`;
     console.log('baseUrl', baseUrl);
   }
-  return env.API_URL || baseUrl + "/" + apiVersion;
+  return env.API_URL || `${baseUrl}/${apiVersion}`;
 };
 
 export const environment = {
   production: true,
   api() {
-    return ({
+    return {
       baseUrl,
       accountsApi: `${getApiUrl()}/accounts`,
       tokensApi: `${getApiUrl()}/tokens`,
@@ -35,13 +35,13 @@ export const environment = {
       cashBooksApi: `${getApiUrl()}/cashBooks`,
       widgetsApi: `${getApiUrl()}/settings/dashboard/widgets`,
       paymentsApi: `${getApiUrl()}/payments`,
-    });
+    };
   },
   keycloak: {
     keycloakBaseUrl: '${KEYCLOAK_BASE_URL}',
     keycloakClientId: '${KEYCLOAK_CLIENT_ID}',
-    keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}'
-  }
+    keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}',
+  },
 };
 
 console.log('environment', environment);

@@ -1,20 +1,27 @@
-import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {FormGroup} from '@angular/forms';
-import {Subject} from 'rxjs';
-import {Partner} from '@app/core/models';
-import {FilterSelectNames} from '@app/constants';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  ViewChild,
+} from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { Subject } from 'rxjs';
+import { Partner } from '@app/core/models';
+import { FilterSelectNames } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
 @Component({
   selector: 'do-partners-select',
   templateUrl: './partners-select.component.html',
-  styleUrls: ['./partners-select.component.scss']
+  styleUrls: ['./partners-select.component.scss'],
 })
-export class PartnersSelectComponent implements OnInit {
-
+export class PartnersSelectComponent {
   _selectedId: string;
+
   _partners: Partner[] = [];
+
   filterSelectNames = FilterSelectNames;
 
   @Input() set partners(partners: Partner[]) {
@@ -34,9 +41,7 @@ export class PartnersSelectComponent implements OnInit {
 
   @Input() set openChanges(openChanges: Subject<any>) {
     if (openChanges) {
-      openChanges
-      .pipe(untilDestroyed(this))
-      .subscribe(name => {
+      openChanges.pipe(untilDestroyed(this)).subscribe((name) => {
         if (name === this.filterSelectNames.partner) {
           this.select.open();
         }
@@ -45,20 +50,18 @@ export class PartnersSelectComponent implements OnInit {
   }
 
   @Input() isLoading: boolean;
+
   @Input() isEmptyValue: boolean;
+
   @Input() multiple: boolean;
+
   @Input() title: string;
+
   @Input() formGroup: FormGroup;
 
   @Output() onSelect = new EventEmitter<Partner | Partner[]>();
 
   @ViewChild('select') select;
-
-  constructor() {
-  }
-
-  ngOnInit() {
-  }
 
   selectPartner(partnerId) {
     if (partnerId) {
@@ -69,10 +72,8 @@ export class PartnersSelectComponent implements OnInit {
 
   getSelectedPartner(partnerId) {
     if (this.multiple) {
-      return this._partners.filter(item => partnerId.includes(item.id));
-    } else {
-      return this._partners.find(partner => partner.id === partnerId);
+      return this._partners.filter((item) => partnerId.includes(item.id));
     }
+    return this._partners.find((partner) => partner.id === partnerId);
   }
-
 }

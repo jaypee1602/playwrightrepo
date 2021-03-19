@@ -1,11 +1,15 @@
 import Debounce from 'debounce-decorator';
-import {Component, Input, OnInit, EventEmitter, Output} from '@angular/core';
-import {FormBuilder, FormGroup} from '@angular/forms';
-import {JournalEntry, Account, CostCenter} from '@app/core/models';
-import {MomentDateAdapter} from '@angular/material-moment-adapter';
-import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material/core';
-import {CURRENCY_LIST, DATE_FORMATS} from '@app/constants';
-import {FormService, UtilsService} from '@app/core/services';
+import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { JournalEntry, Account, CostCenter } from '@app/core/models';
+import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import {
+  DateAdapter,
+  MAT_DATE_FORMATS,
+  MAT_DATE_LOCALE,
+} from '@angular/material/core';
+import { CURRENCY_LIST, DATE_FORMATS } from '@app/constants';
+import { FormService, UtilsService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -14,28 +18,35 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   templateUrl: './manual-booking-form.component.html',
   styleUrls: ['./manual-booking-form.component.scss'],
   providers: [
-    {provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE]},
-    {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
-  ]
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE],
+    },
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
+  ],
 })
 export class ManualBookingFormComponent implements OnInit {
-
   minDate: Date;
+
   maxDate: Date;
+
   isDetailsVisible = false;
+
   useStoredJournalEntry = false;
+
   ignoreJournalEntryOnce = false;
 
   summ = {
     netto: 0,
-    ust: 0
+    ust: 0,
   };
 
   currencyList = CURRENCY_LIST;
 
   bookingFormGroup: FormGroup;
-  currentJournalEntry: JournalEntry;
 
+  currentJournalEntry: JournalEntry;
 
   @Input() accounts: Account[] = [];
 
@@ -46,6 +57,7 @@ export class ManualBookingFormComponent implements OnInit {
   @Input() isRefObjectTypePerson: boolean;
 
   @Input() costCenters1: CostCenter[] = [];
+
   @Input() costCenters2: CostCenter[] = [];
 
   @Input() set journalEntry(journalEntry: JournalEntry) {
@@ -60,33 +72,39 @@ export class ManualBookingFormComponent implements OnInit {
   }
 
   @Output() onUpsertJournalEntry = new EventEmitter<JournalEntry>();
+
   @Output() onResetForm = new EventEmitter();
 
   constructor(
     private fb: FormBuilder,
     private formService: FormService,
-    private utilsService: UtilsService
+    private utilsService: UtilsService,
   ) {}
 
   ngOnInit() {
     this.createInitialForm();
     this.bookingFormGroup.valueChanges
       .pipe(untilDestroyed(this))
-      .subscribe(value => {
+      .subscribe((value) => {
         const { netto, taxBookingAccountId, ustAmount } = value;
-        const account = this.taxAccounts && this.taxAccounts.find(taxAccount => taxAccount.id === taxBookingAccountId);
+        const account =
+          this.taxAccounts &&
+          this.taxAccounts.find(
+            (taxAccount) => taxAccount.id === taxBookingAccountId,
+          );
         if (netto) {
           this.summ = {
             netto,
-            ust: ustAmount ? ustAmount : netto * (account ? account.value : 0)
+            ust: ustAmount || netto * (account ? account.value : 0),
           };
         }
         this.makeCurrentJournalEntry();
       });
 
-    this.bookingFormGroup.get('taxBookingAccountId').valueChanges
-      .pipe(untilDestroyed(this))
-      .subscribe(value => {
+    this.bookingFormGroup
+      .get('taxBookingAccountId')
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe((value) => {
         this.checkUstAmountState(value);
         this.makeCurrentJournalEntry();
       });
@@ -119,15 +137,26 @@ export class ManualBookingFormComponent implements OnInit {
   }
 
   changeTaxRate(taxBookingAccountId) {
-    this.formService.changeManualBookingTaxRate(taxBookingAccountId, this.taxAccounts, this.bookingFormGroup);
+    this.formService.changeManualBookingTaxRate(
+      taxBookingAccountId,
+      this.taxAccounts,
+      this.bookingFormGroup,
+    );
   }
 
   changeNetto(netto) {
-    this.formService.changeManualBookingNetto(netto, this.taxAccounts, this.bookingFormGroup);
+    this.formService.changeManualBookingNetto(
+      netto,
+      this.taxAccounts,
+      this.bookingFormGroup,
+    );
   }
 
   checkUstAmountState(taxBookingAccountId) {
-    this.formService.checkManualBookingUstAmountState(taxBookingAccountId, this.bookingFormGroup);
+    this.formService.checkManualBookingUstAmountState(
+      taxBookingAccountId,
+      this.bookingFormGroup,
+    );
   }
 
   handleJournalEntryChange(journalEntry: JournalEntry) {
@@ -138,7 +167,10 @@ export class ManualBookingFormComponent implements OnInit {
   @Debounce(5)
   private makeCurrentJournalEntry() {
     if (!this.ignoreJournalEntryOnce) {
-      this.currentJournalEntry = this.formService.getJournalEntry(this.bookingFormGroup, this.summ.ust);
+      this.currentJournalEntry = this.formService.getJournalEntry(
+        this.bookingFormGroup,
+        this.summ.ust,
+      );
     }
     // telling submit handler to use newly created journal entry instead of stored one
     this.useStoredJournalEntry = false;
@@ -158,15 +190,21 @@ export class ManualBookingFormComponent implements OnInit {
     if (!this.bookingFormGroup || !journalEntry) {
       return;
     }
-    const newJournalEntry = this.formService.setJournalEntry(journalEntry, this.taxAccounts);
+    const newJournalEntry = this.formService.setJournalEntry(
+      journalEntry,
+      this.taxAccounts,
+    );
     this.bookingFormGroup.patchValue(newJournalEntry);
-    this.minDate = this.utilsService.dateStringToObject(journalEntry.serviceDateStart);
-    this.maxDate = this.utilsService.dateStringToObject(journalEntry.serviceDateEnd);
+    this.minDate = this.utilsService.dateStringToObject(
+      journalEntry.serviceDateStart,
+    );
+    this.maxDate = this.utilsService.dateStringToObject(
+      journalEntry.serviceDateEnd,
+    );
   }
 
   clearDates() {
     this.minDate = null;
     this.maxDate = null;
   }
-
 }

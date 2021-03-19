@@ -1,13 +1,30 @@
-import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {SelectionModel} from '@angular/cdk/collections';
-import {MatTableDataSource} from '@angular/material/table';
-import {Subject} from 'rxjs';
-import {MatSort} from '@angular/material/sort';
-import {UtilsService} from '@app/core/services';
-import {InformationUnit, PartnerType, InfoUnitStatus} from '@app/core/models';
-import {TASK_STATUSES, FilterSelectNames, FilterNames, LESS_PAID_STATUS_ID} from '@app/constants';
-import {animate, state, style, transition, trigger} from '@angular/animations';
-import {ActivatedRoute} from '@angular/router';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  ViewChild,
+} from '@angular/core';
+import { SelectionModel } from '@angular/cdk/collections';
+import { MatTableDataSource } from '@angular/material/table';
+import { Subject } from 'rxjs';
+import { MatSort } from '@angular/material/sort';
+import { UtilsService } from '@app/core/services';
+import { InformationUnit, PartnerType, InfoUnitStatus } from '@app/core/models';
+import {
+  TASK_STATUSES,
+  FilterSelectNames,
+  FilterNames,
+  LESS_PAID_STATUS_ID,
+} from '@app/constants';
+import {
+  animate,
+  state,
+  style,
+  transition,
+  trigger,
+} from '@angular/animations';
+import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -17,32 +34,60 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   styleUrls: ['./info-unit-grid.component.scss'],
   animations: [
     trigger('detailExpand', [
-      state('collapsed', style({height: '0px', minHeight: '0'})),
-      state('expanded', style({height: '*'})),
-      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
+      state('collapsed', style({ height: '0px', minHeight: '0' })),
+      state('expanded', style({ height: '*' })),
+      transition(
+        'expanded <=> collapsed',
+        animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)'),
+      ),
     ]),
   ],
 })
-export class InfoUnitGridComponent implements OnInit {
-
+export class InfoUnitGridComponent {
   dataSource: any;
-  displayedColumns = ['status', 'previewColumn', 'created', 'partnerId', 'category', 'refObjectId', 'userIds'];
+
+  displayedColumns = [
+    'status',
+    'previewColumn',
+    'created',
+    'partnerId',
+    'category',
+    'refObjectId',
+    'userIds',
+  ];
+
   selection = new SelectionModel<any>(true, []);
+
   expandedElement: InformationUnit | null;
+
   _isSelection = false;
+
   _isDeletable = false;
+
   _isAmount = false;
+
   _isPaused = false;
+
   _isExpanded = false;
+
   _isPreview = true;
+
   selectedRowIndexes = [];
+
   filterSelectNames = FilterSelectNames;
+
   openChanges: Subject<any> = new Subject();
+
   filterNames = FilterNames;
+
   partnerType = PartnerType;
+
   _infoUnits: InformationUnit[];
+
   selectedId: number;
+
   isSelectedInfoUnitSend = false;
+
   isShiftPressed = false;
 
   filterValues = {
@@ -50,9 +95,8 @@ export class InfoUnitGridComponent implements OnInit {
     [FilterNames.partnerId]: [],
     [FilterNames.refObjectId]: [],
     [FilterNames.userId]: [],
-    [FilterNames.statusId]: []
+    [FilterNames.statusId]: [],
   };
-
 
   @Input() selectedInformationUnit: InformationUnit;
 
@@ -70,10 +114,8 @@ export class InfoUnitGridComponent implements OnInit {
   @Input() set filter(filter) {
     if (filter) {
       this.handleFilter(filter.value, filter.name);
-    } else {
-      if (this.dataSource) {
-        this.dataSource.filter = '';
-      }
+    } else if (this.dataSource) {
+      this.dataSource.filter = '';
     }
     this.emitInfoUnits();
   }
@@ -87,7 +129,15 @@ export class InfoUnitGridComponent implements OnInit {
   @Input() set isAmount(isAmount: boolean) {
     if (isAmount) {
       this._isAmount = true;
-      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'userIds', 'amount'];
+      this.displayedColumns = [
+        'status',
+        'created',
+        'partnerId',
+        'category',
+        'refObjectId',
+        'userIds',
+        'amount',
+      ];
     }
   }
 
@@ -101,14 +151,29 @@ export class InfoUnitGridComponent implements OnInit {
   @Input() set isPreview(isPreview: boolean) {
     if (!isPreview) {
       this._isPreview = false;
-      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'userIds'];
+      this.displayedColumns = [
+        'status',
+        'created',
+        'partnerId',
+        'category',
+        'refObjectId',
+        'userIds',
+      ];
     }
   }
 
   @Input() set isDeletable(isDeletable: boolean) {
     if (isDeletable) {
       this._isDeletable = true;
-      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'userIds', 'deleteColumn'];
+      this.displayedColumns = [
+        'status',
+        'created',
+        'partnerId',
+        'category',
+        'refObjectId',
+        'userIds',
+        'deleteColumn',
+      ];
     }
   }
 
@@ -127,22 +192,26 @@ export class InfoUnitGridComponent implements OnInit {
   }
 
   @Output() selectInfoUnit = new EventEmitter();
+
   @Output() selectMultipleInfoUnits = new EventEmitter();
+
   @Output() previewMode = new EventEmitter();
+
   @Output() onSelectInfoUnits = new EventEmitter();
-  @ViewChild(MatSort, {static: true}) sort: MatSort;
+
+  @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   constructor(
     private readonly route: ActivatedRoute,
-    private readonly utilsService: UtilsService
-  ) {
-  }
-
-  ngOnInit() {
-  }
+    private readonly utilsService: UtilsService,
+  ) {}
 
   onInfoUnitClickHandler(event, infoUnit: InformationUnit) {
-    if (event.shiftKey && this.selectedInformationUnit && !this.selectedRowIndexes.includes(infoUnit.id)) {
+    if (
+      event.shiftKey &&
+      this.selectedInformationUnit &&
+      !this.selectedRowIndexes.includes(infoUnit.id)
+    ) {
       this.isShiftPressed = true;
       if (!this.isSelectedInfoUnitSend) {
         this.onMultipleInfoUnitsSelect(this.selectedInformationUnit);
@@ -164,8 +233,9 @@ export class InfoUnitGridComponent implements OnInit {
 
   onInfoUnitSelect(infoUnit: InformationUnit) {
     if (
-      infoUnit.id !== (this.selectedInformationUnit && this.selectedInformationUnit.id)
-      || this.selectedRowIndexes.length > 1
+      infoUnit.id !==
+        (this.selectedInformationUnit && this.selectedInformationUnit.id) ||
+      this.selectedRowIndexes.length > 1
     ) {
       this.selectInfoUnit.emit(infoUnit);
     }
@@ -177,36 +247,49 @@ export class InfoUnitGridComponent implements OnInit {
 
   initTable(infoUnits) {
     this.dataSource = new MatTableDataSource<any>(infoUnits);
-    this.dataSource.filterPredicate = (infoUnit, filter) => {
-      return (!!filter.refObjectId && (!filter.refObjectId.length || filter.refObjectId.includes(infoUnit.refObjectId)))
-        && (!!filter.category && (!filter.category.length || filter.category.includes(infoUnit.category)))
-        && (!!filter.partnerId && (!filter.partnerId.length || filter.partnerId.includes(infoUnit.partnerId)))
-        && (!!filter.userId && (!filter.userId.length || infoUnit.processingUserIds.some(id => filter.userId.includes(id))))
-        && (!!filter.statusId && (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId)));
-    };
+    this.dataSource.filterPredicate = (infoUnit, filter) =>
+      !!filter.refObjectId &&
+      (!filter.refObjectId.length ||
+        filter.refObjectId.includes(infoUnit.refObjectId)) &&
+      !!filter.category &&
+      (!filter.category.length ||
+        filter.category.includes(infoUnit.category)) &&
+      !!filter.partnerId &&
+      (!filter.partnerId.length ||
+        filter.partnerId.includes(infoUnit.partnerId)) &&
+      !!filter.userId &&
+      (!filter.userId.length ||
+        infoUnit.processingUserIds.some((id) => filter.userId.includes(id))) &&
+      !!filter.statusId &&
+      (!filter.statusId.length ||
+        this.utilsService.filterByStatus(infoUnit, filter.statusId));
     this.dataSource.sort = this.sort;
   }
 
   handleRoute() {
-    this.route.queryParams
-      .pipe(untilDestroyed(this))
-      .subscribe(params => {
-        if (params.userId) {
-          const filterName = FilterNames.userId;
-          this.handleFilter([{id: +params.userId}], filterName);
+    this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
+      if (params.userId) {
+        const filterName = FilterNames.userId;
+        this.handleFilter([{ id: +params.userId }], filterName);
+      }
+      if (params.status) {
+        const filterName = FilterNames.statusId;
+        const { status } = params;
+        if (status === TASK_STATUSES.preAscertainment) {
+          this.handleFilter(
+            [
+              { id: InfoUnitStatus.UPLOADED },
+              { id: InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER },
+            ],
+            filterName,
+          );
+        } else if (status === TASK_STATUSES.ascertainment) {
+          this.handleFilter([{ id: InfoUnitStatus.ASCERTAINED }], filterName);
+        } else if (status === TASK_STATUSES.toBeApproved) {
+          this.handleFilter([{ id: LESS_PAID_STATUS_ID }], filterName);
         }
-        if (params.status) {
-          const filterName = FilterNames.statusId;
-          const status = params.status;
-          if (status === TASK_STATUSES.preAscertainment) {
-            this.handleFilter([{id: InfoUnitStatus.UPLOADED}, {id: InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER}], filterName);
-          } else if (status === TASK_STATUSES.ascertainment) {
-            this.handleFilter([{id: InfoUnitStatus.ASCERTAINED}], filterName);
-          } else if (status === TASK_STATUSES.toBeApproved) {
-            this.handleFilter([{id: LESS_PAID_STATUS_ID}], filterName);
-          }
-        }
-      });
+      }
+    });
   }
 
   /** Whether the number of selected elements matches the total number of rows. */
@@ -224,9 +307,9 @@ export class InfoUnitGridComponent implements OnInit {
     if (!this.dataSource) {
       return;
     }
-    this.isAllSelected() ?
-      this.selection.clear() :
-      this.dataSource.data.forEach(row => this.selection.select(row));
+    this.isAllSelected()
+      ? this.selection.clear()
+      : this.dataSource.data.forEach((row) => this.selection.select(row));
     this.emitInfoUnits();
   }
 
@@ -235,7 +318,9 @@ export class InfoUnitGridComponent implements OnInit {
     if (!row) {
       return `${this.isAllSelected() ? 'select' : 'deselect'} all`;
     }
-    return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${row.position + 1}`;
+    return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${
+      row.position + 1
+    }`;
   }
 
   toggle(row) {
@@ -246,18 +331,23 @@ export class InfoUnitGridComponent implements OnInit {
   emitInfoUnits() {
     const infoUnitsSelected = this.selection.selected;
     const infoUnitsFiltered = this.dataSource && this.dataSource.filteredData;
-    const infoUnits = this.utilsService.filterArrayByArray(infoUnitsSelected, infoUnitsFiltered);
+    const infoUnits = this.utilsService.filterArrayByArray(
+      infoUnitsSelected,
+      infoUnitsFiltered,
+    );
     this.onSelectInfoUnits.emit(infoUnits);
   }
 
   handleFilter(filterValue, filterName) {
     if (filterName === FilterNames.category) {
-      filterValue = filterValue.map(item => ({...item, id: item.name}));
+      filterValue = filterValue.map((item) => ({ ...item, id: item.name }));
     }
-    this.filterValues[filterName] = filterValue.map(item => item.id);
+    this.filterValues[filterName] = filterValue.map((item) => item.id);
     this.dataSource.filter = this.filterValues;
     if (filterValue && !filterValue.length) {
-      const isLength = Object.values(this.filterValues).some(item => !!item.length);
+      const isLength = Object.values(this.filterValues).some(
+        (item) => !!item.length,
+      );
       if (!isLength) {
         this.dataSource.filter = '';
       }
@@ -274,9 +364,8 @@ export class InfoUnitGridComponent implements OnInit {
   }
 
   clearPurpose(infoUnits) {
-    if (infoUnits.some(item => item.purpose)) {
+    if (infoUnits.some((item) => item.purpose)) {
       infoUnits.forEach((item: any) => delete item.purpose);
     }
   }
-
 }

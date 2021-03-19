@@ -1,46 +1,46 @@
-import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import {TransactionsComponent} from './transactions.component';
-import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
-import {MatDialogModule} from '@angular/material/dialog';
-import {TransactionsGridComponent} from '@app/features/bank-accounting/transactions/transactions-grid/transactions-grid.component';
-import {StoreModule} from '@ngrx/store';
+import { PaymentMethodSelectModule } from '@app/components/payment-method-select/payment-method-select.module';
+import { MatDialogModule } from '@angular/material/dialog';
+import { TransactionsGridComponent } from '@app/features/bank-accounting/transactions/transactions-grid/transactions-grid.component';
+import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {CashBookDetailsModule} from '@app/features/bank-accounting/cash-book-details/cash-book-details.module';
-import {RouterModule} from '@angular/router';
-import {APP_BASE_HREF} from '@angular/common';
-import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
-import {HttpClientModule} from '@angular/common/http';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { CashBookDetailsModule } from '@app/features/bank-accounting/cash-book-details/cash-book-details.module';
+import { RouterModule } from '@angular/router';
+import { APP_BASE_HREF } from '@angular/common';
+import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
+import { HttpClientModule } from '@angular/common/http';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { TransactionsComponent } from './transactions.component';
 
 describe('TransactionsComponent', () => {
   let component: TransactionsComponent;
   let fixture: ComponentFixture<TransactionsComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [
-        TransactionsComponent,
-        TransactionsGridComponent
-      ],
-      imports: [
-        HttpClientModule,
-        RouterModule.forRoot([]),
-        BrowserAnimationsModule,
-        SharedTestModule.forRoot(),
-        MatDialogModule,
-        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
-        PaymentMethodSelectModule,
-        CashBookDetailsModule,
-        TranslateModule.forRoot(),
-        RefObjectSelectModule
-      ],
-      providers: [{provide: APP_BASE_HREF, useValue : '/' }]
-    })
-      .compileComponents();
-  }));
+  beforeEach(
+    waitForAsync(() => {
+      TestBed.configureTestingModule({
+        declarations: [TransactionsComponent, TransactionsGridComponent],
+        imports: [
+          HttpClientModule,
+          RouterModule.forRoot([]),
+          BrowserAnimationsModule,
+          SharedTestModule.forRoot(),
+          MatDialogModule,
+          StoreModule.forRoot(fromStore.reducers, {
+            metaReducers: fromStore.metaReducers,
+          }),
+          PaymentMethodSelectModule,
+          CashBookDetailsModule,
+          TranslateModule.forRoot(),
+          RefObjectSelectModule,
+        ],
+        providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
+      }).compileComponents();
+    }),
+  );
 
   beforeEach(() => {
     fixture = TestBed.createComponent(TransactionsComponent);

@@ -1,14 +1,20 @@
-import { Directive, Output, Input, EventEmitter, HostBinding, HostListener } from '@angular/core';
+import {
+  Directive,
+  Output,
+  EventEmitter,
+  HostBinding,
+  HostListener,
+} from '@angular/core';
 
 @Directive({
-  selector: '[doAppDragDrop]'
+  selector: '[doAppDragDrop]',
 })
 export class AppDragDropDirective {
-
   @Output() onFileDropped = new EventEmitter<any>();
 
   @HostBinding('style.background-color')
-  private background = '#f5fcff'
+  private background = '#f5fcff';
+
   @HostBinding('style.opacity')
   private opacity = '1';
 
@@ -36,5 +42,4 @@ export class AppDragDropDirective {
     this.opacity = '1';
     this.onFileDropped.emit(evt);
   }
-
 }

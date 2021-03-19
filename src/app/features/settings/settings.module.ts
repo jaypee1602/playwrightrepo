@@ -1,11 +1,11 @@
-import {NgModule} from '@angular/core';
-import {SettingsRoutingModule} from './settings-routing.module';
-import {SettingsRefObjModule} from './refObjects/refObjects.module';
-import {PartnersModule} from '@app/features/settings/partners/partners.module';
-import {PaymentsModule} from '@app/features/settings/payments/payments.module';
-import {UsersModule} from '@app/features/settings/users/users.module';
-import {UsersRightsModule} from '@app/features/settings/users-rights/users-rights.module';
-import {CostCentersModule} from '@app/features/settings/cost-centers/cost-centers.module';
+import { NgModule } from '@angular/core';
+import { PartnersModule } from '@app/features/settings/partners/partners.module';
+import { PaymentsModule } from '@app/features/settings/payments/payments.module';
+import { UsersModule } from '@app/features/settings/users/users.module';
+import { UsersRightsModule } from '@app/features/settings/users-rights/users-rights.module';
+import { CostCentersModule } from '@app/features/settings/cost-centers/cost-centers.module';
+import { SettingsRefObjModule } from './refObjects/refObjects.module';
+import { SettingsRoutingModule } from './settings-routing.module';
 
 @NgModule({
   declarations: [],
@@ -16,8 +16,7 @@ import {CostCentersModule} from '@app/features/settings/cost-centers/cost-center
     PaymentsModule,
     UsersModule,
     UsersRightsModule,
-    CostCentersModule
-  ]
+    CostCentersModule,
+  ],
 })
-export class SettingsModule {
-}
+export class SettingsModule {}

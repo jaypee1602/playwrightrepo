@@ -1,31 +1,42 @@
-import {Injectable} from '@angular/core';
-import {NotificationService} from '@app/core/services/notification.service';
-import {of} from 'rxjs';
-import {map, switchMap, flatMap, catchError} from 'rxjs/operators';
-import {Actions, createEffect, Effect, ofType} from '@ngrx/effects';
-import {InfoUnitsActions} from './infoUnits.actions';
-import {ApiService} from '@app/core/services/api.service';
-import {InformationUnit, InfoUnitStatus} from '../../models';
-
+import { Injectable } from '@angular/core';
+import { NotificationService } from '@app/core/services/notification.service';
+import { of } from 'rxjs';
+import { map, switchMap, flatMap, catchError } from 'rxjs/operators';
+import { Actions, createEffect, Effect, ofType } from '@ngrx/effects';
+import { ApiService } from '@app/core/services/api.service';
+import { InfoUnitsActions } from './infoUnits.actions';
+import { InformationUnit, InfoUnitStatus } from '../../models';
 
 @Injectable()
 export class InfoUnitsEffects {
-
   constructor(
     private notificationService: NotificationService,
     private actions$: Actions,
-    private apiService: ApiService
-  ) {
-  }
+    private apiService: ApiService,
+  ) {}
 
-  loadInformationUnits$ = createEffect(() => this.actions$.pipe(
-    ofType(InfoUnitsActions.loadInfoUnits),
-    flatMap(() => this.apiService.getInformationUnitsForStatusRange().pipe(
-      map(infoUnits => InfoUnitsActions.loadInfoUnitsSuccess({infoUnits})),
-      catchError(errorData =>
-        of(InfoUnitsActions.loadInfoUnitsFail({error: errorData.error && errorData.error.message || errorData.message || errorData})))
-    ))
-  ));
+  loadInformationUnits$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(InfoUnitsActions.loadInfoUnits),
+      flatMap(() =>
+        this.apiService.getInformationUnitsForStatusRange().pipe(
+          map((infoUnits) =>
+            InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits }),
+          ),
+          catchError((errorData) =>
+            of(
+              InfoUnitsActions.loadInfoUnitsFail({
+                error:
+                  (errorData.error && errorData.error.message) ||
+                  errorData.message ||
+                  errorData,
+              }),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 
   // TODO: uncomment when we would use celebration
   // infoUnitUpdate$ = createEffect(() => this.actions$.pipe(
@@ -39,18 +50,19 @@ export class InfoUnitsEffects {
   //   )
   // );
 
-  @Effect({dispatch: false})
+  @Effect({ dispatch: false })
   infoUnitStatusBumped$ = this.actions$.pipe(
     ofType(InfoUnitsActions.InfoUnitStatusBumped),
     switchMap(() => {
-      this.notificationService.celebrate('views.notifications.infoUnitStatusBumped');
+      this.notificationService.celebrate(
+        'views.notifications.infoUnitStatusBumped',
+      );
       return of({});
-    })
+    }),
   );
 
   // TODO: implement the current user rights check to ensure it could view the infoUnits with status > 200
   isStatusHigherThanAllowedToUser(infoUnit: InformationUnit): boolean {
     return infoUnit.status === InfoUnitStatus.ASCERTAINED;
   }
-
 }

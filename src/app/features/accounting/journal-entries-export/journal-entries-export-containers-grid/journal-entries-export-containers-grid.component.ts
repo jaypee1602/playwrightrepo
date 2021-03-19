@@ -1,11 +1,28 @@
-import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {MatSort} from '@angular/material/sort';
-import {MatTableDataSource} from '@angular/material/table';
-import {animate, state, style, transition, trigger} from '@angular/animations';
-import {JournalEntryExportService} from '@app/core/services';
-import {JournalEntry, JournalEntryExportContainer, Account} from '@app/core/models';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  ViewChild,
+} from '@angular/core';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
+import {
+  animate,
+  state,
+  style,
+  transition,
+  trigger,
+} from '@angular/animations';
+import { JournalEntryExportService } from '@app/core/services';
+import {
+  JournalEntry,
+  JournalEntryExportContainer,
+  Account,
+} from '@app/core/models';
 
-interface JournalEntryExportContainerAugmented extends JournalEntryExportContainer {
+interface JournalEntryExportContainerAugmented
+  extends JournalEntryExportContainer {
   $name?: string;
   $populatedJournalEntries?: JournalEntry[];
 }
@@ -16,25 +33,37 @@ interface JournalEntryExportContainerAugmented extends JournalEntryExportContain
   styleUrls: ['./journal-entries-export-containers-grid.component.scss'],
   animations: [
     trigger('detailExpand', [
-      state('collapsed', style({height: '0px', minHeight: '0'})),
-      state('expanded', style({height: '*'})),
-      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
+      state('collapsed', style({ height: '0px', minHeight: '0' })),
+      state('expanded', style({ height: '*' })),
+      transition(
+        'expanded <=> collapsed',
+        animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)'),
+      ),
     ]),
   ],
 })
-export class JournalEntriesExportContainersGridComponent implements OnInit {
-
+export class JournalEntriesExportContainersGridComponent {
   dataSource: any;
+
   displayedColumns: string[];
+
   expandedElement: JournalEntryExportContainerAugmented | null;
 
   private _exportContainers: JournalEntryExportContainerAugmented[] = null;
+
   private _journalEntries: JournalEntry[];
 
-  @Input() set exportContainers(exportContainers: JournalEntryExportContainerAugmented[]) {
+  @Input() set exportContainers(
+    exportContainers: JournalEntryExportContainerAugmented[],
+  ) {
     if (exportContainers) {
       this._exportContainers = exportContainers;
-      this.displayedColumns = ['dateExported', 'createdColumn', 'downloadColumn', 'expandColumn'];
+      this.displayedColumns = [
+        'dateExported',
+        'createdColumn',
+        'downloadColumn',
+        'expandColumn',
+      ];
       this.addSemanticContainerName();
       this.populateJournalEntries();
     }
@@ -44,24 +73,19 @@ export class JournalEntriesExportContainersGridComponent implements OnInit {
   public get journalEntries(): JournalEntry[] {
     return this._journalEntries;
   }
+
   public set journalEntries(value: JournalEntry[]) {
     this._journalEntries = value;
     this.populateJournalEntries();
   }
-  @Input() accounts: Account[] = [];
 
+  @Input() accounts: Account[] = [];
 
   @Output() download = new EventEmitter<JournalEntryExportContainer>();
 
-  @ViewChild(MatSort, {static: true}) sort: MatSort;
+  @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(
-    private journalEntryExportService: JournalEntryExportService
-  ) {
-  }
-
-  ngOnInit() {
-  }
+  constructor(private journalEntryExportService: JournalEntryExportService) {}
 
   startDownload(container: JournalEntryExportContainerAugmented) {
     this.download.emit(container as JournalEntryExportContainer);
@@ -77,13 +101,10 @@ export class JournalEntriesExportContainersGridComponent implements OnInit {
       return;
     }
 
-    this._exportContainers = this._exportContainers
-      .map(container => {
-        return {
-          ...container,
-          $name: this.journalEntryExportService.getContainerName(container)
-        };
-      });
+    this._exportContainers = this._exportContainers.map((container) => ({
+      ...container,
+      $name: this.journalEntryExportService.getContainerName(container),
+    }));
   }
 
   private populateJournalEntries() {
@@ -91,15 +112,12 @@ export class JournalEntriesExportContainersGridComponent implements OnInit {
       return;
     }
 
-    this._exportContainers = this._exportContainers
-      .map(container => {
-        return {
-          ...container,
-          $populatedJournalEntries: container.journalEntryIds
-            .map(id => this.journalEntries.find(entry => entry.id === id))
-        };
-      });
+    this._exportContainers = this._exportContainers.map((container) => ({
+      ...container,
+      $populatedJournalEntries: container.journalEntryIds.map((id) =>
+        this.journalEntries.find((entry) => entry.id === id),
+      ),
+    }));
     this.initTable();
   }
-
 }

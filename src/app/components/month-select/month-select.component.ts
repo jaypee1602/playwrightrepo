@@ -1,18 +1,17 @@
 import { TranslateService } from '@ngx-translate/core';
-import {Component, Input, OnInit} from '@angular/core';
-import {FormGroup} from '@angular/forms';
+import { Component, Input } from '@angular/core';
+import { FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'do-month-select',
-  templateUrl: './month-select.component.html'
+  templateUrl: './month-select.component.html',
 })
-export class MonthSelectComponent implements OnInit {
-
+export class MonthSelectComponent {
   yearsList = [
-    { value: `${(new Date()).getFullYear()}` },
-    { value: `${(new Date()).getFullYear() - 1}` },
-    { value: `${(new Date()).getFullYear() - 2}` },
-    { value: `${(new Date()).getFullYear() - 3}` },
+    { value: `${new Date().getFullYear()}` },
+    { value: `${new Date().getFullYear() - 1}` },
+    { value: `${new Date().getFullYear() - 2}` },
+    { value: `${new Date().getFullYear() - 3}` },
   ];
 
   monthsList = [
@@ -31,15 +30,14 @@ export class MonthSelectComponent implements OnInit {
   ];
 
   @Input() formGroup: FormGroup;
+
   @Input() label: string;
+
   @Input() monthLabel = '';
+
   @Input() controlName: string;
+
   @Input() isEmptyValue: boolean;
 
-  constructor(private translateService: TranslateService) {
-  }
-
-  ngOnInit() {
-  }
-
+  constructor(private translateService: TranslateService) {}
 }

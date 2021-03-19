@@ -1,6 +1,6 @@
-import { ComponentsModule } from './../components.module';
-import {ButtonComponent} from './button.component';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { ComponentsModule } from '../components.module';
+import { ButtonComponent } from './button.component';
 
 describe('ButtonComponent', () => {
   const createComponent = createComponentFactory({
@@ -11,7 +11,7 @@ describe('ButtonComponent', () => {
 
   let spectator: Spectator<ButtonComponent>;
 
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => (spectator = createComponent()));
 
   it('should create the app', () => {
     const app = spectator.component;

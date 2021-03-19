@@ -1,9 +1,14 @@
-import {Component, OnInit} from '@angular/core';
-import {CostCenter} from '@app/core/models';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
-import {EntityActions, getCostCenters1byRefObjectId, getCostCenters2byRefObjectId, getCostCentersIsLoading} from '@app/core/entities';
-import {combineLatest, Observable} from 'rxjs';
+import { Component } from '@angular/core';
+import { CostCenter } from '@app/core/models';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
+import {
+  EntityActions,
+  getCostCenters1byRefObjectId,
+  getCostCenters2byRefObjectId,
+  getCostCentersIsLoading,
+} from '@app/core/entities';
+import { combineLatest, Observable } from 'rxjs';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -11,24 +16,23 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 @Component({
   selector: 'do-cost-centers',
   templateUrl: './cost-centers.component.html',
-  styleUrls: ['./cost-centers.component.scss']
+  styleUrls: ['./cost-centers.component.scss'],
 })
-export class CostCentersComponent implements OnInit {
-
+export class CostCentersComponent {
   selectedCostCenter: CostCenter;
-  costCenters1: CostCenter[];
-  costCenters2: CostCenter[];
-  isLoading$: Observable<boolean>;
-  selectedRefObjectId: number;
 
+  costCenters1: CostCenter[];
+
+  costCenters2: CostCenter[];
+
+  isLoading$: Observable<boolean>;
+
+  selectedRefObjectId: number;
 
   constructor(
     private store: Store<State>,
-    private confirmDialogService: ConfirmDialogService) {
-  }
-
-  ngOnInit() {
-  }
+    private confirmDialogService: ConfirmDialogService,
+  ) {}
 
   handleSelectRefObject(refObjectId) {
     this.onResetForm();
@@ -39,12 +43,15 @@ export class CostCentersComponent implements OnInit {
   }
 
   getCostCenters(refObjectId) {
-    this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({refObjectId}));
+    this.store.dispatch(
+      EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }),
+    );
 
     this.isLoading$ = this.store.select(getCostCentersIsLoading);
-    combineLatest(
-      [this.store.select(getCostCenters1byRefObjectId, refObjectId), this.store.select(getCostCenters2byRefObjectId, refObjectId)]
-    )
+    combineLatest([
+      this.store.select(getCostCenters1byRefObjectId, refObjectId),
+      this.store.select(getCostCenters2byRefObjectId, refObjectId),
+    ])
       .pipe(untilDestroyed(this))
       .subscribe(([costCenters1, costCenters2]) => {
         this.costCenters1 = costCenters1;
@@ -57,9 +64,14 @@ export class CostCentersComponent implements OnInit {
     this.confirmDialogService
       .open('views.dialogues.deleteCostCenter')
       .pipe(untilDestroyed(this))
-      .subscribe(result => {
+      .subscribe((result) => {
         if (result) {
-          this.store.dispatch(EntityActions.CostCentersActions.DeleteCostCenter({refObjectId, costCenterId}));
+          this.store.dispatch(
+            EntityActions.CostCentersActions.DeleteCostCenter({
+              refObjectId,
+              costCenterId,
+            }),
+          );
           this.checkDeletedCostCenter(costCenterId);
         }
       });
@@ -70,7 +82,12 @@ export class CostCentersComponent implements OnInit {
   }
 
   onUpsertCostCenter(costCenter) {
-    this.store.dispatch(EntityActions.CostCentersActions.UpsertCostCenter({refObjectId: this.selectedRefObjectId, costCenter}));
+    this.store.dispatch(
+      EntityActions.CostCentersActions.UpsertCostCenter({
+        refObjectId: this.selectedRefObjectId,
+        costCenter,
+      }),
+    );
   }
 
   checkDeletedCostCenter(id) {
@@ -82,5 +99,4 @@ export class CostCentersComponent implements OnInit {
   onResetForm() {
     this.selectedCostCenter = null;
   }
-
 }

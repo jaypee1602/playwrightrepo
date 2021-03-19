@@ -1,19 +1,18 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {FormControl, FormGroup} from '@angular/forms';
-import {Moment} from 'moment';
-import {MatDatepicker} from '@angular/material/datepicker';
-import {DateTypes} from '@app/core/models';
-import {DATE_TYPES, FilterNames} from '@app/constants';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormControl, FormGroup } from '@angular/forms';
+import { Moment } from 'moment';
+import { MatDatepicker } from '@angular/material/datepicker';
+import { DateTypes } from '@app/core/models';
+import { DATE_TYPES, FilterNames } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
 @Component({
   selector: 'do-date-types',
   templateUrl: './date-types.component.html',
-  styleUrls: ['./date-types.component.scss']
+  styleUrls: ['./date-types.component.scss'],
 })
-export class DateTypesComponent implements OnInit {
-
+export class DateTypesComponent {
   dateForm = new FormGroup({
     dateType: new FormControl(DateTypes.serviceDateEnd),
     fromDate: new FormControl(),
@@ -23,13 +22,13 @@ export class DateTypesComponent implements OnInit {
   filterValues = {
     [FilterNames.statusId]: '',
     [FilterNames.fromDate]: null,
-    [FilterNames.toDate]: null
+    [FilterNames.toDate]: null,
   };
 
   dateTypes = DATE_TYPES;
 
-  @Input() set selectedDate(selectedDate: {fromDate: any, toDate: any}) {
-    const {fromDate, toDate} = selectedDate;
+  @Input() set selectedDate(selectedDate: { fromDate: any; toDate: any }) {
+    const { fromDate, toDate } = selectedDate;
     if (fromDate && toDate) {
       this.dateForm.controls.fromDate.patchValue(fromDate);
       this.dateForm.controls.toDate.patchValue(toDate);
@@ -37,13 +36,11 @@ export class DateTypesComponent implements OnInit {
   }
 
   @Output() onFilter = new EventEmitter<any>();
+
   @Output() onChangeDateType = new EventEmitter<DateTypes>();
 
   constructor() {
     this.filterDateSubscription();
-  }
-
-  ngOnInit() {
   }
 
   selectDateType(dateType) {
@@ -67,18 +64,25 @@ export class DateTypesComponent implements OnInit {
   }
 
   filterDateSubscription() {
-    this.dateForm.get([FilterNames.fromDate]).valueChanges
-      .pipe(untilDestroyed(this))
-      .subscribe(fromDateValue => {
-        this.filterValues = {...this.filterValues, fromDate: fromDateValue ? new Date(fromDateValue) : null};
+    this.dateForm
+      .get([FilterNames.fromDate])
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe((fromDateValue) => {
+        this.filterValues = {
+          ...this.filterValues,
+          fromDate: fromDateValue ? new Date(fromDateValue) : null,
+        };
         this.onFilter.emit(this.filterValues);
       });
-    this.dateForm.get([FilterNames.toDate]).valueChanges
-      .pipe(untilDestroyed(this))
-      .subscribe(toDateValue => {
-        this.filterValues = {...this.filterValues, toDate: toDateValue ? new Date(toDateValue) : null};
+    this.dateForm
+      .get([FilterNames.toDate])
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe((toDateValue) => {
+        this.filterValues = {
+          ...this.filterValues,
+          toDate: toDateValue ? new Date(toDateValue) : null,
+        };
         this.onFilter.emit(this.filterValues);
       });
   }
-
 }
