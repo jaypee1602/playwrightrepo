@@ -1,79 +1,86 @@
-import {Component, OnInit} from '@angular/core';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
-import {Observable} from 'rxjs';
-import {UserService} from '@app/core/services/user.service';
-import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import {getUserRightsIsLoading, isUserAdmin} from '@app/core/store/user';
-import {ActivatedRoute} from '@angular/router';
-import {User} from '@app/core/models';
+import { Component } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
+import { Observable } from 'rxjs';
+import { UserService } from '@app/core/services/user.service';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { getUserRightsIsLoading, isUserAdmin } from '@app/core/store/user';
+import { ActivatedRoute } from '@angular/router';
+import { User } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
 @Component({
   selector: 'do-users',
-  templateUrl: './users.component.html'
+  templateUrl: './users.component.html',
 })
-export class UsersComponent implements OnInit {
-
+export class UsersComponent {
   users: User[] = [];
-  isLoadingUsers$: Observable<boolean>;
-  selectedUser: User;
-  paramSelectedUserId: number;
-  filterUsersValue: string;
-  isUserAdmin$: Observable<boolean>;
-  isLoadingUserRights$: Observable<boolean>;
-  isLoadingMyUser$: Observable<boolean>;
 
+  isLoadingUsers$: Observable<boolean>;
+
+  selectedUser: User;
+
+  paramSelectedUserId: number;
+
+  filterUsersValue: string;
+
+  isUserAdmin$: Observable<boolean>;
+
+  isLoadingUserRights$: Observable<boolean>;
+
+  isLoadingMyUser$: Observable<boolean>;
 
   constructor(
     private readonly store: Store<State>,
     private readonly confirmDialogService: ConfirmDialogService,
     private readonly route: ActivatedRoute,
-    private readonly userService: UserService
+    private readonly userService: UserService,
   ) {
     this.isLoadingMyUser$ = this.userService.isLoadingMyUser$;
     this.isLoadingUsers$ = this.userService.isLoadingUsers$;
     this.isLoadingUserRights$ = this.store.select(getUserRightsIsLoading);
     this.isUserAdmin$ = this.store.select(isUserAdmin);
 
-    this.userService.getUsersAsObservable()
-    .pipe(untilDestroyed(this))
-    .subscribe(users => {
-      this.users = users;
-      if (this.paramSelectedUserId) {
-        this.selectedUser = this.users.find(item => item.id === this.paramSelectedUserId);
-      }
-    });
-    this.route.queryParams
-    .pipe(untilDestroyed(this))
-    .subscribe(params => {
+    this.userService
+      .getUsersAsObservable()
+      .pipe(untilDestroyed(this))
+      .subscribe((users) => {
+        this.users = users;
+        if (this.paramSelectedUserId) {
+          this.selectedUser = this.users.find(
+            (item) => item.id === this.paramSelectedUserId,
+          );
+        }
+      });
+    this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       if (params.id) {
         this.paramSelectedUserId = Number(params.id);
-        this.selectedUser = this.users.find(item => item.id === this.paramSelectedUserId);
+        this.selectedUser = this.users.find(
+          (item) => item.id === this.paramSelectedUserId,
+        );
       }
     });
   }
-
-  ngOnInit() {}
 
   onSelectUserForEdit(user) {
     this.selectedUser = user;
   }
 
   onDeleteUser(user: User) {
-    const {id, processingInformationUnitIds} = user;
+    const { id, processingInformationUnitIds } = user;
     if (processingInformationUnitIds && processingInformationUnitIds.length) {
       this.confirmDialogService
-        .openWithLink(
-          'views.dialogues.deleteUserWithLink',
-          {linkText: 'views.dialogues.deleteUserLinkText', linkParam: id, helpText: '?'}
-        )
-        .subscribe(result => this.deleteUser(result, id));
+        .openWithLink('views.dialogues.deleteUserWithLink', {
+          linkText: 'views.dialogues.deleteUserLinkText',
+          linkParam: id,
+          helpText: '?',
+        })
+        .subscribe((result) => this.deleteUser(result, id));
     } else {
       this.confirmDialogService
         .open('views.dialogues.deleteUser')
-        .subscribe(result => this.deleteUser(result, id));
+        .subscribe((result) => this.deleteUser(result, id));
     }
   }
 
@@ -102,5 +109,4 @@ export class UsersComponent implements OnInit {
   applyFilter(filterValue) {
     this.filterUsersValue = filterValue.trim().toLowerCase();
   }
-
 }

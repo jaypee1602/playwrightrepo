@@ -5,36 +5,36 @@
     </div>
     <div class="column-body has-table info-units-list">
       <div class="filter has-btn">
-<!--        <div>-->
-<!--          <span class="filter-label">Filter Information units by Reference object <span *ngIf="categoriesFilterList.length">or Category</span>:</span>-->
-<!--          <do-ref-object-select-container-->
-<!--            class="inline-select"-->
-<!--            [selectedId]="selectedId"-->
-<!--            (onSelectRefObject)="onSelectRefObject($event)">-->
-<!--          </do-ref-object-select-container>-->
-<!--        </div>-->
-<!--        <div>-->
-<!--          <mat-chip-list class="filter-buttons">-->
-<!--            <span-->
-<!--              *ngFor="let category of categoriesFilterList"-->
-<!--              [matBadge]="category.count"-->
-<!--              matBadgeColor="primary"-->
-<!--              class="mat-chip-holder">-->
-<!--              <mat-chip-->
-<!--                disableRipple-->
-<!--                (click)="selectCategory(category.name)"-->
-<!--                [selected]="category.name === selectedFilterCategory">-->
-<!--                {{category.name}}-->
-<!--              </mat-chip>-->
-<!--            </span>-->
-<!--          </mat-chip-list>-->
-<!--        </div>-->
-<!--        <div class="text-right clear-filters" *ngIf="informationUnits">-->
-<!--          <small><a href (click)="clearFilters($event)">Clear filters</a></small>-->
-<!--        </div>-->
-<!--        <div *ngIf="!informationUnits">-->
-<!--          Please add Information Unit!-->
-<!--        </div>-->
+        <!--        <div>-->
+        <!--          <span class="filter-label">Filter Information units by Reference object <span *ngIf="categoriesFilterList.length">or Category</span>:</span>-->
+        <!--          <do-ref-object-select-container-->
+        <!--            class="inline-select"-->
+        <!--            [selectedId]="selectedId"-->
+        <!--            (onSelectRefObject)="onSelectRefObject($event)">-->
+        <!--          </do-ref-object-select-container>-->
+        <!--        </div>-->
+        <!--        <div>-->
+        <!--          <mat-chip-list class="filter-buttons">-->
+        <!--            <span-->
+        <!--              *ngFor="let category of categoriesFilterList"-->
+        <!--              [matBadge]="category.count"-->
+        <!--              matBadgeColor="primary"-->
+        <!--              class="mat-chip-holder">-->
+        <!--              <mat-chip-->
+        <!--                disableRipple-->
+        <!--                (click)="selectCategory(category.name)"-->
+        <!--                [selected]="category.name === selectedFilterCategory">-->
+        <!--                {{category.name}}-->
+        <!--              </mat-chip>-->
+        <!--            </span>-->
+        <!--          </mat-chip-list>-->
+        <!--        </div>-->
+        <!--        <div class="text-right clear-filters" *ngIf="informationUnits">-->
+        <!--          <small><a href (click)="clearFilters($event)">Clear filters</a></small>-->
+        <!--        </div>-->
+        <!--        <div *ngIf="!informationUnits">-->
+        <!--          Please add Information Unit!-->
+        <!--        </div>-->
       </div>
       <do-infounit-grid
         class="table-component"
@@ -43,7 +43,8 @@
         [isAmount]="true"
         [isSelection]="true"
         [clearSelection]="clearSelection"
-        (onSelectInfoUnits)="onSelectInfoUnits($event)">
+        (onSelectInfoUnits)="onSelectInfoUnits($event)"
+      >
       </do-infounit-grid>
     </div>
   </div>
@@ -56,7 +57,8 @@
         [isSelection]="true"
         [clearSelection]="clearSelection"
         (onSelectTransactions)="onSelectTransactions($event)"
-        class="transaction-list elements-list">
+        class="transaction-list elements-list"
+      >
       </do-transactions>
     </div>
   </div>
@@ -66,11 +68,11 @@
     mat-raised-button
     (click)="createMatching()"
     color="primary"
-    [disabled]="!(infoUnitIds.length && transactionIds.length)">
-      <span translate>views.matching.createMatching</span>
+    [disabled]="!(infoUnitIds.length && transactionIds.length)"
+  >
+    <span translate>views.matching.createMatching</span>
   </button>
 </div>
-
 
 <div class="row row-mb">
   <div class="col-sm-12 col-md-6 col-lg-6 column">
@@ -83,11 +85,15 @@
         [isPreview]="false"
         [isDeletable]="true"
         [informationUnits]="matchedInfoUnits"
-        (selectInfoUnit)="selectMatchedInfoUnit($event)">
+        (selectInfoUnit)="selectMatchedInfoUnit($event)"
+      >
       </do-infounit-grid>
     </div>
   </div>
-  <div class="col-sm-12 col-md-6 col-lg-6 column" *ngIf="selectedTransactions?.length">
+  <div
+    class="col-sm-12 col-md-6 col-lg-6 column"
+    *ngIf="selectedTransactions?.length"
+  >
     <div class="column-head">
       <h4 translate>views.matching.selectedTransactions</h4>
     </div>
@@ -96,7 +102,8 @@
         class="table-component"
         [paymentAccounts]="payments"
         [isDeletable]="true"
-        [transactions]="selectedTransactions">
+        [transactions]="selectedTransactions"
+      >
       </do-transactions-grid>
     </div>
   </div>

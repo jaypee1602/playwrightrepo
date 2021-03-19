@@ -1,19 +1,16 @@
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, from } from 'rxjs';
-import {Injectable} from '@angular/core';
+import { Injectable } from '@angular/core';
 import moment, { Moment } from 'moment';
-import {CallbackData, Categories, InfoUnitStatus} from '@app/core/models';
-import {LESS_PAID_STATUS_ID} from '@app/constants';
+import { CallbackData, Categories, InfoUnitStatus } from '@app/core/models';
+import { LESS_PAID_STATUS_ID } from '@app/constants';
 import { saveAs } from 'file-saver';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class UtilsService {
-
-  constructor(private translateService: TranslateService) {
-  }
-
+  constructor(private translateService: TranslateService) {}
 
   /**
    * Remove from an object copy all fields with value `null`, `undefined` & etc.
@@ -22,14 +19,14 @@ export class UtilsService {
   removeEmptyFieldsFromObject(source: object): object {
     const keys = Object.keys(source);
     const target = {};
-    keys.forEach(key => {
+    keys.forEach((key) => {
       const current = source[key];
       if (current || current === 0 || typeof current === 'boolean') {
         if (typeof current === 'object') {
           if (!Array.isArray(current)) {
             target[key] = this.removeEmptyFieldsFromObject(current);
           } else {
-            target[key] = current.map(item => {
+            target[key] = current.map((item) => {
               if (typeof item === 'object' && !Array.isArray(item)) {
                 return this.removeEmptyFieldsFromObject(item);
               }
@@ -57,20 +54,21 @@ export class UtilsService {
       return value.toString().split('.')[1].length
         ? value.toString().split('.')[1].length
         : 0;
-    } else {
-      return 0;
     }
+    return 0;
   }
 
   /**
    * Download provided string as a file
    */
   saveStringAsFile(str: string, fileName: string): Observable<any> {
-    return from(new Promise(resolve => {
-      const blob = new Blob([str], {type: 'text/plain;charset=utf-8'});
-      saveAs(blob, fileName);
-      resolve(true);
-    }));
+    return from(
+      new Promise((resolve) => {
+        const blob = new Blob([str], { type: 'text/plain;charset=utf-8' });
+        saveAs(blob, fileName);
+        resolve(true);
+      }),
+    );
   }
 
   /**
@@ -175,6 +173,7 @@ export class UtilsService {
       return moment(dateString, 'YYYY-MM-DDTHH:mm:ssZ').format('YYYY-MM-DD');
     }
   }
+
   /**
    * Converts a date string formatted as YYYY-MM-DD to YYYY-MM
    * @param dateString - YYYY-MM-DD date string
@@ -189,7 +188,10 @@ export class UtilsService {
    * @param date - date Object
    */
   stringifyDate(date: Date): string {
-    return moment(date).startOf('day').utcOffset(0, true).format('YYYY-MM-DDTHH:mm:ssZ');
+    return moment(date)
+      .startOf('day')
+      .utcOffset(0, true)
+      .format('YYYY-MM-DDTHH:mm:ssZ');
   }
 
   /**
@@ -227,7 +229,10 @@ export class UtilsService {
    * Returns Date for the beginning of the current year
    */
   startOfYear(date?: Date): Date {
-    return (date ? moment(date) : moment()).startOf('day').startOf('year').toDate();
+    return (date ? moment(date) : moment())
+      .startOf('day')
+      .startOf('year')
+      .toDate();
   }
 
   /**
@@ -235,7 +240,11 @@ export class UtilsService {
    * @param date - date Object
    */
   dateToParticularDayOfMonth(date: Date, day: number): Date {
-    return moment(date).startOf('month').startOf('day').set('date', day).toDate();
+    return moment(date)
+      .startOf('month')
+      .startOf('day')
+      .set('date', day)
+      .toDate();
   }
 
   /**
@@ -256,29 +265,34 @@ export class UtilsService {
 
   getRefObjectName(id, refObjects) {
     if (id) {
-      const refObject = refObjects && refObjects.find(item => item.id === id);
-      return refObject ? refObject.name || `${refObject.firstName}${refObject.lastName ? ' ' + refObject.lastName : ''}` : null;
+      const refObject = refObjects && refObjects.find((item) => item.id === id);
+      return refObject
+        ? refObject.name ||
+            `${refObject.firstName}${
+              refObject.lastName ? ` ${refObject.lastName}` : ''
+            }`
+        : null;
     }
   }
 
   getPartnerName(id, partners) {
     if (id) {
-      const partner = partners && partners.find(item => item.id === id);
+      const partner = partners && partners.find((item) => item.id === id);
       return partner ? partner.company : null;
     }
   }
 
   getUsersNames(ids, users): string {
-    const usersArr = ids.map(id => {
-      const user = users.find(item => item.id === id);
+    const usersArr = ids.map((id) => {
+      const user = users.find((item) => item.id === id);
       return user && user.username;
     });
     return usersArr.join(', ');
   }
 
   getUsersEmails(ids, users): string {
-    const usersArr = ids.map(id => {
-      const user = users.find(item => item.id === id);
+    const usersArr = ids.map((id) => {
+      const user = users.find((item) => item.id === id);
       return user && user.email;
     });
     return usersArr.join(', ');
@@ -286,40 +300,67 @@ export class UtilsService {
 
   filterByStatus(infoUnit, filterStatuses) {
     const infoUnitStatus = infoUnit.status;
-    if (infoUnitStatus === InfoUnitStatus.UPLOADED && !(infoUnit.category && infoUnit.refObjectId)) {
+    if (
+      infoUnitStatus === InfoUnitStatus.UPLOADED &&
+      !(infoUnit.category && infoUnit.refObjectId)
+    ) {
       return filterStatuses.includes(InfoUnitStatus.UPLOADED);
-    } else if ((infoUnitStatus > InfoUnitStatus.UPLOADED && infoUnitStatus <= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) ||
-        (infoUnitStatus === InfoUnitStatus.UPLOADED && infoUnit.category && infoUnit.refObjectId)) {
-      return filterStatuses.includes(InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER);
-    } else if (infoUnitStatus > InfoUnitStatus.ASCERTAINED && infoUnitStatus < InfoUnitStatus.PAID) {
-      return filterStatuses.includes(LESS_PAID_STATUS_ID);
-    } else if (infoUnitStatus >= InfoUnitStatus.PAID) {
-      return filterStatuses.includes(InfoUnitStatus.PAID);
-    } else {
-      return filterStatuses.includes(infoUnitStatus);
     }
+    if (
+      (infoUnitStatus > InfoUnitStatus.UPLOADED &&
+        infoUnitStatus <= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) ||
+      (infoUnitStatus === InfoUnitStatus.UPLOADED &&
+        infoUnit.category &&
+        infoUnit.refObjectId)
+    ) {
+      return filterStatuses.includes(
+        InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER,
+      );
+    }
+    if (
+      infoUnitStatus > InfoUnitStatus.ASCERTAINED &&
+      infoUnitStatus < InfoUnitStatus.PAID
+    ) {
+      return filterStatuses.includes(LESS_PAID_STATUS_ID);
+    }
+    if (infoUnitStatus >= InfoUnitStatus.PAID) {
+      return filterStatuses.includes(InfoUnitStatus.PAID);
+    }
+    return filterStatuses.includes(infoUnitStatus);
   }
 
   filterArrayByArray(arr, arrFilter) {
-    return arr.filter(el => arrFilter.some(item => item.id === el.id));
+    return arr.filter((el) => arrFilter.some((item) => item.id === el.id));
   }
 
   mapCategories(categories) {
-    categories.forEach(category => {
+    categories.forEach((category) => {
       switch (category.name) {
         case 'INCOMING_INVOICE':
-          category.label = this.translateService.instant('categoriesLabels.INCOMING_INVOICE');
+          category.label = this.translateService.instant(
+            'categoriesLabels.INCOMING_INVOICE',
+          );
           break;
         case 'OUTGOING_INVOICE':
-          category.label = this.translateService.instant('categoriesLabels.OUTGOING_INVOICE');
+          category.label = this.translateService.instant(
+            'categoriesLabels.OUTGOING_INVOICE',
+          );
           break;
         case 'CREDIT_CONTRACT':
-          category.label = this.translateService.instant('categoriesLabels.CREDIT_CONTRACT');
-          category.subCategories = this.mapSubCategories(category.subCategories);
+          category.label = this.translateService.instant(
+            'categoriesLabels.CREDIT_CONTRACT',
+          );
+          category.subCategories = this.mapSubCategories(
+            category.subCategories,
+          );
           break;
         case 'DEBIT_CONTRACT':
-          category.label = this.translateService.instant('categoriesLabels.DEBIT_CONTRACT');
-          category.subCategories = this.mapSubCategories(category.subCategories);
+          category.label = this.translateService.instant(
+            'categoriesLabels.DEBIT_CONTRACT',
+          );
+          category.subCategories = this.mapSubCategories(
+            category.subCategories,
+          );
           break;
         default:
           category.label = '';
@@ -329,28 +370,42 @@ export class UtilsService {
   }
 
   mapSubCategories(subCategories) {
-    subCategories.forEach(subCategory => {
+    subCategories.forEach((subCategory) => {
       switch (subCategory.name) {
         case 'LEASE_CONTRACT':
-          subCategory.label = this.translateService.instant('categoriesLabels.LEASE_CONTRACT');
+          subCategory.label = this.translateService.instant(
+            'categoriesLabels.LEASE_CONTRACT',
+          );
           break;
         case 'SERVICE_CONTRACT':
-          subCategory.label = this.translateService.instant('categoriesLabels.SERVICE_CONTRACT');
+          subCategory.label = this.translateService.instant(
+            'categoriesLabels.SERVICE_CONTRACT',
+          );
           break;
         case 'PURCHASE_CONTRACT':
-          subCategory.label = this.translateService.instant('categoriesLabels.PURCHASE_CONTRACT');
+          subCategory.label = this.translateService.instant(
+            'categoriesLabels.PURCHASE_CONTRACT',
+          );
           break;
         case 'WORK_CONTRACT':
-          subCategory.label = this.translateService.instant('categoriesLabels.WORK_CONTRACT');
+          subCategory.label = this.translateService.instant(
+            'categoriesLabels.WORK_CONTRACT',
+          );
           break;
         case 'LEASING_CONTRACT':
-          subCategory.label = this.translateService.instant('categoriesLabels.LEASING_CONTRACT');
+          subCategory.label = this.translateService.instant(
+            'categoriesLabels.LEASING_CONTRACT',
+          );
           break;
         case 'LOAN_CONTRACT':
-          subCategory.label = this.translateService.instant('categoriesLabels.LOAN_CONTRACT');
+          subCategory.label = this.translateService.instant(
+            'categoriesLabels.LOAN_CONTRACT',
+          );
           break;
         case 'OTHER_CONTRACT':
-          subCategory.label = this.translateService.instant('categoriesLabels.OTHER_CONTRACT');
+          subCategory.label = this.translateService.instant(
+            'categoriesLabels.OTHER_CONTRACT',
+          );
           break;
         default:
           subCategory.label = '';
@@ -359,27 +414,30 @@ export class UtilsService {
     return subCategories;
   }
 
-
   getIconName(category, refObjectId, refObjects, status) {
     const categoryType = this.getCategory(category);
     const refObjectType = this.getRefObjectType(refObjectId, refObjects);
     const statusType = this.getStatusType(status);
     if (categoryType && refObjectType && statusType) {
       return `${categoryType}_${refObjectType}_${statusType}`;
-    } else {
-      return 'status_00';
     }
+    return 'status_00';
   }
 
   getCategory(category) {
-    return category ? category === Categories.DEBIT_CONTRACT || category === Categories.CREDIT_CONTRACT ? 'CONTRACTS' : 'INVOICES' : null;
+    return category
+      ? category === Categories.DEBIT_CONTRACT ||
+        category === Categories.CREDIT_CONTRACT
+        ? 'CONTRACTS'
+        : 'INVOICES'
+      : null;
   }
 
   getRefObjectType(id, refObjects) {
     if (!id) {
       return null;
     }
-    const refObject = refObjects && refObjects.find(item => item.id === id);
+    const refObject = refObjects && refObjects.find((item) => item.id === id);
     return refObject && refObject.nodeType;
   }
 
@@ -399,7 +457,7 @@ export class UtilsService {
   }
 
   handleTeapotError(callbackData: CallbackData) {
-    const {webFormUri, callbackUuid} = callbackData;
+    const { webFormUri, callbackUuid } = callbackData;
     const url = `${webFormUri}?redirectUrl=${window.location.href}?callbackUuid=${callbackUuid}`;
     window.open(url, '_self');
   }
@@ -425,8 +483,10 @@ export class UtilsService {
       return false;
     }
     // Compare the length of the length of the two items
-    const valueLen = type === '[object Array]' ? value.length : Object.keys(value).length;
-    const otherLen = type === '[object Array]' ? other.length : Object.keys(other).length;
+    const valueLen =
+      type === '[object Array]' ? value.length : Object.keys(value).length;
+    const otherLen =
+      type === '[object Array]' ? other.length : Object.keys(other).length;
     if (valueLen !== otherLen) {
       return false;
     }
@@ -440,7 +500,8 @@ export class UtilsService {
         if (!this.compareObjects(item1, item2)) {
           return false;
         }
-      } else { // Otherwise, do a simple comparison
+      } else {
+        // Otherwise, do a simple comparison
         // If the two items are not the same type, return false
         if (itemType !== Object.prototype.toString.call(item2)) {
           return false;
@@ -451,16 +512,14 @@ export class UtilsService {
           if (item1.toString() !== item2.toString()) {
             return false;
           }
-        } else {
-          if (item1 !== item2) {
-            return false;
-          }
+        } else if (item1 !== item2) {
+          return false;
         }
       }
     };
     // Compare properties
     if (type === '[object Array]') {
-      for (let i = 0; i < valueLen; i++) {
+      for (let i = 0; i < valueLen; i += 1) {
         if (compare(value[i], other[i]) === false) {
           return false;
         }

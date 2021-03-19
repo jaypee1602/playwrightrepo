@@ -1,21 +1,19 @@
 import { SharedTestModule } from '@app/shared/shared.module';
-import {CardViewComponent} from './card-view.component';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { CardViewComponent } from './card-view.component';
 
 describe('CardViewComponent', () => {
   const createComponent = createComponentFactory({
     component: CardViewComponent,
-    imports: [
-      SharedTestModule.forRoot()
-    ],
+    imports: [SharedTestModule.forRoot()],
   });
 
   let spectator: Spectator<CardViewComponent>;
 
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => (spectator = createComponent()));
 
   it('should create', () => {
-    const component = spectator.component;
+    const { component } = spectator;
     expect(component).toBeTruthy();
   });
 

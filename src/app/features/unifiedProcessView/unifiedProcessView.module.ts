@@ -11,9 +11,7 @@ import {FileUploadModule} from '@app/components/file-upload/file-upload.module';
 import {SharedModule} from '@app/shared/shared.module';
 
 @NgModule({
-  declarations: [
-    UnifiedProcessViewComponent
-  ],
+  declarations: [UnifiedProcessViewComponent],
   imports: [
     SharedModule,
     FilePreviewModule,
@@ -23,8 +21,7 @@ import {SharedModule} from '@app/shared/shared.module';
     InfoUnitCommentModule,
     InfoUnitForwardModule,
     InfoUnitPauseModule,
-    FileUploadModule
-  ]
+    FileUploadModule,
+  ],
 })
-export class UnifiedProcessViewModule {
-}
+export class UnifiedProcessViewModule {}

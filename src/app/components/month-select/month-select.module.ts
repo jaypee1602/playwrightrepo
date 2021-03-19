@@ -1,15 +1,10 @@
-import {NgModule} from '@angular/core';
-import {MonthSelectComponent} from './month-select.component';
+import { NgModule } from '@angular/core';
 import { SharedModule } from '@app/shared/shared.module';
+import { MonthSelectComponent } from './month-select.component';
 
 @NgModule({
   declarations: [MonthSelectComponent],
-  imports: [
-    SharedModule
-  ],
-  exports: [
-    MonthSelectComponent
-  ]
+  imports: [SharedModule],
+  exports: [MonthSelectComponent],
 })
-export class MonthSelectModule {
-}
+export class MonthSelectModule {}

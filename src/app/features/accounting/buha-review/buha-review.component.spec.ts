@@ -1,13 +1,12 @@
-
-import {StoreModule} from '@ngrx/store';
+import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 
-import {BuhaReviewComponent} from './buha-review.component';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {BuhaReviewModule} from './buha-review.module';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { SharedTestModule } from '@app/shared/shared.module';
-import {MatDialogModule} from '@angular/material/dialog';
+import { MatDialogModule } from '@angular/material/dialog';
 import { TranslateModule } from '@ngx-translate/core';
+import { BuhaReviewModule } from './buha-review.module';
+import { BuhaReviewComponent } from './buha-review.component';
 
 describe('BuhaReviewComponent', () => {
   const createComponent = createComponentFactory({
@@ -17,20 +16,24 @@ describe('BuhaReviewComponent', () => {
       MatDialogModule,
       SharedTestModule.forRoot(),
       TranslateModule.forRoot(),
-      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
+      StoreModule.forRoot(fromStore.reducers, {
+        metaReducers: fromStore.metaReducers,
+      }),
     ],
     declareComponent: false,
   });
 
   let spectator: Spectator<BuhaReviewComponent>;
 
-  beforeEach(() => spectator = createComponent({
-    props: { }
-  }));
+  beforeEach(
+    () =>
+      (spectator = createComponent({
+        props: {},
+      })),
+  );
 
   it('should create the app', () => {
     const app = spectator.component;
     expect(app).toBeTruthy();
   });
-
 });

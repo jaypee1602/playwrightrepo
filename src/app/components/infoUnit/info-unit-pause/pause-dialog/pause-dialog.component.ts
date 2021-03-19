@@ -1,27 +1,19 @@
-import {Component, EventEmitter, OnInit, Output} from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 
 @Component({
   selector: 'do-pause-dialog',
-  templateUrl: './pause-dialog.component.html'
+  templateUrl: './pause-dialog.component.html',
 })
-export class PauseDialogComponent implements OnInit {
-
+export class PauseDialogComponent {
   commentText = '';
 
   @Output() onSaveClick = new EventEmitter<any>();
-
-  constructor() {
-  }
-
-  ngOnInit() {
-  }
 
   onCommentChange(commentText) {
     this.commentText = commentText;
   }
 
   onSave() {
-    this.onSaveClick.emit({commentText: this.commentText});
+    this.onSaveClick.emit({ commentText: this.commentText });
   }
-
 }

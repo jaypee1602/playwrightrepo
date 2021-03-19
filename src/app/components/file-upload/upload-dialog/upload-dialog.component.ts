@@ -1,32 +1,42 @@
-import {Component, ElementRef, EventEmitter, OnInit, Output, ViewChild} from '@angular/core';
-import {Category, PaymentAccountType, RefObject} from '@app/core/models';
-import {ApiService} from '@app/core/services';
+import {
+  Component,
+  ElementRef,
+  EventEmitter,
+  Output,
+  ViewChild,
+} from '@angular/core';
+import { Category, PaymentAccountType, RefObject } from '@app/core/models';
+import { ApiService } from '@app/core/services';
 
 @Component({
   selector: 'do-upload-dialog',
   templateUrl: './upload-dialog.component.html',
-  styleUrls: ['./upload-dialog.component.scss']
+  styleUrls: ['./upload-dialog.component.scss'],
 })
-export class UploadDialogComponent implements OnInit {
-
+export class UploadDialogComponent {
   selectedCategory: Category;
+
   selectedSubCategory: Category;
+
   selectedRefObject: RefObject;
+
   files: File[];
+
   isLoading = false;
+
   errorMessage: string;
+
   paid = false;
+
   paymentAccountId: number;
+
   paymentAccountType: PaymentAccountType;
 
   @Output() afterUpload = new EventEmitter<any>();
+
   @ViewChild('fileInput') fileInputRef: ElementRef;
 
-  constructor(private apiService: ApiService) {
-  }
-
-  ngOnInit() {
-  }
+  constructor(private apiService: ApiService) {}
 
   onSelectRefObject(refObject) {
     this.selectedRefObject = refObject;
@@ -78,21 +88,28 @@ export class UploadDialogComponent implements OnInit {
       category: this.selectedCategory && this.selectedCategory.name,
       subCategory: this.selectedSubCategory,
       refObjectId: this.selectedRefObject && this.selectedRefObject.id,
-      files: this.files
+      files: this.files,
     });
 
     upload$.subscribe(
-      result => {
-        const infoUnitIds = result.map((item: any) => item.file.informationUnitId);
-        const updateData = {paid: this.paid, paymentAccountId: this.paymentAccountId, paymentAccountType: this.paymentAccountType, infoUnitIds};
+      (result) => {
+        const infoUnitIds = result.map(
+          (item: any) => item.file.informationUnitId,
+        );
+        const updateData = {
+          paid: this.paid,
+          paymentAccountId: this.paymentAccountId,
+          paymentAccountType: this.paymentAccountType,
+          infoUnitIds,
+        };
         this.files = null;
         this.fileInputRef.nativeElement.value = '';
-        this.afterUpload.emit({success: true, updateData});
+        this.afterUpload.emit({ success: true, updateData });
         this.isLoading = false;
       },
-      error => {
+      (error) => {
         this.errorMessage = error.message;
-        this.afterUpload.emit({success: false, error});
+        this.afterUpload.emit({ success: false, error });
         this.isLoading = false;
       },
     );

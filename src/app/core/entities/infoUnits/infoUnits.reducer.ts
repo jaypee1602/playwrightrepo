@@ -1,8 +1,7 @@
-import {Action, createReducer, on} from '@ngrx/store';
-import {EntityState, createEntityAdapter, EntityAdapter} from '@ngrx/entity';
-import {InformationUnit} from '@app/core/models';
-import {InfoUnitsActions} from './infoUnits.actions';
-
+import { Action, createReducer, on } from '@ngrx/store';
+import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
+import { InformationUnit } from '@app/core/models';
+import { InfoUnitsActions } from './infoUnits.actions';
 
 export interface InfoUnitsState extends EntityState<InformationUnit> {
   isLoading: boolean;
@@ -18,22 +17,38 @@ export const initialState: InfoUnitsState = adapter.getInitialState({
 
 const reducer = createReducer(
   initialState,
-  on(InfoUnitsActions.loadInfoUnits, state => ({...state, isLoading: true})),
-  on(InfoUnitsActions.loadInfoUnitsSuccess, (state, {infoUnits}) =>
-    adapter.upsertMany(infoUnits, {...state, isLoading: false})
+  on(InfoUnitsActions.loadInfoUnits, (state) => ({
+    ...state,
+    isLoading: true,
+  })),
+  on(InfoUnitsActions.loadInfoUnitsSuccess, (state, { infoUnits }) =>
+    adapter.upsertMany(infoUnits, { ...state, isLoading: false }),
   ),
-  on(InfoUnitsActions.loadInfoUnitsFail, state => ({...state, isLoading: false})),
-  on(InfoUnitsActions.InfoUnitDelete, (state, {id}) =>
-    adapter.removeOne(id, {...state, isBumped: false})
+  on(InfoUnitsActions.loadInfoUnitsFail, (state) => ({
+    ...state,
+    isLoading: false,
+  })),
+  on(InfoUnitsActions.InfoUnitDelete, (state, { id }) =>
+    adapter.removeOne(id, { ...state, isBumped: false }),
   ),
-  on(InfoUnitsActions.InfoUnitStatusBumped, (state, {infoUnit}) =>
-    adapter.removeOne(infoUnit.id, {...state, isBumped: true})
+  on(InfoUnitsActions.InfoUnitStatusBumped, (state, { infoUnit }) =>
+    adapter.removeOne(infoUnit.id, { ...state, isBumped: true }),
   ),
-  on(InfoUnitsActions.InfoUnitUpdate, state => ({...state, isInfoUnitUpdating: true})),
-  on(InfoUnitsActions.InfoUnitUpdateSuccess, (state, {infoUnit}) =>
-    adapter.upsertOne(infoUnit, {...state, isBumped: false, isInfoUnitUpdating: false})
+  on(InfoUnitsActions.InfoUnitUpdate, (state) => ({
+    ...state,
+    isInfoUnitUpdating: true,
+  })),
+  on(InfoUnitsActions.InfoUnitUpdateSuccess, (state, { infoUnit }) =>
+    adapter.upsertOne(infoUnit, {
+      ...state,
+      isBumped: false,
+      isInfoUnitUpdating: false,
+    }),
   ),
-  on(InfoUnitsActions.InfoUnitUpdateFail, state => ({...state, isInfoUnitUpdating: false})),
+  on(InfoUnitsActions.InfoUnitUpdateFail, (state) => ({
+    ...state,
+    isInfoUnitUpdating: false,
+  })),
 );
 
 export function InfoUnitsReducer(state: InfoUnitsState, action: Action) {

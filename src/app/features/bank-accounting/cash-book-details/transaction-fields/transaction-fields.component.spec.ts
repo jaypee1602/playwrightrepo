@@ -1,23 +1,21 @@
-import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import {TransactionFieldsComponent} from './transaction-fields.component';
-import {NumberInputModule} from '@app/components/number-input/number-input.module';
+import { NumberInputModule } from '@app/components/number-input/number-input.module';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TransactionFieldsComponent } from './transaction-fields.component';
 
 describe('TransactionFieldsComponent', () => {
   let component: TransactionFieldsComponent;
   let fixture: ComponentFixture<TransactionFieldsComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [TransactionFieldsComponent],
-      imports: [
-        SharedTestModule.forRoot(),
-        NumberInputModule
-      ]
-    })
-      .compileComponents();
-  }));
+  beforeEach(
+    waitForAsync(() => {
+      TestBed.configureTestingModule({
+        declarations: [TransactionFieldsComponent],
+        imports: [SharedTestModule.forRoot(), NumberInputModule],
+      }).compileComponents();
+    }),
+  );
 
   beforeEach(() => {
     fixture = TestBed.createComponent(TransactionFieldsComponent);

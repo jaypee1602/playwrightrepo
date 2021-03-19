@@ -1,24 +1,19 @@
 import { TranslateModule } from '@ngx-translate/core';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { PaymentSchedulerFormComponent } from './payment-scheduler-form.component';
 
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-
-import {PaymentSchedulerFormModule} from './payment-scheduler-form.module';
+import { PaymentSchedulerFormModule } from './payment-scheduler-form.module';
 
 describe('PaymentSchedulerFormComponent', () => {
   const createComponent = createComponentFactory({
     component: PaymentSchedulerFormComponent,
-    imports: [
-      PaymentSchedulerFormModule,
-      TranslateModule.forRoot()
-    ],
+    imports: [PaymentSchedulerFormModule, TranslateModule.forRoot()],
     declareComponent: false,
   });
 
   let spectator: Spectator<PaymentSchedulerFormComponent>;
 
-  beforeEach(() => spectator = createComponent({
-  }));
+  beforeEach(() => (spectator = createComponent({})));
 
   it('should create the app', () => {
     const app = spectator.component;

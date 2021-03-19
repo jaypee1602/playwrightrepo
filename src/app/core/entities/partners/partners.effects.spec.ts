@@ -1,9 +1,13 @@
-import {TestBed} from '@angular/core/testing';
-import {provideMockActions} from '@ngrx/effects/testing';
-import {cold, hot} from 'jest-marbles';
-import {Observable} from 'rxjs';
-import {PartnersEffects} from '@app/core/entities/partners/partners.effects';
-import {ApiService} from '@app/core/services';
+import { TestBed } from '@angular/core/testing';
+import { provideMockActions } from '@ngrx/effects/testing';
+import { cold, hot } from 'jest-marbles';
+import { Observable } from 'rxjs';
+import { PartnersEffects } from '@app/core/entities/partners/partners.effects';
+import { ApiService } from '@app/core/services';
+import {
+  generateMockPartner,
+  generateMockPartners,
+} from '@app/core/models/partner.model';
 import {
   PartnersLoad,
   PartnersLoadSuccess,
@@ -13,10 +17,8 @@ import {
   UpsertPartnerFail,
   DeletePartner,
   DeletePartnerSuccess,
-  DeletePartnerFail
+  DeletePartnerFail,
 } from './partners.actions';
-import {generateMockPartner, generateMockPartners} from '@app/core/models/partner.model';
-
 
 describe('PartnersEffects', () => {
   let apiService: ApiService;
@@ -34,7 +36,7 @@ describe('PartnersEffects', () => {
           useValue: {
             getPartners: jest.fn(),
             upsertPartner: jest.fn(),
-            deletePartner: jest.fn()
+            deletePartner: jest.fn(),
           },
         },
         provideMockActions(() => actions$),
@@ -49,11 +51,11 @@ describe('PartnersEffects', () => {
     it('should return an PartnersLoadSuccess action, with the partners, on success', () => {
       const partners = generateMockPartners() as any;
       const action = PartnersLoad();
-      const outcome = PartnersLoadSuccess({partners});
+      const outcome = PartnersLoadSuccess({ partners });
 
-      actions$ = hot('-a', {a: action});
-      const response = cold('-a|', {a: partners});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a', { a: action });
+      const response = cold('-a|', { a: partners });
+      const expected = cold('--b', { b: outcome });
       apiService.getPartners = jest.fn(() => response);
 
       expect(effects.loadPartners$).toBeObservable(expected);
@@ -61,11 +63,11 @@ describe('PartnersEffects', () => {
 
     it('should return an PartnersLoadFail action, with an error, on failure', () => {
       const action = PartnersLoad();
-      const outcome = PartnersLoadFail({error});
+      const outcome = PartnersLoadFail({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--(b|)', {b: outcome});
+      const expected = cold('--(b|)', { b: outcome });
       apiService.getPartners = jest.fn(() => response);
 
       expect(effects.loadPartners$).toBeObservable(expected);
@@ -75,12 +77,12 @@ describe('PartnersEffects', () => {
   describe('upsertPartner', () => {
     it('should return an UpsertPartnerSuccess action, with the partner, on success', () => {
       const partner = generateMockPartner() as any;
-      const action = UpsertPartner({partner});
-      const outcome = UpsertPartnerSuccess({partner});
+      const action = UpsertPartner({ partner });
+      const outcome = UpsertPartnerSuccess({ partner });
 
-      actions$ = hot('-a', {a: action});
-      const response = cold('-a|', {a: partner});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a', { a: action });
+      const response = cold('-a|', { a: partner });
+      const expected = cold('--b', { b: outcome });
       apiService.upsertPartner = jest.fn(() => response);
 
       expect(effects.upsertPartner$).toBeObservable(expected);
@@ -88,12 +90,12 @@ describe('PartnersEffects', () => {
 
     it('should return an UpsertPartnerFail action, with an error, on failure', () => {
       const partner = generateMockPartner() as any;
-      const action = UpsertPartner({partner});
-      const outcome = UpsertPartnerFail({error});
+      const action = UpsertPartner({ partner });
+      const outcome = UpsertPartnerFail({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--b', {b: outcome});
+      const expected = cold('--b', { b: outcome });
       apiService.upsertPartner = jest.fn(() => response);
 
       expect(effects.upsertPartner$).toBeObservable(expected);
@@ -103,12 +105,15 @@ describe('PartnersEffects', () => {
   describe('deletePartner', () => {
     it('should return an DeletePartnerSuccess action, with the id and message, on success', () => {
       const id = 1;
-      const action = DeletePartner({id});
-      const outcome = DeletePartnerSuccess({id, successMessage: 'Partner removed successfully'});
+      const action = DeletePartner({ id });
+      const outcome = DeletePartnerSuccess({
+        id,
+        successMessage: 'Partner removed successfully',
+      });
 
-      actions$ = hot('-a', {a: action});
-      const response = cold('-a|', {a: true});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a', { a: action });
+      const response = cold('-a|', { a: true });
+      const expected = cold('--b', { b: outcome });
       apiService.deletePartner = jest.fn(() => response);
 
       expect(effects.deletePartner$).toBeObservable(expected);
@@ -116,12 +121,12 @@ describe('PartnersEffects', () => {
 
     it('should return an DeletePartnerFail action, with an error, on failure', () => {
       const id = 1;
-      const action = DeletePartner({id});
-      const outcome = DeletePartnerFail({error});
+      const action = DeletePartner({ id });
+      const outcome = DeletePartnerFail({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--b', {b: outcome});
+      const expected = cold('--b', { b: outcome });
       apiService.deletePartner = jest.fn(() => response);
 
       expect(effects.deletePartner$).toBeObservable(expected);

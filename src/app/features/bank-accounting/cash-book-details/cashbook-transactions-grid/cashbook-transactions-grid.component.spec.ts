@@ -1,32 +1,28 @@
 import { SharedTestModule } from '@app/shared/shared.module';
-import {CashbookTransactionsGridComponent} from './cashbook-transactions-grid.component';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {generateMockTransactions, Transaction} from '@app/core/models';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { generateMockTransactions, Transaction } from '@app/core/models';
 import { TranslateModule } from '@ngx-translate/core';
+import { CashbookTransactionsGridComponent } from './cashbook-transactions-grid.component';
 
 describe('TransactionsGridComponent', () => {
-
   const createComponent = createComponentFactory({
     component: CashbookTransactionsGridComponent,
-    imports: [
-      SharedTestModule.forRoot(),
-      TranslateModule.forRoot(),
-    ]
+    imports: [SharedTestModule.forRoot(), TranslateModule.forRoot()],
   });
 
   let spectator: Spectator<CashbookTransactionsGridComponent>;
 
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => (spectator = createComponent()));
 
   const transactions: Transaction[] = generateMockTransactions();
 
   it('should create', () => {
-    const component = spectator.component;
+    const { component } = spectator;
     expect(component).toBeTruthy();
   });
 
   it('should set values to table when transactions input is set', () => {
-    const component = spectator.component;
+    const { component } = spectator;
 
     spectator.setInput('transactions', transactions);
 
@@ -34,7 +30,7 @@ describe('TransactionsGridComponent', () => {
   });
 
   it('should not set values to table when transactions=null', () => {
-    const component = spectator.component;
+    const { component } = spectator;
 
     spectator.setInput('transactions', null);
 
@@ -42,7 +38,7 @@ describe('TransactionsGridComponent', () => {
   });
 
   it('should set cancelColumn column to table when isCanceling input is set', () => {
-    const component = spectator.component;
+    const { component } = spectator;
 
     spectator.setInput('transactions', transactions);
     spectator.setInput('isCanceling', true);
@@ -51,7 +47,7 @@ describe('TransactionsGridComponent', () => {
   });
 
   it('should not set cancelColumn column to table when isCanceling=false', () => {
-    const component = spectator.component;
+    const { component } = spectator;
 
     spectator.setInput('transactions', transactions);
     spectator.setInput('isCanceling', false);

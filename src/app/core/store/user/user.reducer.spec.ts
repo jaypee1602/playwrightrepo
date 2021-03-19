@@ -1,10 +1,8 @@
-import {initialState} from './user.reducer';
+import { User, generateMockUser } from '@app/core/models';
+import { initialState, reducer } from './user.reducer';
 import * as UserActions from './user.actions';
-import {User, generateMockUser} from '@app/core/models';
-import {reducer} from './user.reducer';
 
 describe('Workspace Reducer', () => {
-
   const user: User = generateMockUser();
   const error = new Error();
 
@@ -15,32 +13,32 @@ describe('Workspace Reducer', () => {
 
       expect(result).toEqual({
         ...initialState,
-        myUserIsLoading: true
+        myUserIsLoading: true,
       });
     });
   });
 
   describe('[My User API] Loaded My User Successfully', () => {
     it('should load my user to state', () => {
-      const action = UserActions.MyUserLoadSuccess({user});
+      const action = UserActions.MyUserLoadSuccess({ user });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
         myUser: user,
-        myUserIsLoading: false
+        myUserIsLoading: false,
       });
     });
   });
 
   describe('[My User API] Loaded My User Failed', () => {
     it('should toggle myUserIsLoading in state on error', () => {
-      const action = UserActions.MyUserLoadFail({error});
+      const action = UserActions.MyUserLoadFail({ error });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        myUserIsLoading: false
+        myUserIsLoading: false,
       });
     });
   });

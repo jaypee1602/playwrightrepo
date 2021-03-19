@@ -1,34 +1,35 @@
-import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
-import {DocumentsGridComponent} from './documents-grid.component';
-import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
-import {CategoriesSelectModule} from '@app/components/categories-select/categories-select.module';
-import {PartnersSelectModule} from '@app/components/partners-select/partners-select.module';
-import {UsersSelectModule} from '@app/components/users-select/users-select.module';
-import {StatusSelectModule} from '@app/components/status-select/status-select.module';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
+import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
+import { CategoriesSelectModule } from '@app/components/categories-select/categories-select.module';
+import { PartnersSelectModule } from '@app/components/partners-select/partners-select.module';
+import { UsersSelectModule } from '@app/components/users-select/users-select.module';
+import { StatusSelectModule } from '@app/components/status-select/status-select.module';
 import { SharedTestModule } from '@app/shared/shared.module';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { TranslateModule } from '@ngx-translate/core';
+import { DocumentsGridComponent } from './documents-grid.component';
 
 describe('DocumentsGridComponent', () => {
   let component: DocumentsGridComponent;
   let fixture: ComponentFixture<DocumentsGridComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [ DocumentsGridComponent ],
-      imports: [
-        SharedTestModule.forRoot(),
-        BrowserAnimationsModule,
-        RefObjectSelectModule,
-        TranslateModule.forRoot(),
-        CategoriesSelectModule,
-        PartnersSelectModule,
-        UsersSelectModule,
-        StatusSelectModule
-      ]
-    })
-    .compileComponents();
-  }));
+  beforeEach(
+    waitForAsync(() => {
+      TestBed.configureTestingModule({
+        declarations: [DocumentsGridComponent],
+        imports: [
+          SharedTestModule.forRoot(),
+          BrowserAnimationsModule,
+          RefObjectSelectModule,
+          TranslateModule.forRoot(),
+          CategoriesSelectModule,
+          PartnersSelectModule,
+          UsersSelectModule,
+          StatusSelectModule,
+        ],
+      }).compileComponents();
+    }),
+  );
 
   beforeEach(() => {
     fixture = TestBed.createComponent(DocumentsGridComponent);

@@ -1,10 +1,9 @@
-import {Injectable} from '@angular/core';
-import {Actions, createEffect, ofType} from '@ngrx/effects';
-import {switchMap, map, catchError, flatMap, tap} from 'rxjs/operators';
-import {ApiService, StoreService, UtilsService} from '@app/core/services';
+import { Injectable } from '@angular/core';
+import { Actions, createEffect, ofType } from '@ngrx/effects';
+import { switchMap, map, catchError, flatMap, tap } from 'rxjs/operators';
+import { ApiService, StoreService, UtilsService } from '@app/core/services';
+import { of } from 'rxjs';
 import * as actions from './bank-accounting.actions';
-import {of} from 'rxjs';
-
 
 // TODO: remove when actual payments would be available
 const PAYMENTS_MOCK = [
@@ -31,7 +30,7 @@ const PAYMENTS_MOCK = [
       overdraftLimit: null,
       refObjectId: 2,
       subAccountNumber: null,
-      type: 'Checking'
+      type: 'Checking',
     },
     type: 'MONEY_TRANSFER',
     amount: 99.99,
@@ -41,7 +40,7 @@ const PAYMENTS_MOCK = [
     requestDate: '2019-01-01 00:00:00.000',
     executionDate: '2019-01-01 00:00:00.000',
     submitted: true,
-    bookings: []
+    bookings: [],
   },
   {
     id: 2,
@@ -66,7 +65,7 @@ const PAYMENTS_MOCK = [
       overdraftLimit: null,
       refObjectId: 3,
       subAccountNumber: null,
-      type: 'Checking'
+      type: 'Checking',
     },
     type: 'DIRECT_DEBIT',
     amount: 221,
@@ -76,7 +75,7 @@ const PAYMENTS_MOCK = [
     requestDate: '2019-08-04 00:00:00.000',
     executionDate: '2019-08-05 00:00:00.000',
     submitted: false,
-    bookings: []
+    bookings: [],
   },
   {
     id: 3,
@@ -111,74 +110,119 @@ const PAYMENTS_MOCK = [
     requestDate: '2019-08-08 12:23:00.000',
     executionDate: '2019-08-08 12:24:00.000',
     submitted: true,
-    bookings: []
-  }
+    bookings: [],
+  },
 ];
 // END OF SECTION TO REMOVE
 
 @Injectable()
 export class BankAccountingEffects {
+  createMatching$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.createMatching),
+      switchMap(({ informationUnitIds, transactionIds }) =>
+        this.apiService.createMatching({ informationUnitIds, transactionIds }),
+      ),
+      map(() => actions.createMatchingSuccess()),
+      catchError((error) => of(actions.createMatchingFail({ error }))),
+    ),
+  );
 
-  createMatching$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.createMatching),
-    switchMap(({informationUnitIds, transactionIds}) => this.apiService.createMatching({informationUnitIds, transactionIds})),
-    map(() => actions.createMatchingSuccess()),
-    catchError(error => of(actions.createMatchingFail({error})))
-  ));
+  createTransaction$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.createTransaction),
+      switchMap(({ cashBookTransaction, cashBookId }) =>
+        this.apiService.createCashBookTransaction(
+          cashBookTransaction,
+          cashBookId,
+        ),
+      ),
+      map((cashBookTransactions) =>
+        actions.createTransactionSuccess({ cashBookTransactions }),
+      ),
+      catchError((error) => of(actions.createTransactionFail({ error }))),
+    ),
+  );
 
-  createTransaction$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.createTransaction),
-    switchMap(({cashBookTransaction, cashBookId}) => this.apiService.createCashBookTransaction(cashBookTransaction, cashBookId)),
-    map(cashBookTransactions => actions.createTransactionSuccess({cashBookTransactions})),
-    catchError(error => of(actions.createTransactionFail({error})))
-  ));
+  loadCashBookTransactions$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.loadCashBookTransactions),
+      switchMap(({ cashBookId }) =>
+        this.apiService.getCashBookTransactions(cashBookId),
+      ),
+      map((cashBookTransactions) =>
+        actions.loadCashBookTransactionsSuccess({ cashBookTransactions }),
+      ),
+      catchError((error) =>
+        of(actions.loadCashBookTransactionsFail({ error })),
+      ),
+    ),
+  );
 
-  loadCashBookTransactions$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.loadCashBookTransactions),
-    switchMap(({cashBookId}) => this.apiService.getCashBookTransactions(cashBookId)),
-    map(cashBookTransactions => actions.loadCashBookTransactionsSuccess({cashBookTransactions})),
-    catchError(error => of(actions.loadCashBookTransactionsFail({error})))
-  ));
+  createPayment$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.createPayment),
+      switchMap(({ finApiBankAccountId, payments }) =>
+        this.apiService.createPayment(finApiBankAccountId, payments).pipe(
+          catchError((errorData) => {
+            if (errorData && errorData.status === 418) {
+              this.utilsService.handleTeapotError(errorData.error);
+            }
+            return of(
+              actions.createPaymentFail({
+                error:
+                  errorData && errorData.message
+                    ? errorData.message
+                    : errorData,
+              }),
+            );
+          }),
+        ),
+      ),
+    ),
+  );
 
-  createPayment$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.createPayment),
-    switchMap(({finApiBankAccountId, payments}) => this.apiService.createPayment(finApiBankAccountId, payments).pipe(
-      catchError(errorData => {
-        if (errorData && errorData.status === 418) {
-          this.utilsService.handleTeapotError(errorData.error);
-        }
-        return of(actions.createPaymentFail({error: errorData && errorData.message ? errorData.message : errorData}))
-      })
-    ))
-  ));
+  loadBankData$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.loadBankData),
+      flatMap(({ id }) =>
+        this.apiService.getBankData(id).pipe(
+          map(() => actions.loadBankDataSuccess()),
+          catchError((errorData) =>
+            of(
+              actions.loadBankDataFail({
+                error:
+                  errorData && errorData.message
+                    ? errorData.message
+                    : errorData,
+              }),
+            ),
+          ),
+        ),
+      ),
+      tap(() => this.storeService.removePersisted('callbackUuid')),
+    ),
+  );
 
-  loadBankData$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.loadBankData),
-    flatMap(({id}) => this.apiService.getBankData(id).pipe(
-      map(() => actions.loadBankDataSuccess()),
-      catchError(errorData => of(actions.loadBankDataFail({error: errorData && errorData.message ? errorData.message : errorData})))
-    )),
-    tap(() => this.storeService.removePersisted('callbackUuid'))
-  ));
-
-  getPayments$ = createEffect(() => this.actions$.pipe(
-    ofType(actions.getPayments),
-    switchMap(() => this.apiService.getPayments().pipe(
-      // TODO: remove when actual payments would be available
-      // map(() => PAYMENTS_MOCK),
-      // END OF SECTION TO REMOVE
-      map(payments => actions.getPaymentsSuccess({payments})),
-      catchError(error => of(actions.getPaymentsFail({error})))
-    ))
-  ));
-
+  getPayments$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.getPayments),
+      switchMap(() =>
+        this.apiService.getPayments().pipe(
+          // TODO: remove when actual payments would be available
+          // map(() => PAYMENTS_MOCK),
+          // END OF SECTION TO REMOVE
+          map((payments) => actions.getPaymentsSuccess({ payments })),
+          catchError((error) => of(actions.getPaymentsFail({ error }))),
+        ),
+      ),
+    ),
+  );
 
   constructor(
     private actions$: Actions,
     private apiService: ApiService,
     private utilsService: UtilsService,
-    private storeService: StoreService
-  ) {
-  }
-
+    private storeService: StoreService,
+  ) {}
 }

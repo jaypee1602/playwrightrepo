@@ -1,22 +1,18 @@
-import {FilePreviewComponent} from './file-preview.component';
-import {MatSelectModule} from '@angular/material/select';
+import { MatSelectModule } from '@angular/material/select';
 import { ReactiveFormsModule } from '@angular/forms';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {CommonModule} from '@angular/common';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { CommonModule } from '@angular/common';
+import { FilePreviewComponent } from './file-preview.component';
 
 describe('FilePreviewComponent', () => {
   const createComponent = createComponentFactory({
     component: FilePreviewComponent,
-    imports: [
-      CommonModule,
-      ReactiveFormsModule,
-      MatSelectModule
-    ],
+    imports: [CommonModule, ReactiveFormsModule, MatSelectModule],
   });
 
   let spectator: Spectator<FilePreviewComponent>;
 
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => (spectator = createComponent()));
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();

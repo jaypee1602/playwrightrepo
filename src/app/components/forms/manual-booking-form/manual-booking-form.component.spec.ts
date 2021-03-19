@@ -1,13 +1,12 @@
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
-import { ManualBookingFormComponent } from './manual-booking-form.component';
 
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-
-import {ManualBookingFormModule} from './manual-booking-form.module';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 
 import { registerLocaleData } from '@angular/common';
 import localeDe from '@angular/common/locales/de';
+import { ManualBookingFormModule } from './manual-booking-form.module';
+import { ManualBookingFormComponent } from './manual-booking-form.component';
 
 registerLocaleData(localeDe);
 
@@ -24,8 +23,7 @@ describe('ManualBookingFormComponent', () => {
 
   let spectator: Spectator<ManualBookingFormComponent>;
 
-  beforeEach(() => spectator = createComponent({
-  }));
+  beforeEach(() => (spectator = createComponent({})));
 
   it('should create the app', () => {
     const app = spectator.component;

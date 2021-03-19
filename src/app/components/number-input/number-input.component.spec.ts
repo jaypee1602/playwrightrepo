@@ -1,32 +1,26 @@
 import { waitForAsync, TestBed } from '@angular/core/testing';
 
-import { NumberInputComponent } from './number-input.component';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { SharedTestModule } from '@app/shared/shared.module';
-
+import { NumberInputComponent } from './number-input.component';
 
 describe('NumberInputComponent', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [
-        NumberInputComponent
-      ],
-      imports: [
-        SharedTestModule.forRoot()
-      ]
-    })
-    .compileComponents();
-  }));
+  beforeEach(
+    waitForAsync(() => {
+      TestBed.configureTestingModule({
+        declarations: [NumberInputComponent],
+        imports: [SharedTestModule.forRoot()],
+      }).compileComponents();
+    }),
+  );
   const createComponent = createComponentFactory({
     component: NumberInputComponent,
-    imports: [
-      SharedTestModule.forRoot()
-    ],
+    imports: [SharedTestModule.forRoot()],
   });
 
   let spectator: Spectator<NumberInputComponent>;
 
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => (spectator = createComponent()));
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();

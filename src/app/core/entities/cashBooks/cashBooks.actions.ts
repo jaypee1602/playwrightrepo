@@ -1,36 +1,38 @@
-import {createAction, props} from '@ngrx/store';
-import {CashBook} from '@app/core/models';
+import { createAction, props } from '@ngrx/store';
+import { CashBook } from '@app/core/models';
 
-export const CashBooksLoad = createAction(
-  '[CashBooks API] Load CashBooks'
-);
+export const CashBooksLoad = createAction('[CashBooks API] Load CashBooks');
 
 export const CashBooksLoadSuccess = createAction(
   '[CashBooks API] Loaded CashBooks Successfully',
-  props<{ cashBooks: CashBook[] }>()
+  props<{ cashBooks: CashBook[] }>(),
 );
 
 export const CashBooksLoadFail = createAction(
   '[CashBooks API] Loaded CashBooks Failed',
-  props<{ error: any }>()
+  props<{ error: any }>(),
 );
 
 export const UpsertCashBook = createAction(
   '[CashBooks API] Create/Upsert CashBook',
-  props<{ cashBook: CashBook }>()
+  props<{ cashBook: CashBook }>(),
 );
 
 export const UpsertCashBookSuccess = createAction(
   '[CashBooks API] Create/Upsert CashBook Successfully',
-  props<{ cashBook: CashBook }>()
+  props<{ cashBook: CashBook }>(),
 );
 
 export const UpsertCashBookFail = createAction(
   '[CashBooks API] Create/Upsert CashBook Failed',
-  props<{ error: any }>()
+  props<{ error: any }>(),
 );
 
 export const CashBooksActions = {
-  CashBooksLoad, CashBooksLoadSuccess, CashBooksLoadFail,
-  UpsertCashBook, UpsertCashBookSuccess, UpsertCashBookFail
+  CashBooksLoad,
+  CashBooksLoadSuccess,
+  CashBooksLoadFail,
+  UpsertCashBook,
+  UpsertCashBookSuccess,
+  UpsertCashBookFail,
 };

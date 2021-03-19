@@ -1,48 +1,52 @@
 import { TranslateService } from '@ngx-translate/core';
-import {Component, Input, OnInit} from '@angular/core';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
-import {getCreditorsTotalAmount, getDebtorsTotalAmount} from '../dashboard.selectors';
-import {AccountTotalsDescriptor, PartnerType} from '@app/core/models';
+import { Component, Input } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
+import { AccountTotalsDescriptor, PartnerType } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import {
+  getCreditorsTotalAmount,
+  getDebtorsTotalAmount,
+} from '../dashboard.selectors';
 
 @UntilDestroy()
 @Component({
   selector: 'do-partners-widget',
   templateUrl: './partners-widget.component.html',
-  styleUrls: ['./partners-widget.component.scss']
+  styleUrls: ['./partners-widget.component.scss'],
 })
-export class PartnersWidgetComponent implements OnInit {
+export class PartnersWidgetComponent {
+  totalAmountAccounts: {
+    refObjectId: number;
+    amountCalculations: AccountTotalsDescriptor[];
+  }[] = [];
 
-  totalAmountAccounts: {refObjectId: number, amountCalculations: AccountTotalsDescriptor[]}[] = [];
   title: string;
 
   @Input() set partnerType(type: PartnerType) {
     if (type === PartnerType.creditor) {
-      this.store.select(getCreditorsTotalAmount)
+      this.store
+        .select(getCreditorsTotalAmount)
         .pipe(untilDestroyed(this))
-        .subscribe(creditorAccounts => {
+        .subscribe((creditorAccounts) => {
           this.totalAmountAccounts = creditorAccounts;
         });
     } else {
-      this.store.select(getDebtorsTotalAmount)
+      this.store
+        .select(getDebtorsTotalAmount)
         .pipe(untilDestroyed(this))
-        .subscribe(debtorAccounts => {
+        .subscribe((debtorAccounts) => {
           this.totalAmountAccounts = debtorAccounts;
         });
     }
-    this.title = type === PartnerType.creditor
-      ? this.translateService.instant('views.dashBoard.creditors')
-      : 'Debitoren';
+    this.title =
+      type === PartnerType.creditor
+        ? this.translateService.instant('views.dashBoard.creditors')
+        : 'Debitoren';
   }
 
   constructor(
     private store: Store<State>,
-    private translateService: TranslateService
-  ) {
-  }
-
-  ngOnInit() {
-  }
-
+    private translateService: TranslateService,
+  ) {}
 }

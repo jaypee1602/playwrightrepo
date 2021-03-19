@@ -1,30 +1,31 @@
 import { SharedTestModule } from '@app/shared/shared.module';
-import {ForwardDialogComponent} from './forward-dialog.component';
-import {UsersSelectModule} from '@app/components/users-select/users-select.module';
-import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {StoreModule} from '@ngrx/store';
+import { UsersSelectModule } from '@app/components/users-select/users-select.module';
+import { TextareaFieldModule } from '@app/components/forms/textarea-field/textarea-field.module';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import {By} from '@angular/platform-browser';
+import { By } from '@angular/platform-browser';
 import { TranslateModule } from '@ngx-translate/core';
+import { ForwardDialogComponent } from './forward-dialog.component';
 
 describe('ForwardDialogComponent', () => {
-
   const createComponent = createComponentFactory({
     component: ForwardDialogComponent,
     imports: [
       TextareaFieldModule,
       UsersSelectModule,
       SharedTestModule.forRoot(),
-      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
-      TranslateModule.forRoot()
+      StoreModule.forRoot(fromStore.reducers, {
+        metaReducers: fromStore.metaReducers,
+      }),
+      TranslateModule.forRoot(),
     ],
     declarations: [ForwardDialogComponent],
   });
 
   let spectator: Spectator<ForwardDialogComponent>;
 
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => (spectator = createComponent()));
 
   it('should create', () => {
     const app = spectator.component;
@@ -36,8 +37,8 @@ describe('ForwardDialogComponent', () => {
   });
 
   it('should call onSelectUsers', () => {
-    const component = spectator.component;
-    const fixture = spectator.fixture;
+    const { component } = spectator;
+    const { fixture } = spectator;
 
     spyOn(spectator.component.onSaveClick, 'emit');
 
@@ -48,7 +49,7 @@ describe('ForwardDialogComponent', () => {
   });
 
   it('should change note value', () => {
-    const component = spectator.component;
+    const { component } = spectator;
     const note = 'note';
 
     spectator.typeInElement(note, spectator.query('textarea'));

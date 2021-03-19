@@ -1,21 +1,15 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'do-tenant-select',
-  templateUrl: './tenant-select.component.html'
+  templateUrl: './tenant-select.component.html',
 })
-export class TenantSelectComponent implements OnInit {
-
+export class TenantSelectComponent {
   @Input() tenants: string[];
+
   @Input() selectedTenant: string;
 
   @Output() onSelectTenant = new EventEmitter<string>();
-
-  constructor() {
-  }
-
-  ngOnInit() {
-  }
 
   selectTenant(tenant: string) {
     this.onSelectTenant.emit(tenant);

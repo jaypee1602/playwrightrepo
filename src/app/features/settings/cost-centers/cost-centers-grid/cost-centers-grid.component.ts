@@ -1,17 +1,24 @@
-import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {CostCenter} from '@app/core/models';
-import {MatSort} from '@angular/material/sort';
-import {MatTableDataSource} from '@angular/material/table';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  ViewChild,
+} from '@angular/core';
+import { CostCenter } from '@app/core/models';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'do-cost-centers-grid',
   templateUrl: './cost-centers-grid.component.html',
-  styleUrls: ['./cost-centers-grid.component.scss']
+  styleUrls: ['./cost-centers-grid.component.scss'],
 })
-export class CostCentersGridComponent implements OnInit {
-
+export class CostCentersGridComponent {
   dataSource: any;
+
   displayedColumns: string[];
+
   selectedRowIndex = -1;
 
   @Input() set costCenters(costCenters) {
@@ -22,15 +29,10 @@ export class CostCentersGridComponent implements OnInit {
   }
 
   @Output() onSelectForEdit = new EventEmitter<CostCenter>();
+
   @Output() onDeleteCostCenter = new EventEmitter<CostCenter>();
 
-  @ViewChild(MatSort, {static: true}) sort: MatSort;
-
-  constructor() {
-  }
-
-  ngOnInit() {
-  }
+  @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
@@ -45,5 +47,4 @@ export class CostCentersGridComponent implements OnInit {
   deleteCostCenter(costCenter) {
     this.onDeleteCostCenter.emit(costCenter.id);
   }
-
 }

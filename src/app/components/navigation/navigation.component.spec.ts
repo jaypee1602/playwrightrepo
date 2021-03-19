@@ -1,18 +1,18 @@
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
-import {LayoutModule} from '@angular/cdk/layout';
-import {NoopAnimationsModule} from '@angular/platform-browser/animations';
-import {MatSidenavModule} from '@angular/material/sidenav';
+import { LayoutModule } from '@angular/cdk/layout';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { MatSidenavModule } from '@angular/material/sidenav';
 
-import {NavigationComponent} from './navigation.component';
-import {FileUploadModule} from '@app/components/file-upload/file-upload.module';
-import {RouterTestingModule} from '@angular/router/testing';
-import {StoreModule} from '@ngrx/store';
+import { FileUploadModule } from '@app/components/file-upload/file-upload.module';
+import { RouterTestingModule } from '@angular/router/testing';
+import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {HttpClientModule} from '@angular/common/http';
-import {TenantSelectModule} from '@app/components/tenant-select/tenant-select.module';
-import {TasksNotificationsModule} from '@app/components/tasks-notifications/tasks-notifications.module';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { HttpClientModule } from '@angular/common/http';
+import { TenantSelectModule } from '@app/components/tenant-select/tenant-select.module';
+import { TasksNotificationsModule } from '@app/components/tasks-notifications/tasks-notifications.module';
+import { NavigationComponent } from './navigation.component';
 
 describe('NavigationComponent', () => {
   const createComponent = createComponentFactory({
@@ -20,7 +20,9 @@ describe('NavigationComponent', () => {
     imports: [
       NoopAnimationsModule,
       SharedTestModule.forRoot(),
-      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      StoreModule.forRoot(fromStore.reducers, {
+        metaReducers: fromStore.metaReducers,
+      }),
       RouterTestingModule,
       LayoutModule,
       TranslateModule.forRoot(),
@@ -28,13 +30,13 @@ describe('NavigationComponent', () => {
       FileUploadModule,
       HttpClientModule,
       TenantSelectModule,
-      TasksNotificationsModule
+      TasksNotificationsModule,
     ],
   });
 
   let spectator: Spectator<NavigationComponent>;
 
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => (spectator = createComponent()));
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();

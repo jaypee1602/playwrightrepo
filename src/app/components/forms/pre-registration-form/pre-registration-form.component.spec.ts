@@ -1,33 +1,34 @@
-import {waitForAsync, ComponentFixture, TestBed} from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import {PreRegistrationFormComponent} from './pre-registration-form.component';
-import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
-import {CostCentersSelectModule} from '@app/components/cost-center-select/cost-centers-select.module';
-import {MatInputModule} from '@angular/material/input';
-import {MatCheckboxModule} from '@angular/material/checkbox';
-import {ReactiveFormsModule} from '@angular/forms';
-import {CategoriesSelectModule} from '@app/components/categories-select/categories-select.module';
-import {PaymentMethodSelectModule} from '@app/components/payment-method-select/payment-method-select.module';
+import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
+import { CostCentersSelectModule } from '@app/components/cost-center-select/cost-centers-select.module';
+import { MatInputModule } from '@angular/material/input';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { ReactiveFormsModule } from '@angular/forms';
+import { CategoriesSelectModule } from '@app/components/categories-select/categories-select.module';
+import { PaymentMethodSelectModule } from '@app/components/payment-method-select/payment-method-select.module';
+import { PreRegistrationFormComponent } from './pre-registration-form.component';
 
 describe('PreRegistrationFormComponent', () => {
   let component: PreRegistrationFormComponent;
   let fixture: ComponentFixture<PreRegistrationFormComponent>;
 
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      declarations: [PreRegistrationFormComponent],
-      imports: [
-        ReactiveFormsModule,
-        MatInputModule,
-        MatCheckboxModule,
-        CostCentersSelectModule,
-        RefObjectSelectModule,
-        CategoriesSelectModule,
-        PaymentMethodSelectModule
-      ]
-    })
-      .compileComponents();
-  }));
+  beforeEach(
+    waitForAsync(() => {
+      TestBed.configureTestingModule({
+        declarations: [PreRegistrationFormComponent],
+        imports: [
+          ReactiveFormsModule,
+          MatInputModule,
+          MatCheckboxModule,
+          CostCentersSelectModule,
+          RefObjectSelectModule,
+          CategoriesSelectModule,
+          PaymentMethodSelectModule,
+        ],
+      }).compileComponents();
+    }),
+  );
 
   beforeEach(() => {
     fixture = TestBed.createComponent(PreRegistrationFormComponent);

@@ -1,13 +1,12 @@
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedTestModule } from '@app/shared/shared.module';
-import {PauseDialogComponent} from './pause-dialog.component';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {By} from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { TextareaFieldModule } from '@app/components/forms/textarea-field/textarea-field.module';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { By } from '@angular/platform-browser';
+import { PauseDialogComponent } from './pause-dialog.component';
 
 describe('PauseDialogComponent', () => {
-
   const createComponent = createComponentFactory({
     component: PauseDialogComponent,
     declarations: [PauseDialogComponent],
@@ -15,22 +14,22 @@ describe('PauseDialogComponent', () => {
       BrowserAnimationsModule,
       SharedTestModule.forRoot(),
       TranslateModule.forRoot(),
-      TextareaFieldModule
-    ]
+      TextareaFieldModule,
+    ],
   });
 
   let spectator: Spectator<PauseDialogComponent>;
 
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => (spectator = createComponent()));
 
   it('should create', () => {
-    const component = spectator.component;
+    const { component } = spectator;
     expect(component).toBeTruthy();
   });
 
   it('should emit onSaveClick event, with note, on click button', () => {
-    const component = spectator.component;
-    const fixture = spectator.fixture;
+    const { component } = spectator;
+    const { fixture } = spectator;
 
     const inputValue = 'Foo bar baz';
 
@@ -43,6 +42,8 @@ describe('PauseDialogComponent', () => {
 
     expect(component.commentText).toContain(inputValue);
     expect(component.onSaveClick.emit).toHaveBeenCalledTimes(1);
-    expect(component.onSaveClick.emit).toHaveBeenCalledWith({commentText: inputValue});
+    expect(component.onSaveClick.emit).toHaveBeenCalledWith({
+      commentText: inputValue,
+    });
   });
 });

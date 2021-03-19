@@ -1,61 +1,92 @@
 import { TranslateService } from '@ngx-translate/core';
-import {Injectable, NgZone} from '@angular/core';
-import {MatSnackBar, MatSnackBarRef} from '@angular/material/snack-bar';
-import {MatSnackBarConfig} from '@angular/material/snack-bar';
+import { Injectable, NgZone } from '@angular/core';
+import {
+  MatSnackBar,
+  MatSnackBarRef,
+  MatSnackBarConfig,
+} from '@angular/material/snack-bar';
+
 import * as confetti from 'canvas-confetti';
-import {WidgetNotificationComponent} from '@app/shared/components/notifications/widget-notification/widget-notification.component';
-import {RequestNotificationComponent} from '@app/shared/components/notifications/request-notification/request-notification.component';
+import { WidgetNotificationComponent } from '@app/shared/components/notifications/widget-notification/widget-notification.component';
+import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class NotificationService {
-
   widgetSnackBarRef: MatSnackBarRef<any>;
 
   constructor(
     public snackBar: MatSnackBar,
     private zone: NgZone,
-    private translateService: TranslateService
-  ) {
-  }
+    private translateService: TranslateService,
+  ) {}
 
-  open(message, action = 'Success', panelClass = 'snackbar-success', duration = 3000) {
+  open(
+    message,
+    action = 'Success',
+    panelClass = 'snackbar-success',
+    duration = 3000,
+  ) {
     this.zone.run(() => {
-      this.snackBar.open(
-        this.translateService.instant(message),
-        action,
-        {duration, panelClass}
-      );
+      this.snackBar.open(this.translateService.instant(message), action, {
+        duration,
+        panelClass,
+      });
     });
   }
 
-  openWidgetNotification(action, panelClass = 'action-snackbar', duration = 25000) {
-    const data = {duration, action};
+  openWidgetNotification(
+    action,
+    panelClass = 'action-snackbar',
+    duration = 25000,
+  ) {
+    const data = { duration, action };
     this.zone.run(() => {
-      this.widgetSnackBarRef = this.snackBar.openFromComponent(WidgetNotificationComponent, {panelClass, data});
+      this.widgetSnackBarRef = this.snackBar.openFromComponent(
+        WidgetNotificationComponent,
+        { panelClass, data },
+      );
     });
     return this.widgetSnackBarRef.afterDismissed();
   }
 
   openRequestNotification() {
-    const option: Partial<MatSnackBarConfig> = {horizontalPosition: 'right', verticalPosition: 'bottom'};
-    return this.snackBar.openFromComponent(RequestNotificationComponent, option);
+    const option: Partial<MatSnackBarConfig> = {
+      horizontalPosition: 'right',
+      verticalPosition: 'bottom',
+    };
+    return this.snackBar.openFromComponent(
+      RequestNotificationComponent,
+      option,
+    );
   }
 
-  celebrate(message, action = 'Success', panelClass = 'snackbar-success', duration = 3000) {
-    this.open(this.translateService.instant(message), action, panelClass, duration);
+  celebrate(
+    message,
+    action = 'Success',
+    panelClass = 'snackbar-success',
+    duration = 3000,
+  ) {
+    this.open(
+      this.translateService.instant(message),
+      action,
+      panelClass,
+      duration,
+    );
     this.confeti();
   }
 
-  confeti(settings = {
-    y: 0.95,
-    x: 0.5,
-    particleCount: 200,
-    spread: 120,
-    count: 3
-  }) {
-    const { x, y , particleCount, spread, count } = settings;
+  confeti(
+    settings = {
+      y: 0.95,
+      x: 0.5,
+      particleCount: 200,
+      spread: 120,
+      count: 3,
+    },
+  ) {
+    const { x, y, particleCount, spread, count } = settings;
 
     for (let i = count - 1; i >= 0; i--) {
       setTimeout(() => {
@@ -63,7 +94,7 @@ export class NotificationService {
           shapes: ['square'],
           particleCount,
           spread,
-          origin: { y, x }
+          origin: { y, x },
         });
       }, i * 1000);
     }

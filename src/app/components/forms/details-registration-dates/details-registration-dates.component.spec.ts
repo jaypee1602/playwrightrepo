@@ -2,11 +2,11 @@ import { TranslateModule } from '@ngx-translate/core';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 
-import {DetailsRegistrationDatesComponent} from './details-registration-dates.component';
-import {DetailsRegistrationDatesModule} from './details-registration-dates.module';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { registerLocaleData } from '@angular/common';
 import localeDe from '@angular/common/locales/de';
+import { DetailsRegistrationDatesModule } from './details-registration-dates.module';
+import { DetailsRegistrationDatesComponent } from './details-registration-dates.component';
 
 registerLocaleData(localeDe);
 
@@ -18,15 +18,14 @@ const formGroup: FormGroup = fb.group({
     documentDate: [null, Validators.required],
     preliminaryVatReturnDate: fb.group({
       year: [null, Validators.required],
-      month: [null, Validators.required]
+      month: [null, Validators.required],
     }),
     dueDate: [null, Validators.required],
     serviceDateStart: [null, Validators.required],
     serviceDateEnd: [null],
     currency: ['EUR', Validators.required],
-  })
+  }),
 });
-
 
 describe('DetailsRegistrationDatesComponent', () => {
   const createComponent = createComponentFactory({
@@ -41,11 +40,14 @@ describe('DetailsRegistrationDatesComponent', () => {
 
   let spectator: Spectator<DetailsRegistrationDatesComponent>;
 
-  beforeEach(() => spectator = createComponent({
-    props: {
-      formGroup
-    }
-  }));
+  beforeEach(
+    () =>
+      (spectator = createComponent({
+        props: {
+          formGroup,
+        },
+      })),
+  );
 
   it('should create the app', () => {
     const app = spectator.component;
@@ -55,5 +57,4 @@ describe('DetailsRegistrationDatesComponent', () => {
   it('should match snapshot without params', () => {
     expect(spectator.fixture).toMatchSnapshot();
   });
-
 });

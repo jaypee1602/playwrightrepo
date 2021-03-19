@@ -1,11 +1,15 @@
 import { LanguageService } from '@app/shared/services/language/language.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedTestModule } from '@app/shared/shared.module';
-import {TestBed} from '@angular/core/testing';
-import {provideMockActions} from '@ngrx/effects/testing';
-import {cold, hot} from 'jest-marbles';
-import {Observable} from 'rxjs';
-import {ApiService} from '@app/core/services';
+import { TestBed } from '@angular/core/testing';
+import { provideMockActions } from '@ngrx/effects/testing';
+import { cold, hot } from 'jest-marbles';
+import { Observable } from 'rxjs';
+import { ApiService } from '@app/core/services';
+import {
+  generateMockJournalEntries,
+  generateMockJournalEntry,
+} from '@app/core/models';
 import {
   JournalEntriesLoad,
   JournalEntriesLoadSuccess,
@@ -14,9 +18,7 @@ import {
   UpdateJournalEntrySuccess,
   UpdateJournalEntryFail,
 } from './journalEntries.actions';
-import {JournalEntriesEffects} from './journalEntries.effects';
-import {generateMockJournalEntries, generateMockJournalEntry} from '@app/core/models';
-
+import { JournalEntriesEffects } from './journalEntries.effects';
 
 describe('JournalEntriesEffects', () => {
   let apiService: ApiService;
@@ -27,10 +29,7 @@ describe('JournalEntriesEffects', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [
-        SharedTestModule.forRoot(),
-        TranslateModule.forRoot()
-      ],
+      imports: [SharedTestModule.forRoot(), TranslateModule.forRoot()],
       providers: [
         JournalEntriesEffects,
         LanguageService,
@@ -38,7 +37,7 @@ describe('JournalEntriesEffects', () => {
           provide: ApiService,
           useValue: {
             getAllJournalEntries: jest.fn(),
-            updateJournalEntry: jest.fn()
+            updateJournalEntry: jest.fn(),
           },
         },
         provideMockActions(() => actions$),
@@ -53,11 +52,11 @@ describe('JournalEntriesEffects', () => {
     it('should return an JournalEntriesLoadSuccess action, with the journalEntries, on success', () => {
       const journalEntries = generateMockJournalEntries() as any;
       const action = JournalEntriesLoad();
-      const outcome = JournalEntriesLoadSuccess({journalEntries});
+      const outcome = JournalEntriesLoadSuccess({ journalEntries });
 
-      actions$ = hot('-a', {a: action});
-      const response = cold('-a|', {a: journalEntries});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a', { a: action });
+      const response = cold('-a|', { a: journalEntries });
+      const expected = cold('--b', { b: outcome });
       apiService.getAllJournalEntries = jest.fn(() => response);
 
       expect(effects.loadJournalEntries$).toBeObservable(expected);
@@ -65,11 +64,11 @@ describe('JournalEntriesEffects', () => {
 
     it('should return an JournalEntriesLoadFail action, with an error, on failure', () => {
       const action = JournalEntriesLoad();
-      const outcome = JournalEntriesLoadFail({error});
+      const outcome = JournalEntriesLoadFail({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--b', {b: outcome});
+      const expected = cold('--b', { b: outcome });
       apiService.getAllJournalEntries = jest.fn(() => response);
 
       expect(effects.loadJournalEntries$).toBeObservable(expected);
@@ -79,12 +78,12 @@ describe('JournalEntriesEffects', () => {
   describe('updateJournalEntry', () => {
     it('should return an UpdateJournalEntrySuccess action, with the journalEntry, on success', () => {
       const journalEntry = generateMockJournalEntry() as any;
-      const action = UpdateJournalEntry({journalEntry});
-      const outcome = UpdateJournalEntrySuccess({journalEntry});
+      const action = UpdateJournalEntry({ journalEntry });
+      const outcome = UpdateJournalEntrySuccess({ journalEntry });
 
-      actions$ = hot('-a', {a: action});
-      const response = cold('-a|', {a: journalEntry});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a', { a: action });
+      const response = cold('-a|', { a: journalEntry });
+      const expected = cold('--b', { b: outcome });
       apiService.updateJournalEntry = jest.fn(() => response);
 
       expect(effects.updateJournalEntry$).toBeObservable(expected);
@@ -92,12 +91,12 @@ describe('JournalEntriesEffects', () => {
 
     it('should return an UpdateJournalEntryFail action, with an error, on failure', () => {
       const journalEntry = generateMockJournalEntry() as any;
-      const action = UpdateJournalEntry({journalEntry});
-      const outcome = UpdateJournalEntryFail({error});
+      const action = UpdateJournalEntry({ journalEntry });
+      const outcome = UpdateJournalEntryFail({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--b', {b: outcome});
+      const expected = cold('--b', { b: outcome });
       apiService.updateJournalEntry = jest.fn(() => response);
 
       expect(effects.updateJournalEntry$).toBeObservable(expected);

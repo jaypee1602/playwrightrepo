@@ -1,12 +1,12 @@
-import {NgModule} from '@angular/core';
-import {Routes, RouterModule} from '@angular/router';
-import {MatchingComponent} from './matching/matching.component';
-import {PayInfoUnitComponent} from './pay-info-unit/pay-info-unit.component';
-import {CashBooksComponent} from './cash-books/cash-books.component';
-import {CashBookDetailsComponent} from './cash-book-details/cash-book-details.component';
-import {BankAccountPaymentsComponent} from './bank-account-payments/bank-account-payments.component';
-import {routesList} from '@app/constants';
-import {TransactionsContainer} from './transactions/transactions.container';
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+import { routesList } from '@app/constants';
+import { MatchingComponent } from './matching/matching.component';
+import { PayInfoUnitComponent } from './pay-info-unit/pay-info-unit.component';
+import { CashBooksComponent } from './cash-books/cash-books.component';
+import { CashBookDetailsComponent } from './cash-book-details/cash-book-details.component';
+import { BankAccountPaymentsComponent } from './bank-account-payments/bank-account-payments.component';
+import { TransactionsContainer } from './transactions/transactions.container';
 
 const routes: Routes = [
   {
@@ -15,35 +15,34 @@ const routes: Routes = [
     children: [
       {
         path: routesList.transactions,
-        component: TransactionsContainer
+        component: TransactionsContainer,
       },
       {
         path: routesList.matching,
-        component: MatchingComponent
+        component: MatchingComponent,
       },
       {
         path: routesList.payInfoUnit,
-        component: PayInfoUnitComponent
+        component: PayInfoUnitComponent,
       },
       {
         path: routesList.cashBooks,
-        component: CashBooksComponent
+        component: CashBooksComponent,
       },
       {
         path: routesList.bankAccountPayments,
-        component: BankAccountPaymentsComponent
+        component: BankAccountPaymentsComponent,
       },
       {
         path: routesList.cashBookDetails,
-        component: CashBookDetailsComponent
-      }
-    ]
-  }
+        component: CashBookDetailsComponent,
+      },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class BankAccountingRoutingModule {
-}
+export class BankAccountingRoutingModule {}

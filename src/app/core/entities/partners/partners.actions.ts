@@ -1,52 +1,56 @@
-import {createAction, props} from '@ngrx/store';
-import {Partner} from '@app/core/models';
+import { createAction, props } from '@ngrx/store';
+import { Partner } from '@app/core/models';
 
-export const PartnersLoad = createAction(
-  '[Partners API] Load Partners'
-);
+export const PartnersLoad = createAction('[Partners API] Load Partners');
 
 export const PartnersLoadSuccess = createAction(
   '[Partners API] Loaded Partners Successfully',
-  props<{ partners: Partner[] }>()
+  props<{ partners: Partner[] }>(),
 );
 
 export const PartnersLoadFail = createAction(
   '[Partners API] Loaded Partners Failed',
-  props<{ error: any }>()
+  props<{ error: any }>(),
 );
 
 export const UpsertPartner = createAction(
   '[Partners API] Create/Update Partner',
-  props<{ partner: Partner }>()
+  props<{ partner: Partner }>(),
 );
 
 export const UpsertPartnerSuccess = createAction(
   '[Partners API] Create/Update Partner Successfully',
-  props<{ partner: Partner }>()
+  props<{ partner: Partner }>(),
 );
 
 export const UpsertPartnerFail = createAction(
   '[Partners API] Create/Update Partner Failed',
-  props<{ error: any }>()
+  props<{ error: any }>(),
 );
 
 export const DeletePartner = createAction(
   '[Partners API] Delete',
-  props<{ id: number }>()
+  props<{ id: number }>(),
 );
 
 export const DeletePartnerSuccess = createAction(
   '[Partners API] Deleted Successfully',
-  props<{ id: number, successMessage: string }>()
+  props<{ id: number; successMessage: string }>(),
 );
 
 export const DeletePartnerFail = createAction(
   '[Partners API] Deleted Failed',
-  props<{ error: any }>()
+  props<{ error: any }>(),
 );
 
 export const PartnersActions = {
-  PartnersLoad, PartnersLoadSuccess, PartnersLoadFail,
-  UpsertPartner, UpsertPartnerSuccess, UpsertPartnerFail,
-  DeletePartner, DeletePartnerSuccess, DeletePartnerFail,
+  PartnersLoad,
+  PartnersLoadSuccess,
+  PartnersLoadFail,
+  UpsertPartner,
+  UpsertPartnerSuccess,
+  UpsertPartnerFail,
+  DeletePartner,
+  DeletePartnerSuccess,
+  DeletePartnerFail,
 };

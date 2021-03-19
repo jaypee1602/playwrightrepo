@@ -1,17 +1,10 @@
-import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
-import {FilePreviewComponent} from './file-preview.component';
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FilePreviewComponent } from './file-preview.component';
 
 @NgModule({
-  declarations: [
-    FilePreviewComponent
-  ],
-  imports: [
-    CommonModule
-  ],
-  exports: [
-    FilePreviewComponent
-  ]
+  declarations: [FilePreviewComponent],
+  imports: [CommonModule],
+  exports: [FilePreviewComponent],
 })
-export class FilePreviewModule {
-}
+export class FilePreviewModule {}

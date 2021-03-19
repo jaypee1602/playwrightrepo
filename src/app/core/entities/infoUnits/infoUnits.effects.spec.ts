@@ -1,10 +1,17 @@
-import {ApiService, NotificationService} from '@app/core/services';
-import {Observable, of} from 'rxjs';
-import {TestBed, waitForAsync} from '@angular/core/testing';
-import {provideMockActions} from '@ngrx/effects/testing';
-import {InfoUnitsEffects, InfoUnitStatusBumped} from '@app/core/entities/infoUnits';
-import {InformationUnit, generateMockInfoUnit, InfoUnitStatus} from '@app/core/models';
-import {cold} from 'jest-marbles';
+import { ApiService, NotificationService } from '@app/core/services';
+import { Observable, of } from 'rxjs';
+import { TestBed, waitForAsync } from '@angular/core/testing';
+import { provideMockActions } from '@ngrx/effects/testing';
+import {
+  InfoUnitsEffects,
+  InfoUnitStatusBumped,
+} from '@app/core/entities/infoUnits';
+import {
+  InformationUnit,
+  generateMockInfoUnit,
+  InfoUnitStatus,
+} from '@app/core/models';
+import { cold } from 'jest-marbles';
 
 describe('InfoUnitsEffects', () => {
   let notificationService: NotificationService;
@@ -20,16 +27,16 @@ describe('InfoUnitsEffects', () => {
         {
           provide: NotificationService,
           useValue: {
-            celebrate: jest.fn()
+            celebrate: jest.fn(),
           },
         },
         {
           provide: ApiService,
           useValue: {
-            getInformationUnitsForStatusRange: jest.fn()
-          }
+            getInformationUnitsForStatusRange: jest.fn(),
+          },
         },
-        provideMockActions(() => actions$)
+        provideMockActions(() => actions$),
       ],
     });
 
@@ -77,34 +84,45 @@ describe('InfoUnitsEffects', () => {
   // });
 
   describe('infoUnitStatusBumped', () => {
-    it('should call celebrate function', waitForAsync( () => {
-      const action = InfoUnitStatusBumped({infoUnit});
+    it(
+      'should call celebrate function',
+      waitForAsync(() => {
+        const action = InfoUnitStatusBumped({ infoUnit });
 
-      actions$ = of(action);
+        actions$ = of(action);
 
-      effects.infoUnitStatusBumped$.subscribe(() => {
-        expect(notificationService.celebrate).toHaveBeenCalled();
-      });
-    }));
+        effects.infoUnitStatusBumped$.subscribe(() => {
+          expect(notificationService.celebrate).toHaveBeenCalled();
+        });
+      }),
+    );
   });
 
   describe('isStatusHigherThanAllowedToUser', () => {
-    it('should return false if infoUnit.status !== ASCERTAINED', waitForAsync( () => {
-      effects.isStatusHigherThanAllowedToUser = jest.fn(iu => iu.status === InfoUnitStatus.ASCERTAINED);
+    it(
+      'should return false if infoUnit.status !== ASCERTAINED',
+      waitForAsync(() => {
+        effects.isStatusHigherThanAllowedToUser = jest.fn(
+          (iu) => iu.status === InfoUnitStatus.ASCERTAINED,
+        );
 
-      infoUnit.status = InfoUnitStatus.PRE_ASCERTAINED;
+        infoUnit.status = InfoUnitStatus.PRE_ASCERTAINED;
 
-      expect(effects.isStatusHigherThanAllowedToUser(infoUnit)).toBe(false);
-    }));
+        expect(effects.isStatusHigherThanAllowedToUser(infoUnit)).toBe(false);
+      }),
+    );
 
-    it('should return true if infoUnit.status === ASCERTAINED', waitForAsync( () => {
-      effects.isStatusHigherThanAllowedToUser = jest.fn(iu => iu.status === InfoUnitStatus.ASCERTAINED);
+    it(
+      'should return true if infoUnit.status === ASCERTAINED',
+      waitForAsync(() => {
+        effects.isStatusHigherThanAllowedToUser = jest.fn(
+          (iu) => iu.status === InfoUnitStatus.ASCERTAINED,
+        );
 
-      infoUnit.status = InfoUnitStatus.ASCERTAINED;
+        infoUnit.status = InfoUnitStatus.ASCERTAINED;
 
-      expect(effects.isStatusHigherThanAllowedToUser(infoUnit)).toBe(true);
-    }));
+        expect(effects.isStatusHigherThanAllowedToUser(infoUnit)).toBe(true);
+      }),
+    );
   });
 });
-
-

@@ -1,85 +1,82 @@
-import {createAction, props} from '@ngrx/store';
-import {CashBookTransaction} from '@app/core/models';
-
+import { createAction, props } from '@ngrx/store';
+import { CashBookTransaction } from '@app/core/models';
 
 export const createMatching = createAction(
   '[Matching API] create matching',
-  props<{ informationUnitIds: number[], transactionIds: number[] }>()
+  props<{ informationUnitIds: number[]; transactionIds: number[] }>(),
 );
 
 export const createMatchingSuccess = createAction(
-  '[Matching API] created matching successfully'
+  '[Matching API] created matching successfully',
 );
 
 export const createMatchingFail = createAction(
   '[Matching API] create matching failed',
-  props<{ error: any }>()
+  props<{ error: any }>(),
 );
 
 export const createTransaction = createAction(
   '[CashBook API] create CashBook Transaction',
-  props<{ cashBookTransaction: any, cashBookId: number }>()
+  props<{ cashBookTransaction: any; cashBookId: number }>(),
 );
 
 export const createTransactionSuccess = createAction(
   '[CashBook API] create CashBook Transaction success',
-  props<{ cashBookTransactions: CashBookTransaction[] }>()
+  props<{ cashBookTransactions: CashBookTransaction[] }>(),
 );
 
 export const createTransactionFail = createAction(
   '[CashBook API] create CashBook Transaction fail',
-  props<{ error: any }>()
+  props<{ error: any }>(),
 );
 
 export const loadCashBookTransactions = createAction(
   '[CashBook API] fetch CashBook Transaction',
-  props<{ cashBookId: number }>()
+  props<{ cashBookId: number }>(),
 );
 
 export const loadCashBookTransactionsSuccess = createAction(
   '[CashBook API] fetch CashBook Transaction success',
-  props<{ cashBookTransactions: CashBookTransaction[] }>()
+  props<{ cashBookTransactions: CashBookTransaction[] }>(),
 );
 
 export const loadCashBookTransactionsFail = createAction(
   '[CashBook API] fetch CashBook Transaction fail',
-  props<{ error: any }>()
+  props<{ error: any }>(),
 );
 
 export const createPayment = createAction(
   '[Payments API] Create Payment',
-  props<{ finApiBankAccountId: number, payments: any[] }>()
+  props<{ finApiBankAccountId: number; payments: any[] }>(),
 );
 
 export const createPaymentFail = createAction(
   '[Payments API] Create Payment Fail',
-  props<{ error: any }>()
+  props<{ error: any }>(),
 );
 
-export const getPayments = createAction(
-  '[Payments API] Get Payments',
-);
+export const getPayments = createAction('[Payments API] Get Payments');
 
 export const getPaymentsSuccess = createAction(
   '[Payments API] Get Payments Success',
-  props<{ payments: any[] }>()
+  props<{ payments: any[] }>(),
 );
 
 export const getPaymentsFail = createAction(
   '[Payments API] Get Payments Fail',
-  props<{ error: any }>()
+  props<{ error: any }>(),
 );
 
 export const loadBankData = createAction(
   '[Pay InfoUnit page / Banks API] Load Bank Data',
-  props<{ id: number }>()
+  props<{ id: number }>(),
 );
 
 export const loadBankDataSuccess = createAction(
-  '[Pay InfoUnit page / Banks API] Load Bank Data Success'
+  '[Pay InfoUnit page / Banks API] Load Bank Data Success',
 );
 
 export const loadBankDataFail = createAction(
   '[Pay InfoUnit page / Banks API] Load Bank Data Fail',
-  props<{ error: any }>()
+  props<{ error: any }>(),
 );

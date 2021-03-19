@@ -1,16 +1,17 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {CostCenter} from '@app/core/models';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { CostCenter } from '@app/core/models';
 
 @Component({
   selector: 'do-upsert-cost-center',
   templateUrl: './upsert-cost-center.component.html',
-  styleUrls: ['./upsert-cost-center.component.scss']
+  styleUrls: ['./upsert-cost-center.component.scss'],
 })
-export class UpsertCostCenterComponent implements OnInit {
-
+export class UpsertCostCenterComponent {
   isCostCenter1 = true; // used ngModel, because with formControl we can't set initial value for 'isCostCenter1'
+
   _costCenter: CostCenter;
+
   formGroup: FormGroup;
 
   @Input() set costCenter(costCenter: CostCenter) {
@@ -22,6 +23,7 @@ export class UpsertCostCenterComponent implements OnInit {
   }
 
   @Output() onUpsertCostCenter = new EventEmitter<CostCenter>();
+
   @Output() onResetForm = new EventEmitter();
 
   constructor(private fb: FormBuilder) {
@@ -32,9 +34,6 @@ export class UpsertCostCenterComponent implements OnInit {
     });
   }
 
-  ngOnInit() {
-  }
-
   upsertCostCenter() {
     const costCenter = this.getCostCenter();
     this.onUpsertCostCenter.emit(costCenter);
@@ -42,7 +41,7 @@ export class UpsertCostCenterComponent implements OnInit {
   }
 
   getCostCenter() {
-    const costCenter = {...this.formGroup.value};
+    const costCenter = { ...this.formGroup.value };
     costCenter.isCostCenter1 = this.isCostCenter1;
     return costCenter;
   }
@@ -52,5 +51,4 @@ export class UpsertCostCenterComponent implements OnInit {
     this.onResetForm.emit();
     this.isCostCenter1 = true;
   }
-
 }

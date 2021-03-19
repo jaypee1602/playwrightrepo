@@ -1,17 +1,16 @@
-import {ImportBankDialogComponent} from './import-bank-dialog.component';
-import {BankSearchSelectModule} from '@app/components/bank-search/bank-search-select.module';
-import {StoreModule} from '@ngrx/store';
+import { BankSearchSelectModule } from '@app/components/bank-search/bank-search-select.module';
+import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {MatDialogModule, MatDialogRef} from '@angular/material/dialog';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {By} from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { By } from '@angular/platform-browser';
 import { TranslateModule } from '@ngx-translate/core';
+import { ImportBankDialogComponent } from './import-bank-dialog.component';
 
 describe('ImportBankDialogComponent', () => {
-
   const dialogMock = {
-    close: () => { }
+    close: () => {},
   };
 
   const createComponent = createComponentFactory({
@@ -21,29 +20,31 @@ describe('ImportBankDialogComponent', () => {
       BrowserAnimationsModule,
       BankSearchSelectModule,
       MatDialogModule,
-      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      StoreModule.forRoot(fromStore.reducers, {
+        metaReducers: fromStore.metaReducers,
+      }),
       TranslateModule.forRoot(),
     ],
     providers: [
       {
         provide: MatDialogRef,
-        useValue: dialogMock
-      }
-    ]
+        useValue: dialogMock,
+      },
+    ],
   });
 
   let spectator: Spectator<ImportBankDialogComponent>;
 
-  beforeEach(() =>  spectator = createComponent());
+  beforeEach(() => (spectator = createComponent()));
 
   it('should create', () => {
-    const component = spectator.component;
+    const { component } = spectator;
     expect(component).toBeTruthy();
   });
 
   xit('should emit onImportBank event on click button', async () => {
-    const component = spectator.component;
-    const fixture = spectator.fixture;
+    const { component } = spectator;
+    const { fixture } = spectator;
 
     component.selectedBankId = 1;
     spyOn(component.onImportBank, 'emit');

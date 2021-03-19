@@ -1,17 +1,24 @@
-import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {MatSort} from '@angular/material/sort';
-import {MatTableDataSource} from '@angular/material/table';
-import {Partner} from '@app/core/models';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  ViewChild,
+} from '@angular/core';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
+import { Partner } from '@app/core/models';
 
 @Component({
   selector: 'do-partners-grid',
   templateUrl: './partners-grid.component.html',
-  styleUrls: ['./partners-grid.component.scss']
+  styleUrls: ['./partners-grid.component.scss'],
 })
-export class PartnersGridComponent implements OnInit {
-
+export class PartnersGridComponent {
   dataSource: any;
+
   displayedColumns = ['company', 'name', 'email', 'editColumn', 'deleteColumn'];
+
   selectedRowIndex = -1;
 
   @Input() set partners(partners) {
@@ -25,14 +32,10 @@ export class PartnersGridComponent implements OnInit {
   }
 
   @Output() onSelectPartnerForEdit = new EventEmitter<Partner>();
+
   @Output() onDeletePartner = new EventEmitter<Partner>();
-  @ViewChild(MatSort, {static: true}) sort: MatSort;
 
-  constructor() {
-  }
-
-  ngOnInit() {
-  }
+  @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
@@ -47,5 +50,4 @@ export class PartnersGridComponent implements OnInit {
   deletePartner(partner) {
     this.onDeletePartner.emit(partner);
   }
-
 }

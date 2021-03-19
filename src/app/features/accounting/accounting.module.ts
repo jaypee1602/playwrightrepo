@@ -1,10 +1,10 @@
-import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
-import {JournalEntriesExportModule} from './journal-entries-export/journal-entries-export.module';
-import {AccountingRoutingModule} from './accounting-routing.module';
-import {ManualBookingModule} from './manualBooking/manualBooking.module';
-import {BuhaReviewModule} from './buha-review/buha-review.module';
-import {BookingsReviewModule} from './bookings-review/bookings-review.module';
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { JournalEntriesExportModule } from './journal-entries-export/journal-entries-export.module';
+import { AccountingRoutingModule } from './accounting-routing.module';
+import { ManualBookingModule } from './manualBooking/manualBooking.module';
+import { BuhaReviewModule } from './buha-review/buha-review.module';
+import { BookingsReviewModule } from './bookings-review/bookings-review.module';
 
 @NgModule({
   declarations: [],
@@ -14,8 +14,7 @@ import {BookingsReviewModule} from './bookings-review/bookings-review.module';
     ManualBookingModule,
     BuhaReviewModule,
     BookingsReviewModule,
-    JournalEntriesExportModule
-  ]
+    JournalEntriesExportModule,
+  ],
 })
-export class AccountingModule {
-}
+export class AccountingModule {}

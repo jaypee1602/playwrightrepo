@@ -1,17 +1,15 @@
-import {TestBed} from '@angular/core/testing';
-import {provideMockActions} from '@ngrx/effects/testing';
-import {Observable} from 'rxjs';
-import {AuthEffects} from './auth.effects';
-import {provideMockStore} from '@ngrx/store/testing';
-import {HttpClientModule} from '@angular/common/http';
-import {AuthService} from '@app/core/services/auth.service';
-
+import { TestBed } from '@angular/core/testing';
+import { provideMockActions } from '@ngrx/effects/testing';
+import { Observable } from 'rxjs';
+import { provideMockStore } from '@ngrx/store/testing';
+import { HttpClientModule } from '@angular/common/http';
+import { AuthService } from '@app/core/services/auth.service';
+import { AuthEffects } from './auth.effects';
 
 describe('AuthEffects', () => {
   let authService: AuthService;
   let effects: AuthEffects;
   let actions$: Observable<any>;
-
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -20,15 +18,13 @@ describe('AuthEffects', () => {
         {
           provide: AuthService,
           useValue: {
-            logout: jest.fn()
+            logout: jest.fn(),
           },
         },
         provideMockActions(() => actions$),
-        provideMockStore()
+        provideMockStore(),
       ],
-      imports: [
-        HttpClientModule
-      ]
+      imports: [HttpClientModule],
     });
 
     authService = TestBed.inject(AuthService);

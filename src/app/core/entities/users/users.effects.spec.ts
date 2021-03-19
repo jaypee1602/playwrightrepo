@@ -1,9 +1,16 @@
-import {TestBed} from '@angular/core/testing';
-import {provideMockActions} from '@ngrx/effects/testing';
-import {cold, hot} from 'jest-marbles';
-import {Observable} from 'rxjs';
-import {UsersEffects} from '@app/core/entities/users/users.effects';
-import {ApiService} from '@app/core/services';
+import { TestBed } from '@angular/core/testing';
+import { provideMockActions } from '@ngrx/effects/testing';
+import { cold, hot } from 'jest-marbles';
+import { Observable } from 'rxjs';
+import { UsersEffects } from '@app/core/entities/users/users.effects';
+import { ApiService } from '@app/core/services';
+import {
+  User,
+  generateMockUsers,
+  generateMockUser,
+} from '@app/core/models/user.model';
+import { StoreModule } from '@ngrx/store';
+import * as fromStore from '@app/core/store';
 import {
   UsersLoad,
   UsersLoadSuccess,
@@ -15,10 +22,6 @@ import {
   DeleteUserSuccess,
   DeleteUserFail,
 } from './users.actions';
-import {User, generateMockUsers, generateMockUser} from '@app/core/models/user.model';
-import {StoreModule} from '@ngrx/store';
-import * as fromStore from '@app/core/store';
-
 
 describe('UsersEffects', () => {
   let apiService: ApiService;
@@ -42,8 +45,10 @@ describe('UsersEffects', () => {
         provideMockActions(() => actions$),
       ],
       imports: [
-        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
-      ]
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+      ],
     });
 
     apiService = TestBed.inject(ApiService);
@@ -54,11 +59,11 @@ describe('UsersEffects', () => {
     it('should return an UsersLoadSuccess action, with users, on success', () => {
       const users: User[] = generateMockUsers();
       const action = UsersLoad();
-      const outcome = UsersLoadSuccess({users});
+      const outcome = UsersLoadSuccess({ users });
 
-      actions$ = hot('-a', {a: action});
-      const response = cold('-a|', {a: users});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a', { a: action });
+      const response = cold('-a|', { a: users });
+      const expected = cold('--b', { b: outcome });
       apiService.getAllUsers = jest.fn(() => response);
 
       expect(effects.loadUsers$).toBeObservable(expected);
@@ -66,11 +71,11 @@ describe('UsersEffects', () => {
 
     it('should return an UsersLoadFail action, with an error, on failure', () => {
       const action = UsersLoad();
-      const outcome = UsersLoadFail({error});
+      const outcome = UsersLoadFail({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--(b|)', {b: outcome});
+      const expected = cold('--(b|)', { b: outcome });
       apiService.getAllUsers = jest.fn(() => response);
 
       expect(effects.loadUsers$).toBeObservable(expected);
@@ -80,12 +85,12 @@ describe('UsersEffects', () => {
   describe('upsertUser', () => {
     it('should return an UpsertUserSuccess action, with the user, on success', () => {
       const user: User = generateMockUser();
-      const action = UpsertUser({user});
-      const outcome = UpsertUserSuccess({user});
+      const action = UpsertUser({ user });
+      const outcome = UpsertUserSuccess({ user });
 
-      actions$ = hot('-a', {a: action});
-      const response = cold('-a|', {a: user});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a', { a: action });
+      const response = cold('-a|', { a: user });
+      const expected = cold('--b', { b: outcome });
       apiService.upsertUser = jest.fn(() => response);
 
       expect(effects.upsertUser$).toBeObservable(expected);
@@ -93,12 +98,12 @@ describe('UsersEffects', () => {
 
     it('should return an UsersLoadFail action, with an error, on failure', () => {
       const user: User = generateMockUser();
-      const action = UpsertUser({user});
-      const outcome = UpsertUserFail({error});
+      const action = UpsertUser({ user });
+      const outcome = UpsertUserFail({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--b', {b: outcome});
+      const expected = cold('--b', { b: outcome });
       apiService.upsertUser = jest.fn(() => response);
 
       expect(effects.upsertUser$).toBeObservable(expected);
@@ -108,12 +113,15 @@ describe('UsersEffects', () => {
   describe('deleteUser', () => {
     it('should return an DeleteUserSuccess action, with the id and message, on success', () => {
       const id = 1;
-      const action = DeleteUser({id});
-      const outcome = DeleteUserSuccess({id, successMessage: 'User removed successfully'});
+      const action = DeleteUser({ id });
+      const outcome = DeleteUserSuccess({
+        id,
+        successMessage: 'User removed successfully',
+      });
 
-      actions$ = hot('-a', {a: action});
-      const response = cold('-a|', {a: true});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a', { a: action });
+      const response = cold('-a|', { a: true });
+      const expected = cold('--b', { b: outcome });
       apiService.deleteUser = jest.fn(() => response);
 
       expect(effects.deleteUser$).toBeObservable(expected);
@@ -121,12 +129,12 @@ describe('UsersEffects', () => {
 
     it('should return an DeleteUserFail action, with an error, on failure', () => {
       const id = 1;
-      const action = DeleteUser({id});
-      const outcome = DeleteUserFail({error});
+      const action = DeleteUser({ id });
+      const outcome = DeleteUserFail({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--b', {b: outcome});
+      const expected = cold('--b', { b: outcome });
       apiService.deleteUser = jest.fn(() => response);
 
       expect(effects.deleteUser$).toBeObservable(expected);

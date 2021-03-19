@@ -1,25 +1,27 @@
 import { SharedTestModule } from '@app/shared/shared.module';
-import {FileUploadContainer} from './file-upload.container';
-import {MatDialogModule} from '@angular/material/dialog';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {StoreModule} from '@ngrx/store';
+import { MatDialogModule } from '@angular/material/dialog';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import {HttpClientModule} from '@angular/common/http';
+import { HttpClientModule } from '@angular/common/http';
+import { FileUploadContainer } from './file-upload.container';
 
 describe('FileUploadContainer', () => {
   const createComponent = createComponentFactory({
     component: FileUploadContainer,
     imports: [
-      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      StoreModule.forRoot(fromStore.reducers, {
+        metaReducers: fromStore.metaReducers,
+      }),
       SharedTestModule.forRoot(),
       MatDialogModule,
-      HttpClientModule
+      HttpClientModule,
     ],
   });
 
   let spectator: Spectator<FileUploadContainer>;
 
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => (spectator = createComponent()));
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();

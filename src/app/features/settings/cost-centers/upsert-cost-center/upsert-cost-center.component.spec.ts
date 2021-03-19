@@ -1,27 +1,26 @@
 import { SharedTestModule } from '@app/shared/shared.module';
-import {UpsertCostCenterComponent} from './upsert-cost-center.component';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { TranslateModule } from '@ngx-translate/core';
+import { UpsertCostCenterComponent } from './upsert-cost-center.component';
 
 describe('UpsertCostCenterComponent', () => {
-
   const createComponent = createComponentFactory({
     component: UpsertCostCenterComponent,
     declarations: [UpsertCostCenterComponent],
     imports: [
       BrowserAnimationsModule,
       SharedTestModule.forRoot(),
-      TranslateModule.forRoot()
-    ]
+      TranslateModule.forRoot(),
+    ],
   });
 
   let spectator: Spectator<UpsertCostCenterComponent>;
 
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => (spectator = createComponent()));
 
   it('should create', () => {
-    const component = spectator.component;
+    const { component } = spectator;
     expect(component).toBeTruthy();
   });
 });

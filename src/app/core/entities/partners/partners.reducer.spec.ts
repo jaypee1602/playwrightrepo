@@ -1,16 +1,15 @@
-import {PartnersReducer, initialState} from './partners.reducer';
-import {PartnersActions} from './partners.actions';
-import {generateMockPartner, generateMockPartners} from '@app/core/models';
+import { generateMockPartner, generateMockPartners } from '@app/core/models';
+import { PartnersReducer, initialState } from './partners.reducer';
+import { PartnersActions } from './partners.actions';
 
 describe('Partners Reducer', () => {
-
   const partners = generateMockPartners() as any;
   const partner = generateMockPartner() as any;
   const updatedPartner = {
     ...partner,
-    name: 'name'
+    name: 'name',
   } as any;
-  const id = partner.id;
+  const { id } = partner;
   const error = new Error();
 
   describe('unknown action', () => {
@@ -30,14 +29,14 @@ describe('Partners Reducer', () => {
 
       expect(result).toEqual({
         ...initialState,
-        isLoading: true
+        isLoading: true,
       });
     });
   });
 
   describe('[Partners API] Loaded Partners Successfully', () => {
     it('should load partners to state', () => {
-      const action = PartnersActions.PartnersLoadSuccess({partners});
+      const action = PartnersActions.PartnersLoadSuccess({ partners });
       const result = PartnersReducer(initialState, action);
 
       expect(result).toEqual({
@@ -45,39 +44,44 @@ describe('Partners Reducer', () => {
         entities: partners.reduce(
           (entityMap, item) => ({
             ...entityMap,
-            [item.id]: item
+            [item.id]: item,
           }),
-          {}
+          {},
         ),
-        ids: partners.map(item => item.id),
-        isLoading: false
+        ids: partners.map((item) => item.id),
+        isLoading: false,
       });
     });
   });
 
   describe('[Partners API] Loaded Partners Failed', () => {
     it('should toggle isLoading in state on error', () => {
-      const action = PartnersActions.PartnersLoadFail({error});
+      const action = PartnersActions.PartnersLoadFail({ error });
       const result = PartnersReducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        isLoading: false
+        isLoading: false,
       });
     });
   });
 
   describe('[Partners API] Create/Update Partner Successfully', () => {
     it('should update partner in state', () => {
-      const action = PartnersActions.UpsertPartnerSuccess({partner: updatedPartner});
+      const action = PartnersActions.UpsertPartnerSuccess({
+        partner: updatedPartner,
+      });
 
-      const state = PartnersReducer(initialState, PartnersActions.UpsertPartnerSuccess({partner}));
+      const state = PartnersReducer(
+        initialState,
+        PartnersActions.UpsertPartnerSuccess({ partner }),
+      );
       expect(state).toEqual({
         ...initialState,
         entities: {
-          [partner.id]: partner
+          [partner.id]: partner,
         },
-        ids: [partner.id]
+        ids: [partner.id],
       });
 
       const result = PartnersReducer(state, action);
@@ -85,31 +89,37 @@ describe('Partners Reducer', () => {
         ...state,
         entities: {
           ...state.entities,
-          [updatedPartner.id]: updatedPartner
+          [updatedPartner.id]: updatedPartner,
         },
-        ids: [...state.ids]
+        ids: [...state.ids],
       });
     });
   });
 
   describe('[Partners API] Deleted Successfully', () => {
     it('should remove partner from state', () => {
-      const action = PartnersActions.DeletePartnerSuccess({id, successMessage: 'Partner removed successfully'});
+      const action = PartnersActions.DeletePartnerSuccess({
+        id,
+        successMessage: 'Partner removed successfully',
+      });
 
-      const state = PartnersReducer(initialState, PartnersActions.UpsertPartnerSuccess({partner}));
+      const state = PartnersReducer(
+        initialState,
+        PartnersActions.UpsertPartnerSuccess({ partner }),
+      );
       expect(state).toEqual({
         ...initialState,
         entities: {
-          [partner.id]: partner
+          [partner.id]: partner,
         },
-        ids: [partner.id]
+        ids: [partner.id],
       });
 
       const result = PartnersReducer(state, action);
       expect(result).toEqual({
         ...initialState,
         entities: {},
-        ids: []
+        ids: [],
       });
     });
   });

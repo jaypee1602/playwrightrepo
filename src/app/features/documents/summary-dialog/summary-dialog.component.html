@@ -4,95 +4,196 @@
 <div mat-dialog-content class="text-left">
   <h5 translate>views.dashBoard.preRegistration</h5>
   <div class="summary">
-    <div *ngIf="infoUnit?.refObjectId" class="summary-item"
-      matTooltip="{{('basicEntities.referenceObject' | translate)}}"
+    <div
+      *ngIf="infoUnit?.refObjectId"
+      class="summary-item"
+      matTooltip="{{ 'basicEntities.referenceObject' | translate }}"
     >
-      <mat-icon>account_tree</mat-icon>{{infoUnit?.refObjectId | refObjectName | async}}
+      <mat-icon>account_tree</mat-icon
+      >{{ infoUnit?.refObjectId | refObjectName | async }}
     </div>
-    <div *ngIf="infoUnit?.costCenter1Id" class="summary-item"
-      matTooltip="{{('journalEntry.cost1' | translate)}}"
+    <div
+      *ngIf="infoUnit?.costCenter1Id"
+      class="summary-item"
+      matTooltip="{{ 'journalEntry.cost1' | translate }}"
     >
-      <mat-icon>monetization_on</mat-icon>{{infoUnit?.costCenter1Id | costCenterName: (costCenters1$ | async)}}
+      <mat-icon>monetization_on</mat-icon
+      >{{
+        infoUnit?.costCenter1Id
+          | costCenterName: (costCenters1$ | async)
+      }}
     </div>
-    <div *ngIf="infoUnit?.costCenter2Id" class="summary-item"
-      matTooltip="{{('journalEntry.cost2' | translate)}}"
+    <div
+      *ngIf="infoUnit?.costCenter2Id"
+      class="summary-item"
+      matTooltip="{{ 'journalEntry.cost2' | translate }}"
     >
-      <mat-icon>monetization_on</mat-icon>{{infoUnit?.costCenter2Id | costCenterName: (costCenters2$ | async)}}
+      <mat-icon>monetization_on</mat-icon
+      >{{
+        infoUnit?.costCenter2Id
+          | costCenterName: (costCenters2$ | async)
+      }}
     </div>
 
-    <div *ngIf="infoUnit?.category" class="summary-item"
-      matTooltip="{{('basicEntities.category' | translate)}}"
+    <div
+      *ngIf="infoUnit?.category"
+      class="summary-item"
+      matTooltip="{{ 'basicEntities.category' | translate }}"
     >
-      <mat-icon>category</mat-icon>{{infoUnit?.category | categoryName}}
+      <mat-icon>category</mat-icon
+      >{{ infoUnit?.category | categoryName }}
     </div>
-    <div class="summary-item" matTooltip="{{('labels.Paid' | translate)}}">
+    <div
+      class="summary-item"
+      matTooltip="{{ 'labels.Paid' | translate }}"
+    >
       <mat-icon>money</mat-icon>
-      {{infoUnit?.paid ? ('labels.paidSummary' | translate) : infoUnit?.status >= status.PAID ? ('labels.notPaidMore600Status' | translate) : ('labels.notPaid' | translate)}}
+      {{
+        infoUnit?.paid
+          ? ('labels.paidSummary' | translate)
+          : infoUnit?.status >= status.PAID
+          ? ('labels.notPaidMore600Status' | translate)
+          : ('labels.notPaid' | translate)
+      }}
     </div>
   </div>
 
-  <h5 *ngIf="partner?.company">{{infoUnit?.category | partnerPanelName}}</h5>
+  <h5 *ngIf="partner?.company">
+    {{ infoUnit?.category | partnerPanelName }}
+  </h5>
   <div class="summary">
-    <div *ngIf="partner?.company" class="summary-item" matTooltip="{{('views.partner.company' | translate)}}">
-      <mat-icon>apartment</mat-icon>{{partner?.company}}
+    <div
+      *ngIf="partner?.company"
+      class="summary-item"
+      matTooltip="{{ 'views.partner.company' | translate }}"
+    >
+      <mat-icon>apartment</mat-icon>{{ partner?.company }}
     </div>
-    <div *ngIf="partner?.name" class="summary-item" matTooltip="{{('views.partner.name' | translate)}}">
-      <mat-icon>person</mat-icon>{{partner?.name}}
+    <div
+      *ngIf="partner?.name"
+      class="summary-item"
+      matTooltip="{{ 'views.partner.name' | translate }}"
+    >
+      <mat-icon>person</mat-icon>{{ partner?.name }}
     </div>
-    <div *ngIf="partner?.phone1" class="summary-item" matTooltip="{{('views.partner.phone' | translate)}}">
-      <mat-icon>phone</mat-icon>{{partner?.phone1}}
+    <div
+      *ngIf="partner?.phone1"
+      class="summary-item"
+      matTooltip="{{ 'views.partner.phone' | translate }}"
+    >
+      <mat-icon>phone</mat-icon>{{ partner?.phone1 }}
     </div>
-    <div *ngIf="partner?.email" class="summary-item" matTooltip="{{('views.partner.email' | translate)}}">
-      <mat-icon>email</mat-icon>{{partner?.email}}
+    <div
+      *ngIf="partner?.email"
+      class="summary-item"
+      matTooltip="{{ 'views.partner.email' | translate }}"
+    >
+      <mat-icon>email</mat-icon>{{ partner?.email }}
     </div>
   </div>
 
-  <h5 *ngIf="infoUnit?.accounting?.serviceDateStart || infoUnit?.accounting?.documentDate || journalEntries.length || infoUnit?.scheduledPayments.length" translate>views.dashBoard.detailsRecording</h5>
+  <h5
+    *ngIf="
+      infoUnit?.accounting?.serviceDateStart ||
+      infoUnit?.accounting?.documentDate ||
+      journalEntries.length ||
+      infoUnit?.scheduledPayments.length
+    "
+    translate
+  >
+    views.dashBoard.detailsRecording
+  </h5>
   <div class="summary">
-    <div *ngIf="infoUnit?.accounting?.documentDate" class="summary-item" matTooltip="{{('journalEntry.documentDate' | translate)}}">
-      <mat-icon>today</mat-icon>{{infoUnit?.accounting?.documentDate | date}}
+    <div
+      *ngIf="infoUnit?.accounting?.documentDate"
+      class="summary-item"
+      matTooltip="{{ 'journalEntry.documentDate' | translate }}"
+    >
+      <mat-icon>today</mat-icon
+      >{{ infoUnit?.accounting?.documentDate | date }}
     </div>
-    <div *ngIf="infoUnit?.accounting?.serviceDateStart" class="summary-item" matTooltip="{{('journalEntry.serviceDates' | translate)}}">
-      <mat-icon>date_range</mat-icon>{{infoUnit?.accounting?.serviceDateStart | date}}
+    <div
+      *ngIf="infoUnit?.accounting?.serviceDateStart"
+      class="summary-item"
+      matTooltip="{{ 'journalEntry.serviceDates' | translate }}"
+    >
+      <mat-icon>date_range</mat-icon
+      >{{ infoUnit?.accounting?.serviceDateStart | date }}
       <ng-container *ngIf="infoUnit?.accounting?.serviceDateEnd">
-        &mdash; {{infoUnit?.accounting?.serviceDateEnd | date}}
+        &mdash; {{ infoUnit?.accounting?.serviceDateEnd | date }}
       </ng-container>
     </div>
-    <div *ngIf="infoUnit?.invoiceNumber" class="summary-item" matTooltip="{{('journalEntry.invoiceNumber' | translate)}}">
-      <mat-icon>looks_one</mat-icon>{{infoUnit?.invoiceNumber}}
+    <div
+      *ngIf="infoUnit?.invoiceNumber"
+      class="summary-item"
+      matTooltip="{{ 'journalEntry.invoiceNumber' | translate }}"
+    >
+      <mat-icon>looks_one</mat-icon>{{ infoUnit?.invoiceNumber }}
     </div>
-    <div *ngIf="journalEntries.length" class="summary-item wide" matTooltip="Positions">
+    <div
+      *ngIf="journalEntries.length"
+      class="summary-item wide"
+      matTooltip="Positions"
+    >
       <mat-icon>format_list_numbered</mat-icon>
       <div class="positions-holder">
         <div *ngFor="let position of journalEntries">
           <div class="position-item">
             <div *ngIf="position?.konto">
-              <span class="fake-label"><span translate>journalEntry.account</span></span>
-              - {{position?.konto | accountName}} / {{position?.konto}}
+              <span class="fake-label"
+                ><span translate>journalEntry.account</span></span
+              >
+              - {{ position?.konto | accountName }} /
+              {{ position?.konto }}
             </div>
             <div *ngIf="position?.netto">
-              <span class="fake-label"><span translate>journalEntry.Net</span> - </span>
-              <span class="no-wrap">{{position?.netto}} {{position?.currency}}</span>
+              <span class="fake-label"
+                ><span translate>journalEntry.Net</span> -
+              </span>
+              <span class="no-wrap"
+                >{{ position?.netto }} {{ position?.currency }}</span
+              >
             </div>
             <div *ngIf="position?.betrag">
-              <span class="fake-label"><span translate>journalEntry.amount</span> - </span>
-              <span class="no-wrap">{{position?.betrag}} {{position?.currency}}</span>
+              <span class="fake-label"
+                ><span translate>journalEntry.amount</span> -
+              </span>
+              <span class="no-wrap"
+                >{{ position?.betrag }} {{ position?.currency }}</span
+              >
             </div>
             <div *ngIf="position?.costCenter1Id">
-              <span class="fake-label"><span translate>journalEntry.cost1</span> - </span>
-              {{position?.costCenter1Id | costCenterName: (costCenters1$ | async)}}
+              <span class="fake-label"
+                ><span translate>journalEntry.cost1</span> -
+              </span>
+              {{
+                position?.costCenter1Id
+                  | costCenterName: (costCenters1$ | async)
+              }}
             </div>
             <div *ngIf="position?.costCenter2Id">
-              <span class="fake-label"><span translate>journalEntry.cost2</span> - </span>
-              {{position?.costCenter2Id | costCenterName: (costCenters2$ | async)}}
+              <span class="fake-label"
+                ><span translate>journalEntry.cost2</span> -
+              </span>
+              {{
+                position?.costCenter2Id
+                  | costCenterName: (costCenters2$ | async)
+              }}
             </div>
           </div>
         </div>
       </div>
     </div>
-    <div *ngIf="infoUnit?.scheduledPayments.length" class="summary-item" matTooltip="{{'infoUnit.scheduledPayment' | translate}}">
+    <div
+      *ngIf="infoUnit?.scheduledPayments.length"
+      class="summary-item"
+      matTooltip="{{ 'infoUnit.scheduledPayment' | translate }}"
+    >
       <mat-icon>access_alarm</mat-icon>
-      <do-schedule-grid viewMode="next-schedule" [scheduleItemsArray]="infoUnit.scheduledPayments"></do-schedule-grid>
+      <do-schedule-grid
+        viewMode="next-schedule"
+        [scheduleItemsArray]="infoUnit.scheduledPayments"
+      ></do-schedule-grid>
     </div>
   </div>
 </div>

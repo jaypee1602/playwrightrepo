@@ -1,16 +1,34 @@
-<div *ngIf="!(userSettingsIsLoading$ | async)" class="row full-height">
+<div
+  *ngIf="!(userSettingsIsLoading$ | async)"
+  class="row full-height"
+>
   <div class="col-sm-12 col-md-12 col-lg-12 column">
     <div class="column-head">
       <h4 translate>views.dashBoard.dashBoard</h4>
-      <do-button *ngIf="isEditMode && removedWidgets.length" color="none" type="add" (click)="addWidget()"></do-button>
-      <do-button *ngIf="!isEditMode" color="none" type="edit"
-                 (click)="isEditMode = !isEditMode"></do-button>
-      <do-button *ngIf="isEditMode" color="none" type="save" (click)="saveLayout()"></do-button>
+      <do-button
+        *ngIf="isEditMode && removedWidgets.length"
+        color="none"
+        type="add"
+        (click)="addWidget()"
+      ></do-button>
+      <do-button
+        *ngIf="!isEditMode"
+        color="none"
+        type="edit"
+        (click)="isEditMode = !isEditMode"
+      ></do-button>
+      <do-button
+        *ngIf="isEditMode"
+        color="none"
+        type="save"
+        (click)="saveLayout()"
+      ></do-button>
     </div>
-    <div class="row dropzone"
+    <div
+      class="row dropzone"
       [ngClass]="{
-        'row': true,
-        'dropzone': true,
+        row: true,
+        dropzone: true,
         'animation-ends': animationEnds
       }"
       dndDropzone
@@ -19,10 +37,10 @@
       dndEffectAllowed="copyMove"
       (dndDrop)="onDrop($event)"
     >
-    <div dndPlaceholderRef class="dnd-placeholder">
-    </div>
+      <div dndPlaceholderRef class="dnd-placeholder"></div>
 
-      <div *ngFor="let item of widgetsList; let i = index"
+      <div
+        *ngFor="let item of widgetsList; let i = index"
         dndEffectAllowed="move"
         [dndDraggable]="item"
         [dndDisableDragIf]="!isEditMode"
@@ -43,9 +61,21 @@
       >
         <do-widgets-selector [type]="item.type">
           <ng-container *ngIf="isEditMode">
-            <div class="resize-handle-left resize-handle" mwlResizeHandle [resizeEdges]="{left: true}"></div>
-            <div class="resize-handle-right resize-handle" mwlResizeHandle [resizeEdges]="{right: true}"></div>
-            <do-button type="star" class="remove-widget-button" (click)="onRemoveWidget(item.type)"></do-button>
+            <div
+              class="resize-handle-left resize-handle"
+              mwlResizeHandle
+              [resizeEdges]="{ left: true }"
+            ></div>
+            <div
+              class="resize-handle-right resize-handle"
+              mwlResizeHandle
+              [resizeEdges]="{ right: true }"
+            ></div>
+            <do-button
+              type="star"
+              class="remove-widget-button"
+              (click)="onRemoveWidget(item.type)"
+            ></do-button>
           </ng-container>
         </do-widgets-selector>
       </div>

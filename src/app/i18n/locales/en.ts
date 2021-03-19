@@ -35,7 +35,7 @@ export const en = {
     LEASING_CONTRACT: 'Leasingvertrag',
     LOAN_CONTRACT: 'Darlehensvertrag',
     OTHER_CONTRACT: 'Sonstiger Vertrag',
-    ALL_CATEGORIES_NAME: 'All documents'
+    ALL_CATEGORIES_NAME: 'All documents',
   },
   basicEntities: {
     refObject: 'Bezug',
@@ -211,13 +211,14 @@ export const en = {
       goTo: 'Please go to the',
       paymentMethodsPage: 'payment methods page',
       toImportBank: 'to import bank!',
-      bankAccountName: 'Kontenname'
+      bankAccountName: 'Kontenname',
     },
     payInfoUnit: {
       numbers: 'Zahlen',
       confirmingPapers: 'Belege',
       noPaymentAccounts: 'Please import bank to display payment accounts!',
-      noInfoUnitsWithRequiredStatus: 'No information units with the required status',
+      noInfoUnitsWithRequiredStatus:
+        'No information units with the required status',
       bankAccountsList: 'Bankverbindungen',
     },
     payment: {
@@ -305,12 +306,13 @@ export const en = {
       firstExecutionDate: 'Erste Fälligkeit',
       secondExecutionDate: 'Zweite Fälligkeit',
       lastExecutionDate: 'Letzte Fälligkeit',
-      addSchedule: 'Add Scheduled Payment'
+      addSchedule: 'Add Scheduled Payment',
     },
     notifications: {
       infoUnitSaveSuccess: 'Information units are saved successfully',
       infoUnitDeleteSuccess: 'Information unit deleted successfully',
-      infoUnitStatusBumped: 'Congratulations, you have ended your job with Info Unit',
+      infoUnitStatusBumped:
+        'Congratulations, you have ended your job with Info Unit',
       journalEntryDeleteSuccess: 'Journal entry successfully removed',
       journalEntryDeleteFail: 'Journal entry remove failed',
       error: 'An error occurred',
@@ -324,9 +326,12 @@ export const en = {
       confirmContinue: 'Are you sure you want to continue?',
       deleteInfoUnits: 'Wollen Sie das Dokument wirklich löschen?',
       deleteJournalEntry: 'Wollen Sie die Buchung wirklich löschen?',
-      confirmMultipleInfoUnitsChange: 'Any changes will be applied to all selected infoUnits. Existing data will be overridden. Do you want to continue?',
-      confirmUnsavedInfoUnitChange: 'You have unsaved changes in active infoUnit. Do you want to continue and discard changes?',
-      confirmRefObjectChange: 'Rechnungspositionen müssen dadurch neu eingegeben werden. Trotzdem fortfahren?',
+      confirmMultipleInfoUnitsChange:
+        'Any changes will be applied to all selected infoUnits. Existing data will be overridden. Do you want to continue?',
+      confirmUnsavedInfoUnitChange:
+        'You have unsaved changes in active infoUnit. Do you want to continue and discard changes?',
+      confirmRefObjectChange:
+        'Rechnungspositionen müssen dadurch neu eingegeben werden. Trotzdem fortfahren?',
       deleteCostCenter: 'Wollen Sie den Kostenstelle wirklich löschen?',
       deletePartner: 'Wollen Sie den Vertragspartner wirklich löschen?',
       deleteRefObject: 'Wollen Sie das Bezugsobjekte wirklich löschen?',
@@ -342,7 +347,8 @@ export const en = {
       dateLabel: 'Date',
       exportedMonth: 'Exported month',
       created: 'Created',
-      exportButtonTooltipText: 'Please provide client and consultant numbers to the selected reference object',
+      exportButtonTooltipText:
+        'Please provide client and consultant numbers to the selected reference object',
     },
     partner: {
       addIban: 'Add IBAN',
@@ -450,11 +456,11 @@ export const en = {
   tasksNotifications: {
     assignRefObject: {
       title: 'Bank accounts assigning',
-      text: 'Please assign reference object to bank account!'
+      text: 'Please assign reference object to bank account!',
     },
     refObjectMissingFields: {
       title: 'Reference object fields missing',
-      text: 'Please fill consultant and client numbers!'
-    }
-  }
+      text: 'Please fill consultant and client numbers!',
+    },
+  },
 };

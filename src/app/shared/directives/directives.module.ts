@@ -11,7 +11,7 @@ const DIRECTIVES_TO_EXPORT = [
   MaskDateDirective,
   AppDragDropDirective,
   CommaToDecimalDirective,
-  ClickOutsideDirective
+  ClickOutsideDirective,
 ];
 
 @NgModule({

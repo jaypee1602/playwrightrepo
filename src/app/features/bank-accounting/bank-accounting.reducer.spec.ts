@@ -1,18 +1,16 @@
-import {reducer, initialState} from './bank-accounting.reducer';
+import { reducer, initialState } from './bank-accounting.reducer';
 import {
   createTransactionSuccess,
   loadCashBookTransactions,
   loadCashBookTransactionsSuccess,
-  loadCashBookTransactionsFail
+  loadCashBookTransactionsFail,
 } from './bank-accounting.actions';
 
-
 describe('bankAccountingReducer Reducer', () => {
-
   const cashBookTransaction = {
     bookingText: 'text',
     amount: 100,
-    valueDate: '2018-01-02'
+    valueDate: '2018-01-02',
   };
   const error = new Error();
 
@@ -28,50 +26,56 @@ describe('bankAccountingReducer Reducer', () => {
 
   describe('[CashBook API] create CashBook Transaction success', () => {
     it('should toggle isLoadingTransactions in state, add cashBookTransactions to state', () => {
-      const action = createTransactionSuccess({cashBookTransactions: [cashBookTransaction]});;
+      const action = createTransactionSuccess({
+        cashBookTransactions: [cashBookTransaction],
+      });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        cashBookTransactions: initialState.cashBookTransactions.concat([cashBookTransaction]),
-        isLoadingTransactions: false
+        cashBookTransactions: initialState.cashBookTransactions.concat([
+          cashBookTransaction,
+        ]),
+        isLoadingTransactions: false,
       });
     });
   });
 
   describe('[CashBook API] fetch CashBook Transaction', () => {
     it('should toggle isLoadingTransactions in state', () => {
-      const action = loadCashBookTransactions({cashBookId: 1});
+      const action = loadCashBookTransactions({ cashBookId: 1 });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        isLoadingTransactions: true
+        isLoadingTransactions: true,
       });
     });
   });
 
   describe('[CashBook API] fetch CashBook Transaction success', () => {
     it('should toggle isLoadingTransactions in state, add cashBookTransactions to state', () => {
-      const action = loadCashBookTransactionsSuccess({cashBookTransactions: [cashBookTransaction]});
+      const action = loadCashBookTransactionsSuccess({
+        cashBookTransactions: [cashBookTransaction],
+      });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
         cashBookTransactions: [cashBookTransaction],
-        isLoadingTransactions: false
+        isLoadingTransactions: false,
       });
     });
   });
 
   describe('[CashBook API] fetch CashBook Transaction fail', () => {
     it('should toggle isLoadingTransactions in state on error', () => {
-      const action = loadCashBookTransactionsFail({error});
+      const action = loadCashBookTransactionsFail({ error });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        isLoadingTransactions: false
+        isLoadingTransactions: false,
       });
     });
   });

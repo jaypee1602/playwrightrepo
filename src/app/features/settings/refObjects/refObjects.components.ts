@@ -1,45 +1,64 @@
-import {TranslateService} from '@ngx-translate/core';
-import {Component, OnInit} from '@angular/core';
-import {BehaviorSubject, Observable} from 'rxjs';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
-import {NodeTypeIds, RefObject, User, UserRights} from '@app/core/models';
-import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import {ApiService, UserService, RefObjectService} from '@app/core/services';
-import {FormArray, FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {getUserRights} from '@app/core/store/user';
+import { TranslateService } from '@ngx-translate/core';
+import { Component, OnInit } from '@angular/core';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
+import { NodeTypeIds, RefObject, User, UserRights } from '@app/core/models';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { ApiService, UserService, RefObjectService } from '@app/core/services';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { getUserRights } from '@app/core/store/user';
 import * as UserActions from '@app/core/store/user/user.actions';
 import Debounce from 'debounce-decorator';
-import {distinctUntilChanged} from 'rxjs/operators';
-import {UntilDestroy, untilDestroyed} from '@ngneat/until-destroy';
-import {CLIENT_NUMBER_PATTERN, CONSULTANT_NUMBER_PATTERN} from '@app/constants';
+import { distinctUntilChanged } from 'rxjs/operators';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import {
+  CLIENT_NUMBER_PATTERN,
+  CONSULTANT_NUMBER_PATTERN,
+} from '@app/constants';
 
 @UntilDestroy()
 @Component({
   selector: 'do-ref-objects',
   templateUrl: './refObjects.component.html',
-  styleUrls: ['./refObjects.component.scss']
+  styleUrls: ['./refObjects.component.scss'],
 })
 export class RefObjectsComponent implements OnInit {
-
   isLoading$: Observable<boolean>;
+
   chartData: any;
 
   formGroup: FormGroup;
+
   nodeTypeIds = NodeTypeIds;
+
   initForm$ = new BehaviorSubject<any>({});
+
   isAction = false;
+
   isAddBtnDisabled = false;
 
   refObjectTypes = [
-    {label: this.translateService.instant('views.refObject.enterprise'), id: NodeTypeIds.RefEnterprise},
-    {label: this.translateService.instant('views.refObject.person'), id: NodeTypeIds.RefPerson},
-    {label: this.translateService.instant('views.refObject.estate'), id: NodeTypeIds.RefEstate}
+    {
+      label: this.translateService.instant('views.refObject.enterprise'),
+      id: NodeTypeIds.RefEnterprise,
+    },
+    {
+      label: this.translateService.instant('views.refObject.person'),
+      id: NodeTypeIds.RefPerson,
+    },
+    {
+      label: this.translateService.instant('views.refObject.estate'),
+      id: NodeTypeIds.RefEstate,
+    },
   ];
 
   refObjects: RefObject[];
+
   refObjectsForSave: RefObject[] = [];
+
   myUser: User;
+
   userRights: UserRights;
 
   constructor(
@@ -51,27 +70,24 @@ export class RefObjectsComponent implements OnInit {
     private translateService: TranslateService,
     private readonly userService: UserService,
   ) {
-
     this.formGroup = this.fb.group({
-      refObjects: this.fb.array([])
+      refObjects: this.fb.array([]),
     });
 
     this.isLoading$ = this.refObjectService.isLoading$;
     this.userService.myUser$
       .pipe(untilDestroyed(this))
-      .subscribe(user => this.myUser = user);
+      .subscribe((user) => (this.myUser = user));
 
-    this.store.select(getUserRights)
+    this.store
+      .select(getUserRights)
       .pipe(untilDestroyed(this))
-      .subscribe(userRights => this.userRights = userRights);
+      .subscribe((userRights) => (this.userRights = userRights));
 
     // compare with distinctUntilChanged to avoid multiple calls (because of bookingAccounts adding to refObjects)
     this.refObjectService.refObjects$
-      .pipe(
-        untilDestroyed(this),
-        distinctUntilChanged(this.compareChanges)
-      )
-      .subscribe(refObjects => {
+      .pipe(untilDestroyed(this), distinctUntilChanged(this.compareChanges))
+      .subscribe((refObjects) => {
         this.refObjects = refObjects;
         this.getPermissions(refObjects);
         this.showGraph();
@@ -80,9 +96,7 @@ export class RefObjectsComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.formGroup.valueChanges
-    .pipe(untilDestroyed(this))
-    .subscribe(() => {
+    this.formGroup.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       if (this.formGroup.dirty) {
         this.getFormsDiff(this.formGroup.getRawValue());
       }
@@ -99,7 +113,7 @@ export class RefObjectsComponent implements OnInit {
 
   compareChanges(prev: RefObject[], curr: RefObject[]) {
     // compare for changes only fields which we can change on current page
-    const newPrev = prev.map(item => ({
+    const newPrev = prev.map((item) => ({
       firstName: item.firstName,
       lastName: item.lastName,
       name: item.name,
@@ -108,7 +122,7 @@ export class RefObjectsComponent implements OnInit {
       consultantNumber: item.consultantNumber,
       clientNumber: item.clientNumber,
     }));
-    const currNew = curr.map(item => ({
+    const currNew = curr.map((item) => ({
       firstName: item.firstName,
       lastName: item.lastName,
       name: item.name,
@@ -123,13 +137,14 @@ export class RefObjectsComponent implements OnInit {
   @Debounce(5)
   getFormsDiff(value) {
     const currFormRefObjects = value.refObjects || [];
-    const initFormRefObjects = this.initForm$.getValue().refObjects && this.initForm$.getValue().refObjects.length ?
-      this.initForm$.getValue().refObjects : [];
+    const initFormRefObjects =
+      this.initForm$.getValue().refObjects &&
+      this.initForm$.getValue().refObjects.length
+        ? this.initForm$.getValue().refObjects
+        : [];
 
     this.refObjectsForSave = currFormRefObjects.filter((item, index) => {
-      if (JSON.stringify(item) !== JSON.stringify(initFormRefObjects[index])) {
-        return item;
-      }
+      return JSON.stringify(item) !== JSON.stringify(initFormRefObjects[index]);
     });
   }
 
@@ -149,11 +164,10 @@ export class RefObjectsComponent implements OnInit {
   }
 
   getInitRefObjectsList(id) {
-    if (this.refObjects) {
-      return this.refObjects
-        .filter(refObject => refObject.id !== id)
-        .filter(refObject => refObject.nodeType !== NodeTypeIds.RefEstate);
-    }
+    return this.refObjects?.filter(
+      (refObject) =>
+        refObject.id !== id && refObject.nodeType !== NodeTypeIds.RefEstate,
+    );
   }
 
   addRefObjectFormItem() {
@@ -179,7 +193,10 @@ export class RefObjectsComponent implements OnInit {
         id: item.id,
         nodeType: item.nodeType,
         // clear parentIds array when refObject has only refRoot parent
-        parentIds: item.parentIds.length === 1 && item.parentIds[0] === 1 ? [] : item.parentIds,
+        parentIds:
+          item.parentIds.length === 1 && item.parentIds[0] === 1
+            ? []
+            : item.parentIds,
         childrenIds: item.childrenIds,
         firstName: item.firstName,
         lastName: item.lastName,
@@ -195,13 +212,19 @@ export class RefObjectsComponent implements OnInit {
 
   setValidators(nodeType, index) {
     if (nodeType === NodeTypeIds.RefPerson) {
-      this.getRefObjectGroup(index).controls.firstName.setValidators([Validators.required]);
-      this.getRefObjectGroup(index).controls.lastName.setValidators([Validators.required]);
+      this.getRefObjectGroup(index).controls.firstName.setValidators([
+        Validators.required,
+      ]);
+      this.getRefObjectGroup(index).controls.lastName.setValidators([
+        Validators.required,
+      ]);
       this.getRefObjectGroup(index).controls.name.clearValidators();
     } else {
       this.getRefObjectGroup(index).controls.firstName.clearValidators();
       this.getRefObjectGroup(index).controls.lastName.clearValidators();
-      this.getRefObjectGroup(index).controls.name.setValidators([Validators.required]);
+      this.getRefObjectGroup(index).controls.name.setValidators([
+        Validators.required,
+      ]);
     }
     this.getRefObjectGroup(index).controls.firstName.updateValueAndValidity();
     this.getRefObjectGroup(index).controls.lastName.updateValueAndValidity();
@@ -211,22 +234,30 @@ export class RefObjectsComponent implements OnInit {
   saveRefObjects() {
     this.isAction = true;
     // delete 'bookingIds' property to avoid api error 'Invalid request body. Either empty or erroneous json.'
-    this.refObjectsForSave.forEach(item => delete item.bookingIds);
+    this.refObjectsForSave = this.refObjectsForSave.map((item) => {
+      const newItem = { ...item };
+      delete newItem.bookingIds;
+      return newItem;
+    });
 
     this.addMissedChildrenIds();
 
-    this.apiService.saveBatchRefObjects(this.refObjectsForSave)
+    this.apiService
+      .saveBatchRefObjects(this.refObjectsForSave)
       .pipe(untilDestroyed(this))
-      .subscribe(refObjects => {
-        this.isAction = false;
-        this.isAddBtnDisabled = false;
-        if (refObjects) {
-          this.refObjectService.reload();
-        }
-      }, () => {
-        this.isAction = false;
-        this.isAddBtnDisabled = false;
-      });
+      .subscribe(
+        (refObjects) => {
+          this.isAction = false;
+          this.isAddBtnDisabled = false;
+          if (refObjects) {
+            this.refObjectService.reload();
+          }
+        },
+        () => {
+          this.isAction = false;
+          this.isAddBtnDisabled = false;
+        },
+      );
   }
 
   /**
@@ -235,16 +266,17 @@ export class RefObjectsComponent implements OnInit {
    * This method solves the gap and adds missed ids to {@link RefObject.childrenIds} array.
    */
   private addMissedChildrenIds(): void {
-    this.refObjectsForSave.forEach(refObject => {
-      refObject.childrenIds = this.refObjectsForSave
-        .filter(ref => ref.parentIds.includes(refObject.id))
-        .map(ref => ref.id);
+    this.refObjectsForSave = this.refObjectsForSave.map((refObject) => {
+      const childrenIds = this.refObjectsForSave
+        .filter((ref) => ref.parentIds.includes(refObject.id))
+        .map((ref) => ref.id);
+      return { ...refObject, childrenIds };
     });
   }
 
   getPermissions(refObjects) {
     if (refObjects && refObjects.length && this.userRights) {
-      this.store.dispatch(UserActions.UserRightsLoad({user: this.myUser}));
+      this.store.dispatch(UserActions.UserRightsLoad({ user: this.myUser }));
     }
   }
 
@@ -261,7 +293,7 @@ export class RefObjectsComponent implements OnInit {
     this.confirmDialogService
       .open('views.dialogues.deleteRefObject')
       .pipe(untilDestroyed(this))
-      .subscribe(result => {
+      .subscribe((result) => {
         if (result) {
           this.refObjectService.deleteRefObject(refObject.id);
         }
@@ -281,25 +313,27 @@ export class RefObjectsComponent implements OnInit {
 
     this.chartData = {
       nodes,
-      links
+      links,
     };
   }
 
   getLinks(refObject) {
-    return refObject.childrenIds.map(item => (
-      {
-        id: 'id' + refObject.id + item,
-        source: '' + refObject.id,
-        target: '' + item,
-      }
-    ));
+    return refObject.childrenIds.map((item) => ({
+      id: `id${refObject.id}${item}`,
+      source: `${refObject.id}`,
+      target: `${item}`,
+    }));
   }
 
   getNodes(refObject) {
-    return ({
+    return {
       id: `${refObject.id}`,
-      label: refObject.name || `${refObject.firstName}${refObject.lastName ? ' ' + refObject.lastName : ''}`,
-      type: refObject.nodeType
-    });
+      label:
+        refObject.name ||
+        `${refObject.firstName}${
+          refObject.lastName ? ` ${refObject.lastName}` : ''
+        }`,
+      type: refObject.nodeType,
+    };
   }
 }

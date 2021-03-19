@@ -23,7 +23,7 @@ export interface PaymentAccount {
 
 export enum PaymentAccountType {
   BANK_ACCOUNT = 'BANK_ACCOUNT',
-  CASH_BOOK = 'CASH_BOOK'
+  CASH_BOOK = 'CASH_BOOK',
 }
 
 export enum AccountType {
@@ -32,7 +32,7 @@ export enum AccountType {
   GENERAL = 'GENERAL',
   CREDITOR = 'CREDITOR',
   DEBTOR = 'DEBTOR',
-  REF_OBJECT = 'REF_OBJECT'
+  REF_OBJECT = 'REF_OBJECT',
 }
 
 export enum PaymentAccountStatus {
@@ -78,7 +78,7 @@ export function generateMockPaymentAccounts(): PaymentAccount[] {
       availableFunds: 94.99,
       new: true,
       refObjectId: 1532,
-    }
+    },
   ];
 }
 

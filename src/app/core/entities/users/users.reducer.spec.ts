@@ -1,17 +1,21 @@
-import {UsersReducer, initialState} from './users.reducer';
-import {UsersActions} from './users.actions';
-import {User, generateMockUsers, generateMockUser, generateMockUsersRights} from '@app/core/models';
+import {
+  User,
+  generateMockUsers,
+  generateMockUser,
+  generateMockUsersRights,
+} from '@app/core/models';
+import { UsersReducer, initialState } from './users.reducer';
+import { UsersActions } from './users.actions';
 
 describe('Users Reducer', () => {
-
   const users = generateMockUsers();
   const usersRights = generateMockUsersRights();
   const user: User = generateMockUser();
   const updatedUser: User = {
     ...user,
-    username: 'username'
+    username: 'username',
   };
-  const id = user.id;
+  const { id } = user;
   const error = new Error();
 
   describe('unknown action', () => {
@@ -31,14 +35,14 @@ describe('Users Reducer', () => {
 
       expect(result).toEqual({
         ...initialState,
-        isLoading: true
+        isLoading: true,
       });
     });
   });
 
   describe('[Users API] Load Users Success', () => {
     it('should load users to state', () => {
-      const action = UsersActions.UsersLoadSuccess({users});
+      const action = UsersActions.UsersLoadSuccess({ users });
       const result = UsersReducer(initialState, action);
 
       expect(result).toEqual({
@@ -46,39 +50,42 @@ describe('Users Reducer', () => {
         entities: users.reduce(
           (entityMap, item) => ({
             ...entityMap,
-            [item.id]: item
+            [item.id]: item,
           }),
-          {}
+          {},
         ),
-        ids: users.map(item => item.id),
-        isLoading: false
+        ids: users.map((item) => item.id),
+        isLoading: false,
       });
     });
   });
 
   describe('[Users API] Load Users Fail', () => {
     it('should toggle isLoading in state on error', () => {
-      const action = UsersActions.UsersLoadFail({error});
+      const action = UsersActions.UsersLoadFail({ error });
       const result = UsersReducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        isLoading: false
+        isLoading: false,
       });
     });
   });
 
   describe('[Users API] Create/Update User Successfully', () => {
     it('should update user in state', () => {
-      const action = UsersActions.UpsertUserSuccess({user: updatedUser});
+      const action = UsersActions.UpsertUserSuccess({ user: updatedUser });
 
-      const state = UsersReducer(initialState, UsersActions.UpsertUserSuccess({user}));
+      const state = UsersReducer(
+        initialState,
+        UsersActions.UpsertUserSuccess({ user }),
+      );
       expect(state).toEqual({
         ...initialState,
         entities: {
-          [user.id]: user
+          [user.id]: user,
         },
-        ids: [user.id]
+        ids: [user.id],
       });
 
       const result = UsersReducer(state, action);
@@ -86,44 +93,52 @@ describe('Users Reducer', () => {
         ...state,
         entities: {
           ...state.entities,
-          [updatedUser.id]: updatedUser
+          [updatedUser.id]: updatedUser,
         },
-        ids: [...state.ids]
+        ids: [...state.ids],
       });
     });
   });
 
   describe('[Users API] Update User Rights Successfully', () => {
     it('should update users rights in state', () => {
-      const action = UsersActions.BatchUsersRightsUpdateSuccess({rightsForUsers: usersRights});
+      const action = UsersActions.BatchUsersRightsUpdateSuccess({
+        rightsForUsers: usersRights,
+      });
       const result = UsersReducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
         usersRights,
-        isRightsLoading: false
+        isRightsLoading: false,
       });
     });
   });
 
   describe('[Users API] Deleted Successfully', () => {
     it('should remove user from state', () => {
-      const action = UsersActions.DeleteUserSuccess({id, successMessage: 'User removed successfully'});
+      const action = UsersActions.DeleteUserSuccess({
+        id,
+        successMessage: 'User removed successfully',
+      });
 
-      const state = UsersReducer(initialState, UsersActions.UpsertUserSuccess({user}));
+      const state = UsersReducer(
+        initialState,
+        UsersActions.UpsertUserSuccess({ user }),
+      );
       expect(state).toEqual({
         ...initialState,
         entities: {
-          [user.id]: user
+          [user.id]: user,
         },
-        ids: [user.id]
+        ids: [user.id],
       });
 
       const result = UsersReducer(state, action);
       expect(result).toEqual({
         ...initialState,
         entities: {},
-        ids: []
+        ids: [],
       });
     });
   });
@@ -135,35 +150,36 @@ describe('Users Reducer', () => {
 
       expect(result).toEqual({
         ...initialState,
-        isRightsLoading: true
+        isRightsLoading: true,
       });
     });
   });
 
   describe('[My User API] Loaded Users Rights Successfully', () => {
     it('should load my user rights to state', () => {
-      const action = UsersActions.BatchUsersRightsLoadSuccess({rightsForUsers: usersRights});
+      const action = UsersActions.BatchUsersRightsLoadSuccess({
+        rightsForUsers: usersRights,
+      });
       const result = UsersReducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
         usersRights,
-        isRightsLoading: false
+        isRightsLoading: false,
       });
     });
   });
 
   describe('[My User API] Loaded Users Rights Failed', () => {
     it('should toggle isRightsLoading in state on error', () => {
-      const action = UsersActions.BatchUsersRightsLoadFail({error});
+      const action = UsersActions.BatchUsersRightsLoadFail({ error });
       const result = UsersReducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
         usersRights: [],
-        isRightsLoading: false
+        isRightsLoading: false,
       });
     });
   });
-
 });

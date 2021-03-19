@@ -1,14 +1,14 @@
-import {Component, Input, OnInit} from '@angular/core';
-import {MatTableDataSource} from '@angular/material/table';
+import { Component, Input } from '@angular/core';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'do-positions-grid',
   templateUrl: './positions-grid.component.html',
-  styleUrls: ['./positions-grid.component.scss']
+  styleUrls: ['./positions-grid.component.scss'],
 })
-export class PositionsGridComponent implements OnInit {
-
+export class PositionsGridComponent {
   dataSource: any;
+
   displayedColumns: string[];
 
   @Input() set positions(positions) {
@@ -19,9 +19,4 @@ export class PositionsGridComponent implements OnInit {
   }
 
   @Input() currency: string;
-
-  constructor() { }
-
-  ngOnInit() { }
-
 }

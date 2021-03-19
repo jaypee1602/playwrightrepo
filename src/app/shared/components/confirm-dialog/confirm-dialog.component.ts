@@ -1,10 +1,10 @@
-import {Component, Inject, OnInit} from '@angular/core';
-import {MAT_DIALOG_DATA} from '@angular/material/dialog';
-import {routesList} from '@app/constants';
+import { Component, Inject } from '@angular/core';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { routesList } from '@app/constants';
 
 declare interface DialogData {
   text: string;
-  linkObj: {linkText: string, linkParam: string, helpText: string};
+  linkObj: { linkText: string; linkParam: string; helpText: string };
   confirmButtonLabel?: string;
   cancelButtonLabel?: string;
   isInfoMode?: boolean;
@@ -12,26 +12,30 @@ declare interface DialogData {
 
 @Component({
   selector: 'do-confirm-dialog',
-  templateUrl: './confirm-dialog.component.html'
+  templateUrl: './confirm-dialog.component.html',
 })
-export class ConfirmDialogComponent implements OnInit {
-
+export class ConfirmDialogComponent {
   title = '';
-  linkObj = {linkText: '', linkParam: '', helpText: ''};
+
+  linkObj = { linkText: '', linkParam: '', helpText: '' };
+
   confirmButtonLabel = 'Bestätigen';
+
   cancelButtonLabel = 'Abbrechen';
+
   isInfoMode: boolean;
+
   routesList = routesList;
 
   constructor(@Inject(MAT_DIALOG_DATA) public dialogData: DialogData) {
     this.title = dialogData.text;
     this.linkObj = dialogData.linkObj;
     this.isInfoMode = dialogData.isInfoMode;
-    this.confirmButtonLabel = dialogData.confirmButtonLabel ? dialogData.confirmButtonLabel : this.confirmButtonLabel;
-    this.cancelButtonLabel = dialogData.cancelButtonLabel ? dialogData.cancelButtonLabel : this.cancelButtonLabel;
+    this.confirmButtonLabel = dialogData.confirmButtonLabel
+      ? dialogData.confirmButtonLabel
+      : this.confirmButtonLabel;
+    this.cancelButtonLabel = dialogData.cancelButtonLabel
+      ? dialogData.cancelButtonLabel
+      : this.cancelButtonLabel;
   }
-
-  ngOnInit() {
-  }
-
 }

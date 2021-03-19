@@ -1,15 +1,14 @@
-import {Component, Input, OnInit} from '@angular/core';
-import {FormArray, FormBuilder, FormControl, FormGroup} from '@angular/forms';
+import { Component, Input } from '@angular/core';
+import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
 @Component({
   selector: 'do-partner-fields',
   templateUrl: './partner-fields.component.html',
-  styleUrls: ['./partner-fields.component.scss']
+  styleUrls: ['./partner-fields.component.scss'],
 })
-export class PartnerFieldsComponent implements OnInit {
-
+export class PartnerFieldsComponent {
   _formGroup: FormGroup;
 
   @Input() isNameExist: boolean;
@@ -19,11 +18,7 @@ export class PartnerFieldsComponent implements OnInit {
     this.setPreferredIban(formGroup);
   }
 
-  constructor(private fb: FormBuilder) {
-  }
-
-  ngOnInit() {
-  }
+  constructor(private fb: FormBuilder) {}
 
   get formBankConnections() {
     return this._formGroup.get('bankConnections') as FormArray;
@@ -36,7 +31,7 @@ export class PartnerFieldsComponent implements OnInit {
   get bankConnectionFormItem() {
     return this.fb.group({
       iban: [null],
-      aliasName: [null]
+      aliasName: [null],
     });
   }
 
@@ -44,12 +39,12 @@ export class PartnerFieldsComponent implements OnInit {
     if (formGroup && formGroup.controls.bankConnections) {
       this.formBankConnections.valueChanges
         .pipe(untilDestroyed(this))
-        .subscribe(connections => {
+        .subscribe((connections) => {
           if (!this.checkConnections(connections)) {
             this.formPreferredIban.patchValue(null);
           }
           if (connections.length === 1) {
-            const iban = connections[0].iban;
+            const { iban } = connections[0];
             this.formPreferredIban.patchValue(iban);
           }
         });
@@ -57,12 +52,15 @@ export class PartnerFieldsComponent implements OnInit {
   }
 
   filterConnections(connections) {
-    return connections.filter(item => item.iban);
+    return connections.filter((item) => item.iban);
   }
 
   checkConnections(connections) {
-    return (this.filterConnections(connections).length > 1) ||
-      this.formPreferredIban.value && this.filterConnections(connections).length !== 1;
+    return (
+      this.filterConnections(connections).length > 1 ||
+      (this.formPreferredIban.value &&
+        this.filterConnections(connections).length !== 1)
+    );
   }
 
   addIbanFormItem() {
@@ -72,5 +70,4 @@ export class PartnerFieldsComponent implements OnInit {
   removeIbanFormItem(index) {
     this.formBankConnections.removeAt(index);
   }
-
 }

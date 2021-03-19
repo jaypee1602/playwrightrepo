@@ -1,39 +1,56 @@
-import {Component, EventEmitter, Input, Output, OnInit, ChangeDetectionStrategy} from '@angular/core';
-import {FormGroup} from '@angular/forms';
-import {Category, PaymentAccount, RefObject, CostCenter, PaymentAccountObj, InfoUnitStatus} from '@app/core/models';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import {
+  Category,
+  PaymentAccount,
+  RefObject,
+  CostCenter,
+  PaymentAccountObj,
+  InfoUnitStatus,
+} from '@app/core/models';
 
 @Component({
   selector: 'do-pre-registration-form',
   templateUrl: './pre-registration-form.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PreRegistrationFormComponent implements OnInit {
-
+export class PreRegistrationFormComponent {
   refObjectIdFromAccount: number;
+
   infoUnitStatus = InfoUnitStatus;
 
   @Input() formGroup: FormGroup;
+
   @Input() costCenters1: CostCenter[] = [];
+
   @Input() costCenters2: CostCenter[] = [];
+
   @Input() paymentAccountObj: PaymentAccountObj;
+
   @Input() status: number;
 
   @Output() onChangeCost1 = new EventEmitter<any>();
+
   @Output() onChangeCost2 = new EventEmitter<any>();
+
   @Output() onChangeCategory = new EventEmitter<Category>();
+
   @Output() onChangeSubCategory = new EventEmitter<Category>();
+
   @Output() onSelectRefObject = new EventEmitter<RefObject>();
+
   @Output() onSelectPaymentMethod = new EventEmitter<PaymentAccount>();
+
   @Output() onFocusOut = new EventEmitter();
 
   setValue(key, value) {
-    this.formGroup.patchValue({[key]: value});
-  }
-
-  constructor() {
-  }
-
-  ngOnInit() {
+    this.formGroup.patchValue({ [key]: value });
   }
 
   onSelectPaymentAccount(account) {
@@ -72,5 +89,4 @@ export class PreRegistrationFormComponent implements OnInit {
       this.onFocusOut.emit();
     }
   }
-
 }

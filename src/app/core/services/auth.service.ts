@@ -1,15 +1,17 @@
-import {Injectable} from '@angular/core';
-import {AuthConfig, NullValidationHandler, OAuthService} from 'angular-oauth2-oidc';
-import {filter} from 'rxjs/operators';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
+import { Injectable } from '@angular/core';
+import {
+  AuthConfig,
+  NullValidationHandler,
+  OAuthService,
+} from 'angular-oauth2-oidc';
+import { filter } from 'rxjs/operators';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
 import * as AuthActions from '@app/core/store/auth/auth.actions';
-import {StoreService, TenantsService} from '@app/core/services';
-
+import { StoreService, TenantsService } from '@app/core/services';
 
 @Injectable()
 export class AuthService {
-
   private _decodedAccessToken: any;
 
   get decodedAccessToken() {
@@ -22,8 +24,7 @@ export class AuthService {
     private store: Store<State>,
     private tenantsService: TenantsService,
     private storeService: StoreService,
-  ) {
-  }
+  ) {}
 
   async initAuth(): Promise<any> {
     return new Promise((resolveFn, rejectFn) => {
@@ -35,15 +36,19 @@ export class AuthService {
 
       // subscribe to token events
       this.oauthService.events
-        .pipe(filter(e => e.type === 'token_received'))
+        .pipe(filter((e) => e.type === 'token_received'))
         .subscribe(() => this.handleNewToken());
 
       this.oauthService.events
-        .pipe(filter(e => ['session_terminated', 'session_error'].includes(e.type)))
+        .pipe(
+          filter((e) =>
+            ['session_terminated', 'session_error'].includes(e.type),
+          ),
+        )
         .subscribe(() => this.logout());
 
       // continue initializing app or redirect to login-page
-      this.oauthService.loadDiscoveryDocumentAndLogin().then(isLoggedIn => {
+      this.oauthService.loadDiscoveryDocumentAndLogin().then((isLoggedIn) => {
         if (isLoggedIn) {
           this.handleLoggedIn();
           resolveFn();
@@ -61,10 +66,11 @@ export class AuthService {
 
   private handleLoggedIn() {
     const token = this.oauthService.getAccessToken();
-    this.tenantsService.setTenantData(token)
+    this.tenantsService
+      .setTenantData(token)
       .then(() => {
         console.log('handleLoggedIn');
-        return this.store.dispatch(AuthActions.authSuccess({token}))
+        return this.store.dispatch(AuthActions.authSuccess({ token }));
       })
       .catch(() => {});
   }
@@ -87,5 +93,4 @@ export class AuthService {
   hasValidAccessToken() {
     return this.oauthService.hasValidAccessToken();
   }
-
 }

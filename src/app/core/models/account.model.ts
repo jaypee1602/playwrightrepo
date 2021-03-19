@@ -1,4 +1,4 @@
-import {AccountType} from './paymentAccount.model';
+import { AccountType } from './paymentAccount.model';
 
 export interface AccountCategory {
   id: number;
@@ -30,12 +30,12 @@ export function generateMockAccount(): Account {
     accountCategory: {
       id: 138,
       name: 'Test Booking Account Category 1',
-      children: [ ],
-      accountIds: [ ]
+      children: [],
+      accountIds: [],
     },
     refPersonAccount: false,
     refEstateAccount: false,
-    refEnterpriseAccount: false
+    refEnterpriseAccount: false,
   };
 }
 
@@ -49,12 +49,12 @@ export function generateMockAccounts(): Account[] {
       accountCategory: {
         id: 138,
         name: 'Test Booking Account Category 1',
-        children: [ ],
-        accountIds: [ ]
+        children: [],
+        accountIds: [],
       },
       refPersonAccount: false,
       refEstateAccount: false,
-      refEnterpriseAccount: false
+      refEnterpriseAccount: false,
     },
     {
       id: 140,
@@ -64,12 +64,12 @@ export function generateMockAccounts(): Account[] {
       accountCategory: {
         id: 138,
         name: 'Test Booking Account Category 2',
-        children: [ ],
-        accountIds: [ ]
+        children: [],
+        accountIds: [],
       },
       refPersonAccount: false,
       refEstateAccount: false,
-      refEnterpriseAccount: false
-    }
+      refEnterpriseAccount: false,
+    },
   ];
 }

@@ -1,4 +1,4 @@
-import {PaymentAccountType} from './paymentAccount.model';
+import { PaymentAccountType } from './paymentAccount.model';
 
 export interface CashBook {
   id: number;
@@ -19,7 +19,7 @@ export function generateMockCashBooks(): CashBook[] {
       refObjectId: 1,
       balance: 100,
       currency: 'EUR',
-      accountType: PaymentAccountType.CASH_BOOK
+      accountType: PaymentAccountType.CASH_BOOK,
     },
     {
       id: 2567,
@@ -28,8 +28,8 @@ export function generateMockCashBooks(): CashBook[] {
       balance: 200,
       refObjectId: 2,
       currency: 'EUR',
-      accountType: PaymentAccountType.CASH_BOOK
-    }
+      accountType: PaymentAccountType.CASH_BOOK,
+    },
   ];
 }
 
@@ -41,6 +41,6 @@ export function generateMockCashBook(): CashBook {
     refObjectId: 1,
     balance: 100,
     currency: 'EUR',
-    accountType: PaymentAccountType.CASH_BOOK
+    accountType: PaymentAccountType.CASH_BOOK,
   };
 }

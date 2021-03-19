@@ -1,28 +1,33 @@
-import {Component, Input, OnInit} from '@angular/core';
-import {Subject} from 'rxjs';
-import {NodeTypeIds} from '@app/core/models';
+import { Component, Input } from '@angular/core';
+import { Subject } from 'rxjs';
+import { NodeTypeIds } from '@app/core/models';
 
 @Component({
   selector: 'do-chart',
   templateUrl: './chart.component.html',
-  styleUrls: ['./chart.component.scss']
+  styleUrls: ['./chart.component.scss'],
 })
-export class ChartComponent implements OnInit {
-
+export class ChartComponent {
   _chartData: any;
+
   nodeTypeIds = NodeTypeIds;
 
   layoutSettings = {
-    orientation: 'TB'
+    orientation: 'TB',
   };
 
   zoomToFit$: Subject<boolean> = new Subject();
+
   center$: Subject<boolean> = new Subject();
 
   draggingEnabled = false;
+
   panningEnabled = false;
+
   enableZoom = false;
+
   autoCenter = true;
+
   autoZoom = true;
 
   @Input() set chartData(chartData: any) {
@@ -32,11 +37,4 @@ export class ChartComponent implements OnInit {
       this._chartData = chartData;
     }
   }
-
-  constructor() {
-  }
-
-  ngOnInit() {
-  }
-
 }

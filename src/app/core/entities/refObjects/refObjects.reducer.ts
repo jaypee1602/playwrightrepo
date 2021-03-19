@@ -1,9 +1,18 @@
-import {Action, createReducer, on} from '@ngrx/store';
-import {EntityState, createEntityAdapter, EntityAdapter, Dictionary} from '@ngrx/entity';
-import {RefObjActions} from './refObjects.actions';
-import {Account, RefObject, TotalsDescriptor, AccountTotalsDescriptor} from '@app/core/models';
-import {TaxAccountsNumbers} from '@app/constants';
-
+import { Action, createReducer, on } from '@ngrx/store';
+import {
+  EntityState,
+  createEntityAdapter,
+  EntityAdapter,
+  Dictionary,
+} from '@ngrx/entity';
+import {
+  Account,
+  RefObject,
+  TotalsDescriptor,
+  AccountTotalsDescriptor,
+} from '@app/core/models';
+import { TaxAccountsNumbers } from '@app/constants';
+import { RefObjActions } from './refObjects.actions';
 
 export interface RefObjectsState extends EntityState<RefObject> {
   rootId: number;
@@ -34,58 +43,95 @@ export const initialState: RefObjectsState = adapter.getInitialState({
   accountCategories: {},
   guvAccountTotals: {},
   commonAccounts: [],
-  taxAccounts: []
+  taxAccounts: [],
 });
 
 const reducer = createReducer(
   initialState,
-  on(RefObjActions.RefObjLoad, state => ({...state, isLoading: true})),
-  on(RefObjActions.RefObjLoadSuccess, (state, {refObjects}) =>
-    adapter.upsertMany(refObjects, {...state, isLoading: false})
+  on(RefObjActions.RefObjLoad, (state) => ({ ...state, isLoading: true })),
+  on(RefObjActions.RefObjLoadSuccess, (state, { refObjects }) =>
+    adapter.upsertMany(refObjects, { ...state, isLoading: false }),
   ),
-  on(RefObjActions.CreateRefObject, RefObjActions.UpdateRefObject, RefObjActions.DeleteRefObject, state => ({...state, isLoading: true})),
-  on(RefObjActions.CreateRefObjectFail, RefObjActions.UpdateRefObjectFail, RefObjActions.DeleteRefObjectFail, state => ({
+  on(
+    RefObjActions.CreateRefObject,
+    RefObjActions.UpdateRefObject,
+    RefObjActions.DeleteRefObject,
+    (state) => ({
+      ...state,
+      isLoading: true,
+    }),
+  ),
+  on(
+    RefObjActions.CreateRefObjectFail,
+    RefObjActions.UpdateRefObjectFail,
+    RefObjActions.DeleteRefObjectFail,
+    (state) => ({
+      ...state,
+      isLoading: false,
+    }),
+  ),
+  on(RefObjActions.CreateRefObjectSuccess, (state, { refObject }) =>
+    adapter.addOne(refObject, { ...state, isLoading: false }),
+  ),
+  on(RefObjActions.UpdateRefObjectSuccess, (state, { refObject }) =>
+    adapter.upsertOne(refObject, { ...state, isLoading: false }),
+  ),
+  on(RefObjActions.DeleteRefObjectSuccess, (state, { id }) =>
+    adapter.removeOne(id, { ...state, isLoading: false }),
+  ),
+  on(RefObjActions.loadAccountCategories, (state) => ({
     ...state,
-    isLoading: false
+    balanceSheetItemsTotalsLoading: true,
   })),
-  on(RefObjActions.CreateRefObjectSuccess, (state, {refObject}) =>
-    adapter.addOne(refObject, {...state, isLoading: false})
-  ),
-  on(RefObjActions.UpdateRefObjectSuccess, (state, {refObject}) =>
-    adapter.upsertOne(refObject, {...state, isLoading: false})
-  ),
-  on(RefObjActions.DeleteRefObjectSuccess, (state, {id}) =>
-    adapter.removeOne(id, {...state, isLoading: false})
-  ),
-  on(RefObjActions.loadAccountCategories, state => ({...state, balanceSheetItemsTotalsLoading: true})),
-  on(RefObjActions.loadAccountCategoriesFail, state => ({...state, balanceSheetItemsTotalsLoading: false})),
-  on(RefObjActions.loadAccountCategoriesSuccess, (state, { refObjectId, totals }) => {
-    const accountCategories = {...state.accountCategories};
-    accountCategories[refObjectId] = totals;
+  on(RefObjActions.loadAccountCategoriesFail, (state) => ({
+    ...state,
+    balanceSheetItemsTotalsLoading: false,
+  })),
+  on(
+    RefObjActions.loadAccountCategoriesSuccess,
+    (state, { refObjectId, totals }) => {
+      const accountCategories = { ...state.accountCategories };
+      accountCategories[refObjectId] = totals;
 
-    return {
-      ...state,
-      accountCategories,
-      balanceSheetItemsTotalsLoading: false,
-    };
-  }),
-  on(RefObjActions.loadBookingAccountsTotals, state => ({...state, accountsTotalsLoading: true})),
-  on(RefObjActions.loadBookingAccountsTotalsFail, state => ({...state, accountsTotalsLoading: false})),
-  on(RefObjActions.loadBookingAccountsTotalsSuccess, (state, { refObjectId, totals }) => {
-    const accountTotals = {...state.accountTotals};
-    accountTotals[refObjectId]  = totals;
+      return {
+        ...state,
+        accountCategories,
+        balanceSheetItemsTotalsLoading: false,
+      };
+    },
+  ),
+  on(RefObjActions.loadBookingAccountsTotals, (state) => ({
+    ...state,
+    accountsTotalsLoading: true,
+  })),
+  on(RefObjActions.loadBookingAccountsTotalsFail, (state) => ({
+    ...state,
+    accountsTotalsLoading: false,
+  })),
+  on(
+    RefObjActions.loadBookingAccountsTotalsSuccess,
+    (state, { refObjectId, totals }) => {
+      const accountTotals = { ...state.accountTotals };
+      accountTotals[refObjectId] = totals;
 
-    return {
-      ...state,
-      accountTotals,
-      accountsTotalsLoading: false,
-    };
-  }),
-  on(RefObjActions.loadGuvAccounts, state => ({...state, guvAccountsTotalsLoading: true})),
-  on(RefObjActions.loadGuvAccountsFail, state => ({...state, guvAccountsTotalsLoading: false})),
+      return {
+        ...state,
+        accountTotals,
+        accountsTotalsLoading: false,
+      };
+    },
+  ),
+  on(RefObjActions.loadGuvAccounts, (state) => ({
+    ...state,
+    guvAccountsTotalsLoading: true,
+  })),
+  on(RefObjActions.loadGuvAccountsFail, (state) => ({
+    ...state,
+    guvAccountsTotalsLoading: false,
+  })),
   on(RefObjActions.loadGuvAccountsSuccess, (state, { refObjectId, totals }) => {
-    const guvAccountTotals = {...state.guvAccountTotals};
-    guvAccountTotals[refObjectId]  = totals;
+    const guvAccountTotals = { ...state.guvAccountTotals };
+    guvAccountTotals[refObjectId] = totals;
 
     return {
       ...state,
@@ -93,54 +139,89 @@ const reducer = createReducer(
       guvAccountsTotalsLoading: false,
     };
   }),
-  on(RefObjActions.loadBookingAccounts, state => ({...state, bookingAccountsLoading: true})),
-  on(RefObjActions.RefObjLoadAfterBatchSaving, state => ({...state, isLoading: true})),
-  on(RefObjActions.loadBookingAccountsSuccess, (state, { refObjectId, accounts }) => {
-    const entities = state.entities;
-    if (entities[refObjectId]) {
-      return adapter.upsertOne({ ...entities[refObjectId], bookingAccounts : [...accounts]}, {
-        ...state,
-        entities,
-        bookingAccountsLoading: false,
-      });
-    }
+  on(RefObjActions.loadBookingAccounts, (state) => ({
+    ...state,
+    bookingAccountsLoading: true,
+  })),
+  on(RefObjActions.RefObjLoadAfterBatchSaving, (state) => ({
+    ...state,
+    isLoading: true,
+  })),
+  on(
+    RefObjActions.loadBookingAccountsSuccess,
+    (state, { refObjectId, accounts }) => {
+      const { entities } = state;
+      if (entities[refObjectId]) {
+        return adapter.upsertOne(
+          { ...entities[refObjectId], bookingAccounts: [...accounts] },
+          {
+            ...state,
+            entities,
+            bookingAccountsLoading: false,
+          },
+        );
+      }
 
-    if (
-      Object.entries(entities)
-      .every(entry => entry[1].hasOwnProperty('bookingAccounts'))
-    ) {
+      if (
+        Object.entries(entities).every((entry) =>
+          entry[1].hasOwnProperty('bookingAccounts'),
+        )
+      ) {
+        return {
+          ...state,
+          entities,
+          bookingAccountsLoading: false,
+        };
+      }
       return {
         ...state,
         entities,
-        bookingAccountsLoading: false,
       };
-    } else {
-      return {
-        ...state,
-        entities
-      };
-    }
-  }),
-  on(RefObjActions.loadCommonAccounts,  RefObjActions.initLoadCommonAccounts, state => ({...state, commonAccountsLoading: true})),
-  on(RefObjActions.loadCommonAccountsFail,  RefObjActions.initLoadCommonAccountsFail, state => ({...state, commonAccountsLoading: false})),
-  on(RefObjActions.loadCommonAccountsSuccess, RefObjActions.initLoadCommonAccountsSuccess, (state, {accounts}) =>
-    ({
+    },
+  ),
+  on(
+    RefObjActions.loadCommonAccounts,
+    RefObjActions.initLoadCommonAccounts,
+    (state) => ({ ...state, commonAccountsLoading: true }),
+  ),
+  on(
+    RefObjActions.loadCommonAccountsFail,
+    RefObjActions.initLoadCommonAccountsFail,
+    (state) => ({
+      ...state,
+      commonAccountsLoading: false,
+    }),
+  ),
+  on(
+    RefObjActions.loadCommonAccountsSuccess,
+    RefObjActions.initLoadCommonAccountsSuccess,
+    (state, { accounts }) => ({
       ...state,
       commonAccounts: [...accounts],
       taxAccounts: setTaxAccounting([...accounts]),
-      commonAccountsLoading: false
-    })
+      commonAccountsLoading: false,
+    }),
   ),
 );
 
 function setTaxAccounting(accounts) {
-  const taxAccount = accounts.find(item => item.accountNumber === TaxAccountsNumbers.eigene);
-  const taxAccount19 = accounts.find(item => item.accountNumber === TaxAccountsNumbers['19%']);
-  const taxAccount7 = accounts.find(item => item.accountNumber === TaxAccountsNumbers['7%']);
-  const taxAccounts = [{...taxAccount}, {...taxAccount19}, {...taxAccount7}];
+  const taxAccount = accounts.find(
+    (item) => item.accountNumber === TaxAccountsNumbers.eigene,
+  );
+  const taxAccount19 = accounts.find(
+    (item) => item.accountNumber === TaxAccountsNumbers['19%'],
+  );
+  const taxAccount7 = accounts.find(
+    (item) => item.accountNumber === TaxAccountsNumbers['7%'],
+  );
+  const taxAccounts = [
+    { ...taxAccount },
+    { ...taxAccount19 },
+    { ...taxAccount7 },
+  ];
 
   // added value and label fields for handling tax accounts percents
-  taxAccounts.forEach(account => {
+  taxAccounts.forEach((account) => {
     if (account.accountNumber === TaxAccountsNumbers.eigene) {
       account.value = null;
       account.label = 'eigene';
