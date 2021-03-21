@@ -87,10 +87,10 @@ export class BookingsReviewComponent implements OnInit {
     this.isLoadingInfoUnits$ = store.select(getJournalEntriesIsLoading);
     this.isLoadingJournalEntries$ = store.select(getInfoUnitsIsLoading);
 
-    combineLatest(
+    combineLatest([
       this.store.select(getInfoUnitsAll),
       this.store.select(getJournalEntriesAll),
-    )
+    ])
       .pipe(untilDestroyed(this))
       .subscribe(([infoUnits, journalEntries]) => {
         if (

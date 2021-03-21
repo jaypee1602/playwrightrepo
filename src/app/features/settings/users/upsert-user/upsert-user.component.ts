@@ -72,7 +72,7 @@ export class UpsertUserComponent {
       this.formGroup.get('username').valueChanges,
       this.formGroup
         .get('id')
-        .valueChanges.pipe(startWith(this.formGroup.get('id').value)),
+        .valueChanges.pipe(startWith(this.formGroup.get('id').value as number)),
     ])
       .pipe(
         switchMap(([username, id]) =>

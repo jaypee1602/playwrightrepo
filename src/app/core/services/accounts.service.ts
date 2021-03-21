@@ -12,7 +12,7 @@ import {
   getCommonAccountsLoading,
   getTaxAccounts,
 } from '@app/core/entities';
-import { Account } from '../models/account.model';
+import { Account } from '@app/core/models';
 
 @Injectable({
   providedIn: 'root',

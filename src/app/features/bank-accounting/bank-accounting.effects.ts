@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { switchMap, map, catchError, flatMap, tap } from 'rxjs/operators';
+import { switchMap, map, catchError, mergeMap, tap } from 'rxjs/operators';
 import { ApiService, StoreService, UtilsService } from '@app/core/services';
 import { of } from 'rxjs';
 import * as actions from './bank-accounting.actions';
@@ -185,7 +185,7 @@ export class BankAccountingEffects {
   loadBankData$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.loadBankData),
-      flatMap(({ id }) =>
+      mergeMap(({ id }) =>
         this.apiService.getBankData(id).pipe(
           map(() => actions.loadBankDataSuccess()),
           catchError((errorData) =>
@@ -218,6 +218,7 @@ export class BankAccountingEffects {
       ),
     ),
   );
+
 
   constructor(
     private actions$: Actions,

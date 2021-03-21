@@ -33,7 +33,7 @@ export class PartnerFieldsContainer {
       this.form.get('company').valueChanges,
       this.form
         .get('id')
-        .valueChanges.pipe(startWith(this.form.get('id').value)),
+        .valueChanges.pipe(startWith(this.form.get('id').value as number)),
     ])
       .pipe(
         untilDestroyed(this),

@@ -6,7 +6,7 @@ import {
   switchMap,
   catchError,
   takeUntil,
-  flatMap,
+  mergeMap,
   concatMapTo,
   tap,
 } from 'rxjs/operators';
@@ -38,7 +38,7 @@ export class PaymentsEffects {
   importBank$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.ImportBank),
-      flatMap(({ bankId }) =>
+      mergeMap(({ bankId }) =>
         this.apiService.importBank(bankId).pipe(
           catchError((errorData) => {
             if (errorData && errorData.status === 418) {
@@ -61,7 +61,7 @@ export class PaymentsEffects {
   loadBankData$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.LoadBankData),
-      flatMap(({ id }) =>
+      mergeMap(({ id }) =>
         this.apiService.getBankData(id).pipe(
           map(() => actions.LoadBankDataSuccess()),
           catchError((errorData) =>
@@ -93,7 +93,7 @@ export class PaymentsEffects {
   RefreshBankConnection$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.RefreshBankConnection),
-      flatMap(({ id }) =>
+      mergeMap(({ id }) =>
         this.apiService.refreshBankConnections(id).pipe(
           map(() => actions.RefreshBankConnectionSuccess()),
           catchError((errorData) => {
