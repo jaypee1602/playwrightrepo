@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
-import { catchError, flatMap, map, mergeMap, switchMap } from 'rxjs/operators';
+import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
 import { RefObjActions } from '@app/core/entities/refObjects';
@@ -36,7 +36,7 @@ export class PartnersEffects {
   deletePartner$ = createEffect(() =>
     this.actions$.pipe(
       ofType(PartnersActions.DeletePartner),
-      flatMap(({ id }) =>
+      mergeMap(({ id }) =>
         this.apiService.deletePartner(id).pipe(
           map(() =>
             PartnersActions.DeletePartnerSuccess({

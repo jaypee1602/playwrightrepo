@@ -69,10 +69,10 @@ export class BuhaReviewComponent implements OnInit {
       getBalanceSheetItemsLoading,
     );
 
-    combineLatest(
+    combineLatest([
       accountsTotalsLoadingSubscription,
       balanceSheetItemsLoadingSubscription,
-    )
+    ])
       .pipe(
         map(
           ([accountsTotalsIsLoading, balanceSheetItemsIsLoading]) =>
