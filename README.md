@@ -18,6 +18,11 @@ Run `ng build` to build the project. The build artifacts will be stored in the `
 
 Run `test` to execute the unit tests via [jest](https://jestjs.io/).
 
+## Lint
+
+Run `ng lint` to check the code quality. <br>
+If you're using WebStorm don't forget to enable ESLint (go to Preferences | Languages & Frameworks | JavaScript | Code quality tools | ESLint) and Prettier (go to Preferences | Languages & Frameworks | JavaScript | Prettier).
+
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
