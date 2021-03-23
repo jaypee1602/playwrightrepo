@@ -42,10 +42,11 @@ export class JournalEntriesEffects {
             journalEntryContainer.id,
           )
           .pipe(
-            map((csv) =>
+            map(({ body: csv, filename }) =>
               JournalEntriesActions.GetExportContainerCsvSuccess({
                 csv,
                 journalEntryContainer,
+                filename,
               }),
             ),
             catchError((error) =>
@@ -59,24 +60,21 @@ export class JournalEntriesEffects {
   saveCsvAsFile$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.GetExportContainerCsvSuccess),
-      mergeMap(({ csv, journalEntryContainer }) => {
-        const monthString = journalEntryContainer.dateExported.split('-')[1];
-        const monthName = this.languageService.getMonthByNumber(
-          parseInt(monthString, 10),
-        );
-        return this.utilsService
-          .saveStringAsFile(
-            csv,
-            `${monthName}_${journalEntryContainer.index}.csv`,
-          )
-          .pipe(
-            map((data) =>
-              JournalEntriesActions.SaveExportContainerCsvSuccess(),
-            ),
-            catchError((error) =>
-              of(JournalEntriesActions.SaveExportContainerCsvFail({ error })),
-            ),
+      mergeMap(({ csv, journalEntryContainer, filename }) => {
+        let name = filename;
+        if (!filename) {
+          const monthString = journalEntryContainer.dateExported.split('-')[1];
+          const monthName = this.languageService.getMonthByNumber(
+            parseInt(monthString, 10),
           );
+          name = `${monthName}_${journalEntryContainer.index}.csv`;
+        }
+        return this.utilsService.saveStringAsFile(csv, name).pipe(
+          map((data) => JournalEntriesActions.SaveExportContainerCsvSuccess()),
+          catchError((error) =>
+            of(JournalEntriesActions.SaveExportContainerCsvFail({ error })),
+          ),
+        );
       }),
     ),
   );

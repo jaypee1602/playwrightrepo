@@ -77,7 +77,11 @@ export const GetExportContainerCsv = createAction(
 
 export const GetExportContainerCsvSuccess = createAction(
   '[Journal Entries API] Get Journal Entries Export Container CSV Success',
-  props<{ csv: string; journalEntryContainer: JournalEntryExportContainer }>(),
+  props<{
+    csv: string;
+    filename?: string;
+    journalEntryContainer: JournalEntryExportContainer;
+  }>(),
 );
 
 export const GetExportContainerCsvFail = createAction(
