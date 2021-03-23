@@ -77,8 +77,6 @@ export class AccountsSelectComponent
 
   @Input() filterAccountId: number;
 
-  @Input() disabled: boolean;
-
   @Input() formControlName: string;
 
   @Input() label: string;
@@ -88,17 +86,25 @@ export class AccountsSelectComponent
       this._formGroup = formGroup;
       this._formGroup.valueChanges.subscribe((value) => {
         const fieldValue = value[this.formControlName];
-
-        if (!fieldValue) {
-          this.searchString = '';
-        } else {
-          const account = this._accounts?.find((acc) => acc.id === fieldValue);
-          if (account && this.searchString !== account.name) {
-            this.searchString = account;
-            this.selectAccountById(account.id, false);
-            this.filter();
+        // timeout is required because the disabled state is updated after value change is triggered
+        setTimeout(() => {
+          if (!fieldValue && !this.disabled) {
+            this.searchString = '';
+          } else {
+            const account = this._accounts?.find(
+              (acc) => acc.id === fieldValue,
+            );
+            if (
+              account &&
+              this.searchString !== account &&
+              this.searchString !== account.name
+            ) {
+              this.searchString = account;
+              this.selectAccountById(account.id, false);
+              this.filter();
+            }
           }
-        }
+        });
       });
       this.detectSelectedAccount();
     }
@@ -108,6 +114,8 @@ export class AccountsSelectComponent
 
   // FormFieldControl fields
   focused = false;
+
+  disabled: boolean;
 
   errorState = false;
 
@@ -168,7 +176,7 @@ export class AccountsSelectComponent
     this._value = val;
   }
 
-  setDisabledState(isDisabled: boolean): void {
+  setDisabledState(isDisabled: boolean) {
     this.disabled = isDisabled;
   }
 

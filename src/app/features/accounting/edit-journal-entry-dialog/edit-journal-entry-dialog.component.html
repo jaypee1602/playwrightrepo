@@ -93,7 +93,6 @@
               [formGroup]="bookingFormGroup"
               [isLoading]="accountService.isLoadingBookingAccounts$ | async"
               [accounts]="bookingAccounts$ | async"
-              [disabled]="targetAccountIsDisabled"
               [filterAccountId]="bookingFormGroup.controls.konto.value"
               label="{{('journalEntry.outgoingAccount' | translate) + '*'}}">
             </do-accounts-select>
