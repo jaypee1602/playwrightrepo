@@ -172,8 +172,9 @@ export class EditJournalEntryDialogComponent {
   }
 
   private detectJournalEntryEditableFields(je: JournalEntry, form: FormGroup) {
-    this.targetAccountIsDisabled =
-      je.sourceType !== JournalEntrySourceType.MANUAL_BOOKING;
+    if (je.sourceType !== JournalEntrySourceType.MANUAL_BOOKING) {
+      form.controls.gegenKonto.disable();
+    }
 
     if (je.status === this.journalEntryStatus.APPROVED) {
       form.disable();
