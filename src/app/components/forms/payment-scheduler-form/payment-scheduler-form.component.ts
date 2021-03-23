@@ -136,7 +136,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   @Input() taxAccounts: Account[];
 
-  @Input() isRefObjectTypePerson: boolean;
+  @Input() selectedRefObjectId: number;
 
   @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: any) {
     this.newPositionsFormGroup.patchValue({
@@ -341,18 +341,22 @@ export class PaymentSchedulerFormComponent implements OnInit {
         const serviceDateStart = this.utilsService.fullDateStringToDateOnly(
           bookingDate,
         );
+        // eslint-disable-next-line no-param-reassign
         entry.serviceDateStart = serviceDateStart;
         const executionDateString = this.utilsService.fullDateStringToDateOnly(
           item.executionDateTime,
         );
 
         const evaluateDates = (position) => {
+          // eslint-disable-next-line no-param-reassign
           position.serviceDateStart = serviceDateStart;
           if (!this.endDateMode) {
             if (index < scheduledPayments.length - 1) {
+              // eslint-disable-next-line no-param-reassign
               position.serviceDateEnd = executionDateString;
             }
           } else {
+            // eslint-disable-next-line no-param-reassign
             position.serviceDateEnd = this.utilsService.fullDateStringToDateOnly(
               this.utilsService.stringifyDate(this.endDate),
             );
@@ -362,9 +366,11 @@ export class PaymentSchedulerFormComponent implements OnInit {
         entry.creditPositions.forEach(evaluateDates);
         entry.debitPositions.forEach(evaluateDates);
         // setting preliminaryVatReturnDate to the schedule's executionDateTime
+        // eslint-disable-next-line no-param-reassign
         entry.preliminaryVatReturnDate = this.getPreliminaryDateByExecutionDate(
           item.executionDateTime,
         );
+        // eslint-disable-next-line no-param-reassign
         entry.documentDate = executionDateString;
       });
     });

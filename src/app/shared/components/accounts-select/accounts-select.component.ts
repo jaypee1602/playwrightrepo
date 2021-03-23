@@ -16,7 +16,7 @@ import {
   OnDestroy,
   HostBinding,
 } from '@angular/core';
-import { Account } from '@app/core/models';
+import { Account, AccountsGroup } from '@app/core/models';
 import {
   FormBuilder,
   FormGroup,
@@ -27,6 +27,7 @@ import {
   ControlValueAccessor,
 } from '@angular/forms';
 import { ErrorStateMatcher } from '@angular/material/core';
+import { AccountService } from '@app/core/services';
 
 @Component({
   selector: 'do-accounts-select',
@@ -61,6 +62,12 @@ export class AccountsSelectComponent
   searchString: string | Account = '';
 
   filteredOptions: Account[] = [];
+
+  groupedAccounts: AccountsGroup[] = [];
+
+  areAccountsGrouped = false;
+
+  refObjectType: string;
 
   @Input() set accounts(accounts: Account[]) {
     this._accounts = accounts;
@@ -107,6 +114,19 @@ export class AccountsSelectComponent
         });
       });
       this.detectSelectedAccount();
+    }
+  }
+
+  @Input() set groupAccountsByRefObjectType(refObjectType: string) {
+    this.refObjectType = refObjectType;
+    if (refObjectType) {
+      this.areAccountsGrouped = true;
+      setTimeout(() => {
+        this.groupedAccounts = this.accountService.groupAccounts(
+          refObjectType,
+          this.filteredOptions,
+        );
+      }, 0);
     }
   }
 
@@ -204,6 +224,7 @@ export class AccountsSelectComponent
     private _elementRef: ElementRef<HTMLElement>,
     @Optional() @Self() public ngControl: NgControl,
     private fb: FormBuilder,
+    private accountService: AccountService,
   ) {
     AccountsSelectComponent.nextId += 1;
     this._formGroup = this.fb.group({
@@ -275,6 +296,10 @@ export class AccountsSelectComponent
     } else {
       this.filteredOptions = [this.searchString];
     }
+    this.groupedAccounts = this.accountService.groupAccounts(
+      this.refObjectType,
+      this.filteredOptions,
+    );
   }
 
   private clearValue(value: string) {

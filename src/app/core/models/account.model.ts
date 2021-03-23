@@ -21,6 +21,11 @@ export interface Account {
   label?: string;
 }
 
+export interface AccountsGroup {
+  accounts: Account[];
+  category: string;
+}
+
 export function generateMockAccount(): Account {
   return {
     id: 139,

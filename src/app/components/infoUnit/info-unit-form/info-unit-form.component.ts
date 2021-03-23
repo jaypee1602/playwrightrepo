@@ -30,8 +30,6 @@ import {
   PaymentSchedule,
   PaymentAccountObj,
   StatusChanges,
-  RefObject,
-  NodeTypeIds,
   JournalEntrySourceType,
   InfoUnitStatus,
 } from '@app/core/models';
@@ -107,8 +105,6 @@ export class InfoUnitFormComponent implements OnInit {
 
   isDetailsPanelDisabled = false;
 
-  isRefObjectTypePerson = false;
-
   partnerPanelState = false;
 
   preRegistrationPanelState = false;
@@ -142,7 +138,7 @@ export class InfoUnitFormComponent implements OnInit {
       this.createInitialForm();
     } else {
       this.isMultipleForm = false;
-      this._infoUnit = infoUnits[0];
+      [this._infoUnit] = infoUnits;
       this.createInitialForm();
       this.handleUserRights(
         this._infoUnit.refObjectId,
@@ -387,9 +383,6 @@ export class InfoUnitFormComponent implements OnInit {
     };
 
     this.handleCategoryType(this.selectedCategoryName);
-    this.handleRefObjectType(
-      this.refObjectService.getRefObjectByID(this.selectedRefObjectId),
-    );
     this.checkPartnerPanelState(this.selectedCategoryName);
 
     this.formGroup100.patchValue(infoUnit);
@@ -578,6 +571,7 @@ export class InfoUnitFormComponent implements OnInit {
     Object.keys(formGroup.controls).forEach((field) => {
       const control = formGroup.get(field);
       if (control instanceof FormArray) {
+        // eslint-disable-next-line no-restricted-syntax
         for (const control1 of control.controls) {
           if (control1 instanceof FormControl) {
             control1.markAsTouched({ onlySelf: true });
@@ -760,22 +754,31 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   checkPartnerPanelState(isValue) {
-    !isValue
-      ? this.setPartnerPanelState('disable')
-      : this.setPartnerPanelState('enable');
+    if (!isValue) {
+      this.setPartnerPanelState('disable');
+    } else {
+      this.setPartnerPanelState('enable');
+    }
   }
 
   checkDetailsPanelStateByStatus(status: number) {
-    status < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER
-      ? this.setDetailsPanelState('disable')
-      : this.setDetailsPanelState('enable');
+    if (status < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
+      this.setDetailsPanelState('disable');
+    } else {
+      this.setDetailsPanelState('enable');
+    }
   }
 
   checkDetailsPanelState(selectedRefObjectId: number) {
     if (this._infoUnit.status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
-      this._infoUnit && this._infoUnit.refObjectId !== selectedRefObjectId
-        ? this.setDetailsPanelState('disable')
-        : this.setDetailsPanelState('enable');
+      if (
+        this._infoUnit &&
+        this._infoUnit.refObjectId !== selectedRefObjectId
+      ) {
+        this.setDetailsPanelState('disable');
+      } else {
+        this.setDetailsPanelState('enable');
+      }
     }
   }
 
@@ -796,7 +799,6 @@ export class InfoUnitFormComponent implements OnInit {
     this.onSelectRefObject.emit(this.selectedRefObjectId);
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
     this.checkDetailsPanelState(this.selectedRefObjectId);
-    this.handleRefObjectType(refObject);
   }
 
   onChangeCategory(category) {
@@ -859,11 +861,6 @@ export class InfoUnitFormComponent implements OnInit {
     dueDate.updateValueAndValidity();
     year.updateValueAndValidity();
     month.updateValueAndValidity();
-  }
-
-  handleRefObjectType(refObject: RefObject) {
-    this.isRefObjectTypePerson =
-      refObject && refObject.nodeType === NodeTypeIds.RefPerson;
   }
 
   selectPaymentMethod(method) {

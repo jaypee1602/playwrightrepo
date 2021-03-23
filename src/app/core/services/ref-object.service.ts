@@ -10,7 +10,7 @@ import {
   getRefObjectsAccountsLoading,
 } from '@app/core/entities';
 import { RefObjActions } from '@app/core/entities/refObjects';
-import { RefObject } from '../models';
+import { NodeTypeIds, RefObject } from '../models';
 
 @Injectable({
   providedIn: 'root',
@@ -34,8 +34,6 @@ export class RefObjectService {
       this.refObjects$.next(refObjects);
       this.refObjects = refObjects;
     });
-
-    // this.store.dispatch(RefObjActions.RefObjLoad());
   }
 
   getRefObjectName(id: number): string {
@@ -44,6 +42,13 @@ export class RefObjectService {
 
   getRefObjectType(id: number): string {
     return this.utilsService.getRefObjectType(id, this.refObjects);
+  }
+
+  isRefObjectTypePerson(id: number) {
+    return (
+      this.utilsService.getRefObjectType(id, this.refObjects) ===
+      NodeTypeIds.RefPerson
+    );
   }
 
   getRefObjectByID(id: number): RefObject {

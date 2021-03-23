@@ -77,7 +77,7 @@ export class ScheduleGridComponent {
 
   @Input() taxAccounts: Account[];
 
-  @Input() isRefObjectTypePerson: boolean;
+  @Input() selectedRefObjectId: number;
 
   @Input()
   costCenters1: CostCenter[];
@@ -167,6 +167,7 @@ export class ScheduleGridComponent {
   constructor(private utilsService: UtilsService) {}
 
   handleEntryDateChange(schedule: PaymentScheduleAugmented, event) {
+    // eslint-disable-next-line no-param-reassign
     schedule.$newDate = this.utilsService.stringifyDate(event.value);
     this.detectChanges(schedule);
   }
@@ -185,6 +186,7 @@ export class ScheduleGridComponent {
         : schedule.journalEntries,
     };
     this.updateScheduleItem.emit(newSchedule as PaymentSchedule);
+    // eslint-disable-next-line no-param-reassign
     schedule.$isChanged = false;
   }
 
@@ -217,6 +219,7 @@ export class ScheduleGridComponent {
 
   private detectChanges(schedule: PaymentScheduleAugmented) {
     setTimeout(() => {
+      // eslint-disable-next-line no-param-reassign
       schedule.$isChanged = !isEqual(
         this.cleanUpJournalEntry(schedule.journalEntries[0]),
         this.cleanUpJournalEntry(schedule.$newValue),
@@ -225,6 +228,7 @@ export class ScheduleGridComponent {
         const oldDate = this.utilsService.fullDateStringToDateOnly(
           schedule.executionDateTime,
         );
+        // eslint-disable-next-line no-param-reassign
         schedule.$isChanged =
           schedule.$isChanged ||
           oldDate !==
@@ -251,6 +255,7 @@ export class ScheduleGridComponent {
     schedule: PaymentScheduleAugmented,
   ) {
     if (newEntry) {
+      // eslint-disable-next-line no-param-reassign
       schedule.$newValue = this.utilsService.removeEmptyFieldsFromObject(
         newEntry,
       ) as JournalEntry;
