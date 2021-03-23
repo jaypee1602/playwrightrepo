@@ -14,6 +14,7 @@ import {
   getUsersRights,
 } from '@app/core/entities';
 import { Observable } from 'rxjs';
+import { cloneDeep } from 'lodash';
 
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -225,8 +226,10 @@ export class UsersRightsComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((usersRights) => {
         if (usersRights && usersRights.length) {
-          this.originalUsersRights = usersRights;
-          this.populateFormattedUserRights(usersRights);
+          this.originalUsersRights = usersRights.map((right) =>
+            cloneDeep(right),
+          );
+          this.populateFormattedUserRights(this.originalUsersRights);
         }
       });
   }
@@ -345,7 +348,7 @@ export class UsersRightsComponent implements OnInit {
     this.showDropdowns = false;
     this.resetPermissionType();
 
-    // this guard prevents tag dropdowns from opening on refobject changes
+    // this guard prevents tag dropdowns from opening on refObject changes
     setTimeout(() => (this.showDropdowns = true), 500);
 
     if (refObject && refObject.id) {
