@@ -30,7 +30,6 @@ import {
   RefObject,
   CostCenter,
   Account,
-  AccountType,
   InfoUnitStatus,
 } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -41,7 +40,6 @@ import {
   getSelectedInformationUnit,
   getSelectedMultipleInformationUnits,
 } from './unifiedProcessView.selectors';
-
 import * as actions from './unifiedProcessView.actions';
 
 @UntilDestroy()
@@ -90,12 +88,6 @@ export class UnifiedProcessViewComponent implements OnDestroy {
   paramInfoUnitId: number;
 
   private subscribedRefObjectId: number = null;
-
-  private REF_OBJ_TO_ACCOUNT_TYPE_MAP = {
-    REF_PERSON: 'isRefPersonAccount',
-    REF_ESTATE: 'isRefEstateAccount',
-    REF_ENTERPRISE: 'isRefEnterpriseAccount',
-  };
 
   infoUnitRequestsLoadings$ = [
     this.store.select(getIsJournalEntriesLoading),
@@ -197,7 +189,9 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     if (this.infoUnitWasChanged) {
       $event.preventDefault();
       // for legacy browsers that supports customized message
-      $event.returnValue = 'You have unsaved changes in active infoUnit. Do you really want to close the window?'; // eslint-disable-line
+      // eslint-disable-next-line no-param-reassign
+      $event.returnValue =
+        'You have unsaved changes in active infoUnit. Do you really want to close the window?';
     }
     return $event;
   }
@@ -223,10 +217,6 @@ export class UnifiedProcessViewComponent implements OnDestroy {
         this.subscribedRefObjectId = refObjectId;
         this.refObjectTypeWasChanged = false;
 
-        const selectedRefObjectNodeType = this.refObjects.find(
-          (refObject) => refObject.id === refObjectId,
-        ).nodeType;
-
         this.accountService
           .getBookingAccounts(refObjectId)
           .pipe(
@@ -235,21 +225,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
             filter((item) => !!item),
           )
           .subscribe((accounts) => {
-            const targetAccountType = this.REF_OBJ_TO_ACCOUNT_TYPE_MAP[
-              selectedRefObjectNodeType
-            ];
-            const infoUnitPartnerName = this.partnerService.getPartnerName(
-              this.selectedInfoUnit.partnerId,
-            );
-
-            this.accounts = accounts.filter(
-              (account) =>
-                (targetAccountType && account[targetAccountType]) ||
-                ((account.accountType === AccountType.CREDITOR ||
-                  account.accountType === AccountType.DEBTOR) &&
-                  account.name !== infoUnitPartnerName &&
-                  account.accountNumber >= 5000),
-            );
+            this.accounts = [...accounts];
           });
 
         this.taxAccounts = await this.accountService.getTaxAccounts();

@@ -13,6 +13,10 @@ import {
   getTaxAccounts,
 } from '@app/core/entities';
 import { Account } from '@app/core/models';
+import {
+  REF_OBJ_TO_ACCOUNT_GROUP_MAP,
+  REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP,
+} from '@app/constants';
 
 @Injectable({
   providedIn: 'root',
@@ -109,5 +113,28 @@ export class AccountService {
       this.accountsDict[account.id] = account;
     });
     this.accountsDict$.next(this.accountsDict);
+  }
+
+  groupAccounts(refObjectType: string, accounts: Account[]) {
+    const targetAccountGroup = REF_OBJ_TO_ACCOUNT_GROUP_MAP[refObjectType];
+    const targetAccountGroupCaption =
+      REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP[refObjectType];
+    const filteredAndSortedAccounts = accounts
+      .filter((account) => targetAccountGroup && account[targetAccountGroup])
+      .sort((a, b) => a[targetAccountGroup] - b[targetAccountGroup]);
+
+    // object with category name as keys
+    const groups = filteredAndSortedAccounts.reduce((result, curr) => {
+      // eslint-disable-next-line no-param-reassign
+      (result[curr[targetAccountGroupCaption]] =
+        result[curr[targetAccountGroupCaption]] || []).push(curr);
+      return result;
+    }, {});
+
+    // add array format
+    return Object.keys(groups).map((category) => ({
+      category,
+      accounts: groups[category],
+    }));
   }
 }

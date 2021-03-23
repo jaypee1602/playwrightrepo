@@ -99,7 +99,7 @@
 
           <do-journal-entry-editable
             [journalEntrySourceType]="journalEntrySourceType.UPV_SCHEDULED_PAYMENTS"
-            [isRefObjectTypePerson]="isRefObjectTypePerson"
+            [selectedRefObjectId]="selectedRefObjectId"
             [journalEntry]="entry?.journalEntries[0]"
             [accounts]="accounts"
             [partner]="partner"
@@ -108,8 +108,7 @@
             [costCenters2]="costCenters2"
             [preliminaryVatReturnDate]="preliminaryVatReturnDate"
             [documentDate]="documentDate"
-            (journalEntryChange)="journalEntryChangeHandler($event, entry)"
-          >
+            (journalEntryChange)="journalEntryChangeHandler($event, entry)">
           </do-journal-entry-editable>
 
         </div>

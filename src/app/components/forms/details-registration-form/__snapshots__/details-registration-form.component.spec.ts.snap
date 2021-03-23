@@ -16,6 +16,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when defaultCost
   onChangeTotalAmount={[Function EventEmitter_]}
   onDeleteJournalEntry={[Function EventEmitter_]}
   onFocusOut={[Function EventEmitter_]}
+  refObjectService={[Function RefObjectService]}
   summ={[Function Object]}
 >
   <div
@@ -146,6 +147,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot when isLoading=t
   onChangeTotalAmount={[Function EventEmitter_]}
   onDeleteJournalEntry={[Function EventEmitter_]}
   onFocusOut={[Function EventEmitter_]}
+  refObjectService={[Function RefObjectService]}
   summ={[Function Object]}
 >
   <div
@@ -275,6 +277,7 @@ exports[`DetailsRegistrationFormComponent should match snapshot without params 1
   onChangeTotalAmount={[Function EventEmitter_]}
   onDeleteJournalEntry={[Function EventEmitter_]}
   onFocusOut={[Function EventEmitter_]}
+  refObjectService={[Function RefObjectService]}
   summ={[Function Object]}
 >
   <div

@@ -14,7 +14,7 @@ import {
 } from '@angular/material/core';
 import { Account, CostCenter, JournalEntryAccounting } from '@app/core/models';
 import { DATE_FORMATS } from '@app/constants';
-import { FormService } from '@app/core/services';
+import { FormService, RefObjectService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -51,6 +51,10 @@ export class DetailsRegistrationFormComponent {
 
   _accountingData: JournalEntryAccounting = null;
 
+  refObjectType: string;
+
+  isRefObjectTypePerson: boolean;
+
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
       this._formGroup = formGroup;
@@ -78,6 +82,15 @@ export class DetailsRegistrationFormComponent {
   @Input() costCenters1: CostCenter[] = [];
 
   @Input() costCenters2: CostCenter[] = [];
+
+  @Input() set selectedRefObjectId(selectedRefObjectId) {
+    this.refObjectType = this.refObjectService.getRefObjectType(
+      selectedRefObjectId,
+    );
+    this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(
+      selectedRefObjectId,
+    );
+  }
 
   @Input() set defaultCost1(cost: CostCenter) {
     this._defaultCost1 = cost;
@@ -132,8 +145,6 @@ export class DetailsRegistrationFormComponent {
 
   @Input() isLoading: boolean;
 
-  @Input() isRefObjectTypePerson: boolean;
-
   @Input() singleLine: boolean;
 
   @Input() set disabled(disabled: boolean) {
@@ -153,7 +164,11 @@ export class DetailsRegistrationFormComponent {
 
   @Output() onFocusOut = new EventEmitter();
 
-  constructor(private el: ElementRef, private formService: FormService) {}
+  constructor(
+    private el: ElementRef,
+    private formService: FormService,
+    private refObjectService: RefObjectService,
+  ) {}
 
   get formPositions() {
     return this._formGroup.get('positions') as FormArray;
