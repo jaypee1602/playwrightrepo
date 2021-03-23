@@ -90,7 +90,7 @@ export class TransactionsComponent {
           this.isLoading = false;
           const transactionsArrays = data?.map((item) => item.transactions);
           if (transactionsArrays?.length) {
-            this.transactions = [...transactionsArrays];
+            this.transactions = [...transactionsArrays.flat()];
             this.store.dispatch(
               EntityActions.TransactionsActions.TransactionsLoadSuccess({
                 transactions: this.transactions,
