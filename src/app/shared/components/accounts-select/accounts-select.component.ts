@@ -1,7 +1,4 @@
-import { MatFormFieldControl } from '@angular/material/form-field';
 import { FocusMonitor } from '@angular/cdk/a11y';
-import { Subject } from 'rxjs';
-import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import {
   Component,
   EventEmitter,
@@ -13,21 +10,16 @@ import {
   ElementRef,
   Optional,
   Self,
-  OnDestroy,
-  HostBinding,
 } from '@angular/core';
 import { Account, AccountsGroup } from '@app/core/models';
-import {
-  FormBuilder,
-  FormGroup,
-  FormControl,
-  FormGroupDirective,
-  NgForm,
-  NgControl,
-  ControlValueAccessor,
-} from '@angular/forms';
-import { ErrorStateMatcher } from '@angular/material/core';
+import { FormBuilder, FormGroup, NgControl } from '@angular/forms';
 import { AccountService } from '@app/core/services';
+import { CustomFormControlBaseClassFactory } from '../../abstracts/custom-form-control-base-class.factory';
+
+const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<number>({
+  controlType: 'accounts-select',
+  valueTransformer: (val: any) => Number(val),
+});
 
 @Component({
   selector: 'do-accounts-select',
@@ -35,29 +27,13 @@ import { AccountService } from '@app/core/services';
   styleUrls: ['./accounts-select.component.scss'],
 })
 export class AccountsSelectComponent
-  implements
-    ControlValueAccessor,
-    MatFormFieldControl<number>,
-    OnDestroy,
-    OnInit,
-    OnChanges {
-  static nextId = 0;
-
-  @HostBinding() id = `accounts-select-${AccountsSelectComponent.nextId}`;
-
+  extends CustomFormControlBaseClass
+  implements OnInit, OnChanges {
   _accounts: Account[] = [];
 
   _initAccounts: Account[] = [];
 
   _formGroup: FormGroup;
-
-  private _value: number;
-
-  private _placeholder: string;
-
-  private _required = null;
-
-  errorMatcher: ErrorStateMatcher = null;
 
   searchString: string | Account = '';
 
@@ -84,7 +60,7 @@ export class AccountsSelectComponent
 
   @Input() filterAccountId: number;
 
-  @Input() formControlName: string;
+  @Input() formControlName = 'account';
 
   @Input() label: string;
 
@@ -132,122 +108,30 @@ export class AccountsSelectComponent
 
   @Output() onSelect = new EventEmitter<Account>();
 
-  // FormFieldControl fields
-  focused = false;
-
-  disabled: boolean;
-
-  errorState = false;
-
-  stateChanges = new Subject<void>();
-
-  describedBy = '';
-
-  controlType = 'accounts-select';
-
-  onTouched: () => void = () => {};
-
-  onChanged: (_: any) => void = (_: any) => {};
-
-  // FormFieldControl input fields
-  @Input()
-  get value(): number {
-    return Number(this._value);
-  }
-
+  // for usage without form control
   set value(value: number) {
-    this._value = value;
-    this.selectAccountById(value);
-    this.onChanged(Number(value));
+    this._value = Number(value);
+    this.selectAccountById(this._value);
+    this.onChanged(this._value);
     this.onTouched();
     this.stateChanges.next();
   }
 
-  get required(): boolean {
-    return this._required;
-  }
-
-  set required(value: boolean) {
-    this._required = coerceBooleanProperty(value);
-    this.stateChanges.next();
-  }
-
-  @Input()
-  get placeholder() {
-    return this._placeholder;
-  }
-
-  set placeholder(plh) {
-    this._placeholder = plh;
-    this.stateChanges.next();
-  }
-
-  // FormFieldControl getters fields
   get empty() {
-    return this._value === null || isNaN(this.value);
-  }
-
-  get shouldLabelFloat() {
-    return this.focused || !this.empty;
-  }
-
-  // FormFieldControl methods
-  writeValue(val) {
-    this._value = val;
-  }
-
-  setDisabledState(isDisabled: boolean) {
-    this.disabled = isDisabled;
-  }
-
-  setDescribedByIds(ids: string[]) {
-    this.describedBy = ids.join(' ');
-  }
-
-  onContainerClick(event: MouseEvent) {
-    if ((event.target as Element).tagName.toLowerCase() !== 'input') {
-      this._elementRef.nativeElement.querySelector('input')?.focus();
-    }
-  }
-
-  // Value accessor methods
-  registerOnChange(fn: any) {
-    this.onChanged = fn;
-  }
-
-  registerOnTouched(fn: any) {
-    this.onTouched = fn;
+    return this.value === null || isNaN(this.value);
   }
 
   constructor(
-    private _focusMonitor: FocusMonitor,
-    private _elementRef: ElementRef<HTMLElement>,
+    protected _focusMonitor: FocusMonitor,
+    protected _elementRef: ElementRef<HTMLElement>,
     @Optional() @Self() public ngControl: NgControl,
     private fb: FormBuilder,
     private accountService: AccountService,
   ) {
-    AccountsSelectComponent.nextId += 1;
+    super(_focusMonitor, _elementRef, ngControl);
     this._formGroup = this.fb.group({
       [this.formControlName]: null,
     });
-    _focusMonitor.monitor(_elementRef, true).subscribe((origin) => {
-      this.focused = !!origin;
-      this.stateChanges.next();
-      if (!origin && !this._value && this._value !== 0) {
-        this._value = null;
-      }
-    });
-
-    if (this.ngControl != null) {
-      this.ngControl.valueAccessor = this;
-    }
-
-    this.errorMatcher = this.getErrorMatcher();
-  }
-
-  ngOnDestroy() {
-    this.stateChanges.complete();
-    this._focusMonitor.stopMonitoring(this._elementRef);
   }
 
   ngOnChanges(changes: SimpleChanges) {
@@ -273,9 +157,8 @@ export class AccountsSelectComponent
 
   selectAccount(account: Account) {
     if (account) {
-      this.selectAccountById(account.id, false);
+      this.selectAccountById(account.id);
       this.setAccountName(account);
-      this.onSelect.emit(account);
     }
   }
 
@@ -306,24 +189,6 @@ export class AccountsSelectComponent
     if (!value.length) {
       this._formGroup.patchValue({ [this.formControlName]: null });
     }
-  }
-
-  private getErrorMatcher() {
-    return {
-      isErrorState: (
-        localControl: FormControl | null,
-        form: FormGroupDirective | NgForm | null,
-      ): boolean => {
-        const control = this.ngControl?.control
-          ? this.ngControl.control
-          : localControl;
-
-        return !!(
-          control?.invalid &&
-          (control.dirty || control.touched || form?.submitted)
-        );
-      },
-    };
   }
 
   private detectSelectedAccount() {
