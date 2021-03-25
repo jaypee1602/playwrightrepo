@@ -22,18 +22,18 @@ export class JournalEntryPositionsListComponent {
   @Input() currency: string;
 
   @Input() set positions(positions: Position[]) {
-    if (isEqual(positions, this.positionsList)) {
+    // ensure that positions has an index
+    const mappedPositions = positions?.map((position, index) => {
+      return { ...position, id: position.id ?? index };
+    });
+    if (isEqual(mappedPositions, this.positionsList)) {
       return;
     }
 
     if (positions) {
       this.displayedColumns = ['amount', 'account'];
-      // ensure that positions has an index
-      this.positionsList = positions.map((position, index) => {
-        position.id = index;
-        return position;
-      });
-      this.dataSource = new MatTableDataSource<Position>(positions);
+      this.positionsList = mappedPositions;
+      this.dataSource = new MatTableDataSource<Position>(mappedPositions);
     } else {
       this.displayedColumns = [];
       this.dataSource = new MatTableDataSource<Position>([]);
