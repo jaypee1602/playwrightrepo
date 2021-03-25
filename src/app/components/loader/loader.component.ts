@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, Input } from '@angular/core';
 import { combineLatest } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -7,7 +7,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   selector: 'do-loader',
   templateUrl: './loader.component.html',
 })
-export class LoaderComponent implements OnInit {
+export class LoaderComponent {
   isLoading = false;
 
   @Input() set selectors(selectorsArray) {
@@ -16,11 +16,10 @@ export class LoaderComponent implements OnInit {
         .pipe(untilDestroyed(this))
         .subscribe((args) => {
           this.isLoading = args.some((item) => !!item);
+          this.changeRef.detectChanges();
         });
     }
   }
 
-  constructor() {}
-
-  ngOnInit() {}
+  constructor(private changeRef: ChangeDetectorRef) {}
 }
