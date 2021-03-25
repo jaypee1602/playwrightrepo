@@ -63,20 +63,19 @@ export class UpsertUserComponent {
       id: [''],
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
-      username: [''],
       email: ['', [Validators.required, Validators.pattern(EMAIL_PATTERN)]],
       userRightsDTO: [''],
     });
 
     combineLatest([
-      this.formGroup.get('username').valueChanges,
+      this.formGroup.get('firstName').valueChanges,
       this.formGroup
         .get('id')
         .valueChanges.pipe(startWith(this.formGroup.get('id').value as number)),
     ])
       .pipe(
-        switchMap(([username, id]) =>
-          this.store.select(getUsersNameExists, { username, id }),
+        switchMap(([firstName, id]) =>
+          this.store.select(getUsersNameExists, { firstName, id }),
         ),
       )
       .pipe(untilDestroyed(this))

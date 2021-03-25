@@ -1,13 +1,5 @@
 <table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows>
 
-  <!-- Username Column -->
-  <ng-container matColumnDef="username">
-    <th mat-header-cell *matHeaderCellDef mat-sort-header>
-      <span translate>views.user.username</span>
-    </th>
-    <td mat-cell *matCellDef="let element"> {{element?.username}} </td>
-  </ng-container>
-
   <!-- FirstName Column -->
   <ng-container matColumnDef="firstName">
     <th mat-header-cell *matHeaderCellDef mat-sort-header>
