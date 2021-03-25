@@ -24,6 +24,7 @@ export interface Account {
 export interface AccountsGroup {
   accounts: Account[];
   category: string;
+  $collapsed: boolean;
 }
 
 export function generateMockAccount(): Account {

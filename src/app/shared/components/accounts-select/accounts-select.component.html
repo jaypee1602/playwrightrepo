@@ -23,8 +23,9 @@
       #auto="matAutocomplete"
     >
       <ng-container *ngIf="areAccountsGrouped; else notGrouped">
-        <mat-optgroup *ngFor="let group of groupedAccounts" [label]="group.category" class="opt-group">
-          <mat-option *ngFor="let account of group.accounts" [value]="account">
+        <mat-optgroup *ngFor="let group of groupedAccounts" [label]="group.category" class="opt-group"
+                      [ngClass]="{'opened': !group.$collapsed}" (click)="group.$collapsed = !group.$collapsed">
+          <mat-option *ngFor="let account of group.accounts" [value]="account" [hidden]="group.$collapsed">
             <div class="account-options-wrapper">
               <div class="option-account-name">{{account.name}}</div>
               <div class="option-account-number">{{account.accountNumber}}</div>

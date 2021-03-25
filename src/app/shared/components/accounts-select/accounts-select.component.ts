@@ -179,10 +179,22 @@ export class AccountsSelectComponent
     } else {
       this.filteredOptions = [this.searchString];
     }
+    if (this.areAccountsGrouped) {
+      this.groupOnFilter(this.searchString, this.filteredOptions);
+    }
+  }
+
+  groupOnFilter(searchValue, filteredOption) {
     this.groupedAccounts = this.accountService.groupAccounts(
       this.refObjectType,
-      this.filteredOptions,
+      filteredOption,
     );
+    if (searchValue) {
+      this.groupedAccounts = this.groupedAccounts.map((item) => ({
+        ...item,
+        $collapsed: false,
+      }));
+    }
   }
 
   private clearValue(value: string) {
