@@ -158,7 +158,6 @@ export class AccountsSelectComponent
   selectAccount(account: Account) {
     if (account) {
       this.selectAccountById(account.id);
-      this.setAccountName(account);
     }
   }
 
@@ -213,7 +212,6 @@ export class AccountsSelectComponent
       );
       if (selectedAccount) {
         this.searchString = selectedAccount;
-        this.setAccountName(selectedAccount);
         this.onSelect.emit(selectedAccount);
       }
     }
@@ -235,13 +233,5 @@ export class AccountsSelectComponent
       this.searchString = selectedAccount;
       this.onSelect.emit(selectedAccount);
     }
-  }
-
-  private setAccountName(account) {
-    // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
-    setTimeout(
-      () => this._formGroup.patchValue({ kontoName: account.name }),
-      0,
-    );
   }
 }

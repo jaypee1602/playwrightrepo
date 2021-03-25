@@ -21,7 +21,6 @@ export class FormService {
     return this.fb.group({
       id: [null],
       konto: [null, Validators.required],
-      kontoName: [null],
       netto: [null, [Validators.required, Validators.min(0.1)]],
       taxBookingAccountId: [null],
       costCenter1Id: [null],
@@ -375,7 +374,7 @@ export class FormService {
   }
 
   getJournalEntry(form: FormGroup, ust: number) {
-    if (form.invalid) {
+    if (form.valid) {
       return;
     }
 
@@ -423,6 +422,7 @@ export class FormService {
       } as Position);
     }
 
+    // eslint-disable-next-line consistent-return
     return {
       id,
       documentDate: this.formatDate(documentDate),
@@ -527,7 +527,7 @@ export class FormService {
         (obj, pos, arr) =>
           obj.iban &&
           arr
-            .map((mapObj) => (mapObj.iban = mapObj.iban.replace(/\s/g, '')))
+            .map((mapObj) => mapObj.iban.replace(/\s/g, ''))
             .indexOf(obj.iban) === pos,
       );
       // Set preferred value
@@ -535,10 +535,10 @@ export class FormService {
       const preferredIban = partnerForm.get('preferredIban').value;
       if (preferredIban) {
         partner.bankConnections = filteredConnections.map((item) => {
-          if (item.iban === preferredIban.replace(/\s/g, '')) {
-            item.preferred = true;
-          }
-          return item;
+          return {
+            ...item,
+            preferred: item.iban === preferredIban.replace(/\s/g, ''),
+          };
         });
       }
     }

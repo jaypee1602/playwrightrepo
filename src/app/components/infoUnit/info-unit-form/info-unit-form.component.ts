@@ -5,6 +5,7 @@ import {
   Output,
   EventEmitter,
   ViewChild,
+  ChangeDetectorRef,
 } from '@angular/core';
 import { debounce } from 'debounce-decorator';
 import { tap } from 'rxjs/operators';
@@ -16,7 +17,6 @@ import {
   FormService,
   UtilsService,
   UserService,
-  RefObjectService,
 } from '@app/core/services';
 import {
   Account,
@@ -212,7 +212,7 @@ export class InfoUnitFormComponent implements OnInit {
     private infoUnitPermissionsService: InfoUnitPermissionsService,
     private confirmDialogService: ConfirmDialogService,
     private userService: UserService,
-    private refObjectService: RefObjectService,
+    private changeRef: ChangeDetectorRef,
   ) {}
 
   ngOnInit() {
@@ -250,7 +250,11 @@ export class InfoUnitFormComponent implements OnInit {
 
     this.formGroupDetailsDates.valueChanges
       .pipe(untilDestroyed(this))
-      .subscribe(this.handleFormsChanges);
+      .subscribe(() => {
+        this.handleFormsChanges();
+        // detectChanges used to get rid of 'ExpressionChangedAfterItHasBeenCheckedError' error for 'mat-expansion-panel-header' height
+        this.changeRef.detectChanges();
+      });
     this.formGroup100.valueChanges
       .pipe(untilDestroyed(this))
       .subscribe(this.handleFormsChanges);
@@ -298,6 +302,8 @@ export class InfoUnitFormComponent implements OnInit {
         this.isFilledFromOCR =
           this.isFilledFromOCR && this.formGroup200.pristine;
         this.handleFormsChanges(res);
+        // detectChanges used to get rid of 'ExpressionChangedAfterItHasBeenCheckedError' error for 'mat-expansion-panel-header' height
+        this.changeRef.detectChanges();
       });
   }
 
