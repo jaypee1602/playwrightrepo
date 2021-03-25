@@ -135,6 +135,7 @@ export class AccountService {
     return Object.keys(groups).map((category) => ({
       category,
       accounts: groups[category],
+      $collapsed: true,
     }));
   }
 }
