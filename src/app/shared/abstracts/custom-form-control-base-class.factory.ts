@@ -1,4 +1,5 @@
 import {
+  Component,
   Input,
   OnDestroy,
   Optional,
@@ -20,16 +21,21 @@ import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import { ErrorStateMatcher } from '@angular/material/core';
 
 export interface FormControlBaseClassFactoryArgument<T> {
-  controlType: string;
+  selector: string;
   valueTransformer?: (val: any) => T;
 }
-
 export function CustomFormControlBaseClassFactory<T>(
   arg: FormControlBaseClassFactoryArgument<T>,
 ) {
-  const { controlType, valueTransformer } = arg;
+  const { selector, valueTransformer } = arg;
   let nextId = 0;
 
+  @Component({
+    template: '',
+    providers: [
+      { provide: MatFormFieldControl, useExisting: CustomFormControlBaseClass },
+    ],
+  })
   abstract class CustomFormControlBaseClass
     implements ControlValueAccessor, MatFormFieldControl<T>, OnDestroy {
     static nextId = nextId;
@@ -43,9 +49,11 @@ export function CustomFormControlBaseClassFactory<T>(
 
     describedBy = '';
 
-    controlType = controlType;
+    selector = selector;
 
     errorMatcher: ErrorStateMatcher = null;
+
+    protected controlTag: 'input' | 'button' | 'textarea' = 'input';
 
     set val(value) {
       this._value = valueTransformer ? valueTransformer(value) : value;
@@ -71,7 +79,7 @@ export function CustomFormControlBaseClassFactory<T>(
 
     protected _required = null;
 
-    @HostBinding() id = `${controlType}-${nextId}`;
+    @HostBinding() id = `${selector}-${nextId}`;
 
     // FormFieldControl input fields
     disabled: boolean;
@@ -122,8 +130,8 @@ export function CustomFormControlBaseClassFactory<T>(
     }
 
     onContainerClick(event: MouseEvent) {
-      if ((event.target as Element).tagName.toLowerCase() !== 'input') {
-        this._elementRef.nativeElement.querySelector('input')?.focus();
+      if ((event.target as Element).tagName.toLowerCase() !== this.controlTag) {
+        this._elementRef.nativeElement.querySelector(this.controlTag)?.focus();
       }
     }
 

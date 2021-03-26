@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { NotificationService } from '@app/core/services/notification.service';
 import { of } from 'rxjs';
 import { map, switchMap, mergeMap, catchError } from 'rxjs/operators';
-import { Actions, createEffect, Effect, ofType } from '@ngrx/effects';
+import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
 import { InfoUnitsActions } from './infoUnits.actions';
 import { InformationUnit, InfoUnitStatus } from '../../models';
@@ -50,15 +50,19 @@ export class InfoUnitsEffects {
   //   )
   // );
 
-  infoUnitStatusBumped$ = createEffect(() => this.actions$.pipe(
-    ofType(InfoUnitsActions.InfoUnitStatusBumped),
-    switchMap(() => {
-      this.notificationService.celebrate(
-        'views.notifications.infoUnitStatusBumped',
-      );
-      return of({});
-    })
-  ), { dispatch: false });
+  infoUnitStatusBumped$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(InfoUnitsActions.InfoUnitStatusBumped),
+        switchMap(() => {
+          this.notificationService.celebrate(
+            'views.notifications.infoUnitStatusBumped',
+          );
+          return of({});
+        }),
+      ),
+    { dispatch: false },
+  );
 
   // TODO: implement the current user rights check to ensure it could view the infoUnits with status > 200
   isStatusHigherThanAllowedToUser(infoUnit: InformationUnit): boolean {

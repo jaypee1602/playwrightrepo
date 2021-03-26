@@ -11,10 +11,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { LoaderComponent } from '@app/components/loader/loader.component';
 import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
-import {RequestNotificationComponent} from './notifications/request-notification/request-notification.component';
-import {WidgetNotificationComponent} from './notifications/widget-notification/widget-notification.component';
-import {LoaderComponent} from '@app/components/loader/loader.component';
+import { RequestNotificationComponent } from './notifications/request-notification/request-notification.component';
+import { WidgetNotificationComponent } from './notifications/widget-notification/widget-notification.component';
 
 import { ButtonComponent } from './button/button.component';
 import { GenericTypeAheadSelectComponent } from './type-ahead-select/type-ahead-select.component';
@@ -27,7 +27,7 @@ const COMPONENTS_TO_EXPORT = [
   RequestNotificationComponent,
   GenericTypeAheadSelectComponent,
   AccountsSelectComponent,
-  LoaderComponent
+  LoaderComponent,
 ];
 
 @NgModule({

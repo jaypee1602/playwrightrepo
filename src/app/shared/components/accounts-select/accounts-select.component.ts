@@ -16,13 +16,15 @@ import { FormBuilder, FormGroup, NgControl } from '@angular/forms';
 import { AccountService } from '@app/core/services';
 import { CustomFormControlBaseClassFactory } from '../../abstracts/custom-form-control-base-class.factory';
 
+const selector = 'do-accounts-select';
+
 const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<number>({
-  controlType: 'accounts-select',
+  selector,
   valueTransformer: (val: any) => Number(val),
 });
 
 @Component({
-  selector: 'do-accounts-select',
+  selector,
   templateUrl: './accounts-select.component.html',
   styleUrls: ['./accounts-select.component.scss'],
 })
@@ -179,10 +181,22 @@ export class AccountsSelectComponent
     } else {
       this.filteredOptions = [this.searchString];
     }
+    if (this.areAccountsGrouped) {
+      this.groupOnFilter(this.searchString, this.filteredOptions);
+    }
+  }
+
+  groupOnFilter(searchValue, filteredOption) {
     this.groupedAccounts = this.accountService.groupAccounts(
       this.refObjectType,
-      this.filteredOptions,
+      filteredOption,
     );
+    if (searchValue) {
+      this.groupedAccounts = this.groupedAccounts.map((item) => ({
+        ...item,
+        $collapsed: false,
+      }));
+    }
   }
 
   private clearValue(value: string) {

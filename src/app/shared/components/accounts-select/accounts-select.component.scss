@@ -37,10 +37,24 @@ $border-color: rgba(120, 120, 120, .2);
 
   .opt-group .mat-optgroup-label {
     font-size: 17px;
-    border-top: 1px solid $border-color;
     border-bottom: 1px solid $border-color;
     color: rgba(0, 0, 0, 0.87);
-    background-color: rgba(0, 0, 0, 0.03);
+    cursor: pointer;
+    &:hover {
+      background-color: rgba(0, 0, 0, 0.04);
+    }
+  }
+
+  .opt-group.opened .mat-optgroup-label {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+
+  .opt-group .mat-option:last-child {
+    border-bottom: 1px solid $border-color;
+  }
+
+  .account-panel.mat-autocomplete-panel {
+    min-width: 480px;
   }
 }
 
