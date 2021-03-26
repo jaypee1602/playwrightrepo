@@ -38,7 +38,7 @@ describe('UpsertUserComponent', () => {
     const user: User = generateMockUser();
     const users: User[] = generateMockUsers();
 
-    component.formGroup.get('username').setValue('some name');
+    component.formGroup.get('firstName').setValue('some name');
 
     spectator.setInput('users', users);
     spectator.setInput('user', user);
@@ -53,7 +53,7 @@ describe('UpsertUserComponent', () => {
 
     spectator.setInput('user', user);
 
-    expect(component.formGroup.get('username').value).toBeNull();
+    expect(component.formGroup.get('firstName').value).toBeNull();
   });
 
   it('should not patch users, when users=null', () => {
@@ -97,6 +97,6 @@ describe('UpsertUserComponent', () => {
     btnElement.triggerEventHandler('click', null);
 
     expect(component.onUpsertUser.emit).toHaveBeenCalledTimes(1);
-    expect(component.formGroup.get('username').value).toBeNull();
+    expect(component.formGroup.get('firstName').value).toBeNull();
   });
 });

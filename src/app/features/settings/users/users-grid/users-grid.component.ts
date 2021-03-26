@@ -19,7 +19,6 @@ export class UsersGridComponent {
   selectedRowIndex = -1;
 
   displayedColumns = [
-    'username',
     'firstName',
     'lastName',
     'email',
@@ -49,7 +48,7 @@ export class UsersGridComponent {
   @Input() set canManageUsers(canManageUsers: boolean) {
     if (!canManageUsers) {
       this._canManageUsers = false;
-      this.displayedColumns = ['username', 'firstName', 'lastName', 'email'];
+      this.displayedColumns = ['firstName', 'lastName', 'email'];
     }
   }
 

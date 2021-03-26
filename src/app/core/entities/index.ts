@@ -308,8 +308,10 @@ export const getPartnersNameExists = createSelector(
   (partners, { name, id }) =>
     !!partners.find(
       (partner) =>
-        (partner.company && partner.company.toLowerCase()) ===
-          (name && name.toLowerCase()) && partner.id !== id,
+        partner.company &&
+        name &&
+        partner.company.toLowerCase() === name.toLowerCase() &&
+        partner.id !== id,
     ),
 );
 
@@ -339,11 +341,13 @@ export const getRightsIsLoading = createSelector(
 
 export const getUsersNameExists = createSelector(
   getUsersAll,
-  (users, { username, id }) =>
+  (users, { firstName, id }) =>
     !!users.find(
       (user) =>
-        (user.username && user.username.toLowerCase()) ===
-          (username && username.toLowerCase()) && user.id !== id,
+        user.firstName &&
+        firstName &&
+        user.firstName.toLowerCase() === firstName.toLowerCase() &&
+        user.id !== id,
     ),
 );
 
