@@ -10,7 +10,7 @@ export const STATUSES_LIST = [
   { id: InfoUnitStatus.PAID, name: 'status_04' },
 ];
 
-export enum TASK_STATUSES {
+export enum TaskStatus {
   preAscertainment = 'preAscertainment',
   ascertainment = 'ascertainment',
   toBeApproved = 'toBeApproved',

@@ -10,7 +10,6 @@ import * as actions from '@app/features/settings/payments/payments.actions';
 import { SharedTestModule } from '@app/shared/shared.module';
 
 describe('PaymentsEffects', () => {
-  let apiService: ApiService;
   let actions$: Observable<any>;
   let effects: PaymentsEffects;
 
@@ -30,7 +29,6 @@ describe('PaymentsEffects', () => {
       ],
     });
 
-    apiService = TestBed.inject(ApiService);
     effects = TestBed.inject(PaymentsEffects);
   });
 

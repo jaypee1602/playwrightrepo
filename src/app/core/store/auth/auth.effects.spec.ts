@@ -7,7 +7,6 @@ import { AuthService } from '@app/core/services/auth.service';
 import { AuthEffects } from './auth.effects';
 
 describe('AuthEffects', () => {
-  let authService: AuthService;
   let effects: AuthEffects;
   let actions$: Observable<any>;
 
@@ -27,7 +26,6 @@ describe('AuthEffects', () => {
       imports: [HttpClientModule],
     });
 
-    authService = TestBed.inject(AuthService);
     effects = TestBed.inject(AuthEffects);
   });
 

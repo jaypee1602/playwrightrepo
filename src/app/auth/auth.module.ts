@@ -3,7 +3,7 @@ import { OAuthModule, AuthConfig } from 'angular-oauth2-oidc';
 import { AuthService } from '@app/core/services/auth.service';
 import { authConfig, OAuthModuleConfig } from 'auth.config';
 
-export function init_app(authService: AuthService) {
+export function initApp(authService: AuthService) {
   return () => authService.initAuth();
 }
 
@@ -15,7 +15,7 @@ export function init_app(authService: AuthService) {
     OAuthModuleConfig,
     {
       provide: APP_INITIALIZER,
-      useFactory: init_app,
+      useFactory: initApp,
       deps: [AuthService],
       multi: true,
     },

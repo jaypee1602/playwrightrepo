@@ -1,5 +1,5 @@
 // This names also used like image scr path for widgets previews
-export enum WIDGET_NAME {
+export enum WidgetName {
   taskManager = 'taskManager',
   organigram = 'organigram',
   overviewChart = 'overviewChart',
@@ -14,14 +14,14 @@ export enum WIDGET_NAME {
 }
 
 export const WIDGETS_LIST = [
-  { width: 1, type: WIDGET_NAME.taskManager },
-  { width: 1, type: WIDGET_NAME.organigram },
-  { width: 2, type: WIDGET_NAME.overviewChart },
-  { width: 1, type: WIDGET_NAME.paymentAccountsSum },
-  { width: 1, type: WIDGET_NAME.creditorsWidget },
-  { width: 1, type: WIDGET_NAME.debtorsWidget },
-  { width: 1, type: WIDGET_NAME.openPositions },
-  { width: 1, type: WIDGET_NAME.guv },
-  { width: 1, type: WIDGET_NAME.transactionsWidget },
-  { width: 1, type: WIDGET_NAME.liquidity },
+  { width: 1, type: WidgetName.taskManager },
+  { width: 1, type: WidgetName.organigram },
+  { width: 2, type: WidgetName.overviewChart },
+  { width: 1, type: WidgetName.paymentAccountsSum },
+  { width: 1, type: WidgetName.creditorsWidget },
+  { width: 1, type: WidgetName.debtorsWidget },
+  { width: 1, type: WidgetName.openPositions },
+  { width: 1, type: WidgetName.guv },
+  { width: 1, type: WidgetName.transactionsWidget },
+  { width: 1, type: WidgetName.liquidity },
 ];

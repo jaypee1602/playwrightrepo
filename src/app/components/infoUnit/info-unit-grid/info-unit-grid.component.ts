@@ -12,7 +12,7 @@ import { MatSort } from '@angular/material/sort';
 import { UtilsService } from '@app/core/services';
 import { InformationUnit, PartnerType, InfoUnitStatus } from '@app/core/models';
 import {
-  TASK_STATUSES,
+  TaskStatus,
   FilterSelectNames,
   FilterNames,
   LESS_PAID_STATUS_ID,
@@ -275,7 +275,7 @@ export class InfoUnitGridComponent {
       if (params.status) {
         const filterName = FilterNames.statusId;
         const { status } = params;
-        if (status === TASK_STATUSES.preAscertainment) {
+        if (status === TaskStatus.preAscertainment) {
           this.handleFilter(
             [
               { id: InfoUnitStatus.UPLOADED },
@@ -283,9 +283,9 @@ export class InfoUnitGridComponent {
             ],
             filterName,
           );
-        } else if (status === TASK_STATUSES.ascertainment) {
+        } else if (status === TaskStatus.ascertainment) {
           this.handleFilter([{ id: InfoUnitStatus.ASCERTAINED }], filterName);
-        } else if (status === TASK_STATUSES.toBeApproved) {
+        } else if (status === TaskStatus.toBeApproved) {
           this.handleFilter([{ id: LESS_PAID_STATUS_ID }], filterName);
         }
       }
@@ -295,7 +295,7 @@ export class InfoUnitGridComponent {
   /** Whether the number of selected elements matches the total number of rows. */
   isAllSelected() {
     if (!this.dataSource) {
-      return;
+      return null;
     }
     const numSelected = this.selection.selected.length;
     const numRows = this.dataSource.data.length;
@@ -307,9 +307,11 @@ export class InfoUnitGridComponent {
     if (!this.dataSource) {
       return;
     }
-    this.isAllSelected()
-      ? this.selection.clear()
-      : this.dataSource.data.forEach((row) => this.selection.select(row));
+    if (this.isAllSelected()) {
+      this.selection.clear();
+    } else {
+      this.dataSource.data.forEach((row) => this.selection.select(row));
+    }
     this.emitInfoUnits();
   }
 
@@ -335,10 +337,12 @@ export class InfoUnitGridComponent {
       infoUnitsSelected,
       infoUnitsFiltered,
     );
+    console.log('infoUnits', infoUnits);
     this.onSelectInfoUnits.emit(infoUnits);
   }
 
-  handleFilter(filterValue, filterName) {
+  handleFilter(filters, filterName) {
+    let filterValue = [...filters];
     if (filterName === FilterNames.category) {
       filterValue = filterValue.map((item) => ({ ...item, id: item.name }));
     }
@@ -359,12 +363,14 @@ export class InfoUnitGridComponent {
   }
 
   changePurpose(value, infoUnit) {
+    // eslint-disable-next-line no-param-reassign
     infoUnit.purpose = value;
     this.emitInfoUnits();
   }
 
   clearPurpose(infoUnits) {
     if (infoUnits.some((item) => item.purpose)) {
+      // eslint-disable-next-line no-param-reassign
       infoUnits.forEach((item: any) => delete item.purpose);
     }
   }
