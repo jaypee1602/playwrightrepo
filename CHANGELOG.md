@@ -1,3 +1,43 @@
+## v0.8.0
+
+- Refactored bankAccounts api calls, added disabling for bankAccounts ‘edit’ button
+- Fixed double transactions request on the transactions page
+- Show `infoUnit` amount on the matching page
+- Added sorting for booking accounts and accounts categories
+- Displayed bank account alias name on the paying page
+- Notification on missing client/consultant numbers in the refObject on export
+- Fixed selection behavior for tables
+- Disable bank accounts from select when accounts is not activated with tooltip explanation
+- Added ability to close notification window on outside click
+- Fixed `infoUnit` editable according the `infoUnit` status
+- Fixed subcategory clearing
+- Refactored getting information unit without statuses restriction
+- Refactored services importing
+- Blocked additional requests when double clicked on a save/proceed button 
+- Filter JE on the ‘booking review’ and ‘export’ pages and refactored JE list on the ‘booking review’ page
+- Introduced loading on the UPV when select `infoUnit`
+- Added resetting cost centers form when select refObject
+- Added grouping to UPV booking accounts
+- Added collapsing for the UPV grouped accounts
+- Fixed error message and removed username staff on the ‘users’ page
+- Refactored importing where messages ‘Import can be shortened’
+- Refactored sourceType (provided enum and replaced where it’s needed)
+- Refactored InfoUnit statuses (provided enum and replaced where it needs)
+- Migrate to newest stable Angular version (11th)
+- Refactored deprecated methods of the newest version of RxJs
+- Refactored constants, models, and imports
+- Custom form control abstract base class added
+- Angular decorators for base custom form control class
+- Exported csv filename set by response header
+- Fix user rights assignment not working
+- Account selector could disabled only by form control `disabled` state
+- Added eslint as project linter and pre-commit hooks to enforce lint
+- Value accessor control support for accounts selector
+- Fix unable to remove scheduled payment
+- Added accounts service
+- SonarCloud integration
+
+
 ## v0.7.6
 
 - Refactored `bankAccounts` api calls, added disabling for `bankAccounts` ‘edit’ button
@@ -21,7 +61,6 @@
 - `journalEntries` were made editable at the 'booking review' page
 - i18n support was added for pagination component
 - Scheduled payments component was re-worked
-
 
 
 ## v0.7.5
