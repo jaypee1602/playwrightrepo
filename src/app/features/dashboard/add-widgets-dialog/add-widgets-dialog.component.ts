@@ -83,7 +83,7 @@ export class AddWidgetsDialogComponent {
     @Inject(MAT_DIALOG_DATA)
     public widgets: WidgetDescriptor[] = [],
   ) {
-    this.localWidgets = widgets.map((widget) => {
+    this.localWidgets = widgets?.map((widget) => {
       const widgetData = this.WIDGETS_DATA[widget.type] ?? {
         description: '',
         name: '',

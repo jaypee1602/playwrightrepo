@@ -1,21 +1,19 @@
 import { Component, Input, Optional, Self, ElementRef } from '@angular/core';
 import { NgControl } from '@angular/forms';
-import { MatFormFieldControl } from '@angular/material/form-field';
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { CustomFormControlBaseClassFactory } from '@app/shared/abstracts/custom-form-control-base-class.factory';
 
+const selector = 'do-number-input';
+
 const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<number>({
-  controlType: 'number-input',
+  selector,
   valueTransformer: (val: any) => Number(val),
 });
 
 @Component({
-  selector: 'do-number-input',
+  selector,
   templateUrl: './number-input.component.html',
   styleUrls: ['./number-input.component.scss'],
-  providers: [
-    { provide: MatFormFieldControl, useExisting: NumberInputComponent },
-  ],
 })
 export class NumberInputComponent extends CustomFormControlBaseClass {
   // abstract getter from CustomFormControlBaseClass

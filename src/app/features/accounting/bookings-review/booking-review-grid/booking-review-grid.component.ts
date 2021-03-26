@@ -9,7 +9,7 @@ import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { Dictionary } from '@ngrx/entity';
 import { take } from 'rxjs/operators';
-import { UtilsService, UserService, AccountService } from '@app/core/services';
+import { UserService, AccountService } from '@app/core/services';
 import {
   JournalEntry,
   JournalEntryStatus,
@@ -113,7 +113,6 @@ export class BookingReviewGridComponent {
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   constructor(
-    private readonly utilsService: UtilsService,
     private readonly userService: UserService,
     public accountService: AccountService,
   ) {}
@@ -123,6 +122,7 @@ export class BookingReviewGridComponent {
     this.dataSource.filterPredicate = (journalEntry, filter) => {
       // if serviceDateEnd null use serviceDateStart
       const date =
+        // eslint-disable-next-line
         this.dateType === DateTypes.serviceDateEnd
           ? journalEntry[DateTypes.serviceDateEnd]
             ? new Date(journalEntry[DateTypes.serviceDateEnd])
@@ -226,22 +226,18 @@ export class BookingReviewGridComponent {
   private detectEntriesIsEditable(entries: JournalEntry[]) {
     return entries.map((entry) => {
       let $isEditable = false;
-      switch (entry.sourceType) {
-        case JournalEntrySourceType.MANUAL_BOOKING:
-        case JournalEntrySourceType.MATCHING:
-          $isEditable = true;
-          break;
-        case JournalEntrySourceType.UPV:
-        case JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS:
-          if (
+
+      if (
+        entry.sourceType === JournalEntrySourceType.MATCHING ||
+        (entry.sourceType === JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS &&
+          !(
             entry.status === JournalEntryStatus.EXPORTED ||
             entry.status === JournalEntryStatus.PAID
-          ) {
-            break;
-          }
-          $isEditable = true;
-          break;
+          ))
+      ) {
+        $isEditable = true;
       }
+
       return { ...entry, $isEditable };
     });
   }

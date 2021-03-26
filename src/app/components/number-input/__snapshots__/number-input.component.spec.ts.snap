@@ -7,7 +7,7 @@ exports[`NumberInputComponent should match snapshot with inputs 1`] = `
   _placeholder={[Function String]}
   _required="null"
   _value={[Function Number]}
-  controlType={[Function String]}
+  controlTag={[Function String]}
   decimal={[Function Boolean]}
   describedBy=""
   disabled="false"
@@ -19,6 +19,7 @@ exports[`NumberInputComponent should match snapshot with inputs 1`] = `
   ngControl="null"
   onChanged={[Function Function]}
   onTouched={[Function Function]}
+  selector={[Function String]}
   stateChanges={[Function Subject]}
 >
   <mat-form-field

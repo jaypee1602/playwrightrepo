@@ -1,5 +1,6 @@
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatInputModule } from '@angular/material/input';
+import { provideMockStore } from '@ngrx/store/testing';
 import { TranslateModule } from '@ngx-translate/core';
 import {
   FormBuilder,
@@ -25,7 +26,7 @@ describe('AccountsSelectComponent', () => {
       MatProgressSpinnerModule,
       TranslateModule.forRoot(),
     ],
-    providers: [FormBuilder],
+    providers: [FormBuilder, provideMockStore()],
   });
 
   let spectator: Spectator<AccountsSelectComponent>;

@@ -1,4 +1,4 @@
-import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { FormsModule } from '@angular/forms';
@@ -8,14 +8,13 @@ describe('AddWidgetDialogComponent', () => {
   let component: AddWidgetsDialogComponent;
   let fixture: ComponentFixture<AddWidgetsDialogComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [AddWidgetsDialogComponent],
-        imports: [FormsModule, MatCheckboxModule],
-      }).compileComponents();
-    }),
-  );
+  beforeEach(async (done) => {
+    TestBed.configureTestingModule({
+      declarations: [AddWidgetsDialogComponent],
+      imports: [FormsModule, MatCheckboxModule],
+    }).compileComponents();
+    done();
+  });
 
   beforeEach(() => {
     fixture = TestBed.createComponent(AddWidgetsDialogComponent);
