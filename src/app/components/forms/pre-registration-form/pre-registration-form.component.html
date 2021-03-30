@@ -35,7 +35,7 @@
 
   </div>
   <div class="row">
-    <div class="col-sm-6">
+    <div class="col-sm-4">
       <mat-form-field class="full-width-field">
         <mat-label translate>labels.description</mat-label>
         <textarea matInput
@@ -47,17 +47,32 @@
         </textarea>
       </mat-form-field>
     </div>
-    <div class="col-sm-3 text-center">
-      <div class="no-label-mt">
-        <mat-checkbox
-          (focusout)="focusOutPaidCheckbox()"
-          color="primary"
-          formControlName="paid"
-          (change)="changePaid($event.checked)">
-          <span translate>labels.paid</span>
-        </mat-checkbox>
+
+    <div class="col-sm-5">
+      <div class="row">
+        <div class="col-sm-7 text-center">
+          <div class="no-label-mt">
+            <mat-checkbox
+              color="primary"
+              formControlName="relevantForTaxes">
+              <span translate>labels.relevantForTaxes</span>
+            </mat-checkbox>
+          </div>
+        </div>
+        <div class="col-sm-5 text-center">
+          <div class="no-label-mt">
+            <mat-checkbox
+              (focusout)="focusOutPaidCheckbox()"
+              color="primary"
+              formControlName="paid"
+              (change)="changePaid($event.checked)">
+              <span translate>labels.paid</span>
+            </mat-checkbox>
+          </div>
+        </div>
       </div>
     </div>
+
     <div class="col-sm-3">
       <do-payment-method-select-container
         (focusout)="onFocusOut.emit()"
