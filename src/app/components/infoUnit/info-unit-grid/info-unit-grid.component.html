@@ -45,7 +45,8 @@
     </th>
     <td mat-cell *matCellDef="let element">
       <span class="status-img">
-        <img src="assets/images/icons/status/{{element?.refObjectId | statusIconName : element?.category : element?.status | async}}.svg" alt="Status Image">
+        <img src="assets/images/icons/status/{{element?.refObjectId | statusIconName : element?.category : element?.status | async}}.svg"
+             alt="Status Image">
       </span>
     </td>
   </ng-container>
@@ -246,7 +247,9 @@
   <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
   <tr mat-row *matRowDef="let infoUnit; columns: displayedColumns;"
       class="table-row"
-      [class.selected]="_isSelection && selection.isSelected(infoUnit) || (infoUnit.id === selectedInformationUnit?.id || (isShiftPressed && selectedRowIndexes.indexOf(infoUnit.id) > -1))"
+      [class.selected]="_isSelection && selection.isSelected(infoUnit)
+        || (infoUnit.id === selectedInformationUnit?.id
+        || (isShiftPressed && selectedRowIndexes.indexOf(infoUnit.id) > -1))"
       [class.paused]="infoUnit.paused"
       (click)="onInfoUnitClickHandler($event, infoUnit)"
       (dblclick)="onSetPreviewMode(infoUnit)"></tr>

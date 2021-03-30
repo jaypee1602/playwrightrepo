@@ -125,7 +125,8 @@ export class DocumentsGridComponent implements OnInit {
     this.dataSource.filter = this.filterValues;
   }
 
-  handleFilter(filterValue, filterName) {
+  handleFilter(filters, filterName) {
+    let filterValue = [...filters];
     if (filterName === FilterNames.category) {
       filterValue = filterValue.map((item) => ({ ...item, id: item.name }));
     }

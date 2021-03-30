@@ -8,7 +8,7 @@ import {
   getInfoUnitsByStatusRange,
 } from '@app/core/entities';
 import { InformationUnit, InfoUnitStatus } from '@app/core/models';
-import { routesList, TASK_STATUSES } from '@app/constants';
+import { routesList, TaskStatus } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -22,7 +22,7 @@ export class TaskManagerComponent {
 
   routesList = routesList;
 
-  taskStatuses = TASK_STATUSES;
+  taskStatus = TaskStatus;
 
   count = {
     preAscertainment: 0,

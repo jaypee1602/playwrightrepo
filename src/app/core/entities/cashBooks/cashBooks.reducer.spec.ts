@@ -45,9 +45,9 @@ describe('CashBooks Reducer', () => {
       expect(result).toEqual({
         ...initialState,
         entities: cashBooks.reduce(
-          (entityMap, cashBook) => ({
+          (entityMap, cashBookItem) => ({
             ...entityMap,
-            [cashBook.id]: cashBook,
+            [cashBookItem.id]: cashBookItem,
           }),
           {},
         ),

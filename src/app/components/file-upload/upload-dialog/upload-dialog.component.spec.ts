@@ -9,7 +9,6 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { PaymentMethodSelectModule } from '@app/components/payment-method-select/payment-method-select.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { FileUploadContainer } from '@app/components/file-upload/file-upload.container';
-import { UploadDialogComponent } from './upload-dialog.component';
 
 describe('UploadDialogComponent', () => {
   const createComponent = createComponentFactory({
@@ -30,7 +29,9 @@ describe('UploadDialogComponent', () => {
 
   let spectator: Spectator<FileUploadContainer>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();

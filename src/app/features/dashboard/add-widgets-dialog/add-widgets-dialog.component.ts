@@ -6,7 +6,7 @@ import {
   Output,
 } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { WIDGET_NAME } from '@app/constants';
+import { WidgetName } from '@app/constants';
 import { WidgetDescriptor } from '../@types/widget-descriptor.model';
 
 declare interface WidgetDescriptorAugmented extends WidgetDescriptor {
@@ -26,52 +26,52 @@ export class AddWidgetsDialogComponent {
   localWidgets: WidgetDescriptorAugmented[];
 
   private WIDGETS_DATA = {
-    [WIDGET_NAME.taskManager]: {
+    [WidgetName.taskManager]: {
       description: 'Here could be some widget description.',
       name: 'Task Manager',
       selected: false,
     },
-    [WIDGET_NAME.organigram]: {
+    [WidgetName.organigram]: {
       description: 'Here could be some widget description.',
       name: 'Organigramm',
       selected: false,
     },
-    [WIDGET_NAME.overviewChart]: {
+    [WidgetName.overviewChart]: {
       description: 'Here could be some widget description.',
       name: 'Übersicht',
       selected: false,
     },
-    [WIDGET_NAME.paymentAccountsSum]: {
+    [WidgetName.paymentAccountsSum]: {
       description: 'Here could be some widget description.',
       name: 'Payment accounts balance',
       selected: false,
     },
-    [WIDGET_NAME.creditorsWidget]: {
+    [WidgetName.creditorsWidget]: {
       description: 'Here could be some widget description.',
       name: 'Kreditoren',
       selected: false,
     },
-    [WIDGET_NAME.debtorsWidget]: {
+    [WidgetName.debtorsWidget]: {
       description: 'Here could be some widget description.',
       name: 'Debitoren',
       selected: false,
     },
-    [WIDGET_NAME.openPositions]: {
+    [WidgetName.openPositions]: {
       description: 'Here could be some widget description.',
       name: 'Offene Posten',
       selected: false,
     },
-    [WIDGET_NAME.guv]: {
+    [WidgetName.guv]: {
       description: 'Here could be some widget description.',
       name: 'GuV',
       selected: false,
     },
-    [WIDGET_NAME.transactionsWidget]: {
+    [WidgetName.transactionsWidget]: {
       description: 'Here could be some widget description.',
       name: 'Bankbewegungen',
       selected: false,
     },
-    [WIDGET_NAME.liquidity]: {
+    [WidgetName.liquidity]: {
       description: 'Here could be some widget description.',
       name: 'Liquidität',
       selected: false,

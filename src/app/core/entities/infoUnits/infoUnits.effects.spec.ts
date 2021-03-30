@@ -11,7 +11,6 @@ import {
   generateMockInfoUnit,
   InfoUnitStatus,
 } from '@app/core/models';
-import { cold } from 'jest-marbles';
 
 describe('InfoUnitsEffects', () => {
   let notificationService: NotificationService;

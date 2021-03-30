@@ -54,8 +54,10 @@ export class CashBooksComponent implements OnInit {
 
     dialogRef.componentInstance.onUpsertCashBook
       .pipe(untilDestroyed(this))
-      .subscribe((cashBook) => {
-        this.store.dispatch(CashBooksActions.UpsertCashBook({ cashBook }));
+      .subscribe((updatedCashBook) => {
+        this.store.dispatch(
+          CashBooksActions.UpsertCashBook({ cashBook: updatedCashBook }),
+        );
       });
   }
 

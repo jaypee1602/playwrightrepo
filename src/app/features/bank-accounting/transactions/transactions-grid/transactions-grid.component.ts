@@ -191,9 +191,11 @@ export class TransactionsGridComponent {
     if (!this.dataSource) {
       return;
     }
-    this.isAllSelected()
-      ? this.selection.clear()
-      : this.dataSource.data.forEach((row) => this.selection.select(row));
+    if (this.isAllSelected()) {
+      this.selection.clear();
+    } else {
+      this.dataSource.data.forEach((row) => this.selection.select(row));
+    }
     this.emitTransactions();
   }
 
