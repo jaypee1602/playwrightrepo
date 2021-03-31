@@ -116,6 +116,7 @@ export const en = {
     notPaid: 'Nicht bezahlt',
     paidSummary: 'Als beglichen erfasst',
     notPaidMore600Status: 'Beglichen',
+    relevantForTaxes: 'relevant for taxes',
     myDocuments: 'My documents',
     document: 'Document',
     documentPlural: 'Documents',

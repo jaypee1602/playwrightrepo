@@ -136,6 +136,7 @@ export class FormService {
       category: [null, Validators.required],
       refObjectId: [null, Validators.required],
       paid: [null],
+      relevantForTaxes: [null],
       paymentAccount: [null], // added for saving selected payment account
       paymentAccountId: [null],
       paymentAccountType: [null],
