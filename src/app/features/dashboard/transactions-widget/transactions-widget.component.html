@@ -1,19 +1,20 @@
 <do-card-view title="{{('views.dashBoard.transactions' | translate)}}">
   <div class="column-body has-table">
-    <ng-container *ngIf="isPayments">
+    <ng-container *ngIf="bankAccountIds?.length">
       <div class="grid-holder">
         <do-transactions-list
           class="table-component"
-          [transactions]="transactions"
+          *ngIf="!(isLoading$ | async)"
+          [transactions]="transactions$ | async"
           [paging]="paging$ | async"
           (onPaginate)="onPaginate($event)">
         </do-transactions-list>
-        <div class="loading-shade" *ngIf="isLoading">
+        <div class="loading-shade" *ngIf="isLoading$ | async">
           <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
         </div>
       </div>
     </ng-container>
-    <div *ngIf="!isPayments">
+    <div *ngIf="!bankAccountIds?.length">
       <span translate>views.transactions.goTo&ensp;</span>
       <a routerLink="/settings/payment-methods" class="link"><span translate>views.transactions.paymentMethodsPage</span></a>
       <span translate>&ensp;views.transactions.toImportBank</span>

@@ -6,13 +6,11 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import {
   EntityActions,
   getInfoUnitsAll,
-  getPaymentsAll,
   getTransactionsAll,
 } from '@app/core/entities';
 import {
   InformationUnit,
   InfoUnitMatchingStatus,
-  PaymentAccount,
   Transaction,
 } from '@app/core/models';
 import * as actions from '../bank-accounting.actions';
@@ -33,8 +31,6 @@ export class MatchingComponent {
   filterInfoUnitsValues: object;
 
   selectedFilterCategory = '';
-
-  payments: PaymentAccount[] = [];
 
   selectedId: string;
 
@@ -67,14 +63,6 @@ export class MatchingComponent {
         }
       });
     this.store
-      .select(getPaymentsAll)
-      .pipe(untilDestroyed(this))
-      .subscribe((payments) => {
-        if (payments && payments.length) {
-          this.payments = [...payments];
-        }
-      });
-    this.store
       .select(getTransactionsAll)
       .pipe(untilDestroyed(this))
       .subscribe((transactions) => {
@@ -92,7 +80,7 @@ export class MatchingComponent {
       counts[categories[i]] = 1 + (counts[categories[i]] || 0);
     }
     // eslint-disable-next-line
-		for (const [ key, value ] of Object.entries(counts)) {
+    for (const [key, value] of Object.entries(counts)) {
       this.categoriesFilterList.push({
         name: key.toString(),
         count: value,

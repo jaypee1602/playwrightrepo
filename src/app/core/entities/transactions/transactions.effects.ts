@@ -10,17 +10,18 @@ export class TransactionsEffects {
   loadTransactions$ = createEffect(() =>
     this.actions$.pipe(
       ofType(TransactionsActions.TransactionsLoad),
-      switchMap(({ paymentId, page, size }) =>
-        this.apiService.getTransactions(paymentId, page, size),
-      ),
-      map(({ transactions, page }) =>
-        TransactionsActions.TransactionsLoadSuccess({
-          transactions,
-          paging: page,
-        }),
-      ),
-      catchError((error) =>
-        of(TransactionsActions.TransactionsLoadFail({ error })),
+      switchMap(({ bankAccountIds, page, size }) =>
+        this.apiService.getTransactions(bankAccountIds, page, size).pipe(
+          map(({ transactions, pageable }) =>
+            TransactionsActions.TransactionsLoadSuccess({
+              transactions,
+              paging: pageable,
+            }),
+          ),
+          catchError((error) =>
+            of(TransactionsActions.TransactionsLoadFail({ error })),
+          ),
+        ),
       ),
     ),
   );

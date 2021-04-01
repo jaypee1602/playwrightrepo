@@ -618,7 +618,7 @@ export class ApiService {
       );
   }
 
-  getTransactions(bankAccountId, page?, size?) {
+  getTransactions(bankAccountIds, page?, size?) {
     let httpParams = new HttpParams();
     if (page) {
       httpParams = httpParams.append('page', page.toString());
@@ -626,9 +626,15 @@ export class ApiService {
     if (size) {
       httpParams = httpParams.append('size', size.toString());
     }
+    if (bankAccountIds) {
+      httpParams = httpParams.append(
+        'bankAccountIds',
+        bankAccountIds.toString(),
+      );
+    }
     const httpOptions = { params: httpParams };
     return this.http.get<any>(
-      `${environment.api().bankAccountsApi}/${bankAccountId}/transactions`,
+      `${environment.api().bankAccountsApi}/transactions`,
       httpOptions,
     );
   }

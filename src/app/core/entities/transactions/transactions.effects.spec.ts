@@ -43,7 +43,7 @@ describe('TransactionsEffects', () => {
   describe('TransactionsLoad', () => {
     it('should return an TransactionsLoadSuccess action, with transactions and paging, on success', () => {
       const transactions: Transaction[] = generateMockTransactions();
-      const paymentId = 1;
+      const bankAccountIds = [1];
       const page = 2;
       const size = 5;
       const paging: Paging = {
@@ -52,7 +52,7 @@ describe('TransactionsEffects', () => {
         nextPageNumber: 3,
         pageSize: 5,
       };
-      const action = TransactionsLoad({ paymentId, page, size });
+      const action = TransactionsLoad({ bankAccountIds, page, size });
       const outcome = TransactionsLoadSuccess({ transactions, paging });
 
       actions$ = hot('-a', { a: action });
@@ -60,7 +60,6 @@ describe('TransactionsEffects', () => {
       const expected = cold('--c', {
         c: {
           transactions,
-          paging: paging.currentPageNumber,
           type: outcome.type,
         },
       });
@@ -70,15 +69,15 @@ describe('TransactionsEffects', () => {
     });
 
     it('should return an TransactionsLoadFail action, with an error, on failure', () => {
-      const paymentId = 1;
+      const bankAccountIds = [1];
       const page = 2;
       const size = 5;
-      const action = TransactionsLoad({ paymentId, page, size });
+      const action = TransactionsLoad({ bankAccountIds, page, size });
       const outcome = TransactionsLoadFail({ error });
 
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--(b|)', { b: outcome });
+      const expected = cold('--b', { b: outcome });
       apiService.getTransactions = jest.fn(() => response);
 
       expect(effects.loadTransactions$).toBeObservable(expected);
