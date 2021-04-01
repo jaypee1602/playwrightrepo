@@ -34,7 +34,7 @@
             <div *ngIf="formGroup100.get('category').value" class="summary-item" matTooltip="{{'basicEntities.category' | translate}}">
               <mat-icon>category</mat-icon>{{formGroup100.get('category').value | categoryName}}
             </div>
-            <div class="summary-item" matTooltip="{{'labels.Paid' | translate}}">
+            <div *ngIf="!isImportantDocument"  class="summary-item" matTooltip="{{'labels.Paid' | translate}}">
               <mat-icon>money</mat-icon>{{formGroup100.get('paid').value ? ('labels.paidSummary' | translate) : ('labels.notPaid' | translate)}}
             </div>
           </div>
@@ -62,6 +62,7 @@
     <do-pre-registration-form
       [status]="_infoUnit.status"
       [formGroup]="formGroup100"
+      [isImportantDocument]="isImportantDocument"
       [costCenters1]="costCenters1"
       [costCenters2]="costCenters2"
       [paymentAccountObj]="paymentAccountObj"
@@ -87,6 +88,7 @@
             <do-partners-select-container
               class="partner-select"
               [selectedId]="formGroup150.controls.partnerId.value"
+              [isEmptyValue]="isImportantDocument"
               [partnerType]="isDebtor(formGroup100.controls.category.value) ? partnerType.debtor : partnerType.creditor"
               (onSelect)="setPartner($event)"
               [formGroup]="formGroup150">
@@ -154,7 +156,7 @@
   </mat-expansion-panel>
 
   <mat-expansion-panel
-    *ngIf="hasAscertainmentRights && !isMultipleForm"
+    *ngIf="hasAscertainmentRights && !isMultipleForm &&!isImportantDocument"
     [expanded]="detailsRegistrationPanelState"
     (opened)="detailsRegistrationPanelState = true"
     (closed)="detailsRegistrationPanelState = false">
@@ -356,19 +358,29 @@
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5 translate>infoUnit.bankData</h5>
         <div class="panel-info">
-          <div>
-            <span translate>journalEntry.amount</span>: {{totalAmount | customcurrency: formAccounting.controls.currency.value}}
+          <ng-container *ngIf="!isImportantDocument">
+            <div>
+              <span translate>journalEntry.amount</span>: {{totalAmount | customcurrency: formAccounting.controls.currency.value}}
+            </div>
+            <div *ngIf="!isPaid"><span translate>views.partner.iban</span>: {{formPartner.controls.preferredIban.value}}</div>
+            <div *ngIf="isPaid"><span translate>infoUnit.paymentAccount</span>: {{paymentAccountObj | paymentAccountName | async}}</div>
+          </ng-container>
           </div>
-          <div *ngIf="!isPaid"><span translate>views.partner.iban</span>: {{formPartner.controls.preferredIban.value}}</div>
-          <div *ngIf="isPaid"><span translate>infoUnit.paymentAccount</span>: {{paymentAccountObj | paymentAccountName | async}}</div>
-        </div>
         <button
-          *ngIf="hasApprovePaymentsRights"
+          *ngIf="hasApprovePaymentsRights && !isImportantDocument"
           mat-raised-button
           color="primary"
           (click)="proceed(status.PAYMENT_APPROVED)"
           [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
           <span translate>actions.share</span>
+        </button>
+        <button
+          *ngIf="isImportantDocument"
+          mat-raised-button
+          color="primary"
+          (click)="hideInfoUnit()"
+          [disabled]="_infoUnit.status < status.PRE_ASCERTAINED || isUpdating">
+          <span translate>actions.save</span>
         </button>
       </mat-panel-title>
     </mat-expansion-panel-header>

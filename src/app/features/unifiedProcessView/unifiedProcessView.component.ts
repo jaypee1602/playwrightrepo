@@ -116,14 +116,13 @@ export class UnifiedProcessViewComponent implements OnDestroy {
       })
       .pipe(untilDestroyed(this))
       .subscribe((infoUnits: InformationUnit[]) => {
-        this.informationUnits = infoUnits.sort(
-          (a: any, b: any) => a.paused - b.paused,
-        );
+        this.informationUnits = infoUnits
+          .filter((iu) => !iu.hiddenOnUPV)
+          .sort((a: any, b: any) => a.paused - b.paused);
+
         // Set selectedInfoUnit to first one infoUnit if there are infoUnits and no selectedInfoUnit
         if (this.informationUnits.length && !this.selectedInfoUnit) {
-          const paramInfoUnitId = this.informationUnits.some(
-            (item) => item.id === this.paramInfoUnitId,
-          )
+          const paramInfoUnitId = this.informationUnits.some((item) => item.id === this.paramInfoUnitId)
             ? this.paramInfoUnitId
             : null;
           this.store.dispatch(
@@ -173,12 +172,8 @@ export class UnifiedProcessViewComponent implements OnDestroy {
 
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       this.paramInfoUnitId = +params.infoUnitId;
-      if (
-        this.informationUnits.some((item) => item.id === this.paramInfoUnitId)
-      ) {
-        this.store.dispatch(
-          actions.selectInformationUnit({ id: this.paramInfoUnitId }),
-        );
+      if (this.informationUnits.some((item) => item.id === this.paramInfoUnitId)) {
+        this.store.dispatch(actions.selectInformationUnit({ id: this.paramInfoUnitId }));
       }
     });
   }
@@ -198,9 +193,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
 
   handleInitJournalEntries(selectedInfoUnit) {
     if (selectedInfoUnit.accounting.bookingIds.length) {
-      this.store.dispatch(
-        actions.loadJournalEntries({ infoUnitId: selectedInfoUnit.id }),
-      );
+      this.store.dispatch(actions.loadJournalEntries({ infoUnitId: selectedInfoUnit.id }));
     } else {
       this.store.dispatch(actions.clearJournalEntries());
     }
@@ -209,11 +202,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
   async handleInitAccounts() {
     const { refObjectId } = this.selectedInfoUnit;
     if (refObjectId) {
-      if (
-        this.subscribedRefObjectId !== refObjectId &&
-        this.refObjects &&
-        this.refObjects.length
-      ) {
+      if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length) {
         this.subscribedRefObjectId = refObjectId;
         this.refObjectTypeWasChanged = false;
 
@@ -235,9 +224,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
 
   confirmRedirect(): boolean | Observable<boolean> {
     if (this.infoUnitWasChanged) {
-      return this.confirmDialogService.open(
-        'views.dialogues.confirmUnsavedInfoUnitChange',
-      );
+      return this.confirmDialogService.open('views.dialogues.confirmUnsavedInfoUnitChange');
     }
     return true;
   }
@@ -258,14 +245,8 @@ export class UnifiedProcessViewComponent implements OnDestroy {
   }
 
   private selectSingleInfoUnit(informationUnit: InformationUnit) {
-    if (
-      this.selectedInfoUnit &&
-      informationUnit &&
-      this.selectedInfoUnit.id !== informationUnit.id
-    ) {
-      this.store.dispatch(
-        actions.selectInformationUnit({ id: informationUnit.id }),
-      );
+    if (this.selectedInfoUnit && informationUnit && this.selectedInfoUnit.id !== informationUnit.id) {
+      this.store.dispatch(actions.selectInformationUnit({ id: informationUnit.id }));
     }
   }
 
@@ -288,22 +269,16 @@ export class UnifiedProcessViewComponent implements OnDestroy {
 
   deleteInfoUnits(infoUnits) {
     this.confirmDialogService
-      .afterConfirm('views.dialogues.deleteInfoUnits', () =>
-        this.infoUnitService.deleteInfoUnits(infoUnits),
-      )
+      .afterConfirm('views.dialogues.deleteInfoUnits', () => this.infoUnitService.deleteInfoUnits(infoUnits))
       .pipe(untilDestroyed(this))
       .subscribe(() => {
         // Set selectedInfoUnit to null if no infoUnits and set to first one infoUnit otherwise
         this.store.dispatch(
           actions.selectInformationUnit({
-            id: this.informationUnits.length
-              ? this.informationUnits[0].id
-              : null,
+            id: this.informationUnits.length ? this.informationUnits[0].id : null,
           }),
         );
-        return this.notificationService.open(
-          'views.notifications.infoUnitDeleteSuccess',
-        );
+        return this.notificationService.open('views.notifications.infoUnitDeleteSuccess');
       });
   }
 
@@ -320,9 +295,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
               this.journalEntries.length > 0
             ) {
               this.infoUnitService
-                .deleteJournalEntries(
-                  this.journalEntries.map((journalEntry) => journalEntry.id),
-                )
+                .deleteJournalEntries(this.journalEntries.map((journalEntry) => journalEntry.id))
                 .pipe(untilDestroyed(this))
                 .subscribe(() => {});
             }
@@ -334,11 +307,9 @@ export class UnifiedProcessViewComponent implements OnDestroy {
                     : infoUnit.status,
                   infoUnit.id,
                 )
-                .then(() =>
-                  this.notificationService.open(
-                    'views.notifications.infoUnitSaveSuccess',
-                  ),
-                );
+                .then((res) => {
+                  if (res) this.notificationService.open('views.notifications.infoUnitSaveSuccess');
+                });
             });
           }
         });
@@ -347,13 +318,9 @@ export class UnifiedProcessViewComponent implements OnDestroy {
       if (!this.infoUnitForm.canSaveInfoUnit(status)) {
         return;
       }
-      this.infoUnitForm
-        .saveInfoUnit(status)
-        .then(() =>
-          this.notificationService.open(
-            'views.notifications.infoUnitSaveSuccess',
-          ),
-        );
+      this.infoUnitForm.saveInfoUnit(status).then((res) => {
+        if (res) this.notificationService.open('views.notifications.infoUnitSaveSuccess');
+      });
     }
   }
 
@@ -362,39 +329,21 @@ export class UnifiedProcessViewComponent implements OnDestroy {
   }
 
   onSelectRefObject(refObjectId) {
-    if (
-      this.subscribedRefObjectId !== refObjectId &&
-      this.refObjects &&
-      this.refObjects.length
-    ) {
+    if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length) {
       const selectedRefObjectNodeType =
-        this.selectedInfoUnit &&
-        this.refObjectService.getRefObjectType(
-          this.selectedInfoUnit.refObjectId,
-        );
+        this.selectedInfoUnit && this.refObjectService.getRefObjectType(this.selectedInfoUnit.refObjectId);
       const newRefObjectNodeType =
-        this.selectedInfoUnit &&
-        this.refObjectService.getRefObjectType(refObjectId);
-      const isRefObjectTypeChanged =
-        newRefObjectNodeType !== selectedRefObjectNodeType;
-      this.refObjectTypeWasChanged =
-        selectedRefObjectNodeType !== null && isRefObjectTypeChanged;
+        this.selectedInfoUnit && this.refObjectService.getRefObjectType(refObjectId);
+      const isRefObjectTypeChanged = newRefObjectNodeType !== selectedRefObjectNodeType;
+      this.refObjectTypeWasChanged = selectedRefObjectNodeType !== null && isRefObjectTypeChanged;
     }
   }
 
   getCostCenters(refObjectId) {
     if (refObjectId) {
-      this.store.dispatch(
-        EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }),
-      );
-      this.costCenters1$ = this.store.select(
-        getCostCenters1byRefObjectId,
-        refObjectId,
-      );
-      this.costCenters2$ = this.store.select(
-        getCostCenters2byRefObjectId,
-        refObjectId,
-      );
+      this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }));
+      this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
+      this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
     } else {
       this.costCenters1$ = of([]);
       this.costCenters2$ = of([]);
@@ -411,9 +360,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
   }
 
   getComments(selectedInfoUnit) {
-    this.store.dispatch(
-      actions.infoUnitCommentsLoad({ infoUnitId: selectedInfoUnit.id }),
-    );
+    this.store.dispatch(actions.infoUnitCommentsLoad({ infoUnitId: selectedInfoUnit.id }));
   }
 
   ngOnDestroy() {
