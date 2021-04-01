@@ -80,6 +80,7 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
               style="width: 25px; height: 25px;"
             >
               <svg
+                aria-hidden="true"
                 focusable="false"
                 ng-reflect-ng-switch="true"
                 preserveAspectRatio="xMidYMid meet"
