@@ -1,5 +1,3 @@
-/* tslint:disable:no-unused-variable */
-
 import { TestBed } from '@angular/core/testing';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';

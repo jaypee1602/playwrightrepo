@@ -1,4 +1,5 @@
 import {
+  AfterViewInit,
   Component,
   EventEmitter,
   Input,
@@ -9,16 +10,18 @@ import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
-import { Paging, PaymentAccount } from '@app/core/models';
+import { Paging } from '@app/core/models';
 import { UtilsService } from '@app/core/services';
 import { Subject } from 'rxjs';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-transactions-grid',
   templateUrl: './transactions-grid.component.html',
   styleUrls: ['./transactions-grid.component.scss'],
 })
-export class TransactionsGridComponent {
+export class TransactionsGridComponent implements AfterViewInit {
   dataSource: any;
 
   displayedColumns = [
@@ -34,11 +37,7 @@ export class TransactionsGridComponent {
 
   _isSelection = false;
 
-  _isDeletable = false;
-
   pageEvent: PageEvent;
-
-  length: number;
 
   pageSize: number;
 
@@ -79,23 +78,10 @@ export class TransactionsGridComponent {
     }
   }
 
-  @Input() paymentAccounts: PaymentAccount[];
-
   @Input() set paging(paging: Paging) {
     if (paging) {
-      this.setPagination(1800, paging.currentPageNumber, paging.pageSize);
+      this.setPagination(paging.currentPageNumber, paging.pageSize);
     }
-  }
-
-  @Input() set filter(filterValue) {
-    if (!this.dataSource) {
-      return;
-    }
-    this.dataSource.filter =
-      filterValue && (filterValue.paymentId || filterValue.refObjectId)
-        ? filterValue
-        : '';
-    this.emitTransactions();
   }
 
   @Input() set isSelection(isSelection: boolean) {
@@ -105,16 +91,11 @@ export class TransactionsGridComponent {
     }
   }
 
-  @Input() set isDeletable(isDeletable: boolean) {
-    if (isDeletable) {
-      this._isDeletable = true;
-      this.displayedColumns.push('deleteColumn');
-    }
-  }
-
   @Input() set clearSelection(clearSelection: Subject<any>) {
     if (clearSelection) {
-      clearSelection.subscribe(() => this.selection.clear());
+      clearSelection
+        .pipe(untilDestroyed(this))
+        .subscribe(() => this.selection.clear());
     }
   }
 
@@ -124,12 +105,14 @@ export class TransactionsGridComponent {
 
   constructor(private utilsService: UtilsService) {}
 
+  ngAfterViewInit() {
+    if (this.dataSource) {
+      this.dataSource.paginator = this.paginator;
+    }
+  }
+
   initTable(transactions) {
     this.dataSource = new MatTableDataSource<any>(transactions);
-    this.dataSource.filterPredicate = (transaction, filter) =>
-      transaction.accountId === filter.paymentId ||
-      this.getAssignedRefObjectId(transaction.accountId) === filter.refObjectId;
-    this.dataSource.paginator = this.paginator;
     this.dataSource.sortingDataAccessor = (item, property) => {
       if (property === 'name') {
         return item.counterpart.name;
@@ -139,8 +122,7 @@ export class TransactionsGridComponent {
     this.dataSource.sort = this.sort;
   }
 
-  setPagination(length, startIndex, pageSize) {
-    this.length = length;
+  setPagination(startIndex, pageSize) {
     this.pageIndex = startIndex;
     this.pageSize = pageSize;
   }
@@ -168,13 +150,6 @@ export class TransactionsGridComponent {
       .map((item) => item.id);
     this.onSelectTransactions.emit(transactionIds);
   }
-
-  getAssignedRefObjectId(accountId) {
-    const account = this.paymentAccounts.find((item) => item.id === accountId);
-    return account ? account.refObjectId : null;
-  }
-
-  deleteTransaction(transaction) {}
 
   /** Whether the number of selected elements matches the total number of rows. */
   isAllSelected() {

@@ -357,6 +357,11 @@ export const getPaymentsState = createSelector(
   (state: EntityState) => state.payments,
 );
 
+export const getBankAccountIds = createSelector(
+  getPaymentsState,
+  (state) => state.ids,
+);
+
 export const getPaymentsAll = createSelector(
   getPaymentsState,
   PaymentsSelectors.selectAll,

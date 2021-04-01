@@ -3,6 +3,7 @@ import { of } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
+import { RefObjActions } from '@app/core/entities/refObjects';
 import { PaymentsActions } from './payments.actions';
 
 @Injectable()
@@ -27,6 +28,13 @@ export class PaymentsEffects {
           ),
         ),
       ),
+    ),
+  );
+
+  appLoadCommonBookingAccounts$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(PaymentsActions.UpdatePaymentSuccess),
+      map(() => RefObjActions.RefObjLoad()),
     ),
   );
 

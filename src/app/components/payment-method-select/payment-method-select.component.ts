@@ -13,10 +13,8 @@ import {
   styleUrls: ['./payment-method-select.component.scss'],
 })
 export class PaymentMethodSelectComponent {
-  // tslint:disable-next-line:variable-name
   _disabled: boolean;
 
-  // tslint:disable-next-line:variable-name
   _formGroup: FormGroup;
 
   _paymentAccounts: PaymentAccount[] = [];
@@ -90,7 +88,6 @@ export class PaymentMethodSelectComponent {
     }
   }
 
-  // tslint:disable-next-line:no-output-on-prefix
   @Output() onSelectPaymentAccount = new EventEmitter<any>();
 
   private filterAccountsByRefObject() {
