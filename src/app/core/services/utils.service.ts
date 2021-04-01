@@ -2,7 +2,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Observable, from } from 'rxjs';
 import { Injectable } from '@angular/core';
 import moment, { Moment } from 'moment';
-import { CallbackData, Categories, InfoUnitStatus } from '@app/core/models';
+import { CallbackData, Categories, InfoUnitStatus, Category } from '@app/core/models';
 import { LESS_PAID_STATUS_ID } from '@app/constants';
 import { saveAs } from 'file-saver';
 
@@ -51,9 +51,7 @@ export class UtilsService {
     }
     const stringValue = value.toString().split('.')[1];
     if (stringValue) {
-      return value.toString().split('.')[1].length
-        ? value.toString().split('.')[1].length
-        : 0;
+      return value.toString().split('.')[1].length ? value.toString().split('.')[1].length : 0;
     }
     return 0;
   }
@@ -80,10 +78,11 @@ export class UtilsService {
     return decimalCount >= 2 ? Number(value.toFixed(2)) : value;
   }
 
-  ensureDateIsInString(date: string | Moment): string {
-    if (date) {
-      return typeof date === 'string' ? date : date.format('YYYY-MM-DD');
+  ensureDateIsInString(date: string | Moment = null): string {
+    if (date === null) {
+      return null;
     }
+    return typeof date === 'string' ? date : date.format('YYYY-MM-DD');
   }
 
   /**
@@ -139,9 +138,10 @@ export class UtilsService {
    * @param dateString - ISO date string
    */
   stringToDateFormatter(dateString: string): string {
-    if (dateString) {
-      return moment(dateString, 'YYY-MM-DDTHH:mm:ssZ').toLocaleString();
+    if (!dateString) {
+      throw new TypeError('dateString argument is required');
     }
+    return moment(dateString, 'YYY-MM-DDTHH:mm:ssZ').toLocaleString();
   }
 
   /**
@@ -149,9 +149,10 @@ export class UtilsService {
    * @param dateString - ISO date string
    */
   stringToDateOfTheWeek(dateString: string): string {
-    if (dateString) {
-      return moment(dateString, 'YYY-MM-DDTHH:mm:ssZ').format('ddd');
+    if (!dateString) {
+      throw new TypeError('dateString argument is required');
     }
+    return moment(dateString, 'YYY-MM-DDTHH:mm:ssZ').format('ddd');
   }
 
   /**
@@ -159,9 +160,10 @@ export class UtilsService {
    * @param dateString - ISO date string
    */
   stringToDateOnly(dateString: string): string {
-    if (dateString) {
-      return moment(dateString, 'YYY-MM-DDTHH:mm:ssZ').format('YYYY-MM-DD');
+    if (!dateString) {
+      throw new TypeError('dateString argument is required');
     }
+    return moment(dateString, 'YYY-MM-DDTHH:mm:ssZ').format('YYYY-MM-DD');
   }
 
   /**
@@ -169,9 +171,10 @@ export class UtilsService {
    * @param dateString - ISO date string
    */
   fullDateStringToDateOnly(dateString: string): string {
-    if (dateString) {
-      return moment(dateString, 'YYYY-MM-DDTHH:mm:ssZ').format('YYYY-MM-DD');
+    if (!dateString) {
+      throw new TypeError('dateString argument is required');
     }
+    return moment(dateString, 'YYYY-MM-DDTHH:mm:ssZ').format('YYYY-MM-DD');
   }
 
   /**
@@ -188,10 +191,7 @@ export class UtilsService {
    * @param date - date Object
    */
   stringifyDate(date: Date): string {
-    return moment(date)
-      .startOf('day')
-      .utcOffset(0, true)
-      .format('YYYY-MM-DDTHH:mm:ssZ');
+    return moment(date).startOf('day').utcOffset(0, true).format('YYYY-MM-DDTHH:mm:ssZ');
   }
 
   /**
@@ -229,10 +229,7 @@ export class UtilsService {
    * Returns Date for the beginning of the current year
    */
   startOfYear(date?: Date): Date {
-    return (date ? moment(date) : moment())
-      .startOf('day')
-      .startOf('year')
-      .toDate();
+    return (date ? moment(date) : moment()).startOf('day').startOf('year').toDate();
   }
 
   /**
@@ -240,11 +237,7 @@ export class UtilsService {
    * @param date - date Object
    */
   dateToParticularDayOfMonth(date: Date, day: number): Date {
-    return moment(date)
-      .startOf('month')
-      .startOf('day')
-      .set('date', day)
-      .toDate();
+    return moment(date).startOf('month').startOf('day').set('date', day).toDate();
   }
 
   /**
@@ -265,14 +258,10 @@ export class UtilsService {
 
   getRefObjectName(id, refObjects) {
     if (id) {
-      const refObject = refObjects && refObjects.find((item) => item.id === id);
-      return refObject
-        ? refObject.name ||
-            `${refObject.firstName}${
-              refObject.lastName ? ` ${refObject.lastName}` : ''
-            }`
-        : null;
+      const refObject = refObjects?.find((item) => item.id === id);
+      return refObject?.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`;
     }
+    return null;
   }
 
   getPartnerName(id, partners) {
@@ -280,6 +269,7 @@ export class UtilsService {
       const partner = partners && partners.find((item) => item.id === id);
       return partner ? partner.company : null;
     }
+    return null;
   }
 
   getUsersNames(ids, users): string {
@@ -300,27 +290,17 @@ export class UtilsService {
 
   filterByStatus(infoUnit, filterStatuses) {
     const infoUnitStatus = infoUnit.status;
-    if (
-      infoUnitStatus === InfoUnitStatus.UPLOADED &&
-      !(infoUnit.category && infoUnit.refObjectId)
-    ) {
+    if (infoUnitStatus === InfoUnitStatus.UPLOADED && !(infoUnit.category && infoUnit.refObjectId)) {
       return filterStatuses.includes(InfoUnitStatus.UPLOADED);
     }
     if (
       (infoUnitStatus > InfoUnitStatus.UPLOADED &&
         infoUnitStatus <= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) ||
-      (infoUnitStatus === InfoUnitStatus.UPLOADED &&
-        infoUnit.category &&
-        infoUnit.refObjectId)
+      (infoUnitStatus === InfoUnitStatus.UPLOADED && infoUnit.category && infoUnit.refObjectId)
     ) {
-      return filterStatuses.includes(
-        InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER,
-      );
+      return filterStatuses.includes(InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER);
     }
-    if (
-      infoUnitStatus > InfoUnitStatus.ASCERTAINED &&
-      infoUnitStatus < InfoUnitStatus.PAID
-    ) {
+    if (infoUnitStatus > InfoUnitStatus.ASCERTAINED && infoUnitStatus < InfoUnitStatus.PAID) {
       return filterStatuses.includes(LESS_PAID_STATUS_ID);
     }
     if (infoUnitStatus >= InfoUnitStatus.PAID) {
@@ -333,85 +313,43 @@ export class UtilsService {
     return arr.filter((el) => arrFilter.some((item) => item.id === el.id));
   }
 
-  mapCategories(categories) {
-    categories.forEach((category) => {
-      switch (category.name) {
-        case 'INCOMING_INVOICE':
-          category.label = this.translateService.instant(
-            'categoriesLabels.INCOMING_INVOICE',
-          );
-          break;
-        case 'OUTGOING_INVOICE':
-          category.label = this.translateService.instant(
-            'categoriesLabels.OUTGOING_INVOICE',
-          );
-          break;
-        case 'CREDIT_CONTRACT':
-          category.label = this.translateService.instant(
-            'categoriesLabels.CREDIT_CONTRACT',
-          );
-          category.subCategories = this.mapSubCategories(
-            category.subCategories,
-          );
-          break;
-        case 'DEBIT_CONTRACT':
-          category.label = this.translateService.instant(
-            'categoriesLabels.DEBIT_CONTRACT',
-          );
-          category.subCategories = this.mapSubCategories(
-            category.subCategories,
-          );
-          break;
-        default:
-          category.label = '';
-      }
+  mapCategories(categories: Category[]): Category[] {
+    return categories.map((category) => {
+      const I18N_KEYS = {
+        [Categories.INCOMING_INVOICE]: 'categoriesLabels.INCOMING_INVOICE',
+        [Categories.OUTGOING_INVOICE]: 'categoriesLabels.OUTGOING_INVOICE',
+        [Categories.CREDIT_CONTRACT]: 'categoriesLabels.CREDIT_CONTRACT',
+        [Categories.DEBIT_CONTRACT]: 'categoriesLabels.DEBIT_CONTRACT',
+        [Categories.IMPORTANT_DOCUMENT]: 'categoriesLabels.IMPORTANT_DOCUMENT',
+      };
+
+      return {
+        ...category,
+        label: this.translateService.instant(I18N_KEYS[category.name]),
+        subCategories:
+          category.name === Categories.CREDIT_CONTRACT || category.name === Categories.DEBIT_CONTRACT
+            ? this.mapSubCategories(category.subCategories)
+            : category.subCategories,
+      };
     });
-    return categories;
   }
 
-  mapSubCategories(subCategories) {
-    subCategories.forEach((subCategory) => {
-      switch (subCategory.name) {
-        case 'LEASE_CONTRACT':
-          subCategory.label = this.translateService.instant(
-            'categoriesLabels.LEASE_CONTRACT',
-          );
-          break;
-        case 'SERVICE_CONTRACT':
-          subCategory.label = this.translateService.instant(
-            'categoriesLabels.SERVICE_CONTRACT',
-          );
-          break;
-        case 'PURCHASE_CONTRACT':
-          subCategory.label = this.translateService.instant(
-            'categoriesLabels.PURCHASE_CONTRACT',
-          );
-          break;
-        case 'WORK_CONTRACT':
-          subCategory.label = this.translateService.instant(
-            'categoriesLabels.WORK_CONTRACT',
-          );
-          break;
-        case 'LEASING_CONTRACT':
-          subCategory.label = this.translateService.instant(
-            'categoriesLabels.LEASING_CONTRACT',
-          );
-          break;
-        case 'LOAN_CONTRACT':
-          subCategory.label = this.translateService.instant(
-            'categoriesLabels.LOAN_CONTRACT',
-          );
-          break;
-        case 'OTHER_CONTRACT':
-          subCategory.label = this.translateService.instant(
-            'categoriesLabels.OTHER_CONTRACT',
-          );
-          break;
-        default:
-          subCategory.label = '';
-      }
+  mapSubCategories(subCategories: Category[]): Category[] {
+    return subCategories.map((subCategory) => {
+      const I18N_KEYS = {
+        LEASE_CONTRACT: 'categoriesLabels.LEASE_CONTRACT',
+        SERVICE_CONTRACT: 'categoriesLabels.SERVICE_CONTRACT',
+        PURCHASE_CONTRACT: 'categoriesLabels.PURCHASE_CONTRACT',
+        WORK_CONTRACT: 'categoriesLabels.WORK_CONTRACT',
+        LEASING_CONTRACT: 'categoriesLabels.LEASING_CONTRACT',
+        LOAN_CONTRACT: 'categoriesLabels.LOAN_CONTRACT',
+        OTHER_CONTRACT: 'categoriesLabels.OTHER_CONTRACT',
+      };
+      return {
+        ...subCategory,
+        label: this.translateService.instant(I18N_KEYS[subCategory.name] ?? ''),
+      };
     });
-    return subCategories;
   }
 
   getIconName(category, refObjectId, refObjects, status) {
@@ -425,9 +363,9 @@ export class UtilsService {
   }
 
   getCategory(category) {
+    // eslint-disable-next-line
     return category
-      ? category === Categories.DEBIT_CONTRACT ||
-        category === Categories.CREDIT_CONTRACT
+      ? category === Categories.DEBIT_CONTRACT || category === Categories.CREDIT_CONTRACT
         ? 'CONTRACTS'
         : 'INVOICES'
       : null;
@@ -463,77 +401,16 @@ export class UtilsService {
   }
 
   sortCategoryAccounts(arr) {
-    [...arr].sort((a, b) => a.position - b.position);
-    for (const item of arr) {
-      if (item.children && item.children.length) {
-        this.sortCategoryAccounts(item.children);
-      }
-    }
-  }
-
-  compareObjects(value, other) {
-    // Get the value type
-    const type = Object.prototype.toString.call(value);
-    // If the two objects are not the same type, return false
-    if (type !== Object.prototype.toString.call(other)) {
-      return false;
-    }
-    // If items are not an object or array, return false
-    if (['[object Array]', '[object Object]'].indexOf(type) < 0) {
-      return false;
-    }
-    // Compare the length of the length of the two items
-    const valueLen =
-      type === '[object Array]' ? value.length : Object.keys(value).length;
-    const otherLen =
-      type === '[object Array]' ? other.length : Object.keys(other).length;
-    if (valueLen !== otherLen) {
-      return false;
-    }
-    // Compare two items
-    const compare = (item1, item2) => {
-      // Get the object type
-      const itemType = Object.prototype.toString.call(item1);
-
-      // If an object or array, compare recursively
-      if (['[object Array]', '[object Object]'].indexOf(itemType) >= 0) {
-        if (!this.compareObjects(item1, item2)) {
-          return false;
+    return [...arr]
+      .sort((a, b) => a.position - b.position)
+      .map((item) => {
+        if (item.children && item.children.length) {
+          this.sortCategoryAccounts(item.children);
         }
-      } else {
-        // Otherwise, do a simple comparison
-        // If the two items are not the same type, return false
-        if (itemType !== Object.prototype.toString.call(item2)) {
-          return false;
-        }
-        // Else if it's a function, convert to a string and compare
-        // Otherwise, just compare
-        if (itemType === '[object Function]') {
-          if (item1.toString() !== item2.toString()) {
-            return false;
-          }
-        } else if (item1 !== item2) {
-          return false;
-        }
-      }
-    };
-    // Compare properties
-    if (type === '[object Array]') {
-      for (let i = 0; i < valueLen; i += 1) {
-        if (compare(value[i], other[i]) === false) {
-          return false;
-        }
-      }
-    } else {
-      for (const key in value) {
-        if (value.hasOwnProperty(key)) {
-          if (compare(value[key], other[key]) === false) {
-            return false;
-          }
-        }
-      }
-    }
-    // If nothing failed, return true
-    return true;
+        return {
+          ...item,
+          children: item.children?.length ?? this.sortCategoryAccounts(item.children),
+        };
+      });
   }
 }

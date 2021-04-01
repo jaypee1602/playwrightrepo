@@ -10,9 +10,7 @@ export class DocumentIconNamePipe implements PipeTransform {
 
   transform(categoryName: string): string {
     switch (categoryName) {
-      case this.translateService.instant(
-        'categoriesLabels.ALL_CATEGORIES_NAME',
-      ):
+      case this.translateService.instant('categoriesLabels.ALL_CATEGORIES_NAME'):
         return 'library_books';
       case Categories.INCOMING_INVOICE:
         return 'note_add';
@@ -21,6 +19,8 @@ export class DocumentIconNamePipe implements PipeTransform {
       case Categories.DEBIT_CONTRACT:
       case Categories.CREDIT_CONTRACT:
         return 'storage';
+      case Categories.IMPORTANT_DOCUMENT:
+        return 'feed';
       default:
         return '';
     }

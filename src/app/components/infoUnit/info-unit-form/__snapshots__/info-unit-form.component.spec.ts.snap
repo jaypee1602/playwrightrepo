@@ -27,6 +27,7 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   isChanged={[Function EventEmitter_]}
   isDetailsPanelDisabled="false"
   isFilledFromOCR="false"
+  isImportantDocument="false"
   isInScheduledPaymentMode="false"
   isJournalEntries="false"
   isMultipleForm="false"

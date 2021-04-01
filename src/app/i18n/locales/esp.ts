@@ -34,6 +34,7 @@ export const esp = {
     WORK_CONTRACT: 'Werkvertrag',
     LEASING_CONTRACT: 'Leasingvertrag',
     LOAN_CONTRACT: 'Darlehensvertrag',
+    IMPORTANT_DOCUMENT: 'Important Document',
     OTHER_CONTRACT: 'Sonstiger Vertrag',
     ALL_CATEGORIES_NAME: 'Todos los documentos',
   },
@@ -218,8 +219,7 @@ export const esp = {
       numbers: 'Zahlen',
       confirmingPapers: 'Belege',
       noPaymentAccounts: 'Please import bank to display payment accounts!',
-      noInfoUnitsWithRequiredStatus:
-        'No information units with the required status',
+      noInfoUnitsWithRequiredStatus: 'No information units with the required status',
       bankAccountsList: 'Bankverbindungen',
     },
     payment: {
@@ -312,8 +312,7 @@ export const esp = {
     notifications: {
       infoUnitSaveSuccess: 'Information units are saved successfully',
       infoUnitDeleteSuccess: 'Information unit deleted successfully',
-      infoUnitStatusBumped:
-        'Congratulations, you have ended your job with Info Unit',
+      infoUnitStatusBumped: 'Congratulations, you have ended your job with Info Unit',
       journalEntryDeleteSuccess: 'Journal entry successfully removed',
       journalEntryDeleteFail: 'Journal entry remove failed',
       error: 'An error occurred',

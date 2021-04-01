@@ -17,9 +17,7 @@ export class CategoriesEffects {
           categories: this.utilsService.mapCategories(categories),
         }),
       ),
-      catchError((error) =>
-        of(CategoriesActions.CategoriesLoadFail({ error })),
-      ),
+      catchError((error) => of(CategoriesActions.CategoriesLoadFail({ error }))),
     ),
   );
 

@@ -5,14 +5,9 @@ import { ApiService } from '@app/core/services/api.service';
 import { concatMap, share, switchMap } from 'rxjs/operators';
 import { InfoUnitsActions } from '@app/core/entities/infoUnits';
 import * as unifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
-import { zip, from } from 'rxjs';
+import { zip, of, from } from 'rxjs';
 import { EntityActions } from '@app/core/entities';
-import {
-  Categories,
-  JournalEntryStatus,
-  PartnerType,
-  InfoUnitStatus,
-} from '@app/core/models';
+import { Categories, JournalEntryStatus, PartnerType, InfoUnitStatus } from '@app/core/models';
 import { PartnersActions } from '@app/core/entities/partners';
 
 @Injectable({
@@ -24,39 +19,22 @@ export class InfoUnitService {
   save(infoUnit) {
     const api$ = this.apiService.updateInfoUnit(infoUnit).pipe(share());
     api$.subscribe(
-      (response) =>
-        this.store.dispatch(
-          InfoUnitsActions.InfoUnitUpdateSuccess({ infoUnit: response }),
-        ),
-      (error) =>
-        this.store.dispatch(InfoUnitsActions.InfoUnitUpdateFail({ error })),
+      (response) => this.store.dispatch(InfoUnitsActions.InfoUnitUpdateSuccess({ infoUnit: response })),
+      (error) => this.store.dispatch(InfoUnitsActions.InfoUnitUpdateFail({ error })),
     );
     return api$;
   }
 
-  saveInfoUnit(
-    infoUnit,
-    journalEntries,
-    partner,
-    isPartnerNameExist,
-    status,
-    settings?,
-  ) {
+  saveInfoUnit(infoUnit, journalEntries, partner, isPartnerNameExist, status, settings?) {
     this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
-    this.clearInfoUnitProps(infoUnit);
+    const target = { ...infoUnit, paymentAccount: undefined };
     if (partner.value.company && !partner.value.id && !isPartnerNameExist) {
-      return this.createPartner(infoUnit, partner, journalEntries, status);
+      return this.createPartner(target, partner, journalEntries, status);
     }
     if (partner.value.id && partner.isFormChanged) {
-      return this.updatePartner(infoUnit, partner, journalEntries, status);
+      return this.updatePartner(target, partner, journalEntries, status);
     }
-    return this.handleJournalEntries(
-      infoUnit,
-      journalEntries,
-      partner.value,
-      status,
-      settings,
-    );
+    return this.handleJournalEntries(target, journalEntries, partner.value, status, settings);
   }
 
   handleJournalEntries(
@@ -64,34 +42,32 @@ export class InfoUnitService {
     journalEntries,
     partner,
     status,
-    settings = { clearJournalEntries: false },
+    settings = { clearJournalEntries: false, hasPartner: false },
   ) {
-    const { clearJournalEntries } = settings;
+    const { clearJournalEntries, hasPartner } = settings;
     const partnerId = partner && partner.id;
 
     if (
       status >= InfoUnitStatus.ASCERTAINED &&
-      ((journalEntries.isFormChanged &&
-        infoUnit.refObjectId === journalEntries.value[0].refObjectId) ||
-        infoUnit.refObjectId !==
-          (journalEntries.value[0] && journalEntries.value[0].refObjectId))
+      ((journalEntries.isFormChanged && infoUnit.refObjectId === journalEntries.value[0].refObjectId) ||
+        infoUnit.refObjectId !== (journalEntries.value[0] && journalEntries.value[0].refObjectId))
     ) {
       // filter invalid positions and exported journal entries
-      const filteredJournalEntries = journalEntries.value.filter(
-        (item) =>
-          item.debitPositions[0].bookingAccountId &&
-          item.debitPositions[0].amount &&
-          item.status !== JournalEntryStatus.EXPORTED,
-      );
-      filteredJournalEntries.forEach((item) => {
-        item.creditPositions[0].bookingAccountId =
-          partner && partner.bookingAccountId;
-        item.refObjectId = infoUnit.refObjectId;
-      });
+      const filteredJournalEntries = journalEntries.value
+        .filter(
+          (item) =>
+            item.debitPositions[0].bookingAccountId &&
+            item.debitPositions[0].amount &&
+            item.status !== JournalEntryStatus.EXPORTED,
+        )
+        .map((item) => {
+          const { refObjectId } = infoUnit;
+          const newItem = { ...item, refObjectId };
+          newItem.creditPositions[0].bookingAccountId = partner?.bookingAccountId ?? null;
+          return newItem;
+        });
 
-      const journalEntryIds = filteredJournalEntries
-        .filter((item) => item.id)
-        .map((item) => item.id);
+      const journalEntryIds = filteredJournalEntries.filter((item) => item.id).map((item) => item.id);
 
       if (filteredJournalEntries.length) {
         const createObservable = clearJournalEntries
@@ -110,7 +86,9 @@ export class InfoUnitService {
                   partnerId,
                   status: clearJournalEntries
                     ? Math.min(
-                        InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER,
+                        hasPartner
+                          ? InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER
+                          : InfoUnitStatus.PRE_ASCERTAINED,
                         status,
                       )
                     : status,
@@ -127,9 +105,7 @@ export class InfoUnitService {
 
   deleteInfoUnit(id) {
     const api$ = this.apiService.deleteInfoUnit(id).pipe(share());
-    api$.subscribe(() =>
-      this.store.dispatch(InfoUnitsActions.InfoUnitDelete({ id })),
-    );
+    api$.subscribe(() => this.store.dispatch(InfoUnitsActions.InfoUnitDelete({ id })));
     return api$;
   }
 
@@ -141,9 +117,7 @@ export class InfoUnitService {
   deleteJournalEntry(entryId, infoUnitId?) {
     const api$ = this.apiService.deleteJournalEntry(entryId);
     api$.subscribe(() =>
-      this.store.dispatch(
-        unifiedProcessViewActions.deleteJournalEntry({ infoUnitId, entryId }),
-      ),
+      this.store.dispatch(unifiedProcessViewActions.deleteJournalEntry({ infoUnitId, entryId })),
     );
     return api$;
   }
@@ -151,9 +125,7 @@ export class InfoUnitService {
   deleteJournalEntries(entryIds: number[]) {
     const api$ = this.apiService.deleteJournalEntries(entryIds).pipe(share());
     api$.subscribe(() =>
-      this.store.dispatch(
-        EntityActions.JournalEntriesActions.DeleteJournalEntries({ entryIds }),
-      ),
+      this.store.dispatch(EntityActions.JournalEntriesActions.DeleteJournalEntries({ entryIds })),
     );
     return api$;
   }
@@ -164,46 +136,32 @@ export class InfoUnitService {
   }
 
   getJournalEntries(infoUnitIds) {
-    const ids = [...infoUnitIds].map((entryId) =>
-      this.apiService.getAllJournalEntriesByInfoUnitId(entryId),
-    );
+    const ids = [...infoUnitIds].map((entryId) => this.apiService.getAllJournalEntriesByInfoUnitId(entryId));
     return zip(...ids);
   }
 
   createJournalEntries(id, journalEntries) {
-    const api$ = this.apiService
-      .createJournalEntries(id, journalEntries)
-      .pipe(share());
+    const api$ = this.apiService.createJournalEntries(id, journalEntries).pipe(share());
     api$.subscribe((updatedJournalEntries) => {
-      if (updatedJournalEntries && updatedJournalEntries.length) {
-        const mappedJournalEntries = updatedJournalEntries.map(
-          (item) => item.journalEntry,
-        );
+      if (updatedJournalEntries?.length) {
+        const mappedJournalEntries = updatedJournalEntries.map((item) => item.journalEntry);
         return this.store.dispatch(
           EntityActions.JournalEntriesActions.CreateNewJournalEntries({
             journalEntries: mappedJournalEntries,
           }),
         );
       }
+      return of(true);
     });
     return api$;
   }
 
   createPartner(infoUnit, partner, journalEntries, status) {
-    const type = this.isDebtor(infoUnit.category)
-      ? PartnerType.debtor
-      : PartnerType.creditor;
+    const type = this.isDebtor(infoUnit.category) ? PartnerType.debtor : PartnerType.creditor;
     return this.apiService.createPartner({ ...partner.value, type }).pipe(
       switchMap((createdPartner) => {
-        this.store.dispatch(
-          PartnersActions.UpsertPartnerSuccess({ partner: createdPartner }),
-        );
-        return this.handleJournalEntries(
-          infoUnit,
-          journalEntries,
-          createdPartner,
-          status,
-        );
+        this.store.dispatch(PartnersActions.UpsertPartnerSuccess({ partner: createdPartner }));
+        return this.handleJournalEntries(infoUnit, journalEntries, createdPartner, status);
       }),
     );
   }
@@ -211,42 +169,26 @@ export class InfoUnitService {
   updatePartner(infoUnit, partner, journalEntries, status) {
     return this.apiService.updatePartner(partner.value).pipe(
       switchMap((updatedPartner) => {
-        this.store.dispatch(
-          PartnersActions.UpsertPartnerSuccess({ partner: updatedPartner }),
-        );
-        return this.handleJournalEntries(
-          infoUnit,
-          journalEntries,
-          updatedPartner,
-          status,
-        );
+        this.store.dispatch(PartnersActions.UpsertPartnerSuccess({ partner: updatedPartner }));
+        return this.handleJournalEntries(infoUnit, journalEntries, updatedPartner, status);
       }),
     );
   }
 
-  clearInfoUnitProps(infoUnit) {
-    delete infoUnit.paymentAccount;
-  }
-
   isDebtor(category) {
-    return (
-      (category && category === Categories.OUTGOING_INVOICE) ||
-      category === Categories.DEBIT_CONTRACT
-    );
+    return (category && category === Categories.OUTGOING_INVOICE) || category === Categories.DEBIT_CONTRACT;
   }
 
   isCategoryContract(category) {
-    return (
-      (category && category === Categories.CREDIT_CONTRACT) ||
-      category === Categories.DEBIT_CONTRACT
-    );
+    return category === Categories.CREDIT_CONTRACT || category === Categories.DEBIT_CONTRACT;
+  }
+
+  isCategoryImportantDocument(category) {
+    return category === Categories.IMPORTANT_DOCUMENT;
   }
 
   isCategoryTypeChanged(cat1, cat2) {
-    return (
-      (this.isDebtor(cat1) && !this.isDebtor(cat2)) ||
-      (this.isDebtor(cat2) && !this.isDebtor(cat1))
-    );
+    return (this.isDebtor(cat1) && !this.isDebtor(cat2)) || (this.isDebtor(cat2) && !this.isDebtor(cat1));
   }
 
   getFileDataStreamUrl(id) {

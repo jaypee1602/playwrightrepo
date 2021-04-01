@@ -4,6 +4,7 @@ import {
   Input,
   Output,
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
 } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import {
@@ -14,6 +15,7 @@ import {
   PaymentAccountObj,
   InfoUnitStatus,
 } from '@app/core/models';
+import Debounce from 'debounce-decorator';
 
 @Component({
   selector: 'do-pre-registration-form',
@@ -35,6 +37,11 @@ export class PreRegistrationFormComponent {
 
   @Input() status: number;
 
+  @Input()
+  set isImportantDocument(value: boolean) {
+    this.handleSetIsImportantState(value);
+  }
+
   @Output() onChangeCost1 = new EventEmitter<any>();
 
   @Output() onChangeCost2 = new EventEmitter<any>();
@@ -48,6 +55,17 @@ export class PreRegistrationFormComponent {
   @Output() onSelectPaymentMethod = new EventEmitter<PaymentAccount>();
 
   @Output() onFocusOut = new EventEmitter();
+
+  @Debounce(5)
+  private handleSetIsImportantState(isImportantDocument) {
+    if (isImportantDocument) {
+      this.formGroup.controls.paid.disable();
+      this.formGroup.controls.relevantForTaxes.disable();
+    } else {
+      this.formGroup.controls.paid.enable();
+      this.formGroup.controls.relevantForTaxes.enable();
+    }
+  }
 
   setValue(key, value) {
     this.formGroup.patchValue({ [key]: value });
@@ -89,4 +107,6 @@ export class PreRegistrationFormComponent {
       this.onFocusOut.emit();
     }
   }
+
+  constructor(private changeDetectorRef: ChangeDetectorRef) {}
 }
