@@ -1,13 +1,7 @@
 import { Store } from '@ngrx/store';
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import {
-  map,
-  withLatestFrom,
-  switchMap,
-  catchError,
-  takeUntil,
-} from 'rxjs/operators';
+import { map, withLatestFrom, switchMap, catchError, takeUntil } from 'rxjs/operators';
 import { ApiService } from '@app/core/services';
 import { EntityActions, getInfoUnitsIds } from '@app/core/entities';
 import { State } from '@app/core/store';
@@ -21,14 +15,9 @@ export class UnifiedProcessViewEffects {
     this.actions$.pipe(
       ofType(actions.selectNextInformationUnit),
       map(({ order }) => order),
-      withLatestFrom(
-        this.store.select(getSelectedInformationUnitId),
-        this.store.select(getInfoUnitsIds),
-      ),
+      withLatestFrom(this.store.select(getSelectedInformationUnitId), this.store.select(getInfoUnitsIds)),
       map(([order, selectedInfoUnitId, allInfoUnitsIds]) => {
-        const currIndex = allInfoUnitsIds.findIndex(
-          (id) => id === selectedInfoUnitId,
-        );
+        const currIndex = allInfoUnitsIds.findIndex((id) => id === selectedInfoUnitId);
         const arrLength = allInfoUnitsIds.length;
         const nextIndex = (currIndex + order + arrLength) % arrLength;
         return +allInfoUnitsIds[nextIndex];
@@ -49,9 +38,7 @@ export class UnifiedProcessViewEffects {
       ofType(actions.loadJournalEntries),
       switchMap(({ infoUnitId }) =>
         this.apiService.getAllJournalEntriesByInfoUnitId(infoUnitId).pipe(
-          map((journalEntries) =>
-            actions.loadJournalEntriesSuccess({ journalEntries }),
-          ),
+          map((journalEntries) => actions.loadJournalEntriesSuccess({ journalEntries })),
           catchError((error) => of(actions.loadJournalEntriesFail({ error }))),
           takeUntil(this.actions$.pipe(ofType(actions.clearJournalEntries))),
         ),
@@ -75,8 +62,7 @@ export class UnifiedProcessViewEffects {
           catchError((error) =>
             of(
               actions.infoUnitCommentsLoadError({
-                commentsErrorMessage:
-                  error && error.error ? error.error.message : error,
+                commentsErrorMessage: error && error.error ? error.error.message : error,
               }),
             ),
           ),
@@ -89,19 +75,16 @@ export class UnifiedProcessViewEffects {
     this.actions$.pipe(
       ofType(actions.infoUnitCommentAdd),
       switchMap((payload) =>
-        this.apiService
-          .commentInfoUnit(payload.infoUnitId, payload.commentText)
-          .pipe(
-            map((comment) => actions.infoUnitCommentAddSuccess({ comment })),
-            catchError((error) =>
-              of(
-                actions.infoUnitCommentAddError({
-                  commentsErrorMessage:
-                    error && error.error ? error.error.message : error,
-                }),
-              ),
+        this.apiService.commentInfoUnit(payload.infoUnitId, payload.commentText).pipe(
+          map((comment) => actions.infoUnitCommentAddSuccess({ comment })),
+          catchError((error) =>
+            of(
+              actions.infoUnitCommentAddError({
+                commentsErrorMessage: error && error.error ? error.error.message : error,
+              }),
             ),
           ),
+        ),
       ),
     ),
   );
@@ -110,30 +93,23 @@ export class UnifiedProcessViewEffects {
     this.actions$.pipe(
       ofType(actions.infoUnitCommentDelete),
       switchMap((payload) =>
-        this.apiService
-          .deleteInfoUnitComment(payload.infoUnitId, payload.commentId)
-          .pipe(
-            map(() =>
-              actions.infoUnitCommentDeleteSuccess({
-                commentId: payload.commentId,
+        this.apiService.deleteInfoUnitComment(payload.infoUnitId, payload.commentId).pipe(
+          map(() =>
+            actions.infoUnitCommentDeleteSuccess({
+              commentId: payload.commentId,
+            }),
+          ),
+          catchError((error) =>
+            of(
+              actions.infoUnitCommentDeleteError({
+                commentsErrorMessage: error && error.error ? error.error.message : error,
               }),
             ),
-            catchError((error) =>
-              of(
-                actions.infoUnitCommentDeleteError({
-                  commentsErrorMessage:
-                    error && error.error ? error.error.message : error,
-                }),
-              ),
-            ),
           ),
+        ),
       ),
     ),
   );
 
-  constructor(
-    private actions$: Actions,
-    private apiService: ApiService,
-    private store: Store<State>,
-  ) {}
+  constructor(private actions$: Actions, private apiService: ApiService, private store: Store<State>) {}
 }

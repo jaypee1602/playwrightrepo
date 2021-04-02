@@ -1,10 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 
@@ -31,12 +25,7 @@ export class CashbookTransactionsGridComponent {
   @Input() set isCanceling(isCanceling: boolean) {
     if (isCanceling) {
       this._isCanceling = true;
-      this.displayedColumns = [
-        'amount',
-        'valueDate',
-        'bookingText',
-        'cancelColumn',
-      ];
+      this.displayedColumns = ['amount', 'valueDate', 'bookingText', 'cancelColumn'];
     }
   }
 

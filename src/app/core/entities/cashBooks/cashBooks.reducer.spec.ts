@@ -1,8 +1,4 @@
-import {
-  CashBook,
-  generateMockCashBooks,
-  generateMockCashBook,
-} from '@app/core/models';
+import { CashBook, generateMockCashBooks, generateMockCashBook } from '@app/core/models';
 import { CashBooksReducer, initialState } from './cashBooks.reducer';
 import { CashBooksActions } from './cashBooks.actions';
 
@@ -75,10 +71,7 @@ describe('CashBooks Reducer', () => {
         cashBook: updatedCashBook,
       });
 
-      const state = CashBooksReducer(
-        initialState,
-        CashBooksActions.UpsertCashBookSuccess({ cashBook }),
-      );
+      const state = CashBooksReducer(initialState, CashBooksActions.UpsertCashBookSuccess({ cashBook }));
       expect(state).toEqual({
         ...initialState,
         entities: {

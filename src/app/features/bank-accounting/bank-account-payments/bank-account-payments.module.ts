@@ -6,10 +6,7 @@ import { BankAccountPaymentsComponent } from './bank-account-payments.component'
 import { BankAccountPaymentsGridComponent } from './bank-account-payments-grid/bank-account-payments-grid.component';
 
 @NgModule({
-  declarations: [
-    BankAccountPaymentsComponent,
-    BankAccountPaymentsGridComponent,
-  ],
+  declarations: [BankAccountPaymentsComponent, BankAccountPaymentsGridComponent],
   imports: [SharedModule, PaymentMethodSelectModule, RefObjectSelectModule],
   exports: [BankAccountPaymentsComponent],
 })

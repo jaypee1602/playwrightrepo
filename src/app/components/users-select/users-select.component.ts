@@ -1,10 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { Subject } from 'rxjs';
 import { User } from '@app/core/models';
 import { FilterSelectNames } from '@app/constants';
@@ -43,9 +37,7 @@ export class UsersSelectComponent {
   @Output() onSelectUsers = new EventEmitter<User>();
 
   selectUsers(userIds) {
-    const users = userIds.map(
-      (id) => this.users && this.users.find((item) => item.id === id),
-    );
+    const users = userIds.map((id) => this.users && this.users.find((item) => item.id === id));
     this.onSelectUsers.emit(users);
   }
 }

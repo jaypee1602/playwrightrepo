@@ -7,11 +7,7 @@ import { NotificationService } from '@app/core/services';
 import { authSuccess } from '@app/core/store/auth';
 import { EntityActions } from '@app/core/entities';
 import { generateMockUser, User } from '@app/core/models';
-import {
-  MyUserLoad,
-  MyUserLoadSuccess,
-  UserRightsLoad,
-} from '@app/core/store/user';
+import { MyUserLoad, MyUserLoadSuccess, UserRightsLoad } from '@app/core/store/user';
 import { provideMockStore } from '@ngrx/store/testing';
 import { TranslateModule } from '@ngx-translate/core';
 import { AppEffects } from './app.effects';
@@ -132,11 +128,7 @@ describe('AppEffects', () => {
       actions$ = of(action);
 
       effects.appFailNotifications$.subscribe(() => {
-        expect(notificationService.open).toHaveBeenCalledWith(
-          error,
-          'Fail',
-          'snackbar-fail',
-        );
+        expect(notificationService.open).toHaveBeenCalledWith(error, 'Fail', 'snackbar-fail');
         done();
       });
     });

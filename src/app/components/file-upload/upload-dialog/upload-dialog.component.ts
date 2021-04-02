@@ -1,10 +1,4 @@
-import {
-  Component,
-  ElementRef,
-  EventEmitter,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, ElementRef, EventEmitter, Output, ViewChild } from '@angular/core';
 import { Category, PaymentAccountType, RefObject } from '@app/core/models';
 import { ApiService } from '@app/core/services';
 
@@ -93,9 +87,7 @@ export class UploadDialogComponent {
 
     upload$.subscribe(
       (result) => {
-        const infoUnitIds = result.map(
-          (item: any) => item.file.informationUnitId,
-        );
+        const infoUnitIds = result.map((item: any) => item.file.informationUnitId);
         const updateData = {
           paid: this.paid,
           paymentAccountId: this.paymentAccountId,

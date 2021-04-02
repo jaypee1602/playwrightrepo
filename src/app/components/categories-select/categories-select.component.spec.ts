@@ -56,16 +56,13 @@ describe('CategoriesSelectComponent', () => {
     spectator.setInput('isEmptyValue', true);
 
     const { debugElement } = spectator.fixture;
-    const categorySelect = debugElement.query(
-      By.css('[formcontrolname=category] .mat-select-trigger'),
-    ).nativeElement;
+    const categorySelect = debugElement.query(By.css('[formcontrolname=category] .mat-select-trigger'))
+      .nativeElement;
     categorySelect.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();
 
-    const categoryOptions = spectator.fixture.debugElement.queryAll(
-      By.css('.mat-option-text'),
-    );
+    const categoryOptions = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
     expect(categoryOptions.length).toEqual(2);
 
     let optionToClick = categoryOptions[1].nativeElement;
@@ -74,24 +71,19 @@ describe('CategoriesSelectComponent', () => {
     await spectator.fixture.whenStable();
     expect(spectator.component.onSelectCategory.emit).toHaveBeenCalledTimes(1);
 
-    const subCategorySelect = debugElement.query(
-      By.css('[formcontrolname=subCategory] .mat-select-trigger'),
-    ).nativeElement;
+    const subCategorySelect = debugElement.query(By.css('[formcontrolname=subCategory] .mat-select-trigger'))
+      .nativeElement;
     subCategorySelect.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();
 
-    const optionsWithSubCategory = spectator.fixture.debugElement.queryAll(
-      By.css('.mat-option-text'),
-    );
+    const optionsWithSubCategory = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
     expect(optionsWithSubCategory.length).toEqual(3);
 
     optionToClick = optionsWithSubCategory[0].nativeElement;
     optionToClick.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();
-    expect(spectator.component.onSelectSubCategory.emit).toHaveBeenCalledTimes(
-      1,
-    );
+    expect(spectator.component.onSelectSubCategory.emit).toHaveBeenCalledTimes(1);
   });
 });

@@ -10,13 +10,7 @@ import {
   JournalEntryStatus,
   JournalEntrySourceType,
 } from '@app/core/models';
-import {
-  animate,
-  state,
-  style,
-  transition,
-  trigger,
-} from '@angular/animations';
+import { animate, state, style, transition, trigger } from '@angular/animations';
 import { isEqual } from 'lodash';
 
 interface PaymentScheduleAugmented extends PaymentSchedule {
@@ -34,10 +28,7 @@ interface PaymentScheduleAugmented extends PaymentSchedule {
     trigger('detailExpand', [
       state('collapsed', style({ height: '0px', minHeight: '0' })),
       state('expanded', style({ height: '*' })),
-      transition(
-        'expanded <=> collapsed',
-        animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)'),
-      ),
+      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
     ]),
   ],
 })
@@ -97,19 +88,12 @@ export class ScheduleGridComponent {
   @Input()
   documentDate: any;
 
-  @Input() set scheduleItemsArray(
-    scheduleItemsArray: PaymentScheduleAugmented[],
-  ) {
+  @Input() set scheduleItemsArray(scheduleItemsArray: PaymentScheduleAugmented[]) {
     if (scheduleItemsArray) {
       if (this.viewMode === 'next-schedule') {
         const now = Date.now();
         const nextSchedule = scheduleItemsArray
-          .filter(
-            (schedule) =>
-              this.utilsService.dateStringToMilliseconds(
-                schedule.executionDateTime,
-              ) > now,
-          )
+          .filter((schedule) => this.utilsService.dateStringToMilliseconds(schedule.executionDateTime) > now)
           .sort(
             (a, b) =>
               this.utilsService.dateStringToMilliseconds(a.executionDateTime) -
@@ -119,9 +103,7 @@ export class ScheduleGridComponent {
         if (nextSchedule) {
           this.nextSchedule = {
             ...this.populateScheduleAmount(nextSchedule),
-            executionDateTime: this.utilsService.fullDateStringToDateOnly(
-              nextSchedule.executionDateTime,
-            ),
+            executionDateTime: this.utilsService.fullDateStringToDateOnly(nextSchedule.executionDateTime),
           };
         }
         return;
@@ -178,12 +160,8 @@ export class ScheduleGridComponent {
 
   save(schedule: PaymentScheduleAugmented) {
     const newSchedule = {
-      executionDateTime: schedule.$newDate
-        ? schedule.$newDate
-        : schedule.executionDateTime,
-      journalEntries: schedule.$newValue
-        ? [schedule.$newValue]
-        : schedule.journalEntries,
+      executionDateTime: schedule.$newDate ? schedule.$newDate : schedule.executionDateTime,
+      journalEntries: schedule.$newValue ? [schedule.$newValue] : schedule.journalEntries,
     };
     this.updateScheduleItem.emit(newSchedule as PaymentSchedule);
     // eslint-disable-next-line no-param-reassign
@@ -225,14 +203,10 @@ export class ScheduleGridComponent {
         this.cleanUpJournalEntry(schedule.$newValue),
       );
       if (schedule.$newDate) {
-        const oldDate = this.utilsService.fullDateStringToDateOnly(
-          schedule.executionDateTime,
-        );
+        const oldDate = this.utilsService.fullDateStringToDateOnly(schedule.executionDateTime);
         // eslint-disable-next-line no-param-reassign
         schedule.$isChanged =
-          schedule.$isChanged ||
-          oldDate !==
-            this.utilsService.fullDateStringToDateOnly(schedule.$newDate);
+          schedule.$isChanged || oldDate !== this.utilsService.fullDateStringToDateOnly(schedule.$newDate);
       }
     });
   }
@@ -241,24 +215,16 @@ export class ScheduleGridComponent {
     return {
       ...schedule,
       $amount: schedule.journalEntries.reduce((acc, entry) => {
-        const current = entry.debitPositions.reduce(
-          (accum, position) => accum + position.amount,
-          0,
-        );
+        const current = entry.debitPositions.reduce((accum, position) => accum + position.amount, 0);
         return current + acc;
       }, 0),
     };
   }
 
-  journalEntryChangeHandler(
-    newEntry: JournalEntry,
-    schedule: PaymentScheduleAugmented,
-  ) {
+  journalEntryChangeHandler(newEntry: JournalEntry, schedule: PaymentScheduleAugmented) {
     if (newEntry) {
       // eslint-disable-next-line no-param-reassign
-      schedule.$newValue = this.utilsService.removeEmptyFieldsFromObject(
-        newEntry,
-      ) as JournalEntry;
+      schedule.$newValue = this.utilsService.removeEmptyFieldsFromObject(newEntry) as JournalEntry;
       this.detectChanges(schedule);
     }
   }

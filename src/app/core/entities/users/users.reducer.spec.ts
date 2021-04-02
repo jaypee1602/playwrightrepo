@@ -1,9 +1,4 @@
-import {
-  User,
-  generateMockUsers,
-  generateMockUser,
-  generateMockUsersRights,
-} from '@app/core/models';
+import { User, generateMockUsers, generateMockUser, generateMockUsersRights } from '@app/core/models';
 import { UsersReducer, initialState } from './users.reducer';
 import { UsersActions } from './users.actions';
 
@@ -76,10 +71,7 @@ describe('Users Reducer', () => {
     it('should update user in state', () => {
       const action = UsersActions.UpsertUserSuccess({ user: updatedUser });
 
-      const state = UsersReducer(
-        initialState,
-        UsersActions.UpsertUserSuccess({ user }),
-      );
+      const state = UsersReducer(initialState, UsersActions.UpsertUserSuccess({ user }));
       expect(state).toEqual({
         ...initialState,
         entities: {
@@ -122,10 +114,7 @@ describe('Users Reducer', () => {
         successMessage: 'User removed successfully',
       });
 
-      const state = UsersReducer(
-        initialState,
-        UsersActions.UpsertUserSuccess({ user }),
-      );
+      const state = UsersReducer(initialState, UsersActions.UpsertUserSuccess({ user }));
       expect(state).toEqual({
         ...initialState,
         entities: {

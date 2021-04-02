@@ -43,12 +43,8 @@ export class JournalEntryPositionsListComponent {
 
   @Input() set otherSidePositions(positions: Position[]) {
     if (positions) {
-      const otherSideAccountIds: number[] = positions.map(
-        (position) => position.bookingAccountId,
-      );
-      const filteredAccounts = this.accounts.filter(
-        (account) => !otherSideAccountIds.includes(account.id),
-      );
+      const otherSideAccountIds: number[] = positions.map((position) => position.bookingAccountId);
+      const filteredAccounts = this.accounts.filter((account) => !otherSideAccountIds.includes(account.id));
       if (!isEqual(filteredAccounts, this.filteredAccounts)) {
         this.filteredAccounts = filteredAccounts;
       }
@@ -66,9 +62,7 @@ export class JournalEntryPositionsListComponent {
       const { id } = account;
 
       if (position.bookingAccountId !== id) {
-        const positionIndex = this.positionsList.findIndex(
-          (p) => p.id === position.id,
-        );
+        const positionIndex = this.positionsList.findIndex((p) => p.id === position.id);
         this.positionsList[positionIndex] = {
           ...this.positionsList[positionIndex],
           bookingAccountId: id,
@@ -81,9 +75,7 @@ export class JournalEntryPositionsListComponent {
   }
 
   handleAmountChange(position: Position, amount: number) {
-    const positionIndex = this.positionsList.findIndex(
-      (p) => p.id === position.id,
-    );
+    const positionIndex = this.positionsList.findIndex((p) => p.id === position.id);
     this.positionsList[positionIndex] = {
       ...this.positionsList[positionIndex],
       amount,

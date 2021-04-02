@@ -6,10 +6,7 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { ApiService } from '@app/core/services';
-import {
-  generateMockJournalEntries,
-  generateMockJournalEntry,
-} from '@app/core/models';
+import { generateMockJournalEntries, generateMockJournalEntry } from '@app/core/models';
 import {
   JournalEntriesLoad,
   JournalEntriesLoadSuccess,

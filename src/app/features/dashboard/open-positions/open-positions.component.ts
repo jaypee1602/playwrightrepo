@@ -1,8 +1,5 @@
 import { Component } from '@angular/core';
-import {
-  getCreditorsTotalAmount,
-  getDebtorsTotalAmount,
-} from '@app/features/dashboard/dashboard.selectors';
+import { getCreditorsTotalAmount, getDebtorsTotalAmount } from '@app/features/dashboard/dashboard.selectors';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
@@ -33,11 +30,7 @@ export class OpenPositionsComponent {
         ) => {
           this.creditorsTotalAmountAccounts = 0;
           creditorAccounts.forEach((item) => {
-            if (
-              item &&
-              item.amountCalculations &&
-              item.amountCalculations.length
-            ) {
+            if (item && item.amountCalculations && item.amountCalculations.length) {
               this.creditorsTotalAmountAccounts += item.amountCalculations.reduce(
                 (curr, { totalAmount }) => curr + totalAmount,
                 0,
@@ -58,11 +51,7 @@ export class OpenPositionsComponent {
         ) => {
           this.debtorsTotalAmountAccounts = 0;
           debtorAccounts.forEach((item) => {
-            if (
-              item &&
-              item.amountCalculations &&
-              item.amountCalculations.length
-            ) {
+            if (item && item.amountCalculations && item.amountCalculations.length) {
               this.debtorsTotalAmountAccounts += item.amountCalculations.reduce(
                 (curr, { totalAmount }) => curr + totalAmount,
                 0,

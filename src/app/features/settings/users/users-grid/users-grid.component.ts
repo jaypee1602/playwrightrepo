@@ -1,10 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { User } from '@app/core/models';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
@@ -18,13 +12,7 @@ export class UsersGridComponent {
 
   selectedRowIndex = -1;
 
-  displayedColumns = [
-    'firstName',
-    'lastName',
-    'email',
-    'editColumn',
-    'deleteColumn',
-  ];
+  displayedColumns = ['firstName', 'lastName', 'email', 'editColumn', 'deleteColumn'];
 
   _canManageUsers = true;
 

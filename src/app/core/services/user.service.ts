@@ -39,9 +39,7 @@ export class UserService {
       this.myUser$.next(myUser);
     });
     this.isLoading$ = this.store.select(getUsersIsLoading);
-    this.store
-      .select(getUsersIsLoading)
-      .subscribe((isLoading) => (this.isLoading = isLoading));
+    this.store.select(getUsersIsLoading).subscribe((isLoading) => (this.isLoading = isLoading));
     this.store.select(getMyUserIsLoading).subscribe((isLoadingMyUser) => {
       this.isLoadingMyUser$.next(isLoadingMyUser);
     });
@@ -63,9 +61,7 @@ export class UserService {
   }
 
   getUsersEmails(userIds: number[]) {
-    return this.users
-      ? this.utilsService.getUsersEmails(userIds, this.users)
-      : '';
+    return this.users ? this.utilsService.getUsersEmails(userIds, this.users) : '';
   }
 
   getUsersAsObservable() {

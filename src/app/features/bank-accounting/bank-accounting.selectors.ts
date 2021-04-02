@@ -1,9 +1,7 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 import { BankAccountingState } from './bank-accounting.reducer';
 
-export const getBankAccountingState = createFeatureSelector<BankAccountingState>(
-  'bankAccounting',
-);
+export const getBankAccountingState = createFeatureSelector<BankAccountingState>('bankAccounting');
 
 export const getCashBookTransactions = createSelector(
   getBankAccountingState,
@@ -20,10 +18,7 @@ export const getIsLoadingPayments = createSelector(
   (state) => state.isLoadingPayments,
 );
 
-export const getPaymentsList = createSelector(
-  getBankAccountingState,
-  (state) => state.paymentsList,
-);
+export const getPaymentsList = createSelector(getBankAccountingState, (state) => state.paymentsList);
 
 export const getIsLoadingBankData = createSelector(
   getBankAccountingState,

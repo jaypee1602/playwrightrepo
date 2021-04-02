@@ -7,12 +7,7 @@ import { ScheduleGridComponent } from './schedule-grid.component';
 
 @NgModule({
   declarations: [ScheduleGridComponent],
-  imports: [
-    SharedModule,
-    BrowserAnimationsModule,
-    DetailsRegistrationFormModule,
-    JournalEntryEditableModule,
-  ],
+  imports: [SharedModule, BrowserAnimationsModule, DetailsRegistrationFormModule, JournalEntryEditableModule],
   exports: [ScheduleGridComponent],
 })
 export class ScheduleGridModule {}

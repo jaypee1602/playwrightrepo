@@ -23,9 +23,7 @@ export class PaymentsEffects {
       switchMap(({ id, aliasName, refObjectId }) =>
         this.apiService.updatePaymentAccount(id, aliasName, refObjectId).pipe(
           map((payment) => PaymentsActions.UpdatePaymentSuccess({ payment })),
-          catchError((error) =>
-            of(PaymentsActions.UpdatePaymentFail({ error })),
-          ),
+          catchError((error) => of(PaymentsActions.UpdatePaymentFail({ error }))),
         ),
       ),
     ),

@@ -1,11 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  OnInit,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
 import { PartnerType, InformationUnit, InfoUnitStatus } from '@app/core/models';
 import { Subject } from 'rxjs';
@@ -87,40 +80,31 @@ export class DocumentsGridComponent implements OnInit {
   constructor(private readonly utilsService: UtilsService) {}
 
   ngOnInit() {
-    this.dateForm
-      .get([FilterNames.fromDate])
-      .valueChanges.subscribe((fromDateValue) => {
-        this.filterValues.fromDate = new Date(fromDateValue);
-        this.dataSource.filter = this.filterValues;
-      });
-    this.dateForm
-      .get([FilterNames.toDate])
-      .valueChanges.subscribe((toDateValue) => {
-        this.filterValues.toDate = new Date(toDateValue);
-        this.dataSource.filter = this.filterValues;
-      });
+    this.dateForm.get([FilterNames.fromDate]).valueChanges.subscribe((fromDateValue) => {
+      this.filterValues.fromDate = new Date(fromDateValue);
+      this.dataSource.filter = this.filterValues;
+    });
+    this.dateForm.get([FilterNames.toDate]).valueChanges.subscribe((toDateValue) => {
+      this.filterValues.toDate = new Date(toDateValue);
+      this.dataSource.filter = this.filterValues;
+    });
   }
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
     this.dataSource.filterPredicate = (infoUnit, filter) =>
       !!filter.refObjectId &&
-      (!filter.refObjectId.length ||
-        filter.refObjectId.includes(infoUnit.refObjectId)) &&
+      (!filter.refObjectId.length || filter.refObjectId.includes(infoUnit.refObjectId)) &&
       !!filter.category &&
-      (!filter.category.length ||
-        filter.category.includes(infoUnit.category)) &&
+      (!filter.category.length || filter.category.includes(infoUnit.category)) &&
       (!filter.fromDate || new Date(infoUnit.created) >= filter.fromDate) &&
       (!filter.toDate || new Date(infoUnit.created) <= filter.toDate) &&
       !!filter.partnerId &&
-      (!filter.partnerId.length ||
-        filter.partnerId.includes(infoUnit.partnerId)) &&
+      (!filter.partnerId.length || filter.partnerId.includes(infoUnit.partnerId)) &&
       !!filter.userId &&
-      (!filter.userId.length ||
-        infoUnit.processingUserIds.some((id) => filter.userId.includes(id))) &&
+      (!filter.userId.length || infoUnit.processingUserIds.some((id) => filter.userId.includes(id))) &&
       !!filter.statusId &&
-      (!filter.statusId.length ||
-        this.utilsService.filterByStatus(infoUnit, filter.statusId));
+      (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId));
     this.dataSource.sort = this.sort;
     this.dataSource.filter = this.filterValues;
   }
@@ -133,9 +117,7 @@ export class DocumentsGridComponent implements OnInit {
     this.filterValues[filterName] = filterValue.map((item) => item.id);
     this.dataSource.filter = this.filterValues;
     if (filterValue && !filterValue.length) {
-      const isLength = Object.values(this.filterValues).some(
-        (item) => item && !!item.length,
-      );
+      const isLength = Object.values(this.filterValues).some((item) => item && !!item.length);
       if (!isLength) {
         this.dataSource.filter = '';
       }

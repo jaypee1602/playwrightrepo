@@ -14,27 +14,14 @@ export class DashboardEffects {
       ofType(actions.BatchTotalAmountAccounts),
       switchMap(({ refObjectIds, startDate, endDate, provideMonthAmounts }) =>
         this.apiService
-          .getBatchTotalAmountAccounts(
-            refObjectIds,
-            startDate,
-            endDate,
-            provideMonthAmounts,
-          )
+          .getBatchTotalAmountAccounts(refObjectIds, startDate, endDate, provideMonthAmounts)
           .pipe(
-            map((totalAmountAccounts) =>
-              actions.BatchTotalAmountAccountsSuccess({ totalAmountAccounts }),
-            ),
-            catchError((error) =>
-              of(actions.BatchTotalAmountAccountsFail({ error })),
-            ),
+            map((totalAmountAccounts) => actions.BatchTotalAmountAccountsSuccess({ totalAmountAccounts })),
+            catchError((error) => of(actions.BatchTotalAmountAccountsFail({ error }))),
           ),
       ),
     ),
   );
 
-  constructor(
-    private store: Store<State>,
-    private actions$: Actions,
-    private apiService: ApiService,
-  ) {}
+  constructor(private store: Store<State>, private actions$: Actions, private apiService: ApiService) {}
 }

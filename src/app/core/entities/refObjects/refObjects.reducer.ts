@@ -1,16 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
-import {
-  EntityState,
-  createEntityAdapter,
-  EntityAdapter,
-  Dictionary,
-} from '@ngrx/entity';
-import {
-  Account,
-  RefObject,
-  TotalsDescriptor,
-  AccountTotalsDescriptor,
-} from '@app/core/models';
+import { EntityState, createEntityAdapter, EntityAdapter, Dictionary } from '@ngrx/entity';
+import { Account, RefObject, TotalsDescriptor, AccountTotalsDescriptor } from '@app/core/models';
 import { TaxAccountsNumbers } from '@app/constants';
 import { RefObjActions } from './refObjects.actions';
 
@@ -45,6 +35,27 @@ export const initialState: RefObjectsState = adapter.getInitialState({
   commonAccounts: [],
   taxAccounts: [],
 });
+
+function setTaxAccounting(accounts) {
+  const taxAccount = accounts.find((item) => item.accountNumber === TaxAccountsNumbers.eigene);
+  const taxAccount19 = accounts.find((item) => item.accountNumber === TaxAccountsNumbers['19%']);
+  const taxAccount7 = accounts.find((item) => item.accountNumber === TaxAccountsNumbers['7%']);
+  const taxAccounts = [{ ...taxAccount }, { ...taxAccount19 }, { ...taxAccount7 }];
+
+  // added value and label fields for handling tax accounts percents
+  return taxAccounts.map((account) => {
+    if (account.accountNumber === TaxAccountsNumbers.eigene) {
+      return { ...account, value: null, label: 'eigene' };
+    }
+    if (account.accountNumber === TaxAccountsNumbers['19%']) {
+      return { ...account, value: 0.19, label: '19%' };
+    }
+    if (account.accountNumber === TaxAccountsNumbers['7%']) {
+      return { ...account, value: 0.07, label: '7%' };
+    }
+    return account;
+  });
+}
 
 const reducer = createReducer(
   initialState,
@@ -87,19 +98,16 @@ const reducer = createReducer(
     ...state,
     balanceSheetItemsTotalsLoading: false,
   })),
-  on(
-    RefObjActions.loadAccountCategoriesSuccess,
-    (state, { refObjectId, totals }) => {
-      const accountCategories = { ...state.accountCategories };
-      accountCategories[refObjectId] = totals;
+  on(RefObjActions.loadAccountCategoriesSuccess, (state, { refObjectId, totals }) => {
+    const accountCategories = { ...state.accountCategories };
+    accountCategories[refObjectId] = totals;
 
-      return {
-        ...state,
-        accountCategories,
-        balanceSheetItemsTotalsLoading: false,
-      };
-    },
-  ),
+    return {
+      ...state,
+      accountCategories,
+      balanceSheetItemsTotalsLoading: false,
+    };
+  }),
   on(RefObjActions.loadBookingAccountsTotals, (state) => ({
     ...state,
     accountsTotalsLoading: true,
@@ -108,19 +116,16 @@ const reducer = createReducer(
     ...state,
     accountsTotalsLoading: false,
   })),
-  on(
-    RefObjActions.loadBookingAccountsTotalsSuccess,
-    (state, { refObjectId, totals }) => {
-      const accountTotals = { ...state.accountTotals };
-      accountTotals[refObjectId] = totals;
+  on(RefObjActions.loadBookingAccountsTotalsSuccess, (state, { refObjectId, totals }) => {
+    const accountTotals = { ...state.accountTotals };
+    accountTotals[refObjectId] = totals;
 
-      return {
-        ...state,
-        accountTotals,
-        accountsTotalsLoading: false,
-      };
-    },
-  ),
+    return {
+      ...state,
+      accountTotals,
+      accountsTotalsLoading: false,
+    };
+  }),
   on(RefObjActions.loadGuvAccounts, (state) => ({
     ...state,
     guvAccountsTotalsLoading: true,
@@ -147,51 +152,43 @@ const reducer = createReducer(
     ...state,
     isLoading: true,
   })),
-  on(
-    RefObjActions.loadBookingAccountsSuccess,
-    (state, { refObjectId, accounts }) => {
-      const { entities } = state;
-      if (entities[refObjectId]) {
-        return adapter.upsertOne(
-          { ...entities[refObjectId], bookingAccounts: [...accounts] },
-          {
-            ...state,
-            entities,
-            bookingAccountsLoading: false,
-          },
-        );
-      }
-
-      if (
-        Object.entries(entities).every((entry) =>
-          entry[1].hasOwnProperty('bookingAccounts'),
-        )
-      ) {
-        return {
+  on(RefObjActions.loadBookingAccountsSuccess, (state, { refObjectId, accounts }) => {
+    const { entities } = state;
+    if (entities[refObjectId]) {
+      return adapter.upsertOne(
+        { ...entities[refObjectId], bookingAccounts: [...accounts] },
+        {
           ...state,
           entities,
           bookingAccountsLoading: false,
-        };
-      }
+        },
+      );
+    }
+
+    if (
+      Object.entries(entities).every((entry) =>
+        Object.prototype.hasOwnProperty.call(entry[1], 'bookingAccounts'),
+      )
+    ) {
       return {
         ...state,
         entities,
+        bookingAccountsLoading: false,
       };
-    },
-  ),
-  on(
-    RefObjActions.loadCommonAccounts,
-    RefObjActions.initLoadCommonAccounts,
-    (state) => ({ ...state, commonAccountsLoading: true }),
-  ),
-  on(
-    RefObjActions.loadCommonAccountsFail,
-    RefObjActions.initLoadCommonAccountsFail,
-    (state) => ({
+    }
+    return {
       ...state,
-      commonAccountsLoading: false,
-    }),
-  ),
+      entities,
+    };
+  }),
+  on(RefObjActions.loadCommonAccounts, RefObjActions.initLoadCommonAccounts, (state) => ({
+    ...state,
+    commonAccountsLoading: true,
+  })),
+  on(RefObjActions.loadCommonAccountsFail, RefObjActions.initLoadCommonAccountsFail, (state) => ({
+    ...state,
+    commonAccountsLoading: false,
+  })),
   on(
     RefObjActions.loadCommonAccountsSuccess,
     RefObjActions.initLoadCommonAccountsSuccess,
@@ -203,38 +200,6 @@ const reducer = createReducer(
     }),
   ),
 );
-
-function setTaxAccounting(accounts) {
-  const taxAccount = accounts.find(
-    (item) => item.accountNumber === TaxAccountsNumbers.eigene,
-  );
-  const taxAccount19 = accounts.find(
-    (item) => item.accountNumber === TaxAccountsNumbers['19%'],
-  );
-  const taxAccount7 = accounts.find(
-    (item) => item.accountNumber === TaxAccountsNumbers['7%'],
-  );
-  const taxAccounts = [
-    { ...taxAccount },
-    { ...taxAccount19 },
-    { ...taxAccount7 },
-  ];
-
-  // added value and label fields for handling tax accounts percents
-  taxAccounts.forEach((account) => {
-    if (account.accountNumber === TaxAccountsNumbers.eigene) {
-      account.value = null;
-      account.label = 'eigene';
-    } else if (account.accountNumber === TaxAccountsNumbers['19%']) {
-      account.value = 0.19;
-      account.label = '19%';
-    } else if (account.accountNumber === TaxAccountsNumbers['7%']) {
-      account.value = 0.07;
-      account.label = '7%';
-    }
-  });
-  return taxAccounts;
-}
 
 export function RefObjectsReducer(state: RefObjectsState, action: Action) {
   return reducer(state, action);

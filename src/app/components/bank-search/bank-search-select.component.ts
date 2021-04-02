@@ -1,11 +1,5 @@
 import { GenericTypeAheadSelectComponent } from '@app/shared/components/type-ahead-select/type-ahead-select.component';
-import {
-  Component,
-  Input,
-  Output,
-  ViewChild,
-  EventEmitter,
-} from '@angular/core';
+import { Component, Input, Output, ViewChild, EventEmitter } from '@angular/core';
 import { Bank } from '@app/core/models';
 
 @Component({
@@ -35,9 +29,7 @@ export class BankSearchSelectComponent {
   @Output() searchTextChange = new EventEmitter<string>();
 
   displayFn(item: Bank): string {
-    return item
-      ? `${item.name}, ${item.blz}${item.city ? `, ${item.city}` : ''}`
-      : null;
+    return item ? `${item.name}, ${item.blz}${item.city ? `, ${item.city}` : ''}` : null;
   }
 
   handleBankSelect(item: Bank) {

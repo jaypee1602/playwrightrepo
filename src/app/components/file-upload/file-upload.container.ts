@@ -16,13 +16,7 @@ import { UploadDialogComponent } from './upload-dialog/upload-dialog.component';
 export class FileUploadContainer {
   private dialogRef: MatDialogRef<UploadDialogComponent>;
 
-  private SUPPORTED_TYPES = [
-    'application/pdf',
-    'image/bmp',
-    'image/jpeg',
-    'image/png',
-    'image/tiff',
-  ];
+  private SUPPORTED_TYPES = ['application/pdf', 'image/bmp', 'image/jpeg', 'image/png', 'image/tiff'];
 
   @Input() hasDropzone = false;
 
@@ -37,9 +31,7 @@ export class FileUploadContainer {
   fileDropped(event) {
     if (this.hasDropzone && !this.disabled) {
       // makes sure that we dropping the supported file type
-      const files = Array.from(
-        event.dataTransfer.files,
-      ).filter((file: { type: string }) =>
+      const files = Array.from(event.dataTransfer.files).filter((file: { type: string }) =>
         this.SUPPORTED_TYPES.includes(file.type),
       );
       if (files.length > 0) {
@@ -64,12 +56,7 @@ export class FileUploadContainer {
       .subscribe(({ success, updateData, error }) => {
         if (success) {
           if (updateData.paid) {
-            const {
-              infoUnitIds,
-              paid,
-              paymentAccountId,
-              paymentAccountType,
-            } = updateData;
+            const { infoUnitIds, paid, paymentAccountId, paymentAccountType } = updateData;
             this.infoUnitService
               .saveInfoUnits(infoUnitIds, {
                 paid,
@@ -92,9 +79,7 @@ export class FileUploadContainer {
             );
           }
         } else {
-          this.store.dispatch(
-            actions.uploadFilesFail({ error: error.message }),
-          );
+          this.store.dispatch(actions.uploadFilesFail({ error: error.message }));
         }
 
         this.dialogRef.close();

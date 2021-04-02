@@ -1,9 +1,7 @@
 import { createAction, props } from '@ngrx/store';
 import { JournalEntryExportContainer, JournalEntry } from '@app/core/models';
 
-export const JournalEntriesLoad = createAction(
-  '[Journal Entries API] Load JournalEntries',
-);
+export const JournalEntriesLoad = createAction('[Journal Entries API] Load JournalEntries');
 
 export const JournalEntriesLoadSuccess = createAction(
   '[Journal Entries API] Load JournalEntries Success',

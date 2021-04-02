@@ -32,48 +32,28 @@ export class TasksNotificationsService {
   }
 
   checkRefObjectsAssigning(payments) {
-    const needsAssign = payments.some(
-      (item) => item.status === PaymentAccountStatus.IMPORTED,
-    );
+    const needsAssign = payments.some((item) => item.status === PaymentAccountStatus.IMPORTED);
     if (needsAssign) {
       this.addTask({
-        title: this.translateService.instant(
-          'tasksNotifications.assignRefObject.title',
-        ),
+        title: this.translateService.instant('tasksNotifications.assignRefObject.title'),
         url: `/settings/${routesList.payments}`,
-        text: this.translateService.instant(
-          'tasksNotifications.assignRefObject.text',
-        ),
+        text: this.translateService.instant('tasksNotifications.assignRefObject.text'),
       });
     } else {
-      this.removeTask(
-        this.translateService.instant(
-          'tasksNotifications.assignRefObject.title',
-        ),
-      );
+      this.removeTask(this.translateService.instant('tasksNotifications.assignRefObject.title'));
     }
   }
 
   checkRefObjectsFields(refObjects) {
-    const areFieldsMissing = refObjects.some(
-      (item) => !item.clientNumber && !item.consultantNumber,
-    );
+    const areFieldsMissing = refObjects.some((item) => !item.clientNumber && !item.consultantNumber);
     if (areFieldsMissing) {
       this.addTask({
-        title: this.translateService.instant(
-          'tasksNotifications.refObjectMissingFields.title',
-        ),
+        title: this.translateService.instant('tasksNotifications.refObjectMissingFields.title'),
         url: `/settings/${routesList.refObjects}`,
-        text: this.translateService.instant(
-          'tasksNotifications.refObjectMissingFields.text',
-        ),
+        text: this.translateService.instant('tasksNotifications.refObjectMissingFields.text'),
       });
     } else {
-      this.removeTask(
-        this.translateService.instant(
-          'tasksNotifications.refObjectMissingFields.title',
-        ),
-      );
+      this.removeTask(this.translateService.instant('tasksNotifications.refObjectMissingFields.title'));
     }
   }
 }

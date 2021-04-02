@@ -1,10 +1,6 @@
 import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
-import {
-  DateAdapter,
-  MAT_DATE_FORMATS,
-  MAT_DATE_LOCALE,
-} from '@angular/material/core';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { DATE_FORMATS } from '@app/constants';
 import { RRule } from 'rrule';
 import {
@@ -169,9 +165,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
       ...schedule,
       journalEntries: schedule.journalEntries.map((entry) => ({
         ...entry,
-        preliminaryVatReturnDate: this.getPreliminaryDateByExecutionDate(
-          schedule.executionDateTime,
-        ),
+        preliminaryVatReturnDate: this.getPreliminaryDateByExecutionDate(schedule.executionDateTime),
       })),
     }));
   }
@@ -185,10 +179,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
   @Output()
   scheduledModeToggled = new EventEmitter<boolean>();
 
-  constructor(
-    private utilsService: UtilsService,
-    private formService: FormService,
-  ) {
+  constructor(private utilsService: UtilsService, private formService: FormService) {
     this.newPositionsFormGroup = this.formService.getBlankDetailsForm(true);
     this.patchStartDate();
   }
@@ -224,15 +215,9 @@ export class PaymentSchedulerFormComponent implements OnInit {
     if (!this.schedule && this.schedule.length) {
       return;
     }
-    this.secondExecutionDate = this.schedule[1]
-      ? this.schedule[1].executionDate
-      : null;
-    this.lastExecutionDate = this.schedule[
-      this.schedule.length - 1
-    ].executionDate;
-    this.secondBookingDate = this.schedule[1]
-      ? this.schedule[1].bookingDate
-      : null;
+    this.secondExecutionDate = this.schedule[1] ? this.schedule[1].executionDate : null;
+    this.lastExecutionDate = this.schedule[this.schedule.length - 1].executionDate;
+    this.secondBookingDate = this.schedule[1] ? this.schedule[1].bookingDate : null;
     this.lastBookingDate = this.schedule[this.schedule.length - 1].bookingDate;
   }
 
@@ -248,8 +233,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
         ? this.secondBookingDate
         : this.schedule[1].bookingDate;
     }
-    this.schedule[this.schedule.length - 1].executionDate = this
-      .lastExecutionDate
+    this.schedule[this.schedule.length - 1].executionDate = this.lastExecutionDate
       ? this.lastExecutionDate
       : this.schedule[this.schedule.length - 1].executionDate;
     this.schedule[this.schedule.length - 1].bookingDate = this.lastBookingDate
@@ -259,11 +243,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   handleExecutionDateChange(type: 'start' | 'second' | 'last') {
     // no overlapping dates
-    if (
-      !this.schedule ||
-      (this.schedule && this.schedule.length > 1) ||
-      type === 'second'
-    ) {
+    if (!this.schedule || (this.schedule && this.schedule.length > 1) || type === 'second') {
       return;
     }
     if (type === 'start' && this.schedule.length === 1) {
@@ -306,10 +286,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
         executionDate:
           this.activeDueDateDay > 15
             ? this.utilsService.dateToEndOfMonth(date)
-            : this.utilsService.dateToParticularDayOfMonth(
-                date,
-                this.activeDueDateDay,
-              ),
+            : this.utilsService.dateToParticularDayOfMonth(date, this.activeDueDateDay),
       };
     });
     this.populateScheduleDates();
@@ -338,14 +315,10 @@ export class PaymentSchedulerFormComponent implements OnInit {
     scheduledPayments.forEach((item, index) => {
       const { bookingDate } = ISOdatesArray[index];
       item.journalEntries.forEach((entry) => {
-        const serviceDateStart = this.utilsService.fullDateStringToDateOnly(
-          bookingDate,
-        );
+        const serviceDateStart = this.utilsService.fullDateStringToDateOnly(bookingDate);
         // eslint-disable-next-line no-param-reassign
         entry.serviceDateStart = serviceDateStart;
-        const executionDateString = this.utilsService.fullDateStringToDateOnly(
-          item.executionDateTime,
-        );
+        const executionDateString = this.utilsService.fullDateStringToDateOnly(item.executionDateTime);
 
         const evaluateDates = (position) => {
           // eslint-disable-next-line no-param-reassign
@@ -367,22 +340,16 @@ export class PaymentSchedulerFormComponent implements OnInit {
         entry.debitPositions.forEach(evaluateDates);
         // setting preliminaryVatReturnDate to the schedule's executionDateTime
         // eslint-disable-next-line no-param-reassign
-        entry.preliminaryVatReturnDate = this.getPreliminaryDateByExecutionDate(
-          item.executionDateTime,
-        );
+        entry.preliminaryVatReturnDate = this.getPreliminaryDateByExecutionDate(item.executionDateTime);
         // eslint-disable-next-line no-param-reassign
         entry.documentDate = executionDateString;
       });
     });
 
     const target = scheduledPayments.map(
-      (item) =>
-        this.utilsService.removeEmptyFieldsFromObject(item) as PaymentSchedule,
+      (item) => this.utilsService.removeEmptyFieldsFromObject(item) as PaymentSchedule,
     );
-    const oldSchedule =
-      this.scheduledPayments && this.scheduledPayments.length
-        ? this.scheduledPayments
-        : [];
+    const oldSchedule = this.scheduledPayments && this.scheduledPayments.length ? this.scheduledPayments : [];
     this.paymentScheduled.emit([...oldSchedule, ...target]);
   }
 
@@ -393,11 +360,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
   }
 
   // we need to use it to remove all extra fields provided byu schedule-grid from PaymentSchedule objects
-  private scheduleItemSanitizer({
-    id,
-    journalEntries,
-    executionDateTime,
-  }): PaymentSchedule {
+  private scheduleItemSanitizer({ id, journalEntries, executionDateTime }): PaymentSchedule {
     return { id, journalEntries, executionDateTime };
   }
 
@@ -408,8 +371,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   handleUpdateScheduleItem(item) {
     const index = this.scheduledPayments.findIndex(
-      (scheduled) =>
-        scheduled.journalEntries[0].id === item.journalEntries[0].id,
+      (scheduled) => scheduled.journalEntries[0].id === item.journalEntries[0].id,
     );
     const newArray = this.scheduledPayments.map(this.scheduleItemSanitizer);
     newArray[index] = item;
@@ -449,11 +411,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
   }
 
   handleScheduledPaymentDelete(scheduledPayment: PaymentSchedule) {
-    this.scheduledPayments = this.scheduledPayments.filter(
-      (payment) => payment.id !== scheduledPayment.id,
-    );
-    this.paymentScheduled.emit(
-      this.scheduledPayments.map(this.scheduleItemSanitizer),
-    );
+    this.scheduledPayments = this.scheduledPayments.filter((payment) => payment.id !== scheduledPayment.id);
+    this.paymentScheduled.emit(this.scheduledPayments.map(this.scheduleItemSanitizer));
   }
 }

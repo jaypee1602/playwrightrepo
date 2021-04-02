@@ -10,11 +10,7 @@ import {
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Component } from '@angular/core';
-import {
-  UtilsService,
-  JournalEntryExportService,
-  AccountService,
-} from '@app/core/services';
+import { UtilsService, JournalEntryExportService, AccountService } from '@app/core/services';
 import { RRule } from 'rrule';
 
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -74,20 +70,15 @@ export class JournalEntriesExportComponent {
         this.onSelectRefObject(parseInt(refObjectId, 10));
       }
     });
-    this.journalEntryExportService.exportContainers$
-      .pipe(untilDestroyed(this))
-      .subscribe((containers) => {
-        this.exportContainers = containers;
-        this.buildExportReportsArray();
-        this.filterExportContainers();
-      });
+    this.journalEntryExportService.exportContainers$.pipe(untilDestroyed(this)).subscribe((containers) => {
+      this.exportContainers = containers;
+      this.buildExportReportsArray();
+      this.filterExportContainers();
+    });
   }
 
   export() {
-    this.journalEntryExportService.export(
-      this.yearMonth,
-      this.selectedRefObjectId,
-    );
+    this.journalEntryExportService.export(this.yearMonth, this.selectedRefObjectId);
   }
 
   handleDownload(exportContainer: JournalEntryExportContainer) {
@@ -95,8 +86,7 @@ export class JournalEntriesExportComponent {
   }
 
   handleSelectRefObject(refObject: RefObject) {
-    this.canExport =
-      refObject && !refObject.clientNumber && !refObject.consultantNumber;
+    this.canExport = refObject && !refObject.clientNumber && !refObject.consultantNumber;
     if (refObject && this.selectedRefObjectId !== refObject.id) {
       const { id } = refObject;
       this.onSelectRefObject(id);
@@ -112,9 +102,7 @@ export class JournalEntriesExportComponent {
     if (id) {
       this.selectedRefObjectId = id;
       this.journalEntryExportService.load(this.selectedRefObjectId);
-      this.store.dispatch(
-        actions.getJournalEntriesByRefObject({ refObjectId: id }),
-      );
+      this.store.dispatch(actions.getJournalEntriesByRefObject({ refObjectId: id }));
 
       this.store
         .select(getJournalEntries)
@@ -123,8 +111,7 @@ export class JournalEntriesExportComponent {
         .subscribe((journalEntries) => {
           this.journalEntries = journalEntries.filter(
             (item) =>
-              item.status === JournalEntryStatus.REVIEWED ||
-              item.status === JournalEntryStatus.EXPORTED,
+              item.status === JournalEntryStatus.REVIEWED || item.status === JournalEntryStatus.EXPORTED,
           );
           this.buildDatesArray();
           this.buildExportReportsArray();
@@ -139,25 +126,17 @@ export class JournalEntriesExportComponent {
   }
 
   private filterJournalEntriesByYearMonth(yearMonth: string): JournalEntry[] {
-    return (this.journalEntries || []).filter(
-      (je) => je.preliminaryVatReturnDate === yearMonth,
-    );
+    return (this.journalEntries || []).filter((je) => je.preliminaryVatReturnDate === yearMonth);
   }
 
-  private filterExportContainersByYearMonth(
-    yearMonth: string,
-  ): JournalEntryExportContainer[] {
-    return (this.exportContainers || []).filter(
-      (container) => container.dateExported === yearMonth,
-    );
+  private filterExportContainersByYearMonth(yearMonth: string): JournalEntryExportContainer[] {
+    return (this.exportContainers || []).filter((container) => container.dateExported === yearMonth);
   }
 
   private buildDatesArray() {
     if (this.journalEntries && this.journalEntries[0]) {
       const startDate = this.utilsService.startOfYear(
-        this.utilsService.dateStringToObject(
-          this.journalEntries[0].preliminaryVatReturnDate,
-        ),
+        this.utilsService.dateStringToObject(this.journalEntries[0].preliminaryVatReturnDate),
       );
 
       const ruleObject: any = {
@@ -169,22 +148,15 @@ export class JournalEntriesExportComponent {
       };
 
       const rule = new RRule(ruleObject);
-      const datesArray = rule
-        .all()
-        .map((date) => this.utilsService.dateToStringOfYearAndMonth(date));
+      const datesArray = rule.all().map((date) => this.utilsService.dateToStringOfYearAndMonth(date));
       return (this.datesArray = datesArray);
     }
     return (this.datesArray = []);
   }
 
-  private filterJournalEntriesByStatus(
-    journalEntries: JournalEntry[],
-    isExported: boolean,
-  ): JournalEntry[] {
+  private filterJournalEntriesByStatus(journalEntries: JournalEntry[], isExported: boolean): JournalEntry[] {
     return journalEntries.filter((je) =>
-      isExported
-        ? je.status === JournalEntryStatus.EXPORTED
-        : je.status !== JournalEntryStatus.EXPORTED,
+      isExported ? je.status === JournalEntryStatus.EXPORTED : je.status !== JournalEntryStatus.EXPORTED,
     );
   }
 
@@ -198,12 +170,8 @@ export class JournalEntriesExportComponent {
       let exportedCount = 0;
       let availableCount = 0;
       if (journalEntries.length) {
-        exportedCount = this.filterJournalEntriesByStatus(journalEntries, true)
-          .length;
-        availableCount = this.filterJournalEntriesByStatus(
-          journalEntries,
-          false,
-        ).length;
+        exportedCount = this.filterJournalEntriesByStatus(journalEntries, true).length;
+        availableCount = this.filterJournalEntriesByStatus(journalEntries, false).length;
       }
       return {
         exported: exportedCount,
@@ -215,16 +183,10 @@ export class JournalEntriesExportComponent {
   }
 
   private filterExportContainers() {
-    if (
-      !this.yearMonth ||
-      this.viewMode !== ViewModes.containers ||
-      !this.exportContainers
-    ) {
+    if (!this.yearMonth || this.viewMode !== ViewModes.containers || !this.exportContainers) {
       return;
     }
-    this.filteredContainers = this.filterExportContainersByYearMonth(
-      this.yearMonth,
-    );
+    this.filteredContainers = this.filterExportContainersByYearMonth(this.yearMonth);
   }
 
   private populateExportJournalEntries() {

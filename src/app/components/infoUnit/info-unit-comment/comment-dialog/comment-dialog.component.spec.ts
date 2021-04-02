@@ -39,10 +39,7 @@ describe('CommentDialogComponent', () => {
           SharedTestModule.forRoot(),
           TranslateModule.forRoot(),
         ],
-        providers: [
-          { provide: MAT_DIALOG_DATA, useValue: dialogData },
-          UserService,
-        ],
+        providers: [{ provide: MAT_DIALOG_DATA, useValue: dialogData }, UserService],
       }).compileComponents();
     }),
   );

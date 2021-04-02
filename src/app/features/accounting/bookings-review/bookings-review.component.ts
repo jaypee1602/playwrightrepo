@@ -13,11 +13,7 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { combineLatest, Observable } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import {
-  DateAdapter,
-  MAT_DATE_FORMATS,
-  MAT_DATE_LOCALE,
-} from '@angular/material/core';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { ActivatedRoute } from '@angular/router';
@@ -87,23 +83,15 @@ export class BookingsReviewComponent implements OnInit {
     this.isLoadingInfoUnits$ = store.select(getJournalEntriesIsLoading);
     this.isLoadingJournalEntries$ = store.select(getInfoUnitsIsLoading);
 
-    combineLatest([
-      this.store.select(getInfoUnitsAll),
-      this.store.select(getJournalEntriesAll),
-    ])
+    combineLatest([this.store.select(getInfoUnitsAll), this.store.select(getJournalEntriesAll)])
       .pipe(untilDestroyed(this))
       .subscribe(([infoUnits, journalEntries]) => {
-        if (
-          (infoUnits && !infoUnits.length) ||
-          (journalEntries && !journalEntries.length)
-        ) {
+        if ((infoUnits && !infoUnits.length) || (journalEntries && !journalEntries.length)) {
           return;
         }
         this.infoUnits = [...infoUnits];
         this.journalEntries = [...journalEntries].filter((journalEntry) => {
-          const infoUnit = this.infoUnits.find(
-            (item) => item.id === journalEntry.informationUnitId,
-          );
+          const infoUnit = this.infoUnits.find((item) => item.id === journalEntry.informationUnitId);
           return (
             journalEntry.sourceType !== JournalEntrySourceType.UPV ||
             (journalEntry.sourceType === JournalEntrySourceType.UPV &&
@@ -118,9 +106,7 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.store.dispatch(
-      EntityActions.JournalEntriesActions.JournalEntriesLoad(),
-    );
+    this.store.dispatch(EntityActions.JournalEntriesActions.JournalEntriesLoad());
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
   }
 
@@ -140,6 +126,7 @@ export class BookingsReviewComponent implements OnInit {
       }
 
       if (!result[date]) {
+        // eslint-disable-next-line no-param-reassign
         result[date] = [];
       }
       result[date].push(currentValue);
@@ -191,17 +178,11 @@ export class BookingsReviewComponent implements OnInit {
       .select(getInfoUnitById, informationUnitId)
       .pipe(untilDestroyed(this))
       .subscribe((infoUnit) => {
-        const previewFileUrl = this.infoUnitService.getFileDataStreamUrl(
-          infoUnit.fileData.id,
-        );
+        const previewFileUrl = this.infoUnitService.getFileDataStreamUrl(infoUnit.fileData.id);
         this.dialog.open(DocumentDialogComponent, {
           width: '900px',
           height: '90vh',
-          panelClass: [
-            'dialog-centered',
-            'dialog-no-padding',
-            'dialog-visible',
-          ],
+          panelClass: ['dialog-centered', 'dialog-no-padding', 'dialog-visible'],
           data: previewFileUrl,
         });
       });
@@ -210,9 +191,7 @@ export class BookingsReviewComponent implements OnInit {
   onSelectForUpdate(journalEntry: JournalEntry) {
     const { id, status } = journalEntry;
     const updatedStatus =
-      status === JournalEntryStatus.CREATED
-        ? JournalEntryStatus.REVIEWED
-        : JournalEntryStatus.CREATED;
+      status === JournalEntryStatus.CREATED ? JournalEntryStatus.REVIEWED : JournalEntryStatus.CREATED;
     this.store.dispatch(
       EntityActions.JournalEntriesActions.UpdateJournalEntry({
         journalEntry: { id, status: updatedStatus },
@@ -250,21 +229,19 @@ export class BookingsReviewComponent implements OnInit {
   deleteJournalEntry(entryId) {
     this.confirmDialogService
       .afterConfirm('views.dialogues.deleteJournalEntry', () =>
-        new Promise((resolve) =>
-          this.store.dispatch(actions.deleteJournalEntry({ entryId, resolve })),
-        ).then((success) => {
-          if (success) {
-            this.notificationService.open(
-              'views.notifications.journalEntryDeleteSuccess',
-            );
-          } else {
-            this.notificationService.open(
-              'views.notifications.journalEntryDeleteFail',
-              'Fail',
-              'snackbar-fail',
-            );
-          }
-        }),
+        new Promise((resolve) => this.store.dispatch(actions.deleteJournalEntry({ entryId, resolve }))).then(
+          (success) => {
+            if (success) {
+              this.notificationService.open('views.notifications.journalEntryDeleteSuccess');
+            } else {
+              this.notificationService.open(
+                'views.notifications.journalEntryDeleteFail',
+                'Fail',
+                'snackbar-fail',
+              );
+            }
+          },
+        ),
       )
       .pipe(untilDestroyed(this))
       .subscribe(() => null);
@@ -278,33 +255,23 @@ export class BookingsReviewComponent implements OnInit {
       panelClass: 'dialog-centered',
       data: {
         refObjectId,
-        costCenters1$: this.store.select(
-          getCostCenters1byRefObjectId,
-          refObjectId,
-        ),
-        costCenters2$: this.store.select(
-          getCostCenters2byRefObjectId,
-          refObjectId,
-        ),
+        costCenters1$: this.store.select(getCostCenters1byRefObjectId, refObjectId),
+        costCenters2$: this.store.select(getCostCenters2byRefObjectId, refObjectId),
         journalEntry,
       },
     });
 
-    dialogRef.componentInstance.onUpdateJournalEntry
-      .pipe(untilDestroyed(this))
-      .subscribe((updatedEntry) => {
-        this.store.dispatch(
-          actions.updateManualBooking({
-            journalEntry: updatedEntry,
-            refObjectId: updatedEntry.refObjectId,
-          }),
-        );
-      });
+    dialogRef.componentInstance.onUpdateJournalEntry.pipe(untilDestroyed(this)).subscribe((updatedEntry) => {
+      this.store.dispatch(
+        actions.updateManualBooking({
+          journalEntry: updatedEntry,
+          refObjectId: updatedEntry.refObjectId,
+        }),
+      );
+    });
   }
 
   getCostCenters(refObjectId) {
-    this.store.dispatch(
-      EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }),
-    );
+    this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }));
   }
 }

@@ -21,10 +21,7 @@ export class TenantsComponent {
 
   routesList = routesList;
 
-  constructor(
-    private tenantsService: TenantsService,
-    private readonly store: Store<State>,
-  ) {
+  constructor(private tenantsService: TenantsService, private readonly store: Store<State>) {
     tenantsService.tenantList$
       .pipe(untilDestroyed(this))
       .subscribe((tenantList) => (this.tenantList = tenantList));

@@ -7,7 +7,5 @@ import { MAT_DIALOG_DATA } from '@angular/material/dialog';
   styleUrls: ['./document-dialog.component.scss'],
 })
 export class DocumentDialogComponent {
-  constructor(
-    @Optional() @Inject(MAT_DIALOG_DATA) public previewFileUrl: string,
-  ) {}
+  constructor(@Optional() @Inject(MAT_DIALOG_DATA) public previewFileUrl: string) {}
 }

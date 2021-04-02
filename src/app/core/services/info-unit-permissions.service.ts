@@ -54,9 +54,7 @@ export class InfoUnitPermissionsService {
           if (refObjectRight && refObjectRight.permissions) {
             this.permissions$.next(refObjectRight.permissions);
             this.categoryPermissions$.next(
-              refObjectRight.permissions.filter((permission) =>
-                CATEGORIES_RIGHTS.includes(permission),
-              ),
+              refObjectRight.permissions.filter((permission) => CATEGORIES_RIGHTS.includes(permission)),
             );
           } else {
             this.permissions$.next(null);
@@ -96,11 +94,7 @@ export class InfoUnitPermissionsService {
   }
 
   checkPayRights() {
-    return this.handleRightsCheck(
-      RIGHTS_FOR_PAY,
-      INCOMING_INVOICE_RIGHTS_FOR_PAY,
-      CONTRACT_RIGHTS_FOR_PAY,
-    );
+    return this.handleRightsCheck(RIGHTS_FOR_PAY, INCOMING_INVOICE_RIGHTS_FOR_PAY, CONTRACT_RIGHTS_FOR_PAY);
   }
 
   private handleRightsCheck(
@@ -116,19 +110,10 @@ export class InfoUnitPermissionsService {
 
     if (this.categoryPermissions && this.categoryPermissions.length) {
       if (this.category === Categories.INCOMING_INVOICE) {
-        return (
-          this.checkPermissionsAgainstArray(incomingCheckArray) &&
-          mainCheckResults
-        );
+        return this.checkPermissionsAgainstArray(incomingCheckArray) && mainCheckResults;
       }
-      if (
-        this.category === Categories.DEBIT_CONTRACT ||
-        this.category === Categories.CREDIT_CONTRACT
-      ) {
-        return (
-          this.checkPermissionsAgainstArray(contractCheckArray) &&
-          mainCheckResults
-        );
+      if (this.category === Categories.DEBIT_CONTRACT || this.category === Categories.CREDIT_CONTRACT) {
+        return this.checkPermissionsAgainstArray(contractCheckArray) && mainCheckResults;
       }
       return mainCheckResults;
     }
@@ -137,9 +122,6 @@ export class InfoUnitPermissionsService {
 
   // Checking general rights
   private checkPermissionsAgainstArray(checkedArray: string[]) {
-    return (
-      this.permissions &&
-      this.permissions.some((permission) => checkedArray.includes(permission))
-    );
+    return this.permissions && this.permissions.some((permission) => checkedArray.includes(permission));
   }
 }

@@ -16,15 +16,8 @@ describe('PaymentMethodSelectContainer', () => {
   beforeEach(
     waitForAsync(() => {
       TestBed.configureTestingModule({
-        declarations: [
-          PaymentMethodSelectContainer,
-          PaymentMethodSelectComponent,
-        ],
-        imports: [
-          BrowserAnimationsModule,
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-        ],
+        declarations: [PaymentMethodSelectContainer, PaymentMethodSelectComponent],
+        imports: [BrowserAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
         providers: [
           provideMockStore({
             selectors: [{ selector: getPaymentsAll, value: [] }],

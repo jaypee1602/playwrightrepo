@@ -2,10 +2,7 @@ import { LanguageService } from '@app/shared/services/language/language.service'
 import { Router, ActivatedRoute } from '@angular/router';
 import { Component, Input } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import {
-  ViewModes,
-  ExportReport,
-} from '../@types/journal-entries-export.model';
+import { ViewModes, ExportReport } from '../@types/journal-entries-export.model';
 
 declare interface ExportReportAugmented extends ExportReport {
   $name: string;
@@ -27,12 +24,7 @@ export class JournalEntriesExportReviewGridComponent {
     if (exportReports) {
       this._exportReports = exportReports;
       this.addSemanticReportName();
-      this.displayedColumns = [
-        'yearMonthColumn',
-        'exportedColumn',
-        'availableColumn',
-        'containersColumn',
-      ];
+      this.displayedColumns = ['yearMonthColumn', 'exportedColumn', 'availableColumn', 'containersColumn'];
       this.initTable();
     }
   }
@@ -72,9 +64,7 @@ export class JournalEntriesExportReviewGridComponent {
 
       return {
         ...report,
-        $name: `${yearMonthArray[0]} ${this.languageService.getMonthByNumber(
-          +yearMonthArray[1],
-        )}`,
+        $name: `${yearMonthArray[0]} ${this.languageService.getMonthByNumber(+yearMonthArray[1])}`,
       };
     });
   }

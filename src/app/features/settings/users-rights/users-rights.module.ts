@@ -7,12 +7,7 @@ import { UsersRightsComponent } from './users-rights.component';
 
 @NgModule({
   declarations: [UsersRightsComponent],
-  imports: [
-    SharedModule,
-    RefObjectSelectModule,
-    PaymentMethodSelectModule,
-    TagInputModule,
-  ],
+  imports: [SharedModule, RefObjectSelectModule, PaymentMethodSelectModule, TagInputModule],
   exports: [UsersRightsComponent],
 })
 export class UsersRightsModule {}

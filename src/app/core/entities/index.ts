@@ -1,9 +1,4 @@
-import {
-  createSelector,
-  createFeatureSelector,
-  combineReducers,
-  Action,
-} from '@ngrx/store';
+import { createSelector, createFeatureSelector, combineReducers, Action } from '@ngrx/store';
 import { PartnerType } from '@app/core/models';
 import {
   CategoriesActions,
@@ -33,13 +28,7 @@ import {
   PartnersEffects,
   PartnersSelectors,
 } from './partners';
-import {
-  UsersActions,
-  UsersReducer,
-  UsersState,
-  UsersEffects,
-  UsersSelectors,
-} from './users';
+import { UsersActions, UsersReducer, UsersState, UsersEffects, UsersSelectors } from './users';
 import {
   PaymentsActions,
   PaymentsReducer,
@@ -133,70 +122,39 @@ export const EntityActions = {
 export const getEntityState = createFeatureSelector<EntityState>('entity');
 
 // --- Categories ---
-export const getCategoriesState = createSelector(
-  getEntityState,
-  (state: EntityState) => state.categories,
-);
-export const getCategoriesAll = createSelector(
-  getCategoriesState,
-  CategoriesSelectors.selectAll,
-);
+export const getCategoriesState = createSelector(getEntityState, (state: EntityState) => state.categories);
+export const getCategoriesAll = createSelector(getCategoriesState, CategoriesSelectors.selectAll);
 
 // --- RefObjects ---
-export const getRefObjectsState = createSelector(
-  getEntityState,
-  (state: EntityState) =>
-    state && state.refObjects ? state.refObjects : ({} as RefObjectsState),
+export const getRefObjectsState = createSelector(getEntityState, (state: EntityState) =>
+  state && state.refObjects ? state.refObjects : ({} as RefObjectsState),
 );
-export const getRefObjectsRootId = createSelector(
-  getRefObjectsState,
-  (state) => state.rootId,
-);
-export const getRefObjectsAll = createSelector(
-  getRefObjectsState,
-  RefObjectsSelectors.selectAll,
-);
-export const getRefObjectsLoading = createSelector(
-  getRefObjectsState,
-  (state) => state.isLoading,
-);
+export const getRefObjectsRootId = createSelector(getRefObjectsState, (state) => state.rootId);
+export const getRefObjectsAll = createSelector(getRefObjectsState, RefObjectsSelectors.selectAll);
+export const getRefObjectsLoading = createSelector(getRefObjectsState, (state) => state.isLoading);
 export const getRefObjectsAccountsLoading = createSelector(
   getRefObjectsState,
   (state) => state.bookingAccountsLoading,
 );
-export const getCommonAccounts = createSelector(
-  getRefObjectsState,
-  (state) => state.commonAccounts,
-);
+export const getCommonAccounts = createSelector(getRefObjectsState, (state) => state.commonAccounts);
 export const getCommonAccountsLoading = createSelector(
   getRefObjectsState,
   (state) => state.commonAccountsLoading,
 );
-export const getTaxAccounts = createSelector(
-  getRefObjectsState,
-  (state) => state.taxAccounts,
-);
-export const getRefObjectById = createSelector(
-  getRefObjectsAll,
-  (refObjects, { id }) => refObjects.find((refObject) => refObject.id === id),
+export const getTaxAccounts = createSelector(getRefObjectsState, (state) => state.taxAccounts);
+export const getRefObjectById = createSelector(getRefObjectsAll, (refObjects, { id }) =>
+  refObjects.find((refObject) => refObject.id === id),
 );
 export const getBookingAccounts = createSelector(
   (state, { id }) => getRefObjectById(state, { id }),
   getCommonAccounts,
   getRefObjectsAccountsLoading,
   getCommonAccountsLoading,
-  (
-    refObject,
-    commonAccounts,
-    refObjectsAccountsLoading,
-    commonAccountsLoading,
-  ) => {
+  (refObject, commonAccounts, refObjectsAccountsLoading, commonAccountsLoading) => {
     const bookingAccounts = (refObject && refObject.bookingAccounts) || [];
 
     return refObject && commonAccounts
-      ? [...bookingAccounts, ...commonAccounts].sort((a, b) =>
-          a.name.localeCompare(b.name),
-        )
+      ? [...bookingAccounts, ...commonAccounts].sort((a, b) => a.name.localeCompare(b.name))
       : [];
   },
 );
@@ -210,85 +168,40 @@ export const getBalanceSheetItemsLoading = createSelector(
   getRefObjectsState,
   (state) => state.balanceSheetItemsTotalsLoading,
 );
-export const getGuvAccountTotals = createSelector(
-  getRefObjectsState,
-  (state) => state.guvAccountTotals,
-);
-export const getAccountTotals = createSelector(
-  getRefObjectsState,
-  (state) => state.accountTotals,
-);
-export const getBalanceSheetTotals = createSelector(
-  getRefObjectsState,
-  (state) => state.accountCategories,
-);
+export const getGuvAccountTotals = createSelector(getRefObjectsState, (state) => state.guvAccountTotals);
+export const getAccountTotals = createSelector(getRefObjectsState, (state) => state.accountTotals);
+export const getBalanceSheetTotals = createSelector(getRefObjectsState, (state) => state.accountCategories);
 export const getBalanceSheetTotalsByRefObjectId = createSelector(
   getBalanceSheetTotals,
-  (accountCategories, id) =>
-    accountCategories[id] ? accountCategories[id] : null,
+  (accountCategories, id) => (accountCategories[id] ? accountCategories[id] : null),
 );
-export const getAccountTotalsByRefObjectId = createSelector(
-  getAccountTotals,
-  (accountTotals, id) => (accountTotals[id] ? accountTotals[id] : null),
+export const getAccountTotalsByRefObjectId = createSelector(getAccountTotals, (accountTotals, id) =>
+  accountTotals[id] ? accountTotals[id] : null,
 );
-export const getGuvAccountTotalsByRefObjectId = createSelector(
-  getGuvAccountTotals,
-  (guvAccountTotals, id) =>
-    guvAccountTotals[id] ? guvAccountTotals[id] : null,
+export const getGuvAccountTotalsByRefObjectId = createSelector(getGuvAccountTotals, (guvAccountTotals, id) =>
+  guvAccountTotals[id] ? guvAccountTotals[id] : null,
 );
 
 // --- InfoUnits ---
-export const getInfoUnitsState = createSelector(
-  getEntityState,
-  (state: EntityState) => state.infoUnits,
-);
+export const getInfoUnitsState = createSelector(getEntityState, (state: EntityState) => state.infoUnits);
 
-export const getInfoUnitsEntities = createSelector(
-  getInfoUnitsState,
-  InfoUnitsSelectors.selectEntities,
+export const getInfoUnitsEntities = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectEntities);
+export const getInfoUnitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
+export const getInfoUnitsByStatusRange = createSelector(getInfoUnitsAll, (infoUnits, range) =>
+  infoUnits.filter((infoUnit) => infoUnit.status >= range.min && infoUnit.status < range.max),
 );
-export const getInfoUnitsAll = createSelector(
-  getInfoUnitsState,
-  InfoUnitsSelectors.selectAll,
+export const getInfoUnitsIsLoading = createSelector(getInfoUnitsState, (state) => state.isLoading);
+export const getInfoUnitIsUpdating = createSelector(getInfoUnitsState, (state) => state.isInfoUnitUpdating);
+export const getInfoUnitsIds = createSelector(getInfoUnitsState, (state) => state.ids);
+export const getInfoUnitById = createSelector(getInfoUnitsAll, (infoUnits, id) =>
+  infoUnits.find((infoUnit) => infoUnit.id === id),
 );
-export const getInfoUnitsByStatusRange = createSelector(
-  getInfoUnitsAll,
-  (infoUnits, range) =>
-    infoUnits.filter(
-      (infoUnit) => infoUnit.status >= range.min && infoUnit.status < range.max,
-    ),
-);
-export const getInfoUnitsIsLoading = createSelector(
-  getInfoUnitsState,
-  (state) => state.isLoading,
-);
-export const getInfoUnitIsUpdating = createSelector(
-  getInfoUnitsState,
-  (state) => state.isInfoUnitUpdating,
-);
-export const getInfoUnitsIds = createSelector(
-  getInfoUnitsState,
-  (state) => state.ids,
-);
-export const getInfoUnitById = createSelector(
-  getInfoUnitsAll,
-  (infoUnits, id) => infoUnits.find((infoUnit) => infoUnit.id === id),
-);
-export const getInfoUnitIsBumped = createSelector(
-  getInfoUnitsState,
-  (state) => state.isBumped,
-);
+export const getInfoUnitIsBumped = createSelector(getInfoUnitsState, (state) => state.isBumped);
 
 // --- Partners ---
-export const getPartnersState = createSelector(
-  getEntityState,
-  (state: EntityState) => state.partners,
-);
+export const getPartnersState = createSelector(getEntityState, (state: EntityState) => state.partners);
 
-export const getPartnersAll = createSelector(
-  getPartnersState,
-  PartnersSelectors.selectAll,
-);
+export const getPartnersAll = createSelector(getPartnersState, PartnersSelectors.selectAll);
 
 export const getCreditorsAll = createSelector(getPartnersAll, (partners) =>
   partners.filter((item) => item.type === PartnerType.creditor),
@@ -298,46 +211,25 @@ export const getDebtorsAll = createSelector(getPartnersAll, (partners) =>
   partners.filter((item) => item.type === PartnerType.debtor),
 );
 
-export const getPartnersIsLoading = createSelector(
-  getPartnersState,
-  (state) => state.isLoading,
-);
+export const getPartnersIsLoading = createSelector(getPartnersState, (state) => state.isLoading);
 
 export const getPartnersNameExists = createSelector(
   getPartnersAll,
   (partners, { name, id }) =>
     !!partners.find(
       (partner) =>
-        partner.company &&
-        name &&
-        partner.company.toLowerCase() === name.toLowerCase() &&
-        partner.id !== id,
+        partner.company && name && partner.company.toLowerCase() === name.toLowerCase() && partner.id !== id,
     ),
 );
 
 // --- Users ---
-export const getUsersState = createSelector(
-  getEntityState,
-  (state: EntityState) => state.users,
-);
+export const getUsersState = createSelector(getEntityState, (state: EntityState) => state.users);
 
-export const getUsersAll = createSelector(
-  getUsersState,
-  UsersSelectors.selectAll,
-);
-export const getUsersIsLoading = createSelector(
-  getUsersState,
-  (state) => state.isLoading,
-);
+export const getUsersAll = createSelector(getUsersState, UsersSelectors.selectAll);
+export const getUsersIsLoading = createSelector(getUsersState, (state) => state.isLoading);
 
-export const getUsersRights = createSelector(
-  getUsersState,
-  (state) => state.usersRights,
-);
-export const getRightsIsLoading = createSelector(
-  getUsersState,
-  (state) => state.isRightsLoading,
-);
+export const getUsersRights = createSelector(getUsersState, (state) => state.usersRights);
+export const getRightsIsLoading = createSelector(getUsersState, (state) => state.isRightsLoading);
 
 export const getUsersNameExists = createSelector(
   getUsersAll,
@@ -352,24 +244,12 @@ export const getUsersNameExists = createSelector(
 );
 
 // --- Payments ---
-export const getPaymentsState = createSelector(
-  getEntityState,
-  (state: EntityState) => state.payments,
-);
+export const getPaymentsState = createSelector(getEntityState, (state: EntityState) => state.payments);
 
-export const getBankAccountIds = createSelector(
-  getPaymentsState,
-  (state) => state.ids,
-);
+export const getBankAccountIds = createSelector(getPaymentsState, (state) => state.ids);
 
-export const getPaymentsAll = createSelector(
-  getPaymentsState,
-  PaymentsSelectors.selectAll,
-);
-export const getPaymentsIsLoading = createSelector(
-  getPaymentsState,
-  (state) => state.isLoading,
-);
+export const getPaymentsAll = createSelector(getPaymentsState, PaymentsSelectors.selectAll);
+export const getPaymentsIsLoading = createSelector(getPaymentsState, (state) => state.isLoading);
 
 // --- Transactions ---
 export const getTransactionsState = createSelector(
@@ -377,67 +257,29 @@ export const getTransactionsState = createSelector(
   (state: EntityState) => state.transactions,
 );
 
-export const getTransactionsAll = createSelector(
-  getTransactionsState,
-  TransactionsSelectors.selectAll,
-);
-export const getTransactionsIsLoading = createSelector(
-  getTransactionsState,
-  (state) => state.isLoading,
-);
-export const getPaging = createSelector(
-  getTransactionsState,
-  (state) => state.paging,
-);
+export const getTransactionsAll = createSelector(getTransactionsState, TransactionsSelectors.selectAll);
+export const getTransactionsIsLoading = createSelector(getTransactionsState, (state) => state.isLoading);
+export const getPaging = createSelector(getTransactionsState, (state) => state.paging);
 
 // --- CashBooks ---
-export const getCashBooksState = createSelector(
-  getEntityState,
-  (state: EntityState) => state.cashBooks,
-);
+export const getCashBooksState = createSelector(getEntityState, (state: EntityState) => state.cashBooks);
 
-export const getCashBooksAll = createSelector(
-  getCashBooksState,
-  CashBooksSelectors.selectAll,
+export const getCashBooksAll = createSelector(getCashBooksState, CashBooksSelectors.selectAll);
+export const getCashBookById = createSelector(getCashBooksAll, (cashBooks, id) =>
+  cashBooks.find((cashBook) => cashBook.id === id),
 );
-export const getCashBookById = createSelector(
-  getCashBooksAll,
-  (cashBooks, id) => cashBooks.find((cashBook) => cashBook.id === id),
-);
-export const getCashBooksIsLoading = createSelector(
-  getCashBooksState,
-  (state) => state.isLoading,
-);
+export const getCashBooksIsLoading = createSelector(getCashBooksState, (state) => state.isLoading);
 
 // --- CostCenters ---
-export const getCostCentersState = createSelector(
-  getEntityState,
-  (state: EntityState) => state.costCenters,
-);
+export const getCostCentersState = createSelector(getEntityState, (state: EntityState) => state.costCenters);
 
-export const getCostCentersIsLoading = createSelector(
-  getCostCentersState,
-  (state) => state.isLoading,
+export const getCostCentersIsLoading = createSelector(getCostCentersState, (state) => state.isLoading);
+export const getCostCentersAll = createSelector(getCostCentersState, CostCentersSelectors.selectAll);
+export const getCostCenters1byRefObjectId = createSelector(getCostCentersAll, (costCenters, refObjectId) =>
+  costCenters.filter((costCenter) => costCenter.refObjectId === refObjectId && costCenter.isCostCenter1),
 );
-export const getCostCentersAll = createSelector(
-  getCostCentersState,
-  CostCentersSelectors.selectAll,
-);
-export const getCostCenters1byRefObjectId = createSelector(
-  getCostCentersAll,
-  (costCenters, refObjectId) =>
-    costCenters.filter(
-      (costCenter) =>
-        costCenter.refObjectId === refObjectId && costCenter.isCostCenter1,
-    ),
-);
-export const getCostCenters2byRefObjectId = createSelector(
-  getCostCentersAll,
-  (costCenters, refObjectId) =>
-    costCenters.filter(
-      (costCenter) =>
-        costCenter.refObjectId === refObjectId && !costCenter.isCostCenter1,
-    ),
+export const getCostCenters2byRefObjectId = createSelector(getCostCentersAll, (costCenters, refObjectId) =>
+  costCenters.filter((costCenter) => costCenter.refObjectId === refObjectId && !costCenter.isCostCenter1),
 );
 
 // --- JournalEntries ---
@@ -446,14 +288,8 @@ export const getJournalEntriesState = createSelector(
   (state: EntityState) => state.journalEntries,
 );
 
-export const getJournalEntriesAll = createSelector(
-  getJournalEntriesState,
-  JournalEntriesSelectors.selectAll,
-);
-export const getJournalEntriesIsLoading = createSelector(
-  getJournalEntriesState,
-  (state) => state.isLoading,
-);
+export const getJournalEntriesAll = createSelector(getJournalEntriesState, JournalEntriesSelectors.selectAll);
+export const getJournalEntriesIsLoading = createSelector(getJournalEntriesState, (state) => state.isLoading);
 export const getJournalEntriesExportContainersIsLoading = createSelector(
   getJournalEntriesState,
   (state) => state.exportContainersIsLoading,

@@ -31,11 +31,7 @@ describe('CostCentersComponent', () => {
           }),
           TranslateModule.forRoot(),
         ],
-        declarations: [
-          CostCentersComponent,
-          CostCentersGridComponent,
-          UpsertCostCenterComponent,
-        ],
+        declarations: [CostCentersComponent, CostCentersGridComponent, UpsertCostCenterComponent],
       }).compileComponents();
     }),
   );

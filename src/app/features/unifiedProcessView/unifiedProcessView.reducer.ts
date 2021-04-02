@@ -1,9 +1,5 @@
 import { Action, createReducer, on } from '@ngrx/store';
-import {
-  InformationUnitComment,
-  JournalEntry,
-  JournalEntrySourceType,
-} from '@app/core/models';
+import { InformationUnitComment, JournalEntry, JournalEntrySourceType } from '@app/core/models';
 import * as actions from './unifiedProcessView.actions';
 
 export interface UnifiedProcessViewState {
@@ -52,9 +48,7 @@ const unifiedProcessViewReducer = createReducer(
   on(actions.loadJournalEntriesSuccess, (state, { journalEntries }) => ({
     ...state,
     isJournalEntriesLoading: false,
-    journalEntries: journalEntries.filter(
-      (entry) => entry.sourceType === JournalEntrySourceType.UPV,
-    ),
+    journalEntries: journalEntries.filter((entry) => entry.sourceType === JournalEntrySourceType.UPV),
   })),
   on(actions.loadJournalEntriesFail, (state) => ({
     ...state,
@@ -68,9 +62,7 @@ const unifiedProcessViewReducer = createReducer(
   })),
   on(actions.deleteJournalEntry, (state, { entryId }) => ({
     ...state,
-    journalEntries: state.journalEntries.filter(
-      (entry) => entry.id !== entryId,
-    ),
+    journalEntries: state.journalEntries.filter((entry) => entry.id !== entryId),
   })),
   on(actions.infoUnitCommentsLoad, (state) => ({
     ...state,

@@ -20,9 +20,7 @@ const reducer = createReducer(
     ...state,
     isLoading: false,
   })),
-  on(PaymentsActions.UpdatePaymentSuccess, (state, { payment }) =>
-    adapter.upsertOne(payment, { ...state }),
-  ),
+  on(PaymentsActions.UpdatePaymentSuccess, (state, { payment }) => adapter.upsertOne(payment, { ...state })),
 );
 
 export function PaymentsReducer(state: PaymentsState, action: Action) {

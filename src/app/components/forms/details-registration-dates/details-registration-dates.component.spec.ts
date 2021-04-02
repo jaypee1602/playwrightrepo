@@ -30,11 +30,7 @@ const formGroup: FormGroup = fb.group({
 describe('DetailsRegistrationDatesComponent', () => {
   const createComponent = createComponentFactory({
     component: DetailsRegistrationDatesComponent,
-    imports: [
-      DetailsRegistrationDatesModule,
-      SharedTestModule.forRoot(),
-      TranslateModule.forRoot(),
-    ],
+    imports: [DetailsRegistrationDatesModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
     declareComponent: false,
   });
 

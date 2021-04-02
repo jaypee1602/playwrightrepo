@@ -22,15 +22,10 @@ export class PartnersComponent {
 
   selectedPartner: Partner;
 
-  constructor(
-    private confirmDialogService: ConfirmDialogService,
-    private partnerService: PartnerService,
-  ) {
+  constructor(private confirmDialogService: ConfirmDialogService, private partnerService: PartnerService) {
     this.isLoadingPartners$ = this.partnerService.isLoading$;
 
-    this.partnerService.debtors$
-      .pipe(untilDestroyed(this))
-      .subscribe((debtors) => (this.debtors = debtors));
+    this.partnerService.debtors$.pipe(untilDestroyed(this)).subscribe((debtors) => (this.debtors = debtors));
 
     this.partnerService.creditors$
       .pipe(untilDestroyed(this))

@@ -29,10 +29,7 @@ describe('BankAccountPaymentsComponent', () => {
           TranslateModule.forRoot(),
           PaymentMethodSelectModule,
         ],
-        declarations: [
-          BankAccountPaymentsComponent,
-          BankAccountPaymentsGridComponent,
-        ],
+        declarations: [BankAccountPaymentsComponent, BankAccountPaymentsGridComponent],
       }).compileComponents();
     }),
   );

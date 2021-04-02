@@ -15,10 +15,7 @@ import { HIDDEN_ERROR_MESSAGES } from '@app/constants';
 export class ErrorsInterceptor implements HttpInterceptor {
   constructor(private notificationService: NotificationService) {}
 
-  intercept(
-    req: HttpRequest<any>,
-    next: HttpHandler,
-  ): Observable<HttpEvent<any>> {
+  intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     return next.handle(req).pipe(
       catchError((err: any) => {
         if (
@@ -35,11 +32,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
               'snackbar-fail',
             );
           } catch (e) {
-            this.notificationService.open(
-              'views.notifications.error',
-              'Fail',
-              'snackbar-fail',
-            );
+            this.notificationService.open('views.notifications.error', 'Fail', 'snackbar-fail');
           }
         }
         throw err;

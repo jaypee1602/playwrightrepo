@@ -7,11 +7,7 @@ import { PartnersGridComponent } from './partners-grid/partners-grid.component';
 import { UpsertPartnerComponent } from './upsert-partner/upsert-partner.component';
 
 @NgModule({
-  declarations: [
-    PartnersComponent,
-    PartnersGridComponent,
-    UpsertPartnerComponent,
-  ],
+  declarations: [PartnersComponent, PartnersGridComponent, UpsertPartnerComponent],
   imports: [SharedModule, CardViewModule, PartnerFieldsModule],
   exports: [PartnersComponent],
 })

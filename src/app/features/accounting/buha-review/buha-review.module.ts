@@ -8,12 +8,7 @@ import { BuhaReviewGridComponent } from './buha-review-grid/buha-review-grid.com
 
 @NgModule({
   declarations: [BuhaReviewComponent, BuhaReviewGridComponent],
-  imports: [
-    RefObjectSelectModule,
-    SharedModule,
-    CardViewModule,
-    CategoriesTreeModule,
-  ],
+  imports: [RefObjectSelectModule, SharedModule, CardViewModule, CategoriesTreeModule],
   exports: [BuhaReviewComponent],
 })
 export class BuhaReviewModule {}

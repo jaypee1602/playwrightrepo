@@ -13,11 +13,7 @@ describe('LiquidityComponent', () => {
     waitForAsync(() => {
       TestBed.configureTestingModule({
         declarations: [LiquidityComponent],
-        imports: [
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-          CardViewModule,
-        ],
+        imports: [SharedTestModule.forRoot(), TranslateModule.forRoot(), CardViewModule],
       }).compileComponents();
     }),
   );

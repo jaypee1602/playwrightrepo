@@ -1,8 +1,4 @@
-import {
-  generateMockJournalEntries,
-  generateMockJournalEntry,
-  JournalEntryStatus,
-} from '@app/core/models';
+import { generateMockJournalEntries, generateMockJournalEntry, JournalEntryStatus } from '@app/core/models';
 import { JournalEntriesReducer, initialState } from './journalEntries.reducer';
 import { JournalEntriesActions } from './journalEntries.actions';
 

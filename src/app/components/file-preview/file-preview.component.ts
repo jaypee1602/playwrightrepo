@@ -11,9 +11,7 @@ export class FilePreviewComponent {
 
   @Input()
   set url(url: string) {
-    this.cleanUrl = url
-      ? this.sanitizer.bypassSecurityTrustResourceUrl(url)
-      : null;
+    this.cleanUrl = url ? this.sanitizer.bypassSecurityTrustResourceUrl(url) : null;
   }
 
   constructor(private sanitizer: DomSanitizer) {}

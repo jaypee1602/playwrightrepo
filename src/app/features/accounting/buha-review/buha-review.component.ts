@@ -45,9 +45,7 @@ export class BuhaReviewComponent implements OnInit {
 
   startDate: Date;
 
-  readonly currentYear = this.utilsService.dateToYearAsNumber(
-    this.utilsService.today(),
-  );
+  readonly currentYear = this.utilsService.dateToYearAsNumber(this.utilsService.today());
 
   activeYear = this.utilsService.dateToYearAsNumber(this.utilsService.today());
 
@@ -62,17 +60,10 @@ export class BuhaReviewComponent implements OnInit {
   }
 
   ngOnInit() {
-    const accountsTotalsLoadingSubscription = this.store.select(
-      getAccountsTotalsLoading,
-    );
-    const balanceSheetItemsLoadingSubscription = this.store.select(
-      getBalanceSheetItemsLoading,
-    );
+    const accountsTotalsLoadingSubscription = this.store.select(getAccountsTotalsLoading);
+    const balanceSheetItemsLoadingSubscription = this.store.select(getBalanceSheetItemsLoading);
 
-    combineLatest([
-      accountsTotalsLoadingSubscription,
-      balanceSheetItemsLoadingSubscription,
-    ])
+    combineLatest([accountsTotalsLoadingSubscription, balanceSheetItemsLoadingSubscription])
       .pipe(
         map(
           ([accountsTotalsIsLoading, balanceSheetItemsIsLoading]) =>
@@ -101,18 +92,12 @@ export class BuhaReviewComponent implements OnInit {
     const datesArray = rule.all().map((date) => {
       const dateString = this.utilsService.dateToString(date);
       const startDate = dateString;
-      const endDate = this.utilsService.dateToString(
-        this.utilsService.dateToEndOfMonth(date),
-      );
-      const monthKey = this.utilsService.dateOnlyStringToYearAndMonth(
-        dateString,
-      );
+      const endDate = this.utilsService.dateToString(this.utilsService.dateToEndOfMonth(date));
+      const monthKey = this.utilsService.dateOnlyStringToYearAndMonth(dateString);
       return { startDate, endDate, monthKey };
     });
 
-    datesArray[datesArray.length - 1].endDate = this.utilsService.dateToString(
-      this.endDate,
-    );
+    datesArray[datesArray.length - 1].endDate = this.utilsService.dateToString(this.endDate);
 
     this.datesList = datesArray;
     this.fetchTotalsForDateList();
@@ -129,15 +114,11 @@ export class BuhaReviewComponent implements OnInit {
   }
 
   private calculateDatesRange() {
-    this.startDate = this.utilsService.startOfYear(
-      this.utilsService.yearNumberToDate(this.activeYear),
-    );
+    this.startDate = this.utilsService.startOfYear(this.utilsService.yearNumberToDate(this.activeYear));
     this.endDate =
       this.activeYear === this.currentYear
         ? this.utilsService.today()
-        : this.utilsService.dateToEndOfYear(
-            this.utilsService.yearNumberToDate(this.activeYear),
-          );
+        : this.utilsService.dateToEndOfYear(this.utilsService.yearNumberToDate(this.activeYear));
   }
 
   changeYear(diff: number) {

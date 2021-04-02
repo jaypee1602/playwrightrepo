@@ -33,9 +33,7 @@ describe('bankAccountingReducer Reducer', () => {
 
       expect(result).toEqual({
         ...initialState,
-        cashBookTransactions: initialState.cashBookTransactions.concat([
-          cashBookTransaction,
-        ]),
+        cashBookTransactions: initialState.cashBookTransactions.concat([cashBookTransaction]),
         isLoadingTransactions: false,
       });
     });

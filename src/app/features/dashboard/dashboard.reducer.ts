@@ -15,10 +15,10 @@ export const initialState: DashboardState = {
 
 const dashboardReducer = createReducer(
   initialState,
-  on(
-    actions.BatchTotalAmountAccountsSuccess,
-    (state, { totalAmountAccounts }) => ({ ...state, totalAmountAccounts }),
-  ),
+  on(actions.BatchTotalAmountAccountsSuccess, (state, { totalAmountAccounts }) => ({
+    ...state,
+    totalAmountAccounts,
+  })),
 );
 
 export function reducer(state: DashboardState, action: Action) {

@@ -13,27 +13,21 @@ export class AccountingEffects {
     this.actions$.pipe(
       ofType(actions.addManualBooking),
       switchMap((payload) =>
-        this.apiService
-          .createJournalEntryByRefObjectId(payload.refObjectId, payload.entry)
-          .pipe(
-            map(() =>
-              actions.addManualBookingSuccess({
-                successMessage: 'Manual booking was successfully created',
+        this.apiService.createJournalEntryByRefObjectId(payload.refObjectId, payload.entry).pipe(
+          map(() =>
+            actions.addManualBookingSuccess({
+              successMessage: 'Manual booking was successfully created',
+            }),
+          ),
+          tap(() => this.store.dispatch(actions.getJournalEntriesByRefObject(payload))),
+          catchError((error) =>
+            of(
+              actions.addManualBookingError({
+                error: error && error.error ? error.error.message : error,
               }),
             ),
-            tap(() =>
-              this.store.dispatch(
-                actions.getJournalEntriesByRefObject(payload),
-              ),
-            ),
-            catchError((error) =>
-              of(
-                actions.addManualBookingError({
-                  error: error && error.error ? error.error.message : error,
-                }),
-              ),
-            ),
           ),
+        ),
       ),
     ),
   );
@@ -49,9 +43,7 @@ export class AccountingEffects {
               successMessage: 'Manual booking was successfully updated',
             }),
           ),
-          tap(() =>
-            this.store.dispatch(actions.getJournalEntriesByRefObject(payload)),
-          ),
+          tap(() => this.store.dispatch(actions.getJournalEntriesByRefObject(payload))),
           catchError((error) =>
             of(
               actions.updateManualBookingError({
@@ -68,18 +60,16 @@ export class AccountingEffects {
     this.actions$.pipe(
       ofType(actions.getJournalEntriesByRefObject),
       switchMap((payload) =>
-        this.apiService
-          .getJournalEntriesByRefObjectId(payload.refObjectId)
-          .pipe(
-            map((data) => actions.getJournalEntriesByRefObjectSuccess(data)),
-            catchError((error) =>
-              of(
-                actions.getJournalEntriesByRefObjectError({
-                  error: error && error.error ? error.error.message : error,
-                }),
-              ),
+        this.apiService.getJournalEntriesByRefObjectId(payload.refObjectId).pipe(
+          map((data) => actions.getJournalEntriesByRefObjectSuccess(data)),
+          catchError((error) =>
+            of(
+              actions.getJournalEntriesByRefObjectError({
+                error: error && error.error ? error.error.message : error,
+              }),
             ),
           ),
+        ),
       ),
     ),
   );
@@ -108,9 +98,5 @@ export class AccountingEffects {
     ),
   );
 
-  constructor(
-    private actions$: Actions,
-    private apiService: ApiService,
-    private store: Store<State>,
-  ) {}
+  constructor(private actions$: Actions, private apiService: ApiService, private store: Store<State>) {}
 }

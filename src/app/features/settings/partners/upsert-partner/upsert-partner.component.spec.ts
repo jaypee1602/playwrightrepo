@@ -5,13 +5,7 @@ import * as fromStore from '@app/core/store';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { By } from '@angular/platform-browser';
-import {
-  FormBuilder,
-  FormGroup,
-  FormsModule,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { generateMockPartner, Partner } from '@app/core/models';
 import { MatRadioModule } from '@angular/material/radio';
 import { UpsertPartnerComponent } from './upsert-partner.component';

@@ -132,14 +132,9 @@ export class BankAccountingEffects {
     this.actions$.pipe(
       ofType(actions.createTransaction),
       switchMap(({ cashBookTransaction, cashBookId }) =>
-        this.apiService.createCashBookTransaction(
-          cashBookTransaction,
-          cashBookId,
-        ),
+        this.apiService.createCashBookTransaction(cashBookTransaction, cashBookId),
       ),
-      map((cashBookTransactions) =>
-        actions.createTransactionSuccess({ cashBookTransactions }),
-      ),
+      map((cashBookTransactions) => actions.createTransactionSuccess({ cashBookTransactions })),
       catchError((error) => of(actions.createTransactionFail({ error }))),
     ),
   );
@@ -147,15 +142,9 @@ export class BankAccountingEffects {
   loadCashBookTransactions$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.loadCashBookTransactions),
-      switchMap(({ cashBookId }) =>
-        this.apiService.getCashBookTransactions(cashBookId),
-      ),
-      map((cashBookTransactions) =>
-        actions.loadCashBookTransactionsSuccess({ cashBookTransactions }),
-      ),
-      catchError((error) =>
-        of(actions.loadCashBookTransactionsFail({ error })),
-      ),
+      switchMap(({ cashBookId }) => this.apiService.getCashBookTransactions(cashBookId)),
+      map((cashBookTransactions) => actions.loadCashBookTransactionsSuccess({ cashBookTransactions })),
+      catchError((error) => of(actions.loadCashBookTransactionsFail({ error }))),
     ),
   );
 
@@ -170,10 +159,7 @@ export class BankAccountingEffects {
             }
             return of(
               actions.createPaymentFail({
-                error:
-                  errorData && errorData.message
-                    ? errorData.message
-                    : errorData,
+                error: errorData && errorData.message ? errorData.message : errorData,
               }),
             );
           }),
@@ -191,10 +177,7 @@ export class BankAccountingEffects {
           catchError((errorData) =>
             of(
               actions.loadBankDataFail({
-                error:
-                  errorData && errorData.message
-                    ? errorData.message
-                    : errorData,
+                error: errorData && errorData.message ? errorData.message : errorData,
               }),
             ),
           ),

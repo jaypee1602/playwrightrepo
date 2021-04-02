@@ -5,7 +5,4 @@ export const uploadFilesSuccess = createAction(
   props<{ successMessage: string }>(),
 );
 
-export const uploadFilesFail = createAction(
-  '[file-upload] Upload Files fail',
-  props<{ error: any }>(),
-);
+export const uploadFilesFail = createAction('[file-upload] Upload Files fail', props<{ error: any }>());

@@ -1,9 +1,7 @@
 import { createAction, props } from '@ngrx/store';
 import { InformationUnit } from '../../models';
 
-export const loadInfoUnits = createAction(
-  '[InformationUnits API] Load InfoUnits',
-);
+export const loadInfoUnits = createAction('[InformationUnits API] Load InfoUnits');
 
 export const loadInfoUnitsSuccess = createAction(
   '[InformationUnits API] Load InfoUnits Success',
@@ -15,14 +13,9 @@ export const loadInfoUnitsFail = createAction(
   props<{ error: any }>(),
 );
 
-export const InfoUnitDelete = createAction(
-  '[InformationUnits Entity] Delete',
-  props<{ id: number }>(),
-);
+export const InfoUnitDelete = createAction('[InformationUnits Entity] Delete', props<{ id: number }>());
 
-export const InfoUnitUpdate = createAction(
-  '[InformationUnits API] InfoUnit Update',
-);
+export const InfoUnitUpdate = createAction('[InformationUnits API] InfoUnit Update');
 
 export const InfoUnitUpdateSuccess = createAction(
   '[InformationUnits API] InfoUnit Update Success',

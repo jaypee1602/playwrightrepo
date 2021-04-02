@@ -2,15 +2,8 @@ import { ApiService, NotificationService } from '@app/core/services';
 import { Observable, of } from 'rxjs';
 import { TestBed, waitForAsync } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
-import {
-  InfoUnitsEffects,
-  InfoUnitStatusBumped,
-} from '@app/core/entities/infoUnits';
-import {
-  InformationUnit,
-  generateMockInfoUnit,
-  InfoUnitStatus,
-} from '@app/core/models';
+import { InfoUnitsEffects, InfoUnitStatusBumped } from '@app/core/entities/infoUnits';
+import { InformationUnit, generateMockInfoUnit, InfoUnitStatus } from '@app/core/models';
 
 describe('InfoUnitsEffects', () => {
   let notificationService: NotificationService;
@@ -101,9 +94,7 @@ describe('InfoUnitsEffects', () => {
     it(
       'should return false if infoUnit.status !== ASCERTAINED',
       waitForAsync(() => {
-        effects.isStatusHigherThanAllowedToUser = jest.fn(
-          (iu) => iu.status === InfoUnitStatus.ASCERTAINED,
-        );
+        effects.isStatusHigherThanAllowedToUser = jest.fn((iu) => iu.status === InfoUnitStatus.ASCERTAINED);
 
         infoUnit.status = InfoUnitStatus.PRE_ASCERTAINED;
 
@@ -114,9 +105,7 @@ describe('InfoUnitsEffects', () => {
     it(
       'should return true if infoUnit.status === ASCERTAINED',
       waitForAsync(() => {
-        effects.isStatusHigherThanAllowedToUser = jest.fn(
-          (iu) => iu.status === InfoUnitStatus.ASCERTAINED,
-        );
+        effects.isStatusHigherThanAllowedToUser = jest.fn((iu) => iu.status === InfoUnitStatus.ASCERTAINED);
 
         infoUnit.status = InfoUnitStatus.ASCERTAINED;
 

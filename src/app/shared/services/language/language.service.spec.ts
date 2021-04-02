@@ -14,13 +14,7 @@ describe('LanguageService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [
-        LanguageService,
-        TranslateService,
-        TranslateStore,
-        TranslateLoader,
-        TranslateCompiler,
-      ],
+      providers: [LanguageService, TranslateService, TranslateStore, TranslateLoader, TranslateCompiler],
       imports: [TranslateModule.forRoot()],
     });
     service = TestBed.inject(LanguageService);

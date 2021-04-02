@@ -13,11 +13,7 @@ registerLocaleData(localeDe);
 describe('ManualBookingFormComponent', () => {
   const createComponent = createComponentFactory({
     component: ManualBookingFormComponent,
-    imports: [
-      ManualBookingFormModule,
-      SharedTestModule.forRoot(),
-      TranslateModule.forRoot(),
-    ],
+    imports: [ManualBookingFormModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
     declareComponent: false,
   });
 

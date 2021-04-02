@@ -11,13 +11,7 @@ export class CustomCurrencyPipe implements PipeTransform {
     digitsInfo = '0.2-2',
     locale = 'de',
   ): string | null {
-    return formatCurrency(
-      value,
-      locale,
-      getCurrencySymbol(currencyCode, 'wide'),
-      currencyCode,
-      digitsInfo,
-    )
+    return formatCurrency(value, locale, getCurrencySymbol(currencyCode, 'wide'), currencyCode, digitsInfo)
       .replace(/\./g, '~')
       .replace(/,/g, '.')
       .replace(/~/g, ',');

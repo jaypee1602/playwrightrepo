@@ -13,11 +13,7 @@ describe('TransactionsGridComponent', () => {
     waitForAsync(() => {
       TestBed.configureTestingModule({
         declarations: [TransactionsGridComponent],
-        imports: [
-          BrowserAnimationsModule,
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-        ],
+        imports: [BrowserAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
       }).compileComponents();
     }),
   );

@@ -15,9 +15,7 @@ import {
 
 describe('ManualBooking Reducer', () => {
   const entry = generateMockJournalEntry(JournalEntrySourceType.MANUAL_BOOKING);
-  const journalEntries = generateMockJournalEntries(
-    JournalEntrySourceType.MANUAL_BOOKING,
-  );
+  const journalEntries = generateMockJournalEntries(JournalEntrySourceType.MANUAL_BOOKING);
   const refObjectId = 1;
   const error = new Error();
 

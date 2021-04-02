@@ -1,11 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  OnChanges,
-  Output,
-  SimpleChanges,
-} from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CostCenter } from '@app/core/models';
 
@@ -50,15 +43,11 @@ export class CostCentersSelectComponent implements OnChanges {
     const currCost1 = changes.costCenters1 && changes.costCenters1.currentValue;
     const currCost2 = changes.costCenters2 && changes.costCenters2.currentValue;
     if (currCost1 && currCost1.length) {
-      const id = changes.selectedCost1Id
-        ? changes.selectedCost1Id.currentValue
-        : this.selectedCost1Id;
+      const id = changes.selectedCost1Id ? changes.selectedCost1Id.currentValue : this.selectedCost1Id;
       this.selectCost1(id);
     }
     if (currCost2 && currCost2.length) {
-      const id = changes.selectedCost2Id
-        ? changes.selectedCost2Id.currentValue
-        : this.selectedCost2Id;
+      const id = changes.selectedCost2Id ? changes.selectedCost2Id.currentValue : this.selectedCost2Id;
       this.selectCost1(id);
     }
   }

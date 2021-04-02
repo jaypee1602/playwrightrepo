@@ -8,18 +8,9 @@ import { PaymentsGridComponent } from './payments-grid/payments-grid.component';
 import { PaymentsComponent } from './payments.component';
 
 @NgModule({
-  declarations: [
-    PaymentsComponent,
-    PaymentsGridComponent,
-    ImportBankDialogComponent,
-  ],
+  declarations: [PaymentsComponent, PaymentsGridComponent, ImportBankDialogComponent],
   entryComponents: [ImportBankDialogComponent],
-  imports: [
-    SharedModule,
-    CardViewModule,
-    RefObjectSelectModule,
-    BankSearchSelectModule,
-  ],
+  imports: [SharedModule, CardViewModule, RefObjectSelectModule, BankSearchSelectModule],
   exports: [PaymentsComponent, PaymentsGridComponent],
 })
 export class PaymentsModule {}

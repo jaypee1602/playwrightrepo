@@ -31,15 +31,11 @@ export class PartnerFieldsContainer {
   checkNameExistOnTyping() {
     combineLatest([
       this.form.get('company').valueChanges,
-      this.form
-        .get('id')
-        .valueChanges.pipe(startWith(this.form.get('id').value as number)),
+      this.form.get('id').valueChanges.pipe(startWith(this.form.get('id').value as number)),
     ])
       .pipe(
         untilDestroyed(this),
-        switchMap(([name, id]) =>
-          this.store.select(getPartnersNameExists, { name, id }),
-        ),
+        switchMap(([name, id]) => this.store.select(getPartnersNameExists, { name, id })),
       )
       .subscribe((isNameExist) => {
         this.isNameExist = isNameExist;

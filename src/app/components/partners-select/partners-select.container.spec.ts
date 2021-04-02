@@ -24,10 +24,7 @@ describe('PartnersSelectContainer', () => {
             metaReducers: fromStore.metaReducers,
           }),
         ],
-        providers: [
-          PartnerService,
-          { provide: FormBuilder, useValue: formBuilder },
-        ],
+        providers: [PartnerService, { provide: FormBuilder, useValue: formBuilder }],
       });
 
       fixture = TestBed.createComponent(PartnersSelectContainer);

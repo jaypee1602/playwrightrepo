@@ -28,11 +28,7 @@ export class OrganigramComponent {
   getNodes(refObject) {
     return {
       id: `${refObject.id}`,
-      label:
-        refObject.name ||
-        `${refObject.firstName}${
-          refObject.lastName ? ` ${refObject.lastName}` : ''
-        }`,
+      label: refObject.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`,
       type: refObject.nodeType,
     };
   }

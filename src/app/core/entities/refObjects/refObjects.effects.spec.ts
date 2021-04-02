@@ -6,11 +6,7 @@ import { Observable, of } from 'rxjs';
 import { MatDialogModule } from '@angular/material/dialog';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { ApiService } from '@app/core/services';
-import {
-  RefObject,
-  generateMockRefObjects,
-  generateMockRefObject,
-} from '@app/core/models/refObject.model';
+import { RefObject, generateMockRefObjects, generateMockRefObject } from '@app/core/models/refObject.model';
 import { generateMockAccounts } from '@app/core/models';
 import { SharedTestModule } from '@app/shared/shared.module';
 import {
@@ -63,11 +59,7 @@ describe('RefObjEffects', () => {
         },
         provideMockActions(() => actions$),
       ],
-      imports: [
-        MatDialogModule,
-        SharedTestModule.forRoot(),
-        TranslateModule.forRoot(),
-      ],
+      imports: [MatDialogModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
     });
 
     apiService = TestBed.inject(ApiService);
@@ -147,10 +139,7 @@ describe('RefObjEffects', () => {
       const response = cold('-a|', { a: true });
       const expected = cold('--b', { b: outcome });
 
-      confirmDialogService.afterConfirm(
-        'Wollen Sie das Bezugsobjekte wirklich löschen?',
-        jest.fn(),
-      );
+      confirmDialogService.afterConfirm('Wollen Sie das Bezugsobjekte wirklich löschen?', jest.fn());
       apiService.deleteRefObject = jest.fn(() => response);
 
       expect(effects.deleteRefObject$).toBeObservable(expected);

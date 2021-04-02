@@ -9,12 +9,6 @@ import { NavigationComponent } from './navigation.component';
 @NgModule({
   declarations: [NavigationComponent],
   exports: [NavigationComponent],
-  imports: [
-    SharedModule,
-    MatSidenavModule,
-    FileUploadModule,
-    TenantSelectModule,
-    TasksNotificationsModule,
-  ],
+  imports: [SharedModule, MatSidenavModule, FileUploadModule, TenantSelectModule, TasksNotificationsModule],
 })
 export class NavigationModule {}

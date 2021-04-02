@@ -72,10 +72,7 @@ describe('Partners Reducer', () => {
         partner: updatedPartner,
       });
 
-      const state = PartnersReducer(
-        initialState,
-        PartnersActions.UpsertPartnerSuccess({ partner }),
-      );
+      const state = PartnersReducer(initialState, PartnersActions.UpsertPartnerSuccess({ partner }));
       expect(state).toEqual({
         ...initialState,
         entities: {
@@ -103,10 +100,7 @@ describe('Partners Reducer', () => {
         successMessage: 'Partner removed successfully',
       });
 
-      const state = PartnersReducer(
-        initialState,
-        PartnersActions.UpsertPartnerSuccess({ partner }),
-      );
+      const state = PartnersReducer(initialState, PartnersActions.UpsertPartnerSuccess({ partner }));
       expect(state).toEqual({
         ...initialState,
         entities: {

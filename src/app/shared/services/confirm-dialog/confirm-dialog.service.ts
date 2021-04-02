@@ -12,16 +12,9 @@ export class ConfirmDialogService {
 
   private cancelButtonLabel = 'views.dialogues.cancelButtonLabel';
 
-  constructor(
-    private dialog: MatDialog,
-    private translateService: TranslateService,
-  ) {}
+  constructor(private dialog: MatDialog, private translateService: TranslateService) {}
 
-  open(
-    title,
-    confirmButtonLabel = this.confirmButtonLabel,
-    cancelButtonLabel = this.cancelButtonLabel,
-  ) {
+  open(title, confirmButtonLabel = this.confirmButtonLabel, cancelButtonLabel = this.cancelButtonLabel) {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       maxWidth: '450px',
       panelClass: 'dialog-centered',
@@ -62,9 +55,7 @@ export class ConfirmDialogService {
         cancelButtonLabel: this.translateService.instant(cancelButtonLabel),
         linkObj: {
           ...linkObj,
-          linkText: linkObj.linkText
-            ? this.translateService.instant(linkObj.linkText)
-            : linkObj.linkText,
+          linkText: linkObj.linkText ? this.translateService.instant(linkObj.linkText) : linkObj.linkText,
         },
       },
     });

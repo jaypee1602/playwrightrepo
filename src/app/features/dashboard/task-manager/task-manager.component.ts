@@ -2,11 +2,7 @@ import { Component } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
-import {
-  EntityActions,
-  getInfoUnitsIsLoading,
-  getInfoUnitsByStatusRange,
-} from '@app/core/entities';
+import { EntityActions, getInfoUnitsIsLoading, getInfoUnitsByStatusRange } from '@app/core/entities';
 import { InformationUnit, InfoUnitStatus } from '@app/core/models';
 import { routesList, TaskStatus } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';

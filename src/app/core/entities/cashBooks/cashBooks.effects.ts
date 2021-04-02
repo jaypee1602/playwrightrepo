@@ -22,12 +22,8 @@ export class CashBooksEffects {
       ofType(CashBooksActions.UpsertCashBook),
       switchMap(({ cashBook }) =>
         this.apiService.upsertCashBook(cashBook).pipe(
-          map((newCashBook) =>
-            CashBooksActions.UpsertCashBookSuccess({ cashBook: newCashBook }),
-          ),
-          catchError((error) =>
-            of(CashBooksActions.UpsertCashBookFail({ error })),
-          ),
+          map((newCashBook) => CashBooksActions.UpsertCashBookSuccess({ cashBook: newCashBook })),
+          catchError((error) => of(CashBooksActions.UpsertCashBookFail({ error }))),
         ),
       ),
     ),

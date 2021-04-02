@@ -8,12 +8,7 @@ import { EditJournalEntryDialogComponent } from './edit-journal-entry-dialog.com
 
 @NgModule({
   declarations: [EditJournalEntryDialogComponent],
-  imports: [
-    NumberInputModule,
-    CostCentersSelectModule,
-    MonthSelectModule,
-    SharedModule,
-  ],
+  imports: [NumberInputModule, CostCentersSelectModule, MonthSelectModule, SharedModule],
   entryComponents: [EditJournalEntryDialogComponent],
   exports: [EditJournalEntryDialogComponent],
   providers: [AccountService],

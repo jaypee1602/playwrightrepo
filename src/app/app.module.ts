@@ -3,12 +3,7 @@ import { NgModule, LOCALE_ID } from '@angular/core';
 import { NavigationModule } from '@app/components/navigation/navigation.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
-import {
-  AuthGuard,
-  InitGuard,
-  TenantGuard,
-  AdminGuard,
-} from '@app/core/guards';
+import { AuthGuard, InitGuard, TenantGuard, AdminGuard } from '@app/core/guards';
 import { ErrorsInterceptor } from '@app/core/interceptors/errors.interceptor';
 import { DocumentsModule } from '@app/features/documents/documents.module';
 import { TenantsModule } from '@app/features/tenants/tenants.module';

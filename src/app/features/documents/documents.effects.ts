@@ -14,20 +14,12 @@ export class DocumentsEffects {
       ofType(actions.getJournalEntriesByInfoUnitId),
       switchMap(({ infoUnitId }) =>
         this.apiService.getAllJournalEntriesByInfoUnitId(infoUnitId).pipe(
-          map((journalEntries) =>
-            actions.getJournalEntriesByInfoUnitIdSuccess({ journalEntries }),
-          ),
-          catchError((error) =>
-            of(actions.getJournalEntriesByInfoUnitIdFail({ error })),
-          ),
+          map((journalEntries) => actions.getJournalEntriesByInfoUnitIdSuccess({ journalEntries })),
+          catchError((error) => of(actions.getJournalEntriesByInfoUnitIdFail({ error }))),
         ),
       ),
     ),
   );
 
-  constructor(
-    private store: Store<State>,
-    private actions$: Actions,
-    private apiService: ApiService,
-  ) {}
+  constructor(private store: Store<State>, private actions$: Actions, private apiService: ApiService) {}
 }

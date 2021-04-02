@@ -24,15 +24,9 @@ export class UsersEffects {
   loadUsersRights$ = createEffect(() =>
     this.actions$.pipe(
       ofType(UsersActions.BatchUsersRightsLoad),
-      switchMap((payload) =>
-        this.apiService.getBatchUsersRights(payload.users),
-      ),
-      map((rightsForUsers) =>
-        UsersActions.BatchUsersRightsLoadSuccess({ rightsForUsers }),
-      ),
-      catchError((error) =>
-        of(UsersActions.BatchUsersRightsLoadFail({ error })),
-      ),
+      switchMap((payload) => this.apiService.getBatchUsersRights(payload.users)),
+      map((rightsForUsers) => UsersActions.BatchUsersRightsLoadSuccess({ rightsForUsers })),
+      catchError((error) => of(UsersActions.BatchUsersRightsLoadFail({ error }))),
     ),
   );
 
@@ -41,12 +35,8 @@ export class UsersEffects {
       ofType(UsersActions.BatchUsersRightsUpdate),
       switchMap((payload) =>
         this.apiService.updateBatchUsersRights(payload.rightsForUsers).pipe(
-          map((rightsForUsers) =>
-            UsersActions.BatchUsersRightsUpdateSuccess({ rightsForUsers }),
-          ),
-          catchError((error) =>
-            of(UsersActions.BatchUsersRightsUpdateFail({ error })),
-          ),
+          map((rightsForUsers) => UsersActions.BatchUsersRightsUpdateSuccess({ rightsForUsers })),
+          catchError((error) => of(UsersActions.BatchUsersRightsUpdateFail({ error }))),
         ),
       ),
     ),
@@ -62,12 +52,11 @@ export class UsersEffects {
         ),
       ),
       map(([myUser, rightsForUsers]) => {
-        const userRights = rightsForUsers.find(
-          (rights: UserRights) => rights.userId === myUser.id,
-        );
-        if (userRights) {
-          return UserActions.UserRightsLoadSuccess({ userRights });
+        const userRights = rightsForUsers.find((rights: UserRights) => rights.userId === myUser.id);
+        if (!userRights) {
+          return null;
         }
+        return UserActions.UserRightsLoadSuccess({ userRights });
       }),
     ),
   );
@@ -101,9 +90,5 @@ export class UsersEffects {
     ),
   );
 
-  constructor(
-    private actions$: Actions,
-    private store: Store<State>,
-    private apiService: ApiService,
-  ) {}
+  constructor(private actions$: Actions, private store: Store<State>, private apiService: ApiService) {}
 }

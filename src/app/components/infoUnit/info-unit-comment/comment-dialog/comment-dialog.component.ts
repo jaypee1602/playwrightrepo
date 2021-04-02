@@ -1,12 +1,4 @@
-import {
-  Component,
-  Output,
-  Inject,
-  EventEmitter,
-  ViewChild,
-  ElementRef,
-  Optional,
-} from '@angular/core';
+import { Component, Output, Inject, EventEmitter, ViewChild, ElementRef, Optional } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 import Debounce from 'debounce-decorator';
@@ -90,14 +82,8 @@ export class CommentDialogComponent {
 
   @Debounce(200)
   scrollIntoView() {
-    if (
-      this.comments.length &&
-      this.innerContainer.nativeElement &&
-      !this.preventScroll
-    ) {
-      const lastLi = this.innerContainer.nativeElement.querySelector(
-        'li:last-child',
-      );
+    if (this.comments.length && this.innerContainer.nativeElement && !this.preventScroll) {
+      const lastLi = this.innerContainer.nativeElement.querySelector('li:last-child');
       lastLi.scrollIntoView({ behavior: 'smooth' });
     }
     this.preventScroll = false;

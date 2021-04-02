@@ -34,10 +34,7 @@ describe('TextareaFieldComponent', () => {
     let output;
     spectator
       .output('onCommentChange')
-      .subscribe(
-        (result: { target: { value: string } }) =>
-          (output = result.target.value),
-      );
+      .subscribe((result: { target: { value: string } }) => (output = result.target.value));
     spectator.typeInElement('Foo bar baz', spectator.query('textarea'));
     expect(output).toContain('Foo bar baz');
   });

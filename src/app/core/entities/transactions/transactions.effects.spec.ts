@@ -4,16 +4,9 @@ import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { TransactionsEffects } from '@app/core/entities/transactions/transactions.effects';
 import { ApiService } from '@app/core/services';
-import {
-  Transaction,
-  generateMockTransactions,
-} from '@app/core/models/transaction.model';
+import { Transaction, generateMockTransactions } from '@app/core/models/transaction.model';
 import { Paging } from '@app/core/models';
-import {
-  TransactionsLoad,
-  TransactionsLoadSuccess,
-  TransactionsLoadFail,
-} from './transactions.actions';
+import { TransactionsLoad, TransactionsLoadSuccess, TransactionsLoadFail } from './transactions.actions';
 
 describe('TransactionsEffects', () => {
   let apiService: ApiService;

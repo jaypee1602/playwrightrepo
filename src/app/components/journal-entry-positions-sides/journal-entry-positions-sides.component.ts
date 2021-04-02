@@ -92,27 +92,15 @@ export class JournalEntryPositionsSidesComponent {
 
   calculateSideDifference(journalEntry: JournalEntry) {
     this.debitSideTotal = this.utils.toMoneyPrecision(
-      journalEntry.debitPositions.reduce(
-        (acc, position) => acc + position.amount,
-        0,
-      ),
+      journalEntry.debitPositions.reduce((acc, position) => acc + position.amount, 0),
     );
     this.creditSideTotal = this.utils.toMoneyPrecision(
-      journalEntry.creditPositions.reduce(
-        (acc, position) => acc + position.amount,
-        0,
-      ),
+      journalEntry.creditPositions.reduce((acc, position) => acc + position.amount, 0),
     );
     this.sidesIsMatch = this.debitSideTotal === this.creditSideTotal;
-    this.sidesDifference = this.utils.toMoneyPrecision(
-      this.debitSideTotal - this.creditSideTotal,
-    );
-    this.debitSideDifference = this.utils.toMoneyPrecision(
-      this.debitSideTotal - this.creditSideTotal,
-    );
-    this.creditSideDifference = this.utils.toMoneyPrecision(
-      this.creditSideTotal - this.debitSideTotal,
-    );
+    this.sidesDifference = this.utils.toMoneyPrecision(this.debitSideTotal - this.creditSideTotal);
+    this.debitSideDifference = this.utils.toMoneyPrecision(this.debitSideTotal - this.creditSideTotal);
+    this.creditSideDifference = this.utils.toMoneyPrecision(this.creditSideTotal - this.debitSideTotal);
   }
 
   private resetDiff() {

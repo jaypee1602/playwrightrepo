@@ -12,10 +12,7 @@ import * as UserActions from '@app/core/store/user/user.actions';
 import Debounce from 'debounce-decorator';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import {
-  CLIENT_NUMBER_PATTERN,
-  CONSULTANT_NUMBER_PATTERN,
-} from '@app/constants';
+import { CLIENT_NUMBER_PATTERN, CONSULTANT_NUMBER_PATTERN } from '@app/constants';
 
 @UntilDestroy()
 @Component({
@@ -75,9 +72,7 @@ export class RefObjectsComponent implements OnInit {
     });
 
     this.isLoading$ = this.refObjectService.isLoading$;
-    this.userService.myUser$
-      .pipe(untilDestroyed(this))
-      .subscribe((user) => (this.myUser = user));
+    this.userService.myUser$.pipe(untilDestroyed(this)).subscribe((user) => (this.myUser = user));
 
     this.store
       .select(getUserRights)
@@ -138,8 +133,7 @@ export class RefObjectsComponent implements OnInit {
   getFormsDiff(value) {
     const currFormRefObjects = value.refObjects || [];
     const initFormRefObjects =
-      this.initForm$.getValue().refObjects &&
-      this.initForm$.getValue().refObjects.length
+      this.initForm$.getValue().refObjects && this.initForm$.getValue().refObjects.length
         ? this.initForm$.getValue().refObjects
         : [];
 
@@ -165,8 +159,7 @@ export class RefObjectsComponent implements OnInit {
 
   getInitRefObjectsList(id) {
     return this.refObjects?.filter(
-      (refObject) =>
-        refObject.id !== id && refObject.nodeType !== NodeTypeIds.RefEstate,
+      (refObject) => refObject.id !== id && refObject.nodeType !== NodeTypeIds.RefEstate,
     );
   }
 
@@ -193,10 +186,7 @@ export class RefObjectsComponent implements OnInit {
         id: item.id,
         nodeType: item.nodeType,
         // clear parentIds array when refObject has only refRoot parent
-        parentIds:
-          item.parentIds.length === 1 && item.parentIds[0] === 1
-            ? []
-            : item.parentIds,
+        parentIds: item.parentIds.length === 1 && item.parentIds[0] === 1 ? [] : item.parentIds,
         childrenIds: item.childrenIds,
         firstName: item.firstName,
         lastName: item.lastName,
@@ -212,19 +202,13 @@ export class RefObjectsComponent implements OnInit {
 
   setValidators(nodeType, index) {
     if (nodeType === NodeTypeIds.RefPerson) {
-      this.getRefObjectGroup(index).controls.firstName.setValidators([
-        Validators.required,
-      ]);
-      this.getRefObjectGroup(index).controls.lastName.setValidators([
-        Validators.required,
-      ]);
+      this.getRefObjectGroup(index).controls.firstName.setValidators([Validators.required]);
+      this.getRefObjectGroup(index).controls.lastName.setValidators([Validators.required]);
       this.getRefObjectGroup(index).controls.name.clearValidators();
     } else {
       this.getRefObjectGroup(index).controls.firstName.clearValidators();
       this.getRefObjectGroup(index).controls.lastName.clearValidators();
-      this.getRefObjectGroup(index).controls.name.setValidators([
-        Validators.required,
-      ]);
+      this.getRefObjectGroup(index).controls.name.setValidators([Validators.required]);
     }
     this.getRefObjectGroup(index).controls.firstName.updateValueAndValidity();
     this.getRefObjectGroup(index).controls.lastName.updateValueAndValidity();
@@ -328,11 +312,7 @@ export class RefObjectsComponent implements OnInit {
   getNodes(refObject) {
     return {
       id: `${refObject.id}`,
-      label:
-        refObject.name ||
-        `${refObject.firstName}${
-          refObject.lastName ? ` ${refObject.lastName}` : ''
-        }`,
+      label: refObject.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`,
       type: refObject.nodeType,
     };
   }

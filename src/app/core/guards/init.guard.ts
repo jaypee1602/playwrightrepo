@@ -2,23 +2,14 @@ import { Injectable } from '@angular/core';
 import { CanActivate } from '@angular/router';
 import { Observable, of } from 'rxjs';
 import { Store, select } from '@ngrx/store';
-import {
-  catchError,
-  finalize,
-  skipWhile,
-  switchMap,
-  take,
-} from 'rxjs/operators';
+import { catchError, finalize, skipWhile, switchMap, take } from 'rxjs/operators';
 import { State } from '@app/core/store';
 import { getCommonAccounts } from '@app/core/entities';
 import { LoaderService } from '@app/core/services';
 
 @Injectable()
 export class InitGuard implements CanActivate {
-  constructor(
-    private store: Store<State>,
-    private loaderService: LoaderService,
-  ) {}
+  constructor(private store: Store<State>, private loaderService: LoaderService) {}
 
   getFromStore(): Observable<any> {
     this.loaderService.isLoading.next(true);

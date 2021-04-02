@@ -1,8 +1,5 @@
 import { Component, Inject } from '@angular/core';
-import {
-  MAT_SNACK_BAR_DATA,
-  MatSnackBarRef,
-} from '@angular/material/snack-bar';
+import { MAT_SNACK_BAR_DATA, MatSnackBarRef } from '@angular/material/snack-bar';
 import { interval, Subscription } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -29,15 +26,13 @@ export class WidgetNotificationComponent {
     this.duration = data.duration / 1000;
 
     const timer$ = interval(50);
-    this.timerSubscription = timer$
-      .pipe(untilDestroyed(this))
-      .subscribe((sec) => {
-        this.value = (sec * 5) / this.duration;
-        if (sec === this.duration * 20) {
-          this.snackBarRef.dismiss();
-          this.timerSubscription.unsubscribe();
-        }
-      });
+    this.timerSubscription = timer$.pipe(untilDestroyed(this)).subscribe((sec) => {
+      this.value = (sec * 5) / this.duration;
+      if (sec === this.duration * 20) {
+        this.snackBarRef.dismiss();
+        this.timerSubscription.unsubscribe();
+      }
+    });
   }
 
   dismissWithAction() {

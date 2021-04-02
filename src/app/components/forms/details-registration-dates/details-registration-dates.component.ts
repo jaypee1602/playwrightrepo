@@ -1,11 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
-import {
-  DateAdapter,
-  MAT_DATE_FORMATS,
-  MAT_DATE_LOCALE,
-} from '@angular/material/core';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import moment from 'moment';
 import { DATE_FORMATS } from '@app/constants';
 
@@ -76,6 +72,7 @@ export class DetailsRegistrationDatesComponent {
       // max resubmissionDate = latestTerminationDate - 14 days
       return moment(date).subtract(14, 'd').format('YYYY-MM-DD');
     }
+    return null;
   }
 
   clearDates() {

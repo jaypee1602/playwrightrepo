@@ -1,10 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  Inject,
-  Optional,
-  Output,
-} from '@angular/core';
+import { Component, EventEmitter, Inject, Optional, Output } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { WidgetName } from '@app/constants';
 import { WidgetDescriptor } from '../@types/widget-descriptor.model';

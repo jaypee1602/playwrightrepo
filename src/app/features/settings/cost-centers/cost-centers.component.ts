@@ -29,10 +29,7 @@ export class CostCentersComponent {
 
   selectedRefObjectId: number;
 
-  constructor(
-    private store: Store<State>,
-    private confirmDialogService: ConfirmDialogService,
-  ) {}
+  constructor(private store: Store<State>, private confirmDialogService: ConfirmDialogService) {}
 
   handleSelectRefObject(refObjectId) {
     this.onResetForm();
@@ -43,9 +40,7 @@ export class CostCentersComponent {
   }
 
   getCostCenters(refObjectId) {
-    this.store.dispatch(
-      EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }),
-    );
+    this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }));
 
     this.isLoading$ = this.store.select(getCostCentersIsLoading);
     combineLatest([

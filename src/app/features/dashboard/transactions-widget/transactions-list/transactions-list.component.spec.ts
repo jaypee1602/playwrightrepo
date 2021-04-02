@@ -10,13 +10,7 @@ import { TransactionsListComponent } from './transactions-list.component';
 describe('TransactionsListComponent', () => {
   const createComponent = createComponentFactory({
     component: TransactionsListComponent,
-    imports: [
-      BrowserAnimationsModule,
-      CommonModule,
-      MatCardModule,
-      MatTableModule,
-      MatPaginatorModule,
-    ],
+    imports: [BrowserAnimationsModule, CommonModule, MatCardModule, MatTableModule, MatPaginatorModule],
   });
 
   let spectator: Spectator<TransactionsListComponent>;

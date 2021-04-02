@@ -14,11 +14,7 @@ describe('SummaryDialogComponent', () => {
     waitForAsync(() => {
       TestBed.configureTestingModule({
         declarations: [SummaryDialogComponent],
-        imports: [
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-          ScheduleGridModule,
-        ],
+        imports: [SharedTestModule.forRoot(), TranslateModule.forRoot(), ScheduleGridModule],
         providers: [{ provide: MAT_DIALOG_DATA, useValue: {} }],
       }).compileComponents();
     }),

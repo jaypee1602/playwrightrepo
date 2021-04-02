@@ -1,10 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { Dictionary } from '@ngrx/entity';
@@ -65,11 +59,7 @@ export class BookingReviewGridComponent {
 
   @Input() infoUnits: InformationUnit[] = [];
 
-  @Input() set journalEntries(group: {
-    date: string;
-    journalEntries: JournalEntry[];
-    type: DateTypes;
-  }) {
+  @Input() set journalEntries(group: { date: string; journalEntries: JournalEntry[]; type: DateTypes }) {
     this._journalEntries = group && group.journalEntries;
     this.dateType = group && group.type;
     if (this._journalEntries && this._journalEntries.length) {
@@ -94,8 +84,7 @@ export class BookingReviewGridComponent {
       return;
     }
     this.dataSource.filter =
-      filterValue &&
-      (filterValue.fromDate || filterValue.toDate || filterValue.refObjectId)
+      filterValue && (filterValue.fromDate || filterValue.toDate || filterValue.refObjectId)
         ? filterValue
         : '';
   }
@@ -112,10 +101,7 @@ export class BookingReviewGridComponent {
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(
-    private readonly userService: UserService,
-    public accountService: AccountService,
-  ) {}
+  constructor(private readonly userService: UserService, public accountService: AccountService) {}
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<(JournalEntry | GroupBy)[]>(data);
@@ -131,8 +117,7 @@ export class BookingReviewGridComponent {
 
       // here we not filter row<GroupBy> (this row hide or show by 'isGroup' function)
       return (
-        ((!filter.refObjectId ||
-          journalEntry.refObjectId === filter.refObjectId) &&
+        ((!filter.refObjectId || journalEntry.refObjectId === filter.refObjectId) &&
           (!filter.fromDate || date >= filter.fromDate) &&
           (!filter.toDate || date <= filter.toDate)) ||
         journalEntry.isGroupBy
@@ -143,10 +128,7 @@ export class BookingReviewGridComponent {
 
   checkFilteredTable() {
     // check length without including row<GroupBy>
-    return (
-      this.dataSource &&
-      this.dataSource.filteredData.filter((item) => !item.isGroupBy).length
-    );
+    return this.dataSource && this.dataSource.filteredData.filter((item) => !item.isGroupBy).length;
   }
 
   preview(journalEntry: JournalEntry) {
@@ -165,21 +147,13 @@ export class BookingReviewGridComponent {
     const filteredDataIds =
       this.dataSource &&
       this.dataSource.filteredData &&
-      this.dataSource.filteredData
-        .filter((item) => item.id)
-        .map((item) => item.id);
-    return (
-      groupRow &&
-      groupRow.ids &&
-      groupRow.ids.some((item) => filteredDataIds.includes(item))
-    );
+      this.dataSource.filteredData.filter((item) => item.id).map((item) => item.id);
+    return groupRow && groupRow.ids && groupRow.ids.some((item) => filteredDataIds.includes(item));
   }
 
   groupByInfoUnitId(journalEntries) {
     const newJournalEntries = [...journalEntries];
-    newJournalEntries.sort(
-      (a: any, b: any) => b.informationUnitId - a.informationUnitId,
-    );
+    newJournalEntries.sort((a: any, b: any) => b.informationUnitId - a.informationUnitId);
 
     // find unique informationUnitId's
     const uniqueIds = newJournalEntries
@@ -196,9 +170,7 @@ export class BookingReviewGridComponent {
         ids,
         isGroupBy: true,
       };
-      const index = newJournalEntries.findIndex(
-        (item) => item.informationUnitId === uniqueIds[i],
-      );
+      const index = newJournalEntries.findIndex((item) => item.informationUnitId === uniqueIds[i]);
       newJournalEntries.splice(index, 0, groupByObj);
     }
     return newJournalEntries;
@@ -230,10 +202,7 @@ export class BookingReviewGridComponent {
       if (
         entry.sourceType === JournalEntrySourceType.MATCHING ||
         (entry.sourceType === JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS &&
-          !(
-            entry.status === JournalEntryStatus.EXPORTED ||
-            entry.status === JournalEntryStatus.PAID
-          ))
+          !(entry.status === JournalEntryStatus.EXPORTED || entry.status === JournalEntryStatus.PAID))
       ) {
         $isEditable = true;
       }

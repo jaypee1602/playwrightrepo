@@ -13,11 +13,7 @@ import { DocumentsGridComponent } from './documents-grid/documents-grid.componen
 import { DocumentsComponent } from './documents.component';
 
 @NgModule({
-  declarations: [
-    DocumentsComponent,
-    DocumentsGridComponent,
-    SummaryDialogComponent,
-  ],
+  declarations: [DocumentsComponent, DocumentsGridComponent, SummaryDialogComponent],
   entryComponents: [DocumentDialogComponent, SummaryDialogComponent],
   imports: [
     SharedModule,

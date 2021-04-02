@@ -12,10 +12,7 @@ import { polyfill } from 'mobile-drag-drop';
 import { scrollBehaviourDragImageTranslateOverride } from 'mobile-drag-drop/scroll-behaviour';
 import { UtilsService, RefObjectService } from '@app/core/services';
 import * as UserActions from '@app/core/store/user/user.actions';
-import {
-  getUserSettingsIsLoading,
-  getUserSettings,
-} from '@app/core/store/user/user.selectors';
+import { getUserSettingsIsLoading, getUserSettings } from '@app/core/store/user/user.selectors';
 import * as actions from '@app/features/dashboard/dashboard.actions';
 import { WIDGETS_LIST } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -128,10 +125,7 @@ export class DashboardComponent {
   }
 
   private calculateDifference(event: ResizeEvent): number {
-    const base =
-      event.edges.right !== undefined
-        ? Number(event.edges.right)
-        : -event.edges.left;
+    const base = event.edges.right !== undefined ? Number(event.edges.right) : -event.edges.left;
     if (!base) {
       return 0;
     }
@@ -163,8 +157,7 @@ export class DashboardComponent {
     this.lastResizeDifference = 0;
   }
 
-  makeValidateResize = (type: string) => (event: ResizeEvent) =>
-    this.validateResize(event, type);
+  makeValidateResize = (type: string) => (event: ResizeEvent) => this.validateResize(event, type);
 
   // DnD section
   onDragged(item: any) {
@@ -188,18 +181,15 @@ export class DashboardComponent {
       data: this.removedWidgets,
     });
 
-    dialogRef.componentInstance.onSelectWidgets
-      .pipe(untilDestroyed(this))
-      .subscribe((addedWidgets) => {
-        this.widgetsList.push(...addedWidgets);
-        this.getRemovedWidgets();
-      });
+    dialogRef.componentInstance.onSelectWidgets.pipe(untilDestroyed(this)).subscribe((addedWidgets) => {
+      this.widgetsList.push(...addedWidgets);
+      this.getRemovedWidgets();
+    });
   }
 
   getRemovedWidgets() {
     this.removedWidgets = this.defaultWidgetsList.filter(
-      (item) =>
-        !this.widgetsList.map((widget) => widget.type).includes(item.type),
+      (item) => !this.widgetsList.map((widget) => widget.type).includes(item.type),
     );
   }
 }

@@ -1,8 +1,6 @@
 import { UserRefObjPermissionsEnum } from '@app/core/models';
 
-export const RIGHTS_FOR_FILE_UPLOAD = [
-  UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT,
-];
+export const RIGHTS_FOR_FILE_UPLOAD = [UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT];
 
 export const USER_ADMIN = 'USER_ADMIN';
 
@@ -65,9 +63,7 @@ export const INCOMING_INVOICE_RIGHTS_FOR_APPROVE_PAYMENT = [
   UserRefObjPermissionsEnum.INCOMING_INVOICE_PAY,
 ];
 
-export const INCOMING_INVOICE_RIGHTS_FOR_PAY = [
-  UserRefObjPermissionsEnum.INCOMING_INVOICE_PAY,
-];
+export const INCOMING_INVOICE_RIGHTS_FOR_PAY = [UserRefObjPermissionsEnum.INCOMING_INVOICE_PAY];
 
 export const CONTRACT_RIGHTS_FOR_PRE_ASCERTAINMENT = [
   UserRefObjPermissionsEnum.CONTRACT_PRE_ASCERTAINMENT,

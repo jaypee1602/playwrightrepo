@@ -1,12 +1,6 @@
 import { Injectable } from '@angular/core';
 import { of } from 'rxjs';
-import {
-  catchError,
-  concatMap,
-  map,
-  mergeMap,
-  switchMap,
-} from 'rxjs/operators';
+import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
 import { RefObjActions } from './refObjects.actions';
@@ -42,9 +36,7 @@ export class RefObjEffects {
               successMessage: 'Reference Object removed successfully',
             }),
           ),
-          catchError((error) =>
-            of(RefObjActions.DeleteRefObjectFail({ error })),
-          ),
+          catchError((error) => of(RefObjActions.DeleteRefObjectFail({ error }))),
         ),
       ),
     ),
@@ -78,12 +70,8 @@ export class RefObjEffects {
       ofType(RefObjActions.initLoadCommonAccounts),
       mergeMap(() =>
         this.apiService.getCommonBookingAccounts().pipe(
-          map(({ accounts }) =>
-            RefObjActions.initLoadCommonAccountsSuccess({ accounts }),
-          ),
-          catchError((error) =>
-            of(RefObjActions.initLoadCommonAccountsFail({ error })),
-          ),
+          map(({ accounts }) => RefObjActions.initLoadCommonAccountsSuccess({ accounts })),
+          catchError((error) => of(RefObjActions.initLoadCommonAccountsFail({ error }))),
         ),
       ),
     ),
@@ -94,12 +82,8 @@ export class RefObjEffects {
       ofType(RefObjActions.loadCommonAccounts),
       mergeMap(() =>
         this.apiService.getCommonBookingAccounts().pipe(
-          map(({ accounts }) =>
-            RefObjActions.loadCommonAccountsSuccess({ accounts }),
-          ),
-          catchError((error) =>
-            of(RefObjActions.loadCommonAccountsFail({ error })),
-          ),
+          map(({ accounts }) => RefObjActions.loadCommonAccountsSuccess({ accounts })),
+          catchError((error) => of(RefObjActions.loadCommonAccountsFail({ error }))),
         ),
       ),
     ),
@@ -110,12 +94,8 @@ export class RefObjEffects {
       ofType(RefObjActions.loadBookingAccounts),
       mergeMap(({ refObjectId }) =>
         this.apiService.getAccountsByRefObjectId(refObjectId).pipe(
-          map(({ accounts }) =>
-            RefObjActions.loadBookingAccountsSuccess({ refObjectId, accounts }),
-          ),
-          catchError((error) =>
-            of(RefObjActions.loadBookingAccountsFail({ error })),
-          ),
+          map(({ accounts }) => RefObjActions.loadBookingAccountsSuccess({ refObjectId, accounts })),
+          catchError((error) => of(RefObjActions.loadBookingAccountsFail({ error }))),
         ),
       ),
     ),
@@ -134,9 +114,7 @@ export class RefObjEffects {
               endDate,
             }),
           ),
-          catchError((error) =>
-            of(RefObjActions.loadBookingAccountsTotalsFail({ error })),
-          ),
+          catchError((error) => of(RefObjActions.loadBookingAccountsTotalsFail({ error }))),
         ),
       ),
     ),
@@ -146,21 +124,17 @@ export class RefObjEffects {
     this.actions$.pipe(
       ofType(RefObjActions.loadAccountCategories),
       mergeMap(({ refObjectId, startDate, endDate }) =>
-        this.apiService
-          .getAccountCategoriesAmounts(refObjectId, startDate, endDate)
-          .pipe(
-            map((totals) =>
-              RefObjActions.loadAccountCategoriesSuccess({
-                refObjectId,
-                totals,
-                startDate,
-                endDate,
-              }),
-            ),
-            catchError((error) =>
-              of(RefObjActions.loadAccountCategoriesFail({ error })),
-            ),
+        this.apiService.getAccountCategoriesAmounts(refObjectId, startDate, endDate).pipe(
+          map((totals) =>
+            RefObjActions.loadAccountCategoriesSuccess({
+              refObjectId,
+              totals,
+              startDate,
+              endDate,
+            }),
           ),
+          catchError((error) => of(RefObjActions.loadAccountCategoriesFail({ error }))),
+        ),
       ),
     ),
   );
@@ -178,9 +152,7 @@ export class RefObjEffects {
               endDate,
             }),
           ),
-          catchError((error) =>
-            of(RefObjActions.loadGuvAccountsFail({ error })),
-          ),
+          catchError((error) => of(RefObjActions.loadGuvAccountsFail({ error }))),
         ),
       ),
     ),

@@ -125,13 +125,7 @@ export class SharedModule {
     }),
     BrowserAnimationsModule,
   ],
-  exports: [
-    ...MODULES_TO_EXPORT,
-    StoreModule,
-    BrowserAnimationsModule,
-    TranslateModule,
-    RouterModule,
-  ],
+  exports: [...MODULES_TO_EXPORT, StoreModule, BrowserAnimationsModule, TranslateModule, RouterModule],
 })
 export class SharedTestModule {
   static forRoot(): ModuleWithProviders<SharedTestModule> {

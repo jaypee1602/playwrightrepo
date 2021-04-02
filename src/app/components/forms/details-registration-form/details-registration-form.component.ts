@@ -1,17 +1,7 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ElementRef,
-} from '@angular/core';
+import { Component, EventEmitter, Input, Output, ElementRef } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
-import {
-  DateAdapter,
-  MAT_DATE_FORMATS,
-  MAT_DATE_LOCALE,
-} from '@angular/material/core';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { Account, CostCenter, JournalEntryAccounting } from '@app/core/models';
 import { DATE_FORMATS } from '@app/constants';
 import { FormService, RefObjectService } from '@app/core/services';
@@ -61,21 +51,19 @@ export class DetailsRegistrationFormComponent {
 
       this.disableFirstPositionUstAmount();
 
-      this.formPositions.valueChanges
-        .pipe(untilDestroyed(this))
-        .subscribe(() => {
-          this.summ = this.formPositions.getRawValue().reduce(
-            (initSumm, { netto, ust }) => {
-              const summ = {
-                netto: initSumm.netto + netto,
-                ust: initSumm.ust + ust,
-              };
-              this.onChangeTotalAmount.emit(summ.netto + summ.ust);
-              return summ;
-            },
-            { netto: 0, ust: 0 },
-          );
-        });
+      this.formPositions.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
+        this.summ = this.formPositions.getRawValue().reduce(
+          (initSumm, { netto, ust }) => {
+            const summ = {
+              netto: initSumm.netto + netto,
+              ust: initSumm.ust + ust,
+            };
+            this.onChangeTotalAmount.emit(summ.netto + summ.ust);
+            return summ;
+          },
+          { netto: 0, ust: 0 },
+        );
+      });
     }
   }
 
@@ -84,12 +72,8 @@ export class DetailsRegistrationFormComponent {
   @Input() costCenters2: CostCenter[] = [];
 
   @Input() set selectedRefObjectId(selectedRefObjectId) {
-    this.refObjectType = this.refObjectService.getRefObjectType(
-      selectedRefObjectId,
-    );
-    this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(
-      selectedRefObjectId,
-    );
+    this.refObjectType = this.refObjectService.getRefObjectType(selectedRefObjectId);
+    this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(selectedRefObjectId);
   }
 
   @Input() set defaultCost1(cost: CostCenter) {
@@ -193,8 +177,7 @@ export class DetailsRegistrationFormComponent {
   // TODO: refactor disabling for ust amount for first position
   disableFirstPositionUstAmount() {
     const firstPosition = this.formPositions.at(0);
-    const taxRateValue =
-      firstPosition && firstPosition.get('taxBookingAccountId').value;
+    const taxRateValue = firstPosition && firstPosition.get('taxBookingAccountId').value;
     if (this.formPositions.length === 1 && !taxRateValue) {
       // setTimeout is used, because the validation of reactive forms occurs synchronously
       setTimeout(() => this.formPositions.at(0).get('ust').disable(), 100);
@@ -206,14 +189,10 @@ export class DetailsRegistrationFormComponent {
     const costCenter2Id = this._defaultCost2 && this._defaultCost2.id;
     this.formPositions.push(this.position);
     const index = this.formPositions.length - 1;
-    this.formPositions
-      .at(index)
-      .patchValue({ ...this._accountingData, costCenter1Id, costCenter2Id });
+    this.formPositions.at(index).patchValue({ ...this._accountingData, costCenter1Id, costCenter2Id });
     // add focus to the last 'accounts' input
     setTimeout(() => {
-      this.el.nativeElement
-        .querySelector('.position-row:last-child .accounts-input')
-        .focus();
+      this.el.nativeElement.querySelector('.position-row:last-child .accounts-input').focus();
     });
   }
 
@@ -224,8 +203,7 @@ export class DetailsRegistrationFormComponent {
   }
 
   changeNetto(netto, index) {
-    const taxAccountId = this.formPositions.at(index).get('taxBookingAccountId')
-      .value;
+    const taxAccountId = this.formPositions.at(index).get('taxBookingAccountId').value;
     const account =
       taxAccountId &&
       this.taxAccounts &&

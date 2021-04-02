@@ -16,13 +16,9 @@ export class RefObjectNamePipe implements PipeTransform {
     return this.refObjectService.refObjects$.pipe(
       distinctUntilChanged((prev, curr) => prev.length === curr.length), // compare with distinctUntilChanged to avoid double calls
       map((refObjects) => {
-        const refObject =
-          refObjects && refObjects.find((item) => item.id === id);
+        const refObject = refObjects && refObjects.find((item) => item.id === id);
         return refObject
-          ? refObject.name ||
-              `${refObject.firstName}${
-                refObject.lastName ? ` ${refObject.lastName}` : ''
-              }`
+          ? refObject.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`
           : null;
       }),
     );

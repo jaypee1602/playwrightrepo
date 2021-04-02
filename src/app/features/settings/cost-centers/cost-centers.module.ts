@@ -7,11 +7,7 @@ import { CostCentersGridComponent } from './cost-centers-grid/cost-centers-grid.
 import { UpsertCostCenterComponent } from './upsert-cost-center/upsert-cost-center.component';
 
 @NgModule({
-  declarations: [
-    CostCentersComponent,
-    CostCentersGridComponent,
-    UpsertCostCenterComponent,
-  ],
+  declarations: [CostCentersComponent, CostCentersGridComponent, UpsertCostCenterComponent],
   imports: [SharedModule, RefObjectSelectModule, CardViewModule],
   exports: [CostCentersComponent],
 })

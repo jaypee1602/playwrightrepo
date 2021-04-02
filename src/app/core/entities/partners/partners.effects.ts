@@ -22,12 +22,8 @@ export class PartnersEffects {
       ofType(PartnersActions.UpsertPartner),
       switchMap(({ partner }) =>
         this.apiService.upsertPartner(partner).pipe(
-          map((updatedPartner) =>
-            PartnersActions.UpsertPartnerSuccess({ partner: updatedPartner }),
-          ),
-          catchError((error) =>
-            of(PartnersActions.UpsertPartnerFail({ error })),
-          ),
+          map((updatedPartner) => PartnersActions.UpsertPartnerSuccess({ partner: updatedPartner })),
+          catchError((error) => of(PartnersActions.UpsertPartnerFail({ error }))),
         ),
       ),
     ),
@@ -44,9 +40,7 @@ export class PartnersEffects {
               successMessage: 'Partner removed successfully',
             }),
           ),
-          catchError((error) =>
-            of(PartnersActions.DeletePartnerFail({ error })),
-          ),
+          catchError((error) => of(PartnersActions.DeletePartnerFail({ error }))),
         ),
       ),
     ),
@@ -54,10 +48,7 @@ export class PartnersEffects {
 
   loadCommonAccountsAfterActions$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(
-        PartnersActions.UpsertPartnerSuccess,
-        PartnersActions.DeletePartnerSuccess,
-      ),
+      ofType(PartnersActions.UpsertPartnerSuccess, PartnersActions.DeletePartnerSuccess),
       map(() => RefObjActions.loadCommonAccounts()),
     ),
   );

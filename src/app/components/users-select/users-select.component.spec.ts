@@ -9,11 +9,7 @@ import { UsersSelectComponent } from './users-select.component';
 describe('UsersSelectComponent', () => {
   const createComponent = createComponentFactory({
     component: UsersSelectComponent,
-    imports: [
-      BrowserAnimationsModule,
-      MatSelectModule,
-      MatProgressSpinnerModule,
-    ],
+    imports: [BrowserAnimationsModule, MatSelectModule, MatProgressSpinnerModule],
   });
 
   let spectator: Spectator<UsersSelectComponent>;

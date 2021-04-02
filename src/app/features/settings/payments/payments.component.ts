@@ -6,11 +6,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
 import { NotificationService, StoreService } from '@app/core/services';
-import {
-  getPaymentsAll,
-  getPaymentsIsLoading,
-  EntityActions,
-} from '@app/core/entities';
+import { getPaymentsAll, getPaymentsIsLoading, EntityActions } from '@app/core/entities';
 import { isRefObjectAdmin } from '@app/core/store/user';
 import {
   getIsLoadingBankData,
@@ -78,9 +74,7 @@ export class PaymentsComponent {
           this.snackBarRef.dismiss();
         }
       });
-    this.isLoadingRefreshConnection$ = this.store.select(
-      getIsLoadingRefreshConnection,
-    );
+    this.isLoadingRefreshConnection$ = this.store.select(getIsLoadingRefreshConnection);
     this.isUserRefObjectAdmin$ = this.store.select(isRefObjectAdmin);
     this.checkForCallbackAfterAuth();
   }
@@ -92,22 +86,17 @@ export class PaymentsComponent {
 
     const newPayments = [...payments];
     const groups = newPayments.reduce((result, curr) => {
-      result[curr.bankConnection.id] = result[curr.bankConnection.id] || [];
-      result[curr.bankConnection.id] = [
-        ...result[curr.bankConnection.id],
-        curr,
-      ];
+      // eslint-disable-next-line no-param-reassign
+      (result[curr.bankConnection.id] = result[curr.bankConnection.id] || []).push(curr);
       return result;
     }, {});
 
     // add array format
-    this.groupedBookingAccounts = Object.keys(groups).map(
-      (bankConnectionId) => ({
-        bankName: groups[bankConnectionId][0].bankConnection.bankName,
-        bankConnectionId,
-        payments: groups[bankConnectionId],
-      }),
-    );
+    this.groupedBookingAccounts = Object.keys(groups).map((bankConnectionId) => ({
+      bankName: groups[bankConnectionId][0].bankConnection.bankName,
+      bankConnectionId,
+      payments: groups[bankConnectionId],
+    }));
   }
 
   importBank(bankId) {
@@ -153,11 +142,7 @@ export class PaymentsComponent {
     this.store.dispatch(BankActions.RefreshBankConnection({ id }));
   }
 
-  onEditPayment(payment: {
-    id: number;
-    aliasName: string;
-    refObjectId: number;
-  }) {
+  onEditPayment(payment: { id: number; aliasName: string; refObjectId: number }) {
     const { id, aliasName, refObjectId } = payment;
     this.store.dispatch(
       EntityActions.PaymentsActions.UpdatePayment({

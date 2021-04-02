@@ -6,9 +6,7 @@ export const createMatching = createAction(
   props<{ informationUnitIds: number[]; transactionIds: number[] }>(),
 );
 
-export const createMatchingSuccess = createAction(
-  '[Matching API] created matching successfully',
-);
+export const createMatchingSuccess = createAction('[Matching API] created matching successfully');
 
 export const createMatchingFail = createAction(
   '[Matching API] create matching failed',
@@ -50,10 +48,7 @@ export const createPayment = createAction(
   props<{ finApiBankAccountId: number; payments: any[] }>(),
 );
 
-export const createPaymentFail = createAction(
-  '[Payments API] Create Payment Fail',
-  props<{ error: any }>(),
-);
+export const createPaymentFail = createAction('[Payments API] Create Payment Fail', props<{ error: any }>());
 
 export const getPayments = createAction('[Payments API] Get Payments');
 
@@ -62,19 +57,14 @@ export const getPaymentsSuccess = createAction(
   props<{ payments: any[] }>(),
 );
 
-export const getPaymentsFail = createAction(
-  '[Payments API] Get Payments Fail',
-  props<{ error: any }>(),
-);
+export const getPaymentsFail = createAction('[Payments API] Get Payments Fail', props<{ error: any }>());
 
 export const loadBankData = createAction(
   '[Pay InfoUnit page / Banks API] Load Bank Data',
   props<{ id: number }>(),
 );
 
-export const loadBankDataSuccess = createAction(
-  '[Pay InfoUnit page / Banks API] Load Bank Data Success',
-);
+export const loadBankDataSuccess = createAction('[Pay InfoUnit page / Banks API] Load Bank Data Success');
 
 export const loadBankDataFail = createAction(
   '[Pay InfoUnit page / Banks API] Load Bank Data Fail',

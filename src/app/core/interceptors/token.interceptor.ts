@@ -30,10 +30,7 @@ export class TokenInterceptor implements HttpInterceptor {
     private authService: AuthService,
   ) {}
 
-  intercept(
-    request: HttpRequest<any>,
-    next: HttpHandler,
-  ): Observable<HttpEvent<any>> {
+  intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     // attach token to all requests but don't inject token into external requests or the token retrieval endpoint
     if (request.url.startsWith(environment.api().baseUrl)) {
       return this.handleApiRequest(request, next);
@@ -47,10 +44,7 @@ export class TokenInterceptor implements HttpInterceptor {
    */
   handleApiRequest(request, next) {
     return this.store.pipe(
-      map(
-        () =>
-          this.authService.decodedAccessToken || this.storeService.retrieve(),
-      ),
+      map(() => this.authService.decodedAccessToken || this.storeService.retrieve()),
       first(),
       filter((token) => !!token),
       map((token) =>
@@ -72,6 +66,7 @@ export class TokenInterceptor implements HttpInterceptor {
             // do stuff with response
           }
         },
+        // eslint-disable-next-line consistent-return
         (err: any) => {
           if (err instanceof HttpErrorResponse) {
             console.error(err);

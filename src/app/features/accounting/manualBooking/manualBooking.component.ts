@@ -19,11 +19,7 @@ import {
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
 } from '@app/core/entities';
-import {
-  DateAdapter,
-  MAT_DATE_FORMATS,
-  MAT_DATE_LOCALE,
-} from '@angular/material/core';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -89,9 +85,7 @@ export class ManualBookingComponent {
     public accountService: AccountService,
     private el: ElementRef,
   ) {
-    this.accountService
-      .getTaxAccounts()
-      .then((taxAccounts) => (this.taxAccounts = [...taxAccounts]));
+    this.accountService.getTaxAccounts().then((taxAccounts) => (this.taxAccounts = [...taxAccounts]));
 
     store
       .select(getIsLoading)
@@ -123,27 +117,16 @@ export class ManualBookingComponent {
       this.selectedRefObjectId = id;
       this.getCostCenters(id);
       this.getBookingAccounts(this.selectedRefObjectId);
-      this.store.dispatch(
-        actions.getJournalEntriesByRefObject({ refObjectId: id }),
-      );
+      this.store.dispatch(actions.getJournalEntriesByRefObject({ refObjectId: id }));
       this.journalEntries$ = this.store.select(getJournalEntries);
     }
-    this.isRefObjectTypePerson =
-      refObject && refObject.nodeType === NodeTypeIds.RefPerson;
+    this.isRefObjectTypePerson = refObject && refObject.nodeType === NodeTypeIds.RefPerson;
   }
 
   getCostCenters(refObjectId) {
-    this.store.dispatch(
-      EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }),
-    );
-    this.costCenters1$ = this.store.select(
-      getCostCenters1byRefObjectId,
-      refObjectId,
-    );
-    this.costCenters2$ = this.store.select(
-      getCostCenters2byRefObjectId,
-      refObjectId,
-    );
+    this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }));
+    this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
+    this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
   }
 
   getBookingAccounts(id) {
@@ -159,22 +142,20 @@ export class ManualBookingComponent {
   handleDeleteJournalEntry(entryId) {
     this.confirmDialogService
       .afterConfirm('views.dialogues.deleteJournalEntry', () =>
-        new Promise((resolve) =>
-          this.store.dispatch(actions.deleteJournalEntry({ entryId, resolve })),
-        ).then((success) => {
-          if (success) {
-            this.checkDeletedJournalEntry(entryId);
-            this.notificationService.open(
-              'views.notifications.journalEntryDeleteSuccess',
-            );
-          } else {
-            this.notificationService.open(
-              'views.notifications.journalEntryDeleteFail',
-              'Fail',
-              'snackbar-fail',
-            );
-          }
-        }),
+        new Promise((resolve) => this.store.dispatch(actions.deleteJournalEntry({ entryId, resolve }))).then(
+          (success) => {
+            if (success) {
+              this.checkDeletedJournalEntry(entryId);
+              this.notificationService.open('views.notifications.journalEntryDeleteSuccess');
+            } else {
+              this.notificationService.open(
+                'views.notifications.journalEntryDeleteFail',
+                'Fail',
+                'snackbar-fail',
+              );
+            }
+          },
+        ),
       )
       .pipe(untilDestroyed(this))
       .subscribe(() => null);
@@ -190,10 +171,7 @@ export class ManualBookingComponent {
   }
 
   checkDeletedJournalEntry(journalEntry) {
-    if (
-      this.selectedJournalEntry &&
-      this.selectedJournalEntry.id === journalEntry
-    ) {
+    if (this.selectedJournalEntry && this.selectedJournalEntry.id === journalEntry) {
       this.selectedJournalEntry = null;
     }
   }

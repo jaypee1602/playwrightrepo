@@ -27,11 +27,7 @@ describe('CashBookDetailsComponent', () => {
       }),
     ],
     providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
-    declarations: [
-      CashBookDetailsComponent,
-      TransactionFieldsComponent,
-      CashbookTransactionsGridComponent,
-    ],
+    declarations: [CashBookDetailsComponent, TransactionFieldsComponent, CashbookTransactionsGridComponent],
   });
 
   let spectator: Spectator<CashBookDetailsComponent>;

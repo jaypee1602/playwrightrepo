@@ -1,10 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
@@ -89,10 +83,7 @@ export class PaymentsGridComponent {
     if (isEditable) {
       this._isEditable = true;
       this.displayedColumns.unshift('name');
-      this.displayedColumns.splice(
-        this.displayedColumns.indexOf('aliasName'),
-        1,
-      );
+      this.displayedColumns.splice(this.displayedColumns.indexOf('aliasName'), 1);
       this.displayedColumns.push('editAliasName', 'editColumn');
     }
   }
@@ -107,8 +98,7 @@ export class PaymentsGridComponent {
     this.dataSource = new MatTableDataSource<any>(data);
     this.dataSource.filterPredicate = (payments, filter) =>
       !!filter.refObjectId &&
-      (!filter.refObjectId.length ||
-        filter.refObjectId.includes(payments.refObjectId));
+      (!filter.refObjectId.length || filter.refObjectId.includes(payments.refObjectId));
     this.dataSource.sort = this.sort;
   }
 
@@ -116,9 +106,7 @@ export class PaymentsGridComponent {
     this.filterValues[filterName] = filterValue.map((item) => item.id);
     this.dataSource.filter = this.filterValues;
     if (filterValue && !filterValue.length) {
-      const isLength = Object.values(this.filterValues).some(
-        (item) => item && !!item.length,
-      );
+      const isLength = Object.values(this.filterValues).some((item) => item && !!item.length);
       if (!isLength) {
         this.dataSource.filter = '';
       }

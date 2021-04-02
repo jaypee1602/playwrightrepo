@@ -59,12 +59,7 @@ export class FormService {
     });
   }
 
-  private prePopulatePosition({
-    amount,
-    amountExVat,
-    title,
-    vatAmount,
-  }: LineItemList) {
+  private prePopulatePosition({ amount, amountExVat, title, vatAmount }: LineItemList) {
     let taxBookingAccountId;
 
     if (vatAmount) {
@@ -94,9 +89,7 @@ export class FormService {
       [],
     );
 
-    const positions = flattedArray.map((lineItemList) =>
-      this.prePopulatePosition(lineItemList),
-    );
+    const positions = flattedArray.map((lineItemList) => this.prePopulatePosition(lineItemList));
 
     const form = this.getBlankDetailsForm();
     const linesFormArray = form.get('positions') as FormArray;
@@ -208,11 +201,7 @@ export class FormService {
     });
   }
 
-  setAccountingData(
-    journalEntries,
-    detailsFormGroup: FormGroup,
-    schedulerMode?: boolean,
-  ) {
+  setAccountingData(journalEntries, detailsFormGroup: FormGroup, schedulerMode?: boolean) {
     const linesFormArray = detailsFormGroup.get('positions') as FormArray;
 
     linesFormArray.controls = [];
@@ -233,11 +222,8 @@ export class FormService {
         betrag: creditPositions[0].amount,
         costCenter1Id: item.costCenter1Id,
         costCenter2Id: item.costCenter2Id,
-        preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(
-          item.preliminaryVatReturnDate,
-        ),
-        taxBookingAccountId:
-          debitPositions[1] && debitPositions[1].bookingAccountId,
+        preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(item.preliminaryVatReturnDate),
+        taxBookingAccountId: debitPositions[1] && debitPositions[1].bookingAccountId,
         ust: debitPositions[1] && debitPositions[1].amount,
         currency: item.currency,
         bookingNote1: creditPositions[0].bookingNote1,
@@ -246,20 +232,14 @@ export class FormService {
         serviceDateEnd: item.serviceDateEnd,
         status: item.status,
       };
-      linesFormArray
-        .at(i)
-        .patchValue(this.utils.removeEmptyFieldsFromObject(target));
+      linesFormArray.at(i).patchValue(this.utils.removeEmptyFieldsFromObject(target));
 
       this.checkJournalEntryStatus(linesFormArray, item, i);
       this.checkUstAmountState(linesFormArray, item, i);
     });
   }
 
-  getAccountingData(
-    form,
-    partner = null,
-    sourceType: JournalEntrySourceType = null,
-  ) {
+  getAccountingData(form, partner = null, sourceType: JournalEntrySourceType = null) {
     const { positions } = form;
     if (!positions) {
       return [];
@@ -298,9 +278,7 @@ export class FormService {
         documentDate: this.formatDate(documentDate),
         serviceDateStart: this.formatDate(item.serviceDateStart),
         serviceDateEnd: this.formatDate(item.serviceDateEnd),
-        preliminaryVatReturnDate: this.getPreliminaryVatReturnDate(
-          item.preliminaryVatReturnDate,
-        ),
+        preliminaryVatReturnDate: this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate),
         costCenter1Id: item.costCenter1Id,
         costCenter2Id: item.costCenter2Id,
         debitPositions,
@@ -357,9 +335,7 @@ export class FormService {
       id,
       currency,
       documentDate,
-      preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(
-        preliminaryVatReturnDate,
-      ),
+      preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(preliminaryVatReturnDate),
       serviceDateStart,
       serviceDateEnd,
       costCenter1Id,
@@ -429,9 +405,7 @@ export class FormService {
       documentDate: this.formatDate(documentDate),
       serviceDateStart: this.formatDate(serviceDateStart),
       serviceDateEnd: this.formatDate(serviceDateEnd),
-      preliminaryVatReturnDate: this.getPreliminaryVatReturnDate(
-        preliminaryVatReturnDate,
-      ),
+      preliminaryVatReturnDate: this.getPreliminaryVatReturnDate(preliminaryVatReturnDate),
       costCenter1Id,
       costCenter2Id,
       currency,
@@ -526,10 +500,7 @@ export class FormService {
       // filter duplicates and items without IBAN, replaced spaces
       const filteredConnections = bankConnectionsForm.value.filter(
         (obj, pos, arr) =>
-          obj.iban &&
-          arr
-            .map((mapObj) => mapObj.iban.replace(/\s/g, ''))
-            .indexOf(obj.iban) === pos,
+          obj.iban && arr.map((mapObj) => mapObj.iban.replace(/\s/g, '')).indexOf(obj.iban) === pos,
       );
       // Set preferred value
       partner.bankConnections = filteredConnections;
@@ -546,11 +517,7 @@ export class FormService {
     return partner;
   }
 
-  changeManualBookingTaxRate(
-    taxBookingAccountId,
-    taxAccounts,
-    bookingFormGroup,
-  ) {
+  changeManualBookingTaxRate(taxBookingAccountId, taxAccounts, bookingFormGroup) {
     const account =
       taxAccounts &&
       taxAccounts.length &&
@@ -563,13 +530,8 @@ export class FormService {
     }
   }
 
-  changeManualBookingNetto(
-    netto: number,
-    taxAccounts,
-    bookingFormGroup: FormGroup,
-  ) {
-    const taxBookingAccountId = bookingFormGroup.get('taxBookingAccountId')
-      .value;
+  changeManualBookingNetto(netto: number, taxAccounts, bookingFormGroup: FormGroup) {
+    const taxBookingAccountId = bookingFormGroup.get('taxBookingAccountId').value;
     const account =
       taxAccounts &&
       taxAccounts.length &&
@@ -584,10 +546,7 @@ export class FormService {
     bookingFormGroup.get('ustAmount').patchValue(ustAmount);
   }
 
-  checkManualBookingUstAmountState(
-    taxBookingAccountId: number,
-    bookingFormGroup: FormGroup,
-  ) {
+  checkManualBookingUstAmountState(taxBookingAccountId: number, bookingFormGroup: FormGroup) {
     if (taxBookingAccountId) {
       bookingFormGroup.controls.ustAmount.enable();
     } else {

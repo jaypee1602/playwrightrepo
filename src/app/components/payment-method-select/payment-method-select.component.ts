@@ -1,11 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import {
-  PaymentAccount,
-  PaymentAccountObj,
-  AccountType,
-  PaymentAccountStatus,
-} from '@app/core/models';
+import { PaymentAccount, PaymentAccountObj, AccountType, PaymentAccountStatus } from '@app/core/models';
 
 @Component({
   selector: 'do-payment-method-select',
@@ -38,11 +33,7 @@ export class PaymentMethodSelectComponent {
     }
     const action = disabled ? 'disable' : 'enable';
     // setTimeout is used, because the validation of reactive forms occurs synchronously
-    setTimeout(
-      () =>
-        this._formGroup && this._formGroup.controls.paymentAccount[action](),
-      10,
-    );
+    setTimeout(() => this._formGroup && this._formGroup.controls.paymentAccount[action](), 10);
   }
 
   @Input() set formGroup(formGroup: FormGroup) {
@@ -69,12 +60,7 @@ export class PaymentMethodSelectComponent {
       this.originalPaymentAccounts = payments;
     }
     this._paymentAccounts = this.originalPaymentAccounts;
-    if (
-      this._selectedValue &&
-      this._selectedValue.id &&
-      this._paymentAccounts.length &&
-      this._formGroup
-    ) {
+    if (this._selectedValue && this._selectedValue.id && this._paymentAccounts.length && this._formGroup) {
       this.setPaymentMethod(this._selectedValue);
     }
 
@@ -107,13 +93,9 @@ export class PaymentMethodSelectComponent {
       (item) => item.accountType === AccountType.CASH_BOOK,
     );
     if (selectedValue && selectedValue.type === AccountType.BANK_ACCOUNT) {
-      paymentAccount = bankAccounts.find(
-        (account) => account.id === selectedValue.id,
-      );
+      paymentAccount = bankAccounts.find((account) => account.id === selectedValue.id);
     } else if (selectedValue && selectedValue.type === AccountType.CASH_BOOK) {
-      paymentAccount = cashBookAccounts.find(
-        (account) => account.id === selectedValue.id,
-      );
+      paymentAccount = cashBookAccounts.find((account) => account.id === selectedValue.id);
     } else {
       paymentAccount = null;
     }

@@ -1,10 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { FloatLabelType } from '@angular/material/form-field';
@@ -88,19 +82,13 @@ export class CategoriesSelectComponent {
 
   getSelectedCategory(categoryName) {
     if (this.multiple) {
-      return this.categories.filter(
-        (item) => categoryName.indexOf(item.name) !== -1,
-      );
+      return this.categories.filter((item) => categoryName.indexOf(item.name) !== -1);
     }
     return this.categories.find((category) => category.name === categoryName);
   }
 
   getSubCategories(selectedCategory) {
-    if (
-      selectedCategory &&
-      selectedCategory.subCategories &&
-      selectedCategory.subCategories.length
-    ) {
+    if (selectedCategory && selectedCategory.subCategories && selectedCategory.subCategories.length) {
       this.subCategories = selectedCategory.subCategories;
       this.setSubCategoryState('enable');
     } else {

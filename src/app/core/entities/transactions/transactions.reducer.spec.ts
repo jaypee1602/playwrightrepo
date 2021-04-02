@@ -1,13 +1,9 @@
-import {
-  Transaction,
-  generateMockTransactions,
-  Paging,
-} from '@app/core/models';
+import { Transaction, generateMockTransactions, Paging } from '@app/core/models';
 import { TransactionsReducer, initialState } from './transactions.reducer';
 import { TransactionsActions } from './transactions.actions';
 
 describe('Transactions Reducer', () => {
-  const paymentId = 1;
+  const bankAccountIds = [1];
   const transactions: Transaction[] = generateMockTransactions();
   const paging: Paging = {
     currentPageNumber: 1,
@@ -30,7 +26,7 @@ describe('Transactions Reducer', () => {
   describe('[Transactions API] Load Transactions', () => {
     it('should toggle isLoading in state', () => {
       const action = TransactionsActions.TransactionsLoad({
-        paymentId,
+        bankAccountIds,
         page: null,
         size: null,
       });

@@ -1,11 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { tap, mergeMap, distinctUntilChanged } from 'rxjs/operators';
-import {
-  EntityActions,
-  getPaymentsAll,
-  getRefObjectsAll,
-} from '@app/core/entities/';
+import { EntityActions, getPaymentsAll, getRefObjectsAll } from '@app/core/entities/';
 import { TasksNotificationsService } from '@app/core/services';
 import { Store, select } from '@ngrx/store';
 import { State } from '@app/core/store';
@@ -23,9 +19,7 @@ export class TasksNotificationsEffects {
           this.store.pipe(
             select(getPaymentsAll),
             distinctUntilChanged((prev, curr) => prev.length === curr.length), // compare with distinctUntilChanged to avoid double calls
-            tap((payments) =>
-              this.tasksNotificationsService.checkRefObjectsAssigning(payments),
-            ),
+            tap((payments) => this.tasksNotificationsService.checkRefObjectsAssigning(payments)),
           ),
         ),
       ),
@@ -40,9 +34,7 @@ export class TasksNotificationsEffects {
           this.store.pipe(
             select(getRefObjectsAll),
             distinctUntilChanged((prev, curr) => prev.length === curr.length), // compare with distinctUntilChanged to avoid double calls
-            tap((refObjects) =>
-              this.tasksNotificationsService.checkRefObjectsFields(refObjects),
-            ),
+            tap((refObjects) => this.tasksNotificationsService.checkRefObjectsFields(refObjects)),
           ),
         ),
       ),
