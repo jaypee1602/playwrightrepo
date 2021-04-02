@@ -22,8 +22,8 @@
     <div class="journals-group">
       <div *ngFor="let group of groupedJournalEntries">
         <do-booking-review-grid
-          [journalEntries]="group"
           [infoUnits]="infoUnits"
+          [groupData]="group"
           [filter]="filterValues"
           (onSelectForPreview)="onSelectForPreview($event)"
           (onSelectForUpdate)="onSelectForUpdate($event)"
