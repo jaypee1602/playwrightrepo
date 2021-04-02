@@ -1,11 +1,4 @@
-import {
-  AfterViewInit,
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
@@ -21,17 +14,10 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   templateUrl: './transactions-grid.component.html',
   styleUrls: ['./transactions-grid.component.scss'],
 })
-export class TransactionsGridComponent implements AfterViewInit {
+export class TransactionsGridComponent {
   dataSource: any;
 
-  displayedColumns = [
-    'name',
-    'purpose',
-    'bankAccountName',
-    'valueDate',
-    'amount',
-    'assign',
-  ];
+  displayedColumns = ['name', 'purpose', 'bankAccountName', 'valueDate', 'amount', 'assign'];
 
   selection = new SelectionModel<any>(true, []);
 
@@ -73,9 +59,7 @@ export class TransactionsGridComponent implements AfterViewInit {
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   @Input() set transactions(transactions) {
-    if (transactions && transactions.length) {
-      this.initTable(transactions);
-    }
+    this.initTable(transactions || []);
   }
 
   @Input() set paging(paging: Paging) {
@@ -93,9 +77,7 @@ export class TransactionsGridComponent implements AfterViewInit {
 
   @Input() set clearSelection(clearSelection: Subject<any>) {
     if (clearSelection) {
-      clearSelection
-        .pipe(untilDestroyed(this))
-        .subscribe(() => this.selection.clear());
+      clearSelection.pipe(untilDestroyed(this)).subscribe(() => this.selection.clear());
     }
   }
 
@@ -104,12 +86,6 @@ export class TransactionsGridComponent implements AfterViewInit {
   @Output() onSelectTransactions = new EventEmitter<any>();
 
   constructor(private utilsService: UtilsService) {}
-
-  ngAfterViewInit() {
-    if (this.dataSource) {
-      this.dataSource.paginator = this.paginator;
-    }
-  }
 
   initTable(transactions) {
     this.dataSource = new MatTableDataSource<any>(transactions);
@@ -179,8 +155,6 @@ export class TransactionsGridComponent implements AfterViewInit {
     if (!row) {
       return `${this.isAllSelected() ? 'select' : 'deselect'} all`;
     }
-    return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${
-      row.position + 1
-    }`;
+    return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${row.position + 1}`;
   }
 }

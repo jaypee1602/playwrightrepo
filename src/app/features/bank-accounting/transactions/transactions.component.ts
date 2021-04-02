@@ -9,12 +9,7 @@ import {
   getBankAccountIds,
   getTransactionsAll,
 } from '@app/core/entities';
-import {
-  Paging,
-  PaymentAccountObj,
-  Transaction,
-  PaymentAccountType,
-} from '@app/core/models';
+import { Paging, PaymentAccountObj, Transaction, PaymentAccountType, RefObject } from '@app/core/models';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -31,7 +26,7 @@ export class TransactionsComponent {
 
   paymentId: number;
 
-  refObjectId: number;
+  refObject: RefObject;
 
   bankAccountIds: number[] = [];
 
@@ -42,6 +37,10 @@ export class TransactionsComponent {
   paramBankAccountId: number;
 
   isLoading$: Observable<boolean>;
+
+  pageIndex: number;
+
+  pageSize: number;
 
   @Input() isSelection: boolean;
 
@@ -78,12 +77,11 @@ export class TransactionsComponent {
   onSelectPaymentAccount(payment) {
     if (payment) {
       this.loadTransactions([payment.id]);
-      if (this.refObjectId) {
-        this.selectedRefObjectId =
-          this.selectedRefObjectId === null ? '' : null;
-        this.refObjectId = null;
+      if (this.refObject) {
+        this.selectedRefObjectId = this.selectedRefObjectId === null ? '' : null;
+        this.refObject = null;
       }
-    } else if (this.paymentId && !this.refObjectId) {
+    } else if (this.paymentId && !this.refObject) {
       this.loadTransactions(this.bankAccountIds);
     }
     this.paymentId = payment?.id;
@@ -93,21 +91,32 @@ export class TransactionsComponent {
     if (refObject) {
       this.loadTransactions(refObject?.bankAccountIds);
       if (this.paymentId) {
-        this.selectedPaymentValue =
-          this.selectedPaymentValue === null ? '' : null;
+        this.selectedPaymentValue = this.selectedPaymentValue === null ? '' : null;
         this.paymentId = null;
       }
-    } else if (this.refObjectId && !this.paymentId) {
+    } else if (this.refObject && !this.paymentId) {
       this.loadTransactions(this.bankAccountIds);
     }
-    this.refObjectId = refObject?.id;
+    this.refObject = refObject;
   }
 
   onPaginate({ page, size }) {
-    this.loadTransactions(this.bankAccountIds, page, size);
+    this.pageIndex = page;
+    this.pageSize = size;
+    let bankAccountIds;
+    if (this.paymentId) {
+      bankAccountIds = [this.paymentId];
+    } else if (this.refObject) {
+      bankAccountIds = this.refObject.bankAccountIds;
+    } else {
+      bankAccountIds = this.bankAccountIds;
+    }
+    this.loadTransactions(bankAccountIds);
   }
 
-  loadTransactions(bankAccountIds, page = 0, size = 20) {
+  loadTransactions(bankAccountIds) {
+    const page = this.pageIndex || 0;
+    const size = this.pageSize || 20;
     this.store.dispatch(
       EntityActions.TransactionsActions.TransactionsLoad({
         bankAccountIds,

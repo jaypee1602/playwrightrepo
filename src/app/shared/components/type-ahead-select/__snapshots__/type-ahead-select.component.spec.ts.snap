@@ -66,6 +66,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
               style="width: 20px; height: 20px;"
             >
               <svg
+                aria-hidden="true"
                 focusable="false"
                 ng-reflect-ng-switch="true"
                 preserveAspectRatio="xMidYMid meet"

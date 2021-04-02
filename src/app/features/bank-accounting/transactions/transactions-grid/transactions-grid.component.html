@@ -82,5 +82,10 @@
 <div class="empty-table-msg" *ngIf="!dataSource?.filteredData.length">
   <span translate>labels.noRecords</span>
 </div>
-<mat-paginator [pageSizeOptions]="pageSizeOptions" [pageSize]="pageSize"
-               (page)="pageEvent = onPaginationChange($event)" class="mat-paginator-sticky"></mat-paginator>
+<mat-paginator
+  [pageIndex]="pageIndex"
+  [pageSize]="pageSize"
+  [pageSizeOptions]="pageSizeOptions"
+  (page)="pageEvent = onPaginationChange($event)"
+  class="mat-paginator-sticky">
+</mat-paginator>
