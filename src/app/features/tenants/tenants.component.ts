@@ -22,11 +22,13 @@ export class TenantsComponent {
   routesList = routesList;
 
   constructor(private tenantsService: TenantsService, private readonly store: Store<State>) {
-    tenantsService.tenantList$
-      .pipe(untilDestroyed(this))
-      .subscribe((tenantList) => (this.tenantList = tenantList));
-    this.selectedTenant = tenantsService.getTenant();
-    this.showNavigation = !!this.selectedTenant;
+    tenantsService.tenantList$.pipe(untilDestroyed(this)).subscribe((tenantList) => {
+      this.tenantList = tenantList;
+    });
+    tenantsService.hasTenant$.pipe(untilDestroyed(this)).subscribe((hasTenant) => {
+      this.selectedTenant = hasTenant && tenantsService.getTenant();
+      this.showNavigation = hasTenant;
+    });
   }
 
   onSelectTenant(tenant) {
