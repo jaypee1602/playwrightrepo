@@ -184,12 +184,11 @@ export class InfoUnitFormComponent implements OnInit {
   detailsRegistrationProceedBtn: MatButton;
 
   private handleFormsChanges = debounce(() => {
-    this.formChanged = this.isMultipleForm ? false : this.wasSomeFormsDataChanged();
     this.form100IsChanged = this.wasFormDataChanged(0);
-    this.form150IsChanged =
-      this.wasFormDataChanged(1) && (this.formGroup150.touched || this.formGroup150.dirty);
+    this.form150IsChanged = this.wasFormDataChanged(1) && !this.formGroup150.pristine;
     this.form200IsChanged = this.wasFormDataChanged(2) && !this.formGroup200.pristine;
     this.formDetailsDatesIsChanged = this.wasFormDataChanged(3);
+    this.formChanged = this.isMultipleForm ? false : this.wasSomeFormsDataChanged();
     this.isChanged.emit(this.formChanged);
   }, 10);
 
@@ -328,10 +327,10 @@ export class InfoUnitFormComponent implements OnInit {
 
   private wasSomeFormsDataChanged() {
     const someWasTouched = [
-      this.formGroup100.touched,
-      this.formGroup150.touched,
+      !this.formGroup100.pristine,
+      !this.formGroup150.pristine,
       !this.formGroup200.pristine,
-      this.formGroupDetailsDates.touched,
+      !this.formGroupDetailsDates.pristine,
     ].some((val) => val);
     return this.previousFormsValueByForm.every((val) => val === null)
       ? false
