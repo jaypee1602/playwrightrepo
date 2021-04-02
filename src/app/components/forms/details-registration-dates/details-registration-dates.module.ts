@@ -7,12 +7,7 @@ import { DetailsRegistrationDatesComponent } from './details-registration-dates.
 
 @NgModule({
   declarations: [DetailsRegistrationDatesComponent],
-  imports: [
-    CostCentersSelectModule,
-    NumberInputModule,
-    MonthSelectModule,
-    SharedModule,
-  ],
+  imports: [CostCentersSelectModule, NumberInputModule, MonthSelectModule, SharedModule],
   exports: [DetailsRegistrationDatesComponent],
 })
 export class DetailsRegistrationDatesModule {}

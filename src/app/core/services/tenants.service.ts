@@ -27,6 +27,7 @@ export class TenantsService {
 
     console.log('tenantList', tenantList);
 
+    // eslint-disable-next-line consistent-return
     return new Promise((resolveFn, rejectFn) => {
       if (tenantList && tenantList.length > 1) {
         console.log(1);

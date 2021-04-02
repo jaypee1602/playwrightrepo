@@ -33,19 +33,14 @@ const accountingReducer = createReducer(
     errorMessage: error,
     isCreating: false,
   })),
-  on(
-    actions.getJournalEntriesByRefObjectSuccess,
-    (state, { journalEntries }) => ({
-      ...state,
-      journalEntries,
-      isLoading: false,
-    }),
-  ),
+  on(actions.getJournalEntriesByRefObjectSuccess, (state, { journalEntries }) => ({
+    ...state,
+    journalEntries,
+    isLoading: false,
+  })),
   on(actions.deleteJournalEntrySuccess, (state, { entryId }) => ({
     ...state,
-    journalEntries: state.journalEntries.filter(
-      (entry) => entry.id !== entryId,
-    ),
+    journalEntries: state.journalEntries.filter((entry) => entry.id !== entryId),
     isLoading: false,
   })),
   on(actions.getJournalEntriesByRefObjectError, (state, { error }) => ({

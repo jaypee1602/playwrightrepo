@@ -20,11 +20,7 @@ describe('CashBooksComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [
-        CashBooksComponent,
-        CashBookFieldsComponent,
-        CashBooksGridComponent,
-      ],
+      declarations: [CashBooksComponent, CashBookFieldsComponent, CashBooksGridComponent],
       imports: [
         SharedTestModule.forRoot(),
         RouterModule.forRoot([]),

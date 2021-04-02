@@ -1,10 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { Subject } from 'rxjs';
 import { User } from '@app/core/models';
 import { STATUSES_LIST, FilterSelectNames } from '@app/constants';
@@ -37,9 +31,7 @@ export class StatusSelectComponent {
   @Output() onSelectStatuses = new EventEmitter<User>();
 
   selectStatuses(ids) {
-    const statuses = ids.map((id) =>
-      this.statuses.find((item) => item.id === id),
-    );
+    const statuses = ids.map((id) => this.statuses.find((item) => item.id === id));
     this.onSelectStatuses.emit(statuses);
   }
 }

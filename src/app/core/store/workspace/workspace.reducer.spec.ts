@@ -1,10 +1,6 @@
 import { Workspace, generateMockWorkspace } from '@app/core/models';
 import { reducer, initialState } from './workspace.reducer';
-import {
-  loadWorkspace,
-  loadWorkspaceSuccess,
-  loadWorkspaceFail,
-} from './workspace.actions';
+import { loadWorkspace, loadWorkspaceSuccess, loadWorkspaceFail } from './workspace.actions';
 
 describe('Workspace Reducer', () => {
   const workspace: Workspace = generateMockWorkspace();

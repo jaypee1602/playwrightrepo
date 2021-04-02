@@ -32,9 +32,7 @@ export class BankAccountPaymentsGridComponent {
       return;
     }
     this.dataSource.filter =
-      filterValue && (filterValue.paymentId || filterValue.refObjectId)
-        ? filterValue
-        : '';
+      filterValue && (filterValue.paymentId || filterValue.refObjectId) ? filterValue : '';
   }
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
@@ -42,10 +40,8 @@ export class BankAccountPaymentsGridComponent {
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
     this.dataSource.filterPredicate = (payment, filter) =>
-      (payment.finApiBankAccount.id &&
-        payment.finApiBankAccount.id === filter.paymentId) ||
-      (payment.finApiBankAccount.refObjectId &&
-        payment.finApiBankAccount.refObjectId === filter.refObjectId);
+      (payment.finApiBankAccount.id && payment.finApiBankAccount.id === filter.paymentId) ||
+      (payment.finApiBankAccount.refObjectId && payment.finApiBankAccount.refObjectId === filter.refObjectId);
     this.dataSource.sort = this.sort;
   }
 }

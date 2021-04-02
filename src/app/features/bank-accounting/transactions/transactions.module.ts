@@ -8,17 +8,8 @@ import { TransactionsComponent } from './transactions.component';
 import { TransactionsContainer } from './transactions.container';
 
 @NgModule({
-  declarations: [
-    TransactionsContainer,
-    TransactionsComponent,
-    TransactionsGridComponent,
-  ],
-  imports: [
-    SharedModule,
-    PaymentMethodSelectModule,
-    CashBookDetailsModule,
-    RefObjectSelectModule,
-  ],
+  declarations: [TransactionsContainer, TransactionsComponent, TransactionsGridComponent],
+  imports: [SharedModule, PaymentMethodSelectModule, CashBookDetailsModule, RefObjectSelectModule],
   exports: [TransactionsComponent, TransactionsGridComponent],
 })
 export class TransactionsModule {}

@@ -7,12 +7,7 @@ import { DetailsRegistrationFormComponent } from './details-registration-form.co
 
 @NgModule({
   declarations: [DetailsRegistrationFormComponent],
-  imports: [
-    SharedModule,
-    CostCentersSelectModule,
-    NumberInputModule,
-    MonthSelectModule,
-  ],
+  imports: [SharedModule, CostCentersSelectModule, NumberInputModule, MonthSelectModule],
   exports: [DetailsRegistrationFormComponent],
 })
 export class DetailsRegistrationFormModule {}

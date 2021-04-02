@@ -3,12 +3,7 @@ import { Dictionary } from '@ngrx/entity';
 import { take } from 'rxjs/operators';
 import { MatTableDataSource } from '@angular/material/table';
 import { UserService } from '@app/core/services/user.service';
-import {
-  DateTypes,
-  JournalEntryStatus,
-  JournalEntry,
-  JournalEntrySourceType,
-} from '@app/core/models';
+import { DateTypes, JournalEntryStatus, JournalEntry, JournalEntrySourceType } from '@app/core/models';
 
 @Component({
   selector: 'do-journal-entries-grid',
@@ -34,9 +29,7 @@ export class JournalEntriesGridComponent {
 
   @Input() set journalEntries(journalEntries: JournalEntry[]) {
     if (journalEntries) {
-      const creatorIds = journalEntries.map(
-        (entry) => entry && entry.createdBy,
-      );
+      const creatorIds = journalEntries.map((entry) => entry && entry.createdBy);
       this.userService
         .getUsersEmailsArrayAsObservable(creatorIds)
         .pipe(take(1))
@@ -81,10 +74,7 @@ export class JournalEntriesGridComponent {
       return;
     }
     this.dataSource.filter =
-      filterValue &&
-      (filterValue.fromDate || filterValue.toDate || filterValue.statusId)
-        ? filterValue
-        : '';
+      filterValue && (filterValue.fromDate || filterValue.toDate || filterValue.statusId) ? filterValue : '';
   }
 
   @Output() onDeleteJournalEntry = new EventEmitter<number>();

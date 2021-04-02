@@ -7,9 +7,7 @@ export interface CostCentersState extends EntityState<CostCenter> {
   isLoading: boolean;
 }
 
-export const adapter: EntityAdapter<CostCenter> = createEntityAdapter<CostCenter>(
-  {},
-);
+export const adapter: EntityAdapter<CostCenter> = createEntityAdapter<CostCenter>({});
 
 export const initialState: CostCentersState = adapter.getInitialState({
   isLoading: false,
@@ -22,10 +20,10 @@ const reducer = createReducer(
     isLoading: true,
   })),
   on(CostCentersActions.CostCentersLoadSuccess, (state, { costCentersData }) =>
-    adapter.upsertMany(
-      [...costCentersData.costCenters1, ...costCentersData.costCenters2],
-      { ...state, isLoading: false },
-    ),
+    adapter.upsertMany([...costCentersData.costCenters1, ...costCentersData.costCenters2], {
+      ...state,
+      isLoading: false,
+    }),
   ),
   on(CostCentersActions.CostCentersLoadFail, (state) => ({
     ...state,

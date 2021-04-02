@@ -3,16 +3,9 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { ApiService } from '@app/core/services';
-import {
-  generateMockWorkspace,
-  Workspace,
-} from '@app/core/models/workspace.model';
+import { generateMockWorkspace, Workspace } from '@app/core/models/workspace.model';
 import { WorkspaceEffects } from './workspace.effects';
-import {
-  loadWorkspace,
-  loadWorkspaceSuccess,
-  loadWorkspaceFail,
-} from './workspace.actions';
+import { loadWorkspace, loadWorkspaceSuccess, loadWorkspaceFail } from './workspace.actions';
 
 describe('WorkspaceEffects', () => {
   let apiService: ApiService;

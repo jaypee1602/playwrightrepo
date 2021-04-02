@@ -20,11 +20,7 @@ describe('ManualBookingComponent', () => {
   beforeEach(
     waitForAsync(() => {
       TestBed.configureTestingModule({
-        declarations: [
-          ManualBookingComponent,
-          JournalEntriesGridComponent,
-          PositionsGridComponent,
-        ],
+        declarations: [ManualBookingComponent, JournalEntriesGridComponent, PositionsGridComponent],
         imports: [
           SharedTestModule.forRoot(),
           NoopAnimationsModule,

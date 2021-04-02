@@ -29,36 +29,29 @@ export class InfoUnitForwardContainer {
     });
 
     // Used nesting subscription for handling next action after error request
-    dialogRef.componentInstance.onSaveClick.subscribe(
-      ({ commentText, processingUserIds }) => {
-        // status should be included on saving (backend need)
-        this.infoUnitService
-          .save({
-            id: this.infoUnit.id,
-            processingUserIds,
-            status: this.infoUnit.status,
-          })
-          .subscribe(
-            () => {
-              if (commentText) {
-                this.store.dispatch(
-                  UnifiedProcessViewActions.infoUnitCommentAdd({
-                    infoUnitId: this.infoUnit.id,
-                    commentText,
-                  }),
-                );
-              }
-              dialogRef.componentInstance.onSaveClick.unsubscribe();
-              return dialogRef.close();
-            },
-            (error) =>
-              this.notificationService.open(
-                error.message || error,
-                'Fail',
-                'snackbar-fail',
-              ),
-          );
-      },
-    );
+    dialogRef.componentInstance.onSaveClick.subscribe(({ commentText, processingUserIds }) => {
+      // status should be included on saving (backend need)
+      this.infoUnitService
+        .save({
+          id: this.infoUnit.id,
+          processingUserIds,
+          status: this.infoUnit.status,
+        })
+        .subscribe(
+          () => {
+            if (commentText) {
+              this.store.dispatch(
+                UnifiedProcessViewActions.infoUnitCommentAdd({
+                  infoUnitId: this.infoUnit.id,
+                  commentText,
+                }),
+              );
+            }
+            dialogRef.componentInstance.onSaveClick.unsubscribe();
+            return dialogRef.close();
+          },
+          (error) => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail'),
+        );
+    });
   }
 }

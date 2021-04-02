@@ -7,12 +7,7 @@ import { PayInfoUnitComponent } from './pay-info-unit.component';
 
 @NgModule({
   declarations: [PayInfoUnitComponent],
-  imports: [
-    SharedModule,
-    InfoUnitGridModule,
-    PaymentsModule,
-    RefObjectSelectModule,
-  ],
+  imports: [SharedModule, InfoUnitGridModule, PaymentsModule, RefObjectSelectModule],
   exports: [PayInfoUnitComponent],
 })
 export class PayInfoUnitModule {}

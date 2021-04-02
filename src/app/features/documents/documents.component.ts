@@ -14,11 +14,7 @@ import {
 } from '@app/core/entities';
 import { DocumentDialogComponent } from '@app/components/document-dialog/document-dialog.component';
 import { SummaryDialogComponent } from '@app/features/documents/summary-dialog/summary-dialog.component';
-import {
-  AccountService,
-  InfoUnitService,
-  PartnerService,
-} from '@app/core/services';
+import { AccountService, InfoUnitService, PartnerService } from '@app/core/services';
 import { Category, InformationUnit } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { getJournalEntries } from './documents.selectors';
@@ -41,9 +37,7 @@ export class DocumentsComponent implements OnInit {
 
   selectedCategory: Category;
 
-  allCatName = this.translateService.instant(
-    'categoriesLabels.ALL_CATEGORIES_NAME',
-  );
+  allCatName = this.translateService.instant('categoriesLabels.ALL_CATEGORIES_NAME');
 
   constructor(
     private store: Store<State>,
@@ -87,9 +81,7 @@ export class DocumentsComponent implements OnInit {
 
   getInfoUnitsCount(infoUnits) {
     if (infoUnits.length) {
-      const categories = infoUnits
-        .map((item) => item.category)
-        .filter((item) => !!item);
+      const categories = infoUnits.map((item) => item.category).filter((item) => !!item);
       const counts = {};
       for (let i = 0; i < categories.length; i += 1) {
         counts[categories[i]] = 1 + (counts[categories[i]] || 0);
@@ -112,15 +104,12 @@ export class DocumentsComponent implements OnInit {
     this.filteredInfoUnits =
       category.name === this.allCatName
         ? this.informationUnits
-        : this.informationUnits.filter(
-            (item) => item.category === category.name,
-          );
+        : this.informationUnits.filter((item) => item.category === category.name);
   }
 
   onPreviewDocument(infoUnit) {
     const previewFileUrl =
-      infoUnit.fileData &&
-      this.infoUnitService.getFileDataStreamUrl(infoUnit.fileData.id);
+      infoUnit.fileData && this.infoUnitService.getFileDataStreamUrl(infoUnit.fileData.id);
     this.dialog.open(DocumentDialogComponent, {
       width: '900px',
       height: '90vh',
@@ -130,14 +119,7 @@ export class DocumentsComponent implements OnInit {
   }
 
   onDisplaySummary(infoUnit) {
-    const {
-      id,
-      refObjectId,
-      costCenter1Id,
-      costCenter2Id,
-      partnerId,
-      accounting,
-    } = infoUnit;
+    const { id, refObjectId, costCenter1Id, costCenter2Id, partnerId, accounting } = infoUnit;
     if (costCenter1Id || costCenter2Id) {
       this.store.dispatch(
         EntityActions.CostCentersActions.CostCentersLoad({
@@ -158,20 +140,12 @@ export class DocumentsComponent implements OnInit {
       data: {
         infoUnit,
         costCenters1$:
-          refObjectId && costCenter1Id
-            ? this.store.select(getCostCenters1byRefObjectId, refObjectId)
-            : null,
+          refObjectId && costCenter1Id ? this.store.select(getCostCenters1byRefObjectId, refObjectId) : null,
         costCenters2$:
-          refObjectId && costCenter2Id
-            ? this.store.select(getCostCenters2byRefObjectId, refObjectId)
-            : null,
-        partner: partnerId
-          ? this.partnerService.getPartnerByID(partnerId)
-          : null,
+          refObjectId && costCenter2Id ? this.store.select(getCostCenters2byRefObjectId, refObjectId) : null,
+        partner: partnerId ? this.partnerService.getPartnerByID(partnerId) : null,
         journalEntries$:
-          refObjectId && accounting.bookingIds.length
-            ? this.store.select(getJournalEntries)
-            : null,
+          refObjectId && accounting.bookingIds.length ? this.store.select(getJournalEntries) : null,
       },
     });
   }

@@ -5,15 +5,8 @@ import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { PaymentsEffects } from '@app/core/entities/payments/payments.effects';
 import { ApiService } from '@app/core/services';
-import {
-  PaymentAccount,
-  generateMockPaymentAccounts,
-} from '@app/core/models/paymentAccount.model';
-import {
-  PaymentsLoad,
-  PaymentsLoadSuccess,
-  PaymentsLoadFail,
-} from './payments.actions';
+import { PaymentAccount, generateMockPaymentAccounts } from '@app/core/models/paymentAccount.model';
+import { PaymentsLoad, PaymentsLoadSuccess, PaymentsLoadFail } from './payments.actions';
 
 describe('PaymentsEffects', () => {
   let apiService: ApiService;

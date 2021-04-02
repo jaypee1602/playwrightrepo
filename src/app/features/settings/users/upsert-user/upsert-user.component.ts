@@ -38,8 +38,7 @@ export class UpsertUserComponent {
     this._user = user;
     if (user) {
       this.formGroup.patchValue(user);
-      this.filteredUsers =
-        this._users && this._users.filter((item) => item.id !== this._user.id);
+      this.filteredUsers = this._users && this._users.filter((item) => item.id !== this._user.id);
     }
   }
 
@@ -54,11 +53,7 @@ export class UpsertUserComponent {
 
   @Output() onResetForm = new EventEmitter();
 
-  constructor(
-    private fb: FormBuilder,
-    private store: Store<State>,
-    private apiService: ApiService,
-  ) {
+  constructor(private fb: FormBuilder, private store: Store<State>, private apiService: ApiService) {
     this.formGroup = this.fb.group({
       id: [''],
       firstName: ['', Validators.required],
@@ -69,15 +64,9 @@ export class UpsertUserComponent {
 
     combineLatest([
       this.formGroup.get('firstName').valueChanges,
-      this.formGroup
-        .get('id')
-        .valueChanges.pipe(startWith(this.formGroup.get('id').value as number)),
+      this.formGroup.get('id').valueChanges.pipe(startWith(this.formGroup.get('id').value as number)),
     ])
-      .pipe(
-        switchMap(([firstName, id]) =>
-          this.store.select(getUsersNameExists, { firstName, id }),
-        ),
-      )
+      .pipe(switchMap(([firstName, id]) => this.store.select(getUsersNameExists, { firstName, id })))
       .pipe(untilDestroyed(this))
       .subscribe((result) => (this.isNameExist = result));
   }

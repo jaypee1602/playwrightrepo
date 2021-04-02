@@ -17,11 +17,7 @@ describe('CategoriesSelectContainer', () => {
     waitForAsync(() => {
       TestBed.configureTestingModule({
         declarations: [CategoriesSelectContainer, CategoriesSelectComponent],
-        imports: [
-          BrowserAnimationsModule,
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-        ],
+        imports: [BrowserAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
         providers: [
           provideMockStore({
             selectors: [{ selector: getCategoriesAll, value: [] }],

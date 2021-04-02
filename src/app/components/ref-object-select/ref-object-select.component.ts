@@ -1,12 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  OnChanges,
-  Output,
-  SimpleChanges,
-  ViewChild,
-} from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { FloatLabelType } from '@angular/material/form-field';
@@ -79,9 +71,7 @@ export class RefObjectSelectComponent implements OnChanges {
         currentValue.length &&
         JSON.stringify(currentValue) !== JSON.stringify(previousValue)
       ) {
-        const id = changes.selectedId
-          ? changes.selectedId.currentValue
-          : this.selectedId;
+        const id = changes.selectedId ? changes.selectedId.currentValue : this.selectedId;
         if (id) {
           // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
           setTimeout(() => this.selectRefObject(id), 10);
@@ -98,9 +88,7 @@ export class RefObjectSelectComponent implements OnChanges {
 
   getSelectedRefObject(refObjectId) {
     if (this.multiple) {
-      return this.refObjects.filter(
-        (item) => refObjectId.indexOf(item.id) !== -1,
-      );
+      return this.refObjects.filter((item) => refObjectId.indexOf(item.id) !== -1);
     }
     return this.refObjects.find((refObject) => refObject.id === refObjectId);
   }

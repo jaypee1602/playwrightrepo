@@ -8,11 +8,7 @@ describe('UpsertCostCenterComponent', () => {
   const createComponent = createComponentFactory({
     component: UpsertCostCenterComponent,
     declarations: [UpsertCostCenterComponent],
-    imports: [
-      BrowserAnimationsModule,
-      SharedTestModule.forRoot(),
-      TranslateModule.forRoot(),
-    ],
+    imports: [BrowserAnimationsModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
   });
 
   let spectator: Spectator<UpsertCostCenterComponent>;

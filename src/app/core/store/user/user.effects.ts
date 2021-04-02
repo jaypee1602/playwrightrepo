@@ -21,9 +21,7 @@ export class UserEffects {
     this.actions$.pipe(
       ofType(UserActions.UserRightsLoad),
       switchMap(({ user }) => this.apiService.getUserRights(user.id)),
-      map((userRights: UserRights) =>
-        UserActions.UserRightsLoadSuccess({ userRights }),
-      ),
+      map((userRights: UserRights) => UserActions.UserRightsLoadSuccess({ userRights })),
       catchError((error) => of(UserActions.UserRightsLoadFail({ error }))),
     ),
   );
@@ -32,9 +30,7 @@ export class UserEffects {
     this.actions$.pipe(
       ofType(UserActions.UserSettingsLoad),
       switchMap(() => this.apiService.getAllUserSettings()),
-      map((userSettings: UserSettings) =>
-        UserActions.UserSettingsLoadSuccess({ userSettings }),
-      ),
+      map((userSettings: UserSettings) => UserActions.UserSettingsLoadSuccess({ userSettings })),
       catchError((error) => of(UserActions.UserSettingsLoadFail({ error }))),
     ),
   );
@@ -42,12 +38,8 @@ export class UserEffects {
   updateUserSettings$ = createEffect(() =>
     this.actions$.pipe(
       ofType(UserActions.UserSettingsUpdate),
-      switchMap(({ userSettings }) =>
-        this.apiService.setAllUserSettings(userSettings),
-      ),
-      map((userSettings: UserSettings) =>
-        UserActions.UserSettingsUpdateSuccess({ userSettings }),
-      ),
+      switchMap(({ userSettings }) => this.apiService.setAllUserSettings(userSettings)),
+      map((userSettings: UserSettings) => UserActions.UserSettingsUpdateSuccess({ userSettings })),
       catchError((error) => of(UserActions.UserSettingsUpdateFail({ error }))),
     ),
   );

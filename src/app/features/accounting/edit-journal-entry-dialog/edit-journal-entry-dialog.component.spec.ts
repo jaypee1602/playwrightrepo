@@ -11,11 +11,7 @@ registerLocaleData(localeDe);
 describe('EditJournalEntryDialogComponent', () => {
   const createComponent = createComponentFactory({
     component: EditJournalEntryDialogComponent,
-    imports: [
-      EditJournalEntryDialogModule,
-      SharedTestModule.forRoot(),
-      TranslateModule.forRoot(),
-    ],
+    imports: [EditJournalEntryDialogModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
     declareComponent: false,
   });
 

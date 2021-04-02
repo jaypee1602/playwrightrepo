@@ -26,8 +26,7 @@ const reducer = createReducer(
   on(
     JournalEntriesActions.JournalEntriesLoadSuccess,
     JournalEntriesActions.CreateNewJournalEntries,
-    (state, { journalEntries }) =>
-      adapter.upsertMany(journalEntries, { ...state, isLoading: false }),
+    (state, { journalEntries }) => adapter.upsertMany(journalEntries, { ...state, isLoading: false }),
   ),
   on(JournalEntriesActions.JournalEntriesLoadFail, (state) => ({
     ...state,
@@ -46,10 +45,8 @@ const reducer = createReducer(
     AccountingActions.deleteJournalEntrySuccess,
     (state, { entryId }) => adapter.removeOne(entryId, { ...state }),
   ),
-  on(
-    JournalEntriesActions.UpdateJournalEntriesSuccess,
-    (state, { journalEntries }) =>
-      adapter.upsertMany(journalEntries, { ...state }),
+  on(JournalEntriesActions.UpdateJournalEntriesSuccess, (state, { journalEntries }) =>
+    adapter.upsertMany(journalEntries, { ...state }),
   ),
   on(JournalEntriesActions.CreateNewExportContainer, (state) => ({
     ...state,
@@ -60,24 +57,18 @@ const reducer = createReducer(
     exportContainers: [],
     exportContainersIsLoading: true,
   })),
-  on(
-    JournalEntriesActions.CreateNewExportContainerSuccess,
-    (state, { journalEntryContainer }) => ({
-      ...state,
-      exportContainers: state.exportContainers
-        ? [...state.exportContainers, journalEntryContainer]
-        : [journalEntryContainer],
-      exportContainersIsLoading: false,
-    }),
-  ),
-  on(
-    JournalEntriesActions.LoadExportContainersSuccess,
-    (state, { journalEntryContainers }) => ({
-      ...state,
-      exportContainers: journalEntryContainers,
-      exportContainersIsLoading: false,
-    }),
-  ),
+  on(JournalEntriesActions.CreateNewExportContainerSuccess, (state, { journalEntryContainer }) => ({
+    ...state,
+    exportContainers: state.exportContainers
+      ? [...state.exportContainers, journalEntryContainer]
+      : [journalEntryContainer],
+    exportContainersIsLoading: false,
+  })),
+  on(JournalEntriesActions.LoadExportContainersSuccess, (state, { journalEntryContainers }) => ({
+    ...state,
+    exportContainers: journalEntryContainers,
+    exportContainersIsLoading: false,
+  })),
   on(
     JournalEntriesActions.LoadExportContainersFail,
     JournalEntriesActions.CreateNewExportContainer,
@@ -86,20 +77,14 @@ const reducer = createReducer(
       exportContainersIsLoading: false,
     }),
   ),
-  on(
-    JournalEntriesActions.LoadExportContainersSuccess,
-    (state, { journalEntryContainers }) => ({
-      ...state,
-      journalEntryContainers,
-      exportContainersIsLoading: false,
-    }),
-  ),
+  on(JournalEntriesActions.LoadExportContainersSuccess, (state, { journalEntryContainers }) => ({
+    ...state,
+    journalEntryContainers,
+    exportContainersIsLoading: false,
+  })),
 );
 
-export function JournalEntriesReducer(
-  state: JournalEntriesState,
-  action: Action,
-) {
+export function JournalEntriesReducer(state: JournalEntriesState, action: Action) {
   return reducer(state, action);
 }
 

@@ -8,12 +8,7 @@ import { JournalEntriesExportContainersGridComponent } from './journal-entries-e
 import { JournalEntriesExportComponent } from './journal-entries-export.component';
 
 @NgModule({
-  imports: [
-    SharedModule,
-    DateTypesModule,
-    RefObjectSelectModule,
-    JournalEntriesGridModule,
-  ],
+  imports: [SharedModule, DateTypesModule, RefObjectSelectModule, JournalEntriesGridModule],
   declarations: [
     JournalEntriesExportComponent,
     JournalEntriesExportContainersGridComponent,

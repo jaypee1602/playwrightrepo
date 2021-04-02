@@ -12,20 +12,14 @@ describe('JournalEntriesExportContainersGridComponent', () => {
   beforeEach(
     waitForAsync(() => {
       TestBed.configureTestingModule({
-        imports: [
-          JournalEntriesGridModule,
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-        ],
+        imports: [JournalEntriesGridModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
         declarations: [JournalEntriesExportContainersGridComponent],
       }).compileComponents();
     }),
   );
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(
-      JournalEntriesExportContainersGridComponent,
-    );
+    fixture = TestBed.createComponent(JournalEntriesExportContainersGridComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

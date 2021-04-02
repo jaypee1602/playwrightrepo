@@ -11,12 +11,7 @@ import {
   EntityActions,
   getInfoUnitsIsLoading,
 } from '@app/core/entities';
-import {
-  InformationUnit,
-  PaymentAccount,
-  RefObject,
-  InfoUnitStatus,
-} from '@app/core/models';
+import { InformationUnit, PaymentAccount, RefObject, InfoUnitStatus } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import * as actions from '../bank-accounting.actions';
 
@@ -64,10 +59,7 @@ export class PayInfoUnitComponent implements OnInit {
       .select(getPaymentsAll)
       .pipe(untilDestroyed(this))
       .subscribe(
-        (payments) =>
-          (this.paymentAccounts = payments.filter(
-            (payment) => payment.type === 'Checking',
-          )),
+        (payments) => (this.paymentAccounts = payments.filter((payment) => payment.type === 'Checking')),
       );
     this.isLoadingInfoUnits$ = store.select(getInfoUnitsIsLoading);
     this.isLoadingPayments$ = store.select(getPaymentsIsLoading);
@@ -86,14 +78,10 @@ export class PayInfoUnitComponent implements OnInit {
 
   onSelectInfoUnits(infoUnits: InformationUnit[]) {
     if (infoUnits && infoUnits.length) {
-      this.totalAmount = infoUnits.reduce(
-        (initAmount, el) => initAmount + el.accounting.totalAmount,
-        0,
-      );
+      this.totalAmount = infoUnits.reduce((initAmount, el) => initAmount + el.accounting.totalAmount, 0);
       this.payments = infoUnits.map((item: any) => ({
         informationUnitId: item.id,
-        simpleBankAccountId:
-          item.partnerId && this.getSimpleBankAccountId(item.partnerId),
+        simpleBankAccountId: item.partnerId && this.getSimpleBankAccountId(item.partnerId),
         recipient: this.partnerService.getPartnerName(item.partnerId),
         purpose: item.purpose || item.invoiceNumber,
       }));
@@ -105,8 +93,7 @@ export class PayInfoUnitComponent implements OnInit {
 
   getSimpleBankAccountId(partnerId) {
     const partner = this.partnerService.getPartnerByID(partnerId);
-    const bankConnection =
-      partner && partner.bankConnections.find((item) => item.preferred);
+    const bankConnection = partner && partner.bankConnections.find((item) => item.preferred);
     return bankConnection && bankConnection.id;
   }
 

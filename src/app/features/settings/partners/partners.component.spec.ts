@@ -16,11 +16,7 @@ describe('PartnersComponent', () => {
   beforeEach(
     waitForAsync(() => {
       TestBed.configureTestingModule({
-        declarations: [
-          PartnersComponent,
-          PartnersGridComponent,
-          UpsertPartnerComponent,
-        ],
+        declarations: [PartnersComponent, PartnersGridComponent, UpsertPartnerComponent],
         imports: [
           BrowserAnimationsModule,
           SharedTestModule.forRoot(),

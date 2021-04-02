@@ -18,9 +18,7 @@ export class TransactionsEffects {
               paging: pageable,
             }),
           ),
-          catchError((error) =>
-            of(TransactionsActions.TransactionsLoadFail({ error })),
-          ),
+          catchError((error) => of(TransactionsActions.TransactionsLoadFail({ error }))),
         ),
       ),
     ),

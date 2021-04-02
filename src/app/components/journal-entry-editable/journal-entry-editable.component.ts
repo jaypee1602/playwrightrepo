@@ -1,18 +1,8 @@
 import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
-import {
-  DateAdapter,
-  MAT_DATE_FORMATS,
-  MAT_DATE_LOCALE,
-} from '@angular/material/core';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { DATE_FORMATS } from '@app/constants';
-import {
-  Account,
-  JournalEntry,
-  JournalEntrySourceType,
-  Partner,
-  CostCenter,
-} from '@app/core/models';
+import { Account, JournalEntry, JournalEntrySourceType, Partner, CostCenter } from '@app/core/models';
 import { FormGroup } from '@angular/forms';
 import { FormService } from '@app/core/services';
 
@@ -49,10 +39,7 @@ export class JournalEntryEditableComponent implements OnInit {
     }
   }
 
-  @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: {
-    year: string;
-    month: string;
-  }) {
+  @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: { year: string; month: string }) {
     if (this.entryFormGroup) {
       this.entryFormGroup.patchValue({
         accounting: { preliminaryVatReturnDate },

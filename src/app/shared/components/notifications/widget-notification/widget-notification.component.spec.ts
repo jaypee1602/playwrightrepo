@@ -1,8 +1,5 @@
 import { TranslateModule } from '@ngx-translate/core';
-import {
-  MAT_SNACK_BAR_DATA,
-  MatSnackBarRef,
-} from '@angular/material/snack-bar';
+import { MAT_SNACK_BAR_DATA, MatSnackBarRef } from '@angular/material/snack-bar';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { ComponentsModule } from '../../components.module';
 import { WidgetNotificationComponent } from './widget-notification.component';

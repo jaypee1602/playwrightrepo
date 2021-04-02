@@ -1,22 +1,8 @@
-import {
-  Component,
-  EventEmitter,
-  Inject,
-  Optional,
-  Output,
-} from '@angular/core';
-import {
-  DateAdapter,
-  MAT_DATE_FORMATS,
-  MAT_DATE_LOCALE,
-} from '@angular/material/core';
+import { Component, EventEmitter, Inject, Optional, Output } from '@angular/core';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FormGroup } from '@angular/forms';
-import {
-  FormService,
-  UtilsService,
-  RefObjectService,
-} from '@app/core/services';
+import { FormService, UtilsService, RefObjectService } from '@app/core/services';
 import { Observable } from 'rxjs';
 import {
   Account,
@@ -100,29 +86,22 @@ export class EditJournalEntryDialogComponent {
   }
 
   private async subscribeToAccounts() {
-    this.bookingAccounts$ = this.accountService.getBookingAccounts(
-      this.dialogData.refObjectId,
-    );
+    this.bookingAccounts$ = this.accountService.getBookingAccounts(this.dialogData.refObjectId);
     this.taxAccounts = await this.accountService.getTaxAccounts();
   }
 
   calculateSum() {
-    this.bookingFormGroup.valueChanges
-      .pipe(untilDestroyed(this))
-      .subscribe((value) => {
-        const { netto, taxBookingAccountId, ustAmount } = value;
-        const account =
-          this.taxAccounts &&
-          this.taxAccounts.find(
-            (taxAccount) => taxAccount.id === taxBookingAccountId,
-          );
-        if (netto) {
-          this.summ = {
-            netto,
-            ust: ustAmount || netto * (account ? account.value : 0),
-          };
-        }
-      });
+    this.bookingFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe((value) => {
+      const { netto, taxBookingAccountId, ustAmount } = value;
+      const account =
+        this.taxAccounts && this.taxAccounts.find((taxAccount) => taxAccount.id === taxBookingAccountId);
+      if (netto) {
+        this.summ = {
+          netto,
+          ust: ustAmount || netto * (account ? account.value : 0),
+        };
+      }
+    });
 
     this.bookingFormGroup
       .get('taxBookingAccountId')
@@ -140,33 +119,19 @@ export class EditJournalEntryDialogComponent {
   }
 
   changeTaxRate(taxBookingAccountId) {
-    this.formService.changeManualBookingTaxRate(
-      taxBookingAccountId,
-      this.taxAccounts,
-      this.bookingFormGroup,
-    );
+    this.formService.changeManualBookingTaxRate(taxBookingAccountId, this.taxAccounts, this.bookingFormGroup);
   }
 
   changeNetto(netto) {
-    this.formService.changeManualBookingNetto(
-      netto,
-      this.taxAccounts,
-      this.bookingFormGroup,
-    );
+    this.formService.changeManualBookingNetto(netto, this.taxAccounts, this.bookingFormGroup);
   }
 
   checkUstAmountState(taxBookingAccountId) {
-    this.formService.checkManualBookingUstAmountState(
-      taxBookingAccountId,
-      this.bookingFormGroup,
-    );
+    this.formService.checkManualBookingUstAmountState(taxBookingAccountId, this.bookingFormGroup);
   }
 
   updateJournalEntry() {
-    const journalEntry = this.formService.getJournalEntry(
-      this.bookingFormGroup,
-      this.summ.ust,
-    );
+    const journalEntry = this.formService.getJournalEntry(this.bookingFormGroup, this.summ.ust);
     journalEntry.refObjectId = this.dialogData.journalEntry.refObjectId;
     this.onUpdateJournalEntry.emit(journalEntry);
   }
@@ -193,20 +158,12 @@ export class EditJournalEntryDialogComponent {
       return;
     }
     this.isRefObjectTypePerson =
-      this.refObjectService.getRefObjectType(journalEntry.refObjectId) ===
-      NodeTypeIds.RefPerson;
-    const newJournalEntry = this.formService.setJournalEntry(
-      journalEntry,
-      this.taxAccounts,
-    );
+      this.refObjectService.getRefObjectType(journalEntry.refObjectId) === NodeTypeIds.RefPerson;
+    const newJournalEntry = this.formService.setJournalEntry(journalEntry, this.taxAccounts);
     this.bookingFormGroup.patchValue(newJournalEntry);
 
     this.detectJournalEntryEditableFields(journalEntry, this.bookingFormGroup);
-    this.minDate = this.utilsService.dateStringToObject(
-      journalEntry.serviceDateStart,
-    );
-    this.maxDate = this.utilsService.dateStringToObject(
-      journalEntry.serviceDateEnd,
-    );
+    this.minDate = this.utilsService.dateStringToObject(journalEntry.serviceDateStart);
+    this.maxDate = this.utilsService.dateStringToObject(journalEntry.serviceDateEnd);
   }
 }

@@ -13,10 +13,7 @@ import {
   getTaxAccounts,
 } from '@app/core/entities';
 import { Account } from '@app/core/models';
-import {
-  REF_OBJ_TO_ACCOUNT_GROUP_MAP,
-  REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP,
-} from '@app/constants';
+import { REF_OBJ_TO_ACCOUNT_GROUP_MAP, REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP } from '@app/constants';
 
 @Injectable({
   providedIn: 'root',
@@ -40,32 +37,26 @@ export class AccountService {
 
   constructor(private store: Store<State>) {
     this.isLoadingCommonAccounts$ = this.store.select(getCommonAccountsLoading);
-    this.isLoadingBookingAccounts$ = this.store.select(
-      getRefObjectsAccountsLoading,
-    );
+    this.isLoadingBookingAccounts$ = this.store.select(getRefObjectsAccountsLoading);
 
-    const commonAccountsSubscription = this.store
-      .select(getCommonAccounts)
-      .subscribe((accounts) => {
-        this.commonAccounts = accounts;
-        if (accounts && accounts.length) {
-          this.mergeAccountsToDictionary(accounts);
-          setTimeout(() => {
-            commonAccountsSubscription.unsubscribe();
-          });
-        }
-      });
-    const taxAccountsSubscription = this.store
-      .select(getTaxAccounts)
-      .subscribe((accounts) => {
-        this.taxAccounts = accounts;
+    const commonAccountsSubscription = this.store.select(getCommonAccounts).subscribe((accounts) => {
+      this.commonAccounts = accounts;
+      if (accounts && accounts.length) {
         this.mergeAccountsToDictionary(accounts);
-        if (accounts && accounts.length) {
-          setTimeout(() => {
-            taxAccountsSubscription.unsubscribe();
-          });
-        }
-      });
+        setTimeout(() => {
+          commonAccountsSubscription.unsubscribe();
+        });
+      }
+    });
+    const taxAccountsSubscription = this.store.select(getTaxAccounts).subscribe((accounts) => {
+      this.taxAccounts = accounts;
+      this.mergeAccountsToDictionary(accounts);
+      if (accounts && accounts.length) {
+        setTimeout(() => {
+          taxAccountsSubscription.unsubscribe();
+        });
+      }
+    });
   }
 
   async getTaxAccounts(): Promise<Account[]> {
@@ -95,9 +86,7 @@ export class AccountService {
   }
 
   getAccountNumberById(id: number): Observable<number> {
-    return this.getAccountById(id).pipe(
-      map((account) => account.accountNumber),
-    );
+    return this.getAccountById(id).pipe(map((account) => account.accountNumber));
   }
 
   getAccountNameById(id: number): Observable<string> {
@@ -117,8 +106,7 @@ export class AccountService {
 
   groupAccounts(refObjectType: string, accounts: Account[]) {
     const targetAccountGroup = REF_OBJ_TO_ACCOUNT_GROUP_MAP[refObjectType];
-    const targetAccountGroupCaption =
-      REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP[refObjectType];
+    const targetAccountGroupCaption = REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP[refObjectType];
     const filteredAndSortedAccounts = accounts
       .filter((account) => targetAccountGroup && account[targetAccountGroup])
       .sort((a, b) => a[targetAccountGroup] - b[targetAccountGroup]);
@@ -126,8 +114,7 @@ export class AccountService {
     // object with category name as keys
     const groups = filteredAndSortedAccounts.reduce((result, curr) => {
       // eslint-disable-next-line no-param-reassign
-      (result[curr[targetAccountGroupCaption]] =
-        result[curr[targetAccountGroupCaption]] || []).push(curr);
+      (result[curr[targetAccountGroupCaption]] = result[curr[targetAccountGroupCaption]] || []).push(curr);
       return result;
     }, {});
 

@@ -5,11 +5,7 @@ import {
   RefObject,
 } from '@app/core/models';
 import { RefObjectsReducer, initialState } from './refObjects.reducer';
-import {
-  loadBookingAccounts,
-  loadBookingAccountsSuccess,
-  RefObjActions,
-} from './refObjects.actions';
+import { loadBookingAccounts, loadBookingAccountsSuccess, RefObjActions } from './refObjects.actions';
 
 describe('RefObject Reducer', () => {
   const refObjects: RefObject[] = generateMockRefObjects();
@@ -101,10 +97,7 @@ describe('RefObject Reducer', () => {
         refObject: updatedRefObject,
       });
 
-      const state = RefObjectsReducer(
-        initialState,
-        RefObjActions.CreateRefObjectSuccess({ refObject }),
-      );
+      const state = RefObjectsReducer(initialState, RefObjActions.CreateRefObjectSuccess({ refObject }));
       expect(state).toEqual({
         ...initialState,
         entities: {
@@ -134,10 +127,7 @@ describe('RefObject Reducer', () => {
         successMessage: 'Reference Object removed successfully',
       });
 
-      const state = RefObjectsReducer(
-        initialState,
-        RefObjActions.CreateRefObjectSuccess({ refObject }),
-      );
+      const state = RefObjectsReducer(initialState, RefObjActions.CreateRefObjectSuccess({ refObject }));
       expect(state).toEqual({
         ...initialState,
         entities: {
@@ -159,10 +149,7 @@ describe('RefObject Reducer', () => {
 
   describe('[RefObjects API] Fetch Booking Accounts', () => {
     it('should toggle bookingAccountsLoading in state', () => {
-      const state = RefObjectsReducer(
-        initialState,
-        RefObjActions.CreateRefObjectSuccess({ refObject }),
-      );
+      const state = RefObjectsReducer(initialState, RefObjActions.CreateRefObjectSuccess({ refObject }));
       const action = loadBookingAccounts({ refObjectId: 1 });
       const result = RefObjectsReducer(state, action);
 
@@ -183,10 +170,7 @@ describe('RefObject Reducer', () => {
         refObjectId: 11565,
         accounts,
       });
-      const state = RefObjectsReducer(
-        initialState,
-        RefObjActions.CreateRefObjectSuccess({ refObject }),
-      );
+      const state = RefObjectsReducer(initialState, RefObjActions.CreateRefObjectSuccess({ refObject }));
       const result = RefObjectsReducer(state, action);
       const newRefObj = { ...refObject };
       newRefObj.bookingAccounts = accounts;

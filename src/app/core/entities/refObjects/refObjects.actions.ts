@@ -1,10 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import {
-  Account,
-  RefObject,
-  TotalsDescriptor,
-  AccountTotalsDescriptor,
-} from '@app/core/models';
+import { Account, RefObject, TotalsDescriptor, AccountTotalsDescriptor } from '@app/core/models';
 
 export const RefObjLoad = createAction('[RefObjects API] Load RefObjects');
 
@@ -53,10 +48,7 @@ export const UpdateRefObjectFail = createAction(
   props<{ error: any }>(),
 );
 
-export const DeleteRefObject = createAction(
-  '[RefObjects API] Delete RefObject',
-  props<{ id: number }>(),
-);
+export const DeleteRefObject = createAction('[RefObjects API] Delete RefObject', props<{ id: number }>());
 
 export const DeleteRefObjectSuccess = createAction(
   '[RefObjects API] Deleted RefObject Successfully',
@@ -92,9 +84,7 @@ export const batchBookingAccountsLoad = createAction(
   props<{ refObjects: RefObject[] }>(),
 );
 
-export const initLoadCommonAccounts = createAction(
-  '[RefObjects API] Init Fetch Common Booking Accounts',
-);
+export const initLoadCommonAccounts = createAction('[RefObjects API] Init Fetch Common Booking Accounts');
 
 export const initLoadCommonAccountsSuccess = createAction(
   '[RefObjects API] Init Fetch Common Booking Accounts Successfully',
@@ -106,9 +96,7 @@ export const initLoadCommonAccountsFail = createAction(
   props<{ error: any }>(),
 );
 
-export const loadCommonAccounts = createAction(
-  '[RefObjects API] Fetch Common Booking Accounts',
-);
+export const loadCommonAccounts = createAction('[RefObjects API] Fetch Common Booking Accounts');
 
 export const loadCommonAccountsSuccess = createAction(
   '[RefObjects API] Fetch Common Booking Accounts Successfully',

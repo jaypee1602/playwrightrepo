@@ -31,9 +31,7 @@ export const loadJournalEntriesFail = createAction(
   props<{ error: any }>(),
 );
 
-export const clearJournalEntries = createAction(
-  '[UnifiedProcessView] Clear Journal Entries',
-);
+export const clearJournalEntries = createAction('[UnifiedProcessView] Clear Journal Entries');
 
 export const deleteJournalEntry = createAction(
   '[UnifiedProcessView] Delete Journal Entry',

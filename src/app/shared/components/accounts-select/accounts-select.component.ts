@@ -28,9 +28,7 @@ const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<number>({
   templateUrl: './accounts-select.component.html',
   styleUrls: ['./accounts-select.component.scss'],
 })
-export class AccountsSelectComponent
-  extends CustomFormControlBaseClass
-  implements OnInit, OnChanges {
+export class AccountsSelectComponent extends CustomFormControlBaseClass implements OnInit, OnChanges {
   _accounts: Account[] = [];
 
   _initAccounts: Account[] = [];
@@ -76,14 +74,8 @@ export class AccountsSelectComponent
           if (!fieldValue && !this.disabled) {
             this.searchString = '';
           } else {
-            const account = this._accounts?.find(
-              (acc) => acc.id === fieldValue,
-            );
-            if (
-              account &&
-              this.searchString !== account &&
-              this.searchString !== account.name
-            ) {
+            const account = this._accounts?.find((acc) => acc.id === fieldValue);
+            if (account && this.searchString !== account && this.searchString !== account.name) {
               this.searchString = account;
               this.selectAccountById(account.id, false);
               this.filter();
@@ -100,10 +92,7 @@ export class AccountsSelectComponent
     if (refObjectType) {
       this.areAccountsGrouped = true;
       setTimeout(() => {
-        this.groupedAccounts = this.accountService.groupAccounts(
-          refObjectType,
-          this.filteredOptions,
-        );
+        this.groupedAccounts = this.accountService.groupAccounts(refObjectType, this.filteredOptions);
       }, 0);
     }
   }
@@ -140,12 +129,8 @@ export class AccountsSelectComponent
     if (changes.filterAccountId && changes.filterAccountId.currentValue) {
       const filterAccountId = changes.filterAccountId.currentValue;
       if (this._accounts && this._accounts.length) {
-        this._accounts = this._accounts.filter(
-          (item) => item.id !== filterAccountId,
-        );
-        this.filteredOptions = this.filteredOptions.filter(
-          (item) => item.id !== filterAccountId,
-        );
+        this._accounts = this._accounts.filter((item) => item.id !== filterAccountId);
+        this.filteredOptions = this.filteredOptions.filter((item) => item.id !== filterAccountId);
       }
     } else {
       this._accounts = this._initAccounts;
@@ -186,10 +171,7 @@ export class AccountsSelectComponent
   }
 
   groupOnFilter(searchValue, filteredOption) {
-    this.groupedAccounts = this.accountService.groupAccounts(
-      this.refObjectType,
-      filteredOption,
-    );
+    this.groupedAccounts = this.accountService.groupAccounts(this.refObjectType, filteredOption);
     if (searchValue) {
       this.groupedAccounts = this.groupedAccounts.map((item) => ({
         ...item,
@@ -209,9 +191,7 @@ export class AccountsSelectComponent
     const accountNumber = val[this.formControlName];
 
     if (accountNumber) {
-      const selectedAccount = this._accounts.find(
-        (acc) => acc.id === accountNumber,
-      );
+      const selectedAccount = this._accounts.find((acc) => acc.id === accountNumber);
       if (selectedAccount) {
         this.searchString = selectedAccount;
         this.onSelect.emit(selectedAccount);

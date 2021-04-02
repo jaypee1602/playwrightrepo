@@ -3,10 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
-import {
-  getIsLoadingPayments,
-  getPaymentsList,
-} from '../bank-accounting.selectors';
+import { getIsLoadingPayments, getPaymentsList } from '../bank-accounting.selectors';
 import * as actions from '../bank-accounting.actions';
 
 declare interface FilterValues {
@@ -48,13 +45,10 @@ export class BankAccountPaymentsComponent implements OnInit {
       this.paymentId = paymentId;
       this.filterPaymentsValues = { ...{ paymentId, refObjectId: null } };
       if (this.refObjectId) {
-        this.selectedRefObjectId =
-          this.selectedRefObjectId === null ? '' : null;
+        this.selectedRefObjectId = this.selectedRefObjectId === null ? '' : null;
       }
     } else {
-      const refObjectId =
-        (this.filterPaymentsValues && this.filterPaymentsValues.refObjectId) ||
-        null;
+      const refObjectId = (this.filterPaymentsValues && this.filterPaymentsValues.refObjectId) || null;
       this.filterPaymentsValues = { ...{ paymentId: null, refObjectId } };
     }
   }
@@ -67,9 +61,7 @@ export class BankAccountPaymentsComponent implements OnInit {
         this.selectedPayment = this.selectedPayment === null ? '' : null;
       }
     } else {
-      const paymentId =
-        (this.filterPaymentsValues && this.filterPaymentsValues.paymentId) ||
-        null;
+      const paymentId = (this.filterPaymentsValues && this.filterPaymentsValues.paymentId) || null;
       this.filterPaymentsValues = { ...{ refObjectId: null, paymentId } };
     }
   }

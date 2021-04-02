@@ -8,11 +8,7 @@ import { NotificationService } from './notification.service';
 describe('NotificationService', () => {
   beforeEach(() =>
     TestBed.configureTestingModule({
-      imports: [
-        MatSnackBarModule,
-        SharedTestModule.forRoot(),
-        TranslateModule.forRoot(),
-      ],
+      imports: [MatSnackBarModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
     }),
   );
 

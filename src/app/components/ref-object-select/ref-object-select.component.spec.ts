@@ -17,11 +17,7 @@ const formGroup: FormGroup = fb.group({
 describe('RefObjectSelectComponent', () => {
   const createComponent = createComponentFactory({
     component: RefObjectSelectComponent,
-    imports: [
-      RefObjectSelectModule,
-      SharedTestModule.forRoot(),
-      TranslateModule.forRoot(),
-    ],
+    imports: [RefObjectSelectModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
     mocks: [ConfirmDialogService],
     declareComponent: false,
   });
@@ -85,15 +81,12 @@ describe('RefObjectSelectComponent', () => {
     spectator.setInput('formGroup', formGroup);
 
     const { debugElement } = spectator.fixture;
-    const matSelect = debugElement.query(By.css('.mat-select-trigger'))
-      .nativeElement;
+    const matSelect = debugElement.query(By.css('.mat-select-trigger')).nativeElement;
     matSelect.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();
 
-    const matOptions = spectator.fixture.debugElement.queryAll(
-      By.css('.mat-option-text'),
-    );
+    const matOptions = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
     expect(matOptions.length).toEqual(1);
 
     const optionToClick = matOptions[0].nativeElement;

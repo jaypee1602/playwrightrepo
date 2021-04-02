@@ -13,8 +13,7 @@ export class InfoUnitFilePreviewComponent {
   @Input()
   set informationUnit(informationUnit: InformationUnit) {
     this.previewFileUrl =
-      informationUnit.fileData &&
-      this.infoUnitService.getFileDataStreamUrl(informationUnit.fileData.id);
+      informationUnit.fileData && this.infoUnitService.getFileDataStreamUrl(informationUnit.fileData.id);
   }
 
   @Output() previewMode = new EventEmitter();

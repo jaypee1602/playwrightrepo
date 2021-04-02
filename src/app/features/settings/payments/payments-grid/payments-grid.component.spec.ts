@@ -7,11 +7,7 @@ import { PaymentsGridComponent } from './payments-grid.component';
 describe('PaymentGridComponent', () => {
   const createComponent = createComponentFactory({
     component: PaymentsGridComponent,
-    imports: [
-      SharedTestModule.forRoot(),
-      RefObjectSelectModule,
-      TranslateModule.forRoot(),
-    ],
+    imports: [SharedTestModule.forRoot(), RefObjectSelectModule, TranslateModule.forRoot()],
   });
 
   let spectator: Spectator<PaymentsGridComponent>;

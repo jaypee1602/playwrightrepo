@@ -8,25 +8,16 @@ export const MyUserLoadSuccess = createAction(
   props<{ user: User }>(),
 );
 
-export const MyUserLoadFail = createAction(
-  '[My User API] Loaded My User Failed',
-  props<{ error: any }>(),
-);
+export const MyUserLoadFail = createAction('[My User API] Loaded My User Failed', props<{ error: any }>());
 
-export const UserRightsLoad = createAction(
-  '[Users API] Load User Rights',
-  props<{ user: User }>(),
-);
+export const UserRightsLoad = createAction('[Users API] Load User Rights', props<{ user: User }>());
 
 export const UserRightsLoadSuccess = createAction(
   '[Users API] Load User Rights Success',
   props<{ userRights: UserRights }>(),
 );
 
-export const UserRightsLoadFail = createAction(
-  '[Users API] Load User Rights Fail',
-  props<{ error: any }>(),
-);
+export const UserRightsLoadFail = createAction('[Users API] Load User Rights Fail', props<{ error: any }>());
 
 export const UserSettingsLoad = createAction('[Users API] Load User Settings');
 

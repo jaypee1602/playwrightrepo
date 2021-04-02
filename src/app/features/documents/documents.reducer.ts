@@ -16,15 +16,10 @@ const documentsReducer = createReducer(
     ...state,
     journalEntries: null,
   })),
-  on(
-    actions.getJournalEntriesByInfoUnitIdSuccess,
-    (state, { journalEntries }) => ({
-      ...state,
-      journalEntries: journalEntries.filter(
-        (entry) => entry.sourceType === JournalEntrySourceType.UPV,
-      ),
-    }),
-  ),
+  on(actions.getJournalEntriesByInfoUnitIdSuccess, (state, { journalEntries }) => ({
+    ...state,
+    journalEntries: journalEntries.filter((entry) => entry.sourceType === JournalEntrySourceType.UPV),
+  })),
   on(actions.getJournalEntriesByInfoUnitIdFail, (state) => ({
     ...state,
     journalEntries: null,

@@ -12,9 +12,7 @@ export class CostCentersEffects {
       ofType(actions.CostCentersLoad),
       switchMap(({ refObjectId }) =>
         this.apiService.getAllCostCenters(refObjectId).pipe(
-          map((costCentersData) =>
-            actions.CostCentersLoadSuccess({ refObjectId, costCentersData }),
-          ),
+          map((costCentersData) => actions.CostCentersLoadSuccess({ refObjectId, costCentersData })),
           catchError((error) => of(actions.CostCentersLoadFail({ error }))),
         ),
       ),

@@ -11,16 +11,12 @@ generator.add<RefObject>('RefObject', 'created', faker.date.past());
 generator.add<RefObject>('RefObject', 'updated', faker.date.past());
 generator.add<RefObject>('RefObject', 'lastName', 'Michelson');
 
-const data = generator.generate<RefObject>(
-  './src/app/core/models/refObject.model.ts',
-  'RefObject',
-  {
-    includeAllProps: true,
-    primitiveValues: {
-      number: 1,
-    },
+const data = generator.generate<RefObject>('./src/app/core/models/refObject.model.ts', 'RefObject', {
+  includeAllProps: true,
+  primitiveValues: {
+    number: 1,
   },
-) as RefObject;
+}) as RefObject;
 
 export const refObjectMock = data;
 

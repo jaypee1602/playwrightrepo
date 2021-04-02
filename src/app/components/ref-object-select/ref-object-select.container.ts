@@ -78,9 +78,7 @@ export class RefObjectSelectContainer implements OnInit {
 
   filterRefObjectsByType() {
     if (this.nodeType && this._refObjects && this._refObjects.length) {
-      this._refObjects = this._refObjects.filter(
-        (item) => item.nodeType !== this.nodeType,
-      );
+      this._refObjects = this._refObjects.filter((item) => item.nodeType !== this.nodeType);
     }
   }
 
@@ -98,9 +96,7 @@ export class RefObjectSelectContainer implements OnInit {
       const targetId: number = this.selectedId
         ? +this.selectedId
         : +this.storeService.getPersisted(this.storedRefObjectKey);
-      const targetRefObject = this._refObjects.find(
-        (refObject) => refObject.id === targetId,
-      );
+      const targetRefObject = this._refObjects.find((refObject) => refObject.id === targetId);
 
       if (targetRefObject) {
         setTimeout(() => {

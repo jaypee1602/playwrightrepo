@@ -36,8 +36,7 @@ export class CashBooksComponent implements OnInit {
   }
 
   onSelectRefObjectFilter(refObject) {
-    const search =
-      (this.filterCashBooksValue && this.filterCashBooksValue.search) || '';
+    const search = (this.filterCashBooksValue && this.filterCashBooksValue.search) || '';
     if (refObject) {
       this.filterCashBooksValue = { ...{ search, refObjectId: refObject.id } };
     } else {
@@ -52,19 +51,13 @@ export class CashBooksComponent implements OnInit {
       data: cashBook,
     });
 
-    dialogRef.componentInstance.onUpsertCashBook
-      .pipe(untilDestroyed(this))
-      .subscribe((updatedCashBook) => {
-        this.store.dispatch(
-          CashBooksActions.UpsertCashBook({ cashBook: updatedCashBook }),
-        );
-      });
+    dialogRef.componentInstance.onUpsertCashBook.pipe(untilDestroyed(this)).subscribe((updatedCashBook) => {
+      this.store.dispatch(CashBooksActions.UpsertCashBook({ cashBook: updatedCashBook }));
+    });
   }
 
   applyFilter(filterValue) {
-    const refObjectId =
-      (this.filterCashBooksValue && this.filterCashBooksValue.refObjectId) ||
-      '';
+    const refObjectId = (this.filterCashBooksValue && this.filterCashBooksValue.refObjectId) || '';
     this.filterCashBooksValue = {
       ...{ search: filterValue.trim().toLowerCase(), refObjectId },
     };

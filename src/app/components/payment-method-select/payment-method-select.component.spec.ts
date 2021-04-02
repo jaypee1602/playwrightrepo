@@ -3,10 +3,7 @@ import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { By } from '@angular/platform-browser';
 import { fakeAsync, tick } from '@angular/core/testing';
-import {
-  generateMockPaymentAccount,
-  PaymentAccount,
-} from '@app/core/models/paymentAccount.model';
+import { generateMockPaymentAccount, PaymentAccount } from '@app/core/models/paymentAccount.model';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { PaymentMethodSelectComponent } from './payment-method-select.component';
 
@@ -55,14 +52,11 @@ describe('PaymentMethodSelectComponent', () => {
 
     spectator.setInput('paymentAccounts', []);
 
-    const trigger = fixture.debugElement.query(By.css('.mat-select-trigger'))
-      .nativeElement;
+    const trigger = fixture.debugElement.query(By.css('.mat-select-trigger')).nativeElement;
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable().then(() => {
-      const inquiryOptions = fixture.debugElement.queryAll(
-        By.css('.mat-option-text'),
-      );
+      const inquiryOptions = fixture.debugElement.queryAll(By.css('.mat-option-text'));
       expect(inquiryOptions.length).toEqual(1);
     });
 
@@ -81,9 +75,7 @@ describe('PaymentMethodSelectComponent', () => {
     trigger.click();
     fixture.detectChanges();
     await fixture.whenStable().then(() => {
-      const inquiryOptions = fixture.debugElement.queryAll(
-        By.css('.mat-option-text'),
-      );
+      const inquiryOptions = fixture.debugElement.queryAll(By.css('.mat-option-text'));
       expect(inquiryOptions.length).toEqual(2);
     });
   });
@@ -107,9 +99,7 @@ describe('PaymentMethodSelectComponent', () => {
     component.selectPaymentMethod = jest.fn();
     selectEl.triggerEventHandler('selectionChange', { value: payment.id });
 
-    expect(spectator.component.selectPaymentMethod).toHaveBeenCalledWith(
-      payment.id,
-    );
+    expect(spectator.component.selectPaymentMethod).toHaveBeenCalledWith(payment.id);
   });
 
   it('should set to null paymentAccount when disabled property is set to false', () => {

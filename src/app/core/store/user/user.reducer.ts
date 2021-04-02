@@ -41,11 +41,10 @@ const UserReducer = createReducer(
       isUserSettingsLoading: false,
     }),
   ),
-  on(
-    UserActions.UserSettingsLoadFail,
-    UserActions.UserSettingsUpdateFail,
-    (state) => ({ ...state, isUserSettingsLoading: false }),
-  ),
+  on(UserActions.UserSettingsLoadFail, UserActions.UserSettingsUpdateFail, (state) => ({
+    ...state,
+    isUserSettingsLoading: false,
+  })),
   on(UserActions.MyUserLoadFail, (state) => ({
     ...state,
     myUserIsLoading: false,

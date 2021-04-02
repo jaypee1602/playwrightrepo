@@ -1,29 +1,12 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
 import { Subject } from 'rxjs';
 import { MatSort } from '@angular/material/sort';
 import { UtilsService } from '@app/core/services';
 import { InformationUnit, PartnerType, InfoUnitStatus } from '@app/core/models';
-import {
-  TaskStatus,
-  FilterSelectNames,
-  FilterNames,
-  LESS_PAID_STATUS_ID,
-} from '@app/constants';
-import {
-  animate,
-  state,
-  style,
-  transition,
-  trigger,
-} from '@angular/animations';
+import { TaskStatus, FilterSelectNames, FilterNames, LESS_PAID_STATUS_ID } from '@app/constants';
+import { animate, state, style, transition, trigger } from '@angular/animations';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -36,10 +19,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
     trigger('detailExpand', [
       state('collapsed', style({ height: '0px', minHeight: '0' })),
       state('expanded', style({ height: '*' })),
-      transition(
-        'expanded <=> collapsed',
-        animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)'),
-      ),
+      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
     ]),
   ],
 })
@@ -151,14 +131,7 @@ export class InfoUnitGridComponent {
   @Input() set isPreview(isPreview: boolean) {
     if (!isPreview) {
       this._isPreview = false;
-      this.displayedColumns = [
-        'status',
-        'created',
-        'partnerId',
-        'category',
-        'refObjectId',
-        'userIds',
-      ];
+      this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'userIds'];
     }
   }
 
@@ -201,17 +174,10 @@ export class InfoUnitGridComponent {
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(
-    private readonly route: ActivatedRoute,
-    private readonly utilsService: UtilsService,
-  ) {}
+  constructor(private readonly route: ActivatedRoute, private readonly utilsService: UtilsService) {}
 
   onInfoUnitClickHandler(event, infoUnit: InformationUnit) {
-    if (
-      event.shiftKey &&
-      this.selectedInformationUnit &&
-      !this.selectedRowIndexes.includes(infoUnit.id)
-    ) {
+    if (event.shiftKey && this.selectedInformationUnit && !this.selectedRowIndexes.includes(infoUnit.id)) {
       this.isShiftPressed = true;
       if (!this.isSelectedInfoUnitSend) {
         this.onMultipleInfoUnitsSelect(this.selectedInformationUnit);
@@ -233,8 +199,7 @@ export class InfoUnitGridComponent {
 
   onInfoUnitSelect(infoUnit: InformationUnit) {
     if (
-      infoUnit.id !==
-        (this.selectedInformationUnit && this.selectedInformationUnit.id) ||
+      infoUnit.id !== (this.selectedInformationUnit && this.selectedInformationUnit.id) ||
       this.selectedRowIndexes.length > 1
     ) {
       this.selectInfoUnit.emit(infoUnit);
@@ -249,20 +214,15 @@ export class InfoUnitGridComponent {
     this.dataSource = new MatTableDataSource<any>(infoUnits);
     this.dataSource.filterPredicate = (infoUnit, filter) =>
       !!filter.refObjectId &&
-      (!filter.refObjectId.length ||
-        filter.refObjectId.includes(infoUnit.refObjectId)) &&
+      (!filter.refObjectId.length || filter.refObjectId.includes(infoUnit.refObjectId)) &&
       !!filter.category &&
-      (!filter.category.length ||
-        filter.category.includes(infoUnit.category)) &&
+      (!filter.category.length || filter.category.includes(infoUnit.category)) &&
       !!filter.partnerId &&
-      (!filter.partnerId.length ||
-        filter.partnerId.includes(infoUnit.partnerId)) &&
+      (!filter.partnerId.length || filter.partnerId.includes(infoUnit.partnerId)) &&
       !!filter.userId &&
-      (!filter.userId.length ||
-        infoUnit.processingUserIds.some((id) => filter.userId.includes(id))) &&
+      (!filter.userId.length || infoUnit.processingUserIds.some((id) => filter.userId.includes(id))) &&
       !!filter.statusId &&
-      (!filter.statusId.length ||
-        this.utilsService.filterByStatus(infoUnit, filter.statusId));
+      (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId));
     this.dataSource.sort = this.sort;
   }
 
@@ -277,10 +237,7 @@ export class InfoUnitGridComponent {
         const { status } = params;
         if (status === TaskStatus.preAscertainment) {
           this.handleFilter(
-            [
-              { id: InfoUnitStatus.UPLOADED },
-              { id: InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER },
-            ],
+            [{ id: InfoUnitStatus.UPLOADED }, { id: InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER }],
             filterName,
           );
         } else if (status === TaskStatus.ascertainment) {
@@ -320,9 +277,7 @@ export class InfoUnitGridComponent {
     if (!row) {
       return `${this.isAllSelected() ? 'select' : 'deselect'} all`;
     }
-    return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${
-      row.position + 1
-    }`;
+    return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${row.position + 1}`;
   }
 
   toggle(row) {
@@ -333,10 +288,7 @@ export class InfoUnitGridComponent {
   emitInfoUnits() {
     const infoUnitsSelected = this.selection.selected;
     const infoUnitsFiltered = this.dataSource && this.dataSource.filteredData;
-    const infoUnits = this.utilsService.filterArrayByArray(
-      infoUnitsSelected,
-      infoUnitsFiltered,
-    );
+    const infoUnits = this.utilsService.filterArrayByArray(infoUnitsSelected, infoUnitsFiltered);
     console.log('infoUnits', infoUnits);
     this.onSelectInfoUnits.emit(infoUnits);
   }
@@ -349,9 +301,7 @@ export class InfoUnitGridComponent {
     this.filterValues[filterName] = filterValue.map((item) => item.id);
     this.dataSource.filter = this.filterValues;
     if (filterValue && !filterValue.length) {
-      const isLength = Object.values(this.filterValues).some(
-        (item) => !!item.length,
-      );
+      const isLength = Object.values(this.filterValues).some((item) => !!item.length);
       if (!isLength) {
         this.dataSource.filter = '';
       }

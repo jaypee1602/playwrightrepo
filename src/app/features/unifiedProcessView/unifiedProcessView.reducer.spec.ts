@@ -82,10 +82,7 @@ describe('unifiedProcessView Reducer', () => {
   describe('[UnifiedProcessView] Delete Journal Entry', () => {
     it('should remove id from state', () => {
       const action = deleteJournalEntry({ entryId, infoUnitId: 1 });
-      const state = reducer(
-        initialState,
-        loadJournalEntriesSuccess({ journalEntries }),
-      );
+      const state = reducer(initialState, loadJournalEntriesSuccess({ journalEntries }));
       expect(state).toEqual({
         ...initialState,
         journalEntries,
@@ -94,9 +91,7 @@ describe('unifiedProcessView Reducer', () => {
       const result = reducer(state, action);
       expect(result).toEqual({
         ...state,
-        journalEntries: state.journalEntries.filter(
-          (entry) => entry.id !== entryId,
-        ),
+        journalEntries: state.journalEntries.filter((entry) => entry.id !== entryId),
       });
     });
   });
@@ -156,10 +151,7 @@ describe('unifiedProcessView Reducer', () => {
   describe('[InfoUnitComments API] Comment Delete Success', () => {
     it('should remove comment from state', () => {
       const action = infoUnitCommentDeleteSuccess({ commentId });
-      const state = reducer(
-        initialState,
-        infoUnitCommentAddSuccess({ comment }),
-      );
+      const state = reducer(initialState, infoUnitCommentAddSuccess({ comment }));
       expect(state).toEqual({
         ...initialState,
         comments: [...initialState.comments, comment],

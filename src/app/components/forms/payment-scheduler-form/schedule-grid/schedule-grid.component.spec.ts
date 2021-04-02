@@ -7,11 +7,7 @@ import { ScheduleGridModule } from './schedule-grid.module';
 describe('ScheduleGridComponent', () => {
   const createComponent = createComponentFactory({
     component: ScheduleGridComponent,
-    imports: [
-      ScheduleGridModule,
-      SharedTestModule.forRoot(),
-      TranslateModule.forRoot(),
-    ],
+    imports: [ScheduleGridModule, SharedTestModule.forRoot(), TranslateModule.forRoot()],
     declareComponent: false,
   });
 

@@ -22,9 +22,7 @@ export class StoreService {
 
   removePersisted(key: string) {
     if (!key) {
-      throw new Error(
-        'No key provided for removePersisted method. Nothing was removed',
-      );
+      throw new Error('No key provided for removePersisted method. Nothing was removed');
     }
     localStorage.removeItem(key);
   }

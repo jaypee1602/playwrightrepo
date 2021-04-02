@@ -1,10 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 
@@ -22,13 +16,7 @@ export class CashBooksGridComponent {
 
   @Input() set cashBooks(cashBooks) {
     if (cashBooks) {
-      this.displayedColumns = [
-        'name',
-        'currency',
-        'balance',
-        'refObjectId',
-        'editColumn',
-      ];
+      this.displayedColumns = ['name', 'currency', 'balance', 'refObjectId', 'editColumn'];
       this.initTable(cashBooks);
     }
   }
@@ -38,9 +26,7 @@ export class CashBooksGridComponent {
       return;
     }
     this.dataSource.filter =
-      filterValue && (filterValue.search || filterValue.refObjectId)
-        ? filterValue
-        : '';
+      filterValue && (filterValue.search || filterValue.refObjectId) ? filterValue : '';
   }
 
   @Output() onSelectCashBookForEdit = new EventEmitter<any>();

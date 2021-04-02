@@ -17,15 +17,7 @@ export class BankBalanceComponent {
     { data: [65, 59, 80, 81, 56, 55, 40], label: 'Deutsche Bank', fill: false },
   ];
 
-  lineChartLabels: Label[] = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-  ];
+  lineChartLabels: Label[] = ['January', 'February', 'March', 'April', 'May', 'June', 'July'];
 
   lineChartLegend = true;
 

@@ -32,23 +32,18 @@ const bankAccountingReducer = createReducer(
   })),
   on(actions.createTransactionSuccess, (state, { cashBookTransactions }) => ({
     ...state,
-    cashBookTransactions: state.cashBookTransactions.concat(
-      cashBookTransactions,
-    ),
+    cashBookTransactions: state.cashBookTransactions.concat(cashBookTransactions),
     isLoadingTransactions: false,
   })),
   on(actions.loadCashBookTransactions, (state) => ({
     ...state,
     isLoadingTransactions: true,
   })),
-  on(
-    actions.loadCashBookTransactionsSuccess,
-    (state, { cashBookTransactions }) => ({
-      ...state,
-      cashBookTransactions,
-      isLoadingTransactions: false,
-    }),
-  ),
+  on(actions.loadCashBookTransactionsSuccess, (state, { cashBookTransactions }) => ({
+    ...state,
+    cashBookTransactions,
+    isLoadingTransactions: false,
+  })),
   on(actions.loadCashBookTransactionsFail, (state) => ({
     ...state,
     isLoadingTransactions: false,

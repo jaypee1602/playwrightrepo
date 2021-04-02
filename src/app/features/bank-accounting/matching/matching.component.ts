@@ -3,16 +3,8 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import {
-  EntityActions,
-  getInfoUnitsAll,
-  getTransactionsAll,
-} from '@app/core/entities';
-import {
-  InformationUnit,
-  InfoUnitMatchingStatus,
-  Transaction,
-} from '@app/core/models';
+import { EntityActions, getInfoUnitsAll, getTransactionsAll } from '@app/core/entities';
+import { InformationUnit, InfoUnitMatchingStatus, Transaction } from '@app/core/models';
 import * as actions from '../bank-accounting.actions';
 
 @UntilDestroy()
@@ -72,9 +64,7 @@ export class MatchingComponent {
 
   getCategoriesList(infoUnits) {
     this.categoriesFilterList = [];
-    const categories = infoUnits
-      .map((item) => item.category)
-      .filter((item) => !!item);
+    const categories = infoUnits.map((item) => item.category).filter((item) => !!item);
     const counts = {};
     for (let i = 0; i < categories.length; i += 1) {
       counts[categories[i]] = 1 + (counts[categories[i]] || 0);
@@ -138,12 +128,8 @@ export class MatchingComponent {
   }
 
   selectMatchedInfoUnit(infoUnit) {
-    const transactionIdsArrays = infoUnit.txInfoUnitMatchings.map(
-      (item) => item.transactionIds,
-    );
+    const transactionIdsArrays = infoUnit.txInfoUnitMatchings.map((item) => item.transactionIds);
     const transactionIds = [...transactionIdsArrays];
-    this.selectedTransactions = this.transactions.filter(
-      (item) => transactionIds.indexOf(item.id) !== -1,
-    );
+    this.selectedTransactions = this.transactions.filter((item) => transactionIds.indexOf(item.id) !== -1);
   }
 }

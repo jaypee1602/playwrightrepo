@@ -37,17 +37,15 @@ export class PartnerFieldsComponent {
 
   setPreferredIban(formGroup) {
     if (formGroup && formGroup.controls.bankConnections) {
-      this.formBankConnections.valueChanges
-        .pipe(untilDestroyed(this))
-        .subscribe((connections) => {
-          if (!this.checkConnections(connections)) {
-            this.formPreferredIban.patchValue(null);
-          }
-          if (connections.length === 1) {
-            const { iban } = connections[0];
-            this.formPreferredIban.patchValue(iban);
-          }
-        });
+      this.formBankConnections.valueChanges.pipe(untilDestroyed(this)).subscribe((connections) => {
+        if (!this.checkConnections(connections)) {
+          this.formPreferredIban.patchValue(null);
+        }
+        if (connections.length === 1) {
+          const { iban } = connections[0];
+          this.formPreferredIban.patchValue(iban);
+        }
+      });
     }
   }
 
@@ -58,8 +56,7 @@ export class PartnerFieldsComponent {
   checkConnections(connections) {
     return (
       this.filterConnections(connections).length > 1 ||
-      (this.formPreferredIban.value &&
-        this.filterConnections(connections).length !== 1)
+      (this.formPreferredIban.value && this.filterConnections(connections).length !== 1)
     );
   }
 

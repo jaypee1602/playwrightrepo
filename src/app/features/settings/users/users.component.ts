@@ -48,17 +48,13 @@ export class UsersComponent {
       .subscribe((users) => {
         this.users = users;
         if (this.paramSelectedUserId) {
-          this.selectedUser = this.users.find(
-            (item) => item.id === this.paramSelectedUserId,
-          );
+          this.selectedUser = this.users.find((item) => item.id === this.paramSelectedUserId);
         }
       });
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       if (params.id) {
         this.paramSelectedUserId = Number(params.id);
-        this.selectedUser = this.users.find(
-          (item) => item.id === this.paramSelectedUserId,
-        );
+        this.selectedUser = this.users.find((item) => item.id === this.paramSelectedUserId);
       }
     });
   }

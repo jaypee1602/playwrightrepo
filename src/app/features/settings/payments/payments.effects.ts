@@ -1,15 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
-import {
-  map,
-  switchMap,
-  catchError,
-  takeUntil,
-  mergeMap,
-  concatMapTo,
-  tap,
-} from 'rxjs/operators';
+import { map, switchMap, catchError, takeUntil, mergeMap, concatMapTo, tap } from 'rxjs/operators';
 import { ApiService, StoreService, UtilsService } from '@app/core/services';
 import { EntityActions } from '@app/core/entities';
 import * as actions from './payments.actions';
@@ -46,10 +38,7 @@ export class PaymentsEffects {
             }
             return of(
               actions.ImportBankFail({
-                error:
-                  errorData && errorData.message
-                    ? errorData.message
-                    : errorData,
+                error: errorData && errorData.message ? errorData.message : errorData,
               }),
             );
           }),
@@ -67,10 +56,7 @@ export class PaymentsEffects {
           catchError((errorData) =>
             of(
               actions.LoadBankDataFail({
-                error:
-                  errorData && errorData.message
-                    ? errorData.message
-                    : errorData,
+                error: errorData && errorData.message ? errorData.message : errorData,
               }),
             ),
           ),
@@ -102,10 +88,7 @@ export class PaymentsEffects {
             }
             return of(
               actions.RefreshBankConnectionFail({
-                error:
-                  errorData && errorData.message
-                    ? errorData.message
-                    : errorData,
+                error: errorData && errorData.message ? errorData.message : errorData,
               }),
             );
           }),

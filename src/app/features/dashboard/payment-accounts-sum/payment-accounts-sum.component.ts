@@ -24,16 +24,10 @@ export class PaymentAccountsSumComponent {
 
   public routesList: any;
 
-  constructor(
-    private store: Store<State>,
-    private refObjectService: RefObjectService,
-  ) {
+  constructor(private store: Store<State>, private refObjectService: RefObjectService) {
     this.routesList = routesList;
 
-    combineLatest([
-      this.refObjectService.refObjects$,
-      this.store.select(getPaymentsAll),
-    ])
+    combineLatest([this.refObjectService.refObjects$, this.store.select(getPaymentsAll)])
       .pipe(untilDestroyed(this))
       .subscribe(([refList, payments]) => {
         this.paymentAccountsSumArray = [];
@@ -43,13 +37,8 @@ export class PaymentAccountsSumComponent {
             return;
           }
           const refObjName =
-            refObject.name ||
-            `${refObject.firstName}${
-              refObject.lastName ? ` ${refObject.lastName}` : ''
-            }`;
-          const accounts = payments.filter(
-            (paymentAccount) => paymentAccount.refObjectId === refObject.id,
-          );
+            refObject.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`;
+          const accounts = payments.filter((paymentAccount) => paymentAccount.refObjectId === refObject.id);
           this.paymentAccountsSumArray.push({
             refObjectName: refObjName,
             paymentAccounts: accounts,

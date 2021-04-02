@@ -8,12 +8,7 @@ import { ConfirmDialogComponent } from './confirm-dialog.component';
 describe('ConfirmDialogComponent', () => {
   const createComponent = createComponentFactory({
     component: ConfirmDialogComponent,
-    imports: [
-      CommonModule,
-      RouterTestingModule,
-      MatDialogModule,
-      MatButtonModule,
-    ],
+    imports: [CommonModule, RouterTestingModule, MatDialogModule, MatButtonModule],
     providers: [{ provide: MAT_DIALOG_DATA, useValue: {} }],
   });
 
@@ -32,12 +27,7 @@ describe('ConfirmDialogComponent', () => {
   };
   const createComponent = createComponentFactory({
     component: ConfirmDialogComponent,
-    imports: [
-      CommonModule,
-      RouterTestingModule,
-      MatDialogModule,
-      MatButtonModule,
-    ],
+    imports: [CommonModule, RouterTestingModule, MatDialogModule, MatButtonModule],
     providers: [{ provide: MAT_DIALOG_DATA, useValue: dialogData }],
   });
 
@@ -56,12 +46,7 @@ describe('ConfirmDialogComponent', () => {
   };
   const createComponent = createComponentFactory({
     component: ConfirmDialogComponent,
-    imports: [
-      CommonModule,
-      RouterTestingModule,
-      MatDialogModule,
-      MatButtonModule,
-    ],
+    imports: [CommonModule, RouterTestingModule, MatDialogModule, MatButtonModule],
     providers: [{ provide: MAT_DIALOG_DATA, useValue: dialogData }],
   });
 

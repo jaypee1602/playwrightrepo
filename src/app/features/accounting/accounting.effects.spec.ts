@@ -5,10 +5,7 @@ import { cold, hot } from 'jest-marbles';
 import { ApiService } from '@app/core/services';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import {
-  generateMockJournalEntry,
-  generateMockJournalEntries,
-} from '@app/core/models/journalEntry.model';
+import { generateMockJournalEntry, generateMockJournalEntries } from '@app/core/models/journalEntry.model';
 import {
   addManualBooking,
   addManualBookingSuccess,
@@ -100,9 +97,7 @@ describe('AccountingEffects', () => {
       const expected = cold('--b', { b: outcome });
       apiService.getJournalEntriesByRefObjectId = jest.fn(() => response);
 
-      expect(effects.getJournalEntriesOnRefObjectSelect$).toBeObservable(
-        expected,
-      );
+      expect(effects.getJournalEntriesOnRefObjectSelect$).toBeObservable(expected);
     });
 
     it('should return an getJournalEntriesByRefObjectError action, with an error, on failure', () => {
@@ -114,9 +109,7 @@ describe('AccountingEffects', () => {
       const expected = cold('--b', { b: outcome });
       apiService.getJournalEntriesByRefObjectId = jest.fn(() => response);
 
-      expect(effects.getJournalEntriesOnRefObjectSelect$).toBeObservable(
-        expected,
-      );
+      expect(effects.getJournalEntriesOnRefObjectSelect$).toBeObservable(expected);
     });
   });
 

@@ -4,10 +4,7 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { AccountTotalsDescriptor, PartnerType } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import {
-  getCreditorsTotalAmount,
-  getDebtorsTotalAmount,
-} from '../dashboard.selectors';
+import { getCreditorsTotalAmount, getDebtorsTotalAmount } from '../dashboard.selectors';
 
 @UntilDestroy()
 @Component({
@@ -45,8 +42,5 @@ export class PartnersWidgetComponent {
         : 'Debitoren';
   }
 
-  constructor(
-    private store: Store<State>,
-    private translateService: TranslateService,
-  ) {}
+  constructor(private store: Store<State>, private translateService: TranslateService) {}
 }

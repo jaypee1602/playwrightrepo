@@ -1,19 +1,5 @@
-import {
-  Component,
-  Input,
-  OnDestroy,
-  Optional,
-  Self,
-  ElementRef,
-  HostBinding,
-} from '@angular/core';
-import {
-  ControlValueAccessor,
-  NgControl,
-  FormControl,
-  FormGroupDirective,
-  NgForm,
-} from '@angular/forms';
+import { Component, Input, OnDestroy, Optional, Self, ElementRef, HostBinding } from '@angular/core';
+import { ControlValueAccessor, NgControl, FormControl, FormGroupDirective, NgForm } from '@angular/forms';
 import { MatFormFieldControl } from '@angular/material/form-field';
 import { Subject } from 'rxjs';
 import { FocusMonitor } from '@angular/cdk/a11y';
@@ -24,17 +10,13 @@ export interface FormControlBaseClassFactoryArgument<T> {
   selector: string;
   valueTransformer?: (val: any) => T;
 }
-export function CustomFormControlBaseClassFactory<T>(
-  arg: FormControlBaseClassFactoryArgument<T>,
-) {
+export function CustomFormControlBaseClassFactory<T>(arg: FormControlBaseClassFactoryArgument<T>) {
   const { selector, valueTransformer } = arg;
   let nextId = 0;
 
   @Component({
     template: '',
-    providers: [
-      { provide: MatFormFieldControl, useExisting: CustomFormControlBaseClass },
-    ],
+    providers: [{ provide: MatFormFieldControl, useExisting: CustomFormControlBaseClass }],
   })
   abstract class CustomFormControlBaseClass
     implements ControlValueAccessor, MatFormFieldControl<T>, OnDestroy {
@@ -150,14 +132,9 @@ export function CustomFormControlBaseClassFactory<T>(
           localControl: FormControl | null,
           form: FormGroupDirective | NgForm | null,
         ): boolean => {
-          const control = this.ngControl?.control
-            ? this.ngControl.control
-            : localControl;
+          const control = this.ngControl?.control ? this.ngControl.control : localControl;
 
-          return !!(
-            control?.invalid &&
-            (control.dirty || control.touched || form?.submitted)
-          );
+          return !!(control?.invalid && (control.dirty || control.touched || form?.submitted));
         },
       };
     }

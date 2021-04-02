@@ -13,11 +13,7 @@ describe('CashBookFieldsComponent', () => {
     waitForAsync(() => {
       TestBed.configureTestingModule({
         declarations: [CashBookFieldsComponent],
-        imports: [
-          SharedTestModule.forRoot(),
-          TranslateModule.forRoot(),
-          RefObjectSelectModule,
-        ],
+        imports: [SharedTestModule.forRoot(), TranslateModule.forRoot(), RefObjectSelectModule],
       }).compileComponents();
     }),
   );

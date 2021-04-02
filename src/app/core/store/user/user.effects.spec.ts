@@ -3,12 +3,7 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { ApiService } from '@app/core/services';
-import {
-  User,
-  UserRights,
-  generateMockUser,
-  generateMockUserRights,
-} from '@app/core/models';
+import { User, UserRights, generateMockUser, generateMockUserRights } from '@app/core/models';
 import { UserEffects } from './user.effects';
 import {
   MyUserLoad,

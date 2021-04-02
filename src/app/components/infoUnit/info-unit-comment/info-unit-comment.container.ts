@@ -43,9 +43,7 @@ export class InfoUnitCommentContainer {
     const subscriptionClick = dialogRef.componentInstance.saveClick
       .pipe(untilDestroyed(this))
       .subscribe((commentText) => {
-        this.store.dispatch(
-          actions.infoUnitCommentAdd({ infoUnitId, commentText }),
-        );
+        this.store.dispatch(actions.infoUnitCommentAdd({ infoUnitId, commentText }));
       });
     const subscriptionClose = dialogRef
       .afterClosed()

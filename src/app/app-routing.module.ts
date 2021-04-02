@@ -34,24 +34,16 @@ const routes: Routes = [
       },
       {
         path: routesList.settings,
-        loadChildren: () =>
-          import('./features/settings/settings.module').then(
-            (m) => m.SettingsModule,
-          ),
+        loadChildren: () => import('./features/settings/settings.module').then((m) => m.SettingsModule),
       },
       {
         path: routesList.accounting,
-        loadChildren: () =>
-          import('./features/accounting/accounting.module').then(
-            (m) => m.AccountingModule,
-          ),
+        loadChildren: () => import('./features/accounting/accounting.module').then((m) => m.AccountingModule),
       },
       {
         path: routesList.bankAccounting,
         loadChildren: () =>
-          import('./features/bank-accounting/bank-accounting.module').then(
-            (m) => m.BankAccountingModule,
-          ),
+          import('./features/bank-accounting/bank-accounting.module').then((m) => m.BankAccountingModule),
       },
     ],
   },
@@ -67,8 +59,7 @@ const routes: Routes = [
   providers: [
     {
       provide: 'canDeactivateUPV',
-      useValue: (component: UnifiedProcessViewComponent) =>
-        component.confirmRedirect(),
+      useValue: (component: UnifiedProcessViewComponent) => component.confirmRedirect(),
     },
   ],
   exports: [RouterModule],

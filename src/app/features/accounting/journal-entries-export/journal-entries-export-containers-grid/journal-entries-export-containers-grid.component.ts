@@ -1,28 +1,11 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-} from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import {
-  animate,
-  state,
-  style,
-  transition,
-  trigger,
-} from '@angular/animations';
+import { animate, state, style, transition, trigger } from '@angular/animations';
 import { JournalEntryExportService } from '@app/core/services';
-import {
-  JournalEntry,
-  JournalEntryExportContainer,
-  Account,
-} from '@app/core/models';
+import { JournalEntry, JournalEntryExportContainer, Account } from '@app/core/models';
 
-interface JournalEntryExportContainerAugmented
-  extends JournalEntryExportContainer {
+interface JournalEntryExportContainerAugmented extends JournalEntryExportContainer {
   $name?: string;
   $populatedJournalEntries?: JournalEntry[];
 }
@@ -35,10 +18,7 @@ interface JournalEntryExportContainerAugmented
     trigger('detailExpand', [
       state('collapsed', style({ height: '0px', minHeight: '0' })),
       state('expanded', style({ height: '*' })),
-      transition(
-        'expanded <=> collapsed',
-        animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)'),
-      ),
+      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
     ]),
   ],
 })
@@ -53,17 +33,10 @@ export class JournalEntriesExportContainersGridComponent {
 
   private _journalEntries: JournalEntry[];
 
-  @Input() set exportContainers(
-    exportContainers: JournalEntryExportContainerAugmented[],
-  ) {
+  @Input() set exportContainers(exportContainers: JournalEntryExportContainerAugmented[]) {
     if (exportContainers) {
       this._exportContainers = exportContainers;
-      this.displayedColumns = [
-        'dateExported',
-        'createdColumn',
-        'downloadColumn',
-        'expandColumn',
-      ];
+      this.displayedColumns = ['dateExported', 'createdColumn', 'downloadColumn', 'expandColumn'];
       this.addSemanticContainerName();
       this.populateJournalEntries();
     }

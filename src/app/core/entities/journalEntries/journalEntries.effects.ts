@@ -13,18 +13,14 @@ export class JournalEntriesEffects {
     this.actions$.pipe(
       ofType(JournalEntriesActions.CreateNewExportContainer),
       mergeMap(({ refObjectId, yearMonth }) =>
-        this.apiService
-          .createJournalEntryExportContainer(refObjectId, yearMonth)
-          .pipe(
-            map((journalEntryContainer) =>
-              JournalEntriesActions.CreateNewExportContainerSuccess({
-                journalEntryContainer,
-              }),
-            ),
-            catchError((error) =>
-              of(JournalEntriesActions.CreateNewExportContainerFail({ error })),
-            ),
+        this.apiService.createJournalEntryExportContainer(refObjectId, yearMonth).pipe(
+          map((journalEntryContainer) =>
+            JournalEntriesActions.CreateNewExportContainerSuccess({
+              journalEntryContainer,
+            }),
           ),
+          catchError((error) => of(JournalEntriesActions.CreateNewExportContainerFail({ error }))),
+        ),
       ),
     ),
   );
@@ -37,10 +33,7 @@ export class JournalEntriesEffects {
       ),
       mergeMap(({ journalEntryContainer }) =>
         this.apiService
-          .getJournalEntryExportCsvString(
-            journalEntryContainer.refObjectId,
-            journalEntryContainer.id,
-          )
+          .getJournalEntryExportCsvString(journalEntryContainer.refObjectId, journalEntryContainer.id)
           .pipe(
             map(({ body: csv, filename }) =>
               JournalEntriesActions.GetExportContainerCsvSuccess({
@@ -49,9 +42,7 @@ export class JournalEntriesEffects {
                 filename,
               }),
             ),
-            catchError((error) =>
-              of(JournalEntriesActions.GetExportContainerCsvFail({ error })),
-            ),
+            catchError((error) => of(JournalEntriesActions.GetExportContainerCsvFail({ error }))),
           ),
       ),
     ),
@@ -64,16 +55,12 @@ export class JournalEntriesEffects {
         let name = filename;
         if (!filename) {
           const monthString = journalEntryContainer.dateExported.split('-')[1];
-          const monthName = this.languageService.getMonthByNumber(
-            parseInt(monthString, 10),
-          );
+          const monthName = this.languageService.getMonthByNumber(parseInt(monthString, 10));
           name = `${monthName}_${journalEntryContainer.index}.csv`;
         }
         return this.utilsService.saveStringAsFile(csv, name).pipe(
           map((data) => JournalEntriesActions.SaveExportContainerCsvSuccess()),
-          catchError((error) =>
-            of(JournalEntriesActions.SaveExportContainerCsvFail({ error })),
-          ),
+          catchError((error) => of(JournalEntriesActions.SaveExportContainerCsvFail({ error }))),
         );
       }),
     ),
@@ -89,9 +76,7 @@ export class JournalEntriesEffects {
               journalEntryContainers,
             }),
           ),
-          catchError((error) =>
-            of(JournalEntriesActions.LoadExportContainersFail({ error })),
-          ),
+          catchError((error) => of(JournalEntriesActions.LoadExportContainersFail({ error }))),
         ),
       ),
     ),
@@ -102,12 +87,8 @@ export class JournalEntriesEffects {
       ofType(JournalEntriesActions.JournalEntriesLoad),
       mergeMap(() =>
         this.apiService.getAllJournalEntries().pipe(
-          map((journalEntries) =>
-            JournalEntriesActions.JournalEntriesLoadSuccess({ journalEntries }),
-          ),
-          catchError((error) =>
-            of(JournalEntriesActions.JournalEntriesLoadFail({ error })),
-          ),
+          map((journalEntries) => JournalEntriesActions.JournalEntriesLoadSuccess({ journalEntries })),
+          catchError((error) => of(JournalEntriesActions.JournalEntriesLoadFail({ error }))),
         ),
       ),
     ),
@@ -123,9 +104,7 @@ export class JournalEntriesEffects {
               journalEntry: updatedJournalEntry,
             }),
           ),
-          catchError((error) =>
-            of(JournalEntriesActions.UpdateJournalEntryFail({ error })),
-          ),
+          catchError((error) => of(JournalEntriesActions.UpdateJournalEntryFail({ error }))),
         ),
       ),
     ),
@@ -141,9 +120,7 @@ export class JournalEntriesEffects {
               journalEntries: updatedJournalEntries,
             }),
           ),
-          catchError((error) =>
-            of(JournalEntriesActions.UpdateJournalEntriesFail({ error })),
-          ),
+          catchError((error) => of(JournalEntriesActions.UpdateJournalEntriesFail({ error }))),
         ),
       ),
     ),

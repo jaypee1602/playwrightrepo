@@ -1,12 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import {
-  map,
-  tap,
-  concatMapTo,
-  concatMap,
-  withLatestFrom,
-} from 'rxjs/operators';
+import { map, tap, concatMapTo, concatMap, withLatestFrom } from 'rxjs/operators';
 import { EntityActions, getRefObjectsAll } from '@app/core/entities/';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
 import * as UnifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
@@ -55,14 +49,9 @@ export class AppEffects {
 
   appLoadBatchSpecificBookingAccounts$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(
-        RefObjActions.initLoadCommonAccountsSuccess,
-        RefObjActions.getAllSpecificAccounts,
-      ),
+      ofType(RefObjActions.initLoadCommonAccountsSuccess, RefObjActions.getAllSpecificAccounts),
       withLatestFrom(this.store.select(getRefObjectsAll)),
-      map(([accounts, refObjects]) =>
-        EntityActions.RefObjActions.batchBookingAccountsLoad({ refObjects }),
-      ),
+      map(([accounts, refObjects]) => EntityActions.RefObjActions.batchBookingAccountsLoad({ refObjects })),
     ),
   );
 
@@ -120,9 +109,7 @@ export class AppEffects {
         map(({ error, errorMessage }: any) => error || errorMessage),
         tap((errorData) =>
           this.notificationService.open(
-            (errorData.error && errorData.error.message) ||
-              errorData.message ||
-              errorData,
+            (errorData.error && errorData.error.message) || errorData.message || errorData,
             'Fail',
             'snackbar-fail',
           ),

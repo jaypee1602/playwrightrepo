@@ -28,20 +28,14 @@ export const UpsertPartnerFail = createAction(
   props<{ error: any }>(),
 );
 
-export const DeletePartner = createAction(
-  '[Partners API] Delete',
-  props<{ id: number }>(),
-);
+export const DeletePartner = createAction('[Partners API] Delete', props<{ id: number }>());
 
 export const DeletePartnerSuccess = createAction(
   '[Partners API] Deleted Successfully',
   props<{ id: number; successMessage: string }>(),
 );
 
-export const DeletePartnerFail = createAction(
-  '[Partners API] Deleted Failed',
-  props<{ error: any }>(),
-);
+export const DeletePartnerFail = createAction('[Partners API] Deleted Failed', props<{ error: any }>());
 
 export const PartnersActions = {
   PartnersLoad,

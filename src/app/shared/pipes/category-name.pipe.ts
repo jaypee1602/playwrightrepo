@@ -8,8 +8,6 @@ export class CategoryNamePipe implements PipeTransform {
   constructor(private translateService: TranslateService) {}
 
   transform(category: string): string {
-    return (
-      category && this.translateService.instant(`categoriesLabels.${category}`)
-    );
+    return category && this.translateService.instant(`categoriesLabels.${category}`);
   }
 }

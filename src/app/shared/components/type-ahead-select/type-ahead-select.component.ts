@@ -78,10 +78,7 @@ export class GenericTypeAheadSelectComponent<T> {
 
   @Debounce(300)
   handleSearchChange() {
-    if (
-      typeof this.searchString === 'string' &&
-      this.searchString.length > this.searchLengthLimit
-    ) {
+    if (typeof this.searchString === 'string' && this.searchString.length > this.searchLengthLimit) {
       this.searchTextChange.emit(this.searchString);
     }
   }

@@ -1,9 +1,5 @@
 import { Injectable } from '@angular/core';
-import {
-  AuthConfig,
-  NullValidationHandler,
-  OAuthService,
-} from 'angular-oauth2-oidc';
+import { AuthConfig, NullValidationHandler, OAuthService } from 'angular-oauth2-oidc';
 import { filter } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
@@ -40,11 +36,7 @@ export class AuthService {
         .subscribe(() => this.handleNewToken());
 
       this.oauthService.events
-        .pipe(
-          filter((e) =>
-            ['session_terminated', 'session_error'].includes(e.type),
-          ),
-        )
+        .pipe(filter((e) => ['session_terminated', 'session_error'].includes(e.type)))
         .subscribe(() => this.logout());
 
       // continue initializing app or redirect to login-page

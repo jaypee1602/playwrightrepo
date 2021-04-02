@@ -35,9 +35,7 @@ export class ApiService {
   constructor(private http: HttpClient, private storeService: StoreService) {}
 
   getWorkspace(): Observable<Workspace> {
-    return this.http
-      .get<Workspace>(environment.api().workspaceApi)
-      .pipe(map((data: any) => data.workspace));
+    return this.http.get<Workspace>(environment.api().workspaceApi).pipe(map((data: any) => data.workspace));
   }
 
   getCategories(): Observable<Category[]> {
@@ -46,10 +44,7 @@ export class ApiService {
       .pipe(map((data: any) => data.categories));
   }
 
-  getInformationUnitsForStatusRange(
-    min?: number,
-    max?: number,
-  ): Observable<InformationUnit[]> {
+  getInformationUnitsForStatusRange(min?: number, max?: number): Observable<InformationUnit[]> {
     let params = new HttpParams();
     if (min && min.toString()) {
       params = params.set('minStatus', min.toString());
@@ -69,21 +64,15 @@ export class ApiService {
   }
 
   getFileDataStreamUrl(id: string | number) {
-    return `${
-      environment.api().filesApi
-    }/${id}/download?auth_token=${this.storeService.retrieve()}`;
+    return `${environment.api().filesApi}/${id}/download?auth_token=${this.storeService.retrieve()}`;
   }
 
   getPartners(): Observable<Partner[]> {
-    return this.http
-      .get<Partner[]>(environment.api().partnersApi)
-      .pipe(map((data: any) => data.partners));
+    return this.http.get<Partner[]>(environment.api().partnersApi).pipe(map((data: any) => data.partners));
   }
 
   upsertPartner(partner): Observable<Partner> {
-    return partner.id
-      ? this.updatePartner(partner)
-      : this.createPartner(partner);
+    return partner.id ? this.updatePartner(partner) : this.createPartner(partner);
   }
 
   createPartner(partner): Observable<Partner> {
@@ -103,27 +92,17 @@ export class ApiService {
   }
 
   deleteInfoUnit(infoUnitId: number) {
-    return this.http.delete(
-      `${environment.api().informationUnitsApi}/${infoUnitId}`,
-    );
+    return this.http.delete(`${environment.api().informationUnitsApi}/${infoUnitId}`);
   }
 
-  updateInfoUnit(
-    infoUnit: Partial<InformationUnit>,
-  ): Observable<InformationUnit> {
+  updateInfoUnit(infoUnit: Partial<InformationUnit>): Observable<InformationUnit> {
     const { id, ...fields } = infoUnit;
     return this.http
-      .put<InformationUnit>(
-        `${environment.api().informationUnitsApi}/${id}`,
-        fields,
-      )
+      .put<InformationUnit>(`${environment.api().informationUnitsApi}/${id}`, fields)
       .pipe(map((data: any) => data.informationUnit));
   }
 
-  commentInfoUnit(
-    infoUnitId: number,
-    comment: string,
-  ): Observable<InformationUnitComment> {
+  commentInfoUnit(infoUnitId: number, comment: string): Observable<InformationUnitComment> {
     return this.http
       .post<{ comment: InformationUnitComment }>(
         `${environment.api().informationUnitsApi}/${infoUnitId}/comments`,
@@ -132,29 +111,20 @@ export class ApiService {
       .pipe(map((data: { comment: InformationUnitComment }) => data.comment));
   }
 
-  deleteInfoUnitComment(
-    infoUnitId: number,
-    commentId: number,
-  ): Observable<InformationUnitComment> {
+  deleteInfoUnitComment(infoUnitId: number, commentId: number): Observable<InformationUnitComment> {
     return this.http
       .delete<InformationUnitComment>(
-        `${
-          environment.api().informationUnitsApi
-        }/${infoUnitId}/comments/${commentId}`,
+        `${environment.api().informationUnitsApi}/${infoUnitId}/comments/${commentId}`,
       )
       .pipe(map((data: InformationUnitComment) => data));
   }
 
-  getInfoUnitComments(
-    infoUnitId: number,
-  ): Observable<InformationUnitComment[]> {
+  getInfoUnitComments(infoUnitId: number): Observable<InformationUnitComment[]> {
     return this.http
       .get<{ comments: InformationUnitComment[] }>(
         `${environment.api().informationUnitsApi}/${infoUnitId}/comments`,
       )
-      .pipe(
-        map((data: { comments: InformationUnitComment[] }) => data.comments),
-      );
+      .pipe(map((data: { comments: InformationUnitComment[] }) => data.comments));
   }
 
   uploadFile(data: any) {
@@ -178,27 +148,19 @@ export class ApiService {
 
   uploadFiles(data: any) {
     const { files } = data;
-    const uploads = [...files].map((file) =>
-      this.uploadFile({ file, ...data }),
-    );
+    const uploads = [...files].map((file) => this.uploadFile({ file, ...data }));
     return zip(...uploads);
   }
 
   getAllUsers(): Observable<User[]> {
-    return this.http
-      .get<User[]>(environment.api().usersApi)
-      .pipe(map((data: any) => data.users));
+    return this.http.get<User[]>(environment.api().usersApi).pipe(map((data: any) => data.users));
   }
 
   getBatchUsersRights(users: User[]): Observable<UserRights[]> {
     const requests = [];
 
     users.forEach((user) => {
-      requests.push(
-        this.http.get<UserRights>(
-          `${environment.api().userRightsApi}/${user.id}`,
-        ),
-      );
+      requests.push(this.http.get<UserRights>(`${environment.api().userRightsApi}/${user.id}`));
     });
 
     return combineLatest<UserRights[]>(requests);
@@ -211,12 +173,7 @@ export class ApiService {
     provideMonthAmounts?: boolean,
   ) {
     const ids = [...refObjectIds].map((refObjectId) =>
-      this.getAccountAmountsWithRefObjectIds(
-        refObjectId,
-        startDate,
-        endDate,
-        provideMonthAmounts,
-      ),
+      this.getAccountAmountsWithRefObjectIds(refObjectId, startDate, endDate, provideMonthAmounts),
     );
     return zip(...ids);
   }
@@ -238,10 +195,7 @@ export class ApiService {
       params = params.set('provideMonthAmounts', 'true');
     }
     return this.http
-      .get(
-        `${environment.api().refObjectsApi}/${refObjectId}/accounts/amounts`,
-        { params },
-      )
+      .get(`${environment.api().refObjectsApi}/${refObjectId}/accounts/amounts`, { params })
       .pipe(
         map((data: { amountCalculations: AccountTotalsDescriptor[] }) => ({
           refObjectId,
@@ -255,22 +209,14 @@ export class ApiService {
     exportContainerId: number,
   ): Observable<{ body: string; filename: string }> {
     const params = new HttpParams().set('refObjectId', `${refObjectId}`);
-    const headers = new HttpHeaders().set(
-      'Content-Type',
-      'text/plain; charset=utf-8',
-    );
+    const headers = new HttpHeaders().set('Content-Type', 'text/plain; charset=utf-8');
     return this.http
-      .get<string>(
-        `${
-          environment.api().journalEntryExportContainers
-        }/download/${exportContainerId}`,
-        {
-          params,
-          headers,
-          observe: 'response',
-          responseType: 'text' as 'json',
-        },
-      )
+      .get<string>(`${environment.api().journalEntryExportContainers}/download/${exportContainerId}`, {
+        params,
+        headers,
+        observe: 'response',
+        responseType: 'text' as 'json',
+      })
       .pipe(
         map((response) => {
           const [filenameHeaderString] = response.headers
@@ -293,18 +239,11 @@ export class ApiService {
         environment.api().journalEntryExportContainers,
         { params },
       )
-      .pipe(
-        map(
-          (data: { exportContainers: JournalEntryExportContainer[] }) =>
-            data.exportContainers,
-        ),
-      );
+      .pipe(map((data: { exportContainers: JournalEntryExportContainer[] }) => data.exportContainers));
   }
 
   createJournalEntryExportContainer(refObjectId: number, yearMonth: string) {
-    const params = new HttpParams()
-      .set('refObjectId', `${refObjectId}`)
-      .set('yearMonth', yearMonth);
+    const params = new HttpParams().set('refObjectId', `${refObjectId}`).set('yearMonth', yearMonth);
 
     return this.http
       .post<{ exportContainer: JournalEntryExportContainer }>(
@@ -312,20 +251,12 @@ export class ApiService {
         null,
         { params },
       )
-      .pipe(
-        map(
-          (data: { exportContainer: JournalEntryExportContainer }) =>
-            data.exportContainer,
-        ),
-      );
+      .pipe(map((data: { exportContainer: JournalEntryExportContainer }) => data.exportContainer));
   }
 
   updateBatchUsersRights(usersRights: UserRights[]): Observable<UserRights[]> {
     return this.http
-      .put<{ usersRights: UserRights[] }>(
-        environment.api().userRightsApi,
-        usersRights,
-      )
+      .put<{ usersRights: UserRights[] }>(environment.api().userRightsApi, usersRights)
       .pipe(map((response) => response.usersRights));
   }
 
@@ -338,9 +269,7 @@ export class ApiService {
   }
 
   createUser(user): Observable<User> {
-    return this.http
-      .post<User>(environment.api().usersApi, user)
-      .pipe(map((data: any) => data.user));
+    return this.http.post<User>(environment.api().usersApi, user).pipe(map((data: any) => data.user));
   }
 
   updateUser(user): Observable<User> {
@@ -354,9 +283,7 @@ export class ApiService {
   }
 
   getMyUser(): Observable<User> {
-    return this.http
-      .get<User>(`${environment.api().usersApi}/me`)
-      .pipe(map((data: any) => data.user));
+    return this.http.get<User>(`${environment.api().usersApi}/me`).pipe(map((data: any) => data.user));
   }
 
   createRefObject(refObject): Observable<RefObject> {
@@ -366,15 +293,11 @@ export class ApiService {
   }
 
   getReferenceObject(refObjectId: number): Observable<any> {
-    return this.http.get<any>(
-      `${environment.api().refObjectsApi}/${refObjectId}`,
-    );
+    return this.http.get<any>(`${environment.api().refObjectsApi}/${refObjectId}`);
   }
 
   getAllRefObjects(): Observable<any> {
-    return this.http
-      .get<any>(environment.api().refObjectsApi)
-      .pipe(map((data: any) => data.refObjects));
+    return this.http.get<any>(environment.api().refObjectsApi).pipe(map((data: any) => data.refObjects));
   }
 
   updateRefObject(refObject): Observable<RefObject> {
@@ -384,9 +307,7 @@ export class ApiService {
   }
 
   deleteRefObject(refObjectId: number) {
-    return this.http.delete(
-      `${environment.api().refObjectsApi}/${refObjectId}`,
-    );
+    return this.http.delete(`${environment.api().refObjectsApi}/${refObjectId}`);
   }
 
   updateRefObjects(refObjects): Observable<RefObject[]> {
@@ -404,10 +325,7 @@ export class ApiService {
     if (!refObjectForCreate && refObjectsForUpdate.length) {
       return this.updateRefObjects(refObjectsForUpdate);
     }
-    return zip(
-      this.createRefObject(refObjectForCreate),
-      this.updateRefObjects(refObjectsForUpdate),
-    );
+    return zip(this.createRefObject(refObjectForCreate), this.updateRefObjects(refObjectsForUpdate));
   }
 
   getAllUserSettings(): Observable<UserSettings> {
@@ -418,10 +336,7 @@ export class ApiService {
 
   setAllUserSettings(userSettings: UserSettings) {
     return this.http
-      .post<{ userSettings: UserSettings }>(
-        environment.api().widgetsApi,
-        userSettings,
-      )
+      .post<{ userSettings: UserSettings }>(environment.api().widgetsApi, userSettings)
       .pipe(map((data: { userSettings: UserSettings }) => data.userSettings));
   }
 
@@ -452,53 +367,33 @@ export class ApiService {
 
   updateJournalEntry(journalEntry): Observable<any> {
     return this.http
-      .put<any>(
-        `${environment.api().journalEntriesApi}/${journalEntry.id}`,
-        journalEntry,
-      )
+      .put<any>(`${environment.api().journalEntriesApi}/${journalEntry.id}`, journalEntry)
       .pipe(map((data: any) => data.journalEntry));
   }
 
   deleteJournalEntry(entryId) {
-    return this.http.delete<any>(
-      `${environment.api().journalEntriesApi}/${entryId}`,
-    );
+    return this.http.delete<any>(`${environment.api().journalEntriesApi}/${entryId}`);
   }
 
   deleteJournalEntries(entryIds) {
-    const ids = [...entryIds].map((entryId) =>
-      this.deleteJournalEntry(entryId),
-    );
+    const ids = [...entryIds].map((entryId) => this.deleteJournalEntry(entryId));
     return zip(...ids);
   }
 
   updateJournalEntries(journalEntries) {
-    const entries = [...journalEntries].map((journalEntry) =>
-      this.updateJournalEntry(journalEntry),
-    );
+    const entries = [...journalEntries].map((journalEntry) => this.updateJournalEntry(journalEntry));
     return zip(...entries);
   }
 
   createJournalEntryByInfoUnitId(infoUnitId, journalEntry) {
     const httpParams = new HttpParams().set('informationUnitId', infoUnitId);
     const httpOptions = { params: httpParams };
-    return this.http.post<any>(
-      environment.api().journalEntriesApi,
-      journalEntry,
-      httpOptions,
-    );
+    return this.http.post<any>(environment.api().journalEntriesApi, journalEntry, httpOptions);
   }
 
-  createJournalEntryByRefObjectId(
-    refObjectId: number,
-    journalEntry: JournalEntry,
-  ) {
+  createJournalEntryByRefObjectId(refObjectId: number, journalEntry: JournalEntry) {
     const params = new HttpParams().set('refObjectId', `${refObjectId}`);
-    return this.http.post<any>(
-      environment.api().journalEntriesApi,
-      journalEntry,
-      { params },
-    );
+    return this.http.post<any>(environment.api().journalEntriesApi, journalEntry, { params });
   }
 
   createJournalEntries(infoUnitId, journalEntries) {
@@ -518,23 +413,11 @@ export class ApiService {
     }
     params = params.set('provideMonthAmounts', 'true');
     return this.http
-      .get(
-        `${environment.api().refObjectsApi}/${refObjectId}/accounts/amounts`,
-        { params },
-      )
-      .pipe(
-        map(
-          (data: { amountCalculations: AccountTotalsDescriptor[] }) =>
-            data.amountCalculations,
-        ),
-      );
+      .get(`${environment.api().refObjectsApi}/${refObjectId}/accounts/amounts`, { params })
+      .pipe(map((data: { amountCalculations: AccountTotalsDescriptor[] }) => data.amountCalculations));
   }
 
-  getAccountCategoriesAmounts(
-    refObjectId: number,
-    startDate?: string,
-    endDate?: string,
-  ) {
+  getAccountCategoriesAmounts(refObjectId: number, startDate?: string, endDate?: string) {
     let params = new HttpParams();
     if (startDate) {
       params = params.set('startDate', startDate);
@@ -544,18 +427,8 @@ export class ApiService {
     }
     params = params.set('provideMonthAmounts', 'true');
     return this.http
-      .get(
-        `${
-          environment.api().refObjectsApi
-        }/${refObjectId}/accountCategories/amounts`,
-        { params },
-      )
-      .pipe(
-        map(
-          (data: { amountCalculations: TotalsDescriptor[] }) =>
-            data.amountCalculations,
-        ),
-      );
+      .get(`${environment.api().refObjectsApi}/${refObjectId}/accountCategories/amounts`, { params })
+      .pipe(map((data: { amountCalculations: TotalsDescriptor[] }) => data.amountCalculations));
   }
 
   getGuvAmounts(refObjectId: number, startDate?: string, endDate?: string) {
@@ -568,18 +441,8 @@ export class ApiService {
     }
     params = params.set('provideMonthAmounts', 'true');
     return this.http
-      .get(
-        `${
-          environment.api().refObjectsApi
-        }/${refObjectId}/accountCategories/guvAmounts`,
-        { params },
-      )
-      .pipe(
-        map(
-          (data: { amountCalculation: TotalsDescriptor }) =>
-            data.amountCalculation,
-        ),
-      );
+      .get(`${environment.api().refObjectsApi}/${refObjectId}/accountCategories/guvAmounts`, { params })
+      .pipe(map((data: { amountCalculation: TotalsDescriptor }) => data.amountCalculation));
   }
 
   getAccountsByRefObjectId(refObjectId: number) {
@@ -602,10 +465,7 @@ export class ApiService {
 
   updatePaymentAccount(id, aliasName, refObjectId) {
     return this.http
-      .put<Partial<PaymentAccount>>(
-        `${environment.api().bankAccountsApi}/${id}`,
-        { aliasName, refObjectId },
-      )
+      .put<Partial<PaymentAccount>>(`${environment.api().bankAccountsApi}/${id}`, { aliasName, refObjectId })
       .pipe(map((data: any) => data.bankAccount));
   }
 
@@ -613,9 +473,7 @@ export class ApiService {
     const params = new HttpParams().append('refObjectId', refObjectId);
     return this.http
       .get<any>(environment.api().bankAccountsApi, { params })
-      .pipe(
-        map((data: { bankAccounts: PaymentAccount[] }) => data.bankAccounts),
-      );
+      .pipe(map((data: { bankAccounts: PaymentAccount[] }) => data.bankAccounts));
   }
 
   getTransactions(bankAccountIds, page?, size?) {
@@ -627,16 +485,10 @@ export class ApiService {
       httpParams = httpParams.append('size', size.toString());
     }
     if (bankAccountIds) {
-      httpParams = httpParams.append(
-        'bankAccountIds',
-        bankAccountIds.toString(),
-      );
+      httpParams = httpParams.append('bankAccountIds', bankAccountIds.toString());
     }
     const httpOptions = { params: httpParams };
-    return this.http.get<any>(
-      `${environment.api().bankAccountsApi}/transactions`,
-      httpOptions,
-    );
+    return this.http.get<any>(`${environment.api().bankAccountsApi}/transactions`, httpOptions);
   }
 
   importBank(bankId: number) {
@@ -650,9 +502,7 @@ export class ApiService {
   }
 
   refreshBankConnections(id) {
-    return this.http.get<any>(
-      `${environment.api().banksApi}/connection/update/${id}`,
-    );
+    return this.http.get<any>(`${environment.api().banksApi}/connection/update/${id}`);
   }
 
   searchBanks(searchText: string) {
@@ -669,15 +519,11 @@ export class ApiService {
   }
 
   getCashBooks(): Observable<CashBook[]> {
-    return this.http
-      .get<CashBook[]>(environment.api().cashBooksApi)
-      .pipe(map((data: any) => data.cashBooks));
+    return this.http.get<CashBook[]>(environment.api().cashBooksApi).pipe(map((data: any) => data.cashBooks));
   }
 
   upsertCashBook(cashBook): Observable<CashBook> {
-    return cashBook.id
-      ? this.updateCashBook(cashBook)
-      : this.createCashBook(cashBook);
+    return cashBook.id ? this.updateCashBook(cashBook) : this.createCashBook(cashBook);
   }
 
   createCashBook(cashBook): Observable<CashBook> {
@@ -688,19 +534,13 @@ export class ApiService {
 
   updateCashBook(cashBook) {
     return this.http
-      .put<CashBook>(
-        `${environment.api().cashBooksApi}/${cashBook.id}`,
-        cashBook,
-      )
+      .put<CashBook>(`${environment.api().cashBooksApi}/${cashBook.id}`, cashBook)
       .pipe(map((data: any) => data.cashBook));
   }
 
   createCashBookTransaction(transaction, cashBookId) {
     return this.http
-      .post<CashBookTransaction>(
-        `${environment.api().cashBooksApi}/${cashBookId}/transactions`,
-        transaction,
-      )
+      .post<CashBookTransaction>(`${environment.api().cashBooksApi}/${cashBookId}/transactions`, transaction)
       .pipe(map((data: any) => data.transaction));
   }
 
@@ -711,9 +551,7 @@ export class ApiService {
   }
 
   getAllCostCenters(refObjectId): Observable<CostCentersData> {
-    return this.http.get<CostCentersData>(
-      `${environment.api().refObjectsApi}/${refObjectId}/costCenters`,
-    );
+    return this.http.get<CostCentersData>(`${environment.api().refObjectsApi}/${refObjectId}/costCenters`);
   }
 
   upsertCostCenter(refObjectId, costCenter): Observable<CostCenter> {
@@ -724,28 +562,21 @@ export class ApiService {
 
   createCostCenter(refObjectId, costCenter): Observable<CostCenter> {
     return this.http
-      .post<CostCenter>(
-        `${environment.api().refObjectsApi}/${refObjectId}/costCenters`,
-        costCenter,
-      )
+      .post<CostCenter>(`${environment.api().refObjectsApi}/${refObjectId}/costCenters`, costCenter)
       .pipe(map((data: any) => data.costCenter));
   }
 
   updateCostCenter(refObjectId, costCenter): Observable<CostCenter> {
     return this.http
       .put<CashBook>(
-        `${environment.api().refObjectsApi}/${refObjectId}/costCenters` +
-          `/${costCenter.id}`,
+        `${environment.api().refObjectsApi}/${refObjectId}/costCenters/${costCenter.id}`,
         costCenter,
       )
       .pipe(map((data: any) => data.costCenter));
   }
 
   deleteCostCenter(refObjectId, costCenterId) {
-    return this.http.delete(
-      `${environment.api().refObjectsApi}/${refObjectId}/costCenters` +
-        `/${costCenterId}`,
-    );
+    return this.http.delete(`${environment.api().refObjectsApi}/${refObjectId}/costCenters/${costCenterId}`);
   }
 
   createPayment(finApiBankAccountId, positions): Observable<any> {

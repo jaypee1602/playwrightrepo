@@ -64,6 +64,7 @@ export class NavigationComponent {
 
   closeTaskNotification(tasksNotificationsComponent) {
     if (tasksNotificationsComponent && tasksNotificationsComponent.isOpened) {
+      // eslint-disable-next-line no-param-reassign
       tasksNotificationsComponent.isOpened = false;
     }
   }

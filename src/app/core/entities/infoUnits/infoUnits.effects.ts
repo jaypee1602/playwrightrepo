@@ -20,16 +20,11 @@ export class InfoUnitsEffects {
       ofType(InfoUnitsActions.loadInfoUnits),
       mergeMap(() =>
         this.apiService.getInformationUnitsForStatusRange().pipe(
-          map((infoUnits) =>
-            InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits }),
-          ),
+          map((infoUnits) => InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits })),
           catchError((errorData) =>
             of(
               InfoUnitsActions.loadInfoUnitsFail({
-                error:
-                  (errorData.error && errorData.error.message) ||
-                  errorData.message ||
-                  errorData,
+                error: (errorData.error && errorData.error.message) || errorData.message || errorData,
               }),
             ),
           ),
@@ -55,9 +50,7 @@ export class InfoUnitsEffects {
       this.actions$.pipe(
         ofType(InfoUnitsActions.InfoUnitStatusBumped),
         switchMap(() => {
-          this.notificationService.celebrate(
-            'views.notifications.infoUnitStatusBumped',
-          );
+          this.notificationService.celebrate('views.notifications.infoUnitStatusBumped');
           return of({});
         }),
       ),

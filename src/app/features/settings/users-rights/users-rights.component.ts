@@ -1,18 +1,9 @@
 import { TranslateService } from '@ngx-translate/core';
 import { Component, OnInit } from '@angular/core';
-import {
-  User,
-  UserPermissionsEnum,
-  UserRefObjPermissionsEnum,
-  UserRights,
-} from '@app/core/models';
+import { User, UserPermissionsEnum, UserRefObjPermissionsEnum, UserRights } from '@app/core/models';
 import { Store } from '@ngrx/store';
 import { UsersActions, UsersState } from '@app/core/entities/users';
-import {
-  getRightsIsLoading,
-  getUsersAll,
-  getUsersRights,
-} from '@app/core/entities';
+import { getRightsIsLoading, getUsersAll, getUsersRights } from '@app/core/entities';
 import { Observable } from 'rxjs';
 import { cloneDeep } from 'lodash';
 
@@ -93,9 +84,7 @@ export class UsersRightsComponent implements OnInit {
     },
     {
       id: UserRefObjPermissionsEnum.INFO_UNIT_VALIDATE,
-      name: this.translateService.instant(
-        'views.permissions.invoiceVerification',
-      ),
+      name: this.translateService.instant('views.permissions.invoiceVerification'),
     },
     {
       id: UserRefObjPermissionsEnum.INFO_UNIT_APPROVE_PAYMENT,
@@ -126,9 +115,7 @@ export class UsersRightsComponent implements OnInit {
     },
     {
       id: UserRefObjPermissionsEnum.INCOMING_INVOICE_VALIDATE,
-      name: this.translateService.instant(
-        'views.permissions.invoiceVerification',
-      ),
+      name: this.translateService.instant('views.permissions.invoiceVerification'),
     },
     {
       id: UserRefObjPermissionsEnum.INCOMING_INVOICE_APPROVE_PAYMENT,
@@ -151,9 +138,7 @@ export class UsersRightsComponent implements OnInit {
     },
     {
       id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_VALIDATE,
-      name: this.translateService.instant(
-        'views.permissions.invoiceVerification',
-      ),
+      name: this.translateService.instant('views.permissions.invoiceVerification'),
     },
     {
       id: UserRefObjPermissionsEnum.OUTGOING_INVOICE_APPROVE_PAYMENT,
@@ -172,9 +157,7 @@ export class UsersRightsComponent implements OnInit {
     },
     {
       id: UserRefObjPermissionsEnum.CONTRACT_VALIDATE,
-      name: this.translateService.instant(
-        'views.permissions.invoiceVerification',
-      ),
+      name: this.translateService.instant('views.permissions.invoiceVerification'),
     },
     {
       id: UserRefObjPermissionsEnum.CONTRACT_APPROVE_PAYMENT,
@@ -207,10 +190,7 @@ export class UsersRightsComponent implements OnInit {
     // {id: UserPermissionsEnum.ADMINISTRATION, name: 'Administrate'},
   ];
 
-  constructor(
-    private store: Store<UsersState>,
-    private translateService: TranslateService,
-  ) {
+  constructor(private store: Store<UsersState>, private translateService: TranslateService) {
     this.isRightsLoading$ = this.store.select(getRightsIsLoading);
     this.store
       .select(getUsersAll)
@@ -226,9 +206,7 @@ export class UsersRightsComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((usersRights) => {
         if (usersRights && usersRights.length) {
-          this.originalUsersRights = usersRights.map((right) =>
-            cloneDeep(right),
-          );
+          this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
           this.populateFormattedUserRights(this.originalUsersRights);
         }
       });
@@ -286,10 +264,7 @@ export class UsersRightsComponent implements OnInit {
 
     if (type === 'refObjectRights' && this.selectedRefObjectId) {
       this.filterOriginalRefObjectRights(permissionId);
-    } else if (
-      type === 'paymentAccountRights' &&
-      this.selectedPaymentAccountId
-    ) {
+    } else if (type === 'paymentAccountRights' && this.selectedPaymentAccountId) {
       this.filterOriginalPaymentAccountRights(permissionId);
     }
 
@@ -303,14 +278,10 @@ export class UsersRightsComponent implements OnInit {
           foundOriginalUserRights.refObjectRights = [];
         }
         const foundRefObjectRight = foundOriginalUserRights.refObjectRights.find(
-          (refObjectRight) =>
-            refObjectRight.refObjectId === this.selectedRefObjectId,
+          (refObjectRight) => refObjectRight.refObjectId === this.selectedRefObjectId,
         );
         if (foundRefObjectRight) {
-          foundRefObjectRight.permissions = [
-            ...foundRefObjectRight.permissions,
-            permissionId,
-          ];
+          foundRefObjectRight.permissions = [...foundRefObjectRight.permissions, permissionId];
         } else {
           foundOriginalUserRights.refObjectRights.push({
             refObjectId: this.selectedRefObjectId,
@@ -329,10 +300,7 @@ export class UsersRightsComponent implements OnInit {
             paymentAccountType === this.selectedPaymentAccountType,
         );
         if (foundPaymentAccountRight) {
-          foundPaymentAccountRight.permissions = [
-            ...foundPaymentAccountRight.permissions,
-            permissionId,
-          ];
+          foundPaymentAccountRight.permissions = [...foundPaymentAccountRight.permissions, permissionId];
         } else {
           foundOriginalUserRights.paymentAccountRights.push({
             paymentAccountId: this.selectedPaymentAccountId,
@@ -380,40 +348,25 @@ export class UsersRightsComponent implements OnInit {
   private populate(userRight, type: keyof FormattedUsersRights) {
     const foundUser = this.users.find((user) => user.id === userRight.userId);
     if (foundUser) {
-      const rightIdentifier =
-        type === 'paymentAccountRights' ? 'paymentAccountId' : 'refObjectId';
+      const rightIdentifier = type === 'paymentAccountRights' ? 'paymentAccountId' : 'refObjectId';
       userRight[type].forEach((rightsItemOfType) => {
         rightsItemOfType.permissions.forEach((permission) => {
           if (
-            this.formattedUsersRights[type][
-              rightsItemOfType[rightIdentifier]
-            ] &&
-            this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]][
-              permission
-            ]
+            this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]] &&
+            this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]][permission]
           ) {
             if (
-              !this.formattedUsersRights[type][
-                rightsItemOfType[rightIdentifier]
-              ][permission].find((user) => user.id === foundUser.id)
+              !this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]][permission].find(
+                (user) => user.id === foundUser.id,
+              )
             ) {
-              this.formattedUsersRights[type][
-                rightsItemOfType[rightIdentifier]
-              ][permission].push(foundUser);
+              this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]][permission].push(foundUser);
             }
-          } else if (
-            this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]]
-          ) {
-            this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]][
-              permission
-            ] = [foundUser];
+          } else if (this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]]) {
+            this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]][permission] = [foundUser];
           } else {
-            this.formattedUsersRights[type][
-              rightsItemOfType[rightIdentifier]
-            ] = {};
-            this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]][
-              permission
-            ] = [foundUser];
+            this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]] = {};
+            this.formattedUsersRights[type][rightsItemOfType[rightIdentifier]][permission] = [foundUser];
           }
         });
       });
@@ -441,8 +394,7 @@ export class UsersRightsComponent implements OnInit {
     this.originalUsersRights.forEach((userRights) => {
       if (userRights.refObjectRights) {
         const foundRefObjectRight = userRights.refObjectRights.find(
-          (refObjectRight) =>
-            refObjectRight.refObjectId === this.selectedRefObjectId,
+          (refObjectRight) => refObjectRight.refObjectId === this.selectedRefObjectId,
         );
         if (foundRefObjectRight) {
           foundRefObjectRight.permissions = foundRefObjectRight.permissions.filter(

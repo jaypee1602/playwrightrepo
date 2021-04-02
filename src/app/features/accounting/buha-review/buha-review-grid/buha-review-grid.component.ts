@@ -34,9 +34,7 @@ export class BuhaReviewGridComponent {
 
   @Input() hideNames = false;
 
-  @Input() set totals(
-    totals: Array<AccountTotalsDescriptor | TotalsDescriptor>,
-  ) {
+  @Input() set totals(totals: Array<AccountTotalsDescriptor | TotalsDescriptor>) {
     if (totals) {
       this.valuesList = [];
       this._totals = totals;
@@ -44,9 +42,7 @@ export class BuhaReviewGridComponent {
     }
   }
 
-  @Input() set datesList(
-    list: Array<{ startDate: string; monthKey: string; endDate: string }>,
-  ) {
+  @Input() set datesList(list: Array<{ startDate: string; monthKey: string; endDate: string }>) {
     if (list) {
       const mappedList = list.map(
         (item) =>
@@ -58,9 +54,7 @@ export class BuhaReviewGridComponent {
       const keysList = mappedList.map((item) => item.key);
 
       this._datesList = mappedList;
-      this.displayedColumns = this.hideNames
-        ? [...keysList]
-        : ['name', ...keysList];
+      this.displayedColumns = this.hideNames ? [...keysList] : ['name', ...keysList];
       this.processTotals();
     }
   }
@@ -73,15 +67,9 @@ export class BuhaReviewGridComponent {
     if (totals && this._datesList) {
       this._datesList.forEach((listItem) => {
         totals.forEach((total) => {
-          const index = this.valuesList.findIndex(
-            (element) => element.name === total.displayName,
-          );
-          const targetObject =
-            index > -1
-              ? { ...this.valuesList[index] }
-              : { name: total.displayName };
-          targetObject[listItem.monthKey] =
-            total.monthlyAmounts[listItem.monthKey];
+          const index = this.valuesList.findIndex((element) => element.name === total.displayName);
+          const targetObject = index > -1 ? { ...this.valuesList[index] } : { name: total.displayName };
+          targetObject[listItem.monthKey] = total.monthlyAmounts[listItem.monthKey];
           if (index > -1) {
             this.valuesList[index] = targetObject;
           } else {

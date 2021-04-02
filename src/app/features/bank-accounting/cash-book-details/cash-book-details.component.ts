@@ -4,11 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import {
-  DateAdapter,
-  MAT_DATE_FORMATS,
-  MAT_DATE_LOCALE,
-} from '@angular/material/core';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { CashBook, CashBookTransaction } from '@app/core/models';
@@ -17,10 +13,7 @@ import { CashBooksActions } from '@app/core/entities/cashBooks';
 import { DATE_FORMATS } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { CancelTransactionDialogComponent } from './cancel-transaction-dialog/cancel-transaction-dialog.component';
-import {
-  getCashBookTransactions,
-  getCashBookTransactionsIsLoading,
-} from '../bank-accounting.selectors';
+import { getCashBookTransactions, getCashBookTransactionsIsLoading } from '../bank-accounting.selectors';
 import * as actions from '../bank-accounting.actions';
 
 @UntilDestroy()
@@ -80,17 +73,12 @@ export class CashBookDetailsComponent {
       .subscribe((data) => {
         this.currency = data && data.currency;
       });
-    this.store.dispatch(
-      actions.loadCashBookTransactions({ cashBookId: this.cashBookId }),
-    );
+    this.store.dispatch(actions.loadCashBookTransactions({ cashBookId: this.cashBookId }));
   }
 
   handleNoId() {
     this.cashBookId = null;
-    this.formGroup.addControl(
-      'cashBookId',
-      this.fb.control('', Validators.required),
-    );
+    this.formGroup.addControl('cashBookId', this.fb.control('', Validators.required));
     this.store.dispatch(CashBooksActions.CashBooksLoad());
     this.cashBooks$ = this.store.select(getCashBooksAll);
   }
@@ -98,8 +86,7 @@ export class CashBookDetailsComponent {
   createTransaction() {
     const cashBookTransaction = { ...this.formGroup.value };
     const date = this.formGroup.value.valueDate;
-    cashBookTransaction.valueDate =
-      typeof date === 'string' ? date : date.format('YYYY-MM-DD');
+    cashBookTransaction.valueDate = typeof date === 'string' ? date : date.format('YYYY-MM-DD');
     this.store.dispatch(
       actions.createTransaction({
         cashBookTransaction,
@@ -135,9 +122,7 @@ export class CashBookDetailsComponent {
           amount: -amount,
           bookingText: `Storno: ${cancelText}`,
         };
-        this.store.dispatch(
-          actions.createTransaction({ cashBookTransaction, cashBookId }),
-        );
+        this.store.dispatch(actions.createTransaction({ cashBookTransaction, cashBookId }));
       });
   }
 }

@@ -3,12 +3,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatInputModule } from '@angular/material/input';
-import {
-  ReactiveFormsModule,
-  FormsModule,
-  FormGroup,
-  FormControl,
-} from '@angular/forms';
+import { ReactiveFormsModule, FormsModule, FormGroup, FormControl } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { GenericTypeAheadSelectComponent } from './type-ahead-select.component';
@@ -64,17 +59,13 @@ describe('GenericTypeAheadSelectComponent', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const matOptions = spectator.fixture.debugElement.queryAll(
-      By.css('.mat-option-text'),
-    );
+    const matOptions = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
     expect(matOptions.length).toEqual(2);
 
     const optionToClick = matOptions[0].nativeElement;
     optionToClick.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();
-    expect(spectator.component.selectedItemChange.emit).toHaveBeenCalledTimes(
-      1,
-    );
+    expect(spectator.component.selectedItemChange.emit).toHaveBeenCalledTimes(1);
   });
 });

@@ -2,12 +2,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatInputModule } from '@angular/material/input';
 import { provideMockStore } from '@ngrx/store/testing';
 import { TranslateModule } from '@ngx-translate/core';
-import {
-  FormBuilder,
-  Validators,
-  FormsModule,
-  ReactiveFormsModule,
-} from '@angular/forms';
+import { FormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { inject } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -73,9 +68,7 @@ describe('AccountsSelectComponent', () => {
     fixture.detectChanges();
     await fixture.whenStable();
 
-    const matOptions = spectator.fixture.debugElement.queryAll(
-      By.css('.mat-option-text'),
-    );
+    const matOptions = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
     expect(matOptions.length).toEqual(1);
 
     const optionToClick = matOptions[0].nativeElement;
