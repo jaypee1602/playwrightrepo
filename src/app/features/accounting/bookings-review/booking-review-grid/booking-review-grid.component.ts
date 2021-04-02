@@ -59,10 +59,10 @@ export class BookingReviewGridComponent {
 
   @Input() infoUnits: InformationUnit[] = [];
 
-  @Input() set journalEntries(group: { date: string; journalEntries: JournalEntry[]; type: DateTypes }) {
-    this._journalEntries = group && group.journalEntries;
-    this.dateType = group && group.type;
-    if (this._journalEntries && this._journalEntries.length) {
+  @Input() set groupData(group: { date: string; journalEntries: JournalEntry[]; type: DateTypes }) {
+    this._journalEntries = group?.journalEntries;
+    this.dateType = group?.type;
+    if (this._journalEntries?.length) {
       const creatorIds = group.journalEntries.map((entry) => entry.createdBy);
       this.userService
         .getUsersEmailsArrayAsObservable(creatorIds)
