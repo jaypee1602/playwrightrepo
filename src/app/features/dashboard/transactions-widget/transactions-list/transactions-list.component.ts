@@ -43,7 +43,6 @@ export class TransactionsListComponent {
 
   initTable(transactions) {
     this.dataSource = new MatTableDataSource<any>(transactions);
-    this.dataSource.paginator = this.paginator;
     this.dataSource.sort = this.sort;
   }
 
