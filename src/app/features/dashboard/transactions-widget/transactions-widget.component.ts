@@ -48,7 +48,7 @@ export class TransactionsWidgetComponent implements OnInit {
     this.loadTransactions(this.bankAccountIds, page, size);
   }
 
-  loadTransactions(bankAccountIds, page = 0, size = 20) {
+  loadTransactions(bankAccountIds, page = 0, size = 5) {
     this.store.dispatch(
       EntityActions.TransactionsActions.TransactionsLoad({
         bankAccountIds,

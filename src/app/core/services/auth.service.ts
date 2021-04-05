@@ -6,7 +6,9 @@ import { State } from '@app/core/store';
 import * as AuthActions from '@app/core/store/auth/auth.actions';
 import { StoreService, TenantsService } from '@app/core/services';
 
-@Injectable()
+@Injectable({
+  providedIn: 'root',
+})
 export class AuthService {
   private _decodedAccessToken: any;
 

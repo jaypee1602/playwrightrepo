@@ -158,4 +158,3 @@ export class SharedTestModule {
     };
   }
 }
-/* eslint-enable max-classes-per-file */
