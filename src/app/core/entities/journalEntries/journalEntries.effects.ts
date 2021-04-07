@@ -85,26 +85,77 @@ export class JournalEntriesEffects {
   loadJournalEntries$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.JournalEntriesLoad),
-      mergeMap(() =>
-        this.apiService.getAllJournalEntries().pipe(
-          map((journalEntries) => JournalEntriesActions.JournalEntriesLoadSuccess({ journalEntries })),
+      mergeMap(({ infoUnitId, refObjectId }) => {
+        const getHandler = () => {
+          if (infoUnitId) {
+            return this.apiService.getAllJournalEntriesByInfoUnitId(infoUnitId);
+          }
+          if (refObjectId) {
+            return this.apiService.getJournalEntriesByRefObjectId(refObjectId);
+          }
+          return this.apiService.getAllJournalEntries();
+        };
+        return getHandler().pipe(
+          map((journalEntries) =>
+            JournalEntriesActions.JournalEntriesLoadSuccess({ journalEntries, infoUnitId, refObjectId }),
+          ),
           catchError((error) => of(JournalEntriesActions.JournalEntriesLoadFail({ error }))),
-        ),
-      ),
+        );
+      }),
+    ),
+  );
+
+  createJournalEntries$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(JournalEntriesActions.CreateNewJournalEntries),
+      mergeMap(({ journalEntries, infoUnitId, refObjectId, resolve }) => {
+        if (!(infoUnitId >= 0 || refObjectId >= 0)) {
+          throw new TypeError('Either infoUnitId or refObjectId should be provided to create Journal Entry');
+        }
+        return (infoUnitId > -1
+          ? this.apiService.createJournalEntries(infoUnitId, journalEntries)
+          : this.apiService.createJournalEntriesByRefObjectId(refObjectId, journalEntries)
+        ).pipe(
+          map((result) => {
+            if (resolve) {
+              resolve(true);
+            }
+            return JournalEntriesActions.CreateNewJournalEntriesSuccess({
+              journalEntries: result,
+              infoUnitId,
+              refObjectId,
+            });
+          }),
+          catchError((error) => {
+            if (resolve) {
+              resolve(false);
+            }
+            return of(JournalEntriesActions.CreateNewJournalEntriesFail({ error }));
+          }),
+        );
+      }),
     ),
   );
 
   updateJournalEntry$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.UpdateJournalEntry),
-      switchMap(({ journalEntry }) =>
+      switchMap(({ journalEntry, resolve }) =>
         this.apiService.updateJournalEntry(journalEntry).pipe(
-          map((updatedJournalEntry) =>
-            JournalEntriesActions.UpdateJournalEntrySuccess({
+          map((updatedJournalEntry) => {
+            if (resolve) {
+              resolve(true);
+            }
+            return JournalEntriesActions.UpdateJournalEntrySuccess({
               journalEntry: updatedJournalEntry,
-            }),
-          ),
-          catchError((error) => of(JournalEntriesActions.UpdateJournalEntryFail({ error }))),
+            });
+          }),
+          catchError((error) => {
+            if (resolve) {
+              resolve(false);
+            }
+            return of(JournalEntriesActions.UpdateJournalEntryFail({ error }));
+          }),
         ),
       ),
     ),
@@ -121,6 +172,36 @@ export class JournalEntriesEffects {
             }),
           ),
           catchError((error) => of(JournalEntriesActions.UpdateJournalEntriesFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  deleteJournalEntries$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(JournalEntriesActions.DeleteJournalEntries),
+      switchMap(({ entryIds, resolve, notify }) =>
+        this.apiService.deleteJournalEntries(entryIds).pipe(
+          map(() => {
+            if (resolve) {
+              resolve(true);
+            }
+            return JournalEntriesActions.DeleteJournalEntriesSuccess({
+              entryIds,
+              successMessage: notify ? 'views.notifications.journalEntryDeleteSuccess' : undefined,
+            });
+          }),
+          catchError((error) => {
+            if (resolve) {
+              resolve(false);
+            }
+            return of(
+              JournalEntriesActions.DeleteJournalEntriesFail({
+                error: error?.error ? error.error.message : error,
+                errorMessage: notify ? 'views.notifications.journalEntryDeleteFail' : undefined,
+              }),
+            );
+          }),
         ),
       ),
     ),

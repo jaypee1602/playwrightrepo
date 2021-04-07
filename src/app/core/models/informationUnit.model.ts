@@ -23,7 +23,7 @@ export interface InformationUnit {
   status: number;
   paid: boolean;
   relevantForTaxes: boolean;
-  hiddenOnUPV?: boolean;
+  hiddenOnUpv?: boolean;
   paused: boolean;
   invoiceNumber: string;
   partnerId: number;

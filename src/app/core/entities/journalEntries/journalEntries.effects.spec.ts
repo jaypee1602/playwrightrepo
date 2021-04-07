@@ -48,7 +48,7 @@ describe('JournalEntriesEffects', () => {
   describe('loadJournalEntries', () => {
     it('should return an JournalEntriesLoadSuccess action, with the journalEntries, on success', () => {
       const journalEntries = generateMockJournalEntries() as any;
-      const action = JournalEntriesLoad();
+      const action = JournalEntriesLoad({});
       const outcome = JournalEntriesLoadSuccess({ journalEntries });
 
       actions$ = hot('-a', { a: action });
@@ -60,7 +60,7 @@ describe('JournalEntriesEffects', () => {
     });
 
     it('should return an JournalEntriesLoadFail action, with an error, on failure', () => {
-      const action = JournalEntriesLoad();
+      const action = JournalEntriesLoad({});
       const outcome = JournalEntriesLoadFail({ error });
 
       actions$ = hot('-a', { a: action });

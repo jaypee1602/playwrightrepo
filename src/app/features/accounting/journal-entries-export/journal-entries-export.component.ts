@@ -14,8 +14,7 @@ import { UtilsService, JournalEntryExportService, AccountService } from '@app/co
 import { RRule } from 'rrule';
 
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { getJournalEntries } from '../accounting.selectors';
-import * as actions from '../accounting.actions';
+import { JournalEntryService } from '../../../core/services/journal-entry.service';
 import { ExportReport, ViewModes } from './@types/journal-entries-export.model';
 
 @UntilDestroy()
@@ -56,6 +55,7 @@ export class JournalEntriesExportComponent {
     private route: ActivatedRoute,
     private router: Router,
     private accountService: AccountService,
+    private journalEntryService: JournalEntryService,
   ) {
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       this.currentJournalEntries = null;
@@ -102,10 +102,9 @@ export class JournalEntriesExportComponent {
     if (id) {
       this.selectedRefObjectId = id;
       this.journalEntryExportService.load(this.selectedRefObjectId);
-      this.store.dispatch(actions.getJournalEntriesByRefObject({ refObjectId: id }));
-
-      this.store
-        .select(getJournalEntries)
+      this.journalEntryService.loadJournalEntriesByRefObjectId(id);
+      this.journalEntryService
+        .getJournalEntriesByRefObjectId(id)
         .pipe(untilDestroyed(this))
         .pipe(takeWhile(() => this.selectedRefObjectId === id))
         .subscribe((journalEntries) => {

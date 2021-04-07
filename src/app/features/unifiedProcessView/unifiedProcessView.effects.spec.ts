@@ -4,19 +4,10 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { ApiService } from '@app/core/services';
 import { EntityActions } from '@app/core/entities';
-import {
-  generateMockComment,
-  generateMockComments,
-  generateMockJournalEntries,
-  InformationUnitComment,
-} from '@app/core/models';
+import { generateMockComment, generateMockComments, InformationUnitComment } from '@app/core/models';
 import { provideMockStore } from '@ngrx/store/testing';
 import {
   selectNextInformationUnit,
-  deleteJournalEntry,
-  loadJournalEntries,
-  loadJournalEntriesSuccess,
-  loadJournalEntriesFail,
   infoUnitCommentAdd,
   infoUnitCommentAddError,
   infoUnitCommentAddSuccess,
@@ -39,7 +30,6 @@ describe('UnifiedProcessViewEffects', () => {
   const commentText = 'text';
   const comment: InformationUnitComment = generateMockComment();
   const comments: InformationUnitComment[] = generateMockComments();
-  const journalEntries = generateMockJournalEntries();
   const error = new Error('some error') as any;
 
   beforeEach(() => {
@@ -76,44 +66,6 @@ describe('UnifiedProcessViewEffects', () => {
 
       const expected = cold('(a|)', { a: expectedAction });
       expect(effects.deleteInformationUnitSuccess$).toBeObservable(expected);
-    });
-  });
-
-  describe('loadJournalEntries', () => {
-    it('should return an loadJournalEntriesSuccess action, with journalEntries, on success', () => {
-      const action = loadJournalEntries({ infoUnitId: 1 });
-      const outcome = loadJournalEntriesSuccess({ journalEntries });
-
-      actions$ = hot('-a---', { a: action });
-      const response = cold('-a|', { a: journalEntries });
-      const expected = cold('--b', { b: outcome });
-      apiService.getAllJournalEntriesByInfoUnitId = jest.fn(() => response);
-
-      expect(effects.loadJournalEntries$).toBeObservable(expected);
-    });
-
-    it('should return an loadJournalEntriesFail action, with an error, on failure', () => {
-      const action = loadJournalEntries({ infoUnitId: 1 });
-      const outcome = loadJournalEntriesFail({ error });
-
-      actions$ = hot('-a', { a: action });
-      const response = cold('-#|', {}, error);
-      const expected = cold('--b', { b: outcome });
-      apiService.getAllJournalEntriesByInfoUnitId = jest.fn(() => response);
-
-      expect(effects.loadJournalEntries$).toBeObservable(expected);
-    });
-  });
-
-  describe('deleteJournalEntry', () => {
-    it('should dispatch a loadJournalEntries action', () => {
-      const action = deleteJournalEntry({ entryId: 1, infoUnitId: 1 });
-      const expectedAction = loadJournalEntries({ infoUnitId: 1 });
-
-      actions$ = of(action);
-
-      const expected = cold('(a|)', { a: expectedAction });
-      expect(effects.deleteJournalEntry$).toBeObservable(expected);
     });
   });
 

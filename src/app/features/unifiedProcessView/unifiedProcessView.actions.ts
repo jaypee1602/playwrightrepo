@@ -16,28 +16,6 @@ export const selectNextInformationUnit = createAction(
   props<{ order: -1 | 1 }>(),
 );
 
-export const loadJournalEntries = createAction(
-  '[UnifiedProcessView] Fetch Journal Entries',
-  props<{ infoUnitId: number }>(),
-);
-
-export const loadJournalEntriesSuccess = createAction(
-  '[UnifiedProcessView] Fetch Journal Entries Successfully',
-  props<{ journalEntries: any[] }>(),
-);
-
-export const loadJournalEntriesFail = createAction(
-  '[UnifiedProcessView] Fetch Journal Entries Failed',
-  props<{ error: any }>(),
-);
-
-export const clearJournalEntries = createAction('[UnifiedProcessView] Clear Journal Entries');
-
-export const deleteJournalEntry = createAction(
-  '[UnifiedProcessView] Delete Journal Entry',
-  props<{ entryId: number; infoUnitId: number }>(),
-);
-
 export const infoUnitCommentsLoad = createAction(
   '[InfoUnitComments API] Comments Load',
   props<{ infoUnitId: number }>(),

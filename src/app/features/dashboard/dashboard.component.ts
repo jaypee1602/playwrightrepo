@@ -121,7 +121,9 @@ export class DashboardComponent {
       })),
     };
     this.store.dispatch(UserActions.UserSettingsUpdate({ userSettings }));
-    setTimeout(() => (this.animationEnds = false), 1000);
+    setTimeout(() => {
+      this.animationEnds = false;
+    }, 1000);
   }
 
   private calculateDifference(event: ResizeEvent): number {
@@ -152,8 +154,7 @@ export class DashboardComponent {
     return false;
   }
 
-  onResizeEnd(event: ResizeEvent): void {
-    console.log('Element was resized', event);
+  onResizeEnd(event: ResizeEvent) {
     this.lastResizeDifference = 0;
   }
 

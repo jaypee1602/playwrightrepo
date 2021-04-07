@@ -351,7 +351,7 @@ export class FormService {
   }
 
   getJournalEntry(form: FormGroup, ust: number) {
-    if (form.invalid) {
+    if (!form.valid) {
       return;
     }
 

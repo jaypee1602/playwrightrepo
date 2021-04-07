@@ -63,7 +63,7 @@ export class ManualBookingFormComponent implements OnInit {
     }
     this.accounts = [...this.accounts]; // clear filtered accounts
     this.currentJournalEntry = journalEntry;
-    this.ignoreJournalEntryOnce = true;
+    this.ignoreJournalEntryOnce = !!journalEntry;
     this.setJournalEntry(journalEntry);
   }
 

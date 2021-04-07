@@ -354,52 +354,64 @@ export class ApiService {
     const httpParams = new HttpParams().set('informationUnitId', infoUnitId);
     const httpOptions = { params: httpParams };
     return this.http
-      .get<any>(environment.api().journalEntriesApi, httpOptions)
+      .get<{ journalEntries: JournalEntry[] }>(environment.api().journalEntriesApi, httpOptions)
       .pipe(map((data: any) => data.journalEntries));
   }
 
   getJournalEntriesByRefObjectId(refObjectId: number) {
     const params = new HttpParams().set('refObjectId', `${refObjectId}`);
     return this.http
-      .get(environment.api().journalEntriesApi, { params })
-      .pipe(map((data: { journalEntries: JournalEntry[] }) => data));
+      .get<{ journalEntries: JournalEntry[] }>(environment.api().journalEntriesApi, { params })
+      .pipe(map((data: { journalEntries: JournalEntry[] }) => data.journalEntries));
   }
 
-  updateJournalEntry(journalEntry): Observable<any> {
+  updateJournalEntry(journalEntry): Observable<JournalEntry> {
     return this.http
-      .put<any>(`${environment.api().journalEntriesApi}/${journalEntry.id}`, journalEntry)
-      .pipe(map((data: any) => data.journalEntry));
+      .put<{ journalEntry: JournalEntry }>(
+        `${environment.api().journalEntriesApi}/${journalEntry.id}`,
+        journalEntry,
+      )
+      .pipe(map((data: { journalEntry: JournalEntry }) => data.journalEntry));
   }
 
   deleteJournalEntry(entryId) {
-    return this.http.delete<any>(`${environment.api().journalEntriesApi}/${entryId}`);
+    return this.http.delete<JournalEntry>(`${environment.api().journalEntriesApi}/${entryId}`);
   }
 
   deleteJournalEntries(entryIds) {
-    const ids = [...entryIds].map((entryId) => this.deleteJournalEntry(entryId));
+    const ids = entryIds.map((entryId) => this.deleteJournalEntry(entryId));
     return zip(...ids);
   }
 
-  updateJournalEntries(journalEntries) {
-    const entries = [...journalEntries].map((journalEntry) => this.updateJournalEntry(journalEntry));
+  updateJournalEntries(journalEntries: Partial<JournalEntry>[]) {
+    const entries = journalEntries.map((journalEntry) => this.updateJournalEntry(journalEntry));
     return zip(...entries);
   }
 
-  createJournalEntryByInfoUnitId(infoUnitId, journalEntry) {
+  createJournalEntryByInfoUnitId(infoUnitId, entry) {
     const httpParams = new HttpParams().set('informationUnitId', infoUnitId);
     const httpOptions = { params: httpParams };
-    return this.http.post<any>(environment.api().journalEntriesApi, journalEntry, httpOptions);
+    return this.http
+      .post<{ journalEntry: JournalEntry }>(environment.api().journalEntriesApi, entry, httpOptions)
+      .pipe(map(({ journalEntry }) => journalEntry));
   }
 
-  createJournalEntryByRefObjectId(refObjectId: number, journalEntry: JournalEntry) {
+  createJournalEntryByRefObjectId(refObjectId: number, entry: JournalEntry) {
     const params = new HttpParams().set('refObjectId', `${refObjectId}`);
-    return this.http.post<any>(environment.api().journalEntriesApi, journalEntry, { params });
+    return this.http
+      .post<{ journalEntry: JournalEntry }>(environment.api().journalEntriesApi, entry, {
+        params,
+      })
+      .pipe(map(({ journalEntry }) => journalEntry));
   }
 
-  createJournalEntries(infoUnitId, journalEntries) {
-    const entries = [...journalEntries].map((entry) =>
-      this.createJournalEntryByInfoUnitId(infoUnitId, entry),
-    );
+  createJournalEntriesByRefObjectId(refObjectId: number, journalEntries: JournalEntry[]) {
+    const entries = journalEntries.map((entry) => this.createJournalEntryByRefObjectId(refObjectId, entry));
+    return zip(...entries);
+  }
+
+  createJournalEntries(infoUnitId, journalEntries: JournalEntry[]) {
+    const entries = journalEntries.map((entry) => this.createJournalEntryByInfoUnitId(infoUnitId, entry));
     return zip(...entries);
   }
 

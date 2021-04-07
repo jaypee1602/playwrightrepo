@@ -36,13 +36,6 @@ export const getSelectedMultipleInformationUnits = createSelector(
   },
 );
 
-export const getJournalEntries = createSelector(getUnifiedProcessViewState, (state) => state.journalEntries);
-
-export const getIsJournalEntriesLoading = createSelector(
-  getUnifiedProcessViewState,
-  (state) => state.isJournalEntriesLoading,
-);
-
 export const getIsLoadingComments = createSelector(
   getUnifiedProcessViewState,
   (state) => state.isLoadingComments,

@@ -289,7 +289,6 @@ export class InfoUnitGridComponent {
     const infoUnitsSelected = this.selection.selected;
     const infoUnitsFiltered = this.dataSource && this.dataSource.filteredData;
     const infoUnits = this.utilsService.filterArrayByArray(infoUnitsSelected, infoUnitsFiltered);
-    console.log('infoUnits', infoUnits);
     this.onSelectInfoUnits.emit(infoUnits);
   }
 

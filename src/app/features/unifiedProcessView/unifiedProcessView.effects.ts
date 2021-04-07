@@ -1,7 +1,7 @@
 import { Store } from '@ngrx/store';
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { map, withLatestFrom, switchMap, catchError, takeUntil } from 'rxjs/operators';
+import { map, withLatestFrom, switchMap, catchError } from 'rxjs/operators';
 import { ApiService } from '@app/core/services';
 import { EntityActions, getInfoUnitsIds } from '@app/core/entities';
 import { State } from '@app/core/store';
@@ -30,26 +30,6 @@ export class UnifiedProcessViewEffects {
     this.actions$.pipe(
       ofType(EntityActions.InfoUnitsActions.InfoUnitDelete), // TODO check if selected infoUnit is deleted
       map(() => actions.selectNextInformationUnit({ order: 1 })),
-    ),
-  );
-
-  loadJournalEntries$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(actions.loadJournalEntries),
-      switchMap(({ infoUnitId }) =>
-        this.apiService.getAllJournalEntriesByInfoUnitId(infoUnitId).pipe(
-          map((journalEntries) => actions.loadJournalEntriesSuccess({ journalEntries })),
-          catchError((error) => of(actions.loadJournalEntriesFail({ error }))),
-          takeUntil(this.actions$.pipe(ofType(actions.clearJournalEntries))),
-        ),
-      ),
-    ),
-  );
-
-  deleteJournalEntry$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(actions.deleteJournalEntry),
-      map(({ infoUnitId }) => actions.loadJournalEntries({ infoUnitId })),
     ),
   );
 

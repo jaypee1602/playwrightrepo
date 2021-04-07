@@ -14,11 +14,10 @@ import {
 } from '@app/core/entities';
 import { DocumentDialogComponent } from '@app/components/document-dialog/document-dialog.component';
 import { SummaryDialogComponent } from '@app/features/documents/summary-dialog/summary-dialog.component';
-import { AccountService, InfoUnitService, PartnerService } from '@app/core/services';
+import { InfoUnitService, PartnerService } from '@app/core/services';
 import { Category, InformationUnit } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { getJournalEntries } from './documents.selectors';
-import * as DocumentsActions from './documents.actions';
+import { JournalEntryService } from '../../core/services/journal-entry.service';
 
 @UntilDestroy()
 @Component({
@@ -44,7 +43,7 @@ export class DocumentsComponent implements OnInit {
     private dialog: MatDialog,
     private infoUnitService: InfoUnitService,
     private partnerService: PartnerService,
-    private accountService: AccountService,
+    private journalEntryService: JournalEntryService,
     private translateService: TranslateService,
   ) {
     store
@@ -128,11 +127,7 @@ export class DocumentsComponent implements OnInit {
       );
     }
     if (refObjectId && accounting.bookingIds.length) {
-      this.store.dispatch(
-        DocumentsActions.getJournalEntriesByInfoUnitId({
-          infoUnitId: id,
-        }),
-      );
+      this.journalEntryService.loadJournalEntriesByInfoUnitId(id);
     }
     this.dialog.open(SummaryDialogComponent, {
       width: '650px',
@@ -145,7 +140,9 @@ export class DocumentsComponent implements OnInit {
           refObjectId && costCenter2Id ? this.store.select(getCostCenters2byRefObjectId, refObjectId) : null,
         partner: partnerId ? this.partnerService.getPartnerByID(partnerId) : null,
         journalEntries$:
-          refObjectId && accounting.bookingIds.length ? this.store.select(getJournalEntries) : null,
+          refObjectId && accounting.bookingIds.length
+            ? this.journalEntryService.getJournalEntriesByInfoUnitId(id)
+            : null,
       },
     });
   }

@@ -23,7 +23,7 @@ describe('JournalEntries Reducer', () => {
 
   describe('[Journal Entries API] Load JournalEntries', () => {
     it('should toggle isLoading in state', () => {
-      const action = JournalEntriesActions.JournalEntriesLoad();
+      const action = JournalEntriesActions.JournalEntriesLoad({});
       const result = JournalEntriesReducer(initialState, action);
 
       expect(result).toEqual({

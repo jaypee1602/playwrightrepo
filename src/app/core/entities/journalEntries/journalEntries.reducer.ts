@@ -1,8 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
 import { JournalEntry, JournalEntryExportContainer } from '@app/core/models';
-import * as unifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
-import * as AccountingActions from '@app/features/accounting/accounting.actions';
 import { JournalEntriesActions } from './journalEntries.actions';
 
 export interface JournalEntriesState extends EntityState<JournalEntry> {
@@ -19,31 +17,24 @@ export const initialState: JournalEntriesState = adapter.getInitialState({
 
 const reducer = createReducer(
   initialState,
-  on(JournalEntriesActions.JournalEntriesLoad, (state) => ({
+  on(JournalEntriesActions.CreateNewJournalEntries, JournalEntriesActions.JournalEntriesLoad, (state) => ({
     ...state,
     isLoading: true,
   })),
   on(
     JournalEntriesActions.JournalEntriesLoadSuccess,
-    JournalEntriesActions.CreateNewJournalEntries,
+    JournalEntriesActions.CreateNewJournalEntriesSuccess,
     (state, { journalEntries }) => adapter.upsertMany(journalEntries, { ...state, isLoading: false }),
   ),
   on(JournalEntriesActions.JournalEntriesLoadFail, (state) => ({
     ...state,
     isLoading: false,
   })),
-  on(
-    JournalEntriesActions.UpdateJournalEntrySuccess,
-    AccountingActions.updateManualBookingSuccess,
-    (state, { journalEntry }) => adapter.upsertOne(journalEntry, { ...state }),
+  on(JournalEntriesActions.UpdateJournalEntrySuccess, (state, { journalEntry }) =>
+    adapter.upsertOne(journalEntry, { ...state }),
   ),
-  on(JournalEntriesActions.DeleteJournalEntries, (state, { entryIds }) =>
+  on(JournalEntriesActions.DeleteJournalEntriesSuccess, (state, { entryIds }) =>
     adapter.removeMany(entryIds, { ...state }),
-  ),
-  on(
-    unifiedProcessViewActions.deleteJournalEntry,
-    AccountingActions.deleteJournalEntrySuccess,
-    (state, { entryId }) => adapter.removeOne(entryId, { ...state }),
   ),
   on(JournalEntriesActions.UpdateJournalEntriesSuccess, (state, { journalEntries }) =>
     adapter.upsertMany(journalEntries, { ...state }),

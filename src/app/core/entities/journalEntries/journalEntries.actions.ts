@@ -1,11 +1,14 @@
 import { createAction, props } from '@ngrx/store';
 import { JournalEntryExportContainer, JournalEntry } from '@app/core/models';
 
-export const JournalEntriesLoad = createAction('[Journal Entries API] Load JournalEntries');
+export const JournalEntriesLoad = createAction(
+  '[Journal Entries API] Load JournalEntries',
+  props<{ infoUnitId?: number; refObjectId?: number }>(),
+);
 
 export const JournalEntriesLoadSuccess = createAction(
   '[Journal Entries API] Load JournalEntries Success',
-  props<{ journalEntries: JournalEntry[] }>(),
+  props<{ journalEntries: JournalEntry[]; infoUnitId?: number; refObjectId?: number }>(),
 );
 
 export const JournalEntriesLoadFail = createAction(
@@ -15,7 +18,7 @@ export const JournalEntriesLoadFail = createAction(
 
 export const UpdateJournalEntry = createAction(
   '[Journal Entries API] Update Journal Entry',
-  props<{ journalEntry: Partial<JournalEntry> }>(),
+  props<{ journalEntry: Partial<JournalEntry>; resolve?: (arg: boolean) => void }>(),
 );
 
 export const UpdateJournalEntrySuccess = createAction(
@@ -30,12 +33,42 @@ export const UpdateJournalEntryFail = createAction(
 
 export const DeleteJournalEntries = createAction(
   '[Journal Entries API] Delete Journal Entries',
-  props<{ entryIds: number[] }>(),
+  props<{ entryIds: number[]; notify?: boolean; resolve?: (arg: boolean) => void }>(),
+);
+
+export const DeleteJournalEntriesSuccess = createAction(
+  '[Journal Entries API] Delete Journal Entries Success',
+  props<{ entryIds: number[]; successMessage?: string }>(),
+);
+
+export const DeleteJournalEntriesFail = createAction(
+  '[Journal Entries API] Delete Journal Entries Fail',
+  props<{ error: any; errorMessage?: string }>(),
 );
 
 export const CreateNewJournalEntries = createAction(
   '[Journal Entries API] Create New Journal Entries',
-  props<{ journalEntries: JournalEntry[] }>(),
+  props<{
+    journalEntries: JournalEntry[];
+    infoUnitId?: number;
+    refObjectId?: number;
+    resolve?: (arg: boolean) => void;
+  }>(),
+);
+
+export const CreateNewJournalEntriesSuccess = createAction(
+  '[Journal Entries API] Create New Journal Entries Success',
+  props<{
+    journalEntries: JournalEntry[];
+    infoUnitId?: number;
+    refObjectId?: number;
+    successMessage?: string;
+  }>(),
+);
+
+export const CreateNewJournalEntriesFail = createAction(
+  '[Journal Entries API] Create New Journal Entries Fail',
+  props<{ error: any; infoUnitId?: number; refObjectId?: number; errorMessage?: string }>(),
 );
 
 export const LoadExportContainers = createAction(
@@ -103,7 +136,7 @@ export const SaveExportContainerCsvFail = createAction(
 
 export const UpdateJournalEntries = createAction(
   '[Journal Entries API] Update Journal Entries',
-  props<{ journalEntries: JournalEntry[] }>(),
+  props<{ journalEntries: Partial<JournalEntry>[] }>(),
 );
 
 export const UpdateJournalEntriesSuccess = createAction(
@@ -124,7 +157,11 @@ export const JournalEntriesActions = {
   UpdateJournalEntrySuccess,
   UpdateJournalEntryFail,
   DeleteJournalEntries,
+  DeleteJournalEntriesSuccess,
+  DeleteJournalEntriesFail,
   CreateNewJournalEntries,
+  CreateNewJournalEntriesSuccess,
+  CreateNewJournalEntriesFail,
   UpdateJournalEntries,
   UpdateJournalEntriesSuccess,
   UpdateJournalEntriesFail,

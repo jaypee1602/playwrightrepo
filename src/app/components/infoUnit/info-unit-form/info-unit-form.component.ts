@@ -1,6 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild, ChangeDetectorRef } from '@angular/core';
 import Debounce, { debounce } from 'debounce-decorator';
-import { tap } from 'rxjs/operators';
 import { MatButton } from '@angular/material/button';
 import { FormGroup, FormControl, FormArray, Validators } from '@angular/forms';
 import {
@@ -505,7 +504,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   onDeleteJournalEntry(entryId) {
-    this.infoUnitService.deleteJournalEntry(entryId, this._infoUnit.id);
+    this.infoUnitService.deleteJournalEntry(entryId);
   }
 
   setPartner(partner) {
@@ -648,7 +647,7 @@ export class InfoUnitFormComponent implements OnInit {
       ...this._infoUnit,
       ...this.getFormValues(),
       accounting: null,
-      hiddenOnUPV: true,
+      hiddenOnUpv: true,
     });
   }
 
@@ -683,8 +682,7 @@ export class InfoUnitFormComponent implements OnInit {
           this.isJournalEntries ? Math.max(status, InfoUnitStatus.ASCERTAINED) : status,
           { clearJournalEntries: orphanedEntries, hasPartner },
         )
-        .pipe(tap(() => this.storeLastFormData()))
-        .toPromise();
+        .then(() => this.storeLastFormData());
     }
     return Promise.resolve(false);
   }

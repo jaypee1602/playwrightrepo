@@ -6,8 +6,6 @@ import {
   getInfoUnitById,
   getInfoUnitsAll,
   getInfoUnitsIsLoading,
-  getJournalEntriesAll,
-  getJournalEntriesIsLoading,
 } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
@@ -19,7 +17,6 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { ActivatedRoute } from '@angular/router';
 import { DocumentDialogComponent } from '@app/components/document-dialog/document-dialog.component';
 import { EditJournalEntryDialogComponent } from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.component';
-import * as actions from '@app/features/accounting/accounting.actions';
 import { InfoUnitService, NotificationService } from '@app/core/services';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {
@@ -31,6 +28,7 @@ import {
   InfoUnitStatus,
 } from '@app/core/models';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/constants';
+import { JournalEntryService } from '../../../core/services/journal-entry.service';
 
 @UntilDestroy()
 @Component({
@@ -79,11 +77,12 @@ export class BookingsReviewComponent implements OnInit {
     private notificationService: NotificationService,
     private route: ActivatedRoute,
     private infoUnitService: InfoUnitService,
+    private journalEntryService: JournalEntryService,
   ) {
-    this.isLoadingInfoUnits$ = store.select(getJournalEntriesIsLoading);
-    this.isLoadingJournalEntries$ = store.select(getInfoUnitsIsLoading);
+    this.isLoadingInfoUnits$ = store.select(getInfoUnitsIsLoading);
+    this.isLoadingJournalEntries$ = this.journalEntryService.isLoadingJournalEntries$;
 
-    combineLatest([this.store.select(getInfoUnitsAll), this.store.select(getJournalEntriesAll)])
+    combineLatest([this.store.select(getInfoUnitsAll), this.journalEntryService.journalEntries$])
       .pipe(untilDestroyed(this))
       .subscribe(([infoUnits, journalEntries]) => {
         if ((infoUnits && !infoUnits.length) || (journalEntries && !journalEntries.length)) {
@@ -106,7 +105,7 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.store.dispatch(EntityActions.JournalEntriesActions.JournalEntriesLoad());
+    this.journalEntryService.loadJournalEntries({});
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
   }
 
@@ -157,7 +156,7 @@ export class BookingsReviewComponent implements OnInit {
     this.filterValues = { ...filterValue, refObjectId };
   }
 
-  setParamDate() {
+  private setParamDate() {
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       if (params.date) {
         const [year, month] = params.date.split('-');
@@ -192,11 +191,12 @@ export class BookingsReviewComponent implements OnInit {
     const { id, status } = journalEntry;
     const updatedStatus =
       status === JournalEntryStatus.CREATED ? JournalEntryStatus.REVIEWED : JournalEntryStatus.CREATED;
-    this.store.dispatch(
-      EntityActions.JournalEntriesActions.UpdateJournalEntry({
-        journalEntry: { id, status: updatedStatus },
-      }),
-    );
+    this.journalEntryService.updateJournalEntries([
+      {
+        id,
+        status: updatedStatus,
+      },
+    ]);
   }
 
   onSelectRefObjectFilter(refObject) {
@@ -207,15 +207,10 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   onReview(journalEntries) {
-    const mappedJournalEntries = this.mapForReview([...journalEntries]);
-    this.store.dispatch(
-      EntityActions.JournalEntriesActions.UpdateJournalEntries({
-        journalEntries: mappedJournalEntries,
-      }),
-    );
+    this.journalEntryService.updateJournalEntries(this.mapForReview(journalEntries));
   }
 
-  mapForReview(journalEntries) {
+  private mapForReview(journalEntries) {
     // filtered by id because we have objects for grouping (GroupBy interface)
     const createdJournalEntries = journalEntries.filter(
       (item) => item.id && item.status === JournalEntryStatus.CREATED,
@@ -229,22 +224,10 @@ export class BookingsReviewComponent implements OnInit {
   deleteJournalEntry(entryId) {
     this.confirmDialogService
       .afterConfirm('views.dialogues.deleteJournalEntry', () =>
-        new Promise((resolve) => this.store.dispatch(actions.deleteJournalEntry({ entryId, resolve }))).then(
-          (success) => {
-            if (success) {
-              this.notificationService.open('views.notifications.journalEntryDeleteSuccess');
-            } else {
-              this.notificationService.open(
-                'views.notifications.journalEntryDeleteFail',
-                'Fail',
-                'snackbar-fail',
-              );
-            }
-          },
-        ),
+        this.journalEntryService.deleteJournalEntries([entryId], true),
       )
       .pipe(untilDestroyed(this))
-      .subscribe(() => null);
+      .subscribe();
   }
 
   editJournalEntry(journalEntry) {
@@ -262,16 +245,11 @@ export class BookingsReviewComponent implements OnInit {
     });
 
     dialogRef.componentInstance.onUpdateJournalEntry.pipe(untilDestroyed(this)).subscribe((updatedEntry) => {
-      this.store.dispatch(
-        actions.updateManualBooking({
-          journalEntry: updatedEntry,
-          refObjectId: updatedEntry.refObjectId,
-        }),
-      );
+      this.journalEntryService.updateJournalEntries([updatedEntry]);
     });
   }
 
-  getCostCenters(refObjectId) {
+  private getCostCenters(refObjectId) {
     this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }));
   }
 }

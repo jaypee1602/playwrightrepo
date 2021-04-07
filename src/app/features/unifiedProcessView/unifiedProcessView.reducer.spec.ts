@@ -1,15 +1,7 @@
-import {
-  generateMockComment,
-  generateMockComments,
-  generateMockJournalEntries,
-  InformationUnitComment,
-} from '@app/core/models';
+import { generateMockComment, generateMockComments, InformationUnitComment } from '@app/core/models';
 import { reducer, initialState } from './unifiedProcessView.reducer';
 import {
   selectInformationUnit,
-  loadJournalEntriesSuccess,
-  clearJournalEntries,
-  deleteJournalEntry,
   infoUnitCommentsLoad,
   infoUnitCommentsLoadSuccess,
   infoUnitCommentsLoadError,
@@ -23,8 +15,6 @@ import {
 
 describe('unifiedProcessView Reducer', () => {
   const id = 1;
-  const entryId = 1;
-  const journalEntries = generateMockJournalEntries();
 
   const infoUnitId = 1;
   const commentId = 1;
@@ -51,47 +41,6 @@ describe('unifiedProcessView Reducer', () => {
       expect(result).toEqual({
         ...initialState,
         selectedInfoUnitId: id,
-      });
-    });
-  });
-
-  describe('[UnifiedProcessView] Fetch Journal Entries Successfully', () => {
-    it('should add journalEntries to state', () => {
-      const action = loadJournalEntriesSuccess({ journalEntries });
-      const result = reducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        journalEntries,
-      });
-    });
-  });
-
-  describe('[UnifiedProcessView] Fetch Journal Entries Successfully', () => {
-    it('should clear journalEntries in state', () => {
-      const action = clearJournalEntries();
-      const result = reducer(initialState, action);
-
-      expect(result).toEqual({
-        ...initialState,
-        journalEntries: null,
-      });
-    });
-  });
-
-  describe('[UnifiedProcessView] Delete Journal Entry', () => {
-    it('should remove id from state', () => {
-      const action = deleteJournalEntry({ entryId, infoUnitId: 1 });
-      const state = reducer(initialState, loadJournalEntriesSuccess({ journalEntries }));
-      expect(state).toEqual({
-        ...initialState,
-        journalEntries,
-      });
-
-      const result = reducer(state, action);
-      expect(result).toEqual({
-        ...state,
-        journalEntries: state.journalEntries.filter((entry) => entry.id !== entryId),
       });
     });
   });
