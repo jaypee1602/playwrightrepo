@@ -162,7 +162,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                         aria-expanded="false"
                         aria-haspopup="true"
                         aria-invalid="false"
-                        aria-labelledby="mat-select-value-11"
+                        aria-labelledby=" mat-select-value-11"
                         aria-required="false"
                         class="mat-select ng-tns-c18-8 mat-select-empty mat-select-multiple ng-star-inserted"
                         id="mat-select-10"
@@ -491,7 +491,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                             style="width: 25px; height: 25px;"
                           >
                             <svg
-                              aria-hidden="true"
                               focusable="false"
                               ng-reflect-ng-switch="true"
                               preserveAspectRatio="xMidYMid meet"
@@ -1206,7 +1205,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                           style="width: 25px; height: 25px;"
                         >
                           <svg
-                            aria-hidden="true"
                             focusable="false"
                             ng-reflect-ng-switch="true"
                             preserveAspectRatio="xMidYMid meet"

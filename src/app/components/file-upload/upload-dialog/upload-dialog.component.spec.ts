@@ -16,13 +16,13 @@ describe('UploadDialogComponent', () => {
     imports: [
       HttpClientModule,
       BrowserAnimationsModule,
-      StoreModule.forRoot(fromStore.reducers, {
-        metaReducers: fromStore.metaReducers,
-      }),
       SharedTestModule.forRoot(),
       CategoriesSelectModule,
       RefObjectSelectModule,
       PaymentMethodSelectModule,
+      StoreModule.forRoot(fromStore.reducers, {
+        metaReducers: fromStore.metaReducers,
+      }),
       MatDialogModule,
     ],
   });

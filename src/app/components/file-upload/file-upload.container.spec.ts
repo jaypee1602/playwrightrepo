@@ -10,12 +10,12 @@ describe('FileUploadContainer', () => {
   const createComponent = createComponentFactory({
     component: FileUploadContainer,
     imports: [
-      StoreModule.forRoot(fromStore.reducers, {
-        metaReducers: fromStore.metaReducers,
-      }),
       SharedTestModule.forRoot(),
       MatDialogModule,
       HttpClientModule,
+      StoreModule.forRoot(fromStore.reducers, {
+        metaReducers: fromStore.metaReducers,
+      }),
     ],
   });
 

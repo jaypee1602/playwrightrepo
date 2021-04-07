@@ -2,19 +2,22 @@ import { Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { ApiService } from '@app/core/services/api.service';
-import { concatMap, share, switchMap } from 'rxjs/operators';
+import { share, switchMap } from 'rxjs/operators';
 import { InfoUnitsActions } from '@app/core/entities/infoUnits';
-import * as unifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
-import { zip, of, from } from 'rxjs';
-import { EntityActions } from '@app/core/entities';
+import { zip } from 'rxjs';
 import { Categories, JournalEntryStatus, PartnerType, InfoUnitStatus } from '@app/core/models';
 import { PartnersActions } from '@app/core/entities/partners';
+import { JournalEntryService } from './journal-entry.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class InfoUnitService {
-  constructor(private store: Store<State>, private apiService: ApiService) {}
+  constructor(
+    private store: Store<State>,
+    private apiService: ApiService,
+    private journalEntryService: JournalEntryService,
+  ) {}
 
   save(infoUnit) {
     const api$ = this.apiService.updateInfoUnit(infoUnit).pipe(share());
@@ -25,7 +28,7 @@ export class InfoUnitService {
     return api$;
   }
 
-  saveInfoUnit(infoUnit, journalEntries, partner, isPartnerNameExist, status, settings?) {
+  async saveInfoUnit(infoUnit, journalEntries, partner, isPartnerNameExist, status, settings?) {
     this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
     const target = { ...infoUnit, paymentAccount: undefined };
     if (partner.value.company && !partner.value.id && !isPartnerNameExist) {
@@ -37,7 +40,7 @@ export class InfoUnitService {
     return this.handleJournalEntries(target, journalEntries, partner.value, status, settings);
   }
 
-  handleJournalEntries(
+  async handleJournalEntries(
     infoUnit,
     journalEntries,
     partner,
@@ -69,38 +72,40 @@ export class InfoUnitService {
 
       const journalEntryIds = filteredJournalEntries.filter((item) => item.id).map((item) => item.id);
 
-      if (filteredJournalEntries.length) {
-        const createObservable = clearJournalEntries
-          ? from(new Promise((resolve) => resolve(true)))
-          : this.createJournalEntries(infoUnit.id, filteredJournalEntries);
+      if (journalEntryIds.length && clearJournalEntries) {
+        await this.journalEntryService.deleteJournalEntries(journalEntryIds);
+      }
 
-        return createObservable.pipe(
-          concatMap(() =>
-            (!journalEntryIds.length
-              ? from(new Promise((resolve) => resolve(true)))
-              : this.deleteJournalEntries(journalEntryIds)
-            ).pipe(
-              concatMap(() =>
-                this.save({
-                  ...infoUnit,
-                  partnerId,
-                  status: clearJournalEntries
-                    ? Math.min(
-                        hasPartner
-                          ? InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER
-                          : InfoUnitStatus.PRE_ASCERTAINED,
-                        status,
-                      )
-                    : status,
-                }),
-              ),
-            ),
-          ),
-        );
+      if (filteredJournalEntries.length && !clearJournalEntries) {
+        const newJournalEntries = filteredJournalEntries.filter((entry) => !entry.id);
+        const existingJournalEntries = filteredJournalEntries.filter((entry) => !!entry.id);
+
+        if (newJournalEntries.length) {
+          await this.journalEntryService.createJournalEntriesByInfoUnitId(newJournalEntries, infoUnit.id);
+        }
+
+        if (existingJournalEntries.length) {
+          await this.journalEntryService.updateJournalEntries(existingJournalEntries);
+        }
+
+        return this.save({
+          ...infoUnit,
+          partnerId,
+          status: clearJournalEntries
+            ? Math.min(
+                hasPartner ? InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER : InfoUnitStatus.PRE_ASCERTAINED,
+                status,
+              )
+            : status,
+        });
       }
     }
 
     return this.save({ ...infoUnit, partnerId, status });
+  }
+
+  deleteJournalEntry(entryId) {
+    return this.journalEntryService.deleteJournalEntries([entryId]);
   }
 
   deleteInfoUnit(id) {
@@ -110,50 +115,13 @@ export class InfoUnitService {
   }
 
   deleteInfoUnits(infoUnits) {
-    const ids = [...infoUnits].map(({ id }) => this.deleteInfoUnit(id));
+    const ids = infoUnits.map(({ id }) => this.deleteInfoUnit(id));
     return zip(...ids);
-  }
-
-  deleteJournalEntry(entryId, infoUnitId?) {
-    const api$ = this.apiService.deleteJournalEntry(entryId);
-    api$.subscribe(() =>
-      this.store.dispatch(unifiedProcessViewActions.deleteJournalEntry({ infoUnitId, entryId })),
-    );
-    return api$;
-  }
-
-  deleteJournalEntries(entryIds: number[]) {
-    const api$ = this.apiService.deleteJournalEntries(entryIds).pipe(share());
-    api$.subscribe(() =>
-      this.store.dispatch(EntityActions.JournalEntriesActions.DeleteJournalEntries({ entryIds })),
-    );
-    return api$;
   }
 
   saveInfoUnits(infoUnitIds, fields) {
-    const ids = [...infoUnitIds].map((id) => this.save({ id, ...fields }));
+    const ids = infoUnitIds.map((id) => this.save({ id, ...fields }));
     return zip(...ids);
-  }
-
-  getJournalEntries(infoUnitIds) {
-    const ids = [...infoUnitIds].map((entryId) => this.apiService.getAllJournalEntriesByInfoUnitId(entryId));
-    return zip(...ids);
-  }
-
-  createJournalEntries(id, journalEntries) {
-    const api$ = this.apiService.createJournalEntries(id, journalEntries).pipe(share());
-    api$.subscribe((updatedJournalEntries) => {
-      if (updatedJournalEntries?.length) {
-        const mappedJournalEntries = updatedJournalEntries.map((item) => item.journalEntry);
-        return this.store.dispatch(
-          EntityActions.JournalEntriesActions.CreateNewJournalEntries({
-            journalEntries: mappedJournalEntries,
-          }),
-        );
-      }
-      return of(true);
-    });
-    return api$;
   }
 
   createPartner(infoUnit, partner, journalEntries, status) {

@@ -6,13 +6,7 @@ import { State } from '@app/core/store';
 import { ActivatedRoute } from '@angular/router';
 import { InfoUnitFormComponent } from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import {
-  AccountService,
-  InfoUnitService,
-  NotificationService,
-  PartnerService,
-  RefObjectService,
-} from '@app/core/services';
+import { AccountService, InfoUnitService, NotificationService, RefObjectService } from '@app/core/services';
 import {
   getInfoUnitIsBumped,
   getCostCenters1byRefObjectId,
@@ -33,10 +27,9 @@ import {
   InfoUnitStatus,
 } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { JournalEntryService } from '../../core/services/journal-entry.service';
 import {
   getIsLoadingComments,
-  getIsJournalEntriesLoading,
-  getJournalEntries,
   getSelectedInformationUnit,
   getSelectedMultipleInformationUnits,
 } from './unifiedProcessView.selectors';
@@ -90,7 +83,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
   private subscribedRefObjectId: number = null;
 
   infoUnitRequestsLoadings$ = [
-    this.store.select(getIsJournalEntriesLoading),
+    this.journalEntryService.isLoadingJournalEntries$,
     this.store.select(getCostCentersIsLoading),
     this.store.select(getIsLoadingComments),
   ];
@@ -103,7 +96,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     private infoUnitService: InfoUnitService,
     private confirmDialogService: ConfirmDialogService,
     private notificationService: NotificationService,
-    private partnerService: PartnerService,
+    private journalEntryService: JournalEntryService,
     private refObjectService: RefObjectService,
     private accountService: AccountService,
     private route: ActivatedRoute,
@@ -117,7 +110,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
       .pipe(untilDestroyed(this))
       .subscribe((infoUnits: InformationUnit[]) => {
         this.informationUnits = infoUnits
-          .filter((iu) => !iu.hiddenOnUPV)
+          .filter((iu) => !iu.hiddenOnUpv)
           .sort((a: any, b: any) => a.paused - b.paused);
 
         // Set selectedInfoUnit to first one infoUnit if there are infoUnits and no selectedInfoUnit
@@ -150,7 +143,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
       .pipe(untilDestroyed(this))
       .subscribe((selectedInfoUnit) => {
         this.selectedInfoUnit = selectedInfoUnit;
-        this.handleInfoUnitSelection(this.selectedInfoUnit);
+        this.handleInfoUnitSelection();
       });
     store
       .select(getSelectedMultipleInformationUnits)
@@ -158,16 +151,10 @@ export class UnifiedProcessViewComponent implements OnDestroy {
       .subscribe((selectedMultipleInfoUnits) => {
         this.selectedMultipleInfoUnits = selectedMultipleInfoUnits;
       });
-    store
-      .select(getJournalEntries)
-      .pipe(untilDestroyed(this))
-      .subscribe((journalEntries) => {
-        this.journalEntries = journalEntries || [];
-      });
 
     this.refObjects = this.refObjectService.refObjects;
     if (this.selectedInfoUnit) {
-      this.handleInfoUnitSelection(this.selectedInfoUnit);
+      this.handleInfoUnitSelection();
     }
 
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
@@ -191,12 +178,18 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     return $event;
   }
 
-  handleInitJournalEntries(selectedInfoUnit) {
+  private handleInitJournalEntries(selectedInfoUnit) {
+    const { id } = selectedInfoUnit;
     if (selectedInfoUnit.accounting.bookingIds.length) {
-      this.store.dispatch(actions.loadJournalEntries({ infoUnitId: selectedInfoUnit.id }));
-    } else {
-      this.store.dispatch(actions.clearJournalEntries());
+      this.journalEntryService.loadJournalEntriesByInfoUnitId(id);
     }
+    this.journalEntryService
+      .getJournalEntriesByInfoUnitId(id)
+      .pipe(untilDestroyed(this))
+      .pipe(takeWhile(() => this.selectedInfoUnit?.id === id))
+      .subscribe((journalEntries = []) => {
+        this.journalEntries = journalEntries;
+      });
   }
 
   async handleInitAccounts() {
@@ -289,22 +282,15 @@ export class UnifiedProcessViewComponent implements OnDestroy {
         .pipe(untilDestroyed(this))
         .subscribe((result) => {
           if (result) {
-            if (
-              this.infoUnitForm.getJournalEntries().isFormChanged &&
-              this.journalEntries &&
-              this.journalEntries.length > 0
-            ) {
-              this.infoUnitService
-                .deleteJournalEntries(this.journalEntries.map((journalEntry) => journalEntry.id))
-                .pipe(untilDestroyed(this))
-                .subscribe(() => {});
+            if (this.infoUnitForm.getJournalEntries().isFormChanged && this.journalEntries?.length > 0) {
+              this.journalEntryService.deleteJournalEntries(
+                this.journalEntries.map((journalEntry) => journalEntry.id),
+              );
             }
             this.selectedMultipleInfoUnits.forEach((infoUnit) => {
               this.infoUnitForm
                 .saveInfoUnit(
-                  this.infoUnitForm.getCurrentFormStatus() > infoUnit.status
-                    ? this.infoUnitForm.getCurrentFormStatus()
-                    : infoUnit.status,
+                  Math.max(this.infoUnitForm.getCurrentFormStatus(), infoUnit.status),
                   infoUnit.id,
                 )
                 .then((res) => {
@@ -350,7 +336,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     }
   }
 
-  private handleInfoUnitSelection(selectedInfoUnit) {
+  private handleInfoUnitSelection(selectedInfoUnit = this.selectedInfoUnit) {
     if (selectedInfoUnit) {
       this.handleInitJournalEntries(selectedInfoUnit);
       this.handleInitAccounts();

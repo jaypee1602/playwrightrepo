@@ -1,0 +1,106 @@
+import { map, distinctUntilChanged } from 'rxjs/operators';
+import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { isEqual } from 'lodash';
+
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
+import { JournalEntry } from '@app/core/models';
+
+import { EntityActions, getJournalEntriesAll, getJournalEntriesIsLoading } from '@app/core/entities';
+import { JournalEntrySourceType } from '../models/journalEntry.model';
+
+declare interface JournalEntryQueryDescriptor {
+  infoUnitId?: number;
+  refObjectId?: number;
+}
+
+@Injectable({
+  providedIn: 'root',
+})
+export class JournalEntryService {
+  isLoadingJournalEntries$: Observable<boolean>;
+
+  journalEntries$: BehaviorSubject<Array<JournalEntry>> = new BehaviorSubject([]);
+
+  constructor(private store: Store<State>) {
+    this.isLoadingJournalEntries$ = this.store.select(getJournalEntriesIsLoading);
+
+    this.store.select(getJournalEntriesAll).subscribe((journalEntries) => {
+      this.journalEntries$.next(Array.from(new Set([...journalEntries])));
+    });
+  }
+
+  loadJournalEntriesByRefObjectId(refObjectId: number) {
+    return this.loadJournalEntries({ refObjectId });
+  }
+
+  loadJournalEntriesByInfoUnitId(infoUnitId: number) {
+    this.loadJournalEntries({ infoUnitId });
+  }
+
+  loadJournalEntries(queryDescriptor: JournalEntryQueryDescriptor) {
+    this.store.dispatch(EntityActions.JournalEntriesActions.JournalEntriesLoad(queryDescriptor));
+  }
+
+  getJournalEntriesByInfoUnitId(
+    infoUnitId: number,
+    type: JournalEntrySourceType = JournalEntrySourceType.UPV,
+  ) {
+    return this.journalEntries$.pipe(
+      map((entries) =>
+        entries
+          .filter((entry) => entry.informationUnitId === infoUnitId)
+          .filter((entry) => entry.sourceType === type),
+      ),
+      distinctUntilChanged((a, b) => isEqual(a, b)),
+    );
+  }
+
+  getJournalEntriesByRefObjectId(refObjectId: number) {
+    return this.journalEntries$.pipe(
+      map((entries) => entries.filter((entry) => entry.refObjectId === refObjectId)),
+      distinctUntilChanged((a, b) => isEqual(a, b)),
+    );
+  }
+
+  createJournalEntryByRefObjectId(journalEntry: JournalEntry, refObjectId: number) {
+    return this.createJournalEntries([journalEntry], { refObjectId });
+  }
+
+  createJournalEntriesByInfoUnitId(journalEntries: JournalEntry[], infoUnitId: number) {
+    return this.createJournalEntries(journalEntries, { infoUnitId });
+  }
+
+  createJournalEntries(journalEntries: JournalEntry[], queryDescriptor: JournalEntryQueryDescriptor) {
+    return new Promise((resolve) => {
+      return this.store.dispatch(
+        EntityActions.JournalEntriesActions.CreateNewJournalEntries({
+          journalEntries,
+          ...queryDescriptor,
+          resolve,
+        }),
+      );
+    });
+  }
+
+  updateJournalEntries(journalEntries: Partial<JournalEntry>[]) {
+    return this.store.dispatch(
+      EntityActions.JournalEntriesActions.UpdateJournalEntries({
+        journalEntries,
+      }),
+    );
+  }
+
+  deleteJournalEntries(entryIds: number[], notify = false): Promise<boolean> {
+    return new Promise((resolve) => {
+      this.store.dispatch(
+        EntityActions.JournalEntriesActions.DeleteJournalEntries({
+          entryIds,
+          notify,
+          resolve,
+        }),
+      );
+    });
+  }
+}

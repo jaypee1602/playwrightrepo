@@ -1,11 +1,10 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { map, tap, concatMapTo, concatMap, withLatestFrom } from 'rxjs/operators';
+import { map, tap, concatMapTo, concatMap, withLatestFrom, filter } from 'rxjs/operators';
 import { EntityActions, getRefObjectsAll } from '@app/core/entities/';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
 import * as UnifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import * as BankAccountingActions from '@app/features/bank-accounting/bank-accounting.actions';
-import * as AccountingActions from '@app/features/accounting/accounting.actions';
 import { NotificationService } from '@app/core/services';
 import { RefObjActions } from '@app/core/entities/refObjects';
 import { Store } from '@ngrx/store';
@@ -51,7 +50,7 @@ export class AppEffects {
     this.actions$.pipe(
       ofType(RefObjActions.initLoadCommonAccountsSuccess, RefObjActions.getAllSpecificAccounts),
       withLatestFrom(this.store.select(getRefObjectsAll)),
-      map(([accounts, refObjects]) => EntityActions.RefObjActions.batchBookingAccountsLoad({ refObjects })),
+      map(([, refObjects]) => EntityActions.RefObjActions.batchBookingAccountsLoad({ refObjects })),
     ),
   );
 
@@ -83,10 +82,10 @@ export class AppEffects {
           EntityActions.PartnersActions.DeletePartnerSuccess,
           EntityActions.RefObjActions.DeleteRefObjectSuccess,
           EntityActions.UsersActions.DeleteUserSuccess,
-          AccountingActions.addManualBookingSuccess,
-          AccountingActions.updateManualBookingSuccess,
+          EntityActions.JournalEntriesActions.DeleteJournalEntriesSuccess,
         ),
         map(({ successMessage }: any) => successMessage),
+        filter((message) => !!message),
         tap((successMessage) => this.notificationService.open(successMessage)),
       ),
     { dispatch: false },
@@ -105,6 +104,7 @@ export class AppEffects {
           EntityActions.CashBooksActions.UpsertCashBookFail,
           EntityActions.UsersActions.UpsertUserFail,
           EntityActions.UsersActions.DeleteUserFail,
+          EntityActions.JournalEntriesActions.DeleteJournalEntriesFail,
         ),
         map(({ error, errorMessage }: any) => error || errorMessage),
         tap((errorData) =>

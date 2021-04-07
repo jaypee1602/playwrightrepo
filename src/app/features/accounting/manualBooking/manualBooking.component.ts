@@ -23,8 +23,7 @@ import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/materia
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { getIsLoading, getJournalEntries } from '../accounting.selectors';
-import * as actions from '../accounting.actions';
+import { JournalEntryService } from '../../../core/services/journal-entry.service';
 
 @UntilDestroy()
 @Component({
@@ -83,31 +82,23 @@ export class ManualBookingComponent {
     private notificationService: NotificationService,
     private confirmDialogService: ConfirmDialogService,
     public accountService: AccountService,
+    private journalEntryService: JournalEntryService,
     private el: ElementRef,
   ) {
-    this.accountService.getTaxAccounts().then((taxAccounts) => (this.taxAccounts = [...taxAccounts]));
+    this.accountService.getTaxAccounts().then((taxAccounts) => {
+      this.taxAccounts = [...taxAccounts];
+    });
 
-    store
-      .select(getIsLoading)
-      .pipe(untilDestroyed(this))
-      .subscribe((isLoading) => (this.isLoading = isLoading));
+    journalEntryService.isLoadingJournalEntries$.pipe(untilDestroyed(this)).subscribe((isLoading) => {
+      this.isLoading = isLoading;
+    });
   }
 
   upsertJournalEntry(journalEntry: JournalEntry) {
-    if (journalEntry && journalEntry.id) {
-      this.store.dispatch(
-        actions.updateManualBooking({
-          journalEntry,
-          refObjectId: this.selectedRefObjectId,
-        }),
-      );
+    if (journalEntry?.id) {
+      this.journalEntryService.updateJournalEntries([journalEntry]);
     } else {
-      this.store.dispatch(
-        actions.addManualBooking({
-          entry: journalEntry,
-          refObjectId: this.selectedRefObjectId,
-        }),
-      );
+      this.journalEntryService.createJournalEntryByRefObjectId(journalEntry, this.selectedRefObjectId);
     }
   }
 
@@ -117,8 +108,8 @@ export class ManualBookingComponent {
       this.selectedRefObjectId = id;
       this.getCostCenters(id);
       this.getBookingAccounts(this.selectedRefObjectId);
-      this.store.dispatch(actions.getJournalEntriesByRefObject({ refObjectId: id }));
-      this.journalEntries$ = this.store.select(getJournalEntries);
+      this.journalEntryService.loadJournalEntriesByRefObjectId(id);
+      this.journalEntries$ = this.journalEntryService.journalEntries$;
     }
     this.isRefObjectTypePerson = refObject && refObject.nodeType === NodeTypeIds.RefPerson;
   }
@@ -136,26 +127,15 @@ export class ManualBookingComponent {
         takeWhile(() => id === this.selectedRefObjectId),
         untilDestroyed(this),
       )
-      .subscribe((accounts) => (this.accounts = [...accounts]));
+      .subscribe((accounts) => {
+        this.accounts = [...accounts];
+      });
   }
 
   handleDeleteJournalEntry(entryId) {
     this.confirmDialogService
       .afterConfirm('views.dialogues.deleteJournalEntry', () =>
-        new Promise((resolve) => this.store.dispatch(actions.deleteJournalEntry({ entryId, resolve }))).then(
-          (success) => {
-            if (success) {
-              this.checkDeletedJournalEntry(entryId);
-              this.notificationService.open('views.notifications.journalEntryDeleteSuccess');
-            } else {
-              this.notificationService.open(
-                'views.notifications.journalEntryDeleteFail',
-                'Fail',
-                'snackbar-fail',
-              );
-            }
-          },
-        ),
+        this.journalEntryService.deleteJournalEntries([entryId], true),
       )
       .pipe(untilDestroyed(this))
       .subscribe(() => null);

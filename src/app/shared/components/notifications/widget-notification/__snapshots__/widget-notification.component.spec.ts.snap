@@ -82,49 +82,45 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
     ng-reflect-value="0"
     role="progressbar"
   >
-    <div
-      aria-hidden="true"
+    <svg
+      class="mat-progress-bar-background mat-progress-bar-element"
+      focusable="false"
+      height="4"
+      width="100%"
     >
-      <svg
-        class="mat-progress-bar-background mat-progress-bar-element"
-        focusable="false"
-        height="4"
+      <defs>
+        <pattern
+          height="4"
+          id="mat-progress-bar-1"
+          patternUnits="userSpaceOnUse"
+          width="8"
+          x="4"
+          y="0"
+        >
+          <circle
+            cx="2"
+            cy="2"
+            r="2"
+          />
+        </pattern>
+      </defs>
+      <rect
+        fill="url('/#mat-progress-bar-1')"
+        height="100%"
         width="100%"
-      >
-        <defs>
-          <pattern
-            height="4"
-            id="mat-progress-bar-1"
-            patternUnits="userSpaceOnUse"
-            width="8"
-            x="4"
-            y="0"
-          >
-            <circle
-              cx="2"
-              cy="2"
-              r="2"
-            />
-          </pattern>
-        </defs>
-        <rect
-          fill="url('/#mat-progress-bar-1')"
-          height="100%"
-          width="100%"
-        />
-      </svg>
-      <div
-        class="mat-progress-bar-buffer mat-progress-bar-element"
       />
-      <div
-        class="mat-progress-bar-primary mat-progress-bar-fill mat-progress-bar-element"
-        ng-reflect-ng-style="[object Object]"
-        style="transform: scale3d(0, 1, 1);"
-      />
-      <div
-        class="mat-progress-bar-secondary mat-progress-bar-fill mat-progress-bar-element"
-      />
-    </div>
+    </svg>
+    <div
+      class="mat-progress-bar-buffer mat-progress-bar-element"
+    />
+    <div
+      class="mat-progress-bar-primary mat-progress-bar-fill mat-progress-bar-element"
+      ng-reflect-ng-style="[object Object]"
+      style="transform: scale3d(0, 1, 1);"
+    />
+    <div
+      class="mat-progress-bar-secondary mat-progress-bar-fill mat-progress-bar-element"
+    />
   </mat-progress-bar>
 </do-notification>
 `;
@@ -209,49 +205,45 @@ exports[`NotificationComponent should match snapshot without params 1`] = `
     ng-reflect-value="0"
     role="progressbar"
   >
-    <div
-      aria-hidden="true"
+    <svg
+      class="mat-progress-bar-background mat-progress-bar-element"
+      focusable="false"
+      height="4"
+      width="100%"
     >
-      <svg
-        class="mat-progress-bar-background mat-progress-bar-element"
-        focusable="false"
-        height="4"
+      <defs>
+        <pattern
+          height="4"
+          id="mat-progress-bar-0"
+          patternUnits="userSpaceOnUse"
+          width="8"
+          x="4"
+          y="0"
+        >
+          <circle
+            cx="2"
+            cy="2"
+            r="2"
+          />
+        </pattern>
+      </defs>
+      <rect
+        fill="url('/#mat-progress-bar-0')"
+        height="100%"
         width="100%"
-      >
-        <defs>
-          <pattern
-            height="4"
-            id="mat-progress-bar-0"
-            patternUnits="userSpaceOnUse"
-            width="8"
-            x="4"
-            y="0"
-          >
-            <circle
-              cx="2"
-              cy="2"
-              r="2"
-            />
-          </pattern>
-        </defs>
-        <rect
-          fill="url('/#mat-progress-bar-0')"
-          height="100%"
-          width="100%"
-        />
-      </svg>
-      <div
-        class="mat-progress-bar-buffer mat-progress-bar-element"
       />
-      <div
-        class="mat-progress-bar-primary mat-progress-bar-fill mat-progress-bar-element"
-        ng-reflect-ng-style="[object Object]"
-        style="transform: scale3d(0, 1, 1);"
-      />
-      <div
-        class="mat-progress-bar-secondary mat-progress-bar-fill mat-progress-bar-element"
-      />
-    </div>
+    </svg>
+    <div
+      class="mat-progress-bar-buffer mat-progress-bar-element"
+    />
+    <div
+      class="mat-progress-bar-primary mat-progress-bar-fill mat-progress-bar-element"
+      ng-reflect-ng-style="[object Object]"
+      style="transform: scale3d(0, 1, 1);"
+    />
+    <div
+      class="mat-progress-bar-secondary mat-progress-bar-fill mat-progress-bar-element"
+    />
   </mat-progress-bar>
 </do-notification>
 `;
