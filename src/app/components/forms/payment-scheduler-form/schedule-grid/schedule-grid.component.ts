@@ -105,6 +105,9 @@ export class ScheduleGridComponent {
             ...this.populateScheduleAmount(nextSchedule),
             executionDateTime: this.utilsService.fullDateStringToDateOnly(nextSchedule.executionDateTime),
           };
+        } else {
+          // Clear nextSchedule when switching between infoUnits
+          this.nextSchedule = {} as PaymentScheduleAugmented;
         }
         return;
       }
