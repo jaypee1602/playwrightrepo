@@ -1,3 +1,19 @@
+## v0.9.0
+
+- Show widgets loading on the ‘dashboard’ page because we can see a blank page for a few milliseconds
+- Introduced flag ‘relevant for taxes’ for infoUnits
+- Fixed bug when ‘tenants’ page does nothing when clicking on the “dashboard” link
+- Fixed `infoUnit`’s name for grouped JE on the ‘bookings review’ page after migration/lint changes
+- Fixed JE editing error on the bookings review
+- Fixed `refObject` icons vertical aligning for the Firefox browser
+- Fixed ESlint errors and some warnings
+- Fixed bug when scheduled payment summary is empty when next payment in current month or in the past
+- Added new category: "Important Document"
+- Disabled UPV save icon button when nothing was changed
+- Added Journal Entry service
+- Journal Entry on UPV updated instead of recreation
+
+
 ## v0.8.0
 
 - Refactored bankAccounts api calls, added disabling for bankAccounts ‘edit’ button
