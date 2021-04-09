@@ -1,7 +1,7 @@
 import { Account, Position } from '@app/core/models';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { isEqual } from 'lodash';
+import isEqual from 'lodash/isEqual';
 
 @Component({
   selector: 'do-journal-entry-positions-list',

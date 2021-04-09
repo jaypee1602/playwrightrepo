@@ -9,6 +9,7 @@ import { NotificationService } from '@app/core/services';
 import { RefObjActions } from '@app/core/entities/refObjects';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
+import { InfoUnitsActions } from '@app/core/entities/infoUnits';
 import * as AuthActions from '../auth/auth.actions';
 import * as UserActions from '../user/user.actions';
 
@@ -83,6 +84,7 @@ export class AppEffects {
           EntityActions.RefObjActions.DeleteRefObjectSuccess,
           EntityActions.UsersActions.DeleteUserSuccess,
           EntityActions.JournalEntriesActions.DeleteJournalEntriesSuccess,
+          InfoUnitsActions.InfoUnitUpdateSuccess,
         ),
         map(({ successMessage }: any) => successMessage),
         filter((message) => !!message),

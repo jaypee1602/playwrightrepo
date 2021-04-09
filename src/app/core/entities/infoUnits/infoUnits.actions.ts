@@ -19,7 +19,7 @@ export const InfoUnitUpdate = createAction('[InformationUnits API] InfoUnit Upda
 
 export const InfoUnitUpdateSuccess = createAction(
   '[InformationUnits API] InfoUnit Update Success',
-  props<{ infoUnit: InformationUnit }>(),
+  props<{ infoUnit: InformationUnit; successMessage?: string }>(),
 );
 
 export const InfoUnitUpdateFail = createAction(

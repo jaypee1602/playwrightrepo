@@ -11,7 +11,7 @@ import {
   JournalEntrySourceType,
 } from '@app/core/models';
 import { animate, state, style, transition, trigger } from '@angular/animations';
-import { isEqual } from 'lodash';
+import isEqual from 'lodash/isEqual';
 
 interface PaymentScheduleAugmented extends PaymentSchedule {
   $isChanged?: boolean;

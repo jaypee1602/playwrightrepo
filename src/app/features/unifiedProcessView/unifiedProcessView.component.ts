@@ -262,6 +262,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
 
   deleteInfoUnits(infoUnits) {
     this.confirmDialogService
+      // TODO: refactor to use the fully qualified set of NgRx actions and notification at app.effects
       .afterConfirm('views.dialogues.deleteInfoUnits', () => this.infoUnitService.deleteInfoUnits(infoUnits))
       .pipe(untilDestroyed(this))
       .subscribe(() => {
@@ -282,31 +283,20 @@ export class UnifiedProcessViewComponent implements OnDestroy {
         .pipe(untilDestroyed(this))
         .subscribe((result) => {
           if (result) {
+            // TODO: refactor that, because we will not get all infoUnits' journalEntries by infoUnitForm.getJournalEntries()
+            // it's better find the other solution to remove them all
             if (this.infoUnitForm.getJournalEntries().isFormChanged && this.journalEntries?.length > 0) {
               this.journalEntryService.deleteJournalEntries(
                 this.journalEntries.map((journalEntry) => journalEntry.id),
               );
             }
-            this.selectedMultipleInfoUnits.forEach((infoUnit) => {
-              this.infoUnitForm
-                .saveInfoUnit(
-                  Math.max(this.infoUnitForm.getCurrentFormStatus(), infoUnit.status),
-                  infoUnit.id,
-                )
-                .then((res) => {
-                  if (res) this.notificationService.open('views.notifications.infoUnitSaveSuccess');
-                });
+            this.selectedMultipleInfoUnits.forEach(({ id }) => {
+              this.infoUnitForm.proceed(undefined, { notify: true, id });
             });
           }
         });
     } else {
-      const status = this.infoUnitForm.getCurrentFormStatus();
-      if (!this.infoUnitForm.canSaveInfoUnit(status)) {
-        return;
-      }
-      this.infoUnitForm.saveInfoUnit(status).then((res) => {
-        if (res) this.notificationService.open('views.notifications.infoUnitSaveSuccess');
-      });
+      this.infoUnitForm.proceed(undefined, { notify: true });
     }
   }
 

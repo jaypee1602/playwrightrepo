@@ -30,6 +30,12 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Subscription } from 'rxjs';
 import { JournalEntry } from '../../../core/models/journalEntry.model';
 
+declare interface InfoUnitSaveSettings {
+  id?: number;
+  orphanedEntries?: boolean;
+  notify?: boolean;
+}
+
 @UntilDestroy()
 @Component({
   selector: 'do-info-unit-form',
@@ -57,7 +63,7 @@ export class InfoUnitFormComponent implements OnInit {
 
   formDetailsDatesIsChanged = false;
 
-  private previousFormsValueByForm: number[] = [null, null, null];
+  private previousFormsValueByForm: number[] = [null, null, null, null];
 
   private form200Subscription: Subscription;
 
@@ -136,7 +142,7 @@ export class InfoUnitFormComponent implements OnInit {
       this.createInitialForm();
       this.handleUserRights(this._infoUnit.refObjectId, this._infoUnit.category);
       this.updateForm(this._infoUnit);
-      this.checkInfoUnitStatus(this._infoUnit.status);
+      this.setPanelsStateAccordingInfoUnitStatus();
       this.totalAmount = null;
       this.isBookingIds = !!this._infoUnit.accounting.bookingIds.length;
       this.isPaid = this._infoUnit.paid;
@@ -382,30 +388,6 @@ export class InfoUnitFormComponent implements OnInit {
     this.checkPartnerPanelState(category);
   }
 
-  checkInfoUnitStatus(status) {
-    if (status < InfoUnitStatus.PRE_ASCERTAINED) {
-      this.preRegistrationPanelState = true;
-      this.partnerPanelState = false;
-      this.detailsRegistrationPanelState = false;
-    }
-    if (status >= InfoUnitStatus.PRE_ASCERTAINED && status < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
-      // here we don't set 'partnerPanelState' to 'true',
-      // because we can select partner from dropdown without collapsing panel
-      this.preRegistrationPanelState = false;
-      this.detailsRegistrationPanelState = false;
-    }
-    if (status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER && status < InfoUnitStatus.ASCERTAINED) {
-      this.preRegistrationPanelState = false;
-      this.detailsRegistrationPanelState = true;
-    }
-    if (status >= InfoUnitStatus.ASCERTAINED && !this.isJournalEntries) {
-      this.preRegistrationPanelState = false;
-      this.detailsRegistrationPanelState = false;
-      this.partnerPanelState = false;
-    }
-    this.checkDetailsPanelStateByStatus(status);
-  }
-
   addNewPartner() {
     const formBankConnections = this.formGroup150.controls.partner.get('bankConnections') as FormArray;
     this.formService.clearFormArray(formBankConnections);
@@ -446,23 +428,19 @@ export class InfoUnitFormComponent implements OnInit {
     return { ...this.formGroup100.getRawValue(), accounting: {} };
   }
 
-  getCurrentFormStatus() {
-    if (this._infoUnit.status > InfoUnitStatus.ASCERTAINED) {
-      return this._infoUnit.status;
-    }
+  getCurrentFormStatus(): number {
+    let status = 50;
     if (
-      ((this.formGroup100.touched && this.formGroup150.touched) ||
-        (this._infoUnit.status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER &&
-          this._infoUnit.status <= InfoUnitStatus.ASCERTAINED)) &&
-      (((!this.formGroup200.invalid || this.formGroup200.touched) && this.isJournalEntries) ||
-        (this._infoUnit.scheduledPayments && this._infoUnit.scheduledPayments.length))
+      this._infoUnit.status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER &&
+      (this.formGroup200.valid || this.isJournalEntries || this._infoUnit.scheduledPayments?.length)
     ) {
-      return InfoUnitStatus.ASCERTAINED;
+      status = InfoUnitStatus.ASCERTAINED;
+    } else if (this.formGroup150.touched || this._infoUnit.partnerId) {
+      status = InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER;
+    } else {
+      status = InfoUnitStatus.PRE_ASCERTAINED;
     }
-    if ((this.formGroup100.touched && this.formGroup150.touched) || this._infoUnit.partnerId) {
-      return InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER;
-    }
-    return InfoUnitStatus.PRE_ASCERTAINED;
+    return Math.max(this._infoUnit.status, status);
   }
 
   getJournalEntries() {
@@ -504,7 +482,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   onDeleteJournalEntry(entryId) {
-    this.infoUnitService.deleteJournalEntry(entryId);
+    this.infoUnitService.deleteJournalEntries([entryId]);
   }
 
   setPartner(partner) {
@@ -538,7 +516,7 @@ export class InfoUnitFormComponent implements OnInit {
     });
   }
 
-  highlightRequiredFields() {
+  highlightRequiredPartnerFormFields() {
     // reset fields needs for highlighting fields (make markAsTouched works)
     if (!this.formGroup100.controls.category.value) {
       this.formGroup100.controls.category.reset();
@@ -549,62 +527,118 @@ export class InfoUnitFormComponent implements OnInit {
     this.validateAllFormFields(this.formGroup100);
   }
 
-  proceed(status) {
-    if (this.isImportantDocument) {
-      if (this.formGroup100.valid) {
-        this.saveInfoUnit(status);
-      } else {
-        this.preRegistrationPanelState = true;
-        this.validateAllFormFields(this.formGroup100);
+  private checkDetailsPanelState(status: number = this._infoUnit?.status) {
+    const detailsPanelState =
+      // eslint-disable-next-line no-nested-ternary
+      status < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER
+        ? 'disable'
+        : this._infoUnit?.refObjectId !== this.selectedRefObjectId
+        ? 'disable'
+        : 'enable';
+    // setTimeout is used, because the validation of reactive forms occurs synchronously
+    setTimeout(() => {
+      this.isDetailsPanelDisabled = detailsPanelState === 'disable';
+      this.formAccounting[detailsPanelState]();
+      if (this.formContract) {
+        this.formContract[detailsPanelState]();
       }
-    } else if (status === InfoUnitStatus.PRE_ASCERTAINED) {
-      if (this.formGroup100.valid) {
-        this.saveInfoUnit(status);
-      } else {
-        this.preRegistrationPanelState = true;
-        this.validateAllFormFields(this.formGroup100);
+      this.formGroup200[detailsPanelState]();
+    }, 100);
+  }
+
+  private setPanelsStateAccordingInfoUnitStatus(status = this._infoUnit?.status) {
+    if (status < InfoUnitStatus.PRE_ASCERTAINED) {
+      this.preRegistrationPanelState = true;
+      this.partnerPanelState = false;
+      this.detailsRegistrationPanelState = false;
+    } else if (
+      status >= InfoUnitStatus.PRE_ASCERTAINED &&
+      status < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER
+    ) {
+      // here we don't set 'partnerPanelState' to 'true',
+      // because we can select partner from dropdown without collapsing panel
+      this.preRegistrationPanelState = false;
+      this.detailsRegistrationPanelState = false;
+    } else if (status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER && status < InfoUnitStatus.ASCERTAINED) {
+      this.preRegistrationPanelState = false;
+      this.detailsRegistrationPanelState = true;
+    } else if (status >= InfoUnitStatus.ASCERTAINED && !this.isJournalEntries) {
+      this.preRegistrationPanelState = false;
+      this.detailsRegistrationPanelState = false;
+      this.partnerPanelState = false;
+    }
+    this.checkDetailsPanelState(status);
+  }
+
+  async proceed(s = 50, settings: InfoUnitSaveSettings = {}): Promise<any> {
+    // this needed to allow the explicit status change (increase)
+    let status = Math.max(this.getCurrentFormStatus(), s);
+    const canSave = this.canSaveInfoUnit(status);
+
+    // if we unable to save terminating execution and highlighting the required fields
+    if (!canSave) return this.validateFromFieldsAccordingStatus(status);
+
+    const orphanedEntries =
+      (this.refObjectTypeWasChanged || this.isImportantDocument) && !!this.isJournalEntriesExist();
+
+    if (orphanedEntries) {
+      // if theres the orphaned journalEntries we ask user to confirm their deletion
+      if (!(await this.confirmDialogService.open('views.dialogues.confirmRefObjectChange').toPromise())) {
+        return null;
       }
+
+      // leaving only existing journalEntry Ids
+      const journalEntryIds = this.getJournalEntries()
+        .value.filter((item) => item.id)
+        .map((item) => item.id);
+
+      if (journalEntryIds.length) {
+        await this.infoUnitService.deleteJournalEntries(journalEntryIds);
+        // if the journalEntries are removed we need to decrease the status to be less than 200
+        status = this.isPartnerExist()
+          ? InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER
+          : InfoUnitStatus.PRE_ASCERTAINED;
+      }
+    }
+
+    return this.saveInfoUnit(status, { ...settings, orphanedEntries });
+  }
+
+  private validateFromFieldsAccordingStatus(status: number) {
+    if (status === InfoUnitStatus.PRE_ASCERTAINED || this.isImportantDocument) {
+      this.handlePreRegistrationValidation();
     } else if (status === InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
-      if (this.formGroup100.valid && this.formGroup150.controls.partner.get('company').valid) {
-        this.saveInfoUnit(status);
-      } else {
-        if (this.formGroup100.invalid) {
-          this.preRegistrationPanelState = true;
-          this.validateAllFormFields(this.formGroup100);
-        }
-        if (this.formGroup150.invalid) {
-          this.validateAllFormFields(this.formGroup150);
-          this.checkPartnerSelectStatus();
-        }
-      }
+      this.handlePreRegistrationValidation();
+      this.handlePartnerValidation();
     } else if (status >= InfoUnitStatus.ASCERTAINED) {
-      if (
-        this.formGroup100.valid &&
-        this.formGroup150.controls.partner.get('company').valid &&
-        this.formGroup200.valid
-      ) {
-        this.saveInfoUnit(status);
-      } else {
-        if (this.formGroup100.invalid) {
-          this.preRegistrationPanelState = true;
-          this.validateAllFormFields(this.formGroup100);
-        }
-        this.validateFromPreAscertainmentFields();
-      }
-    } else {
-      this.saveInfoUnit(status);
+      this.handlePartnerValidation();
+      this.handleDetailsRegistrationValidation();
+      this.handleAccountingValidation();
     }
   }
 
-  validateFromPreAscertainmentFields() {
+  private handlePreRegistrationValidation() {
+    if (this.formGroup100.invalid) {
+      this.preRegistrationPanelState = true;
+      this.validateAllFormFields(this.formGroup100);
+    }
+  }
+
+  private handlePartnerValidation() {
     if (this.formGroup150.invalid) {
       this.validateAllFormFields(this.formGroup150);
       this.checkPartnerSelectStatus();
     }
+  }
+
+  private handleDetailsRegistrationValidation() {
     if (this.formGroup200.invalid) {
       this.detailsRegistrationPanelState = true;
       this.validateAllFormFields(this.formGroup200);
     }
+  }
+
+  private handleAccountingValidation() {
     if (this.formGroupDetailsDates.invalid) {
       this.detailsRegistrationPanelState = true;
       this.validateAllFormFields(this.formGroupDetailsDates);
@@ -612,14 +646,18 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   canSaveInfoUnit(status) {
-    if (this.isImportantDocument) {
+    if (this.isImportantDocument || status === InfoUnitStatus.PRE_ASCERTAINED) {
       this.validateAllFormFields(this.formGroup100);
       return this.formGroup100.valid;
     }
+    if (status === InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
+      return this.formGroup100.valid && this.formGroup150.controls.partner.get('company').valid;
+    }
     if (status >= InfoUnitStatus.ASCERTAINED) {
-      this.validateFromPreAscertainmentFields();
       return (
+        this.formGroup100.valid &&
         this.formGroup150.valid &&
+        this.formGroup150.controls.partner.get('company').valid &&
         (this.formGroup200.disabled || this.formGroup200.valid) &&
         this.formGroupDetailsDates.valid
       );
@@ -627,6 +665,7 @@ export class InfoUnitFormComponent implements OnInit {
     return true;
   }
 
+  // TODO: refactor to use this.proceed method instead of direct save
   handlePaymentScheduleUpdate(scheduledPayments: PaymentSchedule[]) {
     const { id } = this._infoUnit;
     const status =
@@ -651,40 +690,28 @@ export class InfoUnitFormComponent implements OnInit {
     });
   }
 
-  async saveInfoUnit(status: number, id?: number): Promise<any> {
+  saveInfoUnit(status: number, settings: InfoUnitSaveSettings = {}): Promise<any> {
+    const { id, orphanedEntries } = settings;
     const formValues = this.getFormValues();
-    const journalEntries = this.getJournalEntries();
-    const orphanedEntries =
-      (this.refObjectTypeWasChanged || this.isImportantDocument) && !!this.isJournalEntriesExist();
-    const confirmed = orphanedEntries
-      ? await this.confirmDialogService.open('views.dialogues.confirmRefObjectChange').toPromise()
-      : true;
-    if (orphanedEntries) {
-      formValues.scheduledPayments = [];
-    }
-    this.isJournalEntries = !!this.isJournalEntriesExist() && !orphanedEntries;
-
-    const hasPartner = this.isPartnerExist();
+    const journalEntries = orphanedEntries ? null : this.getJournalEntries();
     const partner = this.getPartner();
 
+    formValues.scheduledPayments = orphanedEntries ? [] : formValues.scheduledPayments;
+    this.isJournalEntries = !orphanedEntries && !!this.isJournalEntriesExist();
+
     // if it's a new partner creation then reset form
-    if (hasPartner && !partner.value.id && !this.isPartnerNameExist) {
+    if (this.isPartnerExist() && !partner.value.id && !this.isPartnerNameExist) {
       this.formGroup150.reset();
     }
 
-    if (confirmed) {
-      return this.infoUnitService
-        .saveInfoUnit(
-          id ? { ...this.getFormValues(), id } : this.getFormValues(),
-          journalEntries,
-          partner,
-          this.isPartnerNameExist,
-          this.isJournalEntries ? Math.max(status, InfoUnitStatus.ASCERTAINED) : status,
-          { clearJournalEntries: orphanedEntries, hasPartner },
-        )
-        .then(() => this.storeLastFormData());
-    }
-    return Promise.resolve(false);
+    return this.infoUnitService.saveInfoUnit(
+      id ? { ...this.getFormValues(), id } : this.getFormValues(),
+      journalEntries,
+      partner,
+      this.isPartnerNameExist,
+      status,
+      settings,
+    );
   }
 
   private isPartnerExist() {
@@ -711,41 +738,11 @@ export class InfoUnitFormComponent implements OnInit {
     }, 100);
   }
 
-  setDetailsPanelState(state: 'disable' | 'enable') {
-    // setTimeout is used, because the validation of reactive forms occurs synchronously
-    setTimeout(() => {
-      this.isDetailsPanelDisabled = state === 'disable';
-      this.formAccounting[state]();
-      if (this.formContract) {
-        this.formContract[state]();
-      }
-      this.formGroup200[state]();
-    }, 100);
-  }
-
   checkPartnerPanelState(isValue) {
     if (!isValue) {
       this.setPartnerPanelState('disable');
     } else {
       this.setPartnerPanelState('enable');
-    }
-  }
-
-  checkDetailsPanelStateByStatus(status: number) {
-    if (status < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
-      this.setDetailsPanelState('disable');
-    } else {
-      this.setDetailsPanelState('enable');
-    }
-  }
-
-  checkDetailsPanelState(selectedRefObjectId: number) {
-    if (this._infoUnit.status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
-      if (this._infoUnit && this._infoUnit.refObjectId !== selectedRefObjectId) {
-        this.setDetailsPanelState('disable');
-      } else {
-        this.setDetailsPanelState('enable');
-      }
     }
   }
 
@@ -758,10 +755,10 @@ export class InfoUnitFormComponent implements OnInit {
       this.clearCostCenters();
     }
     this.selectedRefObjectId = refObject.id;
-    this.handleFormsChanges();
     this.onSelectRefObject.emit(this.selectedRefObjectId);
+    this.handleFormsChanges();
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
-    this.checkDetailsPanelState(this.selectedRefObjectId);
+    this.checkDetailsPanelState();
   }
 
   onChangeCategory(category) {

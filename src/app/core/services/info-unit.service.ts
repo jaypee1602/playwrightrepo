@@ -19,39 +19,46 @@ export class InfoUnitService {
     private journalEntryService: JournalEntryService,
   ) {}
 
-  save(infoUnit) {
+  save(infoUnit, notify = false) {
     const api$ = this.apiService.updateInfoUnit(infoUnit).pipe(share());
     api$.subscribe(
-      (response) => this.store.dispatch(InfoUnitsActions.InfoUnitUpdateSuccess({ infoUnit: response })),
+      (response) =>
+        this.store.dispatch(
+          InfoUnitsActions.InfoUnitUpdateSuccess({
+            infoUnit: response,
+            successMessage: notify ? 'views.notifications.infoUnitSaveSuccess' : undefined,
+          }),
+        ),
       (error) => this.store.dispatch(InfoUnitsActions.InfoUnitUpdateFail({ error })),
     );
     return api$;
   }
 
-  async saveInfoUnit(infoUnit, journalEntries, partner, isPartnerNameExist, status, settings?) {
-    this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
-    const target = { ...infoUnit, paymentAccount: undefined };
-    if (partner.value.company && !partner.value.id && !isPartnerNameExist) {
-      return this.createPartner(target, partner, journalEntries, status);
-    }
-    if (partner.value.id && partner.isFormChanged) {
-      return this.updatePartner(target, partner, journalEntries, status);
-    }
-    return this.handleJournalEntries(target, journalEntries, partner.value, status, settings);
-  }
-
-  async handleJournalEntries(
+  async saveInfoUnit(
     infoUnit,
     journalEntries,
     partner,
+    isPartnerNameExist,
     status,
-    settings = { clearJournalEntries: false, hasPartner: false },
+    settings: { notify?: boolean } = { notify: false },
   ) {
-    const { clearJournalEntries, hasPartner } = settings;
+    this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
+    const target = { ...infoUnit, paymentAccount: undefined };
+    if (partner.value.company && !partner.value.id && !isPartnerNameExist) {
+      return this.createPartner(target, partner, journalEntries, status, settings.notify);
+    }
+    if (partner.value.id && partner.isFormChanged) {
+      return this.updatePartner(target, partner, journalEntries, status, settings.notify);
+    }
+    return this.handleJournalEntries(target, journalEntries, partner.value, status, settings.notify);
+  }
+
+  async handleJournalEntries(infoUnit, journalEntries, partner, status, notify = false) {
     const partnerId = partner && partner.id;
 
     if (
       status >= InfoUnitStatus.ASCERTAINED &&
+      journalEntries &&
       ((journalEntries.isFormChanged && infoUnit.refObjectId === journalEntries.value[0].refObjectId) ||
         infoUnit.refObjectId !== (journalEntries.value[0] && journalEntries.value[0].refObjectId))
     ) {
@@ -70,13 +77,7 @@ export class InfoUnitService {
           return newItem;
         });
 
-      const journalEntryIds = filteredJournalEntries.filter((item) => item.id).map((item) => item.id);
-
-      if (journalEntryIds.length && clearJournalEntries) {
-        await this.journalEntryService.deleteJournalEntries(journalEntryIds);
-      }
-
-      if (filteredJournalEntries.length && !clearJournalEntries) {
+      if (filteredJournalEntries.length) {
         const newJournalEntries = filteredJournalEntries.filter((entry) => !entry.id);
         const existingJournalEntries = filteredJournalEntries.filter((entry) => !!entry.id);
 
@@ -87,34 +88,23 @@ export class InfoUnitService {
         if (existingJournalEntries.length) {
           await this.journalEntryService.updateJournalEntries(existingJournalEntries);
         }
-
-        return this.save({
-          ...infoUnit,
-          partnerId,
-          status: clearJournalEntries
-            ? Math.min(
-                hasPartner ? InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER : InfoUnitStatus.PRE_ASCERTAINED,
-                status,
-              )
-            : status,
-        });
       }
     }
 
-    return this.save({ ...infoUnit, partnerId, status });
+    return this.save({ ...infoUnit, partnerId, status }, notify);
   }
 
-  deleteJournalEntry(entryId) {
-    return this.journalEntryService.deleteJournalEntries([entryId]);
+  deleteJournalEntries(journalEntryIds: number[]) {
+    return this.journalEntryService.deleteJournalEntries(journalEntryIds);
   }
 
-  deleteInfoUnit(id) {
+  deleteInfoUnit(id, notify = false) {
     const api$ = this.apiService.deleteInfoUnit(id).pipe(share());
     api$.subscribe(() => this.store.dispatch(InfoUnitsActions.InfoUnitDelete({ id })));
     return api$;
   }
 
-  deleteInfoUnits(infoUnits) {
+  deleteInfoUnits(infoUnits, notify = false) {
     const ids = infoUnits.map(({ id }) => this.deleteInfoUnit(id));
     return zip(...ids);
   }
@@ -124,21 +114,21 @@ export class InfoUnitService {
     return zip(...ids);
   }
 
-  createPartner(infoUnit, partner, journalEntries, status) {
+  createPartner(infoUnit, partner, journalEntries, status, notify = false) {
     const type = this.isDebtor(infoUnit.category) ? PartnerType.debtor : PartnerType.creditor;
     return this.apiService.createPartner({ ...partner.value, type }).pipe(
       switchMap((createdPartner) => {
         this.store.dispatch(PartnersActions.UpsertPartnerSuccess({ partner: createdPartner }));
-        return this.handleJournalEntries(infoUnit, journalEntries, createdPartner, status);
+        return this.handleJournalEntries(infoUnit, journalEntries, createdPartner, status, notify);
       }),
     );
   }
 
-  updatePartner(infoUnit, partner, journalEntries, status) {
+  updatePartner(infoUnit, partner, journalEntries, status, notify = false) {
     return this.apiService.updatePartner(partner.value).pipe(
       switchMap((updatedPartner) => {
         this.store.dispatch(PartnersActions.UpsertPartnerSuccess({ partner: updatedPartner }));
-        return this.handleJournalEntries(infoUnit, journalEntries, updatedPartner, status);
+        return this.handleJournalEntries(infoUnit, journalEntries, updatedPartner, status, notify);
       }),
     );
   }
