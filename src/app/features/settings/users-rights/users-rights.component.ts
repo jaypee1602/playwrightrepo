@@ -5,7 +5,7 @@ import { Store } from '@ngrx/store';
 import { UsersActions, UsersState } from '@app/core/entities/users';
 import { getRightsIsLoading, getUsersAll, getUsersRights } from '@app/core/entities';
 import { Observable } from 'rxjs';
-import { cloneDeep } from 'lodash';
+import cloneDeep from 'lodash/cloneDeep';
 
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 

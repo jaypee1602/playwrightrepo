@@ -45,14 +45,14 @@
             #preRegistrationProceedBtn
             *ngIf="_infoUnit.status < status.PRE_ASCERTAINED"
             [disabled]="checkValidation(formGroup100) || isUpdating"
-            mat-raised-button (click)="proceed(status.PRE_ASCERTAINED)" color="primary">
+            mat-raised-button (click)="proceed()" color="primary">
               <span translate>actions.continue</span>
           </button>
 
           <button
             *ngIf="_infoUnit.status >= status.PRE_ASCERTAINED && form100IsChanged && !checkValidation(formGroup100)"
             [disabled]="isUpdating"
-            mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
+            mat-raised-button (click)="proceed()" color="primary">
               <span translate>actions.save</span>
           </button>
         </div>
@@ -111,7 +111,7 @@
               <button
                 *ngIf="!formGroup100.controls.category.value"
                 mat-icon-button
-                (click)="highlightRequiredFields()"
+                (click)="highlightRequiredPartnerFormFields()"
                 matTooltip="{{'actions.addNew' | translate}}">
                 <mat-icon>add</mat-icon>
               </button>
@@ -136,14 +136,14 @@
           <button
             *ngIf="_infoUnit.status < status.PRE_ASCERTAINED_HAS_PARTNER"
             [disabled]="checkValidation(formGroup150) || isUpdating"
-            mat-raised-button (click)="proceed(status.PRE_ASCERTAINED_HAS_PARTNER)" color="primary">
+            mat-raised-button (click)="proceed()" color="primary">
               <span translate>actions.continue</span>
           </button>
 
           <button
             *ngIf="_infoUnit.status >= status.PRE_ASCERTAINED_HAS_PARTNER && form150IsChanged && !checkValidation(formGroup150)"
             [disabled]="isUpdating"
-            mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
+            mat-raised-button (click)="proceed()" color="primary">
               <span translate>actions.save</span>
           </button>
         </div>
@@ -247,7 +247,7 @@
             #detailsRegistrationProceedBtn
             *ngIf="_infoUnit.status < status.ASCERTAINED"
             mat-raised-button
-            (click)="proceed(status.ASCERTAINED)"
+            (click)="proceed()"
             color="primary"
             [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200) || !form200IsChanged || formGroupDetailsDates.invalid || isUpdating"
           >
@@ -260,7 +260,7 @@
               || (form200IsChanged && !checkValidation(formGroup200)))"
             [disabled]="isUpdating"
             mat-raised-button
-            (click)="proceed(_infoUnit.status)"
+            (click)="proceed()"
             color="primary">
               <span translate>actions.save</span>
           </button>
