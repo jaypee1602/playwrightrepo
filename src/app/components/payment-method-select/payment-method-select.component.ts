@@ -99,7 +99,7 @@ export class PaymentMethodSelectComponent {
     } else {
       paymentAccount = null;
     }
-    this._formGroup.controls.paymentAccount.patchValue(paymentAccount);
+    setTimeout(() => this._formGroup.controls.paymentAccount.patchValue(paymentAccount));
     this.onSelectPaymentAccount.emit(paymentAccount);
   }
 
