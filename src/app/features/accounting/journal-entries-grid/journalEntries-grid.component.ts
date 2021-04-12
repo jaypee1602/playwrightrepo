@@ -77,9 +77,9 @@ export class JournalEntriesGridComponent {
       filterValue && (filterValue.fromDate || filterValue.toDate || filterValue.statusId) ? filterValue : '';
   }
 
-  @Output() onDeleteJournalEntry = new EventEmitter<number>();
+  @Output() deleteJournalEntry = new EventEmitter<number>();
 
-  @Output() onEditJournalEntry = new EventEmitter<any>();
+  @Output() editJournalEntry = new EventEmitter<any>();
 
   constructor(private readonly userService: UserService) {}
 
@@ -88,7 +88,7 @@ export class JournalEntriesGridComponent {
     this.dataSource.filterPredicate = (journalEntry, filter) => {
       // if serviceDateEnd null use serviceDateStart
       const date =
-        this.dateType === DateTypes.serviceDateEnd
+        this.dateType === DateTypes.serviceDateEnd // eslint-disable-line no-nested-ternary
           ? journalEntry[DateTypes.serviceDateEnd]
             ? new Date(journalEntry[DateTypes.serviceDateEnd])
             : new Date(journalEntry.serviceDateStart)
@@ -103,10 +103,10 @@ export class JournalEntriesGridComponent {
   }
 
   deleteEntry(journalEntry) {
-    this.onDeleteJournalEntry.emit(journalEntry.id);
+    this.deleteJournalEntry.emit(journalEntry.id);
   }
 
   editEntry(journalEntry) {
-    this.onEditJournalEntry.emit(journalEntry);
+    this.editJournalEntry.emit(journalEntry);
   }
 }

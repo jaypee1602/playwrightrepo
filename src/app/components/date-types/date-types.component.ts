@@ -35,16 +35,16 @@ export class DateTypesComponent {
     }
   }
 
-  @Output() onFilter = new EventEmitter<any>();
+  @Output() filterChange = new EventEmitter<any>();
 
-  @Output() onChangeDateType = new EventEmitter<DateTypes>();
+  @Output() dateTypeChange = new EventEmitter<DateTypes>();
 
   constructor() {
     this.filterDateSubscription();
   }
 
   selectDateType(dateType) {
-    this.onChangeDateType.emit(dateType);
+    this.dateTypeChange.emit(dateType);
     this.clearDateFilters();
   }
 
@@ -72,7 +72,7 @@ export class DateTypesComponent {
           ...this.filterValues,
           fromDate: fromDateValue ? new Date(fromDateValue) : null,
         };
-        this.onFilter.emit(this.filterValues);
+        this.filterChange.emit(this.filterValues);
       });
     this.dateForm
       .get([FilterNames.toDate])
@@ -82,7 +82,7 @@ export class DateTypesComponent {
           ...this.filterValues,
           toDate: toDateValue ? new Date(toDateValue) : null,
         };
-        this.onFilter.emit(this.filterValues);
+        this.filterChange.emit(this.filterValues);
       });
   }
 }

@@ -1,7 +1,7 @@
 <do-users-select
   [users]="users$ | async"
   [selectedUserIds]="selectedUserIds"
-  (onSelectUsers)="onSelectUsers.emit($event)"
+  (selectUsers)="selectUsers.emit($event)"
   [isLoading]="isLoading$ | async"
   [title]="title"
   [openChanges]="openChanges"

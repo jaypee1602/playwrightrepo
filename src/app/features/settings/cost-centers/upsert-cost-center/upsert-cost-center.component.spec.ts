@@ -13,7 +13,9 @@ describe('UpsertCostCenterComponent', () => {
 
   let spectator: Spectator<UpsertCostCenterComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     const { component } = spectator;

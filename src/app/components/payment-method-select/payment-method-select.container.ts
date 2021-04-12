@@ -28,7 +28,7 @@ export class PaymentMethodSelectContainer {
 
   @Input() limitByRefObject: number;
 
-  @Output() onSelectPaymentAccount = new EventEmitter<PaymentAccount>();
+  @Output() selectPaymentAccount = new EventEmitter<PaymentAccount>();
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
@@ -58,7 +58,9 @@ export class PaymentMethodSelectContainer {
     this.store
       .select(getCashBooksAll)
       .pipe(untilDestroyed(this))
-      .subscribe((cashBooks) => (this.cashBookAccounts = cashBooks));
+      .subscribe((cashBooks) => {
+        this.cashBookAccounts = cashBooks;
+      });
 
     if (this.cashBookAccounts && !this.cashBookAccounts.length) {
       this.store.dispatch(CashBooksActions.CashBooksLoad());

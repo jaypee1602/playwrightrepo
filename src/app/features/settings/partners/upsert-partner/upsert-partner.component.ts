@@ -29,9 +29,9 @@ export class UpsertPartnerComponent {
     }
   }
 
-  @Output() onUpsertPartner = new EventEmitter<Partner>();
+  @Output() upsertPartner = new EventEmitter<Partner>();
 
-  @Output() onResetForm = new EventEmitter<Partner>();
+  @Output() resetForm = new EventEmitter<Partner>();
 
   constructor(private fb: FormBuilder, private formService: FormService) {
     this.formGroup = this.formService.getBlankPartnerForm();
@@ -46,18 +46,18 @@ export class UpsertPartnerComponent {
     this.formService.setPartnerBankConnections(partner, this.formGroup);
   }
 
-  upsertPartner() {
+  onUpsertPartner() {
     const partner = this.formService.getPartnerBankConnections(this.formGroup);
     const type = this.selectedPartnerType;
-    this.onUpsertPartner.emit({ ...partner, type });
-    this.resetForm();
+    this.upsertPartner.emit({ ...partner, type });
+    this.onResetForm();
   }
 
-  resetForm() {
+  onResetForm() {
     this.selectedPartnerType = PartnerType.creditor;
     this.formService.clearFormArray(this.formBankConnections);
     this.formGroup.reset();
-    this.onResetForm.emit();
+    this.resetForm.emit();
   }
 
   isPartnerNameExist(isNameExist) {

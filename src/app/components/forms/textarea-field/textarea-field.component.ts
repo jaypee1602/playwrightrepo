@@ -10,5 +10,5 @@ export class TextareaFieldComponent {
 
   @Input() title: string;
 
-  @Output() onCommentChange = new EventEmitter();
+  @Output() commentChange = new EventEmitter();
 }

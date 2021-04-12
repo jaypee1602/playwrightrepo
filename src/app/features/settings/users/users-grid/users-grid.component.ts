@@ -40,9 +40,9 @@ export class UsersGridComponent {
     }
   }
 
-  @Output() onSelectUserForEdit = new EventEmitter<User>();
+  @Output() selectUserForEdit = new EventEmitter<User>();
 
-  @Output() onDeleteUser = new EventEmitter<User>();
+  @Output() deleteUser = new EventEmitter<User>();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
@@ -52,11 +52,11 @@ export class UsersGridComponent {
   }
 
   onSelectUser(user) {
-    this.onSelectUserForEdit.emit(user);
+    this.selectUserForEdit.emit(user);
     this.selectedRowIndex = user.id;
   }
 
-  deleteUser(user) {
-    this.onDeleteUser.emit(user);
+  onDeleteUser(user) {
+    this.deleteUser.emit(user);
   }
 }

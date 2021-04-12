@@ -24,13 +24,12 @@ describe('RefObjectSelectComponent', () => {
 
   let spectator: Spectator<RefObjectSelectComponent>;
 
-  beforeEach(
-    () =>
-      (spectator = createComponent({
-        detectChanges: false, // skip initial change detection
-        props: { formGroup },
-      })),
-  );
+  beforeEach(() => {
+    spectator = createComponent({
+      detectChanges: false, // skip initial change detection
+      props: { formGroup },
+    });
+  });
 
   it('should create the app', () => {
     const app = spectator.component;
@@ -52,7 +51,7 @@ describe('RefObjectSelectComponent', () => {
   });
 
   it('should see select options', async () => {
-    spyOn(spectator.component.onSelectRefObject, 'emit');
+    spyOn(spectator.component.selectRefObject, 'emit');
     const refObjects = [
       {
         id: 123,

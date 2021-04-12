@@ -6,7 +6,7 @@ import { MAT_DIALOG_DATA } from '@angular/material/dialog';
   templateUrl: './forward-dialog.component.html',
 })
 export class ForwardDialogComponent {
-  @Output() onSaveClick = new EventEmitter<any>();
+  @Output() saveClick = new EventEmitter<any>();
 
   processingUserIds = [];
 
@@ -28,6 +28,6 @@ export class ForwardDialogComponent {
 
   onSave() {
     const { commentText, processingUserIds } = this;
-    this.onSaveClick.emit({ commentText, processingUserIds });
+    this.saveClick.emit({ commentText, processingUserIds });
   }
 }

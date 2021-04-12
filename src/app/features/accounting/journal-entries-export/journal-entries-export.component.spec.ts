@@ -26,12 +26,11 @@ describe('JournalEntriesExportComponent', () => {
 
   let spectator: Spectator<JournalEntriesExportComponent>;
 
-  beforeEach(
-    () =>
-      (spectator = createComponent({
-        props: {},
-      })),
-  );
+  beforeEach(() => {
+    spectator = createComponent({
+      props: {},
+    });
+  });
 
   it('should create the app', () => {
     const app = spectator.component;

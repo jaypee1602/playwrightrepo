@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { Subject } from 'rxjs';
-import { User } from '@app/core/models';
 import { STATUSES_LIST, FilterSelectNames } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -28,10 +27,10 @@ export class StatusSelectComponent {
     }
   }
 
-  @Output() onSelectStatuses = new EventEmitter<User>();
+  @Output() selectStatuses = new EventEmitter();
 
-  selectStatuses(ids) {
+  onSelectStatuses(ids) {
     const statuses = ids.map((id) => this.statuses.find((item) => item.id === id));
-    this.onSelectStatuses.emit(statuses);
+    this.selectStatuses.emit(statuses);
   }
 }

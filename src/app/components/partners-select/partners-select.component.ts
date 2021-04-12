@@ -22,14 +22,14 @@ export class PartnersSelectComponent {
     this._partners = partners;
     if (partners) {
       this._partners.sort((a, b) => a.company.localeCompare(b.company));
-      this.selectPartner(this._selectedId);
+      this.onSelectPartner(this._selectedId);
     }
   }
 
   @Input() set selectedId(selectedId: string) {
     this._selectedId = selectedId;
     if (selectedId) {
-      this.selectPartner(this._selectedId);
+      this.onSelectPartner(this._selectedId);
     }
   }
 
@@ -53,14 +53,14 @@ export class PartnersSelectComponent {
 
   @Input() formGroup: FormGroup;
 
-  @Output() onSelect = new EventEmitter<Partner | Partner[]>();
+  @Output() selectPartner = new EventEmitter<Partner | Partner[]>();
 
   @ViewChild('select') select;
 
-  selectPartner(partnerId) {
+  onSelectPartner(partnerId) {
     if (partnerId) {
       const selectedPartner = this.getSelectedPartner(partnerId);
-      this.onSelect.emit(selectedPartner);
+      this.selectPartner.emit(selectedPartner);
     }
   }
 

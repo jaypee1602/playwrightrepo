@@ -6,8 +6,8 @@ exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
   accountType={[Function Object]}
-  onSelectPaymentAccount={[Function EventEmitter_]}
   originalPaymentAccounts={[Function Array]}
+  selectPaymentAccount={[Function EventEmitter_]}
 >
   
 </do-payment-method-select>
@@ -19,8 +19,8 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
   accountType={[Function Object]}
-  onSelectPaymentAccount={[Function EventEmitter_]}
   originalPaymentAccounts={[Function Array]}
+  selectPaymentAccount={[Function EventEmitter_]}
   tooltip={[Function String]}
 >
   <div
@@ -149,8 +149,8 @@ exports[`PaymentMethodSelectComponent should match snapshot without params 1`] =
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
   accountType={[Function Object]}
-  onSelectPaymentAccount={[Function EventEmitter_]}
   originalPaymentAccounts={[Function Array]}
+  selectPaymentAccount={[Function EventEmitter_]}
 >
   
 </do-payment-method-select>

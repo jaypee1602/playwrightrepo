@@ -6,15 +6,15 @@
     <div class="filter d-flex">
       <do-date-types
         [selectedDate]="paramDate"
-        (onFilter)="onFilter($event)"
-        (onChangeDateType)="selectDateType($event)">
+        (filterChange)="onFilter($event)"
+        (dateTypeChange)="selectDateType($event)">
       </do-date-types>
 
       <div class="filter-select-holder">
         <do-ref-object-select-container
           class="inline-select"
           [isEmptyValue]="true"
-          (onSelectRefObject)="onSelectRefObjectFilter($event)">
+          (selectRefObject)="onSelectRefObjectFilter($event)">
         </do-ref-object-select-container>
       </div>
     </div>
@@ -25,11 +25,11 @@
           [infoUnits]="infoUnits"
           [groupData]="group"
           [filter]="filterValues"
-          (onSelectForPreview)="onSelectForPreview($event)"
-          (onSelectForUpdate)="onSelectForUpdate($event)"
-          (onReview)="onReview($event)"
-          (onEditJournalEntry)="editJournalEntry($event)"
-          (onDeleteJournalEntry)="deleteJournalEntry($event)">
+          (selectForPreview)="onSelectForPreview($event)"
+          (selectForUpdate)="onSelectForUpdate($event)"
+          (review)="onReview($event)"
+          (editJournalEntry)="editJournalEntry($event)"
+          (deleteJournalEntry)="deleteJournalEntry($event)">
         </do-booking-review-grid>
       </div>
     </div>

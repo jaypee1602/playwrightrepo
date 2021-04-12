@@ -42,19 +42,19 @@ export class PreRegistrationFormComponent {
     this.handleSetIsImportantState(value);
   }
 
-  @Output() onChangeCost1 = new EventEmitter<any>();
+  @Output() cost1Change = new EventEmitter<any>();
 
-  @Output() onChangeCost2 = new EventEmitter<any>();
+  @Output() cost2Change = new EventEmitter<any>();
 
-  @Output() onChangeCategory = new EventEmitter<Category>();
+  @Output() categoryChange = new EventEmitter<Category>();
 
-  @Output() onChangeSubCategory = new EventEmitter<Category>();
+  @Output() subCategoryChange = new EventEmitter<Category>();
 
-  @Output() onSelectRefObject = new EventEmitter<RefObject>();
+  @Output() selectRefObject = new EventEmitter<RefObject>();
 
-  @Output() onSelectPaymentMethod = new EventEmitter<PaymentAccount>();
+  @Output() selectPaymentMethod = new EventEmitter<PaymentAccount>();
 
-  @Output() onFocusOut = new EventEmitter();
+  @Output() focusOut = new EventEmitter();
 
   @Debounce(5)
   private handleSetIsImportantState(isImportantDocument) {
@@ -73,7 +73,7 @@ export class PreRegistrationFormComponent {
 
   onSelectPaymentAccount(account) {
     this.setRefObjectId(account);
-    this.onSelectPaymentMethod.emit(account);
+    this.selectPaymentMethod.emit(account);
   }
 
   setRefObjectId(account) {
@@ -84,9 +84,9 @@ export class PreRegistrationFormComponent {
     }
   }
 
-  selectRefObject(refObject) {
+  onSelectRefObject(refObject) {
     if (refObject) {
-      this.onSelectRefObject.emit(refObject);
+      this.selectRefObject.emit(refObject);
     }
   }
 
@@ -104,7 +104,7 @@ export class PreRegistrationFormComponent {
 
   focusOutPaidCheckbox() {
     if (!this.formGroup.controls.paid.value) {
-      this.onFocusOut.emit();
+      this.focusOut.emit();
     }
   }
 

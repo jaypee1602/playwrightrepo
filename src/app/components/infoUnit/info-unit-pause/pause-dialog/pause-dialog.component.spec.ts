@@ -20,14 +20,16 @@ describe('PauseDialogComponent', () => {
 
   let spectator: Spectator<PauseDialogComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     const { component } = spectator;
     expect(component).toBeTruthy();
   });
 
-  it('should emit onSaveClick event, with note, on click button', () => {
+  it('should emit saveClick event, with note, on click button', () => {
     const { component } = spectator;
     const { fixture } = spectator;
 
@@ -35,14 +37,14 @@ describe('PauseDialogComponent', () => {
 
     spectator.typeInElement(inputValue, spectator.query('textarea'));
 
-    spyOn(component.onSaveClick, 'emit');
+    spyOn(component.saveClick, 'emit');
 
     const btnElement = fixture.debugElement.query(By.css('.save-btn'));
     btnElement.triggerEventHandler('click', null);
 
     expect(component.commentText).toContain(inputValue);
-    expect(component.onSaveClick.emit).toHaveBeenCalledTimes(1);
-    expect(component.onSaveClick.emit).toHaveBeenCalledWith({
+    expect(component.saveClick.emit).toHaveBeenCalledTimes(1);
+    expect(component.saveClick.emit).toHaveBeenCalledWith({
       commentText: inputValue,
     });
   });

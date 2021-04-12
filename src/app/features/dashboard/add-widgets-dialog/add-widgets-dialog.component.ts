@@ -15,7 +15,7 @@ declare interface WidgetDescriptorAugmented extends WidgetDescriptor {
   styleUrls: ['./add-widgets-dialog.component.scss'],
 })
 export class AddWidgetsDialogComponent {
-  @Output() onSelectWidgets = new EventEmitter<any>();
+  @Output() selectWidgets = new EventEmitter<any>();
 
   localWidgets: WidgetDescriptorAugmented[];
 
@@ -88,11 +88,11 @@ export class AddWidgetsDialogComponent {
     });
   }
 
-  selectWidgets() {
+  onSelectWidgets() {
     const selectedWidgets = this.localWidgets
       .filter((item) => item.selected)
       .map((widget) => ({ type: widget.type, width: widget.width }));
-    this.onSelectWidgets.emit(selectedWidgets);
+    this.selectWidgets.emit(selectedWidgets);
   }
 
   checkWidgetSelection() {

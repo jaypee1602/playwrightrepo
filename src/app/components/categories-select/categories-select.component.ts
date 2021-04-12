@@ -64,20 +64,20 @@ export class CategoriesSelectComponent {
 
   @Input() title: string;
 
-  @Output() onSelectCategory = new EventEmitter<Category | Category[]>();
+  @Output() selectCategory = new EventEmitter<Category | Category[]>();
 
-  @Output() onSelectSubCategory = new EventEmitter<Category>();
+  @Output() selectSubCategory = new EventEmitter<Category>();
 
   @ViewChild('categorySelect') select;
 
   onSelectCat(category) {
     const selectedCategory = this.getSelectedCategory(category);
     this.getSubCategories(selectedCategory);
-    this.onSelectCategory.emit(selectedCategory);
+    this.selectCategory.emit(selectedCategory);
   }
 
   onSelectSubCat(subCategory) {
-    this.onSelectSubCategory.emit(subCategory);
+    this.selectSubCategory.emit(subCategory);
   }
 
   getSelectedCategory(categoryName) {

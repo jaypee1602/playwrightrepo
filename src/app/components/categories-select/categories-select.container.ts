@@ -38,9 +38,9 @@ export class CategoriesSelectContainer {
     }
   }
 
-  @Output() onSelectCategory = new EventEmitter<Category>();
+  @Output() selectCategory = new EventEmitter<Category>();
 
-  @Output() onSelectSubCategory = new EventEmitter<Category>();
+  @Output() selectSubCategory = new EventEmitter<Category>();
 
   categories$: Observable<Category[]>;
 

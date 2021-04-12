@@ -35,7 +35,7 @@ export class TransactionsListComponent {
     }
   }
 
-  @Output() onPaginate = new EventEmitter<any>();
+  @Output() paginate = new EventEmitter<any>();
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
 
@@ -55,7 +55,7 @@ export class TransactionsListComponent {
   onPaginationChange(event) {
     this.pageIndex = event.pageIndex;
     this.pageSize = event.pageSize;
-    this.onPaginate.emit({ page: this.pageIndex, size: this.pageSize });
+    this.paginate.emit({ page: this.pageIndex, size: this.pageSize });
     return event;
   }
 }

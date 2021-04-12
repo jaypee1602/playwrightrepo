@@ -12,7 +12,9 @@ describe('TransactionsGridComponent', () => {
 
   let spectator: Spectator<CashbookTransactionsGridComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   const transactions: Transaction[] = generateMockTransactions();
 

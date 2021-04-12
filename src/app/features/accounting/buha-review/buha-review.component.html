@@ -16,7 +16,7 @@
     <div class="col-sm-4">
       <do-ref-object-select-container
         [autoSelectLastUsed]="true"
-        (onSelectRefObject)="handleSelectRefObject($event.id)">
+        (selectRefObject)="handleSelectRefObject($event.id)">
       </do-ref-object-select-container>
     </div>
   </div>
@@ -41,9 +41,9 @@
       <div class="row">
         <div class="col-sm-3 no-right-padding">
           <do-categories-tree
+            class="categories-tree"
             (displayedCategoriesListChange)="displayedAccountCategories = $event"
-            [accountCategories]="accountCategories[selectedRefObjectId]"
-          >
+            [accountCategories]="accountCategories[selectedRefObjectId]">
           </do-categories-tree>
         </div>
         <div class="col-sm-9 no-left-padding">

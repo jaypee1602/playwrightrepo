@@ -32,7 +32,9 @@ describe('CashBookDetailsComponent', () => {
 
   let spectator: Spectator<CashBookDetailsComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   xit('should create', () => {
     const app = spectator.component;

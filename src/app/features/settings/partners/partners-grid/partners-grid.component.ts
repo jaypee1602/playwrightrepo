@@ -25,9 +25,9 @@ export class PartnersGridComponent {
     this.selectedRowIndex = selectedPartnerId;
   }
 
-  @Output() onSelectPartnerForEdit = new EventEmitter<Partner>();
+  @Output() selectPartnerForEdit = new EventEmitter<Partner>();
 
-  @Output() onDeletePartner = new EventEmitter<Partner>();
+  @Output() deletePartner = new EventEmitter<Partner>();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
@@ -37,11 +37,11 @@ export class PartnersGridComponent {
   }
 
   onSelectPartner(partner) {
-    this.onSelectPartnerForEdit.emit(partner);
+    this.selectPartnerForEdit.emit(partner);
     this.selectedRowIndex = partner.id;
   }
 
-  deletePartner(partner) {
-    this.onDeletePartner.emit(partner);
+  onDeletePartner(partner) {
+    this.deletePartner.emit(partner);
   }
 }

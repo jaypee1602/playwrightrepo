@@ -26,7 +26,9 @@ describe('CashBooksGridComponent', () => {
 
   let spectator: Spectator<CashBooksGridComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   const cashBooks: CashBook[] = generateMockCashBooks();
 

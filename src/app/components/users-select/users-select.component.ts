@@ -34,10 +34,10 @@ export class UsersSelectComponent {
     }
   }
 
-  @Output() onSelectUsers = new EventEmitter<User>();
+  @Output() selectUsers = new EventEmitter<User[]>();
 
-  selectUsers(userIds) {
+  onSelectUsers(userIds) {
     const users = userIds.map((id) => this.users && this.users.find((item) => item.id === id));
-    this.onSelectUsers.emit(users);
+    this.selectUsers.emit(users);
   }
 }

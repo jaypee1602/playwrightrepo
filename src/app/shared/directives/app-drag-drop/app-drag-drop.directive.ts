@@ -4,7 +4,7 @@ import { Directive, Output, EventEmitter, HostBinding, HostListener } from '@ang
   selector: '[doAppDragDrop]',
 })
 export class AppDragDropDirective {
-  @Output() onFileDropped = new EventEmitter<any>();
+  @Output() fileDropped = new EventEmitter<any>();
 
   @HostBinding('style.background-color')
   private background = '#f5fcff';
@@ -34,6 +34,6 @@ export class AppDragDropDirective {
     evt.stopPropagation();
     this.background = '#f5fcff';
     this.opacity = '1';
-    this.onFileDropped.emit(evt);
+    this.fileDropped.emit(evt);
   }
 }

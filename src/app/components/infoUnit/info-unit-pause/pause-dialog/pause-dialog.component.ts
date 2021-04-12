@@ -7,13 +7,13 @@ import { Component, EventEmitter, Output } from '@angular/core';
 export class PauseDialogComponent {
   commentText = '';
 
-  @Output() onSaveClick = new EventEmitter<any>();
+  @Output() saveClick = new EventEmitter<any>();
 
   onCommentChange(commentText) {
     this.commentText = commentText;
   }
 
   onSave() {
-    this.onSaveClick.emit({ commentText: this.commentText });
+    this.saveClick.emit({ commentText: this.commentText });
   }
 }

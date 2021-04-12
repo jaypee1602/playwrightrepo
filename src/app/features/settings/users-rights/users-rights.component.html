@@ -8,7 +8,7 @@
         <div class="grid">
           <do-ref-object-select-container
             class="inline-select select-margin"
-            (onSelectRefObject)="onSelectRefObject($event)"
+            (selectRefObject)="onSelectRefObject($event)"
             [autoSelectLastUsed]="true">
           </do-ref-object-select-container>
         </div>
@@ -123,7 +123,7 @@
 
       <do-payment-method-select-container
         [displayCashBooks]="true"
-        (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
+        (selectPaymentAccount)="onSelectPaymentAccount($event)"
         [disabled]="!selectedRefObjectId"
       ></do-payment-method-select-container>
 

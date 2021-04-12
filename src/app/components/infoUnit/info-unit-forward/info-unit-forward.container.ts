@@ -29,7 +29,7 @@ export class InfoUnitForwardContainer {
     });
 
     // Used nesting subscription for handling next action after error request
-    dialogRef.componentInstance.onSaveClick.subscribe(({ commentText, processingUserIds }) => {
+    dialogRef.componentInstance.saveClick.subscribe(({ commentText, processingUserIds }) => {
       // status should be included on saving (backend need)
       this.infoUnitService
         .save({
@@ -47,7 +47,7 @@ export class InfoUnitForwardContainer {
                 }),
               );
             }
-            dialogRef.componentInstance.onSaveClick.unsubscribe();
+            dialogRef.componentInstance.saveClick.unsubscribe();
             return dialogRef.close();
           },
           (error) => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail'),

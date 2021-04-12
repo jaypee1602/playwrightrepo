@@ -38,7 +38,7 @@ export class DetailsRegistrationDatesComponent {
 
   @Input() disabled: boolean;
 
-  @Output() onFocusOut = new EventEmitter();
+  @Output() focusOut = new EventEmitter();
 
   get formAccounting() {
     return this._formGroup.get('accounting') as FormGroup;

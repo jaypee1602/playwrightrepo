@@ -189,9 +189,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
   }
 
   // TODO: check if it's needed
-  onDeleteJournalEntry(e) {
-    console.log(e);
-  }
+  onDeleteJournalEntry(e) {}
 
   validate() {
     this.isValid = false;

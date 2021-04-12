@@ -13,14 +13,16 @@ describe('CancelTransactionDialogComponent', () => {
 
   let spectator: Spectator<CancelTransactionDialogComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     const { component } = spectator;
     expect(component).toBeTruthy();
   });
 
-  it('should emit onCancelTransactionClick event, with cancelText, on click button', () => {
+  it('should emit cancelTransactionClick event, with cancelText, on click button', () => {
     const { component } = spectator;
     const { fixture } = spectator;
 
@@ -28,14 +30,14 @@ describe('CancelTransactionDialogComponent', () => {
 
     spectator.typeInElement(cancelText, spectator.query('textarea'));
 
-    spyOn(component.onCancelTransactionClick, 'emit');
+    spyOn(component.cancelTransactionClick, 'emit');
 
     const btnElement = fixture.debugElement.query(By.css('.save-btn'));
     btnElement.triggerEventHandler('click', null);
 
     expect(component.cancelText).toContain(cancelText);
-    expect(component.onCancelTransactionClick.emit).toHaveBeenCalledTimes(1);
-    expect(component.onCancelTransactionClick.emit).toHaveBeenCalledWith({
+    expect(component.cancelTransactionClick.emit).toHaveBeenCalledTimes(1);
+    expect(component.cancelTransactionClick.emit).toHaveBeenCalledWith({
       cancelText,
     });
   });

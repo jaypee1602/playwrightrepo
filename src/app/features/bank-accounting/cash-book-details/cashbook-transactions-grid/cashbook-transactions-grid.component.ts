@@ -29,7 +29,7 @@ export class CashbookTransactionsGridComponent {
     }
   }
 
-  @Output() onCancelTransaction = new EventEmitter<any>();
+  @Output() cancelTransaction = new EventEmitter<any>();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
@@ -38,7 +38,7 @@ export class CashbookTransactionsGridComponent {
     this.dataSource.sort = this.sort;
   }
 
-  cancelTransaction(transaction) {
-    this.onCancelTransaction.emit(transaction);
+  onCancelTransaction(transaction) {
+    this.cancelTransaction.emit(transaction);
   }
 }

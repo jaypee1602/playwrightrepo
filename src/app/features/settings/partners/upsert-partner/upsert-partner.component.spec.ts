@@ -38,28 +38,30 @@ describe('UpsertPartnerComponent', () => {
 
   let spectator: Spectator<UpsertPartnerComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     const { component } = spectator;
     expect(component).toBeTruthy();
   });
 
-  it('should emit onUpsertPartner event on click button', async () => {
+  it('should emit upsertPartner event on click button', async () => {
     const { component } = spectator;
     const { fixture } = spectator;
 
     component.formGroup = formGroup;
 
-    spyOn(component.onUpsertPartner, 'emit');
-    spyOn(component.onResetForm, 'emit');
+    spyOn(component.upsertPartner, 'emit');
+    spyOn(component.resetForm, 'emit');
 
     const btnElement = fixture.debugElement.query(By.css('.add-partner'));
     btnElement.triggerEventHandler('click', null);
 
-    expect(component.onUpsertPartner.emit).toHaveBeenCalledTimes(1);
+    expect(component.upsertPartner.emit).toHaveBeenCalledTimes(1);
     expect(component.formGroup.get('name').value).toBeNull();
-    expect(component.onResetForm.emit).toHaveBeenCalledTimes(1);
+    expect(component.resetForm.emit).toHaveBeenCalledTimes(1);
   });
 
   it('should patch partner value, when partner input is set', async () => {

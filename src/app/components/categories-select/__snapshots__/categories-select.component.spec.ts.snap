@@ -7,9 +7,9 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
   categories={[Function Array]}
   filterSelectNames={[Function Object]}
   isHorizontalFields="false"
-  onSelectCategory={[Function EventEmitter_]}
-  onSelectSubCategory={[Function EventEmitter_]}
   select={[Function MatSelect]}
+  selectCategory={[Function EventEmitter_]}
+  selectSubCategory={[Function EventEmitter_]}
   subCategories={[Function Array]}
 >
   <div
@@ -264,9 +264,9 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
   categories={[Function Array]}
   filterSelectNames={[Function Object]}
   isHorizontalFields={[Function Boolean]}
-  onSelectCategory={[Function EventEmitter_]}
-  onSelectSubCategory={[Function EventEmitter_]}
   select={[Function MatSelect]}
+  selectCategory={[Function EventEmitter_]}
+  selectSubCategory={[Function EventEmitter_]}
   subCategories={[Function Array]}
 >
   <div

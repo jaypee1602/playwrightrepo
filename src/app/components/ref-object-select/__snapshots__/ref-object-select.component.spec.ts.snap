@@ -6,7 +6,7 @@ exports[`RefObjectSelectComponent should match snapshot without params 1`] = `
 <do-ref-object-select
   filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
-  onSelectRefObject={[Function EventEmitter_]}
+  selectRefObject={[Function EventEmitter_]}
 >
   <div>
     
@@ -19,9 +19,9 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
   _selectedId={[Function Number]}
   filterSelectNames={[Function Object]}
   formGroup={[Function FormGroup]}
-  onSelectRefObject={[Function EventEmitter_]}
   refObjects={[Function Array]}
   select={[Function MatSelect]}
+  selectRefObject={[Function EventEmitter_]}
 >
   <div
     class="ng-valid ng-touched ng-dirty"

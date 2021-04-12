@@ -35,9 +35,9 @@ export class CostCentersSelectComponent implements OnChanges {
 
   @Input() controlNameCost2: string;
 
-  @Output() onSelectCost1 = new EventEmitter<any>();
+  @Output() cost1Change = new EventEmitter<any>();
 
-  @Output() onSelectCost2 = new EventEmitter<any>();
+  @Output() cost2Change = new EventEmitter<any>();
 
   ngOnChanges(changes: SimpleChanges): void {
     const currCost1 = changes.costCenters1 && changes.costCenters1.currentValue;
@@ -54,11 +54,11 @@ export class CostCentersSelectComponent implements OnChanges {
 
   selectCost1(id) {
     const costCenter = this._costCenters1.find((cost) => cost.id === id);
-    this.onSelectCost1.emit(costCenter);
+    this.cost1Change.emit(costCenter);
   }
 
   selectCost2(id) {
     const costCenter = this._costCenters2.find((cost) => cost.id === id);
-    this.onSelectCost2.emit(costCenter);
+    this.cost2Change.emit(costCenter);
   }
 }

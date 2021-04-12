@@ -97,7 +97,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     }
   }
 
-  @Output() onSelect = new EventEmitter<Account>();
+  @Output() selectAccount = new EventEmitter<Account>();
 
   // for usage without form control
   set value(value: number) {
@@ -142,7 +142,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     this.errorMatcher = this.getErrorMatcher();
   }
 
-  selectAccount(account: Account) {
+  onSelectAccount(account: Account) {
     if (account) {
       this.selectAccountById(account.id);
     }
@@ -194,7 +194,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
       const selectedAccount = this._accounts.find((acc) => acc.id === accountNumber);
       if (selectedAccount) {
         this.searchString = selectedAccount;
-        this.onSelect.emit(selectedAccount);
+        this.selectAccount.emit(selectedAccount);
       }
     }
   }
@@ -213,7 +213,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
 
     if (selectedAccount && emit) {
       this.searchString = selectedAccount;
-      this.onSelect.emit(selectedAccount);
+      this.selectAccount.emit(selectedAccount);
     }
   }
 }

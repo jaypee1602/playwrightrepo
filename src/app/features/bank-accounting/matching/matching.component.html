@@ -12,7 +12,7 @@
         <!--          <do-ref-object-select-container-->
         <!--            class="inline-select"-->
         <!--            [selectedId]="selectedId"-->
-        <!--            (onSelectRefObject)="onSelectRefObject($event)">-->
+        <!--            (selectRefObject)="onSelectRefObject($event)">-->
         <!--          </do-ref-object-select-container>-->
         <!--        </div>-->
         <!--        <div>-->
@@ -45,7 +45,7 @@
         [isAmount]="true"
         [isSelection]="true"
         [clearSelection]="clearSelection"
-        (onSelectInfoUnits)="onSelectInfoUnits($event)"
+        (selectInfoUnits)="onSelectInfoUnits($event)"
       >
       </do-infounit-grid>
     </div>
@@ -58,7 +58,7 @@
       <do-transactions
         [isSelection]="true"
         [clearSelection]="clearSelection"
-        (onSelectTransactions)="onSelectTransactions($event)"
+        (selectTransactions)="onSelectTransactions($event)"
         class="transaction-list elements-list"
       >
       </do-transactions>

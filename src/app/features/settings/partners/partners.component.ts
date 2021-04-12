@@ -25,15 +25,17 @@ export class PartnersComponent {
   constructor(private confirmDialogService: ConfirmDialogService, private partnerService: PartnerService) {
     this.isLoadingPartners$ = this.partnerService.isLoading$;
 
-    this.partnerService.debtors$.pipe(untilDestroyed(this)).subscribe((debtors) => (this.debtors = debtors));
+    this.partnerService.debtors$.pipe(untilDestroyed(this)).subscribe((debtors) => {
+      this.debtors = debtors;
+    });
 
-    this.partnerService.creditors$
-      .pipe(untilDestroyed(this))
-      .subscribe((creditors) => (this.creditors = creditors));
+    this.partnerService.creditors$.pipe(untilDestroyed(this)).subscribe((creditors) => {
+      this.creditors = creditors;
+    });
 
-    this.partnerService.partners$
-      .pipe(untilDestroyed(this))
-      .subscribe((partners) => (this.partners = partners));
+    this.partnerService.partners$.pipe(untilDestroyed(this)).subscribe((partners) => {
+      this.partners = partners;
+    });
   }
 
   onSelectPartnerForEdit(partner) {

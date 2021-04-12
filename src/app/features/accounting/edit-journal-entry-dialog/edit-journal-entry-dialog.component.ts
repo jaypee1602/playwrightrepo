@@ -2,7 +2,7 @@ import { Component, EventEmitter, Inject, Optional, Output } from '@angular/core
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { FormGroup } from '@angular/forms';
-import { FormService, UtilsService, RefObjectService } from '@app/core/services';
+import { FormService, UtilsService, RefObjectService, AccountService } from '@app/core/services';
 import { Observable } from 'rxjs';
 import {
   Account,
@@ -15,7 +15,6 @@ import {
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { CURRENCY_LIST, DATE_FORMATS } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { AccountService } from '../../../core/services/accounts.service';
 
 declare interface DialogData {
   taxAccounts$: Observable<Account[]>;
@@ -63,7 +62,7 @@ export class EditJournalEntryDialogComponent {
 
   isRefObjectTypePerson = false;
 
-  @Output() onUpdateJournalEntry = new EventEmitter<JournalEntry>();
+  @Output() updateJournalEntry = new EventEmitter<JournalEntry>();
 
   constructor(
     @Optional() @Inject(MAT_DIALOG_DATA) public dialogData: DialogData,
@@ -130,10 +129,10 @@ export class EditJournalEntryDialogComponent {
     this.formService.checkManualBookingUstAmountState(taxBookingAccountId, this.bookingFormGroup);
   }
 
-  updateJournalEntry() {
+  onUpdateJournalEntry() {
     const journalEntry = this.formService.getJournalEntry(this.bookingFormGroup, this.summ.ust);
     journalEntry.refObjectId = this.dialogData.journalEntry.refObjectId;
-    this.onUpdateJournalEntry.emit(journalEntry);
+    this.updateJournalEntry.emit(journalEntry);
   }
 
   private detectJournalEntryEditableFields(je: JournalEntry, form: FormGroup) {

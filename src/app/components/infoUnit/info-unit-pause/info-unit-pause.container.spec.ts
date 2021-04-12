@@ -34,7 +34,9 @@ describe('InfoUnitPauseContainer', () => {
   });
 
   let spectator: Spectator<InfoUnitPauseContainer>;
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();

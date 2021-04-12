@@ -28,7 +28,7 @@ export class FileUploadContainer {
     private infoUnitService: InfoUnitService,
   ) {}
 
-  fileDropped(event) {
+  onFileDropped(event) {
     if (this.hasDropzone && !this.disabled) {
       // makes sure that we dropping the supported file type
       const files = Array.from(event.dataTransfer.files).filter((file: { type: string }) =>

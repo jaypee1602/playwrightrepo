@@ -3,7 +3,7 @@
     <mat-label>{{title ? title : ('views.partner.selectExistingPartner' | translate)}}</mat-label>
     <mat-select
       #select
-      (selectionChange)="selectPartner($event.value)"
+      (selectionChange)="onSelectPartner($event.value)"
       [(value)]="_selectedId"
       [multiple]="multiple"
       formControlName="partnerId">

@@ -12,7 +12,9 @@ describe('UsersGridComponent', () => {
 
   let spectator: Spectator<UsersGridComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   const users: User[] = generateMockUsers();
 

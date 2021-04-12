@@ -38,7 +38,7 @@ describe('AccountsSelectComponent', () => {
 
   it('should see filtered accounts in select', async () => {
     spectator.setInput('formControlName', 'accountNumber');
-    spyOn(spectator.component.onSelect, 'emit');
+    spyOn(spectator.component.selectAccount, 'emit');
     const accounts: Partial<Account[]> = [
       {
         id: 123,
@@ -75,6 +75,6 @@ describe('AccountsSelectComponent', () => {
     optionToClick.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();
-    expect(spectator.component.onSelect.emit).toHaveBeenCalled();
+    expect(spectator.component.selectAccount.emit).toHaveBeenCalled();
   });
 });

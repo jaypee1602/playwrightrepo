@@ -12,7 +12,7 @@ import {
   UpsertCashBookSuccess,
   UpsertCashBookFail,
 } from '@app/core/entities/cashBooks';
-import { CashBook, generateMockCashBooks, generateMockCashBook } from '@app/core/models/cashBook.model';
+import { CashBook, generateMockCashBooks, generateMockCashBook } from '@app/core/models';
 
 describe('CashBooksEffects', () => {
   let apiService: ApiService;

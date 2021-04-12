@@ -23,7 +23,9 @@ describe('JournalEntriesGridComponent', () => {
 
   let spectator: Spectator<JournalEntriesGridComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     const { component } = spectator;

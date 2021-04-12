@@ -5,7 +5,7 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { filter } from 'rxjs/operators';
 import { loadGuvAccounts } from '@app/core/entities/refObjects/refObjects.actions';
-import { TotalsDescriptor } from '@app/core/models/refObject.model';
+import { TotalsDescriptor } from '@app/core/models';
 import { getGuvAccountTotals } from '@app/core/entities';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 

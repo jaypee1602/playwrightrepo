@@ -49,9 +49,9 @@ export class UpsertUserComponent {
     }
   }
 
-  @Output() onUpsertUser = new EventEmitter<User>();
+  @Output() upsertUser = new EventEmitter<User>();
 
-  @Output() onResetForm = new EventEmitter();
+  @Output() resetForm = new EventEmitter();
 
   constructor(private fb: FormBuilder, private store: Store<State>, private apiService: ApiService) {
     this.formGroup = this.fb.group({
@@ -68,16 +68,18 @@ export class UpsertUserComponent {
     ])
       .pipe(switchMap(([firstName, id]) => this.store.select(getUsersNameExists, { firstName, id })))
       .pipe(untilDestroyed(this))
-      .subscribe((result) => (this.isNameExist = result));
+      .subscribe((result) => {
+        this.isNameExist = result;
+      });
   }
 
   get email() {
     return this.formGroup.get('email');
   }
 
-  upsertUser() {
-    this.onUpsertUser.emit(this.formGroup.value);
-    this.resetForm();
+  onUpsertUser() {
+    this.upsertUser.emit(this.formGroup.value);
+    this.onResetForm();
   }
 
   selectUser(userId) {
@@ -97,13 +99,15 @@ export class UpsertUserComponent {
         });
         this.isUserRightsLoading = false;
       },
-      () => (this.isUserRightsLoading = false),
+      () => {
+        this.isUserRightsLoading = false;
+      },
     );
   }
 
-  resetForm() {
+  onResetForm() {
     this.formGroup.reset();
-    this.onResetForm.emit();
+    this.resetForm.emit();
     this._user = null;
     this.filteredUsers = this._users;
     this.selectedUserId = null;

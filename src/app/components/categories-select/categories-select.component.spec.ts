@@ -45,8 +45,8 @@ describe('CategoriesSelectComponent', () => {
   });
 
   it('should react to category and subCategory selection', async () => {
-    spyOn(spectator.component.onSelectCategory, 'emit');
-    spyOn(spectator.component.onSelectSubCategory, 'emit');
+    spyOn(spectator.component.selectCategory, 'emit');
+    spyOn(spectator.component.selectSubCategory, 'emit');
 
     spectator.setInput('isHorizontalFields', false);
     const cat1 = { name: 'test name', subCategories: [] };
@@ -69,7 +69,7 @@ describe('CategoriesSelectComponent', () => {
     optionToClick.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();
-    expect(spectator.component.onSelectCategory.emit).toHaveBeenCalledTimes(1);
+    expect(spectator.component.selectCategory.emit).toHaveBeenCalledTimes(1);
 
     const subCategorySelect = debugElement.query(By.css('[formcontrolname=subCategory] .mat-select-trigger'))
       .nativeElement;
@@ -84,6 +84,6 @@ describe('CategoriesSelectComponent', () => {
     optionToClick.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();
-    expect(spectator.component.onSelectSubCategory.emit).toHaveBeenCalledTimes(1);
+    expect(spectator.component.selectSubCategory.emit).toHaveBeenCalledTimes(1);
   });
 });

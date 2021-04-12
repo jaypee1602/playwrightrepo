@@ -3,8 +3,8 @@
 exports[`ForwardDialogComponent should match snapshot 1`] = `
 <do-forward-dialog
   commentText=""
-  onSaveClick={[Function EventEmitter_]}
   processingUserIds={[Function Array]}
+  saveClick={[Function EventEmitter_]}
   selectedProcessingUserIds="null"
 >
   <h1

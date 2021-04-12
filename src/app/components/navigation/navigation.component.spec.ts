@@ -36,7 +36,9 @@ describe('NavigationComponent', () => {
 
   let spectator: Spectator<NavigationComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();

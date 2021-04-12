@@ -8,8 +8,8 @@
   [title]="title"
   [multiple]="multiple"
   [openChanges]="openChanges"
-  (onSelectCategory)="onSelectCategory.emit($event)"
-  (onSelectSubCategory)="onSelectSubCategory.emit($event)"
+  (selectCategory)="selectCategory.emit($event)"
+  (selectSubCategory)="selectSubCategory.emit($event)"
   [isEmptyValue]="isEmptyValue"
   [formGroup]="_formGroup"
 ></do-categories-select>

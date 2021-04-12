@@ -66,12 +66,12 @@
       [costCenters1]="costCenters1"
       [costCenters2]="costCenters2"
       [paymentAccountObj]="paymentAccountObj"
-      (onChangeCost1)="onChangeCost1($event)"
-      (onChangeCost2)="onChangeCost2($event)"
-      (onSelectRefObject)="selectRefObject($event)"
-      (onChangeCategory)="onChangeCategory($event)"
-      (onSelectPaymentMethod)="selectPaymentMethod($event)"
-      (onFocusOut)="onFocusOutPreRegistration()">
+      (cost1Change)="onChangeCost1($event)"
+      (cost2Change)="onChangeCost2($event)"
+      (selectRefObject)="onSelectRefObject($event)"
+      (categoryChange)="onChangeCategory($event)"
+      (selectPaymentMethod)="selectPaymentMethod($event)"
+      (focusOut)="onFocusOutPreRegistration()">
     </do-pre-registration-form>
   </mat-expansion-panel>
 
@@ -90,7 +90,7 @@
               [selectedId]="formGroup150.controls.partnerId.value"
               [isEmptyValue]="isImportantDocument"
               [partnerType]="isDebtor(formGroup100.controls.category.value) ? partnerType.debtor : partnerType.creditor"
-              (onSelect)="setPartner($event)"
+              (selectPartner)="setPartner($event)"
               [formGroup]="formGroup150">
             </do-partners-select-container>
             <div class="collapse-buttons">
@@ -151,7 +151,7 @@
     </mat-expansion-panel-header>
     <do-partner-fields-container
       [formGroup]="formPartner"
-      (onChangeName)="changePartnerName($event)">
+      (isNameExistChange)="isPartnerNameExistChange($event)">
     </do-partner-fields-container>
   </mat-expansion-panel>
 
@@ -271,7 +271,7 @@
       class="grid-sm"
       [formGroup]="formGroupDetailsDates"
       [disabled]="isDetailsPanelDisabled"
-      (onFocusOut)="onFocusOutDetailsRegistration()">
+      (focusOut)="onFocusOutDetailsRegistration()">
     </do-details-registration-dates>
 
     <ng-container *ngIf="!isInScheduledPaymentMode">
@@ -282,15 +282,15 @@
         [costCenters2]="costCenters2"
         [defaultCost1]="cost1"
         [defaultCost2]="cost2"
-        (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
+        (deleteJournalEntry)="onDeleteJournalEntry($event)"
         [accounts]="accounts"
         [taxAccounts]="taxAccounts"
         [isLoading]="isLoading"
         [selectedRefObjectId]="selectedRefObjectId"
         [disabled]="isDetailsPanelDisabled || formGroupDetailsDates.invalid"
         [accountingData]="accountingData"
-        (onChangeTotalAmount)="getTotalAmount($event)"
-        (onFocusOut)="onFocusOutDetailsRegistration()">
+        (totalAmountChange)="getTotalAmount($event)"
+        (focusOut)="onFocusOutDetailsRegistration()">
       </do-details-registration-form>
 
       <h6 *ngIf="isFilledFromOCR">

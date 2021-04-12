@@ -205,11 +205,11 @@
     <button mat-raised-button
             color="primary"
             class="save-btn"
-            (click)="upsertJournalEntry()"
+            (click)="onUpsertJournalEntry()"
             [disabled]="(bookingFormGroup.pristine || bookingFormGroup.invalid) && !useStoredJournalEntry">
       {{bookingFormGroup.controls.id.value ? ('actions.save' | translate) : ('actions.create' | translate)}}
     </button>
-    <button  mat-raised-button (click)="resetForm()">
+    <button  mat-raised-button (click)="onResetForm()">
       <span translate>
         actions.reset
       </span>

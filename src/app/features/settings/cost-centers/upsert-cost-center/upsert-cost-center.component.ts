@@ -22,9 +22,9 @@ export class UpsertCostCenterComponent {
     }
   }
 
-  @Output() onUpsertCostCenter = new EventEmitter<CostCenter>();
+  @Output() upsertCostCenter = new EventEmitter<CostCenter>();
 
-  @Output() onResetForm = new EventEmitter();
+  @Output() resetForm = new EventEmitter();
 
   constructor(private fb: FormBuilder) {
     this.formGroup = this.fb.group({
@@ -34,10 +34,10 @@ export class UpsertCostCenterComponent {
     });
   }
 
-  upsertCostCenter() {
+  onUpsertCostCenter() {
     const costCenter = this.getCostCenter();
-    this.onUpsertCostCenter.emit(costCenter);
-    this.resetForm();
+    this.upsertCostCenter.emit(costCenter);
+    this.onResetForm();
   }
 
   getCostCenter() {
@@ -46,9 +46,9 @@ export class UpsertCostCenterComponent {
     return costCenter;
   }
 
-  resetForm() {
+  onResetForm() {
     this.formGroup.reset();
-    this.onResetForm.emit();
+    this.resetForm.emit();
     this.isCostCenter1 = true;
   }
 }

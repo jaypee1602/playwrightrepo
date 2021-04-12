@@ -23,7 +23,7 @@ describe('UsersSelectComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should emit onSelectUsers event on select', () => {
+  it('should emit selectUsers event on select', () => {
     const { fixture } = spectator;
     const user: User = generateMockUser();
 
@@ -31,11 +31,11 @@ describe('UsersSelectComponent', () => {
 
     const selectEl = fixture.debugElement.query(By.css('mat-select'));
 
-    spyOn(spectator.component.onSelectUsers, 'emit');
+    spyOn(spectator.component.selectUsers, 'emit');
 
     selectEl.triggerEventHandler('selectionChange', { value: [user.id] });
 
-    expect(spectator.component.onSelectUsers.emit).toHaveBeenCalledTimes(1);
-    expect(spectator.component.onSelectUsers.emit).toHaveBeenCalledWith([user]);
+    expect(spectator.component.selectUsers.emit).toHaveBeenCalledTimes(1);
+    expect(spectator.component.selectUsers.emit).toHaveBeenCalledWith([user]);
   });
 });

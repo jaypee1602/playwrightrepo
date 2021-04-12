@@ -12,7 +12,9 @@ describe('PartnersGridComponent', () => {
 
   let spectator: Spectator<PartnersGridComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   const partners = generateMockPartners() as any;
 

@@ -27,13 +27,12 @@ describe('PartnersSelectComponent', () => {
 
   const partner = generateMockPartner();
 
-  beforeEach(
-    () =>
-      (spectator = createComponent({
-        detectChanges: false, // skip initial change detection
-        props: { formGroup },
-      })),
-  );
+  beforeEach(() => {
+    spectator = createComponent({
+      detectChanges: false, // skip initial change detection
+      props: { formGroup },
+    });
+  });
 
   it('should create the app', () => {
     const app = spectator.component;
@@ -52,7 +51,7 @@ describe('PartnersSelectComponent', () => {
   });
 
   it('should see select options', async () => {
-    spyOn(spectator.component.onSelect, 'emit');
+    spyOn(spectator.component.selectPartner, 'emit');
 
     spectator.setInput('partners', [partner]);
 
@@ -70,40 +69,40 @@ describe('PartnersSelectComponent', () => {
     optionToClick.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();
-    expect(spectator.component.onSelect.emit).toHaveBeenCalledTimes(1);
+    expect(spectator.component.selectPartner.emit).toHaveBeenCalledTimes(1);
 
     expect(spectator.fixture).toMatchSnapshot();
   });
 
   it('should call selectPartner when partners', fakeAsync(() => {
     const { component } = spectator;
-    component.selectPartner = jest.fn();
+    component.onSelectPartner = jest.fn();
     spectator.setInput('partners', [partner]);
     spectator.tick(11);
-    expect(component.selectPartner).toHaveBeenCalledTimes(1);
+    expect(component.onSelectPartner).toHaveBeenCalledTimes(1);
   }));
 
   it('should not call selectPartner when partners=null', fakeAsync(() => {
     const { component } = spectator;
-    component.selectPartner = jest.fn();
+    component.onSelectPartner = jest.fn();
     spectator.setInput('partners', null);
     spectator.tick(11);
-    expect(component.selectPartner).not.toHaveBeenCalled();
+    expect(component.onSelectPartner).not.toHaveBeenCalled();
   }));
 
   it('should call selectPartner when selectedId', fakeAsync(() => {
     const { component } = spectator;
-    component.selectPartner = jest.fn();
+    component.onSelectPartner = jest.fn();
     spectator.setInput('selectedId', '1');
     spectator.tick(11);
-    expect(component.selectPartner).toHaveBeenCalledTimes(1);
+    expect(component.onSelectPartner).toHaveBeenCalledTimes(1);
   }));
 
   it('should call selectPartner when selectedId=null', fakeAsync(() => {
     const { component } = spectator;
-    component.selectPartner = jest.fn();
+    component.onSelectPartner = jest.fn();
     spectator.setInput('selectedId', null);
     spectator.tick(11);
-    expect(component.selectPartner).not.toHaveBeenCalled();
+    expect(component.onSelectPartner).not.toHaveBeenCalled();
   }));
 });

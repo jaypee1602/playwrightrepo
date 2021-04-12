@@ -6,8 +6,12 @@ import { Observable, of } from 'rxjs';
 import { MatDialogModule } from '@angular/material/dialog';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { ApiService } from '@app/core/services';
-import { RefObject, generateMockRefObjects, generateMockRefObject } from '@app/core/models/refObject.model';
-import { generateMockAccounts } from '@app/core/models';
+import {
+  RefObject,
+  generateMockRefObjects,
+  generateMockRefObject,
+  generateMockAccounts,
+} from '@app/core/models';
 import { SharedTestModule } from '@app/shared/shared.module';
 import {
   RefObjLoad,

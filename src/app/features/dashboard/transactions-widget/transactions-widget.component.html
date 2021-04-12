@@ -6,7 +6,7 @@
           class="table-component"
           [transactions]="transactions$ | async"
           [paging]="paging$ | async"
-          (onPaginate)="onPaginate($event)">
+          (paginate)="onPaginate($event)">
         </do-transactions-list>
         <div class="loading-shade" *ngIf="isLoading$ | async">
           <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>

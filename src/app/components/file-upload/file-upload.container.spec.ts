@@ -21,7 +21,9 @@ describe('FileUploadContainer', () => {
 
   let spectator: Spectator<FileUploadContainer>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();

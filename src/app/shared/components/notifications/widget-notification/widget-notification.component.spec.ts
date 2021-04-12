@@ -23,7 +23,9 @@ describe('NotificationComponent', () => {
 
   let spectator: Spectator<WidgetNotificationComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should match snapshot without params', async () => {
     expect(spectator.fixture).toMatchSnapshot();
@@ -49,7 +51,9 @@ describe('NotificationComponent', () => {
 
   let spectator: Spectator<WidgetNotificationComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should match snapshot with action name', async () => {
     expect(spectator.fixture).toMatchSnapshot();

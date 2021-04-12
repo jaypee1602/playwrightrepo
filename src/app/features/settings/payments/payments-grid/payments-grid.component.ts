@@ -88,9 +88,9 @@ export class PaymentsGridComponent {
     }
   }
 
-  @Output() onSelectPayment = new EventEmitter();
+  @Output() selectPayment = new EventEmitter();
 
-  @Output() onEditPayment = new EventEmitter();
+  @Output() editPayment = new EventEmitter();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
@@ -119,10 +119,10 @@ export class PaymentsGridComponent {
 
   toggle(row) {
     this.selection.toggle(row);
-    this.onSelectPayment.emit(this.selection.selected);
+    this.selectPayment.emit(this.selection.selected);
   }
 
   onEditBankAccount(id, aliasName, refObjectId) {
-    this.onEditPayment.emit({ id, aliasName, refObjectId });
+    this.editPayment.emit({ id, aliasName, refObjectId });
   }
 }

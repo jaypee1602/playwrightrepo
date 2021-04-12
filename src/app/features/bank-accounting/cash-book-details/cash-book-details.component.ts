@@ -107,13 +107,13 @@ export class CashBookDetailsComponent {
     this.store.dispatch(actions.loadCashBookTransactions({ cashBookId }));
   }
 
-  cancelTransaction(transaction) {
+  onCancelTransaction(transaction) {
     const dialogRef = this.dialog.open(CancelTransactionDialogComponent, {
       width: '450px',
       panelClass: 'dialog-centered',
     });
 
-    dialogRef.componentInstance.onCancelTransactionClick
+    dialogRef.componentInstance.cancelTransactionClick
       .pipe(untilDestroyed(this))
       .subscribe(({ cancelText }) => {
         const { cashBookId, valueDate, amount } = transaction;

@@ -13,7 +13,7 @@
           class="inline-select"
           [filterRefObjectType]="nodeTypeIds.RefEstate"
           [isEmptyValue]="true"
-          (onSelectRefObject)="onSelectRefObjectFilter($event)">
+          (selectRefObject)="onSelectRefObjectFilter($event)">
         </do-ref-object-select-container>
       </div>
     </div>
@@ -21,7 +21,7 @@
       class="table-component"
       [cashBooks]="cashBooks$ | async"
       [filter]="filterCashBooksValue"
-      (onSelectCashBookForEdit)="openDialog($event)">
+      (selectCashBookForEdit)="openDialog($event)">
     </do-cash-books-grid>
     <div class="table-buttons">
       <button mat-raised-button color="primary" (click)="openDialog()">

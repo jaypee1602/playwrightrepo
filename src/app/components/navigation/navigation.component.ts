@@ -48,9 +48,9 @@ export class NavigationComponent {
     this.canUpload$ = this.store.select(canUpload);
     this.isUserAdmin$ = this.store.select(isUserAdmin);
     this.isUserRefObjectAdmin$ = this.store.select(isRefObjectAdmin);
-    tenantsService.tenantList$
-      .pipe(untilDestroyed(this))
-      .subscribe((tenantList) => (this.tenantList = tenantList));
+    tenantsService.tenantList$.pipe(untilDestroyed(this)).subscribe((tenantList) => {
+      this.tenantList = tenantList;
+    });
     this.selectedTenant = tenantsService.getTenant();
   }
 

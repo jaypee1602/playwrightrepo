@@ -11,7 +11,9 @@ describe('ButtonComponent', () => {
 
   let spectator: Spectator<ButtonComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create the app', () => {
     const app = spectator.component;

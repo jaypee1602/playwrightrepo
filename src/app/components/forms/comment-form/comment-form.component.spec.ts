@@ -14,12 +14,11 @@ describe('CommentFormComponent', () => {
 
   let spectator: Spectator<CommentFormComponent>;
 
-  beforeEach(
-    () =>
-      (spectator = createComponent({
-        detectChanges: false, // skip initial change detection
-      })),
-  );
+  beforeEach(() => {
+    spectator = createComponent({
+      detectChanges: false, // skip initial change detection
+    });
+  });
 
   it('should create the app', () => {
     const app = spectator.component;
