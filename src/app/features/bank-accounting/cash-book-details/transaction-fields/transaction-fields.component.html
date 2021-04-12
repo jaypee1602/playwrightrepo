@@ -5,7 +5,7 @@
         <mat-label translate>
           basicEntities.cashbook
         </mat-label>
-        <mat-select (selectionChange)="onSelectCashBook.emit($event.value)" formControlName="cashBookId">
+        <mat-select (selectionChange)="selectCashBook.emit($event.value)" formControlName="cashBookId">
           <mat-option *ngFor="let cashBook of cashBooks" [value]="cashBook.id">
             {{cashBook.name}}
           </mat-option>

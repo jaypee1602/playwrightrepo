@@ -17,7 +17,7 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { ActivatedRoute } from '@angular/router';
 import { DocumentDialogComponent } from '@app/components/document-dialog/document-dialog.component';
 import { EditJournalEntryDialogComponent } from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.component';
-import { InfoUnitService, NotificationService } from '@app/core/services';
+import { InfoUnitService, NotificationService, JournalEntryService } from '@app/core/services';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {
   JournalEntry,
@@ -28,7 +28,6 @@ import {
   InfoUnitStatus,
 } from '@app/core/models';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/constants';
-import { JournalEntryService } from '../../../core/services/journal-entry.service';
 
 @UntilDestroy()
 @Component({
@@ -244,7 +243,7 @@ export class BookingsReviewComponent implements OnInit {
       },
     });
 
-    dialogRef.componentInstance.onUpdateJournalEntry.pipe(untilDestroyed(this)).subscribe((updatedEntry) => {
+    dialogRef.componentInstance.updateJournalEntry.pipe(untilDestroyed(this)).subscribe((updatedEntry) => {
       this.journalEntryService.updateJournalEntries([updatedEntry]);
     });
   }

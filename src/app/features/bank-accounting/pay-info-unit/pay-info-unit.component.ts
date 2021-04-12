@@ -58,9 +58,9 @@ export class PayInfoUnitComponent implements OnInit {
     this.store
       .select(getPaymentsAll)
       .pipe(untilDestroyed(this))
-      .subscribe(
-        (payments) => (this.paymentAccounts = payments.filter((payment) => payment.type === 'Checking')),
-      );
+      .subscribe((payments) => {
+        this.paymentAccounts = payments.filter((payment) => payment.type === 'Checking');
+      });
     this.isLoadingInfoUnits$ = store.select(getInfoUnitsIsLoading);
     this.isLoadingPayments$ = store.select(getPaymentsIsLoading);
 

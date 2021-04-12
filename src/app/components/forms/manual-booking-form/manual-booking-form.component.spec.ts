@@ -19,7 +19,9 @@ describe('ManualBookingFormComponent', () => {
 
   let spectator: Spectator<ManualBookingFormComponent>;
 
-  beforeEach(() => (spectator = createComponent({})));
+  beforeEach(() => {
+    spectator = createComponent({});
+  });
 
   it('should create the app', () => {
     const app = spectator.component;

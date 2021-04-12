@@ -2,7 +2,7 @@
   <div class="row">
     <div class="col-sm-3">
       <do-ref-object-select-container
-        (onSelectRefObject)="selectRefObject($event)"
+        (selectRefObject)="onSelectRefObject($event)"
         [selectedId]="formGroup.controls.refObjectId.value || refObjectIdFromAccount"
         [formGroup]="formGroup"
         [disabled]="status >= infoUnitStatus.PAYMENT_APPROVED"
@@ -13,8 +13,8 @@
         [categoryId]="formGroup.controls.category.value"
         [subCategoryId]="formGroup.controls.subCategory.value"
         [isHorizontalFields]="true"
-        (onSelectCategory)="onChangeCategory.emit($event)"
-        (onSelectSubCategory)="onChangeSubCategory.emit($event)"
+        (selectCategory)="categoryChange.emit($event)"
+        (selectSubCategory)="subCategoryChange.emit($event)"
         [formGroup]="formGroup"
       ></do-categories-select-container>
     </div>
@@ -28,8 +28,8 @@
         [controlNameCost2]="'costCenter2Id'"
         [selectedCost1Id]="formGroup.controls.costCenter1Id.value"
         [selectedCost2Id]="formGroup.controls.costCenter2Id.value"
-        (onSelectCost1)="onChangeCost1.emit($event)"
-        (onSelectCost2)="onChangeCost2.emit($event)">
+        (cost1Change)="cost1Change.emit($event)"
+        (cost2Change)="cost2Change.emit($event)">
       </do-cost-centers-select>
     </div>
 
@@ -75,9 +75,9 @@
 
     <div class="col-sm-3">
       <do-payment-method-select-container
-        (focusout)="onFocusOut.emit()"
+        (focusout)="focusOut.emit()"
         [selectedValue]="paymentAccountObj"
-        (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
+        (selectPaymentAccount)="onSelectPaymentAccount($event)"
         [displayCashBooks]="true"
         [formGroup]="formGroup"
         [disabled]="!formGroup.controls.paid.value"

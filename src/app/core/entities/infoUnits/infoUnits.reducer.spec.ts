@@ -1,8 +1,4 @@
-import {
-  InformationUnit,
-  generateMockInfoUnits,
-  generateMockInfoUnit,
-} from '@app/core/models/informationUnit.model';
+import { InformationUnit, generateMockInfoUnits, generateMockInfoUnit } from '@app/core/models';
 import { InfoUnitsReducer, initialState } from './infoUnits.reducer';
 import { InfoUnitsActions } from './infoUnits.actions';
 

@@ -11,5 +11,5 @@ export class TransactionFieldsComponent {
 
   @Input() cashBooks: CashBook[];
 
-  @Output() onSelectCashBook = new EventEmitter<any>();
+  @Output() selectCashBook = new EventEmitter<any>();
 }

@@ -25,7 +25,9 @@ describe('ForwardDialogComponent', () => {
 
   let spectator: Spectator<ForwardDialogComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     const app = spectator.component;
@@ -40,12 +42,12 @@ describe('ForwardDialogComponent', () => {
     const { component } = spectator;
     const { fixture } = spectator;
 
-    spyOn(spectator.component.onSaveClick, 'emit');
+    spyOn(spectator.component.saveClick, 'emit');
 
     const btnElement = fixture.debugElement.query(By.css('.save-btn'));
     btnElement.triggerEventHandler('click', null);
 
-    expect(component.onSaveClick.emit).toHaveBeenCalledTimes(1);
+    expect(component.saveClick.emit).toHaveBeenCalledTimes(1);
   });
 
   it('should change note value', () => {

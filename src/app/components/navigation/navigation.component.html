@@ -37,7 +37,7 @@
           class="tenant-select-sm"
           [tenants]="tenantList"
           [selectedTenant]="selectedTenant"
-          (onSelectTenant)="onSelectTenant($event)">
+          (selectTenant)="onSelectTenant($event)">
         </do-tenant-select>
         <a routerLink="/settings/{{routesList.users}}" class="link" [queryParams]="{id: (user$ | async)?.id}">
           {{(user$ | async)?.email}}

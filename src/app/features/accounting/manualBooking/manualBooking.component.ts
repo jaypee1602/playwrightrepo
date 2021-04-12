@@ -13,7 +13,7 @@ import {
 } from '@app/core/models';
 import { ManualBookingFormComponent } from '@app/components/forms/manual-booking-form/manual-booking-form.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { AccountService, NotificationService } from '@app/core/services';
+import { AccountService, NotificationService, JournalEntryService } from '@app/core/services';
 import {
   EntityActions,
   getCostCenters1byRefObjectId,
@@ -23,7 +23,6 @@ import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/materia
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { JournalEntryService } from '../../../core/services/journal-entry.service';
 
 @UntilDestroy()
 @Component({

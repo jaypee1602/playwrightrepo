@@ -1,11 +1,10 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { PaymentsEffects } from '@app/core/entities/payments/payments.effects';
 import { ApiService } from '@app/core/services';
-import { PaymentAccount, generateMockPaymentAccounts } from '@app/core/models/paymentAccount.model';
+import { PaymentAccount, generateMockPaymentAccounts } from '@app/core/models';
 import { PaymentsLoad, PaymentsLoadSuccess, PaymentsLoadFail } from './payments.actions';
 
 describe('PaymentsEffects', () => {
@@ -60,4 +59,3 @@ describe('PaymentsEffects', () => {
     });
   });
 });
-/* eslint-enable @typescript-eslint/no-unused-vars */

@@ -24,7 +24,7 @@ export class PartnerFieldsContainer {
     }
   }
 
-  @Output() onChangeName = new EventEmitter<boolean>();
+  @Output() isNameExistChange = new EventEmitter<boolean>();
 
   constructor(private store: Store<State>) {}
 
@@ -39,7 +39,7 @@ export class PartnerFieldsContainer {
       )
       .subscribe((isNameExist) => {
         this.isNameExist = isNameExist;
-        this.onChangeName.emit(isNameExist);
+        this.isNameExistChange.emit(isNameExist);
       });
   }
 }

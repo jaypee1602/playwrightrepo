@@ -74,7 +74,7 @@ export class PaymentMethodSelectComponent {
     }
   }
 
-  @Output() onSelectPaymentAccount = new EventEmitter<any>();
+  @Output() selectPaymentAccount = new EventEmitter<any>();
 
   private filterAccountsByRefObject() {
     if (this.originalPaymentAccounts && this.refObjectId) {
@@ -100,11 +100,11 @@ export class PaymentMethodSelectComponent {
       paymentAccount = null;
     }
     setTimeout(() => this._formGroup.controls.paymentAccount.patchValue(paymentAccount));
-    this.onSelectPaymentAccount.emit(paymentAccount);
+    this.selectPaymentAccount.emit(paymentAccount);
   }
 
   selectPaymentMethod(paymentAccount) {
-    this.onSelectPaymentAccount.emit(paymentAccount);
+    this.selectPaymentAccount.emit(paymentAccount);
   }
 
   clearSelect() {

@@ -38,7 +38,9 @@ describe('InfoUnitFormComponent', () => {
   });
 
   let spectator: Spectator<InfoUnitFormComponent>;
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();

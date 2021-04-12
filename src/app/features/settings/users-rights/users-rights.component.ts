@@ -317,7 +317,9 @@ export class UsersRightsComponent implements OnInit {
     this.resetPermissionType();
 
     // this guard prevents tag dropdowns from opening on refObject changes
-    setTimeout(() => (this.showDropdowns = true), 500);
+    setTimeout(() => {
+      this.showDropdowns = true;
+    }, 500);
 
     if (refObject && refObject.id) {
       this.selectedPaymentAccountId = null;
@@ -334,7 +336,9 @@ export class UsersRightsComponent implements OnInit {
       this.selectedPaymentAccountId = paymentAccount.id;
       this.selectedPaymentAccountType = paymentAccount.accountType;
       // to prevent bug with all tags popups raising
-      setTimeout(() => (this.isPaymentAccRightsLoading = false), 200);
+      setTimeout(() => {
+        this.isPaymentAccRightsLoading = false;
+      }, 200);
     } else {
       this.selectedPaymentAccountId = null;
       this.selectedPaymentAccountType = null;

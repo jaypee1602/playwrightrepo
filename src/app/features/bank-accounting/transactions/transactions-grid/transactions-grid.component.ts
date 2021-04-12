@@ -81,9 +81,9 @@ export class TransactionsGridComponent {
     }
   }
 
-  @Output() onPaginate = new EventEmitter<any>();
+  @Output() paginate = new EventEmitter<any>();
 
-  @Output() onSelectTransactions = new EventEmitter<any>();
+  @Output() selectTransactions = new EventEmitter<any>();
 
   constructor(private utilsService: UtilsService) {}
 
@@ -106,7 +106,7 @@ export class TransactionsGridComponent {
   onPaginationChange(event) {
     this.pageIndex = event.pageIndex;
     this.pageSize = event.pageSize;
-    this.onPaginate.emit({
+    this.paginate.emit({
       page: this.pageIndex,
       size: this.pageSize,
     });
@@ -124,7 +124,7 @@ export class TransactionsGridComponent {
     const transactionIds = this.utilsService
       .filterArrayByArray(transactionsSelected, transactionsFiltered)
       .map((item) => item.id);
-    this.onSelectTransactions.emit(transactionIds);
+    this.selectTransactions.emit(transactionIds);
   }
 
   /** Whether the number of selected elements matches the total number of rows. */

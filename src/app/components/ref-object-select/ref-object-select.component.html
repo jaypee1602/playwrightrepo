@@ -3,7 +3,7 @@
     <mat-label>{{title ? title : ('basicEntities.referenceObject' | translate)}}</mat-label>
     <mat-select
       #select
-      (selectionChange)="selectRefObject($event.value)"
+      (selectionChange)="onSelectRefObject($event.value)"
       [(value)]="_selectedId"
       [multiple]="multiple"
       formControlName="refObjectId">

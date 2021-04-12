@@ -15,7 +15,9 @@ describe('TransactionsListComponent', () => {
 
   let spectator: Spectator<TransactionsListComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   const transactions: Partial<Transaction>[] = generateMockTransactions();
   const paging = {

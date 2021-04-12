@@ -92,7 +92,7 @@
           [costCenters1]="costCenters1$ | async"
           [costCenters2]="costCenters2$ | async"
           [refObjectTypeWasChanged]="refObjectTypeWasChanged"
-          (onSelectRefObject)="onSelectRefObject($event)"
+          (selectRefObject)="onSelectRefObject($event)"
           (isChanged)="handleInfoUnitChangedState($event)"
           [accounts]="accounts"
           [taxAccounts]="taxAccounts"

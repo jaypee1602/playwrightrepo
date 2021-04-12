@@ -36,14 +36,13 @@ describe('DetailsRegistrationDatesComponent', () => {
 
   let spectator: Spectator<DetailsRegistrationDatesComponent>;
 
-  beforeEach(
-    () =>
-      (spectator = createComponent({
-        props: {
-          formGroup,
-        },
-      })),
-  );
+  beforeEach(() => {
+    spectator = createComponent({
+      props: {
+        formGroup,
+      },
+    });
+  });
 
   it('should create the app', () => {
     const app = spectator.component;

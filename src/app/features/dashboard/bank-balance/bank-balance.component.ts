@@ -58,7 +58,5 @@ export class BankBalanceComponent {
   //   return Math.floor(Math.random() * (i < 2 ? 100 : 1000) + 1);
   // }
 
-  chartHovered({ event, active }: { event: MouseEvent; active: {}[] }): void {
-    console.log(event, active);
-  }
+  chartHovered({ event, active }: { event: MouseEvent; active: {}[] }): void {}
 }

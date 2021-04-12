@@ -36,7 +36,9 @@ describe('InfoUnitForwardContainer', () => {
   });
 
   let spectator: Spectator<InfoUnitForwardContainer>;
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();

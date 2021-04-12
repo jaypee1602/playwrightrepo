@@ -6,7 +6,7 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { UtilsService } from '@app/core/services/utils.service';
 
-import { User } from '@app/core/models/user.model';
+import { User } from '@app/core/models';
 import { getUsersAll, getUsersIsLoading } from '@app/core/entities';
 import { UsersActions } from '@app/core/entities/users';
 import { getMyUser, getMyUserIsLoading } from '@app/core/store/user';
@@ -39,7 +39,9 @@ export class UserService {
       this.myUser$.next(myUser);
     });
     this.isLoading$ = this.store.select(getUsersIsLoading);
-    this.store.select(getUsersIsLoading).subscribe((isLoading) => (this.isLoading = isLoading));
+    this.store.select(getUsersIsLoading).subscribe((isLoading) => {
+      this.isLoading = isLoading;
+    });
     this.store.select(getMyUserIsLoading).subscribe((isLoadingMyUser) => {
       this.isLoadingMyUser$.next(isLoadingMyUser);
     });

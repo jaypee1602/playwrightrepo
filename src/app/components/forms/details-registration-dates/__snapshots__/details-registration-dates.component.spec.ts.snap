@@ -4,9 +4,9 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
 <do-details-registration-dates
   _formGroup={[Function FormGroup]}
   currencyList={[Function Array]}
+  focusOut={[Function EventEmitter_]}
   maxDate="null"
   minDate="null"
-  onFocusOut={[Function EventEmitter_]}
 >
   <div
     class="ng-untouched ng-pristine ng-invalid ng-star-inserted"

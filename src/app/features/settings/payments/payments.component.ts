@@ -118,7 +118,7 @@ export class PaymentsComponent {
       panelClass: 'dialog-centered',
     });
 
-    dialogRef.componentInstance.onImportBank
+    dialogRef.componentInstance.importBank
       .pipe(untilDestroyed(this))
       .subscribe(({ bankId }) => this.importBank(bankId));
     dialogRef

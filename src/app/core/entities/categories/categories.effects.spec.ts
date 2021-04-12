@@ -5,7 +5,7 @@ import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { ApiService } from '@app/core/services';
 import { CategoriesLoad, CategoriesLoadSuccess, CategoriesLoadFail } from '@app/core/entities/categories';
-import { Category, generateMockCategories } from '@app/core/models/category.model';
+import { Category, generateMockCategories } from '@app/core/models';
 import { CategoriesEffects } from './categories.effects';
 
 describe('CategoriesEffects', () => {

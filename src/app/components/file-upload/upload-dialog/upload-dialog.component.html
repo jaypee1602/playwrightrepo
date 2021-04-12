@@ -3,13 +3,13 @@
 
   <do-categories-select-container
     [isEmptyValue]="true"
-    (onSelectCategory)="onSelectCategory($event)"
-    (onSelectSubCategory)="onSelectSubCategory($event)">
+    (selectCategory)="onSelectCategory($event)"
+    (selectSubCategory)="onSelectSubCategory($event)">
   </do-categories-select-container>
 
   <do-ref-object-select-container
     [isEmptyValue]="true"
-    (onSelectRefObject)="onSelectRefObject($event)">
+    (selectRefObject)="onSelectRefObject($event)">
   </do-ref-object-select-container>
 
   <div class="no-label-mt">
@@ -23,7 +23,7 @@
   <div [matTooltip]="!(paid && !!selectedRefObject) ? 'Um es zu aktivieren, wähle \'Bezugsobject\' und aktiviere das \'bezahlt': ''">
     <do-payment-method-select-container
       [displayCashBooks]="true"
-      (onSelectPaymentAccount)="onSelectPaymentAccount($event)"
+      (selectPaymentAccount)="onSelectPaymentAccount($event)"
       [disabled]="!(paid && !!selectedRefObject)"
       [limitByRefObject]="selectedRefObject?.id">
     </do-payment-method-select-container>

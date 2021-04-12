@@ -33,7 +33,7 @@ export class RefObjectSelectComponent implements OnChanges {
     this._selectedId = selectedId;
     if (selectedId) {
       // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
-      setTimeout(() => this.selectRefObject(this._selectedId), 10);
+      setTimeout(() => this.onSelectRefObject(this._selectedId), 10);
     }
   }
 
@@ -59,7 +59,7 @@ export class RefObjectSelectComponent implements OnChanges {
 
   @Input() formGroup: FormGroup;
 
-  @Output() onSelectRefObject = new EventEmitter<RefObject | RefObject[]>();
+  @Output() selectRefObject = new EventEmitter<RefObject | RefObject[]>();
 
   @ViewChild('select') select;
 
@@ -74,16 +74,16 @@ export class RefObjectSelectComponent implements OnChanges {
         const id = changes.selectedId ? changes.selectedId.currentValue : this.selectedId;
         if (id) {
           // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
-          setTimeout(() => this.selectRefObject(id), 10);
+          setTimeout(() => this.onSelectRefObject(id), 10);
         }
       }
     }
   }
 
   @Debounce(20) // selectionChange called twice
-  selectRefObject(refObjectId) {
+  onSelectRefObject(refObjectId) {
     const refObject = this.getSelectedRefObject(refObjectId);
-    this.onSelectRefObject.emit(refObject);
+    this.selectRefObject.emit(refObject);
   }
 
   getSelectedRefObject(refObjectId) {

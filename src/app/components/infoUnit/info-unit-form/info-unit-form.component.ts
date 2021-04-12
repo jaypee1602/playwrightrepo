@@ -23,12 +23,12 @@ import {
   StatusChanges,
   JournalEntrySourceType,
   InfoUnitStatus,
+  JournalEntry,
 } from '@app/core/models';
 import hash from 'hash-it';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Subscription } from 'rxjs';
-import { JournalEntry } from '../../../core/models/journalEntry.model';
 
 declare interface InfoUnitSaveSettings {
   id?: number;
@@ -181,7 +181,7 @@ export class InfoUnitFormComponent implements OnInit {
 
   @Output() isChanged = new EventEmitter<boolean>();
 
-  @Output() onSelectRefObject = new EventEmitter<number>();
+  @Output() selectRefObject = new EventEmitter<number>();
 
   @ViewChild('preRegistrationProceedBtn') preRegistrationProceedBtn: MatButton;
 
@@ -746,16 +746,16 @@ export class InfoUnitFormComponent implements OnInit {
     }
   }
 
-  changePartnerName(isExist) {
+  isPartnerNameExistChange(isExist) {
     this.isPartnerNameExist = isExist;
   }
 
-  selectRefObject(refObject) {
+  onSelectRefObject(refObject) {
     if (this.selectedRefObjectId && refObject && this.selectedRefObjectId !== refObject.id) {
       this.clearCostCenters();
     }
     this.selectedRefObjectId = refObject.id;
-    this.onSelectRefObject.emit(this.selectedRefObjectId);
+    this.selectRefObject.emit(this.selectedRefObjectId);
     this.handleFormsChanges();
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
     this.checkDetailsPanelState();

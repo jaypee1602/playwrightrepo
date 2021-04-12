@@ -1,4 +1,4 @@
-import { TotalsDescriptor } from '@app/core/models/refObject.model';
+import { TotalsDescriptor } from '@app/core/models';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { TreeModel, Ng2TreeSettings, NodeExpandedEvent, NodeCollapsedEvent, Tree } from 'o-ngx-tree';
 

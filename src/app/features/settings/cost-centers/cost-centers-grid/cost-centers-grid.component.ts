@@ -22,9 +22,9 @@ export class CostCentersGridComponent {
     }
   }
 
-  @Output() onSelectForEdit = new EventEmitter<CostCenter>();
+  @Output() selectForEdit = new EventEmitter<CostCenter>();
 
-  @Output() onDeleteCostCenter = new EventEmitter<CostCenter>();
+  @Output() deleteCostCenter = new EventEmitter<CostCenter>();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
@@ -34,11 +34,11 @@ export class CostCentersGridComponent {
   }
 
   onSelectCostCenter(costCenter) {
-    this.onSelectForEdit.emit(costCenter);
+    this.selectForEdit.emit(costCenter);
     this.selectedRowIndex = costCenter.id;
   }
 
-  deleteCostCenter(costCenter) {
-    this.onDeleteCostCenter.emit(costCenter.id);
+  onDeleteCostCenter(costCenter) {
+    this.deleteCostCenter.emit(costCenter.id);
   }
 }

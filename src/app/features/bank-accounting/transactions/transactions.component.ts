@@ -46,7 +46,7 @@ export class TransactionsComponent {
 
   @Input() clearSelection: Subject<any>;
 
-  @Output() onSelectTransactions = new EventEmitter<any>();
+  @Output() selectTransactions = new EventEmitter<any>();
 
   constructor(private store: Store<State>, private route: ActivatedRoute) {
     this.store

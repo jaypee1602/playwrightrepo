@@ -37,7 +37,9 @@ export class GenericTypeAheadSelectComponent<T> {
   @Input() set selectedItem(selectedItem: T) {
     if (selectedItem) {
       // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
-      setTimeout(() => (this.searchString = selectedItem), 10);
+      setTimeout(() => {
+        this.searchString = selectedItem;
+      }, 10);
     }
   }
 

@@ -131,6 +131,7 @@ export class DashboardComponent {
     if (!base) {
       return 0;
     }
+    // eslint-disable-next-line no-nested-ternary
     return this.lastResizeDifference > -1
       ? base > -1
         ? base - this.lastResizeDifference
@@ -154,7 +155,7 @@ export class DashboardComponent {
     return false;
   }
 
-  onResizeEnd(event: ResizeEvent) {
+  onResizeEnd(event: ResizeEvent): void {
     this.lastResizeDifference = 0;
   }
 
@@ -182,7 +183,7 @@ export class DashboardComponent {
       data: this.removedWidgets,
     });
 
-    dialogRef.componentInstance.onSelectWidgets.pipe(untilDestroyed(this)).subscribe((addedWidgets) => {
+    dialogRef.componentInstance.selectWidgets.pipe(untilDestroyed(this)).subscribe((addedWidgets) => {
       this.widgetsList.push(...addedWidgets);
       this.getRemovedWidgets();
     });

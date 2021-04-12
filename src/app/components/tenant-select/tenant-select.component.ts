@@ -9,9 +9,9 @@ export class TenantSelectComponent {
 
   @Input() selectedTenant: string;
 
-  @Output() onSelectTenant = new EventEmitter<string>();
+  @Output() selectTenant = new EventEmitter<string>();
 
-  selectTenant(tenant: string) {
-    this.onSelectTenant.emit(tenant);
+  onSelectTenant(tenant: string) {
+    this.selectTenant.emit(tenant);
   }
 }

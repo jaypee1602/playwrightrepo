@@ -20,8 +20,8 @@
             [selectedUserId]="paramSelectedUserId"
             [filter]="filterUsersValue"
             [canManageUsers]="isUserAdmin$ | async"
-            (onSelectUserForEdit)="onSelectUserForEdit($event)"
-            (onDeleteUser)="onDeleteUser($event)">
+            (selectUserForEdit)="onSelectUserForEdit($event)"
+            (deleteUser)="onDeleteUser($event)">
           </do-users-grid>
         </ng-container>
         <mat-spinner *ngIf="isLoadingUsers$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
@@ -39,8 +39,8 @@
             [isLoadingUsers]="isLoadingUsers$ | async"
             [users]="users"
             [user]="selectedUser"
-            (onUpsertUser)="onUpsertUser($event)"
-            (onResetForm)="onResetForm()">
+            (upsertUser)="onUpsertUser($event)"
+            (resetForm)="onResetForm()">
           </do-upsert-user>
         </do-card-view>
       </div>

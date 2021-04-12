@@ -20,7 +20,7 @@ export class ImportBankDialogComponent {
 
   searchText = '';
 
-  @Output() onImportBank = new EventEmitter<any>();
+  @Output() importBank = new EventEmitter<any>();
 
   constructor(private store: Store<State>) {
     this.banks$ = store.select(getBanks);
@@ -36,7 +36,7 @@ export class ImportBankDialogComponent {
     this.selectedBankId = bankId;
   }
 
-  importBank() {
-    this.onImportBank.emit({ bankId: this.selectedBankId });
+  onImportBank() {
+    this.importBank.emit({ bankId: this.selectedBankId });
   }
 }

@@ -3,7 +3,7 @@ import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { By } from '@angular/platform-browser';
 import { fakeAsync, tick } from '@angular/core/testing';
-import { generateMockPaymentAccount, PaymentAccount } from '@app/core/models/paymentAccount.model';
+import { generateMockPaymentAccount, PaymentAccount } from '@app/core/models';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { PaymentMethodSelectComponent } from './payment-method-select.component';
 
@@ -15,7 +15,9 @@ describe('PaymentMethodSelectComponent', () => {
   });
 
   let spectator: Spectator<PaymentMethodSelectComponent>;
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();
@@ -95,7 +97,7 @@ describe('PaymentMethodSelectComponent', () => {
 
     const selectEl = fixture.debugElement.query(By.css('mat-select'));
 
-    spyOn(component.onSelectPaymentAccount, 'emit');
+    spyOn(component.selectPaymentAccount, 'emit');
     component.selectPaymentMethod = jest.fn();
     selectEl.triggerEventHandler('selectionChange', { value: payment.id });
 

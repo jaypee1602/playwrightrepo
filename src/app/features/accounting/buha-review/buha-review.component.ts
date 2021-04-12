@@ -71,7 +71,9 @@ export class BuhaReviewComponent implements OnInit {
         ),
       )
       .pipe(untilDestroyed(this))
-      .subscribe((result) => (this.isLoading = result));
+      .subscribe((result) => {
+        this.isLoading = result;
+      });
   }
 
   // creates a list of dates with a first and a last days of the month

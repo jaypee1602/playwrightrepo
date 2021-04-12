@@ -4,7 +4,7 @@ import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { UsersEffects } from '@app/core/entities/users/users.effects';
 import { ApiService } from '@app/core/services';
-import { User, generateMockUsers, generateMockUser } from '@app/core/models/user.model';
+import { User, generateMockUsers, generateMockUser } from '@app/core/models';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import {

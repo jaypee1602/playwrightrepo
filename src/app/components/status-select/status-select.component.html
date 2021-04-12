@@ -2,7 +2,7 @@
   <mat-select
     #select
     panelClass="status-select"
-    (selectionChange)="selectStatuses($event.value)"
+    (selectionChange)="onSelectStatuses($event.value)"
     [multiple]="true"
     [(value)]="selectedStatusIds">
     <mat-option *ngFor="let status of statuses" [value]="status.id">

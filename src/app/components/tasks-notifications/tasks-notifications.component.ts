@@ -15,8 +15,8 @@ export class TasksNotificationsComponent {
   tasks: Task[] = [];
 
   constructor(private tasksNotificationsService: TasksNotificationsService) {
-    this.tasksNotificationsService.tasks$
-      .pipe(untilDestroyed(this))
-      .subscribe((tasks) => (this.tasks = tasks));
+    this.tasksNotificationsService.tasks$.pipe(untilDestroyed(this)).subscribe((tasks) => {
+      this.tasks = tasks;
+    });
   }
 }

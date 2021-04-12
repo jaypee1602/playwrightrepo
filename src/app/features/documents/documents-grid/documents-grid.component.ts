@@ -71,9 +71,9 @@ export class DocumentsGridComponent implements OnInit {
     }
   }
 
-  @Output() onPreviewDocument = new EventEmitter();
+  @Output() previewDocument = new EventEmitter();
 
-  @Output() onDisplaySummary = new EventEmitter();
+  @Output() displaySummary = new EventEmitter();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
@@ -135,11 +135,11 @@ export class DocumentsGridComponent implements OnInit {
     this.dataSource.filter = this.filterValues;
   }
 
-  previewDocument(infoUnit: InformationUnit) {
-    this.onPreviewDocument.emit(infoUnit);
+  onPreviewDocument(infoUnit: InformationUnit) {
+    this.previewDocument.emit(infoUnit);
   }
 
-  displaySummary(infoUnit) {
-    this.onDisplaySummary.emit(infoUnit);
+  onDisplaySummary(infoUnit) {
+    this.displaySummary.emit(infoUnit);
   }
 }

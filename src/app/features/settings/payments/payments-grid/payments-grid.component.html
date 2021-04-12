@@ -97,7 +97,7 @@
           title="{{('views.payment.filterByRefObject' | translate)}}"
           [multiple]="true"
           [openChanges]="openChanges"
-          (onSelectRefObject)="handleFilter($event, filterNames.refObjectId)">
+          (selectRefObject)="handleFilter($event, filterNames.refObjectId)">
         </do-ref-object-select-container>
       </div>
     </th>
@@ -114,7 +114,7 @@
             class="inline-select"
             [selectedId]="element?.refObjectId"
             [floatLabel]="'never'"
-            (onSelectRefObject)="refObjectId[i]=$event?.id">
+            (selectRefObject)="refObjectId[i]=$event?.id">
           </do-ref-object-select-container>
         </ng-container>
       </ng-container>

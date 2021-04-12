@@ -26,7 +26,9 @@ describe('UpsertUserComponent', () => {
 
   let spectator: Spectator<UpsertUserComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     const { component } = spectator;
@@ -85,18 +87,18 @@ describe('UpsertUserComponent', () => {
     expect(component.filteredUsers).toBeUndefined();
   });
 
-  it('should emit onUpsertUser event and reset form on click button', () => {
+  it('should emit upsertUser event and reset form on click button', () => {
     const { component } = spectator;
     const { fixture } = spectator;
 
     spectator.typeInElement('name', spectator.query('.mat-input-element'));
 
-    spyOn(component.onUpsertUser, 'emit');
+    spyOn(component.upsertUser, 'emit');
 
     const btnElement = fixture.debugElement.query(By.css('.update-btn'));
     btnElement.triggerEventHandler('click', null);
 
-    expect(component.onUpsertUser.emit).toHaveBeenCalledTimes(1);
+    expect(component.upsertUser.emit).toHaveBeenCalledTimes(1);
     expect(component.formGroup.get('firstName').value).toBeNull();
   });
 });

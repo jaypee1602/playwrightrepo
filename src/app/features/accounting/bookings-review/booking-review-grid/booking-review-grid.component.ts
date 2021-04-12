@@ -89,15 +89,15 @@ export class BookingReviewGridComponent {
         : '';
   }
 
-  @Output() onSelectForPreview = new EventEmitter<JournalEntry>();
+  @Output() selectForPreview = new EventEmitter<JournalEntry>();
 
-  @Output() onSelectForUpdate = new EventEmitter<JournalEntry>();
+  @Output() selectForUpdate = new EventEmitter<JournalEntry>();
 
-  @Output() onReview = new EventEmitter<JournalEntry[]>();
+  @Output() review = new EventEmitter<JournalEntry[]>();
 
-  @Output() onDeleteJournalEntry = new EventEmitter<number>();
+  @Output() deleteJournalEntry = new EventEmitter<number>();
 
-  @Output() onEditJournalEntry = new EventEmitter<any>();
+  @Output() editJournalEntry = new EventEmitter<any>();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
@@ -132,11 +132,11 @@ export class BookingReviewGridComponent {
   }
 
   preview(journalEntry: JournalEntry) {
-    this.onSelectForPreview.emit(journalEntry);
+    this.selectForPreview.emit(journalEntry);
   }
 
   update(journalEntry: JournalEntry) {
-    this.onSelectForUpdate.emit(journalEntry);
+    this.selectForUpdate.emit(journalEntry);
   }
 
   isGroup(item) {
@@ -176,8 +176,8 @@ export class BookingReviewGridComponent {
     return newJournalEntries;
   }
 
-  review() {
-    this.onReview.emit(this.dataSource.filteredData);
+  onReview() {
+    this.review.emit(this.dataSource.filteredData);
   }
 
   checkReviewed() {
@@ -188,11 +188,11 @@ export class BookingReviewGridComponent {
   }
 
   deleteEntry(journalEntry) {
-    this.onDeleteJournalEntry.emit(journalEntry.id);
+    this.deleteJournalEntry.emit(journalEntry.id);
   }
 
   editEntry(journalEntry) {
-    this.onEditJournalEntry.emit(journalEntry);
+    this.editJournalEntry.emit(journalEntry);
   }
 
   private detectEntriesIsEditable(entries: JournalEntry[]) {

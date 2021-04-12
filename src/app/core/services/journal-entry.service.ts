@@ -5,10 +5,9 @@ import isEqual from 'lodash/isEqual';
 
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { JournalEntry } from '@app/core/models';
+import { JournalEntry, JournalEntrySourceType } from '@app/core/models';
 
 import { EntityActions, getJournalEntriesAll, getJournalEntriesIsLoading } from '@app/core/entities';
-import { JournalEntrySourceType } from '../models/journalEntry.model';
 
 declare interface JournalEntryQueryDescriptor {
   infoUnitId?: number;

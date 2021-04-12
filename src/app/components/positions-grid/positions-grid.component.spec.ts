@@ -13,7 +13,9 @@ describe('PositionsGridComponent', () => {
 
   let spectator: Spectator<PositionsGridComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     const { component } = spectator;

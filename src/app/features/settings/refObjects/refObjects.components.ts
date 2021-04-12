@@ -72,12 +72,16 @@ export class RefObjectsComponent implements OnInit {
     });
 
     this.isLoading$ = this.refObjectService.isLoading$;
-    this.userService.myUser$.pipe(untilDestroyed(this)).subscribe((user) => (this.myUser = user));
+    this.userService.myUser$.pipe(untilDestroyed(this)).subscribe((user) => {
+      this.myUser = user;
+    });
 
     this.store
       .select(getUserRights)
       .pipe(untilDestroyed(this))
-      .subscribe((userRights) => (this.userRights = userRights));
+      .subscribe((userRights) => {
+        this.userRights = userRights;
+      });
 
     // compare with distinctUntilChanged to avoid multiple calls (because of bookingAccounts adding to refObjects)
     this.refObjectService.refObjects$

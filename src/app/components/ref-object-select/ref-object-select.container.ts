@@ -37,7 +37,7 @@ export class RefObjectSelectContainer implements OnInit {
 
   @Input() disabled: boolean;
 
-  @Output() onSelectRefObject = new EventEmitter<RefObject>();
+  @Output() selectRefObject = new EventEmitter<RefObject>();
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
@@ -87,7 +87,7 @@ export class RefObjectSelectContainer implements OnInit {
       this.storeService.persist(this.storedRefObjectKey, event.id);
     }
 
-    this.onSelectRefObject.emit(event);
+    this.selectRefObject.emit(event);
   }
 
   private tryToDetectSelected() {
@@ -104,7 +104,7 @@ export class RefObjectSelectContainer implements OnInit {
           this._formGroup.patchValue({ refObjectId: targetRefObject.id });
           // no need to emit select event if selected id already provided
           if (!this.selectedId) {
-            this.onSelectRefObject.emit(targetRefObject);
+            this.selectRefObject.emit(targetRefObject);
           }
         }, 20);
       }

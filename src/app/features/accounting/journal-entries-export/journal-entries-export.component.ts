@@ -10,11 +10,15 @@ import {
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Component } from '@angular/core';
-import { UtilsService, JournalEntryExportService, AccountService } from '@app/core/services';
+import {
+  UtilsService,
+  JournalEntryExportService,
+  AccountService,
+  JournalEntryService,
+} from '@app/core/services';
 import { RRule } from 'rrule';
 
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { JournalEntryService } from '../../../core/services/journal-entry.service';
 import { ExportReport, ViewModes } from './@types/journal-entries-export.model';
 
 @UntilDestroy()
@@ -120,7 +124,9 @@ export class JournalEntriesExportComponent {
         .getBookingAccounts(id)
         .pipe(untilDestroyed(this))
         .pipe(takeWhile(() => this.selectedRefObjectId === id))
-        .subscribe((accounts) => (this.accounts = [...accounts]));
+        .subscribe((accounts) => {
+          this.accounts = [...accounts];
+        });
     }
   }
 
@@ -147,10 +153,11 @@ export class JournalEntriesExportComponent {
       };
 
       const rule = new RRule(ruleObject);
-      const datesArray = rule.all().map((date) => this.utilsService.dateToStringOfYearAndMonth(date));
-      return (this.datesArray = datesArray);
+      this.datesArray = rule.all().map((date) => this.utilsService.dateToStringOfYearAndMonth(date));
+      return this.datesArray;
     }
-    return (this.datesArray = []);
+    this.datesArray = [];
+    return this.datesArray;
   }
 
   private filterJournalEntriesByStatus(journalEntries: JournalEntry[], isExported: boolean): JournalEntry[] {

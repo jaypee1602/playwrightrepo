@@ -19,7 +19,7 @@
       class="account-panel"
       [displayWith]="displayFn"
       panelWidth="30"
-      (optionSelected)="selectAccount($event.option.value)"
+      (optionSelected)="onSelectAccount($event.option.value)"
       #auto="matAutocomplete"
     >
       <ng-container *ngIf="areAccountsGrouped; else notGrouped">

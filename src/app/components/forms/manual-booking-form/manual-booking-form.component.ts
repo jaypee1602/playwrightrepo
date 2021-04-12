@@ -67,9 +67,9 @@ export class ManualBookingFormComponent implements OnInit {
     this.setJournalEntry(journalEntry);
   }
 
-  @Output() onUpsertJournalEntry = new EventEmitter<JournalEntry>();
+  @Output() upsertJournalEntry = new EventEmitter<JournalEntry>();
 
-  @Output() onResetForm = new EventEmitter();
+  @Output() resetForm = new EventEmitter();
 
   constructor(
     private fb: FormBuilder,
@@ -106,14 +106,14 @@ export class ManualBookingFormComponent implements OnInit {
     this.formService.setDefaultBookingFormValues(this.bookingFormGroup);
   }
 
-  resetForm() {
+  onResetForm() {
     if (this.bookingFormGroup) {
       this.bookingFormGroup.reset();
       this.bookingFormGroup.clearValidators();
       this.formService.setDefaultBookingFormValues(this.bookingFormGroup);
       this.summ = { netto: 0, ust: 0 };
     }
-    this.onResetForm.emit();
+    this.resetForm.emit();
     this.clearDates();
     this.currentJournalEntry = null;
     this.useStoredJournalEntry = false;
@@ -154,13 +154,13 @@ export class ManualBookingFormComponent implements OnInit {
     this.ignoreJournalEntryOnce = false;
   }
 
-  upsertJournalEntry() {
+  onUpsertJournalEntry() {
     if (!this.useStoredJournalEntry) {
       this.makeCurrentJournalEntry();
     }
-    this.onUpsertJournalEntry.emit(this.currentJournalEntry);
+    this.upsertJournalEntry.emit(this.currentJournalEntry);
 
-    this.resetForm();
+    this.onResetForm();
   }
 
   setJournalEntry(journalEntry) {

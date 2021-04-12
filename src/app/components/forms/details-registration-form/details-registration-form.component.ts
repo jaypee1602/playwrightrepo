@@ -58,7 +58,7 @@ export class DetailsRegistrationFormComponent {
               netto: initSumm.netto + netto,
               ust: initSumm.ust + ust,
             };
-            this.onChangeTotalAmount.emit(summ.netto + summ.ust);
+            this.totalAmountChange.emit(summ.netto + summ.ust);
             return summ;
           },
           { netto: 0, ust: 0 },
@@ -142,11 +142,11 @@ export class DetailsRegistrationFormComponent {
     }
   }
 
-  @Output() onDeleteJournalEntry = new EventEmitter<number>();
+  @Output() deleteJournalEntry = new EventEmitter<number>();
 
-  @Output() onChangeTotalAmount = new EventEmitter<number>();
+  @Output() totalAmountChange = new EventEmitter<number>();
 
-  @Output() onFocusOut = new EventEmitter();
+  @Output() focusOut = new EventEmitter();
 
   constructor(
     private el: ElementRef,
@@ -164,7 +164,7 @@ export class DetailsRegistrationFormComponent {
 
   removePosition(position, index) {
     if (position.controls.id && position.controls.id.value) {
-      this.onDeleteJournalEntry.emit(position.controls.id.value);
+      this.deleteJournalEntry.emit(position.controls.id.value);
     } else {
       this.formPositions.removeAt(index);
     }

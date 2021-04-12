@@ -29,7 +29,7 @@ export class CashBooksGridComponent {
       filterValue && (filterValue.search || filterValue.refObjectId) ? filterValue : '';
   }
 
-  @Output() onSelectCashBookForEdit = new EventEmitter<any>();
+  @Output() selectCashBookForEdit = new EventEmitter<any>();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
@@ -42,7 +42,7 @@ export class CashBooksGridComponent {
   }
 
   onSelectCashBook(cashBook) {
-    this.onSelectCashBookForEdit.emit(cashBook);
+    this.selectCashBookForEdit.emit(cashBook);
     this.selectedRowIndex = cashBook.id;
   }
 }

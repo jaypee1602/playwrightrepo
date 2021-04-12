@@ -26,7 +26,9 @@ export class PartnerService {
 
   constructor(private utilsService: UtilsService, private store: Store<State>) {
     this.isLoading$ = this.store.select(getPartnersIsLoading);
-    this.store.select(getPartnersIsLoading).subscribe((isLoading) => (this.isLoading = isLoading));
+    this.store.select(getPartnersIsLoading).subscribe((isLoading) => {
+      this.isLoading = isLoading;
+    });
 
     this.store.select(getCreditorsAll).subscribe((creditors) => this.creditors$.next(creditors));
     this.store.select(getDebtorsAll).subscribe((debtors) => this.debtors$.next(debtors));

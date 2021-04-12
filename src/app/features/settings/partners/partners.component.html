@@ -14,8 +14,8 @@
             class="table-component"
             [partners]="partners"
             [selectedPartnerId]="selectedPartner?.id"
-            (onSelectPartnerForEdit)="onSelectPartnerForEdit($event)"
-            (onDeletePartner)="onDeletePartner($event)">
+            (selectPartnerForEdit)="onSelectPartnerForEdit($event)"
+            (deletePartner)="onDeletePartner($event)">
           </do-partners-grid>
         </mat-tab>
         <mat-tab label="{{('views.partner.creditor' | translate)}}">
@@ -23,8 +23,8 @@
             class="table-component"
             [partners]="creditors"
             [selectedPartnerId]="selectedPartner?.id"
-            (onSelectPartnerForEdit)="onSelectPartnerForEdit($event)"
-            (onDeletePartner)="onDeletePartner($event)">
+            (selectPartnerForEdit)="onSelectPartnerForEdit($event)"
+            (deletePartner)="onDeletePartner($event)">
           </do-partners-grid>
         </mat-tab>
         <mat-tab label="{{('views.partner.debtor' | translate)}}">
@@ -32,8 +32,8 @@
             class="table-component"
             [partners]="debtors"
             [selectedPartnerId]="selectedPartner?.id"
-            (onSelectPartnerForEdit)="onSelectPartnerForEdit($event)"
-            (onDeletePartner)="onDeletePartner($event)">
+            (selectPartnerForEdit)="onSelectPartnerForEdit($event)"
+            (deletePartner)="onDeletePartner($event)">
           </do-partners-grid>
         </mat-tab>
       </mat-tab-group>
@@ -58,8 +58,8 @@
       <do-card-view>
         <do-upsert-partner
           [partner]="selectedPartner"
-          (onUpsertPartner)="onUpsertPartner($event)"
-          (onResetForm)="onResetForm()">
+          (upsertPartner)="onUpsertPartner($event)"
+          (resetForm)="onResetForm()">
         </do-upsert-partner>
       </do-card-view>
     </div>

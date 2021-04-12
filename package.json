@@ -14,7 +14,7 @@
     "test:coverage": "jest --coverage",
     "build:prod": "ng build --build-optimizer --prod",
     "build:prod-stats": "ng build --build-optimizer --prod --stats-json",
-    "bundle-report": "webpack-bundle-analyzer dist/do24/stats-es2015.json"
+    "bundle-report": "webpack-bundle-analyzer dist/do24/stats.json"
   },
   "husky": {
     "hooks": {

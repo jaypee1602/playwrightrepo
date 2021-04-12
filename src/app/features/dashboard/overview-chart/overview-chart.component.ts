@@ -68,9 +68,7 @@ export class OverviewChartComponent {
 
   @ViewChild(BaseChartDirective, { static: true }) chart: BaseChartDirective;
 
-  chartHovered({ event, active }: { event: MouseEvent; active: {}[] }): void {
-    console.log(event, active);
-  }
+  chartHovered({ event, active }: { event: MouseEvent; active: {}[] }): void {}
 
   translate(key: string): string {
     return this.translateService.instant(key);

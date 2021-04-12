@@ -30,7 +30,7 @@ export class PartnersSelectContainer {
 
   @Input() openChanges: Subject<any>;
 
-  @Output() onSelect = new EventEmitter<Partner>();
+  @Output() selectPartner = new EventEmitter<Partner>();
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {

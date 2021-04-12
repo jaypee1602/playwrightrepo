@@ -4,7 +4,7 @@ import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { PartnersEffects } from '@app/core/entities/partners/partners.effects';
 import { ApiService } from '@app/core/services';
-import { generateMockPartner, generateMockPartners } from '@app/core/models/partner.model';
+import { generateMockPartner, generateMockPartners } from '@app/core/models';
 import {
   PartnersLoad,
   PartnersLoadSuccess,

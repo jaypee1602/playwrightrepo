@@ -20,7 +20,7 @@ export class UsersSelectContainer {
 
   @Input() openChanges: Subject<any>;
 
-  @Output() onSelectUsers = new EventEmitter<User[]>();
+  @Output() selectUsers = new EventEmitter<User[]>();
 
   constructor(private readonly userService: UserService) {
     this.users$ = this.userService.user$;

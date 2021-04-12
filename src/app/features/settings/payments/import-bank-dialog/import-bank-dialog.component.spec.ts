@@ -35,23 +35,25 @@ describe('ImportBankDialogComponent', () => {
 
   let spectator: Spectator<ImportBankDialogComponent>;
 
-  beforeEach(() => (spectator = createComponent()));
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     const { component } = spectator;
     expect(component).toBeTruthy();
   });
 
-  xit('should emit onImportBank event on click button', async () => {
+  xit('should emit importBank event on click button', async () => {
     const { component } = spectator;
     const { fixture } = spectator;
 
     component.selectedBankId = 1;
-    spyOn(component.onImportBank, 'emit');
+    spyOn(component.importBank, 'emit');
 
     const btnElement = fixture.debugElement.query(By.css('.import-btn'));
     btnElement.triggerEventHandler('click', null);
 
-    expect(component.onImportBank.emit).toHaveBeenCalledTimes(1);
+    expect(component.importBank.emit).toHaveBeenCalledTimes(1);
   });
 });
