@@ -1,3 +1,14 @@
+## v0.9.1
+
+- Proceed method became a single entry point for saving `infoUnit` and status changes
+- Fixed some ESlint warnings
+- Fixed bug when the ‘proceed’ button for ‘partner’ panel on the UPV does nothing
+- Fixed bug when the ‘save’ button doesn’t enable when we add a new partner on the UPV
+- Fixed bug when we can’t save empty `infoUnit` only with category or only with `refObject`
+- Refactored partner creation/saving on `infoUnit` save
+- Fixed double loading on `infoUnit` status update to 200
+
+
 ## v0.9.0
 
 - Show widgets loading on the ‘dashboard’ page because we can see a blank page for a few milliseconds
