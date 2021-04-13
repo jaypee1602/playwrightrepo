@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs';
-
+import { BehaviorSubject, Observable, of } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { UtilsService } from '@app/core/services/utils.service';
 import { getPartnersAll, getPartnersIsLoading, getCreditorsAll, getDebtorsAll } from '@app/core/entities';
 import { PartnersActions } from '@app/core/entities/partners';
-import { Partner, PartnerType } from '../models';
+import { catchError, map } from 'rxjs/operators';
+import { ApiService } from '@app/core/services/api.service';
+import { Categories, Partner, PartnerType } from '../models';
 
 @Injectable({
   providedIn: 'root',
@@ -24,7 +25,11 @@ export class PartnerService {
 
   creditors$: BehaviorSubject<Partner[]> = new BehaviorSubject([]);
 
-  constructor(private utilsService: UtilsService, private store: Store<State>) {
+  constructor(
+    private utilsService: UtilsService,
+    private store: Store<State>,
+    private apiService: ApiService,
+  ) {
     this.isLoading$ = this.store.select(getPartnersIsLoading);
     this.store.select(getPartnersIsLoading).subscribe((isLoading) => {
       this.isLoading = isLoading;
@@ -67,5 +72,36 @@ export class PartnerService {
 
   deletePartner(id: number) {
     this.store.dispatch(PartnersActions.DeletePartner({ id }));
+  }
+
+  createPartnerOnInfoUnitSaving(partner, infoUnit) {
+    const type = this.isDebtor(infoUnit.category) ? PartnerType.debtor : PartnerType.creditor;
+    return this.apiService
+      .createPartner({ ...partner, type })
+      .pipe(
+        map((createdPartner) => {
+          this.store.dispatch(PartnersActions.UpsertPartnerSuccess({ partner: createdPartner }));
+          return createdPartner;
+        }),
+        catchError((error) => of(PartnersActions.UpsertPartnerFail({ error }))),
+      )
+      .toPromise();
+  }
+
+  updatePartnerOnInfoUnitSaving(partner) {
+    return this.apiService
+      .updatePartner(partner)
+      .pipe(
+        map((updatedPartner) => {
+          this.store.dispatch(PartnersActions.UpsertPartnerSuccess({ partner: updatedPartner }));
+          return updatedPartner;
+        }),
+        catchError((error) => of(PartnersActions.UpsertPartnerFail({ error }))),
+      )
+      .toPromise();
+  }
+
+  isDebtor(category) {
+    return (category && category === Categories.OUTGOING_INVOICE) || category === Categories.DEBIT_CONTRACT;
   }
 }
