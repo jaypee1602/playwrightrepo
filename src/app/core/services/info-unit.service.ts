@@ -2,11 +2,11 @@ import { Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { ApiService } from '@app/core/services/api.service';
-import { share, switchMap } from 'rxjs/operators';
+import { share } from 'rxjs/operators';
 import { InfoUnitsActions } from '@app/core/entities/infoUnits';
 import { zip } from 'rxjs';
-import { Categories, JournalEntryStatus, PartnerType, InfoUnitStatus } from '@app/core/models';
-import { PartnersActions } from '@app/core/entities/partners';
+import { Categories, JournalEntryStatus, InfoUnitStatus } from '@app/core/models';
+import { PartnerService } from '@app/core/services/partner.service';
 import { JournalEntryService } from './journal-entry.service';
 
 @Injectable({
@@ -17,6 +17,7 @@ export class InfoUnitService {
     private store: Store<State>,
     private apiService: ApiService,
     private journalEntryService: JournalEntryService,
+    private partnerService: PartnerService,
   ) {}
 
   save(infoUnit, notify = false) {
@@ -44,13 +45,20 @@ export class InfoUnitService {
   ) {
     this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
     const target = { ...infoUnit, paymentAccount: undefined };
+    let newPartner;
     if (partner.value.company && !partner.value.id && !isPartnerNameExist) {
-      return this.createPartner(target, partner, journalEntries, status, settings.notify);
+      newPartner = await this.partnerService.createPartnerOnInfoUnitSaving(partner.value, target);
     }
     if (partner.value.id && partner.isFormChanged) {
-      return this.updatePartner(target, partner, journalEntries, status, settings.notify);
+      newPartner = await this.partnerService.updatePartnerOnInfoUnitSaving(partner.value);
     }
-    return this.handleJournalEntries(target, journalEntries, partner.value, status, settings.notify);
+    return this.handleJournalEntries(
+      target,
+      journalEntries,
+      newPartner || partner.value,
+      status,
+      settings.notify,
+    );
   }
 
   async handleJournalEntries(infoUnit, journalEntries, partner, status, notify = false) {
@@ -114,27 +122,8 @@ export class InfoUnitService {
     return zip(...ids);
   }
 
-  createPartner(infoUnit, partner, journalEntries, status, notify = false) {
-    const type = this.isDebtor(infoUnit.category) ? PartnerType.debtor : PartnerType.creditor;
-    return this.apiService.createPartner({ ...partner.value, type }).pipe(
-      switchMap((createdPartner) => {
-        this.store.dispatch(PartnersActions.UpsertPartnerSuccess({ partner: createdPartner }));
-        return this.handleJournalEntries(infoUnit, journalEntries, createdPartner, status, notify);
-      }),
-    );
-  }
-
-  updatePartner(infoUnit, partner, journalEntries, status, notify = false) {
-    return this.apiService.updatePartner(partner.value).pipe(
-      switchMap((updatedPartner) => {
-        this.store.dispatch(PartnersActions.UpsertPartnerSuccess({ partner: updatedPartner }));
-        return this.handleJournalEntries(infoUnit, journalEntries, updatedPartner, status, notify);
-      }),
-    );
-  }
-
   isDebtor(category) {
-    return (category && category === Categories.OUTGOING_INVOICE) || category === Categories.DEBIT_CONTRACT;
+    return this.partnerService.isDebtor(category);
   }
 
   isCategoryContract(category) {
