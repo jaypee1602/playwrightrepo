@@ -646,7 +646,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   canSaveInfoUnit(status) {
-    if (this.isImportantDocument || status === InfoUnitStatus.PRE_ASCERTAINED) {
+    if (this.isImportantDocument) {
       this.validateAllFormFields(this.formGroup100);
       return this.formGroup100.valid;
     }
