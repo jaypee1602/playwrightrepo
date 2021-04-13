@@ -17,7 +17,7 @@ export const initialState: JournalEntriesState = adapter.getInitialState({
 
 const reducer = createReducer(
   initialState,
-  on(JournalEntriesActions.CreateNewJournalEntries, JournalEntriesActions.JournalEntriesLoad, (state) => ({
+  on(JournalEntriesActions.JournalEntriesLoad, (state) => ({
     ...state,
     isLoading: true,
   })),

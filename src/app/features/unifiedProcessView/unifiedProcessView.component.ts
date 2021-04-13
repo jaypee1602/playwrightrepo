@@ -83,6 +83,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
   private subscribedRefObjectId: number = null;
 
   infoUnitRequestsLoadings$ = [
+    this.store.select(getInfoUnitIsUpdating),
     this.journalEntryService.isLoadingJournalEntries$,
     this.store.select(getCostCentersIsLoading),
     this.store.select(getIsLoadingComments),
