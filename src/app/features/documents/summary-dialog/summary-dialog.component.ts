@@ -1,7 +1,7 @@
-import {Component, Inject, OnInit} from '@angular/core';
-import {MAT_DIALOG_DATA} from '@angular/material/dialog';
-import {CostCenter, InformationUnit, Partner, JournalEntry} from '@app/core/models';
-import {Observable} from 'rxjs';
+import { Component, Inject } from '@angular/core';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { CostCenter, InformationUnit, Partner, JournalEntry, InfoUnitStatus } from '@app/core/models';
+import { Observable } from 'rxjs';
 
 declare interface DialogData {
   infoUnit: InformationUnit;
@@ -15,35 +15,37 @@ declare interface DialogData {
 @Component({
   selector: 'do-summary-dialog',
   templateUrl: './summary-dialog.component.html',
-  styleUrls: ['./summary-dialog.component.scss']
+  styleUrls: ['./summary-dialog.component.scss'],
 })
-export class SummaryDialogComponent implements OnInit {
-
+export class SummaryDialogComponent {
   infoUnit: InformationUnit;
-  costCenters1$: Observable<CostCenter[]>;
-  costCenters2$: Observable<CostCenter[]>;
-  partner: Partner;
-  journalEntries = [];
-  accounts$: Observable<Account[]>;
 
-  constructor(
-    @Inject(MAT_DIALOG_DATA) public dialogData: DialogData
-  ) {
+  costCenters1$: Observable<CostCenter[]>;
+
+  costCenters2$: Observable<CostCenter[]>;
+
+  partner: Partner;
+
+  journalEntries = [];
+
+  status = InfoUnitStatus;
+
+  constructor(@Inject(MAT_DIALOG_DATA) public dialogData: DialogData) {
     this.infoUnit = dialogData.infoUnit;
     this.costCenters1$ = dialogData.costCenters1$;
     this.costCenters2$ = dialogData.costCenters2$;
     this.partner = dialogData.partner;
-    this.accounts$ = dialogData.accounts$;
+
     if (dialogData && dialogData.journalEntries$) {
-      dialogData.journalEntries$.subscribe(journalEntries => {
+      dialogData.journalEntries$.subscribe((journalEntries) => {
         if (journalEntries && journalEntries.length) {
           journalEntries.forEach((item: any) => {
-            item.debitPositions = item.debitPositions || [{}];
-            item.creditPositions = item.creditPositions || [{}];
+            const debitPositions = item.debitPositions || [{}];
+            const creditPositions = item.creditPositions || [{}];
             const target = {
-              konto: item.debitPositions[0].bookingAccountId,
-              netto: item.debitPositions[0].amount,
-              betrag: item.creditPositions[0].amount,
+              konto: debitPositions[0].bookingAccountId,
+              netto: debitPositions[0].amount,
+              betrag: creditPositions[0].amount,
               costCenter1Id: item.costCenter1Id,
               costCenter2Id: item.costCenter2Id,
               currency: item.currency,
@@ -56,8 +58,4 @@ export class SummaryDialogComponent implements OnInit {
       this.journalEntries = [];
     }
   }
-
-  ngOnInit() {
-  }
-
 }

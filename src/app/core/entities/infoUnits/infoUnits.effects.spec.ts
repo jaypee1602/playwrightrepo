@@ -1,10 +1,9 @@
-import {ApiService, NotificationService} from '@app/core/services';
-import {Observable, of} from 'rxjs';
-import {async, TestBed} from '@angular/core/testing';
-import {provideMockActions} from '@ngrx/effects/testing';
-import {InfoUnitsEffects, InfoUnitStatusBumped} from '@app/core/entities/infoUnits';
-import {InformationUnit, generateMockInfoUnit} from '@app/core/models/informationUnit.model';
-import {cold} from 'jest-marbles';
+import { ApiService, NotificationService } from '@app/core/services';
+import { Observable, of } from 'rxjs';
+import { TestBed, waitForAsync } from '@angular/core/testing';
+import { provideMockActions } from '@ngrx/effects/testing';
+import { InfoUnitsEffects, InfoUnitStatusBumped } from '@app/core/entities/infoUnits';
+import { InformationUnit, generateMockInfoUnit, InfoUnitStatus } from '@app/core/models';
 
 describe('InfoUnitsEffects', () => {
   let notificationService: NotificationService;
@@ -20,21 +19,21 @@ describe('InfoUnitsEffects', () => {
         {
           provide: NotificationService,
           useValue: {
-            celebrate: jest.fn()
+            celebrate: jest.fn(),
           },
         },
         {
           provide: ApiService,
           useValue: {
-            getInformationUnitsForStatusRange: jest.fn()
-          }
+            getInformationUnitsForStatusRange: jest.fn(),
+          },
         },
-        provideMockActions(() => actions$)
+        provideMockActions(() => actions$),
       ],
     });
 
-    notificationService = TestBed.get(NotificationService);
-    effects = TestBed.get(InfoUnitsEffects);
+    notificationService = TestBed.inject(NotificationService);
+    effects = TestBed.inject(InfoUnitsEffects);
   });
 
   it('should be created', () => {
@@ -43,7 +42,7 @@ describe('InfoUnitsEffects', () => {
 
   // TODO: uncomment when we would use celebration
   // describe('infoUnitUpdate', () => {
-  //   it('should dispatch the InfoUnitStatusBumped action if isStatusHigherThanAllowedToUser return true', async( () => {
+  //   it('should dispatch the InfoUnitStatusBumped action if isStatusHigherThanAllowedToUser return true', waitForAsync( () => {
   //     const action = InfoUnitUpdate({infoUnit});
   //     const expectedAction = InfoUnitStatusBumped({infoUnit});
   //
@@ -59,7 +58,7 @@ describe('InfoUnitsEffects', () => {
   //     });
   //   }));
   //
-  //   it('should not dispatch the InfoUnitStatusBumped action if isStatusHigherThanAllowedToUser return false', async( () => {
+  //   it('should not dispatch the InfoUnitStatusBumped action if isStatusHigherThanAllowedToUser return false', waitForAsync( () => {
   //     const action = InfoUnitUpdate({infoUnit});
   //     const expectedAction = InfoUnitStatusBumped({infoUnit});
   //
@@ -77,34 +76,41 @@ describe('InfoUnitsEffects', () => {
   // });
 
   describe('infoUnitStatusBumped', () => {
-    it('should call celebrate function', async( () => {
-      const action = InfoUnitStatusBumped({infoUnit});
+    it(
+      'should call celebrate function',
+      waitForAsync(() => {
+        const action = InfoUnitStatusBumped({ infoUnit });
 
-      actions$ = of(action);
+        actions$ = of(action);
 
-      effects.infoUnitStatusBumped$.subscribe(() => {
-        expect(notificationService.celebrate).toHaveBeenCalled();
-      });
-    }));
+        effects.infoUnitStatusBumped$.subscribe(() => {
+          expect(notificationService.celebrate).toHaveBeenCalled();
+        });
+      }),
+    );
   });
 
   describe('isStatusHigherThanAllowedToUser', () => {
-    it('should return false if infoUnit.status !== 200', async( () => {
-      effects.isStatusHigherThanAllowedToUser = jest.fn(iu => iu.status === 200);
+    it(
+      'should return false if infoUnit.status !== ASCERTAINED',
+      waitForAsync(() => {
+        effects.isStatusHigherThanAllowedToUser = jest.fn((iu) => iu.status === InfoUnitStatus.ASCERTAINED);
 
-      infoUnit.status = 100;
+        infoUnit.status = InfoUnitStatus.PRE_ASCERTAINED;
 
-      expect(effects.isStatusHigherThanAllowedToUser(infoUnit)).toBe(false);
-    }));
+        expect(effects.isStatusHigherThanAllowedToUser(infoUnit)).toBe(false);
+      }),
+    );
 
-    it('should return true if infoUnit.status === 200', async( () => {
-      effects.isStatusHigherThanAllowedToUser = jest.fn(iu => iu.status === 200);
+    it(
+      'should return true if infoUnit.status === ASCERTAINED',
+      waitForAsync(() => {
+        effects.isStatusHigherThanAllowedToUser = jest.fn((iu) => iu.status === InfoUnitStatus.ASCERTAINED);
 
-      infoUnit.status = 200;
+        infoUnit.status = InfoUnitStatus.ASCERTAINED;
 
-      expect(effects.isStatusHigherThanAllowedToUser(infoUnit)).toBe(true);
-    }));
+        expect(effects.isStatusHigherThanAllowedToUser(infoUnit)).toBe(true);
+      }),
+    );
   });
 });
-
-

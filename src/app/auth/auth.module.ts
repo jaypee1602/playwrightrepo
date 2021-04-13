@@ -1,10 +1,9 @@
-import {NgModule, APP_INITIALIZER} from '@angular/core';
-import {OAuthModule, AuthConfig} from 'angular-oauth2-oidc';
-import {AuthService} from '@app/core/services/auth.service';
-import {authConfig, OAuthModuleConfig} from 'auth.config';
+import { NgModule, APP_INITIALIZER } from '@angular/core';
+import { OAuthModule, AuthConfig } from 'angular-oauth2-oidc';
+import { AuthService } from '@app/core/services/auth.service';
+import { authConfig, OAuthModuleConfig } from 'auth.config';
 
-
-export function init_app(authService: AuthService) {
+export function initApp(authService: AuthService) {
   return () => authService.initAuth();
 }
 
@@ -12,15 +11,14 @@ export function init_app(authService: AuthService) {
   imports: [OAuthModule.forRoot()],
   providers: [
     AuthService,
-    {provide: AuthConfig, useValue: authConfig},
+    { provide: AuthConfig, useValue: authConfig },
     OAuthModuleConfig,
     {
       provide: APP_INITIALIZER,
-      useFactory: init_app,
+      useFactory: initApp,
       deps: [AuthService],
-      multi: true
-    }
-  ]
+      multi: true,
+    },
+  ],
 })
-export class AuthConfigModule {
-}
+export class AuthConfigModule {}

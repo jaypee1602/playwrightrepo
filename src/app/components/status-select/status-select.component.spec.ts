@@ -1,23 +1,21 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import {StatusSelectComponent} from './status-select.component';
-import {MatSelectModule} from '@angular/material';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import { MatSelectModule } from '@angular/material/select';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { StatusSelectComponent } from './status-select.component';
 
 describe('StatusSelectComponent', () => {
   let component: StatusSelectComponent;
   let fixture: ComponentFixture<StatusSelectComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [StatusSelectComponent],
-      imports: [
-        BrowserAnimationsModule,
-        MatSelectModule
-      ]
-    })
-      .compileComponents();
-  }));
+  beforeEach(
+    waitForAsync(() => {
+      TestBed.configureTestingModule({
+        declarations: [StatusSelectComponent],
+        imports: [BrowserAnimationsModule, MatSelectModule],
+      }).compileComponents();
+    }),
+  );
 
   beforeEach(() => {
     fixture = TestBed.createComponent(StatusSelectComponent);

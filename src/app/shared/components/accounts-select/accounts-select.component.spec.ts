@@ -1,13 +1,14 @@
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatInputModule } from '@angular/material/input';
+import { provideMockStore } from '@ngrx/store/testing';
 import { TranslateModule } from '@ngx-translate/core';
-import { AccountsSelectComponent } from './accounts-select.component';
 import { FormBuilder, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {inject} from '@angular/core/testing';
-import {By} from '@angular/platform-browser';
-import {Account} from '@app/core/models';
-import { MatAutocompleteModule } from '@angular/material';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { inject } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
+import { Account } from '@app/core/models';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { AccountsSelectComponent } from './accounts-select.component';
 
 describe('AccountsSelectComponent', () => {
   const createComponent = createComponentFactory({
@@ -18,11 +19,9 @@ describe('AccountsSelectComponent', () => {
       ReactiveFormsModule,
       MatInputModule,
       MatProgressSpinnerModule,
-      TranslateModule.forRoot()
+      TranslateModule.forRoot(),
     ],
-    providers: [
-      FormBuilder
-    ]
+    providers: [FormBuilder, provideMockStore()],
   });
 
   let spectator: Spectator<AccountsSelectComponent>;
@@ -33,29 +32,35 @@ describe('AccountsSelectComponent', () => {
   }));
 
   it('should create', () => {
-    const component = spectator.component;
+    const { component } = spectator;
     expect(component).toBeTruthy();
   });
 
   it('should see filtered accounts in select', async () => {
-    spectator.setInput('fieldName', 'accountNumber');
-    spyOn(spectator.component.onSelect, 'emit');
-    const accounts: Partial<Account[]> = [{
-      id: 123,
-      name: 'acc name',
-      accountNumber: 123
-    }, {
-      id: 123,
-      name: 'xxxx',
-      accountNumber: 124
-    }];
-    spectator.setInput('formGroup', fb.group({
-      accountNumber: [null, Validators.max(1000)],
-    }));
+    spectator.setInput('formControlName', 'accountNumber');
+    spyOn(spectator.component.selectAccount, 'emit');
+    const accounts: Partial<Account[]> = [
+      {
+        id: 123,
+        name: 'acc name',
+        accountNumber: 123,
+      },
+      {
+        id: 123,
+        name: 'xxxx',
+        accountNumber: 124,
+      },
+    ];
+    spectator.setInput(
+      'formGroup',
+      fb.group({
+        accountNumber: [null, Validators.max(1000)],
+      }),
+    );
     spectator.setInput('accounts', accounts);
-    spectator.setInput('selectedAccountId', 123);
+    spectator.setInput('value', 123);
 
-    const fixture = spectator.fixture;
+    const { fixture } = spectator;
     const inputElement = fixture.debugElement.query(By.css('input'));
     inputElement.nativeElement.dispatchEvent(new Event('focusin'));
     inputElement.nativeElement.value = 'acc';
@@ -70,6 +75,6 @@ describe('AccountsSelectComponent', () => {
     optionToClick.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();
-    expect(spectator.component.onSelect.emit).toHaveBeenCalled();
+    expect(spectator.component.selectAccount.emit).toHaveBeenCalled();
   });
 });

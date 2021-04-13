@@ -6,19 +6,41 @@
       matInput
       type="text"
       autocomplete="off"
-      placeholder="{{'actions.pickOne' | translate}}"
+      placeholder="{{(placeholder ||'actions.pickOne') | translate}}"
       [disabled]="disabled"
       [(ngModel)]="searchString"
+      [errorStateMatcher]="errorMatcher"
       (ngModelChange)="filter()"
+      [required]="required"
+      (blur)="onTouched()"
       [matAutocomplete]="auto"
     >
-    <mat-autocomplete class="account-panel" [displayWith]="displayFn" panelWidth="30" (optionSelected)="selectAccount($event.option.value)" #auto="matAutocomplete">
-      <mat-option *ngFor="let account of filteredOptions" [value]="account">
-        <div class="account-options-wrapper">
-          <div class="option-account-name">{{account.name}}</div>
-          <div class="option-account-number">{{account.accountNumber}}</div>
-        </div>
-      </mat-option>
+    <mat-autocomplete
+      class="account-panel"
+      [displayWith]="displayFn"
+      panelWidth="30"
+      (optionSelected)="onSelectAccount($event.option.value)"
+      #auto="matAutocomplete"
+    >
+      <ng-container *ngIf="areAccountsGrouped; else notGrouped">
+        <mat-optgroup *ngFor="let group of groupedAccounts" [label]="group.category" class="opt-group"
+                      [ngClass]="{'opened': !group.$collapsed}" (click)="group.$collapsed = !group.$collapsed">
+          <mat-option *ngFor="let account of group.accounts" [value]="account" [hidden]="group.$collapsed">
+            <div class="account-options-wrapper">
+              <div class="option-account-name">{{account.name}}</div>
+              <div class="option-account-number">{{account.accountNumber}}</div>
+            </div>
+          </mat-option>
+        </mat-optgroup>
+      </ng-container>
+      <ng-template #notGrouped>
+        <mat-option *ngFor="let account of filteredOptions" [value]="account">
+          <div class="account-options-wrapper">
+            <div class="option-account-name">{{account.name}}</div>
+            <div class="option-account-number">{{account.accountNumber}}</div>
+          </div>
+        </mat-option>
+      </ng-template>
     </mat-autocomplete>
     <mat-spinner *ngIf="isLoading && !disabled" [diameter]="20" class="spinner"></mat-spinner>
   </mat-form-field>

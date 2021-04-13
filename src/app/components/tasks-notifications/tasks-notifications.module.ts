@@ -1,18 +1,11 @@
-import {NgModule} from '@angular/core';
-import {CommonModule} from '@angular/common';
-import {TasksNotificationsComponent} from './tasks-notifications.component';
-import {SharedModule} from '@app/shared/shared.module';
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { SharedModule } from '@app/shared/shared.module';
+import { TasksNotificationsComponent } from './tasks-notifications.component';
 
 @NgModule({
-  declarations: [
-    TasksNotificationsComponent
-  ],
-  imports: [
-    CommonModule,
-    SharedModule
-  ],
-  exports: [
-    TasksNotificationsComponent
-  ]
+  declarations: [TasksNotificationsComponent],
+  imports: [CommonModule, SharedModule],
+  exports: [TasksNotificationsComponent],
 })
-export class TasksNotificationsModule { }
+export class TasksNotificationsModule {}

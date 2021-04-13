@@ -1,16 +1,17 @@
-import {Component, EventEmitter, Input, Output, HostListener} from '@angular/core';
+import { Component, EventEmitter, Input, Output, HostListener } from '@angular/core';
 
 @Component({
   selector: 'do-comment-form',
   templateUrl: './comment-form.component.html',
-  styleUrls: ['./comment-form.component.scss']
+  styleUrls: ['./comment-form.component.scss'],
 })
 export class CommentFormComponent {
-
   note = '';
 
   @Input() title: string;
+
   @Input() isSending = false;
+
   @Output() commentSubmit = new EventEmitter();
 
   @HostListener('keydown', ['$event'])
@@ -19,9 +20,6 @@ export class CommentFormComponent {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
       this.send();
     }
-  }
-
-  constructor() {
   }
 
   reset() {

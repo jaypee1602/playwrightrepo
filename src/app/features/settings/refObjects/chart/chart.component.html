@@ -1,7 +1,7 @@
 <ng-container *ngIf="_chartData">
   <ngx-graph
     class="chart-container"
-    [ngClass]="{'cursor-default': !enableZoom}"
+    [ngClass]="{ 'cursor-default': !enableZoom }"
     [links]="_chartData.links"
     [nodes]="_chartData.nodes"
     [layoutSettings]="layoutSettings"
@@ -11,10 +11,19 @@
     [enableZoom]="enableZoom"
     [autoCenter]="autoCenter"
     [autoZoom]="autoZoom"
-    layout="dagreCluster">
+    layout="dagreCluster"
+  >
     <ng-template #defsTemplate>
-      <svg:marker id="arrow" viewBox="0 -5 10 10" refX="8" refY="0" markerWidth="4" markerHeight="4" orient="auto">
-        <svg:path d="M0,-5L10,0L0,5" class="arrow-head"/>
+      <svg:marker
+        id="arrow"
+        viewBox="0 -5 10 10"
+        refX="8"
+        refY="0"
+        markerWidth="4"
+        markerHeight="4"
+        orient="auto"
+      >
+        <svg:path d="M0,-5L10,0L0,5" class="arrow-head" />
       </svg:marker>
     </ng-template>
 
@@ -22,45 +31,76 @@
       <svg:g class="node">
         <svg [ngSwitch]="node.type">
           <!-- icon: svg from https://material.io/resources/icons -->
-          <svg *ngSwitchCase="nodeTypeIds.RefEnterprise" xmlns="http://www.w3.org/2000/svg" width="24" height="24"
-               viewBox="0 0 24 24">
-            <path fill="none" d="M0 0h24v24H0zm10 5h4v2h-4zm0 0h4v2h-4z"/>
+          <svg
+            *ngSwitchCase="nodeTypeIds.RefEnterprise"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+          >
             <path
-              d="M10 16v-1H3.01L3 19c0 1.11.89 2 2 2h14c1.11 0 2-.89 2-2v-4h-7v1h-4zm10-9h-4.01V5l-2-2h-4l-2 2v2H4c-1.1 0-2 .9-2 2v3c0 1.11.89 2 2 2h6v-2h4v2h6c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-6 0h-4V5h4v2z"/>
+              fill="none"
+              d="M0 0h24v24H0zm10 5h4v2h-4zm0 0h4v2h-4z"
+            />
+            <path
+              d="M10 16v-1H3.01L3 19c0 1.11.89 2 2 2h14c1.11 0 2-.89 2-2v-4h-7v1h-4zm10-9h-4.01V5l-2-2h-4l-2 2v2H4c-1.1
+              0-2 .9-2 2v3c0 1.11.89 2 2 2h6v-2h4v2h6c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-6 0h-4V5h4v2z"
+            />
           </svg>
-          <svg *ngSwitchCase="nodeTypeIds.RefEstate" version="1.1" width="24" height="24" viewBox="0 0 24 24">
+          <svg
+            *ngSwitchCase="nodeTypeIds.RefEstate"
+            version="1.1"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+          >
             <g id="Bounding_Box">
-              <rect fill="none" width="24" height="24"/>
+              <rect fill="none" width="24" height="24" />
             </g>
             <g id="Master">
-              <path d="M17,11V3H7v4H3v14h8v-4h2v4h8V11H17z M7,19H5v-2h2V19z M7,15H5v-2h2V15z M7,11H5V9h2V11z M11,15H9v-2h2V15z M11,11H9V9h2
-		V11z M11,7H9V5h2V7z M15,15h-2v-2h2V15z M15,11h-2V9h2V11z M15,7h-2V5h2V7z M19,19h-2v-2h2V19z M19,15h-2v-2h2V15z"/>
+              <path
+                d="M17,11V3H7v4H3v14h8v-4h2v4h8V11H17z M7,19H5v-2h2V19z M7,15H5v-2h2V15z M7,11H5V9h2V11z M11,15H9v-2h2V15z M11,11H9V9h2
+		V11z M11,7H9V5h2V7z M15,15h-2v-2h2V15z M15,11h-2V9h2V11z M15,7h-2V5h2V7z M19,19h-2v-2h2V19z M19,15h-2v-2h2V15z"
+              />
             </g>
           </svg>
           <!-- person -->
-          <svg *ngSwitchDefault width="24" height="24" viewBox="0 0 24 24">
+          <svg
+            *ngSwitchDefault
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+          >
             <path
-              d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-            <path d="M0 0h24v24H0z" fill="none"/>
+              d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+            />
+            <path d="M0 0h24v24H0z" fill="none" />
           </svg>
         </svg>
-        <svg:text alignment-baseline="central" [attr.x]="30"
-                  [attr.y]="10">
-          {{node.label}}
+        <svg:text
+          [attr.x]="30"
+          [attr.y]="17"
+        >
+          {{ node.label }}
         </svg:text>
       </svg:g>
     </ng-template>
 
     <ng-template #linkTemplate let-link>
       <svg:g class="edge">
-        <svg:path class="line" stroke-width="2" marker-end="url(#arrow)"></svg:path>
+        <svg:path
+          class="line"
+          stroke-width="2"
+          marker-end="url(#arrow)"
+        ></svg:path>
         <svg:text class="edge-label" text-anchor="middle">
           <textPath
             class="text-path"
             [attr.href]="'#' + link.id"
             [style.dominant-baseline]="link.dominantBaseline"
-            startOffset="50%">
-            {{link.label}}
+            startOffset="50%"
+          >
+            {{ link.label }}
           </textPath>
         </svg:text>
       </svg:g>

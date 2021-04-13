@@ -1,9 +1,8 @@
-import {PaymentsReducer, initialState} from './payments.reducer';
-import {PaymentsActions} from './payments.actions';
-import {generateMockPaymentAccounts, PaymentAccount} from '@app/core/models';
+import { generateMockPaymentAccounts, PaymentAccount } from '@app/core/models';
+import { PaymentsReducer, initialState } from './payments.reducer';
+import { PaymentsActions } from './payments.actions';
 
 describe('Transactions Reducer', () => {
-
   const payments: PaymentAccount[] = generateMockPaymentAccounts();
   const error = new Error();
 
@@ -24,14 +23,14 @@ describe('Transactions Reducer', () => {
 
       expect(result).toEqual({
         ...initialState,
-        isLoading: true
+        isLoading: true,
       });
     });
   });
 
   describe('[Payments API] Loaded Payments Successfully', () => {
     it('should load payments to state', () => {
-      const action = PaymentsActions.PaymentsLoadSuccess({payments});
+      const action = PaymentsActions.PaymentsLoadSuccess({ payments });
       const result = PaymentsReducer(initialState, action);
 
       expect(result).toEqual({
@@ -39,24 +38,24 @@ describe('Transactions Reducer', () => {
         entities: payments.reduce(
           (entityMap, payment) => ({
             ...entityMap,
-            [payment.id]: payment
+            [payment.id]: payment,
           }),
-          {}
+          {},
         ),
-        ids: payments.map(item => item.id),
-        isLoading: false
+        ids: payments.map((item) => item.id),
+        isLoading: false,
       });
     });
   });
 
   describe('[Payments API] Loaded Payments Failed', () => {
     it('should toggle isLoading in state on error', () => {
-      const action = PaymentsActions.PaymentsLoadFail({error});
+      const action = PaymentsActions.PaymentsLoadFail({ error });
       const result = PaymentsReducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        isLoading: false
+        isLoading: false,
       });
     });
   });

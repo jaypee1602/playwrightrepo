@@ -2,19 +2,12 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
   table {
     .table-row {
       user-select: none;
     }
 
-    .expandible-description {
-      width: 100%;
-    }
-
-    .expandible-row td {
-      border-bottom-width: 0;
-      border-top-width: 0;
-    }
     td, th {
       padding-left: 2em;
     }
@@ -28,10 +21,5 @@
 
   tr.example-detail-row {
     height: 0;
-  }
-
-  .expandible-detail {
-    overflow: hidden;
-    display: flex;
   }
 }

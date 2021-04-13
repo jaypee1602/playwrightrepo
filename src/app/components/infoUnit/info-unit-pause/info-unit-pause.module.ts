@@ -1,24 +1,13 @@
-import {NgModule} from '@angular/core';
-import {InfoUnitPauseContainer} from './info-unit-pause.container';
-import {PauseDialogComponent} from './pause-dialog/pause-dialog.component';
-import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
+import { NgModule } from '@angular/core';
+import { TextareaFieldModule } from '@app/components/forms/textarea-field/textarea-field.module';
 import { SharedModule } from '@app/shared/shared.module';
+import { InfoUnitPauseContainer } from './info-unit-pause.container';
+import { PauseDialogComponent } from './pause-dialog/pause-dialog.component';
 
 @NgModule({
-  declarations: [
-    InfoUnitPauseContainer,
-    PauseDialogComponent
-  ],
-  entryComponents: [
-    PauseDialogComponent
-  ],
-  imports: [
-    SharedModule,
-    TextareaFieldModule
-  ],
-  exports: [
-    InfoUnitPauseContainer
-  ]
+  declarations: [InfoUnitPauseContainer, PauseDialogComponent],
+  entryComponents: [PauseDialogComponent],
+  imports: [SharedModule, TextareaFieldModule],
+  exports: [InfoUnitPauseContainer],
 })
-export class InfoUnitPauseModule {
-}
+export class InfoUnitPauseModule {}

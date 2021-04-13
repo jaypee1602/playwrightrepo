@@ -1,21 +1,15 @@
-import {ConfirmDialogComponent} from './confirm-dialog.component';
-import {MatDialogModule, MatButtonModule, MAT_DIALOG_DATA} from '@angular/material';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {CommonModule} from '@angular/common';
-import {RouterTestingModule} from '@angular/router/testing';
+import { MatDialogModule, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatButtonModule } from '@angular/material/button';
+import { createComponentFactory } from '@ngneat/spectator/jest';
+import { CommonModule } from '@angular/common';
+import { RouterTestingModule } from '@angular/router/testing';
+import { ConfirmDialogComponent } from './confirm-dialog.component';
 
 describe('ConfirmDialogComponent', () => {
   const createComponent = createComponentFactory({
     component: ConfirmDialogComponent,
-    imports: [
-      CommonModule,
-      RouterTestingModule,
-      MatDialogModule,
-      MatButtonModule
-    ],
-    providers: [
-      { provide: MAT_DIALOG_DATA, useValue: {}},
-    ],
+    imports: [CommonModule, RouterTestingModule, MatDialogModule, MatButtonModule],
+    providers: [{ provide: MAT_DIALOG_DATA, useValue: {} }],
   });
 
   it('should match snapshot without dialogData', () => {
@@ -33,15 +27,8 @@ describe('ConfirmDialogComponent', () => {
   };
   const createComponent = createComponentFactory({
     component: ConfirmDialogComponent,
-    imports: [
-      CommonModule,
-      RouterTestingModule,
-      MatDialogModule,
-      MatButtonModule
-    ],
-    providers: [
-      { provide: MAT_DIALOG_DATA, useValue: dialogData},
-    ],
+    imports: [CommonModule, RouterTestingModule, MatDialogModule, MatButtonModule],
+    providers: [{ provide: MAT_DIALOG_DATA, useValue: dialogData }],
   });
 
   it('should match snapshot with dialogData.isInfoMode = true', () => {
@@ -59,15 +46,8 @@ describe('ConfirmDialogComponent', () => {
   };
   const createComponent = createComponentFactory({
     component: ConfirmDialogComponent,
-    imports: [
-      CommonModule,
-      RouterTestingModule,
-      MatDialogModule,
-      MatButtonModule
-    ],
-    providers: [
-      { provide: MAT_DIALOG_DATA, useValue: dialogData},
-    ],
+    imports: [CommonModule, RouterTestingModule, MatDialogModule, MatButtonModule],
+    providers: [{ provide: MAT_DIALOG_DATA, useValue: dialogData }],
   });
 
   it('should match snapshot with dialogData.isInfoMode = false', () => {

@@ -1,21 +1,13 @@
-import {Pipe, PipeTransform} from '@angular/core';
-import {Account} from '@app/core/models';
-
+import { Pipe, PipeTransform } from '@angular/core';
+import { AccountService } from '@app/core/services';
 
 @Pipe({
   name: 'accountName',
 })
-
 export class AccountNamePipe implements PipeTransform {
+  constructor(private accountService: AccountService) {}
 
-  constructor() {
-  }
-
-  transform(id: number, accountsList: Account[]): string {
-    if (!id && accountsList && !accountsList.length) {
-      return null;
-    }
-    const account = accountsList && accountsList.find(item => item.id === id);
-    return account && account.name;
+  transform(id: number): string {
+    return id ? this.accountService.getAccountNameString(id) : '';
   }
 }

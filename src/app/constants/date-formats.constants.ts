@@ -7,7 +7,7 @@ export const DATE_FORMATS = {
     monthYearLabel: 'MMM YYYY',
     dateA11yLabel: 'LL',
     monthYearA11yLabel: 'MMMM YYYY',
-  }
+  },
 };
 
 export const DATE_FORMATS_NO_DAYS = {
@@ -19,5 +19,5 @@ export const DATE_FORMATS_NO_DAYS = {
     monthYearLabel: 'MMM YYYY',
     dateA11yLabel: 'LL',
     monthYearA11yLabel: 'MMMM YYYY',
-  }
+  },
 };

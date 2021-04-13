@@ -1,24 +1,25 @@
-import {Component, OnInit, Output, EventEmitter, Optional, Inject} from '@angular/core';
-import {MAT_DIALOG_DATA} from '@angular/material';
+import { Component, Output, EventEmitter, Optional, Inject } from '@angular/core';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 @Component({
   selector: 'do-forward-dialog',
-  templateUrl: './forward-dialog.component.html'
+  templateUrl: './forward-dialog.component.html',
 })
-export class ForwardDialogComponent implements OnInit {
-
-  @Output() onSaveClick = new EventEmitter<any>();
+export class ForwardDialogComponent {
+  @Output() saveClick = new EventEmitter<any>();
 
   processingUserIds = [];
+
   commentText = '';
 
-  constructor(@Optional() @Inject(MAT_DIALOG_DATA) public selectedProcessingUserIds: number[]) {}
-
-  ngOnInit() {
-  }
+  constructor(
+    @Optional()
+    @Inject(MAT_DIALOG_DATA)
+    public selectedProcessingUserIds: number[],
+  ) {}
 
   onSelectUsers(users) {
-    this.processingUserIds = users.map(user => user.id);
+    this.processingUserIds = users.map((user) => user.id);
   }
 
   onCommentChange(commentText) {
@@ -26,8 +27,7 @@ export class ForwardDialogComponent implements OnInit {
   }
 
   onSave() {
-    const {commentText, processingUserIds} = this;
-    this.onSaveClick.emit({commentText, processingUserIds});
+    const { commentText, processingUserIds } = this;
+    this.saveClick.emit({ commentText, processingUserIds });
   }
-
 }

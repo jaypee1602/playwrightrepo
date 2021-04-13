@@ -1,16 +1,19 @@
-import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {User} from '@app/core/models';
-import {MatSort, MatTableDataSource} from '@angular/material';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { User } from '@app/core/models';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
 
 @Component({
   selector: 'do-users-grid',
-  templateUrl: './users-grid.component.html'
+  templateUrl: './users-grid.component.html',
 })
-export class UsersGridComponent implements OnInit {
-
+export class UsersGridComponent {
   dataSource: any;
+
   selectedRowIndex = -1;
-  displayedColumns = ['username', 'firstName', 'lastName', 'email', 'editColumn', 'deleteColumn'];
+
+  displayedColumns = ['firstName', 'lastName', 'email', 'editColumn', 'deleteColumn'];
+
   _canManageUsers = true;
 
   @Input() set users(users) {
@@ -24,32 +27,24 @@ export class UsersGridComponent implements OnInit {
   }
 
   @Input() set filter(filterValue) {
-    if (filterValue) {
-      this.dataSource.filter = filterValue;
-    } else {
-      if (this.dataSource) {
-        this.dataSource.filter = '';
-      }
+    if (!this.dataSource) {
+      return;
     }
+    this.dataSource.filter = filterValue || '';
   }
 
   @Input() set canManageUsers(canManageUsers: boolean) {
     if (!canManageUsers) {
       this._canManageUsers = false;
-      this.displayedColumns = ['username', 'firstName', 'lastName', 'email'];
+      this.displayedColumns = ['firstName', 'lastName', 'email'];
     }
   }
 
-  @Output() onSelectUserForEdit = new EventEmitter<User>();
-  @Output() onDeleteUser = new EventEmitter<User>();
+  @Output() selectUserForEdit = new EventEmitter<User>();
 
-  @ViewChild(MatSort, {static: true}) sort: MatSort;
+  @Output() deleteUser = new EventEmitter<User>();
 
-  constructor() {
-  }
-
-  ngOnInit() {
-  }
+  @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
@@ -57,11 +52,11 @@ export class UsersGridComponent implements OnInit {
   }
 
   onSelectUser(user) {
-    this.onSelectUserForEdit.emit(user);
+    this.selectUserForEdit.emit(user);
     this.selectedRowIndex = user.id;
   }
 
-  deleteUser(user) {
-    this.onDeleteUser.emit(user);
+  onDeleteUser(user) {
+    this.deleteUser.emit(user);
   }
 }

@@ -1,11 +1,11 @@
 import { UtilsService } from '@app/core/services';
-import {Dictionary} from '@ngrx/entity';
-import {Component, OnInit} from '@angular/core';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
-import {filter} from 'rxjs/operators';
-import {loadGuvAccounts} from '@app/core/entities/refObjects/refObjects.actions';
-import {TotalsDescriptor} from '@app/core/models/refObject.model';
+import { Dictionary } from '@ngrx/entity';
+import { Component, OnInit } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
+import { filter } from 'rxjs/operators';
+import { loadGuvAccounts } from '@app/core/entities/refObjects/refObjects.actions';
+import { TotalsDescriptor } from '@app/core/models';
 import { getGuvAccountTotals } from '@app/core/entities';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -13,27 +13,26 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 @Component({
   selector: 'do-guv',
   templateUrl: './guv.component.html',
-  styleUrls: ['./guv.component.scss']
+  styleUrls: ['./guv.component.scss'],
 })
 export class GuvComponent implements OnInit {
-
   guvTotals: Dictionary<TotalsDescriptor> = {};
+
   currentGuvTotals: TotalsDescriptor[] = [];
+
   selectedRefObjectId: number;
 
-
-  constructor(
-    private store: Store<State>,
-    private utils: UtilsService
-  ) {}
+  constructor(private store: Store<State>, private utils: UtilsService) {}
 
   ngOnInit() {
-    this.store.select(getGuvAccountTotals)
+    this.store
+      .select(getGuvAccountTotals)
       .pipe(
-        filter(x => !!x),
-        untilDestroyed(this)
+        filter((x) => !!x),
+        untilDestroyed(this),
       )
-      .subscribe(data => {
+      .subscribe((data) => {
+        this.utils.sortCategoryAccounts(Object.values(data));
         this.guvTotals = data;
         this.selectCurrentTotals();
       });
@@ -41,20 +40,21 @@ export class GuvComponent implements OnInit {
 
   private selectCurrentTotals() {
     this.currentGuvTotals = this.guvTotals[this.selectedRefObjectId]
-    ? [this.guvTotals[this.selectedRefObjectId]]
-    : this.currentGuvTotals;
+      ? [this.guvTotals[this.selectedRefObjectId]]
+      : this.currentGuvTotals;
   }
 
   handleSelectRefObject(refObjectId) {
     if (this.selectedRefObjectId !== refObjectId) {
       this.selectedRefObjectId = refObjectId;
-      this.store.dispatch(loadGuvAccounts({
-        refObjectId,
-        startDate: this.utils.dateToString(this.utils.startOfYear()),
-        endDate: null
-      }));
+      this.store.dispatch(
+        loadGuvAccounts({
+          refObjectId,
+          startDate: this.utils.dateToString(this.utils.startOfYear()),
+          endDate: null,
+        }),
+      );
       this.selectCurrentTotals();
     }
   }
-
 }

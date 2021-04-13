@@ -7,11 +7,11 @@
           <div class="row">
             <div class="col-sm-12">
               <do-accounts-select
-                [disabled]="isDisabled || formPositions.at(i).disabled"
+                formControlName="konto"
                 [formGroup]="position"
                 [isLoading]="isLoading"
                 [accounts]="_accounts"
-                fieldName="konto"
+                [groupAccountsByRefObjectType]="refObjectType"
                 label="{{'journalEntry.account' | translate}}*">
               </do-accounts-select>
             </div>
@@ -20,16 +20,15 @@
         <div class="col-sm-6">
           <div class="row">
             <div class="col-sm-3">
-              <mat-form-field class="full-width-field">
-                <mat-label>{{(isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.net') | translate}}*</mat-label>
-                <do-number-input
-                  formControlName="netto"
-                  [decimal]="true"
-                  (drop)="changeNetto($event.target.value, i)"
-                  (paste)="changeNetto($event.target.value, i)"
-                  (input)="changeNetto($event.target.value, i)">
-                </do-number-input>
-              </mat-form-field>
+              <do-number-input
+                class="full-width-field"
+                label="{{(isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.net') | translate}}*"
+                formControlName="netto"
+                [decimal]="true"
+                (drop)="changeNetto($event.target.value, i)"
+                (paste)="changeNetto($event.target.value, i)"
+                (input)="changeNetto($event.target.value, i)">
+              </do-number-input>
             </div>
             <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
               <mat-form-field class="full-width-field">
@@ -45,16 +44,15 @@
               </mat-form-field>
             </div>
             <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
-              <mat-form-field class="full-width-field no-wrap">
-                <mat-label translate>journalEntry.ustAmount</mat-label>
-                <do-number-input
-                  [decimal]="true"
-                  (drop)="changeUst($event.target.value, i)"
-                  (paste)="changeUst($event.target.value, i)"
-                  (input)="changeUst($event.target.value, i)"
-                  formControlName="ust"
-                ></do-number-input>
-              </mat-form-field>
+              <do-number-input
+                [decimal]="true"
+                label="{{'journalEntry.ustAmount' | translate}}*"
+                class="full-width-field no-wrap"
+                (drop)="changeUst($event.target.value, i)"
+                (paste)="changeUst($event.target.value, i)"
+                (input)="changeUst($event.target.value, i)"
+                formControlName="ust"
+              ></do-number-input>
             </div>
             <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
               <mat-form-field class="full-width-field">
@@ -169,7 +167,7 @@
     </div>
   </div>
 </div>
-<div class="row">
+<div class="row" *ngIf="!singleLine" >
   <div class="col-sm-6">
     <button [disabled]="isDisabled"
             (click)="addPosition()"

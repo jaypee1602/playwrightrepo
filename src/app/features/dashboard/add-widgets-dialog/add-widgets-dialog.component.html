@@ -3,7 +3,7 @@
 </h1>
 <div mat-dialog-content class="text-left">
   <ul class="widgets-list">
-    <li *ngFor="let widget of widgets">
+    <li *ngFor="let widget of localWidgets">
       <mat-checkbox [(ngModel)]="widget.selected">
         <div><strong>{{widget.name}}</strong></div>
         <i class="desc">{{widget.description}}</i>
@@ -22,7 +22,7 @@
     mat-raised-button
     mat-dialog-close
     [disabled]="checkWidgetSelection()"
-    (click)="selectWidgets()"
+    (click)="onSelectWidgets()"
     color="primary">
     <span translate>actions.save</span>
   </button>

@@ -10,8 +10,8 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
   placeholder={[Function String]}
   searchLengthLimit={[Function Number]}
   searchString=""
-  searchTextChange={[Function EventEmitter]}
-  selectedItemChange={[Function EventEmitter]}
+  searchTextChange={[Function EventEmitter_]}
+  selectedItemChange={[Function EventEmitter_]}
 >
   <div
     class="ng-star-inserted"
@@ -37,7 +37,8 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
               aria-invalid="false"
               aria-required="false"
               autocomplete="off"
-              class="type-ahead-input mat-autocomplete-trigger mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-untouched ng-pristine ng-valid"
+              class="type-ahead-input mat-autocomplete-trigger mat-input-element mat-form-field-autofill-control ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
+              data-placeholder="Enter at least 3 characters to see the list"
               id="mat-input-2"
               matinput=""
               ng-reflect-autocomplete="[object Object]"
@@ -45,7 +46,6 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
               ng-reflect-model=""
               ng-reflect-placeholder="Enter at least 3 characters to"
               ng-reflect-type="text"
-              placeholder="Enter at least 3 characters to see the list"
               role="combobox"
               type="text"
             />
@@ -66,6 +66,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
               style="width: 20px; height: 20px;"
             >
               <svg
+                aria-hidden="true"
                 focusable="false"
                 ng-reflect-ng-switch="true"
                 preserveAspectRatio="xMidYMid meet"
@@ -150,8 +151,8 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
   placeholder={[Function String]}
   searchLengthLimit={[Function Number]}
   searchString=""
-  searchTextChange={[Function EventEmitter]}
-  selectedItemChange={[Function EventEmitter]}
+  searchTextChange={[Function EventEmitter_]}
+  selectedItemChange={[Function EventEmitter_]}
 >
   <div
     class="ng-star-inserted"
@@ -177,7 +178,8 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
               aria-invalid="false"
               aria-required="false"
               autocomplete="off"
-              class="type-ahead-input mat-autocomplete-trigger mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-untouched ng-pristine ng-valid"
+              class="type-ahead-input mat-autocomplete-trigger mat-input-element mat-form-field-autofill-control ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
+              data-placeholder="test placeholder"
               id="mat-input-1"
               matinput=""
               ng-reflect-autocomplete="[object Object]"
@@ -185,7 +187,6 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
               ng-reflect-model=""
               ng-reflect-placeholder="test placeholder"
               ng-reflect-type="text"
-              placeholder="test placeholder"
               role="combobox"
               type="text"
             />

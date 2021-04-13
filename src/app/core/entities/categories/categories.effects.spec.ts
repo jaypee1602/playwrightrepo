@@ -1,13 +1,12 @@
 import { TranslateModule } from '@ngx-translate/core';
-import {TestBed} from '@angular/core/testing';
-import {provideMockActions} from '@ngrx/effects/testing';
-import {cold, hot} from 'jest-marbles';
-import {Observable} from 'rxjs';
-import {CategoriesEffects} from './categories.effects';
-import {ApiService} from '@app/core/services';
-import {CategoriesLoad, CategoriesLoadSuccess, CategoriesLoadFail} from '@app/core/entities/categories';
-import {Category, generateMockCategories} from '@app/core/models/category.model';
-
+import { TestBed } from '@angular/core/testing';
+import { provideMockActions } from '@ngrx/effects/testing';
+import { cold, hot } from 'jest-marbles';
+import { Observable } from 'rxjs';
+import { ApiService } from '@app/core/services';
+import { CategoriesLoad, CategoriesLoadSuccess, CategoriesLoadFail } from '@app/core/entities/categories';
+import { Category, generateMockCategories } from '@app/core/models';
+import { CategoriesEffects } from './categories.effects';
 
 describe('CategoriesEffects', () => {
   let apiService: ApiService;
@@ -23,29 +22,27 @@ describe('CategoriesEffects', () => {
         {
           provide: ApiService,
           useValue: {
-            getCategories: jest.fn()
-          }
+            getCategories: jest.fn(),
+          },
         },
-        provideMockActions(() => actions$)
+        provideMockActions(() => actions$),
       ],
-      imports: [
-        TranslateModule.forRoot()
-      ]
+      imports: [TranslateModule.forRoot()],
     });
 
-    apiService = TestBed.get(ApiService);
-    effects = TestBed.get(CategoriesEffects);
+    apiService = TestBed.inject(ApiService);
+    effects = TestBed.inject(CategoriesEffects);
   });
 
   describe('CategoriesLoad', () => {
     it('should return an CategoriesLoadSuccess action, with the categories, on success', () => {
       const categories: Category[] = generateMockCategories();
       const action = CategoriesLoad();
-      const outcome = CategoriesLoadSuccess({categories});
+      const outcome = CategoriesLoadSuccess({ categories });
 
-      actions$ = hot('-a', {a: action});
-      const response = cold('-a|', {a: categories});
-      const expected = cold('--b', {b: outcome});
+      actions$ = hot('-a', { a: action });
+      const response = cold('-a|', { a: categories });
+      const expected = cold('--b', { b: outcome });
       apiService.getCategories = jest.fn(() => response);
 
       expect(effects.loadCategories$).toBeObservable(expected);
@@ -53,11 +50,11 @@ describe('CategoriesEffects', () => {
 
     it('should return an CategoriesLoadFail action, with an error, on failure', () => {
       const action = CategoriesLoad();
-      const outcome = CategoriesLoadFail({error});
+      const outcome = CategoriesLoadFail({ error });
 
-      actions$ = hot('-a', {a: action});
+      actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--(b|)', {b: outcome});
+      const expected = cold('--(b|)', { b: outcome });
       apiService.getCategories = jest.fn(() => response);
 
       expect(effects.loadCategories$).toBeObservable(expected);

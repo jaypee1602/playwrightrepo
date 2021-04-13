@@ -5,11 +5,11 @@ import Debounce from 'debounce-decorator';
 @Component({
   selector: 'do-generic-type-ahead-select',
   templateUrl: './type-ahead-select.component.html',
-  styleUrls: ['./type-ahead-select.component.scss']
+  styleUrls: ['./type-ahead-select.component.scss'],
 })
 export class GenericTypeAheadSelectComponent<T> {
-
   _items: T[] = [];
+
   _formGroup: FormGroup;
 
   @Input() set items(items: T[]) {
@@ -19,47 +19,56 @@ export class GenericTypeAheadSelectComponent<T> {
   searchString: string | T = '';
 
   @Input() displayFn: (item: T) => string;
+
   @Input() fieldName = 'item';
+
   @Input() searchLengthLimit = 2;
+
   @Input() isLoading: boolean;
+
   @Input() label: string;
-  @Input() options: {name: string, isNumber: boolean}[];
+
+  @Input() options: { name: string; isNumber: boolean }[];
+
   @Input() placeholder = 'Enter at least 3 characters to see the list';
+
   @Input() disabled: boolean;
+
   @Input() set selectedItem(selectedItem: T) {
     if (selectedItem) {
       // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
-      setTimeout(() => this.searchString = selectedItem, 10);
+      setTimeout(() => {
+        this.searchString = selectedItem;
+      }, 10);
     }
   }
+
   get selectedItem() {
     return this._formGroup.controls[this.fieldName].value;
   }
+
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
       this._formGroup = formGroup;
-      this._formGroup.valueChanges
-        .subscribe(value => {
-          const fieldValue = value[this.fieldName];
+      this._formGroup.valueChanges.subscribe((value) => {
+        const fieldValue = value[this.fieldName];
 
-          if (!fieldValue) {
-            this.searchString = '';
-          } else {
-            this.searchString = fieldValue;
-          }
+        if (!fieldValue) {
+          this.searchString = '';
+        } else {
+          this.searchString = fieldValue;
+        }
       });
     }
   }
 
   @Output() selectedItemChange = new EventEmitter<T>();
+
   @Output() searchTextChange = new EventEmitter<string>();
 
-
-  constructor(
-    private fb: FormBuilder
-  ) {
+  constructor(private fb: FormBuilder) {
     this._formGroup = this.fb.group({
-      [this.fieldName]: null
+      [this.fieldName]: null,
     });
   }
 

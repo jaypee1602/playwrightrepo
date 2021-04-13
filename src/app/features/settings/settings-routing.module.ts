@@ -1,13 +1,13 @@
-import {NgModule} from '@angular/core';
-import {Routes, RouterModule} from '@angular/router';
-import {AdminGuard} from '@app/core/guards';
-import {routesList} from '@app/constants';
-import {RefObjectsComponent} from './refObjects/refObjects.components';
-import {PartnersComponent} from './partners/partners.component';
-import {PaymentsComponent} from './payments/payments.component';
-import {UsersRightsComponent} from './users-rights/users-rights.component';
-import {UsersComponent} from './users/users.component';
-import {CostCentersComponent} from './cost-centers/cost-centers.component';
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+import { AdminGuard } from '@app/core/guards';
+import { routesList } from '@app/constants';
+import { RefObjectsComponent } from './refObjects/refObjects.components';
+import { PartnersComponent } from './partners/partners.component';
+import { PaymentsComponent } from './payments/payments.component';
+import { UsersRightsComponent } from './users-rights/users-rights.component';
+import { UsersComponent } from './users/users.component';
+import { CostCentersComponent } from './cost-centers/cost-centers.component';
 
 const routes: Routes = [
   {
@@ -16,36 +16,35 @@ const routes: Routes = [
     children: [
       {
         path: routesList.refObjects,
-        component: RefObjectsComponent
+        component: RefObjectsComponent,
       },
       {
         path: routesList.partners,
-        component: PartnersComponent
+        component: PartnersComponent,
       },
       {
         path: routesList.costCenters,
-        component: CostCentersComponent
+        component: CostCentersComponent,
       },
       {
         path: routesList.payments,
-        component: PaymentsComponent
+        component: PaymentsComponent,
       },
       {
         path: routesList.users,
-        component: UsersComponent
+        component: UsersComponent,
       },
       {
         canActivate: [AdminGuard],
         path: routesList.usersRights,
-        component: UsersRightsComponent
-      }
-    ]
-  }
+        component: UsersRightsComponent,
+      },
+    ],
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class SettingsRoutingModule {
-}
+export class SettingsRoutingModule {}

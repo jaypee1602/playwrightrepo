@@ -1,6 +1,6 @@
-import {Action, createReducer, on} from '@ngrx/store';
+import { Action, createReducer, on } from '@ngrx/store';
+import { CashBookTransaction, Payment } from '@app/core/models';
 import * as actions from './bank-accounting.actions';
-import {CashBookTransaction, Payment} from '@app/core/models';
 
 export interface BankAccountingState {
   cashBookTransactions: CashBookTransaction[];
@@ -15,28 +15,44 @@ export const initialState: BankAccountingState = {
   isLoadingTransactions: false,
   isLoadingPayments: false,
   paymentsList: [],
-  isLoadingBankData: false
+  isLoadingBankData: false,
 };
 
 const bankAccountingReducer = createReducer(
   initialState,
-  on(actions.getPayments, state => ({...state, isLoadingPayments: true})),
-  on(actions.getPaymentsSuccess, (state, {payments}) => ({...state, paymentsList: payments, isLoadingPayments: false})),
-  on(actions.getPaymentsFail, state => ({...state, isLoadingPayments: false})),
-  on(actions.createTransactionSuccess, (state, {cashBookTransactions}) => ({
+  on(actions.getPayments, (state) => ({ ...state, isLoadingPayments: true })),
+  on(actions.getPaymentsSuccess, (state, { payments }) => ({
+    ...state,
+    paymentsList: payments,
+    isLoadingPayments: false,
+  })),
+  on(actions.getPaymentsFail, (state) => ({
+    ...state,
+    isLoadingPayments: false,
+  })),
+  on(actions.createTransactionSuccess, (state, { cashBookTransactions }) => ({
     ...state,
     cashBookTransactions: state.cashBookTransactions.concat(cashBookTransactions),
-    isLoadingTransactions: false
+    isLoadingTransactions: false,
   })),
-  on(actions.loadCashBookTransactions, state => ({...state, isLoadingTransactions: true})),
-  on(actions.loadCashBookTransactionsSuccess, (state, {cashBookTransactions}) => ({
+  on(actions.loadCashBookTransactions, (state) => ({
+    ...state,
+    isLoadingTransactions: true,
+  })),
+  on(actions.loadCashBookTransactionsSuccess, (state, { cashBookTransactions }) => ({
     ...state,
     cashBookTransactions,
-    isLoadingTransactions: false
+    isLoadingTransactions: false,
   })),
-  on(actions.loadCashBookTransactionsFail, state => ({...state, isLoadingTransactions: false})),
-  on(actions.loadBankData, state => ({ ...state, isLoadingBankData: true })),
-  on(actions.loadBankDataSuccess, actions.loadBankDataFail, state => ({ ...state, isLoadingBankData: false })),
+  on(actions.loadCashBookTransactionsFail, (state) => ({
+    ...state,
+    isLoadingTransactions: false,
+  })),
+  on(actions.loadBankData, (state) => ({ ...state, isLoadingBankData: true })),
+  on(actions.loadBankDataSuccess, actions.loadBankDataFail, (state) => ({
+    ...state,
+    isLoadingBankData: false,
+  })),
 );
 
 export function reducer(state: BankAccountingState, action: Action) {

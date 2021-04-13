@@ -2,6 +2,7 @@
 
 exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
 <do-info-unit-form
+  changeRef={[Function ViewRef_]}
   confirmDialogService={[Function ConfirmDialogService]}
   cost1="null"
   cost2="null"
@@ -23,24 +24,23 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   infoUnitPermissionsService={[Function InfoUnitPermissionsService]}
   infoUnitService={[Function InfoUnitService]}
   isBookingIds="false"
-  isChanged={[Function EventEmitter]}
+  isChanged={[Function EventEmitter_]}
   isDetailsPanelDisabled="false"
   isFilledFromOCR="false"
+  isImportantDocument="false"
   isInScheduledPaymentMode="false"
   isJournalEntries="false"
   isMultipleForm="false"
   isPaid="false"
   isPartnerNameExist="false"
-  isRefObjectTypePerson="false"
-  onChangePartnerName={[Function EventEmitter]}
-  onSelectRefObject={[Function EventEmitter]}
   partnerPanelState="false"
   partnerType={[Function Object]}
   preRegistrationPanelState="false"
   preRegistrationProceedBtn="undefined"
   previousFormsValueByForm={[Function Array]}
   processingUsers={[Function Array]}
-  refObjectService={[Function RefObjectService]}
+  selectRefObject={[Function EventEmitter_]}
+  status={[Function Object]}
   statusChange300="null"
   statusChange400="null"
   userService={[Function UserService]}

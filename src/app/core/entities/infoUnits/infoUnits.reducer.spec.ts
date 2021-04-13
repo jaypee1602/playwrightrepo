@@ -1,16 +1,15 @@
-import {InfoUnitsReducer, initialState} from './infoUnits.reducer';
-import {InfoUnitsActions} from './infoUnits.actions';
-import {InformationUnit, generateMockInfoUnits, generateMockInfoUnit} from '@app/core/models/informationUnit.model';
+import { InformationUnit, generateMockInfoUnits, generateMockInfoUnit } from '@app/core/models';
+import { InfoUnitsReducer, initialState } from './infoUnits.reducer';
+import { InfoUnitsActions } from './infoUnits.actions';
 
 describe('RefObject Reducer', () => {
-
   const infoUnits: InformationUnit[] = generateMockInfoUnits();
   const infoUnit: InformationUnit = generateMockInfoUnit();
   const updatedInfoUnit: InformationUnit = {
     ...infoUnit,
-    description: 'description'
+    description: 'description',
   };
-  const id = infoUnit.id;
+  const { id } = infoUnit;
 
   describe('unknown action', () => {
     it('should return the previous state', () => {
@@ -24,7 +23,7 @@ describe('RefObject Reducer', () => {
 
   describe('[InformationUnits API] Loaded Successfully', () => {
     it('should load InfoUnits to state', () => {
-      const action = InfoUnitsActions.loadInfoUnitsSuccess({infoUnits});
+      const action = InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits });
       const result = InfoUnitsReducer(initialState, action);
 
       expect(result).toEqual({
@@ -32,26 +31,29 @@ describe('RefObject Reducer', () => {
         entities: infoUnits.reduce(
           (entityMap, item) => ({
             ...entityMap,
-            [item.id]: item
+            [item.id]: item,
           }),
-          {}
+          {},
         ),
-        ids: infoUnits.map(item => item.id)
+        ids: infoUnits.map((item) => item.id),
       });
     });
   });
 
   describe('[InformationUnits Entity] Delete', () => {
     it('should remove InfoUnit from state', () => {
-      const action = InfoUnitsActions.InfoUnitDelete({id});
+      const action = InfoUnitsActions.InfoUnitDelete({ id });
 
-      const state = InfoUnitsReducer(initialState, InfoUnitsActions.loadInfoUnitsSuccess({infoUnits: [infoUnit]}));
+      const state = InfoUnitsReducer(
+        initialState,
+        InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits: [infoUnit] }),
+      );
       expect(state).toEqual({
         ...initialState,
         entities: {
-          [infoUnit.id]: infoUnit
+          [infoUnit.id]: infoUnit,
         },
-        ids: [infoUnit.id]
+        ids: [infoUnit.id],
       });
 
       const result = InfoUnitsReducer(state, action);
@@ -59,22 +61,25 @@ describe('RefObject Reducer', () => {
         ...initialState,
         entities: {},
         ids: [],
-        isBumped: false
+        isBumped: false,
       });
     });
   });
 
   describe('[InformationUnits Entity] Status Bumped', () => {
     it('should toggle isBumped in state', () => {
-      const action = InfoUnitsActions.InfoUnitStatusBumped({infoUnit});
+      const action = InfoUnitsActions.InfoUnitStatusBumped({ infoUnit });
 
-      const state = InfoUnitsReducer(initialState, InfoUnitsActions.loadInfoUnitsSuccess({infoUnits: [infoUnit]}));
+      const state = InfoUnitsReducer(
+        initialState,
+        InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits: [infoUnit] }),
+      );
       expect(state).toEqual({
         ...initialState,
         entities: {
-          [infoUnit.id]: infoUnit
+          [infoUnit.id]: infoUnit,
         },
-        ids: [infoUnit.id]
+        ids: [infoUnit.id],
       });
 
       const result = InfoUnitsReducer(state, action);
@@ -82,22 +87,27 @@ describe('RefObject Reducer', () => {
         ...initialState,
         entities: {},
         ids: [],
-        isBumped: true
+        isBumped: true,
       });
     });
   });
 
-  describe('[InformationUnits Entity] Update', () => {
+  describe('[InformationUnits Entity] InfoUnit Update Success', () => {
     it('should update infoUnit in state', () => {
-      const action = InfoUnitsActions.InfoUnitUpdate({infoUnit: updatedInfoUnit});
+      const action = InfoUnitsActions.InfoUnitUpdateSuccess({
+        infoUnit: updatedInfoUnit,
+      });
 
-      const state = InfoUnitsReducer(initialState, InfoUnitsActions.loadInfoUnitsSuccess({infoUnits: [infoUnit]}));
+      const state = InfoUnitsReducer(
+        initialState,
+        InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits: [infoUnit] }),
+      );
       expect(state).toEqual({
         ...initialState,
         entities: {
-          [infoUnit.id]: infoUnit
+          [infoUnit.id]: infoUnit,
         },
-        ids: [infoUnit.id]
+        ids: [infoUnit.id],
       });
 
       const result = InfoUnitsReducer(state, action);
@@ -105,10 +115,10 @@ describe('RefObject Reducer', () => {
         ...state,
         entities: {
           ...state.entities,
-          [updatedInfoUnit.id]: updatedInfoUnit
+          [updatedInfoUnit.id]: updatedInfoUnit,
         },
         ids: [...state.ids],
-        isBumped: false
+        isBumped: false,
       });
     });
   });

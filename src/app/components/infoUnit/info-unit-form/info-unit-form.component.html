@@ -11,14 +11,18 @@
     [expanded]="preRegistrationPanelState || isMultipleForm"
     (opened)="preRegistrationPanelState = true"
     (closed)="preRegistrationPanelState = false">
-    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="*" expandedHeight="40px">
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="66px" expandedHeight="40px">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title>
             <h5 translate>infoUnit.preRegistration</h5>
           </mat-panel-title>
           <div class="summary">
-            <div *ngIf="formGroup100.get('refObjectId').value" class="summary-item" matTooltip="{{'basicEntities.referenceObject' | translate}}">
+            <div
+              *ngIf="formGroup100.get('refObjectId').value"
+              class="summary-item"
+              matTooltip="{{'basicEntities.referenceObject' | translate}}"
+            >
               <mat-icon>account_tree</mat-icon>{{formGroup100.get('refObjectId').value | refObjectName | async}}
             </div>
             <div *ngIf="cost1?.name" class="summary-item" matTooltip="{{'journalEntry.cost1' | translate}}">
@@ -30,7 +34,7 @@
             <div *ngIf="formGroup100.get('category').value" class="summary-item" matTooltip="{{'basicEntities.category' | translate}}">
               <mat-icon>category</mat-icon>{{formGroup100.get('category').value | categoryName}}
             </div>
-            <div class="summary-item" matTooltip="{{'labels.Paid' | translate}}">
+            <div *ngIf="!isImportantDocument"  class="summary-item" matTooltip="{{'labels.Paid' | translate}}">
               <mat-icon>money</mat-icon>{{formGroup100.get('paid').value ? ('labels.paidSummary' | translate) : ('labels.notPaid' | translate)}}
             </div>
           </div>
@@ -39,15 +43,16 @@
         <div *ngIf="!isMultipleForm" class="buttons-holder">
           <button
             #preRegistrationProceedBtn
-            *ngIf="_infoUnit.status < 100"
-            [disabled]="checkValidation(formGroup100)"
-            mat-raised-button (click)="proceed(100)" color="primary">
+            *ngIf="_infoUnit.status < status.PRE_ASCERTAINED"
+            [disabled]="checkValidation(formGroup100) || isUpdating"
+            mat-raised-button (click)="proceed()" color="primary">
               <span translate>actions.continue</span>
           </button>
 
           <button
-            *ngIf="_infoUnit.status >= 100 && form100IsChanged && !checkValidation(formGroup100)"
-            mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
+            *ngIf="_infoUnit.status >= status.PRE_ASCERTAINED && form100IsChanged && !checkValidation(formGroup100)"
+            [disabled]="isUpdating"
+            mat-raised-button (click)="proceed()" color="primary">
               <span translate>actions.save</span>
           </button>
         </div>
@@ -57,15 +62,16 @@
     <do-pre-registration-form
       [status]="_infoUnit.status"
       [formGroup]="formGroup100"
+      [isImportantDocument]="isImportantDocument"
       [costCenters1]="costCenters1"
       [costCenters2]="costCenters2"
       [paymentAccountObj]="paymentAccountObj"
-      (onChangeCost1)="onChangeCost1($event)"
-      (onChangeCost2)="onChangeCost2($event)"
-      (onSelectRefObject)="selectRefObject($event)"
-      (onChangeCategory)="onChangeCategory($event)"
-      (onSelectPaymentMethod)="selectPaymentMethod($event)"
-      (onFocusOut)="onFocusOutPreRegistration()">
+      (cost1Change)="onChangeCost1($event)"
+      (cost2Change)="onChangeCost2($event)"
+      (selectRefObject)="onSelectRefObject($event)"
+      (categoryChange)="onChangeCategory($event)"
+      (selectPaymentMethod)="selectPaymentMethod($event)"
+      (focusOut)="onFocusOutPreRegistration()">
     </do-pre-registration-form>
   </mat-expansion-panel>
 
@@ -73,7 +79,8 @@
     [expanded]="partnerPanelState || isMultipleForm"
     (opened)="partnerPanelState = true"
     (closed)="partnerPanelState = false">
-    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="*" expandedHeight="40px">
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()"
+                                [collapsedHeight]="formPartner.controls.company.value ? '66px': '48px'" expandedHeight="40px">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title (click)="$event.stopPropagation()" class="const-title-height">
@@ -81,8 +88,9 @@
             <do-partners-select-container
               class="partner-select"
               [selectedId]="formGroup150.controls.partnerId.value"
+              [isEmptyValue]="isImportantDocument"
               [partnerType]="isDebtor(formGroup100.controls.category.value) ? partnerType.debtor : partnerType.creditor"
-              (onSelect)="setPartner($event)"
+              (selectPartner)="setPartner($event)"
               [formGroup]="formGroup150">
             </do-partners-select-container>
             <div class="collapse-buttons">
@@ -103,7 +111,7 @@
               <button
                 *ngIf="!formGroup100.controls.category.value"
                 mat-icon-button
-                (click)="highlightRequiredFields()"
+                (click)="highlightRequiredPartnerFormFields()"
                 matTooltip="{{'actions.addNew' | translate}}">
                 <mat-icon>add</mat-icon>
               </button>
@@ -126,15 +134,16 @@
         </div>
         <div *ngIf="!isMultipleForm" class="buttons-holder">
           <button
-            *ngIf="_infoUnit.status < 150"
-            mat-raised-button (click)="proceed(150)" color="primary"
-            [disabled]="checkValidation(formGroup150)">
+            *ngIf="_infoUnit.status < status.PRE_ASCERTAINED_HAS_PARTNER"
+            [disabled]="checkValidation(formGroup150) || isUpdating"
+            mat-raised-button (click)="proceed()" color="primary">
               <span translate>actions.continue</span>
           </button>
 
           <button
-            *ngIf="_infoUnit.status >= 150 && form150IsChanged && !checkValidation(formGroup150)"
-            mat-raised-button (click)="proceed(_infoUnit.status)" color="primary">
+            *ngIf="_infoUnit.status >= status.PRE_ASCERTAINED_HAS_PARTNER && form150IsChanged && !checkValidation(formGroup150)"
+            [disabled]="isUpdating"
+            mat-raised-button (click)="proceed()" color="primary">
               <span translate>actions.save</span>
           </button>
         </div>
@@ -142,35 +151,53 @@
     </mat-expansion-panel-header>
     <do-partner-fields-container
       [formGroup]="formPartner"
-      (onChangeName)="changePartnerName($event)">
+      (isNameExistChange)="isPartnerNameExistChange($event)">
     </do-partner-fields-container>
   </mat-expansion-panel>
 
   <mat-expansion-panel
-    *ngIf="hasAscertainmentRights && !isMultipleForm"
+    *ngIf="hasAscertainmentRights && !isMultipleForm &&!isImportantDocument"
     [expanded]="detailsRegistrationPanelState"
     (opened)="detailsRegistrationPanelState = true"
     (closed)="detailsRegistrationPanelState = false">
-    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="*" expandedHeight="40px">
+<!--    TODO: rewrite collapsedHeight calculation to get rid of console ExpressionChangedAfterItHasBeenCheckedError error-->
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()"
+                                [collapsedHeight]="summary.clientHeight && (summary.clientHeight + 44 + 'px')" expandedHeight="40px">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title>
             <h5 translate>infoUnit.detailsRecording</h5>
           </mat-panel-title>
-          <div class="summary">
-            <div *ngIf="formAccounting.get('documentDate').value" class="summary-item" matTooltip="{{'journalEntry.documentDate' | translate}}">
+          <div class="summary" #summary>
+            <div
+              *ngIf="formAccounting.get('documentDate').value"
+              class="summary-item"
+              matTooltip="{{'journalEntry.documentDate' | translate}}"
+            >
               <mat-icon>today</mat-icon>{{formAccounting.get('documentDate').value | date}}
             </div>
-            <div *ngIf="formAccounting.get('serviceDateStart').value" class="summary-item" matTooltip="{{'journalEntry.serviceDateStart' | translate}}">
+            <div
+              *ngIf="formAccounting.get('serviceDateStart').value"
+              class="summary-item"
+              matTooltip="{{'journalEntry.serviceDateStart' | translate}}"
+            >
               <mat-icon>date_range</mat-icon>{{formAccounting.get('serviceDateStart').value | date}}
               <ng-container *ngIf="formAccounting.get('serviceDateEnd').value">
                 &mdash; {{formAccounting.get('serviceDateEnd').value | date}}
               </ng-container>
             </div>
-            <div *ngIf="formGroupDetailsDates.get('invoiceNumber')?.value" class="summary-item" matTooltip="{{'journalEntry.invoiceNumber' | translate}}">
+            <div
+              *ngIf="formGroupDetailsDates.get('invoiceNumber')?.value"
+              class="summary-item"
+              matTooltip="{{'journalEntry.invoiceNumber' | translate}}"
+            >
               <mat-icon>looks_one</mat-icon>{{formGroupDetailsDates.get('invoiceNumber').value}}
             </div>
-            <div *ngIf="formContract?.get('contractNumber')?.value" class="summary-item" matTooltip="{{'infoUnit.contractNumber' | translate}}">
+            <div
+              *ngIf="formContract?.get('contractNumber')?.value"
+              class="summary-item"
+              matTooltip="{{'infoUnit.contractNumber' | translate}}"
+            >
               <mat-icon>looks_one</mat-icon>{{formContract.get('contractNumber').value}}
             </div>
             <div *ngIf="!!formPositions.controls[0].get('konto').value" class="summary-item wide" matTooltip="Positions">
@@ -178,9 +205,9 @@
               <div [formGroup]="formGroup200" class="positions-holder">
                 <div formArrayName="positions" *ngFor="let position of formPositions.controls; let i = index;">
                   <div [formGroupName]="i" class="position-item">
-                    <div *ngIf="position.controls.kontoName.value">
+                    <div *ngIf="position.controls.konto.value">
                       <span class="fake-label"><span translate>journalEntry.account</span></span>
-                      - {{position.controls.kontoName.value}} / {{position.controls.konto.value}}
+                      - {{position.controls.konto.value | accountName}} / {{position.controls.konto.value}}
                     </div>
                     <div *ngIf="position.controls.netto.value">
                       <span class="fake-label"><span translate>journalEntry.net</span> - </span>
@@ -202,46 +229,41 @@
                 </div>
               </div>
             </div>
-            <div *ngIf="_infoUnit.scheduledPayments && _infoUnit.scheduledPayments.length" class="summary-item" matTooltip="{{'infoUnit.scheduledPayment' | translate}}">
-                <mat-icon>access_alarm</mat-icon>
-                <do-schedule-grid
-                  viewMode="next-schedule"
-                  [scheduleItemsArray]="_infoUnit.scheduledPayments"
-                ></do-schedule-grid>
+            <div
+              *ngIf="_infoUnit.scheduledPayments && _infoUnit.scheduledPayments.length"
+              class="summary-item"
+              matTooltip="{{'infoUnit.scheduledPayment' | translate}}"
+            >
+              <do-schedule-grid
+                viewMode="next-schedule"
+                [scheduleItemsArray]="_infoUnit.scheduledPayments">
+              </do-schedule-grid>
             </div>
           </div>
         </div>
         <div class="buttons-holder">
           <button
             #detailsRegistrationProceedBtn
-            *ngIf="_infoUnit.status < 200"
+            *ngIf="_infoUnit.status < status.ASCERTAINED"
             mat-raised-button
-            (click)="proceed(200)"
+            (click)="proceed()"
             color="primary"
-            [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200) || !form200IsChanged || formGroupDetailsDates.invalid"
+            [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200) || !form200IsChanged || formGroupDetailsDates.invalid || isUpdating"
           >
               <span translate>actions.continue</span>
           </button>
 
           <button
-            *ngIf="_infoUnit.status >= 200
+            *ngIf="_infoUnit.status >= status.ASCERTAINED
               && ((formDetailsDatesIsChanged && !formGroupDetailsDates.invalid)
               || (form200IsChanged && !checkValidation(formGroup200)))"
+            [disabled]="isUpdating"
             mat-raised-button
-            (click)="proceed(_infoUnit.status)"
-            color="primary"
-          >
+            (click)="proceed()"
+            color="primary">
               <span translate>actions.save</span>
           </button>
         </div>
-
-<!--        <button-->
-<!--          #detailsRegistrationProceedBtn-->
-<!--          *ngIf="!isMultipleForm"-->
-<!--          mat-raised-button (click)="proceed(200)" color="primary"-->
-<!--          [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200)">-->
-<!--                        <span translate>actions.continue</span>-->
-<!--        </button>-->
       </div>
     </mat-expansion-panel-header>
 
@@ -249,8 +271,32 @@
       class="grid-sm"
       [formGroup]="formGroupDetailsDates"
       [disabled]="isDetailsPanelDisabled"
-      (onFocusOut)="onFocusOutDetailsRegistration()">
+      (focusOut)="onFocusOutDetailsRegistration()">
     </do-details-registration-dates>
+
+    <ng-container *ngIf="!isInScheduledPaymentMode">
+      <do-details-registration-form
+        class="grid-sm"
+        [formGroup]="formGroup200"
+        [costCenters1]="costCenters1"
+        [costCenters2]="costCenters2"
+        [defaultCost1]="cost1"
+        [defaultCost2]="cost2"
+        (deleteJournalEntry)="onDeleteJournalEntry($event)"
+        [accounts]="accounts"
+        [taxAccounts]="taxAccounts"
+        [isLoading]="isLoading"
+        [selectedRefObjectId]="selectedRefObjectId"
+        [disabled]="isDetailsPanelDisabled || formGroupDetailsDates.invalid"
+        [accountingData]="accountingData"
+        (totalAmountChange)="getTotalAmount($event)"
+        (focusOut)="onFocusOutDetailsRegistration()">
+      </do-details-registration-form>
+
+      <h6 *ngIf="isFilledFromOCR">
+        Warning! Entry Values was pre-field by uploaded documents OCR
+      </h6>
+    </ng-container>
 
     <do-payment-scheduler-form
       (scheduledModeToggled)="isInScheduledPaymentMode = $event"
@@ -259,7 +305,7 @@
       [costCenters2]="costCenters2"
       [defaultCost1]="cost1"
       [defaultCost2]="cost2"
-      [isRefObjectTypePerson]="isRefObjectTypePerson"
+      [selectedRefObjectId]="selectedRefObjectId"
       [partner]="formGroup150.controls.partner.value"
       [scheduled]="isInScheduledPaymentMode"
       [disabled]="isDetailsPanelDisabled || formGroupDetailsDates.invalid"
@@ -271,45 +317,39 @@
       [scheduledArray]="_infoUnit.scheduledPayments"
     ></do-payment-scheduler-form>
 
-    <ng-container *ngIf="!isInScheduledPaymentMode">
-      <do-details-registration-form
-        class="grid-sm"
-        [formGroup]="formGroup200"
-        [costCenters1]="costCenters1"
-        [costCenters2]="costCenters2"
-        [defaultCost1]="cost1"
-        [defaultCost2]="cost2"
-        (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
-        [accounts]="accounts"
-        [taxAccounts]="taxAccounts"
-        [isLoading]="isLoading"
-        [isRefObjectTypePerson]="isRefObjectTypePerson"
-        [disabled]="isDetailsPanelDisabled || formGroupDetailsDates.invalid"
-        [accountingData]="accountingData"
-        (onChangeTotalAmount)="getTotalAmount($event)"
-        (onFocusOut)="onFocusOutDetailsRegistration()">
-      </do-details-registration-form>
-      <h6 *ngIf="isFilledFromOCR" >
-        Warning! Entry Values was pre-field by uploaded documents OCR
-      </h6>
-      <div class="proceed-buttons" *ngIf="hasValidateRights">
-        <div class="status-changes" *ngIf="_infoUnit.status >= 300">
-          <ng-container *ngIf="statusChange300?.created">
-            <span translate>infoUnit.registrationCheckedBy</span>: <strong>{{[statusChange300?.executingUserId] | usersNames}}</strong> | {{statusChange300?.created | date:'dd.MM.yyyy HH:mm'}}
-            <br>
-          </ng-container>
-          <ng-container *ngIf="_infoUnit.status >= 400 && statusChange400?.created">
-            <span translate>infoUnit.performanceConfirmedBy</span>: <strong>{{[statusChange400?.executingUserId] | usersNames}}</strong> | {{statusChange400?.created | date:'dd.MM.yyyy HH:mm'}}
-          </ng-container>
-        </div>
-        <button mat-raised-button *ngIf="_infoUnit.status < 300" (click)="proceed(300)" color="primary" [disabled]="_infoUnit.status < 200">
-          <span translate>infoUnit.registrationChecked</span>
-        </button>
-        <button mat-raised-button *ngIf="_infoUnit.status < 400" (click)="proceed(400)" color="primary" [disabled]="_infoUnit.status < 200">
-          <span translate>infoUnit.performanceConfirmation</span>
-        </button>
+    <div class="proceed-buttons" *ngIf="hasValidateRights">
+      <div class="status-changes" *ngIf="_infoUnit.status >= status.ASCERTAINMENT_VALIDATED">
+        <ng-container *ngIf="statusChange300?.created">
+          <span translate>infoUnit.registrationCheckedBy</span>: <strong>
+            {{[statusChange300?.executingUserId] | usersNames}}
+          </strong> | {{statusChange300?.created | date:'dd.MM.yyyy HH:mm'}}
+          <br>
+        </ng-container>
+        <ng-container *ngIf="_infoUnit.status >= status.SERVICE_VALIDATED && statusChange400?.created">
+          <span translate>infoUnit.performanceConfirmedBy</span>: <strong>
+            {{[statusChange400?.executingUserId] | usersNames}}
+          </strong> | {{statusChange400?.created | date:'dd.MM.yyyy HH:mm'}}
+        </ng-container>
       </div>
-    </ng-container>
+      <button mat-raised-button
+        *ngIf="!isInScheduledPaymentMode"
+        color="primary"
+        (click)="isInScheduledPaymentMode = true">
+        <mat-label translate>views.scheduledPayments.addSchedule</mat-label>
+      </button>
+      <button mat-raised-button
+              *ngIf="_infoUnit.status < status.ASCERTAINMENT_VALIDATED"
+              (click)="proceed(status.ASCERTAINMENT_VALIDATED)"
+              color="primary"[disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
+        <span translate>infoUnit.registrationChecked</span>
+      </button>
+      <button mat-raised-button
+              *ngIf="_infoUnit.status < status.SERVICE_VALIDATED"
+              (click)="proceed(status.SERVICE_VALIDATED)"
+              color="primary" [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
+        <span translate>infoUnit.performanceConfirmation</span>
+      </button>
+    </div>
   </mat-expansion-panel>
 
   <mat-expansion-panel *ngIf="hasPayRights && !isMultipleForm" [hideToggle]="true" class="panel-no-toggle">
@@ -317,20 +357,29 @@
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5 translate>infoUnit.bankData</h5>
         <div class="panel-info">
-          <div>
-            <span translate>journalEntry.amount</span>: {{totalAmount | customcurrency: formAccounting.controls.currency.value}}
+          <ng-container *ngIf="!isImportantDocument">
+            <div>
+              <span translate>journalEntry.amount</span>: {{totalAmount | customcurrency: formAccounting.controls.currency.value}}
+            </div>
+            <div *ngIf="!isPaid"><span translate>views.partner.iban</span>: {{formPartner.controls.preferredIban.value}}</div>
+            <div *ngIf="isPaid"><span translate>infoUnit.paymentAccount</span>: {{paymentAccountObj | paymentAccountName | async}}</div>
+          </ng-container>
           </div>
-          <div *ngIf="!isPaid"><span translate>views.partner.iban</span>: {{formPartner.controls.preferredIban.value}}</div>
-          <div *ngIf="isPaid"><span translate>infoUnit.paymentAccount</span>: {{paymentAccountObj | paymentAccountName | async}}</div>
-        </div>
         <button
-          *ngIf="hasApprovePaymentsRights"
+          *ngIf="hasApprovePaymentsRights && !isImportantDocument"
           mat-raised-button
           color="primary"
-          (click)="proceed(500)"
-          [disabled]="_infoUnit.status < 200"
-        >
+          (click)="proceed(status.PAYMENT_APPROVED)"
+          [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
           <span translate>actions.share</span>
+        </button>
+        <button
+          *ngIf="isImportantDocument"
+          mat-raised-button
+          color="primary"
+          (click)="hideInfoUnit()"
+          [disabled]="_infoUnit.status < status.PRE_ASCERTAINED || isUpdating">
+          <span translate>actions.save</span>
         </button>
       </mat-panel-title>
     </mat-expansion-panel-header>

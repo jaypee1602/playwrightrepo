@@ -1,25 +1,22 @@
-import { SharedTestModule } from './../../../shared/shared.module';
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import { SharedTestModule } from '@app/shared/shared.module';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import {LiquidityComponent} from './liquidity.component';
-import {CardViewModule} from '@app/components/card-view/card-view.module';
+import { CardViewModule } from '@app/components/card-view/card-view.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { LiquidityComponent } from './liquidity.component';
 
 describe('LiquidityComponent', () => {
   let component: LiquidityComponent;
   let fixture: ComponentFixture<LiquidityComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [LiquidityComponent],
-      imports: [
-        SharedTestModule.forRoot(),
-        TranslateModule.forRoot(),
-        CardViewModule
-      ]
-    })
-      .compileComponents();
-  }));
+  beforeEach(
+    waitForAsync(() => {
+      TestBed.configureTestingModule({
+        declarations: [LiquidityComponent],
+        imports: [SharedTestModule.forRoot(), TranslateModule.forRoot(), CardViewModule],
+      }).compileComponents();
+    }),
+  );
 
   beforeEach(() => {
     fixture = TestBed.createComponent(LiquidityComponent);

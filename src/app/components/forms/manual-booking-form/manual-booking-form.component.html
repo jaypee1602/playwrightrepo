@@ -77,21 +77,21 @@
               <div class="row">
                 <div class="col-sm-6">
                   <do-accounts-select
+                    formControlName="konto"
                     [formGroup]="bookingFormGroup"
                     [isLoading]="isLoading"
                     [accounts]="accounts"
                     [filterAccountId]="bookingFormGroup.controls.gegenKonto.value"
-                    fieldName="konto"
                     label="{{'journalEntry.account' | translate}}*">
                   </do-accounts-select>
                 </div>
                 <div class="col-sm-6">
                   <do-accounts-select
+                    formControlName="gegenKonto"
                     [formGroup]="bookingFormGroup"
                     [isLoading]="isLoading"
                     [accounts]="accounts"
                     [filterAccountId]="bookingFormGroup.controls.konto.value"
-                    fieldName="gegenKonto"
                     label="{{'journalEntry.outgoingAccount' | translate}}*">
                   </do-accounts-select>
                 </div>
@@ -99,17 +99,16 @@
             </div>
             <div class="col-sm-5">
               <div class="row">
-                <div *ngIf="!isTesting" class="col-sm-4">
-                  <mat-form-field class="full-width-field">
-                    <mat-label>{{(isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.net') | translate}}*</mat-label>
-                    <do-number-input
-                      [decimal]="true"
-                      formControlName="netto"
-                      (drop)="changeNetto($event.target.value)"
-                      (paste)="changeNetto($event.target.value)"
-                      (input)="changeNetto($event.target.value)">
-                    </do-number-input>
-                  </mat-form-field>
+                <div class="col-sm-4">
+                  <do-number-input
+                    class="full-width-field"
+                    formControlName="netto"
+                    [decimal]="true"
+                    [label]="((isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.net') | translate) + '*'"
+                    (drop)="changeNetto($event.target.value)"
+                    (paste)="changeNetto($event.target.value)"
+                    (input)="changeNetto($event.target.value)">
+                  </do-number-input>
                 </div>
                 <div class="col-sm-4" *ngIf="!isRefObjectTypePerson">
                   <mat-form-field class="full-width-field">
@@ -122,14 +121,13 @@
                     </mat-select>
                   </mat-form-field>
                 </div>
-                <div *ngIf="!isTesting && !isRefObjectTypePerson" class="col-sm-4">
-                  <mat-form-field class="full-width-field no-wrap">
-                    <mat-label translate>journalEntry.ustAmount</mat-label>
-                    <do-number-input
-                      [decimal]="true"
-                      formControlName="ustAmount">
-                    </do-number-input>
-                  </mat-form-field>
+                <div *ngIf="!isRefObjectTypePerson" class="col-sm-4">
+                  <do-number-input
+                    label="{{'journalEntry.ustAmount' | translate}}"
+                    class="full-width-field no-wrap"
+                    [decimal]="true"
+                    formControlName="ustAmount">
+                  </do-number-input>
                 </div>
               </div>
             </div>
@@ -207,11 +205,11 @@
     <button mat-raised-button
             color="primary"
             class="save-btn"
-            (click)="upsertJournalEntry()"
+            (click)="onUpsertJournalEntry()"
             [disabled]="(bookingFormGroup.pristine || bookingFormGroup.invalid) && !useStoredJournalEntry">
       {{bookingFormGroup.controls.id.value ? ('actions.save' | translate) : ('actions.create' | translate)}}
     </button>
-    <button  mat-raised-button (click)="resetForm()">
+    <button  mat-raised-button (click)="onResetForm()">
       <span translate>
         actions.reset
       </span>

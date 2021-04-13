@@ -6,7 +6,7 @@
     <div class="col-sm-3">
       <do-ref-object-select-container
         [autoSelectLastUsed]="true"
-        (onSelectRefObject)="handleSelectRefObject($event)">
+        (selectRefObject)="handleSelectRefObject($event)">
       </do-ref-object-select-container>
     </div>
   </div>
@@ -18,15 +18,15 @@
       [costCenters2]="costCenters2$ | async"
       [isRefObjectTypePerson]="isRefObjectTypePerson"
       [journalEntry]="selectedJournalEntry"
-      (onUpsertJournalEntry)="upsertJournalEntry($event)"
-      [isLoading]="isLoadingAccounts"
-      (onResetForm)="onResetForm()">
+      (upsertJournalEntry)="upsertJournalEntry($event)"
+      [isLoading]="accountService.isLoadingBookingAccounts$ | async"
+      (resetForm)="onResetForm()">
     </do-manual-booking-form>
 
     <div class="filter d-flex">
       <do-date-types
-        (onFilter)="onFilter($event)"
-        (onChangeDateType)="onChangeDateType($event)">
+        (filterChange)="onFilter($event)"
+        (dateTypeChange)="onChangeDateType($event)">
       </do-date-types>
 
       <div class="filter-select-holder">
@@ -46,11 +46,10 @@
 
     <do-journal-entries-grid
       [journalEntries]="journalEntries$ | async"
-      [accountsList]="accounts"
       [filter]="filterValues"
       [dateType]="dateType"
-      (onEditJournalEntry)="handleEditJournalEntry($event)"
-      (onDeleteJournalEntry)="handleDeleteJournalEntry($event)"
+      (editJournalEntry)="handleEditJournalEntry($event)"
+      (deleteJournalEntry)="handleDeleteJournalEntry($event)"
       [isLoading]="false">
     </do-journal-entries-grid>
   </ng-container>

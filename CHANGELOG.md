@@ -1,3 +1,95 @@
+## v0.9.1
+
+- Proceed method became a single entry point for saving `infoUnit` and status changes
+- Fixed some ESlint warnings
+- Fixed bug when the ‘proceed’ button for ‘partner’ panel on the UPV does nothing
+- Fixed bug when the ‘save’ button doesn’t enable when we add a new partner on the UPV
+- Fixed bug when we can’t save empty `infoUnit` only with category or only with `refObject`
+- Refactored partner creation/saving on `infoUnit` save
+- Fixed double loading on `infoUnit` status update to 200
+
+
+## v0.9.0
+
+- Show widgets loading on the ‘dashboard’ page because we can see a blank page for a few milliseconds
+- Introduced flag ‘relevant for taxes’ for infoUnits
+- Fixed bug when ‘tenants’ page does nothing when clicking on the “dashboard” link
+- Fixed `infoUnit`’s name for grouped JE on the ‘bookings review’ page after migration/lint changes
+- Fixed JE editing error on the bookings review
+- Fixed `refObject` icons vertical aligning for the Firefox browser
+- Fixed ESlint errors and some warnings
+- Fixed bug when scheduled payment summary is empty when next payment in current month or in the past
+- Added new category: "Important Document"
+- Disabled UPV save icon button when nothing was changed
+- Added Journal Entry service
+- Journal Entry on UPV updated instead of recreation
+
+
+## v0.8.0
+
+- Refactored bankAccounts api calls, added disabling for bankAccounts ‘edit’ button
+- Fixed double transactions request on the transactions page
+- Show `infoUnit` amount on the matching page
+- Added sorting for booking accounts and accounts categories
+- Displayed bank account alias name on the paying page
+- Notification on missing client/consultant numbers in the refObject on export
+- Fixed selection behavior for tables
+- Disable bank accounts from select when accounts is not activated with tooltip explanation
+- Added ability to close notification window on outside click
+- Fixed `infoUnit` editable according the `infoUnit` status
+- Fixed subcategory clearing
+- Refactored getting information unit without statuses restriction
+- Refactored services importing
+- Blocked additional requests when double clicked on a save/proceed button 
+- Filter JE on the ‘booking review’ and ‘export’ pages and refactored JE list on the ‘booking review’ page
+- Introduced loading on the UPV when select `infoUnit`
+- Added resetting cost centers form when select refObject
+- Added grouping to UPV booking accounts
+- Added collapsing for the UPV grouped accounts
+- Fixed error message and removed username staff on the ‘users’ page
+- Refactored importing where messages ‘Import can be shortened’
+- Refactored sourceType (provided enum and replaced where it’s needed)
+- Refactored InfoUnit statuses (provided enum and replaced where it needs)
+- Migrate to newest stable Angular version (11th)
+- Refactored deprecated methods of the newest version of RxJs
+- Refactored constants, models, and imports
+- Custom form control abstract base class added
+- Angular decorators for base custom form control class
+- Exported csv filename set by response header
+- Fix user rights assignment not working
+- Account selector could disabled only by form control `disabled` state
+- Added eslint as project linter and pre-commit hooks to enforce lint
+- Value accessor control support for accounts selector
+- Fix unable to remove scheduled payment
+- Added accounts service
+- SonarCloud integration
+
+
+## v0.7.6
+
+- Refactored `bankAccounts` api calls, added disabling for `bankAccounts` ‘edit’ button
+- Fixed double transactions loading when navigate to the transactions page
+- Show `infoUnit` amount on the matching page
+- Fixed localization category name displaying
+- Added sorting for booking accounts and accounts categories
+- Displayed bank account alias name on the paying page
+- Handle missing client/consultant numbers in the refObject on export
+- Fixed highlighting and selections for all tables with selection
+- Disable bank accounts from select when accounts is not activated with tooltip explanation
+- Added closing ‘task-notifications’ on outside click
+- Fixed displaying ‘A partner exists’ error when create partner in the UPV
+- Fixed possibility to edit `infoUnit` with status >= 500 on the ‘UPV’ page
+- Fixed subCategory clearing
+- Refactored getting `infoUnit`s without statuses restriction
+- Refactored services importing
+- Fixed creating additional requests when fast double click on a save/proceed button
+- Filter JE on the ‘booking review’ and ‘export’ pages and refactored JE list on the ‘booking review’ page
+- Error state support and highlight for the number-input and account-selector components
+- `journalEntries` were made editable at the 'booking review' page
+- i18n support was added for pagination component
+- Scheduled payments component was re-worked
+
+
 ## v0.7.5
 
 - Refactored paid displaying
@@ -7,7 +99,7 @@
 - Fixed transaction console error
 - Fixed some typos
 - Replaced white space for ibans
-- Implemented contract infoUnits
+- Implemented contract `infoUnits`
 - Added possibility to clear `preliminaryVatReturnDate` if this field is not mandatory
 - Added journalEntries pre-fill by OCR lines
 - Export journal entries page implementation changed to multiple tables view

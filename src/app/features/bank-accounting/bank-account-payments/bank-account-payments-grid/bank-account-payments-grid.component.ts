@@ -1,46 +1,47 @@
-import {Component, Input, OnInit, ViewChild} from '@angular/core';
-import {MatSort, MatTableDataSource} from '@angular/material';
-import {Payment} from '@app/core/models';
+import { Component, Input, ViewChild } from '@angular/core';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
+import { Payment } from '@app/core/models';
 
 @Component({
   selector: 'do-bank-account-payments-grid',
   templateUrl: './bank-account-payments-grid.component.html',
-  styleUrls: ['./bank-account-payments-grid.component.scss']
+  styleUrls: ['./bank-account-payments-grid.component.scss'],
 })
-export class BankAccountPaymentsGridComponent implements OnInit {
-
+export class BankAccountPaymentsGridComponent {
   dataSource: any;
-  displayedColumns = ['type', 'id', 'submitted', 'amount', 'requestDate', 'executionDate', 'updated', 'refObjectId', 'status'];
+
+  displayedColumns = [
+    'type',
+    'id',
+    'submitted',
+    'amount',
+    'requestDate',
+    'executionDate',
+    'updated',
+    'refObjectId',
+    'status',
+  ];
 
   @Input() set payments(payments: Payment[]) {
     this.initTable(payments);
   }
 
   @Input() set filter(filterValue) {
-    if (filterValue && (filterValue.paymentId || filterValue.refObjectId)) {
-      this.dataSource.filter = filterValue;
-    } else {
-      if (this.dataSource) {
-        this.dataSource.filter = '';
-      }
+    if (!this.dataSource) {
+      return;
     }
+    this.dataSource.filter =
+      filterValue && (filterValue.paymentId || filterValue.refObjectId) ? filterValue : '';
   }
 
-  @ViewChild(MatSort, {static: true}) sort: MatSort;
-
-  constructor(
-  ) {
-  }
-
-  ngOnInit() {
-  }
+  @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
-    this.dataSource.filterPredicate = (payment, filter) => {
-      return payment.finApiBankAccount.id && payment.finApiBankAccount.id === filter.paymentId ||
-        payment.finApiBankAccount.refObjectId && payment.finApiBankAccount.refObjectId === filter.refObjectId;
-    };
+    this.dataSource.filterPredicate = (payment, filter) =>
+      (payment.finApiBankAccount.id && payment.finApiBankAccount.id === filter.paymentId) ||
+      (payment.finApiBankAccount.refObjectId && payment.finApiBankAccount.refObjectId === filter.refObjectId);
     this.dataSource.sort = this.sort;
   }
 }

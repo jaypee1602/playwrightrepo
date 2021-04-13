@@ -2,8 +2,8 @@
 
 exports[`TextareaFieldComponent should match snapshot without params 1`] = `
 <do-textarea-field
+  commentChange={[Function EventEmitter_]}
   note={[Function FormControl]}
-  onCommentChange={[Function EventEmitter]}
 >
   <mat-form-field
     class="full-width-field mat-form-field ng-tns-c1-0 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
@@ -25,7 +25,7 @@ exports[`TextareaFieldComponent should match snapshot without params 1`] = `
             cdkautosizemaxrows="5"
             cdkautosizeminrows="1"
             cdktextareaautosize=""
-            class="cdk-textarea-autosize mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-untouched ng-pristine ng-valid"
+            class="cdk-textarea-autosize mat-input-element mat-form-field-autofill-control ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
             id="mat-input-1"
             matinput=""
             ng-reflect-enabled=""

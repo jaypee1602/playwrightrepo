@@ -1,59 +1,35 @@
 import { createAction, props } from '@ngrx/store';
 import { Bank } from '@app/core/models';
 
-export const SearchBanks = createAction(
-  '[Banks API] Search Banks',
-  props<{ searchText: string }>()
-);
+export const SearchBanks = createAction('[Banks API] Search Banks', props<{ searchText: string }>());
 
 export const SearchBanksSuccess = createAction(
   '[Banks API] Search Banks Success',
-  props<{ banks: Bank[] }>()
+  props<{ banks: Bank[] }>(),
 );
 
-export const SearchBanksFail = createAction(
-  '[Banks API] Search Banks Fail',
-  props<{ error: any }>()
-);
+export const SearchBanksFail = createAction('[Banks API] Search Banks Fail', props<{ error: any }>());
 
-export const ClearSearch = createAction(
-  '[Import Banks] Clear Search'
-);
+export const ClearSearch = createAction('[Import Banks] Clear Search');
 
-export const ImportBank = createAction(
-  '[Banks API] Import Bank',
-  props<{bankId: number }>()
-);
+export const ImportBank = createAction('[Banks API] Import Bank', props<{ bankId: number }>());
 
-export const ImportBankFail = createAction(
-  '[Banks API] Import Bank Fail',
-  props<{ error: any }>()
-);
+export const ImportBankFail = createAction('[Banks API] Import Bank Fail', props<{ error: any }>());
 
-export const LoadBankData = createAction(
-  '[Banks API] Load Bank Data',
-  props<{ id: number }>()
-);
+export const LoadBankData = createAction('[Banks API] Load Bank Data', props<{ id: number }>());
 
-export const LoadBankDataSuccess = createAction(
-  '[Banks API] Load Bank Data Success'
-);
+export const LoadBankDataSuccess = createAction('[Banks API] Load Bank Data Success');
 
-export const LoadBankDataFail = createAction(
-  '[Banks API] Load Bank Data Fail',
-  props<{ error: any }>()
-);
+export const LoadBankDataFail = createAction('[Banks API] Load Bank Data Fail', props<{ error: any }>());
 
 export const RefreshBankConnection = createAction(
   '[Banks API] Refresh Bank Connections',
-  props<{ id: number }>()
+  props<{ id: number }>(),
 );
 
-export const RefreshBankConnectionSuccess = createAction(
-  '[Banks API] Refresh Bank Connections Success'
-);
+export const RefreshBankConnectionSuccess = createAction('[Banks API] Refresh Bank Connections Success');
 
 export const RefreshBankConnectionFail = createAction(
   '[Banks API] Refresh Bank Connections Fail',
-  props<{ error: any }>()
+  props<{ error: any }>(),
 );

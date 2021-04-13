@@ -1,2 +1,1 @@
-import 'jest-preset-angular';
-import 'hammerjs';
+import 'jest-preset-angular'; // eslint-disable-line

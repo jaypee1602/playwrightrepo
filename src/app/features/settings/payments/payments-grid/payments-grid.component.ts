@@ -1,49 +1,63 @@
-import {Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
-import {MatSort, MatTableDataSource} from '@angular/material';
-import {SelectionModel} from '@angular/cdk/collections';
-import {Subject} from 'rxjs';
-import {FilterNames, FilterSelectNames} from '@app/constants';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { MatSort } from '@angular/material/sort';
+import { MatTableDataSource } from '@angular/material/table';
+import { SelectionModel } from '@angular/cdk/collections';
+import { Subject } from 'rxjs';
+import { FilterNames, FilterSelectNames } from '@app/constants';
 
 @Component({
   selector: 'do-payment-grid',
   templateUrl: './payments-grid.component.html',
-  styleUrls: ['./payments-grid.component.scss']
+  styleUrls: ['./payments-grid.component.scss'],
 })
-export class PaymentsGridComponent implements OnInit {
-
+export class PaymentsGridComponent {
   dataSource: any;
-  displayedColumns = ['name', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance', 'refObjectId'];
-  selectedRowIndex = -1;
+
+  displayedColumns = [
+    'aliasName',
+    'accountNumber',
+    'subNumber',
+    'overdraft',
+    'overdraftLimit',
+    'balance',
+    'refObjectId',
+  ];
+
   selection = new SelectionModel<any>(false, []);
+
   _isSelection = false;
-  _isType = false;
+
   _isEditable = false;
+
   aliasName = {};
+
   refObjectId = {};
 
   filterSelectNames = FilterSelectNames;
+
   filterNames = FilterNames;
+
   openChanges: Subject<any> = new Subject();
+
   filterValues = {
     [FilterNames.refObjectId]: [],
   };
 
   @Input() set payments(payments) {
     if (payments && payments.length) {
-      const newPayments = payments.map(a => Object.assign({}, a));
-      newPayments.forEach((item, i) => (this.aliasName[i] = item.aliasName)); // set initial aliasNames to ngModel
+      const newPayments = payments.map((a) => ({ ...a }));
+      newPayments.forEach((item, i) => {
+        this.aliasName[i] = item.aliasName;
+      }); // set initial aliasNames to ngModel
       this.initTable(newPayments);
     }
   }
 
   @Input() set filter(filterValue) {
-    if (filterValue) {
-      this.dataSource.filter = filterValue;
-    } else {
-      if (this.dataSource) {
-        this.dataSource.filter = '';
-      }
+    if (!this.dataSource) {
+      return;
     }
+    this.dataSource.filter = filterValue || '';
   }
 
   @Input() set clearSelection(clearSelection: Subject<any>) {
@@ -61,43 +75,38 @@ export class PaymentsGridComponent implements OnInit {
 
   @Input() set isType(isType: boolean) {
     if (isType) {
-      this._isType = true;
-      this.displayedColumns = ['name', 'type', 'accountNumber', 'subNumber', 'overdraft', 'overdraftLimit', 'balance', 'refObjectId'];
+      this.displayedColumns.splice(2, 0, 'type');
     }
   }
 
   @Input() set isEditable(isEditable: boolean) {
     if (isEditable) {
       this._isEditable = true;
-      this.displayedColumns.push('aliasName');
-      this.displayedColumns.push('editColumn');
+      this.displayedColumns.unshift('name');
+      this.displayedColumns.splice(this.displayedColumns.indexOf('aliasName'), 1);
+      this.displayedColumns.push('editAliasName', 'editColumn');
     }
   }
 
-  @Output() onSelectPayment = new EventEmitter();
-  @Output() onEditPayment = new EventEmitter();
+  @Output() selectPayment = new EventEmitter();
 
-  @ViewChild(MatSort, {static: true}) sort: MatSort;
+  @Output() editPayment = new EventEmitter();
 
-  constructor() {
-  }
-
-  ngOnInit() {
-  }
+  @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
-    this.dataSource.filterPredicate = (payments, filter) => {
-      return (!!filter.refObjectId && (!filter.refObjectId.length || filter.refObjectId.includes(payments.refObjectId)))
-    };
+    this.dataSource.filterPredicate = (payments, filter) =>
+      !!filter.refObjectId &&
+      (!filter.refObjectId.length || filter.refObjectId.includes(payments.refObjectId));
     this.dataSource.sort = this.sort;
   }
 
   handleFilter(filterValue, filterName) {
-    this.filterValues[filterName] = filterValue.map(item => item.id);
+    this.filterValues[filterName] = filterValue.map((item) => item.id);
     this.dataSource.filter = this.filterValues;
     if (filterValue && !filterValue.length) {
-      const isLength = Object.values(this.filterValues).some(item => item && !!item.length);
+      const isLength = Object.values(this.filterValues).some((item) => item && !!item.length);
       if (!isLength) {
         this.dataSource.filter = '';
       }
@@ -110,15 +119,10 @@ export class PaymentsGridComponent implements OnInit {
 
   toggle(row) {
     this.selection.toggle(row);
-    this.onSelectPayment.emit(this.selection.selected);
-  }
-
-  onSelect(payment) {
-    this.selectedRowIndex = payment.id;
+    this.selectPayment.emit(this.selection.selected);
   }
 
   onEditBankAccount(id, aliasName, refObjectId) {
-    this.onEditPayment.emit({id, aliasName, refObjectId});
+    this.editPayment.emit({ id, aliasName, refObjectId });
   }
-
 }

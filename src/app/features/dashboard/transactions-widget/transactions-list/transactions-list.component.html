@@ -30,6 +30,9 @@
 <div class="empty-table-msg" *ngIf="!dataSource?.data.length">
   <span translate>labels.noRecords</span>
 </div>
-<mat-paginator [pageSizeOptions]="pageSizeOptions" showFirstLastButtons></mat-paginator>
-<!--<mat-paginator [length]="length" [pageSizeOptions]="pageSizeOptions" [pageSize]="pageSize"-->
-<!--               (page)="pageEvent = onPaginationChange($event)"></mat-paginator>-->
+<mat-paginator
+  [pageIndex]="pageIndex"
+  [pageSize]="pageSize"
+  [pageSizeOptions]="pageSizeOptions"
+  (page)="pageEvent = onPaginationChange($event)">
+</mat-paginator>

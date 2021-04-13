@@ -1,37 +1,39 @@
 import { Account, Position } from '@app/core/models';
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
-import { MatTableDataSource } from '@angular/material';
-import { isEqual } from 'lodash';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { MatTableDataSource } from '@angular/material/table';
+import isEqual from 'lodash/isEqual';
 
 @Component({
   selector: 'do-journal-entry-positions-list',
   templateUrl: './journal-entry-positions-list.component.html',
-  styleUrls: ['./journal-entry-positions-list.component.scss']
+  styleUrls: ['./journal-entry-positions-list.component.scss'],
 })
-export class JournalEntryPositionsListComponent implements OnInit {
-
+export class JournalEntryPositionsListComponent {
   dataSource: MatTableDataSource<Position>;
+
   displayedColumns: string[];
+
   filteredAccounts: Account[];
+
   private positionsList: Position[];
 
-  @Input() accounts: Account[];
+  @Input() accounts: Account[] = [];
+
   @Input() currency: string;
 
   @Input() set positions(positions: Position[]) {
-    if (isEqual(positions, this.positionsList)) {
+    // ensure that positions has an index
+    const mappedPositions = positions?.map((position, index) => {
+      return { ...position, id: position.id ?? index };
+    });
+    if (isEqual(mappedPositions, this.positionsList)) {
       return;
     }
 
     if (positions) {
       this.displayedColumns = ['amount', 'account'];
-      // ensure that positions has an index
-      this.positionsList = positions.map((position, index) => {
-        position.id = index;
-        return position;
-      });
-      this.dataSource = new MatTableDataSource<Position>(positions);
-
+      this.positionsList = mappedPositions;
+      this.dataSource = new MatTableDataSource<Position>(mappedPositions);
     } else {
       this.displayedColumns = [];
       this.dataSource = new MatTableDataSource<Position>([]);
@@ -41,8 +43,8 @@ export class JournalEntryPositionsListComponent implements OnInit {
 
   @Input() set otherSidePositions(positions: Position[]) {
     if (positions) {
-      const otherSideAccountIds: number[] = positions.map(position => position.bookingAccountId);
-      const filteredAccounts = this.accounts.filter(account => !otherSideAccountIds.includes(account.id));
+      const otherSideAccountIds: number[] = positions.map((position) => position.bookingAccountId);
+      const filteredAccounts = this.accounts.filter((account) => !otherSideAccountIds.includes(account.id));
       if (!isEqual(filteredAccounts, this.filteredAccounts)) {
         this.filteredAccounts = filteredAccounts;
       }
@@ -50,12 +52,6 @@ export class JournalEntryPositionsListComponent implements OnInit {
   }
 
   @Output() positionsChanged = new EventEmitter<Position[]>();
-
-
-  constructor() { }
-
-  ngOnInit() {
-  }
 
   private emitChanges() {
     this.positionsChanged.emit(this.positionsList);
@@ -66,8 +62,11 @@ export class JournalEntryPositionsListComponent implements OnInit {
       const { id } = account;
 
       if (position.bookingAccountId !== id) {
-        const positionIndex = this.positionsList.findIndex(p => p.id === position.id);
-        this.positionsList[positionIndex] = { ...this.positionsList[positionIndex], bookingAccountId: id };
+        const positionIndex = this.positionsList.findIndex((p) => p.id === position.id);
+        this.positionsList[positionIndex] = {
+          ...this.positionsList[positionIndex],
+          bookingAccountId: id,
+        };
         this.dataSource = new MatTableDataSource<Position>(this.positionsList);
 
         this.emitChanges();
@@ -76,9 +75,11 @@ export class JournalEntryPositionsListComponent implements OnInit {
   }
 
   handleAmountChange(position: Position, amount: number) {
-    const positionIndex = this.positionsList.findIndex(p => p.id === position.id);
-    this.positionsList[positionIndex] = { ...this.positionsList[positionIndex], amount };
+    const positionIndex = this.positionsList.findIndex((p) => p.id === position.id);
+    this.positionsList[positionIndex] = {
+      ...this.positionsList[positionIndex],
+      amount,
+    };
     this.emitChanges();
   }
-
 }

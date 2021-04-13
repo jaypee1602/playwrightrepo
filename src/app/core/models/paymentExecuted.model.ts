@@ -1,4 +1,4 @@
-import {PaymentTransaction} from './payment.model';
+import { PaymentTransaction } from './payment.model';
 
 export interface PaymentExecuted {
   finApiId: number;

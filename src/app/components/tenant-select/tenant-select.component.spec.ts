@@ -1,23 +1,21 @@
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import {TenantSelectComponent} from './tenant-select.component';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {MatSelectModule} from '@angular/material/select';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { MatSelectModule } from '@angular/material/select';
+import { TenantSelectComponent } from './tenant-select.component';
 
 describe('TenantSelectComponent', () => {
   let component: TenantSelectComponent;
   let fixture: ComponentFixture<TenantSelectComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [TenantSelectComponent],
-      imports: [
-        BrowserAnimationsModule,
-        MatSelectModule
-      ]
-    })
-      .compileComponents();
-  }));
+  beforeEach(
+    waitForAsync(() => {
+      TestBed.configureTestingModule({
+        declarations: [TenantSelectComponent],
+        imports: [BrowserAnimationsModule, MatSelectModule],
+      }).compileComponents();
+    }),
+  );
 
   beforeEach(() => {
     fixture = TestBed.createComponent(TenantSelectComponent);

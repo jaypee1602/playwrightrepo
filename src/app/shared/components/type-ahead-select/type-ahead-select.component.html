@@ -12,7 +12,13 @@
       (ngModelChange)="handleSearchChange()"
       [matAutocomplete]="auto"
     >
-    <mat-autocomplete [displayWith]="displayFn" class="banks-panel" panelWidth="30" (optionSelected)="selectItem($event.option.value)" #auto="matAutocomplete">
+    <mat-autocomplete
+      [displayWith]="displayFn"
+      class="banks-panel"
+      panelWidth="30"
+      (optionSelected)="selectItem($event.option.value)"
+      #auto="matAutocomplete"
+    >
       <mat-option *ngFor="let item of _items" [value]="item">
         <div class="options-wrapper">
           <div *ngFor="let option of options"

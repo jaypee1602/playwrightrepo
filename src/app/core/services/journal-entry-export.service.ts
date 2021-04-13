@@ -1,30 +1,25 @@
 import { Store } from '@ngrx/store';
-import { State } from '../../core/store';
-import { LanguageService } from '../../shared/services/language/language.service';
+import { State } from '@app/core/store';
+import { LanguageService } from '@app/shared/services/language/language.service';
 import { BehaviorSubject, Observable } from 'rxjs';
-
 import { Injectable } from '@angular/core';
-
-import { JournalEntryExportContainer } from '../../core/models';
-import { getJournalEntriesExportContainersIsLoading, getJournalEntriesExportContainers } from '../../core/entities';
-import { JournalEntriesActions } from '../entities/journalEntries/journalEntries.actions';
+import { JournalEntryExportContainer } from '@app/core/models';
+import { JournalEntriesActions } from '@app/core/entities/journalEntries/journalEntries.actions';
+import { getJournalEntriesExportContainersIsLoading, getJournalEntriesExportContainers } from '../entities';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class JournalEntryExportService {
-
   exportContainers$: BehaviorSubject<JournalEntryExportContainer[]> = new BehaviorSubject(null);
+
   isLoading$: Observable<boolean> = null;
 
-  constructor(
-    private languageService: LanguageService,
-    private store: Store<State>
-  ) {
+  constructor(private languageService: LanguageService, private store: Store<State>) {
     this.isLoading$ = this.store.select(getJournalEntriesExportContainersIsLoading);
-    this.store.select(getJournalEntriesExportContainers)
-      .subscribe(exportContainers =>
-        this.exportContainers$.next(exportContainers));
+    this.store
+      .select(getJournalEntriesExportContainers)
+      .subscribe((exportContainers) => this.exportContainers$.next(exportContainers));
   }
 
   getContainerName(container: JournalEntryExportContainer) {
@@ -34,15 +29,19 @@ export class JournalEntryExportService {
   }
 
   export(yearMonth: string, refObjectId) {
-    this.store.dispatch(JournalEntriesActions.CreateNewExportContainer({refObjectId, yearMonth}));
+    this.store.dispatch(
+      JournalEntriesActions.CreateNewExportContainer({
+        refObjectId,
+        yearMonth,
+      }),
+    );
   }
 
   load(refObjectId) {
-    this.store.dispatch(JournalEntriesActions.LoadExportContainers({refObjectId}));
+    this.store.dispatch(JournalEntriesActions.LoadExportContainers({ refObjectId }));
   }
 
   download(journalEntryContainer: JournalEntryExportContainer) {
-    this.store.dispatch(JournalEntriesActions.SaveExportContainerCsv({journalEntryContainer}));
+    this.store.dispatch(JournalEntriesActions.SaveExportContainerCsv({ journalEntryContainer }));
   }
-
 }

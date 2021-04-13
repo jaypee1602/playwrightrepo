@@ -1,6 +1,12 @@
-import {Position} from './position.model';
+import { Position } from './position.model';
 
-export type JournalEntrySourceType = 'MANUAL_BOOKING' | 'UPV' | 'UPV_SCHEDULED_PAYMENTS';
+export enum JournalEntrySourceType {
+  MANUAL_BOOKING = 'MANUAL_BOOKING',
+  UPV = 'UPV',
+  UPV_SCHEDULED_PAYMENTS = 'UPV_SCHEDULED_PAYMENTS',
+  MATCHING = 'MATCHING',
+  IMPORT = 'IMPORT',
+}
 
 export interface JournalEntryAccounting {
   currency?: string;
@@ -40,6 +46,8 @@ export enum JournalEntryStatus {
   CREATED = 'CREATED',
   REVIEWED = 'REVIEWED',
   EXPORTED = 'EXPORTED',
+  PAID = 'PAID',
+  APPROVED = 'APPROVED',
 }
 
 export enum DateTypes {
@@ -49,11 +57,13 @@ export enum DateTypes {
   documentDate = 'documentDate',
 }
 
-export function generateMockJournalEntry(sourceType: JournalEntrySourceType = 'UPV'): JournalEntry {
+export function generateMockJournalEntry(
+  sourceType: JournalEntrySourceType = JournalEntrySourceType.UPV,
+): JournalEntry {
   return {
     id: 275,
     uuid: 'c82d471e-0bca-4afd-b406-785e23645abc',
-    sourceType: sourceType,
+    sourceType,
     created: '2019-10-28T10:37:04Z',
     updated: null,
     documentDate: null,
@@ -61,61 +71,8 @@ export function generateMockJournalEntry(sourceType: JournalEntrySourceType = 'U
     costCenter2Id: null,
     serviceDateStart: '2019-08-30',
     serviceDateEnd: null,
-    debitPositions: [{
-      id: 276,
-      uuid: '496e67b7-335e-430e-a628-9c5b73488dea',
-      created: '2019-10-28T10:37:04Z',
-      updated: null,
-      credit: false,
-      bookingAccountId: 100,
-      amount: 100,
-      bookingNote1: null,
-      bookingNote2: null,
-      value: -100
-    }, {
-      id: 277,
-      uuid: '39354b8a-6582-4bb5-b166-331b67d53dd8',
-      created: '2019-10-28T10:37:04Z',
-      updated: null,
-      credit: false,
-      bookingAccountId: 1020,
-      amount: 19,
-      bookingNote1: null,
-      bookingNote2: null,
-      value: -19
-    }],
-    creditPositions: [{
-      id: 278,
-      uuid: 'b9a3efc4-b8f7-4dab-8388-42a00418e2b4',
-      created: '2019-10-28T10:37:04Z',
-      updated: null,
-      credit: true,
-      bookingAccountId: 100,
-      amount: 119,
-      bookingNote1: null,
-      bookingNote2: null,
-      value: 119
-    }],
-    currency: 'EUR',
-    refObjectId: 269,
-    informationUnitId: 270
-  };
-}
-
-export function generateMockJournalEntries(sourceType: JournalEntrySourceType = 'UPV'): JournalEntry[] {
-  return [
-    {
-      id: 275,
-      sourceType: sourceType,
-      uuid: 'c82d471e-0bca-4afd-b406-785e23645abc',
-      created: '2019-10-28T10:37:04Z',
-      updated: null,
-      documentDate: null,
-      costCenter1Id: null,
-      costCenter2Id: null,
-      serviceDateStart: '2019-08-30',
-      serviceDateEnd: null,
-      debitPositions: [{
+    debitPositions: [
+      {
         id: 276,
         uuid: '496e67b7-335e-430e-a628-9c5b73488dea',
         created: '2019-10-28T10:37:04Z',
@@ -125,8 +82,9 @@ export function generateMockJournalEntries(sourceType: JournalEntrySourceType = 
         amount: 100,
         bookingNote1: null,
         bookingNote2: null,
-        value: -100
-      }, {
+        value: -100,
+      },
+      {
         id: 277,
         uuid: '39354b8a-6582-4bb5-b166-331b67d53dd8',
         created: '2019-10-28T10:37:04Z',
@@ -136,9 +94,11 @@ export function generateMockJournalEntries(sourceType: JournalEntrySourceType = 
         amount: 19,
         bookingNote1: null,
         bookingNote2: null,
-        value: -19
-      }],
-      creditPositions: [{
+        value: -19,
+      },
+    ],
+    creditPositions: [
+      {
         id: 278,
         uuid: 'b9a3efc4-b8f7-4dab-8388-42a00418e2b4',
         created: '2019-10-28T10:37:04Z',
@@ -148,15 +108,22 @@ export function generateMockJournalEntries(sourceType: JournalEntrySourceType = 
         amount: 119,
         bookingNote1: null,
         bookingNote2: null,
-        value: 119
-      }],
-      currency: 'EUR',
-      refObjectId: 269,
-      informationUnitId: 270
-    },
+        value: 119,
+      },
+    ],
+    currency: 'EUR',
+    refObjectId: 269,
+    informationUnitId: 270,
+  };
+}
+
+export function generateMockJournalEntries(
+  sourceType: JournalEntrySourceType = JournalEntrySourceType.UPV,
+): JournalEntry[] {
+  return [
     {
-      id: 276,
-      sourceType: sourceType,
+      id: 275,
+      sourceType,
       uuid: 'c82d471e-0bca-4afd-b406-785e23645abc',
       created: '2019-10-28T10:37:04Z',
       updated: null,
@@ -165,44 +132,104 @@ export function generateMockJournalEntries(sourceType: JournalEntrySourceType = 
       costCenter2Id: null,
       serviceDateStart: '2019-08-30',
       serviceDateEnd: null,
-      debitPositions: [{
-        id: 276,
-        uuid: '496e67b7-335e-430e-a628-9c5b73488dea',
-        created: '2019-10-28T10:37:04Z',
-        updated: null,
-        credit: false,
-        bookingAccountId: 1200,
-        amount: 100,
-        bookingNote1: null,
-        bookingNote2: null,
-        value: -100
-      }, {
-        id: 277,
-        uuid: '39354b8a-6582-4bb5-b166-331b67d53dd8',
-        created: '2019-10-28T10:37:04Z',
-        updated: null,
-        credit: false,
-        bookingAccountId: 1200,
-        amount: 19,
-        bookingNote1: null,
-        bookingNote2: null,
-        value: -19
-      }],
-      creditPositions: [{
-        id: 278,
-        uuid: 'b9a3efc4-b8f7-4dab-8388-42a00418e2b4',
-        created: '2019-10-28T10:37:04Z',
-        updated: null,
-        credit: true,
-        bookingAccountId: 100,
-        amount: 119,
-        bookingNote1: null,
-        bookingNote2: null,
-        value: 119
-      }],
+      debitPositions: [
+        {
+          id: 276,
+          uuid: '496e67b7-335e-430e-a628-9c5b73488dea',
+          created: '2019-10-28T10:37:04Z',
+          updated: null,
+          credit: false,
+          bookingAccountId: 100,
+          amount: 100,
+          bookingNote1: null,
+          bookingNote2: null,
+          value: -100,
+        },
+        {
+          id: 277,
+          uuid: '39354b8a-6582-4bb5-b166-331b67d53dd8',
+          created: '2019-10-28T10:37:04Z',
+          updated: null,
+          credit: false,
+          bookingAccountId: 1020,
+          amount: 19,
+          bookingNote1: null,
+          bookingNote2: null,
+          value: -19,
+        },
+      ],
+      creditPositions: [
+        {
+          id: 278,
+          uuid: 'b9a3efc4-b8f7-4dab-8388-42a00418e2b4',
+          created: '2019-10-28T10:37:04Z',
+          updated: null,
+          credit: true,
+          bookingAccountId: 100,
+          amount: 119,
+          bookingNote1: null,
+          bookingNote2: null,
+          value: 119,
+        },
+      ],
       currency: 'EUR',
       refObjectId: 269,
-      informationUnitId: 270
-    }
+      informationUnitId: 270,
+    },
+    {
+      id: 276,
+      sourceType,
+      uuid: 'c82d471e-0bca-4afd-b406-785e23645abc',
+      created: '2019-10-28T10:37:04Z',
+      updated: null,
+      documentDate: null,
+      costCenter1Id: null,
+      costCenter2Id: null,
+      serviceDateStart: '2019-08-30',
+      serviceDateEnd: null,
+      debitPositions: [
+        {
+          id: 276,
+          uuid: '496e67b7-335e-430e-a628-9c5b73488dea',
+          created: '2019-10-28T10:37:04Z',
+          updated: null,
+          credit: false,
+          bookingAccountId: 1200,
+          amount: 100,
+          bookingNote1: null,
+          bookingNote2: null,
+          value: -100,
+        },
+        {
+          id: 277,
+          uuid: '39354b8a-6582-4bb5-b166-331b67d53dd8',
+          created: '2019-10-28T10:37:04Z',
+          updated: null,
+          credit: false,
+          bookingAccountId: 1200,
+          amount: 19,
+          bookingNote1: null,
+          bookingNote2: null,
+          value: -19,
+        },
+      ],
+      creditPositions: [
+        {
+          id: 278,
+          uuid: 'b9a3efc4-b8f7-4dab-8388-42a00418e2b4',
+          created: '2019-10-28T10:37:04Z',
+          updated: null,
+          credit: true,
+          bookingAccountId: 100,
+          amount: 119,
+          bookingNote1: null,
+          bookingNote2: null,
+          value: 119,
+        },
+      ],
+      currency: 'EUR',
+      refObjectId: 269,
+      informationUnitId: 270,
+    },
   ];
 }

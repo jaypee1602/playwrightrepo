@@ -1,9 +1,8 @@
-import {CategoriesReducer, initialState} from './categories.reducer';
-import {CategoriesActions} from './categories.actions';
-import {Category, generateMockCategories} from '@app/core/models';
+import { Category, generateMockCategories } from '@app/core/models';
+import { CategoriesReducer, initialState } from './categories.reducer';
+import { CategoriesActions } from './categories.actions';
 
 describe('Categories Reducer', () => {
-
   const categories: Category[] = generateMockCategories();
 
   describe('an unknown action', () => {
@@ -18,7 +17,7 @@ describe('Categories Reducer', () => {
 
   describe('[Categories API] Load Categories Success', () => {
     it('should load categories to state', () => {
-      const action = CategoriesActions.CategoriesLoadSuccess({categories});
+      const action = CategoriesActions.CategoriesLoadSuccess({ categories });
       const result = CategoriesReducer(initialState, action);
 
       expect(result).toEqual({
@@ -26,11 +25,11 @@ describe('Categories Reducer', () => {
         entities: categories.reduce(
           (entityMap, category) => ({
             ...entityMap,
-            [category.name]: category
+            [category.name]: category,
           }),
-          {}
+          {},
         ),
-        ids: categories.map(item => item.name)
+        ids: categories.map((item) => item.name),
       });
     });
   });

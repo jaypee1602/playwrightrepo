@@ -1,19 +1,21 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {FormArray, FormBuilder, FormGroup} from '@angular/forms';
-import {Partner, PartnerType} from '@app/core/models';
-import {FormService} from '@app/core/services';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { Partner, PartnerType } from '@app/core/models';
+import { FormService } from '@app/core/services';
 
 @Component({
   selector: 'do-upsert-partner',
-  templateUrl: './upsert-partner.component.html'
+  templateUrl: './upsert-partner.component.html',
 })
-
-export class UpsertPartnerComponent implements OnInit {
-
+export class UpsertPartnerComponent {
   formGroup: FormGroup;
+
   isNameExist = false;
+
   partnerType = PartnerType;
+
   selectedPartnerType: PartnerType = PartnerType.creditor;
+
   isRadioDisabled: boolean;
 
   @Input() set partner(partner: Partner) {
@@ -27,17 +29,12 @@ export class UpsertPartnerComponent implements OnInit {
     }
   }
 
-  @Output() onUpsertPartner = new EventEmitter<Partner>();
-  @Output() onResetForm = new EventEmitter<Partner>();
+  @Output() upsertPartner = new EventEmitter<Partner>();
 
-  constructor(
-    private fb: FormBuilder,
-    private formService: FormService
-  ) {
+  @Output() resetForm = new EventEmitter<Partner>();
+
+  constructor(private fb: FormBuilder, private formService: FormService) {
     this.formGroup = this.formService.getBlankPartnerForm();
-  }
-
-  ngOnInit() {
   }
 
   get formBankConnections() {
@@ -49,22 +46,21 @@ export class UpsertPartnerComponent implements OnInit {
     this.formService.setPartnerBankConnections(partner, this.formGroup);
   }
 
-  upsertPartner() {
+  onUpsertPartner() {
     const partner = this.formService.getPartnerBankConnections(this.formGroup);
     const type = this.selectedPartnerType;
-    this.onUpsertPartner.emit({...partner, type});
-    this.resetForm();
+    this.upsertPartner.emit({ ...partner, type });
+    this.onResetForm();
   }
 
-  resetForm() {
+  onResetForm() {
     this.selectedPartnerType = PartnerType.creditor;
     this.formService.clearFormArray(this.formBankConnections);
     this.formGroup.reset();
-    this.onResetForm.emit();
+    this.resetForm.emit();
   }
 
   isPartnerNameExist(isNameExist) {
     this.isNameExist = isNameExist;
   }
-
 }

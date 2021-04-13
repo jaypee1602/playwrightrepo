@@ -19,7 +19,7 @@ export function generateMockUsers(): User[] {
       username: '1',
       email: '1@gmail.com',
       enabled: false,
-      processingInformationUnitIds: []
+      processingInformationUnitIds: [],
     },
     {
       id: 2,
@@ -27,8 +27,8 @@ export function generateMockUsers(): User[] {
       username: '2',
       email: '2@gmail.com',
       enabled: false,
-      processingInformationUnitIds: []
-    }
+      processingInformationUnitIds: [],
+    },
   ];
 }
 
@@ -39,6 +39,6 @@ export function generateMockUser(): User {
     username: '3',
     email: '3@gmail.com',
     enabled: false,
-    processingInformationUnitIds: []
+    processingInformationUnitIds: [],
   };
 }

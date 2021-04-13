@@ -1,128 +1,128 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
-import {Observable, Subject} from 'rxjs';
-import {getPaymentsAll, EntityActions} from '@app/core/entities';
-import {Paging, PaymentAccountObj, Transaction, PaymentAccountType} from '@app/core/models';
-import {PaymentsService} from '@app/core/services';
-import {ActivatedRoute} from '@angular/router';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
+import { Observable, Subject } from 'rxjs';
+import {
+  EntityActions,
+  getPaging,
+  getTransactionsIsLoading,
+  getBankAccountIds,
+  getTransactionsAll,
+} from '@app/core/entities';
+import { Paging, PaymentAccountObj, Transaction, PaymentAccountType, RefObject } from '@app/core/models';
+import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-
-declare interface FilterValues {
-  paymentId?: number;
-  refObjectId?: number;
-}
 
 @UntilDestroy()
 @Component({
   selector: 'do-transactions',
   templateUrl: './transactions.component.html',
-  styleUrls: ['./transactions.component.scss']
+  styleUrls: ['./transactions.component.scss'],
 })
-export class TransactionsComponent implements OnInit {
+export class TransactionsComponent {
+  transactions$: Observable<Transaction[]>;
 
-  transactions: Transaction[];
   paging$: Observable<Paging>;
-  paymentId: number;
-  refObjectId: number;
-  currency: string;
-  isPayments = false;
-  selectedPaymentValue: PaymentAccountObj | '';
-  selectedRefObjectId: string;
-  filterTransactionsValues: FilterValues;
-  paramPaymentId: number;
-  isLoading = false;
 
+  paymentId: number;
+
+  refObject: RefObject;
+
+  bankAccountIds: number[] = [];
+
+  selectedPaymentValue: PaymentAccountObj | '';
+
+  selectedRefObjectId: string;
+
+  paramBankAccountId: number;
+
+  isLoading$: Observable<boolean>;
+
+  pageIndex: number;
+
+  pageSize: number;
 
   @Input() isSelection: boolean;
-  @Input() clearSelection: Subject<any>;
-  @Output() onSelectTransactions = new EventEmitter<any>();
 
-  constructor(
-    private store: Store<State>,
-    private paymentsService: PaymentsService,
-    private route: ActivatedRoute
-  ) {
-    this.store.select(getPaymentsAll)
+  @Input() clearSelection: Subject<any>;
+
+  @Output() selectTransactions = new EventEmitter<any>();
+
+  constructor(private store: Store<State>, private route: ActivatedRoute) {
+    this.store
+      .select(getBankAccountIds)
       .pipe(untilDestroyed(this))
-      .subscribe((
-        payments => {
-          if (payments && payments.length) {
-            this.getTransactions(payments);
-            this.isPayments = !!payments;
-          }
-        }
-      ));
-    this.route.queryParams
-      .pipe(untilDestroyed(this))
-      .subscribe(params => {
-        this.paramPaymentId = Number(params.accId);
-        if (this.paramPaymentId) {
-          this.selectedPaymentValue = {type: PaymentAccountType.BANK_ACCOUNT, id: this.paramPaymentId || null};
+      .subscribe((bankAccountIds: number[]) => {
+        if (bankAccountIds && bankAccountIds.length) {
+          this.loadTransactions(bankAccountIds);
+          this.bankAccountIds = bankAccountIds;
         }
       });
-  }
+    this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
+      this.paramBankAccountId = Number(params.accId);
+      if (this.paramBankAccountId) {
+        this.loadTransactions([this.paramBankAccountId]);
+        this.selectedPaymentValue = {
+          type: PaymentAccountType.BANK_ACCOUNT,
+          id: this.paramBankAccountId || null,
+        };
+      }
+    });
 
-  ngOnInit() {
-  }
-
-  getTransactions(payments) {
-    this.isLoading = true;
-    const paymentIds = payments.map(payment => payment.id);
-    this.paymentsService.getTransactions(paymentIds)
-      .pipe(untilDestroyed(this))
-      .subscribe(
-        (data: any) => {
-          this.isLoading = false;
-          const transactionsArrays = data.map(item => item.transactions);
-          if (transactionsArrays && transactionsArrays.length) {
-            this.transactions = [].concat.apply([], transactionsArrays);
-            this.store.dispatch(EntityActions.TransactionsActions.TransactionsLoadSuccess({transactions: this.transactions, paging: null}));
-            if (this.paramPaymentId) {
-              this.selectedPaymentValue = {type: PaymentAccountType.BANK_ACCOUNT, id: this.paramPaymentId};
-            }
-          }
-        },
-        () =>  this.isLoading = false
-      );
+    this.transactions$ = this.store.select(getTransactionsAll);
+    this.paging$ = this.store.select(getPaging);
+    this.isLoading$ = this.store.select(getTransactionsIsLoading);
   }
 
   onSelectPaymentAccount(payment) {
-    if (payment && payment.id) {
-      this.paymentId = payment.id;
-      this.filterTransactionsValues = {...{paymentId: payment.id, refObjectId: null}};
-      if (this.refObjectId) {
+    if (payment) {
+      this.loadTransactions([payment.id]);
+      if (this.refObject) {
         this.selectedRefObjectId = this.selectedRefObjectId === null ? '' : null;
+        this.refObject = null;
       }
-    } else {
-      const refObjectId = this.filterTransactionsValues && this.filterTransactionsValues.refObjectId || null;
-      this.filterTransactionsValues = {...{paymentId: null, refObjectId}};
-
+    } else if (this.paymentId && !this.refObject) {
+      this.loadTransactions(this.bankAccountIds);
     }
+    this.paymentId = payment?.id;
   }
 
   onSelectRefObject(refObject) {
-    if (refObject && refObject.id) {
-      this.refObjectId = refObject.id;
-      this.filterTransactionsValues = {...{refObjectId: refObject.id, paymentId: null}};
+    if (refObject) {
+      this.loadTransactions(refObject?.bankAccountIds);
       if (this.paymentId) {
         this.selectedPaymentValue = this.selectedPaymentValue === null ? '' : null;
+        this.paymentId = null;
       }
-    } else {
-      const paymentId = this.filterTransactionsValues && this.filterTransactionsValues.paymentId || null;
-      this.filterTransactionsValues = {...{refObjectId: null, paymentId}};
+    } else if (this.refObject && !this.paymentId) {
+      this.loadTransactions(this.bankAccountIds);
     }
+    this.refObject = refObject;
   }
 
-  onPaginate({page, size}) {
-    // this.store.dispatch(TransactionsActions.TransactionsLoad({paymentId: this.paymentId, page, size}));
+  onPaginate({ page, size }) {
+    this.pageIndex = page;
+    this.pageSize = size;
+    let bankAccountIds;
+    if (this.paymentId) {
+      bankAccountIds = [this.paymentId];
+    } else if (this.refObject) {
+      bankAccountIds = this.refObject.bankAccountIds;
+    } else {
+      bankAccountIds = this.bankAccountIds;
+    }
+    this.loadTransactions(bankAccountIds);
   }
 
-  clearFilters(event) {
-    event.preventDefault();
-    this.filterTransactionsValues = null;
-    // Triggering input change in selects value
-    this.selectedRefObjectId = this.selectedRefObjectId === '' ? null : '';
-    this.selectedPaymentValue = this.selectedPaymentValue === null ? '' : null;
+  loadTransactions(bankAccountIds) {
+    const page = this.pageIndex || 0;
+    const size = this.pageSize || 20;
+    this.store.dispatch(
+      EntityActions.TransactionsActions.TransactionsLoad({
+        bankAccountIds,
+        page,
+        size,
+      }),
+    );
   }
 }

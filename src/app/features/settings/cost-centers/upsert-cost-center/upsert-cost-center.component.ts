@@ -1,16 +1,17 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {FormBuilder, FormGroup, Validators} from '@angular/forms';
-import {CostCenter} from '@app/core/models';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { CostCenter } from '@app/core/models';
 
 @Component({
   selector: 'do-upsert-cost-center',
   templateUrl: './upsert-cost-center.component.html',
-  styleUrls: ['./upsert-cost-center.component.scss']
+  styleUrls: ['./upsert-cost-center.component.scss'],
 })
-export class UpsertCostCenterComponent implements OnInit {
-
+export class UpsertCostCenterComponent {
   isCostCenter1 = true; // used ngModel, because with formControl we can't set initial value for 'isCostCenter1'
+
   _costCenter: CostCenter;
+
   formGroup: FormGroup;
 
   @Input() set costCenter(costCenter: CostCenter) {
@@ -21,8 +22,9 @@ export class UpsertCostCenterComponent implements OnInit {
     }
   }
 
-  @Output() onUpsertCostCenter = new EventEmitter<CostCenter>();
-  @Output() onResetForm = new EventEmitter();
+  @Output() upsertCostCenter = new EventEmitter<CostCenter>();
+
+  @Output() resetForm = new EventEmitter();
 
   constructor(private fb: FormBuilder) {
     this.formGroup = this.fb.group({
@@ -32,25 +34,21 @@ export class UpsertCostCenterComponent implements OnInit {
     });
   }
 
-  ngOnInit() {
-  }
-
-  upsertCostCenter() {
+  onUpsertCostCenter() {
     const costCenter = this.getCostCenter();
-    this.onUpsertCostCenter.emit(costCenter);
-    this.resetForm();
+    this.upsertCostCenter.emit(costCenter);
+    this.onResetForm();
   }
 
   getCostCenter() {
-    const costCenter = {...this.formGroup.value};
+    const costCenter = { ...this.formGroup.value };
     costCenter.isCostCenter1 = this.isCostCenter1;
     return costCenter;
   }
 
-  resetForm() {
+  onResetForm() {
     this.formGroup.reset();
-    this.onResetForm.emit();
+    this.resetForm.emit();
     this.isCostCenter1 = true;
   }
-
 }

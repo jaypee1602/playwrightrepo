@@ -1,15 +1,16 @@
-import {Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges} from '@angular/core';
-import {FormGroup} from '@angular/forms';
-import {CostCenter} from '@app/core/models';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { CostCenter } from '@app/core/models';
 
 @Component({
   selector: 'do-cost-centers-select',
   templateUrl: './cost-centers-select.component.html',
 })
-export class CostCentersSelectComponent implements OnInit, OnChanges {
-
+export class CostCentersSelectComponent implements OnChanges {
   _formGroup: FormGroup;
+
   _costCenters1: CostCenter[];
+
   _costCenters2: CostCenter[];
 
   @Input() set formGroup(formGroup: FormGroup) {
@@ -34,42 +35,30 @@ export class CostCentersSelectComponent implements OnInit, OnChanges {
 
   @Input() controlNameCost2: string;
 
-  @Output() onSelectCost1 = new EventEmitter<any>();
+  @Output() cost1Change = new EventEmitter<any>();
 
-  @Output() onSelectCost2 = new EventEmitter<any>();
-
-  constructor() {
-  }
+  @Output() cost2Change = new EventEmitter<any>();
 
   ngOnChanges(changes: SimpleChanges): void {
-    // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
     const currCost1 = changes.costCenters1 && changes.costCenters1.currentValue;
     const currCost2 = changes.costCenters2 && changes.costCenters2.currentValue;
     if (currCost1 && currCost1.length) {
       const id = changes.selectedCost1Id ? changes.selectedCost1Id.currentValue : this.selectedCost1Id;
-      if (id) {
-        setTimeout(() => this.selectCost1(id), 10);
-      }
+      this.selectCost1(id);
     }
     if (currCost2 && currCost2.length) {
       const id = changes.selectedCost2Id ? changes.selectedCost2Id.currentValue : this.selectedCost2Id;
-      if (id) {
-        setTimeout(() => this.selectCost2(id), 10);
-      }
+      this.selectCost1(id);
     }
   }
 
-  ngOnInit() {
-  }
-
   selectCost1(id) {
-    const costCenter = this._costCenters1.find(cost => cost.id === id);
-    this.onSelectCost1.emit(costCenter);
+    const costCenter = this._costCenters1.find((cost) => cost.id === id);
+    this.cost1Change.emit(costCenter);
   }
 
   selectCost2(id) {
-    const costCenter = this._costCenters2.find(cost => cost.id === id);
-    this.onSelectCost2.emit(costCenter);
+    const costCenter = this._costCenters2.find((cost) => cost.id === id);
+    this.cost2Change.emit(costCenter);
   }
-
 }

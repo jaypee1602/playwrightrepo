@@ -1,35 +1,32 @@
 import { TranslateModule } from '@ngx-translate/core';
-import {async, ComponentFixture, TestBed} from '@angular/core/testing';
+import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import {PartnersComponent} from './partners.component';
-import {PartnersGridComponent} from './partners-grid/partners-grid.component';
-import {PartnerFieldsModule} from '@app/components/forms/partner-fields/partner-fields.module';
-import {UpsertPartnerComponent} from '@app/features/settings/partners/upsert-partner/upsert-partner.component';
-import {CardViewModule} from '@app/components/card-view/card-view.module';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import { PartnerFieldsModule } from '@app/components/forms/partner-fields/partner-fields.module';
+import { UpsertPartnerComponent } from '@app/features/settings/partners/upsert-partner/upsert-partner.component';
+import { CardViewModule } from '@app/components/card-view/card-view.module';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { PartnersGridComponent } from './partners-grid/partners-grid.component';
+import { PartnersComponent } from './partners.component';
 
 describe('PartnersComponent', () => {
   let component: PartnersComponent;
   let fixture: ComponentFixture<PartnersComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [
-        PartnersComponent,
-        PartnersGridComponent,
-        UpsertPartnerComponent
-      ],
-      imports: [
-        BrowserAnimationsModule,
-        SharedTestModule.forRoot(),
-        TranslateModule.forRoot(),
-        PartnerFieldsModule,
-        CardViewModule
-      ]
-    })
-      .compileComponents();
-  }));
+  beforeEach(
+    waitForAsync(() => {
+      TestBed.configureTestingModule({
+        declarations: [PartnersComponent, PartnersGridComponent, UpsertPartnerComponent],
+        imports: [
+          BrowserAnimationsModule,
+          SharedTestModule.forRoot(),
+          TranslateModule.forRoot(),
+          PartnerFieldsModule,
+          CardViewModule,
+        ],
+      }).compileComponents();
+    }),
+  );
 
   beforeEach(() => {
     fixture = TestBed.createComponent(PartnersComponent);

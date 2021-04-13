@@ -1,7 +1,7 @@
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 
-import {TextareaFieldComponent} from './textarea-field.component';
-import {TextareaFieldModule} from './textarea-field.module';
+import { TextareaFieldComponent } from './textarea-field.component';
+import { TextareaFieldModule } from './textarea-field.module';
 
 describe('TextareaFieldComponent', () => {
   const createComponent = createComponentFactory({
@@ -12,7 +12,9 @@ describe('TextareaFieldComponent', () => {
 
   let spectator: Spectator<TextareaFieldComponent>;
 
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create the app', () => {
     const app = spectator.component;
@@ -25,15 +27,16 @@ describe('TextareaFieldComponent', () => {
 
   it('should contain label according title that was set', () => {
     spectator.setInput({
-      title: 'Test Title'
+      title: 'Test Title',
     });
     expect(spectator.query('mat-label')).toHaveText('Test Title');
   });
 
   it('should contain label according title that was set', () => {
     let output;
-    spectator.output('onCommentChange')
-      .subscribe((result: { target: { value: string }}) => (output = result.target.value));
+    spectator.output('commentChange').subscribe((result: { target: { value: string } }) => {
+      output = result.target.value;
+    });
     spectator.typeInElement('Foo bar baz', spectator.query('textarea'));
     expect(output).toContain('Foo bar baz');
   });

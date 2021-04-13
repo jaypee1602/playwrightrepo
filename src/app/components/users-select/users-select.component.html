@@ -2,7 +2,7 @@
   <mat-label>{{title}}</mat-label>
   <mat-select
     #select
-    (selectionChange)="selectUsers($event.value)"
+    (selectionChange)="onSelectUsers($event.value)"
     [multiple]="multiple"
     [disabled]="isLoading"
     [(value)]="selectedUserIds">

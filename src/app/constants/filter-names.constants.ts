@@ -3,7 +3,7 @@ export enum FilterSelectNames {
   category = 'category',
   refObject = 'refObject',
   user = 'user',
-  status = 'status'
+  status = 'status',
 }
 
 export enum FilterNames {
@@ -13,5 +13,5 @@ export enum FilterNames {
   fromDate = 'fromDate',
   toDate = 'toDate',
   userId = 'userId',
-  statusId = 'statusId'
+  statusId = 'statusId',
 }

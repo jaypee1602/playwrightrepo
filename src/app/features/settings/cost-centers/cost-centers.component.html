@@ -6,7 +6,7 @@
     <div class="col-sm-3">
       <do-ref-object-select-container
         [autoSelectLastUsed]="true"
-        (onSelectRefObject)="handleSelectRefObject($event.id)">
+        (selectRefObject)="handleSelectRefObject($event.id)">
       </do-ref-object-select-container>
     </div>
   </div>
@@ -19,8 +19,8 @@
             <do-cost-centers-grid
               class="table-component"
               [costCenters]="costCenters1"
-              (onSelectForEdit)="onEditCostCenter($event)"
-              (onDeleteCostCenter)="onDeleteCostCenter($event)">
+              (selectForEdit)="onEditCostCenter($event)"
+              (deleteCostCenter)="onDeleteCostCenter($event)">
             </do-cost-centers-grid>
           </div>
           <div class="col-sm-6">
@@ -28,8 +28,8 @@
             <do-cost-centers-grid
               class="table-component"
               [costCenters]="costCenters2"
-              (onSelectForEdit)="onEditCostCenter($event)"
-              (onDeleteCostCenter)="onDeleteCostCenter($event)">
+              (selectForEdit)="onEditCostCenter($event)"
+              (deleteCostCenter)="onDeleteCostCenter($event)">
             </do-cost-centers-grid>
           </div>
         </div>
@@ -44,8 +44,8 @@
         <do-card-view>
           <do-upsert-cost-center
             [costCenter]="selectedCostCenter"
-            (onUpsertCostCenter)="onUpsertCostCenter($event)"
-            (onResetForm)="onResetForm()">
+            (upsertCostCenter)="onUpsertCostCenter($event)"
+            (resetForm)="onResetForm()">
           </do-upsert-cost-center>
         </do-card-view>
       </div>

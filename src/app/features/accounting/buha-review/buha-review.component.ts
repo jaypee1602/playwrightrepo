@@ -1,19 +1,19 @@
-import {Component, OnInit} from '@angular/core';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
-import {combineLatest} from 'rxjs';
+import { Component, OnInit } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
+import { combineLatest } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
-import {UtilsService} from '@app/core/services';
-import {TotalsDescriptor, AccountTotalsDescriptor} from '@app/core/models';
-import {Dictionary} from '@ngrx/entity';
+import { UtilsService } from '@app/core/services';
+import { TotalsDescriptor, AccountTotalsDescriptor } from '@app/core/models';
+import { Dictionary } from '@ngrx/entity';
 import { RRule } from 'rrule';
 
-import {RefObjActions} from '@app/core/entities/refObjects';
+import { RefObjActions } from '@app/core/entities/refObjects';
 import {
   getAccountsTotalsLoading,
   getBalanceSheetItemsLoading,
   getAccountTotalsByRefObjectId,
-  getBalanceSheetTotalsByRefObjectId
+  getBalanceSheetTotalsByRefObjectId,
 } from '@app/core/entities';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -21,31 +21,41 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 @Component({
   selector: 'do-buha-review',
   templateUrl: './buha-review.component.html',
-  styleUrls: ['./buha-review.component.scss']
+  styleUrls: ['./buha-review.component.scss'],
 })
 export class BuhaReviewComponent implements OnInit {
-
   displayedAccountCategories: Array<TotalsDescriptor>;
+
   accountCategories: Dictionary<Array<TotalsDescriptor>> = {};
+
   accountTotals: Dictionary<Array<AccountTotalsDescriptor>> = {};
-  datesList: Array<{ startDate: string; endDate: string; monthKey: string; }> = [];
-  datesRange: { startDate: string; endDate: string; } = { startDate: null, endDate: null };
+
+  datesList: Array<{
+    startDate: string;
+    endDate: string;
+    monthKey: string;
+  }> = [];
+
+  datesRange: { startDate: string; endDate: string } = {
+    startDate: null,
+    endDate: null,
+  };
 
   endDate: Date;
+
   startDate: Date;
 
   readonly currentYear = this.utilsService.dateToYearAsNumber(this.utilsService.today());
+
   activeYear = this.utilsService.dateToYearAsNumber(this.utilsService.today());
 
   isLoading: boolean;
+
   selectedRefObjectId: number;
 
   subscribedToRefObject: number[] = [];
 
-  constructor(
-    private store: Store<State>,
-    private utilsService: UtilsService
-  ) {
+  constructor(private store: Store<State>, private utilsService: UtilsService) {
     this.calculateDatesRange();
   }
 
@@ -53,10 +63,17 @@ export class BuhaReviewComponent implements OnInit {
     const accountsTotalsLoadingSubscription = this.store.select(getAccountsTotalsLoading);
     const balanceSheetItemsLoadingSubscription = this.store.select(getBalanceSheetItemsLoading);
 
-    combineLatest( accountsTotalsLoadingSubscription, balanceSheetItemsLoadingSubscription)
-      .pipe(map(([accountsTotalsIsLoading, balanceSheetItemsIsLoading]) => accountsTotalsIsLoading || balanceSheetItemsIsLoading))
+    combineLatest([accountsTotalsLoadingSubscription, balanceSheetItemsLoadingSubscription])
+      .pipe(
+        map(
+          ([accountsTotalsIsLoading, balanceSheetItemsIsLoading]) =>
+            accountsTotalsIsLoading || balanceSheetItemsIsLoading,
+        ),
+      )
       .pipe(untilDestroyed(this))
-      .subscribe((result) => this.isLoading = result);
+      .subscribe((result) => {
+        this.isLoading = result;
+      });
   }
 
   // creates a list of dates with a first and a last days of the month
@@ -70,11 +87,11 @@ export class BuhaReviewComponent implements OnInit {
       bymonthday: -1,
       interval: 1,
       dtstart: this.startDate,
-      until: this.endDate
+      until: this.endDate,
     };
 
     const rule = new RRule(ruleObject);
-    const datesArray = rule.all().map(date => {
+    const datesArray = rule.all().map((date) => {
       const dateString = this.utilsService.dateToString(date);
       const startDate = dateString;
       const endDate = this.utilsService.dateToString(this.utilsService.dateToEndOfMonth(date));
@@ -89,23 +106,25 @@ export class BuhaReviewComponent implements OnInit {
   }
 
   fetchTotalsForDateList() {
-    const queueObject = { ...this.datesRange, refObjectId: this.selectedRefObjectId };
+    const queueObject = {
+      ...this.datesRange,
+      refObjectId: this.selectedRefObjectId,
+    };
 
     this.store.dispatch(RefObjActions.loadBookingAccountsTotals(queueObject));
     this.store.dispatch(RefObjActions.loadAccountCategories(queueObject));
   }
 
   private calculateDatesRange() {
-    this.startDate = this.utilsService.startOfYear(
-      this.utilsService.yearNumberToDate(this.activeYear)
-    );
-    this.endDate = this.activeYear === this.currentYear
-      ? this.utilsService.today()
-      : this.utilsService.dateToEndOfYear(this.utilsService.yearNumberToDate(this.activeYear));
+    this.startDate = this.utilsService.startOfYear(this.utilsService.yearNumberToDate(this.activeYear));
+    this.endDate =
+      this.activeYear === this.currentYear
+        ? this.utilsService.today()
+        : this.utilsService.dateToEndOfYear(this.utilsService.yearNumberToDate(this.activeYear));
   }
 
   changeYear(diff: number) {
-    this.activeYear = this.activeYear + diff;
+    this.activeYear += diff;
     this.calculateDatesRange();
     this.createDatesList();
   }
@@ -125,20 +144,29 @@ export class BuhaReviewComponent implements OnInit {
     if (!this.subscribedToRefObject.includes(refObjectId)) {
       this.subscribedToRefObject.push(refObjectId);
 
-      this.store.select(getBalanceSheetTotalsByRefObjectId, refObjectId)
+      this.store
+        .select(getBalanceSheetTotalsByRefObjectId, refObjectId)
         .pipe(untilDestroyed(this))
-        .pipe(filter(x => !!x))
-        .subscribe(data => {
-          this.accountCategories[refObjectId] = data.map(item => ({...item, displayName: item.categoryName}));
+        .pipe(filter((x) => !!x))
+        .subscribe((data) => {
+          this.utilsService.sortCategoryAccounts(data);
+          this.accountCategories[refObjectId] = data.map((item) => ({
+            ...item,
+            displayName: item.categoryName,
+          }));
         });
 
-      this.store.select(getAccountTotalsByRefObjectId, refObjectId)
+      this.store
+        .select(getAccountTotalsByRefObjectId, refObjectId)
         .pipe(untilDestroyed(this))
-        .pipe(filter(x => !!x))
-        .subscribe(data => {
-          this.accountTotals[refObjectId] = data.map((total) => ({ ...total, displayName: total.accountName}));
+        .pipe(filter((x) => !!x))
+        .subscribe((data) => {
+          [...data].sort((a, b) => a.accountNumber - b.accountNumber);
+          this.accountTotals[refObjectId] = data.map((total) => ({
+            ...total,
+            displayName: total.accountName,
+          }));
         });
     }
   }
-
 }

@@ -1,31 +1,30 @@
-import {PartnersGridComponent} from './partners-grid.component';
-import {MatIconModule, MatTableModule} from '@angular/material';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {generateMockPartners} from '@app/core/models';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTableModule } from '@angular/material/table';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { generateMockPartners } from '@app/core/models';
+import { PartnersGridComponent } from './partners-grid.component';
 
 describe('PartnersGridComponent', () => {
-
   const createComponent = createComponentFactory({
     component: PartnersGridComponent,
-    imports: [
-      MatTableModule,
-      MatIconModule
-    ]
+    imports: [MatTableModule, MatIconModule],
   });
 
   let spectator: Spectator<PartnersGridComponent>;
 
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   const partners = generateMockPartners() as any;
 
   it('should create', () => {
-    const component = spectator.component;
+    const { component } = spectator;
     expect(component).toBeTruthy();
   });
 
   it('should set values to table when partners input is set', () => {
-    const component = spectator.component;
+    const { component } = spectator;
 
     spectator.setInput('partners', partners);
 
@@ -34,7 +33,7 @@ describe('PartnersGridComponent', () => {
   });
 
   it('should not set values to table when partners=null', () => {
-    const component = spectator.component;
+    const { component } = spectator;
 
     spectator.setInput('partners', null);
 

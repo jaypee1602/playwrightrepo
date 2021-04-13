@@ -1,13 +1,9 @@
-import {Injectable} from '@angular/core';
+import { Injectable } from '@angular/core';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class StoreService {
-
-  constructor() {
-  }
-
   private tokenKey = 'access_token';
 
   persist(key: string, data: any) {

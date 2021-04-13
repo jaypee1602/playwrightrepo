@@ -1,6 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
-import * as actions from './payments.actions';
 import { Bank } from '@app/core/models';
+import * as actions from './payments.actions';
 
 export interface PaymentsState {
   isSearchingBanks: boolean;
@@ -20,15 +20,40 @@ export const initialState: PaymentsState = {
 
 const paymentsReducer = createReducer(
   initialState,
-  on(actions.SearchBanks, state => ({ ...state, errorMessage: null, banks: [], isSearchingBanks: true })),
-  on(actions.ClearSearch, state => ({ ...state, isSearchingBanks: false })),
-  on(actions.SearchBanksSuccess, (state, { banks }) => ({ ...state, banks, isSearchingBanks: false })),
-  on(actions.SearchBanksFail, (state, { error }) => ({ ...state, errorMessage: error, isSearchingBanks: false })),
-  on(actions.LoadBankData, state => ({ ...state, isLoadingBankData: true })),
-  on(actions.LoadBankDataSuccess, actions.LoadBankDataFail, state => ({ ...state, isLoadingBankData: false })),
-  on(actions.RefreshBankConnection, state => ({ ...state, isLoadingRefreshConnection: true })),
-  on(actions.RefreshBankConnectionSuccess, state => ({ ...state, isLoadingRefreshConnection: false })),
-  on(actions.RefreshBankConnectionFail, state => ({ ...state, isLoadingRefreshConnection: false })),
+  on(actions.SearchBanks, (state) => ({
+    ...state,
+    errorMessage: null,
+    banks: [],
+    isSearchingBanks: true,
+  })),
+  on(actions.ClearSearch, (state) => ({ ...state, isSearchingBanks: false })),
+  on(actions.SearchBanksSuccess, (state, { banks }) => ({
+    ...state,
+    banks,
+    isSearchingBanks: false,
+  })),
+  on(actions.SearchBanksFail, (state, { error }) => ({
+    ...state,
+    errorMessage: error,
+    isSearchingBanks: false,
+  })),
+  on(actions.LoadBankData, (state) => ({ ...state, isLoadingBankData: true })),
+  on(actions.LoadBankDataSuccess, actions.LoadBankDataFail, (state) => ({
+    ...state,
+    isLoadingBankData: false,
+  })),
+  on(actions.RefreshBankConnection, (state) => ({
+    ...state,
+    isLoadingRefreshConnection: true,
+  })),
+  on(actions.RefreshBankConnectionSuccess, (state) => ({
+    ...state,
+    isLoadingRefreshConnection: false,
+  })),
+  on(actions.RefreshBankConnectionFail, (state) => ({
+    ...state,
+    isLoadingRefreshConnection: false,
+  })),
 );
 
 export function reducer(state: PaymentsState, action: Action) {

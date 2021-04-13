@@ -4,34 +4,33 @@
     <do-payment-method-select-container
       class="inline-select select-margin"
       [selectedValue]="selectedPaymentValue"
-      (onSelectPaymentAccount)="onSelectPaymentAccount($event)">
+      (selectPaymentAccount)="onSelectPaymentAccount($event)">
     </do-payment-method-select-container>
     <span translate>labels.or</span>
     <do-ref-object-select-container
       class="inline-select select-margin"
-      (onSelectRefObject)="onSelectRefObject($event)"
+      (selectRefObject)="onSelectRefObject($event)"
       [isEmptyValue]="true"
       [selectedId]="selectedRefObjectId">
     </do-ref-object-select-container>
   </div>
 </div>
-<ng-container *ngIf="isPayments">
+<ng-container *ngIf="bankAccountIds.length">
   <div class="grid-holder">
     <do-transactions-grid
       class="table-component"
-      *ngIf="!isLoading && transactions?.length"
-      [transactions]="transactions"
+      *ngIf="!(isLoading$ | async)"
+      [transactions]="transactions$ | async"
       [isSelection]="isSelection"
-      [filter]="filterTransactionsValues"
       [paging]="paging$ | async"
       [clearSelection]="clearSelection"
-      (onPaginate)="onPaginate($event)"
-      (onSelectTransactions)="onSelectTransactions.emit($event)">
+      (paginate)="onPaginate($event)"
+      (selectTransactions)="selectTransactions.emit($event)">
     </do-transactions-grid>
   </div>
-  <mat-spinner *ngIf="isLoading" [diameter]="40" class="centered-spinner"></mat-spinner>
+  <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
 </ng-container>
-<div *ngIf="!isPayments && !isLoading">
+<div *ngIf="!bankAccountIds.length && !(isLoading$ | async)">
   <span translate>views.transactions.goTo&ensp;</span>
   <a routerLink="/settings/payment-methods" class="link"><span translate>views.transactions.paymentMethodsPage</span></a>
   <span translate>&ensp;views.transactions.toImportBank</span>

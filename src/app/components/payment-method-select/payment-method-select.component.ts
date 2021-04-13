@@ -1,22 +1,27 @@
-import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
-import {FormGroup} from '@angular/forms';
-import {PaymentAccount, PaymentAccountObj, AccountType} from '@app/core/models';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import { PaymentAccount, PaymentAccountObj, AccountType, PaymentAccountStatus } from '@app/core/models';
 
 @Component({
   selector: 'do-payment-method-select',
-  templateUrl: './payment-method-select.component.html'
+  templateUrl: './payment-method-select.component.html',
+  styleUrls: ['./payment-method-select.component.scss'],
 })
-export class PaymentMethodSelectComponent implements OnInit {
-
-  // tslint:disable-next-line:variable-name
+export class PaymentMethodSelectComponent {
   _disabled: boolean;
-  // tslint:disable-next-line:variable-name
+
   _formGroup: FormGroup;
 
   _paymentAccounts: PaymentAccount[] = [];
+
   _selectedValue: PaymentAccountObj;
 
+  accountType = AccountType;
+
+  accountStatus = PaymentAccountStatus;
+
   private refObjectId: number;
+
   private originalPaymentAccounts: PaymentAccount[] = [];
 
   @Input() tooltip: string;
@@ -69,42 +74,40 @@ export class PaymentMethodSelectComponent implements OnInit {
     }
   }
 
-  // tslint:disable-next-line:no-output-on-prefix
-  @Output() onSelectPaymentAccount = new EventEmitter<any>();
-
-  constructor() {
-  }
-
-  ngOnInit() {
-  }
+  @Output() selectPaymentAccount = new EventEmitter<any>();
 
   private filterAccountsByRefObject() {
     if (this.originalPaymentAccounts && this.refObjectId) {
-      this._paymentAccounts = this.originalPaymentAccounts.filter(account => account.refObjectId === this.refObjectId);
+      this._paymentAccounts = this.originalPaymentAccounts.filter(
+        (account) => account.refObjectId === this.refObjectId,
+      );
     }
   }
 
   setPaymentMethod(selectedValue) {
     let paymentAccount;
-    const bankAccounts = this._paymentAccounts.filter(item => item.accountType === AccountType.BANK_ACCOUNT);
-    const cashBookAccounts = this._paymentAccounts.filter(item => item.accountType === AccountType.CASH_BOOK);
+    const bankAccounts = this._paymentAccounts.filter(
+      (item) => item.accountType === AccountType.BANK_ACCOUNT,
+    );
+    const cashBookAccounts = this._paymentAccounts.filter(
+      (item) => item.accountType === AccountType.CASH_BOOK,
+    );
     if (selectedValue && selectedValue.type === AccountType.BANK_ACCOUNT) {
-      paymentAccount = bankAccounts.find(account => account.id === selectedValue.id);
+      paymentAccount = bankAccounts.find((account) => account.id === selectedValue.id);
     } else if (selectedValue && selectedValue.type === AccountType.CASH_BOOK) {
-      paymentAccount = cashBookAccounts.find(account => account.id === selectedValue.id);
+      paymentAccount = cashBookAccounts.find((account) => account.id === selectedValue.id);
     } else {
       paymentAccount = null;
     }
-    this._formGroup.controls.paymentAccount.patchValue(paymentAccount);
-    this.onSelectPaymentAccount.emit(paymentAccount);
+    setTimeout(() => this._formGroup.controls.paymentAccount.patchValue(paymentAccount));
+    this.selectPaymentAccount.emit(paymentAccount);
   }
 
   selectPaymentMethod(paymentAccount) {
-    this.onSelectPaymentAccount.emit(paymentAccount);
+    this.selectPaymentAccount.emit(paymentAccount);
   }
 
   clearSelect() {
     this._formGroup.controls.paymentAccount.patchValue(null);
   }
-
 }

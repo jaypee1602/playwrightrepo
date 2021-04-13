@@ -1,20 +1,20 @@
-import {Injectable} from '@angular/core';
+import { Injectable } from '@angular/core';
 import {
   HttpEvent,
   HttpInterceptor,
   HttpHandler,
   HttpRequest,
   HttpResponse,
-  HttpErrorResponse
+  HttpErrorResponse,
 } from '@angular/common/http';
-import {tap, map, switchMap, filter, first} from 'rxjs/operators';
-import {Store} from '@ngrx/store';
+import { tap, map, switchMap, filter, first } from 'rxjs/operators';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
+import { Router } from '@angular/router';
+import { StoreService } from '@app/core/services';
+import { AuthService } from '@app/core/services/auth.service';
+import { environment } from '../../../environments/environment';
 import * as fromAuth from '../store/auth';
-import {Observable} from 'rxjs';
-import {environment} from '../../../environments/environment';
-import {Router} from '@angular/router';
-import {StoreService} from '@app/core/services';
-import {AuthService} from '@app/core/services/auth.service';
 
 /**
  * This class implements an interceptor for API calls providing authorization. It
@@ -23,22 +23,19 @@ import {AuthService} from '@app/core/services/auth.service';
  */
 @Injectable()
 export class TokenInterceptor implements HttpInterceptor {
-
   constructor(
     public store: Store<fromAuth.AuthState>,
     private router: Router,
     private storeService: StoreService,
     private authService: AuthService,
-  ) {
-  }
+  ) {}
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     // attach token to all requests but don't inject token into external requests or the token retrieval endpoint
     if (request.url.startsWith(environment.api().baseUrl)) {
       return this.handleApiRequest(request, next);
-    } else {
-      return next.handle(request);
     }
+    return next.handle(request);
   }
 
   /**
@@ -49,17 +46,17 @@ export class TokenInterceptor implements HttpInterceptor {
     return this.store.pipe(
       map(() => this.authService.decodedAccessToken || this.storeService.retrieve()),
       first(),
-      filter(token => !!token),
-      map(token => {
-        return token
+      filter((token) => !!token),
+      map((token) =>
+        token
           ? request.clone({
-            setHeaders: {
-              Authorization: `Bearer ${token}`
-            }
-          })
-          : request;
-      }),
-      switchMap(requestNew => next.handle(requestNew)),
+              setHeaders: {
+                Authorization: `Bearer ${token}`,
+              },
+            })
+          : request,
+      ),
+      switchMap((requestNew) => next.handle(requestNew)),
       tap(
         (event: any) => {
           if (event && event.url) {
@@ -69,18 +66,18 @@ export class TokenInterceptor implements HttpInterceptor {
             // do stuff with response
           }
         },
+        // eslint-disable-next-line consistent-return
         (err: any) => {
           if (err instanceof HttpErrorResponse) {
             console.error(err);
 
             if (err.status === 401) {
               return this.authService.logout();
-            } else {
-              return next.handle(request);
             }
+            return next.handle(request);
           }
-        }
-      )
+        },
+      ),
     );
   }
 }

@@ -10,7 +10,7 @@
             <span translate>labels.filterBy</span>
             <do-payment-method-select-container
               class="inline-select select-margin"
-              (onSelectPaymentAccount)="onSelectPaymentAccount($event?.id)"
+              (selectPaymentAccount)="onSelectPaymentAccount($event?.id)"
               [selectedValue]="selectedPayment">
             </do-payment-method-select-container>
               <span translate>labels.or</span>
@@ -18,7 +18,7 @@
               class="inline-select select-margin"
               [selectedId]="selectedRefObjectId"
               [isEmptyValue]="true"
-              (onSelectRefObject)="onSelectRefObject($event?.id)">
+              (selectRefObject)="onSelectRefObject($event?.id)">
             </do-ref-object-select-container>
           </div>
         </div>

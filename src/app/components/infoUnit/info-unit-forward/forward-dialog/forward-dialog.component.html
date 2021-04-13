@@ -6,11 +6,11 @@
     title="{{('infoUnit.forwardTo' | translate)}}"
     [multiple]="true"
     [selectedUserIds]="selectedProcessingUserIds"
-    (onSelectUsers)="onSelectUsers($event)">
+    (selectUsers)="onSelectUsers($event)">
   </do-users-select-container>
   <do-textarea-field
     title="{{('labels.annotation' | translate)}}"
-    (onCommentChange)="onCommentChange($event.target.value)">
+    (commentChange)="onCommentChange($event.target.value)">
   </do-textarea-field>
 </div>
 <div mat-dialog-actions>

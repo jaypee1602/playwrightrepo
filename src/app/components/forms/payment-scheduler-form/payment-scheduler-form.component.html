@@ -1,173 +1,183 @@
-<div class="row">
-  <div class="form-switch col-sm-4">
-    <mat-slide-toggle
-      [(ngModel)]="scheduled"
-      (change)="onScheduledChange()"
-      [disabled]="disabled"
-      color="primary"
-    >
-      <span translate>views.scheduledPayments.schedulePayments</span>
-    </mat-slide-toggle>
+<ng-container *ngIf="scheduled">
+  <do-details-registration-form
+    class="grid-sm"
+    [singleLine]="true"
+    [formGroup]="newPositionsFormGroup"
+    [defaultCost1]="defaultCost1"
+    [defaultCost2]="defaultCost2"
+    [costCenters1]="costCenters1"
+    [costCenters2]="costCenters2"
+    [selectedRefObjectId]="selectedRefObjectId"
+    (deleteJournalEntry)="onDeleteJournalEntry($event)"
+    [accounts]="accounts"
+    [taxAccounts]="taxAccounts"
+    [accountingData]="_accountingData"
+    [isLoading]="isLoading">
+  </do-details-registration-form>
+
+  <div class="row">
+    <div class="col-sm-4">
+      <mat-form-field class="full-width-field">
+        <mat-label translate>views.scheduledPayments.timeUnit</mat-label>
+        <mat-select
+          (selectionChange)="onTimeUnitChange($event)"
+          [(ngModel)]="every"
+        >
+          <mat-option *ngFor="let unit of timeSpansList" [value]="unit.value">
+            {{unit.label}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-4">
+      <do-number-input
+        class="full-width-field"
+        label="{{'views.scheduledPayments.occurrences' | translate}}*"
+        [(ngModel)]="occurrences"
+        [disabled]="endDateMode"
+        (drop)="onTimeUnitChange()"
+        (paste)="onTimeUnitChange()"
+        (input)="onTimeUnitChange()"
+      ></do-number-input>
+    </div>
+
+    <div class="col-sm-4">
+      <mat-form-field class="full-width-field">
+        <mat-label translate>views.scheduledPayments.dueDateDay</mat-label>
+        <mat-select
+          (selectionChange)="onDueDateDayChange($event)"
+          [(ngModel)]="activeDueDateDay"
+        >
+          <mat-option *ngFor="let unit of dueDateDay" [value]="unit.value">
+            {{unit.label}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
   </div>
-  <div *ngIf="scheduledPayments.length" class="col-sm-6">
-    <button mat-button [disabled]="!scheduled"  (click)="removeSchedule()">
-      <span translate>views.scheduledPayments.removeScheduledPayments</span>
-    </button>
+
+  <div class="row">
+    <mat-form-field class="col-sm-4">
+      <mat-label><span translate>views.scheduledPayments.startDate</span>*</mat-label>
+      <input
+        matInput
+        doMaskDate
+        [matDatepicker]="serviceDateStartPicker"
+        [(ngModel)]="startDate"
+        [min]="today"
+        [max]="maxDate"
+        (dateChange)="handleStartDateChange($event)"
+        placeholder="tt.mm.yyyy">
+      <mat-datepicker-toggle matSuffix [for]="serviceDateStartPicker"></mat-datepicker-toggle>
+      <mat-datepicker #serviceDateStartPicker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-4">
+      <mat-label><span translate>views.scheduledPayments.secondBookingDate</span></mat-label>
+      <input
+        matInput
+        doMaskDate
+        [disabled]="!(this.schedule && this.schedule.length > 1)"
+        [matDatepicker]="secondBookingDatePicker"
+        [(ngModel)]="secondBookingDate"
+        [min]="today"
+        [max]="maxDate"
+        placeholder="tt.mm.yyyy">
+      <mat-datepicker-toggle matSuffix [for]="secondBookingDatePicker"></mat-datepicker-toggle>
+      <mat-datepicker #secondBookingDatePicker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-4">
+      <mat-label><span translate>views.scheduledPayments.lastBookingDate</span></mat-label>
+      <input
+        matInput
+        doMaskDate
+        [disabled]="!(this.schedule && this.schedule.length > 1)"
+        [matDatepicker]="lastBookingDatePicker"
+        [(ngModel)]="lastBookingDate"
+        [min]="today"
+        [max]="maxDate"
+        placeholder="tt.mm.yyyy">
+      <mat-datepicker-toggle matSuffix [for]="lastBookingDatePicker"></mat-datepicker-toggle>
+      <mat-datepicker #lastBookingDatePicker></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+  <div class="row">
+    <mat-form-field class="col-sm-4">
+      <mat-label><span translate>views.scheduledPayments.firstExecutionDate</span></mat-label>
+      <input
+        matInput
+        doMaskDate
+        [matDatepicker]="firstExecutionDatePicker"
+        [(ngModel)]="executionDate"
+        [min]="today"
+        (dateChange)="handleExecutionDateChange('start')"
+        placeholder="tt.mm.yyyy">
+      <mat-datepicker-toggle matSuffix [for]="firstExecutionDatePicker"></mat-datepicker-toggle>
+      <mat-datepicker #firstExecutionDatePicker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-4">
+      <mat-label><span translate>views.scheduledPayments.secondExecutionDate</span></mat-label>
+      <input
+        matInput
+        doMaskDate
+        [disabled]="!(this.schedule && this.schedule.length > 1)"
+        [matDatepicker]="secondExecutionDatePicker"
+        [(ngModel)]="secondExecutionDate"
+        [min]="today"
+        (dateChange)="handleExecutionDateChange('second”')"
+        placeholder="tt.mm.yyyy">
+      <mat-datepicker-toggle matSuffix [for]="secondExecutionDatePicker"></mat-datepicker-toggle>
+      <mat-datepicker #secondExecutionDatePicker></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field class="col-sm-4">
+      <mat-label><span translate>views.scheduledPayments.lastExecutionDate</span></mat-label>
+      <input
+        matInput
+        doMaskDate
+        [disabled]="!(this.schedule && this.schedule.length > 1)"
+        [matDatepicker]="lastExecutionDatePicker"
+        [(ngModel)]="lastExecutionDate"
+        [min]="today"
+        (dateChange)="handleExecutionDateChange('end')"
+        placeholder="tt.mm.yyyy">
+      <mat-datepicker-toggle matSuffix [for]="lastExecutionDatePicker"></mat-datepicker-toggle>
+      <mat-datepicker #lastExecutionDatePicker></mat-datepicker>
+    </mat-form-field>
+  </div>
+
+</ng-container>
+
+<div class="button-wrapper">
+  <div class="row" *ngIf="scheduled">
+    <div class="action-buttons col-sm-12">
+      <button mat-raised-button
+        color="primary"
+        (click)="createSchedule()"
+        [disabled]="!isValid || !newPositionsFormGroup.valid || disabled"
+      >
+        <mat-label translate>views.scheduledPayments.createSchedule</mat-label>
+      </button>
+      <button mat-button [disabled]="!scheduled"  (click)="onScheduledChange()">
+        <span translate>actions.cancel</span>
+      </button>
+    </div>
   </div>
 </div>
-<div *ngIf="scheduled">
-  <ng-container *ngIf="!scheduledPayments.length">
-    <div class="row">
-      <div class="form-switch col-sm-4">
-        <mat-slide-toggle
-          [(ngModel)]="endDateMode"
-          (change)="validate()"
-          color="primary"
-        >
-          <span translate>views.scheduledPayments.scheduleUntilDate</span>
-        </mat-slide-toggle>
-      </div>
-      <mat-form-field class="col-sm-4">
-        <mat-label><span translate>views.scheduledPayments.startDate</span>*</mat-label>
-        <input
-          matInput
-          doMaskDate
-          [matDatepicker]="serviceDateStartPicker"
-          [(ngModel)]="startDate"
-          [min]="today"
-          [max]="maxDate"
-          (dateChange)="handleStartDateChange($event)"
-          placeholder="tt.mm.yyyy">
-        <mat-datepicker-toggle matSuffix [for]="serviceDateStartPicker"></mat-datepicker-toggle>
-        <mat-datepicker #serviceDateStartPicker></mat-datepicker>
-      </mat-form-field>
-      <mat-form-field *ngIf="endDateMode"  class="col-sm-4">
-        <mat-label><span translate>views.scheduledPayments.endDate</span>*</mat-label>
-        <input
-          matInput
-          doMaskDate
-          [matDatepicker]="endDatePicker"
-          [(ngModel)]="endDate"
-          (dateChange)="validate()"
-          [max]="maxDate"
-          [min]="minDate"
-          placeholder="tt.mm.yyyy">
-        <mat-datepicker-toggle matSuffix [for]="endDatePicker"></mat-datepicker-toggle>
-        <mat-datepicker #endDatePicker></mat-datepicker>
-      </mat-form-field>
-      <div *ngIf="!isTesting && !endDateMode"  class="col-sm-4">
-        <mat-form-field class="full-width-field">
-          <mat-label><span translate>views.scheduledPayments.occurrences</span>*</mat-label>
-          <do-number-input
-            [(ngModel)]="occurrences"
-            (drop)="validate()"
-            (paste)="validate()"
-            (input)="validate()"
-          ></do-number-input>
-        </mat-form-field>
-      </div>
-    </div>
-    <div class="row">
-      <div *ngIf="!isTesting"  class="col-sm-2">
-        <mat-form-field class="full-width-field">
-          <mat-label translate>views.scheduledPayments.every</mat-label>
-          <do-number-input [(ngModel)]="every"></do-number-input>
-        </mat-form-field>
-      </div>
 
-      <div class="col-sm-4">
-        <mat-form-field class="full-width-field">
-          <mat-label translate>views.scheduledPayments.timeUnit</mat-label>
-          <mat-select
-            (selectionChange)="onTimeUnitChange($event)"
-            [(ngModel)]="activeTimeUnit"
-          >
-            <mat-option *ngFor="let unit of unitList" [value]="unit.value">
-              {{unit.label}}
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-      </div>
+<ng-container *ngIf="scheduledPayments.length">
 
-      <div
-        *ngIf="activeTimeUnit === 'MONTHLY'"
-        class="col-sm-4"
-      >
-        <mat-form-field class="full-width-field">
-          <mat-label translate>views.scheduledPayments.monthWeek</mat-label>
-          <mat-select [(ngModel)]="monthWeek">
-            <mat-option *ngFor="let week of weeksList" [value]="week.value">
-              {{week.label}}
-            </mat-option>
-          </mat-select>
-        </mat-form-field>
-      </div>
-    </div>
-
-    <div class="row">
-      <div class="col-sm-8">
-        <mat-button-toggle-group
-          *ngIf="activeTimeUnit === 'MONTHLY'"
-          name="weekDays"
-          aria-label="Week days"
-          [(ngModel)]="activeWeekDays"
-          (change)="onDayChange($event)"
-        >
-          <mat-button-toggle *ngFor="let day of daysOfTheWeekList" [value]="day.value">
-            {{day.label}}
-          </mat-button-toggle>
-        </mat-button-toggle-group>
-
-        <mat-button-toggle-group
-          *ngIf="activeTimeUnit === 'WEEKLY'"
-          name="weekDays"
-          aria-label="Week days"
-          multiple
-          [(ngModel)]="activeWeekDays"
-          (change)="onDayChange($event)"
-        >
-          <mat-button-toggle *ngFor="let day of daysOfTheWeekList" [value]="day.value">
-            {{day.label}}
-          </mat-button-toggle>
-        </mat-button-toggle-group>
-      </div>
-    </div>
-
-    <mat-divider class="divider"></mat-divider>
-
-    <do-details-registration-form
-      class="grid-sm"
-      [formGroup]="newPositionsFormGroup"
-      [defaultCost1]="defaultCost1"
-      [defaultCost2]="defaultCost2"
-      [costCenters1]="costCenters1"
-      [costCenters2]="costCenters2"
-      [isRefObjectTypePerson]="isRefObjectTypePerson"
-      (onDeleteJournalEntry)="onDeleteJournalEntry($event)"
-      [accounts]="accounts"
-      [taxAccounts]="taxAccounts"
-      [accountingData]="_accountingData"
-      [isLoading]="isLoading">
-    </do-details-registration-form>
-
-    <div class="row">
-      <div class="action-buttons col-sm-8">
-        <button mat-raised-button
-          color="primary"
-          (click)="createSchedule()"
-          [disabled]="!isValid || !newPositionsFormGroup.valid || disabled"
-        >
-          <mat-label translate>views.scheduledPayments.createSchedule</mat-label>
-        </button>
-      </div>
-    </div>
-  </ng-container>
-
+  <h5 translate>views.scheduledPayments.schedulePayments</h5>
   <do-schedule-grid
-    *ngIf="scheduledPayments.length"
-    [scheduleItemsArray]="scheduledPayments"
-    [taxAccounts]="taxAccounts"
+    *ngIf="accounts && accounts.length"
     [accounts]="accounts"
+    [scheduleItemsArray]="scheduledPayments"
+    [selectedRefObjectId]="selectedRefObjectId"
+    [taxAccounts]="taxAccounts"
     [disabled]="disabled"
     [partner]="partner"
     [costCenters1]="costCenters1"
@@ -177,7 +187,5 @@
     [documentDate]="_documentDate"
     (deleteScheduleItem)="handleScheduledPaymentDelete($event)"
   ></do-schedule-grid>
-
-</div>
-
+</ng-container>
 

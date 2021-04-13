@@ -1,10 +1,10 @@
-import {Component, EventEmitter, Input, OnInit, Output, ElementRef} from '@angular/core';
-import {FormArray, FormGroup} from '@angular/forms';
-import {MomentDateAdapter} from '@angular/material-moment-adapter';
-import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
-import {Account, CostCenter, JournalEntryAccounting} from '@app/core/models';
-import {DATE_FORMATS} from '@app/constants';
-import {FormService} from '@app/core/services';
+import { Component, EventEmitter, Input, Output, ElementRef } from '@angular/core';
+import { FormArray, FormGroup } from '@angular/forms';
+import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
+import { Account, CostCenter, JournalEntryAccounting } from '@app/core/models';
+import { DATE_FORMATS } from '@app/constants';
+import { FormService, RefObjectService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -13,31 +13,37 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   templateUrl: './details-registration-form.component.html',
   styleUrls: ['./details-registration-form.component.scss'],
   providers: [
-    {provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE]},
-    {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
-  ]
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE],
+    },
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
+  ],
 })
-export class DetailsRegistrationFormComponent implements OnInit {
-
+export class DetailsRegistrationFormComponent {
   isDisabled = false;
 
   summ = {
     netto: 0,
-    ust: 0
+    ust: 0,
   };
 
   _defaultCost1: CostCenter;
+
   _defaultCost2: CostCenter;
 
   _accounts: Account[] = [];
 
-  currencyList = [
-    { id: 1, name: 'EUR'}
-  ];
+  currencyList = [{ id: 1, name: 'EUR' }];
 
   _formGroup: FormGroup;
+
   _accountingData: JournalEntryAccounting = null;
 
+  refObjectType: string;
+
+  isRefObjectTypePerson: boolean;
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
@@ -45,23 +51,30 @@ export class DetailsRegistrationFormComponent implements OnInit {
 
       this.disableFirstPositionUstAmount();
 
-      this.formPositions.valueChanges
-        .pipe(untilDestroyed(this))
-        .subscribe(() => {
-          this.summ = this.formPositions.getRawValue().reduce((initSumm, {netto, ust}) => {
+      this.formPositions.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
+        this.summ = this.formPositions.getRawValue().reduce(
+          (initSumm, { netto, ust }) => {
             const summ = {
               netto: initSumm.netto + netto,
-              ust: initSumm.ust + ust
+              ust: initSumm.ust + ust,
             };
-            this.onChangeTotalAmount.emit(summ.netto + summ.ust);
+            this.totalAmountChange.emit(summ.netto + summ.ust);
             return summ;
-          }, {netto: 0, ust: 0});
-        });
+          },
+          { netto: 0, ust: 0 },
+        );
+      });
     }
   }
 
   @Input() costCenters1: CostCenter[] = [];
+
   @Input() costCenters2: CostCenter[] = [];
+
+  @Input() set selectedRefObjectId(selectedRefObjectId) {
+    this.refObjectType = this.refObjectService.getRefObjectType(selectedRefObjectId);
+    this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(selectedRefObjectId);
+  }
 
   @Input() set defaultCost1(cost: CostCenter) {
     this._defaultCost1 = cost;
@@ -69,7 +82,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
       // setTimeout to get rid of "expression has changed" error
       setTimeout(() => {
         this.prefillValue('costCenter1Id', this._defaultCost1.id);
-      }, );
+      });
     }
   }
 
@@ -79,7 +92,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
       // setTimeout to get rid of "expression has changed" error
       setTimeout(() => {
         this.prefillValue('costCenter2Id', this._defaultCost2.id);
-      }, );
+      });
     }
   }
 
@@ -90,31 +103,33 @@ export class DetailsRegistrationFormComponent implements OnInit {
   }
 
   @Input() set accountingData(accounting: JournalEntryAccounting) {
-      if (!accounting) {
-        return;
-      }
+    if (!accounting) {
+      return;
+    }
 
-      this._accountingData = {...accounting};
+    this._accountingData = { ...accounting };
 
-      const {serviceDateStart, serviceDateEnd} = accounting;
-      const {year, month} = accounting && accounting.preliminaryVatReturnDate;
-      if (year) {
-        this.prefillValue('preliminaryVatReturnDate', year, 'year', true);
-      }
-      if (month) {
-        this.prefillValue('preliminaryVatReturnDate', month, 'month', true);
-      }
-      if (serviceDateStart) {
-        this.prefillValue('serviceDateStart', serviceDateStart, '', true);
-      }
-      if (serviceDateEnd) {
-        this.prefillValue('serviceDateEnd', serviceDateEnd, '', true);
-      }
+    const { serviceDateStart, serviceDateEnd } = accounting;
+    const { year, month } = accounting && accounting.preliminaryVatReturnDate;
+    if (year) {
+      this.prefillValue('preliminaryVatReturnDate', year, 'year', true);
+    }
+    if (month) {
+      this.prefillValue('preliminaryVatReturnDate', month, 'month', true);
+    }
+    if (serviceDateStart) {
+      this.prefillValue('serviceDateStart', serviceDateStart, '', true);
+    }
+    if (serviceDateEnd) {
+      this.prefillValue('serviceDateEnd', serviceDateEnd, '', true);
+    }
   }
 
   @Input() taxAccounts: Account[];
+
   @Input() isLoading: boolean;
-  @Input() isRefObjectTypePerson: boolean;
+
+  @Input() singleLine: boolean;
 
   @Input() set disabled(disabled: boolean) {
     this.isDisabled = disabled;
@@ -127,30 +142,29 @@ export class DetailsRegistrationFormComponent implements OnInit {
     }
   }
 
-  @Output() onDeleteJournalEntry = new EventEmitter<number>();
-  @Output() onChangeTotalAmount = new EventEmitter<number>();
-  @Output() onFocusOut = new EventEmitter();
+  @Output() deleteJournalEntry = new EventEmitter<number>();
+
+  @Output() totalAmountChange = new EventEmitter<number>();
+
+  @Output() focusOut = new EventEmitter();
 
   constructor(
     private el: ElementRef,
-    private formService: FormService
-  ) {
-  }
-
-  ngOnInit() {
-  }
+    private formService: FormService,
+    private refObjectService: RefObjectService,
+  ) {}
 
   get formPositions() {
     return this._formGroup.get('positions') as FormArray;
   }
 
   setValue(key, value, index) {
-    this.formPositions.at(index).patchValue({[key]: value});
+    this.formPositions.at(index).patchValue({ [key]: value });
   }
 
   removePosition(position, index) {
     if (position.controls.id && position.controls.id.value) {
-      this.onDeleteJournalEntry.emit(position.controls.id.value);
+      this.deleteJournalEntry.emit(position.controls.id.value);
     } else {
       this.formPositions.removeAt(index);
     }
@@ -175,7 +189,7 @@ export class DetailsRegistrationFormComponent implements OnInit {
     const costCenter2Id = this._defaultCost2 && this._defaultCost2.id;
     this.formPositions.push(this.position);
     const index = this.formPositions.length - 1;
-    this.formPositions.at(index).patchValue({...this._accountingData, costCenter1Id, costCenter2Id});
+    this.formPositions.at(index).patchValue({ ...this._accountingData, costCenter1Id, costCenter2Id });
     // add focus to the last 'accounts' input
     setTimeout(() => {
       this.el.nativeElement.querySelector('.position-row:last-child .accounts-input').focus();
@@ -190,7 +204,10 @@ export class DetailsRegistrationFormComponent implements OnInit {
 
   changeNetto(netto, index) {
     const taxAccountId = this.formPositions.at(index).get('taxBookingAccountId').value;
-    const account = taxAccountId && this.taxAccounts && this.taxAccounts.find(taxAccount => taxAccount.id === taxAccountId);
+    const account =
+      taxAccountId &&
+      this.taxAccounts &&
+      this.taxAccounts.find((taxAccount) => taxAccount.id === taxAccountId);
     const taxRateValue = account && account.value;
     let ust;
     if (account && account.accountNumber !== 1400) {
@@ -204,7 +221,10 @@ export class DetailsRegistrationFormComponent implements OnInit {
   }
 
   changeTaxRate(taxAccountId, index) {
-    const account = taxAccountId && this.taxAccounts && this.taxAccounts.find(taxAccount => taxAccount.id === taxAccountId);
+    const account =
+      taxAccountId &&
+      this.taxAccounts &&
+      this.taxAccounts.find((taxAccount) => taxAccount.id === taxAccountId);
     const taxRateValue = account && account.value;
     const netto = this.formPositions.at(index).get('netto').value;
     if (netto) {
@@ -218,7 +238,9 @@ export class DetailsRegistrationFormComponent implements OnInit {
 
   prefillValue(name, value, subName?, force = false) {
     this.formPositions.controls.forEach((item, index) => {
-      const positionItem = subName ? this.formPositions.at(index).get([name]).get([subName]) : this.formPositions.at(index).get([name]);
+      const positionItem = subName
+        ? this.formPositions.at(index).get([name]).get([subName])
+        : this.formPositions.at(index).get([name]);
       if (!positionItem.value || force) {
         positionItem.patchValue(value);
       }
@@ -234,5 +256,4 @@ export class DetailsRegistrationFormComponent implements OnInit {
       this.setValue('ust', null, index);
     }
   }
-
 }

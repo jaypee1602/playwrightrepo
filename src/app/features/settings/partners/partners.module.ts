@@ -1,25 +1,14 @@
-import {NgModule} from '@angular/core';
-import {PartnersComponent} from './partners.component';
-import {PartnersGridComponent} from './partners-grid/partners-grid.component';
-import {UpsertPartnerComponent} from './upsert-partner/upsert-partner.component';
-import {CardViewModule} from '@app/components/card-view/card-view.module';
-import {PartnerFieldsModule} from '@app/components/forms/partner-fields/partner-fields.module';
+import { NgModule } from '@angular/core';
+import { CardViewModule } from '@app/components/card-view/card-view.module';
+import { PartnerFieldsModule } from '@app/components/forms/partner-fields/partner-fields.module';
 import { SharedModule } from '@app/shared/shared.module';
+import { PartnersComponent } from './partners.component';
+import { PartnersGridComponent } from './partners-grid/partners-grid.component';
+import { UpsertPartnerComponent } from './upsert-partner/upsert-partner.component';
 
 @NgModule({
-  declarations: [
-    PartnersComponent,
-    PartnersGridComponent,
-    UpsertPartnerComponent
-  ],
-  imports: [
-    SharedModule,
-    CardViewModule,
-    PartnerFieldsModule,
-  ],
-  exports: [
-    PartnersComponent
-  ]
+  declarations: [PartnersComponent, PartnersGridComponent, UpsertPartnerComponent],
+  imports: [SharedModule, CardViewModule, PartnerFieldsModule],
+  exports: [PartnersComponent],
 })
-export class PartnersModule {
-}
+export class PartnersModule {}

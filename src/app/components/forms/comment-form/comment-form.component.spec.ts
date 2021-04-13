@@ -1,8 +1,8 @@
-import {CommentFormComponent} from './comment-form.component';
-import {ConfirmDialogService} from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { CommentFormComponent } from './comment-form.component';
 
-import {CommentFormModule} from './comment-form.module';
+import { CommentFormModule } from './comment-form.module';
 
 describe('CommentFormComponent', () => {
   const createComponent = createComponentFactory({
@@ -14,9 +14,11 @@ describe('CommentFormComponent', () => {
 
   let spectator: Spectator<CommentFormComponent>;
 
-  beforeEach(() => spectator = createComponent({
-    detectChanges: false, // skip initial change detection
-  }));
+  beforeEach(() => {
+    spectator = createComponent({
+      detectChanges: false, // skip initial change detection
+    });
+  });
 
   it('should create the app', () => {
     const app = spectator.component;
@@ -29,14 +31,14 @@ describe('CommentFormComponent', () => {
 
   it('should match snapshot when isSending=true', () => {
     spectator.setInput({
-      isSending: true
+      isSending: true,
     });
     expect(spectator.fixture).toMatchSnapshot();
   });
 
   it('should match snapshot when tytle is set', () => {
     spectator.setInput({
-      title: 'My title'
+      title: 'My title',
     });
     expect(spectator.fixture).toMatchSnapshot();
   });

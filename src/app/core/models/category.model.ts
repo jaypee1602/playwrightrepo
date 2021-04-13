@@ -9,28 +9,46 @@ export enum Categories {
   OUTGOING_INVOICE = 'OUTGOING_INVOICE',
   CREDIT_CONTRACT = 'CREDIT_CONTRACT',
   DEBIT_CONTRACT = 'DEBIT_CONTRACT',
+  IMPORTANT_DOCUMENT = 'IMPORTANT_DOCUMENT',
 }
 
 export function generateMockCategories(): Category[] {
   return [
     {
+      label: 'categoriesLabels.INCOMING_INVOICE',
       name: 'INCOMING_INVOICE',
-      subCategories: []
-    }, {
+      subCategories: [],
+    },
+    {
+      label: 'categoriesLabels.OUTGOING_INVOICE',
       name: 'OUTGOING_INVOICE',
-      subCategories: []
-    }, {
+      subCategories: [],
+    },
+    {
+      label: 'categoriesLabels.IMPORTANT_DOCUMENT',
+      name: 'IMPORTANT_DOCUMENT',
+      subCategories: [],
+    },
+    {
+      label: 'categoriesLabels.CREDIT_CONTRACT',
       name: 'CREDIT_CONTRACT',
-      subCategories: [{
-        name: 'LEASE_CONTRACT',
-        subCategories: []
-      }, {
-        name: 'SERVICE_CONTRACT',
-        subCategories: []
-      }, {
-        name: 'PURCHASE_CONTRACT',
-        subCategories: []
-      }]
-    }
+      subCategories: [
+        {
+          label: 'categoriesLabels.LEASE_CONTRACT',
+          name: 'LEASE_CONTRACT',
+          subCategories: [],
+        },
+        {
+          label: 'categoriesLabels.SERVICE_CONTRACT',
+          name: 'SERVICE_CONTRACT',
+          subCategories: [],
+        },
+        {
+          label: 'categoriesLabels.PURCHASE_CONTRACT',
+          name: 'PURCHASE_CONTRACT',
+          subCategories: [],
+        },
+      ],
+    },
   ];
 }

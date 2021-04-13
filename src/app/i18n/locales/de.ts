@@ -13,6 +13,15 @@ export const de = {
     11: 'November',
     12: 'Dezember',
   },
+  paginator: {
+    itemsPerPageLabel: 'Positionen pro Seite',
+    nextPageLabel: 'next page',
+    previousPageLabel: 'previous page',
+    firstPageLabel: 'first page',
+    lastPageLabel: 'last page',
+    rangePageLabel1: '{{length}} von {{length}}',
+    rangePageLabel2: '{{startIndex}}-{{endIndex}} von {{length}}',
+  },
   categoriesLabels: {
     INCOMING_INVOICE: 'Eingangsrechnung',
     OUTGOING_INVOICE: 'Ausgangsrechnung',
@@ -26,7 +35,8 @@ export const de = {
     LEASING_CONTRACT: 'Leasingvertrag',
     LOAN_CONTRACT: 'Darlehensvertrag',
     OTHER_CONTRACT: 'Sonstiger Vertrag',
-    ALL_CATEGORIES_NAME: 'Alle Dokumente'
+    IMPORTANT_DOCUMENT: 'Important Document',
+    ALL_CATEGORIES_NAME: 'Alle Dokumente',
   },
   basicEntities: {
     refObject: 'Bezug',
@@ -107,6 +117,7 @@ export const de = {
     notPaid: 'Nicht bezahlt',
     paidSummary: 'Als beglichen erfasst',
     notPaidMore600Status: 'Beglichen',
+    relevantForTaxes: 'steuerlich relevant',
     myDocuments: 'Meine Dokumente',
     document: 'Dokument',
     documentPlural: 'Dokumente',
@@ -202,7 +213,7 @@ export const de = {
       goTo: 'Please go to the',
       paymentMethodsPage: 'payment methods page',
       toImportBank: 'to import bank!',
-      bankAccountName: 'Kontenname'
+      bankAccountName: 'Kontenname',
     },
     payInfoUnit: {
       numbers: 'Zahlen',
@@ -223,6 +234,8 @@ export const de = {
       paymentAccounts: 'Bankkonten',
       importBank: 'Import Bank',
       pleaseImportBank: 'Please import bank to display payment accounts!',
+      aliasName: 'Alias name',
+      pleaseAssignRefObject: 'Please assign reference object to the account!',
     },
     matching: {
       createMatching: 'Create Matching',
@@ -281,16 +294,20 @@ export const de = {
       toDate: 'To Date',
     },
     scheduledPayments: {
-      schedulePayments: 'Schedule payments',
+      schedulePayments: 'Wiederholung',
       removeScheduledPayments: 'Remove scheduled payments',
-      scheduleUntilDate: 'Schedule until date',
-      startDate: 'von',
-      endDate: 'end date',
-      occurrences: 'Occurrences',
+      startDate: 'Start Datum',
+      occurrences: 'Anzahl Wiederholungen',
       every: 'Every',
-      timeUnit: 'Time unit',
-      monthWeek: 'On',
-      createSchedule: 'Create schedule',
+      timeUnit: 'Turnus',
+      createSchedule: 'Erstellen Wiederholung',
+      dueDateDay: 'Fälligkeit',
+      secondBookingDate: 'Erste Wiederholung',
+      lastBookingDate: 'Letzte Wiederholung',
+      firstExecutionDate: 'Erste Fälligkeit',
+      secondExecutionDate: 'Zweite Fälligkeit',
+      lastExecutionDate: 'Letzte Fälligkeit',
+      addSchedule: 'Neu Wiederholung',
     },
     notifications: {
       infoUnitSaveSuccess: 'Information units are saved successfully',
@@ -309,9 +326,12 @@ export const de = {
       confirmContinue: 'Are you sure you want to continue?',
       deleteInfoUnits: 'Wollen Sie das Dokument wirklich löschen?',
       deleteJournalEntry: 'Wollen Sie die Buchung wirklich löschen?',
-      confirmMultipleInfoUnitsChange: 'Any changes will be applied to all selected infoUnits. Existing data will be overridden. Do you want to continue?',
-      confirmUnsavedInfoUnitChange: 'You have unsaved changes in active infoUnit. Do you want to continue and discard changes?',
-      confirmRefObjectChange: 'Rechnungspositionen müssen dadurch neu eingegeben werden. Trotzdem fortfahren?',
+      confirmMultipleInfoUnitsChange:
+        'Any changes will be applied to all selected infoUnits. Existing data will be overridden. Do you want to continue?',
+      confirmUnsavedInfoUnitChange:
+        'You have unsaved changes in active infoUnit. Do you want to continue and discard changes?',
+      confirmRefObjectChange:
+        'Rechnungspositionen müssen dadurch neu eingegeben werden. Trotzdem fortfahren?',
       deleteCostCenter: 'Wollen Sie den Kostenstelle wirklich löschen?',
       deletePartner: 'Wollen Sie den Vertragspartner wirklich löschen?',
       deleteRefObject: 'Wollen Sie das Bezugsobjekte wirklich löschen?',
@@ -327,6 +347,8 @@ export const de = {
       dateLabel: 'Date',
       exportedMonth: 'Exported month',
       created: 'Created',
+      exportButtonTooltipText:
+        'Please provide client and consultant numbers to the selected reference object',
     },
     partner: {
       addIban: 'Add IBAN',
@@ -350,6 +372,7 @@ export const de = {
       debtor: 'Kunden',
       selectExistingPartner: 'Bestehenden Partner auswählen',
       iban: 'IBAN',
+      alreadyExist: 'A partner with that company name already exists',
     },
     partnerPanelNames: {
       outgoingInvoice: 'Kunden',
@@ -432,8 +455,12 @@ export const de = {
   },
   tasksNotifications: {
     assignRefObject: {
-      title: 'Reference object assigning',
-      text: 'Please assign reference object to bank account!'
-    }
-  }
+      title: 'Bank accounts assigning',
+      text: 'Please assign reference object to bank account!',
+    },
+    refObjectMissingFields: {
+      title: 'Reference object fields missing',
+      text: 'Please fill consultant and client numbers!',
+    },
+  },
 };

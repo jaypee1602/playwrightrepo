@@ -1,55 +1,81 @@
 <div class="row full-height">
   <div class="col-sm-12 col-md-12 col-lg-12 column">
-
     <div class="column-head">
       <h4 translate>labels.myDocuments</h4>
     </div>
-    <div class="column-body no-hidden no-flex" *ngIf="!(isLoading$ | async)">
+    <div
+      class="column-body no-hidden no-flex"
+      *ngIf="!(isLoading$ | async)"
+    >
       <div class="stacks-list">
-        <div class="stack"
-           *ngFor="let category of categories"
-           [ngClass]="{disabled: category.name === allCatName ? !informationUnits.length : !category.count, selected: category.name === selectedCategory?.name}"
-           (click)="selectCategory(category)">
+        <div
+          class="stack"
+          *ngFor="let category of categories"
+          [ngClass]="{
+            disabled:
+              category.name === allCatName
+                ? !informationUnits.length
+                : !category.count,
+            selected: category.name === selectedCategory?.name
+          }"
+          (click)="selectCategory(category)"
+        >
           <div class="stack-img">
-            <mat-icon>{{category.name | documentIconName}}</mat-icon>
+            <mat-icon>{{
+              category.name | documentIconName
+            }}</mat-icon>
           </div>
           <div class="stack-text">
             <div class="stack-title">
-              {{category.label}}
+              {{ category.label }}
             </div>
-            <ng-container *ngIf="category.name !== allCatName; else allCatItem">
+            <ng-container
+              *ngIf="category.name !== allCatName; else allCatItem"
+            >
               <small>
-                {{category.count
-                  ? category.count === 1
-                    ? '1 ' + ('labels.document' | translate)
-                    : category.count + ' ' + ('labels.documentPlural' | translate)
-                  : '0 ' + ('labels.documentPlural' | translate)}}
+                {{
+                  category.count
+                    ? category.count === 1
+                      ? '1 ' + ('labels.document' | translate)
+                      : category.count +
+                        ' ' +
+                        ('labels.documentPlural' | translate)
+                    : '0 ' + ('labels.documentPlural' | translate)
+                }}
               </small>
             </ng-container>
             <ng-template #allCatItem>
-              <small>{{informationUnits.length === 1
-                ? '1 ' + ('labels.document' | translate)
-                : informationUnits.length + ' ' + ('labels.documentPlural' | translate)}}</small>
+              <small>{{
+                informationUnits.length === 1
+                  ? '1 ' + ('labels.document' | translate)
+                  : informationUnits.length +
+                    ' ' +
+                    ('labels.documentPlural' | translate)
+              }}</small>
             </ng-template>
           </div>
         </div>
       </div>
     </div>
-    <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+    <mat-spinner
+      *ngIf="isLoading$ | async"
+      [diameter]="40"
+      class="centered-spinner"
+    ></mat-spinner>
 
     <ng-container *ngIf="filteredInfoUnits?.length">
       <div class="column-head">
-        <h4>{{selectedCategory?.label}}</h4>
+        <h4>{{ selectedCategory?.label }}</h4>
       </div>
       <div class="column-body no-hidden has-table">
         <do-documents-grid
           *ngIf="!(isLoading$ | async) && filteredInfoUnits.length"
           [informationUnits]="filteredInfoUnits"
-          (onDisplaySummary)="onDisplaySummary($event)"
-          (onPreviewDocument)="onPreviewDocument($event)">
+          (displaySummary)="onDisplaySummary($event)"
+          (previewDocument)="onPreviewDocument($event)"
+        >
         </do-documents-grid>
       </div>
     </ng-container>
-
   </div>
 </div>

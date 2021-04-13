@@ -190,7 +190,7 @@ button:focus {
   }
 }
 
-.table-label {
+.table-label.mat-chip {
   cursor: pointer;
   font-size: 13px;
   min-width: 100px;
@@ -241,7 +241,6 @@ button:focus {
 .table-component {
   overflow-y: auto;
   box-shadow: 0 2px 1px -1px rgba(0,0,0,.2), 0 1px 1px 0 rgba(0,0,0,.14), 0 1px 3px 0 rgba(0,0,0,.12);
-
 }
 
 .bottom-button {
@@ -604,7 +603,7 @@ button.button-ml {
 
 .no-click {
   pointer-events: none;
-  &:focus::after {
+  &.mat-standard-chip:focus::after {
     opacity: 0;
   }
 }
@@ -655,4 +654,16 @@ button.button-ml {
 
 .table-heading {
   margin-bottom: 20px;
+}
+
+.main-spinner {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
 }

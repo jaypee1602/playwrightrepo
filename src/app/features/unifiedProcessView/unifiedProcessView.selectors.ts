@@ -1,25 +1,25 @@
-import {createFeatureSelector, createSelector} from '@ngrx/store';
-import {UnifiedProcessViewState} from './unifiedProcessView.reducer';
-import {getInfoUnitsEntities} from '@app/core/entities';
+import { createFeatureSelector, createSelector } from '@ngrx/store';
+import { getInfoUnitsEntities } from '@app/core/entities';
+import { UnifiedProcessViewState } from './unifiedProcessView.reducer';
 
 export const getUnifiedProcessViewState = createFeatureSelector<UnifiedProcessViewState>(
-  'unifiedProcessView'
+  'unifiedProcessView',
 );
 
 export const getSelectedInformationUnitId = createSelector(
   getUnifiedProcessViewState,
-  state => state.selectedInfoUnitId
+  (state) => state.selectedInfoUnitId,
 );
 
 export const getSelectedInformationUnit = createSelector(
   getSelectedInformationUnitId,
   getInfoUnitsEntities,
-  (selectedId, entities) => entities[selectedId]
+  (selectedId, entities) => entities[selectedId],
 );
 
 const getSelectedMultipleInformationUnitIds = createSelector(
   getUnifiedProcessViewState,
-  state => state.selectedMultipleInfoUnitIds
+  (state) => state.selectedMultipleInfoUnitIds,
 );
 
 export const getSelectedMultipleInformationUnits = createSelector(
@@ -27,46 +27,38 @@ export const getSelectedMultipleInformationUnits = createSelector(
   getInfoUnitsEntities,
   (selectedIds, entities) => {
     const result = [];
-    selectedIds.forEach(selectedId => {
+    selectedIds.forEach((selectedId) => {
       if (entities[selectedId]) {
         result.push(entities[selectedId]);
       }
     });
     return result;
-  }
-);
-
-export const getJournalEntries = createSelector(
-  getUnifiedProcessViewState,
-  state => state.journalEntries
+  },
 );
 
 export const getIsLoadingComments = createSelector(
   getUnifiedProcessViewState,
-  state => state.isLoadingComments
+  (state) => state.isLoadingComments,
 );
 
 export const getIsCreatingComment = createSelector(
   getUnifiedProcessViewState,
-  state => state.isCreatingComment
+  (state) => state.isCreatingComment,
 );
 
 export const getIsDeletingComment = createSelector(
   getUnifiedProcessViewState,
-  state => state.isDeletingComment
+  (state) => state.isDeletingComment,
 );
 
 export const getIsBusy = createSelector(
   [getIsLoadingComments, getIsCreatingComment, getIsDeletingComment],
-  (isLoading, isCreating, isDeleting) => isLoading || isCreating || isDeleting
+  (isLoading, isCreating, isDeleting) => isLoading || isCreating || isDeleting,
 );
 
-export const getComments = createSelector(
-  getUnifiedProcessViewState,
-  state => state.comments
-);
+export const getComments = createSelector(getUnifiedProcessViewState, (state) => state.comments);
 
 export const getCommentsErrorMessage = createSelector(
   getUnifiedProcessViewState,
-  state => state.commentsErrorMessage
+  (state) => state.commentsErrorMessage,
 );

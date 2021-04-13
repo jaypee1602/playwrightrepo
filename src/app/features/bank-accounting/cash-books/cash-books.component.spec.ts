@@ -1,18 +1,18 @@
-import {ComponentFixture, TestBed} from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import {CashBooksComponent} from './cash-books.component';
-import {MatDialogModule} from '@angular/material';
-import {RefObjectSelectModule} from '@app/components/ref-object-select/ref-object-select.module';
-import {CardViewModule} from '@app/components/card-view/card-view.module';
-import {CashBookFieldsComponent} from './cash-book-fields/cash-book-fields.component';
-import {CashBooksGridComponent} from './cash-books-grid/cash-books-grid.component';
-import {StoreModule} from '@ngrx/store';
+import { MatDialogModule } from '@angular/material/dialog';
+import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
+import { CardViewModule } from '@app/components/card-view/card-view.module';
+import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {RouterModule} from '@angular/router';
-import {APP_BASE_HREF} from '@angular/common';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { RouterModule } from '@angular/router';
+import { APP_BASE_HREF } from '@angular/common';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { CashBooksGridComponent } from './cash-books-grid/cash-books-grid.component';
+import { CashBookFieldsComponent } from './cash-book-fields/cash-book-fields.component';
+import { CashBooksComponent } from './cash-books.component';
 
 describe('CashBooksComponent', () => {
   let component: CashBooksComponent;
@@ -20,11 +20,7 @@ describe('CashBooksComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [
-        CashBooksComponent,
-        CashBookFieldsComponent,
-        CashBooksGridComponent,
-      ],
+      declarations: [CashBooksComponent, CashBookFieldsComponent, CashBooksGridComponent],
       imports: [
         SharedTestModule.forRoot(),
         RouterModule.forRoot([]),
@@ -32,12 +28,13 @@ describe('CashBooksComponent', () => {
         RefObjectSelectModule,
         CardViewModule,
         MatDialogModule,
-        StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
-        TranslateModule.forRoot()
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+        TranslateModule.forRoot(),
       ],
-      providers: [{provide: APP_BASE_HREF, useValue : '/' }]
-    })
-      .compileComponents();
+      providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
+    }).compileComponents();
   });
 
   beforeEach(() => {

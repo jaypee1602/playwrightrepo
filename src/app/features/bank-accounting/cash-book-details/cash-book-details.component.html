@@ -8,7 +8,7 @@
 <!--        <do-transaction-fields-->
 <!--          [formGroup]="formGroup"-->
 <!--          [cashBooks]="cashBooks$ | async"-->
-<!--          (onSelectCashBook)="onSelectCashBook($event)">-->
+<!--          (selectCashBook)="onSelectCashBook($event)">-->
 <!--        </do-transaction-fields>-->
 <!--        <button mat-raised-button color="primary" (click)="createTransaction()" [disabled]="formGroup.invalid">-->
 <!--          Transaktion erstellen-->
@@ -27,7 +27,7 @@
         [currency]="currency"
         [transactions]="transactions$ | async"
         [isCanceling]="true"
-        (onCancelTransaction)="cancelTransaction($event)">
+        (cancelTransaction)="onCancelTransaction($event)">
       </do-cashbook-transactions-grid>
       <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
     </div>

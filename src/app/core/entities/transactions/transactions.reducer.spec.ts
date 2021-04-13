@@ -1,16 +1,15 @@
-import {TransactionsReducer, initialState} from './transactions.reducer';
-import {TransactionsActions} from './transactions.actions';
-import {Transaction, generateMockTransactions, Paging} from '@app/core/models';
+import { Transaction, generateMockTransactions, Paging } from '@app/core/models';
+import { TransactionsReducer, initialState } from './transactions.reducer';
+import { TransactionsActions } from './transactions.actions';
 
 describe('Transactions Reducer', () => {
-
-  const paymentId = 1;
+  const bankAccountIds = [1];
   const transactions: Transaction[] = generateMockTransactions();
   const paging: Paging = {
     currentPageNumber: 1,
     hasPreviousPage: false,
     nextPageNumber: 2,
-    pageSize: 10
+    pageSize: 10,
   };
   const error = new Error();
 
@@ -26,19 +25,26 @@ describe('Transactions Reducer', () => {
 
   describe('[Transactions API] Load Transactions', () => {
     it('should toggle isLoading in state', () => {
-      const action = TransactionsActions.TransactionsLoad({paymentId, page: null, size: null});
+      const action = TransactionsActions.TransactionsLoad({
+        bankAccountIds,
+        page: null,
+        size: null,
+      });
       const result = TransactionsReducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        isLoading: true
+        isLoading: true,
       });
     });
   });
 
   describe('[Transactions API] Loaded Transactions Successfully', () => {
     it('should load transactions to state', () => {
-      const action = TransactionsActions.TransactionsLoadSuccess({transactions, paging});
+      const action = TransactionsActions.TransactionsLoadSuccess({
+        transactions,
+        paging,
+      });
       const result = TransactionsReducer(initialState, action);
 
       expect(result).toEqual({
@@ -46,25 +52,25 @@ describe('Transactions Reducer', () => {
         entities: transactions.reduce(
           (entityMap, transaction) => ({
             ...entityMap,
-            [transaction.id]: transaction
+            [transaction.id]: transaction,
           }),
-          {}
+          {},
         ),
-        ids: transactions.map(user => user.id),
+        ids: transactions.map((user) => user.id),
         isLoading: false,
-        paging
+        paging,
       });
     });
   });
 
   describe('[Transactions API] Loaded Transactions Failed', () => {
     it('should toggle isLoading in state on error', () => {
-      const action = TransactionsActions.TransactionsLoadFail({error});
+      const action = TransactionsActions.TransactionsLoadFail({ error });
       const result = TransactionsReducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        isLoading: false
+        isLoading: false,
       });
     });
   });

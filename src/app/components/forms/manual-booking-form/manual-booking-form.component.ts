@@ -1,11 +1,11 @@
 import Debounce from 'debounce-decorator';
-import {Component, Input, OnInit, EventEmitter, Output} from '@angular/core';
-import {FormBuilder, FormGroup} from '@angular/forms';
-import {JournalEntry, Account, CostCenter} from '@app/core/models';
-import {MomentDateAdapter} from '@angular/material-moment-adapter';
-import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
-import {CURRENCY_LIST, DATE_FORMATS} from '@app/constants';
-import {FormService, UtilsService} from '@app/core/services';
+import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { JournalEntry, Account, CostCenter } from '@app/core/models';
+import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
+import { CURRENCY_LIST, DATE_FORMATS } from '@app/constants';
+import { FormService, UtilsService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -14,28 +14,35 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   templateUrl: './manual-booking-form.component.html',
   styleUrls: ['./manual-booking-form.component.scss'],
   providers: [
-    {provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE]},
-    {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
-  ]
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE],
+    },
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
+  ],
 })
 export class ManualBookingFormComponent implements OnInit {
-
   minDate: Date;
+
   maxDate: Date;
+
   isDetailsVisible = false;
+
   useStoredJournalEntry = false;
+
   ignoreJournalEntryOnce = false;
 
   summ = {
     netto: 0,
-    ust: 0
+    ust: 0,
   };
 
   currencyList = CURRENCY_LIST;
 
   bookingFormGroup: FormGroup;
-  currentJournalEntry: JournalEntry;
 
+  currentJournalEntry: JournalEntry;
 
   @Input() accounts: Account[] = [];
 
@@ -45,11 +52,8 @@ export class ManualBookingFormComponent implements OnInit {
 
   @Input() isRefObjectTypePerson: boolean;
 
-  // temporary solution to prevent test errors with numberInput
-  // TODO: change the numberInput implementation to fix tests
-  @Input() isTesting = false;
-
   @Input() costCenters1: CostCenter[] = [];
+
   @Input() costCenters2: CostCenter[] = [];
 
   @Input() set journalEntry(journalEntry: JournalEntry) {
@@ -59,56 +63,57 @@ export class ManualBookingFormComponent implements OnInit {
     }
     this.accounts = [...this.accounts]; // clear filtered accounts
     this.currentJournalEntry = journalEntry;
-    this.ignoreJournalEntryOnce = true;
+    this.ignoreJournalEntryOnce = !!journalEntry;
     this.setJournalEntry(journalEntry);
   }
 
-  @Output() onUpsertJournalEntry = new EventEmitter<JournalEntry>();
-  @Output() onResetForm = new EventEmitter();
+  @Output() upsertJournalEntry = new EventEmitter<JournalEntry>();
+
+  @Output() resetForm = new EventEmitter();
 
   constructor(
     private fb: FormBuilder,
     private formService: FormService,
-    private utilsService: UtilsService
+    private utilsService: UtilsService,
   ) {}
 
   ngOnInit() {
     this.createInitialForm();
-    this.bookingFormGroup.valueChanges
-      .pipe(untilDestroyed(this))
-      .subscribe(value => {
-        const { netto, taxBookingAccountId, ustAmount } = value;
-        const account = this.taxAccounts && this.taxAccounts.find(taxAccount => taxAccount.id === taxBookingAccountId);
-        if (netto) {
-          this.summ = {
-            netto,
-            ust: ustAmount ? ustAmount : netto * (account ? account.value : 0)
-          };
-        }
-        this.makeCurrentJournalEntry();
-      });
+    this.bookingFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe((value) => {
+      const { netto, taxBookingAccountId, ustAmount } = value;
+      const account =
+        this.taxAccounts && this.taxAccounts.find((taxAccount) => taxAccount.id === taxBookingAccountId);
+      if (netto) {
+        this.summ = {
+          netto,
+          ust: ustAmount || netto * (account ? account.value : 0),
+        };
+      }
+      this.makeCurrentJournalEntry();
+    });
 
-    this.bookingFormGroup.get('taxBookingAccountId').valueChanges
-      .pipe(untilDestroyed(this))
-      .subscribe(value => {
+    this.bookingFormGroup
+      .get('taxBookingAccountId')
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe((value) => {
         this.checkUstAmountState(value);
         this.makeCurrentJournalEntry();
       });
   }
 
-  createInitialForm() {
+  private createInitialForm() {
     this.bookingFormGroup = this.formService.getBlankBookingForm();
     this.formService.setDefaultBookingFormValues(this.bookingFormGroup);
   }
 
-  resetForm() {
+  onResetForm() {
     if (this.bookingFormGroup) {
       this.bookingFormGroup.reset();
       this.bookingFormGroup.clearValidators();
       this.formService.setDefaultBookingFormValues(this.bookingFormGroup);
       this.summ = { netto: 0, ust: 0 };
     }
-    this.onResetForm.emit();
+    this.resetForm.emit();
     this.clearDates();
     this.currentJournalEntry = null;
     this.useStoredJournalEntry = false;
@@ -149,13 +154,13 @@ export class ManualBookingFormComponent implements OnInit {
     this.ignoreJournalEntryOnce = false;
   }
 
-  upsertJournalEntry() {
+  onUpsertJournalEntry() {
     if (!this.useStoredJournalEntry) {
       this.makeCurrentJournalEntry();
     }
-    this.onUpsertJournalEntry.emit(this.currentJournalEntry);
+    this.upsertJournalEntry.emit(this.currentJournalEntry);
 
-    this.resetForm();
+    this.onResetForm();
   }
 
   setJournalEntry(journalEntry) {
@@ -172,5 +177,4 @@ export class ManualBookingFormComponent implements OnInit {
     this.minDate = null;
     this.maxDate = null;
   }
-
 }

@@ -2,7 +2,7 @@
 
 exports[`CommentFormComponent should match snapshot when isSending=true 1`] = `
 <do-comment-form
-  commentSubmit={[Function EventEmitter]}
+  commentSubmit={[Function EventEmitter_]}
   isSending={[Function Boolean]}
   note=""
 >
@@ -26,7 +26,7 @@ exports[`CommentFormComponent should match snapshot when isSending=true 1`] = `
             cdkautosizemaxrows="5"
             cdkautosizeminrows="1"
             cdktextareaautosize=""
-            class="cdk-textarea-autosize mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-untouched ng-pristine ng-valid"
+            class="cdk-textarea-autosize mat-input-element mat-form-field-autofill-control ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
             id="mat-input-2"
             matinput=""
             ng-reflect-disabled="true"
@@ -69,7 +69,7 @@ exports[`CommentFormComponent should match snapshot when isSending=true 1`] = `
         >
           <button
             aria-label="Send"
-            class="mat-icon-button mat-button-base _mat-animation-noopable"
+            class="mat-focus-indicator mat-icon-button mat-button-base _mat-animation-noopable mat-button-disabled"
             disabled="true"
             mat-icon-button=""
             matsuffix=""
@@ -81,19 +81,20 @@ exports[`CommentFormComponent should match snapshot when isSending=true 1`] = `
               <mat-icon
                 aria-hidden="true"
                 class="mat-icon notranslate material-icons mat-icon-no-color"
+                data-mat-icon-type="font"
                 role="img"
               >
                 send
               </mat-icon>
             </span>
-            <div
+            <span
               class="mat-button-ripple mat-ripple mat-button-ripple-round"
               matripple=""
               ng-reflect-centered="true"
               ng-reflect-disabled="true"
               ng-reflect-trigger="[object HTMLButtonElement]"
             />
-            <div
+            <span
               class="mat-button-focus-overlay"
             />
           </button>
@@ -130,7 +131,7 @@ exports[`CommentFormComponent should match snapshot when isSending=true 1`] = `
 
 exports[`CommentFormComponent should match snapshot when tytle is set 1`] = `
 <do-comment-form
-  commentSubmit={[Function EventEmitter]}
+  commentSubmit={[Function EventEmitter_]}
   isSending="false"
   note=""
   title={[Function String]}
@@ -155,7 +156,7 @@ exports[`CommentFormComponent should match snapshot when tytle is set 1`] = `
             cdkautosizemaxrows="5"
             cdkautosizeminrows="1"
             cdktextareaautosize=""
-            class="cdk-textarea-autosize mat-input-element mat-form-field-autofill-control cdk-text-field-autofill-monitored ng-untouched ng-pristine ng-valid"
+            class="cdk-textarea-autosize mat-input-element mat-form-field-autofill-control ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
             id="mat-input-3"
             matinput=""
             ng-reflect-disabled="false"
@@ -198,7 +199,7 @@ exports[`CommentFormComponent should match snapshot when tytle is set 1`] = `
         >
           <button
             aria-label="Send"
-            class="mat-icon-button mat-button-base _mat-animation-noopable"
+            class="mat-focus-indicator mat-icon-button mat-button-base _mat-animation-noopable mat-button-disabled"
             disabled="true"
             mat-icon-button=""
             matsuffix=""
@@ -210,19 +211,20 @@ exports[`CommentFormComponent should match snapshot when tytle is set 1`] = `
               <mat-icon
                 aria-hidden="true"
                 class="mat-icon notranslate material-icons mat-icon-no-color"
+                data-mat-icon-type="font"
                 role="img"
               >
                 send
               </mat-icon>
             </span>
-            <div
+            <span
               class="mat-button-ripple mat-ripple mat-button-ripple-round"
               matripple=""
               ng-reflect-centered="true"
               ng-reflect-disabled="true"
               ng-reflect-trigger="[object HTMLButtonElement]"
             />
-            <div
+            <span
               class="mat-button-focus-overlay"
             />
           </button>
@@ -259,7 +261,7 @@ exports[`CommentFormComponent should match snapshot when tytle is set 1`] = `
 
 exports[`CommentFormComponent should match snapshot without params 1`] = `
 <do-comment-form
-  commentSubmit={[Function EventEmitter]}
+  commentSubmit={[Function EventEmitter_]}
   isSending="false"
   note=""
 >

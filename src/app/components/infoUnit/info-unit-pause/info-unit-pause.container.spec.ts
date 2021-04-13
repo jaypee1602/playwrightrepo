@@ -1,12 +1,12 @@
-import { SharedTestModule } from './../../../shared/shared.module';
-import { MAT_SNACK_BAR_DATA, MatSnackBar } from '@angular/material';
-import {createComponentFactory, Spectator} from '@ngneat/spectator/jest';
-import {StoreModule} from '@ngrx/store';
+import { SharedTestModule } from '@app/shared/shared.module';
+import { MAT_SNACK_BAR_DATA, MatSnackBar } from '@angular/material/snack-bar';
+import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import {generateMockInfoUnit} from '@app/core/models';
-import {InfoUnitPauseContainer} from '@app/components/infoUnit/info-unit-pause/info-unit-pause.container';
-import {TextareaFieldModule} from '@app/components/forms/textarea-field/textarea-field.module';
-import {HttpClientModule} from '@angular/common/http';
+import { generateMockInfoUnit } from '@app/core/models';
+import { InfoUnitPauseContainer } from '@app/components/infoUnit/info-unit-pause/info-unit-pause.container';
+import { TextareaFieldModule } from '@app/components/forms/textarea-field/textarea-field.module';
+import { HttpClientModule } from '@angular/common/http';
 import { TranslateModule } from '@ngx-translate/core';
 
 describe('InfoUnitPauseContainer', () => {
@@ -17,19 +17,26 @@ describe('InfoUnitPauseContainer', () => {
       TextareaFieldModule,
       SharedTestModule.forRoot(),
       TranslateModule.forRoot(),
-      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers}),
+      StoreModule.forRoot(fromStore.reducers, {
+        metaReducers: fromStore.metaReducers,
+      }),
     ],
-    providers: [{
-      provide: MatSnackBar,
-      useValue: {}
-    }, {
-      provide: MAT_SNACK_BAR_DATA,
-      useValue: {}
-    }],
+    providers: [
+      {
+        provide: MatSnackBar,
+        useValue: {},
+      },
+      {
+        provide: MAT_SNACK_BAR_DATA,
+        useValue: {},
+      },
+    ],
   });
 
   let spectator: Spectator<InfoUnitPauseContainer>;
-  beforeEach(() => spectator = createComponent());
+  beforeEach(() => {
+    spectator = createComponent();
+  });
 
   it('should create', () => {
     expect(spectator.component).toBeTruthy();

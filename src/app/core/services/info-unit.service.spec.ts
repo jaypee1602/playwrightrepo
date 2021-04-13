@@ -1,20 +1,26 @@
-import {TestBed} from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 
-import {InfoUnitService} from './info-unit.service';
-import {StoreModule} from '@ngrx/store';
+import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import {HttpClientModule} from '@angular/common/http';
+import { HttpClientModule } from '@angular/common/http';
+import { SharedTestModule } from '@app/shared/shared.module';
+import { InfoUnitService } from './info-unit.service';
 
 describe('InfoUnitService', () => {
-  beforeEach(() => TestBed.configureTestingModule({
-    imports: [
-      HttpClientModule,
-      StoreModule.forRoot(fromStore.reducers, {metaReducers: fromStore.metaReducers})
-    ]
-  }));
+  beforeEach(() =>
+    TestBed.configureTestingModule({
+      imports: [
+        HttpClientModule,
+        StoreModule.forRoot(fromStore.reducers, {
+          metaReducers: fromStore.metaReducers,
+        }),
+        SharedTestModule.forRoot(),
+      ],
+    }),
+  );
 
   it('should be created', () => {
-    const service: InfoUnitService = TestBed.get(InfoUnitService);
+    const service: InfoUnitService = TestBed.inject(InfoUnitService);
     expect(service).toBeTruthy();
   });
 });

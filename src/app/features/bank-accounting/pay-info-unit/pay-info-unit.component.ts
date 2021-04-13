@@ -1,40 +1,48 @@
-import {Component, OnInit} from '@angular/core';
-import {Observable, Subject} from 'rxjs';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
-import {ActivatedRoute, Router} from '@angular/router';
-import {PartnerService, StoreService} from '@app/core/services';
+import { Component, OnInit } from '@angular/core';
+import { Observable, Subject } from 'rxjs';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
+import { ActivatedRoute, Router } from '@angular/router';
+import { PartnerService, StoreService } from '@app/core/services';
 import {
   getInfoUnitsByStatusRange,
   getPaymentsAll,
   getPaymentsIsLoading,
   EntityActions,
-  getInfoUnitsIsLoading
+  getInfoUnitsIsLoading,
 } from '@app/core/entities';
-import * as actions from '../bank-accounting.actions';
-import {InformationUnit, PaymentAccount, RefObject, RightsToStatus} from '@app/core/models';
+import { InformationUnit, PaymentAccount, RefObject, InfoUnitStatus } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import * as actions from '../bank-accounting.actions';
 
 @UntilDestroy()
 @Component({
   selector: 'do-pay-info-unit',
   templateUrl: './pay-info-unit.component.html',
-  styleUrls: ['./pay-info-unit.component.scss']
+  styleUrls: ['./pay-info-unit.component.scss'],
 })
 export class PayInfoUnitComponent implements OnInit {
-
   informationUnits$: Observable<InformationUnit[]>;
-  paymentAccounts: PaymentAccount[] = [];
-  selectedPayment: PaymentAccount;
-  isLoadingInfoUnits$: Observable<boolean>;
-  isLoadingPayments$: Observable<boolean>;
-  filterInfoUnitsValue: {value: number[], name: string};
-  filterPaymentsValue: {refObjectId: number};
-  selectedRefObject: RefObject;
-  totalAmount = null;
-  clearSelection: Subject<any> = new Subject();
-  payments: any[];
 
+  paymentAccounts: PaymentAccount[] = [];
+
+  selectedPayment: PaymentAccount;
+
+  isLoadingInfoUnits$: Observable<boolean>;
+
+  isLoadingPayments$: Observable<boolean>;
+
+  filterInfoUnitsValue: { value: number[]; name: string };
+
+  filterPaymentsValue: { refObjectId: number };
+
+  selectedRefObject: RefObject;
+
+  totalAmount = null;
+
+  clearSelection: Subject<any> = new Subject();
+
+  payments: any[];
 
   constructor(
     private store: Store<State>,
@@ -44,24 +52,23 @@ export class PayInfoUnitComponent implements OnInit {
     private storeService: StoreService,
   ) {
     this.informationUnits$ = this.store.select(getInfoUnitsByStatusRange, {
-      min: RightsToStatus.INFO_UNIT_APPROVE_PAYMENT,
-      max: RightsToStatus.INFO_UNIT_PAY
+      min: InfoUnitStatus.PAYMENT_APPROVED,
+      max: InfoUnitStatus.PAID,
     });
-    this.store.select(getPaymentsAll)
+    this.store
+      .select(getPaymentsAll)
       .pipe(untilDestroyed(this))
-      .subscribe((payments =>
-        this.paymentAccounts = payments.filter(payment => payment.type === 'Checking')
-      ));
+      .subscribe((payments) => {
+        this.paymentAccounts = payments.filter((payment) => payment.type === 'Checking');
+      });
     this.isLoadingInfoUnits$ = store.select(getInfoUnitsIsLoading);
     this.isLoadingPayments$ = store.select(getPaymentsIsLoading);
 
-    this.route.queryParams
-      .pipe(untilDestroyed(this))
-      .subscribe( params => {
-        if (params.callbackUuid) {
-          this.getBankData(params.callbackUuid);
-        }
-      });
+    this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
+      if (params.callbackUuid) {
+        this.getBankData(params.callbackUuid);
+      }
+    });
     this.checkForCallbackAfterAuth();
   }
 
@@ -76,25 +83,31 @@ export class PayInfoUnitComponent implements OnInit {
         informationUnitId: item.id,
         simpleBankAccountId: item.partnerId && this.getSimpleBankAccountId(item.partnerId),
         recipient: this.partnerService.getPartnerName(item.partnerId),
-        purpose: item.purpose || item.invoiceNumber
+        purpose: item.purpose || item.invoiceNumber,
       }));
     } else {
+      this.payments = [];
       this.totalAmount = null;
     }
   }
 
   getSimpleBankAccountId(partnerId) {
     const partner = this.partnerService.getPartnerByID(partnerId);
-    const bankConnection = partner && partner.bankConnections.find(item => item.preferred);
+    const bankConnection = partner && partner.bankConnections.find((item) => item.preferred);
     return bankConnection && bankConnection.id;
   }
 
   onSelectPayment(payment) {
-    this.selectedPayment = payment[0];
+    [this.selectedPayment] = payment;
   }
 
   pay() {
-    this.store.dispatch(actions.createPayment({finApiBankAccountId: this.selectedPayment.id, payments: this.payments}));
+    this.store.dispatch(
+      actions.createPayment({
+        finApiBankAccountId: this.selectedPayment.id,
+        payments: this.payments,
+      }),
+    );
   }
 
   onSelectRefObject(refObject) {
@@ -104,14 +117,18 @@ export class PayInfoUnitComponent implements OnInit {
   }
 
   getBankData(id) {
-    this.router.navigate([], {relativeTo: this.route, queryParams: {}, queryParamsHandling: ''});
-    this.store.dispatch(actions.loadBankData({id}));
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: {},
+      queryParamsHandling: '',
+    });
+    this.store.dispatch(actions.loadBankData({ id }));
   }
 
   handleFilterValues(refObject) {
     if (refObject) {
-      this.filterInfoUnitsValue = {value: [refObject], name: 'refObjectId'};
-      this.filterPaymentsValue = {refObjectId: refObject.id};
+      this.filterInfoUnitsValue = { value: [refObject], name: 'refObjectId' };
+      this.filterPaymentsValue = { refObjectId: refObject.id };
     } else {
       this.clearFilterValues();
     }
@@ -134,5 +151,4 @@ export class PayInfoUnitComponent implements OnInit {
       this.getBankData(callbackUuid);
     }
   }
-
 }

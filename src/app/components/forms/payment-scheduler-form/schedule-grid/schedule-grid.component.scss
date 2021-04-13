@@ -6,14 +6,10 @@
       cursor: pointer;
     }
 
-    .expandible-description {
+    .expandable-description {
       padding-top: 1em;
-      padding-bottom: 1em;
-    }
-
-    .expandible-row td {
-      border-bottom-width: 0;
-      border-top-width: 0;
+      margin-bottom: 0;
+      width: 100%;
     }
   }
 
@@ -42,7 +38,7 @@
     height: 0;
   }
 
-  .expandible-detail {
+  .expandable-detail {
     overflow: hidden;
     display: flex;
   }
@@ -58,4 +54,9 @@
 
 .mat-column-expandedDetail {
   border: none;
+}
+
+.next-schedule {
+  display: flex;
+  align-items: center;
 }

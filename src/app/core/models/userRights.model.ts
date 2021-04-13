@@ -49,39 +49,26 @@ export enum UserPermissionsEnum {
   ADMINISTRATION = 'ADMINISTRATION',
 }
 
-export enum RightsToStatus {
-  'INFO_UNIT_PRE_ASCERTAINMENT' = 150,
-  'INFO_UNIT_ASCERTAINMENT' = 200,
-  'INFO_UNIT_VALIDATE' = 400,
-  'INFO_UNIT_APPROVE_PAYMENT' = 500,
-  'INFO_UNIT_PAY' = 600,
-  'INFO_UNIT_REVIEW' = 700,
-  'INFO_UNIT_EXPORT' = 800
-}
-
 export function generateMockUserRights(): UserRights {
   return {
     refObjectRights: [
       {
         refObjectId: 10,
-        permissions: []
-      }
+        permissions: [],
+      },
     ],
     paymentAccountRights: [
       {
         paymentAccountId: 1287,
-        permissions: []
+        permissions: [],
       },
       {
         paymentAccountId: 2565,
-        permissions: []
-      }
+        permissions: [],
+      },
     ],
-    roles: [
-      'WORKSPACE_ADMIN',
-      'WORKSPACE_ADMIN'
-    ],
-    userId: 8
+    roles: ['WORKSPACE_ADMIN', 'WORKSPACE_ADMIN'],
+    userId: 8,
   };
 }
 
@@ -91,24 +78,21 @@ export function generateMockUsersRights(): UserRights[] {
       refObjectRights: [
         {
           refObjectId: 10,
-          permissions: []
-        }
+          permissions: [],
+        },
       ],
       paymentAccountRights: [
         {
           paymentAccountId: 1287,
-          permissions: []
+          permissions: [],
         },
         {
           paymentAccountId: 2565,
-          permissions: []
-        }
+          permissions: [],
+        },
       ],
-      roles: [
-        'WORKSPACE_ADMIN',
-        'WORKSPACE_ADMIN'
-      ],
-      userId: 8
-    }
+      roles: ['WORKSPACE_ADMIN', 'WORKSPACE_ADMIN'],
+      userId: 8,
+    },
   ];
 }

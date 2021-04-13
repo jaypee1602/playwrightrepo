@@ -1,11 +1,12 @@
-import {Directive, ElementRef, HostListener, Input} from '@angular/core';
-import {NgControl} from '@angular/forms';
+import { Directive, ElementRef, HostListener, Input } from '@angular/core';
+import { NgControl } from '@angular/forms';
 
 @Directive({
-  selector: '[doCommaToDecimal]'
+  selector: '[doCommaToDecimal]',
 })
 export class CommaToDecimalDirective {
   private decimalCounter = 0;
+
   private navigationKeys = [
     'Backspace',
     'Delete',
@@ -18,13 +19,17 @@ export class CommaToDecimalDirective {
     'ArrowRight',
     'Clear',
     'Copy',
-    'Paste'
+    'Paste',
   ];
 
   inputElement: HTMLInputElement;
+
   _allowNegativeNumbers: boolean;
+
   isPressed = false;
+
   replaceRegExpDots: RegExp;
+
   replaceRegExp: RegExp;
 
   @Input() decimal = false;
@@ -35,10 +40,7 @@ export class CommaToDecimalDirective {
     this.replaceRegExp = allowNegativeNumbers ? /(?!^-)[^0-9]/g : /[^0-9]/g;
   }
 
-  constructor(
-    public el: ElementRef,
-    private ngControl: NgControl
-  ) {
+  constructor(public el: ElementRef, private ngControl: NgControl) {
     this.inputElement = el.nativeElement;
   }
 
@@ -53,7 +55,7 @@ export class CommaToDecimalDirective {
       (e.key === 'a' && e.metaKey === true) || // Allow: Cmd+A (Mac)
       (e.key === 'c' && e.metaKey === true) || // Allow: Cmd+C (Mac)
       (e.key === 'v' && e.metaKey === true) || // Allow: Cmd+V (Mac)
-      (e.key === 'x' && e.metaKey === true)    // Allow: Cmd+X (Mac)
+      (e.key === 'x' && e.metaKey === true) // Allow: Cmd+X (Mac)
     ) {
       // let it happen, don't do anything
       return;
@@ -61,28 +63,26 @@ export class CommaToDecimalDirective {
 
     // Ensure that it is a number (or negative number) and stop the keypress
     if (this._allowNegativeNumbers) {
-      if (e.key === ' ' || isNaN(Number(e.key)) && !(e.key === '-' && this.inputElement.value === '')) {
+      if (e.key === ' ' || (isNaN(Number(e.key)) && !(e.key === '-' && this.inputElement.value === ''))) {
         e.preventDefault();
       }
-    } else {
-      if (e.key === ' ' || isNaN(Number(e.key))) {
-        e.preventDefault();
-      }
+    } else if (e.key === ' ' || isNaN(Number(e.key))) {
+      e.preventDefault();
     }
 
     this.countDecimal();
     this.isPressed = this.inputElement.value.includes('.');
     if (this.decimal && (e.key === ',' || e.key === '.') && this.isPointInsertPossible()) {
-      const value = this.inputElement.value;
+      const { value } = this.inputElement;
       if (value && !this.isAllValueSelected()) {
         // inserting text with 'execCommand' doesn't work in Firefox
         if (document.execCommand('insertText')) {
           document.execCommand('insertText', false, '.');
         } else {
           if (!this.isPressed) {
-            const selectionStart = this.inputElement.selectionStart;
-            const selectionEnd = this.inputElement.selectionEnd;
-            this.inputElement.value = value.substr(0, selectionStart) + '.' + value.substr(selectionEnd);
+            const { selectionStart } = this.inputElement;
+            const { selectionEnd } = this.inputElement;
+            this.inputElement.value = `${value.substr(0, selectionStart)}.${value.substr(selectionEnd)}`;
             this.inputElement.setSelectionRange(selectionStart + 1, selectionStart + 1);
           }
           this.isPressed = true;
@@ -95,9 +95,7 @@ export class CommaToDecimalDirective {
 
   @HostListener('keyup')
   onKeyUp() {
-    if (!this.decimal) {
-      return;
-    } else {
+    if (this.decimal) {
       this.countDecimal();
     }
   }
@@ -133,26 +131,26 @@ export class CommaToDecimalDirective {
   }
 
   private isPointInsertPossible(): boolean {
-    return (this.decimalCounter < 1 || this.isSelectionContainsDot());
+    return this.decimalCounter < 1 || this.isSelectionContainsDot();
   }
 
   private isSelectionContainsDot(): boolean {
-    const value = this.inputElement.value;
+    const { value } = this.inputElement;
     if (!value) {
       return false;
     }
-    const selectionStart = this.inputElement.selectionStart;
-    const selectionEnd = this.inputElement.selectionEnd;
+    const { selectionStart } = this.inputElement;
+    const { selectionEnd } = this.inputElement;
     return value.substr(selectionStart, selectionEnd).includes('.');
   }
 
   private isAllValueSelected(): boolean {
-    const value = this.inputElement.value;
+    const { value } = this.inputElement;
     if (!value) {
       return false;
     }
-    const selectionStart = this.inputElement.selectionStart;
-    const selectionEnd = this.inputElement.selectionEnd;
+    const { selectionStart } = this.inputElement;
+    const { selectionEnd } = this.inputElement;
     return value.substr(selectionStart, selectionEnd).length === value.length;
   }
 
@@ -177,11 +175,9 @@ export class CommaToDecimalDirective {
     }
     if (pasted) {
       event.preventDefault();
-    } else {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(inputData);
-        document.execCommand('paste');
-      }
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(inputData);
+      document.execCommand('paste');
     }
   }
 }

@@ -1,39 +1,33 @@
-import { RefObjectService } from '@app/core/services/ref-object.service';
-import {Component, OnDestroy, OnInit} from '@angular/core';
-import {Observable, pipe} from 'rxjs';
-import {UserSettings} from '@app/core/models';
-import {Store} from '@ngrx/store';
-import {State} from '@app/core/store';
-import {MatDialog} from '@angular/material';
-import {DndDropEvent} from 'ngx-drag-drop';
-import {ResizeEvent} from 'angular-resizable-element';
+import { Component } from '@angular/core';
+import { Observable } from 'rxjs';
+import { UserSettings } from '@app/core/models';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
+import { MatDialog } from '@angular/material/dialog';
+import { DndDropEvent } from 'ngx-drag-drop';
+import { ResizeEvent } from 'angular-resizable-element';
 
-import {polyfill} from 'mobile-drag-drop';
+import { polyfill } from 'mobile-drag-drop';
 // optional import of scroll behaviour
-import {scrollBehaviourDragImageTranslateOverride} from 'mobile-drag-drop/scroll-behaviour';
-import {AddWidgetsDialogComponent} from './add-widgets-dialog/add-widgets-dialog.component';
-import {UtilsService} from '@app/core/services';
+import { scrollBehaviourDragImageTranslateOverride } from 'mobile-drag-drop/scroll-behaviour';
+import { UtilsService, RefObjectService } from '@app/core/services';
 import * as UserActions from '@app/core/store/user/user.actions';
-import {getUserSettingsIsLoading, getUserSettings} from '@app/core/store/user/user.selectors';
+import { getUserSettingsIsLoading, getUserSettings } from '@app/core/store/user/user.selectors';
 import * as actions from '@app/features/dashboard/dashboard.actions';
-import {WIDGETS_LIST} from '@app/constants';
+import { WIDGETS_LIST } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-
-declare interface WidgetDescriptor {
-  type: string;
-  width: number;
-  orderIndex?: number;
-}
+import { WidgetDescriptor } from './@types/widget-descriptor.model';
+import { AddWidgetsDialogComponent } from './add-widgets-dialog/add-widgets-dialog.component';
 
 @UntilDestroy()
 @Component({
   selector: 'do-dashboard',
   templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.scss']
+  styleUrls: ['./dashboard.component.scss'],
 })
-export class DashboardComponent implements OnInit {
-
+export class DashboardComponent {
   userSettingsIsLoading$: Observable<boolean>;
+
   refObjects: any;
 
   widgetsList: WidgetDescriptor[] = [];
@@ -45,11 +39,13 @@ export class DashboardComponent implements OnInit {
   layout = {
     container: 'row',
     list: 'row',
-    dndHorizontal: true
+    dndHorizontal: true,
   };
 
   isEditMode = false;
+
   animationEnds = false;
+
   lastResizeDifference = 0;
 
   removedWidgets = [];
@@ -65,46 +61,51 @@ export class DashboardComponent implements OnInit {
     this.refObjects = this.refObjectService.refObjects;
     this.batchTotalAmountAccounts(this.refObjects);
 
-    this.store.select(getUserSettings)
+    this.store
+      .select(getUserSettings)
       .pipe(untilDestroyed(this))
-      .subscribe(userSettings => {
-      if (!userSettings) {
-        return;
-      }
-      if (userSettings.widgets.length) {
-        this.widgetsList = userSettings.widgets
-          .sort((a, b) => a.orderIndex - b.orderIndex)
-          .map(({width, type}) => ({ width, type }));
-        this.getRemovedWidgets();
-      } else {
-        this.widgetsList = this.defaultWidgetsList;
-        this.removedWidgets = [];
-      }
-      this.userSettings = userSettings;
-    });
-    this.store.dispatch(UserActions.UserSettingsLoad({}));
-
+      .subscribe((userSettings) => {
+        if (!userSettings) {
+          return;
+        }
+        if (userSettings.widgets.length) {
+          this.widgetsList = [...userSettings.widgets]
+            .sort((a, b) => a.orderIndex - b.orderIndex)
+            .map(({ width, type }) => ({ width, type }));
+          this.getRemovedWidgets();
+        } else {
+          this.widgetsList = this.defaultWidgetsList;
+          this.removedWidgets = [];
+        }
+        this.userSettings = userSettings;
+      });
+    this.store.dispatch(UserActions.UserSettingsLoad());
 
     // DnD mobile support
     polyfill({
       // use this to make use of the scroll behavior
-      dragImageTranslateOverride: scrollBehaviourDragImageTranslateOverride
+      dragImageTranslateOverride: scrollBehaviourDragImageTranslateOverride,
     });
 
     // workaround to make scroll prevent work in iOS Safari > 10
     try {
-      window.addEventListener('touchmove', () => {
-      }, {passive: false});
-    } catch (e) {
-    }
+      window.addEventListener('touchmove', () => {}, { passive: false });
+    } catch (e) {} // eslint-disable-line
   }
 
   batchTotalAmountAccounts(refObjects) {
     if (refObjects && refObjects.length) {
-      const refObjectIds = refObjects.map(item => item.id);
+      const refObjectIds = refObjects.map((item) => item.id);
       const startOfTheYear = this.utilsService.startOfYear();
       const startDate = this.utilsService.dateToString(startOfTheYear);
-      this.store.dispatch(actions.BatchTotalAmountAccounts({refObjectIds, startDate, endDate: null, provideMonthAmounts: false}));
+      this.store.dispatch(
+        actions.BatchTotalAmountAccounts({
+          refObjectIds,
+          startDate,
+          endDate: null,
+          provideMonthAmounts: false,
+        }),
+      );
     }
   }
 
@@ -113,13 +114,16 @@ export class DashboardComponent implements OnInit {
     this.isEditMode = false;
     const userSettings = {
       ...this.userSettings,
-      widgets: this.widgetsList.map(({width, type}, index) => ({ width, type, orderIndex: index }))
+      widgets: this.widgetsList.map(({ width, type }, index) => ({
+        width,
+        type,
+        orderIndex: index,
+      })),
     };
-    this.store.dispatch(UserActions.UserSettingsUpdate({userSettings}));
-    setTimeout(() => this.animationEnds = false, 1000);
-  }
-
-  ngOnInit() {
+    this.store.dispatch(UserActions.UserSettingsUpdate({ userSettings }));
+    setTimeout(() => {
+      this.animationEnds = false;
+    }, 1000);
   }
 
   private calculateDifference(event: ResizeEvent): number {
@@ -127,35 +131,35 @@ export class DashboardComponent implements OnInit {
     if (!base) {
       return 0;
     }
+    // eslint-disable-next-line no-nested-ternary
     return this.lastResizeDifference > -1
-      ? base > -1 ? base - this.lastResizeDifference : base
-      : base > -1 ? base : base - this.lastResizeDifference;
+      ? base > -1
+        ? base - this.lastResizeDifference
+        : base
+      : base > -1
+      ? base
+      : base - this.lastResizeDifference;
   }
 
   validateResize(event: ResizeEvent, type: string): boolean {
-    const listElement = this.widgetsList.find(item => item.type === type);
+    const listElement = this.widgetsList.find((item) => item.type === type);
     const difference = this.calculateDifference(event);
 
     if (difference > 50 && listElement.width < 3) {
-      listElement.width = listElement.width + 1;
+      listElement.width += 1;
       this.lastResizeDifference = Number(difference);
-
     } else if (difference < -49 && listElement.width > 1) {
-      listElement.width = listElement.width - 1;
+      listElement.width -= 1;
       this.lastResizeDifference = Number(difference);
-
     }
     return false;
   }
 
   onResizeEnd(event: ResizeEvent): void {
-    console.log('Element was resized', event);
     this.lastResizeDifference = 0;
   }
 
-  makeValidateResize = (type: string) => {
-    return (event: ResizeEvent) => this.validateResize(event, type);
-  };
+  makeValidateResize = (type: string) => (event: ResizeEvent) => this.validateResize(event, type);
 
   // DnD section
   onDragged(item: any) {
@@ -169,25 +173,25 @@ export class DashboardComponent implements OnInit {
   }
 
   onRemoveWidget(type) {
-    this.widgetsList = this.widgetsList.filter(item => item.type !== type);
+    this.widgetsList = this.widgetsList.filter((item) => item.type !== type);
   }
 
   addWidget() {
     const dialogRef = this.dialog.open(AddWidgetsDialogComponent, {
       width: '450px',
       panelClass: 'dialog-centered',
-      data: this.removedWidgets
+      data: this.removedWidgets,
     });
 
-    dialogRef.componentInstance.onSelectWidgets
-      .pipe(untilDestroyed(this))
-      .subscribe(addedWidgets => {
-        this.widgetsList.push(...addedWidgets);
-        this.getRemovedWidgets();
-      });
+    dialogRef.componentInstance.selectWidgets.pipe(untilDestroyed(this)).subscribe((addedWidgets) => {
+      this.widgetsList.push(...addedWidgets);
+      this.getRemovedWidgets();
+    });
   }
 
   getRemovedWidgets() {
-    this.removedWidgets = this.defaultWidgetsList.filter(item => !this.widgetsList.map(widget => widget.type).includes(item.type));
+    this.removedWidgets = this.defaultWidgetsList.filter(
+      (item) => !this.widgetsList.map((widget) => widget.type).includes(item.type),
+    );
   }
 }

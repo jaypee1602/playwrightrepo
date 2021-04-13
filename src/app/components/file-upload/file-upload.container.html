@@ -5,6 +5,6 @@
   [ngClass]="{'disabled': disabled}"
   (click)="openUploadDialog()"
   doAppDragDrop
-  (onFileDropped)="fileDropped($event)">
+  (fileDropped)="onFileDropped($event)">
   <span translate>infoUnit.dropHere</span>
 </div>

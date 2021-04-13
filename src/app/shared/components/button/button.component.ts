@@ -1,10 +1,10 @@
-import {Component, Input, OnInit} from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'do-button',
-  templateUrl: './button.component.html'
+  templateUrl: './button.component.html',
 })
-export class ButtonComponent implements OnInit {
+export class ButtonComponent {
   tooltips = {
     save: 'Speichern',
     forward: 'Weiterleiten',
@@ -20,13 +20,8 @@ export class ButtonComponent implements OnInit {
   };
 
   @Input() type: string;
+
   @Input() color = 'primary';
+
   @Input() disabled: boolean;
-
-  constructor() {
-  }
-
-  ngOnInit() {
-  }
-
 }

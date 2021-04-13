@@ -4,12 +4,14 @@ import { ValidationErrorDirective } from './validation-error/validation-error.di
 import { MaskDateDirective } from './mask-date/mask-date.directive';
 import { AppDragDropDirective } from './app-drag-drop/app-drag-drop.directive';
 import { CommaToDecimalDirective } from './comma-to-decimal/comma-to-decimal.directive';
+import { ClickOutsideDirective } from './click-outside/click-outside.directive';
 
 const DIRECTIVES_TO_EXPORT = [
   ValidationErrorDirective,
   MaskDateDirective,
   AppDragDropDirective,
   CommaToDecimalDirective,
+  ClickOutsideDirective,
 ];
 
 @NgModule({

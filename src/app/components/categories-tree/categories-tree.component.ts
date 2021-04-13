@@ -1,4 +1,4 @@
-import { TotalsDescriptor } from '@app/core/models/refObject.model';
+import { TotalsDescriptor } from '@app/core/models';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { TreeModel, Ng2TreeSettings, NodeExpandedEvent, NodeCollapsedEvent, Tree } from 'o-ngx-tree';
 
@@ -12,10 +12,9 @@ declare interface TotalsDescriptorAugmented extends TotalsDescriptor {
 @Component({
   selector: 'do-categories-tree',
   templateUrl: './categories-tree.component.html',
-  styleUrls: ['./categories-tree.component.scss']
+  styleUrls: ['./categories-tree.component.scss'],
 })
 export class CategoriesTreeComponent {
-
   tree: TreeModel = {
     value: 'root',
     settings: {
@@ -23,10 +22,11 @@ export class CategoriesTreeComponent {
       rightMenu: false,
       selectionAllowed: false,
     },
-    children: []
+    children: [],
   };
 
   flatList: TotalsDescriptorAugmented[] = [];
+
   displayedList: TotalsDescriptor[] = [];
 
   globalSettings: Ng2TreeSettings = {
@@ -35,11 +35,12 @@ export class CategoriesTreeComponent {
 
   private localAccountCategories: TotalsDescriptorAugmented[] = [];
 
-  constructor() { }
-
   @Input() openOnInit = false;
+
   @Input() compact = false;
+
   @Input() showValue = false;
+
   @Input() expansionDepth = Number.MAX_SAFE_INTEGER;
 
   @Input()
@@ -54,6 +55,7 @@ export class CategoriesTreeComponent {
       this.updateDisplayedList();
     }
   }
+
   get accountCategories(): TotalsDescriptor[] {
     return this.localAccountCategories;
   }
@@ -77,13 +79,14 @@ export class CategoriesTreeComponent {
     this.displayedCategoriesListChange.emit([...this.displayedList]);
   }
 
+  // eslint-disable-next-line consistent-return
   private recursiveMarkItemsInTheFlatListByTree(node: Tree, val: boolean) {
     if (node.foldingCssClass === 'node-leaf' || node.foldingCssClass === 'node-collapsed') {
       return this.markItemInTheFlatList(+node.id, val);
     }
     if (node.foldingCssClass === 'node-expanded') {
       this.markItemInTheFlatList(+node.id, val);
-      node.children.forEach(child => {
+      node.children.forEach((child) => {
         this.recursiveMarkItemsInTheFlatListByTree(child, val);
       });
     }
@@ -94,30 +97,30 @@ export class CategoriesTreeComponent {
       this.markItemInTheFlatList(+node.id, val);
     }
     if (node.children) {
-      node.children.forEach(child => {
+      node.children.forEach((child) => {
         this.recursiveMarkItemsInTheFlatListByTree(child, val);
       });
     }
   }
 
   private markItemInTheFlatList(id: number, val: boolean) {
-    const index = this.flatList.findIndex(total => total.value === id);
+    const index = this.flatList.findIndex((total) => total.value === id);
     this.flatList[index] = { ...this.flatList[index], displayed: val };
   }
 
   private filterExpanded() {
-    this.displayedList = this.flatList.filter(item => item.displayed) as TotalsDescriptor[];
+    this.displayedList = this.flatList.filter((item) => item.displayed) as TotalsDescriptor[];
   }
 
   private mapTotalDescriptors(totals: TotalsDescriptorAugmented[], depth = 1): TreeModel[] {
-    return totals.map(total => {
+    return totals.map((total) => {
       const template = `
         <table class="mini">
           <tr>
             <td class="value-cell">${total.categoryName}:</td>
             <td class="number-cell">${total.totalAmount}</td>
           </tr>
-        <table>`;
+        </table>`;
       const templates = this.showValue ? { node: template, leaf: template } : {};
 
       return {
@@ -125,21 +128,26 @@ export class CategoriesTreeComponent {
         id: total.value,
         settings: {
           isCollapsedOnInit: !this.openOnInit || this.expansionDepth < depth,
-          templates
+          templates,
         },
-        children: total.children && total.children.length ? this.mapTotalDescriptors(total.children, depth + 1) : null
+        children:
+          total.children && total.children.length
+            ? this.mapTotalDescriptors(total.children, depth + 1)
+            : null,
       };
     });
   }
 
   private augmentTotalDescriptors(totals: TotalsDescriptor[]): TotalsDescriptorAugmented[] {
-    return totals.map(total => {
-      const currentCount = counter += 1;
+    return totals.map((total) => {
+      counter += 1;
+      const currentCount = counter;
       return {
         ...total,
         value: currentCount,
         displayName: total.categoryName + currentCount,
-        children: total.children && total.children.length ? this.augmentTotalDescriptors(total.children) : null
+        children:
+          total.children && total.children.length ? this.augmentTotalDescriptors(total.children) : null,
       };
     });
   }
@@ -155,8 +163,8 @@ export class CategoriesTreeComponent {
   }
 
   private markTopNodesAsDisplayed() {
-    this.localAccountCategories.forEach(item => {
-      this.flatList.find(total => total.value === item.value).displayed = true;
+    this.localAccountCategories.forEach((item) => {
+      this.flatList.find((total) => total.value === item.value).displayed = true;
     });
   }
 }

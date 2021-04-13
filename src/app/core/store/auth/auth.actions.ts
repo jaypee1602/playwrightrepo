@@ -1,13 +1,5 @@
-import {createAction, props} from '@ngrx/store';
+import { createAction, props } from '@ngrx/store';
 
-export const authSuccess = createAction(
-  '[Auth] Authorized User',
-  props<{ token: string }>()
-);
+export const authSuccess = createAction('[Auth] Authorized User', props<{ token: string }>());
 
-export const logout = createAction(
-  '[Auth] Logout'
-);
-
-
-
+export const logout = createAction('[Auth] Logout');

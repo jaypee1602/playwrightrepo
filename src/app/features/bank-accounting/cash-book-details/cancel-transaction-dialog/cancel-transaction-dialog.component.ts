@@ -1,28 +1,20 @@
-import {Component, EventEmitter, OnInit, Output} from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 
 @Component({
   selector: 'do-cancel-transaction-dialog',
-  templateUrl: './cancel-transaction-dialog.component.html'
+  templateUrl: './cancel-transaction-dialog.component.html',
 })
-export class CancelTransactionDialogComponent implements OnInit {
+export class CancelTransactionDialogComponent {
+  cancelText = '';
 
-  cancelText: string = '';
-
-  @Output() onCancelTransactionClick = new EventEmitter<any>();
-
-  constructor() {
-  }
-
-  ngOnInit() {
-  }
+  @Output() cancelTransactionClick = new EventEmitter<any>();
 
   onCommentChange(cancelText) {
     this.cancelText = cancelText.target.value;
   }
 
   onSave() {
-    const {cancelText} = this;
-    this.onCancelTransactionClick.emit({cancelText});
+    const { cancelText } = this;
+    this.cancelTransactionClick.emit({ cancelText });
   }
-
 }

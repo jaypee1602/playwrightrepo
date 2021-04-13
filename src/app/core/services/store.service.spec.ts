@@ -1,12 +1,12 @@
-import {TestBed} from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 
-import {StoreService} from './store.service';
+import { StoreService } from './store.service';
 
 describe('StoreService', () => {
   beforeEach(() => TestBed.configureTestingModule({}));
 
   it('should be created', () => {
-    const service: StoreService = TestBed.get(StoreService);
+    const service: StoreService = TestBed.inject(StoreService);
     expect(service).toBeTruthy();
   });
 });

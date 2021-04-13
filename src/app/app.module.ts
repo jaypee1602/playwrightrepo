@@ -1,40 +1,37 @@
-import {BrowserModule} from '@angular/platform-browser';
-import {NgModule, LOCALE_ID} from '@angular/core';
-import 'hammerjs';
-import {AppRoutingModule} from './app-routing.module';
-import {NavigationModule} from '@app/components/navigation/navigation.module';
-import {AppComponent} from './app.component';
-import {CoreModule} from './core/core.module';
-import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
-import {TokenInterceptor} from './core/interceptors/token.interceptor';
-import {HTTP_INTERCEPTORS} from '@angular/common/http';
-import {AuthGuard, InitGuard, TenantGuard, AdminGuard} from '@app/core/guards';
-import {UnifiedProcessViewModule} from './features/unifiedProcessView/unifiedProcessView.module';
-import {DashboardModule} from './features/dashboard/dashboard.module';
-import {ErrorsInterceptor} from '@app/core/interceptors/errors.interceptor';
-import {DocumentsModule} from '@app/features/documents/documents.module';
-import {TenantsModule} from '@app/features/tenants/tenants.module';
-import {LoaderModule} from '@app/components/loader/loader.module';
-import {OAuthModule} from 'angular-oauth2-oidc';
-import {AuthConfigModule} from '@app/auth/auth.module';
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule, LOCALE_ID } from '@angular/core';
+import { NavigationModule } from '@app/components/navigation/navigation.module';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import { AuthGuard, InitGuard, TenantGuard, AdminGuard } from '@app/core/guards';
+import { ErrorsInterceptor } from '@app/core/interceptors/errors.interceptor';
+import { DocumentsModule } from '@app/features/documents/documents.module';
+import { TenantsModule } from '@app/features/tenants/tenants.module';
+import { OAuthModule } from 'angular-oauth2-oidc';
+import { AuthConfigModule } from '@app/auth/auth.module';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { DashboardModule } from './features/dashboard/dashboard.module';
+import { UnifiedProcessViewModule } from './features/unifiedProcessView/unifiedProcessView.module';
+import { TokenInterceptor } from './core/interceptors/token.interceptor';
+import { CoreModule } from './core/core.module';
+import { AppComponent } from './app.component';
+import { AppRoutingModule } from './app-routing.module';
 
 @NgModule({
-  declarations: [
-    AppComponent
-  ],
+  declarations: [AppComponent],
   imports: [
     BrowserModule,
     BrowserAnimationsModule,
     AppRoutingModule,
     CoreModule,
     NavigationModule,
-    LoaderModule,
     DashboardModule,
     DocumentsModule,
     UnifiedProcessViewModule,
     TenantsModule,
     AuthConfigModule,
-    OAuthModule.forRoot()
+    OAuthModule.forRoot(),
+    MatProgressSpinnerModule,
   ],
   providers: [
     InitGuard,
@@ -44,19 +41,18 @@ import {AuthConfigModule} from '@app/auth/auth.module';
     {
       provide: HTTP_INTERCEPTORS,
       useClass: ErrorsInterceptor,
-      multi: true
+      multi: true,
     },
     {
       provide: HTTP_INTERCEPTORS,
       useClass: TokenInterceptor,
-      multi: true
+      multi: true,
     },
     {
       provide: LOCALE_ID,
-      useValue: 'de'
-    }
+      useValue: 'de',
+    },
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule {
-}
+export class AppModule {}

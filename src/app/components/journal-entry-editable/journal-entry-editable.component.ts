@@ -1,22 +1,26 @@
-import {Component, Input, OnInit, EventEmitter, Output} from '@angular/core';
-import {MomentDateAdapter} from '@angular/material-moment-adapter';
-import {DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE} from '@angular/material';
-import {DATE_FORMATS} from '@app/constants';
-import {Account, JournalEntry, JournalEntrySourceType, Partner, CostCenter} from '@app/core/models';
-import {FormGroup} from '@angular/forms';
-import {FormService} from '@app/core/services';
+import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
+import { MomentDateAdapter } from '@angular/material-moment-adapter';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
+import { DATE_FORMATS } from '@app/constants';
+import { Account, JournalEntry, JournalEntrySourceType, Partner, CostCenter } from '@app/core/models';
+import { FormGroup } from '@angular/forms';
+import { FormService } from '@app/core/services';
 
 @Component({
   selector: 'do-journal-entry-editable',
   templateUrl: './journal-entry-editable.component.html',
   providers: [
-    {provide: DateAdapter, useClass: MomentDateAdapter, deps: [MAT_DATE_LOCALE]},
-    {provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS},
-  ]
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE],
+    },
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
+  ],
 })
 export class JournalEntryEditableComponent implements OnInit {
-
   entryFormGroup: FormGroup;
+
   currentEntry: JournalEntry = null;
 
   @Input()
@@ -26,6 +30,8 @@ export class JournalEntryEditableComponent implements OnInit {
   @Input()
   accounts: Account[] = [];
 
+  @Input() selectedRefObjectId: number;
+
   @Input() set journalEntry(journalEntry: JournalEntry) {
     if (journalEntry) {
       this.currentEntry = journalEntry;
@@ -33,18 +39,18 @@ export class JournalEntryEditableComponent implements OnInit {
     }
   }
 
-  @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: { year: string; month: string; }) {
+  @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: { year: string; month: string }) {
     if (this.entryFormGroup) {
       this.entryFormGroup.patchValue({
-        accounting: { preliminaryVatReturnDate }
+        accounting: { preliminaryVatReturnDate },
       });
     }
   }
 
-  @Input() set documentDate(documentDate: { day: string; month: string; }) {
+  @Input() set documentDate(documentDate: { day: string; month: string }) {
     if (this.entryFormGroup) {
       this.entryFormGroup.patchValue({
-        accounting: { documentDate }
+        accounting: { documentDate },
       });
     }
   }
@@ -53,7 +59,7 @@ export class JournalEntryEditableComponent implements OnInit {
   disabled: boolean;
 
   @Input()
-  journalEntrySourceType: JournalEntrySourceType = 'UPV';
+  journalEntrySourceType: JournalEntrySourceType = JournalEntrySourceType.UPV;
 
   @Input()
   scheduled = false;
@@ -70,11 +76,6 @@ export class JournalEntryEditableComponent implements OnInit {
   @Input()
   costCenters2: CostCenter[];
 
-  // temporary solution to prevent test errors with numberInput
-  // TODO: change the numberInput implementation to fix tests
-  @Input()
-  isTesting = false;
-
   @Input()
   partner: Partner;
 
@@ -83,9 +84,7 @@ export class JournalEntryEditableComponent implements OnInit {
   @Output()
   journalEntryChange = new EventEmitter<JournalEntry>();
 
-  constructor(
-    private formService: FormService
-  ) {
+  constructor(private formService: FormService) {
     this.entryFormGroup = this.formService.getBlankDetailsForm(true);
   }
 
@@ -97,24 +96,22 @@ export class JournalEntryEditableComponent implements OnInit {
   }
 
   // TODO: check if it's needed
-  onDeleteJournalEntry(e) {
-    console.log(e);
-  }
+  onDeleteJournalEntry(e) {}
 
   onJournalEntryChange = () => {
     const entry = this.extractFormData();
     if (entry) {
       this.journalEntryChange.emit(entry);
     }
-  }
+  };
 
   private extractFormData() {
     const [changed] = this.formService.getAccountingData(
       this.entryFormGroup.value,
       this.partner,
-      this.journalEntrySourceType
+      this.journalEntrySourceType,
     );
     const source = this.currentEntry || {};
-    return Object.assign({}, source, changed);
+    return { ...source, ...changed };
   }
 }

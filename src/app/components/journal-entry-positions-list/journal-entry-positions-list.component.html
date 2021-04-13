@@ -23,9 +23,9 @@
     </th>
     <td mat-cell *matCellDef="let position">
       <do-accounts-select
-        [selectedAccountId]="position?.bookingAccountId"
+        [value]="position?.bookingAccountId"
         [accounts]="filteredAccounts"
-        (onSelect)="handleAccountSelect(position, $event)"
+        (selectAccount)="handleAccountSelect(position, $event)"
       >
       </do-accounts-select>
     </td>

@@ -12,3 +12,6 @@ export * from './partner.service';
 export * from './journal-entry-export.service';
 export * from './tenants.service';
 export * from './tasks-notifications.service';
+export * from './ref-object.service';
+export * from './accounts.service';
+export * from './journal-entry.service';

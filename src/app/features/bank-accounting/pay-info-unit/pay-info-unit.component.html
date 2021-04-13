@@ -7,7 +7,7 @@
       <div class="col-sm-3">
         <do-ref-object-select-container
           [autoSelectLastUsed]="true"
-          (onSelectRefObject)="onSelectRefObject($event)">
+          (selectRefObject)="onSelectRefObject($event)">
         </do-ref-object-select-container>
       </div>
     </div>
@@ -33,7 +33,7 @@
             [isSelection]="true"
             [isExpanded]="true"
             [noTableFilter]="true"
-            (onSelectInfoUnits)="onSelectInfoUnits($event)">
+            (selectInfoUnits)="onSelectInfoUnits($event)">
           </do-infounit-grid>
           <div *ngIf="!(informationUnits$ | async).length">
             <span translate>views.payInfoUnit.noInfoUnitsWithRequiredStatus</span>
@@ -50,7 +50,7 @@
             [clearSelection]="clearSelection"
             [isSelection]="true"
             [payments]="paymentAccounts"
-            (onSelectPayment)="onSelectPayment($event)">
+            (selectPayment)="onSelectPayment($event)">
           </do-payment-grid>
           <div translate *ngIf="!paymentAccounts.length">
             views.payInfoUnit.noPaymentAccounts

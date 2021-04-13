@@ -20,7 +20,7 @@ export interface Payment {
   amount: number;
   orderCount: number;
   status: string;
-  bankMessage: string,
+  bankMessage: string;
   requestDate?: string;
   executionDate?: string;
   submitted?: boolean;

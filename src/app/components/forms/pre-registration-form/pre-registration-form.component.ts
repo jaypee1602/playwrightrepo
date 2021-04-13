@@ -1,43 +1,79 @@
-import {Component, EventEmitter, Input, Output, OnInit, ChangeDetectionStrategy} from '@angular/core';
-import {FormGroup} from '@angular/forms';
-import {Category, PaymentAccount, RefObject, CostCenter, PaymentAccountObj} from '@app/core/models';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+} from '@angular/core';
+import { FormGroup } from '@angular/forms';
+import {
+  Category,
+  PaymentAccount,
+  RefObject,
+  CostCenter,
+  PaymentAccountObj,
+  InfoUnitStatus,
+} from '@app/core/models';
+import Debounce from 'debounce-decorator';
 
 @Component({
   selector: 'do-pre-registration-form',
   templateUrl: './pre-registration-form.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PreRegistrationFormComponent implements OnInit {
-
+export class PreRegistrationFormComponent {
   refObjectIdFromAccount: number;
 
+  infoUnitStatus = InfoUnitStatus;
+
   @Input() formGroup: FormGroup;
+
   @Input() costCenters1: CostCenter[] = [];
+
   @Input() costCenters2: CostCenter[] = [];
+
   @Input() paymentAccountObj: PaymentAccountObj;
+
   @Input() status: number;
 
-  @Output() onChangeCost1 = new EventEmitter<any>();
-  @Output() onChangeCost2 = new EventEmitter<any>();
-  @Output() onChangeCategory = new EventEmitter<Category>();
-  @Output() onChangeSubCategory = new EventEmitter<Category>();
-  @Output() onSelectRefObject = new EventEmitter<RefObject>();
-  @Output() onSelectPaymentMethod = new EventEmitter<PaymentAccount>();
-  @Output() onFocusOut = new EventEmitter();
+  @Input()
+  set isImportantDocument(value: boolean) {
+    this.handleSetIsImportantState(value);
+  }
+
+  @Output() cost1Change = new EventEmitter<any>();
+
+  @Output() cost2Change = new EventEmitter<any>();
+
+  @Output() categoryChange = new EventEmitter<Category>();
+
+  @Output() subCategoryChange = new EventEmitter<Category>();
+
+  @Output() selectRefObject = new EventEmitter<RefObject>();
+
+  @Output() selectPaymentMethod = new EventEmitter<PaymentAccount>();
+
+  @Output() focusOut = new EventEmitter();
+
+  @Debounce(5)
+  private handleSetIsImportantState(isImportantDocument) {
+    if (isImportantDocument) {
+      this.formGroup.controls.paid.disable();
+      this.formGroup.controls.relevantForTaxes.disable();
+    } else {
+      this.formGroup.controls.paid.enable();
+      this.formGroup.controls.relevantForTaxes.enable();
+    }
+  }
 
   setValue(key, value) {
-    this.formGroup.patchValue({[key]: value});
-  }
-
-  constructor() {
-  }
-
-  ngOnInit() {
+    this.formGroup.patchValue({ [key]: value });
   }
 
   onSelectPaymentAccount(account) {
     this.setRefObjectId(account);
-    this.onSelectPaymentMethod.emit(account);
+    this.selectPaymentMethod.emit(account);
   }
 
   setRefObjectId(account) {
@@ -48,9 +84,9 @@ export class PreRegistrationFormComponent implements OnInit {
     }
   }
 
-  selectRefObject(refObject) {
+  onSelectRefObject(refObject) {
     if (refObject) {
-      this.onSelectRefObject.emit(refObject);
+      this.selectRefObject.emit(refObject);
     }
   }
 
@@ -68,8 +104,9 @@ export class PreRegistrationFormComponent implements OnInit {
 
   focusOutPaidCheckbox() {
     if (!this.formGroup.controls.paid.value) {
-      this.onFocusOut.emit();
+      this.focusOut.emit();
     }
   }
 
+  constructor(private changeDetectorRef: ChangeDetectorRef) {}
 }

@@ -1,4 +1,4 @@
-import {Address} from '@app/core/models';
+import { Address } from '@app/core/models';
 
 export const addressMock: Address = {
   addressLine1: '2123 Berlin, Vogel strasse 19a',

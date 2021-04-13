@@ -1,16 +1,12 @@
 import { TranslateService } from '@ngx-translate/core';
-import {Pipe, PipeTransform} from '@angular/core';
-import {Categories} from '@app/core/models';
-
+import { Pipe, PipeTransform } from '@angular/core';
+import { Categories } from '@app/core/models';
 
 @Pipe({
   name: 'documentIconName',
 })
-
 export class DocumentIconNamePipe implements PipeTransform {
-
-  constructor(private translateService: TranslateService) {
-  }
+  constructor(private translateService: TranslateService) {}
 
   transform(categoryName: string): string {
     switch (categoryName) {
@@ -23,6 +19,8 @@ export class DocumentIconNamePipe implements PipeTransform {
       case Categories.DEBIT_CONTRACT:
       case Categories.CREDIT_CONTRACT:
         return 'storage';
+      case Categories.IMPORTANT_DOCUMENT:
+        return 'feed';
       default:
         return '';
     }

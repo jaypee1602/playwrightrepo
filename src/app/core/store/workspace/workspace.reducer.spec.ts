@@ -1,9 +1,8 @@
-import {reducer, initialState} from './workspace.reducer';
-import {loadWorkspace, loadWorkspaceSuccess, loadWorkspaceFail} from './workspace.actions';
-import {Workspace, generateMockWorkspace} from '@app/core/models';
+import { Workspace, generateMockWorkspace } from '@app/core/models';
+import { reducer, initialState } from './workspace.reducer';
+import { loadWorkspace, loadWorkspaceSuccess, loadWorkspaceFail } from './workspace.actions';
 
 describe('Workspace Reducer', () => {
-
   const workspace: Workspace = generateMockWorkspace();
   const error = new Error();
 
@@ -24,33 +23,33 @@ describe('Workspace Reducer', () => {
 
       expect(result).toEqual({
         ...initialState,
-        isLoading: true
+        isLoading: true,
       });
     });
   });
 
   describe('[InfoUnitComments API] Comments Load Success', () => {
     it('should load workspace to state', () => {
-      const action = loadWorkspaceSuccess({workspace});
+      const action = loadWorkspaceSuccess({ workspace });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
         workspace,
-        isLoading: false
+        isLoading: false,
       });
     });
   });
 
   describe('[Workspace API] Loaded Workspace Failed', () => {
     it('should toggle myUserIsLoading in state on error', () => {
-      const action = loadWorkspaceFail({error});
+      const action = loadWorkspaceFail({ error });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
         workspace: null,
-        isLoading: false
+        isLoading: false,
       });
     });
   });
