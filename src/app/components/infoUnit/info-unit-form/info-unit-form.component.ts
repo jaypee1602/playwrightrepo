@@ -655,10 +655,9 @@ export class InfoUnitFormComponent implements OnInit {
     }
     if (status >= InfoUnitStatus.ASCERTAINED) {
       return (
-        this.formGroup100.valid &&
         this.formGroup150.valid &&
         this.formGroup150.controls.partner.get('company').valid &&
-        (this.formGroup200.disabled || this.formGroup200.valid) &&
+        (this.formGroup200.disabled || !this.isJournalEntries || this.formGroup200.valid) &&
         this.formGroupDetailsDates.valid
       );
     }
@@ -697,7 +696,7 @@ export class InfoUnitFormComponent implements OnInit {
     const partner = this.getPartner();
 
     formValues.scheduledPayments = orphanedEntries ? [] : formValues.scheduledPayments;
-    this.isJournalEntries = !orphanedEntries && !!this.isJournalEntriesExist();
+    this.isJournalEntries = !orphanedEntries && this.isJournalEntriesExist();
 
     // if it's a new partner creation then reset form
     if (this.isPartnerExist() && !partner.value.id && !this.isPartnerNameExist) {
