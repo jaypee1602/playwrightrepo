@@ -189,11 +189,10 @@
       class="summary-item"
       matTooltip="{{ 'infoUnit.scheduledPayment' | translate }}"
     >
-      <mat-icon>access_alarm</mat-icon>
       <do-schedule-grid
         viewMode="next-schedule"
-        [scheduleItemsArray]="infoUnit.scheduledPayments"
-      ></do-schedule-grid>
+        [scheduleItemsArray]="infoUnit.scheduledPayments">
+      </do-schedule-grid>
     </div>
   </div>
 </div>
