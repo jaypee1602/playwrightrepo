@@ -142,6 +142,7 @@ export const esp = {
       write: 'Derecho de modificación',
       create: 'Creación',
       delete: 'El derecho a borrar',
+      importantDocument: 'Important Document',
     },
     dashBoard: {
       creditors: 'Acreedores',
