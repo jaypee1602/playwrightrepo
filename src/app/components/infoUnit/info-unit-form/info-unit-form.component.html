@@ -340,7 +340,7 @@
       <button mat-raised-button
               *ngIf="_infoUnit.status < status.ASCERTAINMENT_VALIDATED"
               (click)="proceed(status.ASCERTAINMENT_VALIDATED)"
-              color="primary"[disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
+              color="primary" [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
         <span translate>infoUnit.registrationChecked</span>
       </button>
       <button mat-raised-button
