@@ -5,7 +5,13 @@ import { Subject } from 'rxjs';
 import { MatSort } from '@angular/material/sort';
 import { UtilsService } from '@app/core/services';
 import { InformationUnit, PartnerType, InfoUnitStatus } from '@app/core/models';
-import { TaskStatus, FilterSelectNames, FilterNames, LESS_PAID_STATUS_ID } from '@app/constants';
+import {
+  TaskStatus,
+  FilterSelectNames,
+  FilterNames,
+  LESS_PAID_STATUS_ID,
+  LESS_PRE_ASCERTAINED_HAS_PARTNER_ID,
+} from '@app/constants';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -236,12 +242,12 @@ export class InfoUnitGridComponent {
         const filterName = FilterNames.statusId;
         const { status } = params;
         if (status === TaskStatus.preAscertainment) {
+          this.handleFilter([{ id: LESS_PRE_ASCERTAINED_HAS_PARTNER_ID }], filterName);
+        } else if (status === TaskStatus.ascertainment) {
           this.handleFilter(
-            [{ id: InfoUnitStatus.UPLOADED }, { id: InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER }],
+            [{ id: InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER }, { id: InfoUnitStatus.ASCERTAINED }],
             filterName,
           );
-        } else if (status === TaskStatus.ascertainment) {
-          this.handleFilter([{ id: InfoUnitStatus.ASCERTAINED }], filterName);
         } else if (status === TaskStatus.toBeApproved) {
           this.handleFilter([{ id: LESS_PAID_STATUS_ID }], filterName);
         }
