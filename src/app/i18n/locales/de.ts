@@ -142,6 +142,7 @@ export const de = {
       write: 'Änderungsrecht',
       create: 'Erstellung',
       delete: 'Löschrecht',
+      importantDocument: 'Important Document',
     },
     dashBoard: {
       creditors: 'Lieferanten',

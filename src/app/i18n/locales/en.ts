@@ -142,6 +142,7 @@ export const en = {
       write: 'Right to change',
       create: 'Create',
       delete: 'Right to delete',
+      importantDocument: 'Important Document',
     },
     dashBoard: {
       creditors: 'Creditors',
