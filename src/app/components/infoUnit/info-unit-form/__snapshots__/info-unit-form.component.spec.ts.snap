@@ -39,6 +39,7 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   preRegistrationProceedBtn="undefined"
   previousFormsValueByForm={[Function Array]}
   processingUsers={[Function Array]}
+  scheduledPaymentsForUpdate="null"
   selectRefObject={[Function EventEmitter_]}
   status={[Function Object]}
   statusChange300="null"
