@@ -58,10 +58,7 @@ export class TokenInterceptor implements HttpInterceptor {
       ),
       switchMap((requestNew) => next.handle(requestNew)),
       tap(
-        (event: any) => {
-          if (event && event.url) {
-            console.log('event url', event && event.url);
-          }
+        (event: HttpEvent<any>) => {
           if (event instanceof HttpResponse) {
             // do stuff with response
           }

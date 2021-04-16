@@ -62,10 +62,7 @@ export class AuthService {
     const token = this.oauthService.getAccessToken();
     this.tenantsService
       .setTenantData(token)
-      .then(() => {
-        console.log('handleLoggedIn');
-        return this.store.dispatch(AuthActions.authSuccess({ token }));
-      })
+      .then(() => this.store.dispatch(AuthActions.authSuccess({ token })))
       .catch(() => {});
   }
 

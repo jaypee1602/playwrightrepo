@@ -6,9 +6,7 @@ const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 const getApiUrl = () => {
   if (!baseUrl) {
     const namespaceId = localStorage.getItem('tenant');
-    console.log('namespaceId', namespaceId);
     baseUrl = baseName + '-' + namespaceId + '.' + baseTLD; // eslint-disable-line
-    console.log('baseUrl', baseUrl);
   }
   return env.API_URL || baseUrl + '/' + apiVersion; // eslint-disable-line
 };
@@ -43,5 +41,3 @@ export const environment = {
     keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}',
   },
 };
-
-console.log('environment', environment);
