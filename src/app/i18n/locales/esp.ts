@@ -344,6 +344,7 @@ export const esp = {
       readyForExport: 'Ready for Export',
       exportedContainers: 'Current Exports',
       title: 'Export Journal Entries',
+      exportedJournalEntries: 'Exported Journal Entries',
       exportButtonLabel: 'Export Month',
       dateLabel: 'Date',
       exportedMonth: 'Exported month',

@@ -7,8 +7,6 @@ import {
   RefObject,
   JournalEntryStatus,
 } from '@app/core/models';
-import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
 import { Component } from '@angular/core';
 import {
   UtilsService,
@@ -55,7 +53,6 @@ export class JournalEntriesExportComponent {
   constructor(
     public journalEntryExportService: JournalEntryExportService,
     public utilsService: UtilsService,
-    private store: Store<State>,
     private route: ActivatedRoute,
     private router: Router,
     private accountService: AccountService,
