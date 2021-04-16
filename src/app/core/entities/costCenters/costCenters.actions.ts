@@ -3,7 +3,7 @@ import { CostCenter, CostCentersData } from '@app/core/models';
 
 export const CostCentersLoad = createAction(
   '[CostCenters API] Load Cost Centers',
-  props<{ refObjectId: number }>(),
+  props<{ refObjectId: number; isLoading?: boolean }>(),
 );
 
 export const CostCentersLoadSuccess = createAction(

@@ -314,11 +314,12 @@ export class UnifiedProcessViewComponent implements OnDestroy {
       const isRefObjectTypeChanged = newRefObjectNodeType !== selectedRefObjectNodeType;
       this.refObjectTypeWasChanged = selectedRefObjectNodeType !== null && isRefObjectTypeChanged;
     }
+    this.getCostCenters(refObjectId, false);
   }
 
-  getCostCenters(refObjectId) {
+  getCostCenters(refObjectId, isLoading?) {
     if (refObjectId) {
-      this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }));
+      this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId, isLoading }));
       this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
       this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
     } else {
