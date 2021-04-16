@@ -19,7 +19,7 @@ export class TenantsService {
     }
 
     const decoded: any = jwt_decode(token);
-    const { workspace_permissions } = decoded; // eslint-disable-line
+    const { workspace_permissions = [] } = decoded; // eslint-disable-line
     const tenantList = Object.keys(workspace_permissions);
     this.tenantList$.next(tenantList);
 
