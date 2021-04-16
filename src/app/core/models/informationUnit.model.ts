@@ -67,7 +67,9 @@ export enum InfoUnitMatchingStatus {
 export enum InfoUnitStatus {
   'CREATED' = 0,
   'UPLOADED' = 50,
+  'UPLOADED_OCR' = 80,
   'PRE_ASCERTAINED' = 100,
+  'PRE_ASCERTAINED_OCR' = 110,
   'PRE_ASCERTAINED_HAS_PARTNER' = 150,
   'ASCERTAINED' = 200,
   'ASCERTAINMENT_VALIDATED' = 300,

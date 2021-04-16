@@ -3,7 +3,7 @@ import { Observable, from } from 'rxjs';
 import { Injectable } from '@angular/core';
 import moment, { Moment } from 'moment';
 import { CallbackData, Categories, InfoUnitStatus, Category } from '@app/core/models';
-import { LESS_PAID_STATUS_ID } from '@app/constants';
+import { LESS_PAID_STATUS_ID, LESS_PRE_ASCERTAINED_HAS_PARTNER_ID } from '@app/constants';
 import { saveAs } from 'file-saver';
 
 @Injectable({
@@ -290,21 +290,11 @@ export class UtilsService {
 
   filterByStatus(infoUnit, filterStatuses) {
     const infoUnitStatus = infoUnit.status;
-    if (infoUnitStatus === InfoUnitStatus.UPLOADED && !(infoUnit.category && infoUnit.refObjectId)) {
-      return filterStatuses.includes(InfoUnitStatus.UPLOADED);
-    }
-    if (
-      (infoUnitStatus > InfoUnitStatus.UPLOADED &&
-        infoUnitStatus <= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) ||
-      (infoUnitStatus === InfoUnitStatus.UPLOADED && infoUnit.category && infoUnit.refObjectId)
-    ) {
-      return filterStatuses.includes(InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER);
+    if (infoUnitStatus < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
+      return filterStatuses.includes(LESS_PRE_ASCERTAINED_HAS_PARTNER_ID);
     }
     if (infoUnitStatus > InfoUnitStatus.ASCERTAINED && infoUnitStatus < InfoUnitStatus.PAID) {
       return filterStatuses.includes(LESS_PAID_STATUS_ID);
-    }
-    if (infoUnitStatus >= InfoUnitStatus.PAID) {
-      return filterStatuses.includes(InfoUnitStatus.PAID);
     }
     return filterStatuses.includes(infoUnitStatus);
   }
@@ -381,11 +371,11 @@ export class UtilsService {
 
   getStatusType(status) {
     switch (true) {
-      case status <= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER:
+      case status === InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER:
         return '01';
-      case status <= InfoUnitStatus.ASCERTAINED:
+      case status > InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER && status <= InfoUnitStatus.ASCERTAINED:
         return '02';
-      case status < InfoUnitStatus.PAID:
+      case status > InfoUnitStatus.ASCERTAINED && status < InfoUnitStatus.PAID:
         return '03';
       case status >= InfoUnitStatus.PAID:
         return '04';
