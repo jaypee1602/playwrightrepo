@@ -4,6 +4,13 @@ import { take } from 'rxjs/operators';
 import { MatTableDataSource } from '@angular/material/table';
 import { UserService } from '@app/core/services/user.service';
 import { DateTypes, JournalEntryStatus, JournalEntry, JournalEntrySourceType } from '@app/core/models';
+import { FilterNames } from '@app/constants';
+
+interface FilterValue {
+  [FilterNames.statusId]: string;
+  [FilterNames.fromDate]: string;
+  [FilterNames.toDate]: string;
+}
 
 @Component({
   selector: 'do-journal-entries-grid',
@@ -20,6 +27,8 @@ export class JournalEntriesGridComponent {
   journalEntrySourceType = JournalEntrySourceType;
 
   creatorNames: Dictionary<string> = {};
+
+  filterValue: FilterValue;
 
   @Input() isLoading = false;
 
@@ -65,16 +74,14 @@ export class JournalEntriesGridComponent {
                 'deleteColumn',
               ];
           this.initTable(journalEntries);
+          this.setDataFilter(this.filterValue);
         });
     }
   }
 
-  @Input() set filter(filterValue) {
-    if (!this.dataSource) {
-      return;
-    }
-    this.dataSource.filter =
-      filterValue && (filterValue.fromDate || filterValue.toDate || filterValue.statusId) ? filterValue : '';
+  @Input() set filter(filterValue: FilterValue) {
+    this.filterValue = { ...filterValue };
+    this.setDataFilter(this.filterValue);
   }
 
   @Output() deleteJournalEntry = new EventEmitter<number>();
@@ -100,6 +107,18 @@ export class JournalEntriesGridComponent {
         (!filter.toDate || date <= filter.toDate)
       );
     };
+  }
+
+  setDataFilter(filterValue: FilterValue) {
+    if (this.dataSource && filterValue) {
+      this.dataSource.filter =
+        filterValue &&
+        (filterValue[FilterNames.fromDate] ||
+          filterValue[FilterNames.toDate] ||
+          filterValue[FilterNames.statusId])
+          ? filterValue
+          : '';
+    }
   }
 
   deleteEntry(journalEntry) {

@@ -12,11 +12,17 @@ import {
   JournalEntrySourceType,
 } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { FilterNames } from '@app/constants';
 
 interface GroupBy {
   informationUnitId: string;
   isGroupBy: boolean;
   ids: number[];
+}
+interface FilterValue {
+  [FilterNames.refObjectId]: string;
+  [FilterNames.fromDate]: string;
+  [FilterNames.toDate]: string;
 }
 
 @UntilDestroy()
@@ -57,6 +63,8 @@ export class BookingReviewGridComponent {
 
   creatorNames: Dictionary<string> = {};
 
+  filterValue: FilterValue;
+
   @Input() infoUnits: InformationUnit[] = [];
 
   @Input() set groupData(group: { date: string; journalEntries: JournalEntry[]; type: DateTypes }) {
@@ -76,17 +84,13 @@ export class BookingReviewGridComponent {
       this.headingDate = group.date;
       const journalEntries = this.groupByInfoUnitId(this._journalEntries);
       this.initTable(this.detectEntriesIsEditable(journalEntries));
+      this.setDataFilter(this.filterValue);
     }
   }
 
-  @Input() set filter(filterValue) {
-    if (!this.dataSource) {
-      return;
-    }
-    this.dataSource.filter =
-      filterValue && (filterValue.fromDate || filterValue.toDate || filterValue.refObjectId)
-        ? filterValue
-        : '';
+  @Input() set filter(filterValue: FilterValue) {
+    this.filterValue = { ...filterValue };
+    this.setDataFilter(this.filterValue);
   }
 
   @Output() selectForPreview = new EventEmitter<JournalEntry>();
@@ -124,6 +128,18 @@ export class BookingReviewGridComponent {
       );
     };
     this.dataSource.sort = this.sort;
+  }
+
+  setDataFilter(filterValue: FilterValue) {
+    if (this.dataSource && filterValue) {
+      this.dataSource.filter =
+        filterValue &&
+        (filterValue[FilterNames.fromDate] ||
+          filterValue[FilterNames.toDate] ||
+          filterValue[FilterNames.refObjectId])
+          ? filterValue
+          : '';
+    }
   }
 
   checkFilteredTable() {

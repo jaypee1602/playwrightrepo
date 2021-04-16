@@ -69,6 +69,8 @@ export class BookingsReviewComponent implements OnInit {
     [FilterNames.toDate]: null,
   };
 
+  dateType = DateTypes.serviceDateEnd;
+
   constructor(
     private store: Store<State>,
     private dialog: MatDialog,
@@ -97,7 +99,7 @@ export class BookingsReviewComponent implements OnInit {
               infoUnit.status >= InfoUnitStatus.PAYMENT_APPROVED)
           );
         });
-        this.groupJournalEntries(this.journalEntries, DateTypes.serviceDateEnd);
+        this.groupJournalEntries(this.journalEntries, this.dateType);
       });
 
     this.setParamDate();
@@ -147,7 +149,8 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   selectDateType(dateType) {
-    this.groupJournalEntries(this.journalEntries, dateType);
+    this.dateType = dateType;
+    this.groupJournalEntries(this.journalEntries, this.dateType);
   }
 
   onFilter(filterValue) {

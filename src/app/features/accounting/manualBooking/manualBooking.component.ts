@@ -43,8 +43,6 @@ export class ManualBookingComponent {
 
   isLoading = false;
 
-  errorMessage: string;
-
   isRefObjectTypePerson = false;
 
   accounts: Account[] = [];
@@ -137,7 +135,11 @@ export class ManualBookingComponent {
         this.journalEntryService.deleteJournalEntries([entryId], true),
       )
       .pipe(untilDestroyed(this))
-      .subscribe(() => null);
+      .subscribe((isDeleted) => {
+        if (isDeleted) {
+          this.checkDeletedJournalEntry(entryId);
+        }
+      });
   }
 
   handleEditJournalEntry(journalEntry) {
