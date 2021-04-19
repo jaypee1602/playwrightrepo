@@ -15,9 +15,9 @@ export const initialState: CostCentersState = adapter.getInitialState({
 
 const reducer = createReducer(
   initialState,
-  on(CostCentersActions.CostCentersLoad, (state) => ({
+  on(CostCentersActions.CostCentersLoad, (state, { isLoading }) => ({
     ...state,
-    isLoading: true,
+    isLoading: isLoading !== undefined ? isLoading : true,
   })),
   on(CostCentersActions.CostCentersLoadSuccess, (state, { costCentersData }) =>
     adapter.upsertMany([...costCentersData.costCenters1, ...costCentersData.costCenters2], {
