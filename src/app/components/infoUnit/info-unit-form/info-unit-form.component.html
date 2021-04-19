@@ -256,7 +256,7 @@
           <button
             *ngIf="_infoUnit.status >= status.ASCERTAINED
               && ((formDetailsDatesIsChanged && !formGroupDetailsDates.invalid)
-              || (form200IsChanged && !checkValidation(formGroup200)))"
+              || (form200IsChanged && formGroup200.valid))"
             [disabled]="isUpdating"
             mat-raised-button
             (click)="proceed()"
