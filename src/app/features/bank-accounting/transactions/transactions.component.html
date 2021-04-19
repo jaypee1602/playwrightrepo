@@ -1,21 +1,21 @@
-<div class="filter d-flex">
-  <div class="filter-select-holder">
-    <span translate>labels.filterBy</span>
-    <do-payment-method-select-container
-      class="inline-select select-margin"
-      [selectedValue]="selectedPaymentValue"
-      (selectPaymentAccount)="onSelectPaymentAccount($event)">
-    </do-payment-method-select-container>
-    <span translate>labels.or</span>
-    <do-ref-object-select-container
-      class="inline-select select-margin"
-      (selectRefObject)="onSelectRefObject($event)"
-      [isEmptyValue]="true"
-      [selectedId]="selectedRefObjectId">
-    </do-ref-object-select-container>
-  </div>
-</div>
 <ng-container *ngIf="bankAccountIds.length">
+  <div class="filter d-flex">
+    <div class="filter-select-holder">
+      <span translate>labels.filterBy</span>
+      <do-payment-method-select-container
+        class="inline-select select-margin"
+        [selectedValue]="selectedPaymentValue"
+        (selectPaymentAccount)="onSelectPaymentAccount($event)">
+      </do-payment-method-select-container>
+      <span translate>labels.or</span>
+      <do-ref-object-select-container
+        class="inline-select select-margin"
+        (selectRefObject)="onSelectRefObject($event)"
+        [isEmptyValue]="true"
+        [selectedId]="selectedRefObjectId">
+      </do-ref-object-select-container>
+    </div>
+  </div>
   <div class="grid-holder">
     <do-transactions-grid
       class="table-component"
