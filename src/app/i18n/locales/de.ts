@@ -15,10 +15,10 @@ export const de = {
   },
   paginator: {
     itemsPerPageLabel: 'Positionen pro Seite',
-    nextPageLabel: 'next page',
-    previousPageLabel: 'previous page',
-    firstPageLabel: 'first page',
-    lastPageLabel: 'last page',
+    nextPageLabel: 'Seite vor',
+    previousPageLabel: 'Seite zurück',
+    firstPageLabel: 'erste Seite',
+    lastPageLabel: 'letzte Seite',
     rangePageLabel1: '{{length}} von {{length}}',
     rangePageLabel2: '{{startIndex}}-{{endIndex}} von {{length}}',
   },
@@ -26,8 +26,8 @@ export const de = {
     INCOMING_INVOICE: 'Eingangsrechnung',
     OUTGOING_INVOICE: 'Ausgangsrechnung',
     CONTRACT: 'Vertrag',
-    CREDIT_CONTRACT: 'CREDIT_CONTRACT',
-    DEBIT_CONTRACT: 'DEBIT_CONTRACT',
+    CREDIT_CONTRACT: 'Vertrag (Kosten)',
+    DEBIT_CONTRACT: 'Vertrag (Umsatz)',
     LEASE_CONTRACT: 'Miet-/Pachtvertrag',
     SERVICE_CONTRACT: 'Dienstleistungsvertrag',
     PURCHASE_CONTRACT: 'Kaufvertrag',
@@ -35,7 +35,7 @@ export const de = {
     LEASING_CONTRACT: 'Leasingvertrag',
     LOAN_CONTRACT: 'Darlehensvertrag',
     OTHER_CONTRACT: 'Sonstiger Vertrag',
-    IMPORTANT_DOCUMENT: 'Important Document',
+    IMPORTANT_DOCUMENT: 'Wichtige Dokumente',
     ALL_CATEGORIES_NAME: 'Alle Dokumente',
   },
   basicEntities: {
@@ -211,9 +211,8 @@ export const de = {
     },
     transactions: {
       purpose: 'Verweis',
-      goTo: 'Please go to the',
-      paymentMethodsPage: 'payment methods page',
-      toImportBank: 'to import bank!',
+      goTo: 'Import von Bankumsätzen auf der Seite',
+      paymentMethodsPage: 'Bankverbindung',
       bankAccountName: 'Kontenname',
     },
     payInfoUnit: {
@@ -235,8 +234,8 @@ export const de = {
       paymentAccounts: 'Bankkonten',
       importBank: 'Import Bank',
       pleaseImportBank: 'Please import bank to display payment accounts!',
-      aliasName: 'Alias name',
-      pleaseAssignRefObject: 'Please assign reference object to the account!',
+      aliasName: 'Bezeichnung Bankkonto',
+      pleaseAssignRefObject: 'Bankkonten einer Einheit zuordnen',
     },
     matching: {
       createMatching: 'Create Matching',
@@ -350,7 +349,7 @@ export const de = {
       exportedMonth: 'Exported month',
       created: 'Created',
       exportButtonTooltipText:
-        'Please provide client and consultant numbers to the selected reference object',
+        'Steuerberater- und Mandanten Nummer aus Datev bitte bei den Stammdaten der Einheiten ausfüllen',
     },
     partner: {
       addIban: 'Add IBAN',
@@ -374,7 +373,7 @@ export const de = {
       debtor: 'Kunden',
       selectExistingPartner: 'Bestehenden Partner auswählen',
       iban: 'IBAN',
-      alreadyExist: 'A partner with that company name already exists',
+      alreadyExist: 'Vertragspartner - Name bereits angelegt',
     },
     partnerPanelNames: {
       outgoingInvoice: 'Kunden',
@@ -416,7 +415,7 @@ export const de = {
     addNew: 'Neu hinzufügen',
     continue: 'Weiter',
     share: 'Freigeben',
-    refresh: 'Refresh',
+    refresh: 'Aktualisieren',
   },
   journalEntry: {
     monthOfService: 'Leistungsmonat',
@@ -457,12 +456,12 @@ export const de = {
   },
   tasksNotifications: {
     assignRefObject: {
-      title: 'Bank accounts assigning',
-      text: 'Please assign reference object to bank account!',
+      title: 'Bankkonten - Einheiten',
+      text: 'Bankkonten einer Einheit zuordnen',
     },
     refObjectMissingFields: {
-      title: 'Reference object fields missing',
-      text: 'Please fill consultant and client numbers!',
+      title: 'Stammdaten - Einheiten',
+      text: 'Steuerberater- und Mandanten Nummer aus Datev bitte ausfüllen',
     },
   },
 };
