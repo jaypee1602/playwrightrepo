@@ -207,7 +207,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
   }
 
   private populateScheduleDates() {
-    if (this.schedule?.length) return;
+    if (!this.schedule?.length) return;
 
     this.secondExecutionDate = this.schedule[1] ? this.schedule[1].executionDate : null;
     this.lastExecutionDate = this.schedule[this.schedule.length - 1].executionDate;
