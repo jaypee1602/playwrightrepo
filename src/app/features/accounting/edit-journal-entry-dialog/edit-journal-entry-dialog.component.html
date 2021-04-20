@@ -118,7 +118,7 @@
               <mat-label><span translate>journalEntry.vat</span> %</mat-label>
               <mat-select formControlName="taxBookingAccountId" (selectionChange)="changeTaxRate($event.source.value)">
                 <mat-option [value]="null"><span translate>labels.none</span></mat-option>
-                <mat-option *ngFor="let tax of (dialogData?.taxAccounts$ | async)" [value]="tax.id">
+                <mat-option *ngFor="let tax of taxAccounts" [value]="tax.id">
                   {{tax.label}}
                 </mat-option>
               </mat-select>

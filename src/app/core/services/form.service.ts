@@ -517,7 +517,7 @@ export class FormService {
     return partner;
   }
 
-  changeManualBookingTaxRate(taxBookingAccountId, taxAccounts, bookingFormGroup) {
+  changeBookingTaxRate(taxBookingAccountId, taxAccounts, bookingFormGroup) {
     const account =
       taxAccounts &&
       taxAccounts.length &&
@@ -530,7 +530,7 @@ export class FormService {
     }
   }
 
-  changeManualBookingNetto(netto: number, taxAccounts, bookingFormGroup: FormGroup) {
+  changeBookingNetto(netto: number, taxAccounts, bookingFormGroup: FormGroup) {
     const taxBookingAccountId = bookingFormGroup.get('taxBookingAccountId').value;
     const account =
       taxAccounts &&
@@ -546,7 +546,7 @@ export class FormService {
     bookingFormGroup.get('ustAmount').patchValue(ustAmount);
   }
 
-  checkManualBookingUstAmountState(taxBookingAccountId: number, bookingFormGroup: FormGroup) {
+  checkBookingUstAmountState(taxBookingAccountId: number, bookingFormGroup: FormGroup) {
     if (taxBookingAccountId) {
       bookingFormGroup.controls.ustAmount.enable();
     } else {

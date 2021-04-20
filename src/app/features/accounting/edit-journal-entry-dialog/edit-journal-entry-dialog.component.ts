@@ -17,7 +17,6 @@ import { CURRENCY_LIST, DATE_FORMATS } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 declare interface DialogData {
-  taxAccounts$: Observable<Account[]>;
   costCenters1$: Observable<CostCenter[]>;
   costCenters2$: Observable<CostCenter[]>;
   journalEntry: JournalEntry;
@@ -118,15 +117,15 @@ export class EditJournalEntryDialogComponent {
   }
 
   changeTaxRate(taxBookingAccountId) {
-    this.formService.changeManualBookingTaxRate(taxBookingAccountId, this.taxAccounts, this.bookingFormGroup);
+    this.formService.changeBookingTaxRate(taxBookingAccountId, this.taxAccounts, this.bookingFormGroup);
   }
 
   changeNetto(netto) {
-    this.formService.changeManualBookingNetto(netto, this.taxAccounts, this.bookingFormGroup);
+    this.formService.changeBookingNetto(netto, this.taxAccounts, this.bookingFormGroup);
   }
 
   checkUstAmountState(taxBookingAccountId) {
-    this.formService.checkManualBookingUstAmountState(taxBookingAccountId, this.bookingFormGroup);
+    this.formService.checkBookingUstAmountState(taxBookingAccountId, this.bookingFormGroup);
   }
 
   onUpdateJournalEntry() {

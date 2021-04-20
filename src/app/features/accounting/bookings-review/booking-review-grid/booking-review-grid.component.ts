@@ -218,7 +218,8 @@ export class BookingReviewGridComponent {
       if (
         entry.sourceType === JournalEntrySourceType.MATCHING ||
         entry.sourceType === JournalEntrySourceType.MANUAL_BOOKING ||
-        (entry.sourceType === JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS &&
+        ((entry.sourceType === JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS ||
+          entry.sourceType === JournalEntrySourceType.UPV) &&
           !(entry.status === JournalEntryStatus.EXPORTED || entry.status === JournalEntryStatus.PAID))
       ) {
         $isEditable = true;
