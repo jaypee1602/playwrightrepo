@@ -26,8 +26,8 @@ export const esp = {
     INCOMING_INVOICE: 'Factura recibida',
     OUTGOING_INVOICE: 'Factura emitidas',
     CONTRACT: 'Tratado',
-    CREDIT_CONTRACT: 'CREDIT_CONTRACT',
-    DEBIT_CONTRACT: 'DEBIT_CONTRACT',
+    CREDIT_CONTRACT: 'Contract (costs)',
+    DEBIT_CONTRACT: 'Contract (revenue)',
     LEASE_CONTRACT: 'Miet-/Pachtvertrag',
     SERVICE_CONTRACT: 'Dienstleistungsvertrag',
     PURCHASE_CONTRACT: 'Kaufvertrag',
@@ -117,7 +117,7 @@ export const esp = {
     notPaid: 'Nicht bezahlt',
     paidSummary: 'Als beglichen erfasst',
     notPaidMore600Status: 'Beglichen',
-    relevantForTaxes: 'relevant for taxes',
+    relevantForTaxes: 'tax relevant',
     myDocuments: 'Mis documentos',
     document: 'Dokument',
     documentPlural: 'Dokumente',
@@ -211,9 +211,8 @@ export const esp = {
     },
     transactions: {
       purpose: 'Verweis',
-      goTo: 'Please go to the',
+      goTo: 'Single bank account transactions can be import at the',
       paymentMethodsPage: 'payment methods page',
-      toImportBank: 'to import bank!',
       bankAccountName: 'Kontenname',
     },
     payInfoUnit: {
@@ -235,8 +234,8 @@ export const esp = {
       paymentAccounts: 'Resumen de pagos',
       importBank: 'Import Bank',
       pleaseImportBank: 'Please import bank to display payment accounts!',
-      aliasName: 'Alias name',
-      pleaseAssignRefObject: 'Please assign reference object to the account!',
+      aliasName: 'Bank account name',
+      pleaseAssignRefObject: 'Please assign unit to the bank account',
     },
     matching: {
       createMatching: 'Create Matching',
@@ -349,8 +348,7 @@ export const esp = {
       dateLabel: 'Date',
       exportedMonth: 'Exported month',
       created: 'Created',
-      exportButtonTooltipText:
-        'Please provide client and consultant numbers to the selected reference object',
+      exportButtonTooltipText: 'Please provide DATEV client and consultant numbers to the selected unit',
     },
     partner: {
       addIban: 'Añade el IBAN',
@@ -458,11 +456,11 @@ export const esp = {
   tasksNotifications: {
     assignRefObject: {
       title: 'Bank accounts assigning',
-      text: 'Please assign reference object to bank account!',
+      text: 'Please assign reference object to bank account',
     },
     refObjectMissingFields: {
       title: 'Reference object fields missing',
-      text: 'Please fill consultant and client numbers!',
+      text: 'Please fill consultant and client numbers',
     },
   },
 };
