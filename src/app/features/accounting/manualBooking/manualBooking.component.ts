@@ -13,7 +13,7 @@ import {
 } from '@app/core/models';
 import { ManualBookingFormComponent } from '@app/components/forms/manual-booking-form/manual-booking-form.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { AccountService, NotificationService, JournalEntryService } from '@app/core/services';
+import { AccountService, JournalEntryService } from '@app/core/services';
 import {
   EntityActions,
   getCostCenters1byRefObjectId,
@@ -76,7 +76,6 @@ export class ManualBookingComponent {
 
   constructor(
     private store: Store<State>,
-    private notificationService: NotificationService,
     private confirmDialogService: ConfirmDialogService,
     public accountService: AccountService,
     private journalEntryService: JournalEntryService,
@@ -106,7 +105,7 @@ export class ManualBookingComponent {
       this.getCostCenters(id);
       this.getBookingAccounts(this.selectedRefObjectId);
       this.journalEntryService.loadJournalEntriesByRefObjectId(id);
-      this.journalEntries$ = this.journalEntryService.journalEntries$;
+      this.journalEntries$ = this.journalEntryService.getJournalEntriesByRefObjectId(id);
     }
     this.isRefObjectTypePerson = refObject && refObject.nodeType === NodeTypeIds.RefPerson;
   }
