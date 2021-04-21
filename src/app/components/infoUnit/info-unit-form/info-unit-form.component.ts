@@ -240,11 +240,7 @@ export class InfoUnitFormComponent implements OnInit {
       }
     });
 
-    this.formGroupDetailsDates.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
-      this.handleFormsChanges();
-      // detectChanges used to get rid of 'ExpressionChangedAfterItHasBeenCheckedError' error for 'mat-expansion-panel-header' height
-      this.changeRef.detectChanges();
-    });
+    this.formGroupDetailsDates.valueChanges.pipe(untilDestroyed(this)).subscribe(this.handleFormsChanges());
     this.formGroup100.valueChanges.pipe(untilDestroyed(this)).subscribe(this.handleFormsChanges);
     this.formGroup150.valueChanges.pipe(untilDestroyed(this)).subscribe(this.handleFormsChanges);
   }
