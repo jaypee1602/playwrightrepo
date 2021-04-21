@@ -659,7 +659,6 @@ export class InfoUnitFormComponent implements OnInit {
     }
     if (status >= InfoUnitStatus.ASCERTAINED) {
       return (
-        this.formGroup150.valid &&
         this.formGroup150.controls.partner.get('company').valid &&
         (this.formGroup200.disabled ||
           this.formGroup200.valid ||
