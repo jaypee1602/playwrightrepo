@@ -31,7 +31,7 @@ export class TransactionsListComponent {
 
   @Input() set paging(paging: Paging) {
     if (paging) {
-      this.setPagination(1800, paging.currentPageNumber, paging.pageSize);
+      this.setPagination(paging.totalElements, paging.currentPageNumber, paging.pageSize);
     }
   }
 
@@ -46,9 +46,9 @@ export class TransactionsListComponent {
     this.dataSource.sort = this.sort;
   }
 
-  setPagination(length, startIndex, pageSize) {
+  setPagination(length, pageIndex, pageSize) {
     this.length = length;
-    this.pageIndex = startIndex;
+    this.pageIndex = pageIndex;
     this.pageSize = pageSize;
   }
 

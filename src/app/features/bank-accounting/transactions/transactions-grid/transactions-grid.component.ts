@@ -25,6 +25,8 @@ export class TransactionsGridComponent {
 
   pageEvent: PageEvent;
 
+  length: number;
+
   pageSize: number;
 
   pageIndex: number;
@@ -64,7 +66,7 @@ export class TransactionsGridComponent {
 
   @Input() set paging(paging: Paging) {
     if (paging) {
-      this.setPagination(paging.currentPageNumber, paging.pageSize);
+      this.setPagination(paging.totalElements, paging.currentPageNumber, paging.pageSize);
     }
   }
 
@@ -98,8 +100,9 @@ export class TransactionsGridComponent {
     this.dataSource.sort = this.sort;
   }
 
-  setPagination(startIndex, pageSize) {
-    this.pageIndex = startIndex;
+  setPagination(length, pageIndex, pageSize) {
+    this.length = length;
+    this.pageIndex = pageIndex;
     this.pageSize = pageSize;
   }
 

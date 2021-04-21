@@ -83,8 +83,10 @@
   <span translate>labels.noRecords</span>
 </div>
 <mat-paginator
+  showFirstLastButtons
   [pageIndex]="pageIndex"
   [pageSize]="pageSize"
+  [length]="length"
   [pageSizeOptions]="pageSizeOptions"
   (page)="pageEvent = onPaginationChange($event)"
   class="mat-paginator-sticky">
