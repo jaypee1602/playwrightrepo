@@ -11,13 +11,13 @@
     [expanded]="preRegistrationPanelState || isMultipleForm"
     (opened)="preRegistrationPanelState = true"
     (closed)="preRegistrationPanelState = false">
-    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="66px" expandedHeight="40px">
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title>
             <h5 translate>infoUnit.preRegistration</h5>
           </mat-panel-title>
-          <div class="summary">
+          <div class="summary" [ngClass]="{'show': !preRegistrationPanelState}">
             <div
               *ngIf="formGroup100.get('refObjectId').value"
               class="summary-item"
@@ -79,8 +79,7 @@
     [expanded]="partnerPanelState || isMultipleForm"
     (opened)="partnerPanelState = true"
     (closed)="partnerPanelState = false">
-    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()"
-                                [collapsedHeight]="formPartner.controls.company.value ? '66px': '48px'" expandedHeight="40px">
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title (click)="$event.stopPropagation()" class="const-title-height">
@@ -117,7 +116,7 @@
               </button>
             </div>
           </mat-panel-title>
-          <div class="summary">
+          <div class="summary" [ngClass]="{'show': !partnerPanelState}">
             <div *ngIf="formPartner.controls.company.value" class="summary-item" matTooltip="{{'views.partner.company' | translate}}">
               <mat-icon>apartment</mat-icon>{{formPartner.controls.company.value}}
             </div>
@@ -160,15 +159,13 @@
     [expanded]="detailsRegistrationPanelState"
     (opened)="detailsRegistrationPanelState = true"
     (closed)="detailsRegistrationPanelState = false">
-<!--    TODO: rewrite collapsedHeight calculation to get rid of console ExpressionChangedAfterItHasBeenCheckedError error-->
-    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()"
-                                [collapsedHeight]="summary.clientHeight && (summary.clientHeight + 44 + 'px')" expandedHeight="40px">
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title>
             <h5 translate>infoUnit.detailsRecording</h5>
           </mat-panel-title>
-          <div class="summary" #summary>
+          <div class="summary" [ngClass]="{'show': !detailsRegistrationPanelState}">
             <div
               *ngIf="formAccounting.get('documentDate').value"
               class="summary-item"
