@@ -3,4 +3,5 @@ export interface Paging {
   hasPreviousPage: boolean;
   nextPageNumber: number;
   pageSize: number;
+  totalElements: number;
 }

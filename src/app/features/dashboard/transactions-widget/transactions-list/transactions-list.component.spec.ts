@@ -25,6 +25,7 @@ describe('TransactionsListComponent', () => {
     hasPreviousPage: false,
     nextPageNumber: 2,
     pageSize: 10,
+    totalElements: 100,
   };
 
   it('should create', () => {
