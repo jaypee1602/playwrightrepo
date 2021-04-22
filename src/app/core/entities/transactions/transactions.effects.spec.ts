@@ -43,6 +43,7 @@ describe('TransactionsEffects', () => {
         hasPreviousPage: true,
         nextPageNumber: 3,
         pageSize: 5,
+        totalElements: 100,
       };
       const action = TransactionsLoad({ bankAccountIds, page, size });
       const outcome = TransactionsLoadSuccess({ transactions, paging });
