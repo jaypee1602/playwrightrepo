@@ -59,6 +59,8 @@ export class EditJournalEntryDialogComponent {
 
   currencyList = CURRENCY_LIST;
 
+  refObjectType: string;
+
   isRefObjectTypePerson = false;
 
   @Output() updateJournalEntry = new EventEmitter<JournalEntry>();
@@ -73,8 +75,7 @@ export class EditJournalEntryDialogComponent {
     this.createInitialForm();
     this.calculateSum();
     if (dialogData) {
-      this.subscribeToAccounts();
-      this.setJournalEntry(dialogData.journalEntry);
+      this.subscribeToAccounts(dialogData);
     }
   }
 
@@ -83,9 +84,10 @@ export class EditJournalEntryDialogComponent {
     this.formService.setDefaultBookingFormValues(this.bookingFormGroup);
   }
 
-  private async subscribeToAccounts() {
+  private async subscribeToAccounts(dialogData) {
     this.bookingAccounts$ = this.accountService.getBookingAccounts(this.dialogData.refObjectId);
     this.taxAccounts = await this.accountService.getTaxAccounts();
+    this.setJournalEntry(dialogData.journalEntry);
   }
 
   calculateSum() {
@@ -155,8 +157,8 @@ export class EditJournalEntryDialogComponent {
     if (!this.bookingFormGroup || !journalEntry) {
       return;
     }
-    this.isRefObjectTypePerson =
-      this.refObjectService.getRefObjectType(journalEntry.refObjectId) === NodeTypeIds.RefPerson;
+    this.refObjectType = this.refObjectService.getRefObjectType(journalEntry.refObjectId);
+    this.isRefObjectTypePerson = this.refObjectType === NodeTypeIds.RefPerson;
     const newJournalEntry = this.formService.setJournalEntry(journalEntry, this.taxAccounts);
     this.bookingFormGroup.patchValue(newJournalEntry);
 

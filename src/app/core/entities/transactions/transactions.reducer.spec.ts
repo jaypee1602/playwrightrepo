@@ -10,6 +10,7 @@ describe('Transactions Reducer', () => {
     hasPreviousPage: false,
     nextPageNumber: 2,
     pageSize: 10,
+    totalElements: 100,
   };
   const error = new Error();
 

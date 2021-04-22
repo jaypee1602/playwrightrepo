@@ -111,15 +111,11 @@
                   </do-number-input>
                 </div>
                 <div class="col-sm-4" *ngIf="!isRefObjectTypePerson">
-                  <mat-form-field class="full-width-field">
-                    <mat-label>{{'journalEntry.vat' | translate}} %</mat-label>
-                    <mat-select formControlName="taxBookingAccountId" (selectionChange)="changeTaxRate($event.source.value)">
-                      <mat-option [value]="null"><span translate>labels.none</span></mat-option>
-                      <mat-option *ngFor="let tax of taxAccounts" [value]="tax.id">
-                        {{tax.label}}
-                      </mat-option>
-                    </mat-select>
-                  </mat-form-field>
+                  <do-tax-accounts-select
+                    formControlName="taxBookingAccountId"
+                    [label]="('journalEntry.vat' | translate) + '%'"
+                    (taxAccountChange)="changeTaxRate($event)">
+                  </do-tax-accounts-select>
                 </div>
                 <div *ngIf="!isRefObjectTypePerson" class="col-sm-4">
                   <do-number-input
