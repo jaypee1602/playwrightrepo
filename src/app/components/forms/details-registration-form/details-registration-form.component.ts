@@ -4,7 +4,7 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { Account, CostCenter, JournalEntryAccounting } from '@app/core/models';
 import { DATE_FORMATS } from '@app/constants';
-import { FormService, RefObjectService } from '@app/core/services';
+import { FormService, RefObjectService, AccountService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -69,6 +69,8 @@ export class DetailsRegistrationFormComponent {
 
   @Input() costCenters1: CostCenter[] = [];
 
+  @Input() isApplicableForReverseCharge = false;
+
   @Input() costCenters2: CostCenter[] = [];
 
   @Input() set selectedRefObjectId(selectedRefObjectId) {
@@ -125,8 +127,6 @@ export class DetailsRegistrationFormComponent {
     }
   }
 
-  @Input() taxAccounts: Account[];
-
   @Input() isLoading: boolean;
 
   @Input() singleLine: boolean;
@@ -152,6 +152,7 @@ export class DetailsRegistrationFormComponent {
     private el: ElementRef,
     private formService: FormService,
     private refObjectService: RefObjectService,
+    private accountService: AccountService,
   ) {}
 
   get formPositions() {
@@ -204,13 +205,11 @@ export class DetailsRegistrationFormComponent {
 
   changeNetto(netto, index) {
     const taxAccountId = this.formPositions.at(index).get('taxBookingAccountId').value;
-    const account =
-      taxAccountId &&
-      this.taxAccounts &&
-      this.taxAccounts.find((taxAccount) => taxAccount.id === taxAccountId);
-    const taxRateValue = account && account.value;
+    const account = this.accountService.getTaxAccountGroupById(taxAccountId);
+    const taxRateValue = account?.value;
     let ust;
-    if (account && account.accountNumber !== 1400) {
+
+    if (account && account.id !== 1400) {
       ust = +(netto * taxRateValue).toFixed(2);
       this.setValue('ust', ust, index);
     } else {
@@ -221,11 +220,8 @@ export class DetailsRegistrationFormComponent {
   }
 
   changeTaxRate(taxAccountId, index) {
-    const account =
-      taxAccountId &&
-      this.taxAccounts &&
-      this.taxAccounts.find((taxAccount) => taxAccount.id === taxAccountId);
-    const taxRateValue = account && account.value;
+    const account = this.accountService.getTaxAccountGroupById(taxAccountId);
+    const taxRateValue = account?.value;
     const netto = this.formPositions.at(index).get('netto').value;
     if (netto) {
       const ust = +(netto * (taxRateValue || 0)).toFixed(2);
@@ -249,7 +245,7 @@ export class DetailsRegistrationFormComponent {
 
   handleUstState(account, index) {
     const ustControl = this.formPositions.at(index).get('ust');
-    if (account && account.accountNumber) {
+    if (account) {
       ustControl.enable();
     } else {
       ustControl.disable();

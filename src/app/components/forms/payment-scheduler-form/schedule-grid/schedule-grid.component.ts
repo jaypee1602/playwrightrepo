@@ -66,8 +66,6 @@ export class ScheduleGridComponent {
 
   @Input() partner: Partner;
 
-  @Input() taxAccounts: Account[];
-
   @Input() selectedRefObjectId: number;
 
   @Input()

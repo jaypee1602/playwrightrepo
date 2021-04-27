@@ -4,13 +4,12 @@ import { FocusMonitor } from '@angular/cdk/a11y';
 import { NgControl } from '@angular/forms';
 import { AccountService } from '@app/core/services';
 import { NodeTypeIds } from '@app/core/models';
-import { REVERSE_CHARGE_TAXES } from '@app/constants';
 
 const selector = 'do-tax-accounts-select';
 
-const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<number>({
+const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<string | number>({
   selector,
-  valueTransformer: (val: any) => Number(val),
+  valueTransformer: (val: any) => val,
 });
 
 @Component({
@@ -24,18 +23,30 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
 
   @Input() label = '';
 
+  private _isApplicableForReverseCharge = false;
+
+  @Input()
+  set isApplicableForReverseCharge(value) {
+    this._isApplicableForReverseCharge = value;
+    this.getTaxAccounts();
+  }
+
+  get isApplicableForReverseCharge() {
+    return this._isApplicableForReverseCharge;
+  }
+
   @Input() set refObjectType(refObjectType: NodeTypeIds) {
     this._refObjectType = refObjectType;
-    if (refObjectType) {
-      this.mapReverseChangeTaxes(refObjectType);
-    }
+    this.getTaxAccounts();
   }
 
   @Output() taxAccountChange = new EventEmitter<any>();
 
   // abstract getter from CustomFormControlBaseClass
   get empty() {
-    return this._value === null || isNaN(this._value);
+    return (
+      this._value === null || this._value === '' || (typeof this._value !== 'string' && isNaN(this._value))
+    );
   }
 
   constructor(
@@ -45,23 +56,16 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
     private accountService: AccountService,
   ) {
     super(_focusMonitor, _elementRef, ngControl);
-    this.accountService.getTaxAccounts().then((taxAccounts) => {
-      this.taxAccounts = [...taxAccounts];
-      if (this._refObjectType && this.taxAccounts) {
-        this.mapReverseChangeTaxes(this._refObjectType);
-      }
-    });
-  }
-
-  mapReverseChangeTaxes(refObjectType) {
-    // this code it's just to understand how we could map accounts
-    const taxes = REVERSE_CHARGE_TAXES.map((item) => {
-      return { ...item, id: refObjectType + item.id };
-    });
-    this.taxAccounts.push(...taxes);
   }
 
   selectAccount(accountId) {
     this.taxAccountChange.emit(accountId);
+  }
+
+  private getTaxAccounts() {
+    this.taxAccounts = this.accountService.getTaxAccountGroups(
+      this._refObjectType,
+      this.isApplicableForReverseCharge,
+    );
   }
 }

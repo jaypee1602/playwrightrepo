@@ -17,7 +17,7 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { ActivatedRoute } from '@angular/router';
 import { DocumentDialogComponent } from '@app/components/document-dialog/document-dialog.component';
 import { EditJournalEntryDialogComponent } from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.component';
-import { InfoUnitService, NotificationService, JournalEntryService } from '@app/core/services';
+import { InfoUnitService, JournalEntryService } from '@app/core/services';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {
   JournalEntry,
@@ -75,7 +75,6 @@ export class BookingsReviewComponent implements OnInit {
     private store: Store<State>,
     private dialog: MatDialog,
     private confirmDialogService: ConfirmDialogService,
-    private notificationService: NotificationService,
     private route: ActivatedRoute,
     private infoUnitService: InfoUnitService,
     private journalEntryService: JournalEntryService,

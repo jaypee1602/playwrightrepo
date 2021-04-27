@@ -13,10 +13,10 @@
   <ng-container *ngIf="selectedRefObjectId">
     <do-manual-booking-form
       [accounts]="accounts"
-      [taxAccounts]="taxAccounts"
       [costCenters1]="costCenters1$ | async"
       [costCenters2]="costCenters2$ | async"
       [isRefObjectTypePerson]="isRefObjectTypePerson"
+      [selectedRefObjectType]="selectedRefObjectType"
       [journalEntry]="selectedJournalEntry"
       (upsertJournalEntry)="upsertJournalEntry($event)"
       [isLoading]="accountService.isLoadingBookingAccounts$ | async"

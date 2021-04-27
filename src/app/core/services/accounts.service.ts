@@ -13,7 +13,19 @@ import {
   getTaxAccounts,
 } from '@app/core/entities';
 import { Account } from '@app/core/models';
-import { REF_OBJ_TO_ACCOUNT_GROUP_MAP, REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP } from '@app/constants';
+import {
+  REF_OBJ_TO_ACCOUNT_GROUP_MAP,
+  REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP,
+  TAX_ACCOUNT_IDS,
+} from '@app/constants';
+import {
+  BASIC_TAX_ACCOUNT_IDS,
+  REVERSE_CHARGE_TAX_ACCOUNT_NUMBERS,
+  DEFAULT_TAX_ACCOUNT_GROUPS,
+  REVERSE_CHARGE_TAX_ACCOUNT_GROUPS,
+} from '../../constants/tax-accounts.constants';
+import { TaxAccountPositionsDescriptor, TaxAccountGroup } from '../models/account.model';
+import { NodeTypeIds } from '../models/refObject.model';
 
 @Injectable({
   providedIn: 'root',
@@ -41,26 +53,114 @@ export class AccountService {
 
     const commonAccountsSubscription = this.store.select(getCommonAccounts).subscribe((accounts) => {
       this.commonAccounts = accounts;
-      if (accounts && accounts.length) {
+      if (accounts?.length) {
         this.mergeAccountsToDictionary(accounts);
         setTimeout(() => {
           commonAccountsSubscription.unsubscribe();
         });
       }
     });
-    const taxAccountsSubscription = this.store.select(getTaxAccounts).subscribe((accounts) => {
-      this.taxAccounts = accounts;
-      this.mergeAccountsToDictionary(accounts);
-      if (accounts && accounts.length) {
-        setTimeout(() => {
-          taxAccountsSubscription.unsubscribe();
-        });
-      }
-    });
+    const taxAccountsSubscription = this.store
+      .select(getTaxAccounts)
+      .pipe(filter((x) => x !== null))
+      .subscribe((accounts) => {
+        this.taxAccounts = accounts;
+        this.mergeAccountsToDictionary(accounts);
+        if (accounts?.length) {
+          setTimeout(() => {
+            taxAccountsSubscription.unsubscribe();
+          });
+        }
+      });
   }
 
   async getTaxAccounts(): Promise<Account[]> {
-    return this.taxAccounts || this.store.select(getCommonAccounts).toPromise();
+    return this.taxAccounts || this.store.select(getTaxAccounts).toPromise();
+  }
+
+  isIdBelongToTaxAccount(accountId: number): boolean {
+    return TAX_ACCOUNT_IDS.includes(accountId);
+  }
+
+  getTaxAccountById(accountId: number): Account {
+    return this.taxAccounts.find((account) => account.id === accountId);
+  }
+
+  getTaxAccountGroups(refObjectType: NodeTypeIds, listReverseCharge = false): TaxAccountGroup[] {
+    if (!listReverseCharge) {
+      return DEFAULT_TAX_ACCOUNT_GROUPS;
+    }
+    return [
+      ...DEFAULT_TAX_ACCOUNT_GROUPS,
+      ...REVERSE_CHARGE_TAX_ACCOUNT_GROUPS.map((taxAccountGroup) => {
+        return { ...taxAccountGroup, id: `${refObjectType}@${taxAccountGroup.id}` };
+      }),
+    ];
+  }
+
+  getTaxAccountGroupById(groupId: string | number): TaxAccountGroup {
+    if (!groupId) {
+      return null;
+    }
+    if (typeof groupId === 'number') {
+      return DEFAULT_TAX_ACCOUNT_GROUPS.find((grp) => grp.id === groupId);
+    }
+
+    const [refObjectType, accountGroupType] = groupId.split('@');
+    const taxAccountGroup = REVERSE_CHARGE_TAX_ACCOUNT_GROUPS.find(
+      (taxGroup) => taxGroup.type === accountGroupType,
+    );
+    return taxAccountGroup ? { ...taxAccountGroup, id: `${refObjectType}@${taxAccountGroup.id}` } : null;
+  }
+
+  getTaxAccountPositionsByGroupId(groupId: string | number): TaxAccountPositionsDescriptor {
+    if (!groupId) {
+      return null;
+    }
+    if (typeof groupId === 'number') {
+      return { debitAccountNumber: groupId };
+    }
+    return REVERSE_CHARGE_TAX_ACCOUNT_NUMBERS[groupId];
+  }
+
+  isIdOfReverseChargeTaxAccountGroup(groupId: string | number): boolean {
+    if (!groupId) {
+      return false;
+    }
+    if (typeof groupId === 'number') {
+      return false;
+    }
+    return groupId.includes('@');
+  }
+
+  getTaxAccountGroupIdByPositionNumbers(
+    debitAccountNumber: number,
+    creditAccountNumber: number,
+  ): string | number {
+    if (
+      !this.isIdBelongToTaxAccount(debitAccountNumber) &&
+      !this.isIdBelongToTaxAccount(creditAccountNumber)
+    ) {
+      return null;
+    }
+    if (BASIC_TAX_ACCOUNT_IDS.includes(debitAccountNumber)) {
+      return debitAccountNumber;
+    }
+    if (BASIC_TAX_ACCOUNT_IDS.includes(creditAccountNumber)) {
+      return creditAccountNumber;
+    }
+    let id: string | number = null;
+    Object.keys(REVERSE_CHARGE_TAX_ACCOUNT_NUMBERS).forEach((key) => {
+      const current = REVERSE_CHARGE_TAX_ACCOUNT_NUMBERS[key];
+      if (
+        current.creditAccountNumber === creditAccountNumber &&
+        current.debitAccountNumber === debitAccountNumber
+      ) {
+        id = key;
+      }
+    });
+
+    return id;
   }
 
   getBookingAccounts(id: number): Observable<Account[]> {

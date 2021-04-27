@@ -2,12 +2,13 @@ import { TranslateModule } from '@ngx-translate/core';
 import { TestBed } from '@angular/core/testing';
 
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { SharedTestModule } from '../../shared/shared.module';
 import { FormService } from './form.service';
 
 describe('FormService', () => {
   beforeEach(() =>
     TestBed.configureTestingModule({
-      imports: [ReactiveFormsModule, TranslateModule.forRoot()],
+      imports: [ReactiveFormsModule, TranslateModule.forRoot(), SharedTestModule.forRoot()],
       providers: [FormBuilder],
     }),
   );

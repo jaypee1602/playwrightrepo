@@ -1,7 +1,7 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter, Dictionary } from '@ngrx/entity';
 import { Account, RefObject, TotalsDescriptor, AccountTotalsDescriptor } from '@app/core/models';
-import { TAX_ACCOUNT_IDS, DEFAULT_TAX_ACCOUNTS_MAP } from '@app/constants';
+import { TAX_ACCOUNT_IDS } from '@app/constants';
 import { RefObjActions } from './refObjects.actions';
 
 export interface RefObjectsState extends EntityState<RefObject> {
@@ -33,7 +33,7 @@ export const initialState: RefObjectsState = adapter.getInitialState({
   accountCategories: {},
   guvAccountTotals: {},
   commonAccounts: [],
-  taxAccounts: [],
+  taxAccounts: null,
 });
 
 function getAccounts(accounts) {
@@ -41,10 +41,7 @@ function getAccounts(accounts) {
   const taxAccounts = [];
   accounts.forEach((item) => {
     if (TAX_ACCOUNT_IDS.includes(item.accountNumber)) {
-      const defaultTaxAccountMap = DEFAULT_TAX_ACCOUNTS_MAP[item.accountNumber];
-      if (defaultTaxAccountMap) {
-        taxAccounts.push({ ...item, ...defaultTaxAccountMap });
-      }
+      taxAccounts.push(item);
     } else {
       commonAccounts.push(item);
     }

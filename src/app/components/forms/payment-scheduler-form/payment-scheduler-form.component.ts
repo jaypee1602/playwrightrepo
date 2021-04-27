@@ -130,8 +130,6 @@ export class PaymentSchedulerFormComponent implements OnInit {
   @Input()
   defaultCost2: CostCenter = null;
 
-  @Input() taxAccounts: Account[];
-
   @Input() selectedRefObjectId: number;
 
   @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: any) {

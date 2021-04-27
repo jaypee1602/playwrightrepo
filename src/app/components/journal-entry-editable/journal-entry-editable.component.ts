@@ -79,8 +79,6 @@ export class JournalEntryEditableComponent implements OnInit {
   @Input()
   partner: Partner;
 
-  @Input() taxAccounts: Account[];
-
   @Output()
   journalEntryChange = new EventEmitter<JournalEntry>();
 

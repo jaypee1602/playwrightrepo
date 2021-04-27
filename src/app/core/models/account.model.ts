@@ -21,6 +21,25 @@ export interface Account {
   label?: string;
 }
 
+export enum TaxAccountGroupType {
+  RC19 = 'RC19',
+  IG19 = 'IG19',
+  IG7 = 'IG7',
+  default = 'default',
+}
+
+export interface TaxAccountGroup {
+  id: number | string;
+  type: TaxAccountGroupType;
+  value: number;
+  label: string;
+}
+
+export interface TaxAccountPositionsDescriptor {
+  creditAccountNumber?: number;
+  debitAccountNumber?: number;
+}
+
 export interface AccountsGroup {
   accounts: Account[];
   category: string;

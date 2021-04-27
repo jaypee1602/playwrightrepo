@@ -45,9 +45,9 @@ export class ManualBookingComponent {
 
   isRefObjectTypePerson = false;
 
-  accounts: Account[] = [];
+  selectedRefObjectType: NodeTypeIds = null;
 
-  taxAccounts: Account[] = [];
+  accounts: Account[] = [];
 
   journalEntries$: Observable<JournalEntry[]>;
 
@@ -81,10 +81,6 @@ export class ManualBookingComponent {
     private journalEntryService: JournalEntryService,
     private el: ElementRef,
   ) {
-    this.accountService.getTaxAccounts().then((taxAccounts) => {
-      this.taxAccounts = [...taxAccounts];
-    });
-
     journalEntryService.isLoadingJournalEntries$.pipe(untilDestroyed(this)).subscribe((isLoading) => {
       this.isLoading = isLoading;
     });
@@ -108,6 +104,7 @@ export class ManualBookingComponent {
       this.journalEntries$ = this.journalEntryService.getJournalEntriesByRefObjectId(id);
     }
     this.isRefObjectTypePerson = refObject && refObject.nodeType === NodeTypeIds.RefPerson;
+    this.selectedRefObjectType = refObject.nodeType;
   }
 
   getCostCenters(refObjectId) {

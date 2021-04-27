@@ -72,8 +72,6 @@ export class UnifiedProcessViewComponent implements OnDestroy {
 
   accounts: Account[];
 
-  taxAccounts: Account[];
-
   costCenters1$: Observable<CostCenter[]>;
 
   costCenters2$: Observable<CostCenter[]>;
@@ -210,8 +208,6 @@ export class UnifiedProcessViewComponent implements OnDestroy {
           .subscribe((accounts) => {
             this.accounts = [...accounts];
           });
-
-        this.taxAccounts = await this.accountService.getTaxAccounts();
       }
     }
   }
