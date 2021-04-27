@@ -13,11 +13,7 @@ import {
   getTaxAccounts,
 } from '@app/core/entities';
 import { Account } from '@app/core/models';
-import {
-  REF_OBJ_TO_ACCOUNT_GROUP_MAP,
-  REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP,
-  TAX_ACCOUNT_IDS,
-} from '@app/constants';
+import { REF_OBJ_TO_ACCOUNT_GROUP_MAP, REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP } from '@app/constants';
 import {
   BASIC_TAX_ACCOUNT_IDS,
   REVERSE_CHARGE_TAX_ACCOUNT_NUMBERS,
@@ -79,11 +75,20 @@ export class AccountService {
   }
 
   isIdBelongToTaxAccount(accountId: number): boolean {
-    return TAX_ACCOUNT_IDS.includes(accountId);
+    return this.taxAccounts.some((account) => account.id === accountId);
   }
 
   getTaxAccountById(accountId: number): Account {
     return this.taxAccounts.find((account) => account.id === accountId);
+  }
+
+  getTaxAccountNumberById(accountId: number): number {
+    const account = this.getTaxAccountById(accountId);
+    return account ? account.accountNumber : null;
+  }
+
+  getTaxAccountIdByNumber(accountNumber: number): number {
+    return this.taxAccounts.find((account) => account.accountNumber === accountNumber)?.id;
   }
 
   getTaxAccountGroups(refObjectType: NodeTypeIds, listReverseCharge = false): TaxAccountGroup[] {
@@ -114,13 +119,19 @@ export class AccountService {
   }
 
   getTaxAccountPositionsByGroupId(groupId: string | number): TaxAccountPositionsDescriptor {
-    if (!groupId) {
-      return null;
-    }
+    if (!groupId) return null;
+
     if (typeof groupId === 'number') {
-      return { debitAccountNumber: groupId };
+      return { debitAccountNumber: this.getTaxAccountIdByNumber(groupId) };
     }
-    return REVERSE_CHARGE_TAX_ACCOUNT_NUMBERS[groupId];
+
+    const rcTaxAccount = REVERSE_CHARGE_TAX_ACCOUNT_NUMBERS[groupId];
+    if (!rcTaxAccount) return null;
+
+    return {
+      debitAccountNumber: this.getTaxAccountIdByNumber(rcTaxAccount.debitAccountNumber),
+      creditAccountNumber: this.getTaxAccountIdByNumber(rcTaxAccount.creditAccountNumber),
+    };
   }
 
   isIdOfReverseChargeTaxAccountGroup(groupId: string | number): boolean {
@@ -133,16 +144,13 @@ export class AccountService {
     return groupId.includes('@');
   }
 
-  getTaxAccountGroupIdByPositionNumbers(
-    debitAccountNumber: number,
-    creditAccountNumber: number,
-  ): string | number {
-    if (
-      !this.isIdBelongToTaxAccount(debitAccountNumber) &&
-      !this.isIdBelongToTaxAccount(creditAccountNumber)
-    ) {
+  getTaxAccountGroupIdByPositionAccountIds(debitAccountId: number, creditAccountId: number): string | number {
+    if (!this.isIdBelongToTaxAccount(debitAccountId) && !this.isIdBelongToTaxAccount(creditAccountId)) {
       return null;
     }
+    const debitAccountNumber = this.getTaxAccountNumberById(debitAccountId);
+    const creditAccountNumber = this.getTaxAccountNumberById(creditAccountId);
+
     if (BASIC_TAX_ACCOUNT_IDS.includes(debitAccountNumber)) {
       return debitAccountNumber;
     }

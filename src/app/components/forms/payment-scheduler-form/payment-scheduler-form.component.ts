@@ -138,15 +138,6 @@ export class PaymentSchedulerFormComponent implements OnInit {
     });
 
     this._preliminaryVatReturnDate = preliminaryVatReturnDate;
-    this.formService.setAccountingData(
-      [
-        {
-          ...this.newPositionsFormGroup.value,
-        },
-      ],
-      this.newPositionsFormGroup,
-      true,
-    );
   }
 
   @Input() set documentDate(documentDate: any) {
@@ -168,8 +159,9 @@ export class PaymentSchedulerFormComponent implements OnInit {
     }));
   }
 
-  @Input()
-  partner: Partner;
+  @Input() partner: Partner;
+
+  @Input() isApplicableForReverseCharge: boolean;
 
   @Output()
   paymentScheduled = new EventEmitter<PaymentSchedule[]>();

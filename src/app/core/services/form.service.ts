@@ -202,29 +202,29 @@ export class FormService {
     });
   }
 
-  setAccountingData(journalEntries, detailsFormGroup: FormGroup, schedulerMode?: boolean) {
+  setAccountingData(journalEntries, detailsFormGroup: FormGroup) {
     const linesFormArray = detailsFormGroup.get('positions') as FormArray;
 
     linesFormArray.controls = [];
 
     if (!(journalEntries && journalEntries.length)) {
-      linesFormArray.push(this.getPaymentPosition(schedulerMode));
+      linesFormArray.push(this.getPaymentPosition());
       return;
     }
 
     journalEntries.forEach((item, i) => {
-      linesFormArray.push(this.getPaymentPosition(schedulerMode));
+      linesFormArray.push(this.getPaymentPosition());
       const debitPositions = item.debitPositions || [{}];
       const creditPositions = item.creditPositions || [{}];
       const target = {
         id: item.id,
         konto: debitPositions[0].bookingAccountId,
         netto: debitPositions[0].amount,
-        betrag: creditPositions[0].amount,
+        betrag: debitPositions.reduce((acc, position) => acc + position.amount, 0),
         costCenter1Id: item.costCenter1Id,
         costCenter2Id: item.costCenter2Id,
         preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(item.preliminaryVatReturnDate),
-        taxBookingAccountId: debitPositions[1] && debitPositions[1].bookingAccountId,
+        taxBookingAccountId: this.getTaxBookingAccountGroupIdByJournalEntry(item),
         ust: debitPositions[1] && debitPositions[1].amount,
         currency: item.currency,
         bookingNote1: creditPositions[0].bookingNote1,
@@ -312,7 +312,23 @@ export class FormService {
     return journalEntries;
   }
 
-  setJournalEntry(entry) {
+  private getTaxBookingAccountGroupIdByJournalEntry(entry: JournalEntry): string | number {
+    const { creditPositions, debitPositions } = entry;
+
+    const taxAccountIndex = debitPositions?.findIndex((position) =>
+      this.accountService.isIdBelongToTaxAccount(position.bookingAccountId),
+    );
+
+    if (taxAccountIndex > -1) {
+      return this.accountService.getTaxAccountGroupIdByPositionAccountIds(
+        debitPositions[taxAccountIndex]?.bookingAccountId,
+        creditPositions[taxAccountIndex]?.bookingAccountId,
+      );
+    }
+    return null;
+  }
+
+  setJournalEntry(entry: JournalEntry) {
     const {
       id,
       currency,
@@ -326,7 +342,6 @@ export class FormService {
       debitPositions,
     } = entry;
 
-    let taxBookingAccountId;
     let netto;
     let ustAmount;
 
@@ -337,10 +352,6 @@ export class FormService {
 
     if (taxAccountIndex > -1) {
       netto = debitPositions[0].amount;
-      taxBookingAccountId = this.accountService.getTaxAccountGroupIdByPositionNumbers(
-        debitPositions[taxAccountIndex]?.bookingAccountId,
-        creditPositions[taxAccountIndex]?.bookingAccountId,
-      );
       ustAmount = debitPositions[taxAccountIndex].amount;
     } else {
       netto = creditPositions[0].amount;
@@ -360,7 +371,7 @@ export class FormService {
       netto,
       konto: debitPositions[0].bookingAccountId,
       gegenKonto: creditPositions[0].bookingAccountId,
-      taxBookingAccountId,
+      taxBookingAccountId: this.getTaxBookingAccountGroupIdByJournalEntry(entry),
       ustAmount,
     };
   }

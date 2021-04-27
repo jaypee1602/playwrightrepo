@@ -66,6 +66,8 @@ export class ScheduleGridComponent {
 
   @Input() partner: Partner;
 
+  @Input() isApplicableForReverseCharge: boolean;
+
   @Input() selectedRefObjectId: number;
 
   @Input()

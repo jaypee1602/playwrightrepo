@@ -32,6 +32,8 @@ export class JournalEntryEditableComponent implements OnInit {
 
   @Input() selectedRefObjectId: number;
 
+  @Input() isApplicableForReverseCharge: boolean;
+
   @Input() set journalEntry(journalEntry: JournalEntry) {
     if (journalEntry) {
       this.currentEntry = journalEntry;

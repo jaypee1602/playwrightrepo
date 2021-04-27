@@ -36,7 +36,7 @@ export const initialState: RefObjectsState = adapter.getInitialState({
   taxAccounts: null,
 });
 
-function getAccounts(accounts) {
+const getAccounts = (accounts) => {
   const commonAccounts = [];
   const taxAccounts = [];
   accounts.forEach((item) => {
@@ -46,12 +46,8 @@ function getAccounts(accounts) {
       commonAccounts.push(item);
     }
   });
-  // TODO: remove this console logs
-  console.log('accounts', accounts);
-  console.log('commonAccounts', commonAccounts);
-  console.log('taxAccounts', taxAccounts);
   return { commonAccounts, taxAccounts };
-}
+};
 
 const reducer = createReducer(
   initialState,
