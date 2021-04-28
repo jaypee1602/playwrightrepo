@@ -6,10 +6,17 @@ import {
   EntityActions,
   getPaging,
   getTransactionsIsLoading,
-  getBankAccountIds,
   getTransactionsAll,
+  getPaymentsAll,
 } from '@app/core/entities';
-import { Paging, PaymentAccountObj, Transaction, PaymentAccountType, RefObject } from '@app/core/models';
+import {
+  Paging,
+  PaymentAccountObj,
+  Transaction,
+  PaymentAccountType,
+  RefObject,
+  PaymentAccount,
+} from '@app/core/models';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -20,13 +27,15 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   styleUrls: ['./transactions.component.scss'],
 })
 export class TransactionsComponent {
-  transactions$: Observable<Transaction[]>;
+  transactions: Transaction[];
 
   paging$: Observable<Paging>;
 
   paymentId: number;
 
   refObject: RefObject;
+
+  bankAccounts: PaymentAccount[] = [];
 
   bankAccountIds: number[] = [];
 
@@ -46,16 +55,19 @@ export class TransactionsComponent {
 
   @Input() clearSelection: Subject<any>;
 
+  @Input() refIdFromInfoUnits: number;
+
   @Output() selectTransactions = new EventEmitter<any>();
 
   constructor(private store: Store<State>, private route: ActivatedRoute) {
     this.store
-      .select(getBankAccountIds)
+      .select(getPaymentsAll)
       .pipe(untilDestroyed(this))
-      .subscribe((bankAccountIds: number[]) => {
-        if (bankAccountIds && bankAccountIds.length) {
-          this.loadTransactions(bankAccountIds);
-          this.bankAccountIds = bankAccountIds;
+      .subscribe((bankAccounts) => {
+        if (bankAccounts && bankAccounts.length) {
+          this.bankAccounts = [...bankAccounts];
+          this.bankAccountIds = bankAccounts.map((item) => item.id);
+          this.loadTransactions(this.bankAccountIds);
         }
       });
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
@@ -69,7 +81,12 @@ export class TransactionsComponent {
       }
     });
 
-    this.transactions$ = this.store.select(getTransactionsAll);
+    this.store.select(getTransactionsAll).subscribe((transactions) => {
+      this.transactions = transactions.map((item) => {
+        const refObjectId$ = this.bankAccounts.find((account) => account.id === item.accountId)?.refObjectId;
+        return { ...item, refObjectId$ };
+      });
+    });
     this.paging$ = this.store.select(getPaging);
     this.isLoading$ = this.store.select(getTransactionsIsLoading);
   }

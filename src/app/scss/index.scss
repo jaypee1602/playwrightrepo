@@ -171,6 +171,9 @@ button:focus {
   .text-column-width {
     width: 40%;
   }
+  tr.disabled {
+    opacity: .7;
+  }
 }
 
 .table-row.selected,

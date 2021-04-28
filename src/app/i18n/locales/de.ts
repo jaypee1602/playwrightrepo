@@ -241,7 +241,9 @@ export const de = {
       createMatching: 'Create Matching',
       confirmingPapers: 'Belege',
       approvedConfirmingPapers: 'Passende Belege',
-      selectedTransactions: 'Übereinstimmende Transaktionen',
+      intoUnitTransactions: 'Übereinstimmende Transaktionen',
+      diffDialogTitle: 'Manage differences between amounts',
+      diffDialogPlaceholder: 'Action',
     },
     bankAccountPayments: {
       bankAccountsPayments: 'Banks accounts payments',

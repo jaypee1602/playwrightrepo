@@ -1,10 +1,17 @@
 import { Component } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { Subject } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { EntityActions, getInfoUnitsAll, getTransactionsAll } from '@app/core/entities';
+import {
+  EntityActions,
+  getInfoUnitsAll,
+  getInfoUnitsIsLoading,
+  getTransactionsAll,
+} from '@app/core/entities';
 import { InformationUnit, InfoUnitMatchingStatus, Transaction } from '@app/core/models';
+import { MatDialog } from '@angular/material/dialog';
+import { MatchingDialogComponent } from '@app/features/bank-accounting/matching/matching-dialog/matching-dialog.component';
 import * as actions from '../bank-accounting.actions';
 
 @UntilDestroy()
@@ -14,29 +21,32 @@ import * as actions from '../bank-accounting.actions';
   styleUrls: ['./matching.component.scss'],
 })
 export class MatchingComponent {
+  isInfoUnitsLoading$: Observable<boolean>;
+
   notMatchedInfoUnits: InformationUnit[];
 
   matchedInfoUnits: InformationUnit[];
-
-  categoriesFilterList = [];
-
-  filterInfoUnitsValues: object;
-
-  selectedFilterCategory = '';
-
-  selectedId: string;
 
   transactionIds: number[] = [];
 
   infoUnitIds: number[] = [];
 
+  transactionsAmount: number;
+
+  infoUnitsAmount: number;
+
   transactions: Transaction[];
 
-  selectedTransactions: Transaction[];
+  intoUnitTransactions: Transaction[];
 
   clearSelection: Subject<any> = new Subject();
 
-  constructor(private store: Store<State>) {
+  refIdFromTransactions: number;
+
+  refIdFromInfoUnits: number;
+
+  constructor(private store: Store<State>, private dialogService: MatDialog) {
+    this.isInfoUnitsLoading$ = store.select(getInfoUnitsIsLoading);
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
     this.store
       .select(getInfoUnitsAll)
@@ -51,7 +61,6 @@ export class MatchingComponent {
           this.matchedInfoUnits = infoUnits.filter(
             (infoUnit) => infoUnit.status === InfoUnitMatchingStatus.MATCHED,
           );
-          // this.getCategoriesList(infoUnits);
         }
       });
     this.store
@@ -62,74 +71,56 @@ export class MatchingComponent {
       });
   }
 
-  getCategoriesList(infoUnits) {
-    this.categoriesFilterList = [];
-    const categories = infoUnits.map((item) => item.category).filter((item) => !!item);
-    const counts = {};
-    for (let i = 0; i < categories.length; i += 1) {
-      counts[categories[i]] = 1 + (counts[categories[i]] || 0);
-    }
-    // eslint-disable-next-line
-    for (const [key, value] of Object.entries(counts)) {
-      this.categoriesFilterList.push({
-        name: key.toString(),
-        count: value,
-      });
-    }
-  }
-
-  selectCategory(category) {
-    this.filterInfoUnitsValues = { ...{ category } };
-    this.selectedFilterCategory = category;
-    this.selectedId = this.selectedId === '' ? null : '';
-  }
-
-  onSelectRefObject(refObject) {
-    this.filterInfoUnitsValues = {
-      ...{ refObjectId: refObject && refObject.id },
-    };
-    this.selectedFilterCategory = '';
-  }
-
   createMatching() {
     const matchingObj = {
       informationUnitIds: this.infoUnitIds,
       transactionIds: this.transactionIds,
     };
-    this.store.dispatch(actions.createMatching(matchingObj));
-    this.clearSelections();
+
+    if (this.infoUnitsAmount !== this.transactionsAmount) {
+      const dialogRef = this.dialogService.open(MatchingDialogComponent, {
+        width: '450px',
+        panelClass: 'dialog-centered',
+      });
+      dialogRef.componentInstance.saveDifferenceAction
+        .pipe(untilDestroyed(this))
+        .subscribe((differenceAction) => {
+          this.store.dispatch(actions.createMatching({ ...matchingObj, differenceAction }));
+          this.clearValues();
+        });
+    } else {
+      this.store.dispatch(actions.createMatching(matchingObj));
+      this.clearValues();
+    }
   }
 
-  clearFilters(event) {
-    event.preventDefault();
-    this.filterInfoUnitsValues = null;
-    this.selectedFilterCategory = '';
-    // Triggering input change in the reference object select value
-    this.selectedId = this.selectedId === '' ? null : '';
-  }
-
-  clearSelections() {
+  clearValues() {
     this.clearSelection.next();
+    this.infoUnitIds = [];
+    this.transactionIds = [];
   }
 
-  onSelectTransactions(transactionIds) {
-    // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
+  onSelectTransactions(transactions) {
+    // setTimeout to get rid of "expression has changed" error
     setTimeout(() => {
-      this.transactionIds = transactionIds;
-    }, 10);
+      this.refIdFromTransactions = transactions?.length ? transactions[0].refObjectId$ : null;
+    });
+    this.transactionIds = transactions.map((item) => item.id);
+    this.transactionsAmount = transactions.reduce((prev, next) => prev + Math.abs(next.amount), 0);
   }
 
   onSelectInfoUnits(infoUnits) {
-    const infoUnitIds = infoUnits.map((item) => item.id);
-    // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
+    // setTimeout to get rid of "expression has changed" error
     setTimeout(() => {
-      this.infoUnitIds = infoUnitIds;
-    }, 10);
+      this.refIdFromInfoUnits = infoUnits?.length ? infoUnits[0].refObjectId : null;
+    });
+    this.infoUnitIds = infoUnits.map((item) => item.id);
+    this.infoUnitsAmount = infoUnits.reduce((prev, next) => prev + next.accounting.totalAmount, 0);
   }
 
   selectMatchedInfoUnit(infoUnit) {
-    const transactionIdsArrays = infoUnit.txInfoUnitMatchings.map((item) => item.transactionIds);
+    const transactionIdsArrays = infoUnit.matchings.map((item) => item.transactionIds);
     const transactionIds = [...transactionIdsArrays];
-    this.selectedTransactions = this.transactions.filter((item) => transactionIds.indexOf(item.id) !== -1);
+    this.intoUnitTransactions = this.transactions.filter((item) => transactionIds.includes(item.id));
   }
 }

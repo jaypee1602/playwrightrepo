@@ -26,7 +26,7 @@ export const environment = {
       filesApi: `${getApiUrl()}/files`,
       refObjectsApi: `${getApiUrl()}/referenceObjects`,
       banksApi: `${getApiUrl()}/banks`,
-      matchingApi: `${getApiUrl()}/txMatchings`,
+      matchingApi: `${getApiUrl()}/matchings`,
       journalEntriesApi: `${getApiUrl()}/journalEntries`,
       partnersApi: `${getApiUrl()}/partners`,
       bankAccountsApi: `${getApiUrl()}/bankAccounts`,
