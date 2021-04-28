@@ -20,7 +20,8 @@
     <do-transactions-grid
       class="table-component"
       *ngIf="!(isLoading$ | async)"
-      [transactions]="transactions$ | async"
+      [refIdFromInfoUnits]="refIdFromInfoUnits"
+      [transactions]="transactions"
       [isSelection]="isSelection"
       [paging]="paging$ | async"
       [clearSelection]="clearSelection"

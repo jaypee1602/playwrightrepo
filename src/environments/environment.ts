@@ -7,14 +7,13 @@ const baseUrl = '${BACKEND_BASE_URL}' || 'http://18.196.100.136:2368';
 const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 
 const getApiUrl = () => {
-  const namespaceId = localStorage.getItem('tenant');
-  return env.API_URL || baseUrl + "/" + apiVersion;
+  return env.API_URL || baseUrl + '/' + apiVersion; // eslint-disable-line
 };
 
 export const environment = {
   production: false,
   api() {
-    return ({
+    return {
       baseUrl,
       accountsApi: `${getApiUrl()}/accounts`,
       tokensApi: `${getApiUrl()}/tokens`,
@@ -26,20 +25,21 @@ export const environment = {
       filesApi: `${getApiUrl()}/files`,
       refObjectsApi: `${getApiUrl()}/referenceObjects`,
       banksApi: `${getApiUrl()}/banks`,
-      matchingApi: `${getApiUrl()}/txMatchings`,
+      matchingApi: `${getApiUrl()}/matchings`,
       journalEntriesApi: `${getApiUrl()}/journalEntries`,
       partnersApi: `${getApiUrl()}/partners`,
       bankAccountsApi: `${getApiUrl()}/bankAccounts`,
       cashBooksApi: `${getApiUrl()}/cashBooks`,
       widgetsApi: `${getApiUrl()}/settings/dashboard/widgets`,
       paymentsApi: `${getApiUrl()}/payments`,
-    });
+    };
   },
+  // Don't push changes to this variables
   keycloak: {
     keycloakBaseUrl: '${KEYCLOAK_BASE_URL}',
     keycloakClientId: '${KEYCLOAK_CLIENT_ID}',
-    keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}'
-  }
+    keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}',
+  },
 };
 
 /*

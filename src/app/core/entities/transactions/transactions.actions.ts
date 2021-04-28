@@ -3,7 +3,7 @@ import { Paging } from '@app/core/models';
 
 export const TransactionsLoad = createAction(
   '[Transactions API] Load Transactions',
-  props<{ bankAccountIds: number[]; page: number; size: number }>(),
+  props<{ bankAccountIds: number[] | string[]; page: number; size: number }>(),
 );
 
 export const TransactionsLoadSuccess = createAction(

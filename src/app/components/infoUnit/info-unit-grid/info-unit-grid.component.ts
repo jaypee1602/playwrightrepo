@@ -70,8 +70,6 @@ export class InfoUnitGridComponent {
 
   _infoUnits: InformationUnit[];
 
-  selectedId: number;
-
   isSelectedInfoUnitSend = false;
 
   isShiftPressed = false;
@@ -84,9 +82,21 @@ export class InfoUnitGridComponent {
     [FilterNames.statusId]: [],
   };
 
+  selectedPartnerId: number;
+
+  selectedRefObjectId: number;
+
+  _refIdFromTransaction: number;
+
+  @Input() set refIdFromTransaction(refIdFromTransaction: number) {
+    this._refIdFromTransaction = refIdFromTransaction;
+  }
+
   @Input() selectedInformationUnit: InformationUnit;
 
   @Input() noTableFilter: boolean;
+
+  @Input() isSelectionChecking = false;
 
   @Input() set informationUnits(informationUnits) {
     if (informationUnits) {
@@ -108,7 +118,7 @@ export class InfoUnitGridComponent {
 
   @Input() set clearSelection(clearSelection: Subject<any>) {
     if (clearSelection) {
-      clearSelection.subscribe(() => this.selection.clear());
+      clearSelection.pipe(untilDestroyed(this)).subscribe(() => this.selection.clear());
     }
   }
 
@@ -286,9 +296,34 @@ export class InfoUnitGridComponent {
     return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${row.position + 1}`;
   }
 
-  toggle(row) {
-    this.selection.toggle(row);
-    this.emitInfoUnits();
+  toggle(row: InformationUnit) {
+    if (!this.selection.hasValue()) {
+      this.selectedPartnerId = row.partnerId;
+      this.selectedRefObjectId = row.refObjectId;
+    }
+    if (!this.checkInfoUnit(row) || !this.isSelectionChecking) {
+      this.selection.toggle(row);
+      this.emitInfoUnits();
+    }
+    if (!this.selection.selected.length) {
+      this.selectedRefObjectId = null;
+      this.selectedPartnerId = null;
+    }
+  }
+
+  checkInfoUnit(infoUnit: InformationUnit) {
+    if (!this._isSelection) {
+      return null;
+    }
+    if (this.selection.hasValue()) {
+      return this.selectedRefObjectId
+        ? infoUnit.partnerId !== this.selectedPartnerId || infoUnit.refObjectId !== this.selectedRefObjectId
+        : false;
+    }
+    if (this._refIdFromTransaction && !this.selection.hasValue()) {
+      return infoUnit.refObjectId !== this._refIdFromTransaction;
+    }
+    return false;
   }
 
   emitInfoUnits() {

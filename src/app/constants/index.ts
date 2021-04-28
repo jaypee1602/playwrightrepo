@@ -11,3 +11,4 @@ export * from './partner-panel-names.constants';
 export * from './error-messages.constants';
 export * from './tax-accounts.constants';
 export * from './accounts.constants';
+export * from './matchings.constants';
