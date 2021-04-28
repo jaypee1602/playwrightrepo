@@ -66,7 +66,7 @@ export class ScheduleGridComponent {
 
   @Input() partner: Partner;
 
-  @Input() taxAccounts: Account[];
+  @Input() isApplicableForReverseCharge: boolean;
 
   @Input() selectedRefObjectId: number;
 

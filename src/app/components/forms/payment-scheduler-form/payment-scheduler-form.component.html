@@ -7,10 +7,10 @@
     [defaultCost2]="defaultCost2"
     [costCenters1]="costCenters1"
     [costCenters2]="costCenters2"
+    [isApplicableForReverseCharge]="isApplicableForReverseCharge"
     [selectedRefObjectId]="selectedRefObjectId"
     (deleteJournalEntry)="onDeleteJournalEntry($event)"
     [accounts]="accounts"
-    [taxAccounts]="taxAccounts"
     [accountingData]="_accountingData"
     [isLoading]="isLoading">
   </do-details-registration-form>
@@ -176,8 +176,8 @@
     *ngIf="accounts && accounts.length"
     [accounts]="accounts"
     [scheduleItemsArray]="scheduledPayments"
+    [isApplicableForReverseCharge]="isApplicableForReverseCharge"
     [selectedRefObjectId]="selectedRefObjectId"
-    [taxAccounts]="taxAccounts"
     [disabled]="disabled"
     [partner]="partner"
     [costCenters1]="costCenters1"

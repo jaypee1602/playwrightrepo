@@ -35,6 +35,7 @@
                 formControlName="taxBookingAccountId"
                 [label]="('journalEntry.vat' | translate) + '%'"
                 [refObjectType]="refObjectType"
+                [isApplicableForReverseCharge]="isApplicableForReverseCharge"
                 (taxAccountChange)="changeTaxRate($event, i)">
               </do-tax-accounts-select>
             </div>

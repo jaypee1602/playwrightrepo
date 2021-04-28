@@ -130,6 +130,10 @@ export class InfoUnitService {
     return category === Categories.CREDIT_CONTRACT || category === Categories.DEBIT_CONTRACT;
   }
 
+  isCategoryApplicableForReverseCharge(category) {
+    return category === Categories.CREDIT_CONTRACT || category === Categories.INCOMING_INVOICE;
+  }
+
   isCategoryImportantDocument(category) {
     return category === Categories.IMPORTANT_DOCUMENT;
   }

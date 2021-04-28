@@ -86,15 +86,13 @@ export class EditJournalEntryDialogComponent {
 
   private async subscribeToAccounts(dialogData) {
     this.bookingAccounts$ = this.accountService.getBookingAccounts(this.dialogData.refObjectId);
-    this.taxAccounts = await this.accountService.getTaxAccounts();
     this.setJournalEntry(dialogData.journalEntry);
   }
 
   calculateSum() {
     this.bookingFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe((value) => {
       const { netto, taxBookingAccountId, ustAmount } = value;
-      const account =
-        this.taxAccounts && this.taxAccounts.find((taxAccount) => taxAccount.id === taxBookingAccountId);
+      const account = this.accountService.getTaxAccountGroupById(taxBookingAccountId);
       if (netto) {
         this.summ = {
           netto,
@@ -119,11 +117,11 @@ export class EditJournalEntryDialogComponent {
   }
 
   changeTaxRate(taxBookingAccountId) {
-    this.formService.changeBookingTaxRate(taxBookingAccountId, this.taxAccounts, this.bookingFormGroup);
+    this.formService.changeBookingTaxRate(taxBookingAccountId, this.bookingFormGroup);
   }
 
   changeNetto(netto) {
-    this.formService.changeBookingNetto(netto, this.taxAccounts, this.bookingFormGroup);
+    this.formService.changeBookingNetto(netto, this.bookingFormGroup);
   }
 
   checkUstAmountState(taxBookingAccountId) {
@@ -159,7 +157,7 @@ export class EditJournalEntryDialogComponent {
     }
     this.refObjectType = this.refObjectService.getRefObjectType(journalEntry.refObjectId);
     this.isRefObjectTypePerson = this.refObjectType === NodeTypeIds.RefPerson;
-    const newJournalEntry = this.formService.setJournalEntry(journalEntry, this.taxAccounts);
+    const newJournalEntry = this.formService.setJournalEntry(journalEntry);
     this.bookingFormGroup.patchValue(newJournalEntry);
 
     this.detectJournalEntryEditableFields(journalEntry, this.bookingFormGroup);

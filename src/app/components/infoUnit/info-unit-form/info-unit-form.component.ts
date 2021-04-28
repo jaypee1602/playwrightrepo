@@ -93,6 +93,8 @@ export class InfoUnitFormComponent implements OnInit {
 
   isImportantDocument = false;
 
+  isApplicableForReverseCharge = false;
+
   isMultipleForm = false;
 
   isPaid = false;
@@ -168,8 +170,6 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   @Input() accounts: Account[];
-
-  @Input() taxAccounts: Account[];
 
   @Input() isLoading: boolean;
 
@@ -777,6 +777,9 @@ export class InfoUnitFormComponent implements OnInit {
     const year = this.formAccounting.controls.preliminaryVatReturnDate.get('year');
     const month = this.formAccounting.controls.preliminaryVatReturnDate.get('month');
     this.isImportantDocument = this.infoUnitService.isCategoryImportantDocument(categoryName);
+    this.isApplicableForReverseCharge = this.infoUnitService.isCategoryApplicableForReverseCharge(
+      categoryName,
+    );
 
     if (this.infoUnitService.isCategoryContract(categoryName)) {
       this.formGroupDetailsDates.addControl('contract', this.formService.getBlankContract());
