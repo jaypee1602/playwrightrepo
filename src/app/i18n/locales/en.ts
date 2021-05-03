@@ -431,7 +431,7 @@ export const en = {
     Net: 'Net',
     total: 'Total',
     bookingText: 'Booking text',
-    ustAmount: 'VAT amount',
+    ust: 'VAT amount',
     brutto: 'Brutto',
     outgoingAccount: 'Gegenkonto',
     account: 'Account',

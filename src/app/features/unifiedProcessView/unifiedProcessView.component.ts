@@ -100,7 +100,6 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     private accountService: AccountService,
     private route: ActivatedRoute,
   ) {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
     store
       .select(getInfoUnitsByStatusRange, {
         min: InfoUnitStatus.CREATED,

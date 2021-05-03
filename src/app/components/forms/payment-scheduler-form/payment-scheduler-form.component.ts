@@ -28,6 +28,8 @@ import { FormGroup } from '@angular/forms';
   ],
 })
 export class PaymentSchedulerFormComponent implements OnInit {
+  readonly SOURCE_TYPE: JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
+
   today: Date = this.utilsService.today();
 
   startDate: Date = this.utilsService.today();
@@ -116,6 +118,9 @@ export class PaymentSchedulerFormComponent implements OnInit {
   disabled: boolean;
 
   @Input()
+  accountFormName: 'gegenKonto' | 'konto' = 'konto';
+
+  @Input()
   scheduled = false;
 
   @Input()
@@ -170,7 +175,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
   scheduledModeToggled = new EventEmitter<boolean>();
 
   constructor(private utilsService: UtilsService, private formService: FormService) {
-    this.newPositionsFormGroup = this.formService.getBlankDetailsForm(true);
+    this.newPositionsFormGroup = this.formService.getBlankDetailsForm(this.SOURCE_TYPE);
     this.patchStartDate();
   }
 
@@ -290,8 +295,9 @@ export class PaymentSchedulerFormComponent implements OnInit {
     let scheduledPayments = ISOdatesArray.map(({ executionDateTime }) => ({
       journalEntries: this.formService.getAccountingData(
         this.newPositionsFormGroup.value,
-        this.partner,
         JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS,
+        this.partner,
+        this.accountFormName !== 'konto',
       ),
       executionDateTime,
     }));

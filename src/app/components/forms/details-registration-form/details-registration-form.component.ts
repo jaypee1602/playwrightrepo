@@ -1,3 +1,4 @@
+import { distinctUntilChanged } from 'rxjs/operators';
 import { Component, EventEmitter, Input, Output, ElementRef } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
@@ -6,6 +7,7 @@ import { Account, CostCenter, JournalEntryAccounting } from '@app/core/models';
 import { DATE_FORMATS } from '@app/constants';
 import { FormService, RefObjectService, AccountService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { JournalEntrySourceType } from '../../../core/models/journalEntry.model';
 
 @UntilDestroy()
 @Component({
@@ -64,10 +66,16 @@ export class DetailsRegistrationFormComponent {
           { netto: 0, ust: 0 },
         );
       });
+      const positionsArray = this.formPositions.getRawValue();
+      positionsArray.forEach((item, i) => {
+        this.addPositionValidationHandlers(this.formPositions.at(i));
+      });
     }
   }
 
   @Input() costCenters1: CostCenter[] = [];
+
+  @Input() accountFormName: 'gegenKonto' | 'konto' = 'konto';
 
   @Input() isApplicableForReverseCharge = false;
 
@@ -129,6 +137,8 @@ export class DetailsRegistrationFormComponent {
 
   @Input() isLoading: boolean;
 
+  @Input() sourceType: JournalEntrySourceType;
+
   @Input() singleLine: boolean;
 
   @Input() set disabled(disabled: boolean) {
@@ -172,7 +182,9 @@ export class DetailsRegistrationFormComponent {
   }
 
   get position() {
-    return this.formService.getPaymentPosition();
+    const position = this.formService.getPaymentPosition(this.sourceType);
+    this.addPositionValidationHandlers(position);
+    return position;
   }
 
   // TODO: refactor disabling for ust amount for first position
@@ -201,6 +213,22 @@ export class DetailsRegistrationFormComponent {
     const netto = this.formPositions.at(index).get('netto').value;
     const betrag = +(+value + (netto || 0)).toFixed(2);
     this.setValue('betrag', betrag, index);
+  }
+
+  addPositionValidationHandlers(formGroup) {
+    // notifying conditional validator that the dependent field was changed
+    formGroup
+      .get('konto')
+      .valueChanges.pipe(untilDestroyed(this), distinctUntilChanged())
+      .subscribe(() => {
+        formGroup.get('gegenKonto').updateValueAndValidity();
+      });
+    formGroup
+      .get('gegenKonto')
+      .valueChanges.pipe(untilDestroyed(this), distinctUntilChanged())
+      .subscribe(() => {
+        formGroup.get('konto').updateValueAndValidity();
+      });
   }
 
   changeNetto(netto, index) {

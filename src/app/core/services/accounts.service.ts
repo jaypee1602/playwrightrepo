@@ -161,8 +161,11 @@ export class AccountService {
     Object.keys(REVERSE_CHARGE_TAX_ACCOUNT_NUMBERS).forEach((key) => {
       const current = REVERSE_CHARGE_TAX_ACCOUNT_NUMBERS[key];
       if (
-        current.creditAccountNumber === creditAccountNumber &&
-        current.debitAccountNumber === debitAccountNumber
+        (current.creditAccountNumber === creditAccountNumber &&
+          current.debitAccountNumber === debitAccountNumber) ||
+        // also supporting case when debit and credit positions are swapped
+        (current.debitAccountNumber === creditAccountNumber &&
+          current.creditAccountNumber === debitAccountNumber)
       ) {
         id = key;
       }

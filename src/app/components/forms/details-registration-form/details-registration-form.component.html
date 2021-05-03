@@ -7,7 +7,7 @@
           <div class="row">
             <div class="col-sm-12">
               <do-accounts-select
-                formControlName="konto"
+                [formControlName]="accountFormName"
                 [formGroup]="position"
                 [isLoading]="isLoading"
                 [accounts]="_accounts"
@@ -42,7 +42,7 @@
             <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
               <do-number-input
                 [decimal]="true"
-                label="{{'journalEntry.ustAmount' | translate}}*"
+                label="{{'journalEntry.ust' | translate}}*"
                 class="full-width-field no-wrap"
                 (drop)="changeUst($event.target.value, i)"
                 (paste)="changeUst($event.target.value, i)"

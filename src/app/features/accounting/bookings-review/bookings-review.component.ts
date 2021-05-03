@@ -106,7 +106,6 @@ export class BookingsReviewComponent implements OnInit {
 
   ngOnInit() {
     this.journalEntryService.loadJournalEntries({});
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
   }
 
   groupJournalEntries(journalEntries: JournalEntry[], type: DateTypes) {
@@ -231,9 +230,13 @@ export class BookingsReviewComponent implements OnInit {
       .subscribe();
   }
 
-  editJournalEntry(journalEntry) {
+  editJournalEntry(journalEntry: JournalEntry) {
     const { refObjectId } = journalEntry;
     this.getCostCenters(refObjectId);
+    let infoUnit: InformationUnit = null;
+    if (journalEntry.sourceType === JournalEntrySourceType.UPV) {
+      infoUnit = this.infoUnits.find((iu) => iu.accounting?.bookingIds.includes(journalEntry.id));
+    }
     const dialogRef = this.dialog.open(EditJournalEntryDialogComponent, {
       width: '640px',
       panelClass: 'dialog-centered',
@@ -242,6 +245,7 @@ export class BookingsReviewComponent implements OnInit {
         costCenters1$: this.store.select(getCostCenters1byRefObjectId, refObjectId),
         costCenters2$: this.store.select(getCostCenters2byRefObjectId, refObjectId),
         journalEntry,
+        infoUnit,
       },
     });
 
