@@ -431,7 +431,7 @@ export const esp = {
     Net: 'Net',
     total: 'Total',
     bookingText: 'Texto de contabilización',
-    ustAmount: 'La cantidad de IVA',
+    ust: 'La cantidad de IVA',
     brutto: 'Brutto',
     outgoingAccount: 'Gegenkonto',
     account: 'Cuenta',

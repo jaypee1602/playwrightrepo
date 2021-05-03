@@ -1,3 +1,4 @@
+import { Validators, AbstractControl } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, from } from 'rxjs';
 import { Injectable } from '@angular/core';
@@ -39,6 +40,23 @@ export class UtilsService {
       }
     });
     return target;
+  }
+
+  /**
+   * Make current field required if other field with provided name value unset
+   * @@param name - name of other field
+   */
+  getConditionalRequiredValidator(name: string) {
+    return (formControl: AbstractControl) => {
+      if (!formControl.parent) {
+        return null;
+      }
+
+      if (!formControl.parent.get(name).value) {
+        return Validators.required(formControl);
+      }
+      return null;
+    };
   }
 
   /**

@@ -43,6 +43,8 @@ declare interface InfoUnitSaveSettings {
   styleUrls: ['./info-unit-form.component.scss'],
 })
 export class InfoUnitFormComponent implements OnInit {
+  readonly SOURCE_TYPE = JournalEntrySourceType.UPV;
+
   formGroup: FormGroup;
 
   formGroupDetailsDates: FormGroup;
@@ -94,6 +96,8 @@ export class InfoUnitFormComponent implements OnInit {
   isImportantDocument = false;
 
   isApplicableForReverseCharge = false;
+
+  accountFormName: 'gegenKonto' | 'konto' = 'konto';
 
   isMultipleForm = false;
 
@@ -161,7 +165,7 @@ export class InfoUnitFormComponent implements OnInit {
     this.isJournalEntries = !!journalEntries?.length;
     if (this.isJournalEntries && this.isMultipleForm === false) {
       this.isFilledFromOCR = false;
-      this.formService.setAccountingData(journalEntries, this.formGroup200);
+      this.formService.setAccountingData(journalEntries, this.formGroup200, this.SOURCE_TYPE);
     } else {
       // cleared form if we moved from selected infoUnit with journal entries
       this.createForm200();
@@ -265,10 +269,10 @@ export class InfoUnitFormComponent implements OnInit {
     if (!this.isJournalEntries) {
       const { status, lineItems } = this._infoUnit;
 
-      this.isFilledFromOCR = !!(status < InfoUnitStatus.ASCERTAINED && lineItems && lineItems.length);
+      this.isFilledFromOCR = !!(status < InfoUnitStatus.ASCERTAINED && lineItems?.length);
       this.formGroup200 = this.isFilledFromOCR
         ? this.formService.getPrePopulatedDetailsForm(lineItems)
-        : this.formService.getBlankDetailsForm();
+        : this.formService.getBlankDetailsForm(this.SOURCE_TYPE);
     }
     this.form200IsChanged = false;
     if (this.form200Subscription) {
@@ -458,7 +462,7 @@ export class InfoUnitFormComponent implements OnInit {
     }
     // creating blank journalEntry to store nothing if a partner not selected
     return this.getJournalEntriesFormData({
-      ...this.formService.getBlankDetailsForm().value,
+      ...this.formService.getBlankDetailsForm(this.SOURCE_TYPE).value,
       ...accountingData,
     });
   }
@@ -466,7 +470,12 @@ export class InfoUnitFormComponent implements OnInit {
   private getJournalEntriesFormData(source) {
     const partner = this.formGroup150.get('partner').value;
     return {
-      value: this.formService.getAccountingData(source, partner, JournalEntrySourceType.UPV),
+      value: this.formService.getAccountingData(
+        source,
+        this.SOURCE_TYPE,
+        partner,
+        this.accountFormName !== 'konto',
+      ),
       isFormChanged: this.formGroup200.touched,
     };
   }
@@ -777,6 +786,9 @@ export class InfoUnitFormComponent implements OnInit {
     const year = this.formAccounting.controls.preliminaryVatReturnDate.get('year');
     const month = this.formAccounting.controls.preliminaryVatReturnDate.get('month');
     this.isImportantDocument = this.infoUnitService.isCategoryImportantDocument(categoryName);
+    this.accountFormName = this.infoUnitService.isCategoryDirectionReversed(categoryName)
+      ? 'gegenKonto'
+      : 'konto';
     this.isApplicableForReverseCharge = this.infoUnitService.isCategoryApplicableForReverseCharge(
       categoryName,
     );

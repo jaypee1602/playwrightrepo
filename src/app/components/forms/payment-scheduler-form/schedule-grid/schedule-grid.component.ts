@@ -33,6 +33,8 @@ interface PaymentScheduleAugmented extends PaymentSchedule {
   ],
 })
 export class ScheduleGridComponent {
+  readonly SOURCE_TYPE: JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
+
   dataSource: any;
 
   displayedColumns: string[];
@@ -65,6 +67,8 @@ export class ScheduleGridComponent {
   }
 
   @Input() partner: Partner;
+
+  @Input() accountFormName: 'gegenKonto' | 'konto' = 'konto';
 
   @Input() isApplicableForReverseCharge: boolean;
 

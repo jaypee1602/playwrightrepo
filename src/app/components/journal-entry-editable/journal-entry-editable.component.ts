@@ -34,10 +34,12 @@ export class JournalEntryEditableComponent implements OnInit {
 
   @Input() isApplicableForReverseCharge: boolean;
 
+  @Input() accountFormName: 'gegenKonto' | 'konto' = 'konto';
+
   @Input() set journalEntry(journalEntry: JournalEntry) {
     if (journalEntry) {
       this.currentEntry = journalEntry;
-      this.formService.setAccountingData([journalEntry], this.entryFormGroup);
+      this.formService.setAccountingData([journalEntry], this.entryFormGroup, this.journalEntrySourceType);
     }
   }
 
@@ -85,7 +87,7 @@ export class JournalEntryEditableComponent implements OnInit {
   journalEntryChange = new EventEmitter<JournalEntry>();
 
   constructor(private formService: FormService) {
-    this.entryFormGroup = this.formService.getBlankDetailsForm(true);
+    this.entryFormGroup = this.formService.getBlankDetailsForm(JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS);
   }
 
   ngOnInit() {
@@ -108,8 +110,9 @@ export class JournalEntryEditableComponent implements OnInit {
   private extractFormData() {
     const [changed] = this.formService.getAccountingData(
       this.entryFormGroup.value,
-      this.partner,
       this.journalEntrySourceType,
+      this.partner,
+      this.accountFormName !== 'konto',
     );
     const source = this.currentEntry || {};
     return { ...source, ...changed };

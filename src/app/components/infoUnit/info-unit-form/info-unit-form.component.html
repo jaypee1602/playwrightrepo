@@ -274,6 +274,8 @@
     <ng-container *ngIf="!isInScheduledPaymentMode">
       <do-details-registration-form
         class="grid-sm"
+        [sourceType]="SOURCE_TYPE"
+        [accountFormName]="accountFormName"
         [formGroup]="formGroup200"
         [costCenters1]="costCenters1"
         [costCenters2]="costCenters2"
@@ -298,6 +300,7 @@
     <do-payment-scheduler-form
       (scheduledModeToggled)="isInScheduledPaymentMode = $event"
       (paymentScheduled)="handlePaymentScheduleUpdate($event)"
+      [accountFormName]="accountFormName"
       [costCenters1]="costCenters1"
       [costCenters2]="costCenters2"
       [defaultCost1]="cost1"

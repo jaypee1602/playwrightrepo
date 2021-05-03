@@ -1,5 +1,5 @@
 import { TranslateService } from '@ngx-translate/core';
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
@@ -25,7 +25,7 @@ import { JournalEntryService } from '../../core/services/journal-entry.service';
   templateUrl: './documents.component.html',
   styleUrls: ['./documents.component.scss'],
 })
-export class DocumentsComponent implements OnInit {
+export class DocumentsComponent {
   categories: Category[] = [];
 
   informationUnits: InformationUnit[] = [];
@@ -72,10 +72,6 @@ export class DocumentsComponent implements OnInit {
         }
         this.getInfoUnitsCount(infoUnits);
       });
-  }
-
-  ngOnInit() {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
   }
 
   getInfoUnitsCount(infoUnits) {

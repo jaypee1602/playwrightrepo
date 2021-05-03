@@ -432,7 +432,7 @@ export const de = {
     Net: 'Netto',
     total: 'Total',
     bookingText: 'Buchungstext',
-    ustAmount: 'USt-Betrag',
+    ust: 'USt-Betrag',
     brutto: 'Brutto',
     outgoingAccount: 'Gegenkonto',
     account: 'Konto',
