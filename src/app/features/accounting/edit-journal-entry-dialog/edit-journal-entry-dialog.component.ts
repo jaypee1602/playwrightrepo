@@ -11,16 +11,18 @@ import {
   NodeTypeIds,
   JournalEntryStatus,
   JournalEntrySourceType,
+  InformationUnit,
 } from '@app/core/models';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { CURRENCY_LIST, DATE_FORMATS } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Categories } from '../../../core/models/category.model';
 
 declare interface DialogData {
-  taxAccounts$: Observable<Account[]>;
   costCenters1$: Observable<CostCenter[]>;
   costCenters2$: Observable<CostCenter[]>;
   journalEntry: JournalEntry;
+  infoUnit?: InformationUnit;
   refObjectId: number;
 }
 
@@ -45,6 +47,8 @@ export class EditJournalEntryDialogComponent {
 
   targetAccountIsDisabled = false;
 
+  initialFormState: any;
+
   minDate: Date | string;
 
   maxDate: Date | string;
@@ -60,6 +64,8 @@ export class EditJournalEntryDialogComponent {
 
   currencyList = CURRENCY_LIST;
 
+  refObjectType: string;
+
   isRefObjectTypePerson = false;
 
   @Output() updateJournalEntry = new EventEmitter<JournalEntry>();
@@ -74,30 +80,31 @@ export class EditJournalEntryDialogComponent {
     this.createInitialForm();
     this.calculateSum();
     if (dialogData) {
-      this.subscribeToAccounts();
-      this.setJournalEntry(dialogData.journalEntry);
+      this.subscribeToAccounts(dialogData);
     }
   }
 
   createInitialForm() {
-    this.bookingFormGroup = this.formService.getBlankBookingForm();
+    this.bookingFormGroup = this.formService.getBlankDetailsForm(
+      this.dialogData?.journalEntry?.sourceType,
+      true,
+    );
     this.formService.setDefaultBookingFormValues(this.bookingFormGroup);
   }
 
-  private async subscribeToAccounts() {
+  private async subscribeToAccounts(dialogData) {
     this.bookingAccounts$ = this.accountService.getBookingAccounts(this.dialogData.refObjectId);
-    this.taxAccounts = await this.accountService.getTaxAccounts();
+    this.setJournalEntry(dialogData.journalEntry);
   }
 
   calculateSum() {
     this.bookingFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe((value) => {
-      const { netto, taxBookingAccountId, ustAmount } = value;
-      const account =
-        this.taxAccounts && this.taxAccounts.find((taxAccount) => taxAccount.id === taxBookingAccountId);
+      const { netto, taxBookingAccountId, ust } = value;
+      const account = this.accountService.getTaxAccountGroupById(taxBookingAccountId);
       if (netto) {
         this.summ = {
           netto,
-          ust: ustAmount || netto * (account ? account.value : 0),
+          ust: ust || netto * (account ? account.value : 0),
         };
       }
     });
@@ -118,26 +125,36 @@ export class EditJournalEntryDialogComponent {
   }
 
   changeTaxRate(taxBookingAccountId) {
-    this.formService.changeManualBookingTaxRate(taxBookingAccountId, this.taxAccounts, this.bookingFormGroup);
+    this.formService.changeBookingTaxRate(taxBookingAccountId, this.bookingFormGroup);
   }
 
   changeNetto(netto) {
-    this.formService.changeManualBookingNetto(netto, this.taxAccounts, this.bookingFormGroup);
+    this.formService.changeBookingNetto(netto, this.bookingFormGroup);
   }
 
   checkUstAmountState(taxBookingAccountId) {
-    this.formService.checkManualBookingUstAmountState(taxBookingAccountId, this.bookingFormGroup);
+    this.formService.checkBookingUstAmountState(taxBookingAccountId, this.bookingFormGroup);
   }
 
   onUpdateJournalEntry() {
-    const journalEntry = this.formService.getJournalEntry(this.bookingFormGroup, this.summ.ust);
+    const [journalEntry] = this.formService.getAccountingData(
+      {
+        // we need to extend the initial form state to have disabled fields value
+        ...this.initialFormState,
+        ...this.bookingFormGroup.value,
+      },
+      this.dialogData?.journalEntry?.sourceType,
+    );
     journalEntry.refObjectId = this.dialogData.journalEntry.refObjectId;
     this.updateJournalEntry.emit(journalEntry);
   }
 
   private detectJournalEntryEditableFields(je: JournalEntry, form: FormGroup) {
     if (je.sourceType !== JournalEntrySourceType.MANUAL_BOOKING) {
-      form.controls.gegenKonto.disable();
+      const category = this.dialogData.infoUnit?.category;
+      const isReversed = category === Categories.DEBIT_CONTRACT || category === Categories.OUTGOING_INVOICE;
+
+      form.controls[isReversed ? 'konto' : 'gegenKonto'].disable();
     }
 
     if (je.status === this.journalEntryStatus.APPROVED) {
@@ -145,7 +162,7 @@ export class EditJournalEntryDialogComponent {
       form.controls.konto.enable();
       form.controls.netto.enable();
       form.controls.taxBookingAccountId.enable();
-      form.controls.ustAmount.enable();
+      form.controls.ust.enable();
     } else if (je.sourceType === JournalEntrySourceType.MATCHING) {
       form.disable();
       form.controls.konto.enable();
@@ -156,10 +173,12 @@ export class EditJournalEntryDialogComponent {
     if (!this.bookingFormGroup || !journalEntry) {
       return;
     }
-    this.isRefObjectTypePerson =
-      this.refObjectService.getRefObjectType(journalEntry.refObjectId) === NodeTypeIds.RefPerson;
-    const newJournalEntry = this.formService.setJournalEntry(journalEntry, this.taxAccounts);
+    this.refObjectType = this.refObjectService.getRefObjectType(journalEntry.refObjectId);
+    this.isRefObjectTypePerson = this.refObjectType === NodeTypeIds.RefPerson;
+    const newJournalEntry = this.formService.setJournalEntry(journalEntry);
     this.bookingFormGroup.patchValue(newJournalEntry);
+    this.bookingFormGroup.controls.accounting.patchValue(newJournalEntry);
+    this.initialFormState = this.bookingFormGroup.value;
 
     this.detectJournalEntryEditableFields(journalEntry, this.bookingFormGroup);
     this.minDate = this.utilsService.dateStringToObject(journalEntry.serviceDateStart);

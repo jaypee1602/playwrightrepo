@@ -14,14 +14,15 @@ export class JournalEntriesEffects {
       ofType(JournalEntriesActions.CreateNewExportContainer),
       mergeMap(({ refObjectId, yearMonth }) =>
         this.apiService.createJournalEntryExportContainer(refObjectId, yearMonth).pipe(
-          map((journalEntryContainer) =>
+          mergeMap((journalEntryContainer) => [
             JournalEntriesActions.CreateNewExportContainerSuccess({
               journalEntryContainer,
             }),
-          ),
-          catchError((error) => of(JournalEntriesActions.CreateNewExportContainerFail({ error }))),
+            JournalEntriesActions.JournalEntriesLoad({ refObjectId }),
+          ]),
         ),
       ),
+      catchError((error) => of(JournalEntriesActions.CreateNewExportContainerFail({ error }))),
     ),
   );
 

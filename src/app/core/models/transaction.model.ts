@@ -26,7 +26,6 @@ export interface Transaction {
   originalAmount: number;
   differentCreditor: string;
   differentDebtor: string;
-  txInfoUnitMatchings: TxInfoUnitMatchings[];
   bankTxStatus?: number;
   id: number;
   uuid: string;
@@ -68,15 +67,6 @@ interface Label {
   uuid: string;
   created: string;
   updated: string;
-}
-
-export interface TxInfoUnitMatchings {
-  informationUnitIds?: number[];
-  transactionIds?: number[];
-  id?: number;
-  uuid?: string;
-  created?: string;
-  updated?: string;
 }
 
 export function generateMockTransactions() {
@@ -123,7 +113,6 @@ export function generateMockTransactions() {
       originalAmount: -9.99,
       differentCreditor: 'DIFC98450',
       differentDebtor: 'DIFD70204',
-      txInfoUnitMatchings: [],
       id: 4168,
       uuid: '2671196a-c284-4988-abc4-9bb1ecceaaa2',
       created: '2019-10-28',

@@ -98,12 +98,13 @@
           </div>
 
           <do-journal-entry-editable
-            [journalEntrySourceType]="journalEntrySourceType.UPV_SCHEDULED_PAYMENTS"
+            [journalEntrySourceType]="SOURCE_TYPE"
+            [accountFormName]="accountFormName"
             [selectedRefObjectId]="selectedRefObjectId"
+            [isApplicableForReverseCharge]="isApplicableForReverseCharge"
             [journalEntry]="entry?.journalEntries[0]"
             [accounts]="accounts"
             [partner]="partner"
-            [taxAccounts]="taxAccounts"
             [costCenters1]="costCenters1"
             [costCenters2]="costCenters2"
             [preliminaryVatReturnDate]="preliminaryVatReturnDate"

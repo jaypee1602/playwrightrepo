@@ -5,9 +5,10 @@ import { InfoUnitGridModule } from '@app/components/infoUnit/info-unit-grid/info
 import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { MatchingComponent } from './matching.component';
+import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';
 
 @NgModule({
-  declarations: [MatchingComponent],
+  declarations: [MatchingComponent, MatchingDialogComponent],
   imports: [
     SharedModule,
     InfoUnitGridModule,
@@ -15,6 +16,7 @@ import { MatchingComponent } from './matching.component';
     TransactionsModule,
     PaymentMethodSelectModule,
   ],
+  entryComponents: [MatchingDialogComponent],
   exports: [MatchingComponent],
 })
 export class MatchingModule {}

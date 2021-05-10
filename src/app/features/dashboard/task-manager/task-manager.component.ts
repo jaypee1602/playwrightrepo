@@ -40,11 +40,11 @@ export class TaskManagerComponent {
         if (infoUnits && infoUnits.length) {
           this.count = infoUnits.reduce(
             (acc, { status }) => {
-              if (status <= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
+              if (status <= InfoUnitStatus.PRE_ASCERTAINED) {
                 acc.preAscertainment += 1;
               } else if (status <= InfoUnitStatus.ASCERTAINED) {
                 acc.ascertainment += 1;
-              } else if (status <= InfoUnitStatus.PAID) {
+              } else if (status < InfoUnitStatus.PAID) {
                 acc.toBeApproved += 1;
               }
               return acc;

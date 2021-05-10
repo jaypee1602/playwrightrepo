@@ -72,8 +72,6 @@ export class UnifiedProcessViewComponent implements OnDestroy {
 
   accounts: Account[];
 
-  taxAccounts: Account[];
-
   costCenters1$: Observable<CostCenter[]>;
 
   costCenters2$: Observable<CostCenter[]>;
@@ -102,7 +100,6 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     private accountService: AccountService,
     private route: ActivatedRoute,
   ) {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
     store
       .select(getInfoUnitsByStatusRange, {
         min: InfoUnitStatus.CREATED,
@@ -210,8 +207,6 @@ export class UnifiedProcessViewComponent implements OnDestroy {
           .subscribe((accounts) => {
             this.accounts = [...accounts];
           });
-
-        this.taxAccounts = await this.accountService.getTaxAccounts();
       }
     }
   }
@@ -314,11 +309,12 @@ export class UnifiedProcessViewComponent implements OnDestroy {
       const isRefObjectTypeChanged = newRefObjectNodeType !== selectedRefObjectNodeType;
       this.refObjectTypeWasChanged = selectedRefObjectNodeType !== null && isRefObjectTypeChanged;
     }
+    this.getCostCenters(refObjectId, false);
   }
 
-  getCostCenters(refObjectId) {
+  getCostCenters(refObjectId, isLoading?) {
     if (refObjectId) {
-      this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }));
+      this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId, isLoading }));
       this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
       this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
     } else {

@@ -13,6 +13,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   filterSelectNames={[Function Object]}
   filterValues={[Function Object]}
   isSelectedInfoUnitSend="false"
+  isSelectionChecking="false"
   isShiftPressed="false"
   openChanges={[Function Subject]}
   partnerType={[Function Object]}

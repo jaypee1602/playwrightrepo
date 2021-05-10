@@ -11,13 +11,13 @@
     [expanded]="preRegistrationPanelState || isMultipleForm"
     (opened)="preRegistrationPanelState = true"
     (closed)="preRegistrationPanelState = false">
-    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="66px" expandedHeight="40px">
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title>
             <h5 translate>infoUnit.preRegistration</h5>
           </mat-panel-title>
-          <div class="summary">
+          <div class="summary" [ngClass]="{'show': !preRegistrationPanelState}">
             <div
               *ngIf="formGroup100.get('refObjectId').value"
               class="summary-item"
@@ -79,8 +79,7 @@
     [expanded]="partnerPanelState || isMultipleForm"
     (opened)="partnerPanelState = true"
     (closed)="partnerPanelState = false">
-    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()"
-                                [collapsedHeight]="formPartner.controls.company.value ? '66px': '48px'" expandedHeight="40px">
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title (click)="$event.stopPropagation()" class="const-title-height">
@@ -117,7 +116,7 @@
               </button>
             </div>
           </mat-panel-title>
-          <div class="summary">
+          <div class="summary" [ngClass]="{'show': !partnerPanelState}">
             <div *ngIf="formPartner.controls.company.value" class="summary-item" matTooltip="{{'views.partner.company' | translate}}">
               <mat-icon>apartment</mat-icon>{{formPartner.controls.company.value}}
             </div>
@@ -160,15 +159,13 @@
     [expanded]="detailsRegistrationPanelState"
     (opened)="detailsRegistrationPanelState = true"
     (closed)="detailsRegistrationPanelState = false">
-<!--    TODO: rewrite collapsedHeight calculation to get rid of console ExpressionChangedAfterItHasBeenCheckedError error-->
-    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()"
-                                [collapsedHeight]="summary.clientHeight && (summary.clientHeight + 44 + 'px')" expandedHeight="40px">
+    <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()">
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title>
             <h5 translate>infoUnit.detailsRecording</h5>
           </mat-panel-title>
-          <div class="summary" #summary>
+          <div class="summary" [ngClass]="{'show': !detailsRegistrationPanelState}">
             <div
               *ngIf="formAccounting.get('documentDate').value"
               class="summary-item"
@@ -256,7 +253,7 @@
           <button
             *ngIf="_infoUnit.status >= status.ASCERTAINED
               && ((formDetailsDatesIsChanged && !formGroupDetailsDates.invalid)
-              || (form200IsChanged && !checkValidation(formGroup200)))"
+              || (form200IsChanged && formGroup200.valid))"
             [disabled]="isUpdating"
             mat-raised-button
             (click)="proceed()"
@@ -277,6 +274,8 @@
     <ng-container *ngIf="!isInScheduledPaymentMode">
       <do-details-registration-form
         class="grid-sm"
+        [sourceType]="SOURCE_TYPE"
+        [accountFormName]="accountFormName"
         [formGroup]="formGroup200"
         [costCenters1]="costCenters1"
         [costCenters2]="costCenters2"
@@ -284,9 +283,9 @@
         [defaultCost2]="cost2"
         (deleteJournalEntry)="onDeleteJournalEntry($event)"
         [accounts]="accounts"
-        [taxAccounts]="taxAccounts"
         [isLoading]="isLoading"
         [selectedRefObjectId]="selectedRefObjectId"
+        [isApplicableForReverseCharge]="isApplicableForReverseCharge"
         [disabled]="isDetailsPanelDisabled || formGroupDetailsDates.invalid"
         [accountingData]="accountingData"
         (totalAmountChange)="getTotalAmount($event)"
@@ -301,16 +300,17 @@
     <do-payment-scheduler-form
       (scheduledModeToggled)="isInScheduledPaymentMode = $event"
       (paymentScheduled)="handlePaymentScheduleUpdate($event)"
+      [accountFormName]="accountFormName"
       [costCenters1]="costCenters1"
       [costCenters2]="costCenters2"
       [defaultCost1]="cost1"
       [defaultCost2]="cost2"
       [selectedRefObjectId]="selectedRefObjectId"
+      [isApplicableForReverseCharge]="isApplicableForReverseCharge"
       [partner]="formGroup150.controls.partner.value"
       [scheduled]="isInScheduledPaymentMode"
       [disabled]="isDetailsPanelDisabled || formGroupDetailsDates.invalid"
       [accounts]="accounts"
-      [taxAccounts]="taxAccounts"
       [accountingData]="accountingData"
       [preliminaryVatReturnDate]="this.formAccounting.value.preliminaryVatReturnDate"
       [documentDate]="this.formAccounting.value.documentDate"
@@ -340,7 +340,7 @@
       <button mat-raised-button
               *ngIf="_infoUnit.status < status.ASCERTAINMENT_VALIDATED"
               (click)="proceed(status.ASCERTAINMENT_VALIDATED)"
-              color="primary"[disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
+              color="primary" [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
         <span translate>infoUnit.registrationChecked</span>
       </button>
       <button mat-raised-button

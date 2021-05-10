@@ -5,8 +5,9 @@ import { ApiService } from '@app/core/services/api.service';
 import { share } from 'rxjs/operators';
 import { InfoUnitsActions } from '@app/core/entities/infoUnits';
 import { zip } from 'rxjs';
-import { Categories, JournalEntryStatus, InfoUnitStatus } from '@app/core/models';
+import { Categories, JournalEntryStatus, InfoUnitStatus, InformationUnit } from '@app/core/models';
 import { PartnerService } from '@app/core/services/partner.service';
+import { EntityActions } from '@app/core/entities';
 import { JournalEntryService } from './journal-entry.service';
 
 @Injectable({
@@ -18,7 +19,9 @@ export class InfoUnitService {
     private apiService: ApiService,
     private journalEntryService: JournalEntryService,
     private partnerService: PartnerService,
-  ) {}
+  ) {
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
+  }
 
   save(infoUnit, notify = false) {
     const api$ = this.apiService.updateInfoUnit(infoUnit).pipe(share());
@@ -61,7 +64,7 @@ export class InfoUnitService {
     );
   }
 
-  async handleJournalEntries(infoUnit, journalEntries, partner, status, notify = false) {
+  async handleJournalEntries(infoUnit: InformationUnit, journalEntries, partner, status, notify = false) {
     const partnerId = partner && partner.id;
 
     if (
@@ -79,9 +82,12 @@ export class InfoUnitService {
             item.status !== JournalEntryStatus.EXPORTED,
         )
         .map((item) => {
-          const { refObjectId } = infoUnit;
+          const { refObjectId, category } = infoUnit;
           const newItem = { ...item, refObjectId };
-          newItem.creditPositions[0].bookingAccountId = partner?.bookingAccountId ?? null;
+          const target = this.isCategoryDirectionReversed(category)
+            ? newItem.debitPositions[0]
+            : newItem.creditPositions[0];
+          target.bookingAccountId = partner?.bookingAccountId ?? null;
           return newItem;
         });
 
@@ -106,13 +112,13 @@ export class InfoUnitService {
     return this.journalEntryService.deleteJournalEntries(journalEntryIds);
   }
 
-  deleteInfoUnit(id, notify = false) {
+  deleteInfoUnit(id) {
     const api$ = this.apiService.deleteInfoUnit(id).pipe(share());
     api$.subscribe(() => this.store.dispatch(InfoUnitsActions.InfoUnitDelete({ id })));
     return api$;
   }
 
-  deleteInfoUnits(infoUnits, notify = false) {
+  deleteInfoUnits(infoUnits) {
     const ids = infoUnits.map(({ id }) => this.deleteInfoUnit(id));
     return zip(...ids);
   }
@@ -128,6 +134,14 @@ export class InfoUnitService {
 
   isCategoryContract(category) {
     return category === Categories.CREDIT_CONTRACT || category === Categories.DEBIT_CONTRACT;
+  }
+
+  isCategoryApplicableForReverseCharge(category) {
+    return category === Categories.CREDIT_CONTRACT || category === Categories.INCOMING_INVOICE;
+  }
+
+  isCategoryDirectionReversed(category) {
+    return category === Categories.DEBIT_CONTRACT || category === Categories.OUTGOING_INVOICE;
   }
 
   isCategoryImportantDocument(category) {

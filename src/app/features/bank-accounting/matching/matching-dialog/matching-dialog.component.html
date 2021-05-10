@@ -1,0 +1,26 @@
+<h1 mat-dialog-title>
+  <span translate>views.matching.diffDialogTitle</span>
+</h1>
+<div mat-dialog-content class="text-left">
+  <mat-form-field class="full-width-field">
+    <mat-label translate>views.matching.diffDialogPlaceholder</mat-label>
+    <mat-select (selectionChange)="selectAction($event.value)">
+      <mat-option *ngFor="let action of differenceActions" [value]="action.id">
+        {{action.label}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+</div>
+<div mat-dialog-actions>
+  <button mat-raised-button mat-dialog-close>
+    <span translate>actions.cancel</span>
+  </button>
+  <button
+    class="save-btn"
+    mat-raised-button
+    color="primary"
+    [disabled]="!selectedAction"
+    (click)="onSave()">
+    <span translate>actions.save</span>
+  </button>
+</div>

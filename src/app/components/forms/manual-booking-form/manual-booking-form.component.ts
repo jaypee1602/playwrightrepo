@@ -1,12 +1,13 @@
 import Debounce from 'debounce-decorator';
 import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
-import { JournalEntry, Account, CostCenter } from '@app/core/models';
+import { FormGroup } from '@angular/forms';
+import { JournalEntry, Account, CostCenter, NodeTypeIds } from '@app/core/models';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { CURRENCY_LIST, DATE_FORMATS } from '@app/constants';
-import { FormService, UtilsService } from '@app/core/services';
+import { FormService, UtilsService, AccountService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { JournalEntrySourceType } from '../../../core/models/journalEntry.model';
 
 @UntilDestroy()
 @Component({
@@ -23,6 +24,8 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   ],
 })
 export class ManualBookingFormComponent implements OnInit {
+  readonly SOURCE_TYPE: JournalEntrySourceType.MANUAL_BOOKING;
+
   minDate: Date;
 
   maxDate: Date;
@@ -46,11 +49,11 @@ export class ManualBookingFormComponent implements OnInit {
 
   @Input() accounts: Account[] = [];
 
-  @Input() taxAccounts: Account[];
-
   @Input() isLoading = false;
 
   @Input() isRefObjectTypePerson: boolean;
+
+  @Input() selectedRefObjectType: NodeTypeIds = null;
 
   @Input() costCenters1: CostCenter[] = [];
 
@@ -59,7 +62,7 @@ export class ManualBookingFormComponent implements OnInit {
   @Input() set journalEntry(journalEntry: JournalEntry) {
     if (this.bookingFormGroup) {
       this.bookingFormGroup.reset();
-      this.formService.setDefaultBookingFormValues(this.bookingFormGroup);
+      this.formService.setDefaultBookingFormValues(this.bookingFormGroup.controls.accounting);
     }
     this.accounts = [...this.accounts]; // clear filtered accounts
     this.currentJournalEntry = journalEntry;
@@ -72,21 +75,20 @@ export class ManualBookingFormComponent implements OnInit {
   @Output() resetForm = new EventEmitter();
 
   constructor(
-    private fb: FormBuilder,
     private formService: FormService,
     private utilsService: UtilsService,
+    private accountService: AccountService,
   ) {}
 
   ngOnInit() {
     this.createInitialForm();
     this.bookingFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe((value) => {
-      const { netto, taxBookingAccountId, ustAmount } = value;
-      const account =
-        this.taxAccounts && this.taxAccounts.find((taxAccount) => taxAccount.id === taxBookingAccountId);
+      const { netto, taxBookingAccountId, ust } = value;
+      const taxAccountGroup = this.accountService.getTaxAccountGroupById(taxBookingAccountId);
       if (netto) {
         this.summ = {
           netto,
-          ust: ustAmount || netto * (account ? account.value : 0),
+          ust: ust || netto * (taxAccountGroup ? taxAccountGroup.value : 0),
         };
       }
       this.makeCurrentJournalEntry();
@@ -102,15 +104,15 @@ export class ManualBookingFormComponent implements OnInit {
   }
 
   private createInitialForm() {
-    this.bookingFormGroup = this.formService.getBlankBookingForm();
-    this.formService.setDefaultBookingFormValues(this.bookingFormGroup);
+    this.bookingFormGroup = this.formService.getBlankDetailsForm(this.SOURCE_TYPE, true);
+    this.formService.setDefaultBookingFormValues(this.bookingFormGroup.controls.accounting);
   }
 
   onResetForm() {
     if (this.bookingFormGroup) {
       this.bookingFormGroup.reset();
       this.bookingFormGroup.clearValidators();
-      this.formService.setDefaultBookingFormValues(this.bookingFormGroup);
+      this.formService.setDefaultBookingFormValues(this.bookingFormGroup.controls.accounting);
       this.summ = { netto: 0, ust: 0 };
     }
     this.resetForm.emit();
@@ -128,15 +130,15 @@ export class ManualBookingFormComponent implements OnInit {
   }
 
   changeTaxRate(taxBookingAccountId) {
-    this.formService.changeManualBookingTaxRate(taxBookingAccountId, this.taxAccounts, this.bookingFormGroup);
+    this.formService.changeBookingTaxRate(taxBookingAccountId, this.bookingFormGroup);
   }
 
   changeNetto(netto) {
-    this.formService.changeManualBookingNetto(netto, this.taxAccounts, this.bookingFormGroup);
+    this.formService.changeBookingNetto(netto, this.bookingFormGroup);
   }
 
   checkUstAmountState(taxBookingAccountId) {
-    this.formService.checkManualBookingUstAmountState(taxBookingAccountId, this.bookingFormGroup);
+    this.formService.checkBookingUstAmountState(taxBookingAccountId, this.bookingFormGroup);
   }
 
   handleJournalEntryChange(journalEntry: JournalEntry) {
@@ -147,7 +149,9 @@ export class ManualBookingFormComponent implements OnInit {
   @Debounce(5)
   private makeCurrentJournalEntry() {
     if (!this.ignoreJournalEntryOnce) {
-      this.currentJournalEntry = this.formService.getJournalEntry(this.bookingFormGroup, this.summ.ust);
+      this.currentJournalEntry = this.formService
+        .getAccountingData(this.bookingFormGroup.value, this.SOURCE_TYPE)
+        .pop();
     }
     // telling submit handler to use newly created journal entry instead of stored one
     this.useStoredJournalEntry = false;
@@ -163,12 +167,13 @@ export class ManualBookingFormComponent implements OnInit {
     this.onResetForm();
   }
 
-  setJournalEntry(journalEntry) {
+  setJournalEntry(journalEntry: JournalEntry) {
     if (!this.bookingFormGroup || !journalEntry) {
       return;
     }
-    const newJournalEntry = this.formService.setJournalEntry(journalEntry, this.taxAccounts);
+    const newJournalEntry = this.formService.setJournalEntry(journalEntry);
     this.bookingFormGroup.patchValue(newJournalEntry);
+    this.bookingFormGroup.controls.accounting.patchValue(newJournalEntry);
     this.minDate = this.utilsService.dateStringToObject(journalEntry.serviceDateStart);
     this.maxDate = this.utilsService.dateStringToObject(journalEntry.serviceDateEnd);
   }

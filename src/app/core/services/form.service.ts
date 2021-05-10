@@ -10,17 +10,38 @@ import {
   LineItemList,
 } from '@app/core/models';
 import { TaxAccountsNumbers } from '@app/constants';
+import { AccountService } from './accounts.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class FormService {
-  constructor(private fb: FormBuilder, private utils: UtilsService) {}
+  constructor(private fb: FormBuilder, private utils: UtilsService, private accountService: AccountService) {}
 
-  getPaymentPosition(schedulerMode?: boolean) {
-    return this.fb.group({
+  getPaymentPosition(sourceType: JournalEntrySourceType) {
+    return this.fb.group(this.getPaymentPositionData(sourceType));
+  }
+
+  private getPaymentPositionData(sourceType: JournalEntrySourceType) {
+    const isScheduled = sourceType === JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
+
+    return {
       id: [null],
-      konto: [null, Validators.required],
+      konto: [
+        null,
+        sourceType === JournalEntrySourceType.UPV
+          ? this.utils.getConditionalRequiredValidator('gegenKonto')
+          : Validators.required,
+      ],
+      gegenKonto: [
+        null,
+        // eslint-disable-next-line
+        sourceType === JournalEntrySourceType.MANUAL_BOOKING
+          ? Validators.required
+          : sourceType === JournalEntrySourceType.UPV
+          ? this.utils.getConditionalRequiredValidator('konto')
+          : null,
+      ],
       netto: [null, [Validators.required, Validators.min(0.1)]],
       taxBookingAccountId: [null],
       costCenter1Id: [null],
@@ -30,33 +51,35 @@ export class FormService {
       bookingNote1: [null],
       bookingNote2: [null],
       preliminaryVatReturnDate: this.fb.group({
-        year: [null, schedulerMode ? null : Validators.required],
-        month: [null, schedulerMode ? null : Validators.required],
+        year: [null, isScheduled ? null : Validators.required],
+        month: [null, isScheduled ? null : Validators.required],
       }),
-      serviceDateStart: [null, schedulerMode ? null : Validators.required],
+      serviceDateStart: [null, isScheduled ? null : Validators.required],
       serviceDateEnd: [null],
       isAdvanced: [false], // added for handling 'advanced' position fields
       status: [null],
-    });
+    };
   }
 
-  getBlankDetailsForm(schedulerMode?: boolean) {
-    // TODO: check if we need commented fields here
-    return this.fb.group({
-      // invoiceNumber: [null],
-      accounting: this.fb.group({
-        // dueDate: [null],
-        documentDate: [null],
-        preliminaryVatReturnDate: this.fb.group({
-          year: [null],
-          month: [null],
-        }),
-        // serviceDateStart: [null],
-        // serviceDateEnd: [null],
-        currency: ['EUR'],
+  getBlankDetailsForm(sourceType: JournalEntrySourceType, flatMode = false) {
+    const accounting = this.fb.group({
+      documentDate: [null],
+      preliminaryVatReturnDate: this.fb.group({
+        year: [null],
+        month: [null],
       }),
-      positions: this.fb.array([this.getPaymentPosition(schedulerMode)]),
+      currency: ['EUR'],
     });
+    return flatMode
+      ? this.fb.group({
+          ...this.getPaymentPositionData(sourceType),
+          accounting,
+          positions: null,
+        })
+      : this.fb.group({
+          accounting,
+          positions: this.fb.array([this.getPaymentPosition(sourceType)]),
+        });
   }
 
   private prePopulatePosition({ amount, amountExVat, title, vatAmount }: LineItemList) {
@@ -90,8 +113,7 @@ export class FormService {
     );
 
     const positions = flattedArray.map((lineItemList) => this.prePopulatePosition(lineItemList));
-
-    const form = this.getBlankDetailsForm();
+    const form = this.getBlankDetailsForm(JournalEntrySourceType.UPV);
     const linesFormArray = form.get('positions') as FormArray;
     linesFormArray.patchValue(positions);
 
@@ -171,29 +193,6 @@ export class FormService {
     });
   }
 
-  getBlankBookingForm() {
-    return this.fb.group({
-      id: [null],
-      documentDate: [null, Validators.required],
-      konto: [null, Validators.required],
-      gegenKonto: [null, Validators.required],
-      netto: [null, [Validators.required, Validators.min(0.1)]],
-      serviceDateStart: [null, Validators.required],
-      serviceDateEnd: [null],
-      bookingNote1: [null],
-      bookingNote2: [null],
-      currency: [null],
-      taxBookingAccountId: [null],
-      ustAmount: [{ value: null, disabled: true }],
-      costCenter1Id: [null],
-      costCenter2Id: [null],
-      preliminaryVatReturnDate: this.fb.group({
-        year: [null, Validators.required],
-        month: [null, Validators.required],
-      }),
-    });
-  }
-
   get bankConnectionFormItem() {
     return this.fb.group({
       iban: [null],
@@ -201,37 +200,23 @@ export class FormService {
     });
   }
 
-  setAccountingData(journalEntries, detailsFormGroup: FormGroup, schedulerMode?: boolean) {
+  setAccountingData(
+    journalEntries: JournalEntry[],
+    detailsFormGroup: FormGroup,
+    sourceType: JournalEntrySourceType,
+  ) {
     const linesFormArray = detailsFormGroup.get('positions') as FormArray;
 
     linesFormArray.controls = [];
 
     if (!(journalEntries && journalEntries.length)) {
-      linesFormArray.push(this.getPaymentPosition(schedulerMode));
+      linesFormArray.push(this.getPaymentPosition(sourceType));
       return;
     }
 
     journalEntries.forEach((item, i) => {
-      linesFormArray.push(this.getPaymentPosition(schedulerMode));
-      const debitPositions = item.debitPositions || [{}];
-      const creditPositions = item.creditPositions || [{}];
-      const target = {
-        id: item.id,
-        konto: debitPositions[0].bookingAccountId,
-        netto: debitPositions[0].amount,
-        betrag: creditPositions[0].amount,
-        costCenter1Id: item.costCenter1Id,
-        costCenter2Id: item.costCenter2Id,
-        preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(item.preliminaryVatReturnDate),
-        taxBookingAccountId: debitPositions[1] && debitPositions[1].bookingAccountId,
-        ust: debitPositions[1] && debitPositions[1].amount,
-        currency: item.currency,
-        bookingNote1: creditPositions[0].bookingNote1,
-        bookingNote2: creditPositions[0].bookingNote2,
-        serviceDateStart: item.serviceDateStart,
-        serviceDateEnd: item.serviceDateEnd,
-        status: item.status,
-      };
+      linesFormArray.push(this.getPaymentPosition(sourceType));
+      const target = this.setJournalEntry(item);
       linesFormArray.at(i).patchValue(this.utils.removeEmptyFieldsFromObject(target));
 
       this.checkJournalEntryStatus(linesFormArray, item, i);
@@ -239,60 +224,129 @@ export class FormService {
     });
   }
 
-  getAccountingData(form, partner = null, sourceType: JournalEntrySourceType = null) {
-    const { positions } = form;
-    if (!positions) {
-      return [];
-    }
+  getAccountingData(form, sourceType: JournalEntrySourceType, partner = null, isReversed = false) {
+    const positions = form.positions || [form];
     const { documentDate, currency } = form.accounting;
     const journalEntries: JournalEntry[] = [];
 
     positions.forEach((item) => {
+      const {
+        id,
+        netto,
+        taxBookingAccountId,
+        konto,
+        ust = 0,
+        gegenKonto,
+        costCenter1Id,
+        costCenter2Id,
+        serviceDateStart,
+        serviceDateEnd,
+        bookingNote1,
+        bookingNote2,
+        accounting,
+        status,
+      } = item;
+
+      const baseObject = {
+        bookingNote1,
+        bookingNote2,
+      };
+
+      const creditBookingAccountId = isReversed ? gegenKonto : partner?.bookingAccountId ?? gegenKonto;
+      const debitBookingAccountId = isReversed ? partner?.bookingAccountId ?? konto : konto;
+
       const creditPositions = [
         {
-          amount: item.betrag,
-          bookingAccountId: partner && partner.bookingAccountId,
-          bookingNote1: item.bookingNote1,
-          bookingNote2: item.bookingNote2,
+          ...baseObject,
+          amount: netto ? +netto.toFixed(2) : null,
+          bookingAccountId: creditBookingAccountId,
         },
       ] as Position[];
 
       const debitPositions = [
         {
-          amount: item.netto ? +item.netto.toFixed(2) : null,
-          bookingAccountId: item.konto,
-          bookingNote1: item.bookingNote1,
-          bookingNote2: item.bookingNote2,
+          ...baseObject,
+          amount: netto ? +netto.toFixed(2) : null,
+          bookingAccountId: debitBookingAccountId,
         },
       ] as Position[];
 
-      if (item.taxBookingAccountId) {
-        debitPositions.push({
-          amount: item.ust && +item.ust.toFixed(2),
-          bookingAccountId: item.taxBookingAccountId,
-        });
+      // we patching amount if there is some ust
+      if (!this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId) && ust) {
+        const target = isReversed ? debitPositions : creditPositions;
+        target[0] = {
+          ...target[0],
+          amount: +(target[0].amount + ust).toFixed(2),
+        };
       }
+
+      if (taxBookingAccountId) {
+        const positionsDescriptor = this.accountService.getTaxAccountPositionsByGroupId(taxBookingAccountId);
+        if (positionsDescriptor) {
+          if (positionsDescriptor.creditAccountNumber) {
+            (isReversed ? debitPositions : creditPositions).push({
+              ...baseObject,
+              bookingAccountId: positionsDescriptor.creditAccountNumber,
+              amount: +ust.toFixed(2),
+            } as Position);
+          }
+          if (positionsDescriptor.debitAccountNumber) {
+            (isReversed ? creditPositions : debitPositions).push({
+              ...baseObject,
+              bookingAccountId: positionsDescriptor.debitAccountNumber,
+              amount: +ust.toFixed(2),
+            } as Position);
+          }
+        }
+      }
+
+      const preliminaryVatReturnDate =
+        sourceType === JournalEntrySourceType.UPV
+          ? item.preliminaryVatReturnDate
+          : accounting.preliminaryVatReturnDate;
 
       journalEntries.push({
         sourceType,
         documentDate: this.formatDate(documentDate),
-        serviceDateStart: this.formatDate(item.serviceDateStart),
-        serviceDateEnd: this.formatDate(item.serviceDateEnd),
-        preliminaryVatReturnDate: this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate),
-        costCenter1Id: item.costCenter1Id,
-        costCenter2Id: item.costCenter2Id,
+        serviceDateStart: this.formatDate(serviceDateStart),
+        serviceDateEnd: this.formatDate(serviceDateEnd),
+        preliminaryVatReturnDate: this.getPreliminaryVatReturnDate(preliminaryVatReturnDate),
+        costCenter1Id,
+        costCenter2Id,
         debitPositions,
         creditPositions,
         currency,
-        id: item.id,
-        status: item.status,
-      });
+        id,
+        status,
+      } as JournalEntry);
     });
 
     return journalEntries;
   }
 
-  setJournalEntry(entry, taxAccounts) {
+  private getTaxBookingAccountIndex(positions: Position[]): number {
+    return positions.findIndex((position) =>
+      this.accountService.isIdBelongToTaxAccount(position.bookingAccountId),
+    );
+  }
+
+  private getTaxBookingAccountGroupIdByJournalEntry(entry: JournalEntry): string | number {
+    const { creditPositions, debitPositions } = entry;
+
+    const debitIndex = this.getTaxBookingAccountIndex(debitPositions);
+    const creditIndex = this.getTaxBookingAccountIndex(creditPositions);
+    const taxAccountIndex = debitIndex > -1 ? debitIndex : creditIndex;
+
+    if (taxAccountIndex > -1) {
+      return this.accountService.getTaxAccountGroupIdByPositionAccountIds(
+        debitPositions[taxAccountIndex]?.bookingAccountId,
+        creditPositions[taxAccountIndex]?.bookingAccountId,
+      );
+    }
+    return null;
+  }
+
+  setJournalEntry(entry: JournalEntry) {
     const {
       id,
       currency,
@@ -304,31 +358,21 @@ export class FormService {
       costCenter2Id,
       creditPositions,
       debitPositions,
+      status,
     } = entry;
 
-    let taxBookingAccountId;
-    let netto;
-    let konto;
-    let gegenKonto;
-    let ustAmount;
-
+    let target = null;
     // allowing tax position to be at any place inside the debitPositions array
-    const taxAccountIndex =
-      taxAccounts &&
-      debitPositions.findIndex((position) =>
-        taxAccounts.some((account) => account.id === position.bookingAccountId),
-      );
-
-    if (taxAccountIndex > -1) {
-      netto = debitPositions[0].amount;
-      konto = debitPositions[0].bookingAccountId;
-      gegenKonto = creditPositions[0].bookingAccountId;
-      taxBookingAccountId = debitPositions[taxAccountIndex].bookingAccountId;
-      ustAmount = debitPositions[taxAccountIndex].amount;
-    } else {
-      netto = creditPositions[0].amount;
-      konto = debitPositions[0].bookingAccountId;
-      gegenKonto = creditPositions[0].bookingAccountId;
+    const debitTaxAccountIndex = debitPositions.findIndex((position) =>
+      this.accountService.isIdBelongToTaxAccount(position.bookingAccountId),
+    );
+    const creditTaxAccountIndex = creditPositions.findIndex((position) =>
+      this.accountService.isIdBelongToTaxAccount(position.bookingAccountId),
+    );
+    if (debitTaxAccountIndex > -1) {
+      target = debitPositions[debitTaxAccountIndex];
+    } else if (creditTaxAccountIndex > -1) {
+      target = creditPositions[creditTaxAccountIndex];
     }
 
     return {
@@ -342,77 +386,17 @@ export class FormService {
       costCenter2Id,
       bookingNote1: creditPositions[0].bookingNote1,
       bookingNote2: creditPositions[0].bookingNote2,
-      netto,
-      konto,
-      gegenKonto,
-      taxBookingAccountId,
-      ustAmount,
+      netto: Math.min(debitPositions[0].amount, creditPositions[0].amount),
+      konto: debitPositions[0].bookingAccountId,
+      gegenKonto: creditPositions[0].bookingAccountId,
+      taxBookingAccountId: this.getTaxBookingAccountGroupIdByJournalEntry(entry),
+      ust: target?.amount ?? null,
+      betrag: (debitTaxAccountIndex > -1 ? debitPositions : creditPositions).reduce(
+        (acc, position) => acc + position.amount,
+        0,
+      ),
+      status,
     };
-  }
-
-  getJournalEntry(form: FormGroup, ust: number) {
-    if (!form.valid) {
-      return;
-    }
-
-    const {
-      id,
-      netto,
-      taxBookingAccountId,
-      konto,
-      gegenKonto,
-      costCenter1Id,
-      costCenter2Id,
-      serviceDateStart,
-      serviceDateEnd,
-      documentDate,
-      currency,
-      bookingNote1,
-      bookingNote2,
-      preliminaryVatReturnDate,
-    } = form.getRawValue();
-
-    const debitPositions: Position[] = [];
-    const creditPositions: Position[] = [];
-
-    const baseObject = {
-      bookingNote1,
-      bookingNote2,
-    };
-
-    debitPositions.push({
-      ...baseObject,
-      bookingAccountId: konto,
-      amount: netto,
-    } as Position);
-    creditPositions.push({
-      ...baseObject,
-      bookingAccountId: gegenKonto,
-      amount: taxBookingAccountId ? +(netto + ust).toFixed(2) : netto,
-    } as Position);
-
-    if (taxBookingAccountId) {
-      debitPositions.push({
-        ...baseObject,
-        bookingAccountId: taxBookingAccountId,
-        amount: +ust.toFixed(2),
-      } as Position);
-    }
-
-    // eslint-disable-next-line consistent-return
-    return {
-      id,
-      documentDate: this.formatDate(documentDate),
-      serviceDateStart: this.formatDate(serviceDateStart),
-      serviceDateEnd: this.formatDate(serviceDateEnd),
-      preliminaryVatReturnDate: this.getPreliminaryVatReturnDate(preliminaryVatReturnDate),
-      costCenter1Id,
-      costCenter2Id,
-      currency,
-      debitPositions,
-      creditPositions,
-      sourceType: JournalEntrySourceType.MANUAL_BOOKING,
-    } as JournalEntry;
   }
 
   setDefaultBookingFormValues(form) {
@@ -517,41 +501,35 @@ export class FormService {
     return partner;
   }
 
-  changeManualBookingTaxRate(taxBookingAccountId, taxAccounts, bookingFormGroup) {
-    const account =
-      taxAccounts &&
-      taxAccounts.length &&
-      taxAccounts.find((taxAccount) => taxAccount.id === taxBookingAccountId);
-    const taxRateValue = account && account.value;
+  changeBookingTaxRate(taxBookingAccountId, bookingFormGroup) {
+    const account = this.accountService.getTaxAccountGroupById(taxBookingAccountId);
+    const taxRateValue = account?.value;
     const netto = bookingFormGroup.get('netto').value;
     if (netto) {
-      const ustAmount = +(netto * (taxRateValue || 0)).toFixed(2);
-      bookingFormGroup.get('ustAmount').patchValue(ustAmount);
+      const ust = +(netto * (taxRateValue || 0)).toFixed(2);
+      bookingFormGroup.get('ust').patchValue(ust);
     }
   }
 
-  changeManualBookingNetto(netto: number, taxAccounts, bookingFormGroup: FormGroup) {
+  changeBookingNetto(netto: number, bookingFormGroup: FormGroup) {
     const taxBookingAccountId = bookingFormGroup.get('taxBookingAccountId').value;
-    const account =
-      taxAccounts &&
-      taxAccounts.length &&
-      taxAccounts.find((taxAccount) => taxAccount.id === taxBookingAccountId);
+    const account = this.accountService.getTaxAccountGroupById(taxBookingAccountId);
     const taxRateValue = account && account.value;
-    let ustAmount;
-    if (account && account.accountNumber !== 1400) {
-      ustAmount = +(netto * taxRateValue).toFixed(2);
+    let ust;
+    if (account && account.id !== 1400) {
+      ust = +(netto * taxRateValue).toFixed(2);
     } else {
-      ustAmount = bookingFormGroup.get('ustAmount').value;
+      ust = bookingFormGroup.get('ust').value;
     }
-    bookingFormGroup.get('ustAmount').patchValue(ustAmount);
+    bookingFormGroup.get('ust').patchValue(ust);
   }
 
-  checkManualBookingUstAmountState(taxBookingAccountId: number, bookingFormGroup: FormGroup) {
+  checkBookingUstAmountState(taxBookingAccountId: number, bookingFormGroup: FormGroup) {
     if (taxBookingAccountId) {
-      bookingFormGroup.controls.ustAmount.enable();
+      bookingFormGroup.controls.ust.enable();
     } else {
-      bookingFormGroup.controls.ustAmount.patchValue(null);
-      bookingFormGroup.controls.ustAmount.disable();
+      bookingFormGroup.controls.ust.patchValue(null);
+      bookingFormGroup.controls.ust.disable();
     }
   }
 

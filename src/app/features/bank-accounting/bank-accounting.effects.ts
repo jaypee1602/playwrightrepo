@@ -1,8 +1,11 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { switchMap, map, catchError, mergeMap, tap } from 'rxjs/operators';
+import { switchMap, map, catchError, mergeMap, tap, withLatestFrom } from 'rxjs/operators';
 import { ApiService, StoreService, UtilsService } from '@app/core/services';
 import { of } from 'rxjs';
+import { EntityActions, getBankAccountIds } from '@app/core/entities';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
 import * as actions from './bank-accounting.actions';
 
 // TODO: remove when actual payments would be available
@@ -120,11 +123,29 @@ export class BankAccountingEffects {
   createMatching$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.createMatching),
-      switchMap(({ informationUnitIds, transactionIds }) =>
-        this.apiService.createMatching({ informationUnitIds, transactionIds }),
+      switchMap(({ informationUnitIds, transactionIds, differenceAction }) =>
+        this.apiService.createMatching({ informationUnitIds, transactionIds, differenceAction }).pipe(
+          map(() => actions.createMatchingSuccess()),
+          catchError((error) => of(actions.createMatchingFail({ error }))),
+        ),
       ),
-      map(() => actions.createMatchingSuccess()),
-      catchError((error) => of(actions.createMatchingFail({ error }))),
+    ),
+  );
+
+  loadInfoUnitsAfterMatchingSuccess$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.createMatchingSuccess),
+      map(() => EntityActions.InfoUnitsActions.loadInfoUnits()),
+    ),
+  );
+
+  loadTransactionsAfterMatchingSuccess$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.createMatchingSuccess),
+      withLatestFrom(this.store.select(getBankAccountIds)),
+      map(([, bankAccountIds]) =>
+        EntityActions.TransactionsActions.TransactionsLoad({ bankAccountIds, page: 0, size: 20 }),
+      ),
     ),
   );
 
@@ -132,19 +153,23 @@ export class BankAccountingEffects {
     this.actions$.pipe(
       ofType(actions.createTransaction),
       switchMap(({ cashBookTransaction, cashBookId }) =>
-        this.apiService.createCashBookTransaction(cashBookTransaction, cashBookId),
+        this.apiService.createCashBookTransaction(cashBookTransaction, cashBookId).pipe(
+          map((cashBookTransactions) => actions.createTransactionSuccess({ cashBookTransactions })),
+          catchError((error) => of(actions.createTransactionFail({ error }))),
+        ),
       ),
-      map((cashBookTransactions) => actions.createTransactionSuccess({ cashBookTransactions })),
-      catchError((error) => of(actions.createTransactionFail({ error }))),
     ),
   );
 
   loadCashBookTransactions$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.loadCashBookTransactions),
-      switchMap(({ cashBookId }) => this.apiService.getCashBookTransactions(cashBookId)),
-      map((cashBookTransactions) => actions.loadCashBookTransactionsSuccess({ cashBookTransactions })),
-      catchError((error) => of(actions.loadCashBookTransactionsFail({ error }))),
+      switchMap(({ cashBookId }) =>
+        this.apiService.getCashBookTransactions(cashBookId).pipe(
+          map((cashBookTransactions) => actions.loadCashBookTransactionsSuccess({ cashBookTransactions })),
+          catchError((error) => of(actions.loadCashBookTransactionsFail({ error }))),
+        ),
+      ),
     ),
   );
 
@@ -203,6 +228,7 @@ export class BankAccountingEffects {
   );
 
   constructor(
+    private store: Store<State>,
     private actions$: Actions,
     private apiService: ApiService,
     private utilsService: UtilsService,

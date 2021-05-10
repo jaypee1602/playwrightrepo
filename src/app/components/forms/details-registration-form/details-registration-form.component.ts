@@ -1,11 +1,13 @@
+import { distinctUntilChanged } from 'rxjs/operators';
 import { Component, EventEmitter, Input, Output, ElementRef } from '@angular/core';
 import { FormArray, FormGroup } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { Account, CostCenter, JournalEntryAccounting } from '@app/core/models';
 import { DATE_FORMATS } from '@app/constants';
-import { FormService, RefObjectService } from '@app/core/services';
+import { FormService, RefObjectService, AccountService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { JournalEntrySourceType } from '../../../core/models/journalEntry.model';
 
 @UntilDestroy()
 @Component({
@@ -64,10 +66,18 @@ export class DetailsRegistrationFormComponent {
           { netto: 0, ust: 0 },
         );
       });
+      const positionsArray = this.formPositions.getRawValue();
+      positionsArray.forEach((item, i) => {
+        this.addPositionValidationHandlers(this.formPositions.at(i));
+      });
     }
   }
 
   @Input() costCenters1: CostCenter[] = [];
+
+  @Input() accountFormName: 'gegenKonto' | 'konto' = 'konto';
+
+  @Input() isApplicableForReverseCharge = false;
 
   @Input() costCenters2: CostCenter[] = [];
 
@@ -125,9 +135,9 @@ export class DetailsRegistrationFormComponent {
     }
   }
 
-  @Input() taxAccounts: Account[];
-
   @Input() isLoading: boolean;
+
+  @Input() sourceType: JournalEntrySourceType;
 
   @Input() singleLine: boolean;
 
@@ -152,6 +162,7 @@ export class DetailsRegistrationFormComponent {
     private el: ElementRef,
     private formService: FormService,
     private refObjectService: RefObjectService,
+    private accountService: AccountService,
   ) {}
 
   get formPositions() {
@@ -171,7 +182,9 @@ export class DetailsRegistrationFormComponent {
   }
 
   get position() {
-    return this.formService.getPaymentPosition();
+    const position = this.formService.getPaymentPosition(this.sourceType);
+    this.addPositionValidationHandlers(position);
+    return position;
   }
 
   // TODO: refactor disabling for ust amount for first position
@@ -202,15 +215,29 @@ export class DetailsRegistrationFormComponent {
     this.setValue('betrag', betrag, index);
   }
 
+  addPositionValidationHandlers(formGroup) {
+    // notifying conditional validator that the dependent field was changed
+    formGroup
+      .get('konto')
+      .valueChanges.pipe(untilDestroyed(this), distinctUntilChanged())
+      .subscribe(() => {
+        formGroup.get('gegenKonto').updateValueAndValidity();
+      });
+    formGroup
+      .get('gegenKonto')
+      .valueChanges.pipe(untilDestroyed(this), distinctUntilChanged())
+      .subscribe(() => {
+        formGroup.get('konto').updateValueAndValidity();
+      });
+  }
+
   changeNetto(netto, index) {
     const taxAccountId = this.formPositions.at(index).get('taxBookingAccountId').value;
-    const account =
-      taxAccountId &&
-      this.taxAccounts &&
-      this.taxAccounts.find((taxAccount) => taxAccount.id === taxAccountId);
-    const taxRateValue = account && account.value;
+    const account = this.accountService.getTaxAccountGroupById(taxAccountId);
+    const taxRateValue = account?.value;
     let ust;
-    if (account && account.accountNumber !== 1400) {
+
+    if (account && account.id !== 1400) {
       ust = +(netto * taxRateValue).toFixed(2);
       this.setValue('ust', ust, index);
     } else {
@@ -221,11 +248,8 @@ export class DetailsRegistrationFormComponent {
   }
 
   changeTaxRate(taxAccountId, index) {
-    const account =
-      taxAccountId &&
-      this.taxAccounts &&
-      this.taxAccounts.find((taxAccount) => taxAccount.id === taxAccountId);
-    const taxRateValue = account && account.value;
+    const account = this.accountService.getTaxAccountGroupById(taxAccountId);
+    const taxRateValue = account?.value;
     const netto = this.formPositions.at(index).get('netto').value;
     if (netto) {
       const ust = +(netto * (taxRateValue || 0)).toFixed(2);
@@ -249,7 +273,7 @@ export class DetailsRegistrationFormComponent {
 
   handleUstState(account, index) {
     const ustControl = this.formPositions.at(index).get('ust');
-    if (account && account.accountNumber) {
+    if (account) {
       ustControl.enable();
     } else {
       ustControl.disable();

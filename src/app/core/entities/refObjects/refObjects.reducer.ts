@@ -1,7 +1,7 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter, Dictionary } from '@ngrx/entity';
 import { Account, RefObject, TotalsDescriptor, AccountTotalsDescriptor } from '@app/core/models';
-import { TaxAccountsNumbers } from '@app/constants';
+import { TAX_ACCOUNT_IDS } from '@app/constants';
 import { RefObjActions } from './refObjects.actions';
 
 export interface RefObjectsState extends EntityState<RefObject> {
@@ -33,29 +33,21 @@ export const initialState: RefObjectsState = adapter.getInitialState({
   accountCategories: {},
   guvAccountTotals: {},
   commonAccounts: [],
-  taxAccounts: [],
+  taxAccounts: null,
 });
 
-function setTaxAccounting(accounts) {
-  const taxAccount = accounts.find((item) => item.accountNumber === TaxAccountsNumbers.eigene);
-  const taxAccount19 = accounts.find((item) => item.accountNumber === TaxAccountsNumbers['19%']);
-  const taxAccount7 = accounts.find((item) => item.accountNumber === TaxAccountsNumbers['7%']);
-  const taxAccounts = [{ ...taxAccount }, { ...taxAccount19 }, { ...taxAccount7 }];
-
-  // added value and label fields for handling tax accounts percents
-  return taxAccounts.map((account) => {
-    if (account.accountNumber === TaxAccountsNumbers.eigene) {
-      return { ...account, value: null, label: 'eigene' };
+const getAccounts = (accounts) => {
+  const commonAccounts = [];
+  const taxAccounts = [];
+  accounts.forEach((item) => {
+    if (TAX_ACCOUNT_IDS.includes(item.accountNumber)) {
+      taxAccounts.push(item);
+    } else {
+      commonAccounts.push(item);
     }
-    if (account.accountNumber === TaxAccountsNumbers['19%']) {
-      return { ...account, value: 0.19, label: '19%' };
-    }
-    if (account.accountNumber === TaxAccountsNumbers['7%']) {
-      return { ...account, value: 0.07, label: '7%' };
-    }
-    return account;
   });
-}
+  return { commonAccounts, taxAccounts };
+};
 
 const reducer = createReducer(
   initialState,
@@ -192,12 +184,15 @@ const reducer = createReducer(
   on(
     RefObjActions.loadCommonAccountsSuccess,
     RefObjActions.initLoadCommonAccountsSuccess,
-    (state, { accounts }) => ({
-      ...state,
-      commonAccounts: [...accounts],
-      taxAccounts: setTaxAccounting([...accounts]),
-      commonAccountsLoading: false,
-    }),
+    (state, { accounts }) => {
+      const { commonAccounts, taxAccounts } = getAccounts(accounts);
+      return {
+        ...state,
+        commonAccounts,
+        taxAccounts,
+        commonAccountsLoading: false,
+      };
+    },
   ),
 );
 

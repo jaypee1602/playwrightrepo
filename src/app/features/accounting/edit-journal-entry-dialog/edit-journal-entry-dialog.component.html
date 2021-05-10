@@ -7,7 +7,7 @@
       <div class="col-sm-12">
         <div class="row">
           <div class="col-sm-6">
-            <div class="row">
+            <div formGroupName="accounting" class="row">
               <div class="col-sm-5">
                 <mat-form-field class="full-width-field">
                   <mat-label translate>journalEntry.currencyShort</mat-label>
@@ -31,7 +31,7 @@
           </div>
           <div class="col-sm-6">
             <do-month-select
-              [formGroup]="bookingFormGroup.controls.preliminaryVatReturnDate">
+              [formGroup]="bookingFormGroup.controls.accounting?.controls.preliminaryVatReturnDate">
             </do-month-select>
           </div>
         </div>
@@ -114,22 +114,19 @@
             </do-number-input>
           </div>
           <div class="col-sm-4" *ngIf="!isRefObjectTypePerson">
-            <mat-form-field class="full-width-field">
-              <mat-label><span translate>journalEntry.vat</span> %</mat-label>
-              <mat-select formControlName="taxBookingAccountId" (selectionChange)="changeTaxRate($event.source.value)">
-                <mat-option [value]="null"><span translate>labels.none</span></mat-option>
-                <mat-option *ngFor="let tax of (dialogData?.taxAccounts$ | async)" [value]="tax.id">
-                  {{tax.label}}
-                </mat-option>
-              </mat-select>
-            </mat-form-field>
+            <do-tax-accounts-select
+              formControlName="taxBookingAccountId"
+              [label]="('journalEntry.vat' | translate) + '%'"
+              [refObjectType]="refObjectType"
+              (taxAccountChange)="changeTaxRate($event)">
+            </do-tax-accounts-select>
           </div>
           <div *ngIf="!isRefObjectTypePerson" class="col-sm-4">
             <do-number-input
               class="full-width-field no-wrap"
-              label="{{'journalEntry.ustAmount' | translate}}"
+              label="{{'journalEntry.ust' | translate}}"
               [decimal]="true"
-              formControlName="ustAmount">
+              formControlName="ust">
             </do-number-input>
           </div>
         </div>
@@ -170,13 +167,13 @@
             <span translate>journalEntry.netAmount</span>
           </div>
           <div class="col-sm-6">
-            {{summ.netto | customcurrency: bookingFormGroup.controls.currency.value}}
+            {{summ.netto | customcurrency: bookingFormGroup.controls.accounting?.controls.currency.value}}
           </div>
           <div class="col-sm-6">
             <span translate>journalEntry.vatAmount</span>
           </div>
           <div class="col-sm-6">
-            {{summ.ust | customcurrency: bookingFormGroup.controls.currency.value}}
+            {{summ.ust | customcurrency: bookingFormGroup.controls.accounting?.controls.currency.value}}
           </div>
         </div>
         <mat-divider *ngIf="bookingFormGroup.controls.taxBookingAccountId.value" class="divider"></mat-divider>
@@ -185,7 +182,7 @@
             <span translate>journalEntry.total</span>
           </div>
           <div class="col-sm-6">
-            {{(summ.netto + summ.ust) | customcurrency: bookingFormGroup.controls.currency.value}}
+            {{(summ.netto + summ.ust) | customcurrency: bookingFormGroup.controls.accounting?.controls.currency.value}}
           </div>
         </div>
       </div>

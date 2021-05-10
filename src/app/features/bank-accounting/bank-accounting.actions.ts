@@ -3,7 +3,7 @@ import { CashBookTransaction } from '@app/core/models';
 
 export const createMatching = createAction(
   '[Matching API] create matching',
-  props<{ informationUnitIds: number[]; transactionIds: number[] }>(),
+  props<{ informationUnitIds: number[]; transactionIds: number[]; differenceAction?: string }>(),
 );
 
 export const createMatchingSuccess = createAction('[Matching API] created matching successfully');

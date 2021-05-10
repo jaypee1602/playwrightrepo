@@ -3,10 +3,13 @@ import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
-import { Paging } from '@app/core/models';
-import { UtilsService } from '@app/core/services';
+import { Paging, Transaction } from '@app/core/models';
 import { Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+
+declare interface TransactionAugmented extends Transaction {
+  refObjectId$: number;
+}
 
 @UntilDestroy()
 @Component({
@@ -25,11 +28,17 @@ export class TransactionsGridComponent {
 
   pageEvent: PageEvent;
 
+  length: number;
+
   pageSize: number;
 
   pageIndex: number;
 
   pageSizeOptions: number[] = [5, 10, 20, 50, 100];
+
+  _refIdFromInfoUnits: number;
+
+  selectedRefObjectId: number;
 
   assignList = [
     {
@@ -64,8 +73,12 @@ export class TransactionsGridComponent {
 
   @Input() set paging(paging: Paging) {
     if (paging) {
-      this.setPagination(paging.currentPageNumber, paging.pageSize);
+      this.setPagination(paging.totalElements, paging.currentPageNumber, paging.pageSize);
     }
+  }
+
+  @Input() set refIdFromInfoUnits(refIdFromInfoUnits: number) {
+    this._refIdFromInfoUnits = refIdFromInfoUnits;
   }
 
   @Input() set isSelection(isSelection: boolean) {
@@ -85,8 +98,6 @@ export class TransactionsGridComponent {
 
   @Output() selectTransactions = new EventEmitter<any>();
 
-  constructor(private utilsService: UtilsService) {}
-
   initTable(transactions) {
     this.dataSource = new MatTableDataSource<any>(transactions);
     this.dataSource.sortingDataAccessor = (item, property) => {
@@ -96,10 +107,12 @@ export class TransactionsGridComponent {
       return item[property];
     };
     this.dataSource.sort = this.sort;
+    this.emitTransactions();
   }
 
-  setPagination(startIndex, pageSize) {
-    this.pageIndex = startIndex;
+  setPagination(length, pageIndex, pageSize) {
+    this.length = length;
+    this.pageIndex = pageIndex;
     this.pageSize = pageSize;
   }
 
@@ -113,18 +126,35 @@ export class TransactionsGridComponent {
     return event;
   }
 
-  toggle(row) {
-    this.selection.toggle(row);
-    this.emitTransactions();
+  toggle(transaction: TransactionAugmented) {
+    if (!this.selection.hasValue() && !this._refIdFromInfoUnits) {
+      this.selectedRefObjectId = transaction.refObjectId$;
+    }
+    if (!this.checkTransaction(transaction)) {
+      this.selection.toggle(transaction);
+      this.emitTransactions();
+    }
+    if (!this.selection.selected.length) {
+      this.selectedRefObjectId = null;
+    }
+  }
+
+  checkTransaction(transaction: TransactionAugmented) {
+    if (!this._isSelection) {
+      return null;
+    }
+    if (this.selection.hasValue()) {
+      return this.selectedRefObjectId ? transaction.refObjectId$ !== this.selectedRefObjectId : false;
+    }
+    if (this._refIdFromInfoUnits && !this.selection.hasValue()) {
+      return transaction.refObjectId$ !== this._refIdFromInfoUnits;
+    }
+    return false;
   }
 
   emitTransactions() {
-    const transactionsSelected = this.selection.selected;
-    const transactionsFiltered = this.dataSource.filteredData;
-    const transactionIds = this.utilsService
-      .filterArrayByArray(transactionsSelected, transactionsFiltered)
-      .map((item) => item.id);
-    this.selectTransactions.emit(transactionIds);
+    const selectedTransactions = this.selection.selected;
+    this.selectTransactions.emit(selectedTransactions);
   }
 
   /** Whether the number of selected elements matches the total number of rows. */
@@ -135,19 +165,6 @@ export class TransactionsGridComponent {
     const numSelected = this.selection.selected.length;
     const numRows = this.dataSource.data.length;
     return numSelected === numRows;
-  }
-
-  /** Selects all rows if they are not all selected; otherwise clear selection. */
-  masterToggle() {
-    if (!this.dataSource) {
-      return;
-    }
-    if (this.isAllSelected()) {
-      this.selection.clear();
-    } else {
-      this.dataSource.data.forEach((row) => this.selection.select(row));
-    }
-    this.emitTransactions();
   }
 
   /** The label for the checkbox on the passed row */

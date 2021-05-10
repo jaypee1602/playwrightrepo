@@ -4,11 +4,18 @@ import { NumberInputModule } from '@app/components/number-input/number-input.mod
 import { MonthSelectModule } from '@app/components/month-select/month-select.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { AccountService } from '@app/core/services';
+import { TaxAccountsSelectModule } from '@app/components/tax-accounts-select/tax-accounts-select.module';
 import { EditJournalEntryDialogComponent } from './edit-journal-entry-dialog.component';
 
 @NgModule({
   declarations: [EditJournalEntryDialogComponent],
-  imports: [NumberInputModule, CostCentersSelectModule, MonthSelectModule, SharedModule],
+  imports: [
+    NumberInputModule,
+    CostCentersSelectModule,
+    MonthSelectModule,
+    TaxAccountsSelectModule,
+    SharedModule,
+  ],
   entryComponents: [EditJournalEntryDialogComponent],
   exports: [EditJournalEntryDialogComponent],
   providers: [AccountService],

@@ -3,7 +3,6 @@ import {
   Accounting,
   PaymentSchedule,
   PaymentExecuted,
-  TxInfoUnitMatchings,
   PaymentAccountType,
   LineItem,
 } from '@app/core/models';
@@ -28,7 +27,7 @@ export interface InformationUnit {
   invoiceNumber: string;
   partnerId: number;
   lineItems?: LineItem[];
-  txInfoUnitMatchings: TxInfoUnitMatchings[];
+  matchings?: Matchings[];
   paymentAccountId: number;
   paymentAccountType?: PaymentAccountType;
   statusChanges: StatusChanges[];
@@ -57,6 +56,15 @@ export interface StatusChanges {
   executingUserId: number;
   informationUnitId: number;
 }
+export interface Matchings {
+  informationUnitIds?: number[];
+  transactionIds?: number[];
+  differenceAction?: string;
+  id?: number;
+  uuid?: string;
+  created?: string;
+  updated?: string;
+}
 
 export enum InfoUnitMatchingStatus {
   'TO_BE_MATCHED' = 650,
@@ -67,7 +75,9 @@ export enum InfoUnitMatchingStatus {
 export enum InfoUnitStatus {
   'CREATED' = 0,
   'UPLOADED' = 50,
+  'UPLOADED_OCR' = 80,
   'PRE_ASCERTAINED' = 100,
+  'PRE_ASCERTAINED_OCR' = 110,
   'PRE_ASCERTAINED_HAS_PARTNER' = 150,
   'ASCERTAINED' = 200,
   'ASCERTAINMENT_VALIDATED' = 300,
@@ -108,7 +118,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
       paused: false,
       invoiceNumber: null,
       partnerId: null,
-      txInfoUnitMatchings: [],
+      matchings: [],
       paymentAccountId: null,
       paymentAccountType: null,
       statusChanges: [
@@ -158,7 +168,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
       paused: false,
       invoiceNumber: null,
       partnerId: null,
-      txInfoUnitMatchings: [],
+      matchings: [],
       paymentAccountId: null,
       paymentAccountType: null,
       statusChanges: [
@@ -212,7 +222,7 @@ export function generateMockInfoUnit(): InformationUnit {
     paused: false,
     invoiceNumber: null,
     partnerId: null,
-    txInfoUnitMatchings: [],
+    matchings: [],
     paymentAccountId: null,
     paymentAccountType: null,
     statusChanges: [

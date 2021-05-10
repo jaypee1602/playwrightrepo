@@ -1,5 +1,8 @@
 <do-details-registration-form
   class="grid-sm"
+  [accountFormName]="accountFormName"
+  [sourceType]="journalEntrySourceType"
+  [isApplicableForReverseCharge]="isApplicableForReverseCharge"
   [selectedRefObjectId]="selectedRefObjectId"
   [singleLine]="true"
   [formGroup]="entryFormGroup"
@@ -9,6 +12,5 @@
   [costCenters2]="costCenters2"
   (deleteJournalEntry)="onDeleteJournalEntry($event)"
   [accounts]="accounts"
-  [taxAccounts]="taxAccounts"
   [isLoading]="!accounts">
 </do-details-registration-form>

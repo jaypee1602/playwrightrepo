@@ -19,7 +19,7 @@ import {
   loadCashBookTransactionsFail,
 } from './bank-accounting.actions';
 
-describe('RefObjEffects', () => {
+describe('BankAccountingEffects', () => {
   let apiService: ApiService;
   let actions$: Observable<any>;
   let effects: BankAccountingEffects;
@@ -86,7 +86,7 @@ describe('RefObjEffects', () => {
 
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--(b|)', { b: outcome });
+      const expected = cold('--b', { b: outcome });
       apiService.createMatching = jest.fn(() => response);
 
       expect(effects.createMatching$).toBeObservable(expected);
@@ -114,7 +114,7 @@ describe('RefObjEffects', () => {
 
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--(b|)', { b: outcome });
+      const expected = cold('--b', { b: outcome });
       apiService.createCashBookTransaction = jest.fn(() => response);
 
       expect(effects.createTransaction$).toBeObservable(expected);
@@ -142,7 +142,7 @@ describe('RefObjEffects', () => {
 
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);
-      const expected = cold('--(b|)', { b: outcome });
+      const expected = cold('--b', { b: outcome });
       apiService.getCashBookTransactions = jest.fn(() => response);
 
       expect(effects.loadCashBookTransactions$).toBeObservable(expected);

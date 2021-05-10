@@ -1,26 +1,27 @@
-<div class="filter d-flex">
-  <div class="filter-select-holder">
-    <span translate>labels.filterBy</span>
-    <do-payment-method-select-container
-      class="inline-select select-margin"
-      [selectedValue]="selectedPaymentValue"
-      (selectPaymentAccount)="onSelectPaymentAccount($event)">
-    </do-payment-method-select-container>
-    <span translate>labels.or</span>
-    <do-ref-object-select-container
-      class="inline-select select-margin"
-      (selectRefObject)="onSelectRefObject($event)"
-      [isEmptyValue]="true"
-      [selectedId]="selectedRefObjectId">
-    </do-ref-object-select-container>
-  </div>
-</div>
 <ng-container *ngIf="bankAccountIds.length">
+  <div class="filter d-flex">
+    <div class="filter-select-holder">
+      <span translate>labels.filterBy</span>
+      <do-payment-method-select-container
+        class="inline-select select-margin"
+        [selectedValue]="selectedPaymentValue"
+        (selectPaymentAccount)="onSelectPaymentAccount($event)">
+      </do-payment-method-select-container>
+      <span translate>labels.or</span>
+      <do-ref-object-select-container
+        class="inline-select select-margin"
+        (selectRefObject)="onSelectRefObject($event)"
+        [isEmptyValue]="true"
+        [selectedId]="selectedRefObjectId">
+      </do-ref-object-select-container>
+    </div>
+  </div>
   <div class="grid-holder">
     <do-transactions-grid
       class="table-component"
       *ngIf="!(isLoading$ | async)"
-      [transactions]="transactions$ | async"
+      [refIdFromInfoUnits]="refIdFromInfoUnits"
+      [transactions]="transactions"
       [isSelection]="isSelection"
       [paging]="paging$ | async"
       [clearSelection]="clearSelection"
@@ -33,5 +34,4 @@
 <div *ngIf="!bankAccountIds.length && !(isLoading$ | async)">
   <span translate>views.transactions.goTo&ensp;</span>
   <a routerLink="/settings/payment-methods" class="link"><span translate>views.transactions.paymentMethodsPage</span></a>
-  <span translate>&ensp;views.transactions.toImportBank</span>
 </div>

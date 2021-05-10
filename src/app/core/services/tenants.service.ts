@@ -19,16 +19,13 @@ export class TenantsService {
     }
 
     const decoded: any = jwt_decode(token);
-    const { workspace_permissions } = decoded; // eslint-disable-line
+    const { workspace_permissions = [] } = decoded; // eslint-disable-line
     const tenantList = Object.keys(workspace_permissions);
     this.tenantList$.next(tenantList);
-
-    console.log('tenantList', tenantList);
 
     // eslint-disable-next-line consistent-return
     return new Promise((resolveFn, rejectFn) => {
       if (tenantList && tenantList.length > 1) {
-        console.log(1);
         const tenantFromStore = this.storeService.getPersisted('tenant');
         if (tenantFromStore) {
           const isExist = tenantList.includes(tenantFromStore);
@@ -44,13 +41,11 @@ export class TenantsService {
           rejectFn();
         }
       } else if (tenantList && tenantList.length === 1) {
-        console.log(2);
         const tenant = tenantList[0];
         this.setTenant(tenant, false);
         this.hasTenant$.next(true);
         resolveFn();
       } else {
-        console.log(3);
         this.removeTenant();
         this.hasTenant$.next(false);
         rejectFn();

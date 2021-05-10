@@ -16,7 +16,7 @@ interface FormattedUsersRights {
   };
 }
 
-declare type PermissionType = 'general' | 'incoming' | 'outgoing' | 'contract';
+declare type PermissionType = 'general' | 'incoming' | 'outgoing' | 'contract' | 'important';
 
 @UntilDestroy()
 @Component({
@@ -70,10 +70,13 @@ export class UsersRightsComponent implements OnInit {
       id: 'outgoing',
       name: this.translateService.instant('views.permissions.outgoingInvoice'),
     },
+    {
+      id: 'important',
+      name: this.translateService.instant('views.permissions.importantDocument'),
+    },
   ];
 
   refObjectPermissionsList = [
-    // it's commented because we not allow to explicitly grant administrative rights to anyone except admin
     {
       id: UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT,
       name: this.translateService.instant('views.permissions.preRecording'),
@@ -169,6 +172,13 @@ export class UsersRightsComponent implements OnInit {
     },
   ];
 
+  importantDocumentPermissionsList = [
+    {
+      id: UserRefObjPermissionsEnum.IMPORTANT_DOCUMENT_PRE_ASCERTAINMENT,
+      name: this.translateService.instant('views.permissions.preRecording'),
+    },
+  ];
+
   permissionsList = [
     {
       id: UserPermissionsEnum.READ,
@@ -244,6 +254,7 @@ export class UsersRightsComponent implements OnInit {
       incoming: this.incomingInvoicePermissionsList,
       outgoing: this.outgoingInvoicePermissionsList,
       contract: this.contractPermissionsList,
+      important: this.importantDocumentPermissionsList,
     }[type];
   }
 

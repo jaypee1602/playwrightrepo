@@ -13,7 +13,7 @@ import {
 } from '@app/core/models';
 import { ManualBookingFormComponent } from '@app/components/forms/manual-booking-form/manual-booking-form.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { AccountService, NotificationService, JournalEntryService } from '@app/core/services';
+import { AccountService, JournalEntryService } from '@app/core/services';
 import {
   EntityActions,
   getCostCenters1byRefObjectId,
@@ -43,13 +43,11 @@ export class ManualBookingComponent {
 
   isLoading = false;
 
-  errorMessage: string;
-
   isRefObjectTypePerson = false;
 
-  accounts: Account[] = [];
+  selectedRefObjectType: NodeTypeIds = null;
 
-  taxAccounts: Account[] = [];
+  accounts: Account[] = [];
 
   journalEntries$: Observable<JournalEntry[]>;
 
@@ -78,16 +76,11 @@ export class ManualBookingComponent {
 
   constructor(
     private store: Store<State>,
-    private notificationService: NotificationService,
     private confirmDialogService: ConfirmDialogService,
     public accountService: AccountService,
     private journalEntryService: JournalEntryService,
     private el: ElementRef,
   ) {
-    this.accountService.getTaxAccounts().then((taxAccounts) => {
-      this.taxAccounts = [...taxAccounts];
-    });
-
     journalEntryService.isLoadingJournalEntries$.pipe(untilDestroyed(this)).subscribe((isLoading) => {
       this.isLoading = isLoading;
     });
@@ -108,9 +101,10 @@ export class ManualBookingComponent {
       this.getCostCenters(id);
       this.getBookingAccounts(this.selectedRefObjectId);
       this.journalEntryService.loadJournalEntriesByRefObjectId(id);
-      this.journalEntries$ = this.journalEntryService.journalEntries$;
+      this.journalEntries$ = this.journalEntryService.getJournalEntriesByRefObjectId(id);
     }
     this.isRefObjectTypePerson = refObject && refObject.nodeType === NodeTypeIds.RefPerson;
+    this.selectedRefObjectType = refObject.nodeType;
   }
 
   getCostCenters(refObjectId) {
@@ -137,7 +131,11 @@ export class ManualBookingComponent {
         this.journalEntryService.deleteJournalEntries([entryId], true),
       )
       .pipe(untilDestroyed(this))
-      .subscribe(() => null);
+      .subscribe((isDeleted) => {
+        if (isDeleted) {
+          this.checkDeletedJournalEntry(entryId);
+        }
+      });
   }
 
   handleEditJournalEntry(journalEntry) {

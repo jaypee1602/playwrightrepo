@@ -17,7 +17,7 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { ActivatedRoute } from '@angular/router';
 import { DocumentDialogComponent } from '@app/components/document-dialog/document-dialog.component';
 import { EditJournalEntryDialogComponent } from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.component';
-import { InfoUnitService, NotificationService, JournalEntryService } from '@app/core/services';
+import { InfoUnitService, JournalEntryService } from '@app/core/services';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {
   JournalEntry,
@@ -69,11 +69,12 @@ export class BookingsReviewComponent implements OnInit {
     [FilterNames.toDate]: null,
   };
 
+  dateType = DateTypes.serviceDateEnd;
+
   constructor(
     private store: Store<State>,
     private dialog: MatDialog,
     private confirmDialogService: ConfirmDialogService,
-    private notificationService: NotificationService,
     private route: ActivatedRoute,
     private infoUnitService: InfoUnitService,
     private journalEntryService: JournalEntryService,
@@ -97,7 +98,7 @@ export class BookingsReviewComponent implements OnInit {
               infoUnit.status >= InfoUnitStatus.PAYMENT_APPROVED)
           );
         });
-        this.groupJournalEntries(this.journalEntries, DateTypes.serviceDateEnd);
+        this.groupJournalEntries(this.journalEntries, this.dateType);
       });
 
     this.setParamDate();
@@ -105,7 +106,6 @@ export class BookingsReviewComponent implements OnInit {
 
   ngOnInit() {
     this.journalEntryService.loadJournalEntries({});
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
   }
 
   groupJournalEntries(journalEntries: JournalEntry[], type: DateTypes) {
@@ -147,7 +147,8 @@ export class BookingsReviewComponent implements OnInit {
   }
 
   selectDateType(dateType) {
-    this.groupJournalEntries(this.journalEntries, dateType);
+    this.dateType = dateType;
+    this.groupJournalEntries(this.journalEntries, this.dateType);
   }
 
   onFilter(filterValue) {
@@ -229,9 +230,13 @@ export class BookingsReviewComponent implements OnInit {
       .subscribe();
   }
 
-  editJournalEntry(journalEntry) {
+  editJournalEntry(journalEntry: JournalEntry) {
     const { refObjectId } = journalEntry;
     this.getCostCenters(refObjectId);
+    let infoUnit: InformationUnit = null;
+    if (journalEntry.sourceType === JournalEntrySourceType.UPV) {
+      infoUnit = this.infoUnits.find((iu) => iu.accounting?.bookingIds.includes(journalEntry.id));
+    }
     const dialogRef = this.dialog.open(EditJournalEntryDialogComponent, {
       width: '640px',
       panelClass: 'dialog-centered',
@@ -240,6 +245,7 @@ export class BookingsReviewComponent implements OnInit {
         costCenters1$: this.store.select(getCostCenters1byRefObjectId, refObjectId),
         costCenters2$: this.store.select(getCostCenters2byRefObjectId, refObjectId),
         journalEntry,
+        infoUnit,
       },
     });
 

@@ -2,15 +2,17 @@
   <do-details-registration-form
     class="grid-sm"
     [singleLine]="true"
+    [sourceType]="SOURCE_TYPE"
     [formGroup]="newPositionsFormGroup"
+    [accountFormName]="accountFormName"
     [defaultCost1]="defaultCost1"
     [defaultCost2]="defaultCost2"
     [costCenters1]="costCenters1"
     [costCenters2]="costCenters2"
+    [isApplicableForReverseCharge]="isApplicableForReverseCharge"
     [selectedRefObjectId]="selectedRefObjectId"
     (deleteJournalEntry)="onDeleteJournalEntry($event)"
     [accounts]="accounts"
-    [taxAccounts]="taxAccounts"
     [accountingData]="_accountingData"
     [isLoading]="isLoading">
   </do-details-registration-form>
@@ -175,9 +177,10 @@
   <do-schedule-grid
     *ngIf="accounts && accounts.length"
     [accounts]="accounts"
+    [accountFormName]="accountFormName"
     [scheduleItemsArray]="scheduledPayments"
+    [isApplicableForReverseCharge]="isApplicableForReverseCharge"
     [selectedRefObjectId]="selectedRefObjectId"
-    [taxAccounts]="taxAccounts"
     [disabled]="disabled"
     [partner]="partner"
     [costCenters1]="costCenters1"

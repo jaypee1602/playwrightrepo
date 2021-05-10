@@ -26,8 +26,8 @@ export const en = {
     INCOMING_INVOICE: 'Incoming invoice',
     OUTGOING_INVOICE: 'Outgoing invoice',
     CONTRACT: 'Contract',
-    CREDIT_CONTRACT: 'CREDIT_CONTRACT',
-    DEBIT_CONTRACT: 'DEBIT_CONTRACT',
+    CREDIT_CONTRACT: 'Contract (costs)',
+    DEBIT_CONTRACT: 'Contract (revenue)',
     LEASE_CONTRACT: 'Miet-/Pachtvertrag',
     SERVICE_CONTRACT: 'Dienstleistungsvertrag',
     PURCHASE_CONTRACT: 'Kaufvertrag',
@@ -117,7 +117,7 @@ export const en = {
     notPaid: 'Nicht bezahlt',
     paidSummary: 'Als beglichen erfasst',
     notPaidMore600Status: 'Beglichen',
-    relevantForTaxes: 'relevant for taxes',
+    relevantForTaxes: 'tax relevant',
     myDocuments: 'My documents',
     document: 'Document',
     documentPlural: 'Documents',
@@ -142,6 +142,7 @@ export const en = {
       write: 'Right to change',
       create: 'Create',
       delete: 'Right to delete',
+      importantDocument: 'Important Document',
     },
     dashBoard: {
       creditors: 'Creditors',
@@ -210,9 +211,8 @@ export const en = {
     },
     transactions: {
       purpose: 'Verweis',
-      goTo: 'Please go to the',
+      goTo: 'Single bank account transactions can be import at the',
       paymentMethodsPage: 'payment methods page',
-      toImportBank: 'to import bank!',
       bankAccountName: 'Kontenname',
     },
     payInfoUnit: {
@@ -234,14 +234,16 @@ export const en = {
       paymentAccounts: 'Bank account',
       importBank: 'Import Bank',
       pleaseImportBank: 'Please import bank to display payment accounts!',
-      aliasName: 'Alias name',
-      pleaseAssignRefObject: 'Please assign reference object to the account!',
+      aliasName: 'Bank account name',
+      pleaseAssignRefObject: 'Please assign unit to the bank account',
     },
     matching: {
       createMatching: 'Create Matching',
       confirmingPapers: 'Belege',
       approvedConfirmingPapers: 'Passende Belege',
-      selectedTransactions: 'Übereinstimmende Transaktionen',
+      intoUnitTransactions: 'Übereinstimmende Transaktionen',
+      diffDialogTitle: 'Manage differences between amounts',
+      diffDialogPlaceholder: 'Action',
     },
     bankAccountPayments: {
       bankAccountsPayments: 'Banks accounts payments',
@@ -343,12 +345,12 @@ export const en = {
       readyForExport: 'Ready for Export',
       exportedContainers: 'Current Exports',
       title: 'Export Journal Entries',
+      exportedJournalEntries: 'Exported Journal Entries',
       exportButtonLabel: 'Export Month',
       dateLabel: 'Date',
       exportedMonth: 'Exported month',
       created: 'Created',
-      exportButtonTooltipText:
-        'Please provide client and consultant numbers to the selected reference object',
+      exportButtonTooltipText: 'Please provide DATEV client and consultant numbers to the selected unit',
     },
     partner: {
       addIban: 'Add IBAN',
@@ -429,7 +431,7 @@ export const en = {
     Net: 'Net',
     total: 'Total',
     bookingText: 'Booking text',
-    ustAmount: 'VAT amount',
+    ust: 'VAT amount',
     brutto: 'Brutto',
     outgoingAccount: 'Gegenkonto',
     account: 'Account',
@@ -456,11 +458,11 @@ export const en = {
   tasksNotifications: {
     assignRefObject: {
       title: 'Bank accounts assigning',
-      text: 'Please assign reference object to bank account!',
+      text: 'Please assign reference object to bank account',
     },
     refObjectMissingFields: {
       title: 'Reference object fields missing',
-      text: 'Please fill consultant and client numbers!',
+      text: 'Please fill consultant and client numbers',
     },
   },
 };
