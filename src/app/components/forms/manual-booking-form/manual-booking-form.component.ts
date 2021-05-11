@@ -45,8 +45,6 @@ export class ManualBookingFormComponent implements OnInit {
 
   bookingFormGroup: FormGroup;
 
-  accountingFormGroup: FormGroup;
-
   currentJournalEntry: JournalEntry;
 
   @Input() accounts: Account[] = [];
@@ -108,7 +106,6 @@ export class ManualBookingFormComponent implements OnInit {
   private createInitialForm() {
     this.bookingFormGroup = this.formService.getBlankDetailsForm(this.SOURCE_TYPE, true);
     this.formService.setDefaultBookingFormValues(this.bookingFormGroup.controls.accounting);
-    this.accountingFormGroup = this.bookingFormGroup.controls.accounting as FormGroup;
   }
 
   onResetForm() {

@@ -43,8 +43,6 @@ declare interface DialogData {
 export class EditJournalEntryDialogComponent {
   bookingFormGroup: FormGroup;
 
-  accountingFormGroup: FormGroup;
-
   journalEntryStatus = JournalEntryStatus;
 
   targetAccountIsDisabled = false;
@@ -92,7 +90,6 @@ export class EditJournalEntryDialogComponent {
       true,
     );
     this.formService.setDefaultBookingFormValues(this.bookingFormGroup);
-    this.accountingFormGroup = this.bookingFormGroup.controls.accounting as FormGroup;
   }
 
   private async subscribeToAccounts(dialogData) {
