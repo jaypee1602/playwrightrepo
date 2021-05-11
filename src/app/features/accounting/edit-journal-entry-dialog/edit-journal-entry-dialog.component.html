@@ -31,7 +31,7 @@
           </div>
           <div class="col-sm-6">
             <do-month-select
-              [formGroup]="accountingFormGroup?.controls.preliminaryVatReturnDate">
+              [formGroup]="bookingFormGroup.controls.accounting?.controls.preliminaryVatReturnDate">
             </do-month-select>
           </div>
         </div>
@@ -167,13 +167,13 @@
             <span translate>journalEntry.netAmount</span>
           </div>
           <div class="col-sm-6">
-            {{summ.netto | customcurrency: accountingFormGroup?.controls.currency.value}}
+            {{summ.netto | customcurrency: bookingFormGroup.controls.accounting?.controls.currency.value}}
           </div>
           <div class="col-sm-6">
             <span translate>journalEntry.vatAmount</span>
           </div>
           <div class="col-sm-6">
-            {{summ.ust | customcurrency: accountingFormGroup?.controls.currency.value}}
+            {{summ.ust | customcurrency: bookingFormGroup.controls.accounting?.controls.currency.value}}
           </div>
         </div>
         <mat-divider *ngIf="bookingFormGroup.controls.taxBookingAccountId.value" class="divider"></mat-divider>
@@ -182,7 +182,7 @@
             <span translate>journalEntry.total</span>
           </div>
           <div class="col-sm-6">
-            {{(summ.netto + summ.ust) | customcurrency: accountingFormGroup?.controls.currency.value}}
+            {{(summ.netto + summ.ust) | customcurrency: bookingFormGroup.controls.accounting?.controls.currency.value}}
           </div>
         </div>
       </div>
