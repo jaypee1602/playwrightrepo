@@ -71,6 +71,7 @@ export interface RefObject {
   bookingAccounts?: Account[];
   taxAccounts?: any;
   consultantNumber?: number;
+  inputTaxDeductionQuotas?: { [key: string]: number };
   clientNumber?: number;
 }
 

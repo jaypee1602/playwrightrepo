@@ -24,7 +24,7 @@ import { JournalEntrySourceType } from '../../../core/models/journalEntry.model'
   ],
 })
 export class ManualBookingFormComponent implements OnInit {
-  readonly SOURCE_TYPE: JournalEntrySourceType.MANUAL_BOOKING;
+  readonly SOURCE_TYPE = JournalEntrySourceType.MANUAL_BOOKING;
 
   minDate: Date;
 
@@ -56,6 +56,8 @@ export class ManualBookingFormComponent implements OnInit {
   @Input() isRefObjectTypePerson: boolean;
 
   @Input() selectedRefObjectType: NodeTypeIds = null;
+
+  @Input() refObjectId: number = null;
 
   @Input() costCenters1: CostCenter[] = [];
 
@@ -153,7 +155,7 @@ export class ManualBookingFormComponent implements OnInit {
   private makeCurrentJournalEntry() {
     if (!this.ignoreJournalEntryOnce) {
       this.currentJournalEntry = this.formService
-        .getAccountingData(this.bookingFormGroup.value, this.SOURCE_TYPE)
+        .getAccountingData(this.bookingFormGroup.value, this.SOURCE_TYPE, this.refObjectId)
         .pop();
     }
     // telling submit handler to use newly created journal entry instead of stored one

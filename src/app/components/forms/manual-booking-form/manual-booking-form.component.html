@@ -214,7 +214,7 @@
     <button mat-raised-button
       color="primary"
       (click)="isDetailsVisible = !isDetailsVisible"
-      [disabled]="bookingFormGroup.invalid">
+      [disabled]="bookingFormGroup.invalid || accountingFormGroup.invalid">
         {{isDetailsVisible ? ('actions.hideDetails' | translate ) : ('actions.showDetails' | translate)}}
     </button>
   </div>
