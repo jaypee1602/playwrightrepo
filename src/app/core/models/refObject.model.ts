@@ -72,6 +72,7 @@ export interface RefObject {
   taxAccounts?: any;
   consultantNumber?: number;
   clientNumber?: number;
+  inputTaxDeductionQuotas?: any;
 }
 
 export function generateMockRefObjects(): RefObject[] {

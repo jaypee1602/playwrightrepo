@@ -124,6 +124,7 @@ export const de = {
     description: 'Beschreibung',
     undoFrom: 'Rückgängig machen von',
     undoAction: 'Aktion Rückgängig machen',
+    custom: 'eigene',
   },
   views: {
     permissions: {
@@ -391,6 +392,11 @@ export const de = {
       refObject: 'Einheit',
       users: 'Nutzer',
       purpose: 'Purpose',
+    },
+    quotas: {
+      title: 'Manage quotas for unit',
+      label: 'quota, %',
+      perYearLabel: 'Quota per year',
     },
   },
   actions: {

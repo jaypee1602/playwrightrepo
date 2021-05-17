@@ -19,6 +19,7 @@ import { WidgetNotificationComponent } from './notifications/widget-notification
 import { ButtonComponent } from './button/button.component';
 import { GenericTypeAheadSelectComponent } from './type-ahead-select/type-ahead-select.component';
 import { AccountsSelectComponent } from './accounts-select/accounts-select.component';
+import { YearSliderComponent } from './year-slider/year-slider.component';
 
 const COMPONENTS_TO_EXPORT = [
   ConfirmDialogComponent,
@@ -28,6 +29,7 @@ const COMPONENTS_TO_EXPORT = [
   GenericTypeAheadSelectComponent,
   AccountsSelectComponent,
   LoaderComponent,
+  YearSliderComponent,
 ];
 
 @NgModule({
