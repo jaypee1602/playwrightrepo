@@ -3,7 +3,7 @@
     <div class="column-head">
       <h4 translate>basicEntities.referenceObject</h4>
       <button mat-raised-button
-              *ngIf="refObjects.length || formData.controls.length"
+              *ngIf="refObjects.length || refObjectsFormArray.controls.length"
               class="save-ref-obj-btn"
               color="primary"
               (click)="saveRefObjects()"
@@ -17,7 +17,7 @@
         <do-card-view
           class="ref-object"
           formArrayName="refObjects"
-          *ngFor="let refObject of formData.controls; let i = index;">
+          *ngFor="let refObject of refObjectsFormArray.controls; let i = index;">
           <div class="row" [formGroupName]="i">
             <div class="col-sm-6">
               <mat-form-field class="full-width-field">
@@ -91,6 +91,12 @@
                 </div>
               </div>
             </div>
+            <div class="col-sm-6" *ngIf="refObject.controls.nodeType.value !== nodeTypeIds.RefPerson">
+              <do-unit-quotas
+                [quotas]="refObject.controls.inputTaxDeductionQuotas.value"
+                (changeQuotas)="onChangeQuotas($event, i)">
+              </do-unit-quotas>
+            </div>
           </div>
           <div class="panel-control-btn">
             <span
@@ -118,7 +124,7 @@
       </span>
 
       <div class="loading-shade"
-           [ngClass]="{'no-bg': !formData.controls.length}"
+           [ngClass]="{'no-bg': !refObjectsFormArray.controls.length}"
            *ngIf="(isLoading$ | async) || isAction">
         <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
       </div>

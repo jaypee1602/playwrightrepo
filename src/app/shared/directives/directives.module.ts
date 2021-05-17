@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { MaxInputValueDirective } from '@app/shared/directives/max-input-value/max-input-value.directive';
 import { ValidationErrorDirective } from './validation-error/validation-error.directive';
 import { MaskDateDirective } from './mask-date/mask-date.directive';
 import { AppDragDropDirective } from './app-drag-drop/app-drag-drop.directive';
@@ -12,6 +13,7 @@ const DIRECTIVES_TO_EXPORT = [
   AppDragDropDirective,
   CommaToDecimalDirective,
   ClickOutsideDirective,
+  MaxInputValueDirective,
 ];
 
 @NgModule({
