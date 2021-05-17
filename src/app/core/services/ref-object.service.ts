@@ -46,6 +46,10 @@ export class RefObjectService {
     return this.refObjects.find((refObject) => refObject.id === id);
   }
 
+  getRefObjectTaxDeductionQuotas(id: number): { [key: string]: number } {
+    return this.getRefObjectByID(id)?.inputTaxDeductionQuotas || null;
+  }
+
   createRefObject(refObject: RefObject) {
     this.store.dispatch(RefObjActions.CreateRefObject({ refObject }));
   }

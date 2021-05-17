@@ -296,6 +296,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
       journalEntries: this.formService.getAccountingData(
         this.newPositionsFormGroup.value,
         JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS,
+        this.selectedRefObjectId,
         this.partner,
         this.accountFormName !== 'konto',
       ),

@@ -111,6 +111,7 @@ export class JournalEntryEditableComponent implements OnInit {
     const [changed] = this.formService.getAccountingData(
       this.entryFormGroup.value,
       this.journalEntrySourceType,
+      this.selectedRefObjectId,
       this.partner,
       this.accountFormName !== 'konto',
     );

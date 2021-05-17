@@ -147,8 +147,8 @@ export class EditJournalEntryDialogComponent {
         ...this.bookingFormGroup.value,
       },
       this.dialogData?.journalEntry?.sourceType,
+      this.dialogData?.journalEntry?.refObjectId,
     );
-    journalEntry.refObjectId = this.dialogData.journalEntry.refObjectId;
     this.updateJournalEntry.emit(journalEntry);
   }
 

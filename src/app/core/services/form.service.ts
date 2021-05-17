@@ -11,12 +11,18 @@ import {
 } from '@app/core/models';
 import { TaxAccountsNumbers } from '@app/constants';
 import { AccountService } from './accounts.service';
+import { RefObjectService } from './ref-object.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class FormService {
-  constructor(private fb: FormBuilder, private utils: UtilsService, private accountService: AccountService) {}
+  constructor(
+    private fb: FormBuilder,
+    private utils: UtilsService,
+    private accountService: AccountService,
+    private refObjectService: RefObjectService,
+  ) {}
 
   getPaymentPosition(sourceType: JournalEntrySourceType) {
     return this.fb.group(this.getPaymentPositionData(sourceType));
@@ -24,21 +30,18 @@ export class FormService {
 
   private getPaymentPositionData(sourceType: JournalEntrySourceType) {
     const isScheduled = sourceType === JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
+    const isManualBooking = sourceType === JournalEntrySourceType.MANUAL_BOOKING;
+    const isUPV = sourceType === JournalEntrySourceType.UPV;
 
     return {
       id: [null],
-      konto: [
-        null,
-        sourceType === JournalEntrySourceType.UPV
-          ? this.utils.getConditionalRequiredValidator('gegenKonto')
-          : Validators.required,
-      ],
+      konto: [null, isUPV ? this.utils.getConditionalRequiredValidator('gegenKonto') : Validators.required],
       gegenKonto: [
         null,
         // eslint-disable-next-line
-        sourceType === JournalEntrySourceType.MANUAL_BOOKING
+        isManualBooking
           ? Validators.required
-          : sourceType === JournalEntrySourceType.UPV
+          : isUPV
           ? this.utils.getConditionalRequiredValidator('konto')
           : null,
       ],
@@ -50,10 +53,12 @@ export class FormService {
       betrag: [null],
       bookingNote1: [null],
       bookingNote2: [null],
-      preliminaryVatReturnDate: this.fb.group({
-        year: [null, isScheduled ? null : Validators.required],
-        month: [null, isScheduled ? null : Validators.required],
-      }),
+      preliminaryVatReturnDate: isManualBooking
+        ? [null]
+        : this.fb.group({
+            year: [null, isScheduled ? null : Validators.required],
+            month: [null, isScheduled ? null : Validators.required],
+          }),
       serviceDateStart: [null, isScheduled ? null : Validators.required],
       serviceDateEnd: [null],
       isAdvanced: [false], // added for handling 'advanced' position fields
@@ -62,14 +67,16 @@ export class FormService {
   }
 
   getBlankDetailsForm(sourceType: JournalEntrySourceType, flatMode = false) {
+    const isManualBooking = sourceType === JournalEntrySourceType.MANUAL_BOOKING;
     const accounting = this.fb.group({
-      documentDate: [null],
+      documentDate: [null, isManualBooking ? Validators.required : null],
       preliminaryVatReturnDate: this.fb.group({
-        year: [null],
-        month: [null],
+        year: [null, isManualBooking ? Validators.required : null],
+        month: [null, isManualBooking ? Validators.required : null],
       }),
       currency: ['EUR'],
     });
+
     return flatMode
       ? this.fb.group({
           ...this.getPaymentPositionData(sourceType),
@@ -224,10 +231,17 @@ export class FormService {
     });
   }
 
-  getAccountingData(form, sourceType: JournalEntrySourceType, partner = null, isReversed = false) {
+  getAccountingData(
+    form,
+    sourceType: JournalEntrySourceType,
+    refObjectId: number = null,
+    partner = null,
+    isReversed = false,
+  ): JournalEntry[] {
     const positions = form.positions || [form];
     const { documentDate, currency } = form.accounting;
     const journalEntries: JournalEntry[] = [];
+    const taxQuotas = this.refObjectService.getRefObjectTaxDeductionQuotas(refObjectId);
 
     positions.forEach((item) => {
       const {
@@ -252,8 +266,22 @@ export class FormService {
         bookingNote2,
       };
 
+      const preliminaryVatReturnDate =
+        sourceType === JournalEntrySourceType.UPV
+          ? this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate)
+          : this.getPreliminaryVatReturnDate(accounting.preliminaryVatReturnDate);
+
       const creditBookingAccountId = isReversed ? gegenKonto : partner?.bookingAccountId ?? gegenKonto;
       const debitBookingAccountId = isReversed ? partner?.bookingAccountId ?? konto : konto;
+
+      const isReverseChargeBooking = this.accountService.isIdOfReverseChargeTaxAccountGroup(
+        taxBookingAccountId,
+      );
+
+      // depending on tax quotas ust could be deduced for particular period of time
+      const currentTaxQuote = taxQuotas ? taxQuotas[preliminaryVatReturnDate] : null;
+      const ustFinal = currentTaxQuote > -1 ? +((currentTaxQuote / 100) * ust).toFixed(2) : +ust.toFixed(2);
+      const ustDiff = taxQuotas ? +(ust - ustFinal).toFixed(2) : ustFinal;
 
       const creditPositions = [
         {
@@ -272,7 +300,7 @@ export class FormService {
       ] as Position[];
 
       // we patching amount if there is some ust
-      if (!this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId) && ust) {
+      if (!isReverseChargeBooking && ust) {
         const target = isReversed ? debitPositions : creditPositions;
         target[0] = {
           ...target[0],
@@ -287,37 +315,41 @@ export class FormService {
             (isReversed ? debitPositions : creditPositions).push({
               ...baseObject,
               bookingAccountId: positionsDescriptor.creditAccountNumber,
-              amount: +ust.toFixed(2),
+              amount: isReverseChargeBooking ? +ust.toFixed(2) : ustFinal,
             } as Position);
           }
           if (positionsDescriptor.debitAccountNumber) {
             (isReversed ? creditPositions : debitPositions).push({
               ...baseObject,
               bookingAccountId: positionsDescriptor.debitAccountNumber,
-              amount: +ust.toFixed(2),
+              amount: ustFinal,
             } as Position);
           }
         }
       }
 
-      const preliminaryVatReturnDate =
-        sourceType === JournalEntrySourceType.UPV
-          ? item.preliminaryVatReturnDate
-          : accounting.preliminaryVatReturnDate;
+      if (ustDiff) {
+        const target = isReversed ? creditPositions : debitPositions;
+        target[0] = {
+          ...target[0],
+          amount: +(target[0].amount + ustDiff).toFixed(2),
+        };
+      }
 
       journalEntries.push({
         sourceType,
         documentDate: this.formatDate(documentDate),
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd),
-        preliminaryVatReturnDate: this.getPreliminaryVatReturnDate(preliminaryVatReturnDate),
+        preliminaryVatReturnDate,
         costCenter1Id,
         costCenter2Id,
-        debitPositions,
-        creditPositions,
+        debitPositions: debitPositions.filter((position) => !!position.amount),
+        creditPositions: creditPositions.filter((position) => !!position.amount),
         currency,
         id,
         status,
+        refObjectId,
       } as JournalEntry);
     });
 
