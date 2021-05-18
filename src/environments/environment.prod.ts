@@ -20,7 +20,6 @@ export const environment = {
       tokensApi: `${getApiUrl()}/tokens`,
       usersApi: `${getApiUrl()}/users`,
       userRightsApi: `${getApiUrl()}/userRights`,
-      workspaceApi: `${getApiUrl()}/workspace`,
       informationUnitsApi: `${getApiUrl()}/informationUnits`,
       journalEntryExportContainers: `${getApiUrl()}/journalEntryExportContainers`,
       filesApi: `${getApiUrl()}/files`,

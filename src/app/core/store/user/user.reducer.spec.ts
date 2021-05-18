@@ -2,7 +2,7 @@ import { User, generateMockUser } from '@app/core/models';
 import { initialState, reducer } from './user.reducer';
 import * as UserActions from './user.actions';
 
-describe('Workspace Reducer', () => {
+describe('User Reducer', () => {
   const user: User = generateMockUser();
   const error = new Error();
 

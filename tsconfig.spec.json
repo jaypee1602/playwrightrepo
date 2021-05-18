@@ -3,7 +3,6 @@
   "compilerOptions": {
     "esModuleInterop": true,
     "emitDecoratorMetadata": true,
-    "allowSyntheticDefaultImports": true,
     "outDir": "./out-tsc/spec",
     "types": [
       "jest",
