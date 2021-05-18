@@ -7,7 +7,6 @@ import {
   Category,
   InformationUnit,
   Partner,
-  Workspace,
   User,
   JournalEntry,
   Account,
@@ -34,13 +33,9 @@ import { environment } from '../../../environments/environment';
 export class ApiService {
   constructor(private http: HttpClient, private storeService: StoreService) {}
 
-  getWorkspace(): Observable<Workspace> {
-    return this.http.get<Workspace>(environment.api().workspaceApi).pipe(map((data: any) => data.workspace));
-  }
-
   getCategories(): Observable<Category[]> {
     return this.http
-      .get<Workspace>(`${environment.api().informationUnitsApi}/categories`)
+      .get<Category>(`${environment.api().informationUnitsApi}/categories`)
       .pipe(map((data: any) => data.categories));
   }
 
