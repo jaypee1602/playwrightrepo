@@ -232,8 +232,6 @@ export class RefObjectsComponent implements OnInit {
       return newItem;
     });
 
-    this.addMissedChildrenIds();
-
     this.apiService
       .saveBatchRefObjects(this.refObjectsForSave)
       .pipe(untilDestroyed(this))
@@ -250,20 +248,6 @@ export class RefObjectsComponent implements OnInit {
           this.isAddBtnDisabled = false;
         },
       );
-  }
-
-  /**
-   * Updates missed children ids in each object from {@link RefObjectsComponent.refObjectsForSave} array.
-   * At the moment only {@link RefObject.parentIds} are modifying when we change parents of any reference object.
-   * This method solves the gap and adds missed ids to {@link RefObject.childrenIds} array.
-   */
-  private addMissedChildrenIds(): void {
-    this.refObjectsForSave = this.refObjectsForSave.map((refObject) => {
-      const childrenIds = this.refObjectsForSave
-        .filter((ref) => ref.parentIds.includes(refObject.id))
-        .map((ref) => ref.id);
-      return { ...refObject, childrenIds };
-    });
   }
 
   getPermissions(refObjects) {
