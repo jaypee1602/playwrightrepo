@@ -294,7 +294,7 @@ export class FormService {
       // depending on tax quotas ust could be deduced for particular period of time
       const currentTaxQuote = this.getCurrentTaxQuote(refObjectId, preliminaryVatReturnDate);
       const taxQuoteIsExist = currentTaxQuote !== null && shouldApplyTaxQuota;
-      const ustFinal = taxQuoteIsExist ? +((currentTaxQuote / 100) * ust).toFixed(2) : +ust.toFixed(2);
+      const ustFinal = taxQuoteIsExist ? +((currentTaxQuote / 100) * ust).toFixed(2) : +ust?.toFixed(2);
       const ustDiff = taxQuoteIsExist ? +(ust - ustFinal).toFixed(2) : ustFinal;
 
       const creditPositions = [
