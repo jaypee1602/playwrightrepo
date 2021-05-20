@@ -70,6 +70,10 @@ export class EditJournalEntryDialogComponent {
 
   isRefObjectTypePerson = false;
 
+  taxQuoteApplicable = false;
+
+  taxQuotePercentage: number = null;
+
   @Output() updateJournalEntry = new EventEmitter<JournalEntry>();
 
   constructor(
@@ -172,7 +176,7 @@ export class EditJournalEntryDialogComponent {
     }
   }
 
-  setJournalEntry(journalEntry) {
+  private setJournalEntry(journalEntry) {
     if (!this.bookingFormGroup || !journalEntry) {
       return;
     }
@@ -186,5 +190,19 @@ export class EditJournalEntryDialogComponent {
     this.detectJournalEntryEditableFields(journalEntry, this.bookingFormGroup);
     this.minDate = this.utilsService.dateStringToObject(journalEntry.serviceDateStart);
     this.maxDate = this.utilsService.dateStringToObject(journalEntry.serviceDateEnd);
+    this.checkTaxQuoteApplicability();
+  }
+
+  checkTaxQuoteApplicability() {
+    if (this.isRefObjectTypePerson) {
+      this.taxQuoteApplicable = false;
+      return;
+    }
+    const { preliminaryVatReturnDate } = this.accountingFormGroup.value;
+    this.taxQuotePercentage = this.formService.getCurrentTaxQuoteByPreliminaryObject(
+      this.dialogData.refObjectId,
+      preliminaryVatReturnDate,
+    );
+    this.taxQuoteApplicable = this.taxQuotePercentage !== null;
   }
 }

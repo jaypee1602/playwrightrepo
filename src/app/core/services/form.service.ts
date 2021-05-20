@@ -61,6 +61,7 @@ export class FormService {
           }),
       serviceDateStart: [null, isScheduled ? null : Validators.required],
       serviceDateEnd: [null],
+      shouldApplyTaxQuota: [false],
       isAdvanced: [false], // added for handling 'advanced' position fields
       status: [null],
     };
@@ -231,6 +232,18 @@ export class FormService {
     });
   }
 
+  getCurrentTaxQuoteByPreliminaryObject(refObjectId: number, preliminaryVatReturnDate: Object) {
+    return this.getCurrentTaxQuote(refObjectId, this.getPreliminaryVatReturnDate(preliminaryVatReturnDate));
+  }
+
+  getCurrentTaxQuote(refObjectId: number, preliminaryVatReturnDate: string) {
+    const taxQuotas = this.refObjectService.getRefObjectTaxDeductionQuotas(refObjectId);
+    if (!taxQuotas) {
+      return null;
+    }
+    return taxQuotas[preliminaryVatReturnDate] || null;
+  }
+
   getAccountingData(
     form,
     sourceType: JournalEntrySourceType,
@@ -241,7 +254,6 @@ export class FormService {
     const positions = form.positions || [form];
     const { documentDate, currency } = form.accounting;
     const journalEntries: JournalEntry[] = [];
-    const taxQuotas = this.refObjectService.getRefObjectTaxDeductionQuotas(refObjectId);
 
     positions.forEach((item) => {
       const {
@@ -259,6 +271,7 @@ export class FormService {
         bookingNote2,
         accounting,
         status,
+        shouldApplyTaxQuota,
       } = item;
 
       const baseObject = {
@@ -279,9 +292,10 @@ export class FormService {
       );
 
       // depending on tax quotas ust could be deduced for particular period of time
-      const currentTaxQuote = taxQuotas ? taxQuotas[preliminaryVatReturnDate] : null;
-      const ustFinal = currentTaxQuote > -1 ? +((currentTaxQuote / 100) * ust).toFixed(2) : +ust.toFixed(2);
-      const ustDiff = taxQuotas ? +(ust - ustFinal).toFixed(2) : ustFinal;
+      const currentTaxQuote = this.getCurrentTaxQuote(refObjectId, preliminaryVatReturnDate);
+      const taxQuoteIsExist = currentTaxQuote !== null && shouldApplyTaxQuota;
+      const ustFinal = taxQuoteIsExist ? +((currentTaxQuote / 100) * ust).toFixed(2) : +ust.toFixed(2);
+      const ustDiff = taxQuoteIsExist ? +(ust - ustFinal).toFixed(2) : ustFinal;
 
       const creditPositions = [
         {
@@ -328,7 +342,7 @@ export class FormService {
         }
       }
 
-      if (ustDiff) {
+      if (ustDiff && taxQuoteIsExist) {
         const target = isReversed ? creditPositions : debitPositions;
         target[0] = {
           ...target[0],

@@ -432,6 +432,8 @@ export const en = {
     netAmount: 'NET amount',
     vatAmount: 'VAT amount',
     vat: 'VAT rate',
+    applyTaxQuota: 'Apply tax quota',
+    taxQuota: 'Tax quota',
     dueDate: 'Due Date',
     net: 'Net',
     Net: 'Net',

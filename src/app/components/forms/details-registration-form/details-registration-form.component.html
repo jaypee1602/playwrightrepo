@@ -99,6 +99,7 @@
       <div class="row" *ngIf="position.controls.isAdvanced.value">
         <div class="col-sm-3">
           <do-month-select
+            (dateChange)="handleVatReturnDateChange($event, i)"
             [formGroup]="position.controls.preliminaryVatReturnDate">
           </do-month-select>
         </div>
@@ -157,6 +158,26 @@
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+      <div class="row" *ngIf="!isRefObjectTypePerson && taxQuoteApplicabilityArray[i]">
+        <div translate class="col-sm-1">
+          <span translate>
+            journalEntry.taxQuota
+          </span>:
+        </div>
+        <div class="col-sm-1" >
+          {{taxQuotePercentageArray[i]}} %
+        </div>
+        <div class="col-sm-3 offset-4">
+          <div class="no-label-mt">
+            <mat-checkbox
+              color="primary"
+              formControlName="shouldApplyTaxQuota"
+            >
+              <span translate>journalEntry.applyTaxQuota</span>
+            </mat-checkbox>
           </div>
         </div>
       </div>

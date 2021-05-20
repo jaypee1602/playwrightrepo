@@ -43,6 +43,12 @@ export class DetailsRegistrationFormComponent {
 
   _accountingData: JournalEntryAccounting = null;
 
+  private _selectedRefObjectId: number = null;
+
+  taxQuoteApplicabilityArray: boolean[] = [];
+
+  taxQuotePercentageArray: number[] = [];
+
   refObjectType: string;
 
   isRefObjectTypePerson: boolean;
@@ -69,6 +75,7 @@ export class DetailsRegistrationFormComponent {
       const positionsArray = this.formPositions.getRawValue();
       positionsArray.forEach((item, i) => {
         this.addPositionValidationHandlers(this.formPositions.at(i));
+        this.addPositionTaxQuotaHandlers(this.formPositions.at(i), i);
       });
     }
   }
@@ -82,6 +89,7 @@ export class DetailsRegistrationFormComponent {
   @Input() costCenters2: CostCenter[] = [];
 
   @Input() set selectedRefObjectId(selectedRefObjectId) {
+    this._selectedRefObjectId = selectedRefObjectId;
     this.refObjectType = this.refObjectService.getRefObjectType(selectedRefObjectId);
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(selectedRefObjectId);
   }
@@ -120,7 +128,7 @@ export class DetailsRegistrationFormComponent {
     this._accountingData = { ...accounting };
 
     const { serviceDateStart, serviceDateEnd } = accounting;
-    const { year, month } = accounting && accounting.preliminaryVatReturnDate;
+    const { year, month } = accounting?.preliminaryVatReturnDate;
     if (year) {
       this.prefillValue('preliminaryVatReturnDate', year, 'year', true);
     }
@@ -169,6 +177,22 @@ export class DetailsRegistrationFormComponent {
     return this._formGroup.get('positions') as FormArray;
   }
 
+  private checkTaxQuoteApplicabilityForPosition(preliminaryVatReturnDate) {
+    const base = {
+      isTaxQuotaAvailable: null,
+      taxQuotaPercentage: null,
+    };
+    if (this.isRefObjectTypePerson) {
+      return base;
+    }
+    base.taxQuotaPercentage = this.formService.getCurrentTaxQuoteByPreliminaryObject(
+      this._selectedRefObjectId,
+      preliminaryVatReturnDate,
+    );
+    base.isTaxQuotaAvailable = base.taxQuotaPercentage !== null;
+    return base;
+  }
+
   setValue(key, value, index) {
     this.formPositions.at(index).patchValue({ [key]: value });
   }
@@ -179,11 +203,15 @@ export class DetailsRegistrationFormComponent {
     } else {
       this.formPositions.removeAt(index);
     }
+    this.taxQuoteApplicabilityArray = this.taxQuoteApplicabilityArray.filter((item, i) => i !== index);
+    this.taxQuotePercentageArray = this.taxQuotePercentageArray.filter((item, i) => i !== index);
   }
 
   get position() {
     const position = this.formService.getPaymentPosition(this.sourceType);
     this.addPositionValidationHandlers(position);
+    this.addPositionTaxQuotaHandlers(position, this.formPositions.getRawValue().length);
+
     return position;
   }
 
@@ -231,6 +259,21 @@ export class DetailsRegistrationFormComponent {
       });
   }
 
+  addPositionTaxQuotaHandlers(formGroup, i: number) {
+    formGroup
+      .get('preliminaryVatReturnDate')
+      .valueChanges.pipe(untilDestroyed(this))
+      .subscribe((value) => {
+        this.handleVatReturnDateChange(value, i);
+      });
+  }
+
+  handleVatReturnDateChange(value, i: number) {
+    const patchObj = this.checkTaxQuoteApplicabilityForPosition(value);
+    this.taxQuoteApplicabilityArray[i] = patchObj.isTaxQuotaAvailable;
+    this.taxQuotePercentageArray[i] = patchObj.taxQuotaPercentage;
+  }
+
   changeNetto(netto, index) {
     const taxAccountId = this.formPositions.at(index).get('taxBookingAccountId').value;
     const account = this.accountService.getTaxAccountGroupById(taxAccountId);
@@ -267,6 +310,9 @@ export class DetailsRegistrationFormComponent {
         : this.formPositions.at(index).get([name]);
       if (!positionItem.value || force) {
         positionItem.patchValue(value);
+      }
+      if (subName === 'year' || subName === 'month') {
+        this.handleVatReturnDateChange(this.formPositions.at(index).get([name]).value, index);
       }
     });
   }

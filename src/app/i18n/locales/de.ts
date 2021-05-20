@@ -432,6 +432,8 @@ export const de = {
     amount: 'Netto-Betrag',
     netAmount: 'NET amount',
     vatAmount: 'VAT amount',
+    applyTaxQuota: 'Apply tax quota',
+    taxQuota: 'Tax quota',
     vat: 'USt',
     dueDate: 'Fällig',
     net: 'netto',

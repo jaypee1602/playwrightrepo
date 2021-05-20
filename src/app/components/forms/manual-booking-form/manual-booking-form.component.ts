@@ -32,6 +32,10 @@ export class ManualBookingFormComponent implements OnInit {
 
   isDetailsVisible = false;
 
+  taxQuoteApplicable = false;
+
+  taxQuotePercentage: number = null;
+
   useStoredJournalEntry = false;
 
   ignoreJournalEntryOnce = false;
@@ -111,6 +115,23 @@ export class ManualBookingFormComponent implements OnInit {
     this.bookingFormGroup = this.formService.getBlankDetailsForm(this.SOURCE_TYPE, true);
     this.formService.setDefaultBookingFormValues(this.bookingFormGroup.controls.accounting);
     this.accountingFormGroup = this.bookingFormGroup.controls.accounting as FormGroup;
+    this.accountingFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
+      this.checkTaxQuoteApplicability();
+    });
+    this.checkTaxQuoteApplicability();
+  }
+
+  private checkTaxQuoteApplicability() {
+    if (this.isRefObjectTypePerson) {
+      this.taxQuoteApplicable = false;
+      return;
+    }
+    const { preliminaryVatReturnDate } = this.accountingFormGroup.value;
+    this.taxQuotePercentage = this.formService.getCurrentTaxQuoteByPreliminaryObject(
+      this.refObjectId,
+      preliminaryVatReturnDate,
+    );
+    this.taxQuoteApplicable = this.taxQuotePercentage !== null;
   }
 
   onResetForm() {
