@@ -1,0 +1,27 @@
+:host {
+  display: block;
+  padding-top: 10px;
+
+  ::ng-deep {
+    .quotas-table .mat-form-field {
+      margin: -10px 0;
+    }
+  }
+}
+
+.quotas-table {
+  width: 100%;
+  table-layout: fixed;
+  margin-top: 10px;
+  tr > td,
+  tr > th {
+    padding: 0 6px;
+  }
+  tr > th {
+    padding-bottom: 10px;
+  }
+}
+
+.quotas-title {
+  margin-bottom: 15px;
+}

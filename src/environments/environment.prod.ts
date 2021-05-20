@@ -4,7 +4,8 @@ const baseTLD = '${BACKEND_BASE_TLD}';
 const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 
 const getApiUrl = () => {
-  if (!baseUrl) {
+  // eslint-disable-next-line
+  if (baseUrl == 'FAKE_NOT_IN_USE') {
     const namespaceId = localStorage.getItem('tenant');
     baseUrl = baseName + '-' + namespaceId + '.' + baseTLD; // eslint-disable-line
   }
@@ -20,7 +21,6 @@ export const environment = {
       tokensApi: `${getApiUrl()}/tokens`,
       usersApi: `${getApiUrl()}/users`,
       userRightsApi: `${getApiUrl()}/userRights`,
-      workspaceApi: `${getApiUrl()}/workspace`,
       informationUnitsApi: `${getApiUrl()}/informationUnits`,
       journalEntryExportContainers: `${getApiUrl()}/journalEntryExportContainers`,
       filesApi: `${getApiUrl()}/files`,

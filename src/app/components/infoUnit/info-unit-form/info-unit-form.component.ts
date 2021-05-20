@@ -473,6 +473,7 @@ export class InfoUnitFormComponent implements OnInit {
       value: this.formService.getAccountingData(
         source,
         this.SOURCE_TYPE,
+        this._infoUnit.refObjectId,
         partner,
         this.accountFormName !== 'konto',
       ),

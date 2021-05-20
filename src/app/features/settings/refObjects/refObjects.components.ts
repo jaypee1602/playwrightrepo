@@ -13,6 +13,7 @@ import Debounce from 'debounce-decorator';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { CLIENT_NUMBER_PATTERN, CONSULTANT_NUMBER_PATTERN } from '@app/constants';
+import isEqual from 'lodash/isEqual';
 
 @UntilDestroy()
 @Component({
@@ -102,12 +103,12 @@ export class RefObjectsComponent implements OnInit {
     });
   }
 
-  get formData() {
+  get refObjectsFormArray() {
     return this.formGroup.get('refObjects') as FormArray;
   }
 
-  getRefObjectGroup(index): FormGroup {
-    return this.formData.controls[index] as FormGroup;
+  getRefObjectFormGroup(index): FormGroup {
+    return this.refObjectsFormArray.controls[index] as FormGroup;
   }
 
   compareChanges(prev: RefObject[], curr: RefObject[]) {
@@ -120,6 +121,7 @@ export class RefObjectsComponent implements OnInit {
       childrenIds: item.childrenIds,
       consultantNumber: item.consultantNumber,
       clientNumber: item.clientNumber,
+      inputTaxDeductionQuotas: item.inputTaxDeductionQuotas,
     }));
     const currNew = curr.map((item) => ({
       firstName: item.firstName,
@@ -129,8 +131,9 @@ export class RefObjectsComponent implements OnInit {
       childrenIds: item.childrenIds,
       consultantNumber: item.consultantNumber,
       clientNumber: item.clientNumber,
+      inputTaxDeductionQuotas: item.inputTaxDeductionQuotas,
     }));
-    return JSON.stringify(newPrev) === JSON.stringify(currNew);
+    return isEqual(newPrev, currNew);
   }
 
   @Debounce(5)
@@ -142,7 +145,7 @@ export class RefObjectsComponent implements OnInit {
         : [];
 
     this.refObjectsForSave = currFormRefObjects.filter((item, index) => {
-      return JSON.stringify(item) !== JSON.stringify(initFormRefObjects[index]);
+      return !isEqual(item, initFormRefObjects[index]);
     });
   }
 
@@ -158,6 +161,7 @@ export class RefObjectsComponent implements OnInit {
       parentIds: [[]],
       childrenIds: [[]],
       bookingIds: [[]],
+      inputTaxDeductionQuotas: [null],
     });
   }
 
@@ -169,7 +173,7 @@ export class RefObjectsComponent implements OnInit {
 
   addRefObjectFormItem() {
     this.isAddBtnDisabled = true;
-    this.formData.push(this.refObjectFormItem);
+    this.refObjectsFormArray.push(this.refObjectFormItem);
   }
 
   selectRefObjectType(nodeType, index) {
@@ -178,15 +182,14 @@ export class RefObjectsComponent implements OnInit {
 
   setRefObjects(refObjects) {
     if (!(refObjects && refObjects.length)) {
-      this.formData.controls = [];
       return;
     }
-    this.formData.controls = [];
+    this.refObjectsFormArray.controls = [];
     this.formGroup.markAsPristine();
     refObjects.forEach((item, index) => {
-      this.formData.push(this.refObjectFormItem);
+      this.refObjectsFormArray.push(this.refObjectFormItem);
       this.setValidators(item.nodeType, index);
-      this.formData.at(index).patchValue({
+      this.refObjectsFormArray.at(index).patchValue({
         id: item.id,
         nodeType: item.nodeType,
         // clear parentIds array when refObject has only refRoot parent
@@ -198,25 +201,26 @@ export class RefObjectsComponent implements OnInit {
         bookingIds: item.bookingIds,
         consultantNumber: item.consultantNumber,
         clientNumber: item.clientNumber,
+        inputTaxDeductionQuotas: item.inputTaxDeductionQuotas,
       });
-      this.getRefObjectGroup(index).controls.nodeType.disable();
+      this.getRefObjectFormGroup(index).controls.nodeType.disable();
     });
     this.initForm$.next(this.formGroup.getRawValue());
   }
 
   setValidators(nodeType, index) {
     if (nodeType === NodeTypeIds.RefPerson) {
-      this.getRefObjectGroup(index).controls.firstName.setValidators([Validators.required]);
-      this.getRefObjectGroup(index).controls.lastName.setValidators([Validators.required]);
-      this.getRefObjectGroup(index).controls.name.clearValidators();
+      this.getRefObjectFormGroup(index).controls.firstName.setValidators([Validators.required]);
+      this.getRefObjectFormGroup(index).controls.lastName.setValidators([Validators.required]);
+      this.getRefObjectFormGroup(index).controls.name.clearValidators();
     } else {
-      this.getRefObjectGroup(index).controls.firstName.clearValidators();
-      this.getRefObjectGroup(index).controls.lastName.clearValidators();
-      this.getRefObjectGroup(index).controls.name.setValidators([Validators.required]);
+      this.getRefObjectFormGroup(index).controls.firstName.clearValidators();
+      this.getRefObjectFormGroup(index).controls.lastName.clearValidators();
+      this.getRefObjectFormGroup(index).controls.name.setValidators([Validators.required]);
     }
-    this.getRefObjectGroup(index).controls.firstName.updateValueAndValidity();
-    this.getRefObjectGroup(index).controls.lastName.updateValueAndValidity();
-    this.getRefObjectGroup(index).controls.name.updateValueAndValidity();
+    this.getRefObjectFormGroup(index).controls.firstName.updateValueAndValidity();
+    this.getRefObjectFormGroup(index).controls.lastName.updateValueAndValidity();
+    this.getRefObjectFormGroup(index).controls.name.updateValueAndValidity();
   }
 
   saveRefObjects() {
@@ -227,8 +231,6 @@ export class RefObjectsComponent implements OnInit {
       delete newItem.bookingIds;
       return newItem;
     });
-
-    this.addMissedChildrenIds();
 
     this.apiService
       .saveBatchRefObjects(this.refObjectsForSave)
@@ -248,20 +250,6 @@ export class RefObjectsComponent implements OnInit {
       );
   }
 
-  /**
-   * Updates missed children ids in each object from {@link RefObjectsComponent.refObjectsForSave} array.
-   * At the moment only {@link RefObject.parentIds} are modifying when we change parents of any reference object.
-   * This method solves the gap and adds missed ids to {@link RefObject.childrenIds} array.
-   */
-  private addMissedChildrenIds(): void {
-    this.refObjectsForSave = this.refObjectsForSave.map((refObject) => {
-      const childrenIds = this.refObjectsForSave
-        .filter((ref) => ref.parentIds.includes(refObject.id))
-        .map((ref) => ref.id);
-      return { ...refObject, childrenIds };
-    });
-  }
-
   getPermissions(refObjects) {
     if (refObjects && refObjects.length && this.userRights) {
       this.store.dispatch(UserActions.UserRightsLoad({ user: this.myUser }));
@@ -272,7 +260,7 @@ export class RefObjectsComponent implements OnInit {
     if (refObject.controls.id && refObject.controls.id.value) {
       this.onDeleteRefObject(refObject.value);
     } else {
-      this.formData.removeAt(index);
+      this.refObjectsFormArray.removeAt(index);
     }
     this.isAddBtnDisabled = false;
   }
@@ -286,6 +274,12 @@ export class RefObjectsComponent implements OnInit {
           this.refObjectService.deleteRefObject(refObject.id);
         }
       });
+  }
+
+  onChangeQuotas(quotas, index) {
+    this.getRefObjectFormGroup(index).controls.inputTaxDeductionQuotas.patchValue(quotas);
+    this.getRefObjectFormGroup(index).controls.inputTaxDeductionQuotas.markAsDirty();
+    this.getFormsDiff(this.formGroup.getRawValue());
   }
 
   showGraph() {

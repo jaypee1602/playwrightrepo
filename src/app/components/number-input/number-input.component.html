@@ -1,12 +1,14 @@
-<mat-form-field>
+<mat-form-field [floatLabel]="floatLabel">
   <mat-label>{{label}}</mat-label>
   <input
     matInput
     doCommaToDecimal
+    maxInputValue
     type="text"
     inputmode="decimal"
     [(ngModel)]="val"
     [decimal]="decimal"
+    [maxValue]="maxValue"
     [allowNegativeNumbers]="allowNegativeNumbers"
     [errorStateMatcher]="errorMatcher"
     [disabled]="disabled"

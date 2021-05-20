@@ -1,14 +1,11 @@
-<div class="column-head" *ngIf="!isLoading" >
+<div class="column-head">
   <h4 translate>views.buhaReview.buhaReview</h4>
-  <h6 *ngIf="selectedRefObjectId" >
-    <button mat-icon-button color="primary" (click)="changeYear(-1)">
-      <mat-icon>arrow_back</mat-icon>
-    </button>
-    {{activeYear}}
-    <button [disabled]="currentYear === activeYear" mat-icon-button color="primary" (click)="changeYear(1)">
-      <mat-icon>arrow_forward</mat-icon>
-    </button>
-  </h6>
+  <do-year-slider
+    *ngIf="selectedRefObjectId"
+    [activeYear]="activeYear"
+    (changeYear)="onChangeYear($event)"
+    [isNextBtnDisabled]="currentYear === activeYear">
+  </do-year-slider>
 </div>
 
 <div class="column-body has-table">

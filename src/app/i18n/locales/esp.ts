@@ -124,6 +124,7 @@ export const esp = {
     description: 'Beschreibung',
     undoFrom: 'Rückgängig machen von',
     undoAction: 'Aktion Rückgängig machen',
+    custom: 'custom',
   },
   views: {
     permissions: {
@@ -391,6 +392,11 @@ export const esp = {
       users: 'Usuarios',
       purpose: 'Purpose',
     },
+    quotas: {
+      title: 'Manage quotas for unit',
+      label: 'quota, %',
+      perYearLabel: 'Quota per year',
+    },
   },
   actions: {
     pickOne: 'Escoge uno',
@@ -426,6 +432,8 @@ export const esp = {
     netAmount: 'NET amount',
     vatAmount: 'VAT amount',
     vat: 'Tasa de IVA',
+    applyTaxQuota: 'Apply tax quota',
+    taxQuota: 'Tax quota',
     dueDate: 'Vencimiento',
     net: 'Net',
     Net: 'Net',

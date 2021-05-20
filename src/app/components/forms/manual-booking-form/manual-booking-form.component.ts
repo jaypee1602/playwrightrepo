@@ -24,13 +24,17 @@ import { JournalEntrySourceType } from '../../../core/models/journalEntry.model'
   ],
 })
 export class ManualBookingFormComponent implements OnInit {
-  readonly SOURCE_TYPE: JournalEntrySourceType.MANUAL_BOOKING;
+  readonly SOURCE_TYPE = JournalEntrySourceType.MANUAL_BOOKING;
 
   minDate: Date;
 
   maxDate: Date;
 
   isDetailsVisible = false;
+
+  taxQuoteApplicable = false;
+
+  taxQuotePercentage: number = null;
 
   useStoredJournalEntry = false;
 
@@ -56,6 +60,8 @@ export class ManualBookingFormComponent implements OnInit {
   @Input() isRefObjectTypePerson: boolean;
 
   @Input() selectedRefObjectType: NodeTypeIds = null;
+
+  @Input() refObjectId: number = null;
 
   @Input() costCenters1: CostCenter[] = [];
 
@@ -109,6 +115,23 @@ export class ManualBookingFormComponent implements OnInit {
     this.bookingFormGroup = this.formService.getBlankDetailsForm(this.SOURCE_TYPE, true);
     this.formService.setDefaultBookingFormValues(this.bookingFormGroup.controls.accounting);
     this.accountingFormGroup = this.bookingFormGroup.controls.accounting as FormGroup;
+    this.accountingFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
+      this.checkTaxQuoteApplicability();
+    });
+    this.checkTaxQuoteApplicability();
+  }
+
+  private checkTaxQuoteApplicability() {
+    if (this.isRefObjectTypePerson) {
+      this.taxQuoteApplicable = false;
+      return;
+    }
+    const { preliminaryVatReturnDate } = this.accountingFormGroup.value;
+    this.taxQuotePercentage = this.formService.getCurrentTaxQuoteByPreliminaryObject(
+      this.refObjectId,
+      preliminaryVatReturnDate,
+    );
+    this.taxQuoteApplicable = this.taxQuotePercentage !== null;
   }
 
   onResetForm() {
@@ -153,7 +176,7 @@ export class ManualBookingFormComponent implements OnInit {
   private makeCurrentJournalEntry() {
     if (!this.ignoreJournalEntryOnce) {
       this.currentJournalEntry = this.formService
-        .getAccountingData(this.bookingFormGroup.value, this.SOURCE_TYPE)
+        .getAccountingData(this.bookingFormGroup.value, this.SOURCE_TYPE, this.refObjectId)
         .pop();
     }
     // telling submit handler to use newly created journal entry instead of stored one

@@ -124,6 +124,7 @@ export const de = {
     description: 'Beschreibung',
     undoFrom: 'Rückgängig machen von',
     undoAction: 'Aktion Rückgängig machen',
+    custom: 'eigene',
   },
   views: {
     permissions: {
@@ -392,6 +393,11 @@ export const de = {
       users: 'Nutzer',
       purpose: 'Purpose',
     },
+    quotas: {
+      title: 'Manage quotas for unit',
+      label: 'quota, %',
+      perYearLabel: 'Quota per year',
+    },
   },
   actions: {
     pickOne: 'Auswahl',
@@ -426,6 +432,8 @@ export const de = {
     amount: 'Netto-Betrag',
     netAmount: 'NET amount',
     vatAmount: 'VAT amount',
+    applyTaxQuota: 'Apply tax quota',
+    taxQuota: 'Tax quota',
     vat: 'USt',
     dueDate: 'Fällig',
     net: 'netto',

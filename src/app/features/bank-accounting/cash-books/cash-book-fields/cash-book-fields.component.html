@@ -17,6 +17,7 @@
     </div>
     <div [ngClass]="{'col-sm-4': isHorizontalFields}">
       <do-ref-object-select-container
+        [title]="('basicEntities.referenceObject' | translate)+'*'"
         [filterRefObjectType]="nodeTypeIds.RefEstate"
         [formGroup]="formGroup">
       </do-ref-object-select-container>

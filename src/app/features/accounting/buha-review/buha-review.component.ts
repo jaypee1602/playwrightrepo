@@ -123,8 +123,8 @@ export class BuhaReviewComponent implements OnInit {
         : this.utilsService.dateToEndOfYear(this.utilsService.yearNumberToDate(this.activeYear));
   }
 
-  changeYear(diff: number) {
-    this.activeYear += diff;
+  onChangeYear(year: number) {
+    this.activeYear = year;
     this.calculateDatesRange();
     this.createDatesList();
   }

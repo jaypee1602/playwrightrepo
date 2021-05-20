@@ -1,0 +1,9 @@
+<h6>
+  <button [disabled]="isPrevBtnDisabled" mat-icon-button color="primary" (click)="onChangeYear(-1)">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+  {{activeYear}}
+  <button [disabled]="isNextBtnDisabled" mat-icon-button color="primary" (click)="onChangeYear(1)">
+    <mat-icon>arrow_forward</mat-icon>
+  </button>
+</h6>

@@ -1,7 +1,9 @@
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { TranslateService } from '@ngx-translate/core';
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 
+@UntilDestroy()
 @Component({
   selector: 'do-month-select',
   templateUrl: './month-select.component.html',
@@ -29,7 +31,21 @@ export class MonthSelectComponent {
     { name: this.translateService.instant('months.12'), value: '12' },
   ];
 
-  @Input() formGroup: FormGroup;
+  private _formGroup: FormGroup;
+
+  @Input()
+  public get formGroup(): FormGroup {
+    return this._formGroup;
+  }
+
+  public set formGroup(value: FormGroup) {
+    this._formGroup = value;
+    if (value) {
+      this._formGroup.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
+        this.emitChanges();
+      });
+    }
+  }
 
   @Input() label: string;
 
@@ -39,5 +55,11 @@ export class MonthSelectComponent {
 
   @Input() isEmptyValue: boolean;
 
+  @Output() dateChange = new EventEmitter<{ year: string; month: string }>();
+
   constructor(private translateService: TranslateService) {}
+
+  emitChanges() {
+    this.dateChange.emit(this.formGroup.getRawValue());
+  }
 }
