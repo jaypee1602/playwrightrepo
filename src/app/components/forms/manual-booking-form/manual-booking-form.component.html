@@ -132,7 +132,7 @@
         </div>
       </div>
       <div class="row">
-        <div class="col-sm-6 offset-6">
+        <div class="col-sm-8 offset-4">
           <div class="row">
             <div class="col-sm-4">
               <do-cost-centers-select
@@ -145,24 +145,34 @@
                 [selectedCost2Id]="bookingFormGroup.controls.costCenter2Id.value">
               </do-cost-centers-select>
             </div>
-            <div class="col-sm-4">
+            <div class="col-sm-3">
               <mat-form-field class="full-width-field">
                 <mat-label>{{'journalEntry.bookingText' | translate}} 1</mat-label>
                 <input matInput formControlName="bookingNote1">
               </mat-form-field>
             </div>
-            <div class="col-sm-4">
+            <div class="col-sm-3">
               <mat-form-field class="full-width-field">
                 <mat-label>{{'journalEntry.bookingText' | translate}} 2</mat-label>
                 <input matInput formControlName="bookingNote2">
               </mat-form-field>
+            </div>
+            <div *ngIf="!isRefObjectTypePerson && taxQuoteApplicable" class="col-sm-2">
+              <div class="no-label-mt">
+                <mat-checkbox
+                  color="primary"
+                  formControlName="shouldApplyTaxQuota"
+                >
+                  <span translate>journalEntry.applyTaxQuota</span>
+                </mat-checkbox>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
     <div class="row">
-      <div class="col-sm-6 offset-6">
+      <div class="col-sm-8 offset-4">
         <mat-divider class="divider"></mat-divider>
         <div *ngIf="bookingFormGroup.controls.taxBookingAccountId.value" class="row">
           <div translate class="col-sm-6">
@@ -185,6 +195,14 @@
           </div>
           <div class="col-sm-6">
             {{(summ.netto + summ.ust) | customcurrency: accountingFormGroup.controls?.currency.value}}
+          </div>
+        </div>
+        <div class="row" *ngIf="bookingFormGroup.controls.shouldApplyTaxQuota.value">
+          <div translate class="col-sm-6">
+            journalEntry.taxQuota
+          </div>
+          <div class="col-sm-6" >
+            {{taxQuotePercentage}} %
           </div>
         </div>
       </div>

@@ -9,4 +9,5 @@ export interface Position {
   bookingNote1?: string;
   bookingNote2?: string;
   value?: number;
+  shouldApplyTaxQuota?: boolean;
 }

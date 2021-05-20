@@ -31,6 +31,7 @@
           </div>
           <div class="col-sm-6">
             <do-month-select
+              (dateChange)="checkTaxQuoteApplicability()"
               [formGroup]="accountingFormGroup?.controls.preliminaryVatReturnDate">
             </do-month-select>
           </div>
@@ -102,7 +103,7 @@
 
       <div class="col-sm-12">
         <div class="row">
-          <div class="col-sm-4">
+          <div class="col-sm-3">
             <do-number-input
               class="full-width-field"
               label="{{(isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.net') | translate}}*"
@@ -113,22 +114,34 @@
               (input)="changeNetto($event.target.value)">
             </do-number-input>
           </div>
-          <div class="col-sm-4" *ngIf="!isRefObjectTypePerson">
-            <do-tax-accounts-select
-              formControlName="taxBookingAccountId"
-              [label]="('journalEntry.vat' | translate) + '%'"
-              [refObjectType]="refObjectType"
-              (taxAccountChange)="changeTaxRate($event)">
-            </do-tax-accounts-select>
-          </div>
-          <div *ngIf="!isRefObjectTypePerson" class="col-sm-4">
-            <do-number-input
-              class="full-width-field no-wrap"
-              label="{{'journalEntry.ust' | translate}}"
-              [decimal]="true"
-              formControlName="ust">
-            </do-number-input>
-          </div>
+          <ng-container *ngIf="!isRefObjectTypePerson">
+            <div class="col-sm-2">
+              <do-tax-accounts-select
+                formControlName="taxBookingAccountId"
+                [label]="('journalEntry.vat' | translate) + '%'"
+                [refObjectType]="refObjectType"
+                (taxAccountChange)="changeTaxRate($event)">
+              </do-tax-accounts-select>
+            </div>
+            <div class="col-sm-3">
+              <do-number-input
+                class="full-width-field no-wrap"
+                label="{{'journalEntry.ust' | translate}}"
+                [decimal]="true"
+                formControlName="ust">
+              </do-number-input>
+            </div>
+            <div *ngIf="taxQuoteApplicable" class="col-sm-2">
+              <div class="no-label-mt">
+                <mat-checkbox
+                  color="primary"
+                  formControlName="shouldApplyTaxQuota"
+                >
+                  <span translate>journalEntry.applyTaxQuota</span>
+                </mat-checkbox>
+              </div>
+            </div>
+          </ng-container>
         </div>
       </div>
 
@@ -174,6 +187,14 @@
           </div>
           <div class="col-sm-6">
             {{summ.ust | customcurrency: accountingFormGroup?.controls.currency.value}}
+          </div>
+        </div>
+        <div class="row" *ngIf="bookingFormGroup.controls.shouldApplyTaxQuota.value">
+          <div translate class="col-sm-6">
+            journalEntry.taxQuota
+          </div>
+          <div class="col-sm-6" >
+            {{taxQuotePercentage}} %
           </div>
         </div>
         <mat-divider *ngIf="bookingFormGroup.controls.taxBookingAccountId.value" class="divider"></mat-divider>
