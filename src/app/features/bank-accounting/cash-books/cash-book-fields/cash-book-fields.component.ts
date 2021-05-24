@@ -15,5 +15,7 @@ export class CashBookFieldsComponent {
 
   @Input() isHorizontalFields: boolean;
 
+  @Input() isEditMode: boolean;
+
   @Input() formGroup: FormGroup;
 }
