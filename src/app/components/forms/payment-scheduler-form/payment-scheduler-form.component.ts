@@ -28,7 +28,7 @@ import { FormGroup } from '@angular/forms';
   ],
 })
 export class PaymentSchedulerFormComponent implements OnInit {
-  readonly SOURCE_TYPE: JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
+  readonly SOURCE_TYPE = JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
 
   today: Date = this.utilsService.today();
 
@@ -295,7 +295,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
     let scheduledPayments = ISOdatesArray.map(({ executionDateTime }) => ({
       journalEntries: this.formService.getAccountingData(
         this.newPositionsFormGroup.value,
-        JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS,
+        this.SOURCE_TYPE,
         this.selectedRefObjectId,
         this.partner,
         this.accountFormName !== 'konto',
