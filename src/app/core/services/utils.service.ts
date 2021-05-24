@@ -2,7 +2,7 @@ import { Validators, AbstractControl } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, from } from 'rxjs';
 import { Injectable } from '@angular/core';
-import moment, { Moment } from 'moment';
+import { DateTime } from 'luxon';
 import { CallbackData, Categories, InfoUnitStatus, Category } from '@app/core/models';
 import { LESS_PAID_STATUS_ID, LESS_PRE_ASCERTAINED_HAS_PARTNER_ID } from '@app/constants';
 import { saveAs } from 'file-saver';
@@ -96,7 +96,7 @@ export class UtilsService {
     return decimalCount >= 2 ? Number(value.toFixed(2)) : value;
   }
 
-  ensureDateIsInString(date: string | Moment = null): string {
+  ensureDateIsInString(date): string {
     if (date === null) {
       return null;
     }
@@ -105,94 +105,60 @@ export class UtilsService {
 
   /**
    * Converts a date string to Date object
-   * @@param dateString - ISO date string in a 'YYYY-MM-DD' format
+   * @@param dateString - ISO date string
    */
   dateStringToObject(dateString: string): Date {
-    return moment(dateString, 'YYYY-MM-DD').toDate();
+    return DateTime.fromISO(dateString).toJSDate();
   }
 
   /**
    * Converts a date string to milliseconds value
-   * @@param dateString - ISO date string in a 'YYYY-MM-DD' format
+   * @@param dateString - ISO date string
    */
   dateStringToMilliseconds(dateString: string): number {
-    return moment(dateString, 'YYYY-MM-DD').valueOf();
+    return DateTime.fromISO(dateString).toMillis();
   }
 
   /**
-   * Converts a date to 'YYYY-MM-DD' format
+   * Converts a date to ISO date format
    * @param date - Date object
    */
-  dateToString(date: Date): string {
-    return moment(date).format('YYYY-MM-DD');
+  dateToISODate(date: Date): string {
+    return DateTime.fromJSDate(date).toISODate();
   }
 
   /**
-   * Converts a date to 'YYYY-MM' format
+   * Converts a date to 'yyyy-MM' format
    * @param date - Date object
    */
   dateToStringOfYearAndMonth(date: Date): string {
-    return moment(date).format('YYYY-MM');
+    return DateTime.fromJSDate(date).toFormat('yyyy-MM');
   }
 
   /**
-   * Converts a date to number year representation format
-   * @param date - Date object
+   * Get current year as number
    */
-  dateToYearAsNumber(date: Date): number {
-    return Number.parseInt(moment(date).format('YYYY'), 10);
+  currentYearAsNumber(): number {
+    return DateTime.now().year;
   }
 
   /**
    * Converts a year number to date
-   * @param date - Date object
+   * @param year - number
    */
   yearNumberToDate(year: number): Date {
-    return moment(year, 'YYYY').toDate();
-  }
-
-  /**
-   * Converts a date to 'YYY-MM-DDTHH:mm:ssZ' format
-   * @param dateString - ISO date string
-   */
-  stringToDateFormatter(dateString: string): string {
-    if (!dateString) {
-      throw new TypeError('dateString argument is required');
-    }
-    return moment(dateString, 'YYY-MM-DDTHH:mm:ssZ').toLocaleString();
-  }
-
-  /**
-   * Converts a date to 'Mon Tue ...' format
-   * @param dateString - ISO date string
-   */
-  stringToDateOfTheWeek(dateString: string): string {
-    if (!dateString) {
-      throw new TypeError('dateString argument is required');
-    }
-    return moment(dateString, 'YYY-MM-DDTHH:mm:ssZ').format('ddd');
+    return DateTime.fromObject({ year }).toJSDate();
   }
 
   /**
    * Converts a date-time string to date only
    * @param dateString - ISO date string
    */
-  stringToDateOnly(dateString: string): string {
+  fullDateStringToISODate(dateString: string): string {
     if (!dateString) {
       throw new TypeError('dateString argument is required');
     }
-    return moment(dateString, 'YYY-MM-DDTHH:mm:ssZ').format('YYYY-MM-DD');
-  }
-
-  /**
-   * Converts a date-time string to date only
-   * @param dateString - ISO date string
-   */
-  fullDateStringToDateOnly(dateString: string): string {
-    if (!dateString) {
-      throw new TypeError('dateString argument is required');
-    }
-    return moment(dateString, 'YYYY-MM-DDTHH:mm:ssZ').format('YYYY-MM-DD');
+    return DateTime.fromISO(dateString).toISODate();
   }
 
   /**
@@ -209,53 +175,30 @@ export class UtilsService {
    * @param date - date Object
    */
   stringifyDate(date: Date): string {
-    return moment(date).startOf('day').utcOffset(0, true).format('YYYY-MM-DDTHH:mm:ssZ');
+    return DateTime.fromJSDate(date).toUTC(0, { keepLocalTime: true }).toFormat("yyyy-MM-dd'T'HH:mm:ssZZ");
   }
 
   /**
-   * Get day string from date object
-   * @param date - date Object
-   */
-  stringifyDateToDayOnly(date: Date): string {
-    return moment(date).format('DD');
-  }
-
-  /**
-   * Get day string from date object
-   * @param date - date Object
-   */
-  stringifyDateToDayAndMonth(date: Date): string {
-    return moment(date).format('MM-DD');
-  }
-
-  /**
-   * Get month string from date object
-   * @param date - date Object
-   */
-  stringifyDateToMonth(date: Date): string {
-    return moment(date).format('MMMM');
-  }
-
-  /**
-   * Converts a date to the string representation
+   * Returns today's Date
    */
   today(): Date {
-    return moment().startOf('day').toDate();
+    return DateTime.now().startOf('day').toJSDate();
   }
 
   /**
    * Returns Date for the beginning of the current year
    */
   startOfYear(date?: Date): Date {
-    return (date ? moment(date) : moment()).startOf('day').startOf('year').toDate();
+    return (date ? DateTime.fromJSDate(date) : DateTime.now()).startOf('day').startOf('year').toJSDate();
   }
 
   /**
    * Switch date to the start of a particular day of month
    * @param date - date Object
+   * @param day - number
    */
   dateToParticularDayOfMonth(date: Date, day: number): Date {
-    return moment(date).startOf('month').startOf('day').set('date', day).toDate();
+    return DateTime.fromJSDate(date).startOf('month').startOf('day').set({ day }).toJSDate();
   }
 
   /**
@@ -263,7 +206,7 @@ export class UtilsService {
    * @param date - date Object
    */
   dateToEndOfMonth(date: Date): Date {
-    return moment(date).endOf('month').toDate();
+    return DateTime.fromJSDate(date).endOf('month').toJSDate();
   }
 
   /**
@@ -271,7 +214,7 @@ export class UtilsService {
    * @param date - date Object
    */
   dateToEndOfYear(date: Date): Date {
-    return moment(date).endOf('year').toDate();
+    return DateTime.fromJSDate(date).endOf('year').toJSDate();
   }
 
   getRefObjectName(id, refObjects) {

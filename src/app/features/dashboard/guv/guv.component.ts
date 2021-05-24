@@ -50,7 +50,7 @@ export class GuvComponent implements OnInit {
       this.store.dispatch(
         loadGuvAccounts({
           refObjectId,
-          startDate: this.utils.dateToString(this.utils.startOfYear()),
+          startDate: this.utils.dateToISODate(this.utils.startOfYear()),
           endDate: null,
         }),
       );

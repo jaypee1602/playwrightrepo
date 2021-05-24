@@ -1,7 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormControl, FormGroup } from '@angular/forms';
-import { Moment } from 'moment';
-import { MatDatepicker } from '@angular/material/datepicker';
 import { DateTypes } from '@app/core/models';
 import { DATE_TYPES, FilterNames } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -53,12 +51,12 @@ export class DateTypesComponent {
     this.dateForm.controls.toDate.patchValue(null);
   }
 
-  chosenMonthHandlerFromDate(date: Moment, datepicker: MatDatepicker<Moment>) {
+  chosenMonthHandlerFromDate(date, datepicker) {
     this.dateForm.controls.fromDate.patchValue(date);
     datepicker.close();
   }
 
-  chosenMonthHandlerToDate(date: Moment, datepicker: MatDatepicker<Moment>) {
+  chosenMonthHandlerToDate(date, datepicker) {
     this.dateForm.controls.toDate.patchValue(date.endOf('month'));
     datepicker.close();
   }

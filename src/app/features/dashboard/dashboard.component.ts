@@ -97,7 +97,7 @@ export class DashboardComponent {
     if (refObjects && refObjects.length) {
       const refObjectIds = refObjects.map((item) => item.id);
       const startOfTheYear = this.utilsService.startOfYear();
-      const startDate = this.utilsService.dateToString(startOfTheYear);
+      const startDate = this.utilsService.dateToISODate(startOfTheYear);
       this.store.dispatch(
         actions.BatchTotalAmountAccounts({
           refObjectIds,
