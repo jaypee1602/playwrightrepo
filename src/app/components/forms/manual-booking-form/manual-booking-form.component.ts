@@ -1,3 +1,4 @@
+import { takeWhile } from 'rxjs/operators';
 import Debounce from 'debounce-decorator';
 import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
@@ -53,15 +54,25 @@ export class ManualBookingFormComponent implements OnInit {
 
   currentJournalEntry: JournalEntry;
 
-  @Input() accounts: Account[] = [];
+  accounts: Account[] = [];
 
-  @Input() isLoading = false;
+  allAccounts: Account[] = [];
 
   @Input() isRefObjectTypePerson: boolean;
 
   @Input() selectedRefObjectType: NodeTypeIds = null;
 
-  @Input() refObjectId: number = null;
+  private _refObjectId: number = null;
+
+  @Input()
+  get refObjectId(): number {
+    return this._refObjectId;
+  }
+
+  set refObjectId(value: number) {
+    this._refObjectId = value;
+    this.getBookingAccounts(value);
+  }
 
   @Input() costCenters1: CostCenter[] = [];
 
@@ -85,7 +96,7 @@ export class ManualBookingFormComponent implements OnInit {
   constructor(
     private formService: FormService,
     private utilsService: UtilsService,
-    private accountService: AccountService,
+    public accountService: AccountService,
   ) {}
 
   ngOnInit() {
@@ -119,6 +130,20 @@ export class ManualBookingFormComponent implements OnInit {
       this.checkTaxQuoteApplicability();
     });
     this.checkTaxQuoteApplicability();
+  }
+
+  private getBookingAccounts(id) {
+    this.accountService
+      .getBookingAccounts(id)
+      .pipe(
+        takeWhile(() => id === this._refObjectId),
+        untilDestroyed(this),
+      )
+      .subscribe(async (accounts) => {
+        this.accounts = [...accounts];
+        const taxAccounts = await this.accountService.getTaxAccounts();
+        this.allAccounts = [...this.accounts, ...taxAccounts];
+      });
   }
 
   private checkTaxQuoteApplicability() {

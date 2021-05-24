@@ -79,7 +79,7 @@
                   <do-accounts-select
                     formControlName="konto"
                     [formGroup]="bookingFormGroup"
-                    [isLoading]="isLoading"
+                    [isLoading]="accountService.isLoadingBookingAccounts$ | async"
                     [accounts]="accounts"
                     [filterAccountId]="bookingFormGroup.controls.gegenKonto.value"
                     label="{{'journalEntry.account' | translate}}*">
@@ -89,7 +89,7 @@
                   <do-accounts-select
                     formControlName="gegenKonto"
                     [formGroup]="bookingFormGroup"
-                    [isLoading]="isLoading"
+                    [isLoading]="accountService.isLoadingBookingAccounts$ | async"
                     [accounts]="accounts"
                     [filterAccountId]="bookingFormGroup.controls.konto.value"
                     label="{{'journalEntry.outgoingAccount' | translate}}*">
@@ -210,7 +210,7 @@
     <do-journal-entry-positions-sides
       *ngIf="isDetailsVisible"
       [journalEntry]="currentJournalEntry"
-      [accounts]="accounts"
+      [accounts]="allAccounts"
       [total]="summ.netto + summ.ust"
       (journalEntryIsChanged)="handleJournalEntryChange($event)"
     >

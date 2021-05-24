@@ -1,19 +1,10 @@
-import { takeWhile } from 'rxjs/operators';
 import { Observable } from 'rxjs';
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import {
-  JournalEntry,
-  Account,
-  CostCenter,
-  DateTypes,
-  JournalEntryStatus,
-  NodeTypeIds,
-} from '@app/core/models';
-import { ManualBookingFormComponent } from '@app/components/forms/manual-booking-form/manual-booking-form.component';
+import { JournalEntry, CostCenter, DateTypes, JournalEntryStatus, NodeTypeIds } from '@app/core/models';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { AccountService, JournalEntryService } from '@app/core/services';
+import { JournalEntryService } from '@app/core/services';
 import {
   EntityActions,
   getCostCenters1byRefObjectId,
@@ -47,8 +38,6 @@ export class ManualBookingComponent {
 
   selectedRefObjectType: NodeTypeIds = null;
 
-  accounts: Account[] = [];
-
   journalEntries$: Observable<JournalEntry[]>;
 
   costCenters1$: Observable<CostCenter[]>;
@@ -71,13 +60,9 @@ export class ManualBookingComponent {
 
   dateType = DateTypes.serviceDateEnd;
 
-  @ViewChild(ManualBookingFormComponent)
-  private manualBookingForm: ManualBookingFormComponent;
-
   constructor(
     private store: Store<State>,
     private confirmDialogService: ConfirmDialogService,
-    public accountService: AccountService,
     private journalEntryService: JournalEntryService,
     private el: ElementRef,
   ) {
@@ -99,7 +84,6 @@ export class ManualBookingComponent {
     if (this.selectedRefObjectId !== id) {
       this.selectedRefObjectId = id;
       this.getCostCenters(id);
-      this.getBookingAccounts(this.selectedRefObjectId);
       this.journalEntryService.loadJournalEntriesByRefObjectId(id);
       this.journalEntries$ = this.journalEntryService.getJournalEntriesByRefObjectId(id);
     }
@@ -111,18 +95,6 @@ export class ManualBookingComponent {
     this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }));
     this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
     this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
-  }
-
-  getBookingAccounts(id) {
-    this.accountService
-      .getBookingAccounts(id)
-      .pipe(
-        takeWhile(() => id === this.selectedRefObjectId),
-        untilDestroyed(this),
-      )
-      .subscribe((accounts) => {
-        this.accounts = [...accounts];
-      });
   }
 
   handleDeleteJournalEntry(entryId) {
