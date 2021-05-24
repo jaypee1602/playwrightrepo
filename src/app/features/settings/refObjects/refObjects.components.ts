@@ -161,7 +161,7 @@ export class RefObjectsComponent implements OnInit {
       parentIds: [[]],
       childrenIds: [[]],
       bookingIds: [[]],
-      inputTaxDeductionQuotas: [null],
+      inputTaxDeductionQuotas: [{}],
     });
   }
 
