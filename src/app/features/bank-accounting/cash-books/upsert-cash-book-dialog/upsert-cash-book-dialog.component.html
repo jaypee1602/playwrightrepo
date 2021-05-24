@@ -2,7 +2,7 @@
   ? ('views.cashBook.editCashbook' | translate)
   : ('views.cashBook.newCashbook' | translate)}}</h1>
 <div mat-dialog-content class="text-left">
-  <do-cash-book-fields [formGroup]="formGroup"></do-cash-book-fields>
+  <do-cash-book-fields [formGroup]="formGroup" [isEditMode]="formGroup.controls.id.value"></do-cash-book-fields>
 </div>
 <div mat-dialog-actions>
   <button mat-raised-button mat-dialog-close>
