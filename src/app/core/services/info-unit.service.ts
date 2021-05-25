@@ -77,6 +77,7 @@ export class InfoUnitService {
       const filteredJournalEntries = journalEntries.value
         .filter(
           (item) =>
+            item.debitPositions[0] &&
             item.debitPositions[0].bookingAccountId &&
             item.debitPositions[0].amount &&
             item.status !== JournalEntryStatus.EXPORTED,

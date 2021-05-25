@@ -280,7 +280,8 @@ export class FormService {
       };
 
       const preliminaryVatReturnDate =
-        sourceType === JournalEntrySourceType.UPV
+        sourceType === JournalEntrySourceType.UPV ||
+        sourceType === JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS
           ? this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate)
           : this.getPreliminaryVatReturnDate(accounting.preliminaryVatReturnDate);
 

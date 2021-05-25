@@ -33,7 +33,7 @@ interface PaymentScheduleAugmented extends PaymentSchedule {
   ],
 })
 export class ScheduleGridComponent {
-  readonly SOURCE_TYPE: JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
+  readonly SOURCE_TYPE = JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
 
   dataSource: any;
 
