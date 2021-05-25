@@ -18,7 +18,6 @@ export const environment = {
     return {
       baseUrl,
       accountsApi: `${getApiUrl()}/accounts`,
-      tokensApi: `${getApiUrl()}/tokens`,
       usersApi: `${getApiUrl()}/users`,
       userRightsApi: `${getApiUrl()}/userRights`,
       informationUnitsApi: `${getApiUrl()}/informationUnits`,
