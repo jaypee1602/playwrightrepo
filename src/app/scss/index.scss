@@ -677,3 +677,12 @@ button.button-ml {
   justify-content: center;
   z-index: 9999;
 }
+
+.columns-padding {
+  td.mat-cell:not(:first-of-type),
+  td.mat-footer-cell:not(:first-of-type),
+  th.mat-header-cell:not(:first-of-type) {
+    padding: 0 4px;
+  }
+}
+
