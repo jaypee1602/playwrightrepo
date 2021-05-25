@@ -3,9 +3,10 @@ import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { map, withLatestFrom, switchMap, catchError } from 'rxjs/operators';
 import { ApiService } from '@app/core/services';
-import { EntityActions, getInfoUnitsIds } from '@app/core/entities';
+import { EntityActions, getInfoUnitsByStatusRange } from '@app/core/entities';
 import { State } from '@app/core/store';
 import { of } from 'rxjs';
+import { InfoUnitStatus } from '../../core/models/informationUnit.model';
 import * as actions from './unifiedProcessView.actions';
 import { getSelectedInformationUnitId } from './unifiedProcessView.selectors';
 
@@ -15,7 +16,20 @@ export class UnifiedProcessViewEffects {
     this.actions$.pipe(
       ofType(actions.selectNextInformationUnit),
       map(({ order }) => order),
-      withLatestFrom(this.store.select(getSelectedInformationUnitId), this.store.select(getInfoUnitsIds)),
+      withLatestFrom(
+        this.store.select(getSelectedInformationUnitId),
+        // making sure that we only navigating between the infoUnit's that visible at UPV
+        this.store.select(getInfoUnitsByStatusRange, {
+          min: InfoUnitStatus.UPLOADED,
+          max: InfoUnitStatus.SERVICE_VALIDATED,
+        }),
+      ),
+      // leaving only infoUnits ids
+      map(([order, selectedInfoUnitId, infoUnits]) => [
+        order,
+        selectedInfoUnitId,
+        infoUnits.map((iu) => iu.id),
+      ]),
       map(([order, selectedInfoUnitId, allInfoUnitsIds]) => {
         const currIndex = allInfoUnitsIds.findIndex((id) => id === selectedInfoUnitId);
         const arrLength = allInfoUnitsIds.length;
