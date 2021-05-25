@@ -7,7 +7,7 @@ import { UtilsService } from '@app/core/services';
   styleUrls: ['./year-slider.component.scss'],
 })
 export class YearSliderComponent {
-  @Input() activeYear = this.utilsService.dateToYearAsNumber(this.utilsService.today());
+  @Input() activeYear = this.utilsService.currentYearAsNumber();
 
   @Input() isPrevBtnDisabled: boolean;
 
