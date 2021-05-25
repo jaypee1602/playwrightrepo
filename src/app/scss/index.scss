@@ -527,18 +527,6 @@ button.button-ml {
   > thead .mat-header-row .mat-header-cell {
     color: rgba(0, 0, 0, 0.87);
   }
-  .mat-column-status,
-  .mat-column-editColumn,
-  .mat-column-deleteColumn,
-  .mat-column-bookingDate,
-  .mat-column-documentDate,
-  .mat-column-preliminaryVatReturnDate,
-  .mat-column-refObjectId,
-  .mat-column-serviceDateStart,
-  .mat-column-serviceDateEnd {
-    padding-left: 8px;
-    padding-right: 8px;
-  }
   .mat-column-preliminaryVatReturnDate {
     width: 122px;
   }
@@ -683,6 +671,14 @@ button.button-ml {
   td.mat-footer-cell:not(:first-of-type),
   th.mat-header-cell:not(:first-of-type) {
     padding: 0 4px;
+  }
+}
+
+.columns-padding-md {
+  td.mat-cell:not(:first-of-type),
+  td.mat-footer-cell:not(:first-of-type),
+  th.mat-header-cell:not(:first-of-type) {
+    padding: 0 8px;
   }
 }
 
