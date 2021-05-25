@@ -1,3 +1,45 @@
+## v0.9.2
+
+- Fixed `infoUnit` selection via navigation buttons on the UPV page (now it shows filtered `infoUnits` in status range >= 50 and < 400)
+- Fixed console error on the Manual booking page when tax selected with empty `neto`
+- Fixed the loading animation on the user permissions page
+- Added support for taxation with tax quotas for `journalEntries`
+- Taxation with tax quotas is explicitly applies only when appropriate checkbox is selected
+- Restored possibility to create scheduled `journalEntries` at the UPV
+- Fixed displaying tax accounts position at Manual booking's page details
+- Added `journalEntry` positions reverse support for Debit contracts and Outgoing invoices
+- Added Reverse charge support for Foreign contracts
+- Fixed bug that prevents Partner creation with `infoUnit` status 200
+- Fixed `journalEntries` display at Manual booking page to show only relevant for `refObject`
+- Fixed details panel height detection at UPV
+- Fixed schedule payment dates display
+- Fixed details panel change detection
+- Available `journalEntries` list is refreshed when export container is added
+- Refactored Scheduled payments create / update to be handled by `proceed` method like all other `infoUnit` data
+- Added important document support to user rights management page
+- Implemented VAT quotas creation for `refObjects` on the `refObjects` page
+- Fixed bug when updating a client or consultant number for `refObject` removes children
+- Fixed build (compile) warnings, removed unused files/codes
+- Migrated from Moment.js to Luxon date library
+- Removed possibility to edit `refObject` and currency for cashbooks
+- Fixed error on attempt to create `refObject` of type Enterprise and Real Estate without tax quotas
+- Fixed cashbook search field
+- Added missed paddings between ‘bank accounts’ table columns
+- Fixed `infoUnit` error when trying to save/proceed after `journalEntry` update occurred
+- Refactored `infoUnit` filtration by statuses
+- Fixed bug when filter value wasn't saved on `journalEntry` editing/creating (‘Bookings review’ and ‘Manual booking’ pages)
+- Fixed error when token doesn’t have ‘workspace_permissions’
+- Fixed Cost centers display when changing `refObject` on UPV
+- Fixed error requests on the test deployments when there is no tenant in local storage
+- Hide filters on ‘Transactions’ page when no bank accounts available
+- Added some translations
+- Allowed console.error for ESlint ‘no-console’ rule
+- Implemented server-side paging with filtration and sorting for transactions
+- Refactored ‘matching’ page due to second iteration of matching
+- Fixed tax accounts displaying on the 'bookings review' page when editing `journalEntry`
+- Added possibility to edit `journalEntry` from the UPV on the 'bookings review' page
+
+
 ## v0.9.1
 
 - Proceed method became a single entry point for saving `infoUnit` and status changes
@@ -14,8 +56,8 @@
 - Show widgets loading on the ‘dashboard’ page because we can see a blank page for a few milliseconds
 - Introduced flag ‘relevant for taxes’ for infoUnits
 - Fixed bug when ‘tenants’ page does nothing when clicking on the “dashboard” link
-- Fixed `infoUnit`’s name for grouped JE on the ‘bookings review’ page after migration/lint changes
-- Fixed JE editing error on the bookings review
+- Fixed `infoUnit`’s name for grouped JE on the ‘Bookings review’ page after migration/lint changes
+- Fixed JE editing error on the Bookings review
 - Fixed `refObject` icons vertical aligning for the Firefox browser
 - Fixed ESlint errors and some warnings
 - Fixed bug when scheduled payment summary is empty when next payment in current month or in the past
@@ -32,7 +74,7 @@
 - Show `infoUnit` amount on the matching page
 - Added sorting for booking accounts and accounts categories
 - Displayed bank account alias name on the paying page
-- Notification on missing client/consultant numbers in the refObject on export
+- Notification on missing client/consultant numbers in the `refObject` on export
 - Fixed selection behavior for tables
 - Disable bank accounts from select when accounts is not activated with tooltip explanation
 - Added ability to close notification window on outside click
@@ -108,8 +150,8 @@
 ## v0.7.4
 
 - Fixed UPV “ERROR TypeError: n.statusChange300 is undefined” error which breaks the UI
-- Display an account number on the ‘bookings review’ page
-- Fixed UStVA displaying on the ‘bookings review’ page
+- Display an account number on the ‘Bookings review’ page
+- Fixed UStVA displaying on the ‘Bookings review’ page
 - Refactored transactions layout and fixed bank transactions date sorting
 - Filtered infoUnits with status 600 from ‘pay-info-unit’ page
 - Implement ‘Offene Posten’ widget
@@ -168,7 +210,7 @@
 - First iteration of components translation
 - Fixed ‘Add refObject' button disabling when trying to add new refObject
 - Added an alias name to the simple bank connection
-- Fixed the issue when bank booking account appears twice in manual booking
+- Fixed the issue when bank booking account appears twice in Manual booking
 - Fixed inability to delete last partner
 - Provide user first and last name on editing and creation
 - Fixed displaying booking accounts for a refPerson on the UPV
@@ -228,11 +270,11 @@
 - Refactored `infoUnits` store staff and make `infoUnit` dispatching from one place
 - Displayed all transactions for 'transactions' widget
 - Removed estate's `refObjects` from selects for bank importing and from ‘Payment accounts balance’ widget
-- Combined and moved manual bookings methods to forms service
+- Combined and moved Manual bookings methods to forms service
 - Fixed console error when drop file to disabled drop area
-- At manual booking page, possibility to add `journalEntry` positions to some side is restricted if the other side already have multiple positions
-- 'Credit and debit side not summ up' bug fixed for manual booking page with multiple positions containing decimal values
-- Added `created by` columns in review and manual booking pages
+- At Manual booking page, possibility to add `journalEntry` positions to some side is restricted if the other side already have multiple positions
+- 'Credit and debit side not summ up' bug fixed for Manual booking page with multiple positions containing decimal values
+- Added `created by` columns in review and Manual booking pages
 - Fixed bug with `journalEntries` not correctly removed on `refObject` type change in UPV
 - Added `user` service
 - Simplified data availability checks for UPV
@@ -258,14 +300,14 @@
 - Tree component added
 - Totals API changed for booking accounts and categories
 - Confirmation and remove `journalEntry` on ref object change
-- Accounts reset and positions merge in manual booking details are fixed
+- Accounts reset and positions merge in Manual booking details are fixed
 - Manual booking position details decimal values fix
 - Accounts filtration by `refObject` type and active partner removal
 - Added currency and date columns to bank transactions
 - Changed balance displaying and removed `type` column from bank accounts table
 - Added favicon
 - Refactored `accounts payments` page displaying
-- Added filtering for manual booking
+- Added filtering for Manual booking
 - Added invoice number and partner name to the journal entries grouping
 - Removed estates from cashbook creation/editing
 - Disabled nodeType changing on `refObject` editing
@@ -283,8 +325,8 @@
 - Added link for cashbook name, displayed cashbook balance, hide form for transaction creation for a cash book
 - Unused code cleanup
 - Added alphabetically sorting for partners select
-- Added edit/delete capabilities to the bookings review
-- Enable manual booking `Save` button on editing when changing booking accounts
+- Added edit/delete capabilities to the Bookings review
+- Enable Manual booking `Save` button on editing when changing booking accounts
 - Added preview button and removed the possibility for edit/delete scheduled journal entries
 - Made `exported` journal entries not editable/deletable in the UPV
 - Fixed journal entries displaying bug
@@ -310,11 +352,11 @@
 - Added updating for booking accounts when create or update partner or `cashBook`
 - Filter accounts on selection depending on the other account on credit/debit side
 - Refactored 'payment methods' component because of `cashBookAccount` and `bankAccount` could have the same id
-- Users can specify custom tax rates in the manual booking
+- Users can specify custom tax rates in the Manual booking
 - Added new `infoUnit` icons
-- Accounts reset and positions merge in manual booking details are fixed
+- Accounts reset and positions merge in Manual booking details are fixed
 - Confirmation and remove journal entry on `refObject` type change
-- Positions editing added to manual booking page
+- Positions editing added to Manual booking page
 - Added payments page for bank accounts
 - Disabled 'Weiter' button for filed form bugfix
 - Payment account select component integration
@@ -334,7 +376,7 @@
 - Prevented leaving and reloading with unsaved upv
 - Implement an actual page to review/export bookings
 - Added new mandatory field `dueDate` to `infoUnits`
-- Fixed incorrect min and max service dates displaying on manual booking on edit
+- Fixed incorrect min and max service dates displaying on Manual booking on edit
 - Changed highlighting behavior on ‘Vorerfassung’ when click on 'add partner’
 - Fixed displaying bank accounts on 'permissions' page
 - Manual bookings can be edited
@@ -361,7 +403,7 @@
 - cost centres is changed (added saving cost centres to InfoUnit)
 - Added icons to the navigation buttons
 - Control */users* page view by user role (admin or not)
-- Displayed all booking accounts for manual booking
+- Displayed all booking accounts for Manual booking
 - Added possibility to control `none` ('Keine Auswahl') option for categories select (component)
 - Added redux actions for journal entries updates
 - `Detailerfassung` panel is disabled if `refObject` was changed
