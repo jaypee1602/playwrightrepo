@@ -1,6 +1,5 @@
-import { Component, Input, ViewChild } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { TotalsDescriptor, AccountTotalsDescriptor } from '@app/core/models';
-import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { UtilsService } from '@app/core/services';
 import { routesList } from '@app/constants';
@@ -59,8 +58,6 @@ export class BuhaReviewGridComponent {
     }
   }
 
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-
   constructor(protected utilsService: UtilsService) {}
 
   private processTotals(totals = this._totals) {
@@ -83,6 +80,5 @@ export class BuhaReviewGridComponent {
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<any>(data);
-    this.dataSource.sort = this.sort;
   }
 }
