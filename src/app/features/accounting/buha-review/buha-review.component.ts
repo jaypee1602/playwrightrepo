@@ -45,9 +45,9 @@ export class BuhaReviewComponent implements OnInit {
 
   startDate: Date;
 
-  readonly currentYear = this.utilsService.dateToYearAsNumber(this.utilsService.today());
+  readonly currentYear = this.utilsService.currentYearAsNumber();
 
-  activeYear = this.utilsService.dateToYearAsNumber(this.utilsService.today());
+  activeYear = this.utilsService.currentYearAsNumber();
 
   isLoading: boolean;
 
@@ -79,8 +79,8 @@ export class BuhaReviewComponent implements OnInit {
   // creates a list of dates with a first and a last days of the month
   // from beginning of a year until the current month
   createDatesList() {
-    this.datesRange.startDate = this.utilsService.dateToString(this.startDate);
-    this.datesRange.endDate = this.utilsService.dateToString(this.endDate);
+    this.datesRange.startDate = this.utilsService.dateToISODate(this.startDate);
+    this.datesRange.endDate = this.utilsService.dateToISODate(this.endDate);
 
     const ruleObject: any = {
       freq: RRule.MONTHLY,
@@ -92,14 +92,14 @@ export class BuhaReviewComponent implements OnInit {
 
     const rule = new RRule(ruleObject);
     const datesArray = rule.all().map((date) => {
-      const dateString = this.utilsService.dateToString(date);
+      const dateString = this.utilsService.dateToISODate(date);
       const startDate = dateString;
-      const endDate = this.utilsService.dateToString(this.utilsService.dateToEndOfMonth(date));
+      const endDate = this.utilsService.dateToISODate(this.utilsService.dateToEndOfMonth(date));
       const monthKey = this.utilsService.dateOnlyStringToYearAndMonth(dateString);
       return { startDate, endDate, monthKey };
     });
 
-    datesArray[datesArray.length - 1].endDate = this.utilsService.dateToString(this.endDate);
+    datesArray[datesArray.length - 1].endDate = this.utilsService.dateToISODate(this.endDate);
 
     this.datesList = datesArray;
     this.fetchTotalsForDateList();

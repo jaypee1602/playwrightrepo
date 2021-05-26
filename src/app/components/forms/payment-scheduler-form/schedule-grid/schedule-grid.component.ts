@@ -33,7 +33,7 @@ interface PaymentScheduleAugmented extends PaymentSchedule {
   ],
 })
 export class ScheduleGridComponent {
-  readonly SOURCE_TYPE: JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
+  readonly SOURCE_TYPE = JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
 
   dataSource: any;
 
@@ -107,7 +107,7 @@ export class ScheduleGridComponent {
         if (nextSchedule) {
           this.nextSchedule = {
             ...this.populateScheduleAmount(nextSchedule),
-            executionDateTime: this.utilsService.fullDateStringToDateOnly(nextSchedule.executionDateTime),
+            executionDateTime: this.utilsService.fullDateStringToISODate(nextSchedule.executionDateTime),
           };
         } else {
           // Clear nextSchedule when switching between infoUnits
@@ -210,10 +210,10 @@ export class ScheduleGridComponent {
         this.cleanUpJournalEntry(schedule.$newValue),
       );
       if (schedule.$newDate) {
-        const oldDate = this.utilsService.fullDateStringToDateOnly(schedule.executionDateTime);
+        const oldDate = this.utilsService.fullDateStringToISODate(schedule.executionDateTime);
         // eslint-disable-next-line no-param-reassign
         schedule.$isChanged =
-          schedule.$isChanged || oldDate !== this.utilsService.fullDateStringToDateOnly(schedule.$newDate);
+          schedule.$isChanged || oldDate !== this.utilsService.fullDateStringToISODate(schedule.$newDate);
       }
     });
   }

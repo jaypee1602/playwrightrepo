@@ -245,7 +245,13 @@
             mat-raised-button
             (click)="proceed()"
             color="primary"
-            [disabled]="isDetailsPanelDisabled || checkValidation(formGroup200) || !form200IsChanged || formGroupDetailsDates.invalid || isUpdating"
+            [disabled]="
+              isDetailsPanelDisabled
+              || (form200IsChanged && formGroup200.invalid)
+              || (formDetailsDatesIsChanged && formGroupDetailsDates.invalid)
+              || !form200IsChanged && !formDetailsDatesIsChanged
+              || isUpdating
+            "
           >
               <span translate>actions.continue</span>
           </button>

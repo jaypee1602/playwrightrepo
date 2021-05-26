@@ -56,10 +56,8 @@ export class CashBooksComponent implements OnInit {
     });
   }
 
-  applyFilter(filterValue) {
+  applyFilter(search) {
     const refObjectId = (this.filterCashBooksValue && this.filterCashBooksValue.refObjectId) || '';
-    this.filterCashBooksValue = {
-      ...{ search: filterValue.trim().toLowerCase(), refObjectId },
-    };
+    this.filterCashBooksValue = { ...{ search, refObjectId } };
   }
 }

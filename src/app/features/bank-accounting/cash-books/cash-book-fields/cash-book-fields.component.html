@@ -5,7 +5,7 @@
         <input formControlName="name" matInput placeholder="{{('basicEntities.name' | translate)}}*">
       </mat-form-field>
     </div>
-    <div [ngClass]="{'col-sm-4': isHorizontalFields}">
+    <div [ngClass]="{'col-sm-4': isHorizontalFields}" *ngIf="!isEditMode">
       <mat-form-field class="full-width-field">
         <mat-label><span translate>journalEntry.currency</span>*</mat-label>
         <mat-select [value]="formGroup.controls.currency.value" formControlName="currency">
@@ -15,7 +15,7 @@
         </mat-select>
       </mat-form-field>
     </div>
-    <div [ngClass]="{'col-sm-4': isHorizontalFields}">
+    <div [ngClass]="{'col-sm-4': isHorizontalFields}" *ngIf="!isEditMode">
       <do-ref-object-select-container
         [title]="('basicEntities.referenceObject' | translate)+'*'"
         [filterRefObjectType]="nodeTypeIds.RefEstate"

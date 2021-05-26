@@ -37,7 +37,7 @@ export class CashBooksGridComponent {
     this.dataSource = new MatTableDataSource<any>(data);
     this.dataSource.filterPredicate = (cashBooks, filter) =>
       (!filter.refObjectId || cashBooks.refObjectId === filter.refObjectId) &&
-      (!filter.search || cashBooks.name.indexOf(filter.search) > -1);
+      (!filter.search || cashBooks.name?.toLowerCase().indexOf(filter.search?.trim().toLowerCase()) > -1);
     this.dataSource.sort = this.sort;
   }
 

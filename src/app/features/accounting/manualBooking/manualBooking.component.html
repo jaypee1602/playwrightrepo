@@ -12,7 +12,6 @@
   </div>
   <ng-container *ngIf="selectedRefObjectId">
     <do-manual-booking-form
-      [accounts]="accounts"
       [costCenters1]="costCenters1$ | async"
       [costCenters2]="costCenters2$ | async"
       [isRefObjectTypePerson]="isRefObjectTypePerson"
@@ -20,7 +19,6 @@
       [selectedRefObjectType]="selectedRefObjectType"
       [journalEntry]="selectedJournalEntry"
       (upsertJournalEntry)="upsertJournalEntry($event)"
-      [isLoading]="accountService.isLoadingBookingAccounts$ | async"
       (resetForm)="onResetForm()">
     </do-manual-booking-form>
 

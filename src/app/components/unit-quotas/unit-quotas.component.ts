@@ -37,7 +37,7 @@ export class UnitQuotasComponent {
 
   items: QuotaItems = {};
 
-  selectedYear = this.utilsService.dateToYearAsNumber(this.utilsService.today());
+  selectedYear = this.utilsService.currentYearAsNumber();
 
   isChecked = false;
 

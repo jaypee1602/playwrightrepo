@@ -14,9 +14,3 @@ tr.detail-row {
 .mat-column-expandedDetail {
   border: none;
 }
-
-td.mat-cell:not(:first-of-type),
-td.mat-footer-cell:not(:first-of-type),
-th.mat-header-cell:not(:first-of-type) {
-  padding: 0 4px;
-}

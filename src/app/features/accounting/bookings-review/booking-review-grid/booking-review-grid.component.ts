@@ -1,5 +1,4 @@
-import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import { MatSort } from '@angular/material/sort';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Dictionary } from '@ngrx/entity';
 import { take } from 'rxjs/operators';
@@ -103,8 +102,6 @@ export class BookingReviewGridComponent {
 
   @Output() editJournalEntry = new EventEmitter<any>();
 
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
-
   constructor(private readonly userService: UserService, public accountService: AccountService) {}
 
   initTable(data) {
@@ -127,7 +124,6 @@ export class BookingReviewGridComponent {
         journalEntry.isGroupBy
       );
     };
-    this.dataSource.sort = this.sort;
   }
 
   setDataFilter(filterValue: FilterValue) {

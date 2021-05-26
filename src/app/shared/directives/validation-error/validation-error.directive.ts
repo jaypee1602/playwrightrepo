@@ -1,7 +1,7 @@
 import { AfterViewInit, Directive, ElementRef, HostListener, Input } from '@angular/core';
 import { AbstractControl } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import moment from 'moment';
+import { DateTime } from 'luxon';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -47,9 +47,9 @@ export class ValidationErrorDirective implements AfterViewInit {
   getValidationParams(key: string, params: any) {
     switch (key) {
       case 'matDatetimePickerMin':
-        return { min: moment(params.min).format('MM/DD/yyyy hh:mm A') };
+        return { min: DateTime.fromISO(params.min).toFormat('MM/dd/yyyy t') };
       case 'matDatetimePickerMax':
-        return { max: moment(params.max).format('MM/DD/yyyy hh:mm A') };
+        return { max: DateTime.fromISO(params.max).toFormat('MM/dd/yyyy t') };
       default:
         return params;
     }

@@ -28,7 +28,7 @@ import { FormGroup } from '@angular/forms';
   ],
 })
 export class PaymentSchedulerFormComponent implements OnInit {
-  readonly SOURCE_TYPE: JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
+  readonly SOURCE_TYPE = JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
 
   today: Date = this.utilsService.today();
 
@@ -269,9 +269,8 @@ export class PaymentSchedulerFormComponent implements OnInit {
     const rule = new RRule(ruleObject);
     const datesArray = rule.all();
     this.schedule = datesArray.map((date) => {
-      this.utilsService.dateToEndOfMonth(date);
       return {
-        bookingDate: this.utilsService.dateToParticularDayOfMonth(date, 1),
+        bookingDate: this.utilsService.dateToParticularDayOfMonth(date, 10),
         executionDate:
           this.activeDueDateDay > 15
             ? this.utilsService.dateToEndOfMonth(date)
@@ -295,7 +294,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
     let scheduledPayments = ISOdatesArray.map(({ executionDateTime }) => ({
       journalEntries: this.formService.getAccountingData(
         this.newPositionsFormGroup.value,
-        JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS,
+        this.SOURCE_TYPE,
         this.selectedRefObjectId,
         this.partner,
         this.accountFormName !== 'konto',
@@ -307,8 +306,8 @@ export class PaymentSchedulerFormComponent implements OnInit {
       const { bookingDate } = ISOdatesArray[index];
       const newItem = { ...item };
       newItem.journalEntries = newItem.journalEntries.map((entry) => {
-        const serviceDateStart = this.utilsService.fullDateStringToDateOnly(bookingDate);
-        const executionDateString = this.utilsService.fullDateStringToDateOnly(item.executionDateTime);
+        const serviceDateStart = this.utilsService.fullDateStringToISODate(bookingDate);
+        const executionDateString = this.utilsService.fullDateStringToISODate(item.executionDateTime);
 
         const evaluateDates = (position) => {
           const newPosition = { ...position, serviceDateStart };
@@ -317,7 +316,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
               newPosition.serviceDateEnd = executionDateString;
             }
           } else {
-            newPosition.serviceDateEnd = this.utilsService.fullDateStringToDateOnly(
+            newPosition.serviceDateEnd = this.utilsService.fullDateStringToISODate(
               this.utilsService.stringifyDate(this.endDate),
             );
           }
@@ -343,7 +342,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   private getPreliminaryDateByExecutionDate(dateString: string) {
     return this.utilsService.dateOnlyStringToYearAndMonth(
-      this.utilsService.fullDateStringToDateOnly(dateString),
+      this.utilsService.fullDateStringToISODate(dateString),
     );
   }
 
