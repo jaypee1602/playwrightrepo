@@ -28,7 +28,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   utilsService={[Function UtilsService]}
 >
   <table
-    class="mat-table mat-sort"
+    class="columns-padding mat-table mat-sort"
     mat-table=""
     matsort=""
     multitemplatedatarows=""
