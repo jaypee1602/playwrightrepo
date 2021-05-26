@@ -5,6 +5,7 @@ import { UserService } from '@app/core/services/user.service';
 import { PositionsGridModule } from '@app/components/positions-grid/positions-grid.module';
 import * as fromStore from '@app/core/store';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 import { BookingReviewGridComponent } from './booking-review-grid.component';
 
 describe('BookingReviewGridComponent', () => {
@@ -22,6 +23,7 @@ describe('BookingReviewGridComponent', () => {
           StoreModule.forRoot(fromStore.reducers, {
             metaReducers: fromStore.metaReducers,
           }),
+          TranslateModule.forRoot(),
         ],
       }).compileComponents();
     }),

@@ -194,9 +194,12 @@ export class BookingReviewGridComponent {
 
   checkReviewed() {
     // filtered by id because we have objects for grouping (GroupBy interface)
-    return this.dataSource.filteredData
-      .filter((item) => item.id)
-      .some((item) => item.status === JournalEntryStatus.CREATED);
+    return (
+      this.dataSource &&
+      this.dataSource.filteredData
+        .filter((item) => item.id)
+        .some((item) => item.status === JournalEntryStatus.CREATED)
+    );
   }
 
   deleteEntry(journalEntry) {
