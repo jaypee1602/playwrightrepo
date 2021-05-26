@@ -71,6 +71,8 @@ export class InfoUnitFormComponent implements OnInit {
 
   private scheduledPaymentsForUpdate: PaymentSchedule[] = null;
 
+  private partnerUpdateIsRequired = false;
+
   _infoUnit: InformationUnit;
 
   users: User[] = [];
@@ -203,6 +205,14 @@ export class InfoUnitFormComponent implements OnInit {
     this.isChanged.emit(this.formChanged);
   }, 10);
 
+  // set the flag that is used to check if partner data was changed and we need to update partner to API
+  // We need it to skip PUT API calls when just another partner was selected and no data changed
+  private isPartnerRequireUpdateCheckHandler =
+    // debounce is used to ensure it would be executed AFTER `handleFormsChanges` method that fires on form changes
+    debounce((state = this.form150IsChanged) => {
+      this.partnerUpdateIsRequired = state;
+    }, 20);
+
   constructor(
     private formService: FormService,
     private utils: UtilsService,
@@ -246,7 +256,10 @@ export class InfoUnitFormComponent implements OnInit {
 
     this.formGroupDetailsDates.valueChanges.pipe(untilDestroyed(this)).subscribe(this.handleFormsChanges());
     this.formGroup100.valueChanges.pipe(untilDestroyed(this)).subscribe(this.handleFormsChanges);
-    this.formGroup150.valueChanges.pipe(untilDestroyed(this)).subscribe(this.handleFormsChanges);
+    this.formGroup150.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
+      this.handleFormsChanges();
+      this.isPartnerRequireUpdateCheckHandler();
+    });
   }
 
   get formPositions() {
@@ -485,7 +498,7 @@ export class InfoUnitFormComponent implements OnInit {
     const partnerForm = this.formGroup150.controls.partner as FormGroup;
     return {
       value: this.formService.getPartnerBankConnections(partnerForm),
-      isFormChanged: this.form150IsChanged,
+      isFormChanged: this.form150IsChanged && this.partnerUpdateIsRequired,
     };
   }
 
@@ -503,6 +516,7 @@ export class InfoUnitFormComponent implements OnInit {
       partnerForm.reset();
       partnerForm.patchValue(partner);
       this.formService.setPartnerBankConnections(partner, partnerForm);
+      this.isPartnerRequireUpdateCheckHandler(false);
     }
   }
 
