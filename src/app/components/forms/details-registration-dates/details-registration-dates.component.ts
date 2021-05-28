@@ -69,7 +69,7 @@ export class DetailsRegistrationDatesComponent {
   setMaxResubmissionDate(date) {
     if (date) {
       // max resubmissionDate = latestTerminationDate - 14 days
-      const formatDate = date.format('YYYY-MM-DD');
+      const formatDate = typeof date === 'string' ? date : date.format('YYYY-MM-DD');
       const maxResubmissionDate = new Date(formatDate);
       maxResubmissionDate.setDate(maxResubmissionDate.getDate() - 14);
       return maxResubmissionDate;
