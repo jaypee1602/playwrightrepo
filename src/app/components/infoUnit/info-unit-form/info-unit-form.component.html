@@ -246,6 +246,7 @@
             (click)="proceed()"
             color="primary"
             [disabled]="
+              _infoUnit.status < status.ASCERTAINED ||
               isDetailsPanelDisabled
               || (form200IsChanged && formGroup200.invalid)
               || (formDetailsDatesIsChanged && formGroupDetailsDates.invalid)
