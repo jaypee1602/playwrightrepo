@@ -254,7 +254,7 @@ export class InfoUnitFormComponent implements OnInit {
       }
     });
 
-    this.formGroupDetailsDates.valueChanges.pipe(untilDestroyed(this)).subscribe(this.handleFormsChanges());
+    this.formGroupDetailsDates.valueChanges.pipe(untilDestroyed(this)).subscribe(this.handleFormsChanges);
     this.formGroup100.valueChanges.pipe(untilDestroyed(this)).subscribe(this.handleFormsChanges);
     this.formGroup150.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.handleFormsChanges();
@@ -432,6 +432,8 @@ export class InfoUnitFormComponent implements OnInit {
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd),
       };
+      contract.latestTerminationDate = this.formatDate(contract.latestTerminationDate);
+      contract.resubmissionDate = this.formatDate(contract.resubmissionDate);
       return {
         ...this.formGroup100.getRawValue(),
         notes,
