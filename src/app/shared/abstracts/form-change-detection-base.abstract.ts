@@ -1,0 +1,154 @@
+import { FormService } from '@app/core/services';
+import { map } from 'rxjs/operators';
+import { FormGroup } from '@angular/forms';
+import { Subscription, BehaviorSubject } from 'rxjs';
+
+export abstract class FormChangeDetectorBase<T> {
+  formGroup: FormGroup;
+
+  protected initialValue: T = null;
+
+  private valueHash: number = null;
+
+  private subscription: Subscription = new Subscription();
+
+  isChanged: boolean = null;
+
+  isDisabled = false;
+
+  isValid: boolean = null;
+
+  value$: BehaviorSubject<Partial<T>> = new BehaviorSubject(null);
+
+  get value() {
+    return this.value$.getValue();
+  }
+
+  // should provide initial form value
+  abstract createInitialForm(): FormGroup;
+
+  // should patch or set data of type T to local form instance
+  abstract setFormValue(value: T): void;
+
+  constructor(public formService: FormService) {
+    this.init();
+  }
+
+  protected init() {
+    this.formGroup = this.createInitialForm();
+    this.subscription.add(
+      this.formGroup.valueChanges
+        .pipe(map((value) => this.mapFormValue(value)))
+        .subscribe((value: Partial<T>) => this.onChange(value)),
+    );
+  }
+
+  protected checkValidity(): boolean {
+    return this.formGroup.valid;
+  }
+
+  // could be redefined to transform value before it get to onChange method
+  protected mapFormValue(value) {
+    return value as Partial<T>;
+  }
+
+  // could be redefined if T is other than Object type. For Example, for the Arrays or primitives
+  protected extendInitialValue(value: Partial<T>): Partial<T> {
+    return { ...this.initialValue, value };
+  }
+
+  protected onChange(value: Partial<T>) {
+    this.checkIsChanged();
+    this.isValid = this.checkValidity();
+
+    if (this.isValid) {
+      this.value$.next(value);
+    }
+    this.afterChanges(value);
+  }
+
+  protected extractMergedValue(): Partial<T> {
+    return this.extendInitialValue(this.formGroup.getRawValue());
+  }
+
+  private checkIsChanged() {
+    this.isChanged = this.valueHash !== this.createValueHash(this.formGroup.getRawValue());
+  }
+
+  private setDisabled(disabled: boolean) {
+    this.isDisabled = disabled;
+    if (disabled) {
+      this.formGroup?.disable();
+    } else {
+      this.formGroup?.enable();
+    }
+  }
+
+  protected setValue(key, value) {
+    this.formGroup.patchValue({ [key]: value });
+  }
+
+  protected createValueHash(value) {
+    return this.formService.createValueHash(value);
+  }
+
+  protected storeFormHash() {
+    this.valueHash = this.createValueHash(this.formGroup.getRawValue());
+  }
+
+  // lifecycle method that could be redefined by class children.
+  // It fires after changes was stored, checked, and form validated
+  // It's a best place to fire onChange event if needed
+  protected afterChanges(value): void {}
+
+  patchValue(value: object) {
+    this.formGroup.patchValue(value);
+    this.storeFormHash();
+  }
+
+  disable() {
+    this.setDisabled(true);
+  }
+
+  enable() {
+    this.setDisabled(false);
+  }
+
+  validate() {
+    // we need to reset the fields first to ensure it would be highlighted
+    this.formService.resetAllEmptyFormFields(this.formGroup);
+    this.formService.validateAllFormFields(this.formGroup);
+  }
+
+  // if nothing is passed as a name array, then we should clean validation for all fields
+  clearValidators(namesArray?: string[]) {
+    if (namesArray?.length) {
+      namesArray.forEach((name) => {
+        this.formGroup.get(name)?.clearValidators();
+      });
+    } else {
+      this.formGroup.clearValidators();
+    }
+  }
+
+  setInitialValue(value: T) {
+    this.reset();
+    this.initialValue = value;
+    this.setFormValue(value);
+    this.storeFormHash();
+  }
+
+  reset() {
+    this.formGroup.reset({ emitEvent: false });
+    this.value$.next(null);
+    this.initialValue = null;
+    this.valueHash = null;
+    this.isValid = null;
+    this.isChanged = null;
+  }
+
+  destroy() {
+    this.subscription.unsubscribe();
+    this.value$.unsubscribe();
+  }
+}
