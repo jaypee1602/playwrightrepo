@@ -426,8 +426,10 @@ export class InfoUnitFormComponent implements OnInit {
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd),
       };
-      contract.latestTerminationDate = this.formatDate(contract.latestTerminationDate);
-      contract.resubmissionDate = this.formatDate(contract.resubmissionDate);
+      if (contract) {
+        contract.latestTerminationDate = this.formatDate(contract.latestTerminationDate);
+        contract.resubmissionDate = this.formatDate(contract.resubmissionDate);
+      }
       return {
         ...this.preRegistrationForm.value,
         notes,
