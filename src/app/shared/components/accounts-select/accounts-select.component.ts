@@ -14,6 +14,7 @@ import {
 import { Account, AccountsGroup } from '@app/core/models';
 import { FormBuilder, FormGroup, NgControl } from '@angular/forms';
 import { AccountService } from '@app/core/services';
+import { FloatLabelType } from '@angular/material/form-field';
 import { CustomFormControlBaseClassFactory } from '../../abstracts/custom-form-control-base-class.factory';
 
 const selector = 'do-accounts-select';
@@ -63,6 +64,8 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
   @Input() formControlName = 'account';
 
   @Input() label: string;
+
+  @Input() floatLabel: FloatLabelType;
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
