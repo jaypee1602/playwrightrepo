@@ -441,7 +441,7 @@ export class InfoUnitFormComponent implements OnInit {
         scheduledPayments,
       };
     }
-    return { ...this.preRegistrationForm.value, accounting: {} };
+    return { ...this.preRegistrationForm.value, id, accounting: {} };
   }
 
   getCurrentFormStatus(): number {
