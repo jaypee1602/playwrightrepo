@@ -131,9 +131,11 @@ export class DetailsRegistrationFormComponent {
     const { year, month } = accounting?.preliminaryVatReturnDate;
     if (year) {
       this.prefillValue('preliminaryVatReturnDate', year, 'year', true);
+      this.updateTaxQuoteDataForAllPositions();
     }
     if (month) {
       this.prefillValue('preliminaryVatReturnDate', month, 'month', true);
+      this.updateTaxQuoteDataForAllPositions();
     }
     if (serviceDateStart) {
       this.prefillValue('serviceDateStart', serviceDateStart, '', true);
@@ -274,6 +276,15 @@ export class DetailsRegistrationFormComponent {
     this.taxQuotePercentageArray[i] = patchObj.taxQuotaPercentage;
   }
 
+  private updateTaxQuoteDataForAllPositions() {
+    this.formPositions.controls.forEach((item, index) => {
+      this.handleVatReturnDateChange(
+        this.formPositions.at(index).get(['preliminaryVatReturnDate']).value,
+        index,
+      );
+    });
+  }
+
   changeNetto(netto, index) {
     const taxAccountId = this.formPositions.at(index).get('taxBookingAccountId').value;
     const account = this.accountService.getTaxAccountGroupById(taxAccountId);
@@ -310,9 +321,6 @@ export class DetailsRegistrationFormComponent {
         : this.formPositions.at(index).get([name]);
       if (!positionItem.value || force) {
         positionItem.patchValue(value);
-      }
-      if (subName === 'year' || subName === 'month') {
-        this.handleVatReturnDateChange(this.formPositions.at(index).get([name]).value, index);
       }
     });
   }
