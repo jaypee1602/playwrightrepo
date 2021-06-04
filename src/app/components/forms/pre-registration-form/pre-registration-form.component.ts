@@ -1,12 +1,5 @@
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-} from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormService } from '@app/core/services';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
 import {
   Category,
   PaymentAccount,
@@ -14,32 +7,47 @@ import {
   CostCenter,
   PaymentAccountObj,
   InfoUnitStatus,
+  InformationUnit,
 } from '@app/core/models';
 import Debounce from 'debounce-decorator';
+import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detection-base.abstract';
 
 @Component({
   selector: 'do-pre-registration-form',
   templateUrl: './pre-registration-form.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PreRegistrationFormComponent {
+export class PreRegistrationFormComponent extends FormChangeDetectorBase<InformationUnit> {
   refObjectIdFromAccount: number;
 
   infoUnitStatus = InfoUnitStatus;
-
-  @Input() formGroup: FormGroup;
 
   @Input() costCenters1: CostCenter[] = [];
 
   @Input() costCenters2: CostCenter[] = [];
 
-  @Input() paymentAccountObj: PaymentAccountObj;
+  private _paymentAccountObj: PaymentAccountObj;
 
-  @Input() status: number;
+  @Input()
+  get paymentAccountObj(): PaymentAccountObj {
+    return this._paymentAccountObj;
+  }
+
+  set paymentAccountObj(value: PaymentAccountObj) {
+    this._paymentAccountObj = value;
+    this.formGroup.patchValue(value);
+    this.storeFormHash();
+  }
 
   @Input()
   set isImportantDocument(value: boolean) {
     this.handleSetIsImportantState(value);
+  }
+
+  @Input()
+  set infoUnit(value: InformationUnit) {
+    // calling the base class entry point method
+    this.setInitialValue(value);
   }
 
   @Output() cost1Change = new EventEmitter<any>();
@@ -54,7 +62,23 @@ export class PreRegistrationFormComponent {
 
   @Output() selectPaymentMethod = new EventEmitter<PaymentAccount>();
 
+  @Output() changes = new EventEmitter<any>();
+
   @Output() focusOut = new EventEmitter();
+
+  // abstract methods of the base class //
+  createInitialForm() {
+    return this.formService.getBlankForm100();
+  }
+
+  setFormValue(iu: InformationUnit) {
+    this.formGroup.patchValue(iu);
+  }
+  // --------------------------------- //
+
+  protected afterChanges(value) {
+    this.changes.emit(value);
+  }
 
   @Debounce(5)
   private handleSetIsImportantState(isImportantDocument) {
@@ -65,10 +89,6 @@ export class PreRegistrationFormComponent {
       this.formGroup.controls.paid.enable();
       this.formGroup.controls.relevantForTaxes.enable();
     }
-  }
-
-  setValue(key, value) {
-    this.formGroup.patchValue({ [key]: value });
   }
 
   onSelectPaymentAccount(account) {
@@ -108,5 +128,7 @@ export class PreRegistrationFormComponent {
     }
   }
 
-  constructor(private changeDetectorRef: ChangeDetectorRef) {}
+  constructor(public formService: FormService) {
+    super(formService);
+  }
 }

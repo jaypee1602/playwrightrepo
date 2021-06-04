@@ -29,6 +29,7 @@ import hash from 'hash-it';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Subscription } from 'rxjs';
+import { PreRegistrationFormComponent } from '../../forms/pre-registration-form/pre-registration-form.component';
 
 declare interface InfoUnitSaveSettings {
   id?: number;
@@ -49,15 +50,11 @@ export class InfoUnitFormComponent implements OnInit {
 
   formGroupDetailsDates: FormGroup;
 
-  formGroup100: FormGroup;
-
   formGroup150: FormGroup;
 
   formGroup200: FormGroup;
 
   formChanged = false;
-
-  form100IsChanged = false;
 
   form150IsChanged = false;
 
@@ -196,8 +193,9 @@ export class InfoUnitFormComponent implements OnInit {
   @ViewChild('detailsRegistrationProceedBtn')
   detailsRegistrationProceedBtn: MatButton;
 
-  private handleFormsChanges = debounce(() => {
-    this.form100IsChanged = this.wasFormDataChanged(0);
+  @ViewChild('preRegistrationForm') preRegistrationForm: PreRegistrationFormComponent;
+
+  handleFormsChanges = debounce(() => {
     this.form150IsChanged = this.wasFormDataChanged(1) && !this.formGroup150.pristine;
     this.form200IsChanged = this.wasFormDataChanged(2) && !this.formGroup200.pristine;
     this.formDetailsDatesIsChanged = this.wasFormDataChanged(3);
@@ -234,13 +232,11 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   private createInitialForm() {
-    this.formGroup100 = this.formService.getBlankForm100();
     this.formGroup150 = this.formService.getBlankForm150();
     this.formGroupDetailsDates = this.formService.getBlankDetailsAccounting();
     this.createForm200();
 
     this.formChanged = false;
-    this.form100IsChanged = false;
     this.form150IsChanged = false;
 
     this.formAccounting.valueChanges.pipe(untilDestroyed(this)).subscribe((value: JournalEntryAccounting) => {
@@ -255,7 +251,6 @@ export class InfoUnitFormComponent implements OnInit {
     });
 
     this.formGroupDetailsDates.valueChanges.pipe(untilDestroyed(this)).subscribe(this.handleFormsChanges);
-    this.formGroup100.valueChanges.pipe(untilDestroyed(this)).subscribe(this.handleFormsChanges);
     this.formGroup150.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.handleFormsChanges();
       this.isPartnerRequireUpdateCheckHandler();
@@ -333,7 +328,7 @@ export class InfoUnitFormComponent implements OnInit {
     return [
       {
         value: {
-          ...this.formGroup100.value,
+          isChanged: this.preRegistrationForm.isChanged,
           paymentMethod: this.paymentMethod,
           selectedRefObjectId: this.selectedRefObjectId,
           selectedCategory: this.selectedCategoryName,
@@ -347,7 +342,7 @@ export class InfoUnitFormComponent implements OnInit {
 
   private wasSomeFormsDataChanged() {
     const someWasTouched = [
-      !this.formGroup100.pristine,
+      this.preRegistrationForm.isChanged,
       !this.formGroup150.pristine,
       !this.formGroup200.pristine,
       !this.formGroupDetailsDates.pristine,
@@ -378,7 +373,6 @@ export class InfoUnitFormComponent implements OnInit {
     this.handleCategoryType(this.selectedCategoryName);
     this.checkPartnerPanelState(this.selectedCategoryName);
 
-    this.formGroup100.patchValue(infoUnit);
     this.formGroup150.patchValue(infoUnit);
     this.formGroup200.patchValue(infoUnit);
     this.formGroupDetailsDates.patchValue(infoUnit);
@@ -394,7 +388,7 @@ export class InfoUnitFormComponent implements OnInit {
 
     // setTimeout to get rid of "expression has changed" error
     setTimeout(() => {
-      this.formGroup100.patchValue({ category, refObjectId });
+      this.preRegistrationForm.patchValue({ category, refObjectId });
       if (partnerId) {
         this.formGroup150.patchValue({ partnerId });
       }
@@ -435,7 +429,7 @@ export class InfoUnitFormComponent implements OnInit {
       contract.latestTerminationDate = this.formatDate(contract.latestTerminationDate);
       contract.resubmissionDate = this.formatDate(contract.resubmissionDate);
       return {
-        ...this.formGroup100.getRawValue(),
+        ...this.preRegistrationForm.value,
         notes,
         contract,
         accounting,
@@ -443,7 +437,7 @@ export class InfoUnitFormComponent implements OnInit {
         scheduledPayments,
       };
     }
-    return { ...this.formGroup100.getRawValue(), accounting: {} };
+    return { ...this.preRegistrationForm.value, accounting: {} };
   }
 
   getCurrentFormStatus(): number {
@@ -520,39 +514,6 @@ export class InfoUnitFormComponent implements OnInit {
       this.formService.setPartnerBankConnections(partner, partnerForm);
       this.isPartnerRequireUpdateCheckHandler(false);
     }
-  }
-
-  private validateAllFormFields(formGroup: FormGroup) {
-    Object.keys(formGroup.controls).forEach((field) => {
-      const control = formGroup.get(field);
-      if (control instanceof FormArray) {
-        // eslint-disable-next-line no-restricted-syntax
-        for (const control1 of control.controls) {
-          if (control1 instanceof FormControl) {
-            control1.markAsTouched({ onlySelf: true });
-          }
-          if (control1 instanceof FormGroup) {
-            this.validateAllFormFields(control1);
-          }
-        }
-      }
-      if (control instanceof FormControl) {
-        control.markAsTouched({ onlySelf: true });
-      } else if (control instanceof FormGroup) {
-        this.validateAllFormFields(control);
-      }
-    });
-  }
-
-  highlightRequiredPartnerFormFields() {
-    // reset fields needs for highlighting fields (make markAsTouched works)
-    if (!this.formGroup100.controls.category.value) {
-      this.formGroup100.controls.category.reset();
-    }
-    if (!this.formGroup100.controls.refObjectId.value) {
-      this.formGroup100.controls.refObjectId.reset();
-    }
-    this.validateAllFormFields(this.formGroup100);
   }
 
   private checkDetailsPanelState(status: number = this._infoUnit?.status) {
@@ -648,15 +609,15 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   private handlePreRegistrationValidation() {
-    if (this.formGroup100.invalid) {
+    if (!this.preRegistrationForm.isValid) {
       this.preRegistrationPanelState = true;
-      this.validateAllFormFields(this.formGroup100);
+      this.preRegistrationForm.validate();
     }
   }
 
   private handlePartnerValidation() {
     if (this.formGroup150.invalid) {
-      this.validateAllFormFields(this.formGroup150);
+      this.formService.validateAllFormFields(this.formGroup150);
       this.checkPartnerSelectStatus();
     }
   }
@@ -664,24 +625,24 @@ export class InfoUnitFormComponent implements OnInit {
   private handleDetailsRegistrationValidation() {
     if (this.formGroup200.invalid) {
       this.detailsRegistrationPanelState = true;
-      this.validateAllFormFields(this.formGroup200);
+      this.formService.validateAllFormFields(this.formGroup200);
     }
   }
 
   private handleAccountingValidation() {
     if (this.formGroupDetailsDates.invalid) {
       this.detailsRegistrationPanelState = true;
-      this.validateAllFormFields(this.formGroupDetailsDates);
+      this.formService.validateAllFormFields(this.formGroupDetailsDates);
     }
   }
 
   private canSaveInfoUnit(status: number) {
     if (this.isImportantDocument) {
-      this.validateAllFormFields(this.formGroup100);
-      return this.formGroup100.valid;
+      this.preRegistrationForm.validate();
+      return this.preRegistrationForm.isValid;
     }
     if (status === InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
-      return this.formGroup100.valid && this.formGroup150.controls.partner.get('company').valid;
+      return this.preRegistrationForm.isValid && this.formGroup150.controls.partner.get('company').valid;
     }
     if (status >= InfoUnitStatus.ASCERTAINED) {
       return (
@@ -846,15 +807,10 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   setPaymentMethod(account) {
-    const { paymentAccountId } = this.formGroup100.controls;
-    const { paymentAccountType } = this.formGroup100.controls;
-    if (account) {
-      paymentAccountId.patchValue(account.id);
-      paymentAccountType.patchValue(account.accountType);
-    } else {
-      paymentAccountId.patchValue(null);
-      paymentAccountType.patchValue(null);
-    }
+    this.preRegistrationForm.patchValue({
+      paymentAccountId: account ? account.id : null,
+      paymentAccountType: account ? account.accountType : null,
+    });
   }
 
   onChangeCost1(cost: CostCenter) {
@@ -866,10 +822,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   clearCostCenters() {
-    const { costCenter1Id } = this.formGroup100.controls;
-    const { costCenter2Id } = this.formGroup100.controls;
-    costCenter1Id.patchValue(null);
-    costCenter2Id.patchValue(null);
+    this.preRegistrationForm.patchValue({ costCenter1Id: null, costCenter2Id: null });
     this.clearCostsValues();
   }
 
