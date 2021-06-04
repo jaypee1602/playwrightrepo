@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { routesList } from '@app/constants';
+import { ImportDatevComponent } from '@app/features/accounting/import-datev/import-datev.component';
 import { JournalEntriesExportComponent } from './journal-entries-export/journal-entries-export.component';
 import { ManualBookingComponent } from './manualBooking/manualBooking.component';
 import { BuhaReviewComponent } from './buha-review/buha-review.component';
@@ -26,6 +27,10 @@ const routes: Routes = [
       {
         path: routesList.journalEntriesExport,
         component: JournalEntriesExportComponent,
+      },
+      {
+        path: routesList.importDatev,
+        component: ImportDatevComponent,
       },
     ],
   },

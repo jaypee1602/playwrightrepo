@@ -1,0 +1,31 @@
+$upload-btn-width: 182px;
+
+:host {
+  margin: 10px 0 15px;
+  display: flex;
+  align-items: center;
+
+  .mat-icon {
+    margin: -3px 8px 0 0;
+  }
+}
+
+input[type="file"] {
+  display: none;
+}
+
+.mat-raised-button {
+  min-width: $upload-btn-width;
+}
+
+.file-names {
+  font-size: 14px;
+  padding-left: 15px;
+  width: calc(100% - #{$upload-btn-width});
+
+  > div {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+}

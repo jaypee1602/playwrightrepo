@@ -34,7 +34,7 @@ export class FileUploadContainer {
       const files = Array.from(event.dataTransfer.files).filter((file: { type: string }) =>
         this.SUPPORTED_TYPES.includes(file.type),
       );
-      if (files.length > 0) {
+      if (files.length) {
         this.openUploadDialog();
         this.dialogRef.componentInstance.onSelectFiles(files);
       }

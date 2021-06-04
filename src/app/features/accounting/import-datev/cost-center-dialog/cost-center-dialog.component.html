@@ -1,0 +1,32 @@
+<h1 mat-dialog-title>
+  <span translate>views.costCenter.createCostDialogTitle</span> {{refObjectId | refObjectName | async}}
+</h1>
+<div mat-dialog-content class="text-left">
+  <mat-form-field class="full-width-field">
+    <input matInput [(ngModel)]="costCenterName" placeholder="{{('basicEntities.name' | translate)}}">
+  </mat-form-field>
+  <div class="no-label-mt">
+    <mat-radio-group
+      [(ngModel)]="isCostCenter1"
+      class="radio-group"
+      aria-label="Select an option"
+      color="primary">
+      <mat-radio-button [value]="true"><span translate>views.costCenter.costCenter</span> 1</mat-radio-button>
+      <mat-radio-button [value]="false"><span translate>views.costCenter.costCenter</span> 2</mat-radio-button>
+    </mat-radio-group>
+  </div>
+</div>
+<div mat-dialog-actions>
+  <button mat-raised-button mat-dialog-close>
+    <span translate>actions.cancel</span>
+  </button>
+  <button
+    class="save-btn"
+    color="primary"
+    mat-raised-button
+    mat-dialog-close
+    [disabled]="!costCenterName"
+    (click)="onSave()">
+    <span translate>actions.create</span>
+  </button>
+</div>

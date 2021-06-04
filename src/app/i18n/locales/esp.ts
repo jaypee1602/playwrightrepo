@@ -72,6 +72,7 @@ export const esp = {
     costCenters: 'Centre de coste',
     users: 'Usuarios',
     usersRights: 'Derechos de usuarios',
+    importDatev: 'Import Datev',
   },
   infoUnit: {
     forward: 'Reenviar algo',
@@ -176,6 +177,7 @@ export const esp = {
     costCenter: {
       costCenter: 'Centre de coste',
       datevReference: 'DATEV nombre',
+      createCostDialogTitle: 'Create cost center for',
     },
     importBank: {
       importBank: 'Bankverbindung importieren',
@@ -208,7 +210,26 @@ export const esp = {
       clientNumber: 'Client Number',
     },
     manualBooking: {
-      manualBooking: 'Manuelle Buchung',
+      pageTitle: 'Manuelle Buchung',
+    },
+    importDatev: {
+      pageTitle: 'Import Datev',
+      mappingsLabel: 'Select mapping',
+      nextBtn: 'Next',
+      uploadBtn: 'Choose file',
+      descriptionLabel: 'Description',
+      mappingNameTitle: 'Provide name for the new mapping',
+      autoPopulateBtnTip: 'Fill in internal booking accounts using external account numbers',
+      autoPopulateBtn: 'Auto-populate',
+      createBtn: 'Create',
+      createCostBtn: 'Create Cost Center',
+      externalNumber: 'External Account Number',
+      externalDescription: 'External Account Description',
+      internalAccount: 'Booking Account',
+      internalNumber: 'Booking Account Number',
+      externalCostName: 'External Cost Center Name',
+      externalCostDescription: 'External Cost Center Description',
+      internalCostCenter: 'Cost Center',
     },
     transactions: {
       purpose: 'Verweis',
