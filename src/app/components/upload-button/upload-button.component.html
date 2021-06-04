@@ -1,0 +1,17 @@
+<button mat-raised-button color="primary" (click)="fileInput.click()">
+  <mat-icon>cloud_upload</mat-icon>{{label}}
+</button>
+<input
+  type="file"
+  #fileInput
+  [multiple]="multiple"
+  [accept]="accept"
+  (change)="onSelectFiles($event.target.files)"
+>
+<div class="file-names">
+  <div *ngFor="let file of files" title="{{file.name}}">
+    {{file.name}}
+  </div>
+</div>
+
+

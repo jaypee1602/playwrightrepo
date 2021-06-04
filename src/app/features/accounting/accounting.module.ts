@@ -5,6 +5,7 @@ import { AccountingRoutingModule } from './accounting-routing.module';
 import { ManualBookingModule } from './manualBooking/manualBooking.module';
 import { BuhaReviewModule } from './buha-review/buha-review.module';
 import { BookingsReviewModule } from './bookings-review/bookings-review.module';
+import { ImportDatevModule } from './import-datev/import-datev.module';
 
 @NgModule({
   declarations: [],
@@ -15,6 +16,7 @@ import { BookingsReviewModule } from './bookings-review/bookings-review.module';
     BuhaReviewModule,
     BookingsReviewModule,
     JournalEntriesExportModule,
+    ImportDatevModule,
   ],
 })
 export class AccountingModule {}

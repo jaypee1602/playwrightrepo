@@ -147,6 +147,7 @@ export abstract class FormChangeDetectorBase<T> {
     this.isChanged = null;
   }
 
+  // all child classes should explicitly call this destructor method
   destroy() {
     this.subscription.unsubscribe();
     this.value$.unsubscribe();

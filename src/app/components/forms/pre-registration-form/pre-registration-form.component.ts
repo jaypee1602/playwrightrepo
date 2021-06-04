@@ -1,5 +1,5 @@
 import { FormService } from '@app/core/services';
-import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
 import {
   Category,
   PaymentAccount,
@@ -17,7 +17,9 @@ import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detect
   templateUrl: './pre-registration-form.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PreRegistrationFormComponent extends FormChangeDetectorBase<InformationUnit> {
+export class PreRegistrationFormComponent
+  extends FormChangeDetectorBase<InformationUnit>
+  implements OnDestroy {
   refObjectIdFromAccount: number;
 
   infoUnitStatus = InfoUnitStatus;
@@ -130,5 +132,9 @@ export class PreRegistrationFormComponent extends FormChangeDetectorBase<Informa
 
   constructor(public formService: FormService) {
     super(formService);
+  }
+
+  ngOnDestroy() {
+    this.destroy();
   }
 }

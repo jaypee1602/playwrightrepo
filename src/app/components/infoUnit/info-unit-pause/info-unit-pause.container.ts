@@ -31,8 +31,9 @@ export class InfoUnitPauseContainer {
   ) {}
 
   openDialog() {
+    const { id, status } = this._infoUnit;
     if (this.isPaused) {
-      this.infoUnitService.save({ id: this._infoUnit.id, paused: false }).subscribe(
+      this.infoUnitService.save({ id, status, paused: false }).subscribe(
         () => {},
         (error) => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail'),
       );
@@ -46,7 +47,7 @@ export class InfoUnitPauseContainer {
 
     // Used nesting subscription for handling next action after error request
     dialogRef.componentInstance.saveClick.subscribe(({ commentText }) => {
-      this.infoUnitService.save({ id: this._infoUnit.id, paused: true }).subscribe(
+      this.infoUnitService.save({ id, status, paused: true }).subscribe(
         () => {
           this.store.dispatch(
             UnifiedProcessViewActions.infoUnitCommentAdd({

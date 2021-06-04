@@ -22,4 +22,5 @@ export const routesList = {
   bookingsReview: 'bookings-review',
   journalEntriesExport: 'journal-entries-export',
   tenants: 'tenants',
+  importDatev: 'import-datev',
 };

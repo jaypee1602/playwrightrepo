@@ -405,7 +405,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   private getFormValues() {
-    const { status } = this._infoUnit;
+    const { status, id } = this._infoUnit;
     const scheduledPayments = this.scheduledPaymentsForUpdate || this._infoUnit.scheduledPayments;
 
     if (status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
@@ -426,10 +426,14 @@ export class InfoUnitFormComponent implements OnInit {
         serviceDateStart: this.formatDate(serviceDateStart),
         serviceDateEnd: this.formatDate(serviceDateEnd),
       };
-      contract.latestTerminationDate = this.formatDate(contract.latestTerminationDate);
-      contract.resubmissionDate = this.formatDate(contract.resubmissionDate);
+      if (contract) {
+        contract.latestTerminationDate = this.formatDate(contract.latestTerminationDate);
+        contract.resubmissionDate = this.formatDate(contract.resubmissionDate);
+      }
+
       return {
         ...this.preRegistrationForm.value,
+        id,
         notes,
         contract,
         accounting,
@@ -437,7 +441,7 @@ export class InfoUnitFormComponent implements OnInit {
         scheduledPayments,
       };
     }
-    return { ...this.preRegistrationForm.value, accounting: {} };
+    return { ...this.preRegistrationForm.value, id, accounting: {} };
   }
 
   getCurrentFormStatus(): number {

@@ -1,0 +1,16 @@
+import { NgModule } from '@angular/core';
+import { SharedModule } from '@app/shared/shared.module';
+import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
+import { UploadButtonModule } from '@app/components/upload-button/upload-button.module';
+import { MappingSelectModule } from '@app/components/mapping-select/mapping-select.module';
+import { ImportDatevComponent } from './import-datev.component';
+import { CostCenterDialogComponent } from './cost-center-dialog/cost-center-dialog.component';
+import { MappingNameDialogComponent } from './mapping-name-dialog/mapping-name-dialog.component';
+
+@NgModule({
+  declarations: [ImportDatevComponent, CostCenterDialogComponent, MappingNameDialogComponent],
+  entryComponents: [CostCenterDialogComponent, MappingNameDialogComponent],
+  imports: [RefObjectSelectModule, SharedModule, UploadButtonModule, MappingSelectModule],
+  exports: [ImportDatevComponent],
+})
+export class ImportDatevModule {}

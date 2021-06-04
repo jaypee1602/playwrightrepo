@@ -24,3 +24,4 @@ export * from './accounting.model';
 export * from './exportContainer.model';
 export * from './lineItem.model';
 export * from './notifications.model';
+export * from './importDatev.model';
