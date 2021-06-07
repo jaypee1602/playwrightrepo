@@ -19,11 +19,11 @@
           </mat-panel-title>
           <div class="summary" [ngClass]="{'show': !preRegistrationPanelState}">
             <div
-              *ngIf="formGroup100.get('refObjectId').value"
+              *ngIf="preRegistrationForm.value?.refObjectId"
               class="summary-item"
               matTooltip="{{'basicEntities.referenceObject' | translate}}"
             >
-              <mat-icon>account_tree</mat-icon>{{formGroup100.get('refObjectId').value | refObjectName | async}}
+              <mat-icon>account_tree</mat-icon>{{preRegistrationForm.value?.refObjectId | refObjectName | async}}
             </div>
             <div *ngIf="cost1?.name" class="summary-item" matTooltip="{{'journalEntry.cost1' | translate}}">
               <mat-icon>monetization_on</mat-icon>{{cost1?.name}}
@@ -31,11 +31,11 @@
             <div *ngIf="cost2?.name" class="summary-item" matTooltip="{{'journalEntry.cost2' | translate}}">
               <mat-icon>monetization_on</mat-icon>{{cost2?.name}}
             </div>
-            <div *ngIf="formGroup100.get('category').value" class="summary-item" matTooltip="{{'basicEntities.category' | translate}}">
-              <mat-icon>category</mat-icon>{{formGroup100.get('category').value | categoryName}}
+            <div *ngIf="preRegistrationForm.value?.category" class="summary-item" matTooltip="{{'basicEntities.category' | translate}}">
+              <mat-icon>category</mat-icon>{{preRegistrationForm.value?.category | categoryName}}
             </div>
             <div *ngIf="!isImportantDocument"  class="summary-item" matTooltip="{{'labels.Paid' | translate}}">
-              <mat-icon>money</mat-icon>{{formGroup100.get('paid').value ? ('labels.paidSummary' | translate) : ('labels.notPaid' | translate)}}
+              <mat-icon>money</mat-icon>{{preRegistrationForm.value?.paid ? ('labels.paidSummary' | translate) : ('labels.notPaid' | translate)}}
             </div>
           </div>
         </div>
@@ -44,13 +44,13 @@
           <button
             #preRegistrationProceedBtn
             *ngIf="_infoUnit.status < status.PRE_ASCERTAINED"
-            [disabled]="checkValidation(formGroup100) || isUpdating"
+            [disabled]="!preRegistrationForm.isValid || isUpdating"
             mat-raised-button (click)="proceed()" color="primary">
               <span translate>actions.continue</span>
           </button>
 
           <button
-            *ngIf="_infoUnit.status >= status.PRE_ASCERTAINED && form100IsChanged && !checkValidation(formGroup100)"
+            *ngIf="_infoUnit.status >= status.PRE_ASCERTAINED && preRegistrationForm.isChanged && preRegistrationForm.isValid"
             [disabled]="isUpdating"
             mat-raised-button (click)="proceed()" color="primary">
               <span translate>actions.save</span>
@@ -60,8 +60,8 @@
       </div>
     </mat-expansion-panel-header>
     <do-pre-registration-form
-      [status]="_infoUnit.status"
-      [formGroup]="formGroup100"
+      #preRegistrationForm
+      [infoUnit]="_infoUnit"
       [isImportantDocument]="isImportantDocument"
       [costCenters1]="costCenters1"
       [costCenters2]="costCenters2"
@@ -70,6 +70,7 @@
       (cost2Change)="onChangeCost2($event)"
       (selectRefObject)="onSelectRefObject($event)"
       (categoryChange)="onChangeCategory($event)"
+      (changes)="handleFormsChanges($event)"
       (selectPaymentMethod)="selectPaymentMethod($event)"
       (focusOut)="onFocusOutPreRegistration()">
     </do-pre-registration-form>
@@ -83,12 +84,12 @@
       <div class="panel-header-outer" (click)="$event.stopPropagation()">
         <div class="panel-header-inner">
           <mat-panel-title (click)="$event.stopPropagation()" class="const-title-height">
-            <h5>{{formGroup100.controls.category.value | partnerPanelName}}</h5>
+            <h5>{{preRegistrationForm.value?.category | partnerPanelName}}</h5>
             <do-partners-select-container
               class="partner-select"
               [selectedId]="formGroup150.controls.partnerId.value"
               [isEmptyValue]="isImportantDocument"
-              [partnerType]="isDebtor(formGroup100.controls.category.value) ? partnerType.debtor : partnerType.creditor"
+              [partnerType]="isDebtor(preRegistrationForm.value?.category) ? partnerType.debtor : partnerType.creditor"
               (selectPartner)="setPartner($event)"
               [formGroup]="formGroup150">
             </do-partners-select-container>
@@ -101,16 +102,16 @@
                 <mat-icon>edit</mat-icon>
               </button>
               <button
-                *ngIf="formGroup100.controls.category.value"
+                *ngIf="preRegistrationForm.value?.category"
                 mat-icon-button
                 (click)="addNewPartner()"
                 matTooltip="{{'actions.addNew' | translate}}">
                 <mat-icon>add</mat-icon>
               </button>
               <button
-                *ngIf="!formGroup100.controls.category.value"
+                *ngIf="!preRegistrationForm.value?.category"
                 mat-icon-button
-                (click)="highlightRequiredPartnerFormFields()"
+                (click)="preRegistrationForm.validate()"
                 matTooltip="{{'actions.addNew' | translate}}">
                 <mat-icon>add</mat-icon>
               </button>
@@ -246,11 +247,11 @@
             (click)="proceed()"
             color="primary"
             [disabled]="
-              _infoUnit.status < status.ASCERTAINED ||
               isDetailsPanelDisabled
               || (form200IsChanged && formGroup200.invalid)
               || (formDetailsDatesIsChanged && formGroupDetailsDates.invalid)
-              || !form200IsChanged && !formDetailsDatesIsChanged
+              || !form200IsChanged
+              || !formGroupDetailsDates
               || isUpdating
             "
           >
@@ -319,8 +320,8 @@
       [disabled]="isDetailsPanelDisabled || formGroupDetailsDates.invalid"
       [accounts]="accounts"
       [accountingData]="accountingData"
-      [preliminaryVatReturnDate]="this.formAccounting.value.preliminaryVatReturnDate"
-      [documentDate]="this.formAccounting.value.documentDate"
+      [preliminaryVatReturnDate]="formAccounting.value.preliminaryVatReturnDate"
+      [documentDate]="formAccounting.value.documentDate"
       [scheduledArray]="_infoUnit.scheduledPayments"
     ></do-payment-scheduler-form>
 

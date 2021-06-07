@@ -1,5 +1,6 @@
+import { hash } from 'hash-it';
 import { Injectable } from '@angular/core';
-import { FormBuilder, Validators, FormArray, FormGroup } from '@angular/forms';
+import { FormBuilder, Validators, FormArray, FormGroup, FormControl } from '@angular/forms';
 import { UtilsService } from '@app/core/services/utils.service';
 import {
   JournalEntry,
@@ -230,6 +231,21 @@ export class FormService {
       this.checkJournalEntryStatus(linesFormArray, item, i);
       this.checkUstAmountState(linesFormArray, item, i);
     });
+  }
+
+  removeEmptyFieldsFromObject(target: Object) {
+    return this.utils.removeEmptyFieldsFromObject(target);
+  }
+
+  createValueHash(value): number {
+    let localVal = value;
+    if (Array.isArray(value)) {
+      localVal = value.map((val) => this.utils.removeEmptyFieldsFromObject(val));
+    } else if (typeof value === 'object') {
+      localVal = this.utils.removeEmptyFieldsFromObject(value);
+    }
+
+    return hash(localVal);
   }
 
   getCurrentTaxQuoteByPreliminaryObject(refObjectId: number, preliminaryVatReturnDate: Object) {
@@ -587,5 +603,31 @@ export class FormService {
     while (formArray.length !== 1) {
       formArray.removeAt(0);
     }
+  }
+
+  validateAllFormFields(formGroup: FormGroup | FormArray) {
+    Object.keys(formGroup.controls).forEach((field) => {
+      const control = formGroup.get(field);
+      if (control instanceof FormArray || control instanceof FormGroup) {
+        this.validateAllFormFields(control);
+      }
+      if (control instanceof FormControl) {
+        control.markAsTouched({ onlySelf: true });
+      }
+    });
+  }
+
+  resetAllEmptyFormFields(formGroup: FormGroup | FormArray) {
+    Object.keys(formGroup.controls).forEach((field) => {
+      const control = formGroup.get(field);
+      if (control instanceof FormArray || control instanceof FormGroup) {
+        this.resetAllEmptyFormFields(control);
+      }
+      if (control instanceof FormControl) {
+        if (!control.value) {
+          control.reset();
+        }
+      }
+    });
   }
 }

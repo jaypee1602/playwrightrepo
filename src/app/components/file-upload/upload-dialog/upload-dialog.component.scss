@@ -1,34 +1,6 @@
-$btn-width: 182px;
-
 :host {
   .no-label-mt {
     margin-top: 10px;
-  }
-}
-
-.upload-block {
-  margin: 10px 0 15px;
-  display: flex;
-  align-items: center;
-
-  input[type="file"] {
-    display: none;
-  }
-
-  .mat-raised-button {
-    min-width: $btn-width;
-  }
-}
-
-.file-names {
-  font-size: 14px;
-  padding-left: 15px;
-  width: calc(100% - #{$btn-width});
-
-  > div {
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
   }
 }
 

@@ -69,7 +69,7 @@ export class PaymentMethodSelectComponent {
 
   @Input() set selectedValue(selectedValue: PaymentAccountObj) {
     this._selectedValue = selectedValue;
-    if (this._paymentAccounts.length && this._formGroup) {
+    if (this._paymentAccounts && this._paymentAccounts.length && this._formGroup) {
       this.setPaymentMethod(this._selectedValue);
     }
   }

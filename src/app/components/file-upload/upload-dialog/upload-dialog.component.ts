@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { Category, PaymentAccountType, RefObject } from '@app/core/models';
 import { ApiService } from '@app/core/services';
 
@@ -28,8 +28,6 @@ export class UploadDialogComponent {
 
   @Output() afterUpload = new EventEmitter<any>();
 
-  @ViewChild('fileInput') fileInputRef: ElementRef;
-
   constructor(private apiService: ApiService) {}
 
   onSelectRefObject(refObject) {
@@ -48,9 +46,7 @@ export class UploadDialogComponent {
   }
 
   onSelectFiles(files) {
-    if (files && files.length > 0) {
-      this.files = files;
-    }
+    this.files = files;
   }
 
   changePaid(paid) {
@@ -95,7 +91,6 @@ export class UploadDialogComponent {
           infoUnitIds,
         };
         this.files = null;
-        this.fileInputRef.nativeElement.value = '';
         this.afterUpload.emit({ success: true, updateData });
         this.isLoading = false;
       },

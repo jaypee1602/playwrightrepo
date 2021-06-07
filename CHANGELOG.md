@@ -1,3 +1,16 @@
+## v0.9.3
+
+- Fixed resubmission date formatting after date libraries migration
+- Fixed bug when save button is not enabled after termination or resubmission dates are changed on the UPV page and made saving with correct values for this dates
+- Fixed bug when pausing a document resets “Erfassung geprüft” and “Leistungsbestätigung”
+- Fixed console error when saving `infoUnit` with not a contract category
+- Introduced ‘datev import’ page with mocked data
+- Fixed bug when the ‘Waiter’ button on the ‘Detailerfassung’ panel are disabled when all required fields filled
+- Added base abstract class that provide change detection helpers for form-based components creation
+- Pre-registration panel at UPV was refactored to use form change detection abstract class
+- Removed unnecessary API requests when partner selected on UPV without any changes in partner data
+
+
 ## v0.9.2
 
 - Fixed `infoUnit` selection via navigation buttons on the UPV page (now it shows filtered `infoUnits` in status range >= 50 and < 400)

@@ -1,0 +1,31 @@
+.upload-btn {
+  margin: 0;
+  padding-right: 15px;
+  max-width: calc(100% - 65px);
+}
+
+.table-header {
+  display: flex;
+  align-items: center;
+  margin: 40px 0 15px;
+  h5 {
+    flex: 1;
+    margin: 0;
+    padding-right: 15px;
+  }
+}
+
+::ng-deep .mat-column-bookingAccountId {
+  .full-width-field {
+    width: auto;
+  }
+}
+
+.mat-table {
+  table-layout: fixed;
+}
+
+.buttons-holder {
+  display: flex;
+  align-items: center;
+}

@@ -29,24 +29,11 @@
     </do-payment-method-select-container>
   </div>
 
-  <div class="upload-block">
-    <button mat-raised-button color="primary" (click)="fileInput.click()">
-      <mat-icon>cloud_upload</mat-icon>
-      Dateien auswählen
-    </button>
-    <input
-      #fileInput
-      type="file"
-      multiple
-      accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
-      (change)="onSelectFiles($event.target.files)"
-    >
-    <div class="file-names">
-      <div *ngFor="let file of files" title="{{file.name}}">
-        {{file.name}}
-      </div>
-    </div>
-  </div>
+  <do-upload-button
+    accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
+    label="Dateien auswählen"
+    (changeFiles)="onSelectFiles($event)">
+  </do-upload-button>
 
   <div class="progress-holder">
     <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
