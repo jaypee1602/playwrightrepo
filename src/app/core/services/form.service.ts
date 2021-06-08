@@ -54,12 +54,10 @@ export class FormService {
       betrag: [null],
       bookingNote1: [null],
       bookingNote2: [null],
-      preliminaryVatReturnDate: isManualBooking
-        ? [null]
-        : this.fb.group({
-            year: [null, isScheduled ? null : Validators.required],
-            month: [null, isScheduled ? null : Validators.required],
-          }),
+      preliminaryVatReturnDate: this.fb.group({
+        year: [null, isScheduled ? null : Validators.required],
+        month: [null, isScheduled ? null : Validators.required],
+      }),
       serviceDateStart: [null, isScheduled ? null : Validators.required],
       serviceDateEnd: [null],
       shouldApplyTaxQuota: [false],
@@ -73,8 +71,8 @@ export class FormService {
     const accounting = this.fb.group({
       documentDate: [null, isManualBooking ? Validators.required : null],
       preliminaryVatReturnDate: this.fb.group({
-        year: [null, isManualBooking ? Validators.required : null],
-        month: [null, isManualBooking ? Validators.required : null],
+        year: [null],
+        month: [null],
       }),
       currency: ['EUR'],
     });
@@ -285,7 +283,6 @@ export class FormService {
         serviceDateEnd,
         bookingNote1,
         bookingNote2,
-        accounting,
         status,
         shouldApplyTaxQuota,
       } = item;
@@ -295,11 +292,7 @@ export class FormService {
         bookingNote2,
       };
 
-      const preliminaryVatReturnDate =
-        sourceType === JournalEntrySourceType.UPV ||
-        sourceType === JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS
-          ? this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate)
-          : this.getPreliminaryVatReturnDate(accounting.preliminaryVatReturnDate);
+      const preliminaryVatReturnDate = this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate);
 
       const creditBookingAccountId = isReversed ? gegenKonto : partner?.bookingAccountId ?? gegenKonto;
       const debitBookingAccountId = isReversed ? partner?.bookingAccountId ?? konto : konto;
