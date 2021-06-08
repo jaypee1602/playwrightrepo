@@ -219,7 +219,7 @@ export class AccountService {
     const targetAccountGroup = REF_OBJ_TO_ACCOUNT_GROUP_MAP[refObjectType];
     const targetAccountGroupCaption = REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP[refObjectType];
     const filteredAndSortedAccounts = accounts
-      .filter((account) => targetAccountGroup && account[targetAccountGroup])
+      .filter((account) => targetAccountGroupCaption && account[targetAccountGroupCaption])
       .sort((a, b) => a[targetAccountGroup] - b[targetAccountGroup]);
 
     // object with category name as keys
