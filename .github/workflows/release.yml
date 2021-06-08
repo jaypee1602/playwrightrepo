@@ -39,6 +39,7 @@ jobs:
           SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
           SLACK_USERNAME: Github Webhook
           SLACK_COLOR: ${{ job.status }}
-          SLACK_TITLE: "New frontend has been released"
+          SLACK_ICON: https://github.githubassets.com/images/modules/logos_page/Octocat.png
+          SLACK_TITLE: "New frontend has been released: :${{ github.event.release.tag_name }}"
           SLACK_FOOTER: ""
           SLACK_MESSAGE: "New frontend release available: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:${{ github.event.release.tag_name }}"
