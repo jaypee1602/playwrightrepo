@@ -32,7 +32,7 @@ jobs:
         with:
           context: .
           push: true
-          tags: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:${{ github.event.release.tag_name }}
+          tags: "latest,318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:${{ github.event.release.tag_name }}"
       - name: Slack Notification
         uses: rtCamp/action-slack-notify@v2
         env:
