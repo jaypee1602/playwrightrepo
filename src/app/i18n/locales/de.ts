@@ -451,6 +451,7 @@ export const de = {
     vatPeriod: 'USt-VA',
     advanced: 'Erweitert',
     amount: 'Netto-Betrag',
+    amountWithoutTaxes: 'Betrag',
     netAmount: 'NET amount',
     vatAmount: 'VAT amount',
     applyTaxQuota: 'Apply tax quota',

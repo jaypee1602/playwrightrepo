@@ -104,7 +104,7 @@
                     class="full-width-field"
                     formControlName="netto"
                     [decimal]="true"
-                    [label]="((isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.net') | translate) + '*'"
+                    [label]="((isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.net') | translate) + '*'"
                     (drop)="changeNetto($event.target.value)"
                     (paste)="changeNetto($event.target.value)"
                     (input)="changeNetto($event.target.value)">

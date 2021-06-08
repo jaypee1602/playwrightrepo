@@ -451,6 +451,7 @@ export const en = {
     advanced: 'Advancned',
     amount: 'Net amount',
     netAmount: 'NET amount',
+    amountWithoutTaxes: 'Betrag',
     vatAmount: 'VAT amount',
     vat: 'VAT rate',
     applyTaxQuota: 'Apply tax quota',

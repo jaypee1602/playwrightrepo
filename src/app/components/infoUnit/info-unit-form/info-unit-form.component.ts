@@ -8,6 +8,7 @@ import {
   FormService,
   UtilsService,
   UserService,
+  RefObjectService,
 } from '@app/core/services';
 import {
   Account,
@@ -61,6 +62,8 @@ export class InfoUnitFormComponent implements OnInit {
   form200IsChanged = false;
 
   formDetailsDatesIsChanged = false;
+
+  isRefObjectTypePerson = false;
 
   private previousFormsValueByForm: number[] = [null, null, null, null];
 
@@ -218,6 +221,7 @@ export class InfoUnitFormComponent implements OnInit {
     private infoUnitPermissionsService: InfoUnitPermissionsService,
     private confirmDialogService: ConfirmDialogService,
     private userService: UserService,
+    private refObjectService: RefObjectService,
     private changeRef: ChangeDetectorRef,
   ) {}
 
@@ -744,6 +748,8 @@ export class InfoUnitFormComponent implements OnInit {
       this.clearCostCenters();
     }
     this.selectedRefObjectId = refObject.id;
+    this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(this.selectedRefObjectId);
+
     this.selectRefObject.emit(this.selectedRefObjectId);
     this.handleFormsChanges();
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
