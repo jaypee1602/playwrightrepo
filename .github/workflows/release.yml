@@ -32,4 +32,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:${{ github.ref }}
+          tags: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:${{ github.event.release.tag_name }}
