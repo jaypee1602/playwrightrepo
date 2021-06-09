@@ -248,6 +248,21 @@ export class FormService {
     return hash(localVal);
   }
 
+  createValueHashIgnoringNestedArrayOrder(value): number {
+    let localVal = value;
+    if (Array.isArray(value)) {
+      localVal = value.sort().map((val) => this.createValueHashIgnoringNestedArrayOrder(val));
+    } else if (typeof value === 'object') {
+      localVal = this.utils.removeEmptyFieldsFromObject(value);
+      localVal = Object.keys(localVal).reduce((acc, key) => {
+        acc[key] = this.createValueHashIgnoringNestedArrayOrder(localVal[key]);
+        return acc;
+      }, {});
+    }
+
+    return hash(localVal);
+  }
+
   getCurrentTaxQuoteByPreliminaryObject(refObjectId: number, preliminaryVatReturnDate: Object) {
     return this.getCurrentTaxQuote(refObjectId, this.getPreliminaryVatReturnDate(preliminaryVatReturnDate));
   }

@@ -1,6 +1,13 @@
+import { FormService } from '@app/core/services';
 import { TranslateService } from '@ngx-translate/core';
 import { Component, OnInit } from '@angular/core';
-import { User, UserPermissionsEnum, UserRefObjPermissionsEnum, UserRights } from '@app/core/models';
+import {
+  RefObject,
+  User,
+  UserPermissionsEnum,
+  UserRefObjPermissionsEnum,
+  UserRights,
+} from '@app/core/models';
 import { Store } from '@ngrx/store';
 import { UsersActions, UsersState } from '@app/core/entities/users';
 import { getRightsIsLoading, getUsersAll, getUsersRights } from '@app/core/entities';
@@ -36,6 +43,8 @@ export class UsersRightsComponent implements OnInit {
   isRightsLoading$: Observable<boolean>;
 
   isPaymentAccRightsLoading = false;
+
+  private userRightsHash: number = null;
 
   arePermissionsChanged = false;
 
@@ -200,7 +209,11 @@ export class UsersRightsComponent implements OnInit {
     // {id: UserPermissionsEnum.ADMINISTRATION, name: 'Administrate'},
   ];
 
-  constructor(private store: Store<UsersState>, private translateService: TranslateService) {
+  constructor(
+    private store: Store<UsersState>,
+    private translateService: TranslateService,
+    private formService: FormService,
+  ) {
     this.isRightsLoading$ = this.store.select(getRightsIsLoading);
     this.store
       .select(getUsersAll)
@@ -218,6 +231,7 @@ export class UsersRightsComponent implements OnInit {
         if (usersRights && usersRights.length) {
           this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
           this.populateFormattedUserRights(this.originalUsersRights);
+          this.resetPermissionsIsChanged();
         }
       });
   }
@@ -243,7 +257,7 @@ export class UsersRightsComponent implements OnInit {
         rightsForUsers: this.originalUsersRights,
       }),
     );
-    this.arePermissionsChanged = false;
+    this.resetPermissionsIsChanged();
   }
 
   getPermissionsArray(
@@ -271,8 +285,6 @@ export class UsersRightsComponent implements OnInit {
     permissionId: UserRefObjPermissionsEnum,
     type: keyof FormattedUsersRights,
   ) {
-    this.arePermissionsChanged = true;
-
     if (type === 'refObjectRights' && this.selectedRefObjectId) {
       this.filterOriginalRefObjectRights(permissionId);
     } else if (type === 'paymentAccountRights' && this.selectedPaymentAccountId) {
@@ -320,19 +332,20 @@ export class UsersRightsComponent implements OnInit {
         }
       }
     });
+    this.detectChanges();
   }
 
-  onSelectRefObject(refObject) {
-    this.arePermissionsChanged = false;
+  onSelectRefObject(refObject: RefObject) {
     this.showDropdowns = false;
     this.resetPermissionType();
+    this.arePermissionsChanged = false;
 
     // this guard prevents tag dropdowns from opening on refObject changes
     setTimeout(() => {
       this.showDropdowns = true;
     }, 500);
 
-    if (refObject && refObject.id) {
+    if (refObject?.id) {
       this.selectedPaymentAccountId = null;
       this.selectedRefObjectId = refObject.id;
     } else {
@@ -342,6 +355,7 @@ export class UsersRightsComponent implements OnInit {
 
   onSelectPaymentAccount(paymentAccount) {
     this.arePermissionsChanged = false;
+
     if (paymentAccount && paymentAccount.id) {
       this.isPaymentAccRightsLoading = true;
       this.selectedPaymentAccountId = paymentAccount.id;
@@ -418,5 +432,25 @@ export class UsersRightsComponent implements OnInit {
         }
       }
     });
+  }
+
+  private resetPermissionsIsChanged() {
+    this.arePermissionsChanged = false;
+    this.storeHash();
+  }
+
+  private storeHash() {
+    this.userRightsHash = this.getHash();
+  }
+
+  private getHash() {
+    return this.originalUsersRights.reduce(
+      (acc, rightObj) => acc + this.formService.createValueHashIgnoringNestedArrayOrder(rightObj),
+      0,
+    );
+  }
+
+  private detectChanges() {
+    this.arePermissionsChanged = this.userRightsHash !== this.getHash();
   }
 }
