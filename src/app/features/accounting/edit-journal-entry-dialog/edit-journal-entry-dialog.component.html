@@ -106,7 +106,7 @@
           <div class="col-sm-3">
             <do-number-input
               class="full-width-field"
-              label="{{(isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.net') | translate}}*"
+              label="{{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.net') | translate}}*"
               [decimal]="true"
               formControlName="netto"
               (drop)="changeNetto($event.target.value)"

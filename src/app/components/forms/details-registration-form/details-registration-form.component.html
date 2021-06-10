@@ -22,7 +22,7 @@
             <div class="col-sm-3">
               <do-number-input
                 class="full-width-field"
-                label="{{(isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.net') | translate}}*"
+                label="{{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.net') | translate}}*"
                 formControlName="netto"
                 [decimal]="true"
                 (drop)="changeNetto($event.target.value, i)"
@@ -218,7 +218,7 @@
     <mat-divider class="divider"></mat-divider>
     <div class="row">
       <div class="col-sm-6">
-        {{(isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.brutto') | translate}}
+        {{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}
       </div>
       <div class="col-sm-6">
         {{(summ.netto + summ.ust || 0) | customcurrency: _accountingData?.currency}}

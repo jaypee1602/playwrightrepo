@@ -451,6 +451,7 @@ export const esp = {
     advanced: 'Erweitert',
     amount: 'La cantidad neta',
     netAmount: 'NET amount',
+    amountWithoutTaxes: 'Betrag',
     vatAmount: 'VAT amount',
     vat: 'Tasa de IVA',
     applyTaxQuota: 'Apply tax quota',

@@ -367,7 +367,9 @@
         <div class="panel-info">
           <ng-container *ngIf="!isImportantDocument">
             <div>
-              <span translate>journalEntry.amount</span>: {{totalAmount | customcurrency: formAccounting.controls.currency.value}}
+              <span>
+                {{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.amount') | translate}}
+              </span>: {{totalAmount | customcurrency: formAccounting.controls.currency.value}}
             </div>
             <div *ngIf="!isPaid"><span translate>views.partner.iban</span>: {{formPartner.controls.preferredIban.value}}</div>
             <div *ngIf="isPaid"><span translate>infoUnit.paymentAccount</span>: {{paymentAccountObj | paymentAccountName | async}}</div>
