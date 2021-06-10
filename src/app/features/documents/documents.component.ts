@@ -1,3 +1,5 @@
+import { routesList } from '@app/constants';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
 import { Component } from '@angular/core';
 import { Store } from '@ngrx/store';
@@ -36,7 +38,7 @@ export class DocumentsComponent {
 
   selectedCategory: Category;
 
-  allCatName = this.translateService.instant('categoriesLabels.ALL_CATEGORIES_NAME');
+  allCatName = 'ALL_CATEGORIES';
 
   constructor(
     private store: Store<State>,
@@ -45,6 +47,8 @@ export class DocumentsComponent {
     private partnerService: PartnerService,
     private journalEntryService: JournalEntryService,
     private translateService: TranslateService,
+    private route: ActivatedRoute,
+    private router: Router,
   ) {
     store
       .select(getCategoriesAll)
@@ -54,7 +58,7 @@ export class DocumentsComponent {
           this.categories = [...categories];
           const allCategoriesItem: Partial<Category> = {
             name: this.allCatName,
-            label: this.allCatName,
+            label: this.translateService.instant('categoriesLabels.ALL_CATEGORIES_NAME'),
           };
           this.categories.unshift(allCategoriesItem);
         }
@@ -68,10 +72,23 @@ export class DocumentsComponent {
       .subscribe((infoUnits) => {
         this.informationUnits = infoUnits;
         if (this.selectedCategory) {
-          this.selectCategory(this.selectedCategory);
+          this.selectCategory(this.selectedCategory, false);
         }
         this.getInfoUnitsCount(infoUnits);
       });
+
+    this.route.paramMap.pipe(untilDestroyed(this)).subscribe((params) => {
+      const categoryName = params.get('category');
+
+      if (categoryName) {
+        const foundCategory = this.categories.find(
+          (category) => category.name.toLowerCase() === categoryName.toLowerCase(),
+        );
+        if (foundCategory && foundCategory !== this.selectedCategory) {
+          this.selectCategory(foundCategory, false);
+        }
+      }
+    });
   }
 
   getInfoUnitsCount(infoUnits) {
@@ -94,8 +111,11 @@ export class DocumentsComponent {
     }
   }
 
-  selectCategory(category?) {
+  selectCategory(category?, setUrl = true) {
     this.selectedCategory = category;
+    if (setUrl) {
+      this.router.navigate([routesList.documents, category.name.toLowerCase()]);
+    }
     this.filteredInfoUnits =
       category.name === this.allCatName
         ? this.informationUnits
