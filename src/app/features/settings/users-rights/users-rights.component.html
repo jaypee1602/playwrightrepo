@@ -8,16 +8,20 @@
         <div class="grid">
           <do-ref-object-select-container
             class="inline-select select-margin"
+            confirmationLabel="views.dialogues.confirmUnsavedUserPermissionsChange"
             (selectRefObject)="onSelectRefObject($event)"
+            [selectedId]="selectedRefObjectId"
+            [confirmationIsRequired]="arePermissionsChanged"
             [autoSelectLastUsed]="true">
           </do-ref-object-select-container>
         </div>
 
         <button
-          [disabled]="!arePermissionsChanged"
-          [className]="!selectedRefObjectId ? 'hidden' : 'save-btn mat-raised-button mat-button-base mat-primary'"
           mat-raised-button
+          *ngIf="selectedRefObjectId"
           color="primary"
+          class="save-btn"
+          [disabled]="!arePermissionsChanged"
           (click)="onSave()"
         >
           <span translate>actions.save</span>
