@@ -28,7 +28,7 @@
             <div class="col-sm-3">
               <div class="offset-left-15">
                 <do-month-select
-                  [formGroup]="accountingFormGroup?.controls.preliminaryVatReturnDate">
+                  [formGroup]="preliminaryVatReturnDateFormGroup">
                 </do-month-select>
               </div>
             </div>
@@ -232,7 +232,7 @@
     <button mat-raised-button
       color="primary"
       (click)="isDetailsVisible = !isDetailsVisible"
-      [disabled]="bookingFormGroup.invalid || accountingFormGroup.invalid">
+      [disabled]="bookingFormGroup.invalid">
         {{isDetailsVisible ? ('actions.hideDetails' | translate ) : ('actions.showDetails' | translate)}}
     </button>
   </div>
