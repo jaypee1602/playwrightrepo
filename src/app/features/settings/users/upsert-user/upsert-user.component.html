@@ -34,7 +34,7 @@
   <span translate>views.user.alreadyExist</span>
 </div>
 <div class="error-msg" *ngIf="(email.invalid && email.touched) || email.dirty">
-  <ng-container *ngIf="email.errors?.pattern">
+  <ng-container *ngIf="email.errors && email.value">
     <span translate>views.user.invalidEmail</span>
   </ng-container>
 </div>

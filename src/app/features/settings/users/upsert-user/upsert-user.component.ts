@@ -6,7 +6,6 @@ import { startWith, switchMap } from 'rxjs/operators';
 import { getUsersNameExists } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { EMAIL_PATTERN } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ApiService } from '@app/core/services';
 
@@ -58,7 +57,7 @@ export class UpsertUserComponent {
       id: [''],
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
-      email: ['', [Validators.required, Validators.pattern(EMAIL_PATTERN)]],
+      email: ['', [Validators.required, Validators.email]],
       userRightsDTO: [''],
     });
 
