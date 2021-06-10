@@ -229,6 +229,9 @@ export const getUsersAll = createSelector(getUsersState, UsersSelectors.selectAl
 export const getUsersIsLoading = createSelector(getUsersState, (state) => state.isLoading);
 
 export const getUsersRights = createSelector(getUsersState, (state) => state.usersRights);
+export const getUserRightsById = createSelector(getUsersRights, (usersRights, id) =>
+  usersRights.find((userRight) => userRight.userId === id),
+);
 export const getRightsIsLoading = createSelector(getUsersState, (state) => state.isRightsLoading);
 
 export const getUsersNameExists = createSelector(

@@ -259,6 +259,10 @@ export class ApiService {
     return this.http.get(`${environment.api().userRightsApi}/${userId}`);
   }
 
+  updateUserRights(userRights: UserRights) {
+    return this.http.put(`${environment.api().userRightsApi}/${userRights.userId}`, userRights);
+  }
+
   upsertUser(user): Observable<User> {
     return user.id ? this.updateUser(user) : this.createUser(user);
   }

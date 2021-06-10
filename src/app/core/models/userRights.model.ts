@@ -50,6 +50,13 @@ export enum UserPermissionsEnum {
   ADMINISTRATION = 'ADMINISTRATION',
 }
 
+export enum UserRole {
+  READ = 'READ',
+  USER_ADMIN = 'USER_ADMIN',
+  REFOBJECT_ADMIN = 'REFOBJECT_ADMIN',
+  WORKSPACE_ADMIN = 'WORKSPACE_ADMIN',
+}
+
 export function generateMockUserRights(): UserRights {
   return {
     refObjectRights: [

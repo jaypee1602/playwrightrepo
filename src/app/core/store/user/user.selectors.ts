@@ -1,5 +1,6 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
-import { USER_ADMIN, REFOBJECT_ADMIN, RIGHTS_FOR_FILE_UPLOAD } from '@app/constants';
+import { RIGHTS_FOR_FILE_UPLOAD } from '@app/constants';
+import { UserRole } from '@app/core/models';
 import { UserState } from './user.reducer';
 
 export const selectUserState = createFeatureSelector<UserState>('user');
@@ -33,10 +34,10 @@ export const canUpload = createSelector(
 
 export const isUserAdmin = createSelector(
   selectUserState,
-  (authState) => authState.userRights && authState.userRights.roles.includes(USER_ADMIN),
+  (authState) => authState.userRights && authState.userRights.roles.includes(UserRole.USER_ADMIN),
 );
 
 export const isRefObjectAdmin = createSelector(
   selectUserState,
-  (authState) => authState.userRights && authState.userRights.roles.includes(REFOBJECT_ADMIN),
+  (authState) => authState.userRights && authState.userRights.roles.includes(UserRole.REFOBJECT_ADMIN),
 );

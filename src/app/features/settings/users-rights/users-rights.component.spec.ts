@@ -10,6 +10,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HttpClientModule } from '@angular/common/http';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { UsersRolesModule } from '@app/features/settings/users-rights/users-roles/users-roles.module';
 import { UsersRightsComponent } from './users-rights.component';
 
 describe('UserRightsComponent', () => {
@@ -32,6 +33,7 @@ describe('UserRightsComponent', () => {
             metaReducers: fromStore.metaReducers,
           }),
           TranslateModule.forRoot(),
+          UsersRolesModule,
         ],
       }).compileComponents();
     }),
