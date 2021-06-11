@@ -5,7 +5,8 @@ import { Store, select } from '@ngrx/store';
 import { filter, map, take } from 'rxjs/operators';
 import { State } from '@app/core/store';
 import { getUserRights } from '@app/core/store/user';
-import { routesList, USER_ADMIN } from '@app/constants';
+import { routesList } from '@app/constants';
+import { UserRole } from '@app/core/models';
 
 @Injectable()
 export class AdminGuard implements CanActivate {
@@ -17,7 +18,7 @@ export class AdminGuard implements CanActivate {
       filter((isRights) => !!isRights),
       take(1),
       map((rights) => {
-        if (!rights.roles.includes(USER_ADMIN)) {
+        if (!rights.roles.includes(UserRole.USER_ADMIN)) {
           this.router.navigate([routesList.dashboard]);
           return false;
         }

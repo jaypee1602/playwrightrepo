@@ -12,8 +12,9 @@ import { Store } from '@ngrx/store';
 import { UsersActions, UsersState } from '@app/core/entities/users';
 import { getRightsIsLoading, getUsersAll, getUsersRights } from '@app/core/entities';
 import { Observable } from 'rxjs';
+import { distinctUntilChanged } from 'rxjs/operators';
 import cloneDeep from 'lodash/cloneDeep';
-
+import isEqual from 'lodash/isEqual';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 interface FormattedUsersRights {
@@ -226,7 +227,7 @@ export class UsersRightsComponent implements OnInit {
       });
     this.store
       .select(getUsersRights)
-      .pipe(untilDestroyed(this))
+      .pipe(untilDestroyed(this), distinctUntilChanged(this.compareChanges))
       .subscribe((usersRights) => {
         if (usersRights && usersRights.length) {
           this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
@@ -452,5 +453,20 @@ export class UsersRightsComponent implements OnInit {
 
   private detectChanges() {
     this.arePermissionsChanged = this.userRightsHash !== this.getHash();
+  }
+
+  compareChanges(prev: UserRights[], curr: UserRights[]) {
+    // compare only fields which we edit on permissions block (not includes roles changes)
+    const newPrev = prev.map(({ userId, refObjectRights, paymentAccountRights }) => ({
+      userId,
+      refObjectRights,
+      paymentAccountRights,
+    }));
+    const currNew = curr.map(({ userId, refObjectRights, paymentAccountRights }) => ({
+      userId,
+      refObjectRights,
+      paymentAccountRights,
+    }));
+    return isEqual(newPrev, currNew);
   }
 }

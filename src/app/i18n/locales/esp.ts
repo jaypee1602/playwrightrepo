@@ -145,6 +145,13 @@ export const esp = {
       create: 'Creación',
       delete: 'El derecho a borrar',
       importantDocument: 'Important Document',
+      permissionsTitle: 'Users permissions',
+      rolesTitle: 'Users roles',
+      rolesLabel: 'Roles',
+      usersLabel: 'Users',
+      userAdmin: 'Nutzeradministrator',
+      refObjectAdmin: 'Einheitenadministrator',
+      workspaceAdmin: 'Workspaceadministrator',
     },
     dashBoard: {
       creditors: 'Acreedores',
@@ -358,6 +365,7 @@ export const esp = {
         'You have unsaved changes in users permissions. Do you want to continue and discard changes?',
       confirmRefObjectChange:
         'Rechnungspositionen müssen dadurch neu eingegeben werden. Trotzdem fortfahren?',
+      confirmFilesChange: 'Existing data will be overridden. Do you want to continue?',
       deleteCostCenter: 'Wollen Sie den Kostenstelle wirklich löschen?',
       deletePartner: 'Wollen Sie den Vertragspartner wirklich löschen?',
       deleteRefObject: 'Wollen Sie das Bezugsobjekte wirklich löschen?',

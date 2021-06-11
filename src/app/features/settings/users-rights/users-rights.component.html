@@ -1,13 +1,17 @@
-<div class="row full-height">
-  <div class="col-sm-12 col-md-8 col-lg-8 offset-2 column">
-    <div class="column-head">
-      <h4 translate>views.user.userRightsManagement</h4>
+<div class="column-head">
+  <h4 translate>views.user.userRightsManagement</h4>
+</div>
+<div class="column-body">
+  <div class="row">
+    <div class="col-lg-12">
+      <h5 translate>views.permissions.rolesTitle</h5>
+      <do-users-roles></do-users-roles>
     </div>
-    <div class="column-body">
-      <div class="first-row-container">
-        <div class="grid">
+    <div class="col-lg-12">
+      <h5 translate>views.permissions.permissionsTitle</h5>
+      <div class="row centered-row">
+        <div class="col-lg-3">
           <do-ref-object-select-container
-            class="inline-select select-margin"
             confirmationLabel="views.dialogues.confirmUnsavedUserPermissionsChange"
             (selectRefObject)="onSelectRefObject($event)"
             [selectedId]="selectedRefObjectId"
@@ -15,71 +19,23 @@
             [autoSelectLastUsed]="true">
           </do-ref-object-select-container>
         </div>
-
-        <button
-          mat-raised-button
-          *ngIf="selectedRefObjectId"
-          color="primary"
-          class="save-btn"
-          [disabled]="!arePermissionsChanged"
-          (click)="onSave()"
-        >
-          <span translate>actions.save</span>
-        </button>
-      </div>
-      <!-- <div class="categories-grid">
-        <div class="category-column">
-          <div class="header">
-            Kategorie
-          </div>
-          <div class="sub-header">
-            Process/Prüfung
-          </div>
-          <div class="category-name">
-            One-man
-          </div>
-          <div class="category-name">
-            2 Stufig
-          </div>
-          <div class="category-name">
-            1 Stufig
-          </div>
-        </div>
-        <div class="rights-column">
-          <div class="header">
-            Alles
-          </div>
-          <div class="sub-header">
-          </div>
-          <div class="category-name">
-            <mat-checkbox
-              color="primary">
-            </mat-checkbox>
-          </div>
-          <div class="category-name">
-            <mat-checkbox
-              color="primary">
-            </mat-checkbox>
-          </div>
-          <div class="category-name">
-            <mat-checkbox
-              color="primary">
-            </mat-checkbox>
-          </div>
-        </div>
-        <div class="plus-column">
-          <button mat-button class="mat-primary mat-button-base">
-            +
+        <div class="col-lg-9 text-right">
+          <button
+            mat-raised-button
+            *ngIf="selectedRefObjectId"
+            color="primary"
+            [disabled]="!arePermissionsChanged"
+            (click)="onSave()">
+            <span translate>actions.save</span>
           </button>
         </div>
-      </div> -->
+      </div>
 
       <mat-button-toggle-group
         [disabled]="!selectedRefObjectId"
         name="permissionsTypes"
         aria-label="Permissions for"
-        [(ngModel)]="selectedPermissionsType"
-      >
+        [(ngModel)]="selectedPermissionsType">
         <mat-button-toggle *ngFor="let permission of permissionTypesList" [value]="permission.id">
           {{permission.name}}
         </mat-button-toggle>
@@ -96,7 +52,7 @@
               [identifyBy]="'id'"
               [displayBy]="'email'"
               [ngModel]="formattedUsersRights.refObjectRights[selectedRefObjectId] &&
-              formattedUsersRights.refObjectRights[selectedRefObjectId][permission.id]"
+          formattedUsersRights.refObjectRights[selectedRefObjectId][permission.id]"
               (ngModelChange)="onPermissionChange($event, permission.id, 'refObjectRights')"
               [onlyFromAutocomplete]="true"
               [disable]="!selectedRefObjectId">
@@ -105,19 +61,22 @@
                 [identifyBy]="'id'"
                 [displayBy]="'email'"
                 [showDropdownIfEmpty]="showDropdowns"
-                [autocompleteItems]="users"
-              >
+                [autocompleteItems]="users">
               </tag-input-dropdown>
             </tag-input>
           </div>
         </div>
       </div>
 
-      <do-payment-method-select-container
-        [displayCashBooks]="true"
-        (selectPaymentAccount)="onSelectPaymentAccount($event)"
-        [disabled]="!selectedRefObjectId"
-      ></do-payment-method-select-container>
+      <div class="row">
+        <div class="col-lg-3">
+          <do-payment-method-select-container
+            [displayCashBooks]="true"
+            (selectPaymentAccount)="onSelectPaymentAccount($event)"
+            [disabled]="!selectedRefObjectId">
+          </do-payment-method-select-container>
+        </div>
+      </div>
 
       <div class="grid">
         <div *ngIf="!isPaymentAccRightsLoading" class="grid-row flex">
@@ -138,8 +97,7 @@
                 [identifyBy]="'id'"
                 [displayBy]="'email'"
                 [showDropdownIfEmpty]="true"
-                [autocompleteItems]="users"
-              >
+                [autocompleteItems]="users">
               </tag-input-dropdown>
             </tag-input>
           </div>

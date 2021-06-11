@@ -50,6 +50,21 @@ export const DeleteUserSuccess = createAction(
   props<{ id: number; successMessage: string }>(),
 );
 
+export const UpdateUserRights = createAction(
+  '[Users API] Update User Rights',
+  props<{ userRights: UserRights }>(),
+);
+
+export const UpdateUserRightsSuccess = createAction(
+  '[Users API] Update User Rights Success',
+  props<{ rightsForUser: UserRights }>(),
+);
+
+export const UpdateUserRightsFail = createAction(
+  '[Users API] Update User Rights Fail',
+  props<{ error: any }>(),
+);
+
 export const DeleteUserFail = createAction('[Users API] Deleted Failed', props<{ error: any }>());
 
 export const UsersActions = {
@@ -65,6 +80,9 @@ export const UsersActions = {
   UpsertUser,
   UpsertUserSuccess,
   UpsertUserFail,
+  UpdateUserRights,
+  UpdateUserRightsSuccess,
+  UpdateUserRightsFail,
   DeleteUser,
   DeleteUserSuccess,
   DeleteUserFail,

@@ -42,6 +42,18 @@ export class UsersEffects {
     ),
   );
 
+  updateUserRights$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(UsersActions.UpdateUserRights),
+      switchMap(({ userRights }) =>
+        this.apiService.updateUserRights(userRights).pipe(
+          map((rightsForUser: UserRights) => UsersActions.UpdateUserRightsSuccess({ rightsForUser })),
+          catchError((error) => of(UsersActions.UpdateUserRightsFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
   updateMyUser$ = createEffect(() =>
     this.actions$.pipe(
       ofType(UsersActions.BatchUsersRightsUpdateSuccess),
