@@ -379,7 +379,7 @@
           *ngIf="hasApprovePaymentsRights && !isImportantDocument"
           mat-raised-button
           color="primary"
-          (click)="proceed(status.PAYMENT_APPROVED)"
+          (click)="shareInfoUnit()"
           [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
           <span translate>actions.share</span>
         </button>

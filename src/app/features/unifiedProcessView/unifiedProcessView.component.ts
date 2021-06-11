@@ -244,6 +244,18 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     this.store.dispatch(actions.selectMultipleInformationUnits({ id }));
   }
 
+  handleInfoUnitWasShared() {
+    if (!this.showGrid) {
+      this.togglePreviewMode();
+    }
+    const availableInfoUnits = this.informationUnits.filter((iu) => this.selectedInfoUnit?.id !== iu.id);
+    if (availableInfoUnits.length) {
+      this.selectSingleInfoUnit(availableInfoUnits[0]);
+    } else {
+      this.deselectInfoUnit();
+    }
+  }
+
   togglePreviewMode() {
     this.showGrid = !this.showGrid;
   }
@@ -336,7 +348,11 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     this.store.dispatch(actions.infoUnitCommentsLoad({ infoUnitId: selectedInfoUnit.id }));
   }
 
-  ngOnDestroy() {
+  private deselectInfoUnit() {
     this.store.dispatch(actions.selectInformationUnit({ id: null }));
+  }
+
+  ngOnDestroy() {
+    this.deselectInfoUnit();
   }
 }

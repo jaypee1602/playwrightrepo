@@ -191,6 +191,8 @@ export class InfoUnitFormComponent implements OnInit {
 
   @Output() selectRefObject = new EventEmitter<number>();
 
+  @Output() infoUnitWasShared = new EventEmitter<void>();
+
   @ViewChild('preRegistrationProceedBtn') preRegistrationProceedBtn: MatButton;
 
   @ViewChild('detailsRegistrationProceedBtn')
@@ -821,6 +823,11 @@ export class InfoUnitFormComponent implements OnInit {
       paymentAccountId: account ? account.id : null,
       paymentAccountType: account ? account.accountType : null,
     });
+  }
+
+  shareInfoUnit() {
+    this.infoUnitWasShared.emit();
+    this.proceed(this.status.PAYMENT_APPROVED);
   }
 
   onChangeCost1(cost: CostCenter) {
