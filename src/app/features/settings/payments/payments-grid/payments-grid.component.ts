@@ -53,11 +53,12 @@ export class PaymentsGridComponent {
     }
   }
 
-  @Input() set filter(filterValue) {
-    if (!this.dataSource) {
-      return;
+  @Input() set filter(filter) {
+    if (filter) {
+      this.handleFilter(filter.value, filter.name);
+    } else if (this.dataSource) {
+      this.dataSource.filter = '';
     }
-    this.dataSource.filter = filterValue || '';
   }
 
   @Input() set clearSelection(clearSelection: Subject<any>) {
@@ -88,6 +89,8 @@ export class PaymentsGridComponent {
     }
   }
 
+  @Input() noTableFilter: boolean;
+
   @Output() selectPayment = new EventEmitter();
 
   @Output() editPayment = new EventEmitter();
@@ -100,6 +103,7 @@ export class PaymentsGridComponent {
       !!filter.refObjectId &&
       (!filter.refObjectId.length || filter.refObjectId.includes(payments.refObjectId));
     this.dataSource.sort = this.sort;
+    this.dataSource.filter = this.filterValues;
   }
 
   handleFilter(filterValue, filterName) {

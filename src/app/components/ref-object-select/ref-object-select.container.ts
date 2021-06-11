@@ -96,7 +96,14 @@ export class RefObjectSelectContainer implements OnInit {
     this.selectRefObject.emit(event);
   }
 
-  async handleSelectRefObject(refObject: RefObject) {
+  async handleSelectRefObject(data: RefObject | RefObject[]) {
+    // no confirmation modal support for 'multiple' mode
+    if (this.multiple) {
+      const refObjects = data as RefObject[];
+      this.onSelectRefObject(refObjects);
+      return;
+    }
+    const refObject = data as RefObject;
     if (refObject.id !== this.selectedId) {
       if (this.confirmationIsRequired) {
         const result = await this.confirmDialogService.open(this.confirmationLabel).toPromise();
