@@ -24,6 +24,7 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   hasValidateRights="false"
   infoUnitPermissionsService={[Function InfoUnitPermissionsService]}
   infoUnitService={[Function InfoUnitService]}
+  infoUnitWasShared={[Function EventEmitter_]}
   isApplicableForReverseCharge="false"
   isBookingIds="false"
   isChanged={[Function EventEmitter_]}
