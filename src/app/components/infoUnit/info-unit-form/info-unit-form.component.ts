@@ -322,6 +322,7 @@ export class InfoUnitFormComponent implements OnInit {
 
   @Debounce(5)
   private storeLastFormData() {
+    this.preRegistrationForm.resetChangeDetection();
     this.previousFormsValueByForm = this.getFormsDataAsAStringArray();
     this.handleFormsChanges();
   }
