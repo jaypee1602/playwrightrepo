@@ -35,10 +35,12 @@ export class PaymentAccountsSumComponent {
           const refObjName =
             refObject.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`;
           const accounts = payments.filter((paymentAccount) => paymentAccount.refObjectId === refObject.id);
-          this.paymentAccountsSumArray.push({
-            refObjectName: refObjName,
-            paymentAccounts: accounts,
-          });
+          if (accounts?.length) {
+            this.paymentAccountsSumArray.push({
+              refObjectName: refObjName,
+              paymentAccounts: accounts,
+            });
+          }
         });
       });
   }
