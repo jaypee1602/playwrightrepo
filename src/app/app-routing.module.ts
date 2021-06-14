@@ -28,6 +28,10 @@ const routes: Routes = [
         component: DocumentsComponent,
       },
       {
+        path: `${routesList.documents}/:category`,
+        component: DocumentsComponent,
+      },
+      {
         path: routesList.unifiedProcessView,
         component: UnifiedProcessViewComponent,
         canDeactivate: ['canDeactivateUPV'],
