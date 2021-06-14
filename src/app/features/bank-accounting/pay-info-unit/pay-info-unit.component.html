@@ -27,7 +27,7 @@
             class="table-component"
             *ngIf="(informationUnits$ | async).length"
             [informationUnits]="informationUnits$ | async"
-            [filter]="filterInfoUnitsValue"
+            [filter]="filterValue"
             [clearSelection]="clearSelection"
             [isAmount]="true"
             [isSelection]="true"
@@ -46,10 +46,11 @@
           <do-payment-grid
             class="table-component"
             *ngIf="paymentAccounts.length"
-            [filter]="filterPaymentsValue"
+            [payments]="paymentAccounts"
+            [filter]="filterValue"
             [clearSelection]="clearSelection"
             [isSelection]="true"
-            [payments]="paymentAccounts"
+            [noTableFilter]="true"
             (selectPayment)="onSelectPayment($event)">
           </do-payment-grid>
           <div translate *ngIf="!paymentAccounts.length">

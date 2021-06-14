@@ -240,6 +240,7 @@ export class InfoUnitGridComponent {
       !!filter.statusId &&
       (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId));
     this.dataSource.sort = this.sort;
+    this.dataSource.filter = this.filterValues;
   }
 
   handleRoute() {
@@ -341,7 +342,7 @@ export class InfoUnitGridComponent {
     this.filterValues[filterName] = filterValue.map((item) => item.id);
     this.dataSource.filter = this.filterValues;
     if (filterValue && !filterValue.length) {
-      const isLength = Object.values(this.filterValues).some((item) => !!item.length);
+      const isLength = Object.values(this.filterValues).some((item) => item && !!item.length);
       if (!isLength) {
         this.dataSource.filter = '';
       }

@@ -13,6 +13,7 @@ import {
 } from '@app/core/entities';
 import { InformationUnit, PaymentAccount, RefObject, InfoUnitStatus } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { FilterNames } from '@app/constants';
 import * as actions from '../bank-accounting.actions';
 
 @UntilDestroy()
@@ -32,9 +33,7 @@ export class PayInfoUnitComponent implements OnInit {
 
   isLoadingPayments$: Observable<boolean>;
 
-  filterInfoUnitsValue: { value: number[]; name: string };
-
-  filterPaymentsValue: { refObjectId: number };
+  filterValue: { value: number[]; name: string };
 
   selectedRefObject: RefObject;
 
@@ -126,17 +125,7 @@ export class PayInfoUnitComponent implements OnInit {
   }
 
   handleFilterValues(refObject) {
-    if (refObject) {
-      this.filterInfoUnitsValue = { value: [refObject], name: 'refObjectId' };
-      this.filterPaymentsValue = { refObjectId: refObject.id };
-    } else {
-      this.clearFilterValues();
-    }
-  }
-
-  clearFilterValues() {
-    this.filterInfoUnitsValue = null;
-    this.filterPaymentsValue = null;
+    this.filterValue = refObject ? { value: [refObject], name: FilterNames.refObjectId } : null;
   }
 
   clearSelections() {
