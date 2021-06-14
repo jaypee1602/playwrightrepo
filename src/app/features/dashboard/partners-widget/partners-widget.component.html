@@ -3,7 +3,7 @@
     <li *ngFor="let group of totalAmountAccounts">
       <p class="ref-object-name">
         <strong>
-          {{group?.refObjectId | refObjectName | async}}
+          {{group?.refObjectId | refObjectName}}
         </strong>
       </p>
       <div *ngFor="let item of group?.amountCalculations" class="amounts-item">

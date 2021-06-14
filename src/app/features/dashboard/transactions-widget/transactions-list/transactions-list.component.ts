@@ -11,7 +11,7 @@ import { Paging } from '@app/core/models';
 export class TransactionsListComponent {
   dataSource: any;
 
-  displayedColumns = ['name', 'purpose', 'amount'];
+  displayedColumns = ['name', 'purpose', 'amount', 'refObject'];
 
   pageEvent: PageEvent;
 

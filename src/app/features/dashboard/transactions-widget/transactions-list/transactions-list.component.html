@@ -18,10 +18,18 @@
 
   <!-- amount Column -->
   <ng-container matColumnDef="amount">
-    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+    <th mat-header-cell *matHeaderCellDef mat-sort-header nowrap>
       <span translate>journalEntry.amount</span>
     </th>
     <td mat-cell *matCellDef="let element"> {{element?.amount}} </td>
+  </ng-container>
+
+  <!-- refObject Column -->
+  <ng-container matColumnDef="refObject">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+      <span translate>basicEntities.refObject</span>
+    </th>
+    <td mat-cell *matCellDef="let element"> {{element?.accountId | refObjectNameByBankAccountId | async}} </td>
   </ng-container>
 
   <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>

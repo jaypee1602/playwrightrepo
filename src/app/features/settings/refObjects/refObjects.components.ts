@@ -308,10 +308,9 @@ export class RefObjectsComponent implements OnInit {
   }
 
   getNodes(refObject) {
-    return {
-      id: `${refObject.id}`,
-      label: refObject.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`,
-      type: refObject.nodeType,
-    };
+    const { id, nodeType } = refObject;
+    const label =
+      refObject.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`;
+    return { id: id.toString(), label, type: nodeType };
   }
 }

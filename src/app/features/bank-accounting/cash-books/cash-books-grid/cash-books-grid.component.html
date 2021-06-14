@@ -33,7 +33,7 @@
     <th mat-header-cell *matHeaderCellDef mat-sort-header>
       <span translate>basicEntities.refObject</span>
     </th>
-    <td mat-cell *matCellDef="let cashBook" class="column-width"> {{cashBook?.refObjectId | refObjectName | async}} </td>
+    <td mat-cell *matCellDef="let cashBook" class="column-width"> {{cashBook?.refObjectId | refObjectName}} </td>
   </ng-container>
 
   <!-- Edit Column -->
