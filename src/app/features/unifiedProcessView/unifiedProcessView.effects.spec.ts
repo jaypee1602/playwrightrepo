@@ -1,3 +1,4 @@
+import { SharedTestModule } from '@app/shared/shared.module';
 import { Observable, of } from 'rxjs';
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
@@ -34,6 +35,7 @@ describe('UnifiedProcessViewEffects', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
+      imports: [SharedTestModule.forRoot()],
       providers: [
         UnifiedProcessViewEffects,
         {
