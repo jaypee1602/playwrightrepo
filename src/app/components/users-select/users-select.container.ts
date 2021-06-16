@@ -20,6 +20,8 @@ export class UsersSelectContainer {
 
   @Input() openChanges: Subject<any>;
 
+  @Input() isEmptyValue: boolean;
+
   @Output() selectUsers = new EventEmitter<User[] | User>();
 
   constructor(private readonly userService: UserService) {

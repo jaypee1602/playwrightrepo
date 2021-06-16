@@ -4,7 +4,7 @@ import * as fromStore from '@app/core/store';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { UsersSelectModule } from '@app/components/users-select/users-select.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { generateMockUser, generateMockUsers, User } from '@app/core/models';
+import { generateMockUser, User } from '@app/core/models';
 import { By } from '@angular/platform-browser';
 import { TranslateModule } from '@ngx-translate/core';
 import { UpsertUserComponent } from './upsert-user.component';
@@ -38,15 +38,12 @@ describe('UpsertUserComponent', () => {
   it('should patch user value, when user input is set', () => {
     const { component } = spectator;
     const user: User = generateMockUser();
-    const users: User[] = generateMockUsers();
 
     component.formGroup.get('firstName').setValue('some name');
 
-    spectator.setInput('users', users);
     spectator.setInput('user', user);
 
     expect(component.formGroup.get('id').value).toBe(user.id);
-    expect(component.filteredUsers).not.toContain(user);
   });
 
   it('should not patch user, when user=null', () => {
@@ -56,35 +53,6 @@ describe('UpsertUserComponent', () => {
     spectator.setInput('user', user);
 
     expect(component.formGroup.get('firstName').value).toBeNull();
-  });
-
-  it('should not patch users, when users=null', () => {
-    const { component } = spectator;
-    const users = null;
-
-    spectator.setInput('users', users);
-
-    expect(component._users).toBeUndefined();
-  });
-
-  it('should set filtered users when no user', () => {
-    const { component } = spectator;
-    const users: User[] = generateMockUsers();
-
-    spectator.setInput('users', users);
-
-    expect(component.filteredUsers).toBe(users);
-  });
-
-  it('should set filtered users when user is set', () => {
-    const { component } = spectator;
-    const user: User = generateMockUser();
-    const users: User[] = generateMockUsers();
-
-    spectator.setInput('user', user);
-    spectator.setInput('users', users);
-
-    expect(component.filteredUsers).toBeUndefined();
   });
 
   it('should emit upsertUser event and reset form on click button', () => {

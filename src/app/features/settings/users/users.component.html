@@ -37,7 +37,6 @@
         <do-card-view>
           <do-upsert-user
             [isLoadingUsers]="isLoadingUsers$ | async"
-            [users]="users"
             [user]="selectedUser"
             (upsertUser)="onUpsertUser($event)"
             (resetForm)="onResetForm()">

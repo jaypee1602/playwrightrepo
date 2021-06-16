@@ -34,7 +34,7 @@ export const BatchUsersRightsLoadFail = createAction(
   props<{ error: any }>(),
 );
 
-export const UpsertUser = createAction('[Users API] Create/Update User', props<{ user: User }>());
+export const UpsertUser = createAction('[Users API] Create/Update User', props<{ user: Partial<User> }>());
 
 export const UpsertUserSuccess = createAction(
   '[Users API] Create/Update User Successfully',
@@ -65,6 +65,21 @@ export const UpdateUserRightsFail = createAction(
   props<{ error: any }>(),
 );
 
+export const CreateUserWithRightsCloning = createAction(
+  '[Users API] Create User With Rights Cloning',
+  props<{ user: Partial<User>; cloneRightsFromUserId: number }>(),
+);
+
+export const CreateUserWithRightsCloningSuccess = createAction(
+  '[Users API] Create User With Rights Cloning Success',
+  props<{ user: User }>(),
+);
+
+export const CreateUserWithRightsCloningFail = createAction(
+  '[Users API] Create User With Rights Cloning Fail',
+  props<{ error: any }>(),
+);
+
 export const DeleteUserFail = createAction('[Users API] Deleted Failed', props<{ error: any }>());
 
 export const UsersActions = {
@@ -86,4 +101,7 @@ export const UsersActions = {
   DeleteUser,
   DeleteUserSuccess,
   DeleteUserFail,
+  CreateUserWithRightsCloning,
+  CreateUserWithRightsCloningSuccess,
+  CreateUserWithRightsCloningFail,
 };
