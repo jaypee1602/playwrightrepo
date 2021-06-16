@@ -105,8 +105,8 @@ export class UsersEffects {
   createUserWithRightsCloning$ = createEffect(() =>
     this.actions$.pipe(
       ofType(UsersActions.CreateUserWithRightsCloning),
-      switchMap(({ user, cloneRightsFromUserId }) => {
-        return forkJoin([
+      switchMap(({ user, cloneRightsFromUserId }) =>
+        forkJoin([
           this.apiService.upsertUser(user),
           this.apiService.getUserRights(cloneRightsFromUserId),
         ]).pipe(
@@ -116,8 +116,8 @@ export class UsersEffects {
               catchError((error) => of(UsersActions.CreateUserWithRightsCloningFail({ error }))),
             ),
           ),
-        );
-      }),
+        ),
+      ),
     ),
   );
 
