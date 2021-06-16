@@ -20,7 +20,14 @@
       </div>
       <div class="header-btns-middle">
         <do-file-upload-container class="header-btn" [disabled]="!(canUpload$ | async)"></do-file-upload-container>
-        <a mat-icon-button routerLink="/{{routesList.unifiedProcessView}}" routerLinkActive="active-link" color="primary" class="header-btn">
+        <a
+          mat-icon-button
+          routerLink="/{{routesList.unifiedProcessView}}"
+          routerLinkActive="active-link"
+          color="primary"
+          class="header-btn"
+          queryParamsHandling="merge"
+        >
           <mat-icon>home</mat-icon>
         </a>
         <do-button type="mail" class="header-btn"></do-button>
