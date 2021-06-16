@@ -270,7 +270,7 @@ export class FormService {
     if (!taxQuotas) {
       return null;
     }
-    return taxQuotas[preliminaryVatReturnDate] || null;
+    return taxQuotas[preliminaryVatReturnDate] ?? null;
   }
 
   getAccountingData(
