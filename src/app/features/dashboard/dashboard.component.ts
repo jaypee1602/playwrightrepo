@@ -11,8 +11,8 @@ import { polyfill } from 'mobile-drag-drop';
 // optional import of scroll behaviour
 import { scrollBehaviourDragImageTranslateOverride } from 'mobile-drag-drop/scroll-behaviour';
 import { UtilsService, RefObjectService } from '@app/core/services';
-import * as UserActions from '@app/core/store/user/user.actions';
-import { getUserSettingsIsLoading, getUserSettings } from '@app/core/store/user/user.selectors';
+import * as MyUserActions from '@app/core/store/my-user/my-user.actions';
+import { getMyUserSettingsIsLoading, getMyUserSettings } from '@app/core/store/my-user/my-user.selectors';
 import * as actions from '@app/features/dashboard/dashboard.actions';
 import { WIDGETS_LIST } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -56,13 +56,13 @@ export class DashboardComponent {
     private dialog: MatDialog,
     private refObjectService: RefObjectService,
   ) {
-    this.userSettingsIsLoading$ = this.store.select(getUserSettingsIsLoading);
+    this.userSettingsIsLoading$ = this.store.select(getMyUserSettingsIsLoading);
 
     this.refObjects = this.refObjectService.refObjects;
     this.batchTotalAmountAccounts(this.refObjects);
 
     this.store
-      .select(getUserSettings)
+      .select(getMyUserSettings)
       .pipe(untilDestroyed(this))
       .subscribe((userSettings) => {
         if (!userSettings) {
@@ -79,7 +79,7 @@ export class DashboardComponent {
         }
         this.userSettings = userSettings;
       });
-    this.store.dispatch(UserActions.UserSettingsLoad());
+    this.store.dispatch(MyUserActions.MyUserSettingsLoad());
 
     // DnD mobile support
     polyfill({
@@ -120,7 +120,7 @@ export class DashboardComponent {
         orderIndex: index,
       })),
     };
-    this.store.dispatch(UserActions.UserSettingsUpdate({ userSettings }));
+    this.store.dispatch(MyUserActions.MyUserSettingsUpdate({ userSettings }));
     setTimeout(() => {
       this.animationEnds = false;
     }, 1000);
