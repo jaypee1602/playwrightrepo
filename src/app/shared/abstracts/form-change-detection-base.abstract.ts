@@ -134,8 +134,13 @@ export abstract class FormChangeDetectorBase<T> {
   setInitialValue(value: T) {
     this.reset();
     this.initialValue = value;
-    this.setFormValue(value);
+    this.resetChangeDetection();
+  }
+
+  resetChangeDetection() {
+    this.setFormValue(this.initialValue);
     this.storeFormHash();
+    this.isChanged = false;
   }
 
   reset() {
