@@ -58,8 +58,12 @@ export class UserService {
     this.store.dispatch(UsersActions.DeleteUser({ id }));
   }
 
-  update(user: User) {
+  update(user: Partial<User>) {
     this.store.dispatch(UsersActions.UpsertUser({ user }));
+  }
+
+  createUserWithRightsCloning(user: Partial<User>, cloneRightsFromUserId: number) {
+    this.store.dispatch(UsersActions.CreateUserWithRightsCloning({ user, cloneRightsFromUserId }));
   }
 
   getUsersEmails(userIds: number[]) {

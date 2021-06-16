@@ -51,7 +51,9 @@ const reducer = createReducer(
   })),
 
   on(UsersActions.UsersLoadFail, (state) => ({ ...state, isLoading: false })),
-  on(UsersActions.UpsertUserSuccess, (state, { user }) => adapter.upsertOne(user, { ...state })),
+  on(UsersActions.UpsertUserSuccess, UsersActions.CreateUserWithRightsCloningSuccess, (state, { user }) =>
+    adapter.upsertOne(user, { ...state }),
+  ),
 
   on(UsersActions.DeleteUserSuccess, (state, { id }) => adapter.removeOne(id, state)),
 

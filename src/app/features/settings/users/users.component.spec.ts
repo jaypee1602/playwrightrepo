@@ -9,6 +9,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
+import { UsersSelectModule } from '@app/components/users-select/users-select.module';
 import { UpsertUserComponent } from './upsert-user/upsert-user.component';
 import { UsersGridComponent } from './users-grid/users-grid.component';
 import { UsersComponent } from './users.component';
@@ -31,6 +32,7 @@ describe('UsersComponent', () => {
           SharedTestModule.forRoot(),
           TranslateModule.forRoot(),
           CardViewModule,
+          UsersSelectModule,
         ],
         providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
       }).compileComponents();

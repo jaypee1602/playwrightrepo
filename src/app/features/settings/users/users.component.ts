@@ -93,8 +93,13 @@ export class UsersComponent {
     }
   }
 
-  onUpsertUser(user) {
-    this.userService.update(user);
+  onUpsertUser(data: { user: Partial<User>; cloneRightsFromUserId: number }) {
+    const { user, cloneRightsFromUserId } = data;
+    if (cloneRightsFromUserId) {
+      this.userService.createUserWithRightsCloning(user, cloneRightsFromUserId);
+    } else {
+      this.userService.update(user);
+    }
   }
 
   onResetForm() {
