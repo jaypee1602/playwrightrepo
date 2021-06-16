@@ -220,7 +220,9 @@ export class UtilsService {
   getRefObjectName(id, refObjects) {
     if (id) {
       const refObject = refObjects?.find((item) => item.id === id);
-      return refObject?.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`;
+      return (
+        refObject?.name || `${refObject?.firstName}${refObject?.lastName ? ` ${refObject.lastName}` : ''}`
+      );
     }
     return null;
   }

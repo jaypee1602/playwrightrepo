@@ -106,11 +106,11 @@
     </th>
     <td mat-cell *matCellDef="let element; let i = dataIndex">
       <ng-container *ngIf="!_isEditable">
-        {{element?.refObjectId | refObjectName | async}}
+        {{element?.refObjectId | refObjectName}}
       </ng-container>
       <ng-container *ngIf="_isEditable">
         <ng-container *ngIf="element?.inUse">
-          {{element?.refObjectId | refObjectName | async}}
+          {{element?.refObjectId | refObjectName}}
         </ng-container>
         <ng-container *ngIf="!element?.inUse">
           <do-ref-object-select-container

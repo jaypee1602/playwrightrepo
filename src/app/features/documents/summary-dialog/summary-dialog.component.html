@@ -10,7 +10,7 @@
       matTooltip="{{ 'basicEntities.referenceObject' | translate }}"
     >
       <mat-icon>account_tree</mat-icon
-      >{{ infoUnit?.refObjectId | refObjectName | async }}
+      >{{ infoUnit?.refObjectId | refObjectName }}
     </div>
     <div
       *ngIf="infoUnit?.costCenter1Id"

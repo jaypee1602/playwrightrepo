@@ -5,12 +5,27 @@ import { CommonModule } from '@angular/common';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { generateMockTransactions, Transaction } from '@app/core/models';
+import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
+import { StoreModule } from '@ngrx/store';
+import * as fromStore from '@app/core/store';
 import { TransactionsListComponent } from './transactions-list.component';
 
 describe('TransactionsListComponent', () => {
   const createComponent = createComponentFactory({
     component: TransactionsListComponent,
-    imports: [BrowserAnimationsModule, CommonModule, MatCardModule, MatTableModule, MatPaginatorModule],
+    imports: [
+      BrowserAnimationsModule,
+      CommonModule,
+      MatCardModule,
+      MatTableModule,
+      MatPaginatorModule,
+      SharedTestModule.forRoot(),
+      TranslateModule.forRoot(),
+      StoreModule.forRoot(fromStore.reducers, {
+        metaReducers: fromStore.metaReducers,
+      }),
+    ],
   });
 
   let spectator: Spectator<TransactionsListComponent>;

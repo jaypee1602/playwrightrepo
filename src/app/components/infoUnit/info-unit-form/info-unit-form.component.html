@@ -23,7 +23,7 @@
               class="summary-item"
               matTooltip="{{'basicEntities.referenceObject' | translate}}"
             >
-              <mat-icon>account_tree</mat-icon>{{preRegistrationForm.value?.refObjectId | refObjectName | async}}
+              <mat-icon>account_tree</mat-icon>{{preRegistrationForm.value?.refObjectId | refObjectName}}
             </div>
             <div *ngIf="cost1?.name" class="summary-item" matTooltip="{{'journalEntry.cost1' | translate}}">
               <mat-icon>monetization_on</mat-icon>{{cost1?.name}}

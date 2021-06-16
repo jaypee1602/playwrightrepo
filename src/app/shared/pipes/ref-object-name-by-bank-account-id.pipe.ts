@@ -1,0 +1,27 @@
+import { Pipe, PipeTransform } from '@angular/core';
+import { Observable } from 'rxjs';
+import { distinctUntilChanged, map } from 'rxjs/operators';
+import { getPaymentsAll } from '@app/core/entities';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
+import { RefObjectService } from '@app/core/services';
+
+@Pipe({
+  name: 'refObjectNameByBankAccountId',
+})
+export class RefObjectNameByBankAccountIdPipe implements PipeTransform {
+  constructor(private store: Store<State>, private refObjectService: RefObjectService) {}
+
+  transform(id: number): Observable<string> {
+    if (!id) {
+      return null;
+    }
+    return this.store.select(getPaymentsAll).pipe(
+      distinctUntilChanged((prev, curr) => prev.length === curr.length), // compare with distinctUntilChanged to avoid double calls
+      map((bankAccounts) => {
+        const refObjectId = bankAccounts.find((account) => account.id === id)?.refObjectId;
+        return refObjectId ? this.refObjectService.getRefObjectName(refObjectId) : null;
+      }),
+    );
+  }
+}
