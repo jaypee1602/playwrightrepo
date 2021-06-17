@@ -287,6 +287,13 @@ export const getCostCenters2byRefObjectId = createSelector(getCostCentersAll, (c
 export const getCostCentersByRefObjectId = createSelector(getCostCentersAll, (costCenters, refObjectId) =>
   costCenters.filter((costCenter) => costCenter.refObjectId === refObjectId),
 );
+export const getCostCenterNameExists = createSelector(
+  getCostCentersAll,
+  (costCenters, { name, id }) =>
+    !!costCenters.find(
+      (costCenter) => name && costCenter?.name.toLowerCase() === name.toLowerCase() && costCenter?.id !== id,
+    ),
+);
 
 // --- JournalEntries ---
 export const getJournalEntriesState = createSelector(

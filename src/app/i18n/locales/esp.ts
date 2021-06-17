@@ -185,6 +185,7 @@ export const esp = {
       costCenter: 'Centre de coste',
       datevReference: 'DATEV nombre',
       createCostDialogTitle: 'Create cost center for',
+      alreadyExist: 'A cost center with that name already exists',
     },
     importBank: {
       importBank: 'Bankverbindung importieren',
