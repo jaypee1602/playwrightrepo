@@ -104,6 +104,7 @@ export class RefObjectSelectContainer implements OnInit {
       return;
     }
     const refObject = data as RefObject;
+
     if (refObject.id !== this.selectedId) {
       if (this.confirmationIsRequired) {
         const result = await this.confirmDialogService.open(this.confirmationLabel).toPromise();
@@ -117,14 +118,17 @@ export class RefObjectSelectContainer implements OnInit {
           }, 0);
         }
       } else {
+        this.setRefObjectId(refObject.id);
         this.onSelectRefObject(refObject);
       }
     }
   }
 
   private setRefObjectId(refObjectId: number) {
-    this.selectedId = refObjectId;
-    this._formGroup.patchValue({ refObjectId });
+    if (refObjectId !== this.selectedId) {
+      this.selectedId = refObjectId;
+      this._formGroup.patchValue({ refObjectId });
+    }
   }
 
   private tryToDetectSelected() {
