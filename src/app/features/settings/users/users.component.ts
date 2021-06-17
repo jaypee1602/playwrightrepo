@@ -4,7 +4,7 @@ import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
 import { UserService } from '@app/core/services/user.service';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { getUserRightsIsLoading, isUserAdmin } from '@app/core/store/user';
+import { getMyUserRightsIsLoading, isMyUserAdmin } from '@app/core/store/my-user';
 import { ActivatedRoute } from '@angular/router';
 import { User } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -39,8 +39,8 @@ export class UsersComponent {
   ) {
     this.isLoadingMyUser$ = this.userService.isLoadingMyUser$;
     this.isLoadingUsers$ = this.userService.isLoadingUsers$;
-    this.isLoadingUserRights$ = this.store.select(getUserRightsIsLoading);
-    this.isUserAdmin$ = this.store.select(isUserAdmin);
+    this.isLoadingUserRights$ = this.store.select(getMyUserRightsIsLoading);
+    this.isUserAdmin$ = this.store.select(isMyUserAdmin);
 
     this.userService
       .getUsersAsObservable()

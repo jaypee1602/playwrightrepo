@@ -5,7 +5,7 @@ import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import { UserService } from '@app/core/services/user.service';
-import { canUpload, isUserAdmin, isRefObjectAdmin } from '@app/core/store/user';
+import { canUpload, isMyUserAdmin, isMyUserRefObjectAdmin } from '@app/core/store/my-user';
 import { logout } from '@app/core/store/auth/auth.actions';
 import { routesList } from '@app/constants';
 import { User } from '@app/core/models';
@@ -46,8 +46,8 @@ export class NavigationComponent {
     this.routesList = routesList;
     this.user$ = this.userService.myUser$;
     this.canUpload$ = this.store.select(canUpload);
-    this.isUserAdmin$ = this.store.select(isUserAdmin);
-    this.isUserRefObjectAdmin$ = this.store.select(isRefObjectAdmin);
+    this.isUserAdmin$ = this.store.select(isMyUserAdmin);
+    this.isUserRefObjectAdmin$ = this.store.select(isMyUserRefObjectAdmin);
     tenantsService.tenantList$.pipe(untilDestroyed(this)).subscribe((tenantList) => {
       this.tenantList = tenantList;
     });

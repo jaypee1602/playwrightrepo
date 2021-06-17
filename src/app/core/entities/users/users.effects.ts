@@ -5,8 +5,7 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
 import { select, Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { getMyUser } from '@app/core/store/user';
-import * as UserActions from '@app/core/store/user/user.actions';
+import { getMyUser, MyUserRightsLoadSuccess } from '@app/core/store/my-user';
 import { UserRights } from '@app/core/models';
 import { UsersActions } from './users.actions';
 
@@ -68,7 +67,7 @@ export class UsersEffects {
         if (!userRights) {
           return null;
         }
-        return UserActions.UserRightsLoadSuccess({ userRights });
+        return MyUserRightsLoadSuccess({ userRights });
       }),
     ),
   );

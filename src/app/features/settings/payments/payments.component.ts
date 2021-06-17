@@ -7,7 +7,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
 import { NotificationService, StoreService } from '@app/core/services';
 import { getPaymentsAll, getPaymentsIsLoading, EntityActions } from '@app/core/entities';
-import { isRefObjectAdmin } from '@app/core/store/user';
+import { isMyUserRefObjectAdmin } from '@app/core/store/my-user';
 import {
   getIsLoadingBankData,
   getIsLoadingRefreshConnection,
@@ -75,7 +75,7 @@ export class PaymentsComponent {
         }
       });
     this.isLoadingRefreshConnection$ = this.store.select(getIsLoadingRefreshConnection);
-    this.isUserRefObjectAdmin$ = this.store.select(isRefObjectAdmin);
+    this.isUserRefObjectAdmin$ = this.store.select(isMyUserRefObjectAdmin);
     this.checkForCallbackAfterAuth();
   }
 

@@ -17,7 +17,7 @@ import {
   getInfoUnitIsUpdating,
   getCostCentersIsLoading,
 } from '@app/core/entities';
-import { canUpload } from '@app/core/store/user';
+import { canUpload } from '@app/core/store/my-user';
 import {
   InformationUnit,
   JournalEntry,
