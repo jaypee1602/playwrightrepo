@@ -453,6 +453,9 @@ export class InfoUnitFormComponent implements OnInit {
 
   getCurrentFormStatus(): number {
     let status = 50;
+    const partner = this.getPartner();
+    const { id, company } = partner.value;
+
     if (
       this._infoUnit.status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER &&
       (this.formGroup200.valid ||
@@ -461,7 +464,7 @@ export class InfoUnitFormComponent implements OnInit {
         this.scheduledPaymentsForUpdate?.length)
     ) {
       status = InfoUnitStatus.ASCERTAINED;
-    } else if (this.formGroup150.touched || this._infoUnit.partnerId) {
+    } else if ((id ?? company) || partner.isFormChanged || this._infoUnit.partnerId) {
       status = InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER;
     } else {
       status = InfoUnitStatus.PRE_ASCERTAINED;
