@@ -11,7 +11,7 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { InfoUnitsActions } from '@app/core/entities/infoUnits';
 import * as AuthActions from '../auth/auth.actions';
-import * as UserActions from '../user/user.actions';
+import * as MyUserActions from '../my-user/my-user.actions';
 
 @Injectable()
 export class AppEffects {
@@ -19,7 +19,7 @@ export class AppEffects {
     this.actions$.pipe(
       ofType(AuthActions.authSuccess),
       concatMapTo([
-        UserActions.MyUserLoad(),
+        MyUserActions.MyUserLoad(),
         EntityActions.CategoriesActions.CategoriesLoad(),
         EntityActions.PaymentsActions.PaymentsLoad(),
       ]),
@@ -28,14 +28,14 @@ export class AppEffects {
 
   appLoadUserRights$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(UserActions.MyUserLoadSuccess),
-      map(({ user }) => UserActions.UserRightsLoad({ user })),
+      ofType(MyUserActions.MyUserLoadSuccess),
+      map(({ user }) => MyUserActions.MyUserRightsLoad({ user })),
     ),
   );
 
   appLoadRefObject$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(UserActions.MyUserLoadSuccess),
+      ofType(MyUserActions.MyUserLoadSuccess),
       map(() => EntityActions.RefObjActions.RefObjLoad()),
     ),
   );

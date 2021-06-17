@@ -7,7 +7,7 @@ import { NotificationService } from '@app/core/services';
 import { authSuccess } from '@app/core/store/auth';
 import { EntityActions } from '@app/core/entities';
 import { generateMockUser, User } from '@app/core/models';
-import { MyUserLoad, MyUserLoadSuccess, UserRightsLoad } from '@app/core/store/user';
+import { MyUserLoad, MyUserLoadSuccess, MyUserRightsLoad } from '@app/core/store/my-user';
 import { provideMockStore } from '@ngrx/store/testing';
 import { TranslateModule } from '@ngx-translate/core';
 import { AppEffects } from './app.effects';
@@ -92,7 +92,7 @@ describe('AppEffects', () => {
       const user: User = generateMockUser();
 
       const action = MyUserLoadSuccess({ user });
-      const expectedAction = UserRightsLoad({ user });
+      const expectedAction = MyUserRightsLoad({ user });
 
       actions$ = of(action);
 

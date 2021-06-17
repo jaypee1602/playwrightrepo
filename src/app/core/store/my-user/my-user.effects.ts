@@ -4,43 +4,43 @@ import { map, catchError, concatMap, switchMap } from 'rxjs/operators';
 import { ApiService } from '@app/core/services/api.service';
 import { of } from 'rxjs';
 import { UserRights, UserSettings } from '@app/core/models';
-import * as UserActions from './user.actions';
+import * as MyUserActions from './my-user.actions';
 
 @Injectable()
-export class UserEffects {
+export class MyUserEffects {
   loadMyUser$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(UserActions.MyUserLoad),
+      ofType(MyUserActions.MyUserLoad),
       concatMap(() => this.apiService.getMyUser()),
-      map((user) => UserActions.MyUserLoadSuccess({ user })),
-      catchError((error) => of(UserActions.MyUserLoadFail({ error }))),
+      map((user) => MyUserActions.MyUserLoadSuccess({ user })),
+      catchError((error) => of(MyUserActions.MyUserLoadFail({ error }))),
     ),
   );
 
   getUserRights$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(UserActions.UserRightsLoad),
+      ofType(MyUserActions.MyUserRightsLoad),
       switchMap(({ user }) => this.apiService.getUserRights(user.id)),
-      map((userRights: UserRights) => UserActions.UserRightsLoadSuccess({ userRights })),
-      catchError((error) => of(UserActions.UserRightsLoadFail({ error }))),
+      map((userRights: UserRights) => MyUserActions.MyUserRightsLoadSuccess({ userRights })),
+      catchError((error) => of(MyUserActions.MyUserRightsLoadFail({ error }))),
     ),
   );
 
   getUserSettings$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(UserActions.UserSettingsLoad),
+      ofType(MyUserActions.MyUserSettingsLoad),
       switchMap(() => this.apiService.getAllUserSettings()),
-      map((userSettings: UserSettings) => UserActions.UserSettingsLoadSuccess({ userSettings })),
-      catchError((error) => of(UserActions.UserSettingsLoadFail({ error }))),
+      map((userSettings: UserSettings) => MyUserActions.MyUserSettingsLoadSuccess({ userSettings })),
+      catchError((error) => of(MyUserActions.MyUserSettingsLoadFail({ error }))),
     ),
   );
 
   updateUserSettings$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(UserActions.UserSettingsUpdate),
+      ofType(MyUserActions.MyUserSettingsUpdate),
       switchMap(({ userSettings }) => this.apiService.setAllUserSettings(userSettings)),
-      map((userSettings: UserSettings) => UserActions.UserSettingsUpdateSuccess({ userSettings })),
-      catchError((error) => of(UserActions.UserSettingsUpdateFail({ error }))),
+      map((userSettings: UserSettings) => MyUserActions.MyUserSettingsUpdateSuccess({ userSettings })),
+      catchError((error) => of(MyUserActions.MyUserSettingsUpdateFail({ error }))),
     ),
   );
 

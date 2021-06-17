@@ -19,8 +19,6 @@ export class UpsertUserComponent {
 
   isNameExist = false;
 
-  isUserRightsLoading = false;
-
   selectedUserId = null;
 
   @Input() isLoadingUsers: boolean;

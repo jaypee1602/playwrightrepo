@@ -9,7 +9,7 @@ import { UtilsService } from '@app/core/services/utils.service';
 import { User } from '@app/core/models';
 import { getUsersAll, getUsersIsLoading } from '@app/core/entities';
 import { UsersActions } from '@app/core/entities/users';
-import { getMyUser, getMyUserIsLoading } from '@app/core/store/user';
+import { getMyUser, getMyUserIsLoading } from '@app/core/store/my-user';
 
 @Injectable({
   providedIn: 'root',
