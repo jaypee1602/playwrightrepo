@@ -38,6 +38,14 @@ export class PartnersSelectContainer {
     }
   }
 
+  @Input() set disabled(isDisabled: boolean) {
+    if (isDisabled) {
+      this._formGroup.disable();
+    } else {
+      this._formGroup.enable();
+    }
+  }
+
   @Input() set partnerType(type: PartnerType) {
     this.selectedType = type;
     this.partnerService

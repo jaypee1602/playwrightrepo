@@ -13,24 +13,25 @@
 </mat-radio-group>
 
 <do-partner-fields-container
-  [formGroup]="formGroup"
+  #partnerFieldsContainer
+  [partner]="partner"
   (isNameExistChange)="isPartnerNameExist($event)">
 </do-partner-fields-container>
 
 <div class="form-buttons">
-  <button *ngIf="!formGroup.controls.id.value"
+  <button *ngIf="!partnerFieldsContainer.value?.id"
           mat-raised-button
           class="add-partner"
           color="primary"
           (click)="onUpsertPartner()"
-          [disabled]="!formGroup.valid || isNameExist">
+          [disabled]="!partnerFieldsContainer.isValid || isNameExist">
     <span translate>actions.create</span>
   </button>
-  <ng-container *ngIf="formGroup.controls.id.value">
+  <ng-container *ngIf="partnerFieldsContainer.value?.id">
     <button mat-raised-button
             color="primary"
             (click)="onUpsertPartner()"
-            [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist">
+            [disabled]="!partnerFieldsContainer.isChanged || !partnerFieldsContainer.isValid || isNameExist">
       <span translate>actions.save</span>
     </button>
     <button mat-raised-button

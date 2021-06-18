@@ -87,16 +87,16 @@
             <h5>{{preRegistrationForm.value?.category | partnerPanelName}}</h5>
             <do-partners-select-container
               class="partner-select"
-              [selectedId]="formGroup150.controls.partnerId.value"
+              [disabled]="isPartnerDisabled"
+              [selectedId]="selectedPartnerId"
               [isEmptyValue]="isImportantDocument"
               [partnerType]="isDebtor(preRegistrationForm.value?.category) ? partnerType.debtor : partnerType.creditor"
-              (selectPartner)="setPartner($event)"
-              [formGroup]="formGroup150">
+              (selectPartner)="setPartner($event)">
             </do-partners-select-container>
             <div class="collapse-buttons">
               <button
                 mat-icon-button
-                [disabled]="!formGroup150.controls.partnerId.value || !formGroup150.controls.partner"
+                [disabled]="!selectedPartnerId"
                 (click)="partnerPanelState = true"
                 matTooltip="{{'actions.toEdit' | translate}}">
                 <mat-icon>edit</mat-icon>
@@ -118,40 +118,51 @@
             </div>
           </mat-panel-title>
           <div class="summary" [ngClass]="{'show': !partnerPanelState}">
-            <div *ngIf="formPartner.controls.company.value" class="summary-item" matTooltip="{{'views.partner.company' | translate}}">
-              <mat-icon>apartment</mat-icon>{{formPartner.controls.company.value}}
+            <div *ngIf="partnerFieldsContainer.value?.company" class="summary-item" matTooltip="{{'views.partner.company' | translate}}">
+              <mat-icon>apartment</mat-icon>{{partnerFieldsContainer.value?.company}}
             </div>
-            <div *ngIf="formPartner.controls.name.value" class="summary-item" matTooltip="{{'views.partner.name' | translate}}">
-              <mat-icon>person</mat-icon>{{formPartner.controls.name.value}}
+            <div *ngIf="partnerFieldsContainer.value?.name" class="summary-item" matTooltip="{{'views.partner.name' | translate}}">
+              <mat-icon>person</mat-icon>{{partnerFieldsContainer.value?.name}}
             </div>
-            <div *ngIf="formPartner.controls.phone1.value" class="summary-item" matTooltip="{{'views.partner.phone' | translate}}">
-              <mat-icon>phone</mat-icon>{{formPartner.controls.phone1.value}}
+            <div *ngIf="partnerFieldsContainer.value?.phone1" class="summary-item" matTooltip="{{'views.partner.phone' | translate}}">
+              <mat-icon>phone</mat-icon>{{partnerFieldsContainer.value?.phone1}}
             </div>
-            <div *ngIf="formPartner.controls.email.value" class="summary-item" matTooltip="{{'views.partner.email' | translate}}">
-              <mat-icon>email</mat-icon>{{formPartner.controls.email.value}}
+            <div *ngIf="partnerFieldsContainer.value?.email" class="summary-item" matTooltip="{{'views.partner.email' | translate}}">
+              <mat-icon>email</mat-icon>{{partnerFieldsContainer.value?.email}}
             </div>
           </div>
         </div>
         <div *ngIf="!isMultipleForm" class="buttons-holder">
           <button
             *ngIf="_infoUnit.status < status.PRE_ASCERTAINED_HAS_PARTNER"
-            [disabled]="checkValidation(formGroup150) || isUpdating"
+            [disabled]="!partnerFieldsContainer.isValid || isUpdating"
             mat-raised-button (click)="proceed()" color="primary">
               <span translate>actions.continue</span>
           </button>
 
           <button
-            *ngIf="_infoUnit.status >= status.PRE_ASCERTAINED_HAS_PARTNER && form150IsChanged && !checkValidation(formGroup150)"
+            *ngIf="
+              _infoUnit.status >= status.PRE_ASCERTAINED_HAS_PARTNER
+              && (partnerFieldsContainer.isChanged || selectedPartnerId !== _infoUnit.partnerId)
+              && partnerFieldsContainer.isValid
+            "
             [disabled]="isUpdating"
-            mat-raised-button (click)="proceed()" color="primary">
+            mat-raised-button
+            (click)="proceed()"
+            color="primary"
+          >
               <span translate>actions.save</span>
           </button>
         </div>
       </div>
     </mat-expansion-panel-header>
     <do-partner-fields-container
-      [formGroup]="formPartner"
-      (isNameExistChange)="isPartnerNameExistChange($event)">
+      #partnerFieldsContainer
+      [disabled]="isPartnerDisabled"
+      [partner]="selectedPartner"
+      (change)="handleFormsChanges()"
+      (isNameExistChange)="isPartnerNameExistChange($event)"
+    >
     </do-partner-fields-container>
   </mat-expansion-panel>
 
@@ -315,7 +326,7 @@
       [defaultCost2]="cost2"
       [selectedRefObjectId]="selectedRefObjectId"
       [isApplicableForReverseCharge]="isApplicableForReverseCharge"
-      [partner]="formGroup150.controls.partner.value"
+      [partner]="partnerFieldsContainer.value"
       [scheduled]="isInScheduledPaymentMode"
       [disabled]="isDetailsPanelDisabled || formGroupDetailsDates.invalid"
       [accounts]="accounts"
@@ -371,7 +382,7 @@
                 {{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.amount') | translate}}
               </span>: {{totalAmount | customcurrency: formAccounting.controls.currency.value}}
             </div>
-            <div *ngIf="!isPaid"><span translate>views.partner.iban</span>: {{formPartner.controls.preferredIban.value}}</div>
+            <div *ngIf="!isPaid"><span translate>views.partner.iban</span>: {{partnerFieldsContainer.value?.preferredIban}}</div>
             <div *ngIf="isPaid"><span translate>infoUnit.paymentAccount</span>: {{paymentAccountObj | paymentAccountName | async}}</div>
           </ng-container>
           </div>

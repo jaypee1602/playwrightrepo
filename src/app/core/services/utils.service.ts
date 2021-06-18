@@ -18,6 +18,9 @@ export class UtilsService {
    * @@param source - object to copy without the empty fields
    */
   removeEmptyFieldsFromObject(source: object): object {
+    if (!source) {
+      return null;
+    }
     const keys = Object.keys(source);
     const target = {};
     keys.forEach((key) => {

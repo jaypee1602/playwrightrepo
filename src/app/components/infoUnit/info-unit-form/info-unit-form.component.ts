@@ -1,3 +1,4 @@
+import { PartnerFieldsContainer } from '@app/components/forms/partner-fields/partner-fields.container';
 import { Component, OnInit, Input, Output, EventEmitter, ViewChild, ChangeDetectorRef } from '@angular/core';
 import Debounce, { debounce } from 'debounce-decorator';
 import { MatButton } from '@angular/material/button';
@@ -12,6 +13,7 @@ import {
 } from '@app/core/services';
 import {
   Account,
+  Partner,
   InformationUnit,
   PaymentAccount,
   PartnerType,
@@ -51,13 +53,9 @@ export class InfoUnitFormComponent implements OnInit {
 
   formGroupDetailsDates: FormGroup;
 
-  formGroup150: FormGroup;
-
   formGroup200: FormGroup;
 
   formChanged = false;
-
-  form150IsChanged = false;
 
   form200IsChanged = false;
 
@@ -71,7 +69,11 @@ export class InfoUnitFormComponent implements OnInit {
 
   private scheduledPaymentsForUpdate: PaymentSchedule[] = null;
 
-  private partnerUpdateIsRequired = false;
+  selectedPartner: Partner = null;
+
+  selectedPartnerId: number = null;
+
+  isPartnerDisabled = false;
 
   _infoUnit: InformationUnit;
 
@@ -200,21 +202,14 @@ export class InfoUnitFormComponent implements OnInit {
 
   @ViewChild('preRegistrationForm') preRegistrationForm: PreRegistrationFormComponent;
 
+  @ViewChild('partnerFieldsContainer') partnerFieldsContainer: PartnerFieldsContainer;
+
   handleFormsChanges = debounce(() => {
-    this.form150IsChanged = this.wasFormDataChanged(1) && !this.formGroup150.pristine;
     this.form200IsChanged = this.wasFormDataChanged(2) && !this.formGroup200.pristine;
     this.formDetailsDatesIsChanged = this.wasFormDataChanged(3);
     this.formChanged = this.isMultipleForm ? false : this.wasSomeFormsDataChanged();
     this.isChanged.emit(this.formChanged);
   }, 10);
-
-  // set the flag that is used to check if partner data was changed and we need to update partner to API
-  // We need it to skip PUT API calls when just another partner was selected and no data changed
-  private isPartnerRequireUpdateCheckHandler =
-    // debounce is used to ensure it would be executed AFTER `handleFormsChanges` method that fires on form changes
-    debounce((state = this.form150IsChanged) => {
-      this.partnerUpdateIsRequired = state;
-    }, 20);
 
   constructor(
     private formService: FormService,
@@ -238,12 +233,9 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   private createInitialForm() {
-    this.formGroup150 = this.formService.getBlankForm150();
     this.formGroupDetailsDates = this.formService.getBlankDetailsAccounting();
     this.createForm200();
-
     this.formChanged = false;
-    this.form150IsChanged = false;
 
     this.formAccounting.valueChanges.pipe(untilDestroyed(this)).subscribe((value: JournalEntryAccounting) => {
       if (value) {
@@ -257,10 +249,6 @@ export class InfoUnitFormComponent implements OnInit {
     });
 
     this.formGroupDetailsDates.valueChanges.pipe(untilDestroyed(this)).subscribe(this.handleFormsChanges);
-    this.formGroup150.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
-      this.handleFormsChanges();
-      this.isPartnerRequireUpdateCheckHandler();
-    });
   }
 
   get formPositions() {
@@ -273,10 +261,6 @@ export class InfoUnitFormComponent implements OnInit {
 
   get formContract() {
     return this.formGroupDetailsDates.get('contract') as FormGroup;
-  }
-
-  get formPartner() {
-    return this.formGroup150.get('partner') as FormGroup;
   }
 
   private createForm200() {
@@ -332,31 +316,28 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   private getFormsDataAsAStringArray() {
-    return [
-      {
-        value: {
-          isChanged: this.preRegistrationForm.isChanged,
-          paymentMethod: this.paymentMethod,
-          selectedRefObjectId: this.selectedRefObjectId,
-          selectedCategory: this.selectedCategoryName,
-        },
-      },
-      this.formGroup150,
-      this.formGroup200,
-      this.formGroupDetailsDates,
-    ].map((form) => hash(this.utils.removeEmptyFieldsFromObject(form.value)));
+    return [this.formGroup200, this.formGroupDetailsDates].map((form) =>
+      hash(this.utils.removeEmptyFieldsFromObject(form.value)),
+    );
   }
 
   private wasSomeFormsDataChanged() {
-    const someWasTouched = [
+    const someWasTouched = [!this.formGroup200.pristine, !this.formGroupDetailsDates.pristine].some(
+      (val) => val,
+    );
+
+    const wasChangeDetectedFormChanged = [
       this.preRegistrationForm.isChanged,
-      !this.formGroup150.pristine,
-      !this.formGroup200.pristine,
-      !this.formGroupDetailsDates.pristine,
+      this.partnerFieldsContainer.isChanged,
+      this.selectedPartnerId !== this._infoUnit.partnerId,
     ].some((val) => val);
-    return this.previousFormsValueByForm.every((val) => val === null)
-      ? false
-      : this.previousFormsValueByForm.join('') !== this.getFormsDataAsAString() && someWasTouched;
+
+    return (
+      wasChangeDetectedFormChanged ||
+      (this.previousFormsValueByForm.every((val) => val === null)
+        ? false
+        : this.previousFormsValueByForm.join('') !== this.getFormsDataAsAString() && someWasTouched)
+    );
   }
 
   private wasFormDataChanged(form: 0 | 1 | 2 | 3) {
@@ -370,17 +351,24 @@ export class InfoUnitFormComponent implements OnInit {
     );
     const accounting = { ...iu.accounting, preliminaryVatReturnDate };
     const infoUnit = { ...iu, accounting };
-    this.selectedCategoryName = infoUnit.category;
-    this.selectedRefObjectId = infoUnit.refObjectId;
+    const { partnerId, category, refObjectId } = infoUnit;
+
+    this.selectedCategoryName = category;
+    this.selectedRefObjectId = refObjectId;
     this.paymentAccountObj = {
       type: infoUnit.paymentAccountType,
       id: infoUnit.paymentAccountId,
     };
 
     this.handleCategoryType(this.selectedCategoryName);
-    this.checkPartnerPanelState(this.selectedCategoryName);
 
-    this.formGroup150.patchValue(infoUnit);
+    this.partnerFieldsContainer?.reset();
+    if (partnerId && partnerId === this.selectedPartnerId) {
+      this.selectedPartner = { ...this.selectedPartner };
+    }
+    this.selectedPartnerId = partnerId;
+    this.setPartnerPanelState(this.selectedCategoryName);
+
     this.formGroup200.patchValue(infoUnit);
     this.formGroupDetailsDates.patchValue(infoUnit);
   }
@@ -397,17 +385,16 @@ export class InfoUnitFormComponent implements OnInit {
     setTimeout(() => {
       this.preRegistrationForm.patchValue({ category, refObjectId });
       if (partnerId) {
-        this.formGroup150.patchValue({ partnerId });
+        this.partnerFieldsContainer?.reset();
+        this.selectedPartnerId = partnerId;
       }
     }, 40);
 
-    this.checkPartnerPanelState(category);
+    this.setPartnerPanelState(category);
   }
 
   addNewPartner() {
-    const formBankConnections = this.formGroup150.controls.partner.get('bankConnections') as FormArray;
-    this.formService.clearFormArray(formBankConnections);
-    this.formGroup150.reset();
+    this.partnerFieldsContainer.reset();
     this.partnerPanelState = true;
   }
 
@@ -491,7 +478,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   private getJournalEntriesFormData(source) {
-    const partner = this.formGroup150.get('partner').value;
+    const partner = this.partnerFieldsContainer.value;
     return {
       value: this.formService.getAccountingData(
         source,
@@ -505,10 +492,9 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   private getPartner() {
-    const partnerForm = this.formGroup150.controls.partner as FormGroup;
     return {
-      value: this.formService.getPartnerBankConnections(partnerForm),
-      isFormChanged: this.form150IsChanged && this.partnerUpdateIsRequired,
+      value: this.partnerFieldsContainer.value,
+      isFormChanged: this.partnerFieldsContainer.isChanged,
     };
   }
 
@@ -522,12 +508,13 @@ export class InfoUnitFormComponent implements OnInit {
 
   setPartner(partner) {
     if (partner) {
-      const partnerForm = this.formGroup150.controls.partner as FormGroup;
-      partnerForm.reset();
-      partnerForm.patchValue(partner);
-      this.formService.setPartnerBankConnections(partner, partnerForm);
-      this.isPartnerRequireUpdateCheckHandler(false);
+      this.selectedPartner = { ...partner };
+      this.selectedPartnerId = this.selectedPartner.id;
+    } else {
+      this.selectedPartner = null;
     }
+    this.handleFormsChanges();
+    this.changeRef.detectChanges();
   }
 
   private checkDetailsPanelState(status: number = this._infoUnit?.status) {
@@ -630,8 +617,8 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   private handlePartnerValidation() {
-    if (this.formGroup150.invalid) {
-      this.formService.validateAllFormFields(this.formGroup150);
+    if (!this.partnerFieldsContainer.isValid) {
+      this.partnerFieldsContainer.validate();
       this.checkPartnerSelectStatus();
     }
   }
@@ -656,11 +643,11 @@ export class InfoUnitFormComponent implements OnInit {
       return this.preRegistrationForm.isValid;
     }
     if (status === InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
-      return this.preRegistrationForm.isValid && this.formGroup150.controls.partner.get('company').valid;
+      return this.preRegistrationForm.isValid && this.partnerFieldsContainer.isValid;
     }
     if (status >= InfoUnitStatus.ASCERTAINED) {
       return (
-        this.formGroup150.controls.partner.get('company').valid &&
+        this.partnerFieldsContainer.isValid &&
         (this.formGroup200.disabled ||
           this.formGroup200.valid ||
           this._infoUnit.scheduledPayments?.length ||
@@ -695,7 +682,7 @@ export class InfoUnitFormComponent implements OnInit {
 
     // if it's a new partner creation then reset form
     if (this.isPartnerExist() && !partner.value.id && !this.isPartnerNameExist) {
-      this.formGroup150.reset();
+      this.partnerFieldsContainer.reset();
     }
     this.scheduledPaymentsForUpdate = null;
 
@@ -725,24 +712,16 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   checkPartnerSelectStatus() {
-    if (this.formGroup150.controls.partnerId.disabled) {
+    if (this.isPartnerDisabled) {
       this.partnerPanelState = true;
     }
   }
 
-  setPartnerPanelState(state: 'disable' | 'enable') {
+  setPartnerPanelState(category: string) {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => {
-      this.formGroup150[state]();
+      this.isPartnerDisabled = !category;
     }, 100);
-  }
-
-  checkPartnerPanelState(isValue) {
-    if (!isValue) {
-      this.setPartnerPanelState('disable');
-    } else {
-      this.setPartnerPanelState('enable');
-    }
   }
 
   isPartnerNameExistChange(isExist: boolean) {
@@ -763,11 +742,12 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   onChangeCategory(category) {
-    this.checkPartnerPanelState(category);
+    this.setPartnerPanelState(category);
     if (
       this.infoUnitService.isCategoryTypeChanged(this.selectedCategoryName, category ? category.name : null)
     ) {
-      this.formGroup150.reset();
+      this.partnerFieldsContainer.reset();
+      this.selectedPartnerId = null;
     }
     this.selectedCategoryName = category ? category.name : null;
     this.handleFormsChanges();
@@ -872,18 +852,12 @@ export class InfoUnitFormComponent implements OnInit {
   checkValidation(form) {
     if (this.isBookingIds) {
       if (form.controls.partnerId) {
-        return !(
-          this.isJournalEntries &&
-          (this.formGroup150.controls.partnerId.value ||
-            this.formGroup150.controls.partner.get('company').valid)
-        );
+        return !(this.isJournalEntries && (this.selectedPartnerId || this.partnerFieldsContainer.isValid));
       }
       return !(this.isJournalEntries && form.valid);
     }
     if (form.controls.partnerId) {
-      return !(
-        this.formGroup150.controls.partnerId.value || this.formGroup150.controls.partner.get('company').valid
-      );
+      return !(this.selectedPartnerId || this.partnerFieldsContainer.isValid);
     }
     return form.invalid;
   }

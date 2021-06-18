@@ -172,13 +172,6 @@ export class FormService {
     });
   }
 
-  getBlankForm150() {
-    return this.fb.group({
-      partnerId: [null, Validators.required],
-      partner: this.getBlankPartnerForm(),
-    });
-  }
-
   getBlankPartnerForm() {
     return this.fb.group({
       id: [null],
@@ -555,7 +548,7 @@ export class FormService {
       // filter duplicates and items without IBAN, replaced spaces
       const filteredConnections = bankConnectionsForm.value.filter(
         (obj, pos, arr) =>
-          obj.iban && arr.map((mapObj) => mapObj.iban.replace(/\s/g, '')).indexOf(obj.iban) === pos,
+          obj.iban && arr.map((mapObj) => mapObj.iban?.replace(/\s/g, '')).indexOf(obj.iban) === pos,
       );
       // Set preferred value
       partner.bankConnections = filteredConnections;
