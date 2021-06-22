@@ -1,3 +1,32 @@
+# Changelog
+
+## v0.9.4
+- fix: show payments sum for bank account with refEstate type
+- fix: email validation
+- fix: missed favorite category group for accounts
+- fix: show payments sum for bank account with refEstate type for widget on the dashboard
+- fix: rename netto to betrag for refObject type person
+- tax quotas value are break down for multiple lines at UPV
+- fix: unable to change PreliminaryVatReturnDate at journal entry editing
+- feat: confirmation on refObject change if unsaved on user permissions page
+- feat: implemented user roles editing
+- fix: reset selected infoUnit and preview on Freigaben on the workflow page
+- fix: hide refObject what doesn't have assigned bank account
+- feat: persist open categories by URI parameter
+- fix: fixed filtration on the 'pay-info-unit' page
+- fix: summary on all documents page is empty
+- fix: icon displaying for 'all documents' category
+- fix: add default limit of 100 billion to input values
+- fix: change detection fixed after JE update on workflow page
+- fix: no VAT quota applied on zero values
+- refactor: refObject name pipes and adder refObject column to the 'Bankbewegungen' widget
+- feat: selected infoUnit displayed at query params on workflow page
+- fix: user rights cloning on user creation
+- fix: new value not emitted without selectedId property on refObject select
+- fix: non selection of partner prevent infoUnit save on workflow page
+- refactor: user store (actions, selectors, effects)
+- feat: added checking for existing cost center name
+
 ## v0.9.3
 
 - Fixed resubmission date formatting after date libraries migration
