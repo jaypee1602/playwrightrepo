@@ -3,29 +3,41 @@
     <div class="column-body has-table">
       <div class="column-head flex-h-center">
         <h4 translate>views.payment.paymentAccountsList</h4>
-        <button mat-raised-button color="primary" class="button-ml" (click)="openDialog()" [disabled]="isLoadingBankData">
+        <button mat-raised-button
+                color="primary"
+                class="button-ml"
+                (click)="saveBankAccounts()"
+                [disabled]="(isLoading$ | async) || !paymentsForSave?.length">
+          <span translate>actions.save</span>
+        </button>
+        <button mat-raised-button
+                color="primary"
+                class="button-ml"
+                (click)="openDialog()"
+                [disabled]="isLoadingBankData">
           <span translate>views.payment.importBank</span>
         </button>
       </div>
       <div class="column-body has-table">
         <div *ngFor="let group of groupedBookingAccounts">
           <h5 class="table-heading">{{group?.bankName}}</h5>
-          <do-payment-grid
-            class="table-component"
-            *ngIf="!(isLoading$ | async) && payments.length"
-            [payments]="group?.payments"
-            [isEditable]="true"
-            [isType]="true"
-            (editPayment)="onEditPayment($event)">
-          </do-payment-grid>
-          <div class="table-btns">
-            <button
-              *ngIf="isUserRefObjectAdmin$ | async"
-              [disabled]="(isLoading$ | async) || (isLoadingRefreshConnection$ | async)"
-              mat-raised-button (click)="refreshBankConnection(group?.bankConnectionId)" color="primary">
-              <span translate>actions.refresh</span>
-            </button>
-          </div>
+          <ng-container *ngIf="!(isLoading$ | async) && payments.length">
+            <do-payment-grid
+              class="table-component"
+              [payments]="group?.payments"
+              [isEditable]="true"
+              [isType]="true"
+              (paymentChange)="onPaymentChange($event)">
+            </do-payment-grid>
+            <div class="table-btns">
+              <button
+                *ngIf="isUserRefObjectAdmin$ | async"
+                [disabled]="(isLoading$ | async) || (isLoadingRefreshConnection$ | async)"
+                mat-raised-button (click)="refreshBankConnection(group?.bankConnectionId)" color="primary">
+                <span translate>actions.refresh</span>
+              </button>
+            </div>
+          </ng-container>
         </div>
         <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
         <div *ngIf="!(isLoading$ | async) && !payments.length">

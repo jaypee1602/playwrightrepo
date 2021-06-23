@@ -362,6 +362,8 @@ export const en = {
         'Any changes will be applied to all selected infoUnits. Existing data will be overridden. Do you want to continue?',
       confirmUnsavedInfoUnitChange:
         'You have unsaved changes in active infoUnit. Do you want to continue and discard changes?',
+      confirmUnsavedPaymentAccountsChange:
+        'You have unsaved changes. Do you want to continue and discard changes?',
       confirmUnsavedUserPermissionsChange:
         'You have unsaved changes in users permissions. Do you want to continue and discard changes?',
       confirmRefObjectChange:
