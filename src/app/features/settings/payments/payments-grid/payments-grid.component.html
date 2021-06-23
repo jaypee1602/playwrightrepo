@@ -1,6 +1,6 @@
 <div [formGroup]="tableForm">
   <table mat-table formArrayName="payments" [dataSource]="dataSource" matSort [ngClass]="{'table-row-pointer': _isSelection}"
-         class="columns-padding">
+         class="columns-padding" aria-label="Payment accounts list">
 
     <!-- Checkbox Column -->
     <ng-container matColumnDef="select" *ngIf="_isSelection">
