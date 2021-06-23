@@ -480,6 +480,14 @@ export class ApiService {
       .pipe(map((data: any) => data.bankAccount));
   }
 
+  updateBatchPaymentAccounts(payments) {
+    const payments$ = payments.map((payment) => {
+      const { id, aliasName, refObjectId } = payment;
+      return this.updatePaymentAccount(id, aliasName, refObjectId);
+    });
+    return zip(...payments$);
+  }
+
   getPaymentAccountsOfRefObject(refObjectId) {
     const params = new HttpParams().append('refObjectId', refObjectId);
     return this.http
