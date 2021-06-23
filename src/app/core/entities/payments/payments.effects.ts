@@ -36,5 +36,19 @@ export class PaymentsEffects {
     ),
   );
 
+  batchPaymentsUpdate$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(PaymentsActions.BatchPaymentsUpdate),
+      switchMap(({ payments }) =>
+        this.apiService.updateBatchPaymentAccounts(payments).pipe(
+          map((updatedPayments) => {
+            return PaymentsActions.BatchPaymentsUpdateSuccess({ payments: updatedPayments });
+          }),
+          catchError((error) => of(PaymentsActions.BatchPaymentsUpdateFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
   constructor(private actions$: Actions, private apiService: ApiService) {}
 }

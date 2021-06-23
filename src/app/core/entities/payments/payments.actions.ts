@@ -1,4 +1,5 @@
 import { createAction, props } from '@ngrx/store';
+import { PaymentAccount } from '@app/core/models';
 
 export const PaymentsLoad = createAction('[Payments API] Load Payments');
 
@@ -27,6 +28,21 @@ export const UpdatePaymentFail = createAction(
   props<{ error: any }>(),
 );
 
+export const BatchPaymentsUpdate = createAction(
+  '[Payments API] Batch Payment Accounts Update',
+  props<{ payments: Partial<PaymentAccount>[] }>(),
+);
+
+export const BatchPaymentsUpdateSuccess = createAction(
+  '[Payments API] Batch Payment Accounts Update Success',
+  props<{ payments: PaymentAccount[] }>(),
+);
+
+export const BatchPaymentsUpdateFail = createAction(
+  '[Payments API] Batch Payment Accounts Update Fail',
+  props<{ error: any }>(),
+);
+
 export const PaymentsActions = {
   PaymentsLoad,
   PaymentsLoadSuccess,
@@ -34,4 +50,7 @@ export const PaymentsActions = {
   UpdatePayment,
   UpdatePaymentSuccess,
   UpdatePaymentFail,
+  BatchPaymentsUpdate,
+  BatchPaymentsUpdateSuccess,
+  BatchPaymentsUpdateFail,
 };

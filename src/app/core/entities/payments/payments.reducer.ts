@@ -12,11 +12,14 @@ export const initialState: PaymentsState = adapter.getInitialState({
 
 const reducer = createReducer(
   initialState,
-  on(PaymentsActions.PaymentsLoad, (state) => ({ ...state, isLoading: true })),
-  on(PaymentsActions.PaymentsLoadSuccess, (state, { payments }) =>
+  on(PaymentsActions.PaymentsLoad, PaymentsActions.BatchPaymentsUpdate, (state) => ({
+    ...state,
+    isLoading: true,
+  })),
+  on(PaymentsActions.PaymentsLoadSuccess, PaymentsActions.BatchPaymentsUpdateSuccess, (state, { payments }) =>
     adapter.upsertMany(payments, { ...state, isLoading: false }),
   ),
-  on(PaymentsActions.PaymentsLoadFail, (state) => ({
+  on(PaymentsActions.PaymentsLoadFail, PaymentsActions.BatchPaymentsUpdateFail, (state) => ({
     ...state,
     isLoading: false,
   })),
