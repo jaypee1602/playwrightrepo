@@ -1,4 +1,5 @@
-<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows [ngClass]="{'table-row-pointer': _isSelection}">
+<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows [ngClass]="{'table-row-pointer': _isSelection}"
+       aria-label="Transactions list">
 
   <!-- Checkbox Column -->
   <ng-container matColumnDef="select" *ngIf="_isSelection">
@@ -52,20 +53,6 @@
       <span translate>journalEntry.amount</span>
     </th>
     <td mat-cell *matCellDef="let element"> {{element?.amount | currency: element?.account?.currency || 'EUR'}}  </td>
-  </ng-container>
-
-  <!-- Assign Column -->
-  <ng-container matColumnDef="assign">
-    <th mat-header-cell *matHeaderCellDef>
-      <span translate>actions.assign</span>
-    </th>
-    <td mat-cell *matCellDef="let element">
-      <mat-form-field floatLabel="never" (click)="$event.stopPropagation()">
-        <mat-select placeholder="Assign">
-          <mat-option *ngFor="let assign of assignList" [value]="assign.id">{{assign.name}}</mat-option>
-        </mat-select>
-      </mat-form-field>
-    </td>
   </ng-container>
 
   <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>

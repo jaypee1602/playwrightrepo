@@ -20,7 +20,7 @@ declare interface TransactionAugmented extends Transaction {
 export class TransactionsGridComponent {
   dataSource: any;
 
-  displayedColumns = ['name', 'purpose', 'bankAccountName', 'valueDate', 'amount', 'assign'];
+  displayedColumns = ['name', 'purpose', 'bankAccountName', 'valueDate', 'amount'];
 
   selection = new SelectionModel<any>(true, []);
 
@@ -39,29 +39,6 @@ export class TransactionsGridComponent {
   _refIdFromInfoUnits: number;
 
   selectedRefObjectId: number;
-
-  assignList = [
-    {
-      name: 'Geldtransfer',
-      id: 1,
-    },
-    {
-      name: 'Kreditzahlung',
-      id: 2,
-    },
-    {
-      name: 'Bankgebühren',
-      id: 3,
-    },
-    {
-      name: 'Privat',
-      id: 4,
-    },
-    {
-      name: 'Eigenbeleg buchen',
-      id: 5,
-    },
-  ];
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
 
