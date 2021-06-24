@@ -6,6 +6,7 @@
         <button mat-raised-button
                 color="primary"
                 class="button-ml"
+                *ngIf="payments.length"
                 (click)="saveBankAccounts()"
                 [disabled]="(isLoading$ | async) || !paymentsForSave?.length">
           <span translate>actions.save</span>
