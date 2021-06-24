@@ -1,4 +1,5 @@
-<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows class="columns-padding">
+<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows class="columns-padding"
+       aria-label="Information units list">
 
   <!-- Checkbox Column -->
   <ng-container matColumnDef="select" *ngIf="_isSelection">

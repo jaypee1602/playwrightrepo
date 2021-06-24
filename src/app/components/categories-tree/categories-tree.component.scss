@@ -1,6 +1,6 @@
 :host {
   .tree-wrapper:not(.compact) {
-    ::ng-deep tree {
+    ::ng-deep .tree-container {
       tree-internal {
         width: 100%;
         li {
@@ -61,7 +61,7 @@
     background-color: white;
     width: 100%;
 
-    ::ng-deep tree {
+    ::ng-deep .tree-container {
       tree-internal {
         width: 100%;
         li {

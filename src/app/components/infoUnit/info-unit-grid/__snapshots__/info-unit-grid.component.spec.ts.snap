@@ -28,6 +28,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   utilsService={[Function UtilsService]}
 >
   <table
+    aria-label="Information units list"
     class="columns-padding mat-table mat-sort"
     mat-table=""
     matsort=""

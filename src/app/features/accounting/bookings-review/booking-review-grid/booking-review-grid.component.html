@@ -2,7 +2,8 @@
   <h5 class="table-heading">{{headingDate}}</h5>
 
   <div class="table-component">
-    <table mat-table [dataSource]="dataSource" multiTemplateDataRows class="journal-entries-table columns-padding-md">
+    <table mat-table [dataSource]="dataSource" multiTemplateDataRows class="journal-entries-table columns-padding-md"
+           aria-label="Bookings list">
 
       <!-- Id Column -->
       <ng-container matColumnDef="id">
