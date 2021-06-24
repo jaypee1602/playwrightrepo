@@ -180,10 +180,10 @@ export class RefObjectsComponent implements OnInit {
   }
 
   setRefObjects(refObjects) {
+    this.refObjectsFormArray.controls = [];
     if (!(refObjects && refObjects.length)) {
       return;
     }
-    this.refObjectsFormArray.controls = [];
     this.formGroup.markAsPristine();
     refObjects.forEach((item, index) => {
       this.refObjectsFormArray.push(this.refObjectFormItem);
