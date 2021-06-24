@@ -1,3 +1,5 @@
+@import '../../../scss/variables.scss';
+
 :host {
   ::ng-deep {
     .mat-radio-label-content {
@@ -13,13 +15,14 @@
       background-color: #fafafa;
     }
     .tag-input .ng2-tag-input--focused {
-      border-bottom: 2px solid #3f51b5 !important;
+      border-bottom: 2px solid $primary-color !important;
     }
-    .tag-input div tag:focus {
-      background-color: #3f51b5 !important;
+    // used ng-trigger class for styling, because 'tag' is unknown selector
+    .tag-input div > div > .ng-trigger:focus {
+      background-color: $primary-color !important;
     }
-    .tag-input div tag:active {
-      background-color: #3f51b5 !important;
+    .tag-input div > div > .ng-trigger:active {
+      background-color: $primary-color !important;
     }
   }
 }
