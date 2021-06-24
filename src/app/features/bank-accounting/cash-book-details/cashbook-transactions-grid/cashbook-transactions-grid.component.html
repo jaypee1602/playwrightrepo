@@ -2,7 +2,7 @@
 
   <!-- Amount Column -->
   <ng-container matColumnDef="amount">
-    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+    <th mat-header-cell id="amount" *matHeaderCellDef mat-sort-header>
       <span translate>journalEntry.amount</span>
     </th>
     <td mat-cell *matCellDef="let element"> {{element?.amount | currency: currency}} </td>
@@ -10,7 +10,7 @@
 
   <!-- Date Column -->
   <ng-container matColumnDef="valueDate">
-    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+    <th mat-header-cell id="valueDate" *matHeaderCellDef mat-sort-header>
       <span translate>labels.date</span>
     </th>
     <td mat-cell *matCellDef="let element"> {{element?.valueDate | date}} </td>
@@ -18,7 +18,7 @@
 
   <!-- Booking Text Column -->
   <ng-container matColumnDef="bookingText">
-    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+    <th mat-header-cell id="bookingText" *matHeaderCellDef mat-sort-header>
       <span translate>journalEntry.bookingText</span>
     </th>
     <td mat-cell *matCellDef="let element" class="text-column-width"> {{element?.bookingText}} </td>
@@ -26,7 +26,7 @@
 
   <!-- Cancel Column -->
   <ng-container matColumnDef="cancelColumn" *ngIf="_isCanceling">
-    <th mat-header-cell *matHeaderCellDef>
+    <th mat-header-cell id="cancelColumn" *matHeaderCellDef>
       <span translate>actions.cancellation</span>
     </th>
     <td mat-cell *matCellDef="let transaction">
