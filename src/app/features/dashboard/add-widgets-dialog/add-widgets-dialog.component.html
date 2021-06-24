@@ -6,7 +6,7 @@
     <li *ngFor="let widget of localWidgets">
       <mat-checkbox [(ngModel)]="widget.selected">
         <div><strong>{{widget.name}}</strong></div>
-        <i class="desc">{{widget.description}}</i>
+        <em class="desc">{{widget.description}}</em>
         <div class="image-wrap">
           <img src="assets/images/widgets/{{widget.type}}.png" alt="Preview">
         </div>

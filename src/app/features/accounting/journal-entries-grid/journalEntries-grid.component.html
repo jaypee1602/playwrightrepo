@@ -3,7 +3,7 @@
 
   <!-- Id Column -->
   <ng-container matColumnDef="id">
-    <th mat-header-cell *matHeaderCellDef>
+    <th mat-header-cell id="journalEntryId" *matHeaderCellDef>
       <span translate>journalEntry.journalEntryId</span>
     </th>
     <td mat-cell *matCellDef="let position"> {{position?.id}} </td>
@@ -11,7 +11,7 @@
 
   <!-- Debit Column -->
   <ng-container matColumnDef="debit">
-    <th mat-header-cell *matHeaderCellDef>
+    <th mat-header-cell id="debit" *matHeaderCellDef>
       <span translate>journalEntry.debt</span>
     </th>
     <td mat-cell *matCellDef="let entry">
@@ -25,7 +25,7 @@
 
   <!-- Credit Column -->
   <ng-container matColumnDef="credit">
-    <th mat-header-cell *matHeaderCellDef>
+    <th mat-header-cell id="credit" *matHeaderCellDef>
       <span translate>journalEntry.credit</span>
     </th>
     <td mat-cell *matCellDef="let entry">
@@ -39,7 +39,7 @@
 
   <!-- Booking Date Column -->
   <ng-container matColumnDef="bookingDate">
-    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+    <th mat-header-cell id="bookingDate" *matHeaderCellDef mat-sort-header>
       <span translate>journalEntry.bookingDate</span>
     </th>
     <td mat-cell *matCellDef="let journalEntry">
@@ -49,7 +49,7 @@
 
   <!-- Document Date Column -->
   <ng-container matColumnDef="documentDate">
-    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+    <th mat-header-cell id="documentDate" *matHeaderCellDef mat-sort-header>
       <span translate>journalEntry.documentDate</span>
     </th>
     <td mat-cell *matCellDef="let journalEntry">
@@ -59,7 +59,7 @@
 
   <!-- Start Date Column -->
   <ng-container matColumnDef="serviceDateStart">
-    <th mat-header-cell *matHeaderCellDef>
+    <th mat-header-cell id="serviceDateStart" *matHeaderCellDef>
       <span translate>journalEntry.serviceDateStart</span>
     </th>
     <td mat-cell *matCellDef="let journalEntry"> {{journalEntry?.serviceDateStart | date}} </td>
@@ -67,7 +67,7 @@
 
   <!-- End Date Column -->
   <ng-container matColumnDef="serviceDateEnd">
-    <th mat-header-cell *matHeaderCellDef>
+    <th mat-header-cell id="serviceDateEnd" *matHeaderCellDef>
       <span translate>journalEntry.serviceDateEnd</span>
     </th>
     <td mat-cell *matCellDef="let journalEntry"> {{journalEntry?.serviceDateEnd | date}} </td>
@@ -75,7 +75,7 @@
 
   <!-- Creator Column -->
   <ng-container matColumnDef="creatorName">
-    <th mat-header-cell *matHeaderCellDef>
+    <th mat-header-cell id="creatorName" *matHeaderCellDef>
       <span translate>journalEntry.createdBy</span>
     </th>
     <td mat-cell *matCellDef="let journalEntry"> {{creatorNames[journalEntry?.createdBy]}} </td>
@@ -83,7 +83,7 @@
 
   <!-- UStVA Column -->
   <ng-container matColumnDef="preliminaryVatReturnDate">
-    <th mat-header-cell *matHeaderCellDef>
+    <th mat-header-cell id="preliminaryVatReturnDate" *matHeaderCellDef>
       <span translate>journalEntry.preliminaryVatReturnDate</span>
     </th>
     <td mat-cell *matCellDef="let journalEntry">
@@ -93,7 +93,7 @@
 
   <!-- Status Column -->
   <ng-container matColumnDef="status">
-    <th mat-header-cell *matHeaderCellDef>
+    <th mat-header-cell id="status" *matHeaderCellDef>
       <div class="filter-head">
         <div class="sort-text">
           <span translate>journalEntry.status</span>
@@ -122,7 +122,7 @@
 
   <!-- Edit Column -->
   <ng-container matColumnDef="editColumn">
-    <th mat-header-cell *matHeaderCellDef></th>
+    <th mat-header-cell id="editColumn" *matHeaderCellDef></th>
     <td mat-cell *matCellDef="let journalEntry">
       <button mat-icon-button (click)="editEntry(journalEntry)"
               *ngIf="journalEntry.sourceType === journalEntrySourceType.MANUAL_BOOKING"
@@ -137,7 +137,7 @@
 
   <!-- Delete Column -->
   <ng-container matColumnDef="deleteColumn">
-    <th mat-header-cell *matHeaderCellDef></th>
+    <th mat-header-cell id="deleteColumn" *matHeaderCellDef></th>
     <td mat-cell *matCellDef="let journalEntry">
       <button mat-icon-button (click)="deleteEntry(journalEntry)"
               *ngIf="journalEntry.sourceType === journalEntrySourceType.MANUAL_BOOKING"
