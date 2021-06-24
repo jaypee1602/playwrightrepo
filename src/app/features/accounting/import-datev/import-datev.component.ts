@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatDialog } from '@angular/material/dialog';
 import { Store } from '@ngrx/store';
@@ -27,7 +27,7 @@ import { MappingNameDialogComponent } from './mapping-name-dialog/mapping-name-d
   templateUrl: './import-datev.component.html',
   styleUrls: ['./import-datev.component.scss'],
 })
-export class ImportDatevComponent implements OnInit {
+export class ImportDatevComponent {
   selectedRefObjectId: number;
 
   selectedMapping: ImportMapping;
@@ -61,7 +61,7 @@ export class ImportDatevComponent implements OnInit {
 
   importData: ImportData;
 
-  initFormWithMapping$ = new BehaviorSubject<any>({});
+  initFormWithMapping$ = new BehaviorSubject<any>({}); // check if we need BehaviorSubject
 
   constructor(
     private dialog: MatDialog,
@@ -72,13 +72,6 @@ export class ImportDatevComponent implements OnInit {
     this.tablesForm = this.fb.group({
       accounts: this.fb.array([]),
       costCenters: this.fb.array([]),
-    });
-  }
-
-  ngOnInit() {
-    this.process(); // remove this later
-    this.tablesForm.valueChanges.subscribe((values) => {
-      console.log('valueChanges', values);
     });
   }
 
@@ -264,6 +257,4 @@ export class ImportDatevComponent implements OnInit {
         this.costCenters = [...costCenters];
       });
   }
-
-  onSelectCostCenter(costCenter) {}
 }

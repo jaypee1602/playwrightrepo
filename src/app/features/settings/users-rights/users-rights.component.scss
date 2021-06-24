@@ -15,10 +15,10 @@
     .tag-input .ng2-tag-input--focused {
       border-bottom: 2px solid #3f51b5 !important;
     }
-    .tag-input tag:focus {
+    .tag-input div tag:focus {
       background-color: #3f51b5 !important;
     }
-    .tag-input tag:active {
+    .tag-input div tag:active {
       background-color: #3f51b5 !important;
     }
   }
