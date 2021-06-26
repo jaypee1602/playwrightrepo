@@ -26,11 +26,15 @@ const reducer = createReducer(
     ...state,
     isRightsLoading: true,
   })),
-  on(UsersActions.BatchUsersRightsLoadSuccess, (state, { rightsForUsers }) => ({
-    ...state,
-    usersRights: rightsForUsers,
-    isRightsLoading: false,
-  })),
+  on(
+    UsersActions.BatchUsersRightsLoadSuccess,
+    UsersActions.BatchUsersRightsUpdateSuccess,
+    (state, { rightsForUsers }) => ({
+      ...state,
+      usersRights: rightsForUsers,
+      isRightsLoading: false,
+    }),
+  ),
   on(UsersActions.BatchUsersRightsLoadFail, (state) => ({
     ...state,
     isRightsLoading: false,
@@ -39,11 +43,6 @@ const reducer = createReducer(
   on(UsersActions.BatchUsersRightsUpdate, (state) => ({
     ...state,
     isRightsLoading: true,
-  })),
-  on(UsersActions.BatchUsersRightsUpdateSuccess, (state, { rightsForUsers }) => ({
-    ...state,
-    usersRights: rightsForUsers,
-    isRightsLoading: false,
   })),
   on(UsersActions.BatchUsersRightsUpdateFail, (state) => ({
     ...state,

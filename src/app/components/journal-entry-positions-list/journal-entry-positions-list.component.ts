@@ -6,7 +6,6 @@ import isEqual from 'lodash/isEqual';
 @Component({
   selector: 'do-journal-entry-positions-list',
   templateUrl: './journal-entry-positions-list.component.html',
-  styleUrls: ['./journal-entry-positions-list.component.scss'],
 })
 export class JournalEntryPositionsListComponent {
   dataSource: MatTableDataSource<Position>;
