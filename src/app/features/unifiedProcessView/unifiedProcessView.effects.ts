@@ -43,7 +43,7 @@ export class UnifiedProcessViewEffects {
 
   deleteInformationUnitSuccess$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(EntityActions.InfoUnitsActions.InfoUnitDelete), // TODO check if selected infoUnit is deleted
+      ofType(EntityActions.InfoUnitsActions.InfoUnitDelete),
       map(() => actions.selectNextInformationUnit({ order: 1 })),
     ),
   );

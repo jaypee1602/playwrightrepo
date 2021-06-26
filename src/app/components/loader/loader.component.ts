@@ -12,7 +12,7 @@ export class LoaderComponent {
 
   @Input() set selectors(selectorsArray) {
     if (selectorsArray) {
-      combineLatest(selectorsArray)
+      combineLatest([...selectorsArray])
         .pipe(untilDestroyed(this))
         .subscribe((args) => {
           this.isLoading = args.some((item) => !!item);

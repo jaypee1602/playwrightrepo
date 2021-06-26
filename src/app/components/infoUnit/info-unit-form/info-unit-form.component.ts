@@ -452,7 +452,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   getCurrentFormStatus(): number {
-    let status = 50;
+    let status;
     const partner = this.getPartner();
     const { id, company } = partner.value;
 
