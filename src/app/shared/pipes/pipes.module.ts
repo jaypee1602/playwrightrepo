@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { SafePipe } from '@app/shared/pipes/safe.pipe';
 import { CustomCurrencyPipe } from './custom-currency.pipe';
 import { CategoryNamePipe } from './category-name.pipe';
 import { RefObjectNamePipe } from './ref-object-name.pipe';
@@ -28,6 +29,7 @@ import { RefObjectNameByBankAccountIdPipe } from './ref-object-name-by-bank-acco
     AccountNumberPipe,
     PaymentAccountNamePipe,
     RefObjectNameByBankAccountIdPipe,
+    SafePipe,
   ],
   exports: [
     CustomCurrencyPipe,
@@ -43,6 +45,7 @@ import { RefObjectNameByBankAccountIdPipe } from './ref-object-name-by-bank-acco
     AccountNumberPipe,
     PaymentAccountNamePipe,
     RefObjectNameByBankAccountIdPipe,
+    SafePipe,
   ],
 })
 export class PipesModule {}
