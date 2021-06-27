@@ -19,9 +19,4 @@ describe('FilePreviewComponent', () => {
   it('should create', () => {
     expect(spectator.component).toBeTruthy();
   });
-
-  it('should match snapshot with url param', () => {
-    spectator.setInput('url', 'testUrl.com');
-    expect(spectator.fixture).toMatchSnapshot();
-  });
 });
