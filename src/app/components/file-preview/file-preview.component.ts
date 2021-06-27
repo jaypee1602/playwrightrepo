@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { SafeResourceUrl } from '@angular/platform-browser';
 
 @Component({
   selector: 'do-file-preview',
@@ -7,12 +7,5 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
   styleUrls: ['./file-preview.component.scss'],
 })
 export class FilePreviewComponent {
-  cleanUrl: SafeResourceUrl;
-
-  @Input()
-  set url(url: string) {
-    this.cleanUrl = url ? this.sanitizer.bypassSecurityTrustResourceUrl(url) : null;
-  }
-
-  constructor(private sanitizer: DomSanitizer) {}
+  @Input() url: SafeResourceUrl;
 }

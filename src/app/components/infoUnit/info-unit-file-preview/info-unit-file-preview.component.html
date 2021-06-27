@@ -12,6 +12,4 @@
   </div>
 </div>
 
-<do-file-preview
-  [url]="previewFileUrl"
-></do-file-preview>
+<do-file-preview [url]="previewFileUrl | safe: 'resourceUrl'"></do-file-preview>
