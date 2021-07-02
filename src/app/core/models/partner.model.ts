@@ -1,8 +1,12 @@
-export interface Partner {
+import { components } from './openapi';
+
+type PartnerDTO = components['schemas']['PartnerDTO'];
+
+export interface Partner extends PartnerDTO {
   id?: number;
-  type?: PartnerType.creditor | PartnerType.debtor;
+  type: PartnerType.creditor | PartnerType.debtor;
   name?: string;
-  company?: string;
+  company: string;
   email?: string;
   phone1?: string;
   phone2?: string;
