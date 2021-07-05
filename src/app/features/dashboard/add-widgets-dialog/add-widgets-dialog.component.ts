@@ -30,11 +30,6 @@ export class AddWidgetsDialogComponent {
       name: 'Organigramm',
       selected: false,
     },
-    [WidgetName.overviewChart]: {
-      description: 'Here could be some widget description.',
-      name: 'Übersicht',
-      selected: false,
-    },
     [WidgetName.paymentAccountsSum]: {
       description: 'Here could be some widget description.',
       name: 'Payment accounts balance',
