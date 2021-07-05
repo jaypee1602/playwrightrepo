@@ -172,7 +172,6 @@ export const esp = {
       demands: 'Cuentas por cobrar',
       liabilities: 'Responsabilidades',
       organigram: 'Organigrama',
-      overview: 'Visión general',
       paymentAccountsBalance: 'Resumen de pagos',
       taskManager: 'Gerente de tareas',
       tasksPerUser: 'Tareas por usuario',
