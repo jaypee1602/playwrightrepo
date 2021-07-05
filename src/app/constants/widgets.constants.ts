@@ -20,6 +20,5 @@ export const WIDGETS_LIST = [
   { width: 1, type: WidgetName.debtorsWidget },
   { width: 1, type: WidgetName.openPositions },
   { width: 1, type: WidgetName.guv },
-  { width: 1, type: WidgetName.transactionsWidget },
   { width: 1, type: WidgetName.liquidity },
 ];
