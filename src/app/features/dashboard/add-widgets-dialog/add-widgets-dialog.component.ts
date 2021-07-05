@@ -55,11 +55,6 @@ export class AddWidgetsDialogComponent {
       name: 'GuV',
       selected: false,
     },
-    [WidgetName.transactionsWidget]: {
-      description: 'Here could be some widget description.',
-      name: 'Bankbewegungen',
-      selected: false,
-    },
     [WidgetName.liquidity]: {
       description: 'Here could be some widget description.',
       name: 'Liquidität',
