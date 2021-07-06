@@ -129,10 +129,9 @@ export class BookingReviewGridComponent {
   setDataFilter(filterValue: FilterValue) {
     if (this.dataSource && filterValue) {
       this.dataSource.filter =
-        filterValue &&
-        (filterValue[FilterNames.fromDate] ||
-          filterValue[FilterNames.toDate] ||
-          filterValue[FilterNames.refObjectId])
+        filterValue[FilterNames.fromDate] ||
+        filterValue[FilterNames.toDate] ||
+        filterValue[FilterNames.refObjectId]
           ? filterValue
           : '';
     }

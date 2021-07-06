@@ -8,7 +8,7 @@ describe('Partners Reducer', () => {
   const updatedPartner = {
     ...partner,
     name: 'name',
-  } as any;
+  };
   const { id } = partner;
   const error = new Error();
 

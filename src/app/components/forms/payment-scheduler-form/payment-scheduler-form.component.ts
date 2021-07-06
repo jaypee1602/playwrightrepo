@@ -183,16 +183,13 @@ export class PaymentSchedulerFormComponent implements OnInit {
     this.validate();
   }
 
-  // TODO: check if it's needed
-  onDeleteJournalEntry(e) {}
-
   validate() {
     this.isValid = false;
 
     // checking that end conditions are met
     if (this.endDateMode) {
       if (!this.endDate) return;
-    } else if (!(this.occurrences > 0)) return;
+    } else if (this.occurrences <= 0) return;
 
     if (!this.schedule || !this.schedule.length) {
       return;

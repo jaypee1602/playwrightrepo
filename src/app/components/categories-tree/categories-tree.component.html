@@ -1,11 +1,11 @@
 <div class="tree-wrapper" [ngClass]="{compact: compact}" >
   <div class="tree-wrapper-scroller">
     <tree
+      class="tree-container"
       [tree]="tree"
       [settings]="globalSettings"
       (nodeExpanded)="handleExpansion($event, true)"
-      (nodeCollapsed)="handleExpansion($event, false)"
-    >
+      (nodeCollapsed)="handleExpansion($event, false)">
     </tree>
   </div>
 </div>

@@ -4,10 +4,11 @@
     [dataSource]="dataSource"
     matSort
     multiTemplateDataRows
+    aria-label="Documents list"
   >
     <!-- Status Column -->
     <ng-container matColumnDef="status">
-      <th mat-header-cell *matHeaderCellDef>
+      <th mat-header-cell id="status" *matHeaderCellDef>
         <div class="filter-head">
           <div mat-sort-header class="sort-text">
             <span translate>journalEntry.status</span>
@@ -49,7 +50,7 @@
 
     <!-- Preview Column -->
     <ng-container matColumnDef="previewColumn">
-      <th mat-header-cell *matHeaderCellDef>
+      <th mat-header-cell id="previewColumn" *matHeaderCellDef>
         <span translate>actions.preview</span>
       </th>
       <td mat-cell *matCellDef="let infoUnit">
@@ -61,7 +62,7 @@
 
     <!-- Created Column -->
     <ng-container matColumnDef="created">
-      <th mat-header-cell *matHeaderCellDef>
+      <th mat-header-cell id="created" *matHeaderCellDef>
         <div class="filter-head">
           <div mat-sort-header class="sort-text">
             <span translate>labels.date</span>
@@ -133,7 +134,7 @@
 
     <!-- Partner Column -->
     <ng-container matColumnDef="partnerId">
-      <th mat-header-cell *matHeaderCellDef>
+      <th mat-header-cell id="partnerId" *matHeaderCellDef>
         <div class="filter-head">
           <div mat-sort-header class="sort-text">
             <span translate>views.partner.company</span>
@@ -170,7 +171,7 @@
 
     <!-- Category Column -->
     <ng-container matColumnDef="category">
-      <th mat-header-cell *matHeaderCellDef>
+      <th mat-header-cell id="category" *matHeaderCellDef>
         <div class="filter-head">
           <div mat-sort-header class="sort-text">
             <span translate>basicEntities.category</span>
@@ -206,7 +207,7 @@
 
     <!-- RefObject Column -->
     <ng-container matColumnDef="refObjectId">
-      <th mat-header-cell *matHeaderCellDef>
+      <th mat-header-cell id="refObjectId" *matHeaderCellDef>
         <div class="filter-head">
           <div mat-sort-header class="sort-text">
             <span translate>basicEntities.referenceObject</span>
@@ -244,7 +245,7 @@
 
     <!-- Users Column -->
     <ng-container matColumnDef="userIds">
-      <th mat-header-cell *matHeaderCellDef>
+      <th mat-header-cell id="userIds" *matHeaderCellDef>
         <div class="filter-head">
           <div mat-sort-header class="sort-text">
             <span translate>basicEntities.users</span>
@@ -279,7 +280,7 @@
 
     <!-- Info Column -->
     <ng-container matColumnDef="infoColumn">
-      <th mat-header-cell *matHeaderCellDef>
+      <th mat-header-cell id="infoColumn" *matHeaderCellDef>
         <span translate>actions.info</span>
       </th>
       <td mat-cell *matCellDef="let infoUnit">
@@ -291,7 +292,7 @@
 
     <!-- Edit Column -->
     <ng-container matColumnDef="editColumn">
-      <th mat-header-cell *matHeaderCellDef>
+      <th mat-header-cell id="editColumn" *matHeaderCellDef>
         <span translate>actions.edit</span>
       </th>
       <td mat-cell *matCellDef="let infoUnit">

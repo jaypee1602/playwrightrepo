@@ -8,7 +8,6 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 @Component({
   selector: 'do-date-types',
   templateUrl: './date-types.component.html',
-  styleUrls: ['./date-types.component.scss'],
 })
 export class DateTypesComponent {
   dateForm = new FormGroup({

@@ -112,10 +112,9 @@ export class JournalEntriesGridComponent {
   setDataFilter(filterValue: FilterValue) {
     if (this.dataSource && filterValue) {
       this.dataSource.filter =
-        filterValue &&
-        (filterValue[FilterNames.fromDate] ||
-          filterValue[FilterNames.toDate] ||
-          filterValue[FilterNames.statusId])
+        filterValue[FilterNames.fromDate] ||
+        filterValue[FilterNames.toDate] ||
+        filterValue[FilterNames.statusId]
           ? filterValue
           : '';
     }

@@ -1,8 +1,8 @@
-<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows>
+<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows aria-label="Transactions list">
 
   <!-- Name Column -->
   <ng-container matColumnDef="name">
-    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+    <th mat-header-cell id="name" *matHeaderCellDef mat-sort-header>
       <span translate>views.dashBoard.paymentPartner</span>
     </th>
     <td mat-cell *matCellDef="let element"> {{element?.counterpart?.name}} </td>
@@ -10,7 +10,7 @@
 
   <!-- purpose Column -->
   <ng-container matColumnDef="purpose">
-    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+    <th mat-header-cell id="purpose" *matHeaderCellDef mat-sort-header>
       <span translate>views.dashBoard.purpose</span>
     </th>
     <td mat-cell *matCellDef="let element"> {{element?.purpose}} </td>
@@ -18,7 +18,7 @@
 
   <!-- amount Column -->
   <ng-container matColumnDef="amount">
-    <th mat-header-cell *matHeaderCellDef mat-sort-header nowrap>
+    <th mat-header-cell id="amount" *matHeaderCellDef mat-sort-header class="no-wrap">
       <span translate>journalEntry.amount</span>
     </th>
     <td mat-cell *matCellDef="let element"> {{element?.amount}} </td>
@@ -26,7 +26,7 @@
 
   <!-- refObject Column -->
   <ng-container matColumnDef="refObject">
-    <th mat-header-cell *matHeaderCellDef mat-sort-header>
+    <th mat-header-cell id="refObject" *matHeaderCellDef mat-sort-header>
       <span translate>basicEntities.refObject</span>
     </th>
     <td mat-cell *matCellDef="let element"> {{element?.accountId | refObjectNameByBankAccountId | async}} </td>

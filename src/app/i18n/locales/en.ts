@@ -172,7 +172,6 @@ export const en = {
       demands: 'Receivables',
       liabilities: 'Liabilities',
       organigram: 'Organisation of Units Chart',
-      overview: 'Overview',
       paymentAccountsBalance: 'Bank account overview',
       taskManager: 'Task Manager',
       tasksPerUser: 'Tasks per user',

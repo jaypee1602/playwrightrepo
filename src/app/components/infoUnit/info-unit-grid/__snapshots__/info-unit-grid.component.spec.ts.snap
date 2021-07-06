@@ -28,6 +28,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   utilsService={[Function UtilsService]}
 >
   <table
+    aria-label="Information units list"
     class="columns-padding mat-table mat-sort"
     mat-table=""
     matsort=""
@@ -47,6 +48,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         
         <th
           class="mat-header-cell cdk-column-status mat-column-status ng-tns-c11-0 ng-star-inserted mat-table-sticky mat-table-sticky-border-elem-top"
+          id="status"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; z-index: 100;"
@@ -243,6 +245,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         </th>
         <th
           class="mat-header-cell cdk-column-previewColumn mat-column-previewColumn ng-tns-c11-0 ng-star-inserted mat-table-sticky mat-table-sticky-border-elem-top"
+          id="previewColumn"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; z-index: 100;"
@@ -258,6 +261,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         <th
           aria-sort="none"
           class="mat-header-cell mat-sort-header ng-tns-c14-2 cdk-column-created mat-column-created ng-tns-c11-0 ng-star-inserted mat-table-sticky mat-table-sticky-border-elem-top"
+          id="created"
           mat-header-cell=""
           mat-sort-header=""
           ng-reflect-id=""
@@ -309,6 +313,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         </th>
         <th
           class="mat-header-cell cdk-column-partnerId mat-column-partnerId ng-tns-c11-0 ng-star-inserted mat-table-sticky mat-table-sticky-border-elem-top"
+          id="partnerId"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; z-index: 100;"
@@ -569,6 +574,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         </th>
         <th
           class="mat-header-cell cdk-column-category mat-column-category ng-tns-c11-0 ng-star-inserted mat-table-sticky mat-table-sticky-border-elem-top"
+          id="category"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; z-index: 100;"
@@ -804,6 +810,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         </th>
         <th
           class="mat-header-cell cdk-column-refObjectId mat-column-refObjectId ng-tns-c11-0 ng-star-inserted mat-table-sticky mat-table-sticky-border-elem-top"
+          id="refObjectId"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; z-index: 100;"
@@ -1035,6 +1042,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         </th>
         <th
           class="mat-header-cell cdk-column-userIds mat-column-userIds ng-tns-c11-0 ng-star-inserted mat-table-sticky mat-table-sticky-border-elem-top"
+          id="userIds"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; z-index: 100;"

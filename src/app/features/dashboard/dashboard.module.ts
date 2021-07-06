@@ -14,7 +14,6 @@ import { SharedModule } from '@app/shared/shared.module';
 import { DashboardComponent } from './dashboard.component';
 import { OrganigramComponent } from './organigram/organigram.component';
 import { OpenPositionsComponent } from './open-positions/open-positions.component';
-import { OverviewChartComponent } from './overview-chart/overview-chart.component';
 import { GuvComponent } from './guv/guv.component';
 import { TransactionsWidgetComponent } from './transactions-widget/transactions-widget.component';
 import { TransactionsListComponent } from './transactions-widget/transactions-list/transactions-list.component';
@@ -30,7 +29,6 @@ import { PartnersWidgetComponent } from './partners-widget/partners-widget.compo
     DashboardComponent,
     OrganigramComponent,
     OpenPositionsComponent,
-    OverviewChartComponent,
     GuvComponent,
     TransactionsWidgetComponent,
     TransactionsListComponent,

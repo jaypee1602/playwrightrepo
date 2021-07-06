@@ -53,10 +53,4 @@ export class BankBalanceComponent {
   };
 
   @ViewChild(BaseChartDirective, { static: true }) chart: BaseChartDirective;
-
-  // private generateNumber(i: number) {
-  //   return Math.floor(Math.random() * (i < 2 ? 100 : 1000) + 1);
-  // }
-
-  chartHovered({ event, active }: { event: MouseEvent; active: {}[] }): void {}
 }

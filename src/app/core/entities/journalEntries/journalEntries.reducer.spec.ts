@@ -8,7 +8,7 @@ describe('JournalEntries Reducer', () => {
   const updatedJournalEntry = {
     ...journalEntry,
     status: JournalEntryStatus.REVIEWED,
-  } as any;
+  };
   const error = new Error();
 
   describe('unknown action', () => {

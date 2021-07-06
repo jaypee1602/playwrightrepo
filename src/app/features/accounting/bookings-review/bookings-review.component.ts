@@ -118,7 +118,7 @@ export class BookingsReviewComponent implements OnInit {
           (currentValue[type] && currentValue[type].slice(0, -3)) ||
           currentValue.serviceDateStart.slice(0, -3);
       } else if (type === DateTypes.preliminaryVatReturnDate) {
-        date = currentValue[type] && currentValue[type];
+        date = currentValue[type];
       } else {
         date = currentValue[type] && currentValue[type].slice(0, -3);
       }

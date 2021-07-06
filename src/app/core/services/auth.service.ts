@@ -62,8 +62,7 @@ export class AuthService {
     const token = this.oauthService.getAccessToken();
     this.tenantsService
       .setTenantData(token)
-      .then(() => this.store.dispatch(AuthActions.authSuccess({ token })))
-      .catch(() => {});
+      .then(() => this.store.dispatch(AuthActions.authSuccess({ token })));
   }
 
   checkQueryParam() {
