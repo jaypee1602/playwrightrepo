@@ -38,9 +38,14 @@ export class MyUserEffects {
   updateUserSettings$ = createEffect(() =>
     this.actions$.pipe(
       ofType(MyUserActions.MyUserSettingsUpdate),
-      switchMap(({ userSettings }) => this.apiService.setAllUserSettings(userSettings)),
-      map((userSettings: UserSettings) => MyUserActions.MyUserSettingsUpdateSuccess({ userSettings })),
-      catchError((error) => of(MyUserActions.MyUserSettingsUpdateFail({ error }))),
+      switchMap(({ userSettings }) =>
+        this.apiService.setAllUserSettings(userSettings).pipe(
+          map((newUserSettings: UserSettings) =>
+            MyUserActions.MyUserSettingsUpdateSuccess({ userSettings: newUserSettings }),
+          ),
+          catchError((error) => of(MyUserActions.MyUserSettingsUpdateFail({ error }))),
+        ),
+      ),
     ),
   );
 
