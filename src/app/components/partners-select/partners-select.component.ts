@@ -35,8 +35,8 @@ export class PartnersSelectComponent {
   }
 
   @Input() set selectedId(selectedId: string) {
+    this._selectedId = selectedId;
     setTimeout(() => {
-      this._selectedId = selectedId;
       if (selectedId) {
         this.onSelectPartner(this._selectedId);
       }
