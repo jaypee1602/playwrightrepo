@@ -74,22 +74,6 @@ describe('PartnersSelectComponent', () => {
     expect(spectator.fixture).toMatchSnapshot();
   });
 
-  it('should call selectPartner when partners', fakeAsync(() => {
-    const { component } = spectator;
-    component.onSelectPartner = jest.fn();
-    spectator.setInput('partners', [partner]);
-    spectator.tick(11);
-    expect(component.onSelectPartner).toHaveBeenCalledTimes(1);
-  }));
-
-  it('should not call selectPartner when partners=null', fakeAsync(() => {
-    const { component } = spectator;
-    component.onSelectPartner = jest.fn();
-    spectator.setInput('partners', null);
-    spectator.tick(11);
-    expect(component.onSelectPartner).not.toHaveBeenCalled();
-  }));
-
   it('should call selectPartner when selectedId', fakeAsync(() => {
     const { component } = spectator;
     component.onSelectPartner = jest.fn();

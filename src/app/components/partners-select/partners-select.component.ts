@@ -1,4 +1,12 @@
-import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  ViewChild,
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+} from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { Partner } from '@app/core/models';
@@ -10,6 +18,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   selector: 'do-partners-select',
   templateUrl: './partners-select.component.html',
   styleUrls: ['./partners-select.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PartnersSelectComponent {
   _selectedId: string;
@@ -22,15 +31,16 @@ export class PartnersSelectComponent {
     this._partners = partners;
     if (partners) {
       this._partners.sort((a, b) => a.company.localeCompare(b.company));
-      this.onSelectPartner(this._selectedId);
     }
   }
 
   @Input() set selectedId(selectedId: string) {
-    this._selectedId = selectedId;
-    if (selectedId) {
-      this.onSelectPartner(this._selectedId);
-    }
+    setTimeout(() => {
+      this._selectedId = selectedId;
+      if (selectedId) {
+        this.onSelectPartner(this._selectedId);
+      }
+    });
   }
 
   @Input() set openChanges(openChanges: Subject<any>) {
@@ -38,6 +48,7 @@ export class PartnersSelectComponent {
       openChanges.pipe(untilDestroyed(this)).subscribe((name) => {
         if (name === this.filterSelectNames.partner) {
           this.select.open();
+          this.changeDetectorRef.detectChanges();
         }
       });
     }
@@ -56,6 +67,8 @@ export class PartnersSelectComponent {
   @Output() selectPartner = new EventEmitter<Partner | Partner[]>();
 
   @ViewChild('select') select;
+
+  constructor(private changeDetectorRef: ChangeDetectorRef) {}
 
   onSelectPartner(partnerId) {
     if (partnerId) {
