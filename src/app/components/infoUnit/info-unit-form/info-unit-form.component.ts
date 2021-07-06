@@ -441,7 +441,7 @@ export class InfoUnitFormComponent implements OnInit {
   getCurrentFormStatus(): number {
     let status;
     const partner = this.getPartner();
-    const { id, company } = partner.value;
+    const { id, company } = partner.value || {};
 
     if (
       this._infoUnit.status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER &&
@@ -643,6 +643,7 @@ export class InfoUnitFormComponent implements OnInit {
       return this.preRegistrationForm.isValid;
     }
     if (status === InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
+      this.partnerFieldsContainer.validate();
       return this.preRegistrationForm.isValid && this.partnerFieldsContainer.isValid;
     }
     if (status >= InfoUnitStatus.ASCERTAINED) {
@@ -698,7 +699,7 @@ export class InfoUnitFormComponent implements OnInit {
 
   private isPartnerExist() {
     const partner = this.getPartner();
-    return !!partner.value.company;
+    return partner.value && !!partner.value.company;
   }
 
   private isJournalEntriesExist(): boolean {
