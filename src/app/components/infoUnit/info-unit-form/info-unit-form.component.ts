@@ -395,6 +395,7 @@ export class InfoUnitFormComponent implements OnInit {
 
   addNewPartner() {
     this.partnerFieldsContainer.reset();
+    this.selectedPartnerId = null;
     this.partnerPanelState = true;
   }
 

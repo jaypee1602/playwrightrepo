@@ -35,9 +35,11 @@ export class PartnersSelectComponent {
   }
 
   @Input() set selectedId(selectedId: string) {
-    this._selectedId = selectedId;
+    this._selectedId = null;
+    this.changeDetectorRef.detectChanges();
     setTimeout(() => {
       if (selectedId) {
+        this._selectedId = selectedId;
         this.onSelectPartner(this._selectedId);
       }
     });
