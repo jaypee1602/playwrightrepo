@@ -1,6 +1,5 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, AfterContentChecked } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
-import { FormBuilder, FormGroup } from '@angular/forms';
 import { takeWhile, filter } from 'rxjs/operators';
 import { PartnerService } from '@app/core/services';
 import { Partner, PartnerType } from '@app/core/models';
@@ -11,20 +10,24 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   selector: 'do-partners-select-container',
   templateUrl: './partners-select.container.html',
 })
-export class PartnersSelectContainer {
+export class PartnersSelectContainer implements AfterContentChecked {
   partners: Partner[] = [];
 
   isLoading$: Observable<boolean>;
 
-  _formGroup: FormGroup;
-
   selectedType: PartnerType;
+
+  required = false;
+
+  initialized = false;
+
+  @Input() multiple = false;
 
   @Input() selectedId: string;
 
   @Input() isEmptyValue: boolean;
 
-  @Input() multiple: boolean;
+  @Input() requiresValidation: boolean;
 
   @Input() title: string;
 
@@ -32,19 +35,7 @@ export class PartnersSelectContainer {
 
   @Output() selectPartner = new EventEmitter<Partner>();
 
-  @Input() set formGroup(formGroup: FormGroup) {
-    if (formGroup) {
-      this._formGroup = formGroup;
-    }
-  }
-
-  @Input() set disabled(isDisabled: boolean) {
-    if (isDisabled) {
-      this._formGroup.disable();
-    } else {
-      this._formGroup.enable();
-    }
-  }
+  @Input() disabled: boolean;
 
   @Input() set partnerType(type: PartnerType) {
     this.selectedType = type;
@@ -60,10 +51,21 @@ export class PartnersSelectContainer {
       });
   }
 
-  constructor(private fb: FormBuilder, private partnerService: PartnerService) {
-    this._formGroup = this.fb.group({
-      partnerId: [''],
-    });
+  validate() {
+    if (this.requiresValidation) {
+      this.required = true;
+    }
+  }
+
+  reset() {
+    this.required = false;
+  }
+
+  ngAfterContentChecked() {
+    this.initialized = true;
+  }
+
+  constructor(private partnerService: PartnerService) {
     this.isLoading$ = this.partnerService.isLoading$;
   }
 }
