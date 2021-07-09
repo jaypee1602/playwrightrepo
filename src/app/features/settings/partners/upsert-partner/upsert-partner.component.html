@@ -34,8 +34,7 @@
             [disabled]="!partnerFieldsContainer.isChanged || !partnerFieldsContainer.isValid || isNameExist">
       <span translate>actions.save</span>
     </button>
-    <button mat-raised-button
-            (click)="onResetForm()">
+    <button mat-raised-button (click)="reset()">
       <span translate>actions.cancel</span>
     </button>
   </ng-container>

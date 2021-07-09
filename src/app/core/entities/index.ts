@@ -65,6 +65,22 @@ import {
   JournalEntriesSelectors,
 } from './journalEntries';
 
+import {
+  ImportMappingsActions,
+  ImportMappingsReducer,
+  ImportMappingsState,
+  ImportMappingsEffects,
+  ImportMappingsSelectors,
+} from './importMappings';
+
+import {
+  ImportContainersActions,
+  ImportContainersReducer,
+  ImportContainersState,
+  ImportContainersEffects,
+  ImportContainersSelectors,
+} from './importContainers';
+
 export interface EntityState {
   categories: CategoriesState;
   refObjects: RefObjectsState;
@@ -76,6 +92,8 @@ export interface EntityState {
   cashBooks: CashBooksState;
   costCenters: CostCentersState;
   journalEntries: JournalEntriesState;
+  importMappings: ImportMappingsState;
+  importContainers: ImportContainersState;
 }
 
 export function EntityReducer(state: EntityState, action: Action) {
@@ -90,6 +108,8 @@ export function EntityReducer(state: EntityState, action: Action) {
     cashBooks: CashBooksReducer,
     costCenters: CostCentersReducer,
     journalEntries: JournalEntriesReducer,
+    importMappings: ImportMappingsReducer,
+    importContainers: ImportContainersReducer,
   })(state, action);
 }
 
@@ -104,6 +124,8 @@ export const EntityEffects = [
   CashBooksEffects,
   CostCentersEffects,
   JournalEntriesEffects,
+  ImportMappingsEffects,
+  ImportContainersEffects,
 ];
 
 export const EntityActions = {
@@ -117,6 +139,8 @@ export const EntityActions = {
   CashBooksActions,
   CostCentersActions,
   JournalEntriesActions,
+  ImportMappingsActions,
+  ImportContainersActions,
 };
 
 export const getEntityState = createFeatureSelector<EntityState>('entity');
@@ -310,4 +334,50 @@ export const getJournalEntriesExportContainersIsLoading = createSelector(
 export const getJournalEntriesExportContainers = createSelector(
   getJournalEntriesState,
   (state) => state.exportContainers,
+);
+
+// --- ImportMappings ---
+export const getImportMappingsState = createSelector(
+  getEntityState,
+  (state: EntityState) => state.importMappings,
+);
+
+export const getImportMappingsAll = createSelector(getImportMappingsState, ImportMappingsSelectors.selectAll);
+export const getImportMappingsIsLoading = createSelector(getImportMappingsState, (state) => state.isLoading);
+export const getImportMappingsByRefObjectId = createSelector(
+  getImportMappingsAll,
+  (importMappings, refObjectId) =>
+    importMappings.filter((importMapping) => importMapping.refObjectId === refObjectId),
+);
+export const getImportMappingNameExists = createSelector(
+  getImportMappingsAll,
+  (importMappings, { name }) =>
+    !!importMappings.find(
+      (importMapping) => name && importMapping?.name?.toLowerCase() === name.toLowerCase(),
+    ),
+);
+
+// --- ImportContainers ---
+export const getImportContainersState = createSelector(
+  getEntityState,
+  (state: EntityState) => state.importContainers,
+);
+
+export const getImportContainersAll = createSelector(
+  getImportContainersState,
+  ImportContainersSelectors.selectAll,
+);
+export const getImportContainersIsLoading = createSelector(
+  getImportContainersState,
+  (state) => state.isLoading,
+);
+export const getImportContainersByRefObjectId = createSelector(
+  getImportContainersAll,
+  (importContainers, refObjectId) =>
+    importContainers.filter((importMapping) => importMapping.refObjectId === refObjectId),
+);
+export const getImportData = createSelector(getImportContainersState, (state) => state.importData);
+export const getImportDataIsLoading = createSelector(
+  getImportContainersState,
+  (state) => state.importDataIsLoading,
 );

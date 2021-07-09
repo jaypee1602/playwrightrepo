@@ -7,7 +7,7 @@
 .table-header {
   display: flex;
   align-items: center;
-  margin: 40px 0 15px;
+  margin-bottom: 15px;
   h5 {
     flex: 1;
     margin: 0;
@@ -28,4 +28,16 @@
 .buttons-holder {
   display: flex;
   align-items: center;
+}
+
+.spinner-mt {
+  margin-top: 40px;
+}
+
+.row-mt {
+  margin-top: 40px;
+}
+
+.table-component {
+  display: block;
 }
