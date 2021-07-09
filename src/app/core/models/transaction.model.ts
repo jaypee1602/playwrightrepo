@@ -31,7 +31,7 @@ export interface Transaction {
   uuid: string;
   created: string;
   updated: string;
-  status: TransactionStatus;
+  status?: TransactionStatus;
 }
 
 interface Counterpart {
@@ -126,6 +126,7 @@ export function generateMockTransactions() {
       new: true,
       potentialDuplicate: true,
       adjustingEntry: true,
+      status: TransactionStatus.SYNCHRONIZED,
     },
   ];
 }
