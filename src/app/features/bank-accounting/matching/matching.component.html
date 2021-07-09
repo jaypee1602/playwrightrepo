@@ -26,6 +26,7 @@
     <div class="column-body has-table">
       <do-transactions
         [refIdFromInfoUnits]="refIdFromInfoUnits"
+        [isFilteredByStatus]="true"
         [isSelection]="true"
         [clearSelection]="clearSelection"
         (selectTransactions)="onSelectTransactions($event)"
