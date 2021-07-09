@@ -401,6 +401,7 @@ export class InfoUnitFormComponent implements OnInit {
     this.partnerFieldsContainer?.reset();
     this.selectedPartnerId = null;
     this.partnerPanelState = true;
+    this.handlePreRegistrationValidation();
   }
 
   private getFormValues() {
