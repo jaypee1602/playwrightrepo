@@ -16,6 +16,7 @@ import {
   PaymentAccountType,
   RefObject,
   PaymentAccount,
+  TransactionStatus,
 } from '@app/core/models';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -57,6 +58,8 @@ export class TransactionsComponent {
 
   @Input() refIdFromInfoUnits: number;
 
+  @Input() isFilteredByStatus = false;
+
   @Output() selectTransactions = new EventEmitter<any>();
 
   constructor(private store: Store<State>, private route: ActivatedRoute) {
@@ -86,6 +89,10 @@ export class TransactionsComponent {
         const refObjectId$ = this.bankAccounts.find((account) => account.id === item.accountId)?.refObjectId;
         return { ...item, refObjectId$ };
       });
+      // TODO: remove this checking when would be filtration by status with pagination
+      if (this.isFilteredByStatus) {
+        this.transactions = this.transactions.filter((item) => item.status !== TransactionStatus.MATCHED);
+      }
     });
     this.paging$ = this.store.select(getPaging);
     this.isLoading$ = this.store.select(getTransactionsIsLoading);
