@@ -53,9 +53,7 @@ const reducer = createReducer(
   on(UsersActions.UpsertUserSuccess, UsersActions.CreateUserWithRightsCloningSuccess, (state, { user }) =>
     adapter.upsertOne(user, { ...state }),
   ),
-
-  on(UsersActions.DeleteUserSuccess, (state, { id }) => adapter.removeOne(id, state)),
-
+  on(UsersActions.DeleteUserSuccess, (state, { id }) => adapter.removeOne(id, { ...state })),
   on(UsersActions.UpdateUserRightsSuccess, (state, { rightsForUser }) => ({
     ...state,
     usersRights: state.usersRights.map((item) =>
