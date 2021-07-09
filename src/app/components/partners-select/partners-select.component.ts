@@ -1,3 +1,4 @@
+import { ErrorStateMatcher } from '@angular/material/core';
 import {
   Component,
   EventEmitter,
@@ -7,11 +8,11 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
 } from '@angular/core';
-import { FormGroup } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { Partner } from '@app/core/models';
 import { FilterSelectNames } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { MatSelect } from '@angular/material/select';
 
 @UntilDestroy()
 @Component({
@@ -22,6 +23,8 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 })
 export class PartnersSelectComponent {
   _selectedId: string;
+
+  errorMatcher: ErrorStateMatcher = null;
 
   _partners: Partner[] = [];
 
@@ -36,10 +39,12 @@ export class PartnersSelectComponent {
 
   @Input() set selectedId(selectedId: string) {
     this._selectedId = null;
+
     this.changeDetectorRef.detectChanges();
     setTimeout(() => {
       if (selectedId) {
         this._selectedId = selectedId;
+        this.select?.updateErrorState();
         this.onSelectPartner(this._selectedId);
       }
     });
@@ -58,19 +63,41 @@ export class PartnersSelectComponent {
 
   @Input() isLoading: boolean;
 
+  @Input() initialized: boolean;
+
   @Input() isEmptyValue: boolean;
 
   @Input() multiple: boolean;
 
   @Input() title: string;
 
-  @Input() formGroup: FormGroup;
+  @Input() disabled: boolean;
+
+  private _required: boolean;
+
+  @Input()
+  get required(): boolean {
+    return this._required;
+  }
+
+  set required(value: boolean) {
+    this._required = value;
+    this.select?.updateErrorState();
+  }
 
   @Output() selectPartner = new EventEmitter<Partner | Partner[]>();
 
-  @ViewChild('select') select;
+  @ViewChild('select') select: MatSelect;
 
-  constructor(private changeDetectorRef: ChangeDetectorRef) {}
+  protected getErrorMatcher() {
+    return {
+      isErrorState: (): boolean => this.required && !this._selectedId,
+    };
+  }
+
+  constructor(private changeDetectorRef: ChangeDetectorRef) {
+    this.errorMatcher = this.getErrorMatcher();
+  }
 
   onSelectPartner(partnerId) {
     if (partnerId) {

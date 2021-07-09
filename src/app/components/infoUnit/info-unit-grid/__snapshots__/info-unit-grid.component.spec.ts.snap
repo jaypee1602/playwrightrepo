@@ -407,6 +407,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             </do-button>
             <do-partners-select-container
               class="filter-select hidden-select ng-tns-c11-0 ng-star-inserted"
+              multiple="true"
               ng-reflect-is-empty-value="true"
               ng-reflect-multiple="true"
               ng-reflect-open-changes="[object Object]"
@@ -414,23 +415,21 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               ng-reflect-title="Filter by partner"
             >
               <do-partners-select
-                class="ng-untouched ng-pristine ng-valid"
-                ng-reflect-form="[object Object]"
-                ng-reflect-form-group="[object Object]"
+                ng-reflect-initialized="true"
                 ng-reflect-is-empty-value="true"
                 ng-reflect-is-loading="true"
                 ng-reflect-multiple="true"
                 ng-reflect-open-changes="[object Object]"
                 ng-reflect-partners=""
+                ng-reflect-required="false"
                 ng-reflect-title="Filter by partner"
               >
                 
                 <div
-                  class="panel-select ng-untouched ng-pristine ng-valid ng-star-inserted"
-                  ng-reflect-form="[object Object]"
+                  class="panel-select ng-star-inserted"
                 >
                   <mat-form-field
-                    class="full-width-field mat-form-field ng-tns-c17-9 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+                    class="full-width-field mat-form-field ng-tns-c17-9 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder"
                     floatlabel="never"
                     ng-reflect-float-label="never"
                   >
@@ -453,11 +452,10 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                             aria-invalid="false"
                             aria-labelledby="mat-form-field-label-13 mat-select-value-13"
                             aria-required="false"
-                            class="mat-select ng-tns-c18-10 ng-untouched ng-pristine ng-valid mat-select-empty mat-select-multiple ng-star-inserted"
-                            formcontrolname="partnerId"
+                            class="mat-select ng-tns-c18-10 mat-select-empty mat-select-multiple ng-star-inserted"
                             id="mat-select-12"
+                            ng-reflect-error-state-matcher="[object Object]"
                             ng-reflect-multiple="true"
-                            ng-reflect-name="partnerId"
                             role="combobox"
                             tabindex="0"
                           >
