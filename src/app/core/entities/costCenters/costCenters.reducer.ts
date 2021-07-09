@@ -30,10 +30,10 @@ const reducer = createReducer(
     isLoading: false,
   })),
   on(CostCentersActions.UpsertCostCenterSuccess, (state, { costCenter }) =>
-    adapter.upsertOne(costCenter, state),
+    adapter.upsertOne(costCenter, { ...state }),
   ),
   on(CostCentersActions.DeleteCostCenterSuccess, (state, { costCenterId }) =>
-    adapter.removeOne(costCenterId, state),
+    adapter.removeOne(costCenterId, { ...state }),
   ),
 );
 

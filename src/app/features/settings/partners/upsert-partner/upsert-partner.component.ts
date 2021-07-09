@@ -43,7 +43,7 @@ export class UpsertPartnerComponent {
     this.reset();
   }
 
-  private reset() {
+  reset() {
     this.selectedPartnerType = PartnerType.creditor;
     this.partnerFieldsContainer.reset();
     this.resetForm.emit();

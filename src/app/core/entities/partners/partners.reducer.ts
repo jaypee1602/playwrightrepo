@@ -22,7 +22,7 @@ const reducer = createReducer(
     isLoading: false,
   })),
   on(PartnersActions.UpsertPartnerSuccess, (state, { partner }) => adapter.upsertOne(partner, { ...state })),
-  on(PartnersActions.DeletePartnerSuccess, (state, { id }) => adapter.removeOne(id, state)),
+  on(PartnersActions.DeletePartnerSuccess, (state, { id }) => adapter.removeOne(id, { ...state })),
 );
 
 export function PartnersReducer(state: PartnersState, action: Action) {
