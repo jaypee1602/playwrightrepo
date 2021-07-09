@@ -23,6 +23,9 @@ import {
   AccountTotalsDescriptor,
   JournalEntryExportContainer,
   PaymentAccount,
+  ImportMapping,
+  ImportData,
+  ImportContainer,
 } from '@app/core/models';
 import { StoreService } from '@app/core/services/store.service';
 import { environment } from '../../../environments/environment';
@@ -615,5 +618,65 @@ export class ApiService {
     return this.http
       .get(environment.api().paymentsApi, { params })
       .pipe(map((data: any) => data.finApiPaymentList));
+  }
+
+  getImportMappingsByRefObjectId(refObjectId: number) {
+    let params = new HttpParams();
+    if (refObjectId) {
+      params = params.set('refObjectId', `${refObjectId}`);
+    }
+    return this.http
+      .get(environment.api().importMappingsApi, { params })
+      .pipe(map((data: { importMappings: ImportMapping[] }) => data.importMappings));
+  }
+
+  createImportMapping(importMapping: Partial<ImportMapping>) {
+    return this.http
+      .post(environment.api().importMappingsApi, importMapping)
+      .pipe(map((data: { importMapping: ImportMapping }) => data.importMapping));
+  }
+
+  deleteImportMapping(importMappingId: number, refObjectId: number) {
+    let params = new HttpParams();
+    if (refObjectId) {
+      params = params.set('refObjectId', `${refObjectId}`);
+    }
+    return this.http.delete(`${environment.api().importMappingsApi}/${importMappingId}`, { params });
+  }
+
+  getImportContainers(refObjectId: number) {
+    let params = new HttpParams();
+    if (refObjectId) {
+      params = params.set('refObjectId', `${refObjectId}`);
+    }
+    return this.http
+      .get(environment.api().journalEntryImportContainersApi, { params })
+      .pipe(map((data: { importContainers: ImportContainer[] }) => data.importContainers));
+  }
+
+  createImportContainer(refObjectId: number, importMappingId: number, s3FileId: number) {
+    return this.http
+      .post(environment.api().journalEntryImportContainersApi, { refObjectId, importMappingId, s3FileId })
+      .pipe(map((data: { importContainer: ImportContainer }) => data.importContainer));
+  }
+
+  deleteImportContainer(importContainerId: number, refObjectId: number) {
+    let params = new HttpParams();
+    if (refObjectId) {
+      params = params.set('refObjectId', `${refObjectId}`);
+    }
+    return this.http.delete(`${environment.api().journalEntryImportContainersApi}/${importContainerId}`, {
+      params,
+    });
+  }
+
+  prepareImportContainers(file) {
+    const fd = new FormData();
+    if (file) {
+      fd.append('file', file);
+    }
+    return this.http
+      .post(`${environment.api().journalEntryImportContainersApi}/prepare`, fd)
+      .pipe(map((data: { importData: ImportData }) => data.importData));
   }
 }

@@ -237,6 +237,12 @@ export const de = {
       externalCostName: 'External Cost Center Name',
       externalCostDescription: 'External Cost Center Description',
       internalCostCenter: 'Cost Center',
+      accountsTitle: 'Booking Accounts',
+      costCentersTitle: 'Cost Centers',
+      mappingsTitle: 'Import Mappings',
+      containersTitle: 'Import Containers',
+      alreadyExist: 'A mapping with that name already exists',
+      mappingName: 'Mapping name',
     },
     transactions: {
       purpose: 'Verweis',
@@ -374,6 +380,8 @@ export const de = {
       deleteUser: 'Wollen Sie den Nutzer wirklich löschen?',
       deleteUserWithLink: 'Do you really want to delete the user with',
       deleteUserLinkText: 'processing information units',
+      deleteImportMapping: 'Do you really want to delete the import mapping?',
+      deleteImportContainer: 'Do you really want to delete the import container?',
     },
     exportJournalEntry: {
       readyForExport: 'Ready for Export',
