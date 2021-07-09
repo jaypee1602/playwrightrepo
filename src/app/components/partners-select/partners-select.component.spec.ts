@@ -2,18 +2,12 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 
-import { FormBuilder, FormGroup } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { fakeAsync } from '@angular/core/testing';
 import { generateMockPartner } from '@app/core/models';
 import { TranslateModule } from '@ngx-translate/core';
 import { PartnersSelectModule } from './partners-select.module';
 import { PartnersSelectComponent } from './partners-select.component';
-
-const fb = new FormBuilder();
-const formGroup: FormGroup = fb.group({
-  partnerId: null,
-});
 
 describe('PartnersSelectComponent', () => {
   const createComponent = createComponentFactory({
@@ -30,7 +24,7 @@ describe('PartnersSelectComponent', () => {
   beforeEach(() => {
     spectator = createComponent({
       detectChanges: false, // skip initial change detection
-      props: { formGroup },
+      props: { initialized: true },
     });
   });
 

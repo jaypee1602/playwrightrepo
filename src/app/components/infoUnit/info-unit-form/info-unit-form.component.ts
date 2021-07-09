@@ -32,6 +32,7 @@ import hash from 'hash-it';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { Subscription } from 'rxjs';
+import { PartnersSelectContainer } from '../../partners-select/partners-select.container';
 import { PreRegistrationFormComponent } from '../../forms/pre-registration-form/pre-registration-form.component';
 
 declare interface InfoUnitSaveSettings {
@@ -204,6 +205,8 @@ export class InfoUnitFormComponent implements OnInit {
 
   @ViewChild('partnerFieldsContainer') partnerFieldsContainer: PartnerFieldsContainer;
 
+  @ViewChild('partnerSelect') partnerSelect: PartnersSelectContainer;
+
   handleFormsChanges = debounce(() => {
     this.form200IsChanged = this.wasFormDataChanged(2) && !this.formGroup200.pristine;
     this.formDetailsDatesIsChanged = this.wasFormDataChanged(3);
@@ -363,6 +366,7 @@ export class InfoUnitFormComponent implements OnInit {
     this.handleCategoryType(this.selectedCategoryName);
 
     this.partnerFieldsContainer?.reset();
+    this.partnerSelect?.reset();
     if (partnerId && partnerId === this.selectedPartnerId) {
       this.selectedPartner = { ...this.selectedPartner };
     }
@@ -394,7 +398,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   addNewPartner() {
-    this.partnerFieldsContainer.reset();
+    this.partnerFieldsContainer?.reset();
     this.selectedPartnerId = null;
     this.partnerPanelState = true;
     this.handlePreRegistrationValidation();
@@ -621,6 +625,7 @@ export class InfoUnitFormComponent implements OnInit {
   private handlePartnerValidation() {
     if (!this.partnerFieldsContainer.isValid) {
       this.partnerFieldsContainer.validate();
+      this.partnerSelect.validate();
       this.checkPartnerSelectStatus();
     }
   }

@@ -92,10 +92,10 @@
             (click)="openSelect(filterSelectNames.partner)">
           </do-button>
           <do-partners-select-container
+            multiple=true
             class="filter-select hidden-select"
             [title]="'Filter by partner'"
             [isEmptyValue]="true"
-            [multiple]="true"
             [partnerType]="partnerType.partner"
             [openChanges]="openChanges"
             (selectPartner)="handleFilter($event, filterNames.partnerId)">

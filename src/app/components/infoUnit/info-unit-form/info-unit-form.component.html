@@ -86,7 +86,9 @@
           <mat-panel-title (click)="$event.stopPropagation()" class="const-title-height">
             <h5>{{preRegistrationForm.value?.category | partnerPanelName}}</h5>
             <do-partners-select-container
+              #partnerSelect
               class="partner-select"
+              requiresValidation=true
               [disabled]="isPartnerDisabled"
               [selectedId]="selectedPartnerId"
               [isEmptyValue]="isImportantDocument"
