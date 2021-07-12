@@ -1,8 +1,8 @@
-<div *ngIf="_formGroup" [formGroup]="_formGroup">
+<div *ngIf="formGroup" [formGroup]="formGroup">
   <div class="row">
     <div class="col-sm-6">
       <div class="row">
-        <div class="col-sm-5" *ngIf="_formGroup.controls.invoiceNumber">
+        <div class="col-sm-5" *ngIf="formGroup.controls.invoiceNumber">
           <mat-form-field class="full-width-field">
             <mat-label translate>journalEntry.invoiceNumber</mat-label>
             <input matInput formControlName="invoiceNumber">
@@ -156,7 +156,7 @@
           </mat-form-field>
         </div>
       </div>
-      <div class="row" *ngIf="_formGroup.controls.notes">
+      <div class="row" *ngIf="formGroup.controls.notes">
         <div class="col-sm-12">
           <mat-form-field class="full-width-field">
             <mat-label translate>infoUnit.notes</mat-label>

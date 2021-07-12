@@ -181,35 +181,35 @@
           </mat-panel-title>
           <div class="summary" [ngClass]="{'show': !detailsRegistrationPanelState}">
             <div
-              *ngIf="formAccounting.get('documentDate').value"
+              *ngIf="accountingData?.documentDate"
               class="summary-item"
               matTooltip="{{'journalEntry.documentDate' | translate}}"
             >
-              <mat-icon>today</mat-icon>{{formAccounting.get('documentDate').value | date}}
+              <mat-icon>today</mat-icon>{{accountingData?.documentDate | date}}
             </div>
             <div
-              *ngIf="formAccounting.get('serviceDateStart').value"
+              *ngIf="accountingData?.serviceDateStart"
               class="summary-item"
               matTooltip="{{'journalEntry.serviceDateStart' | translate}}"
             >
-              <mat-icon>date_range</mat-icon>{{formAccounting.get('serviceDateStart').value | date}}
-              <ng-container *ngIf="formAccounting.get('serviceDateEnd').value">
-                &mdash; {{formAccounting.get('serviceDateEnd').value | date}}
+              <mat-icon>date_range</mat-icon>{{accountingData?.serviceDateStart | date}}
+              <ng-container *ngIf="accountingData?.serviceDateEnd">
+                &mdash; {{accountingData?.serviceDateEnd | date}}
               </ng-container>
             </div>
             <div
-              *ngIf="formGroupDetailsDates.get('invoiceNumber')?.value"
+              *ngIf="(detailsRegistrationDates?.value$ | async)?.invoiceNumber"
               class="summary-item"
               matTooltip="{{'journalEntry.invoiceNumber' | translate}}"
             >
-              <mat-icon>looks_one</mat-icon>{{formGroupDetailsDates.get('invoiceNumber').value}}
+              <mat-icon>looks_one</mat-icon>{{(detailsRegistrationDates?.value$ | async)?.invoiceNumber}}
             </div>
             <div
-              *ngIf="formContract?.get('contractNumber')?.value"
+              *ngIf="(detailsRegistrationDates?.value$ | async)?.contract?.contractNumber"
               class="summary-item"
               matTooltip="{{'infoUnit.contractNumber' | translate}}"
             >
-              <mat-icon>looks_one</mat-icon>{{formContract.get('contractNumber').value}}
+              <mat-icon>looks_one</mat-icon>{{(detailsRegistrationDates?.value$ | async)?.contract?.contractNumber}}
             </div>
             <div *ngIf="!!formPositions.controls[0].get('konto').value" class="summary-item wide" matTooltip="Positions">
               <mat-icon>format_list_numbered</mat-icon>
@@ -222,11 +222,15 @@
                     </div>
                     <div *ngIf="position.controls.netto.value">
                       <span class="fake-label"><span translate>journalEntry.net</span> - </span>
-                      <span class="no-wrap">{{position.controls.netto.value}} {{formAccounting.get('currency').value}}</span>
+                      <span class="no-wrap">
+                        {{position.controls.netto.value}} {{accountingData?.currency}}
+                      </span>
                     </div>
                     <div *ngIf="position.controls.betrag.value">
                       <span class="fake-label"><span translate>journalEntry.amount</span> - </span>
-                      <span class="no-wrap">{{position.controls.betrag.value}} {{formAccounting.get('currency').value}}</span>
+                      <span class="no-wrap">
+                        {{position.controls.betrag.value}} {{accountingData?.currency}}
+                      </span>
                     </div>
                     <div *ngIf="position.controls.costCenter1Id.value">
                       <span class="fake-label"><span translate>journalEntry.cost1</span> - </span>
@@ -262,9 +266,8 @@
             [disabled]="
               isDetailsPanelDisabled
               || (form200IsChanged && formGroup200.invalid)
-              || (formDetailsDatesIsChanged && formGroupDetailsDates.invalid)
+              || (detailsRegistrationDates?.isChanged && !detailsRegistrationDates?.isValid)
               || !form200IsChanged
-              || !formGroupDetailsDates
               || isUpdating
             "
           >
@@ -273,7 +276,7 @@
 
           <button
             *ngIf="_infoUnit.status >= status.ASCERTAINED
-              && ((formDetailsDatesIsChanged && !formGroupDetailsDates.invalid)
+              && ((detailsRegistrationDates?.isChanged && !!detailsRegistrationDates?.isValid)
               || (form200IsChanged && formGroup200.valid))"
             [disabled]="isUpdating"
             mat-raised-button
@@ -286,9 +289,12 @@
     </mat-expansion-panel-header>
 
     <do-details-registration-dates
+      #detailsRegistrationDates
       class="grid-sm"
-      [formGroup]="formGroupDetailsDates"
+      [isContract]="isContract"
+      [infoUnit]="_infoUnit"
       [disabled]="isDetailsPanelDisabled"
+      (changes)="handleDateChanges($event)"
       (focusOut)="onFocusOutDetailsRegistration()">
     </do-details-registration-dates>
 
@@ -307,7 +313,7 @@
         [isLoading]="isLoading"
         [selectedRefObjectId]="selectedRefObjectId"
         [isApplicableForReverseCharge]="isApplicableForReverseCharge"
-        [disabled]="isDetailsPanelDisabled || formGroupDetailsDates.invalid"
+        [disabled]="isDetailsPanelDisabled || !detailsRegistrationDates?.isValid"
         [accountingData]="accountingData"
         (totalAmountChange)="getTotalAmount($event)"
         (focusOut)="onFocusOutDetailsRegistration()">
@@ -330,11 +336,11 @@
       [isApplicableForReverseCharge]="isApplicableForReverseCharge"
       [partner]="partnerFieldsContainer.value"
       [scheduled]="isInScheduledPaymentMode"
-      [disabled]="isDetailsPanelDisabled || formGroupDetailsDates.invalid"
+      [disabled]="isDetailsPanelDisabled || !detailsRegistrationDates?.isValid"
       [accounts]="accounts"
       [accountingData]="accountingData"
-      [preliminaryVatReturnDate]="formAccounting.value.preliminaryVatReturnDate"
-      [documentDate]="formAccounting.value.documentDate"
+      [preliminaryVatReturnDate]="accountingData?.preliminaryVatReturnDate"
+      [documentDate]="accountingData?.documentDate"
       [scheduledArray]="_infoUnit.scheduledPayments"
     ></do-payment-scheduler-form>
 
@@ -382,7 +388,7 @@
             <div>
               <span>
                 {{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.amount') | translate}}
-              </span>: {{totalAmount | customcurrency: formAccounting.controls.currency.value}}
+              </span>: {{totalAmount | customcurrency: accountingData?.currency}}
             </div>
             <div *ngIf="!isPaid"><span translate>views.partner.iban</span>: {{partnerFieldsContainer.value?.preferredIban}}</div>
             <div *ngIf="isPaid"><span translate>infoUnit.paymentAccount</span>: {{paymentAccountObj | paymentAccountName | async}}</div>

@@ -2,11 +2,18 @@
 
 exports[`DetailsRegistrationDatesComponent should match snapshot without params 1`] = `
 <do-details-registration-dates
-  _formGroup={[Function FormGroup]}
+  changes={[Function EventEmitter_]}
   currencyList={[Function Array]}
   focusOut={[Function EventEmitter_]}
-  maxDate="null"
-  minDate="null"
+  formGroup={[Function FormGroup]}
+  formService={[Function FormService]}
+  initialValue="null"
+  isChanged="null"
+  isDisabled="false"
+  isValid="null"
+  subscription={[Function Subscription]}
+  value$={[Function BehaviorSubject]}
+  valueHash="null"
 >
   <div
     class="ng-untouched ng-pristine ng-invalid ng-star-inserted"
