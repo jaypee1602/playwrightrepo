@@ -28,6 +28,7 @@ export class PartnerFieldsContainer extends FormChangeDetectorBase<Partner> impl
   @Input() set disabled(isDisabled: boolean) {
     if (isDisabled) {
       this.formGroup.disable();
+      this.isChanged = false;
     } else {
       this.formGroup.enable();
       this.setInitialValue(this.initialValue);
