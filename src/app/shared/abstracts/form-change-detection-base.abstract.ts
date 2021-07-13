@@ -61,9 +61,7 @@ export abstract class FormChangeDetectorBase<T> {
     this.checkIsChanged();
     this.isValid = this.checkValidity();
 
-    if (this.isValid) {
-      this.value$.next(value);
-    }
+    this.value$.next(value);
     this.afterChanges(value);
   }
 
@@ -138,7 +136,9 @@ export abstract class FormChangeDetectorBase<T> {
   }
 
   resetChangeDetection() {
-    this.setFormValue(this.initialValue);
+    if (this.initialValue) {
+      this.setFormValue(this.initialValue);
+    }
     this.storeFormHash();
     this.isChanged = false;
   }

@@ -9,4 +9,5 @@ export interface Accounting {
   dueDate: string;
   bookingIds: number[];
   totalAmount: number;
+  currency?: string;
 }
