@@ -36,13 +36,16 @@ export class FormService {
 
     return {
       id: [null],
-      konto: [null, isUPV ? this.utils.getConditionalRequiredValidator('gegenKonto') : Validators.required],
+      konto: [
+        null,
+        isUPV || isScheduled ? this.utils.getConditionalRequiredValidator('gegenKonto') : Validators.required,
+      ],
       gegenKonto: [
         null,
         // eslint-disable-next-line
         isManualBooking
           ? Validators.required
-          : isUPV
+          : isUPV || isScheduled
           ? this.utils.getConditionalRequiredValidator('konto')
           : null,
       ],
