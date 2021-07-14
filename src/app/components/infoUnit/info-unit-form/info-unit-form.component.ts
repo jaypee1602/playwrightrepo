@@ -287,8 +287,8 @@ export class InfoUnitFormComponent implements OnInit {
 
   @Debounce(5)
   private storeLastFormData() {
-    this.preRegistrationForm.resetChangeDetection();
-    this.detailsRegistrationDates.resetChangeDetection();
+    this.preRegistrationForm?.resetChangeDetection();
+    this.detailsRegistrationDates?.resetChangeDetection();
     this.previousForms200Value = this.getForm200Hash();
     this.handleFormsChanges();
   }

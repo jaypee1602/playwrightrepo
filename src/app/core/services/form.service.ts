@@ -277,7 +277,7 @@ export class FormService {
     isReversed = false,
   ): JournalEntry[] {
     const positions = form.positions || [form];
-    const { documentDate, currency } = form.accounting;
+    const { documentDate, currency } = form.accounting || { documentDate: null, currency: null };
     const journalEntries: JournalEntry[] = [];
 
     positions.forEach((item) => {
