@@ -109,7 +109,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
       .subscribe((infoUnits: InformationUnit[]) => {
         this.informationUnits = infoUnits
           .filter((iu) => !iu.hiddenOnUpv)
-          .sort((a: any, b: any) => a.paused - b.paused);
+          .sort((a: InformationUnit, b: InformationUnit) => Number(a.paused) - Number(b.paused));
 
         // Set selectedInfoUnit to first one infoUnit if there are infoUnits and no selectedInfoUnit
         if (this.informationUnits.length && !this.selectedInfoUnit) {

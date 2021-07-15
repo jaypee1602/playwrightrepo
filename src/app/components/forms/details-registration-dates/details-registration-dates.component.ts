@@ -5,8 +5,7 @@ import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { DATE_FORMATS } from '@app/constants';
 import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detection-base.abstract';
-import { JournalEntryAccounting } from '../../../core/models/journalEntry.model';
-import { InformationUnit } from '../../../core/models/informationUnit.model';
+import { JournalEntryAccounting, InformationUnit } from '@app/core/models';
 
 @Component({
   selector: 'do-details-registration-dates',
@@ -67,7 +66,7 @@ export class DetailsRegistrationDatesComponent
 
   @Output() focusOut = new EventEmitter();
 
-  @Output() changes = new EventEmitter<any>();
+  @Output() changes = new EventEmitter<{ invoiceNumber: string; accounting: JournalEntryAccounting }>();
 
   changeDocumentDate(value) {
     if (!this.minDate && value && !(this.maxDate && this.maxDate < value)) {

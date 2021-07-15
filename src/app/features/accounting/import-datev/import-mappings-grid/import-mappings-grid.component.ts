@@ -8,7 +8,7 @@ import { MatSort } from '@angular/material/sort';
   templateUrl: './import-mappings-grid.component.html',
 })
 export class ImportMappingsGridComponent {
-  dataSource: any;
+  dataSource: MatTableDataSource<ImportMapping>;
 
   displayedColumns = ['name', 'created', 'deleteColumn'];
 
@@ -23,7 +23,7 @@ export class ImportMappingsGridComponent {
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   initTable(data) {
-    this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource = new MatTableDataSource<ImportMapping>(data);
     this.dataSource.sort = this.sort;
   }
 

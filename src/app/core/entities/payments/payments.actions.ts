@@ -1,16 +1,17 @@
 import { createAction, props } from '@ngrx/store';
 import { PaymentAccount } from '@app/core/models';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export const PaymentsLoad = createAction('[Payments API] Load Payments');
 
 export const PaymentsLoadSuccess = createAction(
   '[Payments API] Loaded Payments Successfully',
-  props<{ payments: any[] }>(),
+  props<{ payments: PaymentAccount[] }>(),
 );
 
 export const PaymentsLoadFail = createAction(
   '[Payments API] Loaded Payments Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const UpdatePayment = createAction(
@@ -20,12 +21,12 @@ export const UpdatePayment = createAction(
 
 export const UpdatePaymentSuccess = createAction(
   '[Payments API] Update Payment Successfully',
-  props<{ payment: any }>(),
+  props<{ payment: PaymentAccount }>(),
 );
 
 export const UpdatePaymentFail = createAction(
   '[Payments API] Update Payment Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const BatchPaymentsUpdate = createAction(
@@ -40,7 +41,7 @@ export const BatchPaymentsUpdateSuccess = createAction(
 
 export const BatchPaymentsUpdateFail = createAction(
   '[Payments API] Batch Payment Accounts Update Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const PaymentsActions = {

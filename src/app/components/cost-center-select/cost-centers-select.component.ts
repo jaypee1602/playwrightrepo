@@ -35,9 +35,9 @@ export class CostCentersSelectComponent implements OnChanges {
 
   @Input() controlNameCost2: string;
 
-  @Output() cost1Change = new EventEmitter<any>();
+  @Output() cost1Change = new EventEmitter<CostCenter>();
 
-  @Output() cost2Change = new EventEmitter<any>();
+  @Output() cost2Change = new EventEmitter<CostCenter>();
 
   ngOnChanges(changes: SimpleChanges): void {
     const currCost1 = changes.costCenters1 && changes.costCenters1.currentValue;

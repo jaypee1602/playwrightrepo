@@ -10,7 +10,7 @@ import { RequestNotificationComponent } from '@app/shared/components/notificatio
   providedIn: 'root',
 })
 export class NotificationService {
-  widgetSnackBarRef: MatSnackBarRef<any>;
+  widgetSnackBarRef: MatSnackBarRef<WidgetNotificationComponent>;
 
   constructor(
     public snackBar: MatSnackBar,

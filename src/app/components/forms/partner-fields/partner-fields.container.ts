@@ -37,7 +37,7 @@ export class PartnerFieldsContainer extends FormChangeDetectorBase<Partner> impl
 
   @Output() isNameExistChange = new EventEmitter<boolean>();
 
-  @Output() changes = new EventEmitter<any>();
+  @Output() changes = new EventEmitter<Partner>();
 
   constructor(private store: Store<State>, public formService: FormService) {
     super(formService);

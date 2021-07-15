@@ -1,6 +1,7 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
+import { CashBook } from '@app/core/models';
 
 @Component({
   selector: 'do-cash-books-grid',
@@ -8,7 +9,7 @@ import { MatTableDataSource } from '@angular/material/table';
   styleUrls: ['./cash-books-grid.component.scss'],
 })
 export class CashBooksGridComponent {
-  dataSource: any;
+  dataSource;
 
   displayedColumns: string[];
 
@@ -29,19 +30,19 @@ export class CashBooksGridComponent {
       filterValue && (filterValue.search || filterValue.refObjectId) ? filterValue : '';
   }
 
-  @Output() selectCashBookForEdit = new EventEmitter<any>();
+  @Output() selectCashBookForEdit = new EventEmitter<CashBook>();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   initTable(data) {
-    this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource = new MatTableDataSource(data);
     this.dataSource.filterPredicate = (cashBooks, filter) =>
       (!filter.refObjectId || cashBooks.refObjectId === filter.refObjectId) &&
       (!filter.search || cashBooks.name?.toLowerCase().indexOf(filter.search?.trim().toLowerCase()) > -1);
     this.dataSource.sort = this.sort;
   }
 
-  onSelectCashBook(cashBook) {
+  onSelectCashBook(cashBook: CashBook) {
     this.selectCashBookForEdit.emit(cashBook);
     this.selectedRowIndex = cashBook.id;
   }

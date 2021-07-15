@@ -8,7 +8,7 @@ import { Task, PaymentAccountStatus } from '@app/core/models';
   providedIn: 'root',
 })
 export class TasksNotificationsService {
-  tasks$: BehaviorSubject<any[]> = new BehaviorSubject([]);
+  tasks$: BehaviorSubject<Task[]> = new BehaviorSubject([]);
 
   private get tasks() {
     return this.tasks$.getValue();

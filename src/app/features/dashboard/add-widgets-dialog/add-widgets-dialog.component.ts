@@ -15,7 +15,7 @@ declare interface WidgetDescriptorAugmented extends WidgetDescriptor {
   styleUrls: ['./add-widgets-dialog.component.scss'],
 })
 export class AddWidgetsDialogComponent {
-  @Output() selectWidgets = new EventEmitter<any>();
+  @Output() selectWidgets = new EventEmitter<{ type: string; width: number }[]>();
 
   localWidgets: WidgetDescriptorAugmented[];
 

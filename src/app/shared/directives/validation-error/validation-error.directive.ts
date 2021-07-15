@@ -35,7 +35,7 @@ export class ValidationErrorDirective implements AfterViewInit {
     }
   }
 
-  setErrorTranslation(key: string, params: any) {
+  setErrorTranslation(key: string, params) {
     this.translate
       .get(`validations.${key}`, this.getValidationParams(key, params))
       .pipe(untilDestroyed(this))
@@ -44,7 +44,7 @@ export class ValidationErrorDirective implements AfterViewInit {
       });
   }
 
-  getValidationParams(key: string, params: any) {
+  getValidationParams(key: string, params) {
     switch (key) {
       case 'matDatetimePickerMin':
         return { min: DateTime.fromISO(params.min).toFormat('MM/dd/yyyy t') };

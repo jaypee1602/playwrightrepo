@@ -59,9 +59,9 @@ export class ImportDatevComponent {
 
   tablesForm: FormGroup;
 
-  accountsDataSource: any;
+  accountsDataSource: MatTableDataSource<Partial<AccountMappings>>;
 
-  costCentersDataSource: any;
+  costCentersDataSource: MatTableDataSource<Partial<CostCenterMappings>>;
 
   allAccounts: Account[];
 

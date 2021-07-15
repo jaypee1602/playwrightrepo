@@ -4,7 +4,7 @@ import { Directive, Output, EventEmitter, HostBinding, HostListener } from '@ang
   selector: '[doAppDragDrop]',
 })
 export class AppDragDropDirective {
-  @Output() fileDropped = new EventEmitter<any>();
+  @Output() fileDropped = new EventEmitter<DragEvent>();
 
   @HostBinding('style.background-color')
   private background = '#f5fcff';

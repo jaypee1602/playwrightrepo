@@ -1,4 +1,6 @@
 import { generateMockComment, generateMockComments, InformationUnitComment } from '@app/core/models';
+import { Action } from '@ngrx/store';
+import { HttpErrorResponse } from '@angular/common/http';
 import { reducer, initialState } from './unifiedProcessView.reducer';
 import {
   selectInformationUnit,
@@ -21,11 +23,11 @@ describe('unifiedProcessView Reducer', () => {
   const commentText = 'text';
   const comment: InformationUnitComment = generateMockComment();
   const comments: InformationUnitComment[] = generateMockComments();
-  const error = new Error('some error') as any;
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   describe('unknown action', () => {
     it('should return the previous state', () => {
-      const action = {} as any;
+      const action = {} as Action;
 
       const result = reducer(initialState, action);
 
@@ -52,7 +54,7 @@ describe('unifiedProcessView Reducer', () => {
 
       expect(result).toEqual({
         ...initialState,
-        commentsErrorMessage: null,
+        errorMessage: null,
         isLoadingComments: true,
       });
     });
@@ -72,13 +74,13 @@ describe('unifiedProcessView Reducer', () => {
   });
 
   describe('[InfoUnitComments API] Comments Load Error', () => {
-    it('should add commentsErrorMessage to state on error', () => {
-      const action = infoUnitCommentsLoadError({ commentsErrorMessage: error });
+    it('should add errorMessage to state on error', () => {
+      const action = infoUnitCommentsLoadError({ errorMessage: error.message });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        commentsErrorMessage: error,
+        errorMessage: error.message,
         isLoadingComments: false,
       });
     });
@@ -91,7 +93,7 @@ describe('unifiedProcessView Reducer', () => {
 
       expect(result).toEqual({
         ...initialState,
-        commentsErrorMessage: null,
+        errorMessage: null,
         isDeletingComment: true,
       });
     });
@@ -117,15 +119,15 @@ describe('unifiedProcessView Reducer', () => {
   });
 
   describe('[InfoUnitComments API] Comment Delete Error', () => {
-    it('should add commentsErrorMessage to state on error', () => {
+    it('should add errorMessage to state on error', () => {
       const action = infoUnitCommentDeleteError({
-        commentsErrorMessage: error,
+        errorMessage: error.message,
       });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        commentsErrorMessage: error,
+        errorMessage: error.message,
         isDeletingComment: false,
       });
     });
@@ -138,7 +140,7 @@ describe('unifiedProcessView Reducer', () => {
 
       expect(result).toEqual({
         ...initialState,
-        commentsErrorMessage: null,
+        errorMessage: null,
         isCreatingComment: true,
       });
     });
@@ -158,13 +160,13 @@ describe('unifiedProcessView Reducer', () => {
   });
 
   describe('[InfoUnitComments API] Comment Add Error', () => {
-    it('should add commentsErrorMessage to state on error', () => {
-      const action = infoUnitCommentAddError({ commentsErrorMessage: error });
+    it('should add errorMessage to state on error', () => {
+      const action = infoUnitCommentAddError({ errorMessage: error.message });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        commentsErrorMessage: error,
+        errorMessage: error.message,
         isCreatingComment: false,
       });
     });

@@ -32,15 +32,12 @@ export class PaymentsEffects {
       ofType(actions.ImportBank),
       mergeMap(({ bankId }) =>
         this.apiService.importBank(bankId).pipe(
-          catchError((errorData) => {
-            if (errorData && errorData.status === 418) {
-              this.utilsService.handleTeapotError(errorData.error);
+          map((bankConnection) => actions.ImportBankSuccess({ bankConnection })),
+          catchError((error) => {
+            if (error && error.status === 418) {
+              this.utilsService.handleTeapotError(error.error);
             }
-            return of(
-              actions.ImportBankFail({
-                error: errorData && errorData.message ? errorData.message : errorData,
-              }),
-            );
+            return of(actions.ImportBankFail({ error }));
           }),
         ),
       ),

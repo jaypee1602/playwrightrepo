@@ -13,13 +13,15 @@ import {
   UpsertCashBookFail,
 } from '@app/core/entities/cashBooks';
 import { CashBook, generateMockCashBooks, generateMockCashBook } from '@app/core/models';
+import { Action } from '@ngrx/store';
+import { HttpErrorResponse } from '@angular/common/http';
 
 describe('CashBooksEffects', () => {
   let apiService: ApiService;
   let effects: CashBooksEffects;
-  let actions$: Observable<any>;
+  let actions$: Observable<Action>;
 
-  const error = new Error('some error') as any;
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   beforeEach(() => {
     TestBed.configureTestingModule({

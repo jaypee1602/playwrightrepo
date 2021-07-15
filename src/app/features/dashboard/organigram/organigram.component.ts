@@ -1,6 +1,6 @@
 import { RefObjectService } from '@app/core/services';
 import { Component } from '@angular/core';
-import { RefObject } from '@app/core/models';
+import { RefObject, RefObjectsChart } from '@app/core/models';
 
 @Component({
   selector: 'do-organigram',
@@ -8,7 +8,7 @@ import { RefObject } from '@app/core/models';
   styleUrls: ['./organigram.component.scss'],
 })
 export class OrganigramComponent {
-  chartData: any;
+  chartData: RefObjectsChart;
 
   refObjects: RefObject[];
 
@@ -36,7 +36,7 @@ export class OrganigramComponent {
     let links = [];
     const nodes = [];
 
-    this.refObjects.forEach((refObject: any) => {
+    this.refObjects.forEach((refObject: RefObject) => {
       nodes.push(this.getNodes(refObject));
       if (refObject.childrenIds && refObject.childrenIds.length) {
         links = [...links, ...this.getLinks(refObject)];

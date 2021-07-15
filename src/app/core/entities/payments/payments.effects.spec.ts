@@ -5,14 +5,16 @@ import { Observable } from 'rxjs';
 import { PaymentsEffects } from '@app/core/entities/payments/payments.effects';
 import { ApiService } from '@app/core/services';
 import { PaymentAccount, generateMockPaymentAccounts } from '@app/core/models';
+import { Action } from '@ngrx/store';
+import { HttpErrorResponse } from '@angular/common/http';
 import { PaymentsLoad, PaymentsLoadSuccess, PaymentsLoadFail } from './payments.actions';
 
 describe('PaymentsEffects', () => {
   let apiService: ApiService;
   let effects: PaymentsEffects;
-  let actions$: Observable<any>;
+  let actions$: Observable<Action>;
 
-  const error = new Error('some error') as any;
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   beforeEach(() => {
     TestBed.configureTestingModule({

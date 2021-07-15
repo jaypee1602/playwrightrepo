@@ -8,7 +8,7 @@ import { MatTableDataSource } from '@angular/material/table';
   templateUrl: './import-containers-grid.component.html',
 })
 export class ImportContainersGridComponent {
-  dataSource: any;
+  dataSource: MatTableDataSource<ImportContainer>;
 
   displayedColumns = ['name', 'created', 'importMappingId', 'deleteColumn'];
 
@@ -23,7 +23,7 @@ export class ImportContainersGridComponent {
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   initTable(data) {
-    this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource = new MatTableDataSource<ImportContainer>(data);
     this.dataSource.sort = this.sort;
   }
 

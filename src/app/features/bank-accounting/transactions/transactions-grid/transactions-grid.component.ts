@@ -3,13 +3,9 @@ import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
-import { Paging, Transaction } from '@app/core/models';
+import { Paging, TransactionAugmented } from '@app/core/models';
 import { Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-
-declare interface TransactionAugmented extends Transaction {
-  refObjectId$: number;
-}
 
 @UntilDestroy()
 @Component({
@@ -18,11 +14,11 @@ declare interface TransactionAugmented extends Transaction {
   styleUrls: ['./transactions-grid.component.scss'],
 })
 export class TransactionsGridComponent {
-  dataSource: any;
+  dataSource: MatTableDataSource<TransactionAugmented>;
 
   displayedColumns = ['name', 'purpose', 'bankAccountName', 'valueDate', 'amount'];
 
-  selection = new SelectionModel<any>(true, []);
+  selection = new SelectionModel<TransactionAugmented>(true, []);
 
   _isSelection = false;
 
@@ -44,7 +40,7 @@ export class TransactionsGridComponent {
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  @Input() set transactions(transactions) {
+  @Input() set transactions(transactions: TransactionAugmented[]) {
     this.initTable(transactions || []);
   }
 
@@ -65,18 +61,18 @@ export class TransactionsGridComponent {
     }
   }
 
-  @Input() set clearSelection(clearSelection: Subject<any>) {
+  @Input() set clearSelection(clearSelection: Subject<void>) {
     if (clearSelection) {
       clearSelection.pipe(untilDestroyed(this)).subscribe(() => this.selection.clear());
     }
   }
 
-  @Output() paginate = new EventEmitter<any>();
+  @Output() paginate = new EventEmitter<{ page: number; size: number }>();
 
-  @Output() selectTransactions = new EventEmitter<any>();
+  @Output() selectTransactions = new EventEmitter<TransactionAugmented[]>();
 
-  initTable(transactions) {
-    this.dataSource = new MatTableDataSource<any>(transactions);
+  initTable(transactions: TransactionAugmented[]) {
+    this.dataSource = new MatTableDataSource<TransactionAugmented>(transactions);
     this.dataSource.sortingDataAccessor = (item, property) => {
       if (property === 'name') {
         return item.counterpart.name;

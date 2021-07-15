@@ -31,7 +31,7 @@ export class PartnersSelectContainer implements AfterContentChecked {
 
   @Input() title: string;
 
-  @Input() openChanges: Subject<any>;
+  @Input() openChanges: Subject<string>;
 
   @Output() selectPartner = new EventEmitter<Partner>();
 

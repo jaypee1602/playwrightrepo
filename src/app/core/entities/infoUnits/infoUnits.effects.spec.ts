@@ -4,10 +4,11 @@ import { TestBed, waitForAsync } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { InfoUnitsEffects, InfoUnitStatusBumped } from '@app/core/entities/infoUnits';
 import { InformationUnit, generateMockInfoUnit, InfoUnitStatus } from '@app/core/models';
+import { Action } from '@ngrx/store';
 
 describe('InfoUnitsEffects', () => {
   let notificationService: NotificationService;
-  let actions$: Observable<any>;
+  let actions$: Observable<Action>;
   let effects: InfoUnitsEffects;
 
   const infoUnit: InformationUnit = generateMockInfoUnit();

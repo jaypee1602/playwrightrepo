@@ -1,5 +1,6 @@
 import { createAction, props } from '@ngrx/store';
 import { Category } from '@app/core/models';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export const CategoriesLoad = createAction('[Categories API] Load Categories');
 
@@ -10,7 +11,7 @@ export const CategoriesLoadSuccess = createAction(
 
 export const CategoriesLoadFail = createAction(
   '[Categories API] Load Categories Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const CategoriesActions = {

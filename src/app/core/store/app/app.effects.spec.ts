@@ -10,18 +10,18 @@ import { generateMockUser, User } from '@app/core/models';
 import { MyUserLoad, MyUserLoadSuccess, MyUserRightsLoad } from '@app/core/store/my-user';
 import { provideMockStore } from '@ngrx/store/testing';
 import { TranslateModule } from '@ngx-translate/core';
+import { Action } from '@ngrx/store';
 import { AppEffects } from './app.effects';
 
 describe('AppEffects', () => {
   let notificationService: NotificationService;
-  let actions$: Observable<any>;
+  let actions$: Observable<Action>;
   let effects: AppEffects;
 
   const token =
     'token: "v2.local.vJIjS3V3Oto8Pq44Kr_vNUaTWt4muBnWP6dczR25ET2WgiSL0o0rS62Be9SAgjyEWdLv5YzcECcZlZpyQR-StOaG9N3kT8aS5uuX' +
     '-Oh5mNfvcAh9YxvCrvAOhvqK5Fura6pTezhIX_BiW2HyyIVJ7Gz2LcFaliW8PSnGk0FeH7NnvqI7hGjQY8KRxQEcLjIpGtlujhhDci1itA"';
   const successMessage = 'message';
-  const error = new Error();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -48,7 +48,7 @@ describe('AppEffects', () => {
   });
 
   describe('appLoadAfterAuthSuccess', () => {
-    it('should dispatch MyUserLoad and CategoriesLoad actions', (done: any) => {
+    it('should dispatch MyUserLoad and CategoriesLoad actions', (done) => {
       const action = authSuccess({ token });
       const expectedAction1 = MyUserLoad();
       const expectedAction2 = EntityActions.CategoriesActions.CategoriesLoad();
@@ -70,7 +70,7 @@ describe('AppEffects', () => {
   });
 
   describe('appLoadRefObject', () => {
-    it('should dispatch RefObjLoad action', (done: any) => {
+    it('should dispatch RefObjLoad action', (done) => {
       const user: User = generateMockUser();
 
       const action = MyUserLoadSuccess({ user });
@@ -88,7 +88,7 @@ describe('AppEffects', () => {
   });
 
   describe('appLoadUserRights', () => {
-    it('should dispatch RefObjLoad action', (done: any) => {
+    it('should dispatch RefObjLoad action', (done) => {
       const user: User = generateMockUser();
 
       const action = MyUserLoadSuccess({ user });
@@ -106,7 +106,7 @@ describe('AppEffects', () => {
   });
 
   describe('appSuccessNotifications', () => {
-    it('should call notificationService open method with success message', (done: any) => {
+    it('should call notificationService open method with success message', (done) => {
       const action = EntityActions.UsersActions.DeleteUserSuccess({
         successMessage,
         id: 1,
@@ -116,19 +116,6 @@ describe('AppEffects', () => {
 
       effects.appSuccessNotifications$.subscribe(() => {
         expect(notificationService.open).toHaveBeenCalledWith(successMessage);
-        done();
-      });
-    });
-  });
-
-  describe('appFailNotifications', () => {
-    it('should call notificationService open method with error', (done: any) => {
-      const action = EntityActions.UsersActions.DeleteUserFail({ error });
-
-      actions$ = of(action);
-
-      effects.appFailNotifications$.subscribe(() => {
-        expect(notificationService.open).toHaveBeenCalledWith(error, 'Fail', 'snackbar-fail');
         done();
       });
     });

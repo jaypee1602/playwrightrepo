@@ -1,5 +1,6 @@
 import { createAction, props } from '@ngrx/store';
-import { Bank } from '@app/core/models';
+import { Bank, BankConnection } from '@app/core/models';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export const SearchBanks = createAction('[Banks API] Search Banks', props<{ searchText: string }>());
 
@@ -8,19 +9,33 @@ export const SearchBanksSuccess = createAction(
   props<{ banks: Bank[] }>(),
 );
 
-export const SearchBanksFail = createAction('[Banks API] Search Banks Fail', props<{ error: any }>());
+export const SearchBanksFail = createAction(
+  '[Banks API] Search Banks Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
 
 export const ClearSearch = createAction('[Import Banks] Clear Search');
 
 export const ImportBank = createAction('[Banks API] Import Bank', props<{ bankId: number }>());
 
-export const ImportBankFail = createAction('[Banks API] Import Bank Fail', props<{ error: any }>());
+export const ImportBankSuccess = createAction(
+  '[Banks API] Import Bank Success',
+  props<{ bankConnection: BankConnection }>(),
+);
+
+export const ImportBankFail = createAction(
+  '[Banks API] Import Bank Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
 
 export const LoadBankData = createAction('[Banks API] Load Bank Data', props<{ id: number }>());
 
 export const LoadBankDataSuccess = createAction('[Banks API] Load Bank Data Success');
 
-export const LoadBankDataFail = createAction('[Banks API] Load Bank Data Fail', props<{ error: any }>());
+export const LoadBankDataFail = createAction(
+  '[Banks API] Load Bank Data Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
 
 export const RefreshBankConnection = createAction(
   '[Banks API] Refresh Bank Connections',
@@ -31,5 +46,5 @@ export const RefreshBankConnectionSuccess = createAction('[Banks API] Refresh Ba
 
 export const RefreshBankConnectionFail = createAction(
   '[Banks API] Refresh Bank Connections Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );

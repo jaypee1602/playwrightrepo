@@ -4,8 +4,9 @@ import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { ApiService } from '@app/core/services';
-import { StoreModule } from '@ngrx/store';
+import { Action, StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
+import { HttpErrorResponse } from '@angular/common/http';
 import { BankAccountingEffects } from './bank-accounting.effects';
 import {
   createMatching,
@@ -21,7 +22,7 @@ import {
 
 describe('BankAccountingEffects', () => {
   let apiService: ApiService;
-  let actions$: Observable<any>;
+  let actions$: Observable<Action>;
   let effects: BankAccountingEffects;
 
   const cashBookTransaction = {
@@ -29,7 +30,7 @@ describe('BankAccountingEffects', () => {
     amount: 100,
     valueDate: '2018-01-02',
   };
-  const error = new Error('some error') as any;
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -97,11 +98,11 @@ describe('BankAccountingEffects', () => {
     it('should return an createTransactionSuccess action, with cash-book transactions, on success', () => {
       const action = createTransaction({ cashBookTransaction, cashBookId: 1 });
       const outcome = createTransactionSuccess({
-        cashBookTransactions: [cashBookTransaction],
+        cashBookTransaction,
       });
 
       actions$ = hot('-a---', { a: action });
-      const response = cold('-a|', { a: [cashBookTransaction] });
+      const response = cold('-a|', { a: cashBookTransaction });
       const expected = cold('--b', { b: outcome });
       apiService.createCashBookTransaction = jest.fn(() => response);
 

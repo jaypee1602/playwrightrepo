@@ -6,7 +6,7 @@ import { ApiService } from '@app/core/services/api.service';
 import { select, Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { getMyUser, MyUserRightsLoadSuccess } from '@app/core/store/my-user';
-import { UserRights } from '@app/core/models';
+import { User, UserRights } from '@app/core/models';
 import { UsersActions } from './users.actions';
 
 @Injectable()
@@ -59,16 +59,15 @@ export class UsersEffects {
       mergeMap(({ rightsForUsers }) =>
         this.store.pipe(
           select(getMyUser),
-          map((myUser: any) => [myUser, rightsForUsers]),
+          map((myUser: User) => {
+            const userRights = rightsForUsers.find((rights: UserRights) => rights.userId === myUser.id);
+            if (!userRights) {
+              return null;
+            }
+            return MyUserRightsLoadSuccess({ userRights });
+          }),
         ),
       ),
-      map(([myUser, rightsForUsers]) => {
-        const userRights = rightsForUsers.find((rights: UserRights) => rights.userId === myUser.id);
-        if (!userRights) {
-          return null;
-        }
-        return MyUserRightsLoadSuccess({ userRights });
-      }),
     ),
   );
 

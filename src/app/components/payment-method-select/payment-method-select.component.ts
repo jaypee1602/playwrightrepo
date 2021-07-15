@@ -1,6 +1,12 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { PaymentAccount, PaymentAccountObj, AccountType, PaymentAccountStatus } from '@app/core/models';
+import {
+  PaymentAccount,
+  PaymentAccountObj,
+  AccountType,
+  PaymentAccountStatus,
+  CashBook,
+} from '@app/core/models';
 
 @Component({
   selector: 'do-payment-method-select',
@@ -74,7 +80,7 @@ export class PaymentMethodSelectComponent {
     }
   }
 
-  @Output() selectPaymentAccount = new EventEmitter<any>();
+  @Output() selectPaymentAccount = new EventEmitter<PaymentAccount | CashBook>();
 
   private filterAccountsByRefObject() {
     if (this.originalPaymentAccounts && this.refObjectId) {

@@ -1,5 +1,6 @@
 import { createAction, props } from '@ngrx/store';
 import { ImportMapping } from '@app/core/models';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export const ImportMappingsLoad = createAction(
   '[ImportMappings API] Load Import Mappings',
@@ -13,7 +14,7 @@ export const ImportMappingsLoadSuccess = createAction(
 
 export const ImportMappingsLoadFail = createAction(
   '[ImportMappings API] Load Import Mappings Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const CreateImportMapping = createAction(
@@ -28,7 +29,7 @@ export const CreateImportMappingSuccess = createAction(
 
 export const CreateImportMappingFail = createAction(
   '[ImportMappings API] Create Import Mapping Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const DeleteImportMapping = createAction(
@@ -43,7 +44,7 @@ export const DeleteImportMappingSuccess = createAction(
 
 export const DeleteImportMappingFail = createAction(
   '[ImportMappings API] Delete Import Mapping Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const CreateImportMappingAndContainer = createAction(

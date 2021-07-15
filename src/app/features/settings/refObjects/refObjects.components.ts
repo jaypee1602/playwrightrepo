@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { NodeTypeIds, RefObject, User, UserRights } from '@app/core/models';
+import { NodeTypeIds, RefObject, RefObjectsChart, User, UserRights } from '@app/core/models';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { ApiService, UserService, RefObjectService } from '@app/core/services';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -23,13 +23,13 @@ import isEqual from 'lodash/isEqual';
 export class RefObjectsComponent implements OnInit {
   isLoading$: Observable<boolean>;
 
-  chartData: any;
+  chartData: RefObjectsChart;
 
   formGroup: FormGroup;
 
   nodeTypeIds = NodeTypeIds;
 
-  initForm$ = new BehaviorSubject<any>({});
+  initForm$ = new BehaviorSubject(null);
 
   isAction = false;
 
@@ -285,7 +285,7 @@ export class RefObjectsComponent implements OnInit {
     let links = [];
     const nodes = [];
 
-    this.refObjects.forEach((refObject: any) => {
+    this.refObjects.forEach((refObject: RefObject) => {
       nodes.push(this.getNodes(refObject));
       if (refObject.childrenIds && refObject.childrenIds.length) {
         links = [...links, ...this.getLinks(refObject)];

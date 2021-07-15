@@ -9,7 +9,7 @@ const selector = 'do-tax-accounts-select';
 
 const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<string | number>({
   selector,
-  valueTransformer: (val: any) => val,
+  valueTransformer: (val) => val,
 });
 
 @Component({
@@ -40,7 +40,7 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
     this.getTaxAccounts();
   }
 
-  @Output() taxAccountChange = new EventEmitter<any>();
+  @Output() taxAccountChange = new EventEmitter<number | string>();
 
   // abstract getter from CustomFormControlBaseClass
   get empty() {

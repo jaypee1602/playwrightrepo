@@ -1,4 +1,6 @@
 import { User, generateMockUsers, generateMockUser, generateMockUsersRights } from '@app/core/models';
+import { Action } from '@ngrx/store';
+import { HttpErrorResponse } from '@angular/common/http';
 import { UsersReducer, initialState } from './users.reducer';
 import { UsersActions } from './users.actions';
 
@@ -11,11 +13,11 @@ describe('Users Reducer', () => {
     username: 'username',
   };
   const { id } = user;
-  const error = new Error();
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   describe('unknown action', () => {
     it('should return the previous state', () => {
-      const action = {} as any;
+      const action = {} as Action;
 
       const result = UsersReducer(initialState, action);
 

@@ -542,7 +542,7 @@ export class InfoUnitFormComponent implements OnInit {
     this.checkDetailsPanelState(status);
   }
 
-  async proceed(s = 50, settings: InfoUnitSaveSettings = {}): Promise<any> {
+  async proceed(s = 50, settings: InfoUnitSaveSettings = {}) {
     // this needed to allow the explicit status change (increase)
     let status = Math.max(this.getCurrentFormStatus(), s);
     const canSave = this.canSaveInfoUnit(status);
@@ -653,7 +653,7 @@ export class InfoUnitFormComponent implements OnInit {
     });
   }
 
-  saveInfoUnit(status: number, settings: InfoUnitSaveSettings = {}): Promise<any> {
+  saveInfoUnit(status: number, settings: InfoUnitSaveSettings = {}) {
     const { id, orphanedEntries } = settings;
     const formValues = this.getFormValues();
     const journalEntries = orphanedEntries ? null : this.getJournalEntries();
@@ -768,7 +768,7 @@ export class InfoUnitFormComponent implements OnInit {
     this.cost1 = cost;
   }
 
-  onChangeCost2(cost) {
+  onChangeCost2(cost: CostCenter) {
     this.cost2 = cost;
   }
 

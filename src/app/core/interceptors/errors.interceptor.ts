@@ -5,6 +5,7 @@ import {
   HttpHandler,
   HttpRequest,
   HttpErrorResponse,
+  HttpEventType,
 } from '@angular/common/http';
 import { catchError } from 'rxjs/operators';
 import { Observable } from 'rxjs';
@@ -15,9 +16,9 @@ import { HIDDEN_ERROR_MESSAGES } from '@app/constants';
 export class ErrorsInterceptor implements HttpInterceptor {
   constructor(private notificationService: NotificationService) {}
 
-  intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+  intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<HttpEventType>> {
     return next.handle(req).pipe(
-      catchError((err: any) => {
+      catchError((err) => {
         if (
           err instanceof HttpErrorResponse &&
           err.status !== 418 &&

@@ -9,7 +9,7 @@ import { MatTableDataSource } from '@angular/material/table';
   styleUrls: ['./cost-centers-grid.component.scss'],
 })
 export class CostCentersGridComponent {
-  dataSource: any;
+  dataSource: MatTableDataSource<CostCenter>;
 
   displayedColumns: string[];
 
@@ -29,7 +29,7 @@ export class CostCentersGridComponent {
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   initTable(data) {
-    this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource = new MatTableDataSource<CostCenter>(data);
     this.dataSource.sort = this.sort;
   }
 

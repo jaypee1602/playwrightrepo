@@ -31,3 +31,32 @@ export interface CallbackData {
   webFormUri: string;
   callbackUuid: string;
 }
+
+export interface BankConnection {
+  id: number;
+  uuid: string;
+  created: string;
+  updated: string;
+  finApiBank?: FinApiBank;
+  accounts?: PaymentAccount[];
+  finApiId?: number;
+  name?: string;
+  type?: string;
+  updateStatus?: string;
+  categorizationStatus?: string;
+}
+
+interface FinApiBank {
+  id: number;
+  uuid: string;
+  created: string;
+  updated: string;
+  finApiId: number;
+  bankName: string;
+  bic: string;
+  blz: string;
+  location: string;
+  city: string;
+  popularity: number;
+  testBank: boolean;
+}

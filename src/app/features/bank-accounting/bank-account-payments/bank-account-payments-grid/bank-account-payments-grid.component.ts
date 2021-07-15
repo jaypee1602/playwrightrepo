@@ -9,7 +9,7 @@ import { Payment } from '@app/core/models';
   styleUrls: ['./bank-account-payments-grid.component.scss'],
 })
 export class BankAccountPaymentsGridComponent {
-  dataSource: any;
+  dataSource;
 
   displayedColumns = [
     'type',
@@ -38,7 +38,7 @@ export class BankAccountPaymentsGridComponent {
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   initTable(data) {
-    this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource = new MatTableDataSource(data);
     this.dataSource.filterPredicate = (payment, filter) =>
       (payment.finApiBankAccount.id && payment.finApiBankAccount.id === filter.paymentId) ||
       (payment.finApiBankAccount.refObjectId && payment.finApiBankAccount.refObjectId === filter.refObjectId);
