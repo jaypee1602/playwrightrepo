@@ -49,10 +49,10 @@ export class InfoUnitService {
     this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
     const target = { ...infoUnit, paymentAccount: undefined };
     let newPartner;
-    if (partner.value.company && !partner.value.id && !isPartnerNameExist) {
+    if (partner.value?.company && !partner.value?.id && !isPartnerNameExist) {
       newPartner = await this.partnerService.createPartnerOnInfoUnitSaving(partner.value, target);
     }
-    if (partner.value.id && partner.isFormChanged) {
+    if (partner.value?.id && partner.isFormChanged) {
       newPartner = await this.partnerService.updatePartnerOnInfoUnitSaving(partner.value);
     }
     return this.handleJournalEntries(
