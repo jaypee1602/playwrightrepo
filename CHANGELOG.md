@@ -1,5 +1,29 @@
 # Changelog
 
+## v0.9.5
+- feat: implemented api for datev import
+- feat: users can change multiple bank accounts and save them with one click
+- feat: display only available transactions for matching on the 'matching' page
+- feat: hide 'transactions' widget
+- feat: remove 'Übersicht' widget completely
+- refactor: DetailsRegistrationDates component at UPV should use form change detector base class to incapsulate form processing
+- refactor: get rid of type 'any' in all project
+- refactor: decrease count of sonarcloud code smalls
+- refactor: provided additional check to ensure the document file URL is safe to use
+- refactor: get rid of all sonarcloud bugs
+- refactor: remove "assign" on bank transaction list page
+- fix: the 'You have unsaved changes' dialog appears when switching from empty infoUnit to infoUnit which has at least category
+- fix: the 'Weiter' button is disabled in the 'Detailerfassung' panel even if all required fields are filled
+- fix: when infoUnit doesn't have 'refObject' and we change category from 'Eingangsrechnung' to 'Ausgangsrechnung' partner type doesn't change
+- fix: console error when saving refObject without partner on the UPV page
+- fix: can't create scheduled bookings for refObject type == REF_PERSON
+- fix: on UPV on add partner «+» button click no validation performed if no refObject selected 
+- fix: on UPV no invalid state is displayed for partner select
+- fix: on UPV on add partner «+» button click selected partner did not cleared
+- fix: reset selected partner on select IU without partner
+- fix: when deleting all the refObjects, the last one isn't cleared from the list 
+
+
 ## v0.9.4
 - fix: show payments sum for bank account with refEstate type
 - fix: email validation
