@@ -60,5 +60,5 @@ export const getComments = createSelector(getUnifiedProcessViewState, (state) =>
 
 export const getCommentsErrorMessage = createSelector(
   getUnifiedProcessViewState,
-  (state) => state.commentsErrorMessage,
+  (state) => state.errorMessage,
 );

@@ -23,7 +23,7 @@ interface JournalEntryExportContainerAugmented extends JournalEntryExportContain
   ],
 })
 export class JournalEntriesExportContainersGridComponent {
-  dataSource: any;
+  dataSource: MatTableDataSource<JournalEntryExportContainerAugmented>;
 
   displayedColumns: string[];
 
@@ -65,7 +65,7 @@ export class JournalEntriesExportContainersGridComponent {
   }
 
   private initTable(data = this._exportContainers) {
-    this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource = new MatTableDataSource<JournalEntryExportContainerAugmented>(data);
     this.dataSource.sort = this.sort;
   }
 

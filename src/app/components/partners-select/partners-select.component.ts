@@ -50,7 +50,7 @@ export class PartnersSelectComponent {
     });
   }
 
-  @Input() set openChanges(openChanges: Subject<any>) {
+  @Input() set openChanges(openChanges: Subject<string>) {
     if (openChanges) {
       openChanges.pipe(untilDestroyed(this)).subscribe((name) => {
         if (name === this.filterSelectNames.partner) {

@@ -10,8 +10,8 @@ interface QuotaItems {
 }
 interface QuotaItem {
   year: number;
-  yearQuota: any;
-  monthsQuota: any;
+  yearQuota: string | number;
+  monthsQuota: { [key: string]: number };
 }
 
 @Component({
@@ -112,7 +112,7 @@ export class UnitQuotasComponent {
 
   private getQuotas() {
     const filteredQuotas = Object.values(this.items).filter(
-      (item: any) => item.yearQuota !== null && item.yearQuota !== undefined,
+      (item: QuotaItem) => item.yearQuota !== null && item.yearQuota !== undefined,
     );
     const quotas = {};
     if (filteredQuotas && filteredQuotas.length) {

@@ -19,7 +19,7 @@ export class WidgetNotificationComponent {
   timerSubscription: Subscription;
 
   constructor(
-    @Inject(MAT_SNACK_BAR_DATA) public data: any,
+    @Inject(MAT_SNACK_BAR_DATA) public data: { action: string; duration: number },
     private snackBarRef: MatSnackBarRef<WidgetNotificationComponent>,
   ) {
     this.action = data.action;

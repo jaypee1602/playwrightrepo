@@ -14,7 +14,7 @@ import { FilterSelectNames, FilterNames, routesList } from '@app/constants';
   styleUrls: ['./documents-grid.component.scss'],
 })
 export class DocumentsGridComponent implements OnInit {
-  dataSource: any;
+  dataSource;
 
   displayedColumns = [
     'status',
@@ -28,13 +28,13 @@ export class DocumentsGridComponent implements OnInit {
     'editColumn',
   ];
 
-  selection = new SelectionModel<any>(true, []);
+  selection = new SelectionModel<InformationUnit>(true, []);
 
   filterSelectNames = FilterSelectNames;
 
   partnerType = PartnerType;
 
-  openChanges: Subject<any> = new Subject();
+  openChanges: Subject<string> = new Subject();
 
   filterNames = FilterNames;
 
@@ -57,7 +57,7 @@ export class DocumentsGridComponent implements OnInit {
     toDate: new FormControl(),
   });
 
-  @Input() set informationUnits(informationUnits) {
+  @Input() set informationUnits(informationUnits: InformationUnit[]) {
     if (informationUnits) {
       this.initTable(informationUnits);
     }
@@ -90,8 +90,8 @@ export class DocumentsGridComponent implements OnInit {
     });
   }
 
-  initTable(data) {
-    this.dataSource = new MatTableDataSource<any>(data);
+  initTable(infoUnits: InformationUnit[]) {
+    this.dataSource = new MatTableDataSource(infoUnits);
     this.dataSource.filterPredicate = (infoUnit, filter) =>
       !!filter.refObjectId &&
       (!filter.refObjectId.length || filter.refObjectId.includes(infoUnit.refObjectId)) &&

@@ -23,7 +23,7 @@ export class BankBalanceComponent {
 
   lineChartType = 'line';
 
-  lineChartOptions: ChartOptions & { annotation: any } = {
+  lineChartOptions: ChartOptions & { annotation } = {
     responsive: true,
     scales: {
       // We use this empty structure as a placeholder for dynamic theming.

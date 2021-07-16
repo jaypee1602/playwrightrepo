@@ -1,3 +1,5 @@
+import { UserSettings } from '@app/core/models/userSettings.model';
+
 export interface User {
   id: number;
   uuid: string;
@@ -10,7 +12,7 @@ export interface User {
   enabled: boolean;
   processingInformationUnitIds: number[];
   keycloakId: string;
-  userSettings: any;
+  userSettings: UserSettings;
 }
 
 export function generateMockUsers(): User[] {

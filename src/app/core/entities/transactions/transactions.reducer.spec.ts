@@ -1,4 +1,6 @@
 import { Transaction, generateMockTransactions, Paging } from '@app/core/models';
+import { Action } from '@ngrx/store';
+import { HttpErrorResponse } from '@angular/common/http';
 import { TransactionsReducer, initialState } from './transactions.reducer';
 import { TransactionsActions } from './transactions.actions';
 
@@ -12,11 +14,11 @@ describe('Transactions Reducer', () => {
     pageSize: 10,
     totalElements: 100,
   };
-  const error = new Error();
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   describe('unknown action', () => {
     it('should return the previous state', () => {
-      const action = {} as any;
+      const action = {} as Action;
 
       const result = TransactionsReducer(initialState, action);
 

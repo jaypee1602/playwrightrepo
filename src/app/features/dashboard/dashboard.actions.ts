@@ -1,5 +1,6 @@
 import { createAction, props } from '@ngrx/store';
 import { AccountTotalsDescriptor } from '@app/core/models';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export const BatchTotalAmountAccounts = createAction(
   '[RefObjects API] Load Total Amount Accounts',
@@ -23,5 +24,5 @@ export const BatchTotalAmountAccountsSuccess = createAction(
 
 export const BatchTotalAmountAccountsFail = createAction(
   '[RefObjects API] Load Total Amount Accounts Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );

@@ -19,7 +19,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   styleUrls: ['./navigation.component.scss'],
 })
 export class NavigationComponent {
-  routesList: any;
+  routesList = routesList;
 
   user$: Observable<User>;
 
@@ -43,7 +43,6 @@ export class NavigationComponent {
     private readonly userService: UserService,
     private readonly tenantsService: TenantsService,
   ) {
-    this.routesList = routesList;
     this.user$ = this.userService.myUser$;
     this.canUpload$ = this.store.select(canUpload);
     this.isUserAdmin$ = this.store.select(isMyUserAdmin);

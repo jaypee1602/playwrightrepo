@@ -36,7 +36,7 @@ export class RefObjectSelectContainer implements OnInit {
 
   @Input() title: string;
 
-  @Input() openChanges: Subject<any>;
+  @Input() openChanges: Subject<string>;
 
   @Input() autoSelectLastUsed: boolean;
 
@@ -105,7 +105,7 @@ export class RefObjectSelectContainer implements OnInit {
     }
     const refObject = data as RefObject;
 
-    if (refObject.id !== this.selectedId) {
+    if (refObject && refObject.id !== this.selectedId) {
       if (this.confirmationIsRequired) {
         const result = await this.confirmDialogService.open(this.confirmationLabel).toPromise();
         if (result) {

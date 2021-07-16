@@ -49,13 +49,11 @@ export class EditJournalEntryDialogComponent {
 
   targetAccountIsDisabled = false;
 
-  initialFormState: any;
+  initialFormState;
 
   minDate: Date | string;
 
   maxDate: Date | string;
-
-  taxAccounts: Account[] = [];
 
   bookingAccounts$: Observable<Account[]>;
 

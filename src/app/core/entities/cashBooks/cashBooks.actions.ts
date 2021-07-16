@@ -1,5 +1,6 @@
 import { createAction, props } from '@ngrx/store';
 import { CashBook } from '@app/core/models';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export const CashBooksLoad = createAction('[CashBooks API] Load CashBooks');
 
@@ -10,7 +11,7 @@ export const CashBooksLoadSuccess = createAction(
 
 export const CashBooksLoadFail = createAction(
   '[CashBooks API] Loaded CashBooks Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const UpsertCashBook = createAction(
@@ -25,7 +26,7 @@ export const UpsertCashBookSuccess = createAction(
 
 export const UpsertCashBookFail = createAction(
   '[CashBooks API] Create/Upsert CashBook Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const CashBooksActions = {

@@ -28,7 +28,7 @@ export const canUpload = createSelector(
   (state) =>
     state.userRights &&
     state.userRights.refObjectRights.some((item) =>
-      item.permissions.some((permission: any) => RIGHTS_FOR_FILE_UPLOAD.includes(permission)),
+      item.permissions.some((permission) => RIGHTS_FOR_FILE_UPLOAD.includes(permission)),
     ),
 );
 

@@ -1,5 +1,6 @@
 import { createAction, props } from '@ngrx/store';
 import { ImportContainer, ImportData } from '@app/core/models';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export const ImportContainersLoad = createAction(
   '[JournalEntryImportContainers API] Load Import Containers',
@@ -13,7 +14,7 @@ export const ImportContainersLoadSuccess = createAction(
 
 export const ImportContainersLoadFail = createAction(
   '[JournalEntryImportContainers API] Load Import Containers Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const CreateImportContainer = createAction(
@@ -28,7 +29,7 @@ export const CreateImportContainerSuccess = createAction(
 
 export const CreateImportContainerFail = createAction(
   '[JournalEntryImportContainers API] Create Import Container Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const DeleteImportContainer = createAction(
@@ -43,7 +44,7 @@ export const DeleteImportContainerSuccess = createAction(
 
 export const DeleteImportContainerFail = createAction(
   '[JournalEntryImportContainers API] Delete Import Container Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const ImportDataLoad = createAction(
@@ -58,7 +59,7 @@ export const ImportDataLoadSuccess = createAction(
 
 export const ImportDataLoadFail = createAction(
   '[JournalEntryImportContainers API] Load Import Data Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const ImportContainersActions = {

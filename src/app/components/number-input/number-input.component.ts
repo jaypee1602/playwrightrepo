@@ -8,7 +8,7 @@ const selector = 'do-number-input';
 
 const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<number>({
   selector,
-  valueTransformer: (val: any) => (val === null || val === '' ? null : Number(val)),
+  valueTransformer: (val) => (val === null || val === '' ? null : Number(val)),
 });
 
 @Component({

@@ -1,10 +1,11 @@
 import { User, generateMockUser } from '@app/core/models';
+import { HttpErrorResponse } from '@angular/common/http';
 import { initialState, reducer } from './my-user.reducer';
 import * as MyUserActions from './my-user.actions';
 
 describe('User Reducer', () => {
   const user: User = generateMockUser();
-  const error = new Error();
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   describe('[My User API] Load My User', () => {
     it('should toggle isUserLoading in state', () => {

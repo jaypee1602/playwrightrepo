@@ -18,7 +18,7 @@ export class UsersSelectContainer {
 
   @Input() multiple: boolean;
 
-  @Input() openChanges: Subject<any>;
+  @Input() openChanges: Subject<string>;
 
   @Input() isEmptyValue: boolean;
 

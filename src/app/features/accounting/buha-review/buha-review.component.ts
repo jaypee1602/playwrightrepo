@@ -82,7 +82,7 @@ export class BuhaReviewComponent implements OnInit {
     this.datesRange.startDate = this.utilsService.dateToISODate(this.startDate);
     this.datesRange.endDate = this.utilsService.dateToISODate(this.endDate);
 
-    const ruleObject: any = {
+    const ruleObject = {
       freq: RRule.MONTHLY,
       bymonthday: -1,
       interval: 1,

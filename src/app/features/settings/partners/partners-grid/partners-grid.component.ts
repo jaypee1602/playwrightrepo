@@ -9,7 +9,7 @@ import { Partner } from '@app/core/models';
   styleUrls: ['./partners-grid.component.scss'],
 })
 export class PartnersGridComponent {
-  dataSource: any;
+  dataSource: MatTableDataSource<Partner>;
 
   displayedColumns = ['company', 'name', 'email', 'editColumn', 'deleteColumn'];
 
@@ -32,7 +32,7 @@ export class PartnersGridComponent {
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   initTable(data) {
-    this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource = new MatTableDataSource<Partner>(data);
     this.dataSource.sort = this.sort;
   }
 

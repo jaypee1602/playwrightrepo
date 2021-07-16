@@ -1,47 +1,51 @@
 import { createAction, props } from '@ngrx/store';
 import { User, UserRights, UserSettings } from '@app/core/models';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export const MyUserLoad = createAction('[My User API] Load My User');
 
 export const MyUserLoadSuccess = createAction('[My User API] Load My User Success', props<{ user: User }>());
 
-export const MyUserLoadFail = createAction('[My User API] Load My User Fail', props<{ error: any }>());
+export const MyUserLoadFail = createAction(
+  '[My User API] Load My User Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
 
-export const MyUserRightsLoad = createAction('[Users API] Load My User Rights', props<{ user: User }>());
+export const MyUserRightsLoad = createAction('[My User API] Load My User Rights', props<{ user: User }>());
 
 export const MyUserRightsLoadSuccess = createAction(
-  '[Users API] Load My User Rights Success',
+  '[My User API] Load My User Rights Success',
   props<{ userRights: UserRights }>(),
 );
 
 export const MyUserRightsLoadFail = createAction(
-  '[Users API] Load My User Rights Fail',
-  props<{ error: any }>(),
+  '[My User API] Load My User Rights Fail',
+  props<{ error: HttpErrorResponse }>(),
 );
 
-export const MyUserSettingsLoad = createAction('[Users API] Load My User Settings');
+export const MyUserSettingsLoad = createAction('[Widgets API] Load My User Settings');
 
 export const MyUserSettingsLoadSuccess = createAction(
-  '[Users API] Load My User Settings Success',
+  '[Widgets API] Load My User Settings Success',
   props<{ userSettings: UserSettings }>(),
 );
 
 export const MyUserSettingsLoadFail = createAction(
-  '[Users API] Load My User Settings Fail',
-  props<{ error: any }>(),
+  '[Widgets API] Load My User Settings Fail',
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const MyUserSettingsUpdate = createAction(
-  '[Users API] Update User Settings',
+  '[Widgets API] Update User Settings',
   props<{ userSettings: UserSettings }>(),
 );
 
 export const MyUserSettingsUpdateSuccess = createAction(
-  '[Users API] Update User Settings Success',
+  '[Widgets API] Update User Settings Success',
   props<{ userSettings: UserSettings }>(),
 );
 
 export const MyUserSettingsUpdateFail = createAction(
-  '[Users API] Update User Settings Fail',
-  props<{ error: any }>(),
+  '[Widgets API] Update User Settings Fail',
+  props<{ error: HttpErrorResponse }>(),
 );

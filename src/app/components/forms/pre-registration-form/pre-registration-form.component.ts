@@ -52,9 +52,9 @@ export class PreRegistrationFormComponent
     this.setInitialValue(value);
   }
 
-  @Output() cost1Change = new EventEmitter<any>();
+  @Output() cost1Change = new EventEmitter<CostCenter>();
 
-  @Output() cost2Change = new EventEmitter<any>();
+  @Output() cost2Change = new EventEmitter<CostCenter>();
 
   @Output() categoryChange = new EventEmitter<Category>();
 
@@ -64,7 +64,7 @@ export class PreRegistrationFormComponent
 
   @Output() selectPaymentMethod = new EventEmitter<PaymentAccount>();
 
-  @Output() changes = new EventEmitter<any>();
+  @Output() changes = new EventEmitter();
 
   @Output() focusOut = new EventEmitter();
 

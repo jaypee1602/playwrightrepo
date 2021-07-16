@@ -9,7 +9,7 @@ export interface UnifiedProcessViewState {
   isLoadingComments: boolean;
   isDeletingComment: boolean;
   isCreatingComment: boolean;
-  commentsErrorMessage: any;
+  errorMessage: Error | string;
   comments: InformationUnitComment[];
 }
 
@@ -20,7 +20,7 @@ export const initialState: UnifiedProcessViewState = {
   isLoadingComments: false,
   isDeletingComment: false,
   isCreatingComment: false,
-  commentsErrorMessage: null,
+  errorMessage: null,
   comments: [],
 };
 
@@ -37,7 +37,7 @@ const unifiedProcessViewReducer = createReducer(
   })),
   on(actions.infoUnitCommentsLoad, (state) => ({
     ...state,
-    commentsErrorMessage: null,
+    errorMessage: null,
     isLoadingComments: true,
   })),
   on(actions.infoUnitCommentsLoadSuccess, (state, { comments }) => ({
@@ -45,14 +45,14 @@ const unifiedProcessViewReducer = createReducer(
     comments,
     isLoadingComments: false,
   })),
-  on(actions.infoUnitCommentsLoadError, (state, { commentsErrorMessage }) => ({
+  on(actions.infoUnitCommentsLoadError, (state, { errorMessage }) => ({
     ...state,
-    commentsErrorMessage,
+    errorMessage,
     isLoadingComments: false,
   })),
   on(actions.infoUnitCommentAdd, (state) => ({
     ...state,
-    commentsErrorMessage: null,
+    errorMessage: null,
     isCreatingComment: true,
   })),
   on(actions.infoUnitCommentAddSuccess, (state, { comment }) => ({
@@ -60,14 +60,14 @@ const unifiedProcessViewReducer = createReducer(
     comments: [...state.comments, comment],
     isCreatingComment: false,
   })),
-  on(actions.infoUnitCommentAddError, (state, { commentsErrorMessage }) => ({
+  on(actions.infoUnitCommentAddError, (state, { errorMessage }) => ({
     ...state,
-    commentsErrorMessage,
+    errorMessage,
     isCreatingComment: false,
   })),
   on(actions.infoUnitCommentDelete, (state) => ({
     ...state,
-    commentsErrorMessage: null,
+    errorMessage: null,
     isDeletingComment: true,
   })),
   on(actions.infoUnitCommentDeleteSuccess, (state, { commentId }) => ({
@@ -75,9 +75,9 @@ const unifiedProcessViewReducer = createReducer(
     comments: state.comments.filter((comment) => comment.id !== commentId),
     isDeletingComment: false,
   })),
-  on(actions.infoUnitCommentDeleteError, (state, { commentsErrorMessage }) => ({
+  on(actions.infoUnitCommentDeleteError, (state, { errorMessage }) => ({
     ...state,
-    commentsErrorMessage,
+    errorMessage,
     isDeletingComment: false,
   })),
 );

@@ -4,7 +4,7 @@ export interface Position {
   created?: string;
   updated?: string;
   credit?: boolean;
-  bookingAccountId?: any;
+  bookingAccountId?: number;
   amount: number;
   bookingNote1?: string;
   bookingNote2?: string;

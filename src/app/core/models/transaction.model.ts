@@ -1,9 +1,6 @@
-import { PaymentAccount } from './paymentAccount.model';
-
 export interface Transaction {
   finApiId: number;
   accountId?: number;
-  account: PaymentAccount;
   counterpart: Counterpart;
   category: Category;
   labels: Label[];
@@ -68,6 +65,10 @@ interface Label {
   uuid: string;
   created: string;
   updated: string;
+}
+
+export interface TransactionAugmented extends Transaction {
+  refObjectId$: number;
 }
 
 export enum TransactionStatus {

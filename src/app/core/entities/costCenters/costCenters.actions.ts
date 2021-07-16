@@ -1,5 +1,6 @@
 import { createAction, props } from '@ngrx/store';
 import { CostCenter, CostCentersData } from '@app/core/models';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export const CostCentersLoad = createAction(
   '[CostCenters API] Load Cost Centers',
@@ -13,7 +14,7 @@ export const CostCentersLoadSuccess = createAction(
 
 export const CostCentersLoadFail = createAction(
   '[CostCenters API] Load Cost Centers Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const UpsertCostCenter = createAction(
@@ -28,7 +29,7 @@ export const UpsertCostCenterSuccess = createAction(
 
 export const UpsertCostCenterFail = createAction(
   '[CostCenters API] Create/Upsert Cost Center Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const DeleteCostCenter = createAction(
@@ -43,7 +44,7 @@ export const DeleteCostCenterSuccess = createAction(
 
 export const DeleteCostCenterFail = createAction(
   '[CostCenters API] Delete Cost Center Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const CostCentersActions = {

@@ -15,6 +15,7 @@ import {
 import { PaymentAccount } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { ImportBankDialogComponent } from './import-bank-dialog/import-bank-dialog.component';
 import * as BankActions from './payments.actions';
 
@@ -45,7 +46,7 @@ export class PaymentsComponent {
 
   isUserRefObjectAdmin$: Observable<boolean>;
 
-  snackBarRef: MatSnackBarRef<any>;
+  snackBarRef: MatSnackBarRef<RequestNotificationComponent>;
 
   groupedBookingAccounts: {
     bankName: string;
@@ -181,7 +182,7 @@ export class PaymentsComponent {
   onPaymentChange(payments: PartialPaymentAccount[]) {
     this.paymentsForSave = [];
     const paymentsEntityFromEdit = this.getPaymentsEntityFromEdit(payments);
-    Object.values(paymentsEntityFromEdit).forEach((payment: any) => {
+    Object.values(paymentsEntityFromEdit).forEach((payment: PartialPaymentAccount) => {
       const { id, aliasName, refObjectId } = payment;
       const initPayment = this.payments.find((item) => item.id === id);
       const name = typeof aliasName === 'string' ? aliasName.trim() : '';

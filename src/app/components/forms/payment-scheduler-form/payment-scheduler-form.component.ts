@@ -137,7 +137,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   @Input() selectedRefObjectId: number;
 
-  @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: any) {
+  @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: { year: string; month: string }) {
     this.newPositionsFormGroup.patchValue({
       accounting: { preliminaryVatReturnDate },
     });
@@ -145,7 +145,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
     this._preliminaryVatReturnDate = preliminaryVatReturnDate;
   }
 
-  @Input() set documentDate(documentDate: any) {
+  @Input() set documentDate(documentDate: Date | string) {
     this._documentDate = documentDate;
 
     this.newPositionsFormGroup.patchValue({
@@ -251,10 +251,12 @@ export class PaymentSchedulerFormComponent implements OnInit {
       return;
     }
 
-    const ruleObject: any = {
+    const ruleObject = {
       freq: RRule.MONTHLY,
       interval: this.every,
       dtstart: new Date(this.startDate),
+      until: null,
+      count: null,
     };
 
     if (this.endDateMode) {

@@ -14,7 +14,7 @@ declare interface ExportReportAugmented extends ExportReport {
   styleUrls: ['./journal-entries-export-review-grid.component.scss'],
 })
 export class JournalEntriesExportReviewGridComponent {
-  dataSource: any;
+  dataSource: MatTableDataSource<ExportReportAugmented>;
 
   displayedColumns: string[];
 
@@ -40,7 +40,7 @@ export class JournalEntriesExportReviewGridComponent {
   ) {}
 
   private initTable(data = this._exportReports) {
-    this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource = new MatTableDataSource<ExportReportAugmented>(data);
   }
 
   setSelection(viewMode: string, report: ExportReportAugmented) {

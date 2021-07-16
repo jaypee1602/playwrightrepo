@@ -4,6 +4,7 @@ import {
   generateMockRefObjects,
   RefObject,
 } from '@app/core/models';
+import { Action } from '@ngrx/store';
 import { RefObjectsReducer, initialState } from './refObjects.reducer';
 import { loadBookingAccounts, loadBookingAccountsSuccess, RefObjActions } from './refObjects.actions';
 
@@ -20,7 +21,7 @@ describe('RefObject Reducer', () => {
 
   describe('unknown action', () => {
     it('should return the previous state', () => {
-      const action = {} as any;
+      const action = {} as Action;
 
       const result = RefObjectsReducer(initialState, action);
 

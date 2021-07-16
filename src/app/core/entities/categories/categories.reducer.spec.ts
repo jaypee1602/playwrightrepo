@@ -1,13 +1,14 @@
 import { Category, generateMockCategories } from '@app/core/models';
+import { Action } from '@ngrx/store';
 import { CategoriesReducer, initialState } from './categories.reducer';
 import { CategoriesActions } from './categories.actions';
 
 describe('Categories Reducer', () => {
   const categories: Category[] = generateMockCategories();
 
-  describe('an unknown action', () => {
+  describe('unknown action', () => {
     it('should return the previous state', () => {
-      const action = {} as any;
+      const action = {} as Action;
 
       const result = CategoriesReducer(initialState, action);
 

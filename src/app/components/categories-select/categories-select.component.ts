@@ -42,7 +42,7 @@ export class CategoriesSelectComponent {
     this._formGroup = formGroup;
   }
 
-  @Input() set openChanges(openChanges: Subject<any>) {
+  @Input() set openChanges(openChanges: Subject<string>) {
     if (openChanges) {
       openChanges.pipe(untilDestroyed(this)).subscribe((name) => {
         if (name === this.filterSelectNames.category) {
@@ -66,7 +66,7 @@ export class CategoriesSelectComponent {
 
   @Output() selectCategory = new EventEmitter<Category | Category[]>();
 
-  @Output() selectSubCategory = new EventEmitter<Category>();
+  @Output() selectSubCategory = new EventEmitter<string>();
 
   @ViewChild('categorySelect') select;
 

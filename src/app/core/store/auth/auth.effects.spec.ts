@@ -4,11 +4,12 @@ import { Observable } from 'rxjs';
 import { provideMockStore } from '@ngrx/store/testing';
 import { HttpClientModule } from '@angular/common/http';
 import { AuthService } from '@app/core/services/auth.service';
+import { Action } from '@ngrx/store';
 import { AuthEffects } from './auth.effects';
 
 describe('AuthEffects', () => {
   let effects: AuthEffects;
-  let actions$: Observable<any>;
+  let actions$: Observable<Action>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({

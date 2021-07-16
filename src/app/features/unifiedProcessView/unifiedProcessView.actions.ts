@@ -28,7 +28,7 @@ export const infoUnitCommentsLoadSuccess = createAction(
 
 export const infoUnitCommentsLoadError = createAction(
   '[InfoUnitComments API] Comments Load Error',
-  props<{ commentsErrorMessage: string }>(),
+  props<{ errorMessage: string }>(),
 );
 
 export const infoUnitCommentAdd = createAction(
@@ -43,7 +43,7 @@ export const infoUnitCommentAddSuccess = createAction(
 
 export const infoUnitCommentAddError = createAction(
   '[InfoUnitComments API] Comment Add Error',
-  props<{ commentsErrorMessage: string }>(),
+  props<{ errorMessage: string }>(),
 );
 
 export const infoUnitCommentDelete = createAction(
@@ -58,5 +58,5 @@ export const infoUnitCommentDeleteSuccess = createAction(
 
 export const infoUnitCommentDeleteError = createAction(
   '[InfoUnitComments API] Comment Delete Error',
-  props<{ commentsErrorMessage: string }>(),
+  props<{ errorMessage: string }>(),
 );

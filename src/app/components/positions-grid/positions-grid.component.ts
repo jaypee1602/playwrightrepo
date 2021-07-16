@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
+import { Position } from '@app/core/models';
 
 @Component({
   selector: 'do-positions-grid',
@@ -7,14 +8,14 @@ import { MatTableDataSource } from '@angular/material/table';
   styleUrls: ['./positions-grid.component.scss'],
 })
 export class PositionsGridComponent {
-  dataSource: any;
+  dataSource: MatTableDataSource<Partial<Position>>;
 
   displayedColumns: string[];
 
-  @Input() set positions(positions) {
+  @Input() set positions(positions: Partial<Position>[]) {
     if (positions) {
       this.displayedColumns = ['amount', 'account'];
-      this.dataSource = new MatTableDataSource<any>(positions);
+      this.dataSource = new MatTableDataSource<Partial<Position>>(positions);
     }
   }
 

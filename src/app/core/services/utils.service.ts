@@ -1,6 +1,6 @@
 import { Validators, AbstractControl } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable, from } from 'rxjs';
+import { from } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { DateTime } from 'luxon';
 import { CallbackData, Categories, InfoUnitStatus, Category } from '@app/core/models';
@@ -80,7 +80,7 @@ export class UtilsService {
   /**
    * Download provided string as a file
    */
-  saveStringAsFile(str: string, fileName: string): Observable<any> {
+  saveStringAsFile(str: string, fileName: string) {
     return from(
       new Promise((resolve) => {
         const blob = new Blob([str], { type: 'text/plain;charset=utf-8' });

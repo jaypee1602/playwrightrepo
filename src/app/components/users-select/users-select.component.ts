@@ -26,7 +26,7 @@ export class UsersSelectComponent {
 
   @Input() isEmptyValue: boolean;
 
-  @Input() set openChanges(openChanges: Subject<any>) {
+  @Input() set openChanges(openChanges: Subject<string>) {
     if (openChanges) {
       openChanges.pipe(untilDestroyed(this)).subscribe((name) => {
         if (name === this.filterSelectNames.user) {
