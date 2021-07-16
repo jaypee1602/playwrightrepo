@@ -1,9 +1,6 @@
-import { PaymentAccount } from './paymentAccount.model';
-
 export interface Transaction {
   finApiId: number;
   accountId?: number;
-  account: PaymentAccount;
   counterpart: Counterpart;
   category: Category;
   labels: Label[];
@@ -31,6 +28,7 @@ export interface Transaction {
   uuid: string;
   created: string;
   updated: string;
+  status?: TransactionStatus;
 }
 
 interface Counterpart {
@@ -67,6 +65,15 @@ interface Label {
   uuid: string;
   created: string;
   updated: string;
+}
+
+export interface TransactionAugmented extends Transaction {
+  refObjectId$: number;
+}
+
+export enum TransactionStatus {
+  SYNCHRONIZED = 'SYNCHRONIZED',
+  MATCHED = 'MATCHED',
 }
 
 export function generateMockTransactions() {
@@ -120,6 +127,7 @@ export function generateMockTransactions() {
       new: true,
       potentialDuplicate: true,
       adjustingEntry: true,
+      status: TransactionStatus.SYNCHRONIZED,
     },
   ];
 }

@@ -30,9 +30,9 @@ const bankAccountingReducer = createReducer(
     ...state,
     isLoadingPayments: false,
   })),
-  on(actions.createTransactionSuccess, (state, { cashBookTransactions }) => ({
+  on(actions.createTransactionSuccess, (state, { cashBookTransaction }) => ({
     ...state,
-    cashBookTransactions: state.cashBookTransactions.concat(cashBookTransactions),
+    cashBookTransactions: state.cashBookTransactions.concat([cashBookTransaction]),
     isLoadingTransactions: false,
   })),
   on(actions.loadCashBookTransactions, (state) => ({

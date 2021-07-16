@@ -2,18 +2,12 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 
-import { FormBuilder, FormGroup } from '@angular/forms';
 import { By } from '@angular/platform-browser';
 import { fakeAsync } from '@angular/core/testing';
 import { generateMockPartner } from '@app/core/models';
 import { TranslateModule } from '@ngx-translate/core';
 import { PartnersSelectModule } from './partners-select.module';
 import { PartnersSelectComponent } from './partners-select.component';
-
-const fb = new FormBuilder();
-const formGroup: FormGroup = fb.group({
-  partnerId: null,
-});
 
 describe('PartnersSelectComponent', () => {
   const createComponent = createComponentFactory({
@@ -30,7 +24,7 @@ describe('PartnersSelectComponent', () => {
   beforeEach(() => {
     spectator = createComponent({
       detectChanges: false, // skip initial change detection
-      props: { formGroup },
+      props: { initialized: true },
     });
   });
 
@@ -73,22 +67,6 @@ describe('PartnersSelectComponent', () => {
 
     expect(spectator.fixture).toMatchSnapshot();
   });
-
-  it('should call selectPartner when partners', fakeAsync(() => {
-    const { component } = spectator;
-    component.onSelectPartner = jest.fn();
-    spectator.setInput('partners', [partner]);
-    spectator.tick(11);
-    expect(component.onSelectPartner).toHaveBeenCalledTimes(1);
-  }));
-
-  it('should not call selectPartner when partners=null', fakeAsync(() => {
-    const { component } = spectator;
-    component.onSelectPartner = jest.fn();
-    spectator.setInput('partners', null);
-    spectator.tick(11);
-    expect(component.onSelectPartner).not.toHaveBeenCalled();
-  }));
 
   it('should call selectPartner when selectedId', fakeAsync(() => {
     const { component } = spectator;

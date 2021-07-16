@@ -8,7 +8,7 @@ import { ErrorStateMatcher } from '@angular/material/core';
 
 export interface FormControlBaseClassFactoryArgument<T> {
   selector: string;
-  valueTransformer?: (val: any) => T;
+  valueTransformer?: (val) => T;
 }
 export function CustomFormControlBaseClassFactory<T>(arg: FormControlBaseClassFactoryArgument<T>) {
   const { selector, valueTransformer } = arg;
@@ -96,7 +96,7 @@ export function CustomFormControlBaseClassFactory<T>(arg: FormControlBaseClassFa
 
     onTouched: () => void = () => {};
 
-    onChanged: (_: any) => void = (_: any) => {};
+    onChanged: (_) => void = (_) => {};
 
     // FormFieldControl methods
     writeValue(val) {
@@ -118,11 +118,11 @@ export function CustomFormControlBaseClassFactory<T>(arg: FormControlBaseClassFa
     }
 
     // Value accessor methods
-    registerOnChange(fn: any) {
+    registerOnChange(fn) {
       this.onChanged = fn;
     }
 
-    registerOnTouched(fn: any) {
+    registerOnTouched(fn) {
       this.onTouched = fn;
     }
 

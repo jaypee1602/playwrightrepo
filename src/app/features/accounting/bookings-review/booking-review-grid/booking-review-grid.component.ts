@@ -20,8 +20,8 @@ interface GroupBy {
 }
 interface FilterValue {
   [FilterNames.refObjectId]: string;
-  [FilterNames.fromDate]: string;
-  [FilterNames.toDate]: string;
+  [FilterNames.fromDate]: Date | string;
+  [FilterNames.toDate]: Date | string;
 }
 
 @UntilDestroy()
@@ -31,7 +31,7 @@ interface FilterValue {
   styleUrls: ['./booking-review-grid.component.scss'],
 })
 export class BookingReviewGridComponent {
-  dataSource: any;
+  dataSource;
 
   displayedColumns = [
     'id',
@@ -100,7 +100,7 @@ export class BookingReviewGridComponent {
 
   @Output() deleteJournalEntry = new EventEmitter<number>();
 
-  @Output() editJournalEntry = new EventEmitter<any>();
+  @Output() editJournalEntry = new EventEmitter<JournalEntry>();
 
   constructor(private readonly userService: UserService, public accountService: AccountService) {}
 
@@ -129,10 +129,9 @@ export class BookingReviewGridComponent {
   setDataFilter(filterValue: FilterValue) {
     if (this.dataSource && filterValue) {
       this.dataSource.filter =
-        filterValue &&
-        (filterValue[FilterNames.fromDate] ||
-          filterValue[FilterNames.toDate] ||
-          filterValue[FilterNames.refObjectId])
+        filterValue[FilterNames.fromDate] ||
+        filterValue[FilterNames.toDate] ||
+        filterValue[FilterNames.refObjectId]
           ? filterValue
           : '';
     }
@@ -165,7 +164,7 @@ export class BookingReviewGridComponent {
 
   groupByInfoUnitId(journalEntries) {
     const newJournalEntries = [...journalEntries];
-    newJournalEntries.sort((a: any, b: any) => b.informationUnitId - a.informationUnitId);
+    newJournalEntries.sort((a: JournalEntry, b: JournalEntry) => b.informationUnitId - a.informationUnitId);
 
     // find unique informationUnitId's
     const uniqueIds = newJournalEntries

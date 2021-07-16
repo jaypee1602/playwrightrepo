@@ -69,10 +69,23 @@ export interface RefObject {
   formOfOrganisation?: string;
   deductibleInputVAT?: boolean;
   bookingAccounts?: Account[];
-  taxAccounts?: any;
+  taxAccounts?: Account[];
   consultantNumber?: number;
   inputTaxDeductionQuotas?: { [key: string]: number };
   clientNumber?: number;
+}
+
+export interface RefObjectsChart {
+  links: {
+    id: string;
+    source: string;
+    target: string;
+  }[];
+  nodes: {
+    id: string;
+    label: string;
+    type: NodeTypeIds;
+  }[];
 }
 
 export function generateMockRefObjects(): RefObject[] {

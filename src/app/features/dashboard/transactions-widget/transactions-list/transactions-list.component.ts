@@ -2,16 +2,16 @@ import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core
 import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { Paging } from '@app/core/models';
+import { Paging, Transaction } from '@app/core/models';
 
 @Component({
   selector: 'do-transactions-list',
   templateUrl: './transactions-list.component.html',
 })
 export class TransactionsListComponent {
-  dataSource: any;
+  dataSource: MatTableDataSource<Transaction>;
 
-  displayedColumns = ['name', 'purpose', 'amount'];
+  displayedColumns = ['name', 'purpose', 'amount', 'refObject'];
 
   pageEvent: PageEvent;
 
@@ -35,14 +35,14 @@ export class TransactionsListComponent {
     }
   }
 
-  @Output() paginate = new EventEmitter<any>();
+  @Output() paginate = new EventEmitter<{ page: number; size: number }>();
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   initTable(transactions) {
-    this.dataSource = new MatTableDataSource<any>(transactions);
+    this.dataSource = new MatTableDataSource<Transaction>(transactions);
     this.dataSource.sort = this.sort;
   }
 

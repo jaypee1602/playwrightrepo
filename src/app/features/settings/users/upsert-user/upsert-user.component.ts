@@ -1,14 +1,12 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { User, UserRights } from '@app/core/models';
+import { User } from '@app/core/models';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { combineLatest } from 'rxjs';
 import { startWith, switchMap } from 'rxjs/operators';
 import { getUsersNameExists } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { EMAIL_PATTERN } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { ApiService } from '@app/core/services';
 
 @UntilDestroy()
 @Component({
@@ -21,45 +19,25 @@ export class UpsertUserComponent {
 
   isNameExist = false;
 
-  _user: User;
-
-  _users: User[];
-
-  filteredUsers: User[];
-
-  isUserRightsLoading = false;
-
   selectedUserId = null;
 
   @Input() isLoadingUsers: boolean;
 
   @Input() set user(user: User) {
     this.formGroup.reset();
-    this._user = user;
-    if (user) {
-      this.formGroup.patchValue(user);
-      this.filteredUsers = this._users && this._users.filter((item) => item.id !== this._user.id);
-    }
+    this.formGroup.patchValue(user);
   }
 
-  @Input() set users(users) {
-    if (users) {
-      this._users = users;
-      this.filteredUsers = this._user ? this.filteredUsers : this._users;
-    }
-  }
-
-  @Output() upsertUser = new EventEmitter<User>();
+  @Output() upsertUser = new EventEmitter<{ user: Partial<User>; cloneRightsFromUserId: number }>();
 
   @Output() resetForm = new EventEmitter();
 
-  constructor(private fb: FormBuilder, private store: Store<State>, private apiService: ApiService) {
+  constructor(private fb: FormBuilder, private store: Store<State>) {
     this.formGroup = this.fb.group({
       id: [''],
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
-      email: ['', [Validators.required, Validators.pattern(EMAIL_PATTERN)]],
-      userRightsDTO: [''],
+      email: ['', [Validators.required, Validators.email]],
     });
 
     combineLatest([
@@ -78,38 +56,21 @@ export class UpsertUserComponent {
   }
 
   onUpsertUser() {
-    this.upsertUser.emit(this.formGroup.value);
+    const value = {
+      user: this.formGroup.value,
+      cloneRightsFromUserId: this.selectedUserId,
+    };
+    this.upsertUser.emit(value);
     this.onResetForm();
   }
 
   selectUser(userId) {
-    if (!userId) {
-      this.formGroup.controls.userRightsDTO.patchValue(null);
-      return;
-    }
     this.selectedUserId = userId;
-    this.isUserRightsLoading = true;
-    this.apiService.getUserRights(userId).subscribe(
-      (userRights: UserRights) => {
-        const { paymentAccountRights, refObjectRights, roles } = userRights;
-        this.formGroup.controls.userRightsDTO.patchValue({
-          paymentAccountRights,
-          refObjectRights,
-          roles,
-        });
-        this.isUserRightsLoading = false;
-      },
-      () => {
-        this.isUserRightsLoading = false;
-      },
-    );
   }
 
   onResetForm() {
     this.formGroup.reset();
     this.resetForm.emit();
-    this._user = null;
-    this.filteredUsers = this._users;
     this.selectedUserId = null;
   }
 }

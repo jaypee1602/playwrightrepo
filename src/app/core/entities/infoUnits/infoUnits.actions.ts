@@ -1,4 +1,5 @@
 import { createAction, props } from '@ngrx/store';
+import { HttpErrorResponse } from '@angular/common/http';
 import { InformationUnit } from '../../models';
 
 export const loadInfoUnits = createAction('[InformationUnits API] Load InfoUnits');
@@ -10,7 +11,7 @@ export const loadInfoUnitsSuccess = createAction(
 
 export const loadInfoUnitsFail = createAction(
   '[InformationUnits API] Load InfoUnits Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const InfoUnitDelete = createAction('[InformationUnits Entity] Delete', props<{ id: number }>());
@@ -24,7 +25,7 @@ export const InfoUnitUpdateSuccess = createAction(
 
 export const InfoUnitUpdateFail = createAction(
   '[InformationUnits API] InfoUnit Update Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const InfoUnitStatusBumped = createAction(

@@ -1,19 +1,21 @@
 import { generateMockJournalEntries, generateMockJournalEntry, JournalEntryStatus } from '@app/core/models';
+import { Action } from '@ngrx/store';
+import { HttpErrorResponse } from '@angular/common/http';
 import { JournalEntriesReducer, initialState } from './journalEntries.reducer';
 import { JournalEntriesActions } from './journalEntries.actions';
 
 describe('JournalEntries Reducer', () => {
-  const journalEntries = generateMockJournalEntries() as any;
-  const journalEntry = generateMockJournalEntry() as any;
+  const journalEntries = generateMockJournalEntries();
+  const journalEntry = generateMockJournalEntry();
   const updatedJournalEntry = {
     ...journalEntry,
     status: JournalEntryStatus.REVIEWED,
-  } as any;
-  const error = new Error();
+  };
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   describe('unknown action', () => {
     it('should return the previous state', () => {
-      const action = {} as any;
+      const action = {} as Action;
 
       const result = JournalEntriesReducer(initialState, action);
 

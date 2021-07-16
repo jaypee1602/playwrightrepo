@@ -26,11 +26,15 @@ const reducer = createReducer(
     ...state,
     isRightsLoading: true,
   })),
-  on(UsersActions.BatchUsersRightsLoadSuccess, (state, { rightsForUsers }) => ({
-    ...state,
-    usersRights: rightsForUsers,
-    isRightsLoading: false,
-  })),
+  on(
+    UsersActions.BatchUsersRightsLoadSuccess,
+    UsersActions.BatchUsersRightsUpdateSuccess,
+    (state, { rightsForUsers }) => ({
+      ...state,
+      usersRights: rightsForUsers,
+      isRightsLoading: false,
+    }),
+  ),
   on(UsersActions.BatchUsersRightsLoadFail, (state) => ({
     ...state,
     isRightsLoading: false,
@@ -40,20 +44,22 @@ const reducer = createReducer(
     ...state,
     isRightsLoading: true,
   })),
-  on(UsersActions.BatchUsersRightsUpdateSuccess, (state, { rightsForUsers }) => ({
-    ...state,
-    usersRights: rightsForUsers,
-    isRightsLoading: false,
-  })),
   on(UsersActions.BatchUsersRightsUpdateFail, (state) => ({
     ...state,
     isRightsLoading: false,
   })),
 
   on(UsersActions.UsersLoadFail, (state) => ({ ...state, isLoading: false })),
-  on(UsersActions.UpsertUserSuccess, (state, { user }) => adapter.upsertOne(user, { ...state })),
-
-  on(UsersActions.DeleteUserSuccess, (state, { id }) => adapter.removeOne(id, state)),
+  on(UsersActions.UpsertUserSuccess, UsersActions.CreateUserWithRightsCloningSuccess, (state, { user }) =>
+    adapter.upsertOne(user, { ...state }),
+  ),
+  on(UsersActions.DeleteUserSuccess, (state, { id }) => adapter.removeOne(id, { ...state })),
+  on(UsersActions.UpdateUserRightsSuccess, (state, { rightsForUser }) => ({
+    ...state,
+    usersRights: state.usersRights.map((item) =>
+      item.userId === rightsForUser.userId ? rightsForUser : item,
+    ),
+  })),
 );
 
 export function UsersReducer(state: UsersState, action: Action) {

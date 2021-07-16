@@ -1,8 +1,8 @@
-<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows>
+<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows aria-label="Bookings export information">
 
   <!-- Created Column -->
   <ng-container matColumnDef="yearMonthColumn">
-    <th mat-header-cell *matHeaderCellDef>
+    <th mat-header-cell id="yearMonthColumn" *matHeaderCellDef>
       <span translate>Review month</span>
     </th>
     <td mat-cell *matCellDef="let review"> {{review?.$name}} </td>
@@ -10,7 +10,7 @@
 
   <!-- Created Column -->
   <ng-container matColumnDef="exportedColumn">
-    <th mat-header-cell *matHeaderCellDef>
+    <th mat-header-cell id="exportedColumn" *matHeaderCellDef>
       <span translate>Journal Entries exported</span>
     </th>
     <td mat-cell
@@ -25,7 +25,7 @@
 
   <!-- Exported Date Column -->
   <ng-container matColumnDef="availableColumn">
-    <th mat-header-cell *matHeaderCellDef>
+    <th mat-header-cell id="availableColumn" *matHeaderCellDef>
       <span translate>Journal Entries available</span>
     </th>
     <td mat-cell
@@ -40,7 +40,7 @@
 
   <!-- Exported Date Column -->
   <ng-container matColumnDef="containersColumn">
-    <th mat-header-cell *matHeaderCellDef>
+    <th mat-header-cell id="containersColumn" *matHeaderCellDef>
       <span translate>Export containers</span>
     </th>
     <td mat-cell

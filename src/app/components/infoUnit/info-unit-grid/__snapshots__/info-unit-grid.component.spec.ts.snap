@@ -28,6 +28,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
   utilsService={[Function UtilsService]}
 >
   <table
+    aria-label="Information units list"
     class="columns-padding mat-table mat-sort"
     mat-table=""
     matsort=""
@@ -47,6 +48,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         
         <th
           class="mat-header-cell cdk-column-status mat-column-status ng-tns-c11-0 ng-star-inserted mat-table-sticky mat-table-sticky-border-elem-top"
+          id="status"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; z-index: 100;"
@@ -243,6 +245,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         </th>
         <th
           class="mat-header-cell cdk-column-previewColumn mat-column-previewColumn ng-tns-c11-0 ng-star-inserted mat-table-sticky mat-table-sticky-border-elem-top"
+          id="previewColumn"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; z-index: 100;"
@@ -258,6 +261,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         <th
           aria-sort="none"
           class="mat-header-cell mat-sort-header ng-tns-c14-2 cdk-column-created mat-column-created ng-tns-c11-0 ng-star-inserted mat-table-sticky mat-table-sticky-border-elem-top"
+          id="created"
           mat-header-cell=""
           mat-sort-header=""
           ng-reflect-id=""
@@ -309,6 +313,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         </th>
         <th
           class="mat-header-cell cdk-column-partnerId mat-column-partnerId ng-tns-c11-0 ng-star-inserted mat-table-sticky mat-table-sticky-border-elem-top"
+          id="partnerId"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; z-index: 100;"
@@ -402,6 +407,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             </do-button>
             <do-partners-select-container
               class="filter-select hidden-select ng-tns-c11-0 ng-star-inserted"
+              multiple="true"
               ng-reflect-is-empty-value="true"
               ng-reflect-multiple="true"
               ng-reflect-open-changes="[object Object]"
@@ -409,23 +415,21 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               ng-reflect-title="Filter by partner"
             >
               <do-partners-select
-                class="ng-untouched ng-pristine ng-valid"
-                ng-reflect-form="[object Object]"
-                ng-reflect-form-group="[object Object]"
+                ng-reflect-initialized="true"
                 ng-reflect-is-empty-value="true"
                 ng-reflect-is-loading="true"
                 ng-reflect-multiple="true"
                 ng-reflect-open-changes="[object Object]"
                 ng-reflect-partners=""
+                ng-reflect-required="false"
                 ng-reflect-title="Filter by partner"
               >
                 
                 <div
-                  class="panel-select ng-untouched ng-pristine ng-valid ng-star-inserted"
-                  ng-reflect-form="[object Object]"
+                  class="panel-select ng-star-inserted"
                 >
                   <mat-form-field
-                    class="full-width-field mat-form-field ng-tns-c17-9 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+                    class="full-width-field mat-form-field ng-tns-c17-9 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder"
                     floatlabel="never"
                     ng-reflect-float-label="never"
                   >
@@ -448,11 +452,10 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                             aria-invalid="false"
                             aria-labelledby="mat-form-field-label-13 mat-select-value-13"
                             aria-required="false"
-                            class="mat-select ng-tns-c18-10 ng-untouched ng-pristine ng-valid mat-select-empty mat-select-multiple ng-star-inserted"
-                            formcontrolname="partnerId"
+                            class="mat-select ng-tns-c18-10 mat-select-empty mat-select-multiple ng-star-inserted"
                             id="mat-select-12"
+                            ng-reflect-error-state-matcher="[object Object]"
                             ng-reflect-multiple="true"
-                            ng-reflect-name="partnerId"
                             role="combobox"
                             tabindex="0"
                           >
@@ -569,6 +572,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         </th>
         <th
           class="mat-header-cell cdk-column-category mat-column-category ng-tns-c11-0 ng-star-inserted mat-table-sticky mat-table-sticky-border-elem-top"
+          id="category"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; z-index: 100;"
@@ -804,6 +808,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         </th>
         <th
           class="mat-header-cell cdk-column-refObjectId mat-column-refObjectId ng-tns-c11-0 ng-star-inserted mat-table-sticky mat-table-sticky-border-elem-top"
+          id="refObjectId"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; z-index: 100;"
@@ -1035,6 +1040,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
         </th>
         <th
           class="mat-header-cell cdk-column-userIds mat-column-userIds ng-tns-c11-0 ng-star-inserted mat-table-sticky mat-table-sticky-border-elem-top"
+          id="userIds"
           mat-header-cell=""
           role="columnheader"
           style="top: 0px; z-index: 100;"

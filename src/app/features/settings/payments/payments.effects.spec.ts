@@ -8,9 +8,10 @@ import { cold } from 'jest-marbles';
 import { PaymentsEffects } from '@app/features/settings/payments/payments.effects';
 import * as actions from '@app/features/settings/payments/payments.actions';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { Action } from '@ngrx/store';
 
 describe('PaymentsEffects', () => {
-  let actions$: Observable<any>;
+  let actions$: Observable<Action>;
   let effects: PaymentsEffects;
 
   beforeEach(() => {

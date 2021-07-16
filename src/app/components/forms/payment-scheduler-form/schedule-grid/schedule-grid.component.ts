@@ -35,7 +35,7 @@ interface PaymentScheduleAugmented extends PaymentSchedule {
 export class ScheduleGridComponent {
   readonly SOURCE_TYPE = JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
 
-  dataSource: any;
+  dataSource: MatTableDataSource<PaymentScheduleAugmented>;
 
   displayedColumns: string[];
 
@@ -52,8 +52,6 @@ export class ScheduleGridComponent {
   nextSchedule: PaymentScheduleAugmented;
 
   expandedElement: PaymentScheduleAugmented | null;
-
-  private _scheduleItemsArray: PaymentScheduleAugmented[];
 
   private _accounts: Account[];
 
@@ -90,7 +88,7 @@ export class ScheduleGridComponent {
   preliminaryVatReturnDate: { year: string; month: string };
 
   @Input()
-  documentDate: any;
+  documentDate: Date | string;
 
   @Input() set scheduleItemsArray(scheduleItemsArray: PaymentScheduleAugmented[]) {
     if (scheduleItemsArray) {
@@ -139,7 +137,6 @@ export class ScheduleGridComponent {
         this.showDots = false;
       }
 
-      this._scheduleItemsArray = targetItemsArray;
       this.initTable(targetItemsArray);
     }
   }
@@ -176,7 +173,7 @@ export class ScheduleGridComponent {
   }
 
   initTable(data) {
-    this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource = new MatTableDataSource<PaymentScheduleAugmented>(data);
   }
 
   cleanUpJournalEntry(entry: JournalEntry) {

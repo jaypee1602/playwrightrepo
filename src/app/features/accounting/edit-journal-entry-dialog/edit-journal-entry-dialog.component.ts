@@ -49,13 +49,11 @@ export class EditJournalEntryDialogComponent {
 
   targetAccountIsDisabled = false;
 
-  initialFormState: any;
+  initialFormState;
 
   minDate: Date | string;
 
   maxDate: Date | string;
-
-  taxAccounts: Account[] = [];
 
   bookingAccounts$: Observable<Account[]>;
 
@@ -191,6 +189,11 @@ export class EditJournalEntryDialogComponent {
     this.minDate = this.utilsService.dateStringToObject(journalEntry.serviceDateStart);
     this.maxDate = this.utilsService.dateStringToObject(journalEntry.serviceDateEnd);
     this.checkTaxQuoteApplicability();
+    this.bookingFormGroup.controls.preliminaryVatReturnDate.valueChanges
+      .pipe(untilDestroyed(this))
+      .subscribe(() => {
+        this.checkTaxQuoteApplicability();
+      });
   }
 
   checkTaxQuoteApplicability() {
@@ -198,7 +201,7 @@ export class EditJournalEntryDialogComponent {
       this.taxQuoteApplicable = false;
       return;
     }
-    const { preliminaryVatReturnDate } = this.accountingFormGroup.value;
+    const { preliminaryVatReturnDate } = this.bookingFormGroup.getRawValue();
     this.taxQuotePercentage = this.formService.getCurrentTaxQuoteByPreliminaryObject(
       this.dialogData.refObjectId,
       preliminaryVatReturnDate,

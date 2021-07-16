@@ -3,18 +3,19 @@
 exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] = `
 <do-partners-select
   _partners={[Function Array]}
+  changeDetectorRef={[Function ViewRef_]}
+  errorMatcher={[Function Object]}
   filterSelectNames={[Function Object]}
-  formGroup={[Function FormGroup]}
+  initialized={[Function Boolean]}
   isLoading={[Function Boolean]}
   select={[Function MatSelect]}
   selectPartner={[Function EventEmitter_]}
 >
   <div
-    class="panel-select ng-untouched ng-pristine ng-valid ng-star-inserted"
-    ng-reflect-form="[object Object]"
+    class="panel-select ng-star-inserted"
   >
     <mat-form-field
-      class="full-width-field mat-form-field ng-tns-c8-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+      class="full-width-field mat-form-field ng-tns-c8-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder"
       floatlabel="never"
       ng-reflect-float-label="never"
     >
@@ -37,10 +38,9 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
               aria-invalid="false"
               aria-labelledby="mat-form-field-label-1 mat-select-value-1"
               aria-required="false"
-              class="mat-select ng-tns-c9-1 ng-untouched ng-pristine ng-valid mat-select-empty ng-star-inserted"
-              formcontrolname="partnerId"
+              class="mat-select ng-tns-c9-1 mat-select-empty ng-star-inserted"
               id="mat-select-0"
-              ng-reflect-name="partnerId"
+              ng-reflect-error-state-matcher="[object Object]"
               role="combobox"
               tabindex="0"
             >
@@ -157,8 +157,10 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
 exports[`PartnersSelectComponent should match snapshot without params 1`] = `
 <do-partners-select
   _partners={[Function Array]}
+  changeDetectorRef={[Function ViewRef_]}
+  errorMatcher={[Function Object]}
   filterSelectNames={[Function Object]}
-  formGroup={[Function FormGroup]}
+  initialized={[Function Boolean]}
   selectPartner={[Function EventEmitter_]}
 >
   
@@ -169,17 +171,18 @@ exports[`PartnersSelectComponent should see select options 1`] = `
 <do-partners-select
   _partners={[Function Array]}
   _selectedId={[Function Number]}
+  changeDetectorRef={[Function ViewRef_]}
+  errorMatcher={[Function Object]}
   filterSelectNames={[Function Object]}
-  formGroup={[Function FormGroup]}
+  initialized={[Function Boolean]}
   select={[Function MatSelect]}
   selectPartner={[Function EventEmitter_]}
 >
   <div
-    class="panel-select ng-valid ng-star-inserted ng-touched ng-dirty"
-    ng-reflect-form="[object Object]"
+    class="panel-select ng-star-inserted"
   >
     <mat-form-field
-      class="full-width-field mat-form-field ng-tns-c12-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder ng-valid mat-focused ng-touched ng-dirty"
+      class="full-width-field mat-form-field ng-tns-c12-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder mat-focused"
       floatlabel="never"
       ng-reflect-float-label="never"
     >
@@ -202,10 +205,9 @@ exports[`PartnersSelectComponent should see select options 1`] = `
               aria-invalid="false"
               aria-labelledby="mat-form-field-label-3 mat-select-value-3"
               aria-required="false"
-              class="mat-select ng-tns-c13-1 ng-valid ng-star-inserted ng-touched ng-dirty"
-              formcontrolname="partnerId"
+              class="mat-select ng-tns-c13-1 ng-star-inserted"
               id="mat-select-2"
-              ng-reflect-name="partnerId"
+              ng-reflect-error-state-matcher="[object Object]"
               ng-reflect-value="10003"
               role="combobox"
               tabindex="0"

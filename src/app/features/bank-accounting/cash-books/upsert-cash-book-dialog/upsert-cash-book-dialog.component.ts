@@ -12,7 +12,7 @@ export class UpsertCashBookDialogComponent {
 
   cashBook: CashBook;
 
-  @Output() upsertCashBook = new EventEmitter<any>();
+  @Output() upsertCashBook = new EventEmitter<CashBook>();
 
   constructor(private fb: FormBuilder, @Optional() @Inject(MAT_DIALOG_DATA) public dialogData) {
     this.formGroup = this.fb.group({

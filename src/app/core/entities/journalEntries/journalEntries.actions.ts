@@ -1,5 +1,6 @@
 import { createAction, props } from '@ngrx/store';
 import { JournalEntryExportContainer, JournalEntry } from '@app/core/models';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export const JournalEntriesLoad = createAction(
   '[Journal Entries API] Load JournalEntries',
@@ -13,7 +14,7 @@ export const JournalEntriesLoadSuccess = createAction(
 
 export const JournalEntriesLoadFail = createAction(
   '[Journal Entries API] Load JournalEntries Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const UpdateJournalEntry = createAction(
@@ -28,7 +29,7 @@ export const UpdateJournalEntrySuccess = createAction(
 
 export const UpdateJournalEntryFail = createAction(
   '[Journal Entries API] Update Journal Entry Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const DeleteJournalEntries = createAction(
@@ -43,7 +44,7 @@ export const DeleteJournalEntriesSuccess = createAction(
 
 export const DeleteJournalEntriesFail = createAction(
   '[Journal Entries API] Delete Journal Entries Fail',
-  props<{ error: any; errorMessage?: string }>(),
+  props<{ error: HttpErrorResponse; errorMessage?: string }>(),
 );
 
 export const CreateNewJournalEntries = createAction(
@@ -68,7 +69,7 @@ export const CreateNewJournalEntriesSuccess = createAction(
 
 export const CreateNewJournalEntriesFail = createAction(
   '[Journal Entries API] Create New Journal Entries Fail',
-  props<{ error: any; infoUnitId?: number; refObjectId?: number; errorMessage?: string }>(),
+  props<{ error: HttpErrorResponse; infoUnitId?: number; refObjectId?: number; errorMessage?: string }>(),
 );
 
 export const LoadExportContainers = createAction(
@@ -83,7 +84,7 @@ export const LoadExportContainersSuccess = createAction(
 
 export const LoadExportContainersFail = createAction(
   '[Journal Entries API] Load Journal Entries Export Containers Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const CreateNewExportContainer = createAction(
@@ -98,7 +99,7 @@ export const CreateNewExportContainerSuccess = createAction(
 
 export const CreateNewExportContainerFail = createAction(
   '[Journal Entries API] Create New Journal Entries Export Container Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const GetExportContainerCsv = createAction(
@@ -117,7 +118,7 @@ export const GetExportContainerCsvSuccess = createAction(
 
 export const GetExportContainerCsvFail = createAction(
   '[Journal Entries API] Get Journal Entries Export Container CSV Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const SaveExportContainerCsvSuccess = createAction(
@@ -131,7 +132,7 @@ export const SaveExportContainerCsv = createAction(
 
 export const SaveExportContainerCsvFail = createAction(
   '[Journal Entries API] Save Journal Entries Export Container CSV Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const UpdateJournalEntries = createAction(
@@ -146,7 +147,7 @@ export const UpdateJournalEntriesSuccess = createAction(
 
 export const UpdateJournalEntriesFail = createAction(
   '[Journal Entries API] Update Journal Entries Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const JournalEntriesActions = {

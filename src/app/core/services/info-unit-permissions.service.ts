@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { getUserRights } from '@app/core/store/user';
+import { getMyUserRights } from '@app/core/store/my-user';
 import { BehaviorSubject } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
@@ -46,7 +46,7 @@ export class InfoUnitPermissionsService {
 
   setUserPermissions(refObjectId, category) {
     if (refObjectId) {
-      this.store.select(getUserRights).subscribe((userRights) => {
+      this.store.select(getMyUserRights).subscribe((userRights) => {
         if (userRights) {
           const refObjectRight = userRights.refObjectRights.find(
             (rights) => rights.refObjectId === refObjectId,

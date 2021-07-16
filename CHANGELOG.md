@@ -1,3 +1,56 @@
+# Changelog
+
+## v0.9.5
+- feat: implemented api for datev import
+- feat: users can change multiple bank accounts and save them with one click
+- feat: display only available transactions for matching on the 'matching' page
+- feat: hide 'transactions' widget
+- feat: remove 'Übersicht' widget completely
+- refactor: DetailsRegistrationDates component at UPV should use form change detector base class to incapsulate form processing
+- refactor: get rid of type 'any' in all project
+- refactor: decrease count of sonarcloud code smalls
+- refactor: provided additional check to ensure the document file URL is safe to use
+- refactor: get rid of all sonarcloud bugs
+- refactor: remove "assign" on bank transaction list page
+- fix: the 'You have unsaved changes' dialog appears when switching from empty infoUnit to infoUnit which has at least category
+- fix: the 'Weiter' button is disabled in the 'Detailerfassung' panel even if all required fields are filled
+- fix: when infoUnit doesn't have 'refObject' and we change category from 'Eingangsrechnung' to 'Ausgangsrechnung' partner type doesn't change
+- fix: console error when saving refObject without partner on the UPV page
+- fix: can't create scheduled bookings for refObject type == REF_PERSON
+- fix: on UPV on add partner «+» button click no validation performed if no refObject selected 
+- fix: on UPV no invalid state is displayed for partner select
+- fix: on UPV on add partner «+» button click selected partner did not cleared
+- fix: reset selected partner on select IU without partner
+- fix: when deleting all the refObjects, the last one isn't cleared from the list 
+
+
+## v0.9.4
+- fix: show payments sum for bank account with refEstate type
+- fix: email validation
+- fix: missed favorite category group for accounts
+- fix: show payments sum for bank account with refEstate type for widget on the dashboard
+- fix: rename netto to betrag for refObject type person
+- tax quotas value are break down for multiple lines at UPV
+- fix: unable to change PreliminaryVatReturnDate at journal entry editing
+- feat: confirmation on refObject change if unsaved on user permissions page
+- feat: implemented user roles editing
+- fix: reset selected infoUnit and preview on Freigaben on the workflow page
+- fix: hide refObject what doesn't have assigned bank account
+- feat: persist open categories by URI parameter
+- fix: fixed filtration on the 'pay-info-unit' page
+- fix: summary on all documents page is empty
+- fix: icon displaying for 'all documents' category
+- fix: add default limit of 100 billion to input values
+- fix: change detection fixed after JE update on workflow page
+- fix: no VAT quota applied on zero values
+- refactor: refObject name pipes and adder refObject column to the 'Bankbewegungen' widget
+- feat: selected infoUnit displayed at query params on workflow page
+- fix: user rights cloning on user creation
+- fix: new value not emitted without selectedId property on refObject select
+- fix: non selection of partner prevent infoUnit save on workflow page
+- refactor: user store (actions, selectors, effects)
+- feat: added checking for existing cost center name
+
 ## v0.9.3
 
 - Fixed resubmission date formatting after date libraries migration

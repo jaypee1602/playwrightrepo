@@ -1,44 +1,45 @@
 import { User, generateMockUser } from '@app/core/models';
-import { initialState, reducer } from './user.reducer';
-import * as UserActions from './user.actions';
+import { HttpErrorResponse } from '@angular/common/http';
+import { initialState, reducer } from './my-user.reducer';
+import * as MyUserActions from './my-user.actions';
 
 describe('User Reducer', () => {
   const user: User = generateMockUser();
-  const error = new Error();
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   describe('[My User API] Load My User', () => {
-    it('should toggle myUserIsLoading in state', () => {
-      const action = UserActions.MyUserLoad();
+    it('should toggle isUserLoading in state', () => {
+      const action = MyUserActions.MyUserLoad();
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        myUserIsLoading: true,
+        isUserLoading: true,
       });
     });
   });
 
   describe('[My User API] Loaded My User Successfully', () => {
     it('should load my user to state', () => {
-      const action = UserActions.MyUserLoadSuccess({ user });
+      const action = MyUserActions.MyUserLoadSuccess({ user });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        myUser: user,
-        myUserIsLoading: false,
+        user,
+        isUserLoading: false,
       });
     });
   });
 
   describe('[My User API] Loaded My User Failed', () => {
-    it('should toggle myUserIsLoading in state on error', () => {
-      const action = UserActions.MyUserLoadFail({ error });
+    it('should toggle isUserLoading in state on error', () => {
+      const action = MyUserActions.MyUserLoadFail({ error });
       const result = reducer(initialState, action);
 
       expect(result).toEqual({
         ...initialState,
-        myUserIsLoading: false,
+        isUserLoading: false,
       });
     });
   });

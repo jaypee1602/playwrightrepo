@@ -6,8 +6,7 @@
           <input
             formControlName="name"
             matInput
-            placeholder="{{('basicEntities.name' | translate)}}*"
-          >
+            placeholder="{{'basicEntities.name' | translate}}*">
         </mat-form-field>
       </div>
       <div class="col-sm-6">
@@ -15,8 +14,7 @@
           <input
             formControlName="datevReference"
             matInput
-            placeholder="{{('views.costCenter.datevReference' | translate)}}"
-          >
+            placeholder="{{'views.costCenter.datevReference' | translate}}">
         </mat-form-field>
       </div>
     </div>
@@ -37,20 +35,24 @@
   </div>
 </div>
 
+<div class="error-msg" *ngIf="isNameExist">
+  <span translate>views.costCenter.alreadyExist</span>
+</div>
+
 <div class="form-buttons">
   <button *ngIf="!formGroup.controls.id.value"
           mat-raised-button
           class="add-partner"
           color="primary"
           (click)="onUpsertCostCenter()"
-          [disabled]="!formGroup.valid">
+          [disabled]="!formGroup.valid || isNameExist">
     <span translate>actions.create</span>
   </button>
   <ng-container *ngIf="formGroup.controls.id.value">
     <button mat-raised-button
             color="primary"
             (click)="onUpsertCostCenter()"
-            [disabled]="!formGroup.dirty || !formGroup.valid">
+            [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist">
       <span translate>actions.save</span>
     </button>
     <button mat-raised-button

@@ -29,6 +29,7 @@ const routes: Routes = [
       {
         path: routesList.payments,
         component: PaymentsComponent,
+        canDeactivate: ['canDeactivatePayments'],
       },
       {
         path: routesList.users,
@@ -46,5 +47,11 @@ const routes: Routes = [
 @NgModule({
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule],
+  providers: [
+    {
+      provide: 'canDeactivatePayments',
+      useValue: (component: PaymentsComponent) => component.confirmRedirect(),
+    },
+  ],
 })
 export class SettingsRoutingModule {}

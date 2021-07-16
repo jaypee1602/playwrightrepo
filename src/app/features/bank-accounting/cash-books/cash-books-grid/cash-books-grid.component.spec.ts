@@ -45,32 +45,4 @@ describe('CashBooksGridComponent', () => {
     expect(component.displayedColumns).not.toBeUndefined();
     expect(component.dataSource.data).toBe(cashBooks);
   });
-
-  // it('should not set values to table when cashBooks=null', () => {
-  //   const component = spectator.component;
-  //
-  //   spectator.setInput('cashBooks', null);
-  //
-  //   expect(component.displayedColumns).toBeUndefined();
-  //   expect(component.dataSource).toBeUndefined();
-  // });
-
-  // it('should set filter value when filter input is set', () => {
-  //   const component = spectator.component;
-  //   const filter = {search: 'text', refObjectId: 1};
-  //
-  //   spectator.setInput('cashBooks', cashBooks);
-  //   spectator.setInput('filter', filter);
-  //
-  //   expect(component.dataSource.filter).toBe(filter);
-  // });
-
-  // it('should set filter to default value when filter=null', () => {
-  //   const component = spectator.component;
-  //
-  //   spectator.setInput('cashBooks', cashBooks);
-  //   spectator.setInput('filter', null);
-  //
-  //   expect(component.dataSource.filter).toBe('');
-  // });
 });

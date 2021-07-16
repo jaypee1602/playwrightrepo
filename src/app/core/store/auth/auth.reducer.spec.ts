@@ -1,3 +1,4 @@
+import { Action } from '@ngrx/store';
 import { reducer, initialState } from './auth.reducer';
 import { authSuccess, logout } from './auth.actions';
 
@@ -6,9 +7,9 @@ describe('Auth Reducer', () => {
     'token: "v2.local.vJIjS3V3Oto8Pq44Kr_vNUaTWt4muBnWP6dczR25ET2WgiSL0o0rS62Be9SAgjyEWdLv5YzcECcZlZpyQR-StOaG9N3kT8aS5uuX' +
     '-Oh5mNfvcAh9YxvCrvAOhvqK5Fura6pTezhIX_BiW2HyyIVJ7Gz2LcFaliW8PSnGk0FeH7NnvqI7hGjQY8KRxQEcLjIpGtlujhhDci1itA"';
 
-  describe('an unknown action', () => {
+  describe('unknown action', () => {
     it('should return the previous state', () => {
-      const action = {} as any;
+      const action = {} as Action;
 
       const result = reducer(initialState, action);
 

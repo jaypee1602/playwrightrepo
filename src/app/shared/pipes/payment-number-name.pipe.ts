@@ -12,7 +12,7 @@ import { PaymentAccountObj, PaymentAccountType } from '@app/core/models';
 export class PaymentAccountNamePipe implements PipeTransform {
   constructor(private store: Store<State>) {}
 
-  transform(paymentAccountObj: PaymentAccountObj): Observable<any> {
+  transform(paymentAccountObj: PaymentAccountObj): Observable<string> {
     if (!paymentAccountObj) {
       return null;
     }

@@ -1,8 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormService } from '@app/core/services';
+import { Component, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { DATE_FORMATS } from '@app/constants';
+import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detection-base.abstract';
+import { JournalEntryAccounting, InformationUnit } from '@app/core/models';
 
 @Component({
   selector: 'do-details-registration-dates',
@@ -17,7 +20,9 @@ import { DATE_FORMATS } from '@app/constants';
     { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
   ],
 })
-export class DetailsRegistrationDatesComponent {
+export class DetailsRegistrationDatesComponent
+  extends FormChangeDetectorBase<InformationUnit>
+  implements OnDestroy {
   minDate: Date;
 
   maxDate: Date;
@@ -26,26 +31,42 @@ export class DetailsRegistrationDatesComponent {
 
   currencyList = [{ id: 1, name: 'EUR' }];
 
-  _formGroup: FormGroup;
-
-  @Input() set formGroup(formGroup: FormGroup) {
-    if (formGroup) {
-      this._formGroup = formGroup;
-    }
+  @Input() set infoUnit(iu: InformationUnit) {
+    if (!iu) return;
+    this.setInitialValue(iu);
     this.clearDates();
+    this.resetChangeDetection();
   }
 
-  @Input() disabled: boolean;
+  @Input()
+  get disabled(): boolean {
+    return this.isDisabled;
+  }
+
+  set disabled(value: boolean) {
+    if (value) {
+      this.disable();
+    } else {
+      this.enable();
+    }
+  }
+
+  private _isContract: boolean;
+
+  @Input()
+  get isContract(): boolean {
+    return this._isContract;
+  }
+
+  set isContract(value: boolean) {
+    this._isContract = value;
+    this.handleCategoryType();
+    this.resetChangeDetection();
+  }
 
   @Output() focusOut = new EventEmitter();
 
-  get formAccounting() {
-    return this._formGroup.get('accounting') as FormGroup;
-  }
-
-  get formContract() {
-    return this._formGroup.get('contract') as FormGroup;
-  }
+  @Output() changes = new EventEmitter<{ invoiceNumber: string; accounting: JournalEntryAccounting }>();
 
   changeDocumentDate(value) {
     if (!this.minDate && value && !(this.maxDate && this.maxDate < value)) {
@@ -77,8 +98,97 @@ export class DetailsRegistrationDatesComponent {
     return null;
   }
 
-  clearDates() {
+  private clearDates() {
     this.minDate = null;
     this.maxDate = null;
+  }
+
+  constructor(public formService: FormService) {
+    super(formService);
+  }
+
+  handleCategoryType() {
+    const dueDate = this.formAccounting.get('dueDate');
+    const year = this.formAccounting.controls.preliminaryVatReturnDate.get('year');
+    const month = this.formAccounting.controls.preliminaryVatReturnDate.get('month');
+
+    if (this.isContract) {
+      this.formGroup.removeControl('invoiceNumber');
+      this.formGroup.addControl('contract', this.formService.getBlankContract());
+      this.formGroup.addControl('notes', new FormControl(null));
+      dueDate.clearValidators();
+      year.clearValidators();
+      month.clearValidators();
+    } else {
+      if (!this.formGroup.get('invoiceNumber')) {
+        this.formGroup.addControl('invoiceNumber', new FormControl(null));
+      }
+      this.formGroup.removeControl('contract');
+      this.formGroup.removeControl('notes');
+      dueDate.setValidators([Validators.required]);
+      year.setValidators([Validators.required]);
+      month.setValidators([Validators.required]);
+      if (!year.value || !month.value) {
+        if (this.initialValue?.accounting.preliminaryVatReturnDate) {
+          const preliminaryVatReturnDate = this.formService.setPreliminaryVatReturnDate(
+            this.initialValue.accounting.preliminaryVatReturnDate,
+          );
+          this.formAccounting.controls.preliminaryVatReturnDate.patchValue(preliminaryVatReturnDate);
+        }
+      }
+    }
+    dueDate.updateValueAndValidity();
+    year.updateValueAndValidity();
+    month.updateValueAndValidity();
+  }
+
+  get formAccounting() {
+    return this.formGroup.get('accounting') as FormGroup;
+  }
+
+  get formContract() {
+    return this.formGroup.get('contract') as FormGroup;
+  }
+
+  protected afterChanges(value) {
+    this.changes.emit({ ...value, accounting: value.accounting as JournalEntryAccounting });
+  }
+
+  // abstract methods of the base class //
+  createInitialForm() {
+    return this.formService.getBlankDetailsAccounting();
+  }
+
+  setInitialValue(iu) {
+    super.setInitialValue(iu);
+    this.formAccounting.patchValue({ currency: 'EUR' });
+  }
+
+  setFormValue(iu: InformationUnit) {
+    const preliminaryVatReturnDate = this.formService.setPreliminaryVatReturnDate(
+      iu.accounting.preliminaryVatReturnDate,
+    );
+    const accounting = { ...iu.accounting, preliminaryVatReturnDate };
+    this.formGroup.patchValue({ ...iu, accounting: accounting as JournalEntryAccounting });
+    this.storeFormHash();
+  }
+  // --------------------------------- //
+
+  disable() {
+    super.disable();
+    if (this.formContract) {
+      this.formContract.disable();
+    }
+  }
+
+  enable() {
+    super.enable();
+    if (this.formContract) {
+      this.formContract.enable();
+    }
+  }
+
+  ngOnDestroy() {
+    this.destroy();
   }
 }

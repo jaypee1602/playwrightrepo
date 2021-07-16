@@ -1,8 +1,8 @@
-<table mat-table [dataSource]="dataSource" multiTemplateDataRows>
+<table mat-table [dataSource]="dataSource" multiTemplateDataRows aria-label="Bookings amount and account list">
 
   <!-- Amount Column -->
   <ng-container matColumnDef="amount">
-    <th mat-header-cell *matHeaderCellDef>
+    <th mat-header-cell id="amount" *matHeaderCellDef>
       <span translate>journalEntry.amount</span>
     </th>
     <td mat-cell *matCellDef="let position">
@@ -13,20 +13,19 @@
         (paste)="handleAmountChange(position, +$event.target.value)"
         (input)="handleAmountChange(position, +$event.target.value)">
       </do-number-input>
-      </td>
+    </td>
   </ng-container>
 
   <!-- Account Column -->
   <ng-container matColumnDef="account">
-    <th mat-header-cell *matHeaderCellDef>
+    <th mat-header-cell id="account" *matHeaderCellDef>
       <span translate>journalEntry.account</span>
     </th>
     <td mat-cell *matCellDef="let position">
       <do-accounts-select
         [value]="position?.bookingAccountId"
         [accounts]="filteredAccounts"
-        (selectAccount)="handleAccountSelect(position, $event)"
-      >
+        (selectAccount)="handleAccountSelect(position, $event)">
       </do-accounts-select>
     </td>
   </ng-container>

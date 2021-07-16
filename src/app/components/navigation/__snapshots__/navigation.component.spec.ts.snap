@@ -158,8 +158,10 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             href="/upv"
             mat-icon-button=""
             ng-reflect-color="primary"
+            ng-reflect-query-params-handling="merge"
             ng-reflect-router-link="/upv"
             ng-reflect-router-link-active="active-link"
+            queryparamshandling="merge"
             routerlinkactive="active-link"
             tabindex="0"
           >

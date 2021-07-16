@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
@@ -7,15 +7,27 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
 import { NotificationService, StoreService } from '@app/core/services';
 import { getPaymentsAll, getPaymentsIsLoading, EntityActions } from '@app/core/entities';
-import { isRefObjectAdmin } from '@app/core/store/user';
+import { isMyUserRefObjectAdmin } from '@app/core/store/my-user';
 import {
   getIsLoadingBankData,
   getIsLoadingRefreshConnection,
 } from '@app/features/settings/payments/payments.selectors';
 import { PaymentAccount } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { ImportBankDialogComponent } from './import-bank-dialog/import-bank-dialog.component';
 import * as BankActions from './payments.actions';
+
+interface PartialPaymentAccount {
+  id: number;
+  aliasName: string;
+  refObjectId: number;
+}
+
+interface PaymentsEntity {
+  [id: number]: PartialPaymentAccount;
+}
 
 @UntilDestroy()
 @Component({
@@ -34,13 +46,17 @@ export class PaymentsComponent {
 
   isUserRefObjectAdmin$: Observable<boolean>;
 
-  snackBarRef: MatSnackBarRef<any>;
+  snackBarRef: MatSnackBarRef<RequestNotificationComponent>;
 
   groupedBookingAccounts: {
     bankName: string;
     bankConnectionId: string;
     payments: PaymentAccount[];
   }[] = [];
+
+  paymentsEntityFromEdit: PaymentsEntity = {};
+
+  paymentsForSave = [];
 
   constructor(
     private store: Store<State>,
@@ -49,6 +65,7 @@ export class PaymentsComponent {
     private dialog: MatDialog,
     private storeService: StoreService,
     private notificationService: NotificationService,
+    private confirmDialogService: ConfirmDialogService,
   ) {
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       if (params.callbackUuid) {
@@ -61,6 +78,7 @@ export class PaymentsComponent {
       .subscribe((payments) => {
         this.payments = [...payments];
         this.groupBookingAccounts(this.payments);
+        this.paymentsForSave = [];
       });
     this.isLoading$ = this.store.select(getPaymentsIsLoading);
     this.store
@@ -75,8 +93,20 @@ export class PaymentsComponent {
         }
       });
     this.isLoadingRefreshConnection$ = this.store.select(getIsLoadingRefreshConnection);
-    this.isUserRefObjectAdmin$ = this.store.select(isRefObjectAdmin);
+    this.isUserRefObjectAdmin$ = this.store.select(isMyUserRefObjectAdmin);
     this.checkForCallbackAfterAuth();
+  }
+
+  @HostListener('window:beforeunload', ['$event'])
+  @HostListener('window:pagehide', ['$event'])
+  handleUnload($event) {
+    if (this.paymentsForSave.length) {
+      $event.preventDefault();
+      // for legacy browsers that supports customized message
+      // eslint-disable-next-line no-param-reassign
+      $event.returnValue = 'You have unsaved changes. Do you really want to close the window?';
+    }
+    return $event;
   }
 
   groupBookingAccounts(payments) {
@@ -142,14 +172,58 @@ export class PaymentsComponent {
     this.store.dispatch(BankActions.RefreshBankConnection({ id }));
   }
 
-  onEditPayment(payment: { id: number; aliasName: string; refObjectId: number }) {
-    const { id, aliasName, refObjectId } = payment;
-    this.store.dispatch(
-      EntityActions.PaymentsActions.UpdatePayment({
-        id,
-        aliasName,
-        refObjectId,
-      }),
-    );
+  /**
+   * Checks payments for saving on payment editing
+   * @remarks
+   * This method sets alias names to default empty string values, because backend default value is null, but
+   * could be saved to empty string also
+   * @param payments - list of payment accounts
+   */
+  onPaymentChange(payments: PartialPaymentAccount[]) {
+    this.paymentsForSave = [];
+    const paymentsEntityFromEdit = this.getPaymentsEntityFromEdit(payments);
+    Object.values(paymentsEntityFromEdit).forEach((payment: PartialPaymentAccount) => {
+      const { id, aliasName, refObjectId } = payment;
+      const initPayment = this.payments.find((item) => item.id === id);
+      const name = typeof aliasName === 'string' ? aliasName.trim() : '';
+      const initAliasName = initPayment?.aliasName ?? '';
+      const isAliasNameChanged = initAliasName !== name;
+      const isRefObjectChanged = initPayment?.refObjectId !== refObjectId;
+      if (isRefObjectChanged || isAliasNameChanged) {
+        this.paymentsForSave.push(payment);
+      }
+    });
+  }
+
+  /**
+   * Sets object with unique payments
+   * @param payments - list of payment accounts
+   * @returns The object with unique payment accounts
+   * @private
+   */
+  private getPaymentsEntityFromEdit(payments: PartialPaymentAccount[]): PaymentsEntity {
+    payments.forEach((payment) => {
+      this.paymentsEntityFromEdit[payment.id] = payment;
+    });
+    return this.paymentsEntityFromEdit;
+  }
+
+  /**
+   * Dispatch the action for batch payment accounts update
+   */
+  saveBankAccounts() {
+    const payments = this.paymentsForSave;
+    this.store.dispatch(EntityActions.PaymentsActions.BatchPaymentsUpdate({ payments }));
+  }
+
+  /**
+   * Check if there are unsaved changes on page living
+   * @see canDeactivatePayments guard for calling this function
+   */
+  confirmRedirect(): boolean | Observable<boolean> {
+    if (this.paymentsForSave.length) {
+      return this.confirmDialogService.open('views.dialogues.confirmUnsavedPaymentAccountsChange');
+    }
+    return true;
   }
 }

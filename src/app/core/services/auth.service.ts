@@ -10,7 +10,7 @@ import { StoreService, TenantsService } from '@app/core/services';
   providedIn: 'root',
 })
 export class AuthService {
-  private _decodedAccessToken: any;
+  private _decodedAccessToken: string;
 
   get decodedAccessToken() {
     return this._decodedAccessToken;
@@ -24,7 +24,7 @@ export class AuthService {
     private storeService: StoreService,
   ) {}
 
-  async initAuth(): Promise<any> {
+  async initAuth() {
     return new Promise((resolveFn, rejectFn) => {
       // setup oauthService
       this.oauthService.configure(this.authConfig);
@@ -62,8 +62,7 @@ export class AuthService {
     const token = this.oauthService.getAccessToken();
     this.tenantsService
       .setTenantData(token)
-      .then(() => this.store.dispatch(AuthActions.authSuccess({ token })))
-      .catch(() => {});
+      .then(() => this.store.dispatch(AuthActions.authSuccess({ token })));
   }
 
   checkQueryParam() {

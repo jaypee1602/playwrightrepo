@@ -1,13 +1,13 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
-import { Paging } from '@app/core/models';
+import { Paging, Transaction } from '@app/core/models';
 import { TransactionsActions } from './transactions.actions';
 
-export interface TransactionsState extends EntityState<any> {
+export interface TransactionsState extends EntityState<Transaction> {
   isLoading: boolean;
   paging: Paging;
 }
-export const adapter: EntityAdapter<any> = createEntityAdapter<any>();
+export const adapter: EntityAdapter<Transaction> = createEntityAdapter<Transaction>();
 export const initialState: TransactionsState = adapter.getInitialState({
   isLoading: false,
   paging: null,

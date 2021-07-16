@@ -1,13 +1,12 @@
 import { Injectable } from '@angular/core';
-import { of } from 'rxjs';
-import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
+import { forkJoin, of } from 'rxjs';
+import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
 import { select, Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { getMyUser } from '@app/core/store/user';
-import * as UserActions from '@app/core/store/user/user.actions';
-import { UserRights } from '@app/core/models';
+import { getMyUser, MyUserRightsLoadSuccess } from '@app/core/store/my-user';
+import { User, UserRights } from '@app/core/models';
 import { UsersActions } from './users.actions';
 
 @Injectable()
@@ -42,22 +41,33 @@ export class UsersEffects {
     ),
   );
 
+  updateUserRights$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(UsersActions.UpdateUserRights),
+      switchMap(({ userRights }) =>
+        this.apiService.updateUserRights(userRights).pipe(
+          map((rightsForUser: UserRights) => UsersActions.UpdateUserRightsSuccess({ rightsForUser })),
+          catchError((error) => of(UsersActions.UpdateUserRightsFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
   updateMyUser$ = createEffect(() =>
     this.actions$.pipe(
       ofType(UsersActions.BatchUsersRightsUpdateSuccess),
       mergeMap(({ rightsForUsers }) =>
         this.store.pipe(
           select(getMyUser),
-          map((myUser: any) => [myUser, rightsForUsers]),
+          map((myUser: User) => {
+            const userRights = rightsForUsers.find((rights: UserRights) => rights.userId === myUser.id);
+            if (!userRights) {
+              return null;
+            }
+            return MyUserRightsLoadSuccess({ userRights });
+          }),
         ),
       ),
-      map(([myUser, rightsForUsers]) => {
-        const userRights = rightsForUsers.find((rights: UserRights) => rights.userId === myUser.id);
-        if (!userRights) {
-          return null;
-        }
-        return UserActions.UserRightsLoadSuccess({ userRights });
-      }),
     ),
   );
 
@@ -85,6 +95,25 @@ export class UsersEffects {
             }),
           ),
           catchError((error) => of(UsersActions.DeleteUserFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  createUserWithRightsCloning$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(UsersActions.CreateUserWithRightsCloning),
+      switchMap(({ user, cloneRightsFromUserId }) =>
+        forkJoin([
+          this.apiService.upsertUser(user),
+          this.apiService.getUserRights(cloneRightsFromUserId),
+        ]).pipe(
+          concatMap(([newUser, userRightsForClone]) =>
+            this.apiService.updateUserRights({ ...userRightsForClone, userId: newUser.id }).pipe(
+              map(() => UsersActions.CreateUserWithRightsCloningSuccess({ user: newUser })),
+              catchError((error) => of(UsersActions.CreateUserWithRightsCloningFail({ error }))),
+            ),
+          ),
         ),
       ),
     ),

@@ -4,27 +4,29 @@ import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { ApiService } from '@app/core/services';
 import { User, UserRights, generateMockUser, generateMockUserRights } from '@app/core/models';
-import { UserEffects } from './user.effects';
+import { Action } from '@ngrx/store';
+import { HttpErrorResponse } from '@angular/common/http';
+import { MyUserEffects } from './my-user.effects';
 import {
   MyUserLoad,
   MyUserLoadFail,
   MyUserLoadSuccess,
-  UserRightsLoadFail,
-  UserRightsLoad,
-  UserRightsLoadSuccess,
-} from './user.actions';
+  MyUserRightsLoadFail,
+  MyUserRightsLoad,
+  MyUserRightsLoadSuccess,
+} from './my-user.actions';
 
-describe('UserEffects', () => {
+describe('MyUserEffects', () => {
   let apiService: ApiService;
-  let effects: UserEffects;
-  let actions$: Observable<any>;
+  let effects: MyUserEffects;
+  let actions$: Observable<Action>;
 
-  const error = new Error('some error') as any;
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        UserEffects,
+        MyUserEffects,
         {
           provide: ApiService,
           useValue: {
@@ -37,7 +39,7 @@ describe('UserEffects', () => {
     });
 
     apiService = TestBed.inject(ApiService);
-    effects = TestBed.inject(UserEffects);
+    effects = TestBed.inject(MyUserEffects);
   });
 
   it('should be created', () => {
@@ -72,11 +74,11 @@ describe('UserEffects', () => {
   });
 
   describe('getUserRights', () => {
-    it('should return an UserRightsLoadSuccess action, with the user rights, on success', () => {
+    it('should return an MyUserRightsLoadSuccess action, with the user rights, on success', () => {
       const user: User = generateMockUser();
       const userRights: UserRights = generateMockUserRights();
-      const action = UserRightsLoad({ user });
-      const outcome = UserRightsLoadSuccess({ userRights });
+      const action = MyUserRightsLoad({ user });
+      const outcome = MyUserRightsLoadSuccess({ userRights });
 
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: userRights });
@@ -86,10 +88,10 @@ describe('UserEffects', () => {
       expect(effects.getUserRights$).toBeObservable(expected);
     });
 
-    it('should return an UserRightsLoadFail action, with an error, on failure', () => {
+    it('should return an MyUserRightsLoadFail action, with an error, on failure', () => {
       const user: User = generateMockUser();
-      const action = UserRightsLoad({ user });
-      const outcome = UserRightsLoadFail({ error });
+      const action = MyUserRightsLoad({ user });
+      const outcome = MyUserRightsLoadFail({ error });
 
       actions$ = hot('-a', { a: action });
       const response = cold('-#|', {}, error);

@@ -1,15 +1,12 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { PartnerFieldsContainer } from '@app/components/forms/partner-fields/partner-fields.container';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { Partner, PartnerType } from '@app/core/models';
-import { FormService } from '@app/core/services';
 
 @Component({
   selector: 'do-upsert-partner',
   templateUrl: './upsert-partner.component.html',
 })
 export class UpsertPartnerComponent {
-  formGroup: FormGroup;
-
   isNameExist = false;
 
   partnerType = PartnerType;
@@ -18,45 +15,37 @@ export class UpsertPartnerComponent {
 
   isRadioDisabled: boolean;
 
+  private localPartner: Partner;
+
+  @ViewChild('partnerFieldsContainer') partnerFieldsContainer: PartnerFieldsContainer;
+
   @Input() set partner(partner: Partner) {
-    this.formGroup.reset();
+    this.localPartner = partner;
     if (partner) {
       this.selectedPartnerType = partner.type;
       this.isRadioDisabled = true;
-      this.setPartner(partner);
     } else {
       this.isRadioDisabled = false;
     }
   }
 
+  get partner(): Partner {
+    return this.localPartner;
+  }
+
   @Output() upsertPartner = new EventEmitter<Partner>();
 
-  @Output() resetForm = new EventEmitter<Partner>();
-
-  constructor(private fb: FormBuilder, private formService: FormService) {
-    this.formGroup = this.formService.getBlankPartnerForm();
-  }
-
-  get formBankConnections() {
-    return this.formGroup.get('bankConnections') as FormArray;
-  }
-
-  setPartner(partner) {
-    this.formGroup.patchValue(partner);
-    this.formService.setPartnerBankConnections(partner, this.formGroup);
-  }
+  @Output() resetForm = new EventEmitter<void>();
 
   onUpsertPartner() {
-    const partner = this.formService.getPartnerBankConnections(this.formGroup);
     const type = this.selectedPartnerType;
-    this.upsertPartner.emit({ ...partner, type });
-    this.onResetForm();
+    this.upsertPartner.emit({ ...this.partnerFieldsContainer.value, type });
+    this.reset();
   }
 
-  onResetForm() {
+  reset() {
     this.selectedPartnerType = PartnerType.creditor;
-    this.formService.clearFormArray(this.formBankConnections);
-    this.formGroup.reset();
+    this.partnerFieldsContainer.reset();
     this.resetForm.emit();
   }
 

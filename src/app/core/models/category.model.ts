@@ -12,6 +12,8 @@ export enum Categories {
   IMPORTANT_DOCUMENT = 'IMPORTANT_DOCUMENT',
 }
 
+export const ALL_CATEGORIES_NAME = 'ALL_CATEGORIES';
+
 export function generateMockCategories(): Category[] {
   return [
     {

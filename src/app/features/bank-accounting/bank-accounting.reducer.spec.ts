@@ -1,3 +1,5 @@
+import { Action } from '@ngrx/store';
+import { HttpErrorResponse } from '@angular/common/http';
 import { reducer, initialState } from './bank-accounting.reducer';
 import {
   createTransactionSuccess,
@@ -12,11 +14,11 @@ describe('bankAccountingReducer Reducer', () => {
     amount: 100,
     valueDate: '2018-01-02',
   };
-  const error = new Error();
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   describe('unknown action', () => {
     it('should return the previous state', () => {
-      const action = {} as any;
+      const action = {} as Action;
 
       const result = reducer(initialState, action);
 
@@ -27,7 +29,7 @@ describe('bankAccountingReducer Reducer', () => {
   describe('[CashBook API] create CashBook Transaction success', () => {
     it('should toggle isLoadingTransactions in state, add cashBookTransactions to state', () => {
       const action = createTransactionSuccess({
-        cashBookTransactions: [cashBookTransaction],
+        cashBookTransaction,
       });
       const result = reducer(initialState, action);
 

@@ -1,20 +1,22 @@
 import { generateMockPartner, generateMockPartners } from '@app/core/models';
+import { Action } from '@ngrx/store';
+import { HttpErrorResponse } from '@angular/common/http';
 import { PartnersReducer, initialState } from './partners.reducer';
 import { PartnersActions } from './partners.actions';
 
 describe('Partners Reducer', () => {
-  const partners = generateMockPartners() as any;
-  const partner = generateMockPartner() as any;
+  const partners = generateMockPartners();
+  const partner = generateMockPartner();
   const updatedPartner = {
     ...partner,
     name: 'name',
-  } as any;
+  };
   const { id } = partner;
-  const error = new Error();
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   describe('unknown action', () => {
     it('should return the previous state', () => {
-      const action = {} as any;
+      const action = {} as Action;
 
       const result = PartnersReducer(initialState, action);
 

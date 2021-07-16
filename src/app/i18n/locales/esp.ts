@@ -145,6 +145,13 @@ export const esp = {
       create: 'Creación',
       delete: 'El derecho a borrar',
       importantDocument: 'Important Document',
+      permissionsTitle: 'Users permissions',
+      rolesTitle: 'Users roles',
+      rolesLabel: 'Roles',
+      usersLabel: 'Users',
+      userAdmin: 'Nutzeradministrator',
+      refObjectAdmin: 'Einheitenadministrator',
+      workspaceAdmin: 'Workspaceadministrator',
     },
     dashBoard: {
       creditors: 'Acreedores',
@@ -165,7 +172,6 @@ export const esp = {
       demands: 'Cuentas por cobrar',
       liabilities: 'Responsabilidades',
       organigram: 'Organigrama',
-      overview: 'Visión general',
       paymentAccountsBalance: 'Resumen de pagos',
       taskManager: 'Gerente de tareas',
       tasksPerUser: 'Tareas por usuario',
@@ -178,6 +184,7 @@ export const esp = {
       costCenter: 'Centre de coste',
       datevReference: 'DATEV nombre',
       createCostDialogTitle: 'Create cost center for',
+      alreadyExist: 'A cost center with that name already exists',
     },
     importBank: {
       importBank: 'Bankverbindung importieren',
@@ -230,6 +237,12 @@ export const esp = {
       externalCostName: 'External Cost Center Name',
       externalCostDescription: 'External Cost Center Description',
       internalCostCenter: 'Cost Center',
+      accountsTitle: 'Booking Accounts',
+      costCentersTitle: 'Cost Centers',
+      mappingsTitle: 'Import Mappings',
+      containersTitle: 'Import Containers',
+      alreadyExist: 'A mapping with that name already exists',
+      mappingName: 'Mapping name',
     },
     transactions: {
       purpose: 'Verweis',
@@ -354,14 +367,21 @@ export const esp = {
         'Any changes will be applied to all selected infoUnits. Existing data will be overridden. Do you want to continue?',
       confirmUnsavedInfoUnitChange:
         'You have unsaved changes in active infoUnit. Do you want to continue and discard changes?',
+      confirmUnsavedPaymentAccountsChange:
+        'You have unsaved changes. Do you want to continue and discard changes?',
+      confirmUnsavedUserPermissionsChange:
+        'You have unsaved changes in users permissions. Do you want to continue and discard changes?',
       confirmRefObjectChange:
         'Rechnungspositionen müssen dadurch neu eingegeben werden. Trotzdem fortfahren?',
+      confirmFilesChange: 'Existing data will be overridden. Do you want to continue?',
       deleteCostCenter: 'Wollen Sie den Kostenstelle wirklich löschen?',
       deletePartner: 'Wollen Sie den Vertragspartner wirklich löschen?',
       deleteRefObject: 'Wollen Sie das Bezugsobjekte wirklich löschen?',
       deleteUser: 'Wollen Sie den Nutzer wirklich löschen?',
       deleteUserWithLink: 'Do you really want to delete the user with',
       deleteUserLinkText: 'processing information units',
+      deleteImportMapping: 'Do you really want to delete the import mapping?',
+      deleteImportContainer: 'Do you really want to delete the import container?',
     },
     exportJournalEntry: {
       readyForExport: 'Ready for Export',
@@ -451,6 +471,7 @@ export const esp = {
     advanced: 'Erweitert',
     amount: 'La cantidad neta',
     netAmount: 'NET amount',
+    amountWithoutTaxes: 'Betrag',
     vatAmount: 'VAT amount',
     vat: 'Tasa de IVA',
     applyTaxQuota: 'Apply tax quota',

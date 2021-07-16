@@ -3,12 +3,11 @@ import { Component, OnInit } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { NodeTypeIds, RefObject, User, UserRights } from '@app/core/models';
+import { NodeTypeIds, RefObject, RefObjectsChart, User, UserRights } from '@app/core/models';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { ApiService, UserService, RefObjectService } from '@app/core/services';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { getUserRights } from '@app/core/store/user';
-import * as UserActions from '@app/core/store/user/user.actions';
+import { getMyUserRights, MyUserRightsLoad } from '@app/core/store/my-user';
 import Debounce from 'debounce-decorator';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -24,13 +23,13 @@ import isEqual from 'lodash/isEqual';
 export class RefObjectsComponent implements OnInit {
   isLoading$: Observable<boolean>;
 
-  chartData: any;
+  chartData: RefObjectsChart;
 
   formGroup: FormGroup;
 
   nodeTypeIds = NodeTypeIds;
 
-  initForm$ = new BehaviorSubject<any>({});
+  initForm$ = new BehaviorSubject(null);
 
   isAction = false;
 
@@ -78,7 +77,7 @@ export class RefObjectsComponent implements OnInit {
     });
 
     this.store
-      .select(getUserRights)
+      .select(getMyUserRights)
       .pipe(untilDestroyed(this))
       .subscribe((userRights) => {
         this.userRights = userRights;
@@ -181,10 +180,10 @@ export class RefObjectsComponent implements OnInit {
   }
 
   setRefObjects(refObjects) {
+    this.refObjectsFormArray.controls = [];
     if (!(refObjects && refObjects.length)) {
       return;
     }
-    this.refObjectsFormArray.controls = [];
     this.formGroup.markAsPristine();
     refObjects.forEach((item, index) => {
       this.refObjectsFormArray.push(this.refObjectFormItem);
@@ -252,7 +251,7 @@ export class RefObjectsComponent implements OnInit {
 
   getPermissions(refObjects) {
     if (refObjects && refObjects.length && this.userRights) {
-      this.store.dispatch(UserActions.UserRightsLoad({ user: this.myUser }));
+      this.store.dispatch(MyUserRightsLoad({ user: this.myUser }));
     }
   }
 
@@ -286,7 +285,7 @@ export class RefObjectsComponent implements OnInit {
     let links = [];
     const nodes = [];
 
-    this.refObjects.forEach((refObject: any) => {
+    this.refObjects.forEach((refObject: RefObject) => {
       nodes.push(this.getNodes(refObject));
       if (refObject.childrenIds && refObject.childrenIds.length) {
         links = [...links, ...this.getLinks(refObject)];
@@ -308,10 +307,9 @@ export class RefObjectsComponent implements OnInit {
   }
 
   getNodes(refObject) {
-    return {
-      id: `${refObject.id}`,
-      label: refObject.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`,
-      type: refObject.nodeType,
-    };
+    const { id, nodeType } = refObject;
+    const label =
+      refObject.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`;
+    return { id: id.toString(), label, type: nodeType };
   }
 }

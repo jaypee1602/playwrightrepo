@@ -141,7 +141,7 @@ export class JournalEntriesExportComponent {
         this.utilsService.dateStringToObject(this.journalEntries[0].preliminaryVatReturnDate),
       );
 
-      const ruleObject: any = {
+      const ruleObject = {
         freq: RRule.MONTHLY,
         bymonthday: -1,
         interval: 1,

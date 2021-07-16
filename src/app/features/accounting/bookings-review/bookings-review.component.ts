@@ -118,7 +118,7 @@ export class BookingsReviewComponent implements OnInit {
           (currentValue[type] && currentValue[type].slice(0, -3)) ||
           currentValue.serviceDateStart.slice(0, -3);
       } else if (type === DateTypes.preliminaryVatReturnDate) {
-        date = currentValue[type] && currentValue[type];
+        date = currentValue[type];
       } else {
         date = currentValue[type] && currentValue[type].slice(0, -3);
       }
@@ -140,9 +140,9 @@ export class BookingsReviewComponent implements OnInit {
     this.groupedJournalEntries.sort((a, b) => {
       const x = a.date.split('-');
       const y = b.date.split('-');
-      const xDate = new Date(+x[0], +x[1], 1) as any;
-      const yDate = new Date(+y[0], +y[1], 1) as any;
-      return xDate - yDate;
+      const xDate = new Date(+x[0], +x[1], 1);
+      const yDate = new Date(+y[0], +y[1], 1);
+      return xDate.getTime() - yDate.getTime();
     });
   }
 

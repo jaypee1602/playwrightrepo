@@ -21,7 +21,7 @@ const selector = 'do-accounts-select';
 
 const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<number>({
   selector,
-  valueTransformer: (val: any) => Number(val),
+  valueTransformer: (val) => Number(val),
 });
 
 @Component({

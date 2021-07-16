@@ -1,6 +1,6 @@
 import { Validators, AbstractControl } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable, from } from 'rxjs';
+import { from } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { DateTime } from 'luxon';
 import { CallbackData, Categories, InfoUnitStatus, Category } from '@app/core/models';
@@ -18,6 +18,9 @@ export class UtilsService {
    * @@param source - object to copy without the empty fields
    */
   removeEmptyFieldsFromObject(source: object): object {
+    if (!source) {
+      return null;
+    }
     const keys = Object.keys(source);
     const target = {};
     keys.forEach((key) => {
@@ -77,7 +80,7 @@ export class UtilsService {
   /**
    * Download provided string as a file
    */
-  saveStringAsFile(str: string, fileName: string): Observable<any> {
+  saveStringAsFile(str: string, fileName: string) {
     return from(
       new Promise((resolve) => {
         const blob = new Blob([str], { type: 'text/plain;charset=utf-8' });
@@ -220,7 +223,9 @@ export class UtilsService {
   getRefObjectName(id, refObjects) {
     if (id) {
       const refObject = refObjects?.find((item) => item.id === id);
-      return refObject?.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`;
+      return (
+        refObject?.name || `${refObject?.firstName}${refObject?.lastName ? ` ${refObject.lastName}` : ''}`
+      );
     }
     return null;
   }

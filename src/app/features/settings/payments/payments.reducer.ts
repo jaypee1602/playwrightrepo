@@ -4,7 +4,7 @@ import * as actions from './payments.actions';
 
 export interface PaymentsState {
   isSearchingBanks: boolean;
-  errorMessage: any;
+  errorMessage: Error | string;
   banks: Bank[];
   isLoadingBankData: boolean;
   isLoadingRefreshConnection: boolean;

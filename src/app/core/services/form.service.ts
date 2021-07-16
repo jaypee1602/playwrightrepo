@@ -36,13 +36,16 @@ export class FormService {
 
     return {
       id: [null],
-      konto: [null, isUPV ? this.utils.getConditionalRequiredValidator('gegenKonto') : Validators.required],
+      konto: [
+        null,
+        isUPV || isScheduled ? this.utils.getConditionalRequiredValidator('gegenKonto') : Validators.required,
+      ],
       gegenKonto: [
         null,
         // eslint-disable-next-line
         isManualBooking
           ? Validators.required
-          : isUPV
+          : isUPV || isScheduled
           ? this.utils.getConditionalRequiredValidator('konto')
           : null,
       ],
@@ -54,12 +57,10 @@ export class FormService {
       betrag: [null],
       bookingNote1: [null],
       bookingNote2: [null],
-      preliminaryVatReturnDate: isManualBooking
-        ? [null]
-        : this.fb.group({
-            year: [null, isScheduled ? null : Validators.required],
-            month: [null, isScheduled ? null : Validators.required],
-          }),
+      preliminaryVatReturnDate: this.fb.group({
+        year: [null, isScheduled ? null : Validators.required],
+        month: [null, isScheduled ? null : Validators.required],
+      }),
       serviceDateStart: [null, isScheduled ? null : Validators.required],
       serviceDateEnd: [null],
       shouldApplyTaxQuota: [false],
@@ -73,8 +74,8 @@ export class FormService {
     const accounting = this.fb.group({
       documentDate: [null, isManualBooking ? Validators.required : null],
       preliminaryVatReturnDate: this.fb.group({
-        year: [null, isManualBooking ? Validators.required : null],
-        month: [null, isManualBooking ? Validators.required : null],
+        year: [null],
+        month: [null],
       }),
       currency: ['EUR'],
     });
@@ -174,13 +175,6 @@ export class FormService {
     });
   }
 
-  getBlankForm150() {
-    return this.fb.group({
-      partnerId: [null, Validators.required],
-      partner: this.getBlankPartnerForm(),
-    });
-  }
-
   getBlankPartnerForm() {
     return this.fb.group({
       id: [null],
@@ -248,6 +242,21 @@ export class FormService {
     return hash(localVal);
   }
 
+  createValueHashIgnoringNestedArrayOrder(value): number {
+    let localVal = value;
+    if (Array.isArray(value)) {
+      localVal = value.sort().map((val) => this.createValueHashIgnoringNestedArrayOrder(val));
+    } else if (typeof value === 'object') {
+      localVal = this.utils.removeEmptyFieldsFromObject(value);
+      localVal = Object.keys(localVal).reduce((acc, key) => {
+        acc[key] = this.createValueHashIgnoringNestedArrayOrder(localVal[key]);
+        return acc;
+      }, {});
+    }
+
+    return hash(localVal);
+  }
+
   getCurrentTaxQuoteByPreliminaryObject(refObjectId: number, preliminaryVatReturnDate: Object) {
     return this.getCurrentTaxQuote(refObjectId, this.getPreliminaryVatReturnDate(preliminaryVatReturnDate));
   }
@@ -257,7 +266,7 @@ export class FormService {
     if (!taxQuotas) {
       return null;
     }
-    return taxQuotas[preliminaryVatReturnDate] || null;
+    return taxQuotas[preliminaryVatReturnDate] ?? null;
   }
 
   getAccountingData(
@@ -268,7 +277,7 @@ export class FormService {
     isReversed = false,
   ): JournalEntry[] {
     const positions = form.positions || [form];
-    const { documentDate, currency } = form.accounting;
+    const { documentDate, currency } = form.accounting || { documentDate: null, currency: null };
     const journalEntries: JournalEntry[] = [];
 
     positions.forEach((item) => {
@@ -285,7 +294,6 @@ export class FormService {
         serviceDateEnd,
         bookingNote1,
         bookingNote2,
-        accounting,
         status,
         shouldApplyTaxQuota,
       } = item;
@@ -295,11 +303,7 @@ export class FormService {
         bookingNote2,
       };
 
-      const preliminaryVatReturnDate =
-        sourceType === JournalEntrySourceType.UPV ||
-        sourceType === JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS
-          ? this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate)
-          : this.getPreliminaryVatReturnDate(accounting.preliminaryVatReturnDate);
+      const preliminaryVatReturnDate = this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate);
 
       const creditBookingAccountId = isReversed ? gegenKonto : partner?.bookingAccountId ?? gegenKonto;
       const debitBookingAccountId = isReversed ? partner?.bookingAccountId ?? konto : konto;
@@ -547,7 +551,7 @@ export class FormService {
       // filter duplicates and items without IBAN, replaced spaces
       const filteredConnections = bankConnectionsForm.value.filter(
         (obj, pos, arr) =>
-          obj.iban && arr.map((mapObj) => mapObj.iban.replace(/\s/g, '')).indexOf(obj.iban) === pos,
+          obj.iban && arr.map((mapObj) => mapObj.iban?.replace(/\s/g, '')).indexOf(obj.iban) === pos,
       );
       // Set preferred value
       partner.bankConnections = filteredConnections;

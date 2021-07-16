@@ -1,6 +1,6 @@
 export interface Partner {
   id?: number;
-  type?: PartnerType.creditor | PartnerType.debtor;
+  type?: PartnerType;
   name?: string;
   company?: string;
   email?: string;

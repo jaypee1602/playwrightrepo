@@ -23,7 +23,7 @@ export class BankBalanceComponent {
 
   lineChartType = 'line';
 
-  lineChartOptions: ChartOptions & { annotation: any } = {
+  lineChartOptions: ChartOptions & { annotation } = {
     responsive: true,
     scales: {
       // We use this empty structure as a placeholder for dynamic theming.
@@ -53,10 +53,4 @@ export class BankBalanceComponent {
   };
 
   @ViewChild(BaseChartDirective, { static: true }) chart: BaseChartDirective;
-
-  // private generateNumber(i: number) {
-  //   return Math.floor(Math.random() * (i < 2 ? 100 : 1000) + 1);
-  // }
-
-  chartHovered({ event, active }: { event: MouseEvent; active: {}[] }): void {}
 }
