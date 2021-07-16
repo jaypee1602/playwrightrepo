@@ -17,7 +17,7 @@ export class StatusSelectComponent {
 
   @Input() selectedStatusIds: number[];
 
-  @Input() set openChanges(openChanges: Subject<any>) {
+  @Input() set openChanges(openChanges: Subject<string>) {
     if (openChanges) {
       openChanges.pipe(untilDestroyed(this)).subscribe((name) => {
         if (name === this.filterSelectNames.status) {

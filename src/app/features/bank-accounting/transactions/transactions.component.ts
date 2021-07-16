@@ -12,7 +12,7 @@ import {
 import {
   Paging,
   PaymentAccountObj,
-  Transaction,
+  TransactionAugmented,
   PaymentAccountType,
   RefObject,
   PaymentAccount,
@@ -28,7 +28,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   styleUrls: ['./transactions.component.scss'],
 })
 export class TransactionsComponent {
-  transactions: Transaction[];
+  transactions: TransactionAugmented[];
 
   paging$: Observable<Paging>;
 
@@ -54,13 +54,13 @@ export class TransactionsComponent {
 
   @Input() isSelection: boolean;
 
-  @Input() clearSelection: Subject<any>;
+  @Input() clearSelection: Subject<void>;
 
   @Input() refIdFromInfoUnits: number;
 
   @Input() isFilteredByStatus = false;
 
-  @Output() selectTransactions = new EventEmitter<any>();
+  @Output() selectTransactions = new EventEmitter<TransactionAugmented[]>();
 
   constructor(private store: Store<State>, private route: ActivatedRoute) {
     this.store

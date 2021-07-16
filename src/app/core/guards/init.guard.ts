@@ -6,12 +6,13 @@ import { catchError, finalize, skipWhile, switchMap, take } from 'rxjs/operators
 import { State } from '@app/core/store';
 import { getCommonAccounts } from '@app/core/entities';
 import { LoaderService } from '@app/core/services';
+import { Account } from '@app/core/models';
 
 @Injectable()
 export class InitGuard implements CanActivate {
   constructor(private store: Store<State>, private loaderService: LoaderService) {}
 
-  getFromStore(): Observable<any> {
+  getFromStore(): Observable<Account[]> {
     this.loaderService.isLoading.next(true);
     return this.store.pipe(
       select(getCommonAccounts),

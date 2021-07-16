@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
-import { UserSettings } from '@app/core/models';
+import { RefObject, UserSettings } from '@app/core/models';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { MatDialog } from '@angular/material/dialog';
@@ -28,7 +28,7 @@ import { AddWidgetsDialogComponent } from './add-widgets-dialog/add-widgets-dial
 export class DashboardComponent {
   userSettingsIsLoading$: Observable<boolean>;
 
-  refObjects: any;
+  refObjects: RefObject[];
 
   widgetsList: WidgetDescriptor[] = [];
 
@@ -162,7 +162,7 @@ export class DashboardComponent {
   makeValidateResize = (type: string) => (event: ResizeEvent) => this.validateResize(event, type);
 
   // DnD section
-  onDragged(item: any) {
+  onDragged(item) {
     const index = this.widgetsList.indexOf(item);
     this.widgetsList.splice(index, 1);
   }

@@ -4,6 +4,8 @@ import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { ApiService } from '@app/core/services';
 import { User, UserRights, generateMockUser, generateMockUserRights } from '@app/core/models';
+import { Action } from '@ngrx/store';
+import { HttpErrorResponse } from '@angular/common/http';
 import { MyUserEffects } from './my-user.effects';
 import {
   MyUserLoad,
@@ -17,9 +19,9 @@ import {
 describe('MyUserEffects', () => {
   let apiService: ApiService;
   let effects: MyUserEffects;
-  let actions$: Observable<any>;
+  let actions$: Observable<Action>;
 
-  const error = new Error('some error') as any;
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   beforeEach(() => {
     TestBed.configureTestingModule({

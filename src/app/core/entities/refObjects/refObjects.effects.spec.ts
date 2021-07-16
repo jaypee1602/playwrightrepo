@@ -13,6 +13,8 @@ import {
   generateMockAccounts,
 } from '@app/core/models';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { Action } from '@ngrx/store';
+import { HttpErrorResponse } from '@angular/common/http';
 import {
   RefObjLoad,
   RefObjLoadSuccess,
@@ -35,10 +37,10 @@ import { RefObjEffects } from './refObjects.effects';
 describe('RefObjEffects', () => {
   let apiService: ApiService;
   let confirmDialogService: ConfirmDialogService;
-  let actions$: Observable<any>;
+  let actions$: Observable<Action>;
   let effects: RefObjEffects;
 
-  const error = new Error('some error') as any;
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
   const accounts = generateMockAccounts();
 
   beforeEach(() => {

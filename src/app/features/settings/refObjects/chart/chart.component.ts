@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { Subject } from 'rxjs';
-import { NodeTypeIds } from '@app/core/models';
+import { NodeTypeIds, RefObjectsChart } from '@app/core/models';
 
 @Component({
   selector: 'do-chart',
@@ -8,7 +8,7 @@ import { NodeTypeIds } from '@app/core/models';
   styleUrls: ['./chart.component.scss'],
 })
 export class ChartComponent {
-  _chartData: any;
+  _chartData: RefObjectsChart;
 
   nodeTypeIds = NodeTypeIds;
 
@@ -30,7 +30,7 @@ export class ChartComponent {
 
   autoZoom = true;
 
-  @Input() set chartData(chartData: any) {
+  @Input() set chartData(chartData: RefObjectsChart) {
     if (chartData) {
       this.zoomToFit$.next(true);
       this.center$.next(true);

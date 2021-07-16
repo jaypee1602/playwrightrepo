@@ -21,6 +21,10 @@ import { ALL_CATEGORIES_NAME, Category, InformationUnit } from '@app/core/models
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { JournalEntryService } from '../../core/services/journal-entry.service';
 
+declare interface CategoryAugmented extends Category {
+  count?: string;
+}
+
 @UntilDestroy()
 @Component({
   selector: 'do-documents',
@@ -98,12 +102,12 @@ export class DocumentsComponent {
       for (let i = 0; i < categories.length; i += 1) {
         counts[categories[i]] = 1 + (counts[categories[i]] || 0);
       }
-      this.categories = this.categories.map((item: any) => ({
+      this.categories = this.categories.map((item: CategoryAugmented) => ({
         ...item,
         count: counts[item.name],
       }));
     } else {
-      this.categories = this.categories.map((item: any) => {
+      this.categories = this.categories.map((item: CategoryAugmented) => {
         const newItem = { ...item };
         delete newItem.count;
         return newItem;

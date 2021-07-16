@@ -72,7 +72,7 @@ export class UnifiedProcessViewEffects {
           catchError((error) =>
             of(
               actions.infoUnitCommentsLoadError({
-                commentsErrorMessage: error && error.error ? error.error.message : error,
+                errorMessage: error && error.error ? error.error.message : error,
               }),
             ),
           ),
@@ -90,7 +90,7 @@ export class UnifiedProcessViewEffects {
           catchError((error) =>
             of(
               actions.infoUnitCommentAddError({
-                commentsErrorMessage: error && error.error ? error.error.message : error,
+                errorMessage: error && error.error ? error.error.message : error,
               }),
             ),
           ),
@@ -112,7 +112,7 @@ export class UnifiedProcessViewEffects {
           catchError((error) =>
             of(
               actions.infoUnitCommentDeleteError({
-                commentsErrorMessage: error && error.error ? error.error.message : error,
+                errorMessage: error && error.error ? error.error.message : error,
               }),
             ),
           ),

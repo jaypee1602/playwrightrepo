@@ -79,7 +79,7 @@ export class FileUploadContainer {
             );
           }
         } else {
-          this.store.dispatch(actions.uploadFilesFail({ error: error.message }));
+          this.store.dispatch(actions.uploadFilesFail({ error }));
         }
 
         this.dialogRef.close();

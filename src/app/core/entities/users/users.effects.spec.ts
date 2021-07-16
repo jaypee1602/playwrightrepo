@@ -5,8 +5,9 @@ import { Observable } from 'rxjs';
 import { UsersEffects } from '@app/core/entities/users/users.effects';
 import { ApiService } from '@app/core/services';
 import { User, generateMockUsers, generateMockUser } from '@app/core/models';
-import { StoreModule } from '@ngrx/store';
+import { Action, StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
+import { HttpErrorResponse } from '@angular/common/http';
 import {
   UsersLoad,
   UsersLoadSuccess,
@@ -22,9 +23,9 @@ import {
 describe('UsersEffects', () => {
   let apiService: ApiService;
   let effects: UsersEffects;
-  let actions$: Observable<any>;
+  let actions$: Observable<Action>;
 
-  const error = new Error('some error') as any;
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   beforeEach(() => {
     TestBed.configureTestingModule({

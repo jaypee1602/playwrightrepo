@@ -6,7 +6,7 @@ import { Injectable } from '@angular/core';
 export class StoreService {
   private tokenKey = 'access_token';
 
-  persist(key: string, data: any) {
+  persist(key: string, data) {
     if (!key) {
       throw new Error('No key provided for persist method.');
     }

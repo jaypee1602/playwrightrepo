@@ -1,4 +1,4 @@
-import { ActionReducer, ActionReducerMap, MetaReducer } from '@ngrx/store';
+import { Action, ActionReducerMap, MetaReducer } from '@ngrx/store';
 
 import * as unifiedProcessView from '@app/features/unifiedProcessView';
 import * as payments from '@app/features/settings/payments';
@@ -31,8 +31,8 @@ export const reducers: ActionReducerMap<State> = {
   dashboard: dashboard.reducer,
 };
 
-export function debug(reducer: ActionReducer<any>): ActionReducer<any> {
-  return (state: State, action: any) => reducer(state, action);
+export function debug(reducer) {
+  return (state: State, action: Action) => reducer(state, action);
 }
 
 export const metaReducers: MetaReducer<State>[] = !environment.production ? [debug] : [];

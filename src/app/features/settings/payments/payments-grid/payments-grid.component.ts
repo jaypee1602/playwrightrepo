@@ -13,7 +13,7 @@ import { PaymentAccount } from '@app/core/models';
   styleUrls: ['./payments-grid.component.scss'],
 })
 export class PaymentsGridComponent implements OnInit {
-  dataSource: any;
+  dataSource;
 
   tableForm: FormGroup;
 
@@ -27,7 +27,7 @@ export class PaymentsGridComponent implements OnInit {
     'refObjectId',
   ];
 
-  selection = new SelectionModel<any>(false, []);
+  selection = new SelectionModel<PaymentAccount>(false, []);
 
   _isSelection = false;
 
@@ -41,7 +41,7 @@ export class PaymentsGridComponent implements OnInit {
 
   filterNames = FilterNames;
 
-  openChanges: Subject<any> = new Subject();
+  openChanges: Subject<string> = new Subject();
 
   filterValues = {
     [FilterNames.refObjectId]: [],
@@ -65,7 +65,7 @@ export class PaymentsGridComponent implements OnInit {
     }
   }
 
-  @Input() set clearSelection(clearSelection: Subject<any>) {
+  @Input() set clearSelection(clearSelection: Subject<void>) {
     if (clearSelection) {
       clearSelection.subscribe(() => this.selection.clear());
     }
@@ -114,7 +114,7 @@ export class PaymentsGridComponent implements OnInit {
   }
 
   initTable(data) {
-    this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource = new MatTableDataSource(data);
     this.dataSource.filterPredicate = (payments, filter) =>
       !!filter.refObjectId &&
       (!filter.refObjectId.length || filter.refObjectId.includes(payments.refObjectId));

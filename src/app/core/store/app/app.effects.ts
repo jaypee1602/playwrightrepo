@@ -3,8 +3,6 @@ import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { map, tap, concatMapTo, concatMap, withLatestFrom, filter } from 'rxjs/operators';
 import { EntityActions, getRefObjectsAll } from '@app/core/entities/';
 import * as FileUploadActions from '@app/core/store/file-upload/file-upload.actions';
-import * as UnifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
-import * as BankAccountingActions from '@app/features/bank-accounting/bank-accounting.actions';
 import { NotificationService } from '@app/core/services';
 import { RefObjActions } from '@app/core/entities/refObjects';
 import { Store } from '@ngrx/store';
@@ -86,36 +84,9 @@ export class AppEffects {
           EntityActions.JournalEntriesActions.DeleteJournalEntriesSuccess,
           InfoUnitsActions.InfoUnitUpdateSuccess,
         ),
-        map(({ successMessage }: any) => successMessage),
+        map(({ successMessage }) => successMessage),
         filter((message) => !!message),
         tap((successMessage) => this.notificationService.open(successMessage)),
-      ),
-    { dispatch: false },
-  );
-
-  appFailNotifications$ = createEffect(
-    () =>
-      this.actions$.pipe(
-        ofType(
-          FileUploadActions.uploadFilesFail,
-          EntityActions.PartnersActions.UpsertPartnerFail,
-          EntityActions.PartnersActions.DeletePartnerFail,
-          BankAccountingActions.createMatchingFail,
-          UnifiedProcessViewActions.infoUnitCommentAddError,
-          EntityActions.RefObjActions.DeleteRefObjectFail,
-          EntityActions.CashBooksActions.UpsertCashBookFail,
-          EntityActions.UsersActions.UpsertUserFail,
-          EntityActions.UsersActions.DeleteUserFail,
-          EntityActions.JournalEntriesActions.DeleteJournalEntriesFail,
-        ),
-        map(({ error, errorMessage }: any) => error || errorMessage),
-        tap((errorData) =>
-          this.notificationService.open(
-            (errorData.error && errorData.error.message) || errorData.message || errorData,
-            'Fail',
-            'snackbar-fail',
-          ),
-        ),
       ),
     { dispatch: false },
   );

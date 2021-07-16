@@ -20,13 +20,11 @@ interface PaymentAccountsSum {
   styleUrls: ['./payment-accounts-sum.component.scss'],
 })
 export class PaymentAccountsSumComponent {
-  public paymentAccountsSumArray: PaymentAccountsSum[];
+  paymentAccountsSumArray: PaymentAccountsSum[];
 
-  public routesList: any;
+  routesList = routesList;
 
   constructor(private store: Store<State>, private refObjectService: RefObjectService) {
-    this.routesList = routesList;
-
     combineLatest([this.refObjectService.refObjects$, this.store.select(getPaymentsAll)])
       .pipe(untilDestroyed(this))
       .subscribe(([refList, payments]) => {

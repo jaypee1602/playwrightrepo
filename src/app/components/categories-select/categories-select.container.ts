@@ -30,7 +30,7 @@ export class CategoriesSelectContainer {
 
   @Input() multiple: boolean;
 
-  @Input() openChanges: Subject<any>;
+  @Input() openChanges: Subject<string>;
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {

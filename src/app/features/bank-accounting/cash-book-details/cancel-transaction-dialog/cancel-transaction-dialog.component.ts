@@ -7,7 +7,7 @@ import { Component, EventEmitter, Output } from '@angular/core';
 export class CancelTransactionDialogComponent {
   cancelText = '';
 
-  @Output() cancelTransactionClick = new EventEmitter<any>();
+  @Output() cancelTransactionClick = new EventEmitter<{ cancelText: string }>();
 
   onCommentChange(cancelText) {
     this.cancelText = cancelText.target.value;
