@@ -1,13 +1,5 @@
 import { ErrorStateMatcher } from '@angular/material/core';
-import {
-  Component,
-  EventEmitter,
-  Input,
-  Output,
-  ViewChild,
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-} from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Subject } from 'rxjs';
 import { Partner } from '@app/core/models';
 import { FilterSelectNames } from '@app/constants';
@@ -22,7 +14,7 @@ import { MatSelect } from '@angular/material/select';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PartnersSelectComponent {
-  _selectedId: string;
+  _selectedId: number;
 
   errorMatcher: ErrorStateMatcher = null;
 
@@ -37,10 +29,9 @@ export class PartnersSelectComponent {
     }
   }
 
-  @Input() set selectedId(selectedId: string) {
+  @Input() set selectedId(selectedId: number) {
     this._selectedId = null;
 
-    this.changeDetectorRef.detectChanges();
     setTimeout(() => {
       if (selectedId) {
         this._selectedId = selectedId;
@@ -55,7 +46,6 @@ export class PartnersSelectComponent {
       openChanges.pipe(untilDestroyed(this)).subscribe((name) => {
         if (name === this.filterSelectNames.partner) {
           this.select.open();
-          this.changeDetectorRef.detectChanges();
         }
       });
     }
@@ -95,7 +85,7 @@ export class PartnersSelectComponent {
     };
   }
 
-  constructor(private changeDetectorRef: ChangeDetectorRef) {
+  constructor() {
     this.errorMatcher = this.getErrorMatcher();
   }
 
