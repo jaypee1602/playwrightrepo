@@ -163,13 +163,12 @@
       [disabled]="isPartnerDisabled"
       [partner]="selectedPartner"
       (change)="handleFormsChanges()"
-      (isNameExistChange)="isPartnerNameExistChange($event)"
-    >
+      (isNameExistChange)="isPartnerNameExistChange($event)">
     </do-partner-fields-container>
   </mat-expansion-panel>
 
   <mat-expansion-panel
-    *ngIf="hasAscertainmentRights && !isMultipleForm &&!isImportantDocument"
+    *ngIf="hasAscertainmentRights && !isMultipleForm && !isImportantDocument && (_infoUnit?.status >= status.PRE_ASCERTAINED_HAS_PARTNER)"
     [expanded]="detailsRegistrationPanelState"
     (opened)="detailsRegistrationPanelState = true"
     (closed)="detailsRegistrationPanelState = false">
@@ -379,7 +378,9 @@
     </div>
   </mat-expansion-panel>
 
-  <mat-expansion-panel *ngIf="hasPayRights && !isMultipleForm" [hideToggle]="true" class="panel-no-toggle">
+  <mat-expansion-panel
+    *ngIf="hasPayRights && !isMultipleForm && (_infoUnit?.status >= status.PRE_ASCERTAINED_HAS_PARTNER)"
+    [hideToggle]="true" class="panel-no-toggle">
     <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="48px" expandedHeight="48px">
       <mat-panel-title (click)="$event.stopPropagation()">
         <h5 translate>infoUnit.bankData</h5>
