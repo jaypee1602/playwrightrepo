@@ -333,6 +333,7 @@ export class InfoUnitFormComponent implements OnInit {
 
     this.partnerFieldsContainer?.reset();
     this.partnerSelect?.reset();
+    this.selectedPartner = null;
     if (partnerId && partnerId === this.selectedPartnerId) {
       this.selectedPartner = this.partnerService.getPartnerByID(partnerId);
     }
