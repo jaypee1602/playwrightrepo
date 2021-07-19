@@ -23,7 +23,6 @@
 - fix: reset selected partner on select IU without partner
 - fix: when deleting all the refObjects, the last one isn't cleared from the list 
 
-
 ## v0.9.4
 - fix: show payments sum for bank account with refEstate type
 - fix: email validation
