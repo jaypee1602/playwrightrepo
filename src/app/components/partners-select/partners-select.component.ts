@@ -5,6 +5,7 @@ import { Partner } from '@app/core/models';
 import { FilterSelectNames } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatSelect } from '@angular/material/select';
+import Debounce from 'debounce-decorator';
 
 @UntilDestroy()
 @Component({
@@ -89,6 +90,7 @@ export class PartnersSelectComponent {
     this.errorMatcher = this.getErrorMatcher();
   }
 
+  @Debounce(5)
   onSelectPartner(partnerId) {
     if (partnerId) {
       const selectedPartner = this.getSelectedPartner(partnerId);

@@ -3,7 +3,7 @@ import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 
 import { By } from '@angular/platform-browser';
-import { fakeAsync } from '@angular/core/testing';
+import { fakeAsync, flush } from '@angular/core/testing';
 import { generateMockPartner } from '@app/core/models';
 import { TranslateModule } from '@ngx-translate/core';
 import { PartnersSelectModule } from './partners-select.module';
@@ -44,7 +44,7 @@ describe('PartnersSelectComponent', () => {
     expect(spectator.fixture).toMatchSnapshot();
   });
 
-  it('should see select options', async () => {
+  it('should see select options', fakeAsync(() => {
     spyOn(spectator.component.selectPartner, 'emit');
 
     spectator.setInput('partners', [partner]);
@@ -54,7 +54,6 @@ describe('PartnersSelectComponent', () => {
     const matSelect = debugElement.query(By.css('.mat-select-trigger')).nativeElement;
     matSelect.click();
     spectator.detectChanges();
-    await spectator.fixture.whenStable();
 
     const matOptions = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
     expect(matOptions.length).toEqual(1);
@@ -62,25 +61,9 @@ describe('PartnersSelectComponent', () => {
     const optionToClick = matOptions[0].nativeElement;
     optionToClick.click();
     spectator.detectChanges();
-    await spectator.fixture.whenStable();
+    flush();
     expect(spectator.component.selectPartner.emit).toHaveBeenCalledTimes(1);
 
     expect(spectator.fixture).toMatchSnapshot();
-  });
-
-  it('should call selectPartner when selectedId', fakeAsync(() => {
-    const { component } = spectator;
-    component.onSelectPartner = jest.fn();
-    spectator.setInput('selectedId', 1);
-    spectator.tick(11);
-    expect(component.onSelectPartner).toHaveBeenCalledTimes(1);
-  }));
-
-  it('should call selectPartner when selectedId=null', fakeAsync(() => {
-    const { component } = spectator;
-    component.onSelectPartner = jest.fn();
-    spectator.setInput('selectedId', null);
-    spectator.tick(11);
-    expect(component.onSelectPartner).not.toHaveBeenCalled();
   }));
 });

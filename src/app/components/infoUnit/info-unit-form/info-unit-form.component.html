@@ -163,13 +163,12 @@
       [disabled]="isPartnerDisabled"
       [partner]="selectedPartner"
       (change)="handleFormsChanges()"
-      (isNameExistChange)="isPartnerNameExistChange($event)"
-    >
+      (isNameExistChange)="isPartnerNameExistChange($event)">
     </do-partner-fields-container>
   </mat-expansion-panel>
 
   <mat-expansion-panel
-    *ngIf="hasAscertainmentRights && !isMultipleForm &&!isImportantDocument"
+    *ngIf="hasAscertainmentRights && !isMultipleForm && !isImportantDocument"
     [expanded]="detailsRegistrationPanelState"
     (opened)="detailsRegistrationPanelState = true"
     (closed)="detailsRegistrationPanelState = false">
