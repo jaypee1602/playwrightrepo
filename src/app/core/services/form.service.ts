@@ -526,7 +526,7 @@ export class FormService {
 
   setPartnerBankConnections(partner, partnerForm: FormGroup) {
     const bankConnectionsForm = partnerForm.get('bankConnections') as FormArray;
-    if (!(partner && partner.bankConnections.length && bankConnectionsForm)) {
+    if (!(partner && partner.bankConnections?.length && bankConnectionsForm)) {
       return;
     }
     bankConnectionsForm.controls = [];

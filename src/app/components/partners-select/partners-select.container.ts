@@ -11,7 +11,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   templateUrl: './partners-select.container.html',
 })
 export class PartnersSelectContainer implements AfterContentChecked {
-  partners: Partner[] = [];
+  partners$: Observable<Partner[]>;
 
   isLoading$: Observable<boolean>;
 
@@ -23,7 +23,7 @@ export class PartnersSelectContainer implements AfterContentChecked {
 
   @Input() multiple = false;
 
-  @Input() selectedId: string;
+  @Input() selectedId: number;
 
   @Input() isEmptyValue: boolean;
 
@@ -39,16 +39,11 @@ export class PartnersSelectContainer implements AfterContentChecked {
 
   @Input() set partnerType(type: PartnerType) {
     this.selectedType = type;
-    this.partnerService
-      .getPartnersObservableByType(type)
-      .pipe(
-        untilDestroyed(this),
-        filter((val) => !!val),
-        takeWhile(() => type === this.selectedType),
-      )
-      .subscribe((partners) => {
-        this.partners = partners;
-      });
+    this.partners$ = this.partnerService.getPartnersObservableByType(type).pipe(
+      untilDestroyed(this),
+      filter((val) => !!val),
+      takeWhile(() => type === this.selectedType),
+    );
   }
 
   validate() {

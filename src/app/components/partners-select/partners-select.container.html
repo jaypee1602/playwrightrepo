@@ -1,6 +1,6 @@
 <do-partners-select
   [isLoading]="isLoading$ | async"
-  [partners]="partners"
+  [partners]="partners$ | async"
   [title]="title"
   [isEmptyValue]="isEmptyValue"
   [multiple]="multiple"
@@ -9,6 +9,5 @@
   [disabled]="disabled"
   [initialized]="initialized"
   [required]="required"
-  [selectedId]="selectedId"
->
+  [selectedId]="selectedId">
 </do-partners-select>
