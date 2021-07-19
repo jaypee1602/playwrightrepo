@@ -3,7 +3,6 @@
 exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] = `
 <do-partners-select
   _partners={[Function Array]}
-  changeDetectorRef={[Function ViewRef_]}
   errorMatcher={[Function Object]}
   filterSelectNames={[Function Object]}
   initialized={[Function Boolean]}
@@ -157,7 +156,6 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
 exports[`PartnersSelectComponent should match snapshot without params 1`] = `
 <do-partners-select
   _partners={[Function Array]}
-  changeDetectorRef={[Function ViewRef_]}
   errorMatcher={[Function Object]}
   filterSelectNames={[Function Object]}
   initialized={[Function Boolean]}
@@ -171,7 +169,6 @@ exports[`PartnersSelectComponent should see select options 1`] = `
 <do-partners-select
   _partners={[Function Array]}
   _selectedId={[Function Number]}
-  changeDetectorRef={[Function ViewRef_]}
   errorMatcher={[Function Object]}
   filterSelectNames={[Function Object]}
   initialized={[Function Boolean]}

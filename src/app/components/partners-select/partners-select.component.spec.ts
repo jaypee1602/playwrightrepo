@@ -71,7 +71,7 @@ describe('PartnersSelectComponent', () => {
   it('should call selectPartner when selectedId', fakeAsync(() => {
     const { component } = spectator;
     component.onSelectPartner = jest.fn();
-    spectator.setInput('selectedId', '1');
+    spectator.setInput('selectedId', 1);
     spectator.tick(11);
     expect(component.onSelectPartner).toHaveBeenCalledTimes(1);
   }));

@@ -10,6 +10,7 @@ import {
   UtilsService,
   UserService,
   RefObjectService,
+  PartnerService,
 } from '@app/core/services';
 import {
   Account,
@@ -223,6 +224,7 @@ export class InfoUnitFormComponent implements OnInit {
     private userService: UserService,
     private refObjectService: RefObjectService,
     private changeRef: ChangeDetectorRef,
+    private partnerService: PartnerService,
   ) {}
 
   ngOnInit() {
@@ -332,7 +334,7 @@ export class InfoUnitFormComponent implements OnInit {
     this.partnerFieldsContainer?.reset();
     this.partnerSelect?.reset();
     if (partnerId && partnerId === this.selectedPartnerId) {
-      this.selectedPartner = { ...this.selectedPartner };
+      this.selectedPartner = this.partnerService.getPartnerByID(partnerId);
     }
     this.selectedPartnerId = partnerId;
     this.setPartnerPanelState(this.selectedCategoryName);
