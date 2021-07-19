@@ -120,17 +120,17 @@
             </div>
           </mat-panel-title>
           <div class="summary" [ngClass]="{'show': !partnerPanelState}">
-            <div *ngIf="partnerFieldsContainer.value?.company" class="summary-item" matTooltip="{{'views.partner.company' | translate}}">
-              <mat-icon>apartment</mat-icon>{{partnerFieldsContainer.value?.company}}
+            <div *ngIf="selectedPartner?.company" class="summary-item" matTooltip="{{'views.partner.company' | translate}}">
+              <mat-icon>apartment</mat-icon>{{selectedPartner?.company}}
             </div>
-            <div *ngIf="partnerFieldsContainer.value?.name" class="summary-item" matTooltip="{{'views.partner.name' | translate}}">
-              <mat-icon>person</mat-icon>{{partnerFieldsContainer.value?.name}}
+            <div *ngIf="selectedPartner?.name" class="summary-item" matTooltip="{{'views.partner.name' | translate}}">
+              <mat-icon>person</mat-icon>{{selectedPartner?.name}}
             </div>
-            <div *ngIf="partnerFieldsContainer.value?.phone1" class="summary-item" matTooltip="{{'views.partner.phone' | translate}}">
-              <mat-icon>phone</mat-icon>{{partnerFieldsContainer.value?.phone1}}
+            <div *ngIf="selectedPartner?.phone1" class="summary-item" matTooltip="{{'views.partner.phone' | translate}}">
+              <mat-icon>phone</mat-icon>{{selectedPartner?.phone1}}
             </div>
-            <div *ngIf="partnerFieldsContainer.value?.email" class="summary-item" matTooltip="{{'views.partner.email' | translate}}">
-              <mat-icon>email</mat-icon>{{partnerFieldsContainer.value?.email}}
+            <div *ngIf="selectedPartner?.email" class="summary-item" matTooltip="{{'views.partner.email' | translate}}">
+              <mat-icon>email</mat-icon>{{selectedPartner?.email}}
             </div>
           </div>
         </div>

@@ -765,11 +765,11 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   onChangeCost1(cost: CostCenter) {
-    this.cost1 = cost;
+    this.cost1 = cost || null;
   }
 
   onChangeCost2(cost: CostCenter) {
-    this.cost2 = cost;
+    this.cost2 = cost || null;
   }
 
   clearCostCenters() {
