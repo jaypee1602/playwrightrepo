@@ -264,8 +264,8 @@
             color="primary"
             [disabled]="
               isDetailsPanelDisabled
-              || (form200IsChanged && formGroup200.invalid)
-              || (detailsRegistrationDates?.isChanged && !detailsRegistrationDates?.isValid)
+              || !formGroup200.valid
+              || !detailsRegistrationDates?.isValid
               || !form200IsChanged
               || isUpdating
             "
