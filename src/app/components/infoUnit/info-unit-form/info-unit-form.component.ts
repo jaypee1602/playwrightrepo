@@ -714,7 +714,7 @@ export class InfoUnitFormComponent implements OnInit {
 
   onSelectRefObject(refObject) {
     if (this.selectedRefObjectId && refObject && this.selectedRefObjectId !== refObject.id) {
-      this.clearCostCenters();
+      this.clearCostsValues();
     }
     this.selectedRefObjectId = refObject.id;
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(this.selectedRefObjectId);
@@ -773,11 +773,6 @@ export class InfoUnitFormComponent implements OnInit {
 
   onChangeCost2(cost: CostCenter) {
     this.cost2 = cost || null;
-  }
-
-  clearCostCenters() {
-    this.preRegistrationForm.patchValue({ costCenter1Id: null, costCenter2Id: null });
-    this.clearCostsValues();
   }
 
   clearCostsValues() {

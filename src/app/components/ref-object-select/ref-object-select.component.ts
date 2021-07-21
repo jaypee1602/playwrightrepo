@@ -3,7 +3,6 @@ import { FormGroup } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { FloatLabelType } from '@angular/material/form-field';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import Debounce from 'debounce-decorator';
 import { RefObject } from '@app/core/models';
 import { FilterSelectNames } from '@app/constants';
 
@@ -80,7 +79,6 @@ export class RefObjectSelectComponent implements OnChanges {
     }
   }
 
-  @Debounce(20) // selectionChange called twice
   onSelectRefObject(refObjectId) {
     const refObject = this.getSelectedRefObject(refObjectId);
     this.selectRefObject.emit(refObject);
