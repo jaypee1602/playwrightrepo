@@ -5,7 +5,6 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import {
   EntityActions,
-  getCostCentersByRefObjectId,
   getImportData,
   getImportDataIsLoading,
   getImportMappingsByRefObjectId,
@@ -13,6 +12,8 @@ import {
   getImportMappingsIsLoading,
   getImportContainersIsLoading,
   getImportContainerIsCreating,
+  getCostCenters1byRefObjectId,
+  getCostCenters2byRefObjectId,
 } from '@app/core/entities';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
@@ -46,7 +47,9 @@ export class ImportDatevComponent {
 
   files: File[];
 
-  costCenters$: Observable<CostCenter[]>;
+  costCenters1$: Observable<CostCenter[]>;
+
+  costCenters2$: Observable<CostCenter[]>;
 
   importMappings$: Observable<ImportMapping[]>;
 
@@ -198,12 +201,11 @@ export class ImportDatevComponent {
         (item) => item.externalCostCenterName === externalCostCenterName,
       );
       if (costCenterMapping) {
-        const { costCenterId, externalCostCenterDescription, isCostCenter1 } = costCenterMapping;
+        const { costCenterId, externalCostCenterDescription } = costCenterMapping;
         costCentersFormArray.at(i).patchValue({
           externalCostCenterName,
           costCenterId,
           externalCostCenterDescription: externalCostCenterDescription || '',
-          isCostCenter1,
         });
       }
     });
@@ -269,7 +271,8 @@ export class ImportDatevComponent {
 
   private getCostCentersByRefObjectId(refObjectId) {
     this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }));
-    this.costCenters$ = this.store.select(getCostCentersByRefObjectId, refObjectId);
+    this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
+    this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
   }
 
   private getImportMappingsByRefObjectId(refObjectId) {
@@ -382,6 +385,15 @@ export class ImportDatevComponent {
           );
         }
       });
+  }
+
+  onDownloadContainer(id: number) {
+    this.store.dispatch(
+      EntityActions.ImportContainersActions.GetImportContainerCsv({
+        refObjectId: this.selectedRefObjectId,
+        id,
+      }),
+    );
   }
 
   onDeleteContainer(id: number) {

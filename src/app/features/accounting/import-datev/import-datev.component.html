@@ -144,7 +144,7 @@
                     <mat-label translate>views.importDatev.costCentersLabel</mat-label>
                     <mat-select formControlName="costCenterId">
                       <mat-option [value]="null"><span translate>labels.isEmptyValue</span></mat-option>
-                      <mat-option *ngFor="let costCenter of (costCenters$ | async)" [value]="costCenter.id">
+                      <mat-option *ngFor="let costCenter of (costCenters1$ | async)" [value]="costCenter.id">
                         {{costCenter.name}}
                       </mat-option>
                     </mat-select>
@@ -200,7 +200,7 @@
                     <mat-label translate>views.importDatev.costCentersLabel</mat-label>
                     <mat-select formControlName="costCenterId">
                       <mat-option [value]="null"><span translate>labels.isEmptyValue</span></mat-option>
-                      <mat-option *ngFor="let costCenter of (costCenters$ | async)" [value]="costCenter.id">
+                      <mat-option *ngFor="let costCenter of (costCenters2$ | async)" [value]="costCenter.id">
                         {{costCenter.name}}
                       </mat-option>
                     </mat-select>
@@ -249,6 +249,7 @@
       <do-import-containers-grid
         class="table-component"
         [containers]="importContainers$ | async"
+        (selectContainerForDownload)="onDownloadContainer($event?.id)"
         (selectContainerForDelete)="onDeleteContainer($event?.id)">
       </do-import-containers-grid>
     </div>

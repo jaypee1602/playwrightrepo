@@ -212,26 +212,8 @@ export class ApiService {
     refObjectId: number,
     exportContainerId: number,
   ): Observable<{ body: string; filename: string }> {
-    const params = new HttpParams().set('refObjectId', `${refObjectId}`);
-    const headers = new HttpHeaders().set('Content-Type', 'text/plain; charset=utf-8');
-    return this.http
-      .get<string>(`${environment.api().journalEntryExportContainers}/download/${exportContainerId}`, {
-        params,
-        headers,
-        observe: 'response',
-        responseType: 'text' as 'json',
-      })
-      .pipe(
-        map((response) => {
-          const [filenameHeaderString] = response.headers
-            .get('content-disposition')
-            .split(';')
-            .filter((header) => header.includes('filename'));
-          const filename = filenameHeaderString?.split('=')[1];
-
-          return { filename, body: response.body };
-        }),
-      );
+    const apiUrl = `${environment.api().journalEntryExportContainers}/download/${exportContainerId}`;
+    return this.getCsvString(apiUrl, refObjectId);
   }
 
   getJournalEntryExportContainers(refObjectId: number) {
@@ -666,6 +648,37 @@ export class ApiService {
     return this.http
       .post(environment.api().journalEntryImportContainersApi, { refObjectId, importMappingId, s3FileId })
       .pipe(map((data: { importContainer: ImportContainer }) => data.importContainer));
+  }
+
+  getJournalEntryImportCsvString(
+    refObjectId: number,
+    importContainerId: number,
+  ): Observable<{ body: string; filename: string }> {
+    const apiUrl = `${environment.api().journalEntryImportContainersApi}/download/${importContainerId}`;
+    return this.getCsvString(apiUrl, refObjectId);
+  }
+
+  getCsvString(apiUrl, refObjectId): Observable<{ body: string; filename: string }> {
+    const params = new HttpParams().set('refObjectId', `${refObjectId}`);
+    const headers = new HttpHeaders().set('Content-Type', 'text/plain; charset=utf-8');
+    return this.http
+      .get<string>(apiUrl, {
+        params,
+        headers,
+        observe: 'response',
+        responseType: 'text' as 'json',
+      })
+      .pipe(
+        map((response) => {
+          const [filenameHeaderString] = response.headers
+            .get('content-disposition')
+            .split(';')
+            .filter((header) => header.includes('filename'));
+          const filename = filenameHeaderString?.split('=')[1];
+
+          return { filename, body: response.body };
+        }),
+      );
   }
 
   deleteImportContainer(importContainerId: number, refObjectId: number) {

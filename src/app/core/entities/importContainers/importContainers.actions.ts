@@ -62,6 +62,35 @@ export const ImportDataLoadFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
+export const GetImportContainerCsv = createAction(
+  '[JournalEntryImportContainers API] Get Journal Entries Import Container CSV',
+  props<{ refObjectId: number; id: number }>(),
+);
+
+export const GetImportContainerCsvSuccess = createAction(
+  '[JournalEntryImportContainers API] Get Journal Entries Import Container CSV Success',
+  props<{ csv: string; filename: string }>(),
+);
+
+export const GetImportContainerCsvFail = createAction(
+  '[JournalEntryImportContainers API] Get Journal Entries Import Container CSV Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
+export const SaveImportContainerCsv = createAction(
+  '[Journal Entries API] Save Journal Entries Import Container CSV',
+  props<{ journalEntryContainer }>(),
+);
+
+export const SaveImportContainerCsvSuccess = createAction(
+  '[Journal Entries API] Save Journal Entries Import Container CSV Success',
+);
+
+export const SaveImportContainerCsvFail = createAction(
+  '[Journal Entries API] Save Journal Entries Import Container CSV Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
 export const ImportContainersActions = {
   ImportContainersLoad,
   ImportContainersLoadSuccess,
@@ -75,4 +104,10 @@ export const ImportContainersActions = {
   ImportDataLoad,
   ImportDataLoadSuccess,
   ImportDataLoadFail,
+  GetImportContainerCsv,
+  GetImportContainerCsvSuccess,
+  GetImportContainerCsvFail,
+  SaveImportContainerCsv,
+  SaveImportContainerCsvSuccess,
+  SaveImportContainerCsvFail,
 };
