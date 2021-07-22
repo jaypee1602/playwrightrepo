@@ -29,13 +29,15 @@ export interface CostCenterMappings {
   externalCostCenterName: string;
   externalCostCenterDescription: string;
   costCenterId: number;
+  isCostCenter1: boolean;
 }
 
 export interface ImportData {
   s3FileId: number;
   importFilename: string;
   externalAccountNumbers: number[];
-  externalCostCenters: string[];
+  externalCostCenters1: string[];
+  externalCostCenters2: string[];
 }
 
 export interface ImportContainer {

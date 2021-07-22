@@ -12,6 +12,8 @@ export class MappingSelectComponent {
 
   @Input() label: string;
 
+  @Input() selectedValue: ImportMapping;
+
   @Output() selectMapping = new EventEmitter();
 
   onSelectMapping(mapping) {
