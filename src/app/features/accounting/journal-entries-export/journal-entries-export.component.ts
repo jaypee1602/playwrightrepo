@@ -136,9 +136,9 @@ export class JournalEntriesExportComponent {
   }
 
   private buildDatesArray() {
-    if (this.journalEntries && this.journalEntries[0]) {
+    if (this.journalEntries?.length) {
       const startDate = this.utilsService.startOfYear(
-        this.utilsService.dateStringToObject(this.journalEntries[0].preliminaryVatReturnDate),
+        this.utilsService.yearNumberToDate(this.utilsService.currentYearAsNumber()),
       );
 
       const ruleObject = {
