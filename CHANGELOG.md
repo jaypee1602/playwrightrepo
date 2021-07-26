@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.9.6
+- feat: implemented 'cost centers 2' table on the ‘import datev’ page
+- feat: added possibility to download container on the ‘import datev’ page
+- feat: provide email and phone validations for partner's form
+- fix: saved partners fields displayed only after page reloading on the UPV page
+- fix: console error 'ExpressionChangedAfterItHasBeenCheckedError: Expression has changed after it was checked' on the UPV page
+- fix: when made fast switching between infoUnits partner value constantly and infinitely changing
+- fix: the 'Detailerfassung' panel is visible when infoUnit status = 50
+- fix: the 'Weiter' button is enabled in the 'Detailerfassung' when 'dueDate' field is empty
+- fix: cost centers don't change when changing refObject in the 'Vorerfassung' panel
+- fix: exported journal entries table displaying on the ‘export journal entries’ page
+- fix: console error on the 'Export Journal Entries' page
+- fix: column width for tables on the 'BuHa Review' page
+- fix: refObject creation broken
+
 ## v0.9.5
 - feat: implemented api for datev import
 - feat: users can change multiple bank accounts and save them with one click
