@@ -11,4 +11,11 @@
       width: 100%;
     }
   }
+
+  &.columns-width {
+    th.mat-header-cell:nth-child(2),
+    td.mat-cell:nth-child(2) {
+      padding-left: 24px;
+    }
+  }
 }
