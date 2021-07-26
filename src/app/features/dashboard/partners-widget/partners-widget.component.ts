@@ -26,14 +26,14 @@ export class PartnersWidgetComponent {
         .select(getCreditorsTotalAmount)
         .pipe(untilDestroyed(this))
         .subscribe((creditorAccounts) => {
-          this.totalAmountAccounts = creditorAccounts;
+          this.totalAmountAccounts = creditorAccounts.filter((item) => item.amountCalculations?.length);
         });
     } else {
       this.store
         .select(getDebtorsTotalAmount)
         .pipe(untilDestroyed(this))
         .subscribe((debtorAccounts) => {
-          this.totalAmountAccounts = debtorAccounts;
+          this.totalAmountAccounts = debtorAccounts.filter((item) => item.amountCalculations?.length);
         });
     }
     this.title =
