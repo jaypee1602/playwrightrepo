@@ -7,9 +7,8 @@
   <div class="row">
     <div class="col-sm-4">
       <do-ref-object-select-container
-        [autoSelectLastUsed]=true
+        [autoSelectLastUsed]="true"
         [isEmptyValue]="false"
-        [selectedId]="selectedRefObjectId"
         (selectRefObject)="handleSelectRefObject($event)">
       </do-ref-object-select-container>
     </div>
@@ -22,8 +21,7 @@
     <do-journal-entries-export-review-grid
       [exportReports]="exportReportsArray"
       [viewMode]="viewMode"
-      [yearMonth]="yearMonth"
-    >
+      [yearMonth]="yearMonth">
     </do-journal-entries-export-review-grid>
   </ng-container>
 
@@ -62,8 +60,7 @@
       (download)="handleDownload($event)"
       [journalEntries]="journalEntries"
       [accounts]="accounts"
-      [exportContainers]="filteredContainers"
-    >
+      [exportContainers]="filteredContainers">
     </do-journal-entries-export-containers-grid>
   </ng-container>
 

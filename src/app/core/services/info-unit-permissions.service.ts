@@ -102,7 +102,7 @@ export class InfoUnitPermissionsService {
     incomingCheckArray: string[],
     contractCheckArray: string[],
   ) {
-    if (this.permissions && !this.permissions.length) {
+    if (!this.permissions?.length) {
       return false;
     }
 

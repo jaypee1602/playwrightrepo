@@ -10,7 +10,7 @@ import { MatTableDataSource } from '@angular/material/table';
 export class ImportContainersGridComponent {
   dataSource: MatTableDataSource<ImportContainer>;
 
-  displayedColumns = ['name', 'created', 'importMappingId', 'deleteColumn'];
+  displayedColumns = ['name', 'created', 'importMappingId', 'downloadColumn', 'deleteColumn'];
 
   @Input() set containers(importContainers: ImportContainer[]) {
     if (importContainers) {
@@ -20,11 +20,17 @@ export class ImportContainersGridComponent {
 
   @Output() selectContainerForDelete = new EventEmitter<ImportContainer>();
 
+  @Output() selectContainerForDownload = new EventEmitter<ImportContainer>();
+
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   initTable(data) {
     this.dataSource = new MatTableDataSource<ImportContainer>(data);
     this.dataSource.sort = this.sort;
+  }
+
+  startDownload(container: ImportContainer) {
+    this.selectContainerForDownload.emit(container);
   }
 
   onDeleteContainer(container: ImportContainer) {

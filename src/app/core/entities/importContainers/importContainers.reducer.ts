@@ -7,12 +7,14 @@ export interface ImportContainersState extends EntityState<ImportContainer> {
   isLoading: boolean;
   importData: ImportData;
   importDataIsLoading: boolean;
+  isCreating: boolean;
 }
 export const adapter: EntityAdapter<ImportContainer> = createEntityAdapter<ImportContainer>({});
 export const initialState: ImportContainersState = adapter.getInitialState({
   isLoading: false,
   importData: null,
   importDataIsLoading: false,
+  isCreating: false,
 });
 
 const reducer = createReducer(
@@ -44,9 +46,17 @@ const reducer = createReducer(
     ...state,
     importDataIsLoading: false,
   })),
+  on(ImportContainersActions.CreateImportContainer, (state) => ({
+    ...state,
+    isCreating: true,
+  })),
   on(ImportContainersActions.CreateImportContainerSuccess, (state, { importContainer }) =>
-    adapter.upsertOne(importContainer, { ...state }),
+    adapter.upsertOne(importContainer, { ...state, isCreating: false }),
   ),
+  on(ImportContainersActions.CreateImportContainerFail, (state) => ({
+    ...state,
+    isCreating: false,
+  })),
   on(ImportContainersActions.DeleteImportContainerSuccess, (state, { id }) =>
     adapter.removeOne(id, { ...state }),
   ),

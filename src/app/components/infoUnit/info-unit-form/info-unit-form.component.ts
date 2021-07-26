@@ -10,6 +10,7 @@ import {
   UtilsService,
   UserService,
   RefObjectService,
+  PartnerService,
 } from '@app/core/services';
 import {
   Account,
@@ -223,6 +224,7 @@ export class InfoUnitFormComponent implements OnInit {
     private userService: UserService,
     private refObjectService: RefObjectService,
     private changeRef: ChangeDetectorRef,
+    private partnerService: PartnerService,
   ) {}
 
   ngOnInit() {
@@ -331,8 +333,9 @@ export class InfoUnitFormComponent implements OnInit {
 
     this.partnerFieldsContainer?.reset();
     this.partnerSelect?.reset();
+    this.selectedPartner = null;
     if (partnerId && partnerId === this.selectedPartnerId) {
-      this.selectedPartner = { ...this.selectedPartner };
+      this.selectedPartner = this.partnerService.getPartnerByID(partnerId);
     }
     this.selectedPartnerId = partnerId;
     this.setPartnerPanelState(this.selectedCategoryName);
@@ -711,7 +714,7 @@ export class InfoUnitFormComponent implements OnInit {
 
   onSelectRefObject(refObject) {
     if (this.selectedRefObjectId && refObject && this.selectedRefObjectId !== refObject.id) {
-      this.clearCostCenters();
+      this.clearCostsValues();
     }
     this.selectedRefObjectId = refObject.id;
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(this.selectedRefObjectId);
@@ -765,16 +768,11 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   onChangeCost1(cost: CostCenter) {
-    this.cost1 = cost;
+    this.cost1 = cost || null;
   }
 
   onChangeCost2(cost: CostCenter) {
-    this.cost2 = cost;
-  }
-
-  clearCostCenters() {
-    this.preRegistrationForm.patchValue({ costCenter1Id: null, costCenter2Id: null });
-    this.clearCostsValues();
+    this.cost2 = cost || null;
   }
 
   clearCostsValues() {

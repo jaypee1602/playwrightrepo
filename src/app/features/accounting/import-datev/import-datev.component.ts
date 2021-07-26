@@ -5,13 +5,15 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import {
   EntityActions,
-  getCostCentersByRefObjectId,
   getImportData,
   getImportDataIsLoading,
   getImportMappingsByRefObjectId,
   getImportContainersByRefObjectId,
   getImportMappingsIsLoading,
   getImportContainersIsLoading,
+  getImportContainerIsCreating,
+  getCostCenters1byRefObjectId,
+  getCostCenters2byRefObjectId,
 } from '@app/core/entities';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
@@ -45,7 +47,9 @@ export class ImportDatevComponent {
 
   files: File[];
 
-  costCenters$: Observable<CostCenter[]>;
+  costCenters1$: Observable<CostCenter[]>;
+
+  costCenters2$: Observable<CostCenter[]>;
 
   importMappings$: Observable<ImportMapping[]>;
 
@@ -57,11 +61,15 @@ export class ImportDatevComponent {
 
   importContainersIsLoading$: Observable<boolean>;
 
+  importDataIsCreating$: Observable<boolean>;
+
   tablesForm: FormGroup;
 
   accountsDataSource: MatTableDataSource<Partial<AccountMappings>>;
 
-  costCentersDataSource: MatTableDataSource<Partial<CostCenterMappings>>;
+  costCenters1DataSource: MatTableDataSource<Partial<CostCenterMappings>>;
+
+  costCenters2DataSource: MatTableDataSource<Partial<CostCenterMappings>>;
 
   allAccounts: Account[];
 
@@ -76,7 +84,13 @@ export class ImportDatevComponent {
     'internalAccountDescription',
   ];
 
-  costCentersDisplayedColumns: string[] = [
+  costCenters1DisplayedColumns: string[] = [
+    'externalCostCenterName',
+    'externalCostCenterDescription',
+    'costCenterId',
+  ];
+
+  costCenters2DisplayedColumns: string[] = [
     'externalCostCenterName',
     'externalCostCenterDescription',
     'costCenterId',
@@ -89,54 +103,77 @@ export class ImportDatevComponent {
     private accountService: AccountService,
     public confirmDialogService: ConfirmDialogService,
   ) {
-    this.tablesForm = this.fb.group({
-      accounts: this.fb.array([]),
-      costCenters: this.fb.array([]),
-    });
+    this.tablesForm = this.getBlankTableForms();
     this.importDataIsLoading$ = this.store.select(getImportDataIsLoading);
     this.importMappingsIsLoading$ = this.store.select(getImportMappingsIsLoading);
     this.importContainersIsLoading$ = this.store.select(getImportContainersIsLoading);
+    this.importDataIsCreating$ = this.store.select(getImportContainerIsCreating);
   }
 
   get accountsFormArray() {
     return this.tablesForm.get('accounts') as FormArray;
   }
 
-  get costCentersFormArray() {
-    return this.tablesForm.get('costCenters') as FormArray;
+  get costCenters1FormArray() {
+    return this.tablesForm.get('costCenters1') as FormArray;
+  }
+
+  get costCenters2FormArray() {
+    return this.tablesForm.get('costCenters2') as FormArray;
+  }
+
+  getBlankTableForms() {
+    return this.fb.group({
+      accounts: this.fb.array([]),
+      costCenters1: this.fb.array([]),
+      costCenters2: this.fb.array([]),
+    });
   }
 
   process() {
     this.store.dispatch(EntityActions.ImportContainersActions.ImportDataLoad({ file: this.files[0] }));
-    this.store.select(getImportData).subscribe((importData) => {
-      this.importData = { ...importData };
-      this.setImportedAccountsAndCosts(this.importData);
-      if (this.selectedMapping) {
-        this.setMapping(this.selectedMapping);
-      }
-    });
+    this.store
+      .select(getImportData)
+      .pipe(untilDestroyed(this))
+      .subscribe((importData) => {
+        if (importData) {
+          this.importData = { ...importData };
+          this.setImportedAccountsAndCosts(this.importData);
+          if (this.selectedMapping) {
+            this.setMapping(this.selectedMapping);
+          }
+        }
+      });
   }
 
   private setImportedAccountsAndCosts(importData: ImportData) {
-    const { externalAccountNumbers = [], externalCostCenters = [] } = importData;
+    this.tablesForm = this.getBlankTableForms();
+
+    const { externalAccountNumbers = [], externalCostCenters1 = [], externalCostCenters2 = [] } = importData;
     const accountsMapping: Partial<AccountMappings>[] = this.mapAccountNumbers(externalAccountNumbers);
-    const costCentersMapping: Partial<CostCenterMappings>[] = this.mapCostCenters(externalCostCenters);
+    const costCenters1Mapping: Partial<CostCenterMappings>[] = this.mapCostCenters(externalCostCenters1);
+    const costCenters2Mapping: Partial<CostCenterMappings>[] = this.mapCostCenters(externalCostCenters2);
 
     this.accountsDataSource = new MatTableDataSource(accountsMapping);
-    this.costCentersDataSource = new MatTableDataSource(costCentersMapping);
+    this.costCenters1DataSource = new MatTableDataSource(costCenters1Mapping);
+    this.costCenters2DataSource = new MatTableDataSource(costCenters2Mapping);
 
     accountsMapping.forEach((accountMapping) => {
       this.accountsFormArray.push(this.setAccountsFormArray(accountMapping));
     });
-    costCentersMapping.forEach((costCenterMapping) => {
-      this.costCentersFormArray.push(this.setCostCentersFormArray(costCenterMapping));
+    costCenters1Mapping.forEach((costCenterMapping) => {
+      this.costCenters1FormArray.push(this.setCostCentersFormArray(costCenterMapping, true));
+    });
+    costCenters2Mapping.forEach((costCenterMapping) => {
+      this.costCenters2FormArray.push(this.setCostCentersFormArray(costCenterMapping, false));
     });
   }
 
   private setMapping(mapping: ImportMapping) {
     const { accountMappings = [], costCenterMappings = [] } = mapping;
     this.setAccountsMapping(accountMappings);
-    this.setCostCentersMapping(costCenterMappings);
+    this.setCostCentersMapping(this.costCenters1DataSource, this.costCenters1FormArray, costCenterMappings);
+    this.setCostCentersMapping(this.costCenters2DataSource, this.costCenters2FormArray, costCenterMappings);
     this.initFormWithMapping$ = this.tablesForm.getRawValue();
   }
 
@@ -154,14 +191,18 @@ export class ImportDatevComponent {
     });
   }
 
-  private setCostCentersMapping(costCenterMappings: CostCenterMappings[]) {
-    this.costCentersDataSource.data.forEach(({ externalCostCenterName }, i) => {
-      const costCenter = costCenterMappings.find(
+  private setCostCentersMapping(
+    costCentersDataSource,
+    costCentersFormArray,
+    costCenterMappings: CostCenterMappings[],
+  ) {
+    costCentersDataSource.data.forEach(({ externalCostCenterName }, i) => {
+      const costCenterMapping = costCenterMappings.find(
         (item) => item.externalCostCenterName === externalCostCenterName,
       );
-      if (costCenter) {
-        const { costCenterId, externalCostCenterDescription } = costCenter;
-        this.costCentersFormArray.at(i).patchValue({
+      if (costCenterMapping) {
+        const { costCenterId, externalCostCenterDescription } = costCenterMapping;
+        costCentersFormArray.at(i).patchValue({
           externalCostCenterName,
           costCenterId,
           externalCostCenterDescription: externalCostCenterDescription || '',
@@ -183,6 +224,7 @@ export class ImportDatevComponent {
       externalCostCenterName: costCenterName,
       externalCostCenterDescription: '',
       costCenterId: null,
+      isCostCenter1: null,
     }));
   }
 
@@ -194,17 +236,19 @@ export class ImportDatevComponent {
     });
   }
 
-  private setCostCentersFormArray(costCenter: Partial<CostCenterMappings>) {
+  private setCostCentersFormArray(costCenterMapping: Partial<CostCenterMappings>, isCostCenter1: boolean) {
     return this.fb.group({
-      externalCostCenterName: [costCenter.externalCostCenterName],
-      externalCostCenterDescription: [costCenter.externalCostCenterDescription || ''],
-      costCenterId: [costCenter.costCenterId, Validators.required],
+      externalCostCenterName: [costCenterMapping.externalCostCenterName],
+      externalCostCenterDescription: [costCenterMapping.externalCostCenterDescription || ''],
+      costCenterId: [costCenterMapping.costCenterId, Validators.required],
+      isCostCenter1,
     });
   }
 
   onSelectRefObject(refObjectId: number) {
     this.selectedRefObjectId = refObjectId;
-    this.tablesForm.reset();
+    this.selectedMapping = null;
+    this.resetFields();
     this.getAllBookingAccounts(this.selectedRefObjectId);
     this.getImportMappingsByRefObjectId(this.selectedRefObjectId);
     this.getImportContainersByRefObjectId(this.selectedRefObjectId);
@@ -227,7 +271,8 @@ export class ImportDatevComponent {
 
   private getCostCentersByRefObjectId(refObjectId) {
     this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }));
-    this.costCenters$ = this.store.select(getCostCentersByRefObjectId, refObjectId);
+    this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
+    this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
   }
 
   private getImportMappingsByRefObjectId(refObjectId) {
@@ -241,7 +286,7 @@ export class ImportDatevComponent {
   }
 
   onSelectMapping(mapping: ImportMapping) {
-    this.tablesForm.reset();
+    this.resetFields();
     this.selectedMapping = mapping;
     if (this.selectedMapping && this.importData) {
       this.setMapping(this.selectedMapping);
@@ -250,6 +295,12 @@ export class ImportDatevComponent {
 
   onChangeFiles(files: File[]) {
     this.files = files;
+  }
+
+  resetFields() {
+    this.accountsFormArray.controls.forEach((group) => group.get('bookingAccountId').reset());
+    this.costCenters1FormArray.controls.forEach((group) => group.get('costCenterId').reset());
+    this.costCenters2FormArray.controls.forEach((group) => group.get('costCenterId').reset());
   }
 
   create() {
@@ -281,7 +332,7 @@ export class ImportDatevComponent {
         refObjectId,
         name,
         accountMappings: this.accountsFormArray.value,
-        costCenterMappings: this.costCentersFormArray.value,
+        costCenterMappings: [...this.costCenters1FormArray.value, ...this.costCenters2FormArray.value],
       };
       this.store.dispatch(
         EntityActions.ImportMappingsActions.CreateImportMappingAndContainer({
@@ -334,6 +385,15 @@ export class ImportDatevComponent {
           );
         }
       });
+  }
+
+  onDownloadContainer(id: number) {
+    this.store.dispatch(
+      EntityActions.ImportContainersActions.GetImportContainerCsv({
+        refObjectId: this.selectedRefObjectId,
+        id,
+      }),
+    );
   }
 
   onDeleteContainer(id: number) {

@@ -3,6 +3,7 @@ import { of } from 'rxjs';
 import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
+import { UtilsService } from '@app/core/services/utils.service';
 import * as actions from './importContainers.actions';
 
 @Injectable()
@@ -55,5 +56,33 @@ export class ImportContainersEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private apiService: ApiService) {}
+  getImportContainerCsv$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.GetImportContainerCsv),
+      mergeMap(({ refObjectId, id }) =>
+        this.apiService.getJournalEntryImportCsvString(refObjectId, id).pipe(
+          map(({ body: csv, filename }) => actions.GetImportContainerCsvSuccess({ csv, filename })),
+          catchError((error) => of(actions.GetImportContainerCsvFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  saveImportContainerCsvAsFile$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.GetImportContainerCsvSuccess),
+      mergeMap(({ csv, filename }) => {
+        return this.utilsService.saveStringAsFile(csv, filename).pipe(
+          map(() => actions.SaveImportContainerCsvSuccess()),
+          catchError((error) => of(actions.SaveImportContainerCsvFail({ error }))),
+        );
+      }),
+    ),
+  );
+
+  constructor(
+    private actions$: Actions,
+    private apiService: ApiService,
+    private utilsService: UtilsService,
+  ) {}
 }

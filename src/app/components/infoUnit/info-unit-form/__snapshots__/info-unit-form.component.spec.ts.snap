@@ -41,6 +41,7 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   partnerFieldsContainer="undefined"
   partnerPanelState="false"
   partnerSelect="undefined"
+  partnerService={[Function PartnerService]}
   partnerType={[Function Object]}
   preRegistrationForm="undefined"
   preRegistrationPanelState="false"

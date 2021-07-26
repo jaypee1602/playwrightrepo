@@ -381,3 +381,7 @@ export const getImportDataIsLoading = createSelector(
   getImportContainersState,
   (state) => state.importDataIsLoading,
 );
+export const getImportContainerIsCreating = createSelector(
+  getImportContainersState,
+  (state) => state.isCreating,
+);

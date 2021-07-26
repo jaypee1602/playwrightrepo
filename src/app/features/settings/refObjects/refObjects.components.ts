@@ -29,7 +29,7 @@ export class RefObjectsComponent implements OnInit {
 
   nodeTypeIds = NodeTypeIds;
 
-  initForm$ = new BehaviorSubject(null);
+  initForm$ = new BehaviorSubject<any>({});
 
   isAction = false;
 

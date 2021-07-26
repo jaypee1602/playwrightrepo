@@ -53,15 +53,14 @@ export class DetailsRegistrationDatesComponent
 
   private _isContract: boolean;
 
-  @Input()
-  get isContract(): boolean {
-    return this._isContract;
-  }
-
-  set isContract(value: boolean) {
+  @Input() set isContract(value: boolean) {
     this._isContract = value;
     this.handleCategoryType();
     this.resetChangeDetection();
+  }
+
+  get isContract(): boolean {
+    return this._isContract;
   }
 
   @Output() focusOut = new EventEmitter();

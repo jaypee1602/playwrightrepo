@@ -5,7 +5,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { ViewModes, ExportReport } from '../@types/journal-entries-export.model';
 
 declare interface ExportReportAugmented extends ExportReport {
-  $name: string;
+  $name?: string;
 }
 
 @Component({
@@ -20,7 +20,7 @@ export class JournalEntriesExportReviewGridComponent {
 
   private _exportReports: ExportReportAugmented[];
 
-  @Input() set exportReports(exportReports: ExportReportAugmented[]) {
+  @Input() set exportReports(exportReports: ExportReport[]) {
     if (exportReports) {
       this._exportReports = exportReports;
       this.addSemanticReportName();
@@ -31,7 +31,7 @@ export class JournalEntriesExportReviewGridComponent {
 
   @Input() viewMode: ViewModes;
 
-  @Input() yearMonth: ViewModes;
+  @Input() yearMonth: ViewModes | string;
 
   constructor(
     private languageService: LanguageService,

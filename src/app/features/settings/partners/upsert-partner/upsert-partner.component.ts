@@ -21,11 +21,9 @@ export class UpsertPartnerComponent {
 
   @Input() set partner(partner: Partner) {
     this.localPartner = partner;
+    this.isRadioDisabled = !!partner;
     if (partner) {
       this.selectedPartnerType = partner.type;
-      this.isRadioDisabled = true;
-    } else {
-      this.isRadioDisabled = false;
     }
   }
 

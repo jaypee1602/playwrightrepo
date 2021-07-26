@@ -10,7 +10,7 @@ import {
   LineItem,
   LineItemList,
 } from '@app/core/models';
-import { TaxAccountsNumbers } from '@app/constants';
+import { TaxAccountsNumbers, PHONE_NUMBER_PATTERN } from '@app/constants';
 import { AccountService } from './accounts.service';
 import { RefObjectService } from './ref-object.service';
 
@@ -180,9 +180,9 @@ export class FormService {
       id: [null],
       company: [null, Validators.required],
       name: [null],
-      email: [null],
-      phone1: [null],
-      phone2: [null],
+      email: [null, Validators.email],
+      phone1: [null, Validators.pattern(PHONE_NUMBER_PATTERN)],
+      phone2: [null, Validators.pattern(PHONE_NUMBER_PATTERN)],
       city: [null],
       zip: [null],
       street: [null],
@@ -526,7 +526,7 @@ export class FormService {
 
   setPartnerBankConnections(partner, partnerForm: FormGroup) {
     const bankConnectionsForm = partnerForm.get('bankConnections') as FormArray;
-    if (!(partner && partner.bankConnections.length && bankConnectionsForm)) {
+    if (!(partner && partner.bankConnections?.length && bankConnectionsForm)) {
       return;
     }
     bankConnectionsForm.controls = [];
