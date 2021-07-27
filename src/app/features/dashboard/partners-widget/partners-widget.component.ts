@@ -39,7 +39,7 @@ export class PartnersWidgetComponent {
     this.title =
       type === PartnerType.creditor
         ? this.translateService.instant('views.dashBoard.creditors')
-        : 'Debitoren';
+        : this.translateService.instant('views.dashBoard.debtors');
   }
 
   constructor(private store: Store<State>, private translateService: TranslateService) {}
