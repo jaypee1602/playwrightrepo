@@ -5,7 +5,6 @@ import { TAX_ACCOUNT_IDS } from '@app/constants';
 import { RefObjActions } from './refObjects.actions';
 
 export interface RefObjectsState extends EntityState<RefObject> {
-  rootId: number;
   isLoading: boolean;
   bookingAccountsLoading: boolean;
   commonAccountsLoading: boolean;
@@ -21,7 +20,6 @@ export interface RefObjectsState extends EntityState<RefObject> {
 }
 export const adapter: EntityAdapter<RefObject> = createEntityAdapter<RefObject>();
 export const initialState: RefObjectsState = adapter.getInitialState({
-  rootId: null,
   isLoading: false,
   bookingAccountsLoading: false,
   commonAccountsLoading: false,

@@ -95,6 +95,7 @@ export class RefObjectsComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.refObjectService.load();
     this.formGroup.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       if (this.formGroup.dirty) {
         this.getFormsDiff(this.formGroup.getRawValue());
@@ -121,6 +122,7 @@ export class RefObjectsComponent implements OnInit {
       consultantNumber: item.consultantNumber,
       clientNumber: item.clientNumber,
       inputTaxDeductionQuotas: item.inputTaxDeductionQuotas,
+      bookingIds: item.bookingIds,
     }));
     const currNew = curr.map((item) => ({
       firstName: item.firstName,
@@ -131,6 +133,7 @@ export class RefObjectsComponent implements OnInit {
       consultantNumber: item.consultantNumber,
       clientNumber: item.clientNumber,
       inputTaxDeductionQuotas: item.inputTaxDeductionQuotas,
+      bookingIds: item.bookingIds,
     }));
     return isEqual(newPrev, currNew);
   }
