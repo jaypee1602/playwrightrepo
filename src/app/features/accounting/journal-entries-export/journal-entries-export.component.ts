@@ -6,6 +6,7 @@ import {
   JournalEntryExportContainer,
   RefObject,
   JournalEntryStatus,
+  JournalEntrySourceType,
 } from '@app/core/models';
 import { Component } from '@angular/core';
 import {
@@ -111,7 +112,8 @@ export class JournalEntriesExportComponent {
         .subscribe((journalEntries) => {
           this.journalEntries = journalEntries.filter(
             (item) =>
-              item.status === JournalEntryStatus.REVIEWED || item.status === JournalEntryStatus.EXPORTED,
+              (item.status === JournalEntryStatus.REVIEWED || item.status === JournalEntryStatus.EXPORTED) &&
+              item.sourceType !== JournalEntrySourceType.IMPORT,
           );
           this.buildDatesArray();
           this.buildExportReportsArray();
