@@ -153,7 +153,6 @@ export const getCategoriesAll = createSelector(getCategoriesState, CategoriesSel
 export const getRefObjectsState = createSelector(getEntityState, (state: EntityState) =>
   state && state.refObjects ? state.refObjects : ({} as RefObjectsState),
 );
-export const getRefObjectsRootId = createSelector(getRefObjectsState, (state) => state.rootId);
 export const getRefObjectsAll = createSelector(getRefObjectsState, RefObjectsSelectors.selectAll);
 export const getRefObjectsLoading = createSelector(getRefObjectsState, (state) => state.isLoading);
 export const getRefObjectsAccountsLoading = createSelector(
