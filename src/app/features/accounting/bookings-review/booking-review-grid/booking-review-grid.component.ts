@@ -197,7 +197,10 @@ export class BookingReviewGridComponent {
       this.dataSource &&
       this.dataSource.filteredData
         .filter((item) => item.id)
-        .some((item) => item.status === JournalEntryStatus.CREATED)
+        .some(
+          (item) =>
+            item.status === JournalEntryStatus.CREATED && item.sourceType !== JournalEntrySourceType.IMPORT,
+        )
     );
   }
 
