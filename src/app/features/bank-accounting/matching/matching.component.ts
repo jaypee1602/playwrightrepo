@@ -87,6 +87,8 @@ export class MatchingComponent {
         .subscribe((differenceAction) => {
           this.store.dispatch(actions.createMatching({ ...matchingObj, differenceAction }));
           this.clearValues();
+          dialogRef.componentInstance.saveDifferenceAction.unsubscribe();
+          return dialogRef.close();
         });
     } else {
       this.store.dispatch(actions.createMatching(matchingObj));
