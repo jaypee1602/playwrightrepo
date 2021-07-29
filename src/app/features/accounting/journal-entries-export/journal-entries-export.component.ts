@@ -51,6 +51,10 @@ export class JournalEntriesExportComponent {
 
   canExport = true;
 
+  readonly currentYear = this.utilsService.currentYearAsNumber();
+
+  activeYear = this.utilsService.currentYearAsNumber();
+
   constructor(
     public journalEntryExportService: JournalEntryExportService,
     public utilsService: UtilsService,
@@ -66,10 +70,13 @@ export class JournalEntriesExportComponent {
       const { refObjectId, viewMode, yearMonth } = params;
 
       this.viewMode = viewMode || null;
-      this.yearMonth = yearMonth || this.yearMonth;
-
+      if (yearMonth) {
+        this.yearMonth = yearMonth;
+        const [year] = yearMonth.split('-');
+        this.activeYear = Number(year) < this.activeYear ? Number(year) : this.activeYear;
+      }
       if (refObjectId) {
-        this.onSelectRefObject(parseInt(refObjectId, 10));
+        this.onSelectRefObject(Number(refObjectId));
       }
     });
     this.journalEntryExportService.exportContainers$.pipe(untilDestroyed(this)).subscribe((containers) => {
@@ -98,6 +105,12 @@ export class JournalEntriesExportComponent {
         queryParamsHandling: '',
       });
     }
+  }
+
+  onChangeYear(year: number) {
+    this.activeYear = year;
+    this.buildDatesArray();
+    this.buildExportReportsArray();
   }
 
   private onSelectRefObject(id: number) {
@@ -139,9 +152,7 @@ export class JournalEntriesExportComponent {
 
   private buildDatesArray() {
     if (this.journalEntries?.length) {
-      const startDate = this.utilsService.startOfYear(
-        this.utilsService.yearNumberToDate(this.utilsService.currentYearAsNumber()),
-      );
+      const startDate = this.utilsService.startOfYear(this.utilsService.yearNumberToDate(this.activeYear));
 
       const ruleObject = {
         freq: RRule.MONTHLY,
@@ -181,7 +192,7 @@ export class JournalEntriesExportComponent {
       return {
         exported: exportedCount,
         available: availableCount,
-        containers: containers.length,
+        containers: containers.length || null,
         yearMonth,
       };
     });
