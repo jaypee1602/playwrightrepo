@@ -74,7 +74,7 @@ export class DashboardComponent {
             .map(({ width, type }) => ({ width, type }));
           this.getRemovedWidgets();
         } else {
-          this.widgetsList = this.defaultWidgetsList;
+          this.widgetsList = [...this.defaultWidgetsList];
           this.removedWidgets = [];
         }
         this.userSettings = userSettings;
@@ -174,6 +174,7 @@ export class DashboardComponent {
 
   onRemoveWidget(type) {
     this.widgetsList = this.widgetsList.filter((item) => item.type !== type);
+    this.getRemovedWidgets();
   }
 
   addWidget() {
