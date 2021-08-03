@@ -257,16 +257,10 @@ export const getUserRightsById = createSelector(getUsersRights, (usersRights, id
 );
 export const getRightsIsLoading = createSelector(getUsersState, (state) => state.isRightsLoading);
 
-export const getUsersNameExists = createSelector(
+export const getUserEmailExists = createSelector(
   getUsersAll,
-  (users, { firstName, id }) =>
-    !!users.find(
-      (user) =>
-        user.firstName &&
-        firstName &&
-        user.firstName.toLowerCase() === firstName.toLowerCase() &&
-        user.id !== id,
-    ),
+  (users, { email, id }) =>
+    !!users.find((user) => user.email && email && user.email === email && user.id !== id),
 );
 
 // --- Payments ---

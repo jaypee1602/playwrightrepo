@@ -191,7 +191,7 @@ export const esp = {
     },
     user: {
       user: 'Nutzer',
-      alreadyExist: 'A user with that name already exists',
+      alreadyExist: 'A user with that email already exists',
       invalidEmail: 'Please provide a valid email address',
       addUser: 'Añadir usuario',
       addUsers: 'Añadir usuarios',
