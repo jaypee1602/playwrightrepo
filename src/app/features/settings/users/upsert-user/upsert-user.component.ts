@@ -3,7 +3,7 @@ import { User } from '@app/core/models';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { combineLatest } from 'rxjs';
 import { startWith, switchMap } from 'rxjs/operators';
-import { getUsersNameExists } from '@app/core/entities';
+import { getUserEmailExists } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -17,7 +17,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 export class UpsertUserComponent {
   formGroup: FormGroup;
 
-  isNameExist = false;
+  isEmailExist = false;
 
   selectedUserId = null;
 
@@ -41,13 +41,13 @@ export class UpsertUserComponent {
     });
 
     combineLatest([
-      this.formGroup.get('firstName').valueChanges,
+      this.formGroup.get('email').valueChanges,
       this.formGroup.get('id').valueChanges.pipe(startWith(this.formGroup.get('id').value as number)),
     ])
-      .pipe(switchMap(([firstName, id]) => this.store.select(getUsersNameExists, { firstName, id })))
+      .pipe(switchMap(([email, id]) => this.store.select(getUserEmailExists, { email, id })))
       .pipe(untilDestroyed(this))
       .subscribe((result) => {
-        this.isNameExist = result;
+        this.isEmailExist = result;
       });
   }
 

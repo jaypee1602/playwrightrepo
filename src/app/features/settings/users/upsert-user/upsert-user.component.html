@@ -26,7 +26,7 @@
   </div>
 </div>
 
-<div class="error-msg" *ngIf="isNameExist">
+<div class="error-msg" *ngIf="isEmailExist">
   <span translate>views.user.alreadyExist</span>
 </div>
 <div class="error-msg" *ngIf="(email.invalid && email.touched) || email.dirty">
@@ -41,14 +41,14 @@
           mat-raised-button
           color="primary"
           (click)="onUpsertUser()"
-          [disabled]="!formGroup.valid || isNameExist">
+          [disabled]="!formGroup.valid || isEmailExist">
     <span translate>views.user.addUser</span>
   </button>
   <ng-container *ngIf="formGroup.controls.id.value">
     <button mat-raised-button
             color="primary"
             (click)="onUpsertUser()"
-            [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist">
+            [disabled]="!formGroup.dirty || !formGroup.valid || isEmailExist">
       <span translate>actions.save</span>
     </button>
     <button mat-raised-button
