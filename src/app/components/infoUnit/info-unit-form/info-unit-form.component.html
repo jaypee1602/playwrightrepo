@@ -219,14 +219,15 @@
                       <span class="fake-label"><span translate>journalEntry.account</span></span>
                       - {{position.controls.konto.value | accountName}} / {{position.controls.konto.value}}
                     </div>
-                    <div *ngIf="position.controls.netto.value">
+                    <div *ngIf="position.controls.netto.value  && !isRefObjectTypePerson">
                       <span class="fake-label"><span translate>journalEntry.net</span> - </span>
                       <span class="no-wrap">
                         {{position.controls.netto.value}} {{accountingData?.currency}}
                       </span>
                     </div>
                     <div *ngIf="position.controls.betrag.value">
-                      <span class="fake-label"><span translate>journalEntry.amount</span> - </span>
+                      <span class="fake-label">
+                        <span>{{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}</span> - </span>
                       <span class="no-wrap">
                         {{position.controls.betrag.value}} {{accountingData?.currency}}
                       </span>
@@ -388,7 +389,7 @@
           <ng-container *ngIf="!isImportantDocument">
             <div>
               <span>
-                {{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.amount') | translate}}
+                {{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}
               </span>: {{totalAmount | customcurrency: accountingData?.currency}}
             </div>
             <div *ngIf="!isPaid"><span translate>views.partner.iban</span>: {{partnerFieldsContainer.value?.preferredIban}}</div>

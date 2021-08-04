@@ -53,7 +53,7 @@ export class FormService {
       taxBookingAccountId: [null],
       costCenter1Id: [null],
       costCenter2Id: [null],
-      ust: [{ value: null, disabled: true }],
+      ust: [null],
       betrag: [null],
       bookingNote1: [null],
       bookingNote2: [null],
@@ -223,7 +223,6 @@ export class FormService {
       linesFormArray.at(i).patchValue(this.utils.removeEmptyFieldsFromObject(target));
 
       this.checkJournalEntryStatus(linesFormArray, item, i);
-      this.checkUstAmountState(linesFormArray, item, i);
     });
   }
 
@@ -502,22 +501,6 @@ export class FormService {
     };
   }
 
-  checkUstAmountState(linesFormArray, item, i) {
-    // setTimeout is used, because the validation of reactive forms occurs synchronously
-    setTimeout(() => {
-      const debitPositions = item.debitPositions || [];
-      if (
-        debitPositions[1] &&
-        debitPositions[1].bookingAccountId &&
-        item.status !== JournalEntryStatus.EXPORTED
-      ) {
-        linesFormArray.at(i).get('ust').enable();
-      } else {
-        linesFormArray.at(i).get('ust').disable();
-      }
-    }, 200);
-  }
-
   checkJournalEntryStatus(linesFormArray, item, i) {
     if (item.status === JournalEntryStatus.EXPORTED) {
       setTimeout(() => linesFormArray.at(i).disable(), 200);
@@ -589,15 +572,6 @@ export class FormService {
       ust = bookingFormGroup.get('ust').value;
     }
     bookingFormGroup.get('ust').patchValue(ust);
-  }
-
-  checkBookingUstAmountState(taxBookingAccountId: number, bookingFormGroup: FormGroup) {
-    if (taxBookingAccountId) {
-      bookingFormGroup.controls.ust.enable();
-    } else {
-      bookingFormGroup.controls.ust.patchValue(null);
-      bookingFormGroup.controls.ust.disable();
-    }
   }
 
   clearFormArray(formArray: FormArray) {

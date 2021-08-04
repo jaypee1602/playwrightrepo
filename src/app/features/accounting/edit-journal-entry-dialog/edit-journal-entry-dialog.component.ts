@@ -113,13 +113,6 @@ export class EditJournalEntryDialogComponent {
         };
       }
     });
-
-    this.bookingFormGroup
-      .get('taxBookingAccountId')
-      .valueChanges.pipe(untilDestroyed(this))
-      .subscribe((value) => {
-        this.checkUstAmountState(value);
-      });
   }
 
   changeBookingDate(value) {
@@ -135,10 +128,6 @@ export class EditJournalEntryDialogComponent {
 
   changeNetto(netto) {
     this.formService.changeBookingNetto(netto, this.bookingFormGroup);
-  }
-
-  checkUstAmountState(taxBookingAccountId) {
-    this.formService.checkBookingUstAmountState(taxBookingAccountId, this.bookingFormGroup);
   }
 
   onUpdateJournalEntry() {

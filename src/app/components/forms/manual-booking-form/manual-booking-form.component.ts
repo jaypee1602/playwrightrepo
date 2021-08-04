@@ -118,10 +118,7 @@ export class ManualBookingFormComponent implements OnInit {
     this.bookingFormGroup
       .get('taxBookingAccountId')
       .valueChanges.pipe(untilDestroyed(this))
-      .subscribe((value) => {
-        this.checkUstAmountState(value);
-        this.makeCurrentJournalEntry();
-      });
+      .subscribe(() => this.makeCurrentJournalEntry());
   }
 
   private createInitialForm() {
@@ -195,10 +192,6 @@ export class ManualBookingFormComponent implements OnInit {
 
   changeNetto(netto) {
     this.formService.changeBookingNetto(netto, this.bookingFormGroup);
-  }
-
-  checkUstAmountState(taxBookingAccountId) {
-    this.formService.checkBookingUstAmountState(taxBookingAccountId, this.bookingFormGroup);
   }
 
   handleJournalEntryChange(journalEntry: JournalEntry) {

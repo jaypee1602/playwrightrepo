@@ -115,7 +115,7 @@
             </do-number-input>
           </div>
           <ng-container *ngIf="!isRefObjectTypePerson">
-            <div class="col-sm-2">
+            <div class="col-sm-3">
               <do-tax-accounts-select
                 formControlName="taxBookingAccountId"
                 [label]="('journalEntry.vat' | translate) + '%'"
@@ -125,18 +125,18 @@
             </div>
             <div class="col-sm-3">
               <do-number-input
+                *ngIf="bookingFormGroup.get('taxBookingAccountId').value"
                 class="full-width-field no-wrap"
                 label="{{'journalEntry.ust' | translate}}"
                 [decimal]="true"
                 formControlName="ust">
               </do-number-input>
             </div>
-            <div *ngIf="taxQuoteApplicable" class="col-sm-2">
+            <div *ngIf="taxQuoteApplicable" class="col-sm-3">
               <div class="no-label-mt">
                 <mat-checkbox
                   color="primary"
-                  formControlName="shouldApplyTaxQuota"
-                >
+                  formControlName="shouldApplyTaxQuota">
                   <span translate>journalEntry.applyTaxQuota</span>
                 </mat-checkbox>
               </div>

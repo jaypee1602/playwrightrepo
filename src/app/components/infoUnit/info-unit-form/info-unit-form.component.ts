@@ -110,8 +110,6 @@ export class InfoUnitFormComponent implements OnInit {
 
   isFilledFromOCR = false;
 
-  isBookingIds = false;
-
   isInScheduledPaymentMode = false;
 
   isJournalEntries = false;
@@ -157,7 +155,6 @@ export class InfoUnitFormComponent implements OnInit {
       this.updateForm(this._infoUnit);
       this.setPanelsStateAccordingInfoUnitStatus();
       this.totalAmount = null;
-      this.isBookingIds = !!this._infoUnit.accounting.bookingIds.length;
       this.isPaid = this._infoUnit.paid;
       this.isJournalEntries = false;
       this.handleProcessingUsers(this.users, this._infoUnit);
@@ -341,6 +338,7 @@ export class InfoUnitFormComponent implements OnInit {
     this.setPartnerPanelState(this.selectedCategoryName);
 
     this.formGroup200.patchValue(infoUnit);
+    this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(infoUnit.refObjectId);
   }
 
   updateFormOnMultipleSelection(infoUnits: InformationUnit[]) {
@@ -648,6 +646,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   hideInfoUnit() {
+    this.infoUnitWasShared.emit();
     this.infoUnitService.save({
       ...this._infoUnit,
       ...this.getFormValues(),
@@ -794,20 +793,6 @@ export class InfoUnitFormComponent implements OnInit {
     if (this.detailsRegistrationProceedBtn) {
       this.detailsRegistrationProceedBtn.focus();
     }
-  }
-
-  // TODO: make sure that all the checks that performed still needed and possibly split to separate method for form200
-  checkValidation(form) {
-    if (this.isBookingIds) {
-      if (form.controls.partnerId) {
-        return !(this.isJournalEntries && (this.selectedPartnerId || this.partnerFieldsContainer.isValid));
-      }
-      return !(this.isJournalEntries && form.valid);
-    }
-    if (form.controls.partnerId) {
-      return !(this.selectedPartnerId || this.partnerFieldsContainer.isValid);
-    }
-    return form.invalid;
   }
 
   isDebtor(category) {

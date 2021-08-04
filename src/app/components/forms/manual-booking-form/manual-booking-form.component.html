@@ -118,7 +118,7 @@
                     (taxAccountChange)="changeTaxRate($event)">
                   </do-tax-accounts-select>
                 </div>
-                <div *ngIf="!isRefObjectTypePerson" class="col-sm-4">
+                <div *ngIf="!isRefObjectTypePerson && this.bookingFormGroup.get('taxBookingAccountId').value" class="col-sm-4">
                   <do-number-input
                     label="{{'journalEntry.ust' | translate}}"
                     class="full-width-field no-wrap"
