@@ -41,18 +41,19 @@
             </div>
             <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
               <do-number-input
+                *ngIf="!isReverseChargeValuesArray[i] && formPositions.at(i).get('taxBookingAccountId').value"
                 [decimal]="true"
                 label="{{'journalEntry.ust' | translate}}*"
                 class="full-width-field no-wrap"
                 (drop)="changeUst($event.target.value, i)"
                 (paste)="changeUst($event.target.value, i)"
                 (input)="changeUst($event.target.value, i)"
-                formControlName="ust"
-              ></do-number-input>
+                formControlName="ust">
+              </do-number-input>
             </div>
             <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
               <mat-form-field class="full-width-field">
-                <mat-label translate>journalEntry.amount</mat-label>
+                <mat-label translate>journalEntry.brutto</mat-label>
                 <input
                   matInput
                   [value]="position.controls.betrag.value"
