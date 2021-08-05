@@ -16,7 +16,7 @@ export const PartnersLoadFail = createAction(
 
 export const UpsertPartner = createAction(
   '[Partners API] Create/Update Partner',
-  props<{ partner: Partner }>(),
+  props<{ partner: Partial<Partner> }>(),
 );
 
 export const UpsertPartnerSuccess = createAction(

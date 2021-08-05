@@ -214,14 +214,14 @@ export interface components {
     Workspace: {
       name: string;
     };
+    /** A response containing a workspace */
+    WorkspaceResponse: {
+      workspace?: components["schemas"]["Workspace"];
+    };
     /** A response containing a message and possibly a list of errors */
     MessageResponse: {
       message?: string;
       errors?: string[];
-    };
-    /** A response containing a workspace */
-    WorkspaceResponse: {
-      workspace?: components["schemas"]["Workspace"];
     };
     PaymentAccountRightsDTO: {
       paymentAccountId?: number;
@@ -260,7 +260,7 @@ export interface components {
       type?: string;
       width?: number;
     };
-    Response: { [key: string]: any };
+    Response: { [key: string]: unknown };
     Address: {
       addressLine1?: string;
       addressLine2?: string;
@@ -375,7 +375,6 @@ export interface components {
       updated?: string;
     };
     JournalEntryUpdateDTO: {
-      bookingDate?: string;
       currency?: string;
       costCenter1Id?: number;
       costCenter2Id?: number;
@@ -728,7 +727,8 @@ export interface components {
     };
     ImportDataDTO: {
       externalAccountNumbers?: number[];
-      externalCostCenters?: string[];
+      externalCostCenters1?: string[];
+      externalCostCenters2?: string[];
       importFilename?: string;
       s3FileId?: number;
     };
@@ -768,6 +768,7 @@ export interface components {
       externalCostCenterName?: string;
       externalCostCenterDescription?: string;
       costCenterId?: number;
+      costCenter1?: boolean;
     };
     ImportMappingDTO: {
       id?: number;
@@ -794,10 +795,6 @@ export interface components {
     /** Contains the bank id to import */
     BankImportRequestDTO: {
       bankId: number;
-    };
-    FinApiNeedsWebFormResponse: {
-      webFormUri?: string;
-      callbackUuid?: string;
     };
     /** Data returned by finApi for a bank connection */
     FinApiBankConnectionDTO: {
@@ -833,6 +830,10 @@ export interface components {
       popularity?: number;
       testBank?: boolean;
     };
+    FinApiNeedsWebFormResponse: {
+      webFormUri?: string;
+      callbackUuid?: string;
+    };
     UsersResponse: {
       users?: components["schemas"]["UserDTO"][];
     };
@@ -860,8 +861,8 @@ export interface components {
       sort?: components["schemas"]["Sort"];
       pageNumber?: number;
       pageSize?: number;
-      unpaged?: boolean;
       paged?: boolean;
+      unpaged?: boolean;
     };
     Sort: {
       sorted?: boolean;

@@ -15,7 +15,7 @@
     "build:prod": "ng build --build-optimizer --prod",
     "build:prod-stats": "ng build --build-optimizer --prod --stats-json",
     "bundle-report": "webpack-bundle-analyzer dist/do24/stats.json",
-    "convert-api-types": "npx openapi-typescript https://raw.githubusercontent.com/Digital-Office-24/web-backend/develop/src/docs/openapi-doc.yaml?token=ACFHRFYKJFHLLFFBFRLWY43A5AH74 --output src/app/core/models/openapi.ts"
+    "convert-api-types": "npx openapi-typescript https://raw.githubusercontent.com/Digital-Office-24/web-backend/master/src/docs/openapi-doc.yaml?token=AULCMU275R5PRWIJ2QCUSTDBCTQM6 --output src/app/core/models/openapi.ts"
   },
   "husky": {
     "hooks": {

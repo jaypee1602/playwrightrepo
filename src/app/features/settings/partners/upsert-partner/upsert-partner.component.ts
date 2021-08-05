@@ -11,7 +11,7 @@ export class UpsertPartnerComponent {
 
   partnerType = PartnerType;
 
-  selectedPartnerType: PartnerType = PartnerType.creditor;
+  selectedPartnerType: PartnerType.creditor | PartnerType.debtor = PartnerType.creditor;
 
   isRadioDisabled: boolean;
 
@@ -31,7 +31,7 @@ export class UpsertPartnerComponent {
     return this.localPartner;
   }
 
-  @Output() upsertPartner = new EventEmitter<Partner>();
+  @Output() upsertPartner = new EventEmitter<Partial<Partner>>();
 
   @Output() resetForm = new EventEmitter<void>();
 

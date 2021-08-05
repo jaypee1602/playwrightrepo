@@ -66,7 +66,7 @@ export class PartnerService {
     return this.partners.find((partner) => partner.id === id);
   }
 
-  upsertPartner(partner: Partner) {
+  upsertPartner(partner: Partial<Partner>) {
     this.store.dispatch(PartnersActions.UpsertPartner({ partner }));
   }
 
