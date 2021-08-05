@@ -42,7 +42,7 @@ export class PartnersComponent {
     this.selectedPartner = partner;
   }
 
-  onUpsertPartner(partner: Partner) {
+  onUpsertPartner(partner: Partial<Partner>) {
     this.partnerService.upsertPartner(partner);
   }
 
