@@ -97,9 +97,6 @@ export class JournalEntryEditableComponent implements OnInit {
     }, 50);
   }
 
-  // TODO: check if it's needed
-  onDeleteJournalEntry(e) {}
-
   onJournalEntryChange = () => {
     const entry = this.extractFormData();
     if (entry) {

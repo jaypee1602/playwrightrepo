@@ -1,7 +1,14 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CostCenter } from '@app/core/models';
+import { combineLatest } from 'rxjs';
+import { startWith, switchMap } from 'rxjs/operators';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { getCostCenterNameExists } from '@app/core/entities';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
 
+@UntilDestroy()
 @Component({
   selector: 'do-upsert-cost-center',
   templateUrl: './upsert-cost-center.component.html',
@@ -11,6 +18,8 @@ export class UpsertCostCenterComponent {
   isCostCenter1 = true; // used ngModel, because with formControl we can't set initial value for 'isCostCenter1'
 
   _costCenter: CostCenter;
+
+  isNameExist = false;
 
   formGroup: FormGroup;
 
@@ -26,12 +35,13 @@ export class UpsertCostCenterComponent {
 
   @Output() resetForm = new EventEmitter();
 
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder, private store: Store<State>) {
     this.formGroup = this.fb.group({
       id: [''],
       name: ['', Validators.required],
       datevReference: [''],
     });
+    this.checkIfNameExistOnTyping();
   }
 
   onUpsertCostCenter() {
@@ -50,5 +60,21 @@ export class UpsertCostCenterComponent {
     this.formGroup.reset();
     this.resetForm.emit();
     this.isCostCenter1 = true;
+  }
+
+  checkIfNameExistOnTyping() {
+    const nameControl = this.formGroup.get('name');
+    const idControl = this.formGroup.get('id');
+    combineLatest([
+      nameControl.valueChanges,
+      idControl.valueChanges.pipe(startWith(idControl.value as number)),
+    ])
+      .pipe(
+        untilDestroyed(this),
+        switchMap(([name, id]) => this.store.select(getCostCenterNameExists, { name, id })),
+      )
+      .subscribe((isNameExist) => {
+        this.isNameExist = isNameExist;
+      });
   }
 }

@@ -1,5 +1,6 @@
 import { createAction, props } from '@ngrx/store';
-import { CashBookTransaction } from '@app/core/models';
+import { CashBookTransaction, CreatePaymentData, Payment } from '@app/core/models';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export const createMatching = createAction(
   '[Matching API] create matching',
@@ -10,22 +11,22 @@ export const createMatchingSuccess = createAction('[Matching API] created matchi
 
 export const createMatchingFail = createAction(
   '[Matching API] create matching failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const createTransaction = createAction(
   '[CashBook API] create CashBook Transaction',
-  props<{ cashBookTransaction: any; cashBookId: number }>(),
+  props<{ cashBookTransaction: Partial<CashBookTransaction>; cashBookId: number }>(),
 );
 
 export const createTransactionSuccess = createAction(
   '[CashBook API] create CashBook Transaction success',
-  props<{ cashBookTransactions: CashBookTransaction[] }>(),
+  props<{ cashBookTransaction: CashBookTransaction }>(),
 );
 
 export const createTransactionFail = createAction(
   '[CashBook API] create CashBook Transaction fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const loadCashBookTransactions = createAction(
@@ -40,24 +41,30 @@ export const loadCashBookTransactionsSuccess = createAction(
 
 export const loadCashBookTransactionsFail = createAction(
   '[CashBook API] fetch CashBook Transaction fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const createPayment = createAction(
   '[Payments API] Create Payment',
-  props<{ finApiBankAccountId: number; payments: any[] }>(),
+  props<{ finApiBankAccountId: number; payments: CreatePaymentData[] }>(),
 );
 
-export const createPaymentFail = createAction('[Payments API] Create Payment Fail', props<{ error: any }>());
+export const createPaymentFail = createAction(
+  '[Payments API] Create Payment Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
 
 export const getPayments = createAction('[Payments API] Get Payments');
 
 export const getPaymentsSuccess = createAction(
   '[Payments API] Get Payments Success',
-  props<{ payments: any[] }>(),
+  props<{ payments: Payment[] }>(),
 );
 
-export const getPaymentsFail = createAction('[Payments API] Get Payments Fail', props<{ error: any }>());
+export const getPaymentsFail = createAction(
+  '[Payments API] Get Payments Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
 
 export const loadBankData = createAction(
   '[Pay InfoUnit page / Banks API] Load Bank Data',
@@ -68,5 +75,5 @@ export const loadBankDataSuccess = createAction('[Pay InfoUnit page / Banks API]
 
 export const loadBankDataFail = createAction(
   '[Pay InfoUnit page / Banks API] Load Bank Data Fail',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );

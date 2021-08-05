@@ -6,6 +6,7 @@ import {
   HttpRequest,
   HttpResponse,
   HttpErrorResponse,
+  HttpEventType,
 } from '@angular/common/http';
 import { tap, map, switchMap, filter, first } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
@@ -30,7 +31,7 @@ export class TokenInterceptor implements HttpInterceptor {
     private authService: AuthService,
   ) {}
 
-  intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+  intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<HttpEventType>> {
     // attach token to all requests but don't inject token into external requests or the token retrieval endpoint
     if (request.url.startsWith(environment.api().baseUrl)) {
       return this.handleApiRequest(request, next);
@@ -58,13 +59,13 @@ export class TokenInterceptor implements HttpInterceptor {
       ),
       switchMap((requestNew) => next.handle(requestNew)),
       tap(
-        (event: HttpEvent<any>) => {
+        (event: HttpEvent<HttpEventType>) => {
           if (event instanceof HttpResponse) {
             // do stuff with response
           }
         },
         // eslint-disable-next-line consistent-return
-        (err: any) => {
+        (err) => {
           if (err instanceof HttpErrorResponse) {
             console.error(err);
 

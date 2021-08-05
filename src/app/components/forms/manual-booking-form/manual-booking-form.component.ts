@@ -52,6 +52,8 @@ export class ManualBookingFormComponent implements OnInit {
 
   accountingFormGroup: FormGroup;
 
+  preliminaryVatReturnDateFormGroup: FormGroup;
+
   currentJournalEntry: JournalEntry;
 
   accounts: Account[] = [];
@@ -81,7 +83,7 @@ export class ManualBookingFormComponent implements OnInit {
   @Input() set journalEntry(journalEntry: JournalEntry) {
     if (this.bookingFormGroup) {
       this.bookingFormGroup.reset();
-      this.formService.setDefaultBookingFormValues(this.bookingFormGroup.controls.accounting);
+      this.setDefaultValues();
     }
     this.accounts = [...this.accounts]; // clear filtered accounts
     this.currentJournalEntry = journalEntry;
@@ -116,17 +118,16 @@ export class ManualBookingFormComponent implements OnInit {
     this.bookingFormGroup
       .get('taxBookingAccountId')
       .valueChanges.pipe(untilDestroyed(this))
-      .subscribe((value) => {
-        this.checkUstAmountState(value);
-        this.makeCurrentJournalEntry();
-      });
+      .subscribe(() => this.makeCurrentJournalEntry());
   }
 
   private createInitialForm() {
     this.bookingFormGroup = this.formService.getBlankDetailsForm(this.SOURCE_TYPE, true);
-    this.formService.setDefaultBookingFormValues(this.bookingFormGroup.controls.accounting);
+    this.setDefaultValues();
     this.accountingFormGroup = this.bookingFormGroup.controls.accounting as FormGroup;
-    this.accountingFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
+    this.preliminaryVatReturnDateFormGroup = this.bookingFormGroup.controls
+      .preliminaryVatReturnDate as FormGroup;
+    this.preliminaryVatReturnDateFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.checkTaxQuoteApplicability();
     });
     this.checkTaxQuoteApplicability();
@@ -151,7 +152,7 @@ export class ManualBookingFormComponent implements OnInit {
       this.taxQuoteApplicable = false;
       return;
     }
-    const { preliminaryVatReturnDate } = this.accountingFormGroup.value;
+    const preliminaryVatReturnDate = this.preliminaryVatReturnDateFormGroup.getRawValue();
     this.taxQuotePercentage = this.formService.getCurrentTaxQuoteByPreliminaryObject(
       this.refObjectId,
       preliminaryVatReturnDate,
@@ -163,7 +164,7 @@ export class ManualBookingFormComponent implements OnInit {
     if (this.bookingFormGroup) {
       this.bookingFormGroup.reset();
       this.bookingFormGroup.clearValidators();
-      this.formService.setDefaultBookingFormValues(this.bookingFormGroup.controls.accounting);
+      this.setDefaultValues();
       this.summ = { netto: 0, ust: 0 };
     }
     this.resetForm.emit();
@@ -171,6 +172,11 @@ export class ManualBookingFormComponent implements OnInit {
     this.currentJournalEntry = null;
     this.useStoredJournalEntry = false;
     this.isDetailsVisible = false;
+  }
+
+  private setDefaultValues() {
+    this.formService.setDefaultBookingFormValues(this.bookingFormGroup.controls.accounting);
+    this.formService.setDefaultBookingFormValues(this.bookingFormGroup);
   }
 
   changeBookingDate(value) {
@@ -186,10 +192,6 @@ export class ManualBookingFormComponent implements OnInit {
 
   changeNetto(netto) {
     this.formService.changeBookingNetto(netto, this.bookingFormGroup);
-  }
-
-  checkUstAmountState(taxBookingAccountId) {
-    this.formService.checkBookingUstAmountState(taxBookingAccountId, this.bookingFormGroup);
   }
 
   handleJournalEntryChange(journalEntry: JournalEntry) {

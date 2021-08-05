@@ -1,0 +1,56 @@
+<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows aria-label="Import Containers list">
+
+  <!-- Name Column -->
+  <ng-container matColumnDef="name">
+    <th mat-header-cell id="name" *matHeaderCellDef mat-sort-header>
+      <span translate>basicEntities.name</span>
+    </th>
+    <td mat-cell *matCellDef="let container">{{container?.name}}</td>
+  </ng-container>
+
+  <!-- Created Column -->
+  <ng-container matColumnDef="created">
+    <th mat-header-cell id="created" *matHeaderCellDef mat-sort-header>
+      <span translate>labels.date</span>
+    </th>
+    <td mat-cell *matCellDef="let container">{{container?.created | date}}</td>
+  </ng-container>
+
+  <!-- Mapping Column -->
+  <ng-container matColumnDef="importMappingId">
+    <th mat-header-cell id="mapping" *matHeaderCellDef mat-sort-header>
+      <span translate>views.importDatev.mappingName</span>
+    </th>
+    <td mat-cell *matCellDef="let container">
+      {{container?.importMappingId | importMappingName: container.refObjectId | async}}
+    </td>
+  </ng-container>
+
+  <!-- Download Column -->
+  <ng-container matColumnDef="downloadColumn">
+    <th mat-header-cell id="downloadColumn" *matHeaderCellDef translate>actions.download</th>
+    <td mat-cell *matCellDef="let container">
+      <button mat-icon-button (click)="startDownload(container)">
+        <mat-icon>cloud_download</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <!-- Delete Column -->
+  <ng-container matColumnDef="deleteColumn">
+    <th mat-header-cell id="deleteColumn" *matHeaderCellDef>
+      <span translate>actions.toRemove</span>
+    </th>
+    <td mat-cell *matCellDef="let container">
+      <button mat-icon-button (click)="onDeleteContainer(container)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+  <tr mat-row *matRowDef="let container; columns: displayedColumns" class="table-row"></tr>
+</table>
+<div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length">
+  <span translate>labels.noRecords</span>
+</div>

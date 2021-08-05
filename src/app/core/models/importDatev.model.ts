@@ -1,3 +1,5 @@
+import { JournalEntry } from './journalEntry.model';
+
 export interface ImportMapping {
   id: number;
   uuid: string;
@@ -27,10 +29,36 @@ export interface CostCenterMappings {
   externalCostCenterName: string;
   externalCostCenterDescription: string;
   costCenterId: number;
+  isCostCenter1: boolean;
 }
 
 export interface ImportData {
   s3FileId: number;
+  importFilename: string;
   externalAccountNumbers: number[];
-  externalCostCenterNames: string[];
+  externalCostCenters1: string[];
+  externalCostCenters2: string[];
+}
+
+export interface ImportContainer {
+  id: number;
+  uuid: string;
+  created: string;
+  updated?: string;
+  s3File: FileData;
+  name: string;
+  refObjectId: number;
+  importMappingId: number;
+  journalEntries: JournalEntry[];
+}
+
+interface FileData {
+  id: number;
+  workspaceId: number;
+  fileName: string;
+  contentType: string;
+  originalFileName: string;
+  createdByUserId: number;
+  source: string;
+  expirationDate: string;
 }

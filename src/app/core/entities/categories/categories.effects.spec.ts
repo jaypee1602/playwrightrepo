@@ -6,14 +6,16 @@ import { Observable } from 'rxjs';
 import { ApiService } from '@app/core/services';
 import { CategoriesLoad, CategoriesLoadSuccess, CategoriesLoadFail } from '@app/core/entities/categories';
 import { Category, generateMockCategories } from '@app/core/models';
+import { Action } from '@ngrx/store';
+import { HttpErrorResponse } from '@angular/common/http';
 import { CategoriesEffects } from './categories.effects';
 
 describe('CategoriesEffects', () => {
   let apiService: ApiService;
-  let actions$: Observable<any>;
+  let actions$: Observable<Action>;
   let effects: CategoriesEffects;
 
-  const error = new Error('some error') as any;
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   beforeEach(() => {
     TestBed.configureTestingModule({

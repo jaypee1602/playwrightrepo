@@ -1,5 +1,6 @@
 import { createAction, props } from '@ngrx/store';
 import { Partner } from '@app/core/models';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export const PartnersLoad = createAction('[Partners API] Load Partners');
 
@@ -10,7 +11,7 @@ export const PartnersLoadSuccess = createAction(
 
 export const PartnersLoadFail = createAction(
   '[Partners API] Loaded Partners Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const UpsertPartner = createAction(
@@ -25,7 +26,7 @@ export const UpsertPartnerSuccess = createAction(
 
 export const UpsertPartnerFail = createAction(
   '[Partners API] Create/Update Partner Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const DeletePartner = createAction('[Partners API] Delete', props<{ id: number }>());
@@ -35,7 +36,10 @@ export const DeletePartnerSuccess = createAction(
   props<{ id: number; successMessage: string }>(),
 );
 
-export const DeletePartnerFail = createAction('[Partners API] Deleted Failed', props<{ error: any }>());
+export const DeletePartnerFail = createAction(
+  '[Partners API] Deleted Failed',
+  props<{ error: HttpErrorResponse }>(),
+);
 
 export const PartnersActions = {
   PartnersLoad,

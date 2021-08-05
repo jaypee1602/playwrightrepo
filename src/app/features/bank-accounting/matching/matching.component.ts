@@ -9,7 +9,7 @@ import {
   getInfoUnitsIsLoading,
   getTransactionsAll,
 } from '@app/core/entities';
-import { InformationUnit, InfoUnitMatchingStatus, Transaction } from '@app/core/models';
+import { InformationUnit, InfoUnitMatchingStatus, Transaction, TransactionAugmented } from '@app/core/models';
 import { MatDialog } from '@angular/material/dialog';
 import { MatchingDialogComponent } from '@app/features/bank-accounting/matching/matching-dialog/matching-dialog.component';
 import * as actions from '../bank-accounting.actions';
@@ -39,7 +39,7 @@ export class MatchingComponent {
 
   intoUnitTransactions: Transaction[];
 
-  clearSelection: Subject<any> = new Subject();
+  clearSelection: Subject<void> = new Subject();
 
   refIdFromTransactions: number;
 
@@ -87,6 +87,8 @@ export class MatchingComponent {
         .subscribe((differenceAction) => {
           this.store.dispatch(actions.createMatching({ ...matchingObj, differenceAction }));
           this.clearValues();
+          dialogRef.componentInstance.saveDifferenceAction.unsubscribe();
+          return dialogRef.close();
         });
     } else {
       this.store.dispatch(actions.createMatching(matchingObj));
@@ -100,7 +102,7 @@ export class MatchingComponent {
     this.transactionIds = [];
   }
 
-  onSelectTransactions(transactions) {
+  onSelectTransactions(transactions: TransactionAugmented[]) {
     // setTimeout to get rid of "expression has changed" error
     setTimeout(() => {
       this.refIdFromTransactions = transactions?.length ? transactions[0].refObjectId$ : null;

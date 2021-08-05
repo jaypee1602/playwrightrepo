@@ -10,7 +10,7 @@
 
 <div class="column-body has-table">
   <div class="row">
-    <div class="col-sm-4">
+    <div class="col-sm-3">
       <do-ref-object-select-container
         [autoSelectLastUsed]="true"
         (selectRefObject)="handleSelectRefObject($event.id)">
@@ -18,43 +18,26 @@
     </div>
   </div>
   <div *ngIf="selectedRefObjectId">
-    <ng-container>
-      <div class="row">
-        <div class="col-sm-12">
-          <h5 translate>views.buhaReview.accountsTotals</h5>
-          <do-buha-review-grid
-            class="table-component"
-            [totals]="accountTotals[selectedRefObjectId]"
-            [datesList]="datesList"
-          >
-          </do-buha-review-grid>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-12">
-          <h5 translate>views.buhaReview.balanceSheetItemsTotals</h5>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-3 no-right-padding">
-          <do-categories-tree
-            class="categories-tree"
-            (displayedCategoriesListChange)="displayedAccountCategories = $event"
-            [accountCategories]="accountCategories[selectedRefObjectId]">
-          </do-categories-tree>
-        </div>
-        <div class="col-sm-9 no-left-padding">
-          <do-buha-review-grid
-            hideNames="true"
-            class="table-component"
-            [totals]="displayedAccountCategories"
-            [datesList]="datesList"
-          >
-          </do-buha-review-grid>
-
-        </div>
-      </div>
-    </ng-container>
+    <h5 translate>views.buhaReview.accountsTotals</h5>
+    <do-buha-review-grid
+      class="table-component columns-width"
+      [totals]="accountTotals[selectedRefObjectId]"
+      [datesList]="datesList">
+    </do-buha-review-grid>
+    <h5 translate>views.buhaReview.balanceSheetItemsTotals</h5>
+    <div class="balance-totals-block">
+      <do-categories-tree
+        class="categories-tree"
+        (displayedCategoriesListChange)="displayedAccountCategories = $event"
+        [accountCategories]="accountCategories[selectedRefObjectId]">
+      </do-categories-tree>
+      <do-buha-review-grid
+        class="table-component"
+        [hideNames]="true"
+        [totals]="displayedAccountCategories"
+        [datesList]="datesList">
+      </do-buha-review-grid>
+    </div>
     <mat-spinner *ngIf="isLoading" [diameter]="40" class="centered-spinner"></mat-spinner>
   </div>
 </div>

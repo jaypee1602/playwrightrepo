@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Output } from '@angular/core';
-import { Category, PaymentAccountType, RefObject } from '@app/core/models';
+import { Category, FileData, AfterUploadData, PaymentAccountType, RefObject } from '@app/core/models';
 import { ApiService } from '@app/core/services';
 
 @Component({
@@ -10,7 +10,7 @@ import { ApiService } from '@app/core/services';
 export class UploadDialogComponent {
   selectedCategory: Category;
 
-  selectedSubCategory: Category;
+  selectedSubCategoryName: string;
 
   selectedRefObject: RefObject;
 
@@ -26,7 +26,7 @@ export class UploadDialogComponent {
 
   paymentAccountType: PaymentAccountType;
 
-  @Output() afterUpload = new EventEmitter<any>();
+  @Output() afterUpload = new EventEmitter<AfterUploadData>();
 
   constructor(private apiService: ApiService) {}
 
@@ -42,7 +42,7 @@ export class UploadDialogComponent {
   }
 
   onSelectSubCategory(subCategory) {
-    this.selectedSubCategory = subCategory;
+    this.selectedSubCategoryName = subCategory;
   }
 
   onSelectFiles(files) {
@@ -76,14 +76,14 @@ export class UploadDialogComponent {
     this.isLoading = true;
     const upload$ = this.apiService.uploadFiles({
       category: this.selectedCategory && this.selectedCategory.name,
-      subCategory: this.selectedSubCategory,
+      subCategory: this.selectedSubCategoryName,
       refObjectId: this.selectedRefObject && this.selectedRefObject.id,
       files: this.files,
     });
 
     upload$.subscribe(
       (result) => {
-        const infoUnitIds = result.map((item: any) => item.file.informationUnitId);
+        const infoUnitIds = result.map((item: { file: FileData }) => item.file.informationUnitId);
         const updateData = {
           paid: this.paid,
           paymentAccountId: this.paymentAccountId,

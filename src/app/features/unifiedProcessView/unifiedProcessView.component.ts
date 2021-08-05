@@ -17,7 +17,7 @@ import {
   getInfoUnitIsUpdating,
   getCostCentersIsLoading,
 } from '@app/core/entities';
-import { canUpload } from '@app/core/store/user';
+import { canUpload } from '@app/core/store/my-user';
 import {
   InformationUnit,
   JournalEntry,
@@ -109,7 +109,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
       .subscribe((infoUnits: InformationUnit[]) => {
         this.informationUnits = infoUnits
           .filter((iu) => !iu.hiddenOnUpv)
-          .sort((a: any, b: any) => a.paused - b.paused);
+          .sort((a: InformationUnit, b: InformationUnit) => Number(a.paused) - Number(b.paused));
 
         // Set selectedInfoUnit to first one infoUnit if there are infoUnits and no selectedInfoUnit
         if (this.informationUnits.length && !this.selectedInfoUnit) {
@@ -244,6 +244,18 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     this.store.dispatch(actions.selectMultipleInformationUnits({ id }));
   }
 
+  handleInfoUnitWasShared() {
+    if (!this.showGrid) {
+      this.togglePreviewMode();
+    }
+    const availableInfoUnits = this.informationUnits.filter((iu) => this.selectedInfoUnit?.id !== iu.id);
+    if (availableInfoUnits.length) {
+      this.selectSingleInfoUnit(availableInfoUnits[0]);
+    } else {
+      this.deselectInfoUnit();
+    }
+  }
+
   togglePreviewMode() {
     this.showGrid = !this.showGrid;
   }
@@ -336,7 +348,11 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     this.store.dispatch(actions.infoUnitCommentsLoad({ infoUnitId: selectedInfoUnit.id }));
   }
 
-  ngOnDestroy() {
+  private deselectInfoUnit() {
     this.store.dispatch(actions.selectInformationUnit({ id: null }));
+  }
+
+  ngOnDestroy() {
+    this.deselectInfoUnit();
   }
 }

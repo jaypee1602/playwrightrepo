@@ -22,7 +22,7 @@
             <div class="col-sm-3">
               <do-number-input
                 class="full-width-field"
-                label="{{(isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.net') | translate}}*"
+                label="{{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.net') | translate}}*"
                 formControlName="netto"
                 [decimal]="true"
                 (drop)="changeNetto($event.target.value, i)"
@@ -41,18 +41,19 @@
             </div>
             <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
               <do-number-input
+                *ngIf="!isReverseChargeValuesArray[i] && formPositions.at(i).get('taxBookingAccountId').value"
                 [decimal]="true"
                 label="{{'journalEntry.ust' | translate}}*"
                 class="full-width-field no-wrap"
                 (drop)="changeUst($event.target.value, i)"
                 (paste)="changeUst($event.target.value, i)"
                 (input)="changeUst($event.target.value, i)"
-                formControlName="ust"
-              ></do-number-input>
+                formControlName="ust">
+              </do-number-input>
             </div>
             <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
               <mat-form-field class="full-width-field">
-                <mat-label translate>journalEntry.amount</mat-label>
+                <mat-label translate>journalEntry.brutto</mat-label>
                 <input
                   matInput
                   [value]="position.controls.betrag.value"
@@ -162,16 +163,20 @@
         </div>
       </div>
       <div class="row" *ngIf="!isRefObjectTypePerson && taxQuoteApplicabilityArray[i]">
-        <div translate class="col-sm-1">
-          <span translate>
-            journalEntry.taxQuota
-          </span>:
+        <div translate class="col-sm-6">
+          <div class="row">
+            <div class="col-sm-3">
+              <span translate>
+                journalEntry.taxQuota
+              </span>:
+            </div>
+            <div class="col-sm-2" >
+              {{taxQuotePercentageArray[i]}} %
+            </div>
+          </div>
         </div>
-        <div class="col-sm-1" >
-          {{taxQuotePercentageArray[i]}} %
-        </div>
-        <div class="col-sm-3 offset-4">
-          <div class="no-label-mt">
+        <div class="col-sm-2">
+          <div>
             <mat-checkbox
               color="primary"
               formControlName="shouldApplyTaxQuota"
@@ -218,7 +223,7 @@
     <mat-divider class="divider"></mat-divider>
     <div class="row">
       <div class="col-sm-6">
-        {{(isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.brutto') | translate}}
+        {{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}
       </div>
       <div class="col-sm-6">
         {{(summ.netto + summ.ust || 0) | customcurrency: _accountingData?.currency}}

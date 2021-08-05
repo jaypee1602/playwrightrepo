@@ -16,7 +16,7 @@
         [clearSelection]="clearSelection"
         (selectInfoUnits)="onSelectInfoUnits($event)">
       </do-infounit-grid>
-      <mat-spinner [diameter]="40" class="centered-spinner" *ngIf="isInfoUnitsLoading$ | async"></mat-spinner>
+      <mat-spinner [diameter]="40" class="centered-spinner spinner-mt" *ngIf="isInfoUnitsLoading$ | async"></mat-spinner>
     </div>
   </div>
   <div class="col-sm-12 col-md-6 col-lg-6 column">
@@ -26,6 +26,7 @@
     <div class="column-body has-table">
       <do-transactions
         [refIdFromInfoUnits]="refIdFromInfoUnits"
+        [isFilteredByStatus]="true"
         [isSelection]="true"
         [clearSelection]="clearSelection"
         (selectTransactions)="onSelectTransactions($event)"

@@ -13,17 +13,22 @@ declare interface DateListItem {
   key: string;
 }
 
+declare interface TableValue {
+  [key: string]: number | string;
+  name: string;
+}
+
 @Component({
   selector: 'do-buha-review-grid',
   templateUrl: './buha-review-grid.component.html',
   styleUrls: ['./buha-review-grid.component.scss'],
 })
 export class BuhaReviewGridComponent {
-  dataSource: any;
+  dataSource: MatTableDataSource<TableValue>;
 
   displayedColumns: string[];
 
-  valuesList: Array<{ [key: string]: number | string; name: string }> = [];
+  valuesList: TableValue[] = [];
 
   _datesList: DateListItem[];
 
@@ -79,6 +84,6 @@ export class BuhaReviewGridComponent {
   }
 
   initTable(data) {
-    this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource = new MatTableDataSource<TableValue>(data);
   }
 }

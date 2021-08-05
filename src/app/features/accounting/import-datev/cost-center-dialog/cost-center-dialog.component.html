@@ -1,9 +1,12 @@
 <h1 mat-dialog-title>
-  <span translate>views.costCenter.createCostDialogTitle</span> {{refObjectId | refObjectName | async}}
+  <span translate>views.costCenter.createCostDialogTitle</span> {{refObjectId | refObjectName}}
 </h1>
 <div mat-dialog-content class="text-left">
   <mat-form-field class="full-width-field">
-    <input matInput [(ngModel)]="costCenterName" placeholder="{{('basicEntities.name' | translate)}}">
+    <input matInput
+           [(ngModel)]="costCenterName"
+           placeholder="{{'basicEntities.name' | translate}}*"
+           (ngModelChange)="checkIfNameExistOnTyping()">
   </mat-form-field>
   <div class="no-label-mt">
     <mat-radio-group
@@ -16,6 +19,11 @@
     </mat-radio-group>
   </div>
 </div>
+
+<div class="error-msg text-left" *ngIf="isNameExist">
+  <span translate>views.costCenter.alreadyExist</span>
+</div>
+
 <div mat-dialog-actions>
   <button mat-raised-button mat-dialog-close>
     <span translate>actions.cancel</span>
@@ -25,7 +33,7 @@
     color="primary"
     mat-raised-button
     mat-dialog-close
-    [disabled]="!costCenterName"
+    [disabled]="!costCenterName || isNameExist"
     (click)="onSave()">
     <span translate>actions.create</span>
   </button>

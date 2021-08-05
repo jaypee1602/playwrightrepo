@@ -16,6 +16,14 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+interface FilterValue {
+  [FilterNames.category]?: string[];
+  [FilterNames.partnerId]?: number[];
+  [FilterNames.refObjectId]?: number[];
+  [FilterNames.userId]?: number[];
+  [FilterNames.statusId]?: number[];
+}
+
 @UntilDestroy()
 @Component({
   selector: 'do-infounit-grid',
@@ -30,7 +38,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   ],
 })
 export class InfoUnitGridComponent {
-  dataSource: any;
+  dataSource;
 
   displayedColumns = [
     'status',
@@ -42,7 +50,7 @@ export class InfoUnitGridComponent {
     'userIds',
   ];
 
-  selection = new SelectionModel<any>(true, []);
+  selection = new SelectionModel<InformationUnit>(true, []);
 
   expandedElement: InformationUnit | null;
 
@@ -62,7 +70,7 @@ export class InfoUnitGridComponent {
 
   filterSelectNames = FilterSelectNames;
 
-  openChanges: Subject<any> = new Subject();
+  openChanges: Subject<string> = new Subject();
 
   filterNames = FilterNames;
 
@@ -74,7 +82,7 @@ export class InfoUnitGridComponent {
 
   isShiftPressed = false;
 
-  filterValues = {
+  filterValues: FilterValue = {
     [FilterNames.category]: [],
     [FilterNames.partnerId]: [],
     [FilterNames.refObjectId]: [],
@@ -116,7 +124,7 @@ export class InfoUnitGridComponent {
     this.emitInfoUnits();
   }
 
-  @Input() set clearSelection(clearSelection: Subject<any>) {
+  @Input() set clearSelection(clearSelection: Subject<void>) {
     if (clearSelection) {
       clearSelection.pipe(untilDestroyed(this)).subscribe(() => this.selection.clear());
     }
@@ -227,8 +235,8 @@ export class InfoUnitGridComponent {
   }
 
   initTable(infoUnits) {
-    this.dataSource = new MatTableDataSource<any>(infoUnits);
-    this.dataSource.filterPredicate = (infoUnit, filter) =>
+    this.dataSource = new MatTableDataSource(infoUnits);
+    this.dataSource.filterPredicate = (infoUnit: InformationUnit, filter) =>
       !!filter.refObjectId &&
       (!filter.refObjectId.length || filter.refObjectId.includes(infoUnit.refObjectId)) &&
       !!filter.category &&
@@ -240,6 +248,7 @@ export class InfoUnitGridComponent {
       !!filter.statusId &&
       (!filter.statusId.length || this.utilsService.filterByStatus(infoUnit, filter.statusId));
     this.dataSource.sort = this.sort;
+    this.dataSource.filter = this.filterValues;
   }
 
   handleRoute() {
@@ -341,7 +350,7 @@ export class InfoUnitGridComponent {
     this.filterValues[filterName] = filterValue.map((item) => item.id);
     this.dataSource.filter = this.filterValues;
     if (filterValue && !filterValue.length) {
-      const isLength = Object.values(this.filterValues).some((item) => !!item.length);
+      const isLength = Object.values(this.filterValues).some((item) => item && !!item.length);
       if (!isLength) {
         this.dataSource.filter = '';
       }
@@ -361,7 +370,7 @@ export class InfoUnitGridComponent {
   clearPurpose(infoUnits) {
     if (infoUnits.some((item) => item.purpose)) {
       // eslint-disable-next-line no-param-reassign
-      infoUnits.forEach((item: any) => delete item.purpose);
+      infoUnits.forEach((item) => delete item.purpose);
     }
   }
 }

@@ -1,5 +1,6 @@
 import { createAction, props } from '@ngrx/store';
 import { Account, RefObject, TotalsDescriptor, AccountTotalsDescriptor } from '@app/core/models';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export const RefObjLoad = createAction('[RefObjects API] Load RefObjects');
 
@@ -10,7 +11,7 @@ export const RefObjLoadSuccess = createAction(
 
 export const RefObjLoadFail = createAction(
   '[RefObjects API] Loaded RefObjects Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const RefObjectsUpdate = createAction(
@@ -30,7 +31,7 @@ export const CreateRefObjectSuccess = createAction(
 
 export const CreateRefObjectFail = createAction(
   '[RefObjects API] Created RefObject Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const UpdateRefObject = createAction(
@@ -45,7 +46,7 @@ export const UpdateRefObjectSuccess = createAction(
 
 export const UpdateRefObjectFail = createAction(
   '[RefObjects API] Created RefObject Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const DeleteRefObject = createAction('[RefObjects API] Delete RefObject', props<{ id: number }>());
@@ -57,7 +58,7 @@ export const DeleteRefObjectSuccess = createAction(
 
 export const DeleteRefObjectFail = createAction(
   '[RefObjects API] Deleted RefObject Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const loadBookingAccounts = createAction(
@@ -72,7 +73,7 @@ export const loadBookingAccountsSuccess = createAction(
 
 export const loadBookingAccountsFail = createAction(
   '[RefObjects API] Fetch Booking Accounts Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const getAllSpecificAccounts = createAction(
@@ -93,7 +94,7 @@ export const initLoadCommonAccountsSuccess = createAction(
 
 export const initLoadCommonAccountsFail = createAction(
   '[RefObjects API] Init Fetch Common Booking Accounts Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const loadCommonAccounts = createAction('[RefObjects API] Fetch Common Booking Accounts');
@@ -105,7 +106,7 @@ export const loadCommonAccountsSuccess = createAction(
 
 export const loadCommonAccountsFail = createAction(
   '[RefObjects API] Fetch Common Booking Accounts Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const loadGuvAccounts = createAction(
@@ -125,7 +126,7 @@ export const loadGuvAccountsSuccess = createAction(
 
 export const loadGuvAccountsFail = createAction(
   '[RefObjects API] Fetch Guv Accounts Totals Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const loadBookingAccountsTotals = createAction(
@@ -145,7 +146,7 @@ export const loadBookingAccountsTotalsSuccess = createAction(
 
 export const loadBookingAccountsTotalsFail = createAction(
   '[RefObjects API] Fetch Booking Accounts Totals Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const loadAccountCategories = createAction(
@@ -165,7 +166,7 @@ export const loadAccountCategoriesSuccess = createAction(
 
 export const loadAccountCategoriesFail = createAction(
   '[RefObjects API] Fetch Account Categories Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const RefObjLoadAfterBatchSaving = createAction(

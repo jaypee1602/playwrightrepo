@@ -1,7 +1,12 @@
 import { Component, Output, EventEmitter, Optional, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { CostCenter } from '@app/core/models';
+import { getCostCenterNameExists } from '@app/core/entities';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-forward-dialog',
   templateUrl: './cost-center-dialog.component.html',
@@ -11,11 +16,22 @@ export class CostCenterDialogComponent {
 
   isCostCenter1 = true;
 
+  isNameExist = false;
+
   @Output() createCostCenter = new EventEmitter<Partial<CostCenter>>();
 
-  constructor(@Optional() @Inject(MAT_DIALOG_DATA) public refObjectId: number) {}
+  constructor(@Optional() @Inject(MAT_DIALOG_DATA) public refObjectId: number, private store: Store<State>) {}
 
   onSave() {
     this.createCostCenter.emit({ isCostCenter1: this.isCostCenter1, name: this.costCenterName });
+  }
+
+  checkIfNameExistOnTyping() {
+    this.store
+      .select(getCostCenterNameExists, { name: this.costCenterName, id: null })
+      .pipe(untilDestroyed(this))
+      .subscribe((isNameExist) => {
+        this.isNameExist = isNameExist;
+      });
   }
 }

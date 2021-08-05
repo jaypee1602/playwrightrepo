@@ -6,6 +6,9 @@
     [multiple]="multiple"
     [disabled]="isLoading"
     [(value)]="selectedUserIds">
+    <mat-option *ngIf="isEmptyValue && !multiple">
+      <span translate>labels.isEmptyValue</span>
+    </mat-option>
     <mat-option *ngFor="let user of users" [value]="user.id">{{user.email}}</mat-option>
   </mat-select>
   <mat-spinner *ngIf="isLoading" [diameter]="25" class="spinner"></mat-spinner>

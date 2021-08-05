@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CashBook, PaymentAccount, PaymentAccountObj } from '@app/core/models';
 import { FormBuilder, FormGroup } from '@angular/forms';
-import { combineLatest } from 'rxjs';
+import { combineLatest, Observable } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { getCashBooksAll, getPaymentsAll } from '@app/core/entities';
@@ -16,7 +16,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 export class PaymentMethodSelectContainer {
   _formGroup: FormGroup;
 
-  paymentAccounts$: any;
+  paymentAccounts$: Observable<[PaymentAccount[], CashBook[]] | PaymentAccount[]>;
 
   cashBookAccounts: CashBook[] = [];
 

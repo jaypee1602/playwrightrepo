@@ -2,10 +2,6 @@ import { UserRefObjPermissionsEnum } from '@app/core/models';
 
 export const RIGHTS_FOR_FILE_UPLOAD = [UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT];
 
-export const USER_ADMIN = 'USER_ADMIN';
-
-export const REFOBJECT_ADMIN = 'REFOBJECT_ADMIN';
-
 // Specific permissions for reference objects
 export const RIGHTS_FOR_PRE_ASCERTAINMENT = [
   UserRefObjPermissionsEnum.INFO_UNIT_PRE_ASCERTAINMENT,

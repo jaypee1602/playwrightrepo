@@ -94,6 +94,7 @@
           [refObjectTypeWasChanged]="refObjectTypeWasChanged"
           (selectRefObject)="onSelectRefObject($event)"
           (isChanged)="handleInfoUnitChangedState($event)"
+          (infoUnitWasShared)="handleInfoUnitWasShared()"
           [accounts]="accounts"
           [isLoading]="isLoadingAccounts$ | async"
           [isUpdating]="isInfoUnitUpdating$ | async"

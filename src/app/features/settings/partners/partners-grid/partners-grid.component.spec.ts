@@ -16,7 +16,7 @@ describe('PartnersGridComponent', () => {
     spectator = createComponent();
   });
 
-  const partners = generateMockPartners() as any;
+  const partners = generateMockPartners();
 
   it('should create', () => {
     const { component } = spectator;

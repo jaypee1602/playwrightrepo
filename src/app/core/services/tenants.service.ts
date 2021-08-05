@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import jwt_decode from 'jwt-decode';
 import { BehaviorSubject } from 'rxjs';
 import { StoreService } from '@app/core/services/store.service';
+import { TokenDecoded } from '@app/core/models';
 
 @Injectable({
   providedIn: 'root',
@@ -18,7 +19,7 @@ export class TenantsService {
       return;
     }
 
-    const decoded: any = jwt_decode(token);
+    const decoded: TokenDecoded = jwt_decode(token);
     const { workspace_permissions = [] } = decoded; // eslint-disable-line
     const tenantList = Object.keys(workspace_permissions);
     this.tenantList$.next(tenantList);

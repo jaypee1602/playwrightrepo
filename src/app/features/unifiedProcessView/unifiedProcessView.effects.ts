@@ -1,7 +1,8 @@
+import { Router, ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { map, withLatestFrom, switchMap, catchError } from 'rxjs/operators';
+import { map, withLatestFrom, switchMap, catchError, tap } from 'rxjs/operators';
 import { ApiService } from '@app/core/services';
 import { EntityActions, getInfoUnitsByStatusRange } from '@app/core/entities';
 import { State } from '@app/core/store';
@@ -42,9 +43,24 @@ export class UnifiedProcessViewEffects {
 
   deleteInformationUnitSuccess$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(EntityActions.InfoUnitsActions.InfoUnitDelete), // TODO check if selected infoUnit is deleted
+      ofType(EntityActions.InfoUnitsActions.InfoUnitDelete),
       map(() => actions.selectNextInformationUnit({ order: 1 })),
     ),
+  );
+
+  handleInfoUnitSelection$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(actions.selectInformationUnit),
+        tap(({ id }) => {
+          this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: { infoUnitId: id },
+            queryParamsHandling: 'merge',
+          });
+        }),
+      ),
+    { dispatch: false },
   );
 
   getInfoUnitComments$ = createEffect(() =>
@@ -56,7 +72,7 @@ export class UnifiedProcessViewEffects {
           catchError((error) =>
             of(
               actions.infoUnitCommentsLoadError({
-                commentsErrorMessage: error && error.error ? error.error.message : error,
+                errorMessage: error && error.error ? error.error.message : error,
               }),
             ),
           ),
@@ -74,7 +90,7 @@ export class UnifiedProcessViewEffects {
           catchError((error) =>
             of(
               actions.infoUnitCommentAddError({
-                commentsErrorMessage: error && error.error ? error.error.message : error,
+                errorMessage: error && error.error ? error.error.message : error,
               }),
             ),
           ),
@@ -96,7 +112,7 @@ export class UnifiedProcessViewEffects {
           catchError((error) =>
             of(
               actions.infoUnitCommentDeleteError({
-                commentsErrorMessage: error && error.error ? error.error.message : error,
+                errorMessage: error && error.error ? error.error.message : error,
               }),
             ),
           ),
@@ -105,5 +121,11 @@ export class UnifiedProcessViewEffects {
     ),
   );
 
-  constructor(private actions$: Actions, private apiService: ApiService, private store: Store<State>) {}
+  constructor(
+    private actions$: Actions,
+    private apiService: ApiService,
+    private store: Store<State>,
+    private router: Router,
+    private route: ActivatedRoute,
+  ) {}
 }

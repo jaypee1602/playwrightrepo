@@ -1,11 +1,13 @@
 <do-partners-select
-  [selectedId]="selectedId"
   [isLoading]="isLoading$ | async"
-  [partners]="partners"
+  [partners]="partners$ | async"
   [title]="title"
   [isEmptyValue]="isEmptyValue"
   [multiple]="multiple"
   (selectPartner)="selectPartner.emit($event)"
   [openChanges]="openChanges"
-  [formGroup]="_formGroup">
+  [disabled]="disabled"
+  [initialized]="initialized"
+  [required]="required"
+  [selectedId]="selectedId">
 </do-partners-select>

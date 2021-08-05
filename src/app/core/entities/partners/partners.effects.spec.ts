@@ -5,6 +5,8 @@ import { Observable } from 'rxjs';
 import { PartnersEffects } from '@app/core/entities/partners/partners.effects';
 import { ApiService } from '@app/core/services';
 import { generateMockPartner, generateMockPartners } from '@app/core/models';
+import { Action } from '@ngrx/store';
+import { HttpErrorResponse } from '@angular/common/http';
 import {
   PartnersLoad,
   PartnersLoadSuccess,
@@ -20,9 +22,9 @@ import {
 describe('PartnersEffects', () => {
   let apiService: ApiService;
   let effects: PartnersEffects;
-  let actions$: Observable<any>;
+  let actions$: Observable<Action>;
 
-  const error = new Error() as any;
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -46,7 +48,7 @@ describe('PartnersEffects', () => {
 
   describe('loadPartners', () => {
     it('should return an PartnersLoadSuccess action, with the partners, on success', () => {
-      const partners = generateMockPartners() as any;
+      const partners = generateMockPartners();
       const action = PartnersLoad();
       const outcome = PartnersLoadSuccess({ partners });
 
@@ -73,7 +75,7 @@ describe('PartnersEffects', () => {
 
   describe('upsertPartner', () => {
     it('should return an UpsertPartnerSuccess action, with the partner, on success', () => {
-      const partner = generateMockPartner() as any;
+      const partner = generateMockPartner();
       const action = UpsertPartner({ partner });
       const outcome = UpsertPartnerSuccess({ partner });
 
@@ -86,7 +88,7 @@ describe('PartnersEffects', () => {
     });
 
     it('should return an UpsertPartnerFail action, with an error, on failure', () => {
-      const partner = generateMockPartner() as any;
+      const partner = generateMockPartner();
       const action = UpsertPartner({ partner });
       const outcome = UpsertPartnerFail({ error });
 

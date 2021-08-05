@@ -3,8 +3,14 @@
 </h1>
 <div mat-dialog-content class="text-left">
   <mat-form-field class="full-width-field">
-    <input matInput [(ngModel)]="mappingName" placeholder="{{'basicEntities.name' | translate}}">
+    <input matInput
+           [(ngModel)]="mappingName"
+           (ngModelChange)="checkIfNameExistOnTyping()"
+           placeholder="{{'basicEntities.name' | translate}}">
   </mat-form-field>
+</div>
+<div class="error-msg text-left" *ngIf="isNameExist">
+  <span translate>views.importDatev.alreadyExist</span>
 </div>
 <div mat-dialog-actions>
   <button mat-raised-button mat-dialog-close>
@@ -15,7 +21,7 @@
     color="primary"
     mat-raised-button
     mat-dialog-close
-    [disabled]="!mappingName"
+    [disabled]="!mappingName || isNameExist"
     (click)="onSave()">
     <span translate>actions.save</span>
   </button>

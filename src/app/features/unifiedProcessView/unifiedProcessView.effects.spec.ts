@@ -1,3 +1,4 @@
+import { SharedTestModule } from '@app/shared/shared.module';
 import { Observable, of } from 'rxjs';
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
@@ -6,6 +7,8 @@ import { ApiService } from '@app/core/services';
 import { EntityActions } from '@app/core/entities';
 import { generateMockComment, generateMockComments, InformationUnitComment } from '@app/core/models';
 import { provideMockStore } from '@ngrx/store/testing';
+import { Action } from '@ngrx/store';
+import { HttpErrorResponse } from '@angular/common/http';
 import {
   selectNextInformationUnit,
   infoUnitCommentAdd,
@@ -22,7 +25,7 @@ import { UnifiedProcessViewEffects } from './unifiedProcessView.effects';
 
 describe('UnifiedProcessViewEffects', () => {
   let apiService: ApiService;
-  let actions$: Observable<any>;
+  let actions$: Observable<Action>;
   let effects: UnifiedProcessViewEffects;
 
   const infoUnitId = 1;
@@ -30,10 +33,11 @@ describe('UnifiedProcessViewEffects', () => {
   const commentText = 'text';
   const comment: InformationUnitComment = generateMockComment();
   const comments: InformationUnitComment[] = generateMockComments();
-  const error = new Error('some error') as any;
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   beforeEach(() => {
     TestBed.configureTestingModule({
+      imports: [SharedTestModule.forRoot()],
       providers: [
         UnifiedProcessViewEffects,
         {
@@ -85,11 +89,11 @@ describe('UnifiedProcessViewEffects', () => {
     it('should return an infoUnitCommentsLoadError action, with an error, on failure', () => {
       const action = infoUnitCommentsLoad({ infoUnitId });
       const outcome = infoUnitCommentsLoadError({
-        commentsErrorMessage: error,
+        errorMessage: error.message,
       });
 
       actions$ = hot('-a', { a: action });
-      const response = cold('-#|', {}, error);
+      const response = cold('-#|', {}, error.message);
       const expected = cold('--b', { b: outcome });
       apiService.getInfoUnitComments = jest.fn(() => response);
 
@@ -112,10 +116,10 @@ describe('UnifiedProcessViewEffects', () => {
 
     it('should return an infoUnitCommentAddError action, with an error, on failure', () => {
       const action = infoUnitCommentAdd({ infoUnitId, commentText });
-      const outcome = infoUnitCommentAddError({ commentsErrorMessage: error });
+      const outcome = infoUnitCommentAddError({ errorMessage: error.message });
 
       actions$ = hot('-a', { a: action });
-      const response = cold('-#|', {}, error);
+      const response = cold('-#|', {}, error.message);
       const expected = cold('--b', { b: outcome });
       apiService.commentInfoUnit = jest.fn(() => response);
 
@@ -139,11 +143,11 @@ describe('UnifiedProcessViewEffects', () => {
     it('should return an infoUnitCommentDeleteError action, with an error, on failure', () => {
       const action = infoUnitCommentDelete({ infoUnitId, commentId });
       const outcome = infoUnitCommentDeleteError({
-        commentsErrorMessage: error,
+        errorMessage: error.message,
       });
 
       actions$ = hot('-a', { a: action });
-      const response = cold('-#|', {}, error);
+      const response = cold('-#|', {}, error.message);
       const expected = cold('--b', { b: outcome });
       apiService.deleteInfoUnitComment = jest.fn(() => response);
 

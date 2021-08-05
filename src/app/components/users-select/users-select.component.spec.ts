@@ -15,7 +15,9 @@ describe('UsersSelectComponent', () => {
   let spectator: Spectator<UsersSelectComponent>;
 
   beforeEach(() => {
-    spectator = createComponent();
+    spectator = createComponent({
+      props: { multiple: true },
+    });
   });
 
   it('should create', () => {

@@ -481,6 +481,10 @@ button.button-ml {
   justify-content: flex-end;
 }
 
+.spinner-mt {
+  margin-top: 20px;
+}
+
 .spinner-mr {
   margin-right: 10px;
 }
@@ -609,18 +613,11 @@ button.button-ml {
   display: flex;
   margin: 0 -10px;
   flex-wrap: wrap;
-  transition: max-height 150ms cubic-bezier(0.4,0.0,0.2,1);
-  overflow: hidden;
-  max-height: 0;
   .mat-icon {
     font-size: 18px;
     width: 18px;
     height: 18px;
     margin-right: 4px;
-  }
-  &.show {
-    max-height: 500px;
-    overflow-y: auto;
   }
 }
 

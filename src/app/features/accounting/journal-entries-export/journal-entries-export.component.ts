@@ -6,6 +6,7 @@ import {
   JournalEntryExportContainer,
   RefObject,
   JournalEntryStatus,
+  JournalEntrySourceType,
 } from '@app/core/models';
 import { Component } from '@angular/core';
 import {
@@ -50,6 +51,10 @@ export class JournalEntriesExportComponent {
 
   canExport = true;
 
+  readonly currentYear = this.utilsService.currentYearAsNumber();
+
+  activeYear = this.utilsService.currentYearAsNumber();
+
   constructor(
     public journalEntryExportService: JournalEntryExportService,
     public utilsService: UtilsService,
@@ -65,10 +70,13 @@ export class JournalEntriesExportComponent {
       const { refObjectId, viewMode, yearMonth } = params;
 
       this.viewMode = viewMode || null;
-      this.yearMonth = yearMonth || this.yearMonth;
-
+      if (yearMonth) {
+        this.yearMonth = yearMonth;
+        const [year] = yearMonth.split('-');
+        this.activeYear = Number(year) < this.activeYear ? Number(year) : this.activeYear;
+      }
       if (refObjectId) {
-        this.onSelectRefObject(parseInt(refObjectId, 10));
+        this.onSelectRefObject(Number(refObjectId));
       }
     });
     this.journalEntryExportService.exportContainers$.pipe(untilDestroyed(this)).subscribe((containers) => {
@@ -99,6 +107,12 @@ export class JournalEntriesExportComponent {
     }
   }
 
+  onChangeYear(year: number) {
+    this.activeYear = year;
+    this.buildDatesArray();
+    this.buildExportReportsArray();
+  }
+
   private onSelectRefObject(id: number) {
     if (id) {
       this.selectedRefObjectId = id;
@@ -111,7 +125,8 @@ export class JournalEntriesExportComponent {
         .subscribe((journalEntries) => {
           this.journalEntries = journalEntries.filter(
             (item) =>
-              item.status === JournalEntryStatus.REVIEWED || item.status === JournalEntryStatus.EXPORTED,
+              (item.status === JournalEntryStatus.REVIEWED || item.status === JournalEntryStatus.EXPORTED) &&
+              item.sourceType !== JournalEntrySourceType.IMPORT,
           );
           this.buildDatesArray();
           this.buildExportReportsArray();
@@ -136,12 +151,10 @@ export class JournalEntriesExportComponent {
   }
 
   private buildDatesArray() {
-    if (this.journalEntries && this.journalEntries[0]) {
-      const startDate = this.utilsService.startOfYear(
-        this.utilsService.dateStringToObject(this.journalEntries[0].preliminaryVatReturnDate),
-      );
+    if (this.journalEntries?.length) {
+      const startDate = this.utilsService.startOfYear(this.utilsService.yearNumberToDate(this.activeYear));
 
-      const ruleObject: any = {
+      const ruleObject = {
         freq: RRule.MONTHLY,
         bymonthday: -1,
         interval: 1,
@@ -179,7 +192,7 @@ export class JournalEntriesExportComponent {
       return {
         exported: exportedCount,
         available: availableCount,
-        containers: containers.length,
+        containers: containers.length || null,
         yearMonth,
       };
     });

@@ -1,37 +1,82 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { FormGroup } from '@angular/forms';
+import { FormArray } from '@angular/forms';
+import { FormService } from '@app/core/services';
+import { Partner } from '@app/core/models';
+import { Component, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
 import { combineLatest } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { getPartnersNameExists } from '@app/core/entities';
 import { startWith, switchMap } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detection-base.abstract';
 
 @UntilDestroy()
 @Component({
   selector: 'do-partner-fields-container',
   templateUrl: './partner-fields.container.html',
 })
-export class PartnerFieldsContainer {
-  form: FormGroup;
-
+export class PartnerFieldsContainer extends FormChangeDetectorBase<Partner> implements OnDestroy {
   isNameExist = false;
 
-  @Input() set formGroup(formGroup: FormGroup) {
-    if (formGroup) {
-      this.form = formGroup;
-      this.checkNameExistOnTyping();
+  @Input() set partner(partner: Partner) {
+    if (partner) {
+      // calling the base class entry point method
+      this.setInitialValue(partner);
+    }
+  }
+
+  @Input() set disabled(isDisabled: boolean) {
+    if (isDisabled) {
+      this.formGroup.disable();
+      this.isChanged = false;
+    } else {
+      this.formGroup.enable();
+      this.setInitialValue(this.initialValue);
     }
   }
 
   @Output() isNameExistChange = new EventEmitter<boolean>();
 
-  constructor(private store: Store<State>) {}
+  @Output() changes = new EventEmitter<Partner>();
 
-  checkNameExistOnTyping() {
+  constructor(private store: Store<State>, public formService: FormService) {
+    super(formService);
+    this.checkNameExistOnTyping();
+  }
+
+  protected afterChanges(value) {
+    this.changes.emit(value);
+  }
+
+  protected mapFormValue() {
+    return this.formService.getPartnerBankConnections(this.formGroup);
+  }
+
+  // abstract methods of the base class //
+  createInitialForm() {
+    return this.formService.getBlankPartnerForm();
+  }
+
+  setFormValue(partner: Partner) {
+    this.formGroup.patchValue(partner);
+    this.formService.setPartnerBankConnections(partner, this.formGroup);
+    this.storeFormHash();
+  }
+  // --------------------------------- //
+
+  get formBankConnections() {
+    return this.formGroup.get('bankConnections') as FormArray;
+  }
+
+  reset() {
+    super.reset();
+    this.formService.clearFormArray(this.formBankConnections);
+  }
+
+  private checkNameExistOnTyping() {
     combineLatest([
-      this.form.get('company').valueChanges,
-      this.form.get('id').valueChanges.pipe(startWith(this.form.get('id').value as number)),
+      this.formGroup.get('company').valueChanges,
+      this.formGroup.get('id').valueChanges.pipe(startWith(this.formGroup.get('id').value as number)),
     ])
       .pipe(
         untilDestroyed(this),
@@ -41,5 +86,9 @@ export class PartnerFieldsContainer {
         this.isNameExist = isNameExist;
         this.isNameExistChange.emit(isNameExist);
       });
+  }
+
+  ngOnDestroy() {
+    this.destroy();
   }
 }

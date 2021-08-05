@@ -4,11 +4,16 @@ import { DateTypes } from '@app/core/models';
 import { DATE_TYPES, FilterNames } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+interface FilterValue {
+  [FilterNames.statusId]: string;
+  [FilterNames.fromDate]: Date | string;
+  [FilterNames.toDate]: Date | string;
+}
+
 @UntilDestroy()
 @Component({
   selector: 'do-date-types',
   templateUrl: './date-types.component.html',
-  styleUrls: ['./date-types.component.scss'],
 })
 export class DateTypesComponent {
   dateForm = new FormGroup({
@@ -17,7 +22,7 @@ export class DateTypesComponent {
     toDate: new FormControl(),
   });
 
-  filterValues = {
+  filterValues: FilterValue = {
     [FilterNames.statusId]: '',
     [FilterNames.fromDate]: null,
     [FilterNames.toDate]: null,
@@ -25,7 +30,7 @@ export class DateTypesComponent {
 
   dateTypes = DATE_TYPES;
 
-  @Input() set selectedDate(selectedDate: { fromDate: any; toDate: any }) {
+  @Input() set selectedDate(selectedDate: { fromDate: Date; toDate: Date }) {
     const { fromDate, toDate } = selectedDate;
     if (fromDate && toDate) {
       this.dateForm.controls.fromDate.patchValue(fromDate);
@@ -33,7 +38,7 @@ export class DateTypesComponent {
     }
   }
 
-  @Output() filterChange = new EventEmitter<any>();
+  @Output() filterChange = new EventEmitter<FilterValue>();
 
   @Output() dateTypeChange = new EventEmitter<DateTypes>();
 

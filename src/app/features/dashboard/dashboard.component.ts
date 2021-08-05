@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
-import { UserSettings } from '@app/core/models';
+import { RefObject, UserSettings } from '@app/core/models';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { MatDialog } from '@angular/material/dialog';
@@ -11,8 +11,8 @@ import { polyfill } from 'mobile-drag-drop';
 // optional import of scroll behaviour
 import { scrollBehaviourDragImageTranslateOverride } from 'mobile-drag-drop/scroll-behaviour';
 import { UtilsService, RefObjectService } from '@app/core/services';
-import * as UserActions from '@app/core/store/user/user.actions';
-import { getUserSettingsIsLoading, getUserSettings } from '@app/core/store/user/user.selectors';
+import * as MyUserActions from '@app/core/store/my-user/my-user.actions';
+import { getMyUserSettingsIsLoading, getMyUserSettings } from '@app/core/store/my-user/my-user.selectors';
 import * as actions from '@app/features/dashboard/dashboard.actions';
 import { WIDGETS_LIST } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -28,7 +28,7 @@ import { AddWidgetsDialogComponent } from './add-widgets-dialog/add-widgets-dial
 export class DashboardComponent {
   userSettingsIsLoading$: Observable<boolean>;
 
-  refObjects: any;
+  refObjects: RefObject[];
 
   widgetsList: WidgetDescriptor[] = [];
 
@@ -56,13 +56,13 @@ export class DashboardComponent {
     private dialog: MatDialog,
     private refObjectService: RefObjectService,
   ) {
-    this.userSettingsIsLoading$ = this.store.select(getUserSettingsIsLoading);
+    this.userSettingsIsLoading$ = this.store.select(getMyUserSettingsIsLoading);
 
     this.refObjects = this.refObjectService.refObjects;
     this.batchTotalAmountAccounts(this.refObjects);
 
     this.store
-      .select(getUserSettings)
+      .select(getMyUserSettings)
       .pipe(untilDestroyed(this))
       .subscribe((userSettings) => {
         if (!userSettings) {
@@ -74,12 +74,12 @@ export class DashboardComponent {
             .map(({ width, type }) => ({ width, type }));
           this.getRemovedWidgets();
         } else {
-          this.widgetsList = this.defaultWidgetsList;
+          this.widgetsList = [...this.defaultWidgetsList];
           this.removedWidgets = [];
         }
         this.userSettings = userSettings;
       });
-    this.store.dispatch(UserActions.UserSettingsLoad());
+    this.store.dispatch(MyUserActions.MyUserSettingsLoad());
 
     // DnD mobile support
     polyfill({
@@ -120,7 +120,7 @@ export class DashboardComponent {
         orderIndex: index,
       })),
     };
-    this.store.dispatch(UserActions.UserSettingsUpdate({ userSettings }));
+    this.store.dispatch(MyUserActions.MyUserSettingsUpdate({ userSettings }));
     setTimeout(() => {
       this.animationEnds = false;
     }, 1000);
@@ -162,7 +162,7 @@ export class DashboardComponent {
   makeValidateResize = (type: string) => (event: ResizeEvent) => this.validateResize(event, type);
 
   // DnD section
-  onDragged(item: any) {
+  onDragged(item) {
     const index = this.widgetsList.indexOf(item);
     this.widgetsList.splice(index, 1);
   }
@@ -174,6 +174,7 @@ export class DashboardComponent {
 
   onRemoveWidget(type) {
     this.widgetsList = this.widgetsList.filter((item) => item.type !== type);
+    this.getRemovedWidgets();
   }
 
   addWidget() {

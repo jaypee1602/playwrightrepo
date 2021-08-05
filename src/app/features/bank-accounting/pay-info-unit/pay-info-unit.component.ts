@@ -11,9 +11,20 @@ import {
   EntityActions,
   getInfoUnitsIsLoading,
 } from '@app/core/entities';
-import { InformationUnit, PaymentAccount, RefObject, InfoUnitStatus } from '@app/core/models';
+import {
+  InformationUnit,
+  PaymentAccount,
+  CreatePaymentData,
+  RefObject,
+  InfoUnitStatus,
+} from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { FilterNames } from '@app/constants';
 import * as actions from '../bank-accounting.actions';
+
+declare interface InformationUnitAugmented extends InformationUnit {
+  purpose?: string;
+}
 
 @UntilDestroy()
 @Component({
@@ -32,17 +43,15 @@ export class PayInfoUnitComponent implements OnInit {
 
   isLoadingPayments$: Observable<boolean>;
 
-  filterInfoUnitsValue: { value: number[]; name: string };
-
-  filterPaymentsValue: { refObjectId: number };
+  filterValue: { value: number[]; name: string };
 
   selectedRefObject: RefObject;
 
   totalAmount = null;
 
-  clearSelection: Subject<any> = new Subject();
+  clearSelection: Subject<void> = new Subject();
 
-  payments: any[];
+  payments: CreatePaymentData[];
 
   constructor(
     private store: Store<State>,
@@ -79,7 +88,7 @@ export class PayInfoUnitComponent implements OnInit {
   onSelectInfoUnits(infoUnits: InformationUnit[]) {
     if (infoUnits && infoUnits.length) {
       this.totalAmount = infoUnits.reduce((initAmount, el) => initAmount + el.accounting.totalAmount, 0);
-      this.payments = infoUnits.map((item: any) => ({
+      this.payments = infoUnits.map((item: InformationUnitAugmented) => ({
         informationUnitId: item.id,
         simpleBankAccountId: item.partnerId && this.getSimpleBankAccountId(item.partnerId),
         recipient: this.partnerService.getPartnerName(item.partnerId),
@@ -126,17 +135,7 @@ export class PayInfoUnitComponent implements OnInit {
   }
 
   handleFilterValues(refObject) {
-    if (refObject) {
-      this.filterInfoUnitsValue = { value: [refObject], name: 'refObjectId' };
-      this.filterPaymentsValue = { refObjectId: refObject.id };
-    } else {
-      this.clearFilterValues();
-    }
-  }
-
-  clearFilterValues() {
-    this.filterInfoUnitsValue = null;
-    this.filterPaymentsValue = null;
+    this.filterValue = refObject ? { value: [refObject], name: FilterNames.refObjectId } : null;
   }
 
   clearSelections() {

@@ -1,6 +1,6 @@
 <mat-form-field floatLabel="never" class="full-width-field">
   <mat-label>{{label}}</mat-label>
-  <mat-select (selectionChange)="onSelectMapping($event.value)">
+  <mat-select (selectionChange)="onSelectMapping($event.value)" [disabled]="disabled" [(value)]="selectedValue">
     <mat-option [value]="null"><span translate>labels.isEmptyValue</span></mat-option>
     <mat-option *ngFor="let mapping of mappings" [value]="mapping">
       {{mapping.name}}

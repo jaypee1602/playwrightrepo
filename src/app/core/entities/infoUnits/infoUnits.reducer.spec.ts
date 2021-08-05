@@ -1,4 +1,5 @@
 import { InformationUnit, generateMockInfoUnits, generateMockInfoUnit } from '@app/core/models';
+import { Action } from '@ngrx/store';
 import { InfoUnitsReducer, initialState } from './infoUnits.reducer';
 import { InfoUnitsActions } from './infoUnits.actions';
 
@@ -13,7 +14,7 @@ describe('RefObject Reducer', () => {
 
   describe('unknown action', () => {
     it('should return the previous state', () => {
-      const action = {} as any;
+      const action = {} as Action;
 
       const result = InfoUnitsReducer(initialState, action);
 

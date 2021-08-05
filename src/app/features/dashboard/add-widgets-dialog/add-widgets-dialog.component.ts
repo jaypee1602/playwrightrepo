@@ -15,7 +15,7 @@ declare interface WidgetDescriptorAugmented extends WidgetDescriptor {
   styleUrls: ['./add-widgets-dialog.component.scss'],
 })
 export class AddWidgetsDialogComponent {
-  @Output() selectWidgets = new EventEmitter<any>();
+  @Output() selectWidgets = new EventEmitter<{ type: string; width: number }[]>();
 
   localWidgets: WidgetDescriptorAugmented[];
 
@@ -28,11 +28,6 @@ export class AddWidgetsDialogComponent {
     [WidgetName.organigram]: {
       description: 'Here could be some widget description.',
       name: 'Organigramm',
-      selected: false,
-    },
-    [WidgetName.overviewChart]: {
-      description: 'Here could be some widget description.',
-      name: 'Übersicht',
       selected: false,
     },
     [WidgetName.paymentAccountsSum]: {
@@ -58,11 +53,6 @@ export class AddWidgetsDialogComponent {
     [WidgetName.guv]: {
       description: 'Here could be some widget description.',
       name: 'GuV',
-      selected: false,
-    },
-    [WidgetName.transactionsWidget]: {
-      description: 'Here could be some widget description.',
-      name: 'Bankbewegungen',
       selected: false,
     },
     [WidgetName.liquidity]: {

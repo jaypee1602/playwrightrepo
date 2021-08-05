@@ -8,8 +8,8 @@ import { FilterNames } from '@app/constants';
 
 interface FilterValue {
   [FilterNames.statusId]: string;
-  [FilterNames.fromDate]: string;
-  [FilterNames.toDate]: string;
+  [FilterNames.fromDate]: Date | string;
+  [FilterNames.toDate]: Date | string;
 }
 
 @Component({
@@ -18,7 +18,7 @@ interface FilterValue {
   styleUrls: ['./journalEntries-grid.component.scss'],
 })
 export class JournalEntriesGridComponent {
-  dataSource: any;
+  dataSource;
 
   displayedColumns: string[];
 
@@ -86,12 +86,12 @@ export class JournalEntriesGridComponent {
 
   @Output() deleteJournalEntry = new EventEmitter<number>();
 
-  @Output() editJournalEntry = new EventEmitter<any>();
+  @Output() editJournalEntry = new EventEmitter<JournalEntry>();
 
   constructor(private readonly userService: UserService) {}
 
   initTable(data) {
-    this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource = new MatTableDataSource(data);
     this.dataSource.filterPredicate = (journalEntry, filter) => {
       // if serviceDateEnd null use serviceDateStart
       const date =
@@ -112,10 +112,9 @@ export class JournalEntriesGridComponent {
   setDataFilter(filterValue: FilterValue) {
     if (this.dataSource && filterValue) {
       this.dataSource.filter =
-        filterValue &&
-        (filterValue[FilterNames.fromDate] ||
-          filterValue[FilterNames.toDate] ||
-          filterValue[FilterNames.statusId])
+        filterValue[FilterNames.fromDate] ||
+        filterValue[FilterNames.toDate] ||
+        filterValue[FilterNames.statusId]
           ? filterValue
           : '';
     }

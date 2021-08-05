@@ -8,7 +8,7 @@ const selector = 'do-number-input';
 
 const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<number>({
   selector,
-  valueTransformer: (val: any) => (val === null || val === '' ? null : Number(val)),
+  valueTransformer: (val) => (val === null || val === '' ? null : Number(val)),
 });
 
 @Component({
@@ -26,7 +26,8 @@ export class NumberInputComponent extends CustomFormControlBaseClass {
 
   @Input() decimal: boolean;
 
-  @Input() maxValue: number;
+  // limiting max value by default to 100 Billions ;)
+  @Input() maxValue = 100000000000;
 
   @Input() allowNegativeNumbers: boolean;
 

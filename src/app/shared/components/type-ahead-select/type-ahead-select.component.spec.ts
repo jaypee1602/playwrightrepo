@@ -5,7 +5,7 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatInputModule } from '@angular/material/input';
 import { ReactiveFormsModule, FormsModule, FormGroup, FormControl } from '@angular/forms';
 import { By } from '@angular/platform-browser';
-import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { createComponentFactory } from '@ngneat/spectator/jest';
 import { GenericTypeAheadSelectComponent } from './type-ahead-select.component';
 
 describe('GenericTypeAheadSelectComponent', () => {
@@ -22,7 +22,7 @@ describe('GenericTypeAheadSelectComponent', () => {
     ],
   });
 
-  let spectator: Spectator<GenericTypeAheadSelectComponent<any>>;
+  let spectator;
   beforeEach(() => {
     spectator = createComponent();
   });

@@ -1,17 +1,21 @@
-import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { Subject } from 'rxjs';
 import { FilterNames, FilterSelectNames } from '@app/constants';
+import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { PaymentAccount } from '@app/core/models';
 
 @Component({
   selector: 'do-payment-grid',
   templateUrl: './payments-grid.component.html',
   styleUrls: ['./payments-grid.component.scss'],
 })
-export class PaymentsGridComponent {
-  dataSource: any;
+export class PaymentsGridComponent implements OnInit {
+  dataSource;
+
+  tableForm: FormGroup;
 
   displayedColumns = [
     'aliasName',
@@ -23,7 +27,7 @@ export class PaymentsGridComponent {
     'refObjectId',
   ];
 
-  selection = new SelectionModel<any>(false, []);
+  selection = new SelectionModel<PaymentAccount>(false, []);
 
   _isSelection = false;
 
@@ -37,7 +41,7 @@ export class PaymentsGridComponent {
 
   filterNames = FilterNames;
 
-  openChanges: Subject<any> = new Subject();
+  openChanges: Subject<string> = new Subject();
 
   filterValues = {
     [FilterNames.refObjectId]: [],
@@ -53,14 +57,15 @@ export class PaymentsGridComponent {
     }
   }
 
-  @Input() set filter(filterValue) {
-    if (!this.dataSource) {
-      return;
+  @Input() set filter(filter) {
+    if (filter) {
+      this.handleFilter(filter.value, filter.name);
+    } else if (this.dataSource) {
+      this.dataSource.filter = '';
     }
-    this.dataSource.filter = filterValue || '';
   }
 
-  @Input() set clearSelection(clearSelection: Subject<any>) {
+  @Input() set clearSelection(clearSelection: Subject<void>) {
     if (clearSelection) {
       clearSelection.subscribe(() => this.selection.clear());
     }
@@ -84,22 +89,69 @@ export class PaymentsGridComponent {
       this._isEditable = true;
       this.displayedColumns.unshift('name');
       this.displayedColumns.splice(this.displayedColumns.indexOf('aliasName'), 1);
-      this.displayedColumns.push('editAliasName', 'editColumn');
+      this.displayedColumns.push('editAliasName');
     }
   }
 
+  @Input() noTableFilter: boolean;
+
   @Output() selectPayment = new EventEmitter();
 
-  @Output() editPayment = new EventEmitter();
+  @Output() paymentChange = new EventEmitter();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
+  constructor(private fb: FormBuilder) {
+    this.tableForm = this.fb.group({
+      payments: this.fb.array([]),
+    });
+  }
+
+  ngOnInit() {
+    this.tableForm.valueChanges.subscribe((values) => {
+      this.paymentChange.emit(values.payments);
+    });
+  }
+
   initTable(data) {
-    this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource = new MatTableDataSource(data);
     this.dataSource.filterPredicate = (payments, filter) =>
       !!filter.refObjectId &&
       (!filter.refObjectId.length || filter.refObjectId.includes(payments.refObjectId));
     this.dataSource.sort = this.sort;
+    this.dataSource.filter = this.filterValues;
+    this.setPaymentsToForm(data);
+  }
+
+  /**
+   * Gets payments as form array
+   */
+  get paymentsFormArray() {
+    return this.tableForm.get('payments') as FormArray;
+  }
+
+  /**
+   * Sets payment accounts to the form
+   * @param payments - list of payment accounts
+   * @private
+   */
+  private setPaymentsToForm(payments: PaymentAccount[]) {
+    payments.forEach((bankAccount) => {
+      this.paymentsFormArray.push(this.setAccountsFormArray(bankAccount));
+    });
+  }
+
+  /**
+   * Sets payment account to the form array
+   * @param account - payment account
+   * @private
+   */
+  private setAccountsFormArray(account: PaymentAccount) {
+    return this.fb.group({
+      aliasName: [account.aliasName],
+      refObjectId: [account.refObjectId],
+      id: [account.id],
+    });
   }
 
   handleFilter(filterValue, filterName) {
@@ -120,9 +172,5 @@ export class PaymentsGridComponent {
   toggle(row) {
     this.selection.toggle(row);
     this.selectPayment.emit(this.selection.selected);
-  }
-
-  onEditBankAccount(id, aliasName, refObjectId) {
-    this.editPayment.emit({ id, aliasName, refObjectId });
   }
 }

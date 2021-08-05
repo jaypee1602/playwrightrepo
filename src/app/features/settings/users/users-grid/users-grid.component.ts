@@ -8,7 +8,7 @@ import { MatTableDataSource } from '@angular/material/table';
   templateUrl: './users-grid.component.html',
 })
 export class UsersGridComponent {
-  dataSource: any;
+  dataSource: MatTableDataSource<User>;
 
   selectedRowIndex = -1;
 
@@ -47,7 +47,7 @@ export class UsersGridComponent {
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   initTable(data) {
-    this.dataSource = new MatTableDataSource<any>(data);
+    this.dataSource = new MatTableDataSource<User>(data);
     this.dataSource.sort = this.sort;
   }
 

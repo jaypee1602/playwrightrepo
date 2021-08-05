@@ -7,6 +7,8 @@ import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { ApiService } from '@app/core/services';
 import { generateMockJournalEntries, generateMockJournalEntry } from '@app/core/models';
+import { Action } from '@ngrx/store';
+import { HttpErrorResponse } from '@angular/common/http';
 import {
   JournalEntriesLoad,
   JournalEntriesLoadSuccess,
@@ -20,9 +22,9 @@ import { JournalEntriesEffects } from './journalEntries.effects';
 describe('JournalEntriesEffects', () => {
   let apiService: ApiService;
   let effects: JournalEntriesEffects;
-  let actions$: Observable<any>;
+  let actions$: Observable<Action>;
 
-  const error = new Error() as any;
+  const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -47,7 +49,7 @@ describe('JournalEntriesEffects', () => {
 
   describe('loadJournalEntries', () => {
     it('should return an JournalEntriesLoadSuccess action, with the journalEntries, on success', () => {
-      const journalEntries = generateMockJournalEntries() as any;
+      const journalEntries = generateMockJournalEntries();
       const action = JournalEntriesLoad({});
       const outcome = JournalEntriesLoadSuccess({ journalEntries });
 
@@ -74,7 +76,7 @@ describe('JournalEntriesEffects', () => {
 
   describe('updateJournalEntry', () => {
     it('should return an UpdateJournalEntrySuccess action, with the journalEntry, on success', () => {
-      const journalEntry = generateMockJournalEntry() as any;
+      const journalEntry = generateMockJournalEntry();
       const action = UpdateJournalEntry({ journalEntry });
       const outcome = UpdateJournalEntrySuccess({ journalEntry });
 
@@ -87,7 +89,7 @@ describe('JournalEntriesEffects', () => {
     });
 
     it('should return an UpdateJournalEntryFail action, with an error, on failure', () => {
-      const journalEntry = generateMockJournalEntry() as any;
+      const journalEntry = generateMockJournalEntry();
       const action = UpdateJournalEntry({ journalEntry });
       const outcome = UpdateJournalEntryFail({ error });
 

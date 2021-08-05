@@ -6,6 +6,7 @@ import { FloatLabelType } from '@angular/material/form-field';
 import { StoreService, RefObjectService } from '@app/core/services';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { ConfirmDialogService } from '../../shared/services/confirm-dialog/confirm-dialog.service';
 
 @UntilDestroy()
 @Component({
@@ -21,17 +22,21 @@ export class RefObjectSelectContainer implements OnInit {
 
   private storedRefObjectKey = 'lastUsedRefObjectId';
 
-  @Input() selectedId: number | string;
+  @Input() selectedId: number;
 
   @Input() floatLabel: FloatLabelType;
 
   @Input() isEmptyValue: boolean;
 
+  @Input() confirmationIsRequired = false;
+
+  @Input() confirmationLabel = '';
+
   @Input() multiple: boolean;
 
   @Input() title: string;
 
-  @Input() openChanges: Subject<any>;
+  @Input() openChanges: Subject<string>;
 
   @Input() autoSelectLastUsed: boolean;
 
@@ -54,6 +59,7 @@ export class RefObjectSelectContainer implements OnInit {
     private storeService: StoreService,
     private fb: FormBuilder,
     public refObjectService: RefObjectService,
+    public confirmDialogService: ConfirmDialogService,
   ) {
     // compare with distinctUntilChanged to avoid double calls
     this.refObjectService.refObjects$
@@ -82,12 +88,47 @@ export class RefObjectSelectContainer implements OnInit {
     }
   }
 
-  handleSelectRefObject(event) {
+  onSelectRefObject(event) {
     if (this.autoSelectLastUsed) {
       this.storeService.persist(this.storedRefObjectKey, event.id);
     }
 
     this.selectRefObject.emit(event);
+  }
+
+  async handleSelectRefObject(data: RefObject | RefObject[]) {
+    // no confirmation modal support for 'multiple' mode
+    if (this.multiple) {
+      const refObjects = data as RefObject[];
+      this.onSelectRefObject(refObjects);
+      return;
+    }
+    const refObject = data as RefObject;
+
+    if (refObject && refObject.id !== this.selectedId) {
+      if (this.confirmationIsRequired) {
+        const result = await this.confirmDialogService.open(this.confirmationLabel).toPromise();
+        if (result) {
+          this.onSelectRefObject(refObject);
+        } else {
+          const oldId = this.selectedId;
+          this.setRefObjectId(null);
+          setTimeout(() => {
+            this.setRefObjectId(oldId);
+          }, 0);
+        }
+      } else {
+        this.setRefObjectId(refObject.id);
+        this.onSelectRefObject(refObject);
+      }
+    }
+  }
+
+  private setRefObjectId(refObjectId: number) {
+    if (refObjectId !== this.selectedId) {
+      this.selectedId = refObjectId;
+      this._formGroup.patchValue({ refObjectId });
+    }
   }
 
   private tryToDetectSelected() {
@@ -100,12 +141,9 @@ export class RefObjectSelectContainer implements OnInit {
 
       if (targetRefObject) {
         setTimeout(() => {
-          this.selectedId = targetRefObject.id;
-          this._formGroup.patchValue({ refObjectId: targetRefObject.id });
+          this.setRefObjectId(targetRefObject.id);
           // no need to emit select event if selected id already provided
-          if (!this.selectedId) {
-            this.selectRefObject.emit(targetRefObject);
-          }
+          this.selectRefObject.emit(targetRefObject);
         }, 20);
       }
     }

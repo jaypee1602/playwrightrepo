@@ -154,7 +154,9 @@ export class BankAccountingEffects {
       ofType(actions.createTransaction),
       switchMap(({ cashBookTransaction, cashBookId }) =>
         this.apiService.createCashBookTransaction(cashBookTransaction, cashBookId).pipe(
-          map((cashBookTransactions) => actions.createTransactionSuccess({ cashBookTransactions })),
+          map((createdCashBookTransaction) =>
+            actions.createTransactionSuccess({ cashBookTransaction: createdCashBookTransaction }),
+          ),
           catchError((error) => of(actions.createTransactionFail({ error }))),
         ),
       ),

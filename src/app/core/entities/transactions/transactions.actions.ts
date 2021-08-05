@@ -1,5 +1,6 @@
 import { createAction, props } from '@ngrx/store';
-import { Paging } from '@app/core/models';
+import { Paging, Transaction } from '@app/core/models';
+import { HttpErrorResponse } from '@angular/common/http';
 
 export const TransactionsLoad = createAction(
   '[Transactions API] Load Transactions',
@@ -8,12 +9,12 @@ export const TransactionsLoad = createAction(
 
 export const TransactionsLoadSuccess = createAction(
   '[Transactions API] Loaded Transactions Successfully',
-  props<{ transactions: any[]; paging: Paging }>(),
+  props<{ transactions: Transaction[]; paging: Paging }>(),
 );
 
 export const TransactionsLoadFail = createAction(
   '[Transactions API] Loaded Transactions Failed',
-  props<{ error: any }>(),
+  props<{ error: HttpErrorResponse }>(),
 );
 
 export const TransactionsActions = {

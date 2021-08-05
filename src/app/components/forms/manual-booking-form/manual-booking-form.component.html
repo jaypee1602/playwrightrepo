@@ -28,7 +28,7 @@
             <div class="col-sm-3">
               <div class="offset-left-15">
                 <do-month-select
-                  [formGroup]="accountingFormGroup?.controls.preliminaryVatReturnDate">
+                  [formGroup]="preliminaryVatReturnDateFormGroup">
                 </do-month-select>
               </div>
             </div>
@@ -104,7 +104,7 @@
                     class="full-width-field"
                     formControlName="netto"
                     [decimal]="true"
-                    [label]="((isRefObjectTypePerson ? 'journalEntry.amount' : 'journalEntry.net') | translate) + '*'"
+                    [label]="((isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.net') | translate) + '*'"
                     (drop)="changeNetto($event.target.value)"
                     (paste)="changeNetto($event.target.value)"
                     (input)="changeNetto($event.target.value)">
@@ -118,7 +118,7 @@
                     (taxAccountChange)="changeTaxRate($event)">
                   </do-tax-accounts-select>
                 </div>
-                <div *ngIf="!isRefObjectTypePerson" class="col-sm-4">
+                <div *ngIf="!isRefObjectTypePerson && this.bookingFormGroup.get('taxBookingAccountId').value" class="col-sm-4">
                   <do-number-input
                     label="{{'journalEntry.ust' | translate}}"
                     class="full-width-field no-wrap"
@@ -232,7 +232,7 @@
     <button mat-raised-button
       color="primary"
       (click)="isDetailsVisible = !isDetailsVisible"
-      [disabled]="bookingFormGroup.invalid || accountingFormGroup.invalid">
+      [disabled]="bookingFormGroup.invalid">
         {{isDetailsVisible ? ('actions.hideDetails' | translate ) : ('actions.showDetails' | translate)}}
     </button>
   </div>

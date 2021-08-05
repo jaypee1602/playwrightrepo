@@ -2,6 +2,7 @@ import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { CostCenter, InformationUnit, Partner, JournalEntry, InfoUnitStatus } from '@app/core/models';
 import { Observable } from 'rxjs';
+import { FormService } from '@app/core/services';
 
 declare interface DialogData {
   infoUnit: InformationUnit;
@@ -10,6 +11,7 @@ declare interface DialogData {
   partner: Partner;
   journalEntries$: Observable<JournalEntry[]>;
   accounts$: Observable<Account[]>;
+  isRefObjectTypePerson: boolean;
 }
 
 @Component({
@@ -30,28 +32,19 @@ export class SummaryDialogComponent {
 
   status = InfoUnitStatus;
 
-  constructor(@Inject(MAT_DIALOG_DATA) public dialogData: DialogData) {
+  isRefObjectTypePerson: boolean;
+
+  constructor(@Inject(MAT_DIALOG_DATA) public dialogData: DialogData, private formService: FormService) {
     this.infoUnit = dialogData.infoUnit;
     this.costCenters1$ = dialogData.costCenters1$;
     this.costCenters2$ = dialogData.costCenters2$;
     this.partner = dialogData.partner;
+    this.isRefObjectTypePerson = dialogData.isRefObjectTypePerson;
 
     if (dialogData && dialogData.journalEntries$) {
       dialogData.journalEntries$.subscribe((journalEntries) => {
         if (journalEntries && journalEntries.length) {
-          journalEntries.forEach((item: any) => {
-            const debitPositions = item.debitPositions || [{}];
-            const creditPositions = item.creditPositions || [{}];
-            const target = {
-              konto: debitPositions[0].bookingAccountId,
-              netto: debitPositions[0].amount,
-              betrag: creditPositions[0].amount,
-              costCenter1Id: item.costCenter1Id,
-              costCenter2Id: item.costCenter2Id,
-              currency: item.currency,
-            };
-            this.journalEntries.push(target);
-          });
+          this.journalEntries = journalEntries.map((item) => this.formService.setJournalEntry(item));
         }
       });
     } else {

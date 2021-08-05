@@ -2,39 +2,35 @@
   <div class="row">
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <input formControlName="firstName" matInput placeholder="{{'views.user.firstName' | translate}}">
+        <input formControlName="firstName" matInput placeholder="{{'views.user.firstName' | translate}}*">
       </mat-form-field>
     </div>
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <input formControlName="lastName" matInput placeholder="{{'views.user.lastName' | translate}}">
+        <input formControlName="lastName" matInput placeholder="{{'views.user.lastName' | translate}}*">
       </mat-form-field>
     </div>
     <div class="col-sm-6">
       <mat-form-field class="full-width-field">
-        <input formControlName="email" matInput placeholder="{{'views.user.email' | translate}}">
+        <input formControlName="email" matInput placeholder="{{'views.user.email' | translate}}*">
       </mat-form-field>
     </div>
-    <div class="col-sm-6">
-      <mat-form-field class="full-width-field">
-        <mat-label translate>views.user.cloneUserRights</mat-label>
-        <mat-select (selectionChange)="selectUser($event.value)" [value]="selectedUserId">
-          <mat-option>
-            <span translate>labels.isEmptyValue</span>
-          </mat-option>
-          <mat-option *ngFor="let user of filteredUsers" [value]="user.id">{{user.email}}</mat-option>
-        </mat-select>
-        <mat-spinner *ngIf="isLoadingUsers" [diameter]="25" class="spinner"></mat-spinner>
-      </mat-form-field>
+    <div class="col-sm-6" *ngIf="!formGroup.controls.id.value">
+      <do-users-select-container
+        title="{{'views.user.cloneUserRights' | translate}}"
+        [selectedUserIds]="selectedUserId"
+        [isEmptyValue]="true"
+        (selectUsers)="selectUser($event?.id)">
+      </do-users-select-container>
     </div>
   </div>
 </div>
 
-<div class="error-msg" *ngIf="isNameExist">
+<div class="error-msg" *ngIf="isEmailExist">
   <span translate>views.user.alreadyExist</span>
 </div>
 <div class="error-msg" *ngIf="(email.invalid && email.touched) || email.dirty">
-  <ng-container *ngIf="email.errors?.pattern">
+  <ng-container *ngIf="email.errors && email.value">
     <span translate>views.user.invalidEmail</span>
   </ng-container>
 </div>
@@ -45,14 +41,14 @@
           mat-raised-button
           color="primary"
           (click)="onUpsertUser()"
-          [disabled]="!formGroup.valid || isNameExist || isUserRightsLoading">
+          [disabled]="!formGroup.valid || isEmailExist">
     <span translate>views.user.addUser</span>
   </button>
   <ng-container *ngIf="formGroup.controls.id.value">
     <button mat-raised-button
             color="primary"
             (click)="onUpsertUser()"
-            [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist || isUserRightsLoading">
+            [disabled]="!formGroup.dirty || !formGroup.valid || isEmailExist">
       <span translate>actions.save</span>
     </button>
     <button mat-raised-button
