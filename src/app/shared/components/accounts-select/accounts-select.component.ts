@@ -10,11 +10,13 @@ import {
   ElementRef,
   Optional,
   Self,
+  ViewChild,
 } from '@angular/core';
 import { Account, AccountsGroup } from '@app/core/models';
 import { FormBuilder, FormGroup, NgControl } from '@angular/forms';
 import { AccountService } from '@app/core/services';
 import { FloatLabelType } from '@angular/material/form-field';
+import { CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
 import { CustomFormControlBaseClassFactory } from '../../abstracts/custom-form-control-base-class.factory';
 
 const selector = 'do-accounts-select';
@@ -45,6 +47,8 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
   areAccountsGrouped = false;
 
   refObjectType: string;
+
+  scrollViewportHeight: string;
 
   @Input() set accounts(accounts: Account[]) {
     this._accounts = accounts;
@@ -101,6 +105,8 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
   }
 
   @Output() selectAccount = new EventEmitter<Account>();
+
+  @ViewChild(CdkVirtualScrollViewport) cdkVirtualScrollViewport: CdkVirtualScrollViewport;
 
   // for usage without form control
   set value(value: number) {
@@ -170,7 +176,21 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     }
     if (this.areAccountsGrouped) {
       this.groupOnFilter(this.searchString, this.filteredOptions);
+    } else {
+      this.calculateScrollHeight();
     }
+  }
+
+  calculateScrollHeight() {
+    if (this.filteredOptions.length < 5) {
+      this.scrollViewportHeight = `${this.filteredOptions.length * 48}px`;
+    } else {
+      this.scrollViewportHeight = '240px';
+    }
+  }
+
+  openedAutocomplete() {
+    this.cdkVirtualScrollViewport.checkViewportSize();
   }
 
   groupOnFilter(searchValue, filteredOption) {
