@@ -8,6 +8,7 @@ import { inject } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 import { Account } from '@app/core/models';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 import { AccountsSelectComponent } from './accounts-select.component';
 
 describe('AccountsSelectComponent', () => {
@@ -20,6 +21,7 @@ describe('AccountsSelectComponent', () => {
       MatInputModule,
       MatProgressSpinnerModule,
       TranslateModule.forRoot(),
+      ScrollingModule,
     ],
     providers: [FormBuilder, provideMockStore()],
   });

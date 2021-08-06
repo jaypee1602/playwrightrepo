@@ -56,6 +56,10 @@ $border-color: rgba(120, 120, 120, .2);
   .account-panel.mat-autocomplete-panel {
     min-width: 480px;
   }
+
+  .virtual-scroll-viewport {
+    min-width: 710px;
+  }
 }
 
 
@@ -69,5 +73,9 @@ $border-color: rgba(120, 120, 120, .2);
       line-height: 44px;
       font-size: 14px;
     }
+  }
+
+  .virtual-scroll-viewport {
+    min-width: 480px;
   }
 }
