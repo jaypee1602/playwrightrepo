@@ -2,12 +2,13 @@ import { FormService } from '@app/core/services';
 import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy, OnDestroy } from '@angular/core';
 import {
   Category,
-  PaymentAccount,
   RefObject,
   CostCenter,
   PaymentAccountObj,
   InfoUnitStatus,
   InformationUnit,
+  BankAccount,
+  CashBook,
 } from '@app/core/models';
 import Debounce from 'debounce-decorator';
 import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detection-base.abstract';
@@ -62,7 +63,7 @@ export class PreRegistrationFormComponent
 
   @Output() selectRefObject = new EventEmitter<RefObject>();
 
-  @Output() selectPaymentMethod = new EventEmitter<PaymentAccount>();
+  @Output() selectPaymentMethod = new EventEmitter<BankAccount | CashBook>();
 
   @Output() changes = new EventEmitter();
 

@@ -1,4 +1,14 @@
+import { components } from './openapi';
 import { Position } from './position.model';
+
+export type JournalEntryDTO = components['schemas']['JournalEntryDTO'];
+
+export interface JournalEntry extends JournalEntryDTO {
+  debitPositions: Position[];
+  creditPositions: Position[];
+  preliminaryVatReturnDate: any; // TODO: fix incompatible types (we got string, but it's object in the openApi schema)
+  sourceType: JournalEntrySourceType;
+}
 
 export enum JournalEntrySourceType {
   MANUAL_BOOKING = 'MANUAL_BOOKING',
@@ -18,28 +28,6 @@ export interface JournalEntryAccounting {
     year: string;
     month: string;
   };
-}
-
-export interface JournalEntry {
-  id?: number;
-  uuid?: string;
-  created?: string;
-  updated?: string;
-  refObjectId?: number;
-  informationUnitId?: number;
-  createdBy?: number;
-  bookingDate?: string;
-  currency: string;
-  documentDate?: string;
-  costCenter1Id: number;
-  costCenter2Id: number;
-  serviceDateStart?: string;
-  serviceDateEnd?: string;
-  sourceType?: JournalEntrySourceType;
-  status?: JournalEntryStatus;
-  preliminaryVatReturnDate?: string;
-  debitPositions: Position[];
-  creditPositions: Position[];
 }
 
 export enum JournalEntryStatus {
@@ -111,6 +99,7 @@ export function generateMockJournalEntry(
         value: 119,
       },
     ],
+    preliminaryVatReturnDate: null,
     currency: 'EUR',
     refObjectId: 269,
     informationUnitId: 270,
@@ -172,6 +161,7 @@ export function generateMockJournalEntries(
           value: 119,
         },
       ],
+      preliminaryVatReturnDate: null,
       currency: 'EUR',
       refObjectId: 269,
       informationUnitId: 270,
@@ -227,6 +217,7 @@ export function generateMockJournalEntries(
           value: 119,
         },
       ],
+      preliminaryVatReturnDate: null,
       currency: 'EUR',
       refObjectId: 269,
       informationUnitId: 270,

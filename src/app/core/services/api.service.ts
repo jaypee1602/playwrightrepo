@@ -22,7 +22,7 @@ import {
   TotalsDescriptor,
   AccountTotalsDescriptor,
   JournalEntryExportContainer,
-  PaymentAccount,
+  BankAccount,
   ImportMapping,
   ImportData,
   ImportContainer,
@@ -453,16 +453,16 @@ export class ApiService {
       .pipe(map((data: { accounts: Account[] }) => data));
   }
 
-  getPaymentAccounts(): Observable<PaymentAccount[]> {
+  getPaymentAccounts(): Observable<BankAccount[]> {
     return this.http
       .get(environment.api().bankAccountsApi)
-      .pipe(map((data: { bankAccounts: PaymentAccount[] }) => data.bankAccounts));
+      .pipe(map((data: { bankAccounts: BankAccount[] }) => data.bankAccounts));
   }
 
-  updatePaymentAccount(id, aliasName, refObjectId): Observable<PaymentAccount> {
+  updatePaymentAccount(id, aliasName, refObjectId): Observable<BankAccount> {
     return this.http
       .put(`${environment.api().bankAccountsApi}/${id}`, { aliasName, refObjectId })
-      .pipe(map((data: { bankAccount: PaymentAccount }) => data.bankAccount));
+      .pipe(map((data: { bankAccount: BankAccount }) => data.bankAccount));
   }
 
   updateBatchPaymentAccounts(payments) {
@@ -477,7 +477,7 @@ export class ApiService {
     const params = new HttpParams().append('refObjectId', refObjectId);
     return this.http
       .get(environment.api().bankAccountsApi, { params })
-      .pipe(map((data: { bankAccounts: PaymentAccount[] }) => data.bankAccounts));
+      .pipe(map((data: { bankAccounts: BankAccount[] }) => data.bankAccounts));
   }
 
   getTransactions(

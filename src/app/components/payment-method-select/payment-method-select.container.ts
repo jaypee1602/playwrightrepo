@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { CashBook, PaymentAccount, PaymentAccountObj } from '@app/core/models';
+import { BankAccount, CashBook, PaymentAccountObj } from '@app/core/models';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { combineLatest, Observable } from 'rxjs';
 import { Store } from '@ngrx/store';
@@ -16,7 +16,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 export class PaymentMethodSelectContainer {
   _formGroup: FormGroup;
 
-  paymentAccounts$: Observable<[PaymentAccount[], CashBook[]] | PaymentAccount[]>;
+  paymentAccounts$: Observable<[BankAccount[], CashBook[]] | BankAccount[] | CashBook[]>;
 
   cashBookAccounts: CashBook[] = [];
 
@@ -28,7 +28,7 @@ export class PaymentMethodSelectContainer {
 
   @Input() limitByRefObject: number;
 
-  @Output() selectPaymentAccount = new EventEmitter<PaymentAccount>();
+  @Output() selectPaymentAccount = new EventEmitter<BankAccount | CashBook>();
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {

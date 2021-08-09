@@ -5,7 +5,7 @@ import { SelectionModel } from '@angular/cdk/collections';
 import { Subject } from 'rxjs';
 import { FilterNames, FilterSelectNames } from '@app/constants';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
-import { PaymentAccount } from '@app/core/models';
+import { BankAccount } from '@app/core/models';
 
 @Component({
   selector: 'do-payment-grid',
@@ -27,7 +27,7 @@ export class PaymentsGridComponent implements OnInit {
     'refObjectId',
   ];
 
-  selection = new SelectionModel<PaymentAccount>(false, []);
+  selection = new SelectionModel<BankAccount>(false, []);
 
   _isSelection = false;
 
@@ -135,7 +135,7 @@ export class PaymentsGridComponent implements OnInit {
    * @param payments - list of payment accounts
    * @private
    */
-  private setPaymentsToForm(payments: PaymentAccount[]) {
+  private setPaymentsToForm(payments: BankAccount[]) {
     payments.forEach((bankAccount) => {
       this.paymentsFormArray.push(this.setAccountsFormArray(bankAccount));
     });
@@ -146,7 +146,7 @@ export class PaymentsGridComponent implements OnInit {
    * @param account - payment account
    * @private
    */
-  private setAccountsFormArray(account: PaymentAccount) {
+  private setAccountsFormArray(account: BankAccount) {
     return this.fb.group({
       aliasName: [account.aliasName],
       refObjectId: [account.refObjectId],

@@ -68,10 +68,12 @@ export function generateMockUserRights(): UserRights {
     paymentAccountRights: [
       {
         paymentAccountId: 1287,
+        paymentAccountType: null,
         permissions: [],
       },
       {
         paymentAccountId: 2565,
+        paymentAccountType: null,
         permissions: [],
       },
     ],
@@ -92,10 +94,12 @@ export function generateMockUsersRights(): UserRights[] {
       paymentAccountRights: [
         {
           paymentAccountId: 1287,
+          paymentAccountType: null,
           permissions: [],
         },
         {
           paymentAccountId: 2565,
+          paymentAccountType: null,
           permissions: [],
         },
       ],

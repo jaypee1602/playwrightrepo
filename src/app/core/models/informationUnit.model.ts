@@ -1,69 +1,20 @@
-import {
-  FileData,
-  Accounting,
-  PaymentSchedule,
-  PaymentExecuted,
-  PaymentAccountType,
-  LineItem,
-} from '@app/core/models';
+import { PaymentAccountType, LineItem } from '@app/core/models';
+import { components } from './openapi';
 
-export interface InformationUnit {
-  id: number;
-  workspaceId: number;
-  created: string;
-  updated: string;
-  fileData: FileData;
-  description: string;
-  category: string;
-  subCategory: string;
-  refObjectId: number;
-  accounting: Accounting;
-  contract?: Contract;
-  status: number;
-  paid: boolean;
-  relevantForTaxes: boolean;
-  hiddenOnUpv?: boolean;
-  paused: boolean;
-  invoiceNumber: string;
-  partnerId: number;
-  lineItems?: LineItem[];
-  matchings?: Matchings[];
-  paymentAccountId: number;
+export type InformationUnitDTO = components['schemas']['InformationUnitDTO'];
+
+export type InformationUnitAccountingDTO = components['schemas']['InformationUnitAccountingDTO'];
+
+export type StatusChanges = components['schemas']['InformationUnitStatusChangeDTO'];
+
+export interface InformationUnit extends InformationUnitDTO {
   paymentAccountType?: PaymentAccountType;
-  statusChanges: StatusChanges[];
-  costCenter1Id: number;
-  costCenter2Id: number;
-  scheduledPayments?: PaymentSchedule[];
-  executedPayments?: PaymentExecuted[];
-  processingUserIds: number[];
-  notes?: string;
+  lineItems?: LineItem[]; // TODO: remove this when lineItems type would be fixed (incorrect lineItemList)
+  accounting?: Accounting;
 }
-export interface Contract {
-  latestTerminationDate: string;
-  resubmissionDate: string;
-  contractNumber: string;
-}
-export interface StatusChanges {
-  id: number;
-  uuid: string;
-  created: string;
-  updated: string;
-  executed: string;
-  changedBySystemEvent: boolean;
-  oldStatus: number;
-  newStatus: number;
-  note: string;
-  executingUserId: number;
-  informationUnitId: number;
-}
-export interface Matchings {
-  informationUnitIds?: number[];
-  transactionIds?: number[];
-  differenceAction?: string;
-  id?: number;
-  uuid?: string;
-  created?: string;
-  updated?: string;
+
+export interface Accounting extends InformationUnitAccountingDTO {
+  currency?: string; // this field we added for currency controlling
 }
 
 export enum InfoUnitMatchingStatus {

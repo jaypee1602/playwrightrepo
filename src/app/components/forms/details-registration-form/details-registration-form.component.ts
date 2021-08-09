@@ -3,11 +3,10 @@ import { Component, EventEmitter, Input, Output, ElementRef } from '@angular/cor
 import { FormArray, FormGroup } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
-import { Account, CostCenter, JournalEntryAccounting } from '@app/core/models';
+import { Account, CostCenter, JournalEntryAccounting, JournalEntrySourceType } from '@app/core/models';
 import { DATE_FORMATS } from '@app/constants';
 import { FormService, RefObjectService, AccountService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { JournalEntrySourceType } from '../../../core/models/journalEntry.model';
 
 @UntilDestroy()
 @Component({

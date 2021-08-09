@@ -1,12 +1,12 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
-import { PaymentAccount } from '@app/core/models';
+import { BankAccount } from '@app/core/models';
 import { PaymentsActions } from './payments.actions';
 
-export interface PaymentsState extends EntityState<PaymentAccount> {
+export interface PaymentsState extends EntityState<BankAccount> {
   isLoading: boolean;
 }
-export const adapter: EntityAdapter<PaymentAccount> = createEntityAdapter<PaymentAccount>();
+export const adapter: EntityAdapter<BankAccount> = createEntityAdapter<BankAccount>();
 export const initialState: PaymentsState = adapter.getInitialState({
   isLoading: false,
 });

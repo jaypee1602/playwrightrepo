@@ -4,8 +4,8 @@ import { of } from 'rxjs';
 import { map, switchMap, mergeMap, catchError } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
+import { InformationUnit, InfoUnitStatus } from '@app/core/models';
 import { InfoUnitsActions } from './infoUnits.actions';
-import { InformationUnit, InfoUnitStatus } from '../../models';
 
 @Injectable()
 export class InfoUnitsEffects {

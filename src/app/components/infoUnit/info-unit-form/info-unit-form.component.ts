@@ -16,7 +16,6 @@ import {
   Account,
   Partner,
   InformationUnit,
-  PaymentAccount,
   PartnerType,
   CashBook,
   CostCenter,
@@ -28,6 +27,7 @@ import {
   JournalEntrySourceType,
   InfoUnitStatus,
   JournalEntry,
+  BankAccount,
 } from '@app/core/models';
 import hash from 'hash-it';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
@@ -88,7 +88,7 @@ export class InfoUnitFormComponent implements OnInit {
 
   isPartnerNameExist = false;
 
-  paymentMethod: PaymentAccount | CashBook;
+  paymentMethod: BankAccount | CashBook;
 
   totalAmount: number | null;
 
@@ -749,7 +749,7 @@ export class InfoUnitFormComponent implements OnInit {
     );
   }
 
-  selectPaymentMethod(method: PaymentAccount | CashBook) {
+  selectPaymentMethod(method: BankAccount | CashBook) {
     this.paymentMethod = method;
     this.setPaymentMethod(this.paymentMethod);
   }

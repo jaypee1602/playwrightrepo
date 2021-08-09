@@ -12,11 +12,11 @@ import {
   JournalEntryStatus,
   JournalEntrySourceType,
   InformationUnit,
+  Categories,
 } from '@app/core/models';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { CURRENCY_LIST, DATE_FORMATS } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Categories } from '../../../core/models/category.model';
 
 declare interface DialogData {
   costCenters1$: Observable<CostCenter[]>;
