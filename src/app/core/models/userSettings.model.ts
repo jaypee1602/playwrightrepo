@@ -1,10 +1,3 @@
-export interface WidgetSettings {
-  orderIndex?: number;
-  type?: string;
-  width?: number;
-}
+import { components } from './openapi';
 
-export interface UserSettings {
-  userId?: number;
-  widgets: WidgetSettings[];
-}
+export type UserSettings = components['schemas']['UserSettingsDTO'];

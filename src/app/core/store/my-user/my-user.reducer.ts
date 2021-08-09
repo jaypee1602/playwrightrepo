@@ -1,6 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
+import { User, UserRights, UserSettings } from '@app/core/models';
 import * as UserActions from './my-user.actions';
-import { User, UserRights, UserSettings } from '../../models';
 
 export interface MyUserState {
   isUserLoading: boolean;

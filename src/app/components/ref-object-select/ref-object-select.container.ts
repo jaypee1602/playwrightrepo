@@ -6,7 +6,7 @@ import { FloatLabelType } from '@angular/material/form-field';
 import { StoreService, RefObjectService } from '@app/core/services';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { ConfirmDialogService } from '../../shared/services/confirm-dialog/confirm-dialog.service';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 
 @UntilDestroy()
 @Component({

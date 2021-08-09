@@ -1,4 +1,19 @@
-import { Account } from '@app/core/models/account.model';
+import { Account } from '@app/core/models';
+import { components } from './openapi';
+
+type RefObjectDTO = components['schemas']['RefObjectDTO'];
+
+type RefPerson = components['schemas']['RefPerson'];
+
+type RefEnterprise = components['schemas']['RefEnterprise'];
+
+type RefEstate = components['schemas']['RefEstate'];
+
+export type RefObjectType = RefObjectDTO & RefPerson & RefEnterprise & RefEstate;
+
+export interface RefObject extends RefObjectType {
+  bookingAccounts?: Account[];
+}
 
 export interface TotalsDescriptor {
   categoryName: string;
@@ -31,50 +46,6 @@ export enum NodeTypeIds {
   RefEstate = 'REF_ESTATE',
 }
 
-export interface Address {
-  addressLine1: string;
-  addressLine2: string;
-  city: string;
-  zip: string;
-  county: string;
-  country: string;
-}
-
-export interface RefObject {
-  id: number;
-  uuid: string;
-  created: string;
-  updated: string;
-  nodeType: string;
-  accountingSystem: {
-    accountIds: number[];
-    balanceSheetItemIds?: number[];
-  };
-  bankAccountIds?: number[];
-  cashBookIds?: number[];
-  datevMandatorNumber?: string;
-  description: string;
-  name?: string;
-  firstName?: string;
-  lastName?: string;
-  address?: Address;
-  parentIds?: number[];
-  childrenIds?: number[];
-  bookingIds?: number[];
-  workspaceId: number;
-  paymentAccountIds?: number[];
-  taxId?: string;
-  vatId?: string;
-  registeredOffice?: string;
-  formOfOrganisation?: string;
-  deductibleInputVAT?: boolean;
-  bookingAccounts?: Account[];
-  taxAccounts?: Account[];
-  consultantNumber?: number;
-  inputTaxDeductionQuotas?: { [key: string]: number };
-  clientNumber?: number;
-}
-
 export interface RefObjectsChart {
   links: {
     id: string;
@@ -96,10 +67,6 @@ export function generateMockRefObjects(): RefObject[] {
       created: '2019-10-28T11:33:41+01',
       updated: '2019-10-28T11:33:41+01',
       nodeType: 'REF_ROOT',
-      accountingSystem: {
-        accountIds: [],
-        balanceSheetItemIds: [],
-      },
       datevMandatorNumber: null,
       description: null,
       parentIds: [],
@@ -113,10 +80,6 @@ export function generateMockRefObjects(): RefObject[] {
       created: '2019-10-28T11:33:32+01',
       updated: null,
       nodeType: 'REF_PERSON',
-      accountingSystem: {
-        accountIds: [11567, 11568, 11569],
-        balanceSheetItemIds: [11566, 11575, 11577],
-      },
       datevMandatorNumber: null,
       description: null,
       firstName: 'B',
@@ -133,7 +96,6 @@ export function generateMockRefObjects(): RefObject[] {
       parentIds: [11561],
       childrenIds: [],
       bookingIds: [],
-      paymentAccountIds: [],
       workspaceId: 11562,
     },
   ];
@@ -146,10 +108,6 @@ export function generateMockRefObject(): RefObject {
     created: '2019-10-28T11:33:32+01',
     updated: null,
     nodeType: 'REF_PERSON',
-    accountingSystem: {
-      accountIds: [11567, 11568, 11569],
-      balanceSheetItemIds: [11566, 11575, 11577],
-    },
     datevMandatorNumber: null,
     description: null,
     firstName: 'B',
@@ -166,7 +124,6 @@ export function generateMockRefObject(): RefObject {
     parentIds: [11561],
     childrenIds: [],
     bookingIds: [],
-    paymentAccountIds: [],
     workspaceId: 11562,
   };
 }

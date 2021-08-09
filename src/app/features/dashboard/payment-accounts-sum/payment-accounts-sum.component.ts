@@ -4,13 +4,13 @@ import { combineLatest } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { getPaymentsAll } from '@app/core/entities';
-import { PaymentAccount } from '@app/core/models';
+import { BankAccount } from '@app/core/models';
 import { routesList } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 interface PaymentAccountsSum {
   refObjectName: string;
-  paymentAccounts: PaymentAccount[];
+  paymentAccounts: BankAccount[];
 }
 
 @UntilDestroy()

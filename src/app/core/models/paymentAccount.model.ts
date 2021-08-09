@@ -1,24 +1,9 @@
-export interface PaymentAccount {
-  id?: number;
-  name?: string;
-  aliasName?: string;
-  refObjectId?: number;
-  bookingAccountId?: number;
-  finApiId?: number;
-  accountNumber?: string;
-  subAccountNumber?: string;
-  iban?: string;
-  bic?: string;
-  currency?: string;
-  type?: string;
-  balance?: number;
-  overdraft?: number;
-  overdraftLimit?: number;
-  availableFunds?: number;
-  accountType?: AccountType;
-  new?: boolean;
-  inUse?: boolean;
-  status?: string;
+import { components } from './openapi';
+
+type FinApiBankAccountDTO = components['schemas']['FinApiBankAccountDTO'];
+
+export interface BankAccount extends FinApiBankAccountDTO {
+  accountType?: PaymentAccountType.BANK_ACCOUNT;
 }
 
 export enum PaymentAccountType {
@@ -52,7 +37,7 @@ export interface CreatePaymentData {
   purpose: string;
 }
 
-export function generateMockPaymentAccounts(): PaymentAccount[] {
+export function generateMockPaymentAccounts(): BankAccount[] {
   return [
     {
       id: 1,
@@ -69,6 +54,7 @@ export function generateMockPaymentAccounts(): PaymentAccount[] {
       availableFunds: 99.99,
       new: true,
       refObjectId: 12,
+      accountType: PaymentAccountType.BANK_ACCOUNT,
     },
     {
       id: 1536,
@@ -85,11 +71,12 @@ export function generateMockPaymentAccounts(): PaymentAccount[] {
       availableFunds: 94.99,
       new: true,
       refObjectId: 1532,
+      accountType: PaymentAccountType.BANK_ACCOUNT,
     },
   ];
 }
 
-export function generateMockPaymentAccount(): PaymentAccount {
+export function generateMockPaymentAccount(): BankAccount {
   return {
     id: 1536,
     name: 'Testaccount2',
@@ -105,5 +92,6 @@ export function generateMockPaymentAccount(): PaymentAccount {
     availableFunds: 94.99,
     new: true,
     refObjectId: 1532,
+    accountType: PaymentAccountType.BANK_ACCOUNT,
   };
 }

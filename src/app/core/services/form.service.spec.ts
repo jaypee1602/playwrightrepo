@@ -2,7 +2,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { TestBed } from '@angular/core/testing';
 
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { SharedTestModule } from '../../shared/shared.module';
+import { SharedTestModule } from '@app/core/shared/shared.module';
 import { FormService } from './form.service';
 
 describe('FormService', () => {

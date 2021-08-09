@@ -12,7 +12,7 @@ import {
   getIsLoadingBankData,
   getIsLoadingRefreshConnection,
 } from '@app/features/settings/payments/payments.selectors';
-import { PaymentAccount } from '@app/core/models';
+import { BankAccount } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
@@ -36,7 +36,7 @@ interface PaymentsEntity {
   styleUrls: ['./payments.component.scss'],
 })
 export class PaymentsComponent {
-  payments: PaymentAccount[] = [];
+  payments: BankAccount[] = [];
 
   isLoading$: Observable<boolean>;
 
@@ -51,7 +51,7 @@ export class PaymentsComponent {
   groupedBookingAccounts: {
     bankName: string;
     bankConnectionId: string;
-    payments: PaymentAccount[];
+    payments: BankAccount[];
   }[] = [];
 
   paymentsEntityFromEdit: PaymentsEntity = {};

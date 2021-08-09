@@ -12,16 +12,15 @@ import {
   getCommonAccountsLoading,
   getTaxAccounts,
 } from '@app/core/entities';
-import { Account } from '@app/core/models';
-import { REF_OBJ_TO_ACCOUNT_GROUP_MAP, REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP } from '@app/constants';
+import { Account, TaxAccountPositionsDescriptor, TaxAccountGroup, NodeTypeIds } from '@app/core/models';
 import {
+  REF_OBJ_TO_ACCOUNT_GROUP_MAP,
+  REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP,
   BASIC_TAX_ACCOUNT_IDS,
   REVERSE_CHARGE_TAX_ACCOUNT_NUMBERS,
   DEFAULT_TAX_ACCOUNT_GROUPS,
   REVERSE_CHARGE_TAX_ACCOUNT_GROUPS,
-} from '../../constants/tax-accounts.constants';
-import { TaxAccountPositionsDescriptor, TaxAccountGroup } from '../models/account.model';
-import { NodeTypeIds } from '../models/refObject.model';
+} from '@app/constants';
 
 @Injectable({
   providedIn: 'root',

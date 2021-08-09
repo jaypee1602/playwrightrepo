@@ -3,7 +3,7 @@ import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { By } from '@angular/platform-browser';
 import { fakeAsync, tick } from '@angular/core/testing';
-import { generateMockPaymentAccount, PaymentAccount } from '@app/core/models';
+import { BankAccount, generateMockPaymentAccount } from '@app/core/models';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { PaymentMethodSelectComponent } from './payment-method-select.component';
 
@@ -83,7 +83,7 @@ describe('PaymentMethodSelectComponent', () => {
   });
 
   it('should call selectPaymentMethod function on select', () => {
-    const payment: PaymentAccount = generateMockPaymentAccount();
+    const payment: BankAccount = generateMockPaymentAccount();
     const { fixture } = spectator;
     const { component } = spectator;
 

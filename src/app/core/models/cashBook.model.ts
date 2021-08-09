@@ -1,13 +1,10 @@
 import { PaymentAccountType } from './paymentAccount.model';
+import { components } from './openapi';
 
-export interface CashBook {
-  id: number;
-  name: string;
-  bookingAccountId: number;
-  refObjectId: number;
-  balance: number;
-  currency: string;
-  accountType: PaymentAccountType.CASH_BOOK;
+export type CashBookDTO = components['schemas']['CashBookDTO'];
+
+export interface CashBook extends CashBookDTO {
+  accountType?: PaymentAccountType.CASH_BOOK;
 }
 
 export function generateMockCashBooks(): CashBook[] {

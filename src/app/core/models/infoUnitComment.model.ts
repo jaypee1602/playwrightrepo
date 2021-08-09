@@ -1,11 +1,6 @@
-export interface InformationUnitComment {
-  id: number;
-  comment: string;
-  userId: number;
-  uuid: string;
-  created: string;
-  updated: string;
-}
+import { components } from './openapi';
+
+export type InformationUnitComment = components['schemas']['InformationUnitCommentDTO'];
 
 export function generateMockComments(): InformationUnitComment[] {
   return [

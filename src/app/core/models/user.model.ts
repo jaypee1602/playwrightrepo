@@ -1,19 +1,6 @@
-import { UserSettings } from '@app/core/models/userSettings.model';
+import { components } from './openapi';
 
-export interface User {
-  id: number;
-  uuid: string;
-  created: string;
-  updated: string;
-  firstName: string;
-  lastName: string;
-  username: string;
-  email: string;
-  enabled: boolean;
-  processingInformationUnitIds: number[];
-  keycloakId: string;
-  userSettings: UserSettings;
-}
+export type User = components['schemas']['UserDTO'];
 
 export function generateMockUsers(): User[] {
   return [

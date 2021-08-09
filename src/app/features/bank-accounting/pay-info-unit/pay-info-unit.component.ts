@@ -11,13 +11,7 @@ import {
   EntityActions,
   getInfoUnitsIsLoading,
 } from '@app/core/entities';
-import {
-  InformationUnit,
-  PaymentAccount,
-  CreatePaymentData,
-  RefObject,
-  InfoUnitStatus,
-} from '@app/core/models';
+import { InformationUnit, CreatePaymentData, RefObject, InfoUnitStatus, BankAccount } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { FilterNames } from '@app/constants';
 import * as actions from '../bank-accounting.actions';
@@ -35,9 +29,9 @@ declare interface InformationUnitAugmented extends InformationUnit {
 export class PayInfoUnitComponent implements OnInit {
   informationUnits$: Observable<InformationUnit[]>;
 
-  paymentAccounts: PaymentAccount[] = [];
+  paymentAccounts: BankAccount[] = [];
 
-  selectedPayment: PaymentAccount;
+  selectedPayment: BankAccount;
 
   isLoadingInfoUnits$: Observable<boolean>;
 

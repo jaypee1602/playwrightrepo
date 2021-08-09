@@ -7,7 +7,7 @@ import { ApiService } from '@app/core/services';
 import { EntityActions, getInfoUnitsByStatusRange } from '@app/core/entities';
 import { State } from '@app/core/store';
 import { of } from 'rxjs';
-import { InfoUnitStatus } from '../../core/models/informationUnit.model';
+import { InfoUnitStatus } from '@app/core/models';
 import * as actions from './unifiedProcessView.actions';
 import { getSelectedInformationUnitId } from './unifiedProcessView.selectors';
 

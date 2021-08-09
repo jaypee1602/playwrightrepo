@@ -6,7 +6,13 @@ import { State } from '@app/core/store';
 import { ActivatedRoute } from '@angular/router';
 import { InfoUnitFormComponent } from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { AccountService, InfoUnitService, NotificationService, RefObjectService } from '@app/core/services';
+import {
+  AccountService,
+  InfoUnitService,
+  NotificationService,
+  RefObjectService,
+  JournalEntryService,
+} from '@app/core/services';
 import {
   getInfoUnitIsBumped,
   getCostCenters1byRefObjectId,
@@ -27,7 +33,6 @@ import {
   InfoUnitStatus,
 } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { JournalEntryService } from '../../core/services/journal-entry.service';
 import {
   getIsLoadingComments,
   getSelectedInformationUnit,

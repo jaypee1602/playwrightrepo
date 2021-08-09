@@ -1,14 +1,10 @@
 import { PaymentAccountType } from '@app/core/models/paymentAccount.model';
+import { components } from './openapi';
 
-export interface FileData {
-  id: number;
-  workspaceId: number;
-  fileName: string;
-  contentType: string;
-  originalFileName: string;
-  informationUnitId: number;
-  createdByUserId: number;
-  source: string;
+export type S3FileDTO = components['schemas']['S3FileDTO'];
+
+export interface FileData extends S3FileDTO {
+  informationUnitId: number; // TODO: remove this when upload would be fixed on backend
 }
 
 export interface UploadFileData {
