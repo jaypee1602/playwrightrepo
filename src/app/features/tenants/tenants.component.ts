@@ -35,8 +35,8 @@ export class TenantsComponent {
     this.selectedTenant = tenant;
   }
 
-  setTenant() {
-    this.tenantsService.setTenant(this.selectedTenant);
+  save() {
+    this.tenantsService.setTenantAndNavigate(this.selectedTenant);
   }
 
   logout() {
