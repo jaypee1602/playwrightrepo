@@ -23,8 +23,6 @@ export class TenantsService {
 
     const decoded: TokenDecoded = jwt_decode(token);
     const { workspace_permissions = [] } = decoded; // eslint-disable-line
-    console.log('decoded', decoded);
-    workspace_permissions.some = ['READ', 'REFOBJECT_ADMIN', 'USER_ADMIN', 'WORKSPACE_ADMIN'];
     const tenantList = Object.keys(workspace_permissions);
     this.tenantList$.next(tenantList);
 
