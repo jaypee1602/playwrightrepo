@@ -8,9 +8,9 @@
         <span translate>labels.isEmptyValue</span>
       </mat-option>
       <mat-option *ngFor="let account of _paymentAccounts" [value]="account"
-                  [disabled]="account.accountType === accountType.BANK_ACCOUNT && account.status !== accountStatus.ACTIVATED">
+                  [disabled]="account.accountType === paymentAccountType.BANK_ACCOUNT && account.status !== accountStatus.ACTIVATED">
         <span>{{account.aliasName || account.name}}</span>
-        <mat-icon *ngIf="account.accountType === accountType.BANK_ACCOUNT && account.status !== accountStatus.ACTIVATED"
+        <mat-icon *ngIf="account.accountType === paymentAccountType.BANK_ACCOUNT && account.status !== accountStatus.ACTIVATED"
                   matTooltip="{{('views.payment.pleaseAssignRefObject' | translate)}}" color="primary">
           help
         </mat-icon>

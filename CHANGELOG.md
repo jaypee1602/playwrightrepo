@@ -1,5 +1,24 @@
 # Changelog
 
+
+## v0.10.0
+- feat: disable possibility to review and export imported JE on the 'booking review' page and filter imported JE on the 'export' page
+- feat: 'Lieferanten/Debitor' widgets improvements
+- feat: introduce year switcher for the ‘journal entries export’ page
+- feat: when removing a widget from the dashboard we need to show the "add widget button" besides the save buttonfix: column width for tables on the 'BuHa Review' page
+- feat: improved some names regarding amounts
+- feat: change api endpoints according to the backend changes (hierarchical refObject api endpoints for the datev import)
+- refactor: replaced existing interfaces/types to interfaces/types which were generated from OpenApi schema, removed unused files and refactored some components/models importing
+- fix: call 'get refObjects' request for every 'refobjects' page navigation
+- fix: the 'Manage differences' dialog doesn't close when clicking the 'save' button
+- fix: infoUnit which is marked as paid can't be approved
+- fix: console errors when saving infoUnits with 'important document' category
+- fix: added checking for unique email on user creation/editing
+- fix: performance issues on pages where displays booking accounts list
+- fix: when you click save on the tenant selection view you should be redirected to the dashboard
+- fix: 400 error when upload file with paid or bank account
+
+
 ## v0.9.6
 - feat: implemented 'cost centers 2' table on the ‘import datev’ page
 - feat: added possibility to download container on the ‘import datev’ page

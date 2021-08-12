@@ -22,7 +22,7 @@ export interface TokenDecoded {
   };
   scope?: string;
   workspace_permissions?: {
-    'do24-test'?: string[];
+    [key: string]: string[];
   };
   email_verified?: boolean;
   preferred_username?: string;

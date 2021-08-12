@@ -1,64 +1,11 @@
-import { JournalEntry } from './journalEntry.model';
+import { components } from './openapi';
 
-export interface ImportMapping {
-  id: number;
-  uuid: string;
-  created: string;
-  updated?: string;
-  name: string;
-  refObjectId: number;
-  accountMappings: AccountMappings[];
-  costCenterMappings: CostCenterMappings[];
-}
+export type ImportMapping = components['schemas']['ImportMappingDTO'];
 
-export interface AccountMappings {
-  id: number;
-  uuid: string;
-  created: string;
-  updated?: string;
-  externalAccountNumber: number;
-  externalAccountDescription: string;
-  bookingAccountId: number;
-}
+export type AccountMapping = components['schemas']['BookingAccountMappingDTO'];
 
-export interface CostCenterMappings {
-  id: number;
-  uuid: string;
-  created: string;
-  updated?: string;
-  externalCostCenterName: string;
-  externalCostCenterDescription: string;
-  costCenterId: number;
-  isCostCenter1: boolean;
-}
+export type CostCenterMapping = components['schemas']['CostCenterMappingDTO'];
 
-export interface ImportData {
-  s3FileId: number;
-  importFilename: string;
-  externalAccountNumbers: number[];
-  externalCostCenters1: string[];
-  externalCostCenters2: string[];
-}
+export type ImportData = components['schemas']['ImportDataDTO'];
 
-export interface ImportContainer {
-  id: number;
-  uuid: string;
-  created: string;
-  updated?: string;
-  s3File: FileData;
-  name: string;
-  refObjectId: number;
-  importMappingId: number;
-  journalEntries: JournalEntry[];
-}
-
-interface FileData {
-  id: number;
-  workspaceId: number;
-  fileName: string;
-  contentType: string;
-  originalFileName: string;
-  createdByUserId: number;
-  source: string;
-  expirationDate: string;
-}
+export type ImportContainer = components['schemas']['JournalEntryImportContainerDTO'];

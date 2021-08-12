@@ -22,9 +22,9 @@ import { AccountService } from '@app/core/services';
 import { distinctUntilChanged, takeWhile } from 'rxjs/operators';
 import {
   Account,
-  AccountMappings,
+  AccountMapping,
   CostCenter,
-  CostCenterMappings,
+  CostCenterMapping,
   ImportContainer,
   ImportData,
   ImportMapping,
@@ -65,11 +65,11 @@ export class ImportDatevComponent {
 
   tablesForm: FormGroup;
 
-  accountsDataSource: MatTableDataSource<Partial<AccountMappings>>;
+  accountsDataSource: MatTableDataSource<Partial<AccountMapping>>;
 
-  costCenters1DataSource: MatTableDataSource<Partial<CostCenterMappings>>;
+  costCenters1DataSource: MatTableDataSource<Partial<CostCenterMapping>>;
 
-  costCenters2DataSource: MatTableDataSource<Partial<CostCenterMappings>>;
+  costCenters2DataSource: MatTableDataSource<Partial<CostCenterMapping>>;
 
   allAccounts: Account[];
 
@@ -131,7 +131,12 @@ export class ImportDatevComponent {
   }
 
   process() {
-    this.store.dispatch(EntityActions.ImportContainersActions.ImportDataLoad({ file: this.files[0] }));
+    this.store.dispatch(
+      EntityActions.ImportContainersActions.ImportDataLoad({
+        refObjectId: this.selectedRefObjectId,
+        file: this.files[0],
+      }),
+    );
     this.store
       .select(getImportData)
       .pipe(untilDestroyed(this))
@@ -150,9 +155,9 @@ export class ImportDatevComponent {
     this.tablesForm = this.getBlankTableForms();
 
     const { externalAccountNumbers = [], externalCostCenters1 = [], externalCostCenters2 = [] } = importData;
-    const accountsMapping: Partial<AccountMappings>[] = this.mapAccountNumbers(externalAccountNumbers);
-    const costCenters1Mapping: Partial<CostCenterMappings>[] = this.mapCostCenters(externalCostCenters1);
-    const costCenters2Mapping: Partial<CostCenterMappings>[] = this.mapCostCenters(externalCostCenters2);
+    const accountsMapping: Partial<AccountMapping>[] = this.mapAccountNumbers(externalAccountNumbers);
+    const costCenters1Mapping: Partial<CostCenterMapping>[] = this.mapCostCenters(externalCostCenters1);
+    const costCenters2Mapping: Partial<CostCenterMapping>[] = this.mapCostCenters(externalCostCenters2);
 
     this.accountsDataSource = new MatTableDataSource(accountsMapping);
     this.costCenters1DataSource = new MatTableDataSource(costCenters1Mapping);
@@ -177,7 +182,7 @@ export class ImportDatevComponent {
     this.initFormWithMapping$ = this.tablesForm.getRawValue();
   }
 
-  private setAccountsMapping(accountMappings: AccountMappings[]) {
+  private setAccountsMapping(accountMappings: AccountMapping[]) {
     this.accountsDataSource.data.forEach(({ externalAccountNumber }, i) => {
       const account = accountMappings.find((item) => item.externalAccountNumber === externalAccountNumber);
       if (account) {
@@ -194,7 +199,7 @@ export class ImportDatevComponent {
   private setCostCentersMapping(
     costCentersDataSource,
     costCentersFormArray,
-    costCenterMappings: CostCenterMappings[],
+    costCenterMappings: CostCenterMapping[],
   ) {
     costCentersDataSource.data.forEach(({ externalCostCenterName }, i) => {
       const costCenterMapping = costCenterMappings.find(
@@ -228,15 +233,15 @@ export class ImportDatevComponent {
     }));
   }
 
-  private setAccountsFormArray(account: Partial<AccountMappings>) {
+  private setAccountsFormArray(accountMapping: Partial<AccountMapping>) {
     return this.fb.group({
-      externalAccountNumber: [account.externalAccountNumber],
-      externalAccountDescription: [account.externalAccountDescription || ''],
-      bookingAccountId: [account.bookingAccountId, Validators.required],
+      externalAccountNumber: [accountMapping.externalAccountNumber],
+      externalAccountDescription: [accountMapping.externalAccountDescription || ''],
+      bookingAccountId: [accountMapping.bookingAccountId, Validators.required],
     });
   }
 
-  private setCostCentersFormArray(costCenterMapping: Partial<CostCenterMappings>, isCostCenter1: boolean) {
+  private setCostCentersFormArray(costCenterMapping: Partial<CostCenterMapping>, isCostCenter1: boolean) {
     return this.fb.group({
       externalCostCenterName: [costCenterMapping.externalCostCenterName],
       externalCostCenterDescription: [costCenterMapping.externalCostCenterDescription || ''],

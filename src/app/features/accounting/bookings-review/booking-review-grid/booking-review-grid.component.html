@@ -136,7 +136,8 @@
         </th>
         <td mat-cell *matCellDef="let journalEntry">
           <mat-chip-list>
-            <mat-chip *ngIf="journalEntry?.status !== journalEntryStatus.EXPORTED"
+            <mat-chip *ngIf="journalEntry?.status !== journalEntryStatus.EXPORTED &&
+            journalEntry?.sourceType !== journalEntrySourceType.IMPORT"
               class="table-label"
               disableRipple
               (click)="update(journalEntry)"
@@ -144,11 +145,12 @@
               [selected]="journalEntry?.status === journalEntryStatus.REVIEWED">
               {{journalEntry?.status}}
             </mat-chip>
-            <mat-chip *ngIf="journalEntry?.status === journalEntryStatus.EXPORTED"
+            <mat-chip *ngIf="journalEntry?.status === journalEntryStatus.EXPORTED ||
+            journalEntry?.sourceType === journalEntrySourceType.IMPORT"
                       class="table-label no-click"
                       disableRipple
-                      color="success"
-                      selected>
+                      [disabled]="journalEntry?.sourceType === journalEntrySourceType.IMPORT"
+                      [color]="journalEntry?.status === journalEntryStatus.EXPORTED ? 'success': null">
               {{journalEntry?.status}}
             </mat-chip>
           </mat-chip-list>

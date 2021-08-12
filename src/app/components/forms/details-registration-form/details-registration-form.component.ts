@@ -3,11 +3,10 @@ import { Component, EventEmitter, Input, Output, ElementRef } from '@angular/cor
 import { FormArray, FormGroup } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
-import { Account, CostCenter, JournalEntryAccounting } from '@app/core/models';
+import { Account, CostCenter, JournalEntryAccounting, JournalEntrySourceType } from '@app/core/models';
 import { DATE_FORMATS } from '@app/constants';
 import { FormService, RefObjectService, AccountService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { JournalEntrySourceType } from '../../../core/models/journalEntry.model';
 
 @UntilDestroy()
 @Component({
@@ -49,6 +48,8 @@ export class DetailsRegistrationFormComponent {
 
   taxQuotePercentageArray: number[] = [];
 
+  isReverseChargeValuesArray: boolean[] = [];
+
   refObjectType: string;
 
   isRefObjectTypePerson: boolean;
@@ -56,21 +57,21 @@ export class DetailsRegistrationFormComponent {
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
       this._formGroup = formGroup;
-
-      this.disableFirstPositionUstAmount();
-
       this.formPositions.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
         this.summ = this.formPositions.getRawValue().reduce(
-          (initSumm, { netto, ust }) => {
-            const summ = {
-              netto: initSumm.netto + netto,
-              ust: initSumm.ust + ust,
+          (initSum, { netto, ust }) => {
+            const sum = {
+              netto: initSum.netto + netto,
+              ust: initSum.ust + ust,
             };
-            this.totalAmountChange.emit(summ.netto + summ.ust);
-            return summ;
+            this.totalAmountChange.emit(sum.netto + sum.ust);
+            return sum;
           },
           { netto: 0, ust: 0 },
         );
+        this.formPositions.getRawValue().forEach(({ taxBookingAccountId }, i) => {
+          this.handleTaxChange(taxBookingAccountId, i);
+        });
       });
       const positionsArray = this.formPositions.getRawValue();
       positionsArray.forEach((item, i) => {
@@ -217,16 +218,6 @@ export class DetailsRegistrationFormComponent {
     return position;
   }
 
-  // TODO: refactor disabling for ust amount for first position
-  disableFirstPositionUstAmount() {
-    const firstPosition = this.formPositions.at(0);
-    const taxRateValue = firstPosition && firstPosition.get('taxBookingAccountId').value;
-    if (this.formPositions.length === 1 && !taxRateValue) {
-      // setTimeout is used, because the validation of reactive forms occurs synchronously
-      setTimeout(() => this.formPositions.at(0).get('ust').disable(), 100);
-    }
-  }
-
   addPosition() {
     const costCenter1Id = this._defaultCost1 && this._defaultCost1.id;
     const costCenter2Id = this._defaultCost2 && this._defaultCost2.id;
@@ -276,6 +267,10 @@ export class DetailsRegistrationFormComponent {
     this.taxQuotePercentageArray[i] = patchObj.taxQuotaPercentage;
   }
 
+  handleTaxChange(value, i: number) {
+    this.isReverseChargeValuesArray[i] = this.accountService.isIdOfReverseChargeTaxAccountGroup(value);
+  }
+
   private updateTaxQuoteDataForAllPositions() {
     this.formPositions.controls.forEach((item, index) => {
       this.handleVatReturnDateChange(
@@ -311,7 +306,6 @@ export class DetailsRegistrationFormComponent {
       const betrag = +(netto + ust).toFixed(2);
       this.setValue('betrag', betrag, index);
     }
-    this.handleUstState(account, index);
   }
 
   prefillValue(name, value, subName?, force = false) {
@@ -323,15 +317,5 @@ export class DetailsRegistrationFormComponent {
         positionItem.patchValue(value);
       }
     });
-  }
-
-  handleUstState(account, index) {
-    const ustControl = this.formPositions.at(index).get('ust');
-    if (account) {
-      ustControl.enable();
-    } else {
-      ustControl.disable();
-      this.setValue('ust', null, index);
-    }
   }
 }

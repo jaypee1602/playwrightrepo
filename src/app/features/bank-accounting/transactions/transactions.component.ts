@@ -15,8 +15,8 @@ import {
   TransactionAugmented,
   PaymentAccountType,
   RefObject,
-  PaymentAccount,
   TransactionStatus,
+  BankAccount,
 } from '@app/core/models';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -36,7 +36,7 @@ export class TransactionsComponent {
 
   refObject: RefObject;
 
-  bankAccounts: PaymentAccount[] = [];
+  bankAccounts: BankAccount[] = [];
 
   bankAccountIds: number[] = [];
 

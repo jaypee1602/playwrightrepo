@@ -153,7 +153,6 @@ export const getCategoriesAll = createSelector(getCategoriesState, CategoriesSel
 export const getRefObjectsState = createSelector(getEntityState, (state: EntityState) =>
   state && state.refObjects ? state.refObjects : ({} as RefObjectsState),
 );
-export const getRefObjectsRootId = createSelector(getRefObjectsState, (state) => state.rootId);
 export const getRefObjectsAll = createSelector(getRefObjectsState, RefObjectsSelectors.selectAll);
 export const getRefObjectsLoading = createSelector(getRefObjectsState, (state) => state.isLoading);
 export const getRefObjectsAccountsLoading = createSelector(
@@ -258,16 +257,10 @@ export const getUserRightsById = createSelector(getUsersRights, (usersRights, id
 );
 export const getRightsIsLoading = createSelector(getUsersState, (state) => state.isRightsLoading);
 
-export const getUsersNameExists = createSelector(
+export const getUserEmailExists = createSelector(
   getUsersAll,
-  (users, { firstName, id }) =>
-    !!users.find(
-      (user) =>
-        user.firstName &&
-        firstName &&
-        user.firstName.toLowerCase() === firstName.toLowerCase() &&
-        user.id !== id,
-    ),
+  (users, { email, id }) =>
+    !!users.find((user) => user.email && email && user.email === email && user.id !== id),
 );
 
 // --- Payments ---

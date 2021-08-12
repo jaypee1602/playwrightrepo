@@ -180,6 +180,7 @@ export class BankAccountingEffects {
       ofType(actions.createPayment),
       switchMap(({ finApiBankAccountId, payments }) =>
         this.apiService.createPayment(finApiBankAccountId, payments).pipe(
+          map(() => actions.createPaymentSuccess()),
           catchError((errorData) => {
             if (errorData && errorData.status === 418) {
               this.utilsService.handleTeapotError(errorData.error);

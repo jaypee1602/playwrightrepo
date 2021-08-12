@@ -228,7 +228,7 @@ exports[`PartnersSelectComponent should see select options 1`] = `
                     <span
                       class="mat-select-min-line ng-tns-c13-1 ng-star-inserted"
                     >
-                      
+                      company name
                     </span>
                     
                   </span>

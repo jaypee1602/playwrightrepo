@@ -12,6 +12,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { LoaderComponent } from '@app/components/loader/loader.component';
+import { ScrollingModule } from '@angular/cdk/scrolling';
 import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
 import { RequestNotificationComponent } from './notifications/request-notification/request-notification.component';
 import { WidgetNotificationComponent } from './notifications/widget-notification/widget-notification.component';
@@ -50,6 +51,7 @@ const COMPONENTS_TO_EXPORT = [
     MatIconModule,
     TranslateModule,
     MatProgressSpinnerModule,
+    ScrollingModule,
   ],
 })
 export class ComponentsModule {}

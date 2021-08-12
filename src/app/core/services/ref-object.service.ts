@@ -30,6 +30,10 @@ export class RefObjectService {
     });
   }
 
+  load() {
+    this.store.dispatch(RefObjActions.RefObjLoad());
+  }
+
   getRefObjectName(id: number): string {
     return this.utilsService.getRefObjectName(id, this.refObjects);
   }

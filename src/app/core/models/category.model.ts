@@ -1,7 +1,7 @@
 export interface Category {
   name?: string;
   subCategories?: Category[];
-  label?: string; // this field added for displaying name on German
+  label?: string; // this field added for displaying name on different languages
 }
 
 export enum Categories {

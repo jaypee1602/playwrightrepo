@@ -12,11 +12,11 @@ import {
   JournalEntryStatus,
   JournalEntrySourceType,
   InformationUnit,
+  Categories,
 } from '@app/core/models';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { CURRENCY_LIST, DATE_FORMATS } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { Categories } from '../../../core/models/category.model';
 
 declare interface DialogData {
   costCenters1$: Observable<CostCenter[]>;
@@ -113,13 +113,6 @@ export class EditJournalEntryDialogComponent {
         };
       }
     });
-
-    this.bookingFormGroup
-      .get('taxBookingAccountId')
-      .valueChanges.pipe(untilDestroyed(this))
-      .subscribe((value) => {
-        this.checkUstAmountState(value);
-      });
   }
 
   changeBookingDate(value) {
@@ -135,10 +128,6 @@ export class EditJournalEntryDialogComponent {
 
   changeNetto(netto) {
     this.formService.changeBookingNetto(netto, this.bookingFormGroup);
-  }
-
-  checkUstAmountState(taxBookingAccountId) {
-    this.formService.checkBookingUstAmountState(taxBookingAccountId, this.bookingFormGroup);
   }
 
   onUpdateJournalEntry() {

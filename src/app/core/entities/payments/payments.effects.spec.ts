@@ -4,7 +4,7 @@ import { cold, hot } from 'jest-marbles';
 import { Observable } from 'rxjs';
 import { PaymentsEffects } from '@app/core/entities/payments/payments.effects';
 import { ApiService } from '@app/core/services';
-import { PaymentAccount, generateMockPaymentAccounts } from '@app/core/models';
+import { generateMockPaymentAccounts, BankAccount } from '@app/core/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PaymentsLoad, PaymentsLoadSuccess, PaymentsLoadFail } from './payments.actions';
@@ -36,7 +36,7 @@ describe('PaymentsEffects', () => {
 
   describe('loadPayments', () => {
     it('should return an PaymentsLoadSuccess action, with payments, on success', () => {
-      const payments: PaymentAccount[] = generateMockPaymentAccounts();
+      const payments: BankAccount[] = generateMockPaymentAccounts();
       const action = PaymentsLoad();
       const outcome = PaymentsLoadSuccess({ payments });
 

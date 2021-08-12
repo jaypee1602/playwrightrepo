@@ -16,7 +16,6 @@ import {
   Account,
   Partner,
   InformationUnit,
-  PaymentAccount,
   PartnerType,
   CashBook,
   CostCenter,
@@ -28,6 +27,7 @@ import {
   JournalEntrySourceType,
   InfoUnitStatus,
   JournalEntry,
+  BankAccount,
 } from '@app/core/models';
 import hash from 'hash-it';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
@@ -88,7 +88,7 @@ export class InfoUnitFormComponent implements OnInit {
 
   isPartnerNameExist = false;
 
-  paymentMethod: PaymentAccount | CashBook;
+  paymentMethod: BankAccount | CashBook;
 
   totalAmount: number | null;
 
@@ -109,8 +109,6 @@ export class InfoUnitFormComponent implements OnInit {
   isPaid = false;
 
   isFilledFromOCR = false;
-
-  isBookingIds = false;
 
   isInScheduledPaymentMode = false;
 
@@ -157,7 +155,6 @@ export class InfoUnitFormComponent implements OnInit {
       this.updateForm(this._infoUnit);
       this.setPanelsStateAccordingInfoUnitStatus();
       this.totalAmount = null;
-      this.isBookingIds = !!this._infoUnit.accounting.bookingIds.length;
       this.isPaid = this._infoUnit.paid;
       this.isJournalEntries = false;
       this.handleProcessingUsers(this.users, this._infoUnit);
@@ -335,12 +332,13 @@ export class InfoUnitFormComponent implements OnInit {
     this.partnerSelect?.reset();
     this.selectedPartner = null;
     if (partnerId && partnerId === this.selectedPartnerId) {
-      this.selectedPartner = this.partnerService.getPartnerByID(partnerId);
+      this.selectedPartner = { ...this.partnerService.getPartnerByID(partnerId) };
     }
     this.selectedPartnerId = partnerId;
     this.setPartnerPanelState(this.selectedCategoryName);
 
     this.formGroup200.patchValue(infoUnit);
+    this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(infoUnit.refObjectId);
   }
 
   updateFormOnMultipleSelection(infoUnits: InformationUnit[]) {
@@ -389,7 +387,7 @@ export class InfoUnitFormComponent implements OnInit {
     const { status, id } = this._infoUnit;
     const scheduledPayments = this.scheduledPaymentsForUpdate || this._infoUnit.scheduledPayments;
 
-    if (status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
+    if (status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER && !this.isImportantDocument) {
       const { invoiceNumber, notes, contract, accounting: acc } = this.detailsRegistrationDates?.value;
       const {
         currency,
@@ -648,6 +646,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   hideInfoUnit() {
+    this.infoUnitWasShared.emit();
     this.infoUnitService.save({
       ...this._infoUnit,
       ...this.getFormValues(),
@@ -750,7 +749,7 @@ export class InfoUnitFormComponent implements OnInit {
     );
   }
 
-  selectPaymentMethod(method: PaymentAccount | CashBook) {
+  selectPaymentMethod(method: BankAccount | CashBook) {
     this.paymentMethod = method;
     this.setPaymentMethod(this.paymentMethod);
   }
@@ -794,20 +793,6 @@ export class InfoUnitFormComponent implements OnInit {
     if (this.detailsRegistrationProceedBtn) {
       this.detailsRegistrationProceedBtn.focus();
     }
-  }
-
-  // TODO: make sure that all the checks that performed still needed and possibly split to separate method for form200
-  checkValidation(form) {
-    if (this.isBookingIds) {
-      if (form.controls.partnerId) {
-        return !(this.isJournalEntries && (this.selectedPartnerId || this.partnerFieldsContainer.isValid));
-      }
-      return !(this.isJournalEntries && form.valid);
-    }
-    if (form.controls.partnerId) {
-      return !(this.selectedPartnerId || this.partnerFieldsContainer.isValid);
-    }
-    return form.invalid;
   }
 
   isDebtor(category) {

@@ -213,7 +213,10 @@ export class BookingsReviewComponent implements OnInit {
   private mapForReview(journalEntries) {
     // filtered by id because we have objects for grouping (GroupBy interface)
     const createdJournalEntries = journalEntries.filter(
-      (item) => item.id && item.status === JournalEntryStatus.CREATED,
+      (item) =>
+        item.id &&
+        item.status === JournalEntryStatus.CREATED &&
+        item.sourceType !== JournalEntrySourceType.IMPORT,
     );
     return createdJournalEntries.map((item) => ({
       id: item.id,

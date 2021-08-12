@@ -1,11 +1,11 @@
-import { generateMockPaymentAccounts, PaymentAccount } from '@app/core/models';
+import { BankAccount, generateMockPaymentAccounts } from '@app/core/models';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { PaymentsReducer, initialState } from './payments.reducer';
 import { PaymentsActions } from './payments.actions';
 
 describe('Transactions Reducer', () => {
-  const payments: PaymentAccount[] = generateMockPaymentAccounts();
+  const payments: BankAccount[] = generateMockPaymentAccounts();
   const error = new HttpErrorResponse({ error: { message: 'some error' } });
 
   describe('unknown action', () => {

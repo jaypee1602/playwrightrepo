@@ -1,6 +1,6 @@
 import { createAction, props } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
-import { InformationUnit } from '../../models';
+import { InformationUnit } from '@app/core/models';
 
 export const loadInfoUnits = createAction('[InformationUnits API] Load InfoUnits');
 

@@ -1,6 +1,6 @@
 import { TranslateModule } from '@ngx-translate/core';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { SharedTestModule } from '../../../shared/shared.module';
+import { SharedTestModule } from '@app/shared/shared.module';
 import { PaymentSchedulerFormComponent } from './payment-scheduler-form.component';
 
 import { PaymentSchedulerFormModule } from './payment-scheduler-form.module';

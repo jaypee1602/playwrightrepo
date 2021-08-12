@@ -49,6 +49,8 @@ export const createPayment = createAction(
   props<{ finApiBankAccountId: number; payments: CreatePaymentData[] }>(),
 );
 
+export const createPaymentSuccess = createAction('[Payments API] Create Payment Succss');
+
 export const createPaymentFail = createAction(
   '[Payments API] Create Payment Fail',
   props<{ error: HttpErrorResponse }>(),

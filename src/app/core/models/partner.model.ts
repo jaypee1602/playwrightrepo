@@ -1,28 +1,9 @@
-export interface Partner {
-  id?: number;
-  type?: PartnerType;
-  name?: string;
-  company?: string;
-  email?: string;
-  phone1?: string;
-  phone2?: string;
-  city?: string;
-  street?: string;
-  zip?: string;
-  taxNo?: string;
-  vatId?: string;
-  vatId2?: string;
-  taxId?: string;
-  notes?: string;
-  bookingAccountId?: number;
-  bankConnections?: BankConnection[];
-}
+import { components } from './openapi';
 
-interface BankConnection {
-  id: number;
-  iban: string;
-  preferred: boolean;
-  aliasName: string;
+type PartnerDTO = components['schemas']['PartnerDTO'];
+
+export interface Partner extends PartnerDTO {
+  type: PartnerType.creditor | PartnerType.debtor;
 }
 
 export enum PartnerType {
@@ -31,43 +12,34 @@ export enum PartnerType {
   partner = 'PARTNER',
 }
 
-export function generateMockPartners() {
+export function generateMockPartners(): Partner[] {
   return [
     {
-      uuid: '84864ea0-8782-4040-b491-e2c0a082c07f',
-      created: '2020-02-20T10:39:22Z',
-      updated: null,
       name: 'Jürgen',
-      companyName: null,
+      company: 'company name',
       vatId: null,
-      taxId: null,
       bankConnections: [],
       id: 10003,
+      type: PartnerType.debtor,
     },
     {
-      uuid: '84864ea0-8782-4040-b491-e2c0a082c07b',
-      created: '2020-03-20T10:39:22Z',
-      updated: null,
       name: 'Jack',
-      companyName: null,
+      company: 'company name',
       vatId: null,
-      taxId: null,
       bankConnections: [],
       id: 10004,
+      type: PartnerType.creditor,
     },
   ];
 }
 
-export function generateMockPartner() {
+export function generateMockPartner(): Partner {
   return {
-    uuid: '84864ea0-8782-4040-b491-e2c0a082c07f',
-    created: '2020-02-20T10:39:22Z',
-    updated: null,
     name: 'Jürgen',
-    companyName: null,
+    company: 'company name',
     vatId: null,
-    taxId: null,
     bankConnections: [],
     id: 10003,
+    type: PartnerType.creditor,
   };
 }

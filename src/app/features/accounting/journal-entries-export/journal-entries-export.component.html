@@ -1,70 +1,75 @@
 
 <div class="full-height col-flex">
   <div class="column-head">
-  <h4 translate>views.exportJournalEntry.title</h4>
-</div>
-<div class="column-body has-table">
-  <div class="row">
-    <div class="col-sm-4">
-      <do-ref-object-select-container
-        [autoSelectLastUsed]="true"
-        [isEmptyValue]="false"
-        (selectRefObject)="handleSelectRefObject($event)">
-      </do-ref-object-select-container>
-    </div>
-  </div>
-
-  <ng-container *ngIf="exportReportsArray">
-    <div class="column-head">
-      <h5 translate>Export review</h5>
-    </div>
-    <do-journal-entries-export-review-grid
-      [exportReports]="exportReportsArray"
-      [viewMode]="viewMode"
-      [yearMonth]="yearMonth">
-    </do-journal-entries-export-review-grid>
-  </ng-container>
-
-  <ng-container *ngIf="currentJournalEntries && currentJournalEntries.length">
-    <div *ngIf="viewMode === 'available'; else exportedJE"  class="column-head export">
-      <h5 translate>views.exportJournalEntry.readyForExport</h5>
-      <span matTooltip="{{canExport ? ('views.exportJournalEntry.exportButtonTooltipText' | translate) : null}}">
-        <button
-          mat-raised-button
-          color="primary"
-          [disabled]="canExport || !yearMonth || !selectedRefObjectId"
-          (click)="export()">
-        <span translate>views.exportJournalEntry.exportButtonLabel</span>
-      </button>
-      </span>
-    </div>
-    <ng-template #exportedJE>
-      <div class="column-head export">
-        <h5 translate>views.exportJournalEntry.exportedJournalEntries</h5>
-      </div>
-    </ng-template>
-    <do-journal-entries-grid
-      [hideControls]=true
-      [journalEntries]="currentJournalEntries"
-      [isLoading]="false">
-    </do-journal-entries-grid>
-  </ng-container>
-
-  <ng-container *ngIf="filteredContainers && filteredContainers.length">
-    <div class="column-head">
-      <h5 translate>views.exportJournalEntry.exportedContainers</h5>
-    </div>
-    <do-journal-entries-export-containers-grid
+    <h4 translate>views.exportJournalEntry.title</h4>
+    <do-year-slider
       *ngIf="selectedRefObjectId"
-      class="table-component"
-      (download)="handleDownload($event)"
-      [journalEntries]="journalEntries"
-      [accounts]="accounts"
-      [exportContainers]="filteredContainers">
-    </do-journal-entries-export-containers-grid>
-  </ng-container>
+      [activeYear]="activeYear"
+      (changeYear)="onChangeYear($event)"
+      [isNextBtnDisabled]="currentYear === activeYear">
+    </do-year-slider>
+  </div>
+  <div class="column-body has-table">
+    <div class="row">
+      <div class="col-sm-4">
+        <do-ref-object-select-container
+          [autoSelectLastUsed]="true"
+          [isEmptyValue]="false"
+          (selectRefObject)="handleSelectRefObject($event)">
+        </do-ref-object-select-container>
+      </div>
+    </div>
 
-</div>
+    <ng-container *ngIf="exportReportsArray">
+      <div class="column-head">
+        <h5 translate>Export review</h5>
+      </div>
+      <do-journal-entries-export-review-grid
+        [exportReports]="exportReportsArray"
+        [viewMode]="viewMode"
+        [yearMonth]="yearMonth">
+      </do-journal-entries-export-review-grid>
+    </ng-container>
+
+    <ng-container *ngIf="currentJournalEntries && currentJournalEntries.length">
+      <div *ngIf="viewMode === 'available'; else exportedJE" class="column-head export">
+        <h5 translate>views.exportJournalEntry.readyForExport</h5>
+        <span matTooltip="{{canExport ? ('views.exportJournalEntry.exportButtonTooltipText' | translate) : null}}">
+          <button
+            mat-raised-button
+            color="primary"
+            [disabled]="canExport || !yearMonth || !selectedRefObjectId"
+            (click)="export()">
+          <span translate>views.exportJournalEntry.exportButtonLabel</span>
+        </button>
+        </span>
+      </div>
+      <ng-template #exportedJE>
+        <div class="column-head export">
+          <h5 translate>views.exportJournalEntry.exportedJournalEntries</h5>
+        </div>
+      </ng-template>
+      <do-journal-entries-grid
+        [hideControls]=true
+        [journalEntries]="currentJournalEntries"
+        [isLoading]="false">
+      </do-journal-entries-grid>
+    </ng-container>
+
+    <ng-container *ngIf="filteredContainers && filteredContainers.length">
+      <div class="column-head">
+        <h5 translate>views.exportJournalEntry.exportedContainers</h5>
+      </div>
+      <do-journal-entries-export-containers-grid
+        *ngIf="selectedRefObjectId"
+        class="table-component"
+        (download)="handleDownload($event)"
+        [journalEntries]="journalEntries"
+        [accounts]="accounts"
+        [exportContainers]="filteredContainers">
+      </do-journal-entries-export-containers-grid>
+    </ng-container>
+  </div>
 </div>
 
 

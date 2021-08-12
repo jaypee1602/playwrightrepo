@@ -1,13 +1,8 @@
-export interface Position {
-  id?: number;
-  uuid?: string;
-  created?: string;
-  updated?: string;
-  credit?: boolean;
-  bookingAccountId?: number;
-  amount: number;
-  bookingNote1?: string;
-  bookingNote2?: string;
+import { components } from './openapi';
+
+type JournalEntryPositionDTO = components['schemas']['JournalEntryPositionDTO'];
+
+export interface Position extends JournalEntryPositionDTO {
   value?: number;
   shouldApplyTaxQuota?: boolean;
 }

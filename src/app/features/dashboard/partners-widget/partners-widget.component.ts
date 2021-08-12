@@ -26,20 +26,20 @@ export class PartnersWidgetComponent {
         .select(getCreditorsTotalAmount)
         .pipe(untilDestroyed(this))
         .subscribe((creditorAccounts) => {
-          this.totalAmountAccounts = creditorAccounts;
+          this.totalAmountAccounts = creditorAccounts.filter((item) => item.amountCalculations?.length);
         });
     } else {
       this.store
         .select(getDebtorsTotalAmount)
         .pipe(untilDestroyed(this))
         .subscribe((debtorAccounts) => {
-          this.totalAmountAccounts = debtorAccounts;
+          this.totalAmountAccounts = debtorAccounts.filter((item) => item.amountCalculations?.length);
         });
     }
     this.title =
       type === PartnerType.creditor
         ? this.translateService.instant('views.dashBoard.creditors')
-        : 'Debitoren';
+        : this.translateService.instant('views.dashBoard.debtors');
   }
 
   constructor(private store: Store<State>, private translateService: TranslateService) {}

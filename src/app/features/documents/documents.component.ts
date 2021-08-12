@@ -16,10 +16,9 @@ import {
 } from '@app/core/entities';
 import { DocumentDialogComponent } from '@app/components/document-dialog/document-dialog.component';
 import { SummaryDialogComponent } from '@app/features/documents/summary-dialog/summary-dialog.component';
-import { InfoUnitService, PartnerService } from '@app/core/services';
+import { InfoUnitService, PartnerService, RefObjectService, JournalEntryService } from '@app/core/services';
 import { ALL_CATEGORIES_NAME, Category, InformationUnit } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { JournalEntryService } from '../../core/services/journal-entry.service';
 
 declare interface CategoryAugmented extends Category {
   count?: string;
@@ -51,6 +50,7 @@ export class DocumentsComponent {
     private partnerService: PartnerService,
     private journalEntryService: JournalEntryService,
     private translateService: TranslateService,
+    private refObjectService: RefObjectService,
     private route: ActivatedRoute,
     private router: Router,
   ) {
@@ -163,6 +163,7 @@ export class DocumentsComponent {
           refObjectId && accounting.bookingIds.length
             ? this.journalEntryService.getJournalEntriesByInfoUnitId(id)
             : null,
+        isRefObjectTypePerson: this.refObjectService.isRefObjectTypePerson(infoUnit.refObjectId),
       },
     });
   }

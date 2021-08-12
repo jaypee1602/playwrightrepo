@@ -21,7 +21,6 @@ export const environment = {
       usersApi: `${getApiUrl()}/users`,
       userRightsApi: `${getApiUrl()}/userRights`,
       informationUnitsApi: `${getApiUrl()}/informationUnits`,
-      journalEntryExportContainers: `${getApiUrl()}/journalEntryExportContainers`,
       filesApi: `${getApiUrl()}/files`,
       refObjectsApi: `${getApiUrl()}/referenceObjects`,
       banksApi: `${getApiUrl()}/banks`,
@@ -32,8 +31,6 @@ export const environment = {
       cashBooksApi: `${getApiUrl()}/cashBooks`,
       widgetsApi: `${getApiUrl()}/settings/dashboard/widgets`,
       paymentsApi: `${getApiUrl()}/payments`,
-      importMappingsApi: `${getApiUrl()}/importMappings`,
-      journalEntryImportContainersApi: `${getApiUrl()}/journalEntryImportContainers`,
     };
   },
   keycloak: {

@@ -1,31 +1,15 @@
-import { PaymentAccountType } from '@app/core/models/paymentAccount.model';
+import { components } from './openapi';
 
-export interface FileData {
-  id: number;
-  workspaceId: number;
-  fileName: string;
-  contentType: string;
-  originalFileName: string;
-  informationUnitId: number;
-  createdByUserId: number;
-  source: string;
-}
+export type FileData = components['schemas']['S3FileDTO'];
+
+export type InformationUnitCreateDTO = components['schemas']['InformationUnitCreateDTO'];
 
 export interface UploadFileData {
-  category: string;
-  subCategory: string;
-  refObjectId: number;
+  infoUnitCreateDTO?: InformationUnitCreateDTO;
   file?: File;
-  files?: File[];
 }
 
 export interface AfterUploadData {
-  updateData?: {
-    paid: boolean;
-    paymentAccountId: number;
-    paymentAccountType: PaymentAccountType;
-    infoUnitIds: number[];
-  };
   success?: boolean;
   error?: Error;
 }

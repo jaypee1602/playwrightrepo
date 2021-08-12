@@ -2,13 +2,12 @@ import { takeWhile } from 'rxjs/operators';
 import Debounce from 'debounce-decorator';
 import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { JournalEntry, Account, CostCenter, NodeTypeIds } from '@app/core/models';
+import { JournalEntry, Account, CostCenter, NodeTypeIds, JournalEntrySourceType } from '@app/core/models';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { CURRENCY_LIST, DATE_FORMATS } from '@app/constants';
 import { FormService, UtilsService, AccountService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { JournalEntrySourceType } from '../../../core/models/journalEntry.model';
 
 @UntilDestroy()
 @Component({
@@ -118,10 +117,7 @@ export class ManualBookingFormComponent implements OnInit {
     this.bookingFormGroup
       .get('taxBookingAccountId')
       .valueChanges.pipe(untilDestroyed(this))
-      .subscribe((value) => {
-        this.checkUstAmountState(value);
-        this.makeCurrentJournalEntry();
-      });
+      .subscribe(() => this.makeCurrentJournalEntry());
   }
 
   private createInitialForm() {
@@ -195,10 +191,6 @@ export class ManualBookingFormComponent implements OnInit {
 
   changeNetto(netto) {
     this.formService.changeBookingNetto(netto, this.bookingFormGroup);
-  }
-
-  checkUstAmountState(taxBookingAccountId) {
-    this.formService.checkBookingUstAmountState(taxBookingAccountId, this.bookingFormGroup);
   }
 
   handleJournalEntryChange(journalEntry: JournalEntry) {

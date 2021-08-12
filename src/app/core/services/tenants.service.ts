@@ -3,6 +3,8 @@ import jwt_decode from 'jwt-decode';
 import { BehaviorSubject } from 'rxjs';
 import { StoreService } from '@app/core/services/store.service';
 import { TokenDecoded } from '@app/core/models';
+import { Router } from '@angular/router';
+import { routesList } from '@app/constants';
 
 @Injectable({
   providedIn: 'root',
@@ -12,7 +14,7 @@ export class TenantsService {
 
   hasTenant$ = new BehaviorSubject(false);
 
-  constructor(private storeService: StoreService) {}
+  constructor(private storeService: StoreService, private router: Router) {}
 
   setTenantData(token): Promise<void> {
     if (!token) {
@@ -59,6 +61,13 @@ export class TenantsService {
     if (reload) {
       location.reload();
     }
+  }
+
+  setTenantAndNavigate(tenant: string) {
+    this.storeService.persist('tenant', tenant);
+    this.router.navigate([routesList.dashboard]).then(() => {
+      location.reload();
+    });
   }
 
   getTenant() {
