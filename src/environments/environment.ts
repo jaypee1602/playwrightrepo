@@ -7,7 +7,7 @@ const baseUrl = '${BACKEND_BASE_URL}' || 'http://18.196.100.136:2368';
 const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 
 const getApiUrl = () => {
-  return env.API_URL || baseUrl + '/' + apiVersion; // eslint-disable-line
+  return env.API_URL || baseUrl + '/' + apiVersion;
 };
 
 export const environment = {

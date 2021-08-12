@@ -35,7 +35,7 @@ export class WidgetNotificationComponent {
     });
   }
 
-  dismissWithAction() {
+  dismissWithAction(): void {
     this.snackBarRef.dismissWithAction();
     this.timerSubscription.unsubscribe();
   }

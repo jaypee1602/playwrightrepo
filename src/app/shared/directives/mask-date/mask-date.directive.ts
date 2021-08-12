@@ -18,18 +18,18 @@ export class MaskDateDirective implements OnInit, OnDestroy {
 
   constructor(private element: ElementRef) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.setMask();
   }
 
-  setMask() {
+  setMask(): void {
     this.maskedInputController = textMask.maskInput({
       inputElement: this.element.nativeElement,
       mask: this.mask,
     });
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.maskedInputController.destroy();
   }
 }

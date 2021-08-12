@@ -47,7 +47,7 @@ export class UsersRolesComponent {
       });
   }
 
-  onSaveUserRoles() {
+  onSaveUserRoles(): void {
     const userRights = { userId: this.selectedUserId, roles: this.currentUserRoles };
     this.store.dispatch(UsersActions.UpdateUserRights({ userRights }));
   }

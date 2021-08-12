@@ -59,11 +59,11 @@ export class UsersComponent {
     });
   }
 
-  onSelectUserForEdit(user) {
+  onSelectUserForEdit(user: User): void {
     this.selectedUser = user;
   }
 
-  onDeleteUser(user: User) {
+  onDeleteUser(user: User): void {
     const { id, processingInformationUnitIds } = user;
     if (processingInformationUnitIds && processingInformationUnitIds.length) {
       this.confirmDialogService
@@ -80,20 +80,20 @@ export class UsersComponent {
     }
   }
 
-  deleteUser(result: boolean, id: number) {
+  deleteUser(result: boolean, id: number): void {
     if (result) {
       this.userService.delete(id);
       this.checkDeletedUser(id);
     }
   }
 
-  checkDeletedUser(id) {
+  checkDeletedUser(id: number): void {
     if (this.selectedUser && this.selectedUser.id === id) {
       this.selectedUser = null;
     }
   }
 
-  onUpsertUser(data: { user: Partial<User>; cloneRightsFromUserId: number }) {
+  onUpsertUser(data: { user: Partial<User>; cloneRightsFromUserId: number }): void {
     const { user, cloneRightsFromUserId } = data;
     if (cloneRightsFromUserId) {
       this.userService.createUserWithRightsCloning(user, cloneRightsFromUserId);
@@ -102,12 +102,12 @@ export class UsersComponent {
     }
   }
 
-  onResetForm() {
+  onResetForm(): void {
     this.selectedUser = null;
     this.paramSelectedUserId = null;
   }
 
-  applyFilter(filterValue) {
+  applyFilter(filterValue: string): void {
     this.filterUsersValue = filterValue.trim().toLowerCase();
   }
 }

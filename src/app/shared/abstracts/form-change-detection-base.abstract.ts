@@ -99,7 +99,7 @@ export abstract class FormChangeDetectorBase<T> {
   // It's a best place to fire onChange event if needed
   protected afterChanges(value): void {}
 
-  patchValue(value: object) {
+  patchValue(value) {
     this.formGroup.patchValue(value);
     this.storeFormHash();
   }

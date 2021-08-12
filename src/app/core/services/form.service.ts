@@ -226,7 +226,7 @@ export class FormService {
     });
   }
 
-  removeEmptyFieldsFromObject(target: Object) {
+  removeEmptyFieldsFromObject(target) {
     return this.utils.removeEmptyFieldsFromObject(target);
   }
 
@@ -256,7 +256,7 @@ export class FormService {
     return hash(localVal);
   }
 
-  getCurrentTaxQuoteByPreliminaryObject(refObjectId: number, preliminaryVatReturnDate: Object) {
+  getCurrentTaxQuoteByPreliminaryObject(refObjectId: number, preliminaryVatReturnDate) {
     return this.getCurrentTaxQuote(refObjectId, this.getPreliminaryVatReturnDate(preliminaryVatReturnDate));
   }
 

@@ -9,12 +9,12 @@ export class LanguageService {
 
   constructor(private translate: TranslateService) {}
 
-  checkCurrentLocale() {
+  checkCurrentLocale(): void {
     this.translate.setDefaultLang(this.defaultLanguage);
     this.translate.use(this.defaultLanguage);
   }
 
-  getMonthByNumber(month: number) {
+  getMonthByNumber(month: number): string {
     return this.translate.instant(`months.${month}`);
   }
 }

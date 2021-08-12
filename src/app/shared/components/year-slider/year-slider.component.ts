@@ -15,7 +15,7 @@ export class YearSliderComponent {
 
   @Output() changeYear = new EventEmitter<number>();
 
-  onChangeYear(diff: number) {
+  onChangeYear(diff: number): void {
     this.activeYear += diff;
     this.changeYear.emit(this.activeYear);
   }

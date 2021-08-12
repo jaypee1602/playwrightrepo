@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { User } from '@app/core/models';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { combineLatest } from 'rxjs';
 import { startWith, switchMap } from 'rxjs/operators';
 import { getUserEmailExists } from '@app/core/entities';
@@ -51,11 +51,11 @@ export class UpsertUserComponent {
       });
   }
 
-  get email() {
+  get email(): AbstractControl {
     return this.formGroup.get('email');
   }
 
-  onUpsertUser() {
+  onUpsertUser(): void {
     const value = {
       user: this.formGroup.value,
       cloneRightsFromUserId: this.selectedUserId,
@@ -64,11 +64,11 @@ export class UpsertUserComponent {
     this.onResetForm();
   }
 
-  selectUser(userId) {
+  selectUser(userId: number): void {
     this.selectedUserId = userId;
   }
 
-  onResetForm() {
+  onResetForm(): void {
     this.formGroup.reset();
     this.resetForm.emit();
     this.selectedUserId = null;

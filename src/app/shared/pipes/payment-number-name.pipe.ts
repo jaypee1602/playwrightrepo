@@ -32,7 +32,7 @@ export class PaymentAccountNamePipe implements PipeTransform {
     return null;
   }
 
-  handleAccount(paymentAccountObj, accounts) {
+  handleAccount(paymentAccountObj: PaymentAccountObj, accounts): string | null {
     const account = accounts && accounts.find((item) => item.id === paymentAccountObj.id);
     return account ? account.aliasName || account.name : null;
   }

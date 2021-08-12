@@ -17,7 +17,7 @@ export class UtilsService {
    * Remove from an object copy all fields with value `null`, `undefined` & etc.
    * @@param source - object to copy without the empty fields
    */
-  removeEmptyFieldsFromObject(source: object): object {
+  removeEmptyFieldsFromObject(source) {
     if (!source) {
       return null;
     }

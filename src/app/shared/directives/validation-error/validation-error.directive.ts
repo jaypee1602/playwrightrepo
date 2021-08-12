@@ -13,12 +13,11 @@ export class ValidationErrorDirective implements AfterViewInit {
 
   constructor(private el: ElementRef<HTMLElement>, private translate: TranslateService) {}
 
-  @HostListener('click')
-  onClick() {
+  @HostListener('click') onClick(): void {
     this.checkValidStatus();
   }
 
-  ngAfterViewInit() {
+  ngAfterViewInit(): void {
     this.checkValidStatus();
     this.doValidationError.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.checkValidStatus();
@@ -26,7 +25,7 @@ export class ValidationErrorDirective implements AfterViewInit {
     });
   }
 
-  checkValidStatus() {
+  checkValidStatus(): void {
     if (this.doValidationError.invalid) {
       const errorKey = Object.keys(this.doValidationError.errors)[0];
       this.setErrorTranslation(errorKey, this.doValidationError.errors[errorKey]);
@@ -35,7 +34,7 @@ export class ValidationErrorDirective implements AfterViewInit {
     }
   }
 
-  setErrorTranslation(key: string, params) {
+  setErrorTranslation(key: string, params): void {
     this.translate
       .get(`validations.${key}`, this.getValidationParams(key, params))
       .pipe(untilDestroyed(this))

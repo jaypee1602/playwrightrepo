@@ -94,7 +94,7 @@ export class RefObjectsComponent implements OnInit {
       });
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.refObjectService.load();
     this.formGroup.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       if (this.formGroup.dirty) {
@@ -103,11 +103,11 @@ export class RefObjectsComponent implements OnInit {
     });
   }
 
-  get refObjectsFormArray() {
+  get refObjectsFormArray(): FormArray {
     return this.formGroup.get('refObjects') as FormArray;
   }
 
-  getRefObjectFormGroup(index): FormGroup {
+  getRefObjectFormGroup(index: number): FormGroup {
     return this.refObjectsFormArray.controls[index] as FormGroup;
   }
 
@@ -151,7 +151,7 @@ export class RefObjectsComponent implements OnInit {
     });
   }
 
-  get refObjectFormItem() {
+  get refObjectFormItem(): FormGroup {
     return this.fb.group({
       id: [null],
       nodeType: [null, Validators.required],
