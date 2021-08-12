@@ -66,6 +66,21 @@ export interface paths {
     get: operations["getUserSettingsV1"];
     post: operations["createWidgetOrderingV1"];
   };
+  "/api/v1/referenceObjects/{refObjectId}/journalEntryImportContainers": {
+    get: operations["getJournalEntryImportContainersV1"];
+    post: operations["createJournalEntryImportContainerV1"];
+  };
+  "/api/v1/referenceObjects/{refObjectId}/journalEntryImportContainers/prepare": {
+    post: operations["prepareImportDataV1"];
+  };
+  "/api/v1/referenceObjects/{refObjectId}/journalEntryExportContainers": {
+    get: operations["getJournalEntryExportContainersV1"];
+    post: operations["createJournalEntryExportContainerV1"];
+  };
+  "/api/v1/referenceObjects/{refObjectId}/importMappings": {
+    get: operations["getImportMappingsForRefObjectV1"];
+    post: operations["createImportMappingV1"];
+  };
   "/api/v1/referenceObjects/{refObjectId}/costCenters": {
     get: operations["getCostCenters"];
     post: operations["createCostCenter"];
@@ -82,17 +97,6 @@ export interface paths {
     get: operations["getAllMatchings"];
     post: operations["createMatching"];
   };
-  "/api/v1/journalEntryImportContainers": {
-    get: operations["getJournalEntryImportContainersForRefObjectV1"];
-    post: operations["createJournalEntryImportContainerV1"];
-  };
-  "/api/v1/journalEntryImportContainers/prepare": {
-    post: operations["prepareImportDataV1"];
-  };
-  "/api/v1/journalEntryExportContainers": {
-    get: operations["getJournalEntryExportContainersV1"];
-    post: operations["createJournalEntryExportContainerV1"];
-  };
   "/api/v1/journalEntries": {
     get: operations["getJournalEntriesV1"];
     post: operations["createJournalEntryV1"];
@@ -104,10 +108,6 @@ export interface paths {
   "/api/v1/informationUnits/{informationUnitId}/comments": {
     get: operations["getAllInformationUnitCommentsV1"];
     post: operations["createInformationUnitCommentV1"];
-  };
-  "/api/v1/importMappings": {
-    get: operations["getImportMappingsForRefObject"];
-    post: operations["createImportMapping"];
   };
   "/api/v1/files": {
     get: operations["getFilesV1"];
@@ -127,6 +127,20 @@ export interface paths {
   "/api/v1/users/me": {
     get: operations["getCurrentUserV1"];
   };
+  "/api/v1/referenceObjects/{refObjectId}/journalEntryImportContainers/{importContainerId}": {
+    get: operations["getJournalEntryImportContainerV1"];
+    delete: operations["deleteJournalEntryImportContainerV1"];
+  };
+  "/api/v1/referenceObjects/{refObjectId}/journalEntryImportContainers/download/{importContainerId}": {
+    get: operations["downloadJournalEntryImportContainerV1"];
+  };
+  "/api/v1/referenceObjects/{refObjectId}/journalEntryExportContainers/download/{exportContainerId}": {
+    get: operations["downloadJournalEntryExportContainerV1"];
+  };
+  "/api/v1/referenceObjects/{refObjectId}/importMappings/{importMappingId}": {
+    get: operations["getImportMappingV1"];
+    delete: operations["deleteImportMappingV1"];
+  };
   "/api/v1/referenceObjects/{refObjectId}/accounts": {
     get: operations["getRefObjectBookingAccountsV1"];
   };
@@ -145,16 +159,6 @@ export interface paths {
   "/api/v1/matchings/{matchingId}": {
     get: operations["getMatching"];
   };
-  "/api/v1/journalEntryImportContainers/{importContainerId}": {
-    get: operations["getJournalEntryImportContainerV1"];
-    delete: operations["deleteJournalEntryImportContainer"];
-  };
-  "/api/v1/journalEntryImportContainers/download/{importContainerId}": {
-    get: operations["downloadJournalEntryImportContainerV1"];
-  };
-  "/api/v1/journalEntryExportContainers/download/{exportContainerId}": {
-    get: operations["downloadJournalEntryExportContainerV1"];
-  };
   "/api/v1/informationUnits/{informationUnitId}/comments/{commentId}": {
     get: operations["getInformationUnitCommentV1"];
     delete: operations["deleteInformationUnitCommentV1"];
@@ -170,10 +174,6 @@ export interface paths {
   };
   "/api/v1/informationUnits/categories": {
     get: operations["getInformationUnitCategoriesV1"];
-  };
-  "/api/v1/importMappings/{importMappingId}": {
-    get: operations["getImportMapping"];
-    delete: operations["deleteImportMapping"];
   };
   "/api/v1/files/{id}": {
     get: operations["getFileV1"];
@@ -214,14 +214,14 @@ export interface components {
     Workspace: {
       name: string;
     };
-    /** A response containing a workspace */
-    WorkspaceResponse: {
-      workspace?: components["schemas"]["Workspace"];
-    };
     /** A response containing a message and possibly a list of errors */
     MessageResponse: {
       message?: string;
       errors?: string[];
+    };
+    /** A response containing a workspace */
+    WorkspaceResponse: {
+      workspace?: components["schemas"]["Workspace"];
     };
     PaymentAccountRightsDTO: {
       paymentAccountId?: number;
@@ -582,7 +582,6 @@ export interface components {
     };
     S3FileDTO: {
       id?: number;
-      workspaceId?: number;
       fileName?: string;
       contentType?: string;
       originalFileName?: string;
@@ -668,6 +667,66 @@ export interface components {
     UserResponse: {
       user?: components["schemas"]["UserDTO"];
     };
+    JournalEntryImportContainerCreateDTO: {
+      s3FileId?: number;
+      importMappingId?: number;
+    };
+    JournalEntryImportContainerDTO: {
+      id?: number;
+      uuid?: string;
+      created?: string;
+      updated?: string;
+      s3File?: components["schemas"]["S3FileDTO"];
+      name?: string;
+      refObjectId?: number;
+      importMappingId?: number;
+      journalEntries?: components["schemas"]["JournalEntryDTO"][];
+    };
+    JournalEntryImportContainerResponse: {
+      importContainer?: components["schemas"]["JournalEntryImportContainerDTO"];
+    };
+    ImportDataDTO: {
+      externalAccountNumbers?: number[];
+      externalCostCenters1?: string[];
+      externalCostCenters2?: string[];
+      importFilename?: string;
+      s3FileId?: number;
+    };
+    ImportDataResponse: {
+      importData?: components["schemas"]["ImportDataDTO"];
+    };
+    BookingAccountMappingDTO: {
+      id?: number;
+      uuid?: string;
+      created?: string;
+      updated?: string;
+      externalAccountNumber?: number;
+      externalAccountDescription?: string;
+      bookingAccountId?: number;
+    };
+    CostCenterMappingDTO: {
+      id?: number;
+      uuid?: string;
+      created?: string;
+      updated?: string;
+      externalCostCenterName?: string;
+      externalCostCenterDescription?: string;
+      costCenterId?: number;
+      costCenter1?: boolean;
+    };
+    ImportMappingDTO: {
+      id?: number;
+      uuid?: string;
+      created?: string;
+      updated?: string;
+      name?: string;
+      refObjectId?: number;
+      accountMappings?: components["schemas"]["BookingAccountMappingDTO"][];
+      costCenterMappings?: components["schemas"]["CostCenterMappingDTO"][];
+    };
+    ImportMappingResponse: {
+      importMapping?: components["schemas"]["ImportMappingDTO"];
+    };
     CostCenterCreateDTO: {
       name: string;
       datevReference?: string;
@@ -706,34 +765,14 @@ export interface components {
     MatchingResponse: {
       matching?: components["schemas"]["Matching"];
     };
-    JournalEntryImportContainerCreateDTO: {
-      s3FileId?: number;
+    /** Data to create an information unit */
+    InformationUnitCreateDTO: {
+      category?: string;
+      subCategory?: string;
       refObjectId?: number;
-      importMappingId?: number;
-    };
-    JournalEntryImportContainerDTO: {
-      id?: number;
-      uuid?: string;
-      created?: string;
-      updated?: string;
-      s3File?: components["schemas"]["S3FileDTO"];
-      name?: string;
-      refObjectId?: number;
-      importMappingId?: number;
-      journalEntries?: components["schemas"]["JournalEntryDTO"][];
-    };
-    JournalEntryImportContainerResponse: {
-      importContainer?: components["schemas"]["JournalEntryImportContainerDTO"];
-    };
-    ImportDataDTO: {
-      externalAccountNumbers?: number[];
-      externalCostCenters1?: string[];
-      externalCostCenters2?: string[];
-      importFilename?: string;
-      s3FileId?: number;
-    };
-    ImportDataResponse: {
-      importData?: components["schemas"]["ImportDataDTO"];
+      paymentAccountId?: number;
+      paymentAccountType?: "CASH_BOOK" | "BANK_ACCOUNT";
+      paid?: boolean;
     };
     /** A comment on an information unit when newly created. */
     InformationUnitCommentInDTO: {
@@ -750,38 +789,6 @@ export interface components {
     };
     InformationUnitCommentResponse: {
       comment?: components["schemas"]["InformationUnitCommentDTO"];
-    };
-    BookingAccountMappingDTO: {
-      id?: number;
-      uuid?: string;
-      created?: string;
-      updated?: string;
-      externalAccountNumber?: number;
-      externalAccountDescription?: string;
-      bookingAccountId?: number;
-    };
-    CostCenterMappingDTO: {
-      id?: number;
-      uuid?: string;
-      created?: string;
-      updated?: string;
-      externalCostCenterName?: string;
-      externalCostCenterDescription?: string;
-      costCenterId?: number;
-      costCenter1?: boolean;
-    };
-    ImportMappingDTO: {
-      id?: number;
-      uuid?: string;
-      created?: string;
-      updated?: string;
-      name?: string;
-      refObjectId?: number;
-      accountMappings?: components["schemas"]["BookingAccountMappingDTO"][];
-      costCenterMappings?: components["schemas"]["CostCenterMappingDTO"][];
-    };
-    ImportMappingResponse: {
-      importMapping?: components["schemas"]["ImportMappingDTO"];
     };
     S3FileResponse: {
       file?: components["schemas"]["S3FileDTO"];
@@ -837,6 +844,12 @@ export interface components {
     UsersResponse: {
       users?: components["schemas"]["UserDTO"][];
     };
+    JournalEntryImportContainersResponse: {
+      importContainers?: components["schemas"]["JournalEntryImportContainerDTO"][];
+    };
+    ImportMappingsResponse: {
+      importMappings?: components["schemas"]["ImportMappingDTO"][];
+    };
     NodeTypesDTO: {
       nodeTypes?: string[];
     };
@@ -844,25 +857,19 @@ export interface components {
     MatchingsResponse: {
       matchings?: components["schemas"]["Matching"][];
     };
-    JournalEntryImportContainersResponse: {
-      importContainers?: components["schemas"]["JournalEntryImportContainerDTO"][];
-    };
     InformationUnitCommentsResponse: {
       comments?: components["schemas"]["InformationUnitCommentDTO"][];
-    };
-    ImportMappingsResponse: {
-      importMappings?: components["schemas"]["ImportMappingDTO"][];
     };
     S3FilesResponse: {
       files?: components["schemas"]["S3FileDTO"][];
     };
     Pageable: {
-      offset?: number;
-      sort?: components["schemas"]["Sort"];
       pageNumber?: number;
       pageSize?: number;
+      sort?: components["schemas"]["Sort"];
       paged?: boolean;
       unpaged?: boolean;
+      offset?: number;
     };
     Sort: {
       sorted?: boolean;
@@ -1462,6 +1469,245 @@ export interface operations {
       };
     };
   };
+  getJournalEntryImportContainersV1: {
+    parameters: {
+      path: {
+        refObjectId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["JournalEntryImportContainersResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case the reference object does not exist */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Internal Server Error */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
+  createJournalEntryImportContainerV1: {
+    parameters: {
+      path: {
+        refObjectId: number;
+      };
+    };
+    responses: {
+      /** Created */
+      201: {
+        content: {
+          "application/json": components["schemas"]["JournalEntryImportContainerResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case there is no permission to access the method */
+      403: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case the reference object or import mapping does not exist */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Internal Server Error */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["JournalEntryImportContainerCreateDTO"];
+      };
+    };
+  };
+  prepareImportDataV1: {
+    parameters: {
+      path: {
+        refObjectId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["ImportDataResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Internal Server Error */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": {
+          file: string;
+        };
+      };
+    };
+  };
+  getJournalEntryExportContainersV1: {
+    parameters: {
+      path: {
+        refObjectId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Response"];
+        };
+      };
+    };
+  };
+  createJournalEntryExportContainerV1: {
+    parameters: {
+      path: {
+        refObjectId: number;
+      };
+      query: {
+        yearMonth: string;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Response"];
+        };
+      };
+    };
+  };
+  getImportMappingsForRefObjectV1: {
+    parameters: {
+      path: {
+        refObjectId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["ImportMappingsResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case the reference object does not exist */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Internal Server Error */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
+  createImportMappingV1: {
+    parameters: {
+      path: {
+        refObjectId: number;
+      };
+    };
+    responses: {
+      /** Created */
+      201: {
+        content: {
+          "application/json": components["schemas"]["ImportMappingResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case the reference object does not exist */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Internal Server Error */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["ImportMappingDTO"];
+      };
+    };
+  };
   getCostCenters: {
     parameters: {
       path: {
@@ -1600,150 +1846,6 @@ export interface operations {
       };
     };
   };
-  getJournalEntryImportContainersForRefObjectV1: {
-    parameters: {
-      query: {
-        refObjectId: number;
-      };
-    };
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/json": components["schemas"]["JournalEntryImportContainersResponse"];
-        };
-      };
-      /** the request was not valid */
-      400: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the user is not authorized to access the reference object */
-      401: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** in case the reference object does not exist */
-      404: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** Internal Server Error */
-      500: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-    };
-  };
-  createJournalEntryImportContainerV1: {
-    responses: {
-      /** Created */
-      201: {
-        content: {
-          "application/json": components["schemas"]["JournalEntryImportContainerResponse"];
-        };
-      };
-      /** the request was not valid */
-      400: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the user is not authorized to access the reference object */
-      401: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** in case there is no permission to access the method */
-      403: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** in case the reference object or import mapping does not exist */
-      404: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** Internal Server Error */
-      500: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["JournalEntryImportContainerCreateDTO"];
-      };
-    };
-  };
-  prepareImportDataV1: {
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/json": components["schemas"]["ImportDataResponse"];
-        };
-      };
-      /** the request was not valid */
-      400: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** Internal Server Error */
-      500: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": {
-          file: string;
-        };
-      };
-    };
-  };
-  getJournalEntryExportContainersV1: {
-    parameters: {
-      query: {
-        refObjectId: number;
-      };
-    };
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/json": components["schemas"]["Response"];
-        };
-      };
-    };
-  };
-  createJournalEntryExportContainerV1: {
-    parameters: {
-      query: {
-        refObjectId: number;
-        yearMonth: string;
-      };
-    };
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/json": components["schemas"]["Response"];
-        };
-      };
-    };
-  };
   getJournalEntriesV1: {
     parameters: {
       query: {
@@ -1808,7 +1910,7 @@ export interface operations {
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["InformationUnitDTO"];
+        "application/json": components["schemas"]["InformationUnitCreateDTO"];
       };
     };
   };
@@ -1847,84 +1949,6 @@ export interface operations {
       };
     };
   };
-  getImportMappingsForRefObject: {
-    parameters: {
-      query: {
-        refObjectId: number;
-      };
-    };
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/json": components["schemas"]["ImportMappingsResponse"];
-        };
-      };
-      /** the request was not valid */
-      400: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the user is not authorized to access the reference object */
-      401: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** in case the reference object does not exist */
-      404: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** Internal Server Error */
-      500: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-    };
-  };
-  createImportMapping: {
-    responses: {
-      /** Created */
-      201: {
-        content: {
-          "application/json": components["schemas"]["ImportMappingResponse"];
-        };
-      };
-      /** the request was not valid */
-      400: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the user is not authorized to access the reference object */
-      401: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** in case the reference object does not exist */
-      404: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** Internal Server Error */
-      500: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-    };
-    requestBody: {
-      content: {
-        "application/json": components["schemas"]["ImportMappingDTO"];
-      };
-    };
-  };
   getFilesV1: {
     responses: {
       /** OK */
@@ -1933,23 +1957,49 @@ export interface operations {
           "application/json": components["schemas"]["S3FilesResponse"];
         };
       };
+      /** Internal Server Error */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
     };
   };
   createFileV1: {
     parameters: {
       query: {
         source?: string;
-        category?: string;
-        subCategory?: string;
-        refObjectId?: number;
-        informationUnitId?: number;
       };
     };
     responses: {
-      /** OK */
-      200: {
+      /** Created */
+      201: {
         content: {
           "application/json": components["schemas"]["S3FileResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case the reference object or payment account does not exist */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Internal Server Error */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
         };
       };
     };
@@ -1957,6 +2007,7 @@ export interface operations {
       content: {
         "application/json": {
           file: string;
+          infoUnitCreateDTO?: components["schemas"]["InformationUnitCreateDTO"];
         };
       };
     };
@@ -2078,6 +2129,234 @@ export interface operations {
       };
     };
   };
+  getJournalEntryImportContainerV1: {
+    parameters: {
+      path: {
+        refObjectId: number;
+        importContainerId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["JournalEntryImportContainerResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case the reference object or import mapping does not exist */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Internal Server Error */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
+  deleteJournalEntryImportContainerV1: {
+    parameters: {
+      path: {
+        importContainerId: number;
+        refObjectId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case there is no permission to access the method */
+      403: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case the import mapping or the reference does not exist */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Internal Server Error */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
+  downloadJournalEntryImportContainerV1: {
+    parameters: {
+      path: {
+        importContainerId: number;
+        refObjectId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": string;
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case there is no permission to access the method */
+      403: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case the import mapping or the reference does not exist */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Internal Server Error */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
+  downloadJournalEntryExportContainerV1: {
+    parameters: {
+      path: {
+        exportContainerId: number;
+        refObjectId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/octet-stream;charset=UTF-8": string;
+        };
+      };
+    };
+  };
+  getImportMappingV1: {
+    parameters: {
+      path: {
+        refObjectId: number;
+        importMappingId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["ImportMappingResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case the import mapping or the reference object does not exist */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Internal Server Error */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
+  deleteImportMappingV1: {
+    parameters: {
+      path: {
+        refObjectId: number;
+        importMappingId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case the import mapping or the reference object does not exist */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Internal Server Error */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
   getRefObjectBookingAccountsV1: {
     parameters: {
       path: {
@@ -2184,162 +2463,6 @@ export interface operations {
       };
     };
   };
-  getJournalEntryImportContainerV1: {
-    parameters: {
-      query: {
-        refObjectId: number;
-      };
-      path: {
-        importContainerId: number;
-      };
-    };
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/json": components["schemas"]["JournalEntryImportContainerResponse"];
-        };
-      };
-      /** the request was not valid */
-      400: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the user is not authorized to access the reference object */
-      401: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** in case the reference object or import mapping does not exist */
-      404: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** Internal Server Error */
-      500: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-    };
-  };
-  deleteJournalEntryImportContainer: {
-    parameters: {
-      path: {
-        importContainerId: number;
-      };
-      query: {
-        refObjectId: number;
-      };
-    };
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the request was not valid */
-      400: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the user is not authorized to access the reference object */
-      401: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** in case there is no permission to access the method */
-      403: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** in case the import mapping or the reference does not exist */
-      404: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** Internal Server Error */
-      500: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-    };
-  };
-  downloadJournalEntryImportContainerV1: {
-    parameters: {
-      path: {
-        importContainerId: number;
-      };
-      query: {
-        refObjectId: number;
-      };
-    };
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/json": string;
-        };
-      };
-      /** the request was not valid */
-      400: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the user is not authorized to access the reference object */
-      401: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** in case there is no permission to access the method */
-      403: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** in case the import mapping or the reference does not exist */
-      404: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** Internal Server Error */
-      500: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-    };
-  };
-  downloadJournalEntryExportContainerV1: {
-    parameters: {
-      path: {
-        exportContainerId: number;
-      };
-      query: {
-        refObjectId: number;
-      };
-    };
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/octet-stream;charset=UTF-8": string;
-        };
-      };
-    };
-  };
   getInformationUnitCommentV1: {
     parameters: {
       path: {
@@ -2436,90 +2559,6 @@ export interface operations {
       };
     };
   };
-  getImportMapping: {
-    parameters: {
-      query: {
-        refObjectId: number;
-      };
-      path: {
-        importMappingId: number;
-      };
-    };
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/json": components["schemas"]["ImportMappingResponse"];
-        };
-      };
-      /** the request was not valid */
-      400: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the user is not authorized to access the reference object */
-      401: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** in case the import mapping or the reference object does not exist */
-      404: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** Internal Server Error */
-      500: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-    };
-  };
-  deleteImportMapping: {
-    parameters: {
-      query: {
-        refObjectId: number;
-      };
-      path: {
-        importMappingId: number;
-      };
-    };
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the request was not valid */
-      400: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the user is not authorized to access the reference object */
-      401: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** in case the import mapping or the reference object does not exist */
-      404: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** Internal Server Error */
-      500: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-    };
-  };
   getFileV1: {
     parameters: {
       path: {
@@ -2531,6 +2570,24 @@ export interface operations {
       200: {
         content: {
           "application/json": components["schemas"]["S3FileResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case the file does not exists */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Internal Server Error */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
         };
       };
     };
@@ -2545,7 +2602,25 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": components["schemas"]["Response"];
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case the file does not exist */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Internal Server Error */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
         };
       };
     };
@@ -2560,7 +2635,25 @@ export interface operations {
       /** OK */
       200: {
         content: {
-          "application/json": string[];
+          "application/json": string;
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case the file does not exist */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Internal Server Error */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
         };
       };
     };

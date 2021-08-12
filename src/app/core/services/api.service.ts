@@ -30,6 +30,7 @@ import {
   Transaction,
   Paging,
   BankConnection,
+  InformationUnitCreateDTO,
 } from '@app/core/models';
 import { StoreService } from '@app/core/services/store.service';
 import { environment } from '../../../environments/environment';
@@ -132,27 +133,23 @@ export class ApiService {
   }
 
   uploadFile(data: UploadFileData) {
-    const { file, category, refObjectId, subCategory } = data;
+    const { file, infoUnitCreateDTO } = data;
+
     const fd = new FormData();
 
     fd.append('file', file, file.name);
-    fd.append('source', 'Upload');
-    if (category) {
-      fd.append('category', category);
-    }
-    if (subCategory) {
-      fd.append('subCategory', subCategory);
-    }
-    if (refObjectId) {
-      fd.append('refObjectId', `${refObjectId}`);
-    }
+
+    const infoUnitCreate = new Blob([JSON.stringify(infoUnitCreateDTO)], {
+      type: 'application/json',
+    });
+    fd.append('infoUnitCreateDTO', infoUnitCreate);
 
     return this.http.post(environment.api().filesApi, fd);
   }
 
-  uploadFiles(data: UploadFileData) {
-    const { files, category, refObjectId, subCategory } = data;
-    const uploads = [...files].map((file) => this.uploadFile({ file, category, refObjectId, subCategory }));
+  uploadFiles(data: { files: File[]; infoUnitCreateDTO: InformationUnitCreateDTO }) {
+    const { files, infoUnitCreateDTO } = data;
+    const uploads = [...files].map((file) => this.uploadFile({ file, infoUnitCreateDTO }));
     return zip(...uploads);
   }
 

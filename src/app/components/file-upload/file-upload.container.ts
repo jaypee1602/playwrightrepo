@@ -53,31 +53,13 @@ export class FileUploadContainer {
 
     this.dialogRef.componentInstance.afterUpload
       .pipe(untilDestroyed(this))
-      .subscribe(({ success, updateData, error }) => {
+      .subscribe(({ success, error }) => {
         if (success) {
-          if (updateData.paid) {
-            const { infoUnitIds, paid, paymentAccountId, paymentAccountType } = updateData;
-            this.infoUnitService
-              .saveInfoUnits(infoUnitIds, {
-                paid,
-                paymentAccountId,
-                paymentAccountType,
-              })
-              .pipe(untilDestroyed(this))
-              .subscribe(() =>
-                this.store.dispatch(
-                  actions.uploadFilesSuccess({
-                    successMessage: 'Uploaded successfully',
-                  }),
-                ),
-              );
-          } else {
-            this.store.dispatch(
-              actions.uploadFilesSuccess({
-                successMessage: 'Uploaded successfully',
-              }),
-            );
-          }
+          this.store.dispatch(
+            actions.uploadFilesSuccess({
+              successMessage: 'Uploaded successfully',
+            }),
+          );
         } else {
           this.store.dispatch(actions.uploadFilesFail({ error }));
         }
