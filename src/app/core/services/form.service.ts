@@ -116,6 +116,15 @@ export class FormService {
     };
   }
 
+  getDueDateFromOCR(lineItems: LineItem[]): string | null {
+    if (lineItems && !lineItems.length) {
+      return null;
+    }
+    // get all dates list and return latest date
+    const datesList = lineItems.map((item: LineItem) => item.created);
+    return datesList.reduce((a, b) => (a > b ? a : b));
+  }
+
   getPrePopulatedDetailsForm(lineItems: LineItem[]) {
     const flattedArray: LineItemList[] = lineItems.reduce(
       (acc, { lineItemList }) => [...acc, ...lineItemList],
