@@ -42,7 +42,7 @@ build ng:
       - dist/
   script:
     - npm install
-    - node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng build --build-optimizer --prod
+    - node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng build --build-optimizer --configuration production
   only:
     - master
 
