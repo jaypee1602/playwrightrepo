@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { forkJoin, of } from 'rxjs';
+import { of } from 'rxjs';
 import { catchError, concatMap, map, mergeMap, switchMap } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
@@ -104,13 +104,10 @@ export class UsersEffects {
     this.actions$.pipe(
       ofType(UsersActions.CreateUserWithRightsCloning),
       switchMap(({ user, cloneRightsFromUserId }) =>
-        forkJoin([
-          this.apiService.upsertUser(user),
-          this.apiService.getUserRights(cloneRightsFromUserId),
-        ]).pipe(
-          concatMap(([newUser, userRightsForClone]) =>
-            this.apiService.updateUserRights({ ...userRightsForClone, userId: newUser.id }).pipe(
-              map(() => UsersActions.CreateUserWithRightsCloningSuccess({ user: newUser })),
+        this.apiService.getUserRights(cloneRightsFromUserId).pipe(
+          concatMap((userRightsForClone) =>
+            this.apiService.upsertUser({ userRightsDTO: userRightsForClone, ...user }).pipe(
+              map((newUser) => UsersActions.CreateUserWithRightsCloningSuccess({ user: newUser })),
               catchError((error) => of(UsersActions.CreateUserWithRightsCloningFail({ error }))),
             ),
           ),
