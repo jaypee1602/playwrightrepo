@@ -316,9 +316,8 @@ export class FormService {
       const creditBookingAccountId = isReversed ? gegenKonto : partner?.bookingAccountId ?? gegenKonto;
       const debitBookingAccountId = isReversed ? partner?.bookingAccountId ?? konto : konto;
 
-      const isReverseChargeBooking = this.accountService.isIdOfReverseChargeTaxAccountGroup(
-        taxBookingAccountId,
-      );
+      const isReverseChargeBooking =
+        this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId);
 
       // depending on tax quotas ust could be deduced for particular period of time
       const currentTaxQuote = this.getCurrentTaxQuote(refObjectId, preliminaryVatReturnDate);

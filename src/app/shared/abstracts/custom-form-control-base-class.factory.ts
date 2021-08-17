@@ -19,7 +19,8 @@ export function CustomFormControlBaseClassFactory<T>(arg: FormControlBaseClassFa
     providers: [{ provide: MatFormFieldControl, useExisting: CustomFormControlBaseClass }],
   })
   abstract class CustomFormControlBaseClass
-    implements ControlValueAccessor, MatFormFieldControl<T>, OnDestroy {
+    implements ControlValueAccessor, MatFormFieldControl<T>, OnDestroy
+  {
     static nextId = nextId;
 
     // FormFieldControl fields
