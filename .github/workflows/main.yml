@@ -1,6 +1,6 @@
 name: Test-And-Analyze
 
-# Controls when the action will run. 
+# Controls when the action will run.
 on:
   # Triggers the workflow on push or pull request events but only for the master branch
   push:
@@ -16,10 +16,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v2
-    - name: Use Node.js 12.8
+    - name: Use Node.js 14
       uses: actions/setup-node@v1
       with:
-        node-version: 12.8
+        node-version: 14.x
     - name: Install dependencies
       run: npm install
     - name: Lint
