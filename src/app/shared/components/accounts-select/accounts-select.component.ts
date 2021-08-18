@@ -190,7 +190,9 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
   }
 
   openedAutocomplete() {
-    this.cdkVirtualScrollViewport.checkViewportSize();
+    if (this.cdkVirtualScrollViewport) {
+      this.cdkVirtualScrollViewport.checkViewportSize();
+    }
   }
 
   groupOnFilter(searchValue, filteredOption) {

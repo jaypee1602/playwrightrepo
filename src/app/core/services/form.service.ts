@@ -1,4 +1,4 @@
-import { hash } from 'hash-it';
+import hash from 'hash-it';
 import { Injectable } from '@angular/core';
 import { FormBuilder, Validators, FormArray, FormGroup, FormControl } from '@angular/forms';
 import { UtilsService } from '@app/core/services/utils.service';
