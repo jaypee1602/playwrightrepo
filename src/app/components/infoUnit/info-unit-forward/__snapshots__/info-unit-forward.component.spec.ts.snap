@@ -9,7 +9,6 @@ exports[`InfoUnitForwardContainer should match snapshot with infoUnits 1`] = `
   store={[Function Store]}
 >
   <do-button
-    ng-reflect-type="forward"
     type="forward"
   >
     <button
@@ -17,8 +16,6 @@ exports[`InfoUnitForwardContainer should match snapshot with infoUnits 1`] = `
       cdk-describedby-host=""
       class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary"
       mat-icon-button=""
-      ng-reflect-color="primary"
-      ng-reflect-message="Weiterleiten"
     >
       <span
         class="mat-button-wrapper"
@@ -35,9 +32,6 @@ exports[`InfoUnitForwardContainer should match snapshot with infoUnits 1`] = `
       <span
         class="mat-button-ripple mat-ripple mat-button-ripple-round"
         matripple=""
-        ng-reflect-centered="true"
-        ng-reflect-disabled="false"
-        ng-reflect-trigger="[object HTMLButtonElement]"
       />
       <span
         class="mat-button-focus-overlay"
@@ -55,7 +49,6 @@ exports[`InfoUnitForwardContainer should match snapshot without params 1`] = `
   store={[Function Store]}
 >
   <do-button
-    ng-reflect-type="forward"
     type="forward"
   >
     <button
@@ -63,8 +56,6 @@ exports[`InfoUnitForwardContainer should match snapshot without params 1`] = `
       cdk-describedby-host=""
       class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary"
       mat-icon-button=""
-      ng-reflect-color="primary"
-      ng-reflect-message="Weiterleiten"
     >
       <span
         class="mat-button-wrapper"
@@ -81,9 +72,6 @@ exports[`InfoUnitForwardContainer should match snapshot without params 1`] = `
       <span
         class="mat-button-ripple mat-ripple mat-button-ripple-round"
         matripple=""
-        ng-reflect-centered="true"
-        ng-reflect-disabled="false"
-        ng-reflect-trigger="[object HTMLButtonElement]"
       />
       <span
         class="mat-button-focus-overlay"

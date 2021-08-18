@@ -20,22 +20,21 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
   >
     
     <div
-      class="mat-drawer-backdrop ng-star-inserted"
+      class="mat-drawer-backdrop"
     />
     <div
       aria-hidden="true"
       class="cdk-visually-hidden cdk-focus-trap-anchor"
     />
     <mat-sidenav
-      class="sidenav mat-drawer mat-sidenav ng-tns-c9-0 ng-trigger ng-trigger-transform mat-drawer-side mat-sidenav-fixed ng-star-inserted"
+      class="sidenav mat-drawer mat-sidenav ng-trigger ng-trigger-transform mat-drawer-side mat-sidenav-fixed"
       fixedinviewport=""
-      ng-reflect-fixed-in-viewport=""
-      ng-reflect-mode="side"
       role="navigation"
       style="top:0px;bottom:0px;box-shadow:none;visibility:hidden;0:top;1:bottom;2:box-shadow;3:visibility;"
       tabindex="-1"
     >
       <div
+        cdkscrollable=""
         class="mat-drawer-inner-container"
       >
         <mat-toolbar
@@ -58,8 +57,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             class="mat-list-item mat-focus-indicator"
             href="/upv"
             mat-list-item=""
-            ng-reflect-router-link="/upv"
-            ng-reflect-router-link-active="active-link"
             routerlinkactive="active-link"
           >
             <div
@@ -68,14 +65,11 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               <div
                 class="mat-list-item-ripple mat-ripple"
                 mat-ripple=""
-                ng-reflect-disabled="false"
-                ng-reflect-trigger="http://localhost/upv"
               />
               <div
                 class="mat-list-text"
               />
               <span
-                ng-reflect-translate=""
                 translate=""
               >
                 navigation.upv
@@ -108,11 +102,8 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
         >
           <do-file-upload-container
             class="header-btn"
-            ng-reflect-disabled="true"
           >
             <do-button
-              ng-reflect-disabled="true"
-              ng-reflect-type="note_add"
               type="note_add"
             >
               <button
@@ -121,9 +112,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary mat-button-disabled"
                 disabled="true"
                 mat-icon-button=""
-                ng-reflect-color="primary"
-                ng-reflect-disabled="true"
-                ng-reflect-message="Upload"
               >
                 <span
                   class="mat-button-wrapper"
@@ -140,9 +128,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 <span
                   class="mat-button-ripple mat-ripple mat-button-ripple-round"
                   matripple=""
-                  ng-reflect-centered="true"
-                  ng-reflect-disabled="true"
-                  ng-reflect-trigger="[object HTMLButtonElement]"
                 />
                 <span
                   class="mat-button-focus-overlay"
@@ -157,10 +142,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             color="primary"
             href="/upv"
             mat-icon-button=""
-            ng-reflect-color="primary"
-            ng-reflect-query-params-handling="merge"
-            ng-reflect-router-link="/upv"
-            ng-reflect-router-link-active="active-link"
             queryparamshandling="merge"
             routerlinkactive="active-link"
             tabindex="0"
@@ -180,9 +161,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <span
               class="mat-button-ripple mat-ripple mat-button-ripple-round"
               matripple=""
-              ng-reflect-centered="true"
-              ng-reflect-disabled="false"
-              ng-reflect-trigger="http://localhost/upv"
             />
             <span
               class="mat-button-focus-overlay"
@@ -190,7 +168,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           </a>
           <do-button
             class="header-btn"
-            ng-reflect-type="mail"
             type="mail"
           >
             <button
@@ -198,8 +175,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               cdk-describedby-host=""
               class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary"
               mat-icon-button=""
-              ng-reflect-color="primary"
-              ng-reflect-message="Inbox"
             >
               <span
                 class="mat-button-wrapper"
@@ -216,9 +191,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               <span
                 class="mat-button-ripple mat-ripple mat-button-ripple-round"
                 matripple=""
-                ng-reflect-centered="true"
-                ng-reflect-disabled="false"
-                ng-reflect-trigger="[object HTMLButtonElement]"
               />
               <span
                 class="mat-button-focus-overlay"
@@ -234,20 +206,16 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           <a
             class="link"
             href="/settings/users"
-            ng-reflect-query-params="[object Object]"
-            ng-reflect-router-link="/settings/users"
           >
               
           </a>
           <do-button
             class="header-btn"
-            ng-reflect-type="logout"
             type="logout"
           >
             <button
               class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary"
               mat-icon-button=""
-              ng-reflect-color="primary"
             >
               <span
                 class="mat-button-wrapper"
@@ -264,9 +232,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               <span
                 class="mat-button-ripple mat-ripple mat-button-ripple-round"
                 matripple=""
-                ng-reflect-centered="true"
-                ng-reflect-disabled="false"
-                ng-reflect-trigger="[object HTMLButtonElement]"
               />
               <span
                 class="mat-button-focus-overlay"
@@ -278,7 +243,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
       <mat-toolbar
         class="mat-toolbar mat-primary mat-toolbar-single-row"
         color="primary"
-        ng-reflect-color="primary"
       >
         
         <div
@@ -289,8 +253,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             class="mat-focus-indicator mat-button mat-button-base"
             href="/dashboard"
             mat-button=""
-            ng-reflect-router-link="/dashboard"
-            ng-reflect-router-link-active="active"
             routerlinkactive="active"
             tabindex="0"
           >
@@ -305,12 +267,9 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 data-mat-icon-type="font"
                 fonticon="fa-home"
                 fontset="fas"
-                ng-reflect-font-icon="fa-home"
-                ng-reflect-font-set="fas"
                 role="img"
               />
               <span
-                ng-reflect-translate=""
                 translate=""
               >
                 navigation.dashboard
@@ -319,9 +278,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <span
               class="mat-button-ripple mat-ripple"
               matripple=""
-              ng-reflect-centered="false"
-              ng-reflect-disabled="false"
-              ng-reflect-trigger="http://localhost/dashboard"
             />
             <span
               class="mat-button-focus-overlay"
@@ -332,8 +288,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             class="mat-focus-indicator mat-button mat-button-base"
             href="/documents"
             mat-button=""
-            ng-reflect-router-link="/documents"
-            ng-reflect-router-link-active="active"
             routerlinkactive="active"
             tabindex="0"
           >
@@ -348,12 +302,9 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 data-mat-icon-type="font"
                 fonticon="fa-file-contract"
                 fontset="fas"
-                ng-reflect-font-icon="fa-file-contract"
-                ng-reflect-font-set="fas"
                 role="img"
               />
               <span
-                ng-reflect-translate=""
                 translate=""
               >
                 navigation.documents
@@ -362,9 +313,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <span
               class="mat-button-ripple mat-ripple"
               matripple=""
-              ng-reflect-centered="false"
-              ng-reflect-disabled="false"
-              ng-reflect-trigger="http://localhost/documents"
             />
             <span
               class="mat-button-focus-overlay"
@@ -374,7 +322,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             aria-haspopup="true"
             class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
             mat-button=""
-            ng-reflect-menu="[object Object]"
           >
             <span
               class="mat-button-wrapper"
@@ -387,12 +334,9 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 data-mat-icon-type="font"
                 fonticon="fa-book-reader"
                 fontset="fas"
-                ng-reflect-font-icon="fa-book-reader"
-                ng-reflect-font-set="fas"
                 role="img"
               />
               <span
-                ng-reflect-translate=""
                 translate=""
               >
                 navigation.accounting
@@ -409,24 +353,18 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <span
               class="mat-button-ripple mat-ripple"
               matripple=""
-              ng-reflect-centered="false"
-              ng-reflect-disabled="false"
-              ng-reflect-trigger="[object HTMLButtonElement]"
             />
             <span
               class="mat-button-focus-overlay"
             />
           </button>
-          <mat-menu
-            class="ng-tns-c15-1"
-          >
+          <mat-menu>
             
           </mat-menu>
           <button
             aria-haspopup="true"
             class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
             mat-button=""
-            ng-reflect-menu="[object Object]"
           >
             <span
               class="mat-button-wrapper"
@@ -439,12 +377,9 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 data-mat-icon-type="font"
                 fonticon="fa-wallet"
                 fontset="fas"
-                ng-reflect-font-icon="fa-wallet"
-                ng-reflect-font-set="fas"
                 role="img"
               />
               <span
-                ng-reflect-translate=""
                 translate=""
               >
                 navigation.bankAccounting
@@ -461,24 +396,18 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <span
               class="mat-button-ripple mat-ripple"
               matripple=""
-              ng-reflect-centered="false"
-              ng-reflect-disabled="false"
-              ng-reflect-trigger="[object HTMLButtonElement]"
             />
             <span
               class="mat-button-focus-overlay"
             />
           </button>
-          <mat-menu
-            class="ng-tns-c15-2"
-          >
+          <mat-menu>
             
           </mat-menu>
           <button
             aria-haspopup="true"
             class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
             mat-button=""
-            ng-reflect-menu="[object Object]"
           >
             <span
               class="mat-button-wrapper"
@@ -491,12 +420,9 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 data-mat-icon-type="font"
                 fonticon="fa-cog"
                 fontset="fas"
-                ng-reflect-font-icon="fa-cog"
-                ng-reflect-font-set="fas"
                 role="img"
               />
               <span
-                ng-reflect-translate=""
                 translate=""
               >
                 navigation.settings
@@ -513,17 +439,12 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <span
               class="mat-button-ripple mat-ripple"
               matripple=""
-              ng-reflect-centered="false"
-              ng-reflect-disabled="false"
-              ng-reflect-trigger="[object HTMLButtonElement]"
             />
             <span
               class="mat-button-focus-overlay"
             />
           </button>
-          <mat-menu
-            class="ng-tns-c15-3"
-          >
+          <mat-menu>
             
           </mat-menu>
         </div>

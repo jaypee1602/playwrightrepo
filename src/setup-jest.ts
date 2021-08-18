@@ -1,1 +1,1 @@
-import 'jest-preset-angular'; // eslint-disable-line
+import 'jest-preset-angular/setup-jest'; // eslint-disable-line

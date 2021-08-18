@@ -11,12 +11,11 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
   selectPartner={[Function EventEmitter_]}
 >
   <div
-    class="panel-select ng-star-inserted"
+    class="panel-select"
   >
     <mat-form-field
-      class="full-width-field mat-form-field ng-tns-c8-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder"
+      class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder"
       floatlabel="never"
-      ng-reflect-float-label="never"
     >
       <div
         class="mat-form-field-wrapper"
@@ -35,11 +34,8 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
               aria-expanded="false"
               aria-haspopup="true"
               aria-invalid="false"
-              aria-labelledby="mat-form-field-label-1 mat-select-value-1"
               aria-required="false"
-              class="mat-select ng-tns-c9-1 mat-select-empty ng-star-inserted"
-              id="mat-select-0"
-              ng-reflect-error-state-matcher="[object Object]"
+              class="mat-select mat-select-empty"
               role="combobox"
               tabindex="0"
             >
@@ -49,12 +45,10 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
               >
                 <div
                   class="mat-select-value"
-                  id="mat-select-value-1"
-                  ng-reflect-ng-switch="true"
                 >
                   
                   <span
-                    class="mat-select-placeholder mat-select-min-line ng-tns-c9-1 ng-star-inserted"
+                    class="mat-select-placeholder mat-select-min-line"
                   >
                     
                   </span>
@@ -72,23 +66,20 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
             </mat-select>
             
             <mat-spinner
-              class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation ng-star-inserted"
+              class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation"
               mode="indeterminate"
-              ng-reflect-diameter="25"
               role="progressbar"
               style="width: 25px; height: 25px;"
             >
               <svg
                 aria-hidden="true"
                 focusable="false"
-                ng-reflect-ng-switch="true"
                 preserveAspectRatio="xMidYMid meet"
                 style="width: 25px; height: 25px;"
                 viewBox="0 0 17.5 17.5"
               >
                 
                 <circle
-                  class="ng-star-inserted"
                   cx="50%"
                   cy="50%"
                   r="7.5"
@@ -102,18 +93,11 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
             >
               
               <label
-                aria-owns="mat-select-0"
-                class="mat-form-field-label ng-tns-c8-0 mat-empty mat-form-field-empty ng-star-inserted"
-                for="mat-select-0"
-                id="mat-form-field-label-1"
-                ng-reflect-disabled="true"
-                ng-reflect-ng-switch="true"
+                class="mat-form-field-label mat-empty mat-form-field-empty"
               >
                 
                 
-                <mat-label
-                  class="ng-star-inserted"
-                >
+                <mat-label>
                   views.partner.selectExistingPartner
                 </mat-label>
                 
@@ -125,7 +109,7 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
         </div>
         
         <div
-          class="mat-form-field-underline ng-tns-c8-0 ng-star-inserted"
+          class="mat-form-field-underline"
         >
           <span
             class="mat-form-field-ripple"
@@ -133,12 +117,11 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
         </div>
         <div
           class="mat-form-field-subscript-wrapper"
-          ng-reflect-ng-switch="hint"
         >
           
           
           <div
-            class="mat-form-field-hint-wrapper ng-tns-c8-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+            class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
             style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
           >
             
@@ -176,12 +159,11 @@ exports[`PartnersSelectComponent should see select options 1`] = `
   selectPartner={[Function EventEmitter_]}
 >
   <div
-    class="panel-select ng-star-inserted"
+    class="panel-select"
   >
     <mat-form-field
-      class="full-width-field mat-form-field ng-tns-c12-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder mat-focused"
+      class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder mat-focused"
       floatlabel="never"
-      ng-reflect-float-label="never"
     >
       <div
         class="mat-form-field-wrapper"
@@ -200,12 +182,8 @@ exports[`PartnersSelectComponent should see select options 1`] = `
               aria-expanded="false"
               aria-haspopup="true"
               aria-invalid="false"
-              aria-labelledby="mat-form-field-label-3 mat-select-value-3"
               aria-required="false"
-              class="mat-select ng-tns-c13-1 ng-star-inserted"
-              id="mat-select-2"
-              ng-reflect-error-state-matcher="[object Object]"
-              ng-reflect-value="10003"
+              class="mat-select"
               role="combobox"
               tabindex="0"
             >
@@ -215,18 +193,15 @@ exports[`PartnersSelectComponent should see select options 1`] = `
               >
                 <div
                   class="mat-select-value"
-                  id="mat-select-value-3"
-                  ng-reflect-ng-switch="false"
                 >
                   
                   
                   <span
-                    class="mat-select-value-text ng-tns-c13-1 ng-star-inserted"
-                    ng-reflect-ng-switch="false"
+                    class="mat-select-value-text"
                   >
                     
                     <span
-                      class="mat-select-min-line ng-tns-c13-1 ng-star-inserted"
+                      class="mat-select-min-line"
                     >
                       company name
                     </span>
@@ -249,18 +224,11 @@ exports[`PartnersSelectComponent should see select options 1`] = `
             >
               
               <label
-                aria-owns="mat-select-2"
-                class="mat-form-field-label ng-tns-c12-0 ng-star-inserted"
-                for="mat-select-2"
-                id="mat-form-field-label-3"
-                ng-reflect-disabled="true"
-                ng-reflect-ng-switch="true"
+                class="mat-form-field-label"
               >
                 
                 
-                <mat-label
-                  class="ng-star-inserted"
-                >
+                <mat-label>
                   views.partner.selectExistingPartner
                 </mat-label>
                 
@@ -272,7 +240,7 @@ exports[`PartnersSelectComponent should see select options 1`] = `
         </div>
         
         <div
-          class="mat-form-field-underline ng-tns-c12-0 ng-star-inserted"
+          class="mat-form-field-underline"
         >
           <span
             class="mat-form-field-ripple"
@@ -280,12 +248,11 @@ exports[`PartnersSelectComponent should see select options 1`] = `
         </div>
         <div
           class="mat-form-field-subscript-wrapper"
-          ng-reflect-ng-switch="hint"
         >
           
           
           <div
-            class="mat-form-field-hint-wrapper ng-tns-c12-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+            class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
             style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
           >
             
