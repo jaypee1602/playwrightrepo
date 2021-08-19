@@ -49,7 +49,7 @@ export const DeleteImportContainerFail = createAction(
 
 export const ImportDataLoad = createAction(
   '[JournalEntryImportContainers API] Load Import Data',
-  props<{ file: File }>(),
+  props<{ refObjectId: number; file: File }>(),
 );
 
 export const ImportDataLoadSuccess = createAction(

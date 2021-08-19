@@ -11,8 +11,8 @@ export class ImportContainersEffects {
   loadImportData$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.ImportDataLoad),
-      switchMap(({ file }) =>
-        this.apiService.prepareImportContainers(file).pipe(
+      switchMap(({ refObjectId, file }) =>
+        this.apiService.prepareImportContainers(refObjectId, file).pipe(
           map((importData) => actions.ImportDataLoadSuccess({ importData })),
           catchError((error) => of(actions.ImportDataLoadFail({ error }))),
         ),

@@ -131,7 +131,12 @@ export class ImportDatevComponent {
   }
 
   process() {
-    this.store.dispatch(EntityActions.ImportContainersActions.ImportDataLoad({ file: this.files[0] }));
+    this.store.dispatch(
+      EntityActions.ImportContainersActions.ImportDataLoad({
+        refObjectId: this.selectedRefObjectId,
+        file: this.files[0],
+      }),
+    );
     this.store
       .select(getImportData)
       .pipe(untilDestroyed(this))

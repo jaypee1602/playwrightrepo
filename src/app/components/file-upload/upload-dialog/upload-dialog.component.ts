@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Output } from '@angular/core';
-import { Category, FileData, AfterUploadData, PaymentAccountType, RefObject } from '@app/core/models';
+import { Category, AfterUploadData, PaymentAccountType, RefObject } from '@app/core/models';
 import { ApiService } from '@app/core/services';
 
 @Component({
@@ -75,23 +75,21 @@ export class UploadDialogComponent {
     this.errorMessage = '';
     this.isLoading = true;
     const upload$ = this.apiService.uploadFiles({
-      category: this.selectedCategory && this.selectedCategory.name,
-      subCategory: this.selectedSubCategoryName,
-      refObjectId: this.selectedRefObject && this.selectedRefObject.id,
       files: this.files,
+      infoUnitCreateDTO: {
+        category: this.selectedCategory && this.selectedCategory.name,
+        subCategory: this.selectedSubCategoryName,
+        refObjectId: this.selectedRefObject && this.selectedRefObject.id,
+        paid: this.paid,
+        paymentAccountId: this.paymentAccountId,
+        paymentAccountType: this.paymentAccountType,
+      },
     });
 
     upload$.subscribe(
-      (result) => {
-        const infoUnitIds = result.map((item: { file: FileData }) => item.file.informationUnitId);
-        const updateData = {
-          paid: this.paid,
-          paymentAccountId: this.paymentAccountId,
-          paymentAccountType: this.paymentAccountType,
-          infoUnitIds,
-        };
+      () => {
         this.files = null;
-        this.afterUpload.emit({ success: true, updateData });
+        this.afterUpload.emit({ success: true });
         this.isLoading = false;
       },
       (error) => {

@@ -1,4 +1,4 @@
-import { hash } from 'hash-it';
+import hash from 'hash-it';
 import { Injectable } from '@angular/core';
 import { FormBuilder, Validators, FormArray, FormGroup, FormControl } from '@angular/forms';
 import { UtilsService } from '@app/core/services/utils.service';
@@ -114,6 +114,15 @@ export class FormService {
       ust: vatAmount ? vatAmount / 100 : null,
       taxBookingAccountId,
     };
+  }
+
+  getDueDateFromOCR(lineItems: LineItem[]): string | null {
+    if (lineItems && !lineItems.length) {
+      return null;
+    }
+    // get all dates list and return latest date
+    const datesList = lineItems.map((item: LineItem) => item.created);
+    return datesList.reduce((a, b) => (a > b ? a : b));
   }
 
   getPrePopulatedDetailsForm(lineItems: LineItem[]) {
@@ -307,9 +316,8 @@ export class FormService {
       const creditBookingAccountId = isReversed ? gegenKonto : partner?.bookingAccountId ?? gegenKonto;
       const debitBookingAccountId = isReversed ? partner?.bookingAccountId ?? konto : konto;
 
-      const isReverseChargeBooking = this.accountService.isIdOfReverseChargeTaxAccountGroup(
-        taxBookingAccountId,
-      );
+      const isReverseChargeBooking =
+        this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId);
 
       // depending on tax quotas ust could be deduced for particular period of time
       const currentTaxQuote = this.getCurrentTaxQuote(refObjectId, preliminaryVatReturnDate);

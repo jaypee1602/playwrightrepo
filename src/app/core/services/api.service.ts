@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
 import { combineLatest, Observable, zip } from 'rxjs';
 import { map } from 'rxjs/operators';
 import {
@@ -30,6 +30,7 @@ import {
   Transaction,
   Paging,
   BankConnection,
+  InformationUnitCreateDTO,
 } from '@app/core/models';
 import { StoreService } from '@app/core/services/store.service';
 import { environment } from '../../../environments/environment';
@@ -132,27 +133,23 @@ export class ApiService {
   }
 
   uploadFile(data: UploadFileData) {
-    const { file, category, refObjectId, subCategory } = data;
+    const { file, infoUnitCreateDTO } = data;
+
     const fd = new FormData();
 
     fd.append('file', file, file.name);
-    fd.append('source', 'Upload');
-    if (category) {
-      fd.append('category', category);
-    }
-    if (subCategory) {
-      fd.append('subCategory', subCategory);
-    }
-    if (refObjectId) {
-      fd.append('refObjectId', `${refObjectId}`);
-    }
+
+    const infoUnitCreate = new Blob([JSON.stringify(infoUnitCreateDTO)], {
+      type: 'application/json',
+    });
+    fd.append('infoUnitCreateDTO', infoUnitCreate);
 
     return this.http.post(environment.api().filesApi, fd);
   }
 
-  uploadFiles(data: UploadFileData) {
-    const { files, category, refObjectId, subCategory } = data;
-    const uploads = [...files].map((file) => this.uploadFile({ file, category, refObjectId, subCategory }));
+  uploadFiles(data: { files: File[]; infoUnitCreateDTO: InformationUnitCreateDTO }) {
+    const { files, infoUnitCreateDTO } = data;
+    const uploads = [...files].map((file) => this.uploadFile({ file, infoUnitCreateDTO }));
     return zip(...uploads);
   }
 
@@ -212,28 +209,26 @@ export class ApiService {
     refObjectId: number,
     exportContainerId: number,
   ): Observable<{ body: string; filename: string }> {
-    const apiUrl = `${environment.api().journalEntryExportContainers}/download/${exportContainerId}`;
+    const apiUrl = `${
+      environment.api().refObjectsApi
+    }/${refObjectId}/journalEntryExportContainers/download/${exportContainerId}`;
     return this.getCsvString(apiUrl, refObjectId);
   }
 
   getJournalEntryExportContainers(refObjectId: number) {
-    let params = new HttpParams();
-    params = params.set('refObjectId', `${refObjectId}`);
-
     return this.http
       .get<{ exportContainers: JournalEntryExportContainer[] }>(
-        environment.api().journalEntryExportContainers,
-        { params },
+        `${environment.api().refObjectsApi}/${refObjectId}/journalEntryExportContainers`,
       )
       .pipe(map((data: { exportContainers: JournalEntryExportContainer[] }) => data.exportContainers));
   }
 
   createJournalEntryExportContainer(refObjectId: number, yearMonth: string) {
-    const params = new HttpParams().set('refObjectId', `${refObjectId}`).set('yearMonth', yearMonth);
+    const params = new HttpParams().set('yearMonth', yearMonth);
 
     return this.http
       .post<{ exportContainer: JournalEntryExportContainer }>(
-        environment.api().journalEntryExportContainers,
+        `${environment.api().refObjectsApi}/${refObjectId}/journalEntryExportContainers`,
         null,
         { params },
       )
@@ -243,7 +238,7 @@ export class ApiService {
   updateBatchUsersRights(usersRights: UserRights[]): Observable<UserRights[]> {
     return this.http
       .put<{ usersRights: UserRights[] }>(environment.api().userRightsApi, usersRights)
-      .pipe(map((response) => response.usersRights));
+      .pipe(map((response: { usersRights: UserRights[] }) => response.usersRights));
   }
 
   getUserRights(userId: number) {
@@ -465,7 +460,7 @@ export class ApiService {
       .pipe(map((data: { bankAccount: BankAccount }) => data.bankAccount));
   }
 
-  updateBatchPaymentAccounts(payments) {
+  updateBatchPaymentAccounts(payments): Observable<BankAccount[]> {
     const payments$ = payments.map((payment) => {
       const { id, aliasName, refObjectId } = payment;
       return this.updatePaymentAccount(id, aliasName, refObjectId);
@@ -524,7 +519,7 @@ export class ApiService {
       .get<{ results: Bank[] }>(`${environment.api().banksApi}/search`, {
         params,
       })
-      .pipe(map((data) => data.results));
+      .pipe(map((data: { results: Bank[] }) => data.results));
   }
 
   createMatching(matchObj) {
@@ -611,42 +606,36 @@ export class ApiService {
   }
 
   getImportMappingsByRefObjectId(refObjectId: number) {
-    let params = new HttpParams();
-    if (refObjectId) {
-      params = params.set('refObjectId', `${refObjectId}`);
-    }
     return this.http
-      .get(environment.api().importMappingsApi, { params })
+      .get(`${environment.api().refObjectsApi}/${refObjectId}/importMappings`)
       .pipe(map((data: { importMappings: ImportMapping[] }) => data.importMappings));
   }
 
   createImportMapping(importMapping: Partial<ImportMapping>) {
+    const { refObjectId } = importMapping;
     return this.http
-      .post(environment.api().importMappingsApi, importMapping)
+      .post(`${environment.api().refObjectsApi}/${refObjectId}/importMappings`, importMapping)
       .pipe(map((data: { importMapping: ImportMapping }) => data.importMapping));
   }
 
   deleteImportMapping(importMappingId: number, refObjectId: number) {
-    let params = new HttpParams();
-    if (refObjectId) {
-      params = params.set('refObjectId', `${refObjectId}`);
-    }
-    return this.http.delete(`${environment.api().importMappingsApi}/${importMappingId}`, { params });
+    return this.http.delete(
+      `${environment.api().refObjectsApi}/${refObjectId}/importMappings/${importMappingId}`,
+    );
   }
 
   getImportContainers(refObjectId: number) {
-    let params = new HttpParams();
-    if (refObjectId) {
-      params = params.set('refObjectId', `${refObjectId}`);
-    }
     return this.http
-      .get(environment.api().journalEntryImportContainersApi, { params })
+      .get(`${environment.api().refObjectsApi}/${refObjectId}/journalEntryImportContainers`)
       .pipe(map((data: { importContainers: ImportContainer[] }) => data.importContainers));
   }
 
   createImportContainer(refObjectId: number, importMappingId: number, s3FileId: number) {
     return this.http
-      .post(environment.api().journalEntryImportContainersApi, { refObjectId, importMappingId, s3FileId })
+      .post(`${environment.api().refObjectsApi}/${refObjectId}/journalEntryImportContainers`, {
+        importMappingId,
+        s3FileId,
+      })
       .pipe(map((data: { importContainer: ImportContainer }) => data.importContainer));
   }
 
@@ -654,7 +643,9 @@ export class ApiService {
     refObjectId: number,
     importContainerId: number,
   ): Observable<{ body: string; filename: string }> {
-    const apiUrl = `${environment.api().journalEntryImportContainersApi}/download/${importContainerId}`;
+    const apiUrl = `${
+      environment.api().refObjectsApi
+    }/${refObjectId}/journalEntryImportContainers/download/${importContainerId}`;
     return this.getCsvString(apiUrl, refObjectId);
   }
 
@@ -669,7 +660,7 @@ export class ApiService {
         responseType: 'text' as 'json',
       })
       .pipe(
-        map((response) => {
+        map((response: HttpResponse<string>) => {
           const [filenameHeaderString] = response.headers
             .get('content-disposition')
             .split(';')
@@ -682,22 +673,18 @@ export class ApiService {
   }
 
   deleteImportContainer(importContainerId: number, refObjectId: number) {
-    let params = new HttpParams();
-    if (refObjectId) {
-      params = params.set('refObjectId', `${refObjectId}`);
-    }
-    return this.http.delete(`${environment.api().journalEntryImportContainersApi}/${importContainerId}`, {
-      params,
-    });
+    return this.http.delete(
+      `${environment.api().refObjectsApi}/${refObjectId}/journalEntryImportContainers/${importContainerId}`,
+    );
   }
 
-  prepareImportContainers(file) {
+  prepareImportContainers(refObjectId: number, file) {
     const fd = new FormData();
     if (file) {
       fd.append('file', file);
     }
     return this.http
-      .post(`${environment.api().journalEntryImportContainersApi}/prepare`, fd)
+      .post(`${environment.api().refObjectsApi}/${refObjectId}/journalEntryImportContainers/prepare`, fd)
       .pipe(map((data: { importData: ImportData }) => data.importData));
   }
 }

@@ -25,11 +25,10 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
 >
   <div
     class="ng-valid ng-touched ng-dirty"
-    ng-reflect-form="[object Object]"
   >
     
     <mat-form-field
-      class="full-width-field mat-form-field ng-tns-c13-0 mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label ng-valid ng-star-inserted mat-form-field-should-float mat-focused ng-touched ng-dirty"
+      class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label ng-valid mat-form-field-should-float mat-focused ng-touched ng-dirty"
     >
       <div
         class="mat-form-field-wrapper"
@@ -48,13 +47,9 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
               aria-expanded="false"
               aria-haspopup="true"
               aria-invalid="false"
-              aria-labelledby="mat-form-field-label-3 mat-select-value-3"
               aria-required="false"
-              class="mat-select ng-tns-c14-1 ng-valid ng-star-inserted ng-touched ng-dirty"
+              class="mat-select ng-valid ng-touched ng-dirty"
               formcontrolname="refObjectId"
-              id="mat-select-2"
-              ng-reflect-name="refObjectId"
-              ng-reflect-value="123"
               role="combobox"
               tabindex="0"
             >
@@ -64,18 +59,15 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
               >
                 <div
                   class="mat-select-value"
-                  id="mat-select-value-3"
-                  ng-reflect-ng-switch="false"
                 >
                   
                   
                   <span
-                    class="mat-select-value-text ng-tns-c14-1 ng-star-inserted"
-                    ng-reflect-ng-switch="false"
+                    class="mat-select-value-text"
                   >
                     
                     <span
-                      class="mat-select-min-line ng-tns-c14-1 ng-star-inserted"
+                      class="mat-select-min-line"
                     >
                       undefined
                     </span>
@@ -98,18 +90,11 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
             >
               
               <label
-                aria-owns="mat-select-2"
-                class="mat-form-field-label ng-tns-c13-0 ng-star-inserted"
-                for="mat-select-2"
-                id="mat-form-field-label-3"
-                ng-reflect-disabled="true"
-                ng-reflect-ng-switch="true"
+                class="mat-form-field-label"
               >
                 
                 
-                <mat-label
-                  class="ng-star-inserted"
-                >
+                <mat-label>
                   basicEntities.referenceObject
                 </mat-label>
                 
@@ -121,7 +106,7 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
         </div>
         
         <div
-          class="mat-form-field-underline ng-tns-c13-0 ng-star-inserted"
+          class="mat-form-field-underline"
         >
           <span
             class="mat-form-field-ripple"
@@ -129,12 +114,11 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
         </div>
         <div
           class="mat-form-field-subscript-wrapper"
-          ng-reflect-ng-switch="hint"
         >
           
           
           <div
-            class="mat-form-field-hint-wrapper ng-tns-c13-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+            class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
             style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
           >
             
