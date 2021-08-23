@@ -27,7 +27,7 @@ export class CategoriesSelectComponent {
   @Input() set categoryId(categoryId: string) {
     this._categoryId = categoryId;
     if (categoryId) {
-      const selectedCategory = this.getSelectedCategory(categoryId);
+      const selectedCategory = this.getSelectedCategory(categoryId) as Category;
       this.getSubCategories(selectedCategory);
     } else {
       this.setSubCategoryState('disable');
@@ -70,24 +70,27 @@ export class CategoriesSelectComponent {
 
   @ViewChild('categorySelect') select;
 
-  onSelectCat(category) {
-    const selectedCategory = this.getSelectedCategory(category);
-    this.getSubCategories(selectedCategory);
-    this.selectCategory.emit(selectedCategory);
+  onSelectCat(categories: string | string[]): void {
+    const selectedCategories = this.getSelectedCategory(categories);
+    if (!this.multiple) {
+      const category = selectedCategories as Category;
+      this.getSubCategories(category);
+    }
+    this.selectCategory.emit(selectedCategories);
   }
 
-  onSelectSubCat(subCategory) {
+  onSelectSubCat(subCategory: string): void {
     this.selectSubCategory.emit(subCategory);
   }
 
-  getSelectedCategory(categoryName) {
+  getSelectedCategory(categoryNames: string | string[]): Category | Category[] {
     if (this.multiple) {
-      return this.categories.filter((item) => categoryName.indexOf(item.name) !== -1);
+      return this.categories.filter((item) => categoryNames.indexOf(item.name) !== -1);
     }
-    return this.categories.find((category) => category.name === categoryName);
+    return this.categories.find((category) => category.name === categoryNames);
   }
 
-  getSubCategories(selectedCategory) {
+  getSubCategories(selectedCategory: Category): void {
     if (selectedCategory && selectedCategory.subCategories && selectedCategory.subCategories.length) {
       this.subCategories = selectedCategory.subCategories;
       this.setSubCategoryState('enable');
@@ -101,7 +104,7 @@ export class CategoriesSelectComponent {
     }
   }
 
-  setSubCategoryState(state) {
+  setSubCategoryState(state: 'enable' | 'disable'): void {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => this._formGroup.controls.subCategory[state](), 10);
   }

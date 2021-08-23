@@ -52,12 +52,12 @@ export class CostCentersSelectComponent implements OnChanges {
     }
   }
 
-  selectCost1(id) {
+  selectCost1(id: number): void {
     const costCenter = this._costCenters1.find((cost) => cost.id === id);
     this.cost1Change.emit(costCenter);
   }
 
-  selectCost2(id) {
+  selectCost2(id: number): void {
     const costCenter = this._costCenters2.find((cost) => cost.id === id);
     this.cost2Change.emit(costCenter);
   }

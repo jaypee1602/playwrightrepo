@@ -46,27 +46,27 @@ export class DateTypesComponent {
     this.filterDateSubscription();
   }
 
-  selectDateType(dateType) {
+  selectDateType(dateType: DateTypes): void {
     this.dateTypeChange.emit(dateType);
     this.clearDateFilters();
   }
 
-  clearDateFilters() {
+  clearDateFilters(): void {
     this.dateForm.controls.fromDate.patchValue(null);
     this.dateForm.controls.toDate.patchValue(null);
   }
 
-  chosenMonthHandlerFromDate(date, datepicker) {
+  chosenMonthHandlerFromDate(date, datepicker): void {
     this.dateForm.controls.fromDate.patchValue(date);
     datepicker.close();
   }
 
-  chosenMonthHandlerToDate(date, datepicker) {
+  chosenMonthHandlerToDate(date, datepicker): void {
     this.dateForm.controls.toDate.patchValue(date.endOf('month'));
     datepicker.close();
   }
 
-  filterDateSubscription() {
+  filterDateSubscription(): void {
     this.dateForm
       .get([FilterNames.fromDate])
       .valueChanges.pipe(untilDestroyed(this))
