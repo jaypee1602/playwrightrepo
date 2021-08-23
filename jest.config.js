@@ -1,3 +1,5 @@
+const jestPresetAngularSerializers = require('jest-preset-angular/build/serializers')
+
 module.exports = {
   setupFilesAfterEnv: ['<rootDir>/src/setup-jest.ts'],
   globals: {
@@ -30,8 +32,5 @@ module.exports = {
   transformIgnorePatterns: ['node_modules/(?!@ngrx)'],
   modulePathIgnorePatterns: ['dist'],
   preset: "jest-preset-angular",
-  snapshotSerializers: [
-    'jest-preset-angular/build/AngularSnapshotSerializer.js',
-    'jest-preset-angular/build/HTMLCommentSerializer.js',
-  ]
+  snapshotSerializers: jestPresetAngularSerializers
 };

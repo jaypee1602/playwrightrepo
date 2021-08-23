@@ -1,6 +1,6 @@
-@import '~@angular/material/theming';
+@use '~@angular/material' as mat;
 
-@include mat-core();
+@include mat.core();
 
 $mat-app-primary: (
   50 : #e0eaf2,
@@ -35,9 +35,9 @@ $mat-app-primary: (
   )
 );
 
-$theme-primary: mat-palette($mat-app-primary);
-$theme-accent: mat-palette($mat-orange);
+$theme-primary: mat.define-palette($mat-app-primary);
+$theme-accent: mat.define-palette(mat.$orange-palette);
 
-$theme: mat-light-theme($theme-primary, $theme-accent);
+$theme: mat.define-light-theme($theme-primary, $theme-accent);
 
-@include angular-material-theme($theme);
+@include mat.all-component-themes($theme);

@@ -56,8 +56,9 @@ describe('CategoriesSelectComponent', () => {
     spectator.setInput('isEmptyValue', true);
 
     const { debugElement } = spectator.fixture;
-    const categorySelect = debugElement.query(By.css('[formcontrolname=category] .mat-select-trigger'))
-      .nativeElement;
+    const categorySelect = debugElement.query(
+      By.css('[formcontrolname=category] .mat-select-trigger'),
+    ).nativeElement;
     categorySelect.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();
@@ -71,8 +72,9 @@ describe('CategoriesSelectComponent', () => {
     await spectator.fixture.whenStable();
     expect(spectator.component.selectCategory.emit).toHaveBeenCalledTimes(1);
 
-    const subCategorySelect = debugElement.query(By.css('[formcontrolname=subCategory] .mat-select-trigger'))
-      .nativeElement;
+    const subCategorySelect = debugElement.query(
+      By.css('[formcontrolname=subCategory] .mat-select-trigger'),
+    ).nativeElement;
     subCategorySelect.click();
     spectator.detectChanges();
     await spectator.fixture.whenStable();

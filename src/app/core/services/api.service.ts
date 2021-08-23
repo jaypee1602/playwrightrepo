@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
 import { combineLatest, Observable, zip } from 'rxjs';
 import { map } from 'rxjs/operators';
 import {
@@ -238,7 +238,7 @@ export class ApiService {
   updateBatchUsersRights(usersRights: UserRights[]): Observable<UserRights[]> {
     return this.http
       .put<{ usersRights: UserRights[] }>(environment.api().userRightsApi, usersRights)
-      .pipe(map((response) => response.usersRights));
+      .pipe(map((response: { usersRights: UserRights[] }) => response.usersRights));
   }
 
   getUserRights(userId: number) {
@@ -460,7 +460,7 @@ export class ApiService {
       .pipe(map((data: { bankAccount: BankAccount }) => data.bankAccount));
   }
 
-  updateBatchPaymentAccounts(payments) {
+  updateBatchPaymentAccounts(payments): Observable<BankAccount[]> {
     const payments$ = payments.map((payment) => {
       const { id, aliasName, refObjectId } = payment;
       return this.updatePaymentAccount(id, aliasName, refObjectId);
@@ -519,7 +519,7 @@ export class ApiService {
       .get<{ results: Bank[] }>(`${environment.api().banksApi}/search`, {
         params,
       })
-      .pipe(map((data) => data.results));
+      .pipe(map((data: { results: Bank[] }) => data.results));
   }
 
   createMatching(matchObj) {
@@ -660,7 +660,7 @@ export class ApiService {
         responseType: 'text' as 'json',
       })
       .pipe(
-        map((response) => {
+        map((response: HttpResponse<string>) => {
           const [filenameHeaderString] = response.headers
             .get('content-disposition')
             .split(';')

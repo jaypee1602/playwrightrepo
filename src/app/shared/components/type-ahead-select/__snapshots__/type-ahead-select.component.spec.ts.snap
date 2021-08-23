@@ -13,11 +13,9 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
   searchTextChange={[Function EventEmitter_]}
   selectedItemChange={[Function EventEmitter_]}
 >
-  <div
-    class="ng-star-inserted"
-  >
+  <div>
     <mat-form-field
-      class="full-width-field mat-form-field ng-tns-c8-0 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+      class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
     >
       <div
         class="mat-form-field-wrapper"
@@ -39,43 +37,31 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
               autocomplete="off"
               class="type-ahead-input mat-autocomplete-trigger mat-input-element mat-form-field-autofill-control ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
               data-placeholder="Enter at least 3 characters to see the list"
-              id="mat-input-2"
               matinput=""
-              ng-reflect-autocomplete="[object Object]"
-              ng-reflect-autocomplete-attribute="off"
-              ng-reflect-model=""
-              ng-reflect-placeholder="Enter at least 3 characters to"
-              ng-reflect-type="text"
               role="combobox"
               type="text"
             />
             <mat-autocomplete
-              class=""
-              ng-reflect-class-list="banks-panel"
-              ng-reflect-panel-width="30"
               panelwidth="30"
             >
               
             </mat-autocomplete>
             
             <mat-spinner
-              class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation ng-star-inserted"
+              class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation"
               mode="indeterminate"
-              ng-reflect-diameter="20"
               role="progressbar"
               style="width: 20px; height: 20px;"
             >
               <svg
                 aria-hidden="true"
                 focusable="false"
-                ng-reflect-ng-switch="true"
                 preserveAspectRatio="xMidYMid meet"
                 style="width: 20px; height: 20px;"
                 viewBox="0 0 12 12"
               >
                 
                 <circle
-                  class="ng-star-inserted"
                   cx="50%"
                   cy="50%"
                   r="5"
@@ -89,18 +75,11 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
             >
               
               <label
-                aria-owns="mat-input-2"
-                class="mat-form-field-label ng-tns-c8-0 mat-empty mat-form-field-empty ng-star-inserted"
-                for="mat-input-2"
-                id="mat-form-field-label-5"
-                ng-reflect-disabled="true"
-                ng-reflect-ng-switch="true"
+                class="mat-form-field-label mat-empty mat-form-field-empty"
               >
                 
                 
-                <mat-label
-                  class="ng-star-inserted"
-                >
+                <mat-label>
                   
                 </mat-label>
                 
@@ -112,7 +91,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
         </div>
         
         <div
-          class="mat-form-field-underline ng-tns-c8-0 ng-star-inserted"
+          class="mat-form-field-underline"
         >
           <span
             class="mat-form-field-ripple"
@@ -120,12 +99,11 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
         </div>
         <div
           class="mat-form-field-subscript-wrapper"
-          ng-reflect-ng-switch="hint"
         >
           
           
           <div
-            class="mat-form-field-hint-wrapper ng-tns-c8-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+            class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
             style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
           >
             
@@ -154,11 +132,9 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
   searchTextChange={[Function EventEmitter_]}
   selectedItemChange={[Function EventEmitter_]}
 >
-  <div
-    class="ng-star-inserted"
-  >
+  <div>
     <mat-form-field
-      class="full-width-field mat-form-field ng-tns-c4-0 mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+      class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
     >
       <div
         class="mat-form-field-wrapper"
@@ -180,20 +156,11 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
               autocomplete="off"
               class="type-ahead-input mat-autocomplete-trigger mat-input-element mat-form-field-autofill-control ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
               data-placeholder="test placeholder"
-              id="mat-input-1"
               matinput=""
-              ng-reflect-autocomplete="[object Object]"
-              ng-reflect-autocomplete-attribute="off"
-              ng-reflect-model=""
-              ng-reflect-placeholder="test placeholder"
-              ng-reflect-type="text"
               role="combobox"
               type="text"
             />
             <mat-autocomplete
-              class=""
-              ng-reflect-class-list="banks-panel"
-              ng-reflect-panel-width="30"
               panelwidth="30"
             >
               
@@ -204,18 +171,11 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
             >
               
               <label
-                aria-owns="mat-input-1"
-                class="mat-form-field-label ng-tns-c4-0 mat-empty mat-form-field-empty ng-star-inserted"
-                for="mat-input-1"
-                id="mat-form-field-label-3"
-                ng-reflect-disabled="true"
-                ng-reflect-ng-switch="true"
+                class="mat-form-field-label mat-empty mat-form-field-empty"
               >
                 
                 
-                <mat-label
-                  class="ng-star-inserted"
-                >
+                <mat-label>
                   test label
                 </mat-label>
                 
@@ -227,7 +187,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
         </div>
         
         <div
-          class="mat-form-field-underline ng-tns-c4-0 ng-star-inserted"
+          class="mat-form-field-underline"
         >
           <span
             class="mat-form-field-ripple"
@@ -235,12 +195,11 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
         </div>
         <div
           class="mat-form-field-subscript-wrapper"
-          ng-reflect-ng-switch="hint"
         >
           
           
           <div
-            class="mat-form-field-hint-wrapper ng-tns-c4-0 ng-trigger ng-trigger-transitionMessages ng-star-inserted"
+            class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
             style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
           >
             

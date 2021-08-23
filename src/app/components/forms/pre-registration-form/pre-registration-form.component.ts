@@ -20,7 +20,8 @@ import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detect
 })
 export class PreRegistrationFormComponent
   extends FormChangeDetectorBase<InformationUnit>
-  implements OnDestroy {
+  implements OnDestroy
+{
   refObjectIdFromAccount: number;
 
   infoUnitStatus = InfoUnitStatus;

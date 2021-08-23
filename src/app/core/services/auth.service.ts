@@ -25,7 +25,7 @@ export class AuthService {
   ) {}
 
   async initAuth() {
-    return new Promise((resolveFn, rejectFn) => {
+    return new Promise<void>((resolveFn) => {
       // setup oauthService
       this.oauthService.configure(this.authConfig);
       this.oauthService.setStorage(localStorage);

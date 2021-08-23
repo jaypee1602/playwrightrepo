@@ -113,9 +113,10 @@ export class JournalEntriesEffects {
         if (!(infoUnitId >= 0 || refObjectId >= 0)) {
           throw new TypeError('Either infoUnitId or refObjectId should be provided to create Journal Entry');
         }
-        return (infoUnitId > -1
-          ? this.apiService.createJournalEntries(infoUnitId, journalEntries)
-          : this.apiService.createJournalEntriesByRefObjectId(refObjectId, journalEntries)
+        return (
+          infoUnitId > -1
+            ? this.apiService.createJournalEntries(infoUnitId, journalEntries)
+            : this.apiService.createJournalEntriesByRefObjectId(refObjectId, journalEntries)
         ).pipe(
           map((result) => {
             if (resolve) {
