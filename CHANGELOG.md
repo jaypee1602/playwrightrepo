@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.11.0
+- feat: upgrade package.json dependencies to the latest versions
+- feat: pre-fill due date with invoice date after input/ocr in the workflow
+- refactor: invite user with providing user rights with one request
+
 
 ## v0.10.0
 - feat: disable possibility to review and export imported JE on the 'booking review' page and filter imported JE on the 'export' page
