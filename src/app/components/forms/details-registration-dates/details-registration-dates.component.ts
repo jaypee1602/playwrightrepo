@@ -22,7 +22,8 @@ import { JournalEntryAccounting, InformationUnit } from '@app/core/models';
 })
 export class DetailsRegistrationDatesComponent
   extends FormChangeDetectorBase<InformationUnit>
-  implements OnDestroy {
+  implements OnDestroy
+{
   minDate: Date;
 
   maxDate: Date;

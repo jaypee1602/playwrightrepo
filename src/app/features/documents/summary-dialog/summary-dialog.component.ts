@@ -1,6 +1,13 @@
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { CostCenter, InformationUnit, Partner, JournalEntry, InfoUnitStatus } from '@app/core/models';
+import {
+  CostCenter,
+  InformationUnit,
+  Partner,
+  JournalEntry,
+  InfoUnitStatus,
+  Account,
+} from '@app/core/models';
 import { Observable } from 'rxjs';
 import { FormService } from '@app/core/services';
 

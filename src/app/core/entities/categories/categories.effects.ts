@@ -4,6 +4,7 @@ import { catchError, exhaustMap, map } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
 import { UtilsService } from '@app/core/services/utils.service';
+import { Category } from '@app/core/models';
 import { CategoriesActions } from './categories.actions';
 
 @Injectable()
@@ -12,7 +13,7 @@ export class CategoriesEffects {
     this.actions$.pipe(
       ofType(CategoriesActions.CategoriesLoad),
       exhaustMap(() => this.apiService.getCategories()),
-      map((categories) =>
+      map((categories: Category[]) =>
         CategoriesActions.CategoriesLoadSuccess({
           categories: this.utilsService.mapCategories(categories),
         }),
