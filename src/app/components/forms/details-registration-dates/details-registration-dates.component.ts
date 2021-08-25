@@ -22,7 +22,8 @@ import { JournalEntryAccounting, InformationUnit } from '@app/core/models';
 })
 export class DetailsRegistrationDatesComponent
   extends FormChangeDetectorBase<InformationUnit>
-  implements OnDestroy {
+  implements OnDestroy
+{
   minDate: Date;
 
   maxDate: Date;
@@ -167,7 +168,8 @@ export class DetailsRegistrationDatesComponent
     const preliminaryVatReturnDate = this.formService.setPreliminaryVatReturnDate(
       iu.accounting.preliminaryVatReturnDate,
     );
-    const accounting = { ...iu.accounting, preliminaryVatReturnDate };
+    const dueDate = iu.accounting.dueDate || this.formService.getDueDateFromOCR(iu?.lineItems);
+    const accounting = { ...iu.accounting, preliminaryVatReturnDate, dueDate };
     this.formGroup.patchValue({ ...iu, accounting: accounting as JournalEntryAccounting });
     this.storeFormHash();
   }

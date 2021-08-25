@@ -10,21 +10,7 @@ export enum TaxAccountsNumbers {
 export const BASIC_TAX_ACCOUNT_IDS = [1400, 1406, 1401];
 
 export const TAX_ACCOUNT_IDS = [
-  1400,
-  1401,
-  1402,
-  1404,
-  1406,
-  1407,
-  1419,
-  1413,
-  1412,
-  3837,
-  3804,
-  3802,
-  3835,
-  3808,
-  3807,
+  1400, 1401, 1402, 1404, 1406, 1407, 1419, 1413, 1412, 3837, 3804, 3802, 3835, 3808, 3807,
 ];
 
 export const DEFAULT_TAX_ACCOUNT_GROUPS = [

@@ -389,14 +389,8 @@ export class InfoUnitFormComponent implements OnInit {
 
     if (status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER && !this.isImportantDocument) {
       const { invoiceNumber, notes, contract, accounting: acc } = this.detailsRegistrationDates?.value;
-      const {
-        currency,
-        documentDate,
-        dueDate,
-        preliminaryVatReturnDate,
-        serviceDateStart,
-        serviceDateEnd,
-      } = acc;
+      const { currency, documentDate, dueDate, preliminaryVatReturnDate, serviceDateStart, serviceDateEnd } =
+        acc;
       const accounting = {
         currency,
         preliminaryVatReturnDate: this.formService.getPreliminaryVatReturnDate(preliminaryVatReturnDate),
@@ -744,9 +738,8 @@ export class InfoUnitFormComponent implements OnInit {
     this.accountFormName = this.infoUnitService.isCategoryDirectionReversed(categoryName)
       ? 'gegenKonto'
       : 'konto';
-    this.isApplicableForReverseCharge = this.infoUnitService.isCategoryApplicableForReverseCharge(
-      categoryName,
-    );
+    this.isApplicableForReverseCharge =
+      this.infoUnitService.isCategoryApplicableForReverseCharge(categoryName);
   }
 
   selectPaymentMethod(method: BankAccount | CashBook) {

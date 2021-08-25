@@ -8,7 +8,6 @@ exports[`ButtonComponent should match snapshot color param passed 1`] = `
   <button
     class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base _mat-animation-noopable mat-accent"
     mat-icon-button=""
-    ng-reflect-color="accent"
   >
     <span
       class="mat-button-wrapper"
@@ -25,9 +24,6 @@ exports[`ButtonComponent should match snapshot color param passed 1`] = `
     <span
       class="mat-button-ripple mat-ripple mat-button-ripple-round"
       matripple=""
-      ng-reflect-centered="true"
-      ng-reflect-disabled="false"
-      ng-reflect-trigger="[object HTMLButtonElement]"
     />
     <span
       class="mat-button-focus-overlay"
@@ -46,8 +42,6 @@ exports[`ButtonComponent should match snapshot when disabled 1`] = `
     class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary _mat-animation-noopable mat-button-disabled"
     disabled="true"
     mat-icon-button=""
-    ng-reflect-color="primary"
-    ng-reflect-disabled="true"
   >
     <span
       class="mat-button-wrapper"
@@ -64,9 +58,6 @@ exports[`ButtonComponent should match snapshot when disabled 1`] = `
     <span
       class="mat-button-ripple mat-ripple mat-button-ripple-round"
       matripple=""
-      ng-reflect-centered="true"
-      ng-reflect-disabled="true"
-      ng-reflect-trigger="[object HTMLButtonElement]"
     />
     <span
       class="mat-button-focus-overlay"
@@ -84,8 +75,6 @@ exports[`ButtonComponent should match snapshot with known type 1`] = `
   <button
     class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
     mat-icon-button=""
-    ng-reflect-color="primary"
-    ng-reflect-message="Kommentieren"
   >
     <span
       class="mat-button-wrapper"
@@ -102,9 +91,6 @@ exports[`ButtonComponent should match snapshot with known type 1`] = `
     <span
       class="mat-button-ripple mat-ripple mat-button-ripple-round"
       matripple=""
-      ng-reflect-centered="true"
-      ng-reflect-disabled="false"
-      ng-reflect-trigger="[object HTMLButtonElement]"
     />
     <span
       class="mat-button-focus-overlay"
