@@ -12,6 +12,7 @@ import {
 } from '@app/core/models';
 import Debounce from 'debounce-decorator';
 import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detection-base.abstract';
+import { FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'do-pre-registration-form',
@@ -71,16 +72,16 @@ export class PreRegistrationFormComponent
   @Output() focusOut = new EventEmitter();
 
   // abstract methods of the base class //
-  createInitialForm() {
+  createInitialForm(): FormGroup {
     return this.formService.getBlankForm100();
   }
 
-  setFormValue(iu: InformationUnit) {
+  setFormValue(iu: InformationUnit): void {
     this.formGroup.patchValue(iu);
   }
   // --------------------------------- //
 
-  protected afterChanges(value) {
+  protected afterChanges(value): void {
     this.changes.emit(value);
   }
 
@@ -95,12 +96,12 @@ export class PreRegistrationFormComponent
     }
   }
 
-  onSelectPaymentAccount(account) {
+  onSelectPaymentAccount(account: BankAccount | CashBook): void {
     this.setRefObjectId(account);
     this.selectPaymentMethod.emit(account);
   }
 
-  setRefObjectId(account) {
+  setRefObjectId(account: BankAccount | CashBook): void {
     const refObjectIdControl = this.formGroup.controls.refObjectId;
     if (!refObjectIdControl.value && account) {
       refObjectIdControl.patchValue(account.refObjectId);
@@ -108,25 +109,25 @@ export class PreRegistrationFormComponent
     }
   }
 
-  onSelectRefObject(refObject) {
+  onSelectRefObject(refObject: RefObject): void {
     if (refObject) {
       this.selectRefObject.emit(refObject);
     }
   }
 
-  changePaid(paidValue) {
+  changePaid(paidValue: boolean): void {
     this.setValue('paid', paidValue);
     if (!paidValue) {
       this.clearPaymentIds();
     }
   }
 
-  clearPaymentIds() {
+  clearPaymentIds(): void {
     this.setValue('paymentAccountId', null);
     this.setValue('paymentAccountType', null);
   }
 
-  focusOutPaidCheckbox() {
+  focusOutPaidCheckbox(): void {
     if (!this.formGroup.controls.paid.value) {
       this.focusOut.emit();
     }
@@ -136,7 +137,7 @@ export class PreRegistrationFormComponent
     super(formService);
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.destroy();
   }
 }

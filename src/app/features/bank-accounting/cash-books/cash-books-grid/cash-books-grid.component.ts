@@ -15,7 +15,7 @@ export class CashBooksGridComponent {
 
   selectedRowIndex = -1;
 
-  @Input() set cashBooks(cashBooks) {
+  @Input() set cashBooks(cashBooks: CashBook[]) {
     if (cashBooks) {
       this.displayedColumns = ['name', 'currency', 'balance', 'refObjectId', 'editColumn'];
       this.initTable(cashBooks);
@@ -34,7 +34,7 @@ export class CashBooksGridComponent {
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  initTable(data) {
+  initTable(data: CashBook[]): void {
     this.dataSource = new MatTableDataSource(data);
     this.dataSource.filterPredicate = (cashBooks, filter) =>
       (!filter.refObjectId || cashBooks.refObjectId === filter.refObjectId) &&
@@ -42,7 +42,7 @@ export class CashBooksGridComponent {
     this.dataSource.sort = this.sort;
   }
 
-  onSelectCashBook(cashBook: CashBook) {
+  onSelectCashBook(cashBook: CashBook): void {
     this.selectCashBookForEdit.emit(cashBook);
     this.selectedRowIndex = cashBook.id;
   }

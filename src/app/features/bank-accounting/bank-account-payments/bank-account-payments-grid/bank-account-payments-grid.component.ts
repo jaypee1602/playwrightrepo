@@ -37,7 +37,7 @@ export class BankAccountPaymentsGridComponent {
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  initTable(data) {
+  initTable(data: Payment[]): void {
     this.dataSource = new MatTableDataSource(data);
     this.dataSource.filterPredicate = (payment, filter) =>
       (payment.finApiBankAccount.id && payment.finApiBankAccount.id === filter.paymentId) ||

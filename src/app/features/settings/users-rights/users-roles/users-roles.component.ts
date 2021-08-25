@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { UserRole } from '@app/core/models';
+import { User, UserRole } from '@app/core/models';
 import { Store } from '@ngrx/store';
 import { UsersActions, UsersState } from '@app/core/entities/users';
 import { getUserRightsById } from '@app/core/entities';
@@ -34,7 +34,7 @@ export class UsersRolesComponent {
 
   constructor(private store: Store<UsersState>, private translateService: TranslateService) {}
 
-  onSelectUser(user) {
+  onSelectUser(user: User) {
     this.selectedUserId = user?.id;
     // On the users rights page there is request to get all users rights and we just get rights from store
     this.store

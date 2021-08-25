@@ -27,16 +27,16 @@ export class ImportBankDialogComponent {
     this.isBanksLoading$ = store.select(getIsLoadingBanks);
   }
 
-  handleSearchTextChange(searchText: string) {
+  handleSearchTextChange(searchText: string): void {
     this.searchText = searchText;
     this.store.dispatch(actions.SearchBanks({ searchText }));
   }
 
-  handleBankSelect(bankId: number) {
+  handleBankSelect(bankId: number): void {
     this.selectedBankId = bankId;
   }
 
-  onImportBank() {
+  onImportBank(): void {
     this.importBank.emit({ bankId: this.selectedBankId });
   }
 }

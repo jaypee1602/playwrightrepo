@@ -29,11 +29,11 @@ export class MatchingDialogComponent {
     },
   ];
 
-  selectAction(action) {
+  selectAction(action: MatchingDifferenceAction): void {
     this.selectedAction = action;
   }
 
-  onSave() {
+  onSave(): void {
     this.saveDifferenceAction.emit(this.selectedAction);
   }
 }

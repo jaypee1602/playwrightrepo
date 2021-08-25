@@ -9,11 +9,11 @@ export class CancelTransactionDialogComponent {
 
   @Output() cancelTransactionClick = new EventEmitter<{ cancelText: string }>();
 
-  onCommentChange(cancelText) {
-    this.cancelText = cancelText.target.value;
+  onCommentChange(cancelText: string): void {
+    this.cancelText = cancelText;
   }
 
-  onSave() {
+  onSave(): void {
     const { cancelText } = this;
     this.cancelTransactionClick.emit({ cancelText });
   }

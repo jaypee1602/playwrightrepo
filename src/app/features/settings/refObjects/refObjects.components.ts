@@ -111,7 +111,7 @@ export class RefObjectsComponent implements OnInit {
     return this.refObjectsFormArray.controls[index] as FormGroup;
   }
 
-  compareChanges(prev: RefObject[], curr: RefObject[]) {
+  compareChanges(prev: RefObject[], curr: RefObject[]): boolean {
     // compare for changes only fields which we can change on current page
     const newPrev = prev.map((item) => ({
       firstName: item.firstName,
@@ -139,7 +139,7 @@ export class RefObjectsComponent implements OnInit {
   }
 
   @Debounce(5)
-  getFormsDiff(value) {
+  getFormsDiff(value): void {
     const currFormRefObjects = value.refObjects || [];
     const initFormRefObjects =
       this.initForm$.getValue().refObjects && this.initForm$.getValue().refObjects.length
@@ -167,22 +167,22 @@ export class RefObjectsComponent implements OnInit {
     });
   }
 
-  getInitRefObjectsList(id) {
+  getInitRefObjectsList(id: number): RefObject[] {
     return this.refObjects?.filter(
       (refObject) => refObject.id !== id && refObject.nodeType !== NodeTypeIds.RefEstate,
     );
   }
 
-  addRefObjectFormItem() {
+  addRefObjectFormItem(): void {
     this.isAddBtnDisabled = true;
     this.refObjectsFormArray.push(this.refObjectFormItem);
   }
 
-  selectRefObjectType(nodeType, index) {
+  selectRefObjectType(nodeType: string, index: number): void {
     this.setValidators(nodeType, index);
   }
 
-  setRefObjects(refObjects) {
+  setRefObjects(refObjects: RefObject[]): void {
     this.refObjectsFormArray.controls = [];
     if (!(refObjects && refObjects.length)) {
       return;
@@ -210,7 +210,7 @@ export class RefObjectsComponent implements OnInit {
     this.initForm$.next(this.formGroup.getRawValue());
   }
 
-  setValidators(nodeType, index) {
+  setValidators(nodeType: string, index: number): void {
     if (nodeType === NodeTypeIds.RefPerson) {
       this.getRefObjectFormGroup(index).controls.firstName.setValidators([Validators.required]);
       this.getRefObjectFormGroup(index).controls.lastName.setValidators([Validators.required]);
@@ -225,7 +225,7 @@ export class RefObjectsComponent implements OnInit {
     this.getRefObjectFormGroup(index).controls.name.updateValueAndValidity();
   }
 
-  saveRefObjects() {
+  saveRefObjects(): void {
     this.isAction = true;
     // delete 'bookingIds' property to avoid api error 'Invalid request body. Either empty or erroneous json.'
     this.refObjectsForSave = this.refObjectsForSave.map((item) => {
@@ -252,13 +252,13 @@ export class RefObjectsComponent implements OnInit {
       );
   }
 
-  getPermissions(refObjects) {
+  getPermissions(refObjects: RefObject[]): void {
     if (refObjects && refObjects.length && this.userRights) {
       this.store.dispatch(MyUserRightsLoad({ user: this.myUser }));
     }
   }
 
-  deleteRefObjectFormItem(refObject, index) {
+  deleteRefObjectFormItem(refObject, index: number): void {
     if (refObject.controls.id && refObject.controls.id.value) {
       this.onDeleteRefObject(refObject.value);
     } else {
@@ -267,7 +267,7 @@ export class RefObjectsComponent implements OnInit {
     this.isAddBtnDisabled = false;
   }
 
-  onDeleteRefObject(refObject) {
+  onDeleteRefObject(refObject: RefObject): void {
     this.confirmDialogService
       .open('views.dialogues.deleteRefObject')
       .pipe(untilDestroyed(this))
@@ -278,13 +278,13 @@ export class RefObjectsComponent implements OnInit {
       });
   }
 
-  onChangeQuotas(quotas, index) {
+  onChangeQuotas(quotas, index: number) {
     this.getRefObjectFormGroup(index).controls.inputTaxDeductionQuotas.patchValue(quotas);
     this.getRefObjectFormGroup(index).controls.inputTaxDeductionQuotas.markAsDirty();
     this.getFormsDiff(this.formGroup.getRawValue());
   }
 
-  showGraph() {
+  showGraph(): void {
     let links = [];
     const nodes = [];
 
@@ -301,7 +301,7 @@ export class RefObjectsComponent implements OnInit {
     };
   }
 
-  getLinks(refObject) {
+  getLinks(refObject: RefObject) {
     return refObject.childrenIds.map((item) => ({
       id: `id${refObject.id}${item}`,
       source: `${refObject.id}`,
@@ -309,7 +309,7 @@ export class RefObjectsComponent implements OnInit {
     }));
   }
 
-  getNodes(refObject) {
+  getNodes(refObject: RefObject) {
     const { id, nodeType } = refObject;
     const label =
       refObject.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`;

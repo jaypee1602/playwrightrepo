@@ -71,7 +71,7 @@ export class MatchingComponent {
       });
   }
 
-  createMatching() {
+  createMatching(): void {
     const matchingObj = {
       informationUnitIds: this.infoUnitIds,
       transactionIds: this.transactionIds,
@@ -96,13 +96,13 @@ export class MatchingComponent {
     }
   }
 
-  clearValues() {
+  clearValues(): void {
     this.clearSelection.next();
     this.infoUnitIds = [];
     this.transactionIds = [];
   }
 
-  onSelectTransactions(transactions: TransactionAugmented[]) {
+  onSelectTransactions(transactions: TransactionAugmented[]): void {
     // setTimeout to get rid of "expression has changed" error
     setTimeout(() => {
       this.refIdFromTransactions = transactions?.length ? transactions[0].refObjectId$ : null;
@@ -111,7 +111,7 @@ export class MatchingComponent {
     this.transactionsAmount = transactions.reduce((prev, next) => prev + Math.abs(next.amount), 0);
   }
 
-  onSelectInfoUnits(infoUnits) {
+  onSelectInfoUnits(infoUnits: InformationUnit[]): void {
     // setTimeout to get rid of "expression has changed" error
     setTimeout(() => {
       this.refIdFromInfoUnits = infoUnits?.length ? infoUnits[0].refObjectId : null;
@@ -120,7 +120,7 @@ export class MatchingComponent {
     this.infoUnitsAmount = infoUnits.reduce((prev, next) => prev + next.accounting.totalAmount, 0);
   }
 
-  selectMatchedInfoUnit(infoUnit) {
+  selectMatchedInfoUnit(infoUnit): void {
     const transactionIdsArrays = infoUnit.matchings.map((item) => item.transactionIds);
     const transactionIds = [...transactionIdsArrays];
     this.intoUnitTransactions = this.transactions.filter((item) => transactionIds.includes(item.id));
