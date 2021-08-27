@@ -53,15 +53,15 @@ export class NavigationComponent {
     this.selectedTenant = tenantsService.getTenant();
   }
 
-  logout() {
+  logout(): void {
     this.store.dispatch(logout());
   }
 
-  onSelectTenant(tenant) {
+  onSelectTenant(tenant: string): void {
     this.tenantsService.setTenant(tenant);
   }
 
-  closeTaskNotification(tasksNotificationsComponent) {
+  closeTaskNotification(tasksNotificationsComponent: { isOpened: boolean }): void {
     if (tasksNotificationsComponent && tasksNotificationsComponent.isOpened) {
       // eslint-disable-next-line no-param-reassign
       tasksNotificationsComponent.isOpened = false;

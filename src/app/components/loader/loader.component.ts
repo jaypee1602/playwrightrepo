@@ -10,7 +10,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 export class LoaderComponent {
   isLoading = false;
 
-  @Input() set selectors(selectorsArray) {
+  @Input() set selectors(selectorsArray: unknown[]) {
     if (selectorsArray) {
       combineLatest([...selectorsArray])
         .pipe(untilDestroyed(this))

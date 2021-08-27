@@ -18,7 +18,7 @@ export class RefObjectSelectComponent implements OnChanges {
 
   @Input() refObjects: RefObject[];
 
-  @Input() set disabled(value) {
+  @Input() set disabled(value: boolean) {
     if (this.formGroup) {
       if (value) {
         this.formGroup.controls.refObjectId.disable();
@@ -79,12 +79,12 @@ export class RefObjectSelectComponent implements OnChanges {
     }
   }
 
-  onSelectRefObject(refObjectId) {
+  onSelectRefObject(refObjectId: RefObject | RefObject[]): void {
     const refObject = this.getSelectedRefObject(refObjectId);
     this.selectRefObject.emit(refObject);
   }
 
-  getSelectedRefObject(refObjectId) {
+  getSelectedRefObject(refObjectId): RefObject | RefObject[] {
     if (this.multiple) {
       return this.refObjects.filter((item) => refObjectId.indexOf(item.id) !== -1);
     }

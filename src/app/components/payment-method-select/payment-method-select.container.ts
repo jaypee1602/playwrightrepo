@@ -50,11 +50,11 @@ export class PaymentMethodSelectContainer {
     });
   }
 
-  getBankAccounts() {
+  getBankAccounts(): void {
     this.paymentAccounts$ = this.store.select(getPaymentsAll);
   }
 
-  getCashBookAccounts() {
+  getCashBookAccounts(): void {
     this.store
       .select(getCashBooksAll)
       .pipe(untilDestroyed(this))
@@ -67,7 +67,7 @@ export class PaymentMethodSelectContainer {
     }
   }
 
-  getAllPaymentAccounts() {
+  getAllPaymentAccounts(): void {
     this.paymentAccounts$ = combineLatest([
       this.store.select(getPaymentsAll),
       this.store.select(getCashBooksAll),

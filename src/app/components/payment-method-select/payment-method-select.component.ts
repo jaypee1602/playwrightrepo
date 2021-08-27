@@ -90,7 +90,7 @@ export class PaymentMethodSelectComponent {
     }
   }
 
-  setPaymentMethod(selectedValue) {
+  setPaymentMethod(selectedValue: PaymentAccountObj): void {
     let paymentAccount;
     const bankAccounts = this._paymentAccounts.filter(
       (item) => item.accountType === PaymentAccountType.BANK_ACCOUNT,
@@ -109,11 +109,11 @@ export class PaymentMethodSelectComponent {
     this.selectPaymentAccount.emit(paymentAccount);
   }
 
-  selectPaymentMethod(paymentAccount) {
+  selectPaymentMethod(paymentAccount: BankAccount): void {
     this.selectPaymentAccount.emit(paymentAccount);
   }
 
-  clearSelect() {
+  clearSelect(): void {
     this._formGroup.controls.paymentAccount.patchValue(null);
   }
 }

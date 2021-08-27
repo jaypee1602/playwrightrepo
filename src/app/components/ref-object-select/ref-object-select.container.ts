@@ -78,17 +78,17 @@ export class RefObjectSelectContainer implements OnInit {
     });
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.tryToDetectSelected();
   }
 
-  filterRefObjectsByType() {
+  filterRefObjectsByType(): void {
     if (this.nodeType && this._refObjects && this._refObjects.length) {
       this._refObjects = this._refObjects.filter((item) => item.nodeType !== this.nodeType);
     }
   }
 
-  onSelectRefObject(event) {
+  onSelectRefObject(event: RefObject): void {
     if (this.autoSelectLastUsed) {
       this.storeService.persist(this.storedRefObjectKey, event.id);
     }
@@ -96,10 +96,10 @@ export class RefObjectSelectContainer implements OnInit {
     this.selectRefObject.emit(event);
   }
 
-  async handleSelectRefObject(data: RefObject | RefObject[]) {
+  async handleSelectRefObject(data: RefObject | RefObject[]): Promise<void> {
     // no confirmation modal support for 'multiple' mode
     if (this.multiple) {
-      const refObjects = data as RefObject[];
+      const refObjects = data as RefObject;
       this.onSelectRefObject(refObjects);
       return;
     }
