@@ -79,7 +79,7 @@ export class RefObjectSelectComponent implements OnChanges {
     }
   }
 
-  onSelectRefObject(refObjectId: RefObject | RefObject[]): void {
+  onSelectRefObject(refObjectId: string | number): void {
     const refObject = this.getSelectedRefObject(refObjectId);
     this.selectRefObject.emit(refObject);
   }
