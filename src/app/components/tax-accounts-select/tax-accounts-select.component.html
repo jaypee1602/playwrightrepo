@@ -1,6 +1,11 @@
 <mat-form-field class="full-width-field">
   <mat-label>{{label}}</mat-label>
-  <mat-select (selectionChange)="selectAccount($event.value)" [required]="required" (blur)="onTouched()" [(ngModel)]="val">
+  <mat-select
+    (selectionChange)="selectAccount($event.value)"
+    [disabled]="disabled"
+    [required]="required"
+    (blur)="onTouched()"
+    [(ngModel)]="val">
     <mat-option [value]="null"><span translate>labels.none</span></mat-option>
     <mat-option *ngFor="let account of taxAccounts" [value]="account.id">
       {{account.label}}
