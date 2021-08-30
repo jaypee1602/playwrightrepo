@@ -6,7 +6,7 @@
       matInput
       type="text"
       autocomplete="off"
-      placeholder="{{(placeholder ||'actions.pickOne') | translate}}"
+      placeholder="{{(placeholder || 'actions.pickOne') | translate}}"
       [disabled]="disabled"
       [(ngModel)]="searchString"
       [errorStateMatcher]="errorMatcher"
