@@ -44,7 +44,7 @@ export abstract class FormChangeDetectorBase<T> {
   }
 
   protected checkValidity(): boolean {
-    return this.formGroup.valid;
+    return !this.formGroup.invalid;
   }
 
   // could be redefined to transform value before it get to onChange method
