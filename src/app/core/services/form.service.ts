@@ -494,8 +494,11 @@ export class FormService {
   }
 
   getPreliminaryVatReturnDate(preliminaryVatReturnDate) {
+    if (!preliminaryVatReturnDate) {
+      return null;
+    }
     const { year, month } = preliminaryVatReturnDate;
-    if (preliminaryVatReturnDate && (!year || !month)) {
+    if (!year || !month) {
       return null;
     }
     return `${year}-${month}`;
