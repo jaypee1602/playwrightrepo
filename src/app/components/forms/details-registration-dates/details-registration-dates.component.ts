@@ -39,12 +39,11 @@ export class DetailsRegistrationDatesComponent
     this.resetChangeDetection();
   }
 
-  @Input()
   get disabled(): boolean {
     return this.isDisabled;
   }
 
-  set disabled(value: boolean) {
+  @Input() set disabled(value: boolean) {
     if (value) {
       this.disable();
     } else {
