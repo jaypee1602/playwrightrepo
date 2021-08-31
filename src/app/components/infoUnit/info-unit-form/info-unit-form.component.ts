@@ -761,10 +761,12 @@ export class InfoUnitFormComponent implements OnInit {
 
   onChangeCost1(cost: CostCenter) {
     this.cost1 = cost || null;
+    this.changeRef.detectChanges();
   }
 
   onChangeCost2(cost: CostCenter) {
     this.cost2 = cost || null;
+    this.changeRef.detectChanges();
   }
 
   clearCostsValues() {
