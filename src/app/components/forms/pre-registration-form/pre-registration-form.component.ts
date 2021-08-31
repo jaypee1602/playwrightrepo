@@ -81,7 +81,7 @@ export class PreRegistrationFormComponent
   }
   // --------------------------------- //
 
-  protected afterChanges(value): void {
+  protected afterChanges(value: InformationUnit): void {
     this.changes.emit(value);
   }
 

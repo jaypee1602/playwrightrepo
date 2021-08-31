@@ -56,6 +56,7 @@ export class PaymentMethodSelectComponent {
     }
   }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   @Input() set paymentAccounts(payments) {
     // Here we make checking for array to avoid chromium browser bug with input updating problem
     // (value which we get after subscribing not trigger @Input() update)

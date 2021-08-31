@@ -9,6 +9,7 @@ import {
   CostCenter,
   JournalEntryStatus,
   JournalEntrySourceType,
+  InformationUnit,
 } from '@app/core/models';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import isEqual from 'lodash/isEqual';
@@ -176,7 +177,7 @@ export class ScheduleGridComponent {
     this.dataSource = new MatTableDataSource<PaymentScheduleAugmented>(data);
   }
 
-  cleanUpJournalEntry(entry: JournalEntry) {
+  cleanUpJournalEntry(entry: JournalEntry): InformationUnit {
     const cleanUpPosition = (position) => {
       const positionCopy = { ...position };
       delete positionCopy.id;

@@ -196,12 +196,11 @@ export class DetailsRegistrationFormComponent {
     return base;
   }
 
-  setValue(key, value, index: number): void {
+  setValue(key: string, value: number, index: number): void {
     this.formPositions.at(index).patchValue({ [key]: value });
   }
 
-  removePosition(position, index: number): void {
-    console.log('position', position);
+  removePosition(position: FormGroup, index: number): void {
     if (position.controls.id && position.controls.id.value) {
       this.deleteJournalEntry.emit(position.controls.id.value);
     } else {
@@ -231,8 +230,7 @@ export class DetailsRegistrationFormComponent {
     });
   }
 
-  changeUst(value, index: number): void {
-    console.log('changeUst', value);
+  changeUst(value: number, index: number): void {
     const netto = this.formPositions.at(index).get('netto').value;
     const betrag = +(+value + (netto || 0)).toFixed(2);
     this.setValue('betrag', betrag, index);
@@ -282,7 +280,7 @@ export class DetailsRegistrationFormComponent {
     });
   }
 
-  changeNetto(netto, index: number): void {
+  changeNetto(netto: number, index: number): void {
     const taxAccountId = this.formPositions.at(index).get('taxBookingAccountId').value;
     const account = this.accountService.getTaxAccountGroupById(taxAccountId);
     const taxRateValue = account?.value;
@@ -310,7 +308,7 @@ export class DetailsRegistrationFormComponent {
     }
   }
 
-  prefillValue(name, value, subName?, force = false): void {
+  prefillValue(name: string, value: string | number, subName?: string, force = false): void {
     this.formPositions.controls.forEach((item, index) => {
       const positionItem = subName
         ? this.formPositions.at(index).get([name]).get([subName])
