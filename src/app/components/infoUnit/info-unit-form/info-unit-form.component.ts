@@ -30,7 +30,6 @@ import {
   BankAccount,
   RefObject,
   Categories,
-  Category,
 } from '@app/core/models';
 import hash from 'hash-it';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
@@ -371,7 +370,7 @@ export class InfoUnitFormComponent implements OnInit {
     this.handlePreRegistrationValidation();
   }
 
-  handleDateChanges(value): void {
+  handleDateChanges(value: { accounting: JournalEntryAccounting }): void {
     if (!value) return;
 
     const { accounting } = value;
@@ -441,7 +440,7 @@ export class InfoUnitFormComponent implements OnInit {
     return Math.max(this._infoUnit.status, status);
   }
 
-  getJournalEntries() {
+  getJournalEntries(): { value: JournalEntry[]; isFormChanged: boolean } {
     const accountingData = {
       ...this.detailsRegistrationDates?.value,
       accounting: this.detailsRegistrationDates?.value.accounting,
@@ -540,7 +539,7 @@ export class InfoUnitFormComponent implements OnInit {
     this.checkDetailsPanelState(status);
   }
 
-  async proceed(s = 50, settings: InfoUnitSaveSettings = {}) {
+  async proceed(s = 50, settings: InfoUnitSaveSettings = {}): Promise<void | Observable<InformationUnit>> {
     // this needed to allow the explicit status change (increase)
     let status = Math.max(this.getCurrentFormStatus(), s);
     const canSave = this.canSaveInfoUnit(status);
@@ -637,12 +636,12 @@ export class InfoUnitFormComponent implements OnInit {
     return true;
   }
 
-  handlePaymentScheduleUpdate(scheduledPayments: PaymentSchedule[]) {
+  handlePaymentScheduleUpdate(scheduledPayments: PaymentSchedule[]): void {
     this.scheduledPaymentsForUpdate = scheduledPayments;
     this.proceed();
   }
 
-  hideInfoUnit() {
+  hideInfoUnit(): void {
     this.infoUnitWasShared.emit();
     this.infoUnitService.save({
       ...this._infoUnit,

@@ -29,7 +29,7 @@ const reducer = createReducer(
   ),
 );
 
-export function CashBooksReducer(state: CashBooksState, action: Action) {
+export function CashBooksReducer(state: CashBooksState, action: Action): CashBooksState {
   return reducer(state, action);
 }
 
