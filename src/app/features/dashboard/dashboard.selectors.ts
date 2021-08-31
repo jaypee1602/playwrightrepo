@@ -8,7 +8,7 @@ export const getCreditorsTotalAmount = createSelector(getDashboardState, (state)
     for (const element of state.totalAmountAccounts) { // eslint-disable-line
     totalAmountAccounts.push({
       refObjectId: element.refObjectId,
-      amountCalculations: element.amountCalculations.filter(
+      amountCalculations: element.accountAmountsCalculation?.amountCalculations?.filter(
         (account) => account.accountNumber >= 70001 && account.accountNumber <= 79999,
       ),
     });
@@ -21,7 +21,7 @@ export const getDebtorsTotalAmount = createSelector(getDashboardState, (state) =
     for (const element of state.totalAmountAccounts) { // eslint-disable-line
     totalAmountAccounts.push({
       refObjectId: element.refObjectId,
-      amountCalculations: element.amountCalculations.filter(
+      amountCalculations: element.accountAmountsCalculation?.amountCalculations?.filter(
         (account) => account.accountNumber >= 10001 && account.accountNumber <= 19999,
       ),
     });

@@ -69,7 +69,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
       paused: false,
       invoiceNumber: null,
       partnerId: null,
-      matchings: [],
+      matching: {},
       paymentAccountId: null,
       paymentAccountType: null,
       statusChanges: [
@@ -119,7 +119,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
       paused: false,
       invoiceNumber: null,
       partnerId: null,
-      matchings: [],
+      matching: {},
       paymentAccountId: null,
       paymentAccountType: null,
       statusChanges: [
@@ -173,7 +173,7 @@ export function generateMockInfoUnit(): InformationUnit {
     paused: false,
     invoiceNumber: null,
     partnerId: null,
-    matchings: [],
+    matching: {},
     paymentAccountId: null,
     paymentAccountType: null,
     statusChanges: [
