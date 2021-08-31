@@ -4,7 +4,7 @@ import { State } from '@app/core/store';
 import { combineLatest } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 import { UtilsService } from '@app/core/services';
-import { TotalsDescriptor, AccountTotalsDescriptor } from '@app/core/models';
+import { TotalsDescriptor, AccountTotalsDescriptor, AccountAmountsCalculation } from '@app/core/models';
 import { Dictionary } from '@ngrx/entity';
 import { RRule } from 'rrule';
 
@@ -160,9 +160,10 @@ export class BuhaReviewComponent implements OnInit {
         .select(getAccountTotalsByRefObjectId, refObjectId)
         .pipe(untilDestroyed(this))
         .pipe(filter((x) => !!x))
-        .subscribe((data) => {
-          [...data].sort((a, b) => a.accountNumber - b.accountNumber);
-          this.accountTotals[refObjectId] = data.map((total) => ({
+        .subscribe((data: AccountAmountsCalculation) => {
+          const amountCalculations = data?.amountCalculations;
+          [...amountCalculations].sort((a, b) => a.accountNumber - b.accountNumber);
+          this.accountTotals[refObjectId] = amountCalculations.map((total) => ({
             ...total,
             displayName: total.accountName,
           }));
