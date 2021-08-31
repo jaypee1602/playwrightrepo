@@ -3,6 +3,7 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { DateTypes } from '@app/core/models';
 import { DATE_TYPES, FilterNames } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { MatDatepicker } from '@angular/material/datepicker';
 
 interface FilterValue {
   [FilterNames.statusId]: string;
@@ -56,12 +57,13 @@ export class DateTypesComponent {
     this.dateForm.controls.toDate.patchValue(null);
   }
 
-  chosenMonthHandlerFromDate(date, datepicker): void {
+  chosenMonthHandlerFromDate(date: string, datepicker: MatDatepicker<Date>): void {
     this.dateForm.controls.fromDate.patchValue(date);
     datepicker.close();
   }
 
-  chosenMonthHandlerToDate(date, datepicker): void {
+  // @types/luxon
+  chosenMonthHandlerToDate(date, datepicker: MatDatepicker<Date>): void {
     this.dateForm.controls.toDate.patchValue(date.endOf('month'));
     datepicker.close();
   }

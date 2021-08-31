@@ -75,7 +75,7 @@ export class DetailsRegistrationDatesComponent
     }
   }
 
-  changeDueDate(value): void {
+  changeDueDate(value: Date): void {
     if (!this.formAccounting.value.documentDate) {
       this.formAccounting.controls.documentDate.patchValue(value);
       this.changeDocumentDate(value);
@@ -87,7 +87,7 @@ export class DetailsRegistrationDatesComponent
     this.formContract.controls.resubmissionDate.patchValue(null);
   }
 
-  setMaxResubmissionDate(date) {
+  setMaxResubmissionDate(date): Date {
     if (date) {
       // max resubmissionDate = latestTerminationDate - 14 days
       const formatDate = typeof date === 'string' ? date : date.format('YYYY-MM-DD');
@@ -159,7 +159,7 @@ export class DetailsRegistrationDatesComponent
     return this.formService.getBlankDetailsAccounting();
   }
 
-  setInitialValue(iu): void {
+  setInitialValue(iu: InformationUnit): void {
     super.setInitialValue(iu);
     this.formAccounting.patchValue({ currency: 'EUR' });
   }
