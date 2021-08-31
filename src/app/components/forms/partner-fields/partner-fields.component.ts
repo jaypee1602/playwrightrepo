@@ -1,5 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
+import { BankConnection } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -20,22 +21,22 @@ export class PartnerFieldsComponent {
 
   constructor(private fb: FormBuilder) {}
 
-  get formBankConnections() {
+  get formBankConnections(): FormArray {
     return this._formGroup.get('bankConnections') as FormArray;
   }
 
-  get formPreferredIban() {
+  get formPreferredIban(): FormControl {
     return this._formGroup.get('preferredIban') as FormControl;
   }
 
-  get bankConnectionFormItem() {
+  get bankConnectionFormItem(): FormGroup {
     return this.fb.group({
       iban: [null],
       aliasName: [null],
     });
   }
 
-  setPreferredIban(formGroup) {
+  setPreferredIban(formGroup: FormGroup): void {
     if (formGroup && formGroup.controls.bankConnections) {
       this.formBankConnections.valueChanges.pipe(untilDestroyed(this)).subscribe((connections) => {
         if (!this.checkConnections(connections)) {
@@ -49,22 +50,22 @@ export class PartnerFieldsComponent {
     }
   }
 
-  filterConnections(connections) {
+  filterConnections(connections): BankConnection[] {
     return connections.filter((item) => item.iban);
   }
 
-  checkConnections(connections) {
+  checkConnections(connections): boolean {
     return (
       this.filterConnections(connections).length > 1 ||
       (this.formPreferredIban.value && this.filterConnections(connections).length !== 1)
     );
   }
 
-  addIbanFormItem() {
+  addIbanFormItem(): void {
     this.formBankConnections.push(this.bankConnectionFormItem);
   }
 
-  removeIbanFormItem(index) {
+  removeIbanFormItem(index: number): void {
     this.formBankConnections.removeAt(index);
   }
 }

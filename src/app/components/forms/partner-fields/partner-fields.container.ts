@@ -1,4 +1,4 @@
-import { FormArray } from '@angular/forms';
+import { FormArray, FormGroup } from '@angular/forms';
 import { FormService } from '@app/core/services';
 import { Partner } from '@app/core/models';
 import { Component, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
@@ -44,31 +44,31 @@ export class PartnerFieldsContainer extends FormChangeDetectorBase<Partner> impl
     this.checkNameExistOnTyping();
   }
 
-  protected afterChanges(value) {
+  protected afterChanges(value: Partner): void {
     this.changes.emit(value);
   }
 
-  protected mapFormValue() {
+  protected mapFormValue(): Partner {
     return this.formService.getPartnerBankConnections(this.formGroup);
   }
 
   // abstract methods of the base class //
-  createInitialForm() {
+  createInitialForm(): FormGroup {
     return this.formService.getBlankPartnerForm();
   }
 
-  setFormValue(partner: Partner) {
+  setFormValue(partner: Partner): void {
     this.formGroup.patchValue(partner);
     this.formService.setPartnerBankConnections(partner, this.formGroup);
     this.storeFormHash();
   }
   // --------------------------------- //
 
-  get formBankConnections() {
+  get formBankConnections(): FormArray {
     return this.formGroup.get('bankConnections') as FormArray;
   }
 
-  reset() {
+  reset(): void {
     super.reset();
     this.formService.clearFormArray(this.formBankConnections);
   }
@@ -88,7 +88,7 @@ export class PartnerFieldsContainer extends FormChangeDetectorBase<Partner> impl
       });
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.destroy();
   }
 }
