@@ -2,7 +2,7 @@
   <div class="col-sm-6">
     <mat-form-field class="full-width-field">
       <mat-label translate>journalEntry.cost1</mat-label>
-      <mat-select (selectionChange)="selectCost1($event.value)" [(value)]="selectedCost1Id" [formControlName]="controlNameCost1">
+      <mat-select (selectionChange)="selectCost1($event.value)" [(value)]="selectedCost1Id" formControlName="costCenter1Id">
         <mat-option [value]="null">
           <span translate>labels.isEmptyValue</span>
         </mat-option>
@@ -16,7 +16,7 @@
   <div class="col-sm-6">
     <mat-form-field class="full-width-field">
       <mat-label translate>journalEntry.cost2</mat-label>
-      <mat-select (selectionChange)="selectCost2($event.value)" [(value)]="selectedCost2Id" [formControlName]="controlNameCost2">
+      <mat-select (selectionChange)="selectCost2($event.value)" [(value)]="selectedCost2Id" formControlName="costCenter2Id">
         <mat-option [value]="null">
           <span translate>labels.isEmptyValue</span>
         </mat-option>

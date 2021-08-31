@@ -26,9 +26,31 @@ export class PreRegistrationFormComponent
 
   infoUnitStatus = InfoUnitStatus;
 
-  @Input() costCenters1: CostCenter[] = [];
+  _costCenters1 = [];
 
-  @Input() costCenters2: CostCenter[] = [];
+  _costCenters2 = [];
+
+  @Input() set costCenters1(costCenters1: CostCenter[]) {
+    this._costCenters1 = costCenters1;
+    if (!costCenters1?.length) {
+      this.setValue('costCenter1Id', null);
+    }
+  }
+
+  get costCenters1() {
+    return this._costCenters1;
+  }
+
+  @Input() set costCenters2(costCenters2: CostCenter[]) {
+    this._costCenters2 = costCenters2;
+    if (!costCenters2?.length) {
+      this.setValue('costCenter2Id', null);
+    }
+  }
+
+  get costCenters2() {
+    return this._costCenters2;
+  }
 
   private _paymentAccountObj: PaymentAccountObj;
 
