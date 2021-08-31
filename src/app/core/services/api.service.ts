@@ -20,7 +20,7 @@ import {
   CostCentersData,
   Payment,
   TotalsDescriptor,
-  AccountTotalsDescriptor,
+  AccountAmountsCalculation,
   JournalEntryExportContainer,
   BankAccount,
   ImportMapping,
@@ -199,9 +199,9 @@ export class ApiService {
     return this.http
       .get(`${environment.api().refObjectsApi}/${refObjectId}/accounts/amounts`, { params })
       .pipe(
-        map((data: { amountCalculations: AccountTotalsDescriptor[] }) => ({
+        map((data: { accountAmountsCalculation: AccountAmountsCalculation }) => ({
           refObjectId,
-          amountCalculations: data.amountCalculations,
+          accountAmountsCalculation: data.accountAmountsCalculation,
         })),
       );
   }
@@ -406,7 +406,11 @@ export class ApiService {
     params = params.set('provideMonthAmounts', 'true');
     return this.http
       .get(`${environment.api().refObjectsApi}/${refObjectId}/accounts/amounts`, { params })
-      .pipe(map((data: { amountCalculations: AccountTotalsDescriptor[] }) => data.amountCalculations));
+      .pipe(
+        map(
+          (data: { accountAmountsCalculation: AccountAmountsCalculation }) => data.accountAmountsCalculation,
+        ),
+      );
   }
 
   getAccountCategoriesAmounts(refObjectId: number, startDate?: string, endDate?: string) {

@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { AccountTotalsDescriptor } from '@app/core/models';
+import { AccountAmountsCalculation } from '@app/core/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const BatchTotalAmountAccounts = createAction(
@@ -17,7 +17,7 @@ export const BatchTotalAmountAccountsSuccess = createAction(
   props<{
     totalAmountAccounts: {
       refObjectId: number;
-      amountCalculations: AccountTotalsDescriptor[];
+      accountAmountsCalculation: AccountAmountsCalculation;
     }[];
   }>(),
 );
