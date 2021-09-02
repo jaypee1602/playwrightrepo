@@ -16,3 +16,33 @@ export enum TaskStatus {
   ascertainment = 'ascertainment',
   toBeApproved = 'toBeApproved',
 }
+
+export enum JournalEntryTag {
+  notApproved = 'notApproved',
+  approved = 'approved',
+  toBeReviewed = 'toBeReviewed',
+  manual = 'manual',
+  imported = 'imported',
+  reviewed = 'reviewed',
+  exported = 'exported',
+}
+
+export const JOURNAL_ENTRY_I18N_TAG = {
+  [JournalEntryTag.notApproved]: 'journalEntry.status.notApproved',
+  [JournalEntryTag.approved]: 'journalEntry.status.approved',
+  [JournalEntryTag.toBeReviewed]: 'journalEntry.status.toBeReviewed',
+  [JournalEntryTag.manual]: 'journalEntry.status.manual',
+  [JournalEntryTag.imported]: 'journalEntry.status.imported',
+  [JournalEntryTag.reviewed]: 'journalEntry.status.reviewed',
+  [JournalEntryTag.exported]: 'journalEntry.status.exported',
+};
+
+export const JOURNAL_ENTRY_CLASS = {
+  [JournalEntryTag.notApproved]: 'not-approved',
+  [JournalEntryTag.approved]: 'approved',
+  [JournalEntryTag.toBeReviewed]: 'to-be-reviewed',
+  [JournalEntryTag.manual]: 'manual',
+  [JournalEntryTag.imported]: 'imported',
+  [JournalEntryTag.reviewed]: 'reviewed',
+  [JournalEntryTag.exported]: 'exported',
+};

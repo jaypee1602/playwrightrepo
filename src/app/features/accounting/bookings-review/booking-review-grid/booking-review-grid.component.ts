@@ -11,7 +11,7 @@ import {
   JournalEntrySourceType,
 } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { FilterNames } from '@app/constants';
+import { FilterNames, JOURNAL_ENTRY_CLASS, JOURNAL_ENTRY_I18N_TAG } from '@app/constants';
 
 interface GroupBy {
   informationUnitId: string;
@@ -46,6 +46,7 @@ export class BookingReviewGridComponent {
     'refObjectId',
     'creatorName',
     'status',
+    'reviewColumn',
     'editColumn',
     'deleteColumn',
   ];
@@ -53,6 +54,10 @@ export class BookingReviewGridComponent {
   journalEntryStatus = JournalEntryStatus;
 
   journalEntrySourceType = JournalEntrySourceType;
+
+  journalEntryTag = JOURNAL_ENTRY_I18N_TAG;
+
+  journalEntryClass = JOURNAL_ENTRY_CLASS;
 
   _journalEntries: (JournalEntry | GroupBy)[] = [];
 

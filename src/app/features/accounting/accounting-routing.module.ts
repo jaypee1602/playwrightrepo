@@ -17,7 +17,7 @@ const routes: Routes = [
         component: ManualBookingComponent,
       },
       {
-        path: routesList.buhaReview,
+        path: routesList.susa,
         component: BuhaReviewComponent,
       },
       {
