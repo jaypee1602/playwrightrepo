@@ -81,6 +81,14 @@ import {
   ImportContainersSelectors,
 } from './importContainers';
 
+import {
+  MatchingsActions,
+  MatchingsReducer,
+  MatchingsState,
+  MatchingsEffects,
+  MatchingsSelectors,
+} from './matchings';
+
 export interface EntityState {
   categories: CategoriesState;
   refObjects: RefObjectsState;
@@ -94,6 +102,7 @@ export interface EntityState {
   journalEntries: JournalEntriesState;
   importMappings: ImportMappingsState;
   importContainers: ImportContainersState;
+  matchings: MatchingsState;
 }
 
 export function EntityReducer(state: EntityState, action: Action) {
@@ -110,6 +119,7 @@ export function EntityReducer(state: EntityState, action: Action) {
     journalEntries: JournalEntriesReducer,
     importMappings: ImportMappingsReducer,
     importContainers: ImportContainersReducer,
+    matchings: MatchingsReducer,
   })(state, action);
 }
 
@@ -126,6 +136,7 @@ export const EntityEffects = [
   JournalEntriesEffects,
   ImportMappingsEffects,
   ImportContainersEffects,
+  MatchingsEffects,
 ];
 
 export const EntityActions = {
@@ -141,6 +152,7 @@ export const EntityActions = {
   JournalEntriesActions,
   ImportMappingsActions,
   ImportContainersActions,
+  MatchingsActions,
 };
 
 export const getEntityState = createFeatureSelector<EntityState>('entity');
@@ -378,3 +390,9 @@ export const getImportContainerIsCreating = createSelector(
   getImportContainersState,
   (state) => state.isCreating,
 );
+
+// --- Matchings ---
+export const matchingsState = createSelector(getEntityState, (state: EntityState) => state.matchings);
+
+export const getMatchingsAll = createSelector(matchingsState, MatchingsSelectors.selectAll);
+export const getMatchingsIsLoading = createSelector(matchingsState, (state) => state.isLoading);

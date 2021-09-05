@@ -31,7 +31,7 @@ declare interface CategoryAugmented extends Category {
   styleUrls: ['./documents.component.scss'],
 })
 export class DocumentsComponent {
-  categories: Category[] = [];
+  categories: CategoryAugmented[] = [];
 
   informationUnits: InformationUnit[] = [];
 
