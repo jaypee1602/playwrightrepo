@@ -9,9 +9,6 @@ import * as fromStore from '@app/core/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { BankAccountingEffects } from './bank-accounting.effects';
 import {
-  createMatching,
-  createMatchingSuccess,
-  createMatchingFail,
   createTransaction,
   createTransactionSuccess,
   createTransactionFail,
@@ -39,7 +36,6 @@ describe('BankAccountingEffects', () => {
         {
           provide: ApiService,
           useValue: {
-            createMatching: jest.fn(),
             createCashBookTransaction: jest.fn(),
             getCashBookTransactions: jest.fn(),
           },
@@ -60,38 +56,6 @@ describe('BankAccountingEffects', () => {
 
   it('should be created', () => {
     expect(effects).toBeTruthy();
-  });
-
-  describe('createMatching', () => {
-    it('should return an createMatchingSuccess action, on success', () => {
-      const action = createMatching({
-        informationUnitIds: [1, 2],
-        transactionIds: [1],
-      });
-      const outcome = createMatchingSuccess();
-
-      actions$ = hot('-a---', { a: action });
-      const response = cold('-a|', { a: true });
-      const expected = cold('--b', { b: outcome });
-      apiService.createMatching = jest.fn(() => response);
-
-      expect(effects.createMatching$).toBeObservable(expected);
-    });
-
-    it('should return an createMatchingFail action, with an error, on failure', () => {
-      const action = createMatching({
-        informationUnitIds: [1, 2],
-        transactionIds: [1],
-      });
-      const outcome = createMatchingFail({ error });
-
-      actions$ = hot('-a', { a: action });
-      const response = cold('-#|', {}, error);
-      const expected = cold('--b', { b: outcome });
-      apiService.createMatching = jest.fn(() => response);
-
-      expect(effects.createMatching$).toBeObservable(expected);
-    });
   });
 
   describe('createTransaction', () => {
