@@ -27,7 +27,7 @@ const reducer = createReducer(
   on(PaymentsActions.UpdatePaymentSuccess, (state, { payment }) => adapter.upsertOne(payment, { ...state })),
 );
 
-export function PaymentsReducer(state: PaymentsState, action: Action) {
+export function PaymentsReducer(state: PaymentsState, action: Action): PaymentsState {
   return reducer(state, action);
 }
 

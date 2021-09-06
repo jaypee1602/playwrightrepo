@@ -70,7 +70,7 @@ export const getPaymentsFail = createAction(
 
 export const loadBankData = createAction(
   '[Pay InfoUnit page / Banks API] Load Bank Data',
-  props<{ id: number }>(),
+  props<{ id: number | string }>(),
 );
 
 export const loadBankDataSuccess = createAction('[Pay InfoUnit page / Banks API] Load Bank Data Success');

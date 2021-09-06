@@ -50,38 +50,38 @@ export class UserService {
     });
   }
 
-  load() {
+  load(): void {
     this.store.dispatch(UsersActions.UsersLoad());
   }
 
-  delete(id: number) {
+  delete(id: number): void {
     this.store.dispatch(UsersActions.DeleteUser({ id }));
   }
 
-  update(user: Partial<User>) {
+  update(user: Partial<User>): void {
     this.store.dispatch(UsersActions.UpsertUser({ user }));
   }
 
-  createUserWithRightsCloning(user: Partial<User>, cloneRightsFromUserId: number) {
+  createUserWithRightsCloning(user: Partial<User>, cloneRightsFromUserId: number): void {
     this.store.dispatch(UsersActions.CreateUserWithRightsCloning({ user, cloneRightsFromUserId }));
   }
 
-  getUsersEmails(userIds: number[]) {
+  getUsersEmails(userIds: number[]): string {
     return this.users ? this.utilsService.getUsersEmails(userIds, this.users) : '';
   }
 
-  getUsersAsObservable() {
+  getUsersAsObservable(): Observable<User[]> {
     return this.user$.pipe(filter((users) => !!users.length));
   }
 
-  getUsersNamesAsObservable(userIds: number[]) {
+  getUsersNamesAsObservable(userIds: number[]): Observable<string> {
     return this.user$.pipe(
       filter((users) => !!users.length),
       map((users) => this.utilsService.getUsersNames(userIds, users)),
     );
   }
 
-  getUsersEmailsArrayAsObservable(userIds: number[]) {
+  getUsersEmailsArrayAsObservable(userIds: number[]): Observable<string[]> {
     return this.user$.pipe(
       filter((users) => !!users.length),
       map((users) =>
@@ -93,7 +93,7 @@ export class UserService {
     );
   }
 
-  getUsersNameAsObservable(userId: number) {
+  getUsersNameAsObservable(userId: number): Observable<string> {
     return this.user$.pipe(
       map((users) => {
         const user = users.find((item) => item.id === userId);
@@ -102,7 +102,7 @@ export class UserService {
     );
   }
 
-  getUserName(userId: number) {
+  getUserName(userId: number): string {
     const user = this.users.find((item) => item.id === userId);
     return user ? user.username : null;
   }

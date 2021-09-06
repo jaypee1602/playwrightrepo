@@ -96,7 +96,7 @@ export interface EntityState {
   importContainers: ImportContainersState;
 }
 
-export function EntityReducer(state: EntityState, action: Action) {
+export function EntityReducer(state: EntityState, action: Action): EntityState {
   return combineReducers({
     categories: CategoriesReducer,
     refObjects: RefObjectsReducer,

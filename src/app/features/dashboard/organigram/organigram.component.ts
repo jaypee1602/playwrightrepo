@@ -17,7 +17,7 @@ export class OrganigramComponent {
     this.showGraph();
   }
 
-  getLinks(refObject) {
+  getLinks(refObject: RefObject): { id: string; source: string; target: string }[] {
     return refObject.childrenIds.map((item) => ({
       id: `id${refObject.id}${item}`,
       source: `${refObject.id}`,
@@ -25,14 +25,14 @@ export class OrganigramComponent {
     }));
   }
 
-  getNodes(refObject) {
+  getNodes(refObject: RefObject): { id: string; label: string; type: string } {
     const { id, nodeType } = refObject;
     const label =
       refObject.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`;
     return { id: id.toString(), label, type: nodeType };
   }
 
-  showGraph() {
+  showGraph(): void {
     let links = [];
     const nodes = [];
 

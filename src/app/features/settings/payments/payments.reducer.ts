@@ -56,6 +56,6 @@ const paymentsReducer = createReducer(
   })),
 );
 
-export function reducer(state: PaymentsState, action: Action) {
+export function reducer(state: PaymentsState, action: Action): PaymentsState {
   return paymentsReducer(state, action);
 }

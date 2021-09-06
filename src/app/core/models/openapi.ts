@@ -3,6 +3,9 @@
  * Do not make direct changes to the file.
  */
 
+import { Type } from "@angular/core";
+import { UserRights } from "./userRights.model";
+
 export interface paths {
   "/api/v1/workspace": {
     get: operations["getWorkspace"];
@@ -383,19 +386,7 @@ export interface components {
       serviceDateEnd?: string;
       preliminaryVatReturnDate?: {
         year?: number;
-        month?:
-          | "JANUARY"
-          | "FEBRUARY"
-          | "MARCH"
-          | "APRIL"
-          | "MAY"
-          | "JUNE"
-          | "JULY"
-          | "AUGUST"
-          | "SEPTEMBER"
-          | "OCTOBER"
-          | "NOVEMBER"
-          | "DECEMBER";
+        month?: Month
         monthValue?: number;
         leapYear?: boolean;
       };
@@ -443,19 +434,7 @@ export interface components {
       documentDate?: string;
       preliminaryVatReturnDate?: {
         year?: number;
-        month?:
-          | "JANUARY"
-          | "FEBRUARY"
-          | "MARCH"
-          | "APRIL"
-          | "MAY"
-          | "JUNE"
-          | "JULY"
-          | "AUGUST"
-          | "SEPTEMBER"
-          | "OCTOBER"
-          | "NOVEMBER"
-          | "DECEMBER";
+        month?: Month;
         monthValue?: number;
         leapYear?: boolean;
       };
@@ -534,19 +513,7 @@ export interface components {
       status?: string;
       preliminaryVatReturnDate: {
         year?: number;
-        month?:
-          | "JANUARY"
-          | "FEBRUARY"
-          | "MARCH"
-          | "APRIL"
-          | "MAY"
-          | "JUNE"
-          | "JULY"
-          | "AUGUST"
-          | "SEPTEMBER"
-          | "OCTOBER"
-          | "NOVEMBER"
-          | "DECEMBER";
+        month?: Month;
         monthValue?: number;
         leapYear?: boolean;
       };
@@ -663,6 +630,7 @@ export interface components {
       uuid?: string;
       created?: string;
       updated?: string;
+      userRightsDTO?: Partial<UserRights>;
     };
     UserResponse: {
       user?: components["schemas"]["UserDTO"];
@@ -2842,5 +2810,18 @@ export interface operations {
     };
   };
 }
+
+export type Month = "JANUARY"
+| "FEBRUARY"
+| "MARCH"
+| "APRIL"
+| "MAY"
+| "JUNE"
+| "JULY"
+| "AUGUST"
+| "SEPTEMBER"
+| "OCTOBER"
+| "NOVEMBER"
+| "DECEMBER";
 
 export interface external {}

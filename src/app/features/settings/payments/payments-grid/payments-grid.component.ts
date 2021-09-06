@@ -57,7 +57,7 @@ export class PaymentsGridComponent implements OnInit {
     }
   }
 
-  @Input() set filter(filter) {
+  @Input() set filter(filter: { value: [{ id: number }]; name: string }) {
     if (filter) {
       this.handleFilter(filter.value, filter.name);
     } else if (this.dataSource) {
@@ -154,7 +154,7 @@ export class PaymentsGridComponent implements OnInit {
     });
   }
 
-  handleFilter(filterValue, filterName): void {
+  handleFilter(filterValue: [{ id: number }], filterName: string): void {
     this.filterValues[filterName] = filterValue.map((item) => item.id);
     this.dataSource.filter = this.filterValues;
     if (filterValue && !filterValue.length) {

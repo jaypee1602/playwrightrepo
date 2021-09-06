@@ -30,22 +30,22 @@ export class JournalEntryService {
     });
   }
 
-  loadJournalEntriesByRefObjectId(refObjectId: number) {
+  loadJournalEntriesByRefObjectId(refObjectId: number): void {
     return this.loadJournalEntries({ refObjectId });
   }
 
-  loadJournalEntriesByInfoUnitId(infoUnitId: number) {
+  loadJournalEntriesByInfoUnitId(infoUnitId: number): void {
     this.loadJournalEntries({ infoUnitId });
   }
 
-  loadJournalEntries(queryDescriptor: JournalEntryQueryDescriptor) {
+  loadJournalEntries(queryDescriptor: JournalEntryQueryDescriptor): void {
     this.store.dispatch(EntityActions.JournalEntriesActions.JournalEntriesLoad(queryDescriptor));
   }
 
   getJournalEntriesByInfoUnitId(
     infoUnitId: number,
     type: JournalEntrySourceType = JournalEntrySourceType.UPV,
-  ) {
+  ): Observable<JournalEntry[]> {
     return this.journalEntries$.pipe(
       map((entries) =>
         entries
@@ -56,22 +56,25 @@ export class JournalEntryService {
     );
   }
 
-  getJournalEntriesByRefObjectId(refObjectId: number) {
+  getJournalEntriesByRefObjectId(refObjectId: number): Observable<JournalEntry[]> {
     return this.journalEntries$.pipe(
       map((entries) => entries.filter((entry) => entry.refObjectId === refObjectId)),
       distinctUntilChanged((a, b) => isEqual(a, b)),
     );
   }
 
-  createJournalEntryByRefObjectId(journalEntry: JournalEntry, refObjectId: number) {
+  createJournalEntryByRefObjectId(journalEntry: JournalEntry, refObjectId: number): Promise<unknown> {
     return this.createJournalEntries([journalEntry], { refObjectId });
   }
 
-  createJournalEntriesByInfoUnitId(journalEntries: JournalEntry[], infoUnitId: number) {
+  createJournalEntriesByInfoUnitId(journalEntries: JournalEntry[], infoUnitId: number): Promise<unknown> {
     return this.createJournalEntries(journalEntries, { infoUnitId });
   }
 
-  createJournalEntries(journalEntries: JournalEntry[], queryDescriptor: JournalEntryQueryDescriptor) {
+  createJournalEntries(
+    journalEntries: JournalEntry[],
+    queryDescriptor: JournalEntryQueryDescriptor,
+  ): Promise<unknown> {
     return new Promise((resolve) => {
       return this.store.dispatch(
         EntityActions.JournalEntriesActions.CreateNewJournalEntries({
@@ -83,7 +86,7 @@ export class JournalEntryService {
     });
   }
 
-  updateJournalEntries(journalEntries: Partial<JournalEntry>[]) {
+  updateJournalEntries(journalEntries: Partial<JournalEntry>[]): void {
     return this.store.dispatch(
       EntityActions.JournalEntriesActions.UpdateJournalEntries({
         journalEntries,

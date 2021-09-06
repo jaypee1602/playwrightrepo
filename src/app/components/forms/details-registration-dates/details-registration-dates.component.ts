@@ -68,7 +68,7 @@ export class DetailsRegistrationDatesComponent
 
   @Output() changes = new EventEmitter<{ invoiceNumber: string; accounting: JournalEntryAccounting }>();
 
-  changeDocumentDate(value): void {
+  changeDocumentDate(value: Date): void {
     if (!this.minDate && value && !(this.maxDate && this.maxDate < value)) {
       this.minDate = value;
       this.formAccounting.controls.serviceDateStart.patchValue(value);

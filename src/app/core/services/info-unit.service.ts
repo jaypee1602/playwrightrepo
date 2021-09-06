@@ -4,7 +4,7 @@ import { State } from '@app/core/store';
 import { ApiService } from '@app/core/services/api.service';
 import { share } from 'rxjs/operators';
 import { InfoUnitsActions } from '@app/core/entities/infoUnits';
-import { zip } from 'rxjs';
+import { Observable, zip } from 'rxjs';
 import { Categories, JournalEntryStatus, InfoUnitStatus, InformationUnit } from '@app/core/models';
 import { PartnerService } from '@app/core/services/partner.service';
 import { EntityActions } from '@app/core/entities';
@@ -23,7 +23,7 @@ export class InfoUnitService {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
   }
 
-  save(infoUnit, notify = false) {
+  save(infoUnit: InformationUnit, notify = false): Observable<InformationUnit> {
     const api$ = this.apiService.updateInfoUnit(infoUnit).pipe(share());
     api$.subscribe(
       (response) =>
@@ -42,10 +42,10 @@ export class InfoUnitService {
     infoUnit,
     journalEntries,
     partner,
-    isPartnerNameExist,
-    status,
+    isPartnerNameExist: boolean,
+    status: number,
     settings: { notify?: boolean } = { notify: false },
-  ) {
+  ): Promise<Observable<InformationUnit>> {
     this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
     const target = { ...infoUnit, paymentAccount: undefined };
     let newPartner;
@@ -64,7 +64,13 @@ export class InfoUnitService {
     );
   }
 
-  async handleJournalEntries(infoUnit: InformationUnit, journalEntries, partner, status, notify = false) {
+  async handleJournalEntries(
+    infoUnit: InformationUnit,
+    journalEntries,
+    partner,
+    status,
+    notify = false,
+  ): Promise<Observable<InformationUnit>> {
     const partnerId = partner && partner.id;
 
     if (
@@ -109,51 +115,51 @@ export class InfoUnitService {
     return this.save({ ...infoUnit, partnerId, status }, notify);
   }
 
-  deleteJournalEntries(journalEntryIds: number[]) {
+  deleteJournalEntries(journalEntryIds: number[]): Promise<boolean> {
     return this.journalEntryService.deleteJournalEntries(journalEntryIds);
   }
 
-  deleteInfoUnit(id) {
+  deleteInfoUnit(id: number): Observable<InformationUnit> {
     const api$ = this.apiService.deleteInfoUnit(id).pipe(share());
     api$.subscribe(() => this.store.dispatch(InfoUnitsActions.InfoUnitDelete({ id })));
     return api$;
   }
 
-  deleteInfoUnits(infoUnits) {
+  deleteInfoUnits(infoUnits: InformationUnit[]): Observable<InformationUnit[]> {
     const ids = infoUnits.map(({ id }) => this.deleteInfoUnit(id));
     return zip(...ids);
   }
 
-  saveInfoUnits(infoUnitIds, fields) {
+  saveInfoUnits(infoUnitIds: number[], fields: string[]): Observable<InformationUnit[]> {
     const ids = infoUnitIds.map((id) => this.save({ id, ...fields }));
     return zip(...ids);
   }
 
-  isDebtor(category) {
+  isDebtor(category: string): boolean {
     return this.partnerService.isDebtor(category);
   }
 
-  isCategoryContract(category) {
+  isCategoryContract(category: string): boolean {
     return category === Categories.CREDIT_CONTRACT || category === Categories.DEBIT_CONTRACT;
   }
 
-  isCategoryApplicableForReverseCharge(category) {
+  isCategoryApplicableForReverseCharge(category: string): boolean {
     return category === Categories.CREDIT_CONTRACT || category === Categories.INCOMING_INVOICE;
   }
 
-  isCategoryDirectionReversed(category) {
+  isCategoryDirectionReversed(category: string): boolean {
     return category === Categories.DEBIT_CONTRACT || category === Categories.OUTGOING_INVOICE;
   }
 
-  isCategoryImportantDocument(category) {
+  isCategoryImportantDocument(category: string): boolean {
     return category === Categories.IMPORTANT_DOCUMENT;
   }
 
-  isCategoryTypeChanged(cat1, cat2) {
+  isCategoryTypeChanged(cat1: string, cat2: string): boolean {
     return (this.isDebtor(cat1) && !this.isDebtor(cat2)) || (this.isDebtor(cat2) && !this.isDebtor(cat1));
   }
 
-  getFileDataStreamUrl(id) {
+  getFileDataStreamUrl(id: number): string {
     return this.apiService.getFileDataStreamUrl(id);
   }
 }

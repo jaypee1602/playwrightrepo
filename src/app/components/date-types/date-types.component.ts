@@ -63,6 +63,7 @@ export class DateTypesComponent {
   }
 
   // @types/luxon
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   chosenMonthHandlerToDate(date, datepicker: MatDatepicker<Date>): void {
     this.dateForm.controls.toDate.patchValue(date.endOf('month'));
     datepicker.close();

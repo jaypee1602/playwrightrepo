@@ -75,7 +75,7 @@ const reducer = createReducer(
   })),
 );
 
-export function JournalEntriesReducer(state: JournalEntriesState, action: Action) {
+export function JournalEntriesReducer(state: JournalEntriesState, action: Action): JournalEntriesState {
   return reducer(state, action);
 }
 

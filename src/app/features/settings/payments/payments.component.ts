@@ -19,14 +19,20 @@ import { RequestNotificationComponent } from '@app/shared/components/notificatio
 import { ImportBankDialogComponent } from './import-bank-dialog/import-bank-dialog.component';
 import * as BankActions from './payments.actions';
 
-interface PartialPaymentAccount {
+export interface PartialPaymentAccount {
   id: number;
   aliasName: string;
   refObjectId: number;
+  name?: string;
 }
 
 interface PaymentsEntity {
   [id: number]: PartialPaymentAccount;
+}
+
+interface CustomEvent {
+  returnValue: string;
+  preventDefault: () => void;
 }
 
 @UntilDestroy()
@@ -99,7 +105,7 @@ export class PaymentsComponent {
 
   @HostListener('window:beforeunload', ['$event'])
   @HostListener('window:pagehide', ['$event'])
-  handleUnload($event) {
+  handleUnload($event: CustomEvent): CustomEvent {
     if (this.paymentsForSave.length) {
       $event.preventDefault();
       // for legacy browsers that supports customized message
@@ -109,7 +115,7 @@ export class PaymentsComponent {
     return $event;
   }
 
-  groupBookingAccounts(payments) {
+  groupBookingAccounts(payments: BankAccount[]): void {
     if (payments && !payments.length) {
       return;
     }
@@ -129,11 +135,11 @@ export class PaymentsComponent {
     }));
   }
 
-  importBank(bankId) {
+  importBank(bankId: number): void {
     this.store.dispatch(BankActions.ImportBank({ bankId }));
   }
 
-  getBankData(id) {
+  getBankData(id: string | number): void {
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {},
@@ -142,7 +148,7 @@ export class PaymentsComponent {
     this.store.dispatch(BankActions.LoadBankData({ id }));
   }
 
-  openDialog() {
+  openDialog(): void {
     const dialogRef = this.dialog.open(ImportBankDialogComponent, {
       width: '550px',
       panelClass: 'dialog-centered',
@@ -161,14 +167,14 @@ export class PaymentsComponent {
       });
   }
 
-  checkForCallbackAfterAuth() {
+  checkForCallbackAfterAuth(): void {
     const callbackUuid = this.storeService.getPersisted('callbackUuid');
     if (callbackUuid) {
       this.getBankData(callbackUuid);
     }
   }
 
-  refreshBankConnection(id) {
+  refreshBankConnection(id: number): void {
     this.store.dispatch(BankActions.RefreshBankConnection({ id }));
   }
 
@@ -179,7 +185,7 @@ export class PaymentsComponent {
    * could be saved to empty string also
    * @param payments - list of payment accounts
    */
-  onPaymentChange(payments: PartialPaymentAccount[]) {
+  onPaymentChange(payments: PartialPaymentAccount[]): void {
     this.paymentsForSave = [];
     const paymentsEntityFromEdit = this.getPaymentsEntityFromEdit(payments);
     Object.values(paymentsEntityFromEdit).forEach((payment: PartialPaymentAccount) => {
@@ -211,7 +217,7 @@ export class PaymentsComponent {
   /**
    * Dispatch the action for batch payment accounts update
    */
-  saveBankAccounts() {
+  saveBankAccounts(): void {
     const payments = this.paymentsForSave;
     this.store.dispatch(EntityActions.PaymentsActions.BatchPaymentsUpdate({ payments }));
   }

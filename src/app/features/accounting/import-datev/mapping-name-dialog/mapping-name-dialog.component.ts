@@ -18,7 +18,7 @@ export class MappingNameDialogComponent {
 
   @Output() addMappingName = new EventEmitter<string>();
 
-  checkIfNameExistOnTyping() {
+  checkIfNameExistOnTyping(): void {
     this.store
       .select(getImportMappingNameExists, { name: this.mappingName })
       .pipe(untilDestroyed(this))
@@ -27,7 +27,7 @@ export class MappingNameDialogComponent {
       });
   }
 
-  onSave() {
+  onSave(): void {
     this.addMappingName.emit(this.mappingName);
   }
 }

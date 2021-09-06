@@ -79,7 +79,7 @@ export class DocumentsGridComponent implements OnInit {
 
   constructor(private readonly utilsService: UtilsService) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.dateForm.get([FilterNames.fromDate]).valueChanges.subscribe((fromDateValue) => {
       this.filterValues.fromDate = new Date(fromDateValue);
       this.dataSource.filter = this.filterValues;
@@ -90,7 +90,7 @@ export class DocumentsGridComponent implements OnInit {
     });
   }
 
-  initTable(infoUnits: InformationUnit[]) {
+  initTable(infoUnits: InformationUnit[]): void {
     this.dataSource = new MatTableDataSource(infoUnits);
     this.dataSource.filterPredicate = (infoUnit, filter) =>
       !!filter.refObjectId &&
@@ -109,7 +109,7 @@ export class DocumentsGridComponent implements OnInit {
     this.dataSource.filter = this.filterValues;
   }
 
-  handleFilter(filters, filterName) {
+  handleFilter(filters, filterName: string): void {
     let filterValue = [...filters];
     if (filterName === FilterNames.category) {
       filterValue = filterValue.map((item) => ({ ...item, id: item.name }));
@@ -124,22 +124,22 @@ export class DocumentsGridComponent implements OnInit {
     }
   }
 
-  openSelect(name) {
+  openSelect(name: string): void {
     this.openChanges.next(name);
   }
 
-  clearDateFilter() {
+  clearDateFilter(): void {
     this.dateForm.reset();
     this.filterValues.fromDate = null;
     this.filterValues.toDate = null;
     this.dataSource.filter = this.filterValues;
   }
 
-  onPreviewDocument(infoUnit: InformationUnit) {
+  onPreviewDocument(infoUnit: InformationUnit): void {
     this.previewDocument.emit(infoUnit);
   }
 
-  onDisplaySummary(infoUnit) {
+  onDisplaySummary(infoUnit: InformationUnit): void {
     this.displaySummary.emit(infoUnit);
   }
 }

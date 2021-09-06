@@ -168,7 +168,7 @@ export class UnitQuotasComponent {
     return this.items[year] ? this.items[year].monthsQuota[id] ?? this.items[year].monthsQuota[id] : null;
   }
 
-  setMonthsQuotaByYearQuota(yearQuota, year: string): void {
+  private setMonthsQuotaByYearQuota(yearQuota, year: string): void {
     const quota = yearQuota === 'custom' ? null : yearQuota;
     this.items[year].monthsQuota = {
       '01': quota,

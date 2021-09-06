@@ -20,7 +20,7 @@ export abstract class FormChangeDetectorBase<T> {
 
   value$: BehaviorSubject<Partial<T>> = new BehaviorSubject(null);
 
-  get value() {
+  get value(): Partial<T> {
     return this.value$.getValue();
   }
 
@@ -34,7 +34,7 @@ export abstract class FormChangeDetectorBase<T> {
     this.init();
   }
 
-  protected init() {
+  protected init(): void {
     this.formGroup = this.createInitialForm();
     this.subscription.add(
       this.formGroup.valueChanges
@@ -48,7 +48,7 @@ export abstract class FormChangeDetectorBase<T> {
   }
 
   // could be redefined to transform value before it get to onChange method
-  protected mapFormValue(value) {
+  protected mapFormValue(value: Partial<T>): Partial<T> {
     return value as Partial<T>;
   }
 
@@ -57,7 +57,7 @@ export abstract class FormChangeDetectorBase<T> {
     return { ...this.initialValue, value };
   }
 
-  protected onChange(value: Partial<T>) {
+  protected onChange(value: Partial<T>): void {
     this.checkIsChanged();
     this.isValid = this.checkValidity();
 
@@ -82,44 +82,44 @@ export abstract class FormChangeDetectorBase<T> {
     }
   }
 
-  protected setValue(key, value) {
+  protected setValue(key: string, value: unknown): void {
     this.formGroup.patchValue({ [key]: value });
   }
 
-  protected createValueHash(value) {
+  protected createValueHash(value: string): number {
     return this.formService.createValueHash(value);
   }
 
-  protected storeFormHash() {
+  protected storeFormHash(): void {
     this.valueHash = this.createValueHash(this.formGroup.getRawValue());
   }
 
   // lifecycle method that could be redefined by class children.
   // It fires after changes was stored, checked, and form validated
   // It's a best place to fire onChange event if needed
-  protected afterChanges(value): void {}
+  protected afterChanges(value: unknown): void {}
 
-  patchValue(value) {
+  patchValue(value: { [key: string]: unknown }): void {
     this.formGroup.patchValue(value);
     this.storeFormHash();
   }
 
-  disable() {
+  disable(): void {
     this.setDisabled(true);
   }
 
-  enable() {
+  enable(): void {
     this.setDisabled(false);
   }
 
-  validate() {
+  validate(): void {
     // we need to reset the fields first to ensure it would be highlighted
     this.formService.resetAllEmptyFormFields(this.formGroup);
     this.formService.validateAllFormFields(this.formGroup);
   }
 
   // if nothing is passed as a name array, then we should clean validation for all fields
-  clearValidators(namesArray?: string[]) {
+  clearValidators(namesArray?: string[]): void {
     if (namesArray?.length) {
       namesArray.forEach((name) => {
         this.formGroup.get(name)?.clearValidators();
@@ -129,13 +129,13 @@ export abstract class FormChangeDetectorBase<T> {
     }
   }
 
-  setInitialValue(value: T) {
+  setInitialValue(value: T): void {
     this.reset();
     this.initialValue = value;
     this.resetChangeDetection();
   }
 
-  resetChangeDetection() {
+  resetChangeDetection(): void {
     if (this.initialValue) {
       this.setFormValue(this.initialValue);
     }
@@ -143,7 +143,7 @@ export abstract class FormChangeDetectorBase<T> {
     this.isChanged = false;
   }
 
-  reset() {
+  reset(): void {
     this.formGroup.reset({ emitEvent: false });
     this.value$.next(null);
     this.initialValue = null;
@@ -153,7 +153,7 @@ export abstract class FormChangeDetectorBase<T> {
   }
 
   // all child classes should explicitly call this destructor method
-  destroy() {
+  destroy(): void {
     this.subscription.unsubscribe();
     this.value$.unsubscribe();
   }

@@ -23,7 +23,7 @@ export class TransactionsListComponent {
 
   pageSizeOptions: number[] = [5, 10, 20];
 
-  @Input() set transactions(transactions) {
+  @Input() set transactions(transactions: Transaction[]) {
     if (transactions) {
       this.initTable(transactions);
     }
@@ -41,18 +41,21 @@ export class TransactionsListComponent {
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  initTable(transactions) {
+  initTable(transactions: Transaction[]): void {
     this.dataSource = new MatTableDataSource<Transaction>(transactions);
     this.dataSource.sort = this.sort;
   }
 
-  setPagination(length, pageIndex, pageSize) {
+  setPagination(length: number, pageIndex: number, pageSize: number): void {
     this.length = length;
     this.pageIndex = pageIndex;
     this.pageSize = pageSize;
   }
 
-  onPaginationChange(event) {
+  onPaginationChange(event: { pageIndex: number; pageSize: number }): {
+    pageIndex: number;
+    pageSize: number;
+  } {
     this.pageIndex = event.pageIndex;
     this.pageSize = event.pageSize;
     this.paginate.emit({ page: this.pageIndex, size: this.pageSize });

@@ -256,15 +256,15 @@ export class ApiService {
     return this.http.put(`${environment.api().userRightsApi}/${userRights.userId}`, userRights);
   }
 
-  upsertUser(user): Observable<User> {
+  upsertUser(user: Partial<User>): Observable<User> {
     return user.id ? this.updateUser(user) : this.createUser(user);
   }
 
-  createUser(user: User): Observable<User> {
+  createUser(user: Partial<User>): Observable<User> {
     return this.http.post(environment.api().usersApi, user).pipe(map((data: { user: User }) => data.user));
   }
 
-  updateUser(user): Observable<User> {
+  updateUser(user: Partial<User>): Observable<User> {
     return this.http
       .put(`${environment.api().usersApi}/${user.id}`, user)
       .pipe(map((data: { user: User }) => data.user));
@@ -525,7 +525,7 @@ export class ApiService {
       .pipe(map((data: { bankConnection: BankConnection }) => data.bankConnection));
   }
 
-  getBankData(id: number): Observable<BankConnection> {
+  getBankData(id: number | string): Observable<BankConnection> {
     return this.http.get(`${environment.api().banksApi}/callback/${id}`);
   }
 
@@ -542,7 +542,11 @@ export class ApiService {
       .pipe(map((data: { results: Bank[] }) => data.results));
   }
 
-  createMatching(matchObj): Observable<InformationUnit> {
+  createMatching(matchObj: {
+    informationUnitIds: number[];
+    transactionIds: number[];
+    differenceAction: string;
+  }): Observable<InformationUnit> {
     return this.http.post(environment.api().matchingApi, matchObj);
   }
 

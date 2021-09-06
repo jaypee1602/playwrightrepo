@@ -22,20 +22,20 @@ export class CashBooksComponent implements OnInit {
 
   nodeTypeIds = NodeTypeIds;
 
-  filterCashBooksValue = {
+  filterCashBooksValue: { search: string; refObjectId: string } = {
     search: '',
     refObjectId: '',
   };
 
   constructor(private store: Store<State>, private dialog: MatDialog) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.store.dispatch(CashBooksActions.CashBooksLoad());
     this.cashBooks$ = this.store.select(getCashBooksAll);
     this.isLoading$ = this.store.select(getCashBooksIsLoading);
   }
 
-  onSelectRefObjectFilter(refObject) {
+  onSelectRefObjectFilter(refObject): void {
     const search = (this.filterCashBooksValue && this.filterCashBooksValue.search) || '';
     if (refObject) {
       this.filterCashBooksValue = { ...{ search, refObjectId: refObject.id } };
@@ -44,7 +44,7 @@ export class CashBooksComponent implements OnInit {
     }
   }
 
-  openDialog(cashBook = null) {
+  openDialog(cashBook = null): void {
     const dialogRef = this.dialog.open(UpsertCashBookDialogComponent, {
       width: '450px',
       panelClass: 'dialog-centered',
@@ -56,7 +56,7 @@ export class CashBooksComponent implements OnInit {
     });
   }
 
-  applyFilter(search) {
+  applyFilter(search): void {
     const refObjectId = (this.filterCashBooksValue && this.filterCashBooksValue.refObjectId) || '';
     this.filterCashBooksValue = { ...{ search, refObjectId } };
   }

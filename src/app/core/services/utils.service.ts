@@ -1,9 +1,18 @@
 import { Validators, AbstractControl } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
-import { from } from 'rxjs';
+import { from, Observable } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { DateTime } from 'luxon';
-import { CallbackData, Categories, InfoUnitStatus, Category } from '@app/core/models';
+import {
+  CallbackData,
+  Categories,
+  InfoUnitStatus,
+  Category,
+  RefObject,
+  Partner,
+  User,
+  InformationUnit,
+} from '@app/core/models';
 import { LESS_PAID_STATUS_ID, LESS_PRE_ASCERTAINED_HAS_PARTNER_ID } from '@app/constants';
 import { saveAs } from 'file-saver';
 
@@ -49,7 +58,7 @@ export class UtilsService {
    * Make current field required if other field with provided name value unset
    * @@param name - name of other field
    */
-  getConditionalRequiredValidator(name: string) {
+  getConditionalRequiredValidator(name: string): Validators | null {
     return (formControl: AbstractControl) => {
       if (!formControl.parent) {
         return null;
@@ -80,7 +89,7 @@ export class UtilsService {
   /**
    * Download provided string as a file
    */
-  saveStringAsFile(str: string, fileName: string) {
+  saveStringAsFile(str: string, fileName: string): Observable<unknown> {
     return from(
       new Promise((resolve) => {
         const blob = new Blob([str], { type: 'text/plain;charset=utf-8' });
@@ -220,7 +229,7 @@ export class UtilsService {
     return DateTime.fromJSDate(date).endOf('year').toJSDate();
   }
 
-  getRefObjectName(id, refObjects) {
+  getRefObjectName(id: number, refObjects: RefObject[]) {
     if (id) {
       const refObject = refObjects?.find((item) => item.id === id);
       return (
@@ -230,7 +239,7 @@ export class UtilsService {
     return null;
   }
 
-  getPartnerName(id, partners) {
+  getPartnerName(id: number, partners: Partner[]): string {
     if (id) {
       const partner = partners && partners.find((item) => item.id === id);
       return partner ? partner.company : null;
@@ -238,7 +247,7 @@ export class UtilsService {
     return null;
   }
 
-  getUsersNames(ids, users): string {
+  getUsersNames(ids: number[], users: User[]): string {
     const usersArr = ids.map((id) => {
       const user = users.find((item) => item.id === id);
       return user && user.username;
@@ -246,7 +255,7 @@ export class UtilsService {
     return usersArr.join(', ');
   }
 
-  getUsersEmails(ids, users): string {
+  getUsersEmails(ids: number[], users: User[]): string {
     const usersArr = ids.map((id) => {
       const user = users.find((item) => item.id === id);
       return user && user.email;
@@ -254,7 +263,7 @@ export class UtilsService {
     return usersArr.join(', ');
   }
 
-  filterByStatus(infoUnit, filterStatuses) {
+  filterByStatus(infoUnit, filterStatuses): void {
     const infoUnitStatus = infoUnit.status;
     if (infoUnitStatus < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
       return filterStatuses.includes(LESS_PRE_ASCERTAINED_HAS_PARTNER_ID);
@@ -265,7 +274,7 @@ export class UtilsService {
     return filterStatuses.includes(infoUnitStatus);
   }
 
-  filterArrayByArray(arr, arrFilter) {
+  filterArrayByArray(arr: InformationUnit[], arrFilter: InformationUnit[]): InformationUnit[] {
     return arr.filter((el) => arrFilter.some((item) => item.id === el.id));
   }
 
@@ -308,7 +317,12 @@ export class UtilsService {
     });
   }
 
-  getIconName(category, refObjectId, refObjects, status) {
+  getIconName(
+    category: string,
+    refObjectId: number,
+    refObjects: RefObject[],
+    status: InfoUnitStatus,
+  ): string {
     const categoryType = this.getCategory(category);
     const refObjectType = this.getRefObjectType(refObjectId, refObjects);
     const statusType = this.getStatusType(status);
@@ -318,7 +332,7 @@ export class UtilsService {
     return 'status_00';
   }
 
-  getCategory(category) {
+  getCategory(category: string): string | null {
     // eslint-disable-next-line
     return category
       ? category === Categories.DEBIT_CONTRACT || category === Categories.CREDIT_CONTRACT
@@ -327,7 +341,7 @@ export class UtilsService {
       : null;
   }
 
-  getRefObjectType(id, refObjects) {
+  getRefObjectType(id: number, refObjects: RefObject[]): string | null {
     if (!id) {
       return null;
     }
@@ -335,7 +349,7 @@ export class UtilsService {
     return refObject && refObject.nodeType;
   }
 
-  getStatusType(status) {
+  getStatusType(status: InfoUnitStatus): string {
     switch (true) {
       case status === InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER:
         return '01';
@@ -350,13 +364,13 @@ export class UtilsService {
     }
   }
 
-  handleTeapotError(callbackData: CallbackData) {
+  handleTeapotError(callbackData: CallbackData): void {
     const { webFormUri, callbackUuid } = callbackData;
     const url = `${webFormUri}?redirectUrl=${window.location.href}?callbackUuid=${callbackUuid}`;
     window.open(url, '_self');
   }
 
-  sortCategoryAccounts(arr) {
+  sortCategoryAccounts(arr): unknown[] {
     return [...arr]
       .sort((a, b) => a.position - b.position)
       .map((item) => {

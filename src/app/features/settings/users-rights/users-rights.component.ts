@@ -356,7 +356,7 @@ export class UsersRightsComponent implements OnInit {
     }
   }
 
-  onSelectPaymentAccount(paymentAccount: BankAccount | CashBook) {
+  onSelectPaymentAccount(paymentAccount: BankAccount | CashBook): void {
     this.arePermissionsChanged = false;
 
     if (paymentAccount && paymentAccount.id) {

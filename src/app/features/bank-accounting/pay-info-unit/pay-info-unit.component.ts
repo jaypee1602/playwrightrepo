@@ -100,7 +100,7 @@ export class PayInfoUnitComponent implements OnInit {
     return bankConnection && bankConnection.id;
   }
 
-  onSelectPayment(payment): void {
+  onSelectPayment(payment: [BankAccount]): void {
     [this.selectedPayment] = payment;
   }
 
@@ -119,7 +119,7 @@ export class PayInfoUnitComponent implements OnInit {
     this.handleFilterValues(this.selectedRefObject);
   }
 
-  getBankData(id): void {
+  getBankData(id: number | string): void {
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {},

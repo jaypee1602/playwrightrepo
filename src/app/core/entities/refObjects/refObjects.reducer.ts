@@ -194,7 +194,7 @@ const reducer = createReducer(
   ),
 );
 
-export function RefObjectsReducer(state: RefObjectsState, action: Action) {
+export function RefObjectsReducer(state: RefObjectsState, action: Action): RefObjectsState {
   return reducer(state, action);
 }
 

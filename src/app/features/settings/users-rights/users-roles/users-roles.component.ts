@@ -34,7 +34,7 @@ export class UsersRolesComponent {
 
   constructor(private store: Store<UsersState>, private translateService: TranslateService) {}
 
-  onSelectUser(user: User) {
+  onSelectUser(user: User): void {
     this.selectedUserId = user?.id;
     // On the users rights page there is request to get all users rights and we just get rights from store
     this.store

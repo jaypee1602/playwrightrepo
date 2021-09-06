@@ -88,7 +88,7 @@ export class EditJournalEntryDialogComponent {
     }
   }
 
-  createInitialForm() {
+  createInitialForm(): void {
     this.bookingFormGroup = this.formService.getBlankDetailsForm(
       this.dialogData?.journalEntry?.sourceType,
       true,
@@ -102,7 +102,7 @@ export class EditJournalEntryDialogComponent {
     this.setJournalEntry(dialogData.journalEntry);
   }
 
-  calculateSum() {
+  calculateSum(): void {
     this.bookingFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe((value) => {
       const { netto, taxBookingAccountId, ust } = value;
       const account = this.accountService.getTaxAccountGroupById(taxBookingAccountId);
@@ -115,22 +115,22 @@ export class EditJournalEntryDialogComponent {
     });
   }
 
-  changeBookingDate(value) {
+  changeBookingDate(value: string): void {
     if (!this.minDate && !(this.maxDate && this.maxDate < value)) {
       this.minDate = value;
       this.bookingFormGroup.controls.serviceDateStart.patchValue(value);
     }
   }
 
-  changeTaxRate(taxBookingAccountId) {
+  changeTaxRate(taxBookingAccountId: number): void {
     this.formService.changeBookingTaxRate(taxBookingAccountId, this.bookingFormGroup);
   }
 
-  changeNetto(netto) {
+  changeNetto(netto: number): void {
     this.formService.changeBookingNetto(netto, this.bookingFormGroup);
   }
 
-  onUpdateJournalEntry() {
+  onUpdateJournalEntry(): void {
     const [journalEntry] = this.formService.getAccountingData(
       {
         // we need to extend the initial form state to have disabled fields value
@@ -185,7 +185,7 @@ export class EditJournalEntryDialogComponent {
       });
   }
 
-  checkTaxQuoteApplicability() {
+  checkTaxQuoteApplicability(): void {
     if (this.isRefObjectTypePerson) {
       this.taxQuoteApplicable = false;
       return;

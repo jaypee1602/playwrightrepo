@@ -32,19 +32,19 @@ export class InfoUnitPermissionsService {
 
   constructor(private store: Store<State>) {}
 
-  get permissions() {
+  get permissions(): string[] {
     return this.permissions$.getValue();
   }
 
-  get categoryPermissions() {
+  get categoryPermissions(): string[] {
     return this.categoryPermissions$.getValue();
   }
 
-  get category() {
+  get category(): string {
     return this.category$.getValue();
   }
 
-  setUserPermissions(refObjectId, category) {
+  setUserPermissions(refObjectId: number, category: string): void {
     if (refObjectId) {
       this.store.select(getMyUserRights).subscribe((userRights) => {
         if (userRights) {
@@ -69,7 +69,7 @@ export class InfoUnitPermissionsService {
     this.category$.next(category);
   }
 
-  checkAscertainmentRights() {
+  checkAscertainmentRights(): boolean {
     return this.handleRightsCheck(
       RIGHTS_FOR_ASCERTAINMENT,
       INCOMING_INVOICE_RIGHTS_FOR_ASCERTAINMENT,
@@ -77,7 +77,7 @@ export class InfoUnitPermissionsService {
     );
   }
 
-  checkValidateRights() {
+  checkValidateRights(): boolean {
     return this.handleRightsCheck(
       RIGHTS_FOR_VALIDATE,
       INCOMING_INVOICE_RIGHTS_FOR_VALIDATE,
@@ -85,7 +85,7 @@ export class InfoUnitPermissionsService {
     );
   }
 
-  checkApprovePaymentsRights() {
+  checkApprovePaymentsRights(): boolean {
     return this.handleRightsCheck(
       RIGHTS_FOR_APPROVE_PAYMENT,
       INCOMING_INVOICE_RIGHTS_FOR_APPROVE_PAYMENT,
@@ -93,7 +93,7 @@ export class InfoUnitPermissionsService {
     );
   }
 
-  checkPayRights() {
+  checkPayRights(): boolean {
     return this.handleRightsCheck(RIGHTS_FOR_PAY, INCOMING_INVOICE_RIGHTS_FOR_PAY, CONTRACT_RIGHTS_FOR_PAY);
   }
 

@@ -104,7 +104,7 @@ export class BookingReviewGridComponent {
 
   constructor(private readonly userService: UserService, public accountService: AccountService) {}
 
-  initTable(data) {
+  initTable(data): void {
     this.dataSource = new MatTableDataSource<(JournalEntry | GroupBy)[]>(data);
     this.dataSource.filterPredicate = (journalEntry, filter) => {
       // if serviceDateEnd null use serviceDateStart
@@ -126,7 +126,7 @@ export class BookingReviewGridComponent {
     };
   }
 
-  setDataFilter(filterValue: FilterValue) {
+  setDataFilter(filterValue: FilterValue): void {
     if (this.dataSource && filterValue) {
       this.dataSource.filter =
         filterValue[FilterNames.fromDate] ||
@@ -137,20 +137,20 @@ export class BookingReviewGridComponent {
     }
   }
 
-  checkFilteredTable() {
+  checkFilteredTable(): (JournalEntry | GroupBy)[] {
     // check length without including row<GroupBy>
     return this.dataSource && this.dataSource.filteredData.filter((item) => !item.isGroupBy).length;
   }
 
-  preview(journalEntry: JournalEntry) {
+  preview(journalEntry: JournalEntry): void {
     this.selectForPreview.emit(journalEntry);
   }
 
-  update(journalEntry: JournalEntry) {
+  update(journalEntry: JournalEntry): void {
     this.selectForUpdate.emit(journalEntry);
   }
 
-  isGroup(item) {
+  isGroup(item): void {
     return item.isGroupBy && this.checkGroupRow(item);
   }
 
@@ -162,7 +162,7 @@ export class BookingReviewGridComponent {
     return groupRow && groupRow.ids && groupRow.ids.some((item) => filteredDataIds.includes(item));
   }
 
-  groupByInfoUnitId(journalEntries) {
+  groupByInfoUnitId(journalEntries): JournalEntry[] {
     const newJournalEntries = [...journalEntries];
     newJournalEntries.sort((a: JournalEntry, b: JournalEntry) => b.informationUnitId - a.informationUnitId);
 
@@ -187,11 +187,11 @@ export class BookingReviewGridComponent {
     return newJournalEntries;
   }
 
-  onReview() {
+  onReview(): void {
     this.review.emit(this.dataSource.filteredData);
   }
 
-  checkReviewed() {
+  checkReviewed(): void {
     // filtered by id because we have objects for grouping (GroupBy interface)
     return (
       this.dataSource &&
@@ -204,11 +204,11 @@ export class BookingReviewGridComponent {
     );
   }
 
-  deleteEntry(journalEntry) {
+  deleteEntry(journalEntry: JournalEntry): void {
     this.deleteJournalEntry.emit(journalEntry.id);
   }
 
-  editEntry(journalEntry) {
+  editEntry(journalEntry: JournalEntry): void {
     this.editJournalEntry.emit(journalEntry);
   }
 

@@ -43,7 +43,7 @@ export class GenericTypeAheadSelectComponent<T> {
     }
   }
 
-  get selectedItem() {
+  get selectedItem(): T {
     return this._formGroup.controls[this.fieldName].value;
   }
 

@@ -43,7 +43,7 @@ export class JournalEntriesExportReviewGridComponent {
     this.dataSource = new MatTableDataSource<ExportReportAugmented>(data);
   }
 
-  setSelection(viewMode: string, report: ExportReportAugmented) {
+  setSelection(viewMode: string, report: ExportReportAugmented): void {
     if (report[viewMode] === 0) {
       return;
     }

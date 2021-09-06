@@ -22,7 +22,7 @@ const reducer = createReducer(
   ),
 );
 
-export function CategoriesReducer(state: CategoriesState, action: Action) {
+export function CategoriesReducer(state: CategoriesState, action: Action): CategoriesState {
   return reducer(state, action);
 }
 

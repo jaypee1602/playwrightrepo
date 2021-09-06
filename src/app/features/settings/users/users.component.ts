@@ -80,7 +80,7 @@ export class UsersComponent {
     }
   }
 
-  deleteUser(result: boolean, id: number): void {
+  deleteUser(result: boolean | void, id: number): void {
     if (result) {
       this.userService.delete(id);
       this.checkDeletedUser(id);

@@ -10,21 +10,21 @@ export class AppDragDropDirective {
 
   @HostBinding('style.opacity') private opacity = '1';
 
-  @HostListener('dragover', ['$event']) onDragOver(evt): void {
+  @HostListener('dragover', ['$event']) onDragOver(evt: Event): void {
     evt.preventDefault();
     evt.stopPropagation();
     this.background = '#9ecbec';
     this.opacity = '0.8';
   }
 
-  @HostListener('dragleave', ['$event']) onDragLeave(evt): void {
+  @HostListener('dragleave', ['$event']) onDragLeave(evt: Event): void {
     evt.preventDefault();
     evt.stopPropagation();
     this.background = '#f5fcff';
     this.opacity = '1';
   }
 
-  @HostListener('drop', ['$event']) ondrop(evt): void {
+  @HostListener('drop', ['$event']) ondrop(evt: DragEvent): void {
     evt.preventDefault();
     evt.stopPropagation();
     this.background = '#f5fcff';

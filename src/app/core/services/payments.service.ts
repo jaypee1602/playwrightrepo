@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
-import { zip } from 'rxjs';
+import { Observable, zip } from 'rxjs';
 import { ApiService } from '@app/core/services/api.service';
+import { Paging, Transaction } from '../models';
 
 @Injectable({
   providedIn: 'root',
@@ -8,7 +9,7 @@ import { ApiService } from '@app/core/services/api.service';
 export class PaymentsService {
   constructor(private apiService: ApiService) {}
 
-  getTransactions(paymentIds) {
+  getTransactions(paymentIds): Observable<{ transactions: Transaction[]; pageable: Paging }[]> {
     const transactions = [...paymentIds].map((paymentId) => this.apiService.getTransactions(paymentId));
     return zip(...transactions);
   }

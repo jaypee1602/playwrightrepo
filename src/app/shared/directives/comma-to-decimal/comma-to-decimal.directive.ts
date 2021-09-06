@@ -98,7 +98,7 @@ export class CommaToDecimalDirective {
     }
   }
 
-  @HostListener('paste', ['$event']) onPaste(event): void {
+  @HostListener('paste', ['$event']) onPaste(event: ClipboardEvent): void {
     const pastedInput = event.clipboardData.getData('text/plain');
     this.handleInputReplacing(pastedInput, event);
   }
@@ -110,7 +110,7 @@ export class CommaToDecimalDirective {
     }
   }
 
-  @HostListener('drop', ['$event']) onDrop(event): void {
+  @HostListener('drop', ['$event']) onDrop(event: DragEvent): void {
     const textData = event.dataTransfer.getData('text');
     this.inputElement.focus();
     this.handleInputReplacing(textData, event);

@@ -59,7 +59,7 @@ export class BuhaReviewComponent implements OnInit {
     this.calculateDatesRange();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     const accountsTotalsLoadingSubscription = this.store.select(getAccountsTotalsLoading);
     const balanceSheetItemsLoadingSubscription = this.store.select(getBalanceSheetItemsLoading);
 
@@ -78,7 +78,7 @@ export class BuhaReviewComponent implements OnInit {
 
   // creates a list of dates with a first and a last days of the month
   // from beginning of a year until the current month
-  createDatesList() {
+  createDatesList(): void {
     this.datesRange.startDate = this.utilsService.dateToISODate(this.startDate);
     this.datesRange.endDate = this.utilsService.dateToISODate(this.endDate);
 
@@ -105,7 +105,7 @@ export class BuhaReviewComponent implements OnInit {
     this.fetchTotalsForDateList();
   }
 
-  fetchTotalsForDateList() {
+  fetchTotalsForDateList(): void {
     const queueObject = {
       ...this.datesRange,
       refObjectId: this.selectedRefObjectId,
@@ -123,13 +123,13 @@ export class BuhaReviewComponent implements OnInit {
         : this.utilsService.dateToEndOfYear(this.utilsService.yearNumberToDate(this.activeYear));
   }
 
-  onChangeYear(year: number) {
+  onChangeYear(year: number): void {
     this.activeYear = year;
     this.calculateDatesRange();
     this.createDatesList();
   }
 
-  handleSelectRefObject(refObjectId) {
+  handleSelectRefObject(refObjectId: number): void {
     const refObjectIdIsNew = this.selectedRefObjectId !== refObjectId;
     this.selectedRefObjectId = refObjectId;
 
@@ -139,7 +139,7 @@ export class BuhaReviewComponent implements OnInit {
     }
   }
 
-  getBuhaReview(refObjectId) {
+  getBuhaReview(refObjectId: number): void {
     // checking to prevent subsequent subscriptions for the current refObject
     if (!this.subscribedToRefObject.includes(refObjectId)) {
       this.subscribedToRefObject.push(refObjectId);

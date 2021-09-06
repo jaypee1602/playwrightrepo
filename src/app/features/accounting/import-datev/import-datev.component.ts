@@ -110,19 +110,19 @@ export class ImportDatevComponent {
     this.importDataIsCreating$ = this.store.select(getImportContainerIsCreating);
   }
 
-  get accountsFormArray() {
+  get accountsFormArray(): FormArray {
     return this.tablesForm.get('accounts') as FormArray;
   }
 
-  get costCenters1FormArray() {
+  get costCenters1FormArray(): FormArray {
     return this.tablesForm.get('costCenters1') as FormArray;
   }
 
-  get costCenters2FormArray() {
+  get costCenters2FormArray(): FormArray {
     return this.tablesForm.get('costCenters2') as FormArray;
   }
 
-  getBlankTableForms() {
+  getBlankTableForms(): FormGroup {
     return this.fb.group({
       accounts: this.fb.array([]),
       costCenters1: this.fb.array([]),
@@ -130,7 +130,7 @@ export class ImportDatevComponent {
     });
   }
 
-  process() {
+  process(): void {
     this.store.dispatch(
       EntityActions.ImportContainersActions.ImportDataLoad({
         refObjectId: this.selectedRefObjectId,
@@ -216,7 +216,9 @@ export class ImportDatevComponent {
     });
   }
 
-  mapAccountNumbers(externalAccountNumbers: number[]) {
+  mapAccountNumbers(
+    externalAccountNumbers: number[],
+  ): { externalAccountNumber: number; externalAccountDescription: string; bookingAccountId: number }[] {
     return externalAccountNumbers.map((accountNumber: number) => ({
       externalAccountNumber: accountNumber,
       externalAccountDescription: '',
@@ -224,7 +226,12 @@ export class ImportDatevComponent {
     }));
   }
 
-  mapCostCenters(externalCostCenters: string[]) {
+  mapCostCenters(externalCostCenters: string[]): {
+    externalCostCenterName: string;
+    externalCostCenterDescription: string;
+    costCenterId: number;
+    isCostCenter1: number;
+  }[] {
     return externalCostCenters.map((costCenterName: string) => ({
       externalCostCenterName: costCenterName,
       externalCostCenterDescription: '',
@@ -250,7 +257,7 @@ export class ImportDatevComponent {
     });
   }
 
-  onSelectRefObject(refObjectId: number) {
+  onSelectRefObject(refObjectId: number): void {
     this.selectedRefObjectId = refObjectId;
     this.selectedMapping = null;
     this.resetFields();
@@ -290,7 +297,7 @@ export class ImportDatevComponent {
     this.importContainers$ = this.store.select(getImportContainersByRefObjectId, refObjectId);
   }
 
-  onSelectMapping(mapping: ImportMapping) {
+  onSelectMapping(mapping: ImportMapping): void {
     this.resetFields();
     this.selectedMapping = mapping;
     if (this.selectedMapping && this.importData) {
@@ -298,17 +305,17 @@ export class ImportDatevComponent {
     }
   }
 
-  onChangeFiles(files: File[]) {
+  onChangeFiles(files: File[]): void {
     this.files = files;
   }
 
-  resetFields() {
+  resetFields(): void {
     this.accountsFormArray.controls.forEach((group) => group.get('bookingAccountId').reset());
     this.costCenters1FormArray.controls.forEach((group) => group.get('costCenterId').reset());
     this.costCenters2FormArray.controls.forEach((group) => group.get('costCenterId').reset());
   }
 
-  create() {
+  create(): void {
     const isFormsEqual = isEqual(this.initFormWithMapping$, this.tablesForm.getRawValue());
     if (isFormsEqual) {
       this.store.dispatch(
@@ -349,7 +356,7 @@ export class ImportDatevComponent {
     });
   }
 
-  createCostCenter() {
+  createCostCenter(): void {
     const dialogRef = this.dialog.open(CostCenterDialogComponent, {
       width: '450px',
       panelClass: 'dialog-centered',
@@ -364,7 +371,7 @@ export class ImportDatevComponent {
       });
   }
 
-  autoPopulate() {
+  autoPopulate(): void {
     this.accountsDataSource.data.forEach(({ externalAccountNumber }, i) => {
       const bookingAccountId = this.accountsFormArray.at(i).get('bookingAccountId').value;
       if (!bookingAccountId) {
@@ -376,7 +383,7 @@ export class ImportDatevComponent {
     });
   }
 
-  onDeleteMapping(id: number) {
+  onDeleteMapping(id: number): void {
     this.confirmDialogService
       .open('views.dialogues.deleteImportMapping')
       .pipe(untilDestroyed(this))
@@ -392,7 +399,7 @@ export class ImportDatevComponent {
       });
   }
 
-  onDownloadContainer(id: number) {
+  onDownloadContainer(id: number): void {
     this.store.dispatch(
       EntityActions.ImportContainersActions.GetImportContainerCsv({
         refObjectId: this.selectedRefObjectId,
@@ -401,7 +408,7 @@ export class ImportDatevComponent {
     );
   }
 
-  onDeleteContainer(id: number) {
+  onDeleteContainer(id: number): void {
     this.confirmDialogService
       .open('views.dialogues.deleteImportContainer')
       .pipe(untilDestroyed(this))

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import { routesList } from '@app/constants';
-import { Task, PaymentAccountStatus } from '@app/core/models';
+import { Task, PaymentAccountStatus, RefObject, BankAccount } from '@app/core/models';
 
 @Injectable({
   providedIn: 'root',
@@ -16,13 +16,13 @@ export class TasksNotificationsService {
 
   constructor(private translateService: TranslateService) {}
 
-  addTask(task: Task) {
+  addTask(task: Task): void {
     if (!this.tasks.find((item) => item.title === task.title)) {
       this.tasks$.next([...this.tasks, task]);
     }
   }
 
-  removeTask(title: string) {
+  removeTask(title: string): void {
     this.tasks.forEach((item, index) => {
       if (item.title === title) {
         this.tasks.splice(index, 1);
@@ -31,7 +31,7 @@ export class TasksNotificationsService {
     this.tasks$.next(this.tasks);
   }
 
-  checkRefObjectsAssigning(payments) {
+  checkRefObjectsAssigning(payments: BankAccount[]): void {
     const needsAssign = payments.some((item) => item.status === PaymentAccountStatus.IMPORTED);
     if (needsAssign) {
       this.addTask({
@@ -44,7 +44,7 @@ export class TasksNotificationsService {
     }
   }
 
-  checkRefObjectsFields(refObjects) {
+  checkRefObjectsFields(refObjects: RefObject[]): void {
     const areFieldsMissing = refObjects.some((item) => !item.clientNumber && !item.consultantNumber);
     if (areFieldsMissing) {
       this.addTask({

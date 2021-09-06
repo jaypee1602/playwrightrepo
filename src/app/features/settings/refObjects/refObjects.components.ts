@@ -29,6 +29,7 @@ export class RefObjectsComponent implements OnInit {
 
   nodeTypeIds = NodeTypeIds;
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   initForm$ = new BehaviorSubject<any>({});
 
   isAction = false;
@@ -139,7 +140,7 @@ export class RefObjectsComponent implements OnInit {
   }
 
   @Debounce(5)
-  getFormsDiff(value): void {
+  private getFormsDiff(value): void {
     const currFormRefObjects = value.refObjects || [];
     const initFormRefObjects =
       this.initForm$.getValue().refObjects && this.initForm$.getValue().refObjects.length
@@ -258,7 +259,7 @@ export class RefObjectsComponent implements OnInit {
     }
   }
 
-  deleteRefObjectFormItem(refObject, index: number): void {
+  deleteRefObjectFormItem(refObject: FormGroup, index: number): void {
     if (refObject.controls.id && refObject.controls.id.value) {
       this.onDeleteRefObject(refObject.value);
     } else {
@@ -278,7 +279,7 @@ export class RefObjectsComponent implements OnInit {
       });
   }
 
-  onChangeQuotas(quotas, index: number) {
+  onChangeQuotas(quotas: string, index: number): void {
     this.getRefObjectFormGroup(index).controls.inputTaxDeductionQuotas.patchValue(quotas);
     this.getRefObjectFormGroup(index).controls.inputTaxDeductionQuotas.markAsDirty();
     this.getFormsDiff(this.formGroup.getRawValue());
@@ -301,7 +302,7 @@ export class RefObjectsComponent implements OnInit {
     };
   }
 
-  getLinks(refObject: RefObject) {
+  getLinks(refObject: RefObject): { id: string; source: string; target: string }[] {
     return refObject.childrenIds.map((item) => ({
       id: `id${refObject.id}${item}`,
       source: `${refObject.id}`,
@@ -309,7 +310,7 @@ export class RefObjectsComponent implements OnInit {
     }));
   }
 
-  getNodes(refObject: RefObject) {
+  getNodes(refObject: RefObject): { id: string; label: string; type: string } {
     const { id, nodeType } = refObject;
     const label =
       refObject.name || `${refObject.firstName}${refObject.lastName ? ` ${refObject.lastName}` : ''}`;

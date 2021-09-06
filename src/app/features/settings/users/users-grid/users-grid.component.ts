@@ -26,7 +26,7 @@ export class UsersGridComponent {
     this.selectedRowIndex = selectedUserId;
   }
 
-  @Input() set filter(filterValue) {
+  @Input() set filter(filterValue: string) {
     if (!this.dataSource) {
       return;
     }

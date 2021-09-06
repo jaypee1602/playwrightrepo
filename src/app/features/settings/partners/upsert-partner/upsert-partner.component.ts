@@ -35,19 +35,19 @@ export class UpsertPartnerComponent {
 
   @Output() resetForm = new EventEmitter<void>();
 
-  onUpsertPartner() {
+  onUpsertPartner(): void {
     const type = this.selectedPartnerType;
     this.upsertPartner.emit({ ...this.partnerFieldsContainer.value, type });
     this.reset();
   }
 
-  reset() {
+  reset(): void {
     this.selectedPartnerType = PartnerType.creditor;
     this.partnerFieldsContainer.reset();
     this.resetForm.emit();
   }
 
-  isPartnerNameExist(isNameExist) {
+  isPartnerNameExist(isNameExist: boolean): void {
     this.isNameExist = isNameExist;
   }
 }

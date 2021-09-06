@@ -98,7 +98,7 @@ export class TransactionsComponent {
     this.isLoading$ = this.store.select(getTransactionsIsLoading);
   }
 
-  onSelectPaymentAccount(payment) {
+  onSelectPaymentAccount(payment: PaymentAccountObj): void {
     if (payment) {
       this.loadTransactions([payment.id]);
       if (this.refObject) {
@@ -111,7 +111,7 @@ export class TransactionsComponent {
     this.paymentId = payment?.id;
   }
 
-  onSelectRefObject(refObject) {
+  onSelectRefObject(refObject: RefObject): void {
     if (refObject) {
       this.loadTransactions(refObject?.bankAccountIds);
       if (this.paymentId) {
@@ -124,7 +124,7 @@ export class TransactionsComponent {
     this.refObject = refObject;
   }
 
-  onPaginate({ page, size }) {
+  onPaginate({ page, size }: { page: number; size: number }): void {
     this.pageIndex = page;
     this.pageSize = size;
     let bankAccountIds;
@@ -138,7 +138,7 @@ export class TransactionsComponent {
     this.loadTransactions(bankAccountIds);
   }
 
-  loadTransactions(bankAccountIds) {
+  loadTransactions(bankAccountIds: number[]): void {
     const page = this.pageIndex || 0;
     const size = this.pageSize || 20;
     this.store.dispatch(
