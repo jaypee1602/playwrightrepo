@@ -4,11 +4,42 @@
 }
 
 .mat-success {
-  background-color: green;
-  color: #fff;
+  .mat-icon {
+    color: #48c774;
+  }
 }
 
 .table-btns {
   text-align: right;
   margin: 15px 0;
+}
+
+.tag {
+  background-color: rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  color: white;
+  padding: 4px 12px;
+  white-space: nowrap;
+  user-select: none;
+  &.imported {
+    color: #4a4a4a;
+  }
+  &.exported {
+    background-color: #48c774;
+  }
+  &.reviewed {
+    background-color: #ff9800;
+  }
+  &.not-approved {
+    background-color: #ff6b6b;
+  }
+  &.manual {
+    background-color: #7579E7;
+  }
+  &.approved {
+    background-color: #3db2ff;
+  }
+  &.to-be-reviewed {
+    background-color: #c68b59;
+  }
 }

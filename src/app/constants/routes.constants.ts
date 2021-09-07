@@ -16,7 +16,7 @@ export const routesList = {
   usersRights: 'users-rights',
   users: 'users',
   payInfoUnit: 'pay-info-unit',
-  buhaReview: 'buha-review',
+  susa: 'susa',
   costCenters: 'cost-centers',
   bankAccountPayments: 'bank-account-payments',
   bookingsReview: 'bookings-review',

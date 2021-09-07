@@ -56,7 +56,7 @@ export const en = {
     documents: 'Documents',
     accounting: 'Buchhaltung',
     manualBooking: 'Manual Booking',
-    buhaReview: 'BuHa Review',
+    susa: 'SuSa',
     bookingsReview: 'Bookings Review',
     journalEntriesExport: 'Export Journal Entries',
     transactions: 'Transaktionen',
@@ -126,6 +126,7 @@ export const en = {
     undoFrom: 'Rückgängig machen von',
     undoAction: 'Aktion Rückgängig machen',
     custom: 'custom',
+    status: 'Status',
   },
   views: {
     permissions: {
@@ -309,6 +310,8 @@ export const en = {
       preview: 'Preview',
       debt: 'Soll',
       credit: 'Haben',
+      setReviewLabel: 'Save as reviewed',
+      unsetReviewLabel: 'Save as unreviewed',
     },
     cashBook: {
       balance: 'Balance',
@@ -317,7 +320,7 @@ export const en = {
       newCashbook: 'Neues Kassenbuch erstellen',
     },
     buhaReview: {
-      buhaReview: 'BuHa review',
+      buhaReview: 'SuSa',
       accountsTotals: 'Accounts totals',
       balanceSheetItemsTotals: 'Balance sheet items totals',
     },
@@ -504,7 +507,6 @@ export const en = {
     bookingDate: 'Booking date',
     preliminaryVatReturnDate: 'VAT year',
     createdBy: 'Creator',
-    status: 'Status',
     currency: 'Währung',
     currencyShort: 'Wkz',
     debt: 'Soll',
@@ -516,6 +518,15 @@ export const en = {
     bookingNote2: 'Buchungstext 2',
     cost1: 'Kost1',
     cost2: 'Kost2',
+    status: {
+      notApproved: 'not approved',
+      approved: 'approved',
+      toBeReviewed: 'to be reviewed',
+      manual: 'manual',
+      reviewed: 'reviewed',
+      exported: 'exported',
+      imported: 'imported',
+    },
   },
   tasksNotifications: {
     assignRefObject: {
