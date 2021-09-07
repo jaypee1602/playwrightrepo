@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { CashBook } from '@app/core/models';
+import { FilterCashBook } from '../cash-books.component';
 
 @Component({
   selector: 'do-cash-books-grid',
@@ -22,7 +23,7 @@ export class CashBooksGridComponent {
     }
   }
 
-  @Input() set filter(filterValue) {
+  @Input() set filter(filterValue: FilterCashBook) {
     if (!this.dataSource) {
       return;
     }

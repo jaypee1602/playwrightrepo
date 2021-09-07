@@ -120,9 +120,9 @@ export class MatchingComponent {
     this.infoUnitsAmount = infoUnits.reduce((prev, next) => prev + next.accounting.totalAmount, 0);
   }
 
-  selectMatchedInfoUnit(infoUnit): void {
+  selectMatchedInfoUnit(infoUnit: InformationUnit): void {
     const transactionIdsArrays = infoUnit.matchings.map((item) => item.transactionIds);
-    const transactionIds = [...transactionIdsArrays];
+    const transactionIds = [...transactionIdsArrays] as unknown as Array<number>;
     this.intoUnitTransactions = this.transactions.filter((item) => transactionIds.includes(item.id));
   }
 }

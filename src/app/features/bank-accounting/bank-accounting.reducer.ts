@@ -55,6 +55,6 @@ const bankAccountingReducer = createReducer(
   })),
 );
 
-export function reducer(state: BankAccountingState, action: Action) {
+export function reducer(state: BankAccountingState, action: Action): BankAccountingState {
   return bankAccountingReducer(state, action);
 }

@@ -69,6 +69,7 @@ interface Label {
 
 export interface TransactionAugmented extends Transaction {
   refObjectId$: number;
+  position?: string;
 }
 
 export enum TransactionStatus {
