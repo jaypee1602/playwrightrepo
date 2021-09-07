@@ -13,6 +13,7 @@ import { AccountNumberPipe } from './account-number.pipe';
 import { PaymentAccountNamePipe } from './payment-number-name.pipe';
 import { RefObjectNameByBankAccountIdPipe } from './ref-object-name-by-bank-account-id.pipe';
 import { ImportMappingNamePipe } from './import-mapping-name.pipe';
+import { JournalEntryTagPipe } from './journal-entry-tag.pipe';
 
 @NgModule({
   declarations: [
@@ -30,6 +31,7 @@ import { ImportMappingNamePipe } from './import-mapping-name.pipe';
     PaymentAccountNamePipe,
     RefObjectNameByBankAccountIdPipe,
     ImportMappingNamePipe,
+    JournalEntryTagPipe,
   ],
   exports: [
     CustomCurrencyPipe,
@@ -46,6 +48,7 @@ import { ImportMappingNamePipe } from './import-mapping-name.pipe';
     PaymentAccountNamePipe,
     RefObjectNameByBankAccountIdPipe,
     ImportMappingNamePipe,
+    JournalEntryTagPipe,
   ],
 })
 export class PipesModule {}

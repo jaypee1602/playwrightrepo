@@ -25,7 +25,6 @@ import {
   DateTypes,
   InformationUnit,
   JournalEntrySourceType,
-  InfoUnitStatus,
 } from '@app/core/models';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/constants';
 
@@ -89,15 +88,7 @@ export class BookingsReviewComponent implements OnInit {
           return;
         }
         this.infoUnits = [...infoUnits];
-        this.journalEntries = [...journalEntries].filter((journalEntry) => {
-          const infoUnit = this.infoUnits.find((item) => item.id === journalEntry.informationUnitId);
-          return (
-            journalEntry.sourceType !== JournalEntrySourceType.UPV ||
-            (journalEntry.sourceType === JournalEntrySourceType.UPV &&
-              infoUnit &&
-              infoUnit.status >= InfoUnitStatus.PAYMENT_APPROVED)
-          );
-        });
+        this.journalEntries = [...journalEntries];
         this.groupJournalEntries(this.journalEntries, this.dateType);
       });
 

@@ -11,7 +11,7 @@ import {
   JournalEntrySourceType,
 } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { FilterNames } from '@app/constants';
+import { FilterNames, JOURNAL_ENTRY_CLASS, JOURNAL_ENTRY_I18N_TAG, JournalEntryTag } from '@app/constants';
 
 interface GroupBy {
   informationUnitId: string;
@@ -46,6 +46,7 @@ export class BookingReviewGridComponent {
     'refObjectId',
     'creatorName',
     'status',
+    'reviewColumn',
     'editColumn',
     'deleteColumn',
   ];
@@ -53,6 +54,12 @@ export class BookingReviewGridComponent {
   journalEntryStatus = JournalEntryStatus;
 
   journalEntrySourceType = JournalEntrySourceType;
+
+  journalEntryI18NTag = JOURNAL_ENTRY_I18N_TAG;
+
+  journalEntryTag = JournalEntryTag;
+
+  journalEntryClass = JOURNAL_ENTRY_CLASS;
 
   _journalEntries: (JournalEntry | GroupBy)[] = [];
 
@@ -70,7 +77,9 @@ export class BookingReviewGridComponent {
     this._journalEntries = group?.journalEntries;
     this.dateType = group?.type;
     if (this._journalEntries?.length) {
-      const creatorIds = group.journalEntries.map((entry) => entry.createdBy);
+      const creatorIds = [
+        ...new Set(group.journalEntries.map((entry) => entry.createdBy).filter((item) => !!item)),
+      ];
       this.userService
         .getUsersEmailsArrayAsObservable(creatorIds)
         .pipe(untilDestroyed(this))
