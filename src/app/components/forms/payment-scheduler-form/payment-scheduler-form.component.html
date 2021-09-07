@@ -129,7 +129,7 @@
         [matDatepicker]="secondExecutionDatePicker"
         [(ngModel)]="secondExecutionDate"
         [min]="today"
-        (dateChange)="handleExecutionDateChange('second”')"
+        (dateChange)="handleExecutionDateChange('second')"
         placeholder="tt.mm.yyyy">
       <mat-datepicker-toggle matSuffix [for]="secondExecutionDatePicker"></mat-datepicker-toggle>
       <mat-datepicker #secondExecutionDatePicker></mat-datepicker>
@@ -144,7 +144,7 @@
         [matDatepicker]="lastExecutionDatePicker"
         [(ngModel)]="lastExecutionDate"
         [min]="today"
-        (dateChange)="handleExecutionDateChange('end')"
+        (dateChange)="handleExecutionDateChange('last')"
         placeholder="tt.mm.yyyy">
       <mat-datepicker-toggle matSuffix [for]="lastExecutionDatePicker"></mat-datepicker-toggle>
       <mat-datepicker #lastExecutionDatePicker></mat-datepicker>

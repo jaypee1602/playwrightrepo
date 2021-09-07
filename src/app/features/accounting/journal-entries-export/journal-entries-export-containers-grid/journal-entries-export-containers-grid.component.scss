@@ -8,18 +8,5 @@
       user-select: none;
       cursor: pointer;
     }
-
-    .expandable-description {
-      width: 100%;
-    }
-  }
-
-  tr.example-detail-row {
-    height: 0;
-  }
-
-  .expandable-detail {
-    overflow: hidden;
-    display: flex;
   }
 }

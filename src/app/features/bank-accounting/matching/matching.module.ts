@@ -7,9 +7,15 @@ import { SharedModule } from '@app/shared/shared.module';
 import { MatchingComponent } from './matching.component';
 import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';
 import { MatchingsGridComponent } from './matchings-grid/matchings-grid.component';
+import { MatchingTransactionsGridComponent } from './matching-transactions-grid/matching-transactions-grid.component';
 
 @NgModule({
-  declarations: [MatchingComponent, MatchingDialogComponent, MatchingsGridComponent],
+  declarations: [
+    MatchingComponent,
+    MatchingDialogComponent,
+    MatchingsGridComponent,
+    MatchingTransactionsGridComponent,
+  ],
   imports: [
     SharedModule,
     InfoUnitGridModule,

@@ -24,3 +24,13 @@ export const getIsLoadingBankData = createSelector(
   getBankAccountingState,
   (state) => state.isLoadingBankData,
 );
+
+export const getMatchingTransactions = createSelector(
+  getBankAccountingState,
+  (state) => state.matchingTransactions,
+);
+
+export const getIsLoadingMatchingTransactions = createSelector(
+  getBankAccountingState,
+  (state) => state.isLoadingMatchingTransactions,
+);
