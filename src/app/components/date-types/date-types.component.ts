@@ -4,6 +4,7 @@ import { DateTypes } from '@app/core/models';
 import { DATE_TYPES, FilterNames } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatDatepicker } from '@angular/material/datepicker';
+import { DateTime } from 'luxon';
 
 interface FilterValue {
   [FilterNames.statusId]: string;
@@ -62,9 +63,7 @@ export class DateTypesComponent {
     datepicker.close();
   }
 
-  // @types/luxon
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-  chosenMonthHandlerToDate(date, datepicker: MatDatepicker<Date>): void {
+  chosenMonthHandlerToDate(date: DateTime, datepicker: MatDatepicker<Date>): void {
     this.dateForm.controls.toDate.patchValue(date.endOf('month'));
     datepicker.close();
   }

@@ -150,7 +150,7 @@ export class DetailsRegistrationDatesComponent
     return this.formGroup.get('contract') as FormGroup;
   }
 
-  protected afterChanges(value): void {
+  protected afterChanges(value: { invoiceNumber: string; accounting: JournalEntryAccounting }): void {
     this.changes.emit({ ...value, accounting: value.accounting as JournalEntryAccounting });
   }
 
