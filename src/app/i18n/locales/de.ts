@@ -278,10 +278,19 @@ export const de = {
     matching: {
       createMatching: 'Create Matching',
       confirmingPapers: 'Belege',
-      approvedConfirmingPapers: 'Passende Belege',
       intoUnitTransactions: 'Übereinstimmende Transaktionen',
       diffDialogTitle: 'Manage differences between amounts',
       diffDialogPlaceholder: 'Action',
+      matchingsTitle: 'Matchings',
+      differenceColumn: 'Difference',
+      journalEntryIdsColumn: 'Booking IDs',
+      infoUnitIdsColumn: 'InfoUnit IDs',
+      transactionIdsColumn: 'Transaction IDs',
+      diffAction: {
+        partialPayment: 'Teilzahlung',
+        discount: 'Skonto',
+        defectivePerformance: 'Schlechtleistung',
+      },
     },
     bankAccountPayments: {
       bankAccountsPayments: 'Banks accounts payments',
@@ -387,6 +396,7 @@ export const de = {
       deleteUserLinkText: 'processing information units',
       deleteImportMapping: 'Do you really want to delete the import mapping?',
       deleteImportContainer: 'Do you really want to delete the import container?',
+      deleteMatching: 'Do you really want to delete the matching?',
     },
     exportJournalEntry: {
       readyForExport: 'Ready for Export',

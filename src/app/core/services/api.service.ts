@@ -31,6 +31,7 @@ import {
   Paging,
   BankConnection,
   InformationUnitCreateDTO,
+  Matching,
 } from '@app/core/models';
 import { StoreService } from '@app/core/services/store.service';
 import { environment } from '../../../environments/environment';
@@ -527,8 +528,20 @@ export class ApiService {
       .pipe(map((data: { results: Bank[] }) => data.results));
   }
 
-  createMatching(matchObj) {
-    return this.http.post(environment.api().matchingApi, matchObj);
+  createMatching(matchObj): Observable<Matching> {
+    return this.http
+      .post(environment.api().matchingApi, matchObj)
+      .pipe(map((data: { matching: Matching }) => data.matching));
+  }
+
+  getMatching(): Observable<Matching[]> {
+    return this.http
+      .get(environment.api().matchingApi)
+      .pipe(map((data: { matchings: Matching[] }) => data.matchings));
+  }
+
+  deleteMatching(id: number) {
+    return this.http.delete(`${environment.api().matchingApi}/${id}`);
   }
 
   getCashBooks(): Observable<CashBook[]> {

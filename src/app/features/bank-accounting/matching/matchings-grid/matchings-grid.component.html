@@ -1,0 +1,78 @@
+<table mat-table [dataSource]="dataSource" matSort multiTemplateDataRows aria-label="Matchings list">
+
+  <!-- Date Column -->
+  <ng-container matColumnDef="date">
+    <th mat-header-cell id="date" *matHeaderCellDef mat-sort-header>
+      <span translate>labels.date</span>
+    </th>
+    <td mat-cell *matCellDef="let matching"> {{matching?.created | date}} </td>
+  </ng-container>
+
+  <!-- Action Column -->
+  <ng-container matColumnDef="differenceAction">
+    <th mat-header-cell id="differenceAction" *matHeaderCellDef mat-sort-header>
+      <span translate>views.matching.diffDialogPlaceholder</span>
+    </th>
+    <td mat-cell *matCellDef="let matching">
+      {{matchingDifferenceName[matching?.differenceAction] | translate}}
+    </td>
+  </ng-container>
+
+  <!-- Difference Column -->
+  <ng-container matColumnDef="correctedDifference">
+    <th mat-header-cell id="correctedDifference" *matHeaderCellDef mat-sort-header>
+      <span translate>views.matching.differenceColumn</span>
+    </th>
+    <td mat-cell *matCellDef="let matching">
+      {{matching?.correctedDifference | currency: 'EUR'}}
+    </td>
+  </ng-container>
+
+  <!-- InfoUnit IDs Column -->
+  <ng-container matColumnDef="informationUnitIds">
+    <th mat-header-cell id="informationUnitIds" *matHeaderCellDef mat-sort-header>
+      <span translate>views.matching.infoUnitIdsColumn</span>
+    </th>
+    <td mat-cell *matCellDef="let matching">
+      {{matching?.informationUnitIds.join(', ')}}
+    </td>
+  </ng-container>
+
+  <!-- JournalEntry IDs Column -->
+  <ng-container matColumnDef="journalEntryIds">
+    <th mat-header-cell id="journalEntryIds" *matHeaderCellDef mat-sort-header>
+      <span translate>views.matching.journalEntryIdsColumn</span>
+    </th>
+    <td mat-cell *matCellDef="let matching">
+      {{matching?.journalEntryIds.join(', ')}}
+    </td>
+  </ng-container>
+
+  <!-- Transaction IDs Column -->
+  <ng-container matColumnDef="transactionIds">
+    <th mat-header-cell id="transactionIds" *matHeaderCellDef mat-sort-header>
+      <span translate>views.matching.transactionIdsColumn</span>
+    </th>
+    <td mat-cell *matCellDef="let matching">
+      {{matching?.transactionIds.join(', ')}}
+    </td>
+  </ng-container>
+
+  <!-- Delete Column -->
+  <ng-container matColumnDef="deleteColumn">
+    <th mat-header-cell id="deleteColumn" *matHeaderCellDef>
+      <span translate>actions.remove</span>
+    </th>
+    <td mat-cell *matCellDef="let matching">
+      <button mat-icon-button (click)="deleteMatching.emit(matching)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
+  <tr mat-row *matRowDef="let element; columns: displayedColumns" class="table-row"></tr>
+</table>
+<div class="empty-table-msg" *ngIf="!dataSource?.data.length">
+  <span translate>labels.noRecords</span>
+</div>
