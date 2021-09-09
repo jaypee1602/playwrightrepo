@@ -219,6 +219,18 @@ export class BankAccountingEffects {
     ),
   );
 
+  loadMatchingTransactions$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.loadMatchingTransactions),
+      switchMap(({ transactionIds }) =>
+        this.apiService.getBatchTransactions(transactionIds).pipe(
+          map((transactions) => actions.loadMatchingTransactionsSuccess({ transactions })),
+          catchError((error) => of(actions.loadMatchingTransactionsFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
   constructor(
     private store: Store<State>,
     private actions$: Actions,

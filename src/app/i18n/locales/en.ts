@@ -283,7 +283,6 @@ export const en = {
       diffDialogPlaceholder: 'Action',
       matchingsTitle: 'Matchings',
       differenceColumn: 'Difference',
-      journalEntryIdsColumn: 'Booking IDs',
       infoUnitIdsColumn: 'InfoUnit IDs',
       transactionIdsColumn: 'Transaction IDs',
       diffAction: {

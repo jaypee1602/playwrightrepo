@@ -1,0 +1,17 @@
+td.mat-cell,
+td.mat-footer-cell,
+th.mat-header-cell {
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+td.mat-column-name,
+td.mat-column-purpose {
+  width: 25%;
+}
+
+td.mat-column-bankName,
+td.mat-column-date,
+td.mat-column-amount {
+  width: calc(50% / 3);
+}

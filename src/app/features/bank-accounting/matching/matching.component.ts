@@ -44,6 +44,8 @@ export class MatchingComponent implements OnInit {
 
   refIdFromInfoUnits: number;
 
+  infoUnits: InformationUnit[];
+
   constructor(
     private store: Store<State>,
     private dialogService: MatDialog,
@@ -56,6 +58,7 @@ export class MatchingComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((infoUnits) => {
         if (infoUnits.length) {
+          this.infoUnits = [...infoUnits];
           this.notMatchedInfoUnits = infoUnits.filter(
             (infoUnit) =>
               infoUnit.status >= InfoUnitMatchingStatus.TO_BE_MATCHED &&

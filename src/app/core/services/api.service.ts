@@ -705,4 +705,15 @@ export class ApiService {
       .post(`${environment.api().refObjectsApi}/${refObjectId}/journalEntryImportContainers/prepare`, fd)
       .pipe(map((data: { importData: ImportData }) => data.importData));
   }
+
+  getTransactionById(id: number): Observable<Transaction> {
+    return this.http
+      .get(`${environment.api().bankAccountsApi}/${id}/transactions`)
+      .pipe(map((data: { transaction: Transaction }) => data.transaction));
+  }
+
+  getBatchTransactions(transactionsIds: number[]): Observable<Transaction[]> {
+    const ids = transactionsIds.map((id) => this.getTransactionById(id));
+    return zip(...ids);
+  }
 }
