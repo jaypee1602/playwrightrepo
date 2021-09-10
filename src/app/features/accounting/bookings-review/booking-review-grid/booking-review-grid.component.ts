@@ -77,18 +77,6 @@ export class BookingReviewGridComponent {
     this._journalEntries = group?.journalEntries;
     this.dateType = group?.type;
     if (this._journalEntries?.length) {
-      const creatorIds = [
-        ...new Set(group.journalEntries.map((entry) => entry.createdBy).filter((item) => !!item)),
-      ];
-      this.userService
-        .getUsersEmailsArrayAsObservable(creatorIds)
-        .pipe(untilDestroyed(this))
-        .pipe(take(1))
-        .subscribe((result) => {
-          creatorIds.forEach((id, index) => {
-            this.creatorNames[id] = result[index] ? result[index] : `${id}`;
-          });
-        });
       this.headingDate = group.date;
       const journalEntries = this.groupByInfoUnitId(this._journalEntries);
       this.initTable(this.detectEntriesIsEditable(journalEntries));

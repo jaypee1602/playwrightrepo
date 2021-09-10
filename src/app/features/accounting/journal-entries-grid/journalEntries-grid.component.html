@@ -78,7 +78,7 @@
     <th mat-header-cell id="creatorName" *matHeaderCellDef>
       <span translate>journalEntry.createdBy</span>
     </th>
-    <td mat-cell *matCellDef="let journalEntry"> {{creatorNames[journalEntry?.createdBy]}} </td>
+    <td mat-cell *matCellDef="let journalEntry"> {{[journalEntry?.createdBy] | usersNames}} </td>
   </ng-container>
 
   <!-- UStVA Column -->
