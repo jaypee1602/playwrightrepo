@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { Paging, Transaction } from '@app/core/models';
@@ -13,7 +13,7 @@ export class TransactionsListComponent {
 
   displayedColumns = ['name', 'purpose', 'amount', 'refObject'];
 
-  pageEvent: PageEvent;
+  pageEvent: { pageIndex: number; pageSize: number };
 
   length: number;
 

@@ -189,7 +189,7 @@ export class BookingReviewGridComponent {
     this.review.emit(this.dataSource.filteredData);
   }
 
-  checkReviewed(): void {
+  checkReviewed(): boolean {
     // filtered by id because we have objects for grouping (GroupBy interface)
     return (
       this.dataSource &&

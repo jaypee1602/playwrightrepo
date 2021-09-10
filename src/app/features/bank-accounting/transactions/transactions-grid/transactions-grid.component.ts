@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
@@ -22,7 +22,7 @@ export class TransactionsGridComponent {
 
   _isSelection = false;
 
-  pageEvent: PageEvent;
+  pageEvent: { pageIndex: number; pageSize: number };
 
   length: number;
 
