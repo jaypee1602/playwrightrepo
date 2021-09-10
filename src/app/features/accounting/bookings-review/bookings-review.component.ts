@@ -84,7 +84,7 @@ export class BookingsReviewComponent implements OnInit {
     combineLatest([this.store.select(getInfoUnitsAll), this.journalEntryService.journalEntries$])
       .pipe(untilDestroyed(this))
       .subscribe(([infoUnits, journalEntries]) => {
-        if ((infoUnits && !infoUnits.length) || (journalEntries && !journalEntries.length)) {
+        if (journalEntries && !journalEntries.length) {
           return;
         }
         this.infoUnits = [...infoUnits];

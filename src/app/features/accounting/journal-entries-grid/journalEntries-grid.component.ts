@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Dictionary } from '@ngrx/entity';
-import { take } from 'rxjs/operators';
 import { MatTableDataSource } from '@angular/material/table';
 import { UserService } from '@app/core/services/user.service';
 import { DateTypes, JournalEntryStatus, JournalEntry, JournalEntrySourceType } from '@app/core/models';
@@ -38,46 +37,35 @@ export class JournalEntriesGridComponent {
 
   @Input() set journalEntries(journalEntries: JournalEntry[]) {
     if (journalEntries) {
-      const creatorIds = [
-        ...new Set(journalEntries.map((entry) => entry && entry.createdBy).filter((item) => !!item)),
-      ];
-      this.userService
-        .getUsersEmailsArrayAsObservable(creatorIds)
-        .pipe(take(1))
-        .subscribe((result) => {
-          creatorIds.forEach((id, index) => {
-            this.creatorNames[id] = result[index] ? result[index] : `${id}`;
-          });
-          this.displayedColumns = this.hideControls
-            ? [
-                'id',
-                'debit',
-                'credit',
-                'bookingDate',
-                'documentDate',
-                'serviceDateStart',
-                'serviceDateEnd',
-                'preliminaryVatReturnDate',
-                'creatorName',
-                'status',
-              ]
-            : [
-                'id',
-                'debit',
-                'credit',
-                'bookingDate',
-                'documentDate',
-                'serviceDateStart',
-                'serviceDateEnd',
-                'preliminaryVatReturnDate',
-                'creatorName',
-                'status',
-                'editColumn',
-                'deleteColumn',
-              ];
-          this.initTable(journalEntries);
-          this.setDataFilter(this.filterValue);
-        });
+      this.displayedColumns = this.hideControls
+        ? [
+            'id',
+            'debit',
+            'credit',
+            'bookingDate',
+            'documentDate',
+            'serviceDateStart',
+            'serviceDateEnd',
+            'preliminaryVatReturnDate',
+            'creatorName',
+            'status',
+          ]
+        : [
+            'id',
+            'debit',
+            'credit',
+            'bookingDate',
+            'documentDate',
+            'serviceDateStart',
+            'serviceDateEnd',
+            'preliminaryVatReturnDate',
+            'creatorName',
+            'status',
+            'editColumn',
+            'deleteColumn',
+          ];
+      this.initTable(journalEntries);
+      this.setDataFilter(this.filterValue);
     }
   }
 
