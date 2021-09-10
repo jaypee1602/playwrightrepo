@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Dictionary } from '@ngrx/entity';
-import { take } from 'rxjs/operators';
 import { MatTableDataSource } from '@angular/material/table';
 import { UserService } from '@app/core/services/user.service';
 import { DateTypes, JournalEntryStatus, JournalEntry, JournalEntrySourceType } from '@app/core/models';

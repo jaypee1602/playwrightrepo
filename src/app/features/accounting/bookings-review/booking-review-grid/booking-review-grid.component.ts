@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Dictionary } from '@ngrx/entity';
-import { take } from 'rxjs/operators';
 import { UserService, AccountService } from '@app/core/services';
 import {
   JournalEntry,
@@ -10,7 +9,7 @@ import {
   InformationUnit,
   JournalEntrySourceType,
 } from '@app/core/models';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { UntilDestroy } from '@ngneat/until-destroy';
 import { FilterNames, JOURNAL_ENTRY_CLASS, JOURNAL_ENTRY_I18N_TAG, JournalEntryTag } from '@app/constants';
 
 interface GroupBy {
@@ -24,7 +23,6 @@ interface FilterValue {
   [FilterNames.toDate]: Date | string;
 }
 
-@UntilDestroy()
 @Component({
   selector: 'do-booking-review-grid',
   templateUrl: './booking-review-grid.component.html',

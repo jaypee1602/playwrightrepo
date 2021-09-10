@@ -84,13 +84,12 @@ export class BookingsReviewComponent implements OnInit {
     combineLatest([this.store.select(getInfoUnitsAll), this.journalEntryService.journalEntries$])
       .pipe(untilDestroyed(this))
       .subscribe(([infoUnits, journalEntries]) => {
-        // if ((infoUnits && !infoUnits.length) || (journalEntries && !journalEntries.length)) {
-        //   return;
-        // }
+        if (journalEntries && !journalEntries.length) {
+          return;
+        }
         this.infoUnits = [...infoUnits];
         this.journalEntries = [...journalEntries];
         this.groupJournalEntries(this.journalEntries, this.dateType);
-        console.log(this.groupJournalEntries(this.journalEntries, this.dateType));
       });
 
     this.setParamDate();
