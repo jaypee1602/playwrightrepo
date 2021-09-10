@@ -20,7 +20,7 @@ import {
   CostCentersData,
   Payment,
   TotalsDescriptor,
-  AccountTotalsDescriptor,
+  AccountAmountsCalculation,
   JournalEntryExportContainer,
   BankAccount,
   ImportMapping,
@@ -31,6 +31,8 @@ import {
   Paging,
   BankConnection,
   InformationUnitCreateDTO,
+  AccountTotalsDescriptor,
+  Matching,
   CreatePaymentData,
 } from '@app/core/models';
 import { StoreService } from '@app/core/services/store.service';
@@ -138,6 +140,7 @@ export class ApiService {
 
     const fd = new FormData();
 
+    fd.append('source', 'WEB_UPLOAD');
     fd.append('file', file, file.name);
 
     const infoUnitCreate = new Blob([JSON.stringify(infoUnitCreateDTO)], {
@@ -176,7 +179,7 @@ export class ApiService {
     startDate?: string,
     endDate?: string,
     provideMonthAmounts?: boolean,
-  ): Observable<{ refObjectId: number; amountCalculations: AccountTotalsDescriptor[] }[]> {
+  ): Observable<{ refObjectId: number; accountAmountsCalculation: AccountAmountsCalculation }[]> {
     const ids = [...refObjectIds].map((refObjectId) =>
       this.getAccountAmountsWithRefObjectIds(refObjectId, startDate, endDate, provideMonthAmounts),
     );
@@ -188,7 +191,7 @@ export class ApiService {
     startDate?: string,
     endDate?: string,
     provideMonthAmounts?: boolean,
-  ): Observable<{ refObjectId: number; amountCalculations: AccountTotalsDescriptor[] }> {
+  ): Observable<{ refObjectId: number; accountAmountsCalculation: AccountAmountsCalculation }> {
     let params = new HttpParams();
     if (startDate) {
       params = params.set('startDate', startDate);
@@ -202,9 +205,9 @@ export class ApiService {
     return this.http
       .get(`${environment.api().refObjectsApi}/${refObjectId}/accounts/amounts`, { params })
       .pipe(
-        map((data: { amountCalculations: AccountTotalsDescriptor[] }) => ({
+        map((data: { accountAmountsCalculation: AccountAmountsCalculation }) => ({
           refObjectId,
-          amountCalculations: data.amountCalculations,
+          accountAmountsCalculation: data.accountAmountsCalculation,
         })),
       );
   }
@@ -410,7 +413,7 @@ export class ApiService {
     refObjectId: number,
     startDate?: string,
     endDate?: string,
-  ): Observable<AccountTotalsDescriptor[]> {
+  ): Observable<AccountAmountsCalculation> {
     let params = new HttpParams();
     if (startDate) {
       params = params.set('startDate', startDate);
@@ -421,7 +424,11 @@ export class ApiService {
     params = params.set('provideMonthAmounts', 'true');
     return this.http
       .get(`${environment.api().refObjectsApi}/${refObjectId}/accounts/amounts`, { params })
-      .pipe(map((data: { amountCalculations: AccountTotalsDescriptor[] }) => data.amountCalculations));
+      .pipe(
+        map(
+          (data: { accountAmountsCalculation: AccountAmountsCalculation }) => data.accountAmountsCalculation,
+        ),
+      );
   }
 
   getAccountCategoriesAmounts(
@@ -542,12 +549,20 @@ export class ApiService {
       .pipe(map((data: { results: Bank[] }) => data.results));
   }
 
-  createMatching(matchObj: {
-    informationUnitIds: number[];
-    transactionIds: number[];
-    differenceAction: string;
-  }): Observable<InformationUnit> {
-    return this.http.post(environment.api().matchingApi, matchObj);
+  createMatching(matchObj: Matching): Observable<Matching> {
+    return this.http
+      .post(environment.api().matchingApi, matchObj)
+      .pipe(map((data: { matching: Matching }) => data.matching));
+  }
+
+  getMatching(): Observable<Matching[]> {
+    return this.http
+      .get(environment.api().matchingApi)
+      .pipe(map((data: { matchings: Matching[] }) => data.matchings));
+  }
+
+  deleteMatching(id: number): Observable<Matching> {
+    return this.http.delete(`${environment.api().matchingApi}/${id}`);
   }
 
   getCashBooks(): Observable<CashBook[]> {
@@ -717,5 +732,16 @@ export class ApiService {
     return this.http
       .post(`${environment.api().refObjectsApi}/${refObjectId}/journalEntryImportContainers/prepare`, fd)
       .pipe(map((data: { importData: ImportData }) => data.importData));
+  }
+
+  getTransactionById(id: number): Observable<Transaction> {
+    return this.http
+      .get(`${environment.api().bankAccountsApi}/${id}/transactions`)
+      .pipe(map((data: { transaction: Transaction }) => data.transaction));
+  }
+
+  getBatchTransactions(transactionsIds: number[]): Observable<Transaction[]> {
+    const ids = transactionsIds.map((id) => this.getTransactionById(id));
+    return zip(...ids);
   }
 }

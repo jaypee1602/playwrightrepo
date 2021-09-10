@@ -43,6 +43,11 @@ export interface paths {
     put: operations["updatePartnerV1"];
     delete: operations["deletePartnerV1"];
   };
+  "/api/v1/matchings/{matchingId}": {
+    get: operations["getMatching_1"];
+    put: operations["updateMatching"];
+    delete: operations["deleteMatching_1"];
+  };
   "/api/v1/journalEntries/{journalEntryId}": {
     get: operations["getJournalEntryV1"];
     put: operations["updateJournalEntryV1"];
@@ -64,6 +69,10 @@ export interface paths {
   "/api/v1/users": {
     get: operations["getUsersV1"];
     post: operations["createUserV1"];
+  };
+  "/api/v1/transactionAssigns": {
+    get: operations["getAllTransactionAssign"];
+    post: operations["createTransactionAssignment"];
   };
   "/api/v1/settings/dashboard/widgets": {
     get: operations["getUserSettingsV1"];
@@ -130,6 +139,10 @@ export interface paths {
   "/api/v1/users/me": {
     get: operations["getCurrentUserV1"];
   };
+  "/api/v1/transactionAssigns/{transactionAssignId}": {
+    get: operations["getMatching"];
+    delete: operations["deleteMatching"];
+  };
   "/api/v1/referenceObjects/{refObjectId}/journalEntryImportContainers/{importContainerId}": {
     get: operations["getJournalEntryImportContainerV1"];
     delete: operations["deleteJournalEntryImportContainerV1"];
@@ -158,9 +171,6 @@ export interface paths {
   };
   "/api/v1/referenceObjects/nodeTypes": {
     get: operations["getNodeTypesV1"];
-  };
-  "/api/v1/matchings/{matchingId}": {
-    get: operations["getMatching"];
   };
   "/api/v1/informationUnits/{informationUnitId}/comments/{commentId}": {
     get: operations["getInformationUnitCommentV1"];
@@ -365,6 +375,28 @@ export interface components {
       preferred?: boolean;
       aliasName?: string;
     };
+    /** The data needed to update a (partial) matching */
+    MatchingUpdateDTO: {
+      informationUnitIds?: number[];
+      transactionIds?: number[];
+    };
+    /** Data of a matching */
+    Matching: {
+      informationUnitIds?: number[];
+      transactionIds?: number[];
+      /** The action to take if a difference between the amount occurs */
+      differenceAction?: "PARTIAL_PAYMENT" | "SKONTO" | "DEFECTIVE_PERFORMANCE" | string;
+      id?: number;
+      uuid?: string;
+      created?: string;
+      updated?: string;
+      correctedDifference?: number;
+      journalEntryIds?: number[];
+    };
+    /** A response containing one matching */
+    MatchingResponse: {
+      matching?: components["schemas"]["Matching"];
+    };
     /** A position (credit or debit) of a journal entry */
     JournalEntryPositionDTO: {
       credit?: boolean;
@@ -441,6 +473,7 @@ export interface components {
       dueDate?: string;
       bookingIds?: number[];
       totalAmount?: number;
+      matchingAmount?: number;
     };
     /** Data related to the information unit of the contract category type */
     InformationUnitContractDTO: {
@@ -467,7 +500,7 @@ export interface components {
       hiddenOnUpv?: boolean;
       invoiceNumber?: string;
       partnerId?: number;
-      matchings?: components["schemas"]["Matching"][];
+      matching?: components["schemas"]["Matching"];
       paymentAccountId?: number;
       paymentAccountType?: "CASH_BOOK" | "BANK_ACCOUNT";
       statusChanges?: components["schemas"]["InformationUnitStatusChangeDTO"][];
@@ -476,6 +509,7 @@ export interface components {
       scheduledPayments?: components["schemas"]["ScheduledPaymentDTO"][];
       lineItems?: components["schemas"]["LineItemDTO"][];
       executedPayments?: components["schemas"]["FinApiPaymentDTO"][];
+      reviewed?: boolean;
       id?: number;
       uuid?: string;
       created?: string;
@@ -531,21 +565,6 @@ export interface components {
       updated?: string;
       description?: string;
       lineItemList?: components["schemas"]["LineItemDTO"][];
-    };
-    /** Data of a matching */
-    Matching: {
-      informationUnitIds: number[];
-      transactionIds: number[];
-      /** The action to take if a difference between the amount occurs */
-      differenceAction?:
-        | "INVOICE_CORRECTION"
-        | "PARTIAL_PAYMENT"
-        | "SKONTO"
-        | "DEFECTIVE_PERFORMANCE";
-      id?: number;
-      uuid?: string;
-      created?: string;
-      updated?: string;
     };
     S3FileDTO: {
       id?: number;
@@ -635,6 +654,27 @@ export interface components {
     UserResponse: {
       user?: components["schemas"]["UserDTO"];
     };
+    /** The data needed to create a new Transaction Assign */
+    TransactionAssignCreateDTO: {
+      refObjectId: number;
+      transactionId: number;
+      taxValue: number;
+      bookingAccountId: number;
+      taxType: string;
+    };
+    /** Data of a transaction assign */
+    TransactionAssign: {
+      journalEntryId: number;
+      transactionId: number;
+      id?: number;
+      uuid?: string;
+      created?: string;
+      updated?: string;
+    };
+    /** A response containing a transaction assign */
+    TransactionAssignResponse: {
+      transactionAssignDTO?: components["schemas"]["TransactionAssign"];
+    };
     JournalEntryImportContainerCreateDTO: {
       s3FileId?: number;
       importMappingId?: number;
@@ -723,15 +763,7 @@ export interface components {
       informationUnitIds: number[];
       transactionIds: number[];
       /** The action to take if a difference between the amount occurs */
-      differenceAction?:
-        | "INVOICE_CORRECTION"
-        | "PARTIAL_PAYMENT"
-        | "SKONTO"
-        | "DEFECTIVE_PERFORMANCE";
-    };
-    /** A response containing one matching */
-    MatchingResponse: {
-      matching?: components["schemas"]["Matching"];
+      differenceAction?: "PARTIAL_PAYMENT" | "SKONTO" | "DEFECTIVE_PERFORMANCE";
     };
     /** Data to create an information unit */
     InformationUnitCreateDTO: {
@@ -771,6 +803,10 @@ export interface components {
     BankImportRequestDTO: {
       bankId: number;
     };
+    FinApiNeedsWebFormResponse: {
+      webFormUri?: string;
+      callbackUuid?: string;
+    };
     /** Data returned by finApi for a bank connection */
     FinApiBankConnectionDTO: {
       id?: number;
@@ -805,12 +841,12 @@ export interface components {
       popularity?: number;
       testBank?: boolean;
     };
-    FinApiNeedsWebFormResponse: {
-      webFormUri?: string;
-      callbackUuid?: string;
-    };
     UsersResponse: {
       users?: components["schemas"]["UserDTO"][];
+    };
+    /** A response containing many transaction assign */
+    TransactionAssignsResponse: {
+      transactionAssigns?: components["schemas"]["TransactionAssign"][];
     };
     JournalEntryImportContainersResponse: {
       importContainers?: components["schemas"]["JournalEntryImportContainerDTO"][];
@@ -832,16 +868,16 @@ export interface components {
       files?: components["schemas"]["S3FileDTO"][];
     };
     Pageable: {
-      pageNumber?: number;
-      pageSize?: number;
-      sort?: components["schemas"]["Sort"];
       paged?: boolean;
       unpaged?: boolean;
+      pageNumber?: number;
+      pageSize?: number;
       offset?: number;
+      sort?: components["schemas"]["Sort"];
     };
     Sort: {
-      sorted?: boolean;
       unsorted?: boolean;
+      sorted?: boolean;
       empty?: boolean;
     };
     BankDTO: {
@@ -1193,6 +1229,86 @@ export interface operations {
       };
     };
   };
+  getMatching_1: {
+    parameters: {
+      path: {
+        matchingId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MatchingResponse"];
+        };
+      };
+      /** in case the matching does not exist */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
+  updateMatching: {
+    parameters: {
+      path: {
+        matchingId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MatchingResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case the matching does not exist */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["MatchingUpdateDTO"];
+      };
+    };
+  };
+  deleteMatching_1: {
+    parameters: {
+      path: {
+        matchingId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MatchingResponse"];
+        };
+      };
+      /** the requested matching is not deletable */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the requested matching could not be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
   getJournalEntryV1: {
     parameters: {
       path: {
@@ -1409,6 +1525,49 @@ export interface operations {
     requestBody: {
       content: {
         "application/json": components["schemas"]["UserCreateDTO"];
+      };
+    };
+  };
+  getAllTransactionAssign: {
+    responses: {
+      /** default response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["TransactionAssignsResponse"];
+        };
+      };
+    };
+  };
+  createTransactionAssignment: {
+    responses: {
+      /** the transaction assign was successfully created */
+      201: {
+        content: {
+          "application/json": components["schemas"]["TransactionAssignResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is missing the rights to view the information i.e. due to the status */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case a booking account or ref object or transaction couldn't be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TransactionAssignCreateDTO"];
       };
     };
   };
@@ -1934,11 +2093,6 @@ export interface operations {
     };
   };
   createFileV1: {
-    parameters: {
-      query: {
-        source?: string;
-      };
-    };
     responses: {
       /** Created */
       201: {
@@ -1976,6 +2130,7 @@ export interface operations {
         "application/json": {
           file: string;
           infoUnitCreateDTO?: components["schemas"]["InformationUnitCreateDTO"];
+          source?: string;
         };
       };
     };
@@ -2093,6 +2248,54 @@ export interface operations {
       200: {
         content: {
           "application/json": components["schemas"]["Response"];
+        };
+      };
+    };
+  };
+  getMatching: {
+    parameters: {
+      path: {
+        transactionAssignId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["TransactionAssignResponse"];
+        };
+      };
+      /** the requested transaction assign could not be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["TransactionAssignResponse"];
+        };
+      };
+    };
+  };
+  deleteMatching: {
+    parameters: {
+      path: {
+        transactionAssignId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the requested transaction assign was already reviewed */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the requested transaction assign could not be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
         };
       };
     };
@@ -2406,27 +2609,6 @@ export interface operations {
       200: {
         content: {
           "application/json": components["schemas"]["NodeTypesDTO"];
-        };
-      };
-    };
-  };
-  getMatching: {
-    parameters: {
-      path: {
-        matchingId: number;
-      };
-    };
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/json": components["schemas"]["MatchingResponse"];
-        };
-      };
-      /** in case the matching does not exist */
-      404: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
         };
       };
     };

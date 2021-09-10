@@ -9,7 +9,7 @@ import { Paging, Transaction } from '../models';
 export class PaymentsService {
   constructor(private apiService: ApiService) {}
 
-  getTransactions(paymentIds): Observable<{ transactions: Transaction[]; pageable: Paging }[]> {
+  getTransactions(paymentIds: [number[]]): Observable<{ transactions: Transaction[]; pageable: Paging }[]> {
     const transactions = [...paymentIds].map((paymentId) => this.apiService.getTransactions(paymentId));
     return zip(...transactions);
   }

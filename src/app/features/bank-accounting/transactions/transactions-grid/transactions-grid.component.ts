@@ -63,7 +63,11 @@ export class TransactionsGridComponent {
 
   @Input() set clearSelection(clearSelection: Subject<void>) {
     if (clearSelection) {
-      clearSelection.pipe(untilDestroyed(this)).subscribe(() => this.selection.clear());
+      clearSelection.pipe(untilDestroyed(this)).subscribe(() => {
+        this._refIdFromInfoUnits = null;
+        this.selectedRefObjectId = null;
+        this.selection.clear();
+      });
     }
   }
 

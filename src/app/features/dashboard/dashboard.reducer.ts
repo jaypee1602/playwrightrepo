@@ -1,11 +1,11 @@
 import { Action, createReducer, on } from '@ngrx/store';
-import { AccountTotalsDescriptor } from '@app/core/models';
+import { AccountAmountsCalculation } from '@app/core/models';
 import * as actions from './dashboard.actions';
 
 export interface DashboardState {
   totalAmountAccounts: {
     refObjectId: number;
-    amountCalculations: AccountTotalsDescriptor[];
+    accountAmountsCalculation: AccountAmountsCalculation;
   }[];
 }
 

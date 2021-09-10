@@ -22,6 +22,7 @@ export class ImportMappingsGridComponent {
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   initTable(data): void {
     this.dataSource = new MatTableDataSource<ImportMapping>(data);
     this.dataSource.sort = this.sort;

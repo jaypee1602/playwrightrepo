@@ -21,6 +21,6 @@ const authReducer = createReducer(
   on(AuthActions.logout, () => initialState),
 );
 
-export function reducer(state: AuthState | undefined, action: Action) {
+export function reducer(state: AuthState | undefined, action: Action): AuthState {
   return authReducer(state, action);
 }

@@ -77,6 +77,7 @@ export enum TransactionStatus {
   MATCHED = 'MATCHED',
 }
 
+// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
 export function generateMockTransactions() {
   return [
     {

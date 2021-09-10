@@ -56,10 +56,6 @@ export class InfoUnitGridComponent {
 
   _isSelection = false;
 
-  _isDeletable = false;
-
-  _isAmount = false;
-
   _isPaused = false;
 
   _isExpanded = false;
@@ -96,6 +92,8 @@ export class InfoUnitGridComponent {
 
   _refIdFromTransaction: number;
 
+  _amountName: string;
+
   @Input() set refIdFromTransaction(refIdFromTransaction: number) {
     this._refIdFromTransaction = refIdFromTransaction;
   }
@@ -115,6 +113,7 @@ export class InfoUnitGridComponent {
     }
   }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   @Input() set filter(filter) {
     if (filter) {
       this.handleFilter(filter.value, filter.name);
@@ -126,13 +125,18 @@ export class InfoUnitGridComponent {
 
   @Input() set clearSelection(clearSelection: Subject<void>) {
     if (clearSelection) {
-      clearSelection.pipe(untilDestroyed(this)).subscribe(() => this.selection.clear());
+      clearSelection.pipe(untilDestroyed(this)).subscribe(() => {
+        this.selectedRefObjectId = null;
+        this.selectedPartnerId = null;
+        this._refIdFromTransaction = null;
+        this.selection.clear();
+      });
     }
   }
 
-  @Input() set isAmount(isAmount: boolean) {
-    if (isAmount) {
-      this._isAmount = true;
+  @Input() set amountName(amountName: string) {
+    this._amountName = amountName;
+    if (amountName) {
       this.displayedColumns = [
         'status',
         'created',
@@ -143,6 +147,10 @@ export class InfoUnitGridComponent {
         'amount',
       ];
     }
+  }
+
+  get amountName(): string {
+    return this._amountName;
   }
 
   @Input() set isSelection(isSelection: boolean) {
@@ -156,21 +164,6 @@ export class InfoUnitGridComponent {
     if (!isPreview) {
       this._isPreview = false;
       this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'userIds'];
-    }
-  }
-
-  @Input() set isDeletable(isDeletable: boolean) {
-    if (isDeletable) {
-      this._isDeletable = true;
-      this.displayedColumns = [
-        'status',
-        'created',
-        'partnerId',
-        'category',
-        'refObjectId',
-        'userIds',
-        'deleteColumn',
-      ];
     }
   }
 
@@ -342,6 +335,7 @@ export class InfoUnitGridComponent {
     this.selectInfoUnits.emit(infoUnits);
   }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   handleFilter(filters, filterName: FilterNames): void {
     let filterValue = [...filters];
     if (filterName === FilterNames.category) {

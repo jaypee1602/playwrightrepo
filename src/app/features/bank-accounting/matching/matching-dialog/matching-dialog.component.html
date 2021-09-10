@@ -6,7 +6,7 @@
     <mat-label translate>views.matching.diffDialogPlaceholder</mat-label>
     <mat-select (selectionChange)="selectAction($event.value)">
       <mat-option *ngFor="let action of differenceActions" [value]="action.id">
-        {{action.label}}
+        {{matchingDifferenceName[action.id] | translate}}
       </mat-option>
     </mat-select>
   </mat-form-field>

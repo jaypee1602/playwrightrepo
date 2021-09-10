@@ -1,5 +1,5 @@
 import { Action, createReducer, on } from '@ngrx/store';
-import { CashBookTransaction, Payment } from '@app/core/models';
+import { CashBookTransaction, Payment, Transaction } from '@app/core/models';
 import * as actions from './bank-accounting.actions';
 
 export interface BankAccountingState {
@@ -8,6 +8,8 @@ export interface BankAccountingState {
   isLoadingPayments: boolean;
   paymentsList: Payment[];
   isLoadingBankData: boolean;
+  matchingTransactions: Transaction[];
+  isLoadingMatchingTransactions: boolean;
 }
 
 export const initialState: BankAccountingState = {
@@ -16,6 +18,8 @@ export const initialState: BankAccountingState = {
   isLoadingPayments: false,
   paymentsList: [],
   isLoadingBankData: false,
+  matchingTransactions: [],
+  isLoadingMatchingTransactions: false,
 };
 
 const bankAccountingReducer = createReducer(
@@ -52,6 +56,16 @@ const bankAccountingReducer = createReducer(
   on(actions.loadBankDataSuccess, actions.loadBankDataFail, (state) => ({
     ...state,
     isLoadingBankData: false,
+  })),
+  on(actions.loadMatchingTransactions, (state) => ({ ...state, isLoadingMatchingTransactions: true })),
+  on(actions.loadMatchingTransactionsSuccess, (state, { transactions }) => ({
+    ...state,
+    matchingTransactions: transactions,
+    isLoadingMatchingTransactions: false,
+  })),
+  on(actions.loadMatchingTransactionsFail, (state) => ({
+    ...state,
+    isLoadingMatchingTransactions: false,
   })),
 );
 

@@ -10,7 +10,7 @@
         *ngIf="!(isInfoUnitsLoading$ | async)"
         [informationUnits]="notMatchedInfoUnits"
         [refIdFromTransaction]="refIdFromTransactions"
-        [isAmount]="true"
+        [amountName]="'matchingAmount'"
         [isSelection]="true"
         [isSelectionChecking]="true"
         [clearSelection]="clearSelection"
@@ -35,7 +35,7 @@
     </div>
   </div>
 </div>
-<div class="bottom-button text-center">
+<div class="bottom-button text-center" *ngIf="!((isInfoUnitsLoading$ | async) || (isMatchingsLoading$ | async))">
   <button
     mat-raised-button
     (click)="createMatching()"
@@ -46,29 +46,17 @@
 </div>
 
 <div class="row row-mb">
-  <div class="col-sm-12 col-md-6 col-lg-6 column">
+  <div class="col-sm-12 column">
     <div class="column-head">
-      <h4 translate>views.matching.approvedConfirmingPapers</h4>
+      <h4 translate>views.matching.matchingsTitle</h4>
     </div>
     <div class="column-body has-table info-units-list">
-      <do-infounit-grid
+      <do-matchings-grid
         class="table-component"
-        [isPreview]="false"
-        [isDeletable]="true"
-        [informationUnits]="matchedInfoUnits"
-        (selectInfoUnit)="selectMatchedInfoUnit($event)">
-      </do-infounit-grid>
-    </div>
-  </div>
-  <div class="col-sm-12 col-md-6 col-lg-6 column" *ngIf="intoUnitTransactions?.length">
-    <div class="column-head">
-      <h4 translate>views.matching.intoUnitTransactions</h4>
-    </div>
-    <div class="column-body has-table">
-      <do-transactions-grid
-        class="table-component"
-        [transactions]="intoUnitTransactions">
-      </do-transactions-grid>
+        [matchings]="matchings$ | async"
+        [infoUnits]="infoUnits"
+        (deleteMatching)="onDeleteMatching($event?.id)">
+      </do-matchings-grid>
     </div>
   </div>
 </div>

@@ -25,7 +25,6 @@ import {
   DateTypes,
   InformationUnit,
   JournalEntrySourceType,
-  InfoUnitStatus,
 } from '@app/core/models';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/constants';
 
@@ -85,19 +84,11 @@ export class BookingsReviewComponent implements OnInit {
     combineLatest([this.store.select(getInfoUnitsAll), this.journalEntryService.journalEntries$])
       .pipe(untilDestroyed(this))
       .subscribe(([infoUnits, journalEntries]) => {
-        if ((infoUnits && !infoUnits.length) || (journalEntries && !journalEntries.length)) {
+        if (journalEntries && !journalEntries.length) {
           return;
         }
         this.infoUnits = [...infoUnits];
-        this.journalEntries = [...journalEntries].filter((journalEntry) => {
-          const infoUnit = this.infoUnits.find((item) => item.id === journalEntry.informationUnitId);
-          return (
-            journalEntry.sourceType !== JournalEntrySourceType.UPV ||
-            (journalEntry.sourceType === JournalEntrySourceType.UPV &&
-              infoUnit &&
-              infoUnit.status >= InfoUnitStatus.PAYMENT_APPROVED)
-          );
-        });
+        this.journalEntries = [...journalEntries];
         this.groupJournalEntries(this.journalEntries, this.dateType);
       });
 
@@ -151,6 +142,7 @@ export class BookingsReviewComponent implements OnInit {
     this.groupJournalEntries(this.journalEntries, this.dateType);
   }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   onFilter(filterValue): void {
     const { refObjectId } = this.filterValues;
     this.filterValues = { ...filterValue, refObjectId };
@@ -199,6 +191,7 @@ export class BookingsReviewComponent implements OnInit {
     ]);
   }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   onSelectRefObjectFilter(refObject): void {
     this.filterValues = {
       ...this.filterValues,

@@ -39,12 +39,11 @@ export class DetailsRegistrationDatesComponent
     this.resetChangeDetection();
   }
 
-  @Input()
   get disabled(): boolean {
     return this.isDisabled;
   }
 
-  set disabled(value: boolean) {
+  @Input() set disabled(value: boolean) {
     if (value) {
       this.disable();
     } else {
@@ -87,6 +86,7 @@ export class DetailsRegistrationDatesComponent
     this.formContract.controls.resubmissionDate.patchValue(null);
   }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   setMaxResubmissionDate(date): Date {
     if (date) {
       // max resubmissionDate = latestTerminationDate - 14 days

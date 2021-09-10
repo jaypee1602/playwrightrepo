@@ -74,25 +74,6 @@ export class UserService {
     return this.user$.pipe(filter((users) => !!users.length));
   }
 
-  getUsersNamesAsObservable(userIds: number[]): Observable<string> {
-    return this.user$.pipe(
-      filter((users) => !!users.length),
-      map((users) => this.utilsService.getUsersNames(userIds, users)),
-    );
-  }
-
-  getUsersEmailsArrayAsObservable(userIds: number[]): Observable<string[]> {
-    return this.user$.pipe(
-      filter((users) => !!users.length),
-      map((users) =>
-        userIds.map((id) => {
-          const user = users.find((item) => item.id === id);
-          return user && user.email;
-        }),
-      ),
-    );
-  }
-
   getUsersNameAsObservable(userId: number): Observable<string> {
     return this.user$.pipe(
       map((users) => {

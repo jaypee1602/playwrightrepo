@@ -1,46 +1,34 @@
 import { createAction, props } from '@ngrx/store';
-import { CashBookTransaction, CreatePaymentData, Payment } from '@app/core/models';
+import { CashBookTransaction, CreatePaymentData, Payment, Transaction } from '@app/core/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
-export const createMatching = createAction(
-  '[Matching API] create matching',
-  props<{ informationUnitIds: number[]; transactionIds: number[]; differenceAction?: string }>(),
-);
-
-export const createMatchingSuccess = createAction('[Matching API] created matching successfully');
-
-export const createMatchingFail = createAction(
-  '[Matching API] create matching failed',
-  props<{ error: HttpErrorResponse }>(),
-);
-
 export const createTransaction = createAction(
-  '[CashBook API] create CashBook Transaction',
+  '[CashBook API] Create CashBook Transaction',
   props<{ cashBookTransaction: Partial<CashBookTransaction>; cashBookId: number }>(),
 );
 
 export const createTransactionSuccess = createAction(
-  '[CashBook API] create CashBook Transaction success',
+  '[CashBook API] Create CashBook Transaction Success',
   props<{ cashBookTransaction: CashBookTransaction }>(),
 );
 
 export const createTransactionFail = createAction(
-  '[CashBook API] create CashBook Transaction fail',
+  '[CashBook API] Create CashBook Transaction Fail',
   props<{ error: HttpErrorResponse }>(),
 );
 
 export const loadCashBookTransactions = createAction(
-  '[CashBook API] fetch CashBook Transaction',
+  '[CashBook API] Load CashBook Transactions',
   props<{ cashBookId: number }>(),
 );
 
 export const loadCashBookTransactionsSuccess = createAction(
-  '[CashBook API] fetch CashBook Transaction success',
+  '[CashBook API] Load CashBook Transactions Success',
   props<{ cashBookTransactions: CashBookTransaction[] }>(),
 );
 
 export const loadCashBookTransactionsFail = createAction(
-  '[CashBook API] fetch CashBook Transaction fail',
+  '[CashBook API] Load CashBook Transactions Fail',
   props<{ error: HttpErrorResponse }>(),
 );
 
@@ -49,7 +37,7 @@ export const createPayment = createAction(
   props<{ finApiBankAccountId: number; payments: CreatePaymentData[] }>(),
 );
 
-export const createPaymentSuccess = createAction('[Payments API] Create Payment Succss');
+export const createPaymentSuccess = createAction('[Payments API] Create Payment Success');
 
 export const createPaymentFail = createAction(
   '[Payments API] Create Payment Fail',
@@ -77,5 +65,20 @@ export const loadBankDataSuccess = createAction('[Pay InfoUnit page / Banks API]
 
 export const loadBankDataFail = createAction(
   '[Pay InfoUnit page / Banks API] Load Bank Data Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
+export const loadMatchingTransactions = createAction(
+  '[CashBook API] Load Matching Transaction',
+  props<{ transactionIds: number[] }>(),
+);
+
+export const loadMatchingTransactionsSuccess = createAction(
+  '[Matching API] Load Matching Transaction Success',
+  props<{ transactions: Transaction[] }>(),
+);
+
+export const loadMatchingTransactionsFail = createAction(
+  '[Matching API] Load Matching Transaction Fail',
   props<{ error: HttpErrorResponse }>(),
 );

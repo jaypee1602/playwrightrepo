@@ -66,10 +66,18 @@ export class AuthService {
   }
 
   checkQueryParam(): void {
-    if (location.search) {
-      const callbackUuid = location.search.split('=')[1];
-      this.storeService.persist('callbackUuid', callbackUuid);
+    if (window.location.search) {
+      const callbackUuidParam = this.getQueryParam('callbackUuid');
+      if (callbackUuidParam) {
+        this.storeService.persist('callbackUuid', callbackUuidParam);
+      }
     }
+  }
+
+  getQueryParam(param: string): string {
+    const paramRegExp = new RegExp(`[?&]${param}=([^&]+).*$`);
+    const value = window.location.search.match(paramRegExp);
+    return value === null ? '' : decodeURIComponent(value[1].replace(/\+/g, ' '));
   }
 
   logout(): void {

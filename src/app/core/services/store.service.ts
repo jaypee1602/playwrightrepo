@@ -6,6 +6,7 @@ import { Injectable } from '@angular/core';
 export class StoreService {
   private tokenKey = 'access_token';
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   persist(key: string, data): void {
     if (!key) {
       throw new Error('No key provided for persist method.');

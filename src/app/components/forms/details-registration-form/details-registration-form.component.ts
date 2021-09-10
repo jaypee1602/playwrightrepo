@@ -98,20 +98,14 @@ export class DetailsRegistrationFormComponent {
   @Input() set defaultCost1(cost: CostCenter) {
     this._defaultCost1 = cost;
     if (this._defaultCost1 && this.costCenters1.length) {
-      // setTimeout to get rid of "expression has changed" error
-      setTimeout(() => {
-        this.prefillValue('costCenter1Id', this._defaultCost1.id);
-      });
+      this.prefillValue('costCenter1Id', this._defaultCost1.id);
     }
   }
 
   @Input() set defaultCost2(cost: CostCenter) {
     this._defaultCost2 = cost;
     if (this._defaultCost2 && this.costCenters2.length) {
-      // setTimeout to get rid of "expression has changed" error
-      setTimeout(() => {
-        this.prefillValue('costCenter2Id', this._defaultCost2.id);
-      });
+      this.prefillValue('costCenter2Id', this._defaultCost2.id);
     }
   }
 

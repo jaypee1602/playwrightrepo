@@ -720,6 +720,7 @@ export class InfoUnitFormComponent implements OnInit {
     this.checkDetailsPanelState();
   }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   onChangeCategory(category): void {
     this.setPartnerPanelState(category);
     if (
@@ -763,10 +764,12 @@ export class InfoUnitFormComponent implements OnInit {
 
   onChangeCost1(cost: CostCenter): void {
     this.cost1 = cost || null;
+    this.changeRef.detectChanges();
   }
 
   onChangeCost2(cost: CostCenter): void {
     this.cost2 = cost || null;
+    this.changeRef.detectChanges();
   }
 
   clearCostsValues(): void {

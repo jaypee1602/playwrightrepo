@@ -63,7 +63,7 @@ export class DocumentsGridComponent implements OnInit {
     }
   }
 
-  @Input() set filter(filterValues) {
+  @Input() set filter(filterValues: unknown) {
     if (filterValues) {
       this.dataSource.filter = filterValues;
     } else if (this.dataSource) {
@@ -109,6 +109,7 @@ export class DocumentsGridComponent implements OnInit {
     this.dataSource.filter = this.filterValues;
   }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   handleFilter(filters, filterName: string): void {
     let filterValue = [...filters];
     if (filterName === FilterNames.category) {

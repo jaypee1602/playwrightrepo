@@ -1,6 +1,6 @@
 import hash from 'hash-it';
 import { Injectable } from '@angular/core';
-import { FormBuilder, Validators, FormArray, FormGroup, FormControl } from '@angular/forms';
+import { FormBuilder, Validators, FormArray, FormGroup, FormControl, AbstractControl } from '@angular/forms';
 import { UtilsService } from '@app/core/services/utils.service';
 import {
   JournalEntry,
@@ -478,7 +478,7 @@ export class FormService {
     };
   }
 
-  setDefaultBookingFormValues(form): void {
+  setDefaultBookingFormValues(form: AbstractControl): void {
     form.patchValue({ currency: 'EUR' });
     form.get('preliminaryVatReturnDate').patchValue(this.getCurrYearMonth());
   }
@@ -501,9 +501,13 @@ export class FormService {
     return this.getCurrYearMonth();
   }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   getPreliminaryVatReturnDate(preliminaryVatReturnDate): string {
+    if (!preliminaryVatReturnDate) {
+      return null;
+    }
     const { year, month } = preliminaryVatReturnDate;
-    if (preliminaryVatReturnDate && (!year || !month)) {
+    if (!year || !month) {
       return null;
     }
     return `${year}-${month}`;

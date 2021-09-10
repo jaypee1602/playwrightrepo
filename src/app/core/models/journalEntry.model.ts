@@ -6,6 +6,7 @@ export type JournalEntryDTO = components['schemas']['JournalEntryDTO'];
 export interface JournalEntry extends JournalEntryDTO {
   debitPositions: Position[];
   creditPositions: Position[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   preliminaryVatReturnDate: any; // TODO: fix incompatible types (we got string, but it's object in the openApi schema)
   sourceType: JournalEntrySourceType;
 }

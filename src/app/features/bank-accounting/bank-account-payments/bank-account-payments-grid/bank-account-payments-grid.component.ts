@@ -27,6 +27,7 @@ export class BankAccountPaymentsGridComponent {
     this.initTable(payments);
   }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   @Input() set filter(filterValue) {
     if (!this.dataSource) {
       return;

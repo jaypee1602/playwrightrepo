@@ -14,7 +14,9 @@ import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { MatchingsGridComponent } from './matchings-grid/matchings-grid.component';
 import { MatchingComponent } from './matching.component';
+import { MatchingTransactionsGridComponent } from './matching-transactions-grid/matching-transactions-grid.component';
 
 describe('MatchingComponent', () => {
   let component: MatchingComponent;
@@ -23,7 +25,7 @@ describe('MatchingComponent', () => {
   beforeEach(
     waitForAsync(() => {
       TestBed.configureTestingModule({
-        declarations: [MatchingComponent],
+        declarations: [MatchingComponent, MatchingsGridComponent, MatchingTransactionsGridComponent],
         imports: [
           HttpClientModule,
           RouterModule.forRoot([]),

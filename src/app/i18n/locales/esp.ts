@@ -56,7 +56,7 @@ export const esp = {
     documents: 'Documento',
     accounting: 'Buchhaltung',
     manualBooking: 'Manuelle Buchung',
-    buhaReview: 'BuHa Review',
+    susa: 'SuSa',
     bookingsReview: 'Bookings Review',
     journalEntriesExport: 'Export Journal Entries',
     transactions: 'Transaktionen',
@@ -126,6 +126,7 @@ export const esp = {
     undoFrom: 'Rückgängig machen von',
     undoAction: 'Aktion Rückgängig machen',
     custom: 'custom',
+    status: 'Estado',
   },
   views: {
     permissions: {
@@ -277,10 +278,18 @@ export const esp = {
     matching: {
       createMatching: 'Create Matching',
       confirmingPapers: 'Belege',
-      approvedConfirmingPapers: 'Passende Belege',
       intoUnitTransactions: 'Übereinstimmende Transaktionen',
       diffDialogTitle: 'Manage differences between amounts',
       diffDialogPlaceholder: 'Action',
+      matchingsTitle: 'Matchings',
+      differenceColumn: 'Difference',
+      infoUnitIdsColumn: 'InfoUnit IDs',
+      transactionIdsColumn: 'Transaction IDs',
+      diffAction: {
+        partialPayment: 'Partial payment',
+        discount: 'Discount',
+        defectivePerformance: 'Defective Performance',
+      },
     },
     bankAccountPayments: {
       bankAccountsPayments: 'Banks accounts payments',
@@ -300,6 +309,8 @@ export const esp = {
       preview: 'Vista previa',
       debt: 'Soll',
       credit: 'Haben',
+      setReviewLabel: 'Save as reviewed',
+      unsetReviewLabel: 'Save as unreviewed',
     },
     cashBook: {
       balance: 'Balance',
@@ -308,7 +319,7 @@ export const esp = {
       newCashbook: 'Neues Kassenbuch erstellen',
     },
     buhaReview: {
-      buhaReview: 'BuHa review',
+      buhaReview: 'SuSa',
       accountsTotals: 'Accounts totals',
       balanceSheetItemsTotals: 'Balance sheet items totals',
     },
@@ -384,6 +395,7 @@ export const esp = {
       deleteUserLinkText: 'processing information units',
       deleteImportMapping: 'Do you really want to delete the import mapping?',
       deleteImportContainer: 'Do you really want to delete the import container?',
+      deleteMatching: 'Do you really want to delete the matching?',
     },
     exportJournalEntry: {
       readyForExport: 'Ready for Export',
@@ -494,7 +506,6 @@ export const esp = {
     bookingDate: 'Booking date',
     preliminaryVatReturnDate: 'Año del IVA',
     createdBy: 'Creator',
-    status: 'Estado',
     currency: 'Währung',
     currencyShort: 'Wkz',
     debt: 'Soll',
@@ -506,6 +517,15 @@ export const esp = {
     bookingNote2: 'Texto de contabilización 2',
     cost1: 'Kost1',
     cost2: 'Kost2',
+    status: {
+      notApproved: 'not approved',
+      approved: 'approved',
+      toBeReviewed: 'to be reviewed',
+      manual: 'manual',
+      reviewed: 'reviewed',
+      exported: 'exported',
+      imported: 'imported',
+    },
   },
   tasksNotifications: {
     assignRefObject: {

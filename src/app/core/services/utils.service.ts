@@ -1,3 +1,4 @@
+// eslint-disable @typescript-eslint/explicit-module-boundary-types
 import { Validators, AbstractControl } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { from, Observable } from 'rxjs';
@@ -26,7 +27,7 @@ export class UtilsService {
    * Remove from an object copy all fields with value `null`, `undefined` & etc.
    * @@param source - object to copy without the empty fields
    */
-  removeEmptyFieldsFromObject(source) {
+  removeEmptyFieldsFromObject(source: unknown): unknown {
     if (!source) {
       return null;
     }
@@ -108,6 +109,7 @@ export class UtilsService {
     return decimalCount >= 2 ? Number(value.toFixed(2)) : value;
   }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   ensureDateIsInString(date): string {
     if (date === null) {
       return null;
@@ -229,7 +231,7 @@ export class UtilsService {
     return DateTime.fromJSDate(date).endOf('year').toJSDate();
   }
 
-  getRefObjectName(id: number, refObjects: RefObject[]) {
+  getRefObjectName(id: number, refObjects: RefObject[]): string {
     if (id) {
       const refObject = refObjects?.find((item) => item.id === id);
       return (
@@ -263,6 +265,7 @@ export class UtilsService {
     return usersArr.join(', ');
   }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   filterByStatus(infoUnit, filterStatuses): void {
     const infoUnitStatus = infoUnit.status;
     if (infoUnitStatus < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
@@ -370,6 +373,7 @@ export class UtilsService {
     window.open(url, '_self');
   }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   sortCategoryAccounts(arr): unknown[] {
     return [...arr]
       .sort((a, b) => a.position - b.position)
