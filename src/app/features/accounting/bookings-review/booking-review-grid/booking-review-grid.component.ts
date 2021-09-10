@@ -9,7 +9,6 @@ import {
   InformationUnit,
   JournalEntrySourceType,
 } from '@app/core/models';
-import { UntilDestroy } from '@ngneat/until-destroy';
 import { FilterNames, JOURNAL_ENTRY_CLASS, JOURNAL_ENTRY_I18N_TAG, JournalEntryTag } from '@app/constants';
 
 interface GroupBy {
