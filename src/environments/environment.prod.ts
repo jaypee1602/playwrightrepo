@@ -31,6 +31,7 @@ export const environment = {
       cashBooksApi: `${getApiUrl()}/cashBooks`,
       widgetsApi: `${getApiUrl()}/settings/dashboard/widgets`,
       paymentsApi: `${getApiUrl()}/payments`,
+      transactionAssignsApi: `${getApiUrl()}/transactionAssigns`,
     };
   },
   keycloak: {

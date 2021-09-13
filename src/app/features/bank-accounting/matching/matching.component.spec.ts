@@ -14,6 +14,8 @@ import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { TransactionAssignsGridComponent } from '@app/features/bank-accounting/matching/transaction-assigns-grid/transaction-assigns-grid.component';
+import { JournalEntriesGridModule } from '@app/features/accounting/journal-entries-grid/journalEntries-grid.component.module';
 import { MatchingsGridComponent } from './matchings-grid/matchings-grid.component';
 import { MatchingComponent } from './matching.component';
 import { MatchingTransactionsGridComponent } from './matching-transactions-grid/matching-transactions-grid.component';
@@ -25,7 +27,12 @@ describe('MatchingComponent', () => {
   beforeEach(
     waitForAsync(() => {
       TestBed.configureTestingModule({
-        declarations: [MatchingComponent, MatchingsGridComponent, MatchingTransactionsGridComponent],
+        declarations: [
+          MatchingComponent,
+          MatchingsGridComponent,
+          MatchingTransactionsGridComponent,
+          TransactionAssignsGridComponent,
+        ],
         imports: [
           HttpClientModule,
           RouterModule.forRoot([]),
@@ -41,6 +48,7 @@ describe('MatchingComponent', () => {
           }),
           TranslateModule.forRoot(),
           CashBookDetailsModule,
+          JournalEntriesGridModule,
         ],
         providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
       }).compileComponents();

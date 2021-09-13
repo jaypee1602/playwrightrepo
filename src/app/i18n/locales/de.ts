@@ -252,6 +252,8 @@ export const de = {
       goTo: 'Import von Bankumsätzen auf der Seite',
       paymentMethodsPage: 'Bankverbindung',
       bankAccountName: 'Kontenname',
+      assignDialogTitle: 'Bank transaction assign',
+      assignColumn: 'Assign',
     },
     payInfoUnit: {
       numbers: 'Zahlen',
@@ -282,9 +284,12 @@ export const de = {
       diffDialogTitle: 'Manage differences between amounts',
       diffDialogPlaceholder: 'Action',
       matchingsTitle: 'Matchings',
+      transactionAssignsTitle: 'Transaction Assigns',
       differenceColumn: 'Difference',
       infoUnitIdsColumn: 'InfoUnit IDs',
       transactionIdsColumn: 'Transaction IDs',
+      journalEntryIdColumn: 'Journal Entry ID',
+      transactionIdColumn: 'Transaction ID',
       diffAction: {
         partialPayment: 'Teilzahlung',
         discount: 'Skonto',
@@ -396,6 +401,7 @@ export const de = {
       deleteImportMapping: 'Do you really want to delete the import mapping?',
       deleteImportContainer: 'Do you really want to delete the import container?',
       deleteMatching: 'Do you really want to delete the matching?',
+      deleteTransactionAssign: 'Do you really want to delete the transaction assign?',
     },
     exportJournalEntry: {
       readyForExport: 'Ready for Export',

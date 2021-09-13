@@ -252,6 +252,8 @@ export const esp = {
       goTo: 'Single bank account transactions can be import at the',
       paymentMethodsPage: 'payment methods page',
       bankAccountName: 'Kontenname',
+      assignDialogTitle: 'Bank transaction assign',
+      assignColumn: 'Assign',
     },
     payInfoUnit: {
       numbers: 'Zahlen',
@@ -282,9 +284,12 @@ export const esp = {
       diffDialogTitle: 'Manage differences between amounts',
       diffDialogPlaceholder: 'Action',
       matchingsTitle: 'Matchings',
+      transactionAssignsTitle: 'Transaction Assigns',
       differenceColumn: 'Difference',
       infoUnitIdsColumn: 'InfoUnit IDs',
       transactionIdsColumn: 'Transaction IDs',
+      journalEntryIdColumn: 'Journal Entry ID',
+      transactionIdColumn: 'Transaction ID',
       diffAction: {
         partialPayment: 'Partial payment',
         discount: 'Discount',
@@ -396,6 +401,7 @@ export const esp = {
       deleteImportMapping: 'Do you really want to delete the import mapping?',
       deleteImportContainer: 'Do you really want to delete the import container?',
       deleteMatching: 'Do you really want to delete the matching?',
+      deleteTransactionAssign: 'Do you really want to delete the transaction assign?',
     },
     exportJournalEntry: {
       readyForExport: 'Ready for Export',
