@@ -484,7 +484,7 @@ export const de = {
     monthOfService: 'Leistungsmonat',
     vatPeriod: 'USt-VA',
     advanced: 'Erweitert',
-    amount: 'Netto-Betrag',
+    amount: 'Betrag',
     amountWithoutTaxes: 'Betrag',
     netAmount: 'NET amount',
     vatAmount: 'VAT amount',
