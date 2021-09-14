@@ -30,7 +30,10 @@ const reducer = createReducer(
   on(actions.DeleteTransactionAssignSuccess, (state, { id }) => adapter.removeOne(id, { ...state })),
 );
 
-export function TransactionAssignsReducer(state: TransactionAssignsState, action: Action) {
+export function TransactionAssignsReducer(
+  state: TransactionAssignsState,
+  action: Action,
+): TransactionAssignsState {
   return reducer(state, action);
 }
 

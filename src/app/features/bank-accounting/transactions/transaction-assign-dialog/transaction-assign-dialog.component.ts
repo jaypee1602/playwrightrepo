@@ -22,7 +22,7 @@ export class TransactionAssignDialogComponent {
 
   refObjectType: string;
 
-  refObject: any;
+  refObjectId: number;
 
   isIdOfReverseChargeTaxAccountGroup: boolean;
 
@@ -52,7 +52,7 @@ export class TransactionAssignDialogComponent {
     this.accountService
       .getBookingAccounts(id)
       .pipe(
-        takeWhile(() => id === this.refObject?.id),
+        takeWhile(() => id === this.refObjectId),
         untilDestroyed(this),
       )
       .subscribe(async (accounts) => {
@@ -67,9 +67,9 @@ export class TransactionAssignDialogComponent {
     }
   }
 
-  onSelectRefObject(refObject): void {
-    this.refObject = refObject;
-    this.enableFields(this.refObject);
+  onSelectRefObject(refObjectId: number): void {
+    this.refObjectId = refObjectId;
+    this.enableFields(this.refObjectId);
   }
 
   enableFields(refObjectId: number): void {
