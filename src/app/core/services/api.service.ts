@@ -35,7 +35,7 @@ import {
   Matching,
   CreatePaymentData,
   TransactionAssignCreate,
-  TransactionAssign
+  TransactionAssign,
 } from '@app/core/models';
 import { StoreService } from '@app/core/services/store.service';
 import { environment } from '../../../environments/environment';
@@ -153,10 +153,7 @@ export class ApiService {
     return this.http.post(environment.api().filesApi, fd);
   }
 
-  uploadFiles(data: {
-    files: File[];
-    infoUnitCreateDTO: InfoUnitCreate;
-  }): Observable<UploadFileData[]> {
+  uploadFiles(data: { files: File[]; infoUnitCreateDTO: InfoUnitCreate }): Observable<UploadFileData[]> {
     const { files, infoUnitCreateDTO } = data;
     const uploads = [...files].map((file) => this.uploadFile({ file, infoUnitCreateDTO }));
     return zip(...uploads);
