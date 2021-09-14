@@ -192,6 +192,29 @@ button:focus {
   width: 100%;
 }
 
+.expandable-description-styled {
+  padding: 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  background-color: rgba(0, 0, 0, 0.03);
+  position: relative;
+  z-index: 1;
+  h6 {
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+  tr.mat-header-row {
+    height: 50px;
+  }
+  .mat-table .table-row {
+    cursor: auto;
+    user-select: auto;
+  }
+  .table-row.selected,
+  .table-row:hover {
+    background: transparent;
+  }
+}
+
 .table-row.selected,
 .table-row:hover {
   background: #f1f1f1;

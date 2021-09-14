@@ -290,6 +290,7 @@ export const en = {
       transactionIdsColumn: 'Transaction IDs',
       journalEntryIdColumn: 'Journal Entry ID',
       transactionIdColumn: 'Transaction ID',
+      journalEntryTitle: 'Journal Entry',
       diffAction: {
         partialPayment: 'Partial payment',
         discount: 'Discount',

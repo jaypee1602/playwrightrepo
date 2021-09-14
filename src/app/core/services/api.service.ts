@@ -716,7 +716,7 @@ export class ApiService {
 
   getTransactionById(id: number): Observable<Transaction> {
     return this.http
-      .get(`${environment.api().bankAccountsApi}/${id}/transactions`)
+      .get(`${environment.api().bankAccountsApi}/transactions/${id}`)
       .pipe(map((data: { transaction: Transaction }) => data.transaction));
   }
 
