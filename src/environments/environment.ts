@@ -1,5 +1,5 @@
 // This file can be replaced during build by using the `fileReplacements` array.
-// `ng build --prod` replaces `environment.ts` with `environment.prod.ts`.
+// `ng build --configuration production` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
 // Don't push changes to this variables
@@ -29,6 +29,7 @@ export const environment = {
       cashBooksApi: `${getApiUrl()}/cashBooks`,
       widgetsApi: `${getApiUrl()}/settings/dashboard/widgets`,
       paymentsApi: `${getApiUrl()}/payments`,
+      transactionAssignsApi: `${getApiUrl()}/transactionAssigns`,
     };
   },
   // Don't push changes to this variables

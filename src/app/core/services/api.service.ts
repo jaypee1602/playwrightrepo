@@ -30,10 +30,12 @@ import {
   Transaction,
   Paging,
   BankConnection,
-  InformationUnitCreateDTO,
+  InfoUnitCreate,
   AccountTotalsDescriptor,
   Matching,
   CreatePaymentData,
+  TransactionAssignCreate,
+  TransactionAssign
 } from '@app/core/models';
 import { StoreService } from '@app/core/services/store.service';
 import { environment } from '../../../environments/environment';
@@ -153,7 +155,7 @@ export class ApiService {
 
   uploadFiles(data: {
     files: File[];
-    infoUnitCreateDTO: InformationUnitCreateDTO;
+    infoUnitCreateDTO: InfoUnitCreate;
   }): Observable<UploadFileData[]> {
     const { files, infoUnitCreateDTO } = data;
     const uploads = [...files].map((file) => this.uploadFile({ file, infoUnitCreateDTO }));
@@ -362,6 +364,12 @@ export class ApiService {
         `${environment.api().journalEntriesApi}/${journalEntry.id}`,
         journalEntry,
       )
+      .pipe(map((data: { journalEntry: JournalEntry }) => data.journalEntry));
+  }
+
+  getJournalEntryById(id: number): Observable<JournalEntry> {
+    return this.http
+      .get(`${environment.api().journalEntriesApi}/${id}`)
       .pipe(map((data: { journalEntry: JournalEntry }) => data.journalEntry));
   }
 
@@ -736,12 +744,28 @@ export class ApiService {
 
   getTransactionById(id: number): Observable<Transaction> {
     return this.http
-      .get(`${environment.api().bankAccountsApi}/${id}/transactions`)
+      .get(`${environment.api().bankAccountsApi}/transactions/${id}`)
       .pipe(map((data: { transaction: Transaction }) => data.transaction));
   }
 
   getBatchTransactions(transactionsIds: number[]): Observable<Transaction[]> {
     const ids = transactionsIds.map((id) => this.getTransactionById(id));
     return zip(...ids);
+  }
+
+  getTransactionAssigns(): Observable<TransactionAssign[]> {
+    return this.http
+      .get(environment.api().transactionAssignsApi)
+      .pipe(map((data: { transactionAssigns: TransactionAssign[] }) => data.transactionAssigns));
+  }
+
+  createTransactionAssign(createTransactionAssign: TransactionAssignCreate): Observable<TransactionAssign> {
+    return this.http
+      .post(environment.api().transactionAssignsApi, createTransactionAssign)
+      .pipe(map((data: { transactionAssignDTO: TransactionAssign }) => data.transactionAssignDTO));
+  }
+
+  deleteTransactionAssign(id: number) {
+    return this.http.delete(`${environment.api().transactionAssignsApi}/${id}`);
   }
 }

@@ -1,3 +1,9 @@
+import { components } from './openapi';
+
+export type TransactionAssignCreate = components['schemas']['TransactionAssignCreateDTO'];
+
+export type TransactionAssign = components['schemas']['TransactionAssign'];
+
 export interface Transaction {
   finApiId: number;
   accountId?: number;
@@ -73,8 +79,8 @@ export interface TransactionAugmented extends Transaction {
 }
 
 export enum TransactionStatus {
-  SYNCHRONIZED = 'SYNCHRONIZED',
-  MATCHED = 'MATCHED',
+  SYNCHRONIZED = 100,
+  MATCHED = 300,
 }
 
 // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types

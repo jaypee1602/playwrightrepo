@@ -26,7 +26,8 @@
       [paging]="paging$ | async"
       [clearSelection]="clearSelection"
       (paginate)="onPaginate($event)"
-      (selectTransactions)="selectTransactions.emit($event)">
+      (selectTransactions)="selectTransactions.emit($event)"
+      (selectForAssign)="openAssignDialog($event)">
     </do-transactions-grid>
   </div>
   <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner spinner-mt"></mat-spinner>

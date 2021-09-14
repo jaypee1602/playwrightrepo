@@ -143,6 +143,7 @@ button:focus {
 .mat-table {
   width: 100%;
   border-collapse: separate;
+  .mat-column-assignColumn,
   .mat-column-infoColumn,
   .mat-column-cancelColumn,
   .mat-column-deleteColumn,
@@ -189,6 +190,29 @@ button:focus {
 
 .expandable-description {
   width: 100%;
+}
+
+.expandable-description-styled {
+  padding: 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  background-color: rgba(0, 0, 0, 0.03);
+  position: relative;
+  z-index: 1;
+  h6 {
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+  tr.mat-header-row {
+    height: 50px;
+  }
+  .mat-table .table-row {
+    cursor: auto;
+    user-select: auto;
+  }
+  .table-row.selected,
+  .table-row:hover {
+    background: transparent;
+  }
 }
 
 .table-row.selected,
@@ -254,6 +278,7 @@ button:focus {
 .empty-table-msg {
   background-color: #fff;
   padding: 13px 24px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
 }
 
 .table-component {
@@ -537,11 +562,9 @@ button.button-ml {
   td.mat-column-debit {
     vertical-align: top;
   }
-  .mat-column-debit {
+  th.mat-column-credit,
+  th.mat-column-debit {
     padding-left: 24px;
-  }
-  .mat-column-credit {
-    padding-right: 24px;
   }
   > thead .mat-header-row .mat-header-cell {
     color: rgba(0, 0, 0, 0.87);
@@ -679,18 +702,21 @@ button.button-ml {
 }
 
 .columns-padding {
-  td.mat-cell:not(:first-of-type),
+  td.mat-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit),
   td.mat-footer-cell:not(:first-of-type),
-  th.mat-header-cell:not(:first-of-type) {
+  th.mat-header-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit) {
     padding: 0 4px;
   }
 }
 
 .columns-padding-md {
-  td.mat-cell:not(:first-of-type),
+  td.mat-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit),
   td.mat-footer-cell:not(:first-of-type),
-  th.mat-header-cell:not(:first-of-type) {
+  th.mat-header-cell:not(:first-of-type):not(.mat-column-credit):not(.mat-column-debit) {
     padding: 0 8px;
   }
 }
 
+.no-shadow {
+  box-shadow: none !important;
+}

@@ -1,5 +1,5 @@
 import { Action, createReducer, on } from '@ngrx/store';
-import { CashBookTransaction, Payment, Transaction } from '@app/core/models';
+import { CashBookTransaction, JournalEntry, Payment, Transaction } from '@app/core/models';
 import * as actions from './bank-accounting.actions';
 
 export interface BankAccountingState {
@@ -10,6 +10,10 @@ export interface BankAccountingState {
   isLoadingBankData: boolean;
   matchingTransactions: Transaction[];
   isLoadingMatchingTransactions: boolean;
+  assignedTransaction: Transaction;
+  isLoadingAssignedTransaction: boolean;
+  assignedJournalEntry: JournalEntry;
+  isLoadingAssignedJournalEntry: boolean;
 }
 
 export const initialState: BankAccountingState = {
@@ -20,6 +24,10 @@ export const initialState: BankAccountingState = {
   isLoadingBankData: false,
   matchingTransactions: [],
   isLoadingMatchingTransactions: false,
+  assignedTransaction: null,
+  isLoadingAssignedTransaction: false,
+  assignedJournalEntry: null,
+  isLoadingAssignedJournalEntry: false,
 };
 
 const bankAccountingReducer = createReducer(
@@ -66,6 +74,26 @@ const bankAccountingReducer = createReducer(
   on(actions.loadMatchingTransactionsFail, (state) => ({
     ...state,
     isLoadingMatchingTransactions: false,
+  })),
+  on(actions.getAssignedTransaction, (state) => ({ ...state, isLoadingAssignedTransaction: true })),
+  on(actions.getAssignedTransactionSuccess, (state, { assignedTransaction }) => ({
+    ...state,
+    isLoadingAssignedTransaction: false,
+    assignedTransaction: { ...assignedTransaction },
+  })),
+  on(actions.getAssignedTransactionFail, (state) => ({
+    ...state,
+    isLoadingAssignedTransaction: false,
+  })),
+  on(actions.getAssignedJournalEntry, (state) => ({ ...state, isLoadingAssignedJournalEntry: true })),
+  on(actions.getAssignedJournalEntrySuccess, (state, { assignedJournalEntry }) => ({
+    ...state,
+    isLoadingAssignedJournalEntry: false,
+    assignedJournalEntry: { ...assignedJournalEntry },
+  })),
+  on(actions.getAssignedJournalEntryFail, (state) => ({
+    ...state,
+    isLoadingAssignedJournalEntry: false,
   })),
 );
 

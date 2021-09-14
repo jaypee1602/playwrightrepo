@@ -16,7 +16,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 export class TransactionsGridComponent {
   dataSource: MatTableDataSource<TransactionAugmented>;
 
-  displayedColumns = ['name', 'purpose', 'bankAccountName', 'valueDate', 'amount'];
+  displayedColumns = ['name', 'purpose', 'bankAccountName', 'valueDate', 'amount', 'assignColumn'];
 
   selection = new SelectionModel<TransactionAugmented>(true, []);
 
@@ -74,6 +74,8 @@ export class TransactionsGridComponent {
   @Output() paginate = new EventEmitter<{ page: number; size: number }>();
 
   @Output() selectTransactions = new EventEmitter<TransactionAugmented[]>();
+
+  @Output() selectForAssign = new EventEmitter<number>();
 
   initTable(transactions: TransactionAugmented[]): void {
     this.dataSource = new MatTableDataSource<TransactionAugmented>(transactions);

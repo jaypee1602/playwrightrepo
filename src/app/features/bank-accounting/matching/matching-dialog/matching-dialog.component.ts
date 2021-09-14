@@ -2,7 +2,7 @@ import { Component, Output, EventEmitter } from '@angular/core';
 import { MATCHING_DIFFERENCE_I18N_NAME, MatchingDifferenceAction } from '@app/constants';
 
 @Component({
-  selector: 'do-forward-dialog',
+  selector: 'do-matching-dialog',
   templateUrl: './matching-dialog.component.html',
 })
 export class MatchingDialogComponent {

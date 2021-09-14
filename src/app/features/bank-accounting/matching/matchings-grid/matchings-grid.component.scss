@@ -3,23 +3,3 @@
     padding: 0;
   }
 }
-
-.expandable-description {
-  padding: 20px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
-  background-color: rgba(0, 0, 0, 0.03);
-  position: relative;
-  z-index: 1;
-  h6 {
-    margin-bottom: 12px;
-    font-weight: 400;
-  }
-  ::ng-deep {
-    tr.mat-header-row {
-      height: 50px;
-    }
-    .table-row {
-      cursor: default;
-    }
-  }
-}
