@@ -577,7 +577,7 @@ export class FormService {
     const account = this.accountService.getTaxAccountGroupById(taxBookingAccountId);
     const taxRateValue = account && account.value;
     let ust;
-    if (account && account.id !== 1400) {
+    if (account && account.id !== TaxAccountsNumbers.eigene) {
       ust = +(netto * taxRateValue).toFixed(2);
     } else {
       ust = bookingFormGroup.get('ust').value;

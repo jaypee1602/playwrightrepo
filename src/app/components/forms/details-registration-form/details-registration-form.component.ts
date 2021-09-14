@@ -4,7 +4,7 @@ import { FormArray, FormGroup } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { Account, CostCenter, JournalEntryAccounting, JournalEntrySourceType } from '@app/core/models';
-import { DATE_FORMATS } from '@app/constants';
+import { DATE_FORMATS, TaxAccountsNumbers } from '@app/constants';
 import { FormService, RefObjectService, AccountService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -280,7 +280,7 @@ export class DetailsRegistrationFormComponent {
     const taxRateValue = account?.value;
     let ust;
 
-    if (account && account.id !== 1400) {
+    if (account && account.id !== TaxAccountsNumbers.eigene) {
       ust = +(netto * taxRateValue).toFixed(2);
       this.setValue('ust', ust, index);
     } else {

@@ -35,7 +35,7 @@
     </div>
   </div>
 </div>
-<div class="bottom-button text-center" *ngIf="!((isInfoUnitsLoading$ | async) || (isMatchingsLoading$ | async))">
+<div class="bottom-button text-center">
   <button
     mat-raised-button
     (click)="createMatching()"
@@ -46,17 +46,29 @@
 </div>
 
 <div class="row row-mb">
-  <div class="col-sm-12 column">
+  <div class="col-sm-12">
     <div class="column-head">
       <h4 translate>views.matching.matchingsTitle</h4>
     </div>
-    <div class="column-body has-table info-units-list">
+    <div class="column-body has-table">
       <do-matchings-grid
         class="table-component"
         [matchings]="matchings$ | async"
         [infoUnits]="infoUnits"
         (deleteMatching)="onDeleteMatching($event?.id)">
       </do-matchings-grid>
+    </div>
+  </div>
+  <div class="col-sm-12">
+    <div class="column-head">
+      <h4 translate>views.matching.transactionAssignsTitle</h4>
+    </div>
+    <div class="column-body has-table">
+      <do-transaction-assigns-grid
+        class="table-component"
+        [transactionAssigns]="transactionAssigns$ | async"
+        (deleteTransactionAssign)="onDeleteTransactionAssign($event?.id)">
+      </do-transaction-assigns-grid>
     </div>
   </div>
 </div>

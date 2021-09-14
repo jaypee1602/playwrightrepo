@@ -34,3 +34,23 @@ export const getIsLoadingMatchingTransactions = createSelector(
   getBankAccountingState,
   (state) => state.isLoadingMatchingTransactions,
 );
+
+export const getAssignedTransaction = createSelector(
+  getBankAccountingState,
+  (state) => state.assignedTransaction,
+);
+
+export const getIsLoadingAssignedTransaction = createSelector(
+  getBankAccountingState,
+  (state) => state.isLoadingAssignedTransaction,
+);
+
+export const getAssignedJournalEntry = createSelector(
+  getBankAccountingState,
+  (state) => state.assignedJournalEntry,
+);
+
+export const getIsLoadingAssignedJournalEntry = createSelector(
+  getBankAccountingState,
+  (state) => state.isLoadingAssignedJournalEntry,
+);
