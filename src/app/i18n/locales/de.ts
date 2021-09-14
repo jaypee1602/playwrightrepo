@@ -127,6 +127,7 @@ export const de = {
     undoAction: 'Aktion Rückgängig machen',
     custom: 'eigene',
     status: 'Status',
+    amount: 'Betrag',
   },
   views: {
     permissions: {
@@ -484,7 +485,7 @@ export const de = {
     monthOfService: 'Leistungsmonat',
     vatPeriod: 'USt-VA',
     advanced: 'Erweitert',
-    amount: 'Betrag',
+    amount: 'Netto-Betrag',
     amountWithoutTaxes: 'Betrag',
     netAmount: 'NET amount',
     vatAmount: 'VAT amount',

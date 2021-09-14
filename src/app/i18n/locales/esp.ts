@@ -127,6 +127,7 @@ export const esp = {
     undoAction: 'Aktion Rückgängig machen',
     custom: 'custom',
     status: 'Estado',
+    amount: 'Monto',
   },
   views: {
     permissions: {
