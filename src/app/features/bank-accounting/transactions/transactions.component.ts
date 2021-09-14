@@ -20,6 +20,8 @@ import {
 } from '@app/core/models';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { MatDialog } from '@angular/material/dialog';
+import { TransactionAssignDialogComponent } from './transaction-assign-dialog/transaction-assign-dialog.component';
 
 @UntilDestroy()
 @Component({
@@ -62,7 +64,7 @@ export class TransactionsComponent {
 
   @Output() selectTransactions = new EventEmitter<TransactionAugmented[]>();
 
-  constructor(private store: Store<State>, private route: ActivatedRoute) {
+  constructor(private store: Store<State>, private route: ActivatedRoute, private dialogService: MatDialog) {
     this.store
       .select(getPaymentsAll)
       .pipe(untilDestroyed(this))
@@ -148,5 +150,22 @@ export class TransactionsComponent {
         size,
       }),
     );
+  }
+
+  openAssignDialog(transactionId: number): void {
+    const dialogRef = this.dialogService.open(TransactionAssignDialogComponent, {
+      width: '600px',
+      panelClass: 'dialog-centered',
+      data: transactionId,
+    });
+    dialogRef.componentInstance.createAssigning
+      .pipe(untilDestroyed(this))
+      .subscribe((createTransactionAssign) => {
+        this.store.dispatch(
+          EntityActions.TransactionAssignsActions.CreateTransactionAssign({ createTransactionAssign }),
+        );
+        dialogRef.componentInstance.createAssigning.unsubscribe();
+        return dialogRef.close();
+      });
   }
 }

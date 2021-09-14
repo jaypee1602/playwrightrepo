@@ -1,5 +1,4 @@
-import { NodeTypeIds, TaxAccountGroupType } from '@app/core/models';
-import { TaxAccountGroup } from '../core/models/account.model';
+import { NodeTypeIds, TaxAccountGroupType, TaxAccountGroup } from '@app/core/models';
 
 export enum TaxAccountsNumbers {
   eigene = 1400,
@@ -7,27 +6,43 @@ export enum TaxAccountsNumbers {
   '7%' = 1401,
 }
 
-export const BASIC_TAX_ACCOUNT_IDS = [1400, 1406, 1401];
+export const BASIC_TAX_ACCOUNT_IDS = [
+  TaxAccountsNumbers.eigene,
+  TaxAccountsNumbers['19%'],
+  TaxAccountsNumbers['7%'],
+];
 
 export const TAX_ACCOUNT_IDS = [
-  1400, 1401, 1402, 1404, 1406, 1407, 1419, 1413, 1412, 3837, 3804, 3802, 3835, 3808, 3807,
+  ...BASIC_TAX_ACCOUNT_IDS,
+  1402,
+  1404,
+  1407,
+  1419,
+  1413,
+  1412,
+  3837,
+  3804,
+  3802,
+  3835,
+  3808,
+  3807,
 ];
 
 export const DEFAULT_TAX_ACCOUNT_GROUPS = [
   {
-    id: 1400,
+    id: TaxAccountsNumbers.eigene,
     value: null,
     label: 'eigene',
     type: TaxAccountGroupType.default,
   },
   {
-    id: 1406,
+    id: TaxAccountsNumbers['19%'],
     value: 0.19,
     label: '19%',
     type: TaxAccountGroupType.default,
   },
   {
-    id: 1401,
+    id: TaxAccountsNumbers['7%'],
     value: 0.07,
     label: '7%',
     type: TaxAccountGroupType.default,
@@ -80,4 +95,20 @@ export const REVERSE_CHARGE_TAX_ACCOUNT_NUMBERS = {
     creditAccountNumber: 1412,
     debitAccountNumber: 3807,
   },
+};
+
+export const TAX_VALUE_MAP = {
+  [`${NodeTypeIds.RefPerson}@${TaxAccountGroupType.RC19}`]: 'RC_19',
+  [`${NodeTypeIds.RefPerson}@${TaxAccountGroupType.IG19}`]: 'IG_ERW_19',
+  [`${NodeTypeIds.RefPerson}@${TaxAccountGroupType.IG7}`]: 'IG_ERW_7',
+  [`${NodeTypeIds.RefEstate}@${TaxAccountGroupType.RC19}`]: 'RC_19',
+  [`${NodeTypeIds.RefEstate}@${TaxAccountGroupType.IG19}`]: 'IG_ERW_19',
+  [`${NodeTypeIds.RefEstate}@${TaxAccountGroupType.IG7}`]: 'IG_ERW_7',
+  [`${NodeTypeIds.RefEnterprise}@${TaxAccountGroupType.RC19}`]: 'RC_19',
+  [`${NodeTypeIds.RefEnterprise}@${TaxAccountGroupType.IG19}`]: 'IG_ERW_19',
+  [`${NodeTypeIds.RefEnterprise}@${TaxAccountGroupType.IG7}`]: 'IG_ERW_7',
+  [TaxAccountsNumbers['19%']]: 'STANDARD_19',
+  [TaxAccountsNumbers['7%']]: 'STANDARD_7',
+  [TaxAccountsNumbers.eigene]: 'CUSTOM',
+  null: 'STANDARD_0',
 };

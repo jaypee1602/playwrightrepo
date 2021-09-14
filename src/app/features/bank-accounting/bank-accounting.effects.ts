@@ -231,6 +231,32 @@ export class BankAccountingEffects {
     ),
   );
 
+  getAssignedTransaction$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.getAssignedTransaction),
+      switchMap(({ id }) =>
+        this.apiService.getTransactionById(id).pipe(
+          map((transaction) => actions.getAssignedTransactionSuccess({ assignedTransaction: transaction })),
+          catchError((error) => of(actions.getAssignedTransactionFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  getAssignedJournalEntry$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.getAssignedJournalEntry),
+      switchMap(({ id }) =>
+        this.apiService.getJournalEntryById(id).pipe(
+          map((journalEntry) =>
+            actions.getAssignedJournalEntrySuccess({ assignedJournalEntry: journalEntry }),
+          ),
+          catchError((error) => of(actions.getAssignedJournalEntryFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
   constructor(
     private store: Store<State>,
     private actions$: Actions,

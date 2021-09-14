@@ -42,7 +42,7 @@
 
 
   <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
-  <tr mat-row *matRowDef="let matching; columns: displayedColumns" class="table-row"></tr>
+  <tr mat-row *matRowDef="let matching; columns: displayedColumns"></tr>
 </table>
 <div class="empty-table-msg" *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length">
   <span translate>labels.noRecords</span>
