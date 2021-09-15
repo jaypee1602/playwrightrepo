@@ -15,7 +15,7 @@
   </div>
   <div class="col-lg-5">
     <button
-      [disabled]="!selectedUserId || !currentUserRoles?.length"
+      [disabled]="!selectedUserId"
       mat-raised-button
       color="primary"
       (click)="onSaveUserRoles()">
