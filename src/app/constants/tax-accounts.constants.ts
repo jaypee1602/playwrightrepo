@@ -110,5 +110,4 @@ export const TAX_VALUE_MAP = {
   [TaxAccountsNumbers['19%']]: 'STANDARD_19',
   [TaxAccountsNumbers['7%']]: 'STANDARD_7',
   [TaxAccountsNumbers.eigene]: 'CUSTOM',
-  null: 'STANDARD_0',
 };

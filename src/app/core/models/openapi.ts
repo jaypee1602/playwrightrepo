@@ -207,6 +207,9 @@ export interface paths {
   "/api/v1/bankAccounts/transactions": {
     get: operations["getAllBankAccountTransactionsV1"];
   };
+  "/api/v1/bankAccounts/transactions/{transactionId}": {
+    get: operations["getBankAccountTransactionByIdV1"];
+  };
   "/api/v1/accounts": {
     get: operations["getCommonBookingAccountsV1"];
   };
@@ -224,14 +227,14 @@ export interface components {
     Workspace: {
       name: string;
     };
+    /** A response containing a workspace */
+    WorkspaceResponse: {
+      workspace?: components["schemas"]["Workspace"];
+    };
     /** A response containing a message and possibly a list of errors */
     MessageResponse: {
       message?: string;
       errors?: string[];
-    };
-    /** A response containing a workspace */
-    WorkspaceResponse: {
-      workspace?: components["schemas"]["Workspace"];
     };
     PaymentAccountRightsDTO: {
       paymentAccountId?: number;
@@ -705,7 +708,7 @@ export interface components {
     };
     /** A response containing a transaction assign */
     TransactionAssignResponse: {
-      transactionAssignDTO?: components["schemas"]["TransactionAssign"];
+      transactionAssign?: components["schemas"]["TransactionAssign"];
     };
     JournalEntryImportContainerCreateDTO: {
       s3FileId?: number;
@@ -835,10 +838,6 @@ export interface components {
     BankImportRequestDTO: {
       bankId: number;
     };
-    FinApiNeedsWebFormResponse: {
-      webFormUri?: string;
-      callbackUuid?: string;
-    };
     /** Data returned by finApi for a bank connection */
     FinApiBankConnectionDTO: {
       id?: number;
@@ -873,6 +872,10 @@ export interface components {
       popularity?: number;
       testBank?: boolean;
     };
+    FinApiNeedsWebFormResponse: {
+      webFormUri?: string;
+      callbackUuid?: string;
+    };
     UsersResponse: {
       users?: components["schemas"]["UserDTO"][];
     };
@@ -900,16 +903,16 @@ export interface components {
       files?: components["schemas"]["S3FileDTO"][];
     };
     Pageable: {
-      paged?: boolean;
-      unpaged?: boolean;
       pageNumber?: number;
       pageSize?: number;
-      offset?: number;
       sort?: components["schemas"]["Sort"];
+      paged?: boolean;
+      unpaged?: boolean;
+      offset?: number;
     };
     Sort: {
-      unsorted?: boolean;
       sorted?: boolean;
+      unsorted?: boolean;
       empty?: boolean;
     };
     BankDTO: {
@@ -925,6 +928,85 @@ export interface components {
     };
     BankSearchResponse: {
       results?: components["schemas"]["BankDTO"][];
+    };
+    /** data of a bank transaction as returned by finApi */
+    FinApiBankTransactionDTO: {
+      id?: number;
+      uuid?: string;
+      created?: string;
+      updated?: string;
+      finApiId?: number;
+      accountId?: number;
+      counterpart?: components["schemas"]["FinApiPaymentCounterpartDTO"];
+      category?: components["schemas"]["FinApiPaymentCategoryDTO"];
+      labels?: components["schemas"]["FinApiPaymentLabelDTO"][];
+      valueDate?: string;
+      bankBookingDate?: string;
+      finApiBookingDate?: string;
+      amount?: number;
+      purpose?: string;
+      type?: string;
+      typeCodeZka?: string;
+      typeCodeSwift?: string;
+      sepaPurposeCode?: string;
+      primanota?: string;
+      isPotentialDuplicate?: boolean;
+      isAdjustingEntry?: boolean;
+      isNew?: boolean;
+      importDate?: string;
+      endToEndReference?: string;
+      compensationAmount?: number;
+      originalAmount?: number;
+      differentCreditor?: string;
+      differentDebtor?: string;
+      /** the following status values are possible: SYNCHRONIZED = 100L, PROPOSED_MATCHING = 200L, MATCHED = 300L */
+      status?: 100 | 200 | 300;
+      matching?: components["schemas"]["Matching"];
+      matchingDTO?: components["schemas"]["Matching"];
+      potentialDuplicate?: boolean;
+      adjustingEntry?: boolean;
+      new?: boolean;
+    };
+    /** single bank transaction */
+    FinApiBankTransactionResponse: {
+      transaction?: components["schemas"]["FinApiBankTransactionDTO"];
+    };
+    /** data of a payment category as returned by finApi */
+    FinApiPaymentCategoryDTO: {
+      id?: number;
+      uuid?: string;
+      created?: string;
+      updated?: string;
+      finApiId?: number;
+      name?: string;
+      isCustom?: boolean;
+      custom?: boolean;
+    };
+    /** data of a payment's counterpart as returned by finApi */
+    FinApiPaymentCounterpartDTO: {
+      id?: number;
+      uuid?: string;
+      created?: string;
+      updated?: string;
+      name?: string;
+      accountNumber?: string;
+      iban?: string;
+      blz?: string;
+      bic?: string;
+      bankName?: string;
+      mandateReference?: string;
+      customerReference?: string;
+      creditorId?: string;
+      debitorId?: string;
+    };
+    /** data of a payment label as returned by finApi */
+    FinApiPaymentLabelDTO: {
+      id?: number;
+      uuid?: string;
+      created?: string;
+      updated?: string;
+      finApiId?: number;
+      name?: string;
     };
   };
 }
@@ -2984,6 +3066,33 @@ export interface operations {
       200: {
         content: {
           "application/json": components["schemas"]["Response"];
+        };
+      };
+    };
+  };
+  getBankAccountTransactionByIdV1: {
+    parameters: {
+      path: {
+        transactionId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["FinApiBankTransactionResponse"];
+        };
+      };
+      /** the user is not authorized to access the transaction */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the transaction was not found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
         };
       };
     };
