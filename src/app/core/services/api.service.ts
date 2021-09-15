@@ -40,6 +40,8 @@ import {
 import { StoreService } from '@app/core/services/store.service';
 import { environment } from '../../../environments/environment';
 
+type DeleteResponse = { message: string; errors: string[] };
+
 @Injectable({
   providedIn: 'root',
 })
@@ -762,7 +764,7 @@ export class ApiService {
       .pipe(map((data: { transactionAssignDTO: TransactionAssign }) => data.transactionAssignDTO));
   }
 
-  deleteTransactionAssign(id: number) {
-    return this.http.delete(`${environment.api().transactionAssignsApi}/${id}`);
+  deleteTransactionAssign(id: number): Observable<DeleteResponse> {
+    return this.http.delete<DeleteResponse>(`${environment.api().transactionAssignsApi}/${id}`);
   }
 }
