@@ -358,7 +358,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     this.store.dispatch(actions.infoUnitCommentsLoad({ infoUnitId: selectedInfoUnit.id }));
   }
 
-  private deselectInfoUnit() {
+  private deselectInfoUnit(): void {
     this.store.dispatch(actions.selectInformationUnit({ id: null }));
   }
 

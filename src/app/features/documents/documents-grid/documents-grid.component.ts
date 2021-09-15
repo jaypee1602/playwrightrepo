@@ -63,14 +63,6 @@ export class DocumentsGridComponent implements OnInit {
     }
   }
 
-  @Input() set filter(filterValues: unknown) {
-    if (filterValues) {
-      this.dataSource.filter = filterValues;
-    } else if (this.dataSource) {
-      this.dataSource.filter = '';
-    }
-  }
-
   @Output() previewDocument = new EventEmitter();
 
   @Output() displaySummary = new EventEmitter();
