@@ -736,7 +736,7 @@ export class ApiService {
   createTransactionAssign(createTransactionAssign: TransactionAssignCreate): Observable<TransactionAssign> {
     return this.http
       .post(environment.api().transactionAssignsApi, createTransactionAssign)
-      .pipe(map((data: { transactionAssignDTO: TransactionAssign }) => data.transactionAssignDTO));
+      .pipe(map((data: { transactionAssign: TransactionAssign }) => data.transactionAssign));
   }
 
   deleteTransactionAssign(id: number): Observable<DeleteResponse> {
