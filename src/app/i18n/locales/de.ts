@@ -127,6 +127,7 @@ export const de = {
     undoAction: 'Aktion Rückgängig machen',
     custom: 'eigene',
     status: 'Status',
+    amount: 'Betrag',
   },
   views: {
     permissions: {

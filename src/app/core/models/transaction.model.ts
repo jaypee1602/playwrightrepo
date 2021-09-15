@@ -4,74 +4,7 @@ export type TransactionAssignCreate = components['schemas']['TransactionAssignCr
 
 export type TransactionAssign = components['schemas']['TransactionAssign'];
 
-export interface Transaction {
-  finApiId: number;
-  accountId?: number;
-  counterpart: Counterpart;
-  category: Category;
-  labels: Label[];
-  valueDate: string;
-  bankBookingDate: string;
-  finApiBookingDate: string;
-  amount: number;
-  purpose: string;
-  type: string;
-  typeCodeZka: string;
-  typeCodeSwift: string;
-  sepaPurposeCode: string;
-  primanota: string;
-  isPotentialDuplicate?: boolean;
-  isAdjustingEntry?: boolean;
-  isNew?: boolean;
-  importDate: string;
-  endToEndReference: string;
-  compensationAmount: number;
-  originalAmount: number;
-  differentCreditor: string;
-  differentDebtor: string;
-  bankTxStatus?: number;
-  id: number;
-  uuid: string;
-  created: string;
-  updated: string;
-  status?: TransactionStatus;
-}
-
-interface Counterpart {
-  name: string;
-  accountNumber: string;
-  iban: string;
-  blz: string;
-  bic: string;
-  bankName: string;
-  mandateReference: string;
-  customerReference: string;
-  creditorId: string;
-  debitorId: string;
-  id: number;
-  uuid: string;
-  created: string;
-  updated: string;
-}
-
-interface Category {
-  finApiId: number;
-  name: string;
-  isCustom: boolean;
-  id: number;
-  uuid: string;
-  created: string;
-  updated: string;
-}
-
-interface Label {
-  finApiId: number;
-  name: string;
-  id: number;
-  uuid: string;
-  created: string;
-  updated: string;
-}
+export type Transaction = components['schemas']['FinApiBankTransactionDTO'];
 
 export interface TransactionAugmented extends Transaction {
   refObjectId$: number;
