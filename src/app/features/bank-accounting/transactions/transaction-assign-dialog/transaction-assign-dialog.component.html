@@ -6,7 +6,7 @@
     <div class="col-sm-6">
       <do-ref-object-select-container
         [formGroup]="formGroup"
-        (selectRefObject)="onSelectRefObject($event)">
+        (selectRefObject)="onSelectRefObject($event?.id)">
       </do-ref-object-select-container>
     </div>
     <div class="col-sm-6">
