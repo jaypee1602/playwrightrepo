@@ -748,7 +748,7 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   setPaymentMethod(account) {
-    this.preRegistrationForm.patchValue({
+    this.preRegistrationForm?.patchValue({
       paymentAccountId: account ? account.id : null,
       paymentAccountType: account ? account.accountType : null,
     });
