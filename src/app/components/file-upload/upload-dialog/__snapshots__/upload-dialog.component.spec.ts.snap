@@ -5,7 +5,6 @@ exports[`UploadDialogComponent should match snapshot without params 1`] = `
   SUPPORTED_TYPES={[Function Array]}
   dialogService={[Function MatDialog]}
   hasDropzone="false"
-  infoUnitService={[Function InfoUnitService]}
   store={[Function Store]}
 >
   <do-button

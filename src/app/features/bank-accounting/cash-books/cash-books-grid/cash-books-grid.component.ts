@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { CashBook } from '@app/core/models';
+import { FilterCashBook } from '../cash-books.component';
 
 @Component({
   selector: 'do-cash-books-grid',
@@ -15,14 +16,14 @@ export class CashBooksGridComponent {
 
   selectedRowIndex = -1;
 
-  @Input() set cashBooks(cashBooks) {
+  @Input() set cashBooks(cashBooks: CashBook[]) {
     if (cashBooks) {
       this.displayedColumns = ['name', 'currency', 'balance', 'refObjectId', 'editColumn'];
       this.initTable(cashBooks);
     }
   }
 
-  @Input() set filter(filterValue) {
+  @Input() set filter(filterValue: FilterCashBook) {
     if (!this.dataSource) {
       return;
     }
@@ -34,7 +35,7 @@ export class CashBooksGridComponent {
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  initTable(data) {
+  initTable(data: CashBook[]): void {
     this.dataSource = new MatTableDataSource(data);
     this.dataSource.filterPredicate = (cashBooks, filter) =>
       (!filter.refObjectId || cashBooks.refObjectId === filter.refObjectId) &&
@@ -42,7 +43,7 @@ export class CashBooksGridComponent {
     this.dataSource.sort = this.sort;
   }
 
-  onSelectCashBook(cashBook: CashBook) {
+  onSelectCashBook(cashBook: CashBook): void {
     this.selectCashBookForEdit.emit(cashBook);
     this.selectedRowIndex = cashBook.id;
   }

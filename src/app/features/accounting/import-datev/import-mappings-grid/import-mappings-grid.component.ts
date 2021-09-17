@@ -22,12 +22,13 @@ export class ImportMappingsGridComponent {
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  initTable(data) {
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  initTable(data): void {
     this.dataSource = new MatTableDataSource<ImportMapping>(data);
     this.dataSource.sort = this.sort;
   }
 
-  onDeleteMapping(mapping: ImportMapping) {
+  onDeleteMapping(mapping: ImportMapping): void {
     this.selectMappingForDelete.emit(mapping);
   }
 }

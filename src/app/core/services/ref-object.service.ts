@@ -30,7 +30,7 @@ export class RefObjectService {
     });
   }
 
-  load() {
+  load(): void {
     this.store.dispatch(RefObjActions.RefObjLoad());
   }
 
@@ -42,7 +42,7 @@ export class RefObjectService {
     return this.utilsService.getRefObjectType(id, this.refObjects);
   }
 
-  isRefObjectTypePerson(id: number) {
+  isRefObjectTypePerson(id: number): boolean {
     return this.utilsService.getRefObjectType(id, this.refObjects) === NodeTypeIds.RefPerson;
   }
 
@@ -54,19 +54,19 @@ export class RefObjectService {
     return this.getRefObjectByID(id)?.inputTaxDeductionQuotas || null;
   }
 
-  createRefObject(refObject: RefObject) {
+  createRefObject(refObject: RefObject): void {
     this.store.dispatch(RefObjActions.CreateRefObject({ refObject }));
   }
 
-  updateRefObject(refObject: RefObject) {
+  updateRefObject(refObject: RefObject): void {
     this.store.dispatch(RefObjActions.UpdateRefObject({ refObject }));
   }
 
-  deleteRefObject(id: number) {
+  deleteRefObject(id: number): void {
     this.store.dispatch(RefObjActions.DeleteRefObject({ id }));
   }
 
-  reload() {
+  reload(): void {
     this.store.dispatch(RefObjActions.RefObjLoadAfterBatchSaving());
   }
 }

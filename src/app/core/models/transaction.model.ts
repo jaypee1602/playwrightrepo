@@ -8,6 +8,7 @@ export type Transaction = components['schemas']['FinApiBankTransactionDTO'];
 
 export interface TransactionAugmented extends Transaction {
   refObjectId$: number;
+  position?: string;
 }
 
 export enum TransactionStatus {
@@ -15,6 +16,7 @@ export enum TransactionStatus {
   MATCHED = 300,
 }
 
+// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
 export function generateMockTransactions() {
   return [
     {

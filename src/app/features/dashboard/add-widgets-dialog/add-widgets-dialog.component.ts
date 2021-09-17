@@ -78,14 +78,14 @@ export class AddWidgetsDialogComponent {
     });
   }
 
-  onSelectWidgets() {
+  onSelectWidgets(): void {
     const selectedWidgets = this.localWidgets
       .filter((item) => item.selected)
       .map((widget) => ({ type: widget.type, width: widget.width }));
     this.selectWidgets.emit(selectedWidgets);
   }
 
-  checkWidgetSelection() {
+  checkWidgetSelection(): boolean {
     return !this.localWidgets?.some((item) => item.selected);
   }
 }

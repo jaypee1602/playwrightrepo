@@ -86,15 +86,15 @@ export class JournalEntriesExportComponent {
     });
   }
 
-  export() {
+  export(): void {
     this.journalEntryExportService.export(this.yearMonth, this.selectedRefObjectId);
   }
 
-  handleDownload(exportContainer: JournalEntryExportContainer) {
+  handleDownload(exportContainer: JournalEntryExportContainer): void {
     this.journalEntryExportService.download(exportContainer);
   }
 
-  handleSelectRefObject(refObject: RefObject) {
+  handleSelectRefObject(refObject: RefObject): void {
     this.canExport = refObject && !refObject.clientNumber && !refObject.consultantNumber;
     if (refObject && this.selectedRefObjectId !== refObject.id) {
       const { id } = refObject;
@@ -107,7 +107,7 @@ export class JournalEntriesExportComponent {
     }
   }
 
-  onChangeYear(year: number) {
+  onChangeYear(year: number): void {
     this.activeYear = year;
     this.buildDatesArray();
     this.buildExportReportsArray();

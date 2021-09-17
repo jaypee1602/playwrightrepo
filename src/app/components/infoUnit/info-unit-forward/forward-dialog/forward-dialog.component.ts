@@ -1,5 +1,6 @@
 import { Component, Output, EventEmitter, Optional, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { User } from '@app/core/models';
 
 @Component({
   selector: 'do-forward-dialog',
@@ -18,15 +19,15 @@ export class ForwardDialogComponent {
     public selectedProcessingUserIds: number[],
   ) {}
 
-  onSelectUsers(users) {
+  onSelectUsers(users: User[]): void {
     this.processingUserIds = users.map((user) => user.id);
   }
 
-  onCommentChange(commentText) {
+  onCommentChange(commentText: string): void {
     this.commentText = commentText;
   }
 
-  onSave() {
+  onSave(): void {
     const { commentText, processingUserIds } = this;
     this.saveClick.emit({ commentText, processingUserIds });
   }

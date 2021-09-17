@@ -44,8 +44,7 @@ export class CommaToDecimalDirective {
     this.inputElement = el.nativeElement;
   }
 
-  @HostListener('keypress', ['$event'])
-  onKeyDown(e: KeyboardEvent) {
+  @HostListener('keypress', ['$event']) onKeyDown(e: KeyboardEvent): void {
     if (
       this.navigationKeys.indexOf(e.key) > -1 || // Allow: navigation keys: backspace, delete, arrows etc.
       (e.key === 'a' && e.ctrlKey === true) || // Allow: Ctrl+A
@@ -93,29 +92,27 @@ export class CommaToDecimalDirective {
     }
   }
 
-  @HostListener('keyup')
-  onKeyUp() {
+  @HostListener('keyup') onKeyUp(): void {
     if (this.decimal) {
       this.countDecimal();
     }
   }
 
-  @HostListener('paste', ['$event'])
-  onPaste(event) {
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  @HostListener('paste', ['$event']) onPaste(event): void {
     const pastedInput = event.clipboardData.getData('text/plain');
     this.handleInputReplacing(pastedInput, event);
   }
 
-  @HostListener('blur')
-  onBlur() {
+  @HostListener('blur') onBlur(): void {
     const val = this.inputElement.value;
     if (/^.*[.]$/g.test(val)) {
       this.inputElement.value = val.replace(/[.]/g, '');
     }
   }
 
-  @HostListener('drop', ['$event'])
-  onDrop(event) {
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  @HostListener('drop', ['$event']) onDrop(event): void {
     const textData = event.dataTransfer.getData('text');
     this.inputElement.focus();
     this.handleInputReplacing(textData, event);

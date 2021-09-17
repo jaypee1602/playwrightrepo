@@ -16,17 +16,17 @@ export class UsersGridComponent {
 
   _canManageUsers = true;
 
-  @Input() set users(users) {
+  @Input() set users(users: User[]) {
     if (users) {
       this.initTable(users);
     }
   }
 
-  @Input() set selectedUserId(selectedUserId) {
+  @Input() set selectedUserId(selectedUserId: number) {
     this.selectedRowIndex = selectedUserId;
   }
 
-  @Input() set filter(filterValue) {
+  @Input() set filter(filterValue: string) {
     if (!this.dataSource) {
       return;
     }
@@ -46,17 +46,17 @@ export class UsersGridComponent {
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  initTable(data) {
-    this.dataSource = new MatTableDataSource<User>(data);
+  initTable(users: User[]): void {
+    this.dataSource = new MatTableDataSource<User>(users);
     this.dataSource.sort = this.sort;
   }
 
-  onSelectUser(user) {
+  onSelectUser(user: User): void {
     this.selectUserForEdit.emit(user);
     this.selectedRowIndex = user.id;
   }
 
-  onDeleteUser(user) {
+  onDeleteUser(user: User): void {
     this.deleteUser.emit(user);
   }
 }

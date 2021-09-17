@@ -43,7 +43,7 @@ export class GenericTypeAheadSelectComponent<T> {
     }
   }
 
-  get selectedItem() {
+  get selectedItem(): T {
     return this._formGroup.controls[this.fieldName].value;
   }
 
@@ -72,14 +72,14 @@ export class GenericTypeAheadSelectComponent<T> {
     });
   }
 
-  selectItem(item: T) {
+  selectItem(item: T): void {
     if (item) {
       this.selectedItemChange.emit(item);
     }
   }
 
   @Debounce(300)
-  handleSearchChange() {
+  handleSearchChange(): void {
     if (typeof this.searchString === 'string' && this.searchString.length > this.searchLengthLimit) {
       this.searchTextChange.emit(this.searchString);
     }

@@ -117,7 +117,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     this.stateChanges.next();
   }
 
-  get empty() {
+  get empty(): boolean {
     return this.value === null || isNaN(this.value);
   }
 
@@ -134,7 +134,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     });
   }
 
-  ngOnChanges(changes: SimpleChanges) {
+  ngOnChanges(changes: SimpleChanges): void {
     if (changes.filterAccountId && changes.filterAccountId.currentValue) {
       const filterAccountId = changes.filterAccountId.currentValue;
       if (this._accounts && this._accounts.length) {
@@ -147,11 +147,11 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     }
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.errorMatcher = this.getErrorMatcher();
   }
 
-  onSelectAccount(account: Account) {
+  onSelectAccount(account: Account): void {
     if (account) {
       this.selectAccountById(account.id);
     }
@@ -161,7 +161,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     return account ? account.name : null;
   }
 
-  filter() {
+  filter(): void {
     if (typeof this.searchString === 'string') {
       const filterValue = this.searchString.toLowerCase();
 
@@ -181,7 +181,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     }
   }
 
-  calculateScrollHeight() {
+  calculateScrollHeight(): void {
     if (this.filteredOptions.length < 5) {
       this.scrollViewportHeight = `${this.filteredOptions.length * 48}px`;
     } else {
@@ -189,13 +189,13 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
     }
   }
 
-  openedAutocomplete() {
+  openedAutocomplete(): void {
     if (this.cdkVirtualScrollViewport) {
       this.cdkVirtualScrollViewport.checkViewportSize();
     }
   }
 
-  groupOnFilter(searchValue, filteredOption) {
+  groupOnFilter(searchValue: string | Account, filteredOption: Account[]): void {
     this.groupedAccounts = this.accountService.groupAccounts(this.refObjectType, filteredOption);
     if (searchValue) {
       this.groupedAccounts = this.groupedAccounts.map((item) => ({

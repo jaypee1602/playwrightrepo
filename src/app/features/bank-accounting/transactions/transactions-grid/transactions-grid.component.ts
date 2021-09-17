@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
@@ -22,7 +22,7 @@ export class TransactionsGridComponent {
 
   _isSelection = false;
 
-  pageEvent: PageEvent;
+  pageEvent: { pageIndex: number; pageSize: number };
 
   length: number;
 
@@ -77,7 +77,7 @@ export class TransactionsGridComponent {
 
   @Output() selectForAssign = new EventEmitter<number>();
 
-  initTable(transactions: TransactionAugmented[]) {
+  initTable(transactions: TransactionAugmented[]): void {
     this.dataSource = new MatTableDataSource<TransactionAugmented>(transactions);
     this.dataSource.sortingDataAccessor = (item, property) => {
       if (property === 'name') {
@@ -89,13 +89,16 @@ export class TransactionsGridComponent {
     this.emitTransactions();
   }
 
-  setPagination(length, pageIndex, pageSize) {
+  setPagination(length: number, pageIndex: number, pageSize: number): void {
     this.length = length;
     this.pageIndex = pageIndex;
     this.pageSize = pageSize;
   }
 
-  onPaginationChange(event) {
+  onPaginationChange(event: { pageIndex: number; pageSize: number }): {
+    pageIndex: number;
+    pageSize: number;
+  } {
     this.pageIndex = event.pageIndex;
     this.pageSize = event.pageSize;
     this.paginate.emit({
@@ -105,7 +108,7 @@ export class TransactionsGridComponent {
     return event;
   }
 
-  toggle(transaction: TransactionAugmented) {
+  toggle(transaction: TransactionAugmented): void {
     if (!this.selection.hasValue() && !this._refIdFromInfoUnits) {
       this.selectedRefObjectId = transaction.refObjectId$;
     }
@@ -118,7 +121,7 @@ export class TransactionsGridComponent {
     }
   }
 
-  checkTransaction(transaction: TransactionAugmented) {
+  checkTransaction(transaction: TransactionAugmented): boolean {
     if (!this._isSelection) {
       return null;
     }
@@ -131,13 +134,13 @@ export class TransactionsGridComponent {
     return false;
   }
 
-  emitTransactions() {
+  emitTransactions(): void {
     const selectedTransactions = this.selection.selected;
     this.selectTransactions.emit(selectedTransactions);
   }
 
   /** Whether the number of selected elements matches the total number of rows. */
-  isAllSelected() {
+  isAllSelected(): boolean {
     if (!this.dataSource) {
       return false;
     }
@@ -147,7 +150,7 @@ export class TransactionsGridComponent {
   }
 
   /** The label for the checkbox on the passed row */
-  checkboxLabel(row?): string {
+  checkboxLabel(row?: TransactionAugmented): string {
     if (!row) {
       return `${this.isAllSelected() ? 'select' : 'deselect'} all`;
     }

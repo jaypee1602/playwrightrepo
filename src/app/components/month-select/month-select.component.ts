@@ -57,7 +57,7 @@ export class MonthSelectComponent {
 
   constructor(private translateService: TranslateService) {}
 
-  emitChanges() {
+  emitChanges(): void {
     this.dateChange.emit(this.formGroup.getRawValue());
   }
 }

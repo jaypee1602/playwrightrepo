@@ -1,12 +1,18 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { InfoUnitStatus, JournalEntry, JournalEntrySourceType, JournalEntryStatus } from '@app/core/models';
+import {
+  InformationUnit,
+  InfoUnitStatus,
+  JournalEntry,
+  JournalEntrySourceType,
+  JournalEntryStatus,
+} from '@app/core/models';
 import { JournalEntryTag } from '@app/constants';
 
 @Pipe({
   name: 'journalEntryTag',
 })
 export class JournalEntryTagPipe implements PipeTransform {
-  transform(journalEntry: JournalEntry, infoUnits): string {
+  transform(journalEntry: JournalEntry, infoUnits: InformationUnit[]): string {
     if (!journalEntry) {
       return '';
     }

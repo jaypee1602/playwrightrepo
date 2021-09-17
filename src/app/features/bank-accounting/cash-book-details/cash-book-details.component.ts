@@ -57,18 +57,18 @@ export class CashBookDetailsComponent {
       this.transactions$ = this.store.select(getCashBookTransactions);
       this.isLoading$ = this.store.select(getCashBookTransactionsIsLoading);
       if (params.id) {
-        this.handleIsId(params.id);
+        this.handleIsId(Number(params.id));
       } else {
         this.handleNoId();
       }
     });
   }
 
-  handleIsId(id) {
+  handleIsId(id: number): void {
     this.cashBookId = id;
     this.store.dispatch(CashBooksActions.CashBooksLoad());
     this.store
-      .select(getCashBookById, Number(id))
+      .select(getCashBookById, id)
       .pipe(untilDestroyed(this))
       .subscribe((data) => {
         this.currency = data && data.currency;
@@ -76,14 +76,14 @@ export class CashBookDetailsComponent {
     this.store.dispatch(actions.loadCashBookTransactions({ cashBookId: this.cashBookId }));
   }
 
-  handleNoId() {
+  handleNoId(): void {
     this.cashBookId = null;
     this.formGroup.addControl('cashBookId', this.fb.control('', Validators.required));
     this.store.dispatch(CashBooksActions.CashBooksLoad());
     this.cashBooks$ = this.store.select(getCashBooksAll);
   }
 
-  createTransaction() {
+  createTransaction(): void {
     const cashBookTransaction = { ...this.formGroup.value };
     const date = this.formGroup.value.valueDate;
     cashBookTransaction.valueDate = typeof date === 'string' ? date : date.format('YYYY-MM-DD');
@@ -95,7 +95,7 @@ export class CashBookDetailsComponent {
     );
   }
 
-  onSelectCashBook(cashBookId) {
+  onSelectCashBook(cashBookId: number): void {
     this.cashBookId = cashBookId;
     this.store.dispatch(CashBooksActions.CashBooksLoad());
     this.store
@@ -107,7 +107,7 @@ export class CashBookDetailsComponent {
     this.store.dispatch(actions.loadCashBookTransactions({ cashBookId }));
   }
 
-  onCancelTransaction(transaction) {
+  onCancelTransaction(transaction: CashBookTransaction): void {
     const dialogRef = this.dialog.open(CancelTransactionDialogComponent, {
       width: '450px',
       panelClass: 'dialog-centered',

@@ -24,6 +24,7 @@ module.exports = {
       },
       extends: [
         'plugin:@angular-eslint/recommended',
+        'plugin:@typescript-eslint/recommended',
         // AirBnB style guide
         'airbnb-typescript/base',
         // Prettier

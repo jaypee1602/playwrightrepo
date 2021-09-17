@@ -38,15 +38,15 @@ export class PartnersComponent {
     });
   }
 
-  onSelectPartnerForEdit(partner) {
+  onSelectPartnerForEdit(partner: Partner): void {
     this.selectedPartner = partner;
   }
 
-  onUpsertPartner(partner: Partial<Partner>) {
+  onUpsertPartner(partner: Partial<Partner>): void {
     this.partnerService.upsertPartner(partner);
   }
 
-  onDeletePartner(partner) {
+  onDeletePartner(partner: Partner): void {
     const { id } = partner;
     this.confirmDialogService
       .open('views.dialogues.deletePartner')
@@ -59,13 +59,13 @@ export class PartnersComponent {
       });
   }
 
-  checkDeletedPartner(partnerId) {
+  checkDeletedPartner(partnerId: number): void {
     if (this.selectedPartner && this.selectedPartner.id === partnerId) {
       this.selectedPartner = null;
     }
   }
 
-  onResetForm() {
+  onResetForm(): void {
     this.selectedPartner = null;
   }
 }

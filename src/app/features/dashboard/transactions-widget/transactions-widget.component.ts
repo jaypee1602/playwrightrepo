@@ -32,7 +32,7 @@ export class TransactionsWidgetComponent implements OnInit {
     this.paging$ = this.store.select(getPaging);
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.store
       .select(getBankAccountIds)
       .pipe(untilDestroyed(this))
@@ -44,11 +44,11 @@ export class TransactionsWidgetComponent implements OnInit {
       });
   }
 
-  onPaginate({ page, size }) {
+  onPaginate({ page, size }: { page: number; size: number }): void {
     this.loadTransactions(this.bankAccountIds, page, size);
   }
 
-  loadTransactions(bankAccountIds, page = 0, size = 5) {
+  loadTransactions(bankAccountIds: number[], page = 0, size = 5): void {
     this.store.dispatch(
       EntityActions.TransactionsActions.TransactionsLoad({
         bankAccountIds,

@@ -47,7 +47,7 @@ export class PaymentsGridComponent implements OnInit {
     [FilterNames.refObjectId]: [],
   };
 
-  @Input() set payments(payments) {
+  @Input() set payments(payments: BankAccount[]) {
     if (payments && payments.length) {
       const newPayments = payments.map((a) => ({ ...a }));
       newPayments.forEach((item, i) => {
@@ -57,7 +57,7 @@ export class PaymentsGridComponent implements OnInit {
     }
   }
 
-  @Input() set filter(filter) {
+  @Input() set filter(filter: { value: [{ id: number }]; name: string }) {
     if (filter) {
       this.handleFilter(filter.value, filter.name);
     } else if (this.dataSource) {
@@ -107,13 +107,13 @@ export class PaymentsGridComponent implements OnInit {
     });
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.tableForm.valueChanges.subscribe((values) => {
       this.paymentChange.emit(values.payments);
     });
   }
 
-  initTable(data) {
+  initTable(data: BankAccount[]): void {
     this.dataSource = new MatTableDataSource(data);
     this.dataSource.filterPredicate = (payments, filter) =>
       !!filter.refObjectId &&
@@ -126,7 +126,7 @@ export class PaymentsGridComponent implements OnInit {
   /**
    * Gets payments as form array
    */
-  get paymentsFormArray() {
+  get paymentsFormArray(): FormArray {
     return this.tableForm.get('payments') as FormArray;
   }
 
@@ -154,7 +154,7 @@ export class PaymentsGridComponent implements OnInit {
     });
   }
 
-  handleFilter(filterValue, filterName) {
+  handleFilter(filterValue: [{ id: number }], filterName: string): void {
     this.filterValues[filterName] = filterValue.map((item) => item.id);
     this.dataSource.filter = this.filterValues;
     if (filterValue && !filterValue.length) {
@@ -165,11 +165,11 @@ export class PaymentsGridComponent implements OnInit {
     }
   }
 
-  openSelect(name) {
+  openSelect(name: FilterSelectNames): void {
     this.openChanges.next(name);
   }
 
-  toggle(row) {
+  toggle(row: BankAccount): void {
     this.selection.toggle(row);
     this.selectPayment.emit(this.selection.selected);
   }

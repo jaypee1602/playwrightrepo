@@ -37,7 +37,7 @@ export class PayInfoUnitComponent implements OnInit {
 
   isLoadingPayments$: Observable<boolean>;
 
-  filterValue: { value: number[]; name: string };
+  filterValue: { value: RefObject[]; name: FilterNames };
 
   selectedRefObject: RefObject;
 
@@ -75,11 +75,11 @@ export class PayInfoUnitComponent implements OnInit {
     this.checkForCallbackAfterAuth();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
   }
 
-  onSelectInfoUnits(infoUnits: InformationUnit[]) {
+  onSelectInfoUnits(infoUnits: InformationUnit[]): void {
     if (infoUnits && infoUnits.length) {
       this.totalAmount = infoUnits.reduce((initAmount, el) => initAmount + el.accounting.totalAmount, 0);
       this.payments = infoUnits.map((item: InformationUnitAugmented) => ({
@@ -94,17 +94,17 @@ export class PayInfoUnitComponent implements OnInit {
     }
   }
 
-  getSimpleBankAccountId(partnerId) {
+  getSimpleBankAccountId(partnerId: number): number {
     const partner = this.partnerService.getPartnerByID(partnerId);
     const bankConnection = partner && partner.bankConnections.find((item) => item.preferred);
     return bankConnection && bankConnection.id;
   }
 
-  onSelectPayment(payment) {
+  onSelectPayment(payment: [BankAccount]): void {
     [this.selectedPayment] = payment;
   }
 
-  pay() {
+  pay(): void {
     this.store.dispatch(
       actions.createPayment({
         finApiBankAccountId: this.selectedPayment.id,
@@ -113,13 +113,13 @@ export class PayInfoUnitComponent implements OnInit {
     );
   }
 
-  onSelectRefObject(refObject) {
+  onSelectRefObject(refObject: RefObject): void {
     this.selectedRefObject = refObject;
     this.clearSelections();
     this.handleFilterValues(this.selectedRefObject);
   }
 
-  getBankData(id) {
+  getBankData(id: number | string): void {
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: {},
@@ -128,17 +128,17 @@ export class PayInfoUnitComponent implements OnInit {
     this.store.dispatch(actions.loadBankData({ id }));
   }
 
-  handleFilterValues(refObject) {
+  handleFilterValues(refObject: RefObject): void {
     this.filterValue = refObject ? { value: [refObject], name: FilterNames.refObjectId } : null;
   }
 
-  clearSelections() {
+  clearSelections(): void {
     this.clearSelection.next();
     this.totalAmount = null;
     this.selectedPayment = null;
   }
 
-  checkForCallbackAfterAuth() {
+  checkForCallbackAfterAuth(): void {
     const callbackUuid = this.storeService.getPersisted('callbackUuid');
     if (callbackUuid) {
       this.getBankData(callbackUuid);

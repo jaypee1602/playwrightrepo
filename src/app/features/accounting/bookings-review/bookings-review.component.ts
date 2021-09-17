@@ -95,11 +95,11 @@ export class BookingsReviewComponent implements OnInit {
     this.setParamDate();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.journalEntryService.loadJournalEntries({});
   }
 
-  groupJournalEntries(journalEntries: JournalEntry[], type: DateTypes) {
+  groupJournalEntries(journalEntries: JournalEntry[], type: DateTypes): void {
     // object with dates as keys
     const groups = journalEntries.reduce((result, currentValue) => {
       let date;
@@ -137,12 +137,13 @@ export class BookingsReviewComponent implements OnInit {
     });
   }
 
-  selectDateType(dateType) {
+  selectDateType(dateType: DateTypes): void {
     this.dateType = dateType;
     this.groupJournalEntries(this.journalEntries, this.dateType);
   }
 
-  onFilter(filterValue) {
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  onFilter(filterValue): void {
     const { refObjectId } = this.filterValues;
     this.filterValues = { ...filterValue, refObjectId };
   }
@@ -162,7 +163,7 @@ export class BookingsReviewComponent implements OnInit {
     });
   }
 
-  onSelectForPreview(journalEntry: JournalEntry) {
+  onSelectForPreview(journalEntry: JournalEntry): void {
     const { informationUnitId } = journalEntry;
     this.store
       .select(getInfoUnitById, informationUnitId)
@@ -178,7 +179,7 @@ export class BookingsReviewComponent implements OnInit {
       });
   }
 
-  onSelectForUpdate(journalEntry: JournalEntry) {
+  onSelectForUpdate(journalEntry: JournalEntry): void {
     const { id, status } = journalEntry;
     const updatedStatus =
       status === JournalEntryStatus.CREATED ? JournalEntryStatus.REVIEWED : JournalEntryStatus.CREATED;
@@ -190,18 +191,19 @@ export class BookingsReviewComponent implements OnInit {
     ]);
   }
 
-  onSelectRefObjectFilter(refObject) {
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  onSelectRefObjectFilter(refObject): void {
     this.filterValues = {
       ...this.filterValues,
       refObjectId: refObject ? refObject.id : '',
     };
   }
 
-  onReview(journalEntries) {
+  onReview(journalEntries: JournalEntry[]): void {
     this.journalEntryService.updateJournalEntries(this.mapForReview(journalEntries));
   }
 
-  private mapForReview(journalEntries) {
+  private mapForReview(journalEntries: JournalEntry[]) {
     // filtered by id because we have objects for grouping (GroupBy interface)
     const createdJournalEntries = journalEntries.filter(
       (item) =>
@@ -215,7 +217,7 @@ export class BookingsReviewComponent implements OnInit {
     }));
   }
 
-  deleteJournalEntry(entryId) {
+  deleteJournalEntry(entryId: number): void {
     this.confirmDialogService
       .afterConfirm('views.dialogues.deleteJournalEntry', () =>
         this.journalEntryService.deleteJournalEntries([entryId], true),
@@ -224,7 +226,7 @@ export class BookingsReviewComponent implements OnInit {
       .subscribe();
   }
 
-  editJournalEntry(journalEntry: JournalEntry) {
+  editJournalEntry(journalEntry: JournalEntry): void {
     const { refObjectId } = journalEntry;
     this.getCostCenters(refObjectId);
     let infoUnit: InformationUnit = null;

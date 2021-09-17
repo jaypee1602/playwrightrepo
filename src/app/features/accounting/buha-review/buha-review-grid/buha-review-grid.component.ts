@@ -83,7 +83,7 @@ export class BuhaReviewGridComponent {
     }
   }
 
-  initTable(data) {
+  initTable(data: TableValue[]): void {
     this.dataSource = new MatTableDataSource<TableValue>(data);
   }
 }

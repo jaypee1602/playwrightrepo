@@ -12,7 +12,7 @@ import { StoreService, TenantsService } from '@app/core/services';
 export class AuthService {
   private _decodedAccessToken: string;
 
-  get decodedAccessToken() {
+  get decodedAccessToken(): string {
     return this._decodedAccessToken;
   }
 
@@ -24,7 +24,7 @@ export class AuthService {
     private storeService: StoreService,
   ) {}
 
-  async initAuth() {
+  async initAuth(): Promise<void> {
     return new Promise<void>((resolveFn) => {
       // setup oauthService
       this.oauthService.configure(this.authConfig);
@@ -65,7 +65,7 @@ export class AuthService {
       .then(() => this.store.dispatch(AuthActions.authSuccess({ token })));
   }
 
-  checkQueryParam() {
+  checkQueryParam(): void {
     if (window.location.search) {
       const callbackUuidParam = this.getQueryParam('callbackUuid');
       if (callbackUuidParam) {
@@ -80,15 +80,15 @@ export class AuthService {
     return value === null ? '' : decodeURIComponent(value[1].replace(/\+/g, ' '));
   }
 
-  logout() {
+  logout(): void {
     this.oauthService.logOut();
   }
 
-  hasValidIdToken() {
+  hasValidIdToken(): boolean {
     return this.oauthService.hasValidIdToken();
   }
 
-  hasValidAccessToken() {
+  hasValidAccessToken(): boolean {
     return this.oauthService.hasValidAccessToken();
   }
 }

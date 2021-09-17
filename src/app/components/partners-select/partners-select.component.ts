@@ -80,7 +80,7 @@ export class PartnersSelectComponent {
 
   @ViewChild('select') select: MatSelect;
 
-  protected getErrorMatcher() {
+  protected getErrorMatcher(): { isErrorState: () => boolean } {
     return {
       isErrorState: (): boolean => this.required && !this._selectedId,
     };
@@ -91,15 +91,15 @@ export class PartnersSelectComponent {
   }
 
   @Debounce(5)
-  onSelectPartner(partnerId) {
+  onSelectPartner(partnerId: number): void {
     if (partnerId) {
       const selectedPartner = this.getSelectedPartner(partnerId);
       this.selectPartner.emit(selectedPartner);
     }
   }
 
-  getSelectedPartner(partnerId) {
-    if (this.multiple) {
+  getSelectedPartner(partnerId: number | number[]): Partner[] | Partner {
+    if (this.multiple && Array.isArray(partnerId)) {
       return this._partners.filter((item) => partnerId.includes(item.id));
     }
     return this._partners.find((partner) => partner.id === partnerId);

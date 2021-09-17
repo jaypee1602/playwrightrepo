@@ -15,13 +15,13 @@ export class PartnersGridComponent {
 
   selectedRowIndex = -1;
 
-  @Input() set partners(partners) {
+  @Input() set partners(partners: Partner[]) {
     if (partners) {
       this.initTable(partners);
     }
   }
 
-  @Input() set selectedPartnerId(selectedPartnerId) {
+  @Input() set selectedPartnerId(selectedPartnerId: number) {
     this.selectedRowIndex = selectedPartnerId;
   }
 
@@ -31,17 +31,17 @@ export class PartnersGridComponent {
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  initTable(data) {
+  initTable(data: Partner[]): void {
     this.dataSource = new MatTableDataSource<Partner>(data);
     this.dataSource.sort = this.sort;
   }
 
-  onSelectPartner(partner) {
+  onSelectPartner(partner: Partner): void {
     this.selectPartnerForEdit.emit(partner);
     this.selectedRowIndex = partner.id;
   }
 
-  onDeletePartner(partner) {
+  onDeletePartner(partner: Partner): void {
     this.deletePartner.emit(partner);
   }
 }

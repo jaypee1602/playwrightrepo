@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Dictionary } from '@ngrx/entity';
 import { MatTableDataSource } from '@angular/material/table';
-import { UserService } from '@app/core/services/user.service';
 import { DateTypes, JournalEntryStatus, JournalEntry, JournalEntrySourceType } from '@app/core/models';
 import { FilterNames } from '@app/constants';
 
@@ -78,9 +77,7 @@ export class JournalEntriesGridComponent {
 
   @Output() editJournalEntry = new EventEmitter<JournalEntry>();
 
-  constructor(private readonly userService: UserService) {}
-
-  initTable(data) {
+  initTable(data: JournalEntry[]): void {
     this.dataSource = new MatTableDataSource(data);
     this.dataSource.filterPredicate = (journalEntry, filter) => {
       // if serviceDateEnd null use serviceDateStart
@@ -99,7 +96,7 @@ export class JournalEntriesGridComponent {
     };
   }
 
-  setDataFilter(filterValue: FilterValue) {
+  setDataFilter(filterValue: FilterValue): void {
     if (this.dataSource && filterValue) {
       this.dataSource.filter =
         filterValue[FilterNames.fromDate] ||
@@ -110,11 +107,11 @@ export class JournalEntriesGridComponent {
     }
   }
 
-  deleteEntry(journalEntry) {
+  deleteEntry(journalEntry: JournalEntry): void {
     this.deleteJournalEntry.emit(journalEntry.id);
   }
 
-  editEntry(journalEntry) {
+  editEntry(journalEntry: JournalEntry): void {
     this.editJournalEntry.emit(journalEntry);
   }
 }

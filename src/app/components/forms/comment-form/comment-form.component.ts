@@ -15,18 +15,18 @@ export class CommentFormComponent {
   @Output() commentSubmit = new EventEmitter();
 
   @HostListener('keydown', ['$event'])
-  onKeyDown(e: KeyboardEvent) {
+  onKeyDown(e: KeyboardEvent): void {
     // handling send by Ctr+Enter and Cmd+Enter
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
       this.send();
     }
   }
 
-  reset() {
+  reset(): void {
     this.note = '';
   }
 
-  send() {
+  send(): void {
     if (this.note) {
       this.commentSubmit.emit(this.note);
     }

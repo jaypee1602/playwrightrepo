@@ -82,6 +82,6 @@ const unifiedProcessViewReducer = createReducer(
   })),
 );
 
-export function reducer(state: UnifiedProcessViewState, action: Action) {
+export function reducer(state: UnifiedProcessViewState, action: Action): UnifiedProcessViewState {
   return unifiedProcessViewReducer(state, action);
 }

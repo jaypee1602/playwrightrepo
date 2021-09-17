@@ -75,13 +75,13 @@ export class CommentDialogComponent {
     }
   }
 
-  onSave = (note) => {
+  onSave = (note: string): void => {
     this.isSending = true;
     this.saveClick.emit(note);
   };
 
   @Debounce(200)
-  scrollIntoView() {
+  scrollIntoView(): void {
     if (this.comments.length && this.innerContainer.nativeElement && !this.preventScroll) {
       const lastLi = this.innerContainer.nativeElement.querySelector('li:last-child');
       lastLi.scrollIntoView({ behavior: 'smooth' });

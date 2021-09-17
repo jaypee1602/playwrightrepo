@@ -31,7 +31,7 @@ export class UpsertCostCenterComponent {
     }
   }
 
-  @Output() upsertCostCenter = new EventEmitter<CostCenter>();
+  @Output() upsertCostCenter = new EventEmitter<void>();
 
   @Output() resetForm = new EventEmitter();
 
@@ -44,25 +44,25 @@ export class UpsertCostCenterComponent {
     this.checkIfNameExistOnTyping();
   }
 
-  onUpsertCostCenter() {
+  onUpsertCostCenter(): void {
     const costCenter = this.getCostCenter();
     this.upsertCostCenter.emit(costCenter);
     this.onResetForm();
   }
 
-  getCostCenter() {
+  getCostCenter(): void {
     const costCenter = { ...this.formGroup.value };
     costCenter.isCostCenter1 = this.isCostCenter1;
     return costCenter;
   }
 
-  onResetForm() {
+  onResetForm(): void {
     this.formGroup.reset();
     this.resetForm.emit();
     this.isCostCenter1 = true;
   }
 
-  checkIfNameExistOnTyping() {
+  checkIfNameExistOnTyping(): void {
     const nameControl = this.formGroup.get('name');
     const idControl = this.formGroup.get('id');
     combineLatest([
