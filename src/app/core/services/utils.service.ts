@@ -1,4 +1,3 @@
-// eslint-disable @typescript-eslint/explicit-module-boundary-types
 import { Validators, AbstractControl } from '@angular/forms';
 import { TranslateService } from '@ngx-translate/core';
 import { from, Observable } from 'rxjs';

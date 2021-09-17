@@ -38,8 +38,7 @@ export class PreRegistrationFormComponent
     }
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-  get costCenters1() {
+  get costCenters1(): CostCenter[] {
     return this._costCenters1;
   }
 
@@ -50,8 +49,7 @@ export class PreRegistrationFormComponent
     }
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-  get costCenters2() {
+  get costCenters2(): CostCenter[] {
     return this._costCenters2;
   }
 

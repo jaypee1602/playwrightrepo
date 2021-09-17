@@ -1,12 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
-import { PartnerType, InformationUnit, InfoUnitStatus } from '@app/core/models';
+import { PartnerType, InformationUnit, InfoUnitStatus, Category } from '@app/core/models';
 import { Subject } from 'rxjs';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { UtilsService } from '@app/core/services';
 import { FormControl, FormGroup } from '@angular/forms';
 import { FilterSelectNames, FilterNames, routesList } from '@app/constants';
+import { FilterItemType, FilterType } from '@app/core/models/tableFilters.model';
 
 @Component({
   selector: 'do-documents-grid',
@@ -101,13 +102,12 @@ export class DocumentsGridComponent implements OnInit {
     this.dataSource.filter = this.filterValues;
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-  handleFilter(filters, filterName: string): void {
+  handleFilter(filters: FilterType, filterName: string): void {
     let filterValue = [...filters];
     if (filterName === FilterNames.category) {
-      filterValue = filterValue.map((item) => ({ ...item, id: item.name }));
+      filterValue = filterValue.map((item: Category) => ({ ...item, id: item.name }));
     }
-    this.filterValues[filterName] = filterValue.map((item) => item.id);
+    this.filterValues[filterName] = filterValue.map((item: FilterItemType) => item.id);
     this.dataSource.filter = this.filterValues;
     if (filterValue && !filterValue.length) {
       const isLength = Object.values(this.filterValues).some((item) => item && !!item.length);

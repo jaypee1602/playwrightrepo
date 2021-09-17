@@ -30,6 +30,7 @@ import {
   BankAccount,
   RefObject,
   Categories,
+  Category,
 } from '@app/core/models';
 import hash from 'hash-it';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
@@ -696,7 +697,7 @@ export class InfoUnitFormComponent implements OnInit {
     }
   }
 
-  setPartnerPanelState(category: string): void {
+  setPartnerPanelState(category: string | null): void {
     // setTimeout is used, because the validation of reactive forms occurs synchronously
     setTimeout(() => {
       this.isPartnerDisabled = !category;
@@ -720,9 +721,8 @@ export class InfoUnitFormComponent implements OnInit {
     this.checkDetailsPanelState();
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-  onChangeCategory(category): void {
-    this.setPartnerPanelState(category);
+  onChangeCategory(category: Category): void {
+    this.setPartnerPanelState(category?.name);
     if (
       this.infoUnitService.isCategoryTypeChanged(this.selectedCategoryName, category ? category.name : null)
     ) {

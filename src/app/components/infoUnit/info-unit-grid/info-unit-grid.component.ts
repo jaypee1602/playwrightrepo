@@ -4,7 +4,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Subject } from 'rxjs';
 import { MatSort } from '@angular/material/sort';
 import { UtilsService } from '@app/core/services';
-import { InformationUnit, PartnerType, InfoUnitStatus } from '@app/core/models';
+import { InformationUnit, PartnerType, InfoUnitStatus, RefObject, Category } from '@app/core/models';
 import {
   TaskStatus,
   FilterSelectNames,
@@ -15,6 +15,7 @@ import {
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { FilterItemType, FilterType } from '@app/core/models/tableFilters.model';
 
 interface FilterValue {
   [FilterNames.category]?: string[];
@@ -113,8 +114,7 @@ export class InfoUnitGridComponent {
     }
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-  @Input() set filter(filter) {
+  @Input() set filter(filter: { value: RefObject[]; name: FilterNames }) {
     if (filter) {
       this.handleFilter(filter.value, filter.name);
     } else if (this.dataSource) {
@@ -335,13 +335,12 @@ export class InfoUnitGridComponent {
     this.selectInfoUnits.emit(infoUnits);
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-  handleFilter(filters, filterName: FilterNames): void {
+  handleFilter(filters: FilterType, filterName: FilterNames): void {
     let filterValue = [...filters];
     if (filterName === FilterNames.category) {
-      filterValue = filterValue.map((item) => ({ ...item, id: item.name }));
+      filterValue = filterValue.map((item: Category) => ({ ...item, id: item.name }));
     }
-    this.filterValues[filterName] = filterValue.map((item) => item.id);
+    this.filterValues[filterName] = filterValue.map((item: FilterItemType) => item.id);
     this.dataSource.filter = this.filterValues;
     if (filterValue && !filterValue.length) {
       const isLength = Object.values(this.filterValues).some((item) => item && !!item.length);

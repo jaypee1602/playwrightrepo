@@ -37,7 +37,7 @@ export class PayInfoUnitComponent implements OnInit {
 
   isLoadingPayments$: Observable<boolean>;
 
-  filterValue: { value: RefObject[]; name: string };
+  filterValue: { value: RefObject[]; name: FilterNames };
 
   selectedRefObject: RefObject;
 
