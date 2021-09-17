@@ -56,7 +56,7 @@ export class JournalEntryPositionsListComponent {
     this.positionsChanged.emit(this.positionsList);
   }
 
-  handleAccountSelect(position: Position, account: Account) {
+  handleAccountSelect(position: Position, account: Account): void {
     if (account) {
       const { id } = account;
 
@@ -73,7 +73,7 @@ export class JournalEntryPositionsListComponent {
     }
   }
 
-  handleAmountChange(position: Position, amount: number) {
+  handleAmountChange(position: Position, amount: number): void {
     const positionIndex = this.positionsList.findIndex((p) => p.id === position.id);
     this.positionsList[positionIndex] = {
       ...this.positionsList[positionIndex],

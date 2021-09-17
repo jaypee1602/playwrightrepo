@@ -60,7 +60,7 @@ export class JournalEntriesExportContainersGridComponent {
 
   constructor(private journalEntryExportService: JournalEntryExportService) {}
 
-  startDownload(container: JournalEntryExportContainerAugmented) {
+  startDownload(container: JournalEntryExportContainerAugmented): void {
     this.download.emit(container as JournalEntryExportContainer);
   }
 

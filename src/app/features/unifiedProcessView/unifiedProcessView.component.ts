@@ -40,6 +40,11 @@ import {
 } from './unifiedProcessView.selectors';
 import * as actions from './unifiedProcessView.actions';
 
+interface CustomEvent {
+  returnValue: string;
+  preventDefault: () => void;
+}
+
 @UntilDestroy()
 @Component({
   selector: 'do-upv',
@@ -170,7 +175,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
 
   @HostListener('window:beforeunload', ['$event'])
   @HostListener('window:pagehide', ['$event'])
-  handleUnload($event) {
+  handleUnload($event: CustomEvent): CustomEvent {
     if (this.infoUnitWasChanged) {
       $event.preventDefault();
       // for legacy browsers that supports customized message
@@ -195,7 +200,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
       });
   }
 
-  async handleInitAccounts() {
+  async handleInitAccounts(): Promise<void> {
     const { refObjectId } = this.selectedInfoUnit;
     if (refObjectId) {
       if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length) {
@@ -223,7 +228,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     return true;
   }
 
-  selectInfoUnit(informationUnit: InformationUnit) {
+  selectInfoUnit(informationUnit: InformationUnit): void {
     if (this.infoUnitWasChanged) {
       this.confirmDialogService
         .open('views.dialogues.confirmUnsavedInfoUnitChange')
@@ -244,12 +249,12 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     }
   }
 
-  selectMultipleInfoUnits(informationUnit: InformationUnit) {
+  selectMultipleInfoUnits(informationUnit: InformationUnit): void {
     const { id } = informationUnit;
     this.store.dispatch(actions.selectMultipleInformationUnits({ id }));
   }
 
-  handleInfoUnitWasShared() {
+  handleInfoUnitWasShared(): void {
     if (!this.showGrid) {
       this.togglePreviewMode();
     }
@@ -261,19 +266,19 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     }
   }
 
-  togglePreviewMode() {
+  togglePreviewMode(): void {
     this.showGrid = !this.showGrid;
   }
 
-  selectNextInfoUnit() {
+  selectNextInfoUnit(): void {
     this.store.dispatch(actions.selectNextInformationUnit({ order: 1 }));
   }
 
-  selectPrevInfoUnit() {
+  selectPrevInfoUnit(): void {
     this.store.dispatch(actions.selectNextInformationUnit({ order: -1 }));
   }
 
-  deleteInfoUnits(infoUnits) {
+  deleteInfoUnits(infoUnits: InformationUnit[]): void {
     this.confirmDialogService
       // TODO: refactor to use the fully qualified set of NgRx actions and notification at app.effects
       .afterConfirm('views.dialogues.deleteInfoUnits', () => this.infoUnitService.deleteInfoUnits(infoUnits))
@@ -289,7 +294,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
       });
   }
 
-  saveInfoUnit() {
+  saveInfoUnit(): void {
     if (this.selectedMultipleInfoUnits.length > 1) {
       this.confirmDialogService
         .open('views.dialogues.confirmMultipleInfoUnitsChange')
@@ -313,11 +318,11 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     }
   }
 
-  handleInfoUnitChangedState(isChanged) {
+  handleInfoUnitChangedState(isChanged: boolean): void {
     this.infoUnitWasChanged = isChanged;
   }
 
-  onSelectRefObject(refObjectId) {
+  onSelectRefObject(refObjectId: number): void {
     if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length) {
       const selectedRefObjectNodeType =
         this.selectedInfoUnit && this.refObjectService.getRefObjectType(this.selectedInfoUnit.refObjectId);
@@ -329,7 +334,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     this.getCostCenters(refObjectId, false);
   }
 
-  getCostCenters(refObjectId, isLoading?) {
+  getCostCenters(refObjectId: number, isLoading?: boolean): void {
     if (refObjectId) {
       this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId, isLoading }));
       this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
@@ -349,15 +354,15 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     }
   }
 
-  getComments(selectedInfoUnit) {
+  getComments(selectedInfoUnit: InformationUnit): void {
     this.store.dispatch(actions.infoUnitCommentsLoad({ infoUnitId: selectedInfoUnit.id }));
   }
 
-  private deselectInfoUnit() {
+  private deselectInfoUnit(): void {
     this.store.dispatch(actions.selectInformationUnit({ id: null }));
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.deselectInfoUnit();
   }
 }

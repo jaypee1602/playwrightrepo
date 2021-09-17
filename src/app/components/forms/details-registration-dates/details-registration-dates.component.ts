@@ -67,26 +67,27 @@ export class DetailsRegistrationDatesComponent
 
   @Output() changes = new EventEmitter<{ invoiceNumber: string; accounting: JournalEntryAccounting }>();
 
-  changeDocumentDate(value) {
+  changeDocumentDate(value: Date): void {
     if (!this.minDate && value && !(this.maxDate && this.maxDate < value)) {
       this.minDate = value;
       this.formAccounting.controls.serviceDateStart.patchValue(value);
     }
   }
 
-  changeDueDate(value) {
+  changeDueDate(value: Date): void {
     if (!this.formAccounting.value.documentDate) {
       this.formAccounting.controls.documentDate.patchValue(value);
       this.changeDocumentDate(value);
     }
   }
 
-  changeTerminationDate() {
+  changeTerminationDate(): void {
     this.resubmissionDate = null;
     this.formContract.controls.resubmissionDate.patchValue(null);
   }
 
-  setMaxResubmissionDate(date) {
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  setMaxResubmissionDate(date): Date {
     if (date) {
       // max resubmissionDate = latestTerminationDate - 14 days
       const formatDate = typeof date === 'string' ? date : date.format('YYYY-MM-DD');
@@ -106,7 +107,7 @@ export class DetailsRegistrationDatesComponent
     super(formService);
   }
 
-  handleCategoryType() {
+  handleCategoryType(): void {
     const dueDate = this.formAccounting.get('dueDate');
     const year = this.formAccounting.controls.preliminaryVatReturnDate.get('year');
     const month = this.formAccounting.controls.preliminaryVatReturnDate.get('month');
@@ -141,29 +142,29 @@ export class DetailsRegistrationDatesComponent
     month.updateValueAndValidity();
   }
 
-  get formAccounting() {
+  get formAccounting(): FormGroup {
     return this.formGroup.get('accounting') as FormGroup;
   }
 
-  get formContract() {
+  get formContract(): FormGroup {
     return this.formGroup.get('contract') as FormGroup;
   }
 
-  protected afterChanges(value) {
+  protected afterChanges(value: { invoiceNumber: string; accounting: JournalEntryAccounting }): void {
     this.changes.emit({ ...value, accounting: value.accounting as JournalEntryAccounting });
   }
 
   // abstract methods of the base class //
-  createInitialForm() {
+  createInitialForm(): FormGroup {
     return this.formService.getBlankDetailsAccounting();
   }
 
-  setInitialValue(iu) {
+  setInitialValue(iu: InformationUnit): void {
     super.setInitialValue(iu);
     this.formAccounting.patchValue({ currency: 'EUR' });
   }
 
-  setFormValue(iu: InformationUnit) {
+  setFormValue(iu: InformationUnit): void {
     const preliminaryVatReturnDate = this.formService.setPreliminaryVatReturnDate(
       iu.accounting.preliminaryVatReturnDate,
     );
@@ -174,21 +175,21 @@ export class DetailsRegistrationDatesComponent
   }
   // --------------------------------- //
 
-  disable() {
+  disable(): void {
     super.disable();
     if (this.formContract) {
       this.formContract.disable();
     }
   }
 
-  enable() {
+  enable(): void {
     super.enable();
     if (this.formContract) {
       this.formContract.enable();
     }
   }
 
-  ngOnDestroy() {
+  ngOnDestroy(): void {
     this.destroy();
   }
 }

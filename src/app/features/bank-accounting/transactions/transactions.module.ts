@@ -3,13 +3,31 @@ import { PaymentMethodSelectModule } from '@app/components/payment-method-select
 import { CashBookDetailsModule } from '@app/features/bank-accounting/cash-book-details/cash-book-details.module';
 import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { SharedModule } from '@app/shared/shared.module';
+import { TaxAccountsSelectModule } from '@app/components/tax-accounts-select/tax-accounts-select.module';
+import { NumberInputModule } from '@app/components/number-input/number-input.module';
+import { JournalEntriesGridModule } from '@app/features/accounting/journal-entries-grid/journalEntries-grid.component.module';
 import { TransactionsGridComponent } from './transactions-grid/transactions-grid.component';
 import { TransactionsComponent } from './transactions.component';
 import { TransactionsContainer } from './transactions.container';
+import { TransactionAssignDialogComponent } from './transaction-assign-dialog/transaction-assign-dialog.component';
 
 @NgModule({
-  declarations: [TransactionsContainer, TransactionsComponent, TransactionsGridComponent],
-  imports: [SharedModule, PaymentMethodSelectModule, CashBookDetailsModule, RefObjectSelectModule],
+  declarations: [
+    TransactionsContainer,
+    TransactionsComponent,
+    TransactionsGridComponent,
+    TransactionAssignDialogComponent,
+  ],
+  imports: [
+    SharedModule,
+    PaymentMethodSelectModule,
+    CashBookDetailsModule,
+    RefObjectSelectModule,
+    TaxAccountsSelectModule,
+    NumberInputModule,
+    JournalEntriesGridModule,
+  ],
+  entryComponents: [TransactionAssignDialogComponent],
   exports: [TransactionsComponent, TransactionsGridComponent],
 })
 export class TransactionsModule {}

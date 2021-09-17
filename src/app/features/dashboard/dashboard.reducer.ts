@@ -21,6 +21,6 @@ const dashboardReducer = createReducer(
   })),
 );
 
-export function reducer(state: DashboardState, action: Action) {
+export function reducer(state: DashboardState, action: Action): DashboardState {
   return dashboardReducer(state, action);
 }

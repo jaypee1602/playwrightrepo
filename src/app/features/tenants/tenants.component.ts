@@ -31,15 +31,15 @@ export class TenantsComponent {
     });
   }
 
-  onSelectTenant(tenant) {
+  onSelectTenant(tenant: string): void {
     this.selectedTenant = tenant;
   }
 
-  save() {
+  save(): void {
     this.tenantsService.setTenantAndNavigate(this.selectedTenant);
   }
 
-  logout() {
+  logout(): void {
     this.store.dispatch(logout());
   }
 }

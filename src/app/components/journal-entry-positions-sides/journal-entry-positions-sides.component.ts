@@ -44,7 +44,7 @@ export class JournalEntryPositionsSidesComponent {
 
   constructor(private utils: UtilsService) {}
 
-  handlePositionsChange(side: 'debit' | 'credit', positions: Position[]) {
+  handlePositionsChange(side: 'debit' | 'credit', positions: Position[]): void {
     const targetJournalEntry = { ...this.journalEntry };
     if (side === 'debit') {
       targetJournalEntry.debitPositions = this.sanitizePositions(positions);
@@ -74,7 +74,7 @@ export class JournalEntryPositionsSidesComponent {
     return positions.every((position) => !!position.bookingAccountId);
   }
 
-  handlePositionsAdd(side: 'debit' | 'credit') {
+  handlePositionsAdd(side: 'debit' | 'credit'): void {
     const targetJournalEntry = { ...this.currentJournalEntry };
     if (side === 'debit') {
       targetJournalEntry.debitPositions = [
@@ -90,7 +90,7 @@ export class JournalEntryPositionsSidesComponent {
     this.currentJournalEntry = targetJournalEntry;
   }
 
-  calculateSideDifference(journalEntry: JournalEntry) {
+  calculateSideDifference(journalEntry: JournalEntry): void {
     this.debitSideTotal = this.utils.toMoneyPrecision(
       journalEntry.debitPositions.reduce((acc, position) => acc + position.amount, 0),
     );
@@ -103,7 +103,7 @@ export class JournalEntryPositionsSidesComponent {
     this.creditSideDifference = this.utils.toMoneyPrecision(this.creditSideTotal - this.debitSideTotal);
   }
 
-  private resetDiff() {
+  private resetDiff(): void {
     this.debitSideDifference = null;
     this.creditSideDifference = null;
     this.sidesDifference = null;

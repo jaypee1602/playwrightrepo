@@ -89,6 +89,14 @@ import {
   MatchingsSelectors,
 } from './matchings';
 
+import {
+  TransactionAssignsActions,
+  TransactionAssignsReducer,
+  TransactionAssignsState,
+  TransactionAssignsEffects,
+  TransactionAssignsSelectors,
+} from './transactionAssigns';
+
 export interface EntityState {
   categories: CategoriesState;
   refObjects: RefObjectsState;
@@ -103,9 +111,10 @@ export interface EntityState {
   importMappings: ImportMappingsState;
   importContainers: ImportContainersState;
   matchings: MatchingsState;
+  transactionAssigns: TransactionAssignsState;
 }
 
-export function EntityReducer(state: EntityState, action: Action) {
+export function EntityReducer(state: EntityState, action: Action): EntityState {
   return combineReducers({
     categories: CategoriesReducer,
     refObjects: RefObjectsReducer,
@@ -120,6 +129,7 @@ export function EntityReducer(state: EntityState, action: Action) {
     importMappings: ImportMappingsReducer,
     importContainers: ImportContainersReducer,
     matchings: MatchingsReducer,
+    transactionAssigns: TransactionAssignsReducer,
   })(state, action);
 }
 
@@ -137,6 +147,7 @@ export const EntityEffects = [
   ImportMappingsEffects,
   ImportContainersEffects,
   MatchingsEffects,
+  TransactionAssignsEffects,
 ];
 
 export const EntityActions = {
@@ -153,6 +164,7 @@ export const EntityActions = {
   ImportMappingsActions,
   ImportContainersActions,
   MatchingsActions,
+  TransactionAssignsActions,
 };
 
 export const getEntityState = createFeatureSelector<EntityState>('entity');
@@ -396,3 +408,18 @@ export const matchingsState = createSelector(getEntityState, (state: EntityState
 
 export const getMatchingsAll = createSelector(matchingsState, MatchingsSelectors.selectAll);
 export const getMatchingsIsLoading = createSelector(matchingsState, (state) => state.isLoading);
+
+// --- TransactionAssigns ---
+export const transactionAssignsState = createSelector(
+  getEntityState,
+  (state: EntityState) => state.transactionAssigns,
+);
+
+export const getTransactionAssignsAll = createSelector(
+  transactionAssignsState,
+  TransactionAssignsSelectors.selectAll,
+);
+export const getTransactionAssignsIsLoading = createSelector(
+  transactionAssignsState,
+  (state) => state.isLoading,
+);

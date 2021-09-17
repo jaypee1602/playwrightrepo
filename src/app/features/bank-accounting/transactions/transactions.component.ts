@@ -20,6 +20,8 @@ import {
 } from '@app/core/models';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { MatDialog } from '@angular/material/dialog';
+import { TransactionAssignDialogComponent } from './transaction-assign-dialog/transaction-assign-dialog.component';
 
 @UntilDestroy()
 @Component({
@@ -62,7 +64,7 @@ export class TransactionsComponent {
 
   @Output() selectTransactions = new EventEmitter<TransactionAugmented[]>();
 
-  constructor(private store: Store<State>, private route: ActivatedRoute) {
+  constructor(private store: Store<State>, private route: ActivatedRoute, private dialogService: MatDialog) {
     this.store
       .select(getPaymentsAll)
       .pipe(untilDestroyed(this))
@@ -98,7 +100,7 @@ export class TransactionsComponent {
     this.isLoading$ = this.store.select(getTransactionsIsLoading);
   }
 
-  onSelectPaymentAccount(payment) {
+  onSelectPaymentAccount(payment: PaymentAccountObj): void {
     if (payment) {
       this.loadTransactions([payment.id]);
       if (this.refObject) {
@@ -111,7 +113,7 @@ export class TransactionsComponent {
     this.paymentId = payment?.id;
   }
 
-  onSelectRefObject(refObject) {
+  onSelectRefObject(refObject: RefObject): void {
     if (refObject) {
       this.loadTransactions(refObject?.bankAccountIds);
       if (this.paymentId) {
@@ -124,7 +126,7 @@ export class TransactionsComponent {
     this.refObject = refObject;
   }
 
-  onPaginate({ page, size }) {
+  onPaginate({ page, size }: { page: number; size: number }): void {
     this.pageIndex = page;
     this.pageSize = size;
     let bankAccountIds;
@@ -138,7 +140,7 @@ export class TransactionsComponent {
     this.loadTransactions(bankAccountIds);
   }
 
-  loadTransactions(bankAccountIds) {
+  loadTransactions(bankAccountIds: number[]): void {
     const page = this.pageIndex || 0;
     const size = this.pageSize || 20;
     this.store.dispatch(
@@ -148,5 +150,22 @@ export class TransactionsComponent {
         size,
       }),
     );
+  }
+
+  openAssignDialog(transactionId: number): void {
+    const dialogRef = this.dialogService.open(TransactionAssignDialogComponent, {
+      width: '600px',
+      panelClass: 'dialog-centered',
+      data: transactionId,
+    });
+    dialogRef.componentInstance.createAssigning
+      .pipe(untilDestroyed(this))
+      .subscribe((createTransactionAssign) => {
+        this.store.dispatch(
+          EntityActions.TransactionAssignsActions.CreateTransactionAssign({ createTransactionAssign }),
+        );
+        dialogRef.componentInstance.createAssigning.unsubscribe();
+        return dialogRef.close();
+      });
   }
 }

@@ -14,7 +14,7 @@ export class UpsertCashBookDialogComponent {
 
   @Output() upsertCashBook = new EventEmitter<CashBook>();
 
-  constructor(private fb: FormBuilder, @Optional() @Inject(MAT_DIALOG_DATA) public dialogData) {
+  constructor(private fb: FormBuilder, @Optional() @Inject(MAT_DIALOG_DATA) public dialogData: CashBook) {
     this.formGroup = this.fb.group({
       id: [null],
       name: [null, Validators.required],
@@ -28,7 +28,7 @@ export class UpsertCashBookDialogComponent {
     }
   }
 
-  onUpsertCashBook() {
+  onUpsertCashBook(): void {
     this.upsertCashBook.emit(this.formGroup.value);
   }
 }

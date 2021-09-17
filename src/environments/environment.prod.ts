@@ -4,12 +4,11 @@ const baseTLD = '${BACKEND_BASE_TLD}';
 const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 
 const getApiUrl = () => {
-  // eslint-disable-next-line
   if (baseUrl == 'FAKE_NOT_IN_USE') {
     const namespaceId = localStorage.getItem('tenant');
-    baseUrl = baseName + '-' + namespaceId + '.' + baseTLD; // eslint-disable-line
+    baseUrl = baseName + '-' + namespaceId + '.' + baseTLD;
   }
-  return env.API_URL || baseUrl + '/' + apiVersion; // eslint-disable-line
+  return env.API_URL || baseUrl + '/' + apiVersion;
 };
 
 export const environment = {
@@ -31,6 +30,7 @@ export const environment = {
       cashBooksApi: `${getApiUrl()}/cashBooks`,
       widgetsApi: `${getApiUrl()}/settings/dashboard/widgets`,
       paymentsApi: `${getApiUrl()}/payments`,
+      transactionAssignsApi: `${getApiUrl()}/transactionAssigns`,
     };
   },
   keycloak: {

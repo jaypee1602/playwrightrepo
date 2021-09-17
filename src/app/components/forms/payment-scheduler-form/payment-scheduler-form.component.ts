@@ -179,11 +179,11 @@ export class PaymentSchedulerFormComponent implements OnInit {
     this.patchStartDate();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.validate();
   }
 
-  validate() {
+  validate(): void {
     this.isValid = false;
 
     // checking that end conditions are met
@@ -227,7 +227,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
       : this.schedule[this.schedule.length - 1].bookingDate;
   }
 
-  handleExecutionDateChange(type: 'start' | 'second' | 'last') {
+  handleExecutionDateChange(type: 'start' | 'second' | 'last'): void {
     // no overlapping dates
     if (!this.schedule || (this.schedule && this.schedule.length > 1) || type === 'second') {
       return;
@@ -244,7 +244,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
     this.lastBookingDate = null;
   }
 
-  preCalculateSchedule() {
+  preCalculateSchedule(): void {
     if (!this.endDateMode && !this.occurrences) {
       this.schedule = null;
       this.resetScheduleDates();
@@ -282,7 +282,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
     }
   }
 
-  createSchedule() {
+  createSchedule(): void {
     this.aggregateScheduleDates();
 
     const ISOdatesArray = this.schedule.map((date) => ({
@@ -350,12 +350,12 @@ export class PaymentSchedulerFormComponent implements OnInit {
     return { id, journalEntries, executionDateTime };
   }
 
-  removeSchedule() {
+  removeSchedule(): void {
     this.scheduledPayments = [];
     this.paymentScheduled.emit([]);
   }
 
-  handleUpdateScheduleItem(item: PaymentSchedule) {
+  handleUpdateScheduleItem(item: PaymentSchedule): void {
     const index = this.scheduledPayments.findIndex(
       (scheduled) => scheduled.journalEntries[0].id === item.journalEntries[0].id,
     );
@@ -364,12 +364,12 @@ export class PaymentSchedulerFormComponent implements OnInit {
     this.paymentScheduled.emit(newArray);
   }
 
-  onTimeUnitChange(e) {
+  onTimeUnitChange(): void {
     this.preCalculateSchedule();
     this.validate();
   }
 
-  onDueDateDayChange(e) {
+  onDueDateDayChange(): void {
     this.preCalculateSchedule();
     this.validate();
   }
@@ -384,7 +384,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
     this.newPositionsFormGroup.patchValue(value);
   }
 
-  handleStartDateChange(e) {
+  handleStartDateChange(e: { value: Date }): void {
     this.minDate = e.value;
     this.patchStartDate();
     if (this.schedule.length === 1) {
@@ -392,11 +392,11 @@ export class PaymentSchedulerFormComponent implements OnInit {
     }
   }
 
-  onScheduledChange() {
+  onScheduledChange(): void {
     this.scheduledModeToggled.emit(!this.scheduled);
   }
 
-  handleScheduledPaymentDelete(scheduledPayment: PaymentSchedule) {
+  handleScheduledPaymentDelete(scheduledPayment: PaymentSchedule): void {
     this.paymentScheduled.emit(
       this.scheduledPayments
         .filter((payment) => payment.id !== scheduledPayment.id)

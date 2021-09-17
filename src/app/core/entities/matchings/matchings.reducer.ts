@@ -28,7 +28,7 @@ const reducer = createReducer(
   on(actions.DeleteMatchingSuccess, (state, { id }) => adapter.removeOne(id, { ...state })),
 );
 
-export function MatchingsReducer(state: MatchingsState, action: Action) {
+export function MatchingsReducer(state: MatchingsState, action: Action): MatchingsState {
   return reducer(state, action);
 }
 

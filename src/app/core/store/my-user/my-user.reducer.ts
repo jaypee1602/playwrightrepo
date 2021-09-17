@@ -55,6 +55,6 @@ const MyUserReducer = createReducer(
   on(UserActions.MyUserRightsLoadFail, (state) => ({ ...state, isUserRightsLoading: false })),
 );
 
-export function reducer(state: MyUserState | undefined, action: Action) {
+export function reducer(state: MyUserState | undefined, action: Action): MyUserState {
   return MyUserReducer(state, action);
 }

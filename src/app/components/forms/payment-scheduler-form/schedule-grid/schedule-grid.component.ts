@@ -9,6 +9,7 @@ import {
   CostCenter,
   JournalEntryStatus,
   JournalEntrySourceType,
+  InformationUnit,
 } from '@app/core/models';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import isEqual from 'lodash/isEqual';
@@ -152,17 +153,17 @@ export class ScheduleGridComponent {
 
   constructor(private utilsService: UtilsService) {}
 
-  handleEntryDateChange(schedule: PaymentScheduleAugmented, event) {
+  handleEntryDateChange(schedule: PaymentScheduleAugmented, event: { value: Date }): void {
     // eslint-disable-next-line no-param-reassign
     schedule.$newDate = this.utilsService.stringifyDate(event.value);
     this.detectChanges(schedule);
   }
 
-  deleteEntry(entry: PaymentSchedule) {
+  deleteEntry(entry: PaymentSchedule): void {
     this.deleteScheduleItem.emit(entry);
   }
 
-  save(schedule: PaymentScheduleAugmented) {
+  save(schedule: PaymentScheduleAugmented): void {
     const newSchedule = {
       executionDateTime: schedule.$newDate ? schedule.$newDate : schedule.executionDateTime,
       journalEntries: schedule.$newValue ? [schedule.$newValue] : schedule.journalEntries,
@@ -172,11 +173,11 @@ export class ScheduleGridComponent {
     schedule.$isChanged = false;
   }
 
-  initTable(data) {
+  initTable(data: PaymentScheduleAugmented[]): void {
     this.dataSource = new MatTableDataSource<PaymentScheduleAugmented>(data);
   }
 
-  cleanUpJournalEntry(entry: JournalEntry) {
+  cleanUpJournalEntry(entry: JournalEntry): InformationUnit {
     const cleanUpPosition = (position) => {
       const positionCopy = { ...position };
       delete positionCopy.id;
@@ -225,7 +226,7 @@ export class ScheduleGridComponent {
     };
   }
 
-  journalEntryChangeHandler(newEntry: JournalEntry, schedule: PaymentScheduleAugmented) {
+  journalEntryChangeHandler(newEntry: JournalEntry, schedule: PaymentScheduleAugmented): void {
     if (newEntry) {
       // eslint-disable-next-line no-param-reassign
       schedule.$newValue = this.utilsService.removeEmptyFieldsFromObject(newEntry) as JournalEntry;

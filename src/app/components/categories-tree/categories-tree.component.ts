@@ -62,7 +62,7 @@ export class CategoriesTreeComponent {
 
   @Output() displayedCategoriesListChange: EventEmitter<TotalsDescriptor[]> = new EventEmitter();
 
-  handleExpansion(e: NodeExpandedEvent | NodeCollapsedEvent, val) {
+  handleExpansion(e: NodeExpandedEvent | NodeCollapsedEvent, val: boolean): void {
     const { node } = e;
 
     if (!val) {

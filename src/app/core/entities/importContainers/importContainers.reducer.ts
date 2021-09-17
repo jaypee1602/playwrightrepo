@@ -62,7 +62,7 @@ const reducer = createReducer(
   ),
 );
 
-export function ImportContainersReducer(state: ImportContainersState, action: Action) {
+export function ImportContainersReducer(state: ImportContainersState, action: Action): ImportContainersState {
   return reducer(state, action);
 }
 

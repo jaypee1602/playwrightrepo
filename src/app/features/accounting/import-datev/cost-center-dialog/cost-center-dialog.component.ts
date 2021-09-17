@@ -22,11 +22,11 @@ export class CostCenterDialogComponent {
 
   constructor(@Optional() @Inject(MAT_DIALOG_DATA) public refObjectId: number, private store: Store<State>) {}
 
-  onSave() {
+  onSave(): void {
     this.createCostCenter.emit({ isCostCenter1: this.isCostCenter1, name: this.costCenterName });
   }
 
-  checkIfNameExistOnTyping() {
+  checkIfNameExistOnTyping(): void {
     this.store
       .select(getCostCenterNameExists, { name: this.costCenterName, id: null })
       .pipe(untilDestroyed(this))

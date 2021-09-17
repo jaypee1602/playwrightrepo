@@ -90,14 +90,14 @@ export class JournalEntryEditableComponent implements OnInit {
     this.entryFormGroup = this.formService.getBlankDetailsForm(JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS);
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     // to avoid onJournalEntryChange call on init
     setTimeout(() => {
       this.entryFormGroup.valueChanges.subscribe(this.onJournalEntryChange);
     }, 50);
   }
 
-  onJournalEntryChange = () => {
+  onJournalEntryChange = (): void => {
     const entry = this.extractFormData();
     if (entry) {
       this.journalEntryChange.emit(entry);

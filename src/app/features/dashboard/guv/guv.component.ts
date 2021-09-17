@@ -24,7 +24,7 @@ export class GuvComponent implements OnInit {
 
   constructor(private store: Store<State>, private utils: UtilsService) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.store
       .select(getGuvAccountTotals)
       .pipe(
@@ -44,7 +44,7 @@ export class GuvComponent implements OnInit {
       : this.currentGuvTotals;
   }
 
-  handleSelectRefObject(refObjectId) {
+  handleSelectRefObject(refObjectId: number): void {
     if (this.selectedRefObjectId !== refObjectId) {
       this.selectedRefObjectId = refObjectId;
       this.store.dispatch(

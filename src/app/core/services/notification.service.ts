@@ -1,10 +1,16 @@
 import { TranslateService } from '@ngx-translate/core';
 import { Injectable, NgZone } from '@angular/core';
-import { MatSnackBar, MatSnackBarRef, MatSnackBarConfig } from '@angular/material/snack-bar';
+import {
+  MatSnackBar,
+  MatSnackBarRef,
+  MatSnackBarConfig,
+  MatSnackBarDismiss,
+} from '@angular/material/snack-bar';
 
 import * as confetti from 'canvas-confetti';
 import { WidgetNotificationComponent } from '@app/shared/components/notifications/widget-notification/widget-notification.component';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -18,7 +24,7 @@ export class NotificationService {
     private translateService: TranslateService,
   ) {}
 
-  open(message, action = 'Success', panelClass = 'snackbar-success', duration = 3000) {
+  open(message: string, action = 'Success', panelClass = 'snackbar-success', duration = 3000): void {
     this.zone.run(() => {
       this.snackBar.open(this.translateService.instant(message), action, {
         duration,
@@ -27,7 +33,11 @@ export class NotificationService {
     });
   }
 
-  openWidgetNotification(action, panelClass = 'action-snackbar', duration = 25000) {
+  openWidgetNotification(
+    action: string,
+    panelClass = 'action-snackbar',
+    duration = 25000,
+  ): Observable<MatSnackBarDismiss> {
     const data = { duration, action };
     this.zone.run(() => {
       this.widgetSnackBarRef = this.snackBar.openFromComponent(WidgetNotificationComponent, {
@@ -38,7 +48,7 @@ export class NotificationService {
     return this.widgetSnackBarRef.afterDismissed();
   }
 
-  openRequestNotification() {
+  openRequestNotification(): MatSnackBarRef<MatSnackBarConfig> {
     const option: Partial<MatSnackBarConfig> = {
       horizontalPosition: 'right',
       verticalPosition: 'bottom',
@@ -46,7 +56,7 @@ export class NotificationService {
     return this.snackBar.openFromComponent(RequestNotificationComponent, option);
   }
 
-  celebrate(message, action = 'Success', panelClass = 'snackbar-success', duration = 3000) {
+  celebrate(message: string, action = 'Success', panelClass = 'snackbar-success', duration = 3000): void {
     this.open(this.translateService.instant(message), action, panelClass, duration);
     this.confeti();
   }
@@ -59,7 +69,7 @@ export class NotificationService {
       spread: 120,
       count: 3,
     },
-  ) {
+  ): void {
     const { x, y, particleCount, spread } = settings;
     let { count } = settings;
 

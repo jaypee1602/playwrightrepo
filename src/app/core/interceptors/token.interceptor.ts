@@ -31,7 +31,7 @@ export class TokenInterceptor implements HttpInterceptor {
     private authService: AuthService,
   ) {}
 
-  intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<HttpEventType>> {
+  intercept<T>(request: HttpRequest<T>, next: HttpHandler): Observable<HttpEvent<HttpEventType>> {
     // attach token to all requests but don't inject token into external requests or the token retrieval endpoint
     if (request.url.startsWith(environment.api().baseUrl)) {
       return this.handleApiRequest(request, next);
@@ -43,7 +43,7 @@ export class TokenInterceptor implements HttpInterceptor {
    * This method attaches the token to API endpoints except for
    * the "get token endpoint" itself.
    */
-  handleApiRequest(request, next) {
+  handleApiRequest<T>(request: HttpRequest<T>, next: HttpHandler): Observable<HttpEvent<HttpEventType>> {
     return this.store.pipe(
       map(() => this.authService.decodedAccessToken || this.storeService.retrieve()),
       first(),

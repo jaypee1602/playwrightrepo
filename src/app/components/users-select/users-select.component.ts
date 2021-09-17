@@ -38,9 +38,9 @@ export class UsersSelectComponent {
 
   @Output() selectUsers = new EventEmitter<User[] | User>();
 
-  onSelectUsers(userIds) {
+  onSelectUsers(userIds: number[] | number): void {
     let users: User[] | User;
-    if (this.multiple) {
+    if (this.multiple && Array.isArray(userIds)) {
       users = userIds.map((id) => this.users && this.users.find((item) => item.id === id));
     } else {
       users = this.users.find((item) => item.id === userIds);
