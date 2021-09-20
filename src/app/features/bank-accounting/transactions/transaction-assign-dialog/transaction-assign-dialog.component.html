@@ -33,7 +33,7 @@
     <div class="col-sm-6" *ngIf="!isIdOfReverseChargeTaxAccountGroup && formGroup.get('taxType').value">
       <do-number-input
         [decimal]="true"
-        label="{{'journalEntry.ust' | translate}}*"
+        label="{{'journalEntry.ust' | translate}}"
         class="full-width-field no-wrap"
         formControlName="taxValue">
       </do-number-input>
