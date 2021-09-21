@@ -11,6 +11,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
   isChanged="null"
   isDisabled="false"
   isValid="null"
+  minYear={[Function String]}
   subscription={[Function Subscription]}
   value$={[Function BehaviorSubject]}
   valueHash="null"
@@ -718,6 +719,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                       domaskdate=""
                       formcontrolname="serviceDateStart"
                       matinput=""
+                      min="1920-01-01T00:00:00+02:02"
                     />
                     <mat-datepicker />
                     <span
