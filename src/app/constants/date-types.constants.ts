@@ -9,3 +9,5 @@ export const DATE_TYPES = [
   { id: DateTypes.bookingDate, name: 'Booking date' },
   { id: DateTypes.documentDate, name: 'Document date' },
 ];
+
+export const MIN_YEAR = '1920';
