@@ -28,7 +28,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
         <div
           class="row"
         >
-          
+
           <div
             class="col-sm-5"
           >
@@ -41,8 +41,8 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                 <div
                   class="mat-form-field-flex"
                 >
-                  
-                  
+
+
                   <div
                     class="mat-form-field-infix"
                   >
@@ -56,25 +56,25 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                     <span
                       class="mat-form-field-label-wrapper"
                     >
-                      
+
                       <label
                         class="mat-form-field-label mat-empty mat-form-field-empty"
                       >
-                        
-                        
+
+
                         <mat-label
                           translate=""
                         >
                           journalEntry.invoiceNumber
                         </mat-label>
-                        
-                        
+
+
                       </label>
                     </span>
                   </div>
-                  
+
                 </div>
-                
+
                 <div
                   class="mat-form-field-underline"
                 >
@@ -85,13 +85,13 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                 <div
                   class="mat-form-field-subscript-wrapper"
                 >
-                  
-                  
+
+
                   <div
                     class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
                     style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                   >
-                    
+
                     <div
                       class="mat-form-field-hint-spacer"
                     />
@@ -100,7 +100,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
               </div>
             </mat-form-field>
           </div>
-          
+
           <div
             class="col-sm-7 ng-untouched ng-pristine ng-invalid"
             formgroupname="accounting"
@@ -120,8 +120,8 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                     <div
                       class="mat-form-field-flex"
                     >
-                      
-                      
+
+
                       <div
                         class="mat-form-field-infix"
                       >
@@ -144,13 +144,13 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                             <div
                               class="mat-select-value"
                             >
-                              
+
                               <span
                                 class="mat-select-placeholder mat-select-min-line"
                               >
-                                
+
                               </span>
-                              
+
                             </div>
                             <div
                               class="mat-select-arrow-wrapper"
@@ -160,17 +160,17 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                               />
                             </div>
                           </div>
-                          
+
                         </mat-select>
                         <span
                           class="mat-form-field-label-wrapper"
                         >
-                          
+
                           <label
                             class="mat-form-field-label mat-empty mat-form-field-empty"
                           >
-                            
-                            
+
+
                             <mat-label>
                               <span
                                 translate=""
@@ -179,14 +179,14 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                               </span>
                               *
                             </mat-label>
-                            
-                            
+
+
                           </label>
                         </span>
                       </div>
-                      
+
                     </div>
-                    
+
                     <div
                       class="mat-form-field-underline"
                     >
@@ -197,13 +197,13 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                     <div
                       class="mat-form-field-subscript-wrapper"
                     >
-                      
-                      
+
+
                       <div
                         class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
                         style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                       >
-                        
+
                         <div
                           class="mat-form-field-hint-spacer"
                         />
@@ -224,8 +224,8 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                     <div
                       class="mat-form-field-flex"
                     >
-                      
-                      
+
+
                       <div
                         class="mat-form-field-infix"
                       >
@@ -244,21 +244,21 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                         <span
                           class="mat-form-field-label-wrapper"
                         >
-                          
+
                           <label
                             class="mat-form-field-label mat-empty mat-form-field-empty"
                           >
-                            
-                            
+
+
                             <mat-label>
-                               journalEntry.documentDate* 
+                               journalEntry.documentDate*
                             </mat-label>
-                            
-                            
+
+
                           </label>
                         </span>
                       </div>
-                      
+
                       <div
                         class="mat-form-field-suffix"
                       >
@@ -278,7 +278,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                             <span
                               class="mat-button-wrapper"
                             >
-                              
+
                               <svg
                                 class="mat-datepicker-toggle-default-icon"
                                 fill="currentColor"
@@ -303,7 +303,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                         </mat-datepicker-toggle>
                       </div>
                     </div>
-                    
+
                     <div
                       class="mat-form-field-underline"
                     >
@@ -314,13 +314,13 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                     <div
                       class="mat-form-field-subscript-wrapper"
                     >
-                      
-                      
+
+
                       <div
                         class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
                         style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                       >
-                        
+
                         <div
                           class="mat-form-field-hint-spacer"
                         />
@@ -332,7 +332,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
             </div>
           </div>
         </div>
-        
+
       </div>
       <div
         class="col-sm-6"
@@ -353,8 +353,8 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                 <div
                   class="mat-form-field-flex"
                 >
-                  
-                  
+
+
                   <div
                     class="mat-form-field-infix"
                   >
@@ -373,28 +373,28 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                     <span
                       class="mat-form-field-label-wrapper"
                     >
-                      
+
                       <label
                         class="mat-form-field-label mat-empty mat-form-field-empty"
                       >
-                        
-                        
+
+
                         <mat-label>
                           <span
                             translate=""
                           >
                             journalEntry.dueDate
                           </span>
-                          
-                          
+
+
                           *
                         </mat-label>
-                        
-                        
+
+
                       </label>
                     </span>
                   </div>
-                  
+
                   <div
                     class="mat-form-field-suffix"
                   >
@@ -414,7 +414,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                         <span
                           class="mat-button-wrapper"
                         >
-                          
+
                           <svg
                             class="mat-datepicker-toggle-default-icon"
                             fill="currentColor"
@@ -439,7 +439,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                     </mat-datepicker-toggle>
                   </div>
                 </div>
-                
+
                 <div
                   class="mat-form-field-underline"
                 >
@@ -450,13 +450,13 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                 <div
                   class="mat-form-field-subscript-wrapper"
                 >
-                  
-                  
+
+
                   <div
                     class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
                     style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                   >
-                    
+
                     <div
                       class="mat-form-field-hint-spacer"
                     />
@@ -471,7 +471,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
             <do-month-select
               class="ng-untouched ng-pristine ng-invalid"
             >
-              
+
               <div
                 class="row ng-untouched ng-pristine ng-invalid"
               >
@@ -488,8 +488,8 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                       <div
                         class="mat-form-field-flex"
                       >
-                        
-                        
+
+
                         <div
                           class="mat-form-field-infix"
                         >
@@ -512,13 +512,13 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                               <div
                                 class="mat-select-value"
                               >
-                                
+
                                 <span
                                   class="mat-select-placeholder mat-select-min-line"
                                 >
-                                  
+
                                 </span>
-                                
+
                               </div>
                               <div
                                 class="mat-select-arrow-wrapper"
@@ -528,28 +528,28 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                                 />
                               </div>
                             </div>
-                            
+
                           </mat-select>
                           <span
                             class="mat-form-field-label-wrapper"
                           >
-                            
+
                             <label
                               class="mat-form-field-label"
                             >
-                              
-                              
+
+
                               <mat-label>
                                 UStVA*
                               </mat-label>
-                              
-                              
+
+
                             </label>
                           </span>
                         </div>
-                        
+
                       </div>
-                      
+
                       <div
                         class="mat-form-field-underline"
                       >
@@ -560,13 +560,13 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                       <div
                         class="mat-form-field-subscript-wrapper"
                       >
-                        
-                        
+
+
                         <div
                           class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
                           style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                         >
-                          
+
                           <div
                             class="mat-form-field-hint-spacer"
                           />
@@ -588,8 +588,8 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                       <div
                         class="mat-form-field-flex"
                       >
-                        
-                        
+
+
                         <div
                           class="mat-form-field-infix"
                         >
@@ -612,13 +612,13 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                               <div
                                 class="mat-select-value"
                               >
-                                
+
                                 <span
                                   class="mat-select-placeholder mat-select-min-line"
                                 >
-                                  
+
                                 </span>
-                                
+
                               </div>
                               <div
                                 class="mat-select-arrow-wrapper"
@@ -628,28 +628,28 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                                 />
                               </div>
                             </div>
-                            
+
                           </mat-select>
                           <span
                             class="mat-form-field-label-wrapper"
                           >
-                            
+
                             <label
                               class="mat-form-field-label"
                             >
-                              
-                              
+
+
                               <mat-label>
                                 journalEntry.vatPeriod
                               </mat-label>
-                              
-                              
+
+
                             </label>
                           </span>
                         </div>
-                        
+
                       </div>
-                      
+
                       <div
                         class="mat-form-field-underline"
                       >
@@ -660,13 +660,13 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                       <div
                         class="mat-form-field-subscript-wrapper"
                       >
-                        
-                        
+
+
                         <div
                           class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
                           style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                         >
-                          
+
                           <div
                             class="mat-form-field-hint-spacer"
                           />
@@ -689,7 +689,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
             <span
               class="fake-label"
             >
-               journalEntry.serviceDates 
+               journalEntry.serviceDates
             </span>
           </div>
           <div
@@ -704,8 +704,8 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                 <div
                   class="mat-form-field-flex"
                 >
-                  
-                  
+
+
                   <div
                     class="mat-form-field-infix"
                   >
@@ -719,33 +719,33 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                       domaskdate=""
                       formcontrolname="serviceDateStart"
                       matinput=""
-                      max="2039-01-01T00:00:00+02:00"
-                      min="1920-01-01T00:00:00+02:02"
+                      max="2039-01-01T00:00:00+00:00"
+                      min="1920-01-01T00:00:00+00:00"
                     />
                     <mat-datepicker />
                     <span
                       class="mat-form-field-label-wrapper"
                     >
-                      
+
                       <label
                         class="mat-form-field-label mat-empty mat-form-field-empty"
                       >
-                        
-                        
+
+
                         <mat-label>
                           <span
                             translate=""
                           >
                             journalEntry.serviceDateStart
                           </span>
-                          * 
+                          *
                         </mat-label>
-                        
-                        
+
+
                       </label>
                     </span>
                   </div>
-                  
+
                   <div
                     class="mat-form-field-suffix"
                   >
@@ -765,7 +765,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                         <span
                           class="mat-button-wrapper"
                         >
-                          
+
                           <svg
                             class="mat-datepicker-toggle-default-icon"
                             fill="currentColor"
@@ -790,7 +790,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                     </mat-datepicker-toggle>
                   </div>
                 </div>
-                
+
                 <div
                   class="mat-form-field-underline"
                 >
@@ -801,13 +801,13 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                 <div
                   class="mat-form-field-subscript-wrapper"
                 >
-                  
-                  
+
+
                   <div
                     class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
                     style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                   >
-                    
+
                     <div
                       class="mat-form-field-hint-spacer"
                     />
@@ -828,8 +828,8 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                 <div
                   class="mat-form-field-flex"
                 >
-                  
-                  
+
+
                   <div
                     class="mat-form-field-infix"
                   >
@@ -848,23 +848,23 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                     <span
                       class="mat-form-field-label-wrapper"
                     >
-                      
+
                       <label
                         class="mat-form-field-label mat-empty mat-form-field-empty"
                       >
-                        
-                        
+
+
                         <mat-label
                           translate=""
                         >
                           journalEntry.serviceDateEnd
                         </mat-label>
-                        
-                        
+
+
                       </label>
                     </span>
                   </div>
-                  
+
                   <div
                     class="mat-form-field-suffix"
                   >
@@ -884,7 +884,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                         <span
                           class="mat-button-wrapper"
                         >
-                          
+
                           <svg
                             class="mat-datepicker-toggle-default-icon"
                             fill="currentColor"
@@ -909,7 +909,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                     </mat-datepicker-toggle>
                   </div>
                 </div>
-                
+
                 <div
                   class="mat-form-field-underline"
                 >
@@ -920,13 +920,13 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
                 <div
                   class="mat-form-field-subscript-wrapper"
                 >
-                  
-                  
+
+
                   <div
                     class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
                     style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
                   >
-                    
+
                     <div
                       class="mat-form-field-hint-spacer"
                     />
@@ -936,7 +936,7 @@ exports[`DetailsRegistrationDatesComponent should match snapshot without params 
             </mat-form-field>
           </div>
         </div>
-        
+
       </div>
     </div>
     <mat-divider
