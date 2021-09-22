@@ -6,7 +6,6 @@ import { of } from 'rxjs';
 import { EntityActions, getBankAccountIds } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { MatchingsActions } from '@app/core/entities/matchings';
 import * as actions from './bank-accounting.actions';
 
 // TODO: remove when actual payments would be available
@@ -121,16 +120,23 @@ import * as actions from './bank-accounting.actions';
 
 @Injectable()
 export class BankAccountingEffects {
-  loadInfoUnitsAfterMatchingSuccess$ = createEffect(() =>
+  loadInfoUnitsAfterActions$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(MatchingsActions.CreateMatchingSuccess, MatchingsActions.DeleteMatchingSuccess),
+      ofType(
+        EntityActions.MatchingsActions.CreateMatchingSuccess,
+        EntityActions.MatchingsActions.DeleteMatchingSuccess,
+      ),
       map(() => EntityActions.InfoUnitsActions.loadInfoUnits()),
     ),
   );
 
-  loadTransactionsAfterMatchingSuccess$ = createEffect(() =>
+  loadTransactionsAfterActions$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(MatchingsActions.CreateMatchingSuccess, MatchingsActions.DeleteMatchingSuccess),
+      ofType(
+        EntityActions.MatchingsActions.CreateMatchingSuccess,
+        EntityActions.MatchingsActions.DeleteMatchingSuccess,
+        EntityActions.TransactionAssignsActions.CreateTransactionAssignSuccess,
+      ),
       withLatestFrom(this.store.select(getBankAccountIds)),
       map(([, bankAccountIds]) =>
         EntityActions.TransactionsActions.TransactionsLoad({ bankAccountIds, page: 0, size: 20 }),
