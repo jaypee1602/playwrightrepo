@@ -133,7 +133,8 @@
               doMaskDate
               [matDatepicker]="serviceDateStartPicker"
               (dateChange)="minDate = $event.value"
-              [max]="formAccounting.controls.serviceDateEnd.value"
+              [min]="yearRange?.min"
+              [max]="formAccounting.controls.serviceDateEnd.value || yearRange?.max"
               placeholder="tt.mm.yyyy"
               formControlName="serviceDateStart">
             <mat-datepicker-toggle matSuffix [for]="serviceDateStartPicker"></mat-datepicker-toggle>
