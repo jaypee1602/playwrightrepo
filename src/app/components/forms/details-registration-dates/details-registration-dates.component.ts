@@ -3,7 +3,7 @@ import { Component, EventEmitter, Input, Output, OnDestroy } from '@angular/core
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
-import { DATE_FORMATS, MIN_YEAR } from '@app/constants';
+import { DATE_FORMATS, YEAR_RANGE } from '@app/constants';
 import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detection-base.abstract';
 import { JournalEntryAccounting, InformationUnit } from '@app/core/models';
 
@@ -30,7 +30,7 @@ export class DetailsRegistrationDatesComponent
 
   resubmissionDate: Date;
 
-  minYear: string = MIN_YEAR;
+  yearRange = YEAR_RANGE;
 
   currencyList = [{ id: 1, name: 'EUR' }];
 
