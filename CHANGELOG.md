@@ -8,8 +8,6 @@
 - feat: display infoUnits and transactions in the 'details' column
 - feat: added transaction assigns
 - feat: improved naming of amounts in journal entry lists
-- feat: added changes according backend changes, generate models
-- feat: fetch transactions after successful transactions assign
 - fix: sometimes the payment account is not shown 
 - fix: contract runtime year is of invalid range
 - fix: can't save infoUnit after refObject type change
@@ -23,7 +21,7 @@
 - fix: UPV Payment account is not displayed
 - fix: can't update information units
 - refactor: refObject selection and fixed types
-- refactor: strict mode
+- refactor: added “noImplicitAny” rule to the ESLint
 
 ## v0.11.0
 - feat: upgrade package.json dependencies to the latest versions
