@@ -1,6 +1,6 @@
 import hash from 'hash-it';
 import { Injectable } from '@angular/core';
-import { FormBuilder, Validators, FormArray, FormGroup, FormControl } from '@angular/forms';
+import { FormBuilder, Validators, FormArray, FormGroup, FormControl, AbstractControl } from '@angular/forms';
 import { UtilsService } from '@app/core/services/utils.service';
 import {
   JournalEntry,
@@ -9,10 +9,12 @@ import {
   JournalEntryStatus,
   LineItem,
   LineItemList,
+  Partner,
 } from '@app/core/models';
 import { TaxAccountsNumbers, PHONE_NUMBER_PATTERN } from '@app/constants';
 import { AccountService } from './accounts.service';
 import { RefObjectService } from './ref-object.service';
+import { Month } from '../models/openapi';
 
 @Injectable({
   providedIn: 'root',
@@ -25,7 +27,7 @@ export class FormService {
     private refObjectService: RefObjectService,
   ) {}
 
-  getPaymentPosition(sourceType: JournalEntrySourceType) {
+  getPaymentPosition(sourceType: JournalEntrySourceType): FormGroup {
     return this.fb.group(this.getPaymentPositionData(sourceType));
   }
 
@@ -69,7 +71,7 @@ export class FormService {
     };
   }
 
-  getBlankDetailsForm(sourceType: JournalEntrySourceType, flatMode = false) {
+  getBlankDetailsForm(sourceType: JournalEntrySourceType, flatMode = false): FormGroup {
     const isManualBooking = sourceType === JournalEntrySourceType.MANUAL_BOOKING;
     const accounting = this.fb.group({
       documentDate: [null, isManualBooking ? Validators.required : null],
@@ -125,7 +127,7 @@ export class FormService {
     return datesList.reduce((a, b) => (a > b ? a : b));
   }
 
-  getPrePopulatedDetailsForm(lineItems: LineItem[]) {
+  getPrePopulatedDetailsForm(lineItems: LineItem[]): FormGroup {
     const flattedArray: LineItemList[] = lineItems.reduce(
       (acc, { lineItemList }) => [...acc, ...lineItemList],
       [],
@@ -139,7 +141,7 @@ export class FormService {
     return form;
   }
 
-  getBlankDetailsAccounting() {
+  getBlankDetailsAccounting(): FormGroup {
     return this.fb.group({
       invoiceNumber: [null],
       accounting: this.fb.group({
@@ -156,7 +158,7 @@ export class FormService {
     });
   }
 
-  getBlankContract() {
+  getBlankContract(): FormGroup {
     return this.fb.group({
       latestTerminationDate: [null],
       resubmissionDate: [null],
@@ -164,7 +166,7 @@ export class FormService {
     });
   }
 
-  getBlankForm100() {
+  getBlankForm100(): FormGroup {
     return this.fb.group({
       id: [null],
       category: [null, Validators.required],
@@ -184,7 +186,7 @@ export class FormService {
     });
   }
 
-  getBlankPartnerForm() {
+  getBlankPartnerForm(): FormGroup {
     return this.fb.group({
       id: [null],
       company: [null, Validators.required],
@@ -205,7 +207,7 @@ export class FormService {
     });
   }
 
-  get bankConnectionFormItem() {
+  get bankConnectionFormItem(): FormGroup {
     return this.fb.group({
       iban: [null],
       aliasName: [null],
@@ -216,7 +218,7 @@ export class FormService {
     journalEntries: JournalEntry[],
     detailsFormGroup: FormGroup,
     sourceType: JournalEntrySourceType,
-  ) {
+  ): void {
     const linesFormArray = detailsFormGroup.get('positions') as FormArray;
 
     linesFormArray.controls = [];
@@ -235,11 +237,11 @@ export class FormService {
     });
   }
 
-  removeEmptyFieldsFromObject(target: Object) {
+  removeEmptyFieldsFromObject(target: unknown): unknown {
     return this.utils.removeEmptyFieldsFromObject(target);
   }
 
-  createValueHash(value): number {
+  createValueHash(value: unknown): number {
     let localVal = value;
     if (Array.isArray(value)) {
       localVal = value.map((val) => this.utils.removeEmptyFieldsFromObject(val));
@@ -250,7 +252,7 @@ export class FormService {
     return hash(localVal);
   }
 
-  createValueHashIgnoringNestedArrayOrder(value): number {
+  createValueHashIgnoringNestedArrayOrder(value: number[] | unknown): number {
     let localVal = value;
     if (Array.isArray(value)) {
       localVal = value.sort().map((val) => this.createValueHashIgnoringNestedArrayOrder(val));
@@ -265,11 +267,14 @@ export class FormService {
     return hash(localVal);
   }
 
-  getCurrentTaxQuoteByPreliminaryObject(refObjectId: number, preliminaryVatReturnDate: Object) {
+  getCurrentTaxQuoteByPreliminaryObject(
+    refObjectId: number,
+    preliminaryVatReturnDate: string,
+  ): number | null {
     return this.getCurrentTaxQuote(refObjectId, this.getPreliminaryVatReturnDate(preliminaryVatReturnDate));
   }
 
-  getCurrentTaxQuote(refObjectId: number, preliminaryVatReturnDate: string) {
+  getCurrentTaxQuote(refObjectId: number, preliminaryVatReturnDate: string): number | number {
     const taxQuotas = this.refObjectService.getRefObjectTaxDeductionQuotas(refObjectId);
     if (!taxQuotas) {
       return null;
@@ -278,7 +283,7 @@ export class FormService {
   }
 
   getAccountingData(
-    form,
+    form: { positions: string[]; accounting: { documentDate: null; currency: null } },
     sourceType: JournalEntrySourceType,
     refObjectId: number = null,
     partner = null,
@@ -420,7 +425,7 @@ export class FormService {
     return null;
   }
 
-  setJournalEntry(entry: JournalEntry) {
+  setJournalEntry(entry: JournalEntry): unknown {
     const {
       id,
       currency,
@@ -473,16 +478,19 @@ export class FormService {
     };
   }
 
-  setDefaultBookingFormValues(form) {
+  setDefaultBookingFormValues(form: AbstractControl): void {
     form.patchValue({ currency: 'EUR' });
     form.get('preliminaryVatReturnDate').patchValue(this.getCurrYearMonth());
   }
 
-  formatDate(date) {
+  formatDate(date: string): string {
     return this.utils.ensureDateIsInString(date);
   }
 
-  setPreliminaryVatReturnDate(date?) {
+  setPreliminaryVatReturnDate(date?: string | { year?: number; month?: Month }): {
+    year: string;
+    month: string | number;
+  } {
     if (typeof date === 'string') {
       const [year, month] = date.split('-');
       return {
@@ -493,15 +501,19 @@ export class FormService {
     return this.getCurrYearMonth();
   }
 
-  getPreliminaryVatReturnDate(preliminaryVatReturnDate) {
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  getPreliminaryVatReturnDate(preliminaryVatReturnDate): string {
+    if (!preliminaryVatReturnDate) {
+      return null;
+    }
     const { year, month } = preliminaryVatReturnDate;
-    if (preliminaryVatReturnDate && (!year || !month)) {
+    if (!year || !month) {
       return null;
     }
     return `${year}-${month}`;
   }
 
-  getCurrYearMonth() {
+  getCurrYearMonth(): { year: string; month: string } {
     const currentDate = new Date();
     return {
       year: currentDate.getFullYear().toString(),
@@ -509,13 +521,13 @@ export class FormService {
     };
   }
 
-  checkJournalEntryStatus(linesFormArray, item, i) {
+  checkJournalEntryStatus(linesFormArray: FormArray, item: JournalEntry, i: number): void {
     if (item.status === JournalEntryStatus.EXPORTED) {
       setTimeout(() => linesFormArray.at(i).disable(), 200);
     }
   }
 
-  setPartnerBankConnections(partner, partnerForm: FormGroup) {
+  setPartnerBankConnections(partner: Partner, partnerForm: FormGroup): void {
     const bankConnectionsForm = partnerForm.get('bankConnections') as FormArray;
     if (!(partner && partner.bankConnections?.length && bankConnectionsForm)) {
       return;
@@ -535,7 +547,7 @@ export class FormService {
     }
   }
 
-  getPartnerBankConnections(partnerForm: FormGroup) {
+  getPartnerBankConnections(partnerForm: FormGroup): Partner {
     const partner = partnerForm.value;
     const bankConnectionsForm = partnerForm.get('bankConnections') as FormArray;
     if (bankConnectionsForm) {
@@ -559,7 +571,7 @@ export class FormService {
     return partner;
   }
 
-  changeBookingTaxRate(taxBookingAccountId, bookingFormGroup) {
+  changeBookingTaxRate(taxBookingAccountId: number, bookingFormGroup: FormGroup): void {
     const account = this.accountService.getTaxAccountGroupById(taxBookingAccountId);
     const taxRateValue = account?.value;
     const netto = bookingFormGroup.get('netto').value;
@@ -569,12 +581,12 @@ export class FormService {
     }
   }
 
-  changeBookingNetto(netto: number, bookingFormGroup: FormGroup) {
+  changeBookingNetto(netto: number, bookingFormGroup: FormGroup): void {
     const taxBookingAccountId = bookingFormGroup.get('taxBookingAccountId').value;
     const account = this.accountService.getTaxAccountGroupById(taxBookingAccountId);
     const taxRateValue = account && account.value;
     let ust;
-    if (account && account.id !== 1400) {
+    if (account && account.id !== TaxAccountsNumbers.eigene) {
       ust = +(netto * taxRateValue).toFixed(2);
     } else {
       ust = bookingFormGroup.get('ust').value;
@@ -582,7 +594,7 @@ export class FormService {
     bookingFormGroup.get('ust').patchValue(ust);
   }
 
-  clearFormArray(formArray: FormArray) {
+  clearFormArray(formArray: FormArray): void {
     if (!formArray) {
       return;
     }
@@ -591,7 +603,7 @@ export class FormService {
     }
   }
 
-  validateAllFormFields(formGroup: FormGroup | FormArray) {
+  validateAllFormFields(formGroup: FormGroup | FormArray): void {
     Object.keys(formGroup.controls).forEach((field) => {
       const control = formGroup.get(field);
       if (control instanceof FormArray || control instanceof FormGroup) {
@@ -603,7 +615,7 @@ export class FormService {
     });
   }
 
-  resetAllEmptyFormFields(formGroup: FormGroup | FormArray) {
+  resetAllEmptyFormFields(formGroup: FormGroup | FormArray): void {
     Object.keys(formGroup.controls).forEach((field) => {
       const control = formGroup.get(field);
       if (control instanceof FormArray || control instanceof FormGroup) {

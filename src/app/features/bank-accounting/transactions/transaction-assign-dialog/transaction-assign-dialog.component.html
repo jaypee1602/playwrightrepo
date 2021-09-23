@@ -1,0 +1,55 @@
+<h1 mat-dialog-title>
+  <span translate>views.transactions.assignDialogTitle</span>
+</h1>
+<div mat-dialog-content class="text-left" [formGroup]="formGroup">
+  <div class="row">
+    <div class="col-sm-6">
+      <do-ref-object-select-container
+        [autoSelectLastUsed]="true"
+        [formGroup]="formGroup"
+        (selectRefObject)="onSelectRefObject($event?.id)">
+      </do-ref-object-select-container>
+    </div>
+    <div class="col-sm-6">
+      <do-accounts-select
+        label="{{'journalEntry.account' | translate}}*"
+        formControlName="bookingAccountId"
+        [formGroup]="formGroup"
+        [isLoading]="isLoading$ | async"
+        [accounts]="accounts">
+      </do-accounts-select>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-sm-6">
+      <do-tax-accounts-select
+        formControlName="taxType"
+        [label]="('journalEntry.vat' | translate) + '%'"
+        [refObjectType]="refObjectType"
+        [isApplicableForReverseCharge]="true"
+        (taxAccountChange)="changeTaxRate($event)">
+      </do-tax-accounts-select>
+    </div>
+    <div class="col-sm-6" *ngIf="!isIdOfReverseChargeTaxAccountGroup && formGroup.get('taxType').value">
+      <do-number-input
+        [decimal]="true"
+        label="{{'journalEntry.ust' | translate}}"
+        class="full-width-field no-wrap"
+        formControlName="taxValue">
+      </do-number-input>
+    </div>
+  </div>
+</div>
+<div mat-dialog-actions>
+  <button mat-raised-button mat-dialog-close>
+    <span translate>actions.cancel</span>
+  </button>
+  <button
+    class="save-btn"
+    mat-raised-button
+    color="primary"
+    [disabled]="!formGroup.valid"
+    (click)="onSave()">
+    <span translate>actions.save</span>
+  </button>
+</div>

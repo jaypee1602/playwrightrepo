@@ -21,7 +21,7 @@ export class InfoUnitForwardContainer {
     private notificationService: NotificationService,
   ) {}
 
-  openDialog() {
+  openDialog(): void {
     const dialogRef = this.dialog.open(ForwardDialogComponent, {
       width: '450px',
       panelClass: 'dialog-centered',

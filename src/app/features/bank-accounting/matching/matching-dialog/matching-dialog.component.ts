@@ -1,8 +1,8 @@
 import { Component, Output, EventEmitter } from '@angular/core';
-import { MatchingDifferenceAction } from '@app/constants';
+import { MATCHING_DIFFERENCE_I18N_NAME, MatchingDifferenceAction } from '@app/constants';
 
 @Component({
-  selector: 'do-forward-dialog',
+  selector: 'do-matching-dialog',
   templateUrl: './matching-dialog.component.html',
 })
 export class MatchingDialogComponent {
@@ -10,30 +10,19 @@ export class MatchingDialogComponent {
 
   selectedAction: string;
 
+  matchingDifferenceName = MATCHING_DIFFERENCE_I18N_NAME;
+
   differenceActions = [
-    {
-      id: MatchingDifferenceAction.INVOICE_CORRECTION,
-      label: 'Rechnungskorrektur',
-    },
-    {
-      id: MatchingDifferenceAction.PARTIAL_PAYMENT,
-      label: 'Teilzahlung',
-    },
-    {
-      id: MatchingDifferenceAction.SKONTO,
-      label: 'Skonto',
-    },
-    {
-      id: MatchingDifferenceAction.DEFECTIVE_PERFORMANCE,
-      label: 'Schlechtleistung',
-    },
+    { id: MatchingDifferenceAction.PARTIAL_PAYMENT },
+    { id: MatchingDifferenceAction.SKONTO },
+    { id: MatchingDifferenceAction.DEFECTIVE_PERFORMANCE },
   ];
 
-  selectAction(action) {
+  selectAction(action: MatchingDifferenceAction): void {
     this.selectedAction = action;
   }
 
-  onSave() {
+  onSave(): void {
     this.saveDifferenceAction.emit(this.selectedAction);
   }
 }

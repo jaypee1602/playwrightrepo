@@ -2,6 +2,8 @@ import { FormService } from '@app/core/services';
 import { TranslateService } from '@ngx-translate/core';
 import { Component, OnInit } from '@angular/core';
 import {
+  BankAccount,
+  CashBook,
   RefObject,
   User,
   UserPermissionsEnum,
@@ -237,7 +239,7 @@ export class UsersRightsComponent implements OnInit {
       });
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.store.dispatch(UsersActions.UsersLoad());
   }
 
@@ -252,7 +254,7 @@ export class UsersRightsComponent implements OnInit {
     this.selectedPermissionsType = 'general';
   }
 
-  onSave() {
+  onSave(): void {
     this.store.dispatch(
       UsersActions.BatchUsersRightsUpdate({
         rightsForUsers: this.originalUsersRights,
@@ -273,7 +275,7 @@ export class UsersRightsComponent implements OnInit {
     }[type];
   }
 
-  populateFormattedUserRights(usersRights: UserRights[]) {
+  populateFormattedUserRights(usersRights: UserRights[]): void {
     this.clearFormattedUsersRights();
     usersRights.forEach((userRight) => {
       this.populate(userRight, 'paymentAccountRights');
@@ -285,7 +287,7 @@ export class UsersRightsComponent implements OnInit {
     users: User[],
     permissionId: UserRefObjPermissionsEnum,
     type: keyof FormattedUsersRights,
-  ) {
+  ): void {
     if (type === 'refObjectRights' && this.selectedRefObjectId) {
       this.filterOriginalRefObjectRights(permissionId);
     } else if (type === 'paymentAccountRights' && this.selectedPaymentAccountId) {
@@ -336,7 +338,7 @@ export class UsersRightsComponent implements OnInit {
     this.detectChanges();
   }
 
-  onSelectRefObject(refObject: RefObject) {
+  onSelectRefObject(refObject: RefObject): void {
     this.showDropdowns = false;
     this.resetPermissionType();
     this.arePermissionsChanged = false;
@@ -354,7 +356,7 @@ export class UsersRightsComponent implements OnInit {
     }
   }
 
-  onSelectPaymentAccount(paymentAccount) {
+  onSelectPaymentAccount(paymentAccount: BankAccount | CashBook): void {
     this.arePermissionsChanged = false;
 
     if (paymentAccount && paymentAccount.id) {
@@ -455,7 +457,7 @@ export class UsersRightsComponent implements OnInit {
     this.arePermissionsChanged = this.userRightsHash !== this.getHash();
   }
 
-  compareChanges(prev: UserRights[], curr: UserRights[]) {
+  compareChanges(prev: UserRights[], curr: UserRights[]): boolean {
     // compare only fields which we edit on permissions block (not includes roles changes)
     const newPrev = prev.map(({ userId, refObjectRights, paymentAccountRights }) => ({
       userId,

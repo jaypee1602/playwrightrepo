@@ -56,7 +56,7 @@ export const de = {
     documents: 'Dokumente',
     accounting: 'Buchhaltung',
     manualBooking: 'Manuelle Buchung',
-    buhaReview: 'BuHa Review',
+    susa: 'SuSa',
     bookingsReview: 'Bookings Review',
     journalEntriesExport: 'Export Journal Entries',
     transactions: 'Transaktionen',
@@ -126,6 +126,8 @@ export const de = {
     undoFrom: 'Rückgängig machen von',
     undoAction: 'Aktion Rückgängig machen',
     custom: 'eigene',
+    status: 'Status',
+    amount: 'Betrag',
   },
   views: {
     permissions: {
@@ -139,7 +141,7 @@ export const de = {
       share: 'Freigabe',
       payment: 'Zahlung',
       auswertung: 'Auswertung',
-      buHaReview: 'BuHa-Review',
+      buHaReview: 'SuSa',
       read: 'Lesezugriff',
       write: 'Änderungsrecht',
       create: 'Erstellung',
@@ -251,6 +253,8 @@ export const de = {
       goTo: 'Import von Bankumsätzen auf der Seite',
       paymentMethodsPage: 'Bankverbindung',
       bankAccountName: 'Kontenname',
+      assignDialogTitle: 'Bank transaction assign',
+      assignColumn: 'Assign',
     },
     payInfoUnit: {
       numbers: 'Zahlen',
@@ -277,10 +281,22 @@ export const de = {
     matching: {
       createMatching: 'Create Matching',
       confirmingPapers: 'Belege',
-      approvedConfirmingPapers: 'Passende Belege',
       intoUnitTransactions: 'Übereinstimmende Transaktionen',
       diffDialogTitle: 'Manage differences between amounts',
       diffDialogPlaceholder: 'Action',
+      matchingsTitle: 'Matchings',
+      transactionAssignsTitle: 'Transaction Assigns',
+      differenceColumn: 'Difference',
+      infoUnitIdsColumn: 'InfoUnit IDs',
+      transactionIdsColumn: 'Transaction IDs',
+      journalEntryIdColumn: 'Journal Entry ID',
+      transactionIdColumn: 'Transaction ID',
+      journalEntryTitle: 'Journal Entry',
+      diffAction: {
+        partialPayment: 'Teilzahlung',
+        discount: 'Skonto',
+        defectivePerformance: 'Schlechtleistung',
+      },
     },
     bankAccountPayments: {
       bankAccountsPayments: 'Banks accounts payments',
@@ -300,6 +316,8 @@ export const de = {
       preview: 'Vorschau',
       debt: 'Soll',
       credit: 'Haben',
+      setReviewLabel: 'Save as reviewed',
+      unsetReviewLabel: 'Save as unreviewed',
     },
     cashBook: {
       balance: 'Balance',
@@ -308,7 +326,7 @@ export const de = {
       newCashbook: 'Neues Kassenbuch erstellen',
     },
     buhaReview: {
-      buhaReview: 'BuHa review',
+      buhaReview: 'SuSa',
       accountsTotals: 'Accounts totals',
       balanceSheetItemsTotals: 'Balance sheet items totals',
     },
@@ -384,6 +402,8 @@ export const de = {
       deleteUserLinkText: 'processing information units',
       deleteImportMapping: 'Do you really want to delete the import mapping?',
       deleteImportContainer: 'Do you really want to delete the import container?',
+      deleteMatching: 'Do you really want to delete the matching?',
+      deleteTransactionAssign: 'Do you really want to delete the transaction assign?',
     },
     exportJournalEntry: {
       readyForExport: 'Ready for Export',
@@ -495,7 +515,6 @@ export const de = {
     bookingDate: 'Booking date',
     preliminaryVatReturnDate: 'UStVA',
     createdBy: 'Creator',
-    status: 'Status',
     currency: 'Währung',
     currencyShort: 'Wkz',
     debt: 'Soll',
@@ -507,6 +526,15 @@ export const de = {
     bookingNote2: 'Buchungstext 2',
     cost1: 'Kost1',
     cost2: 'Kost2',
+    status: {
+      notApproved: 'nicht freigegeben',
+      approved: 'zu zahlen',
+      toBeReviewed: 'zu reviewen',
+      manual: 'manuell',
+      reviewed: 'reviewed',
+      exported: 'exportiert',
+      imported: 'importiert',
+    },
   },
   tasksNotifications: {
     assignRefObject: {

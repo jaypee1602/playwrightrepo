@@ -214,7 +214,10 @@ export class AccountService {
     this.accountsDict$.next(this.accountsDict);
   }
 
-  groupAccounts(refObjectType: string, accounts: Account[]) {
+  groupAccounts(
+    refObjectType: string,
+    accounts: Account[],
+  ): { category: string; accounts: Account[]; $collapsed: boolean }[] {
     const targetAccountGroup = REF_OBJ_TO_ACCOUNT_GROUP_MAP[refObjectType];
     const targetAccountGroupCaption = REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP[refObjectType];
     const filteredAndSortedAccounts = accounts

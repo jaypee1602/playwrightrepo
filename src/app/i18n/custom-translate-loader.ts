@@ -7,7 +7,7 @@ import { esp } from './locales/esp';
 
 const languages = { en, de, esp };
 export class CustomTranslateLoader implements TranslateLoader {
-  public getTranslation(lang: string) {
+  public getTranslation(lang: string): Observable<unknown> {
     return new Observable((observer) => {
       observer.next(languages[lang]);
       observer.complete();

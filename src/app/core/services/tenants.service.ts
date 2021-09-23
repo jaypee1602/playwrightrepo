@@ -16,7 +16,7 @@ export class TenantsService {
 
   constructor(private storeService: StoreService, private router: Router) {}
 
-  setTenantData(token): Promise<void> {
+  setTenantData(token: string): Promise<void> {
     if (!token) {
       return;
     }
@@ -56,25 +56,25 @@ export class TenantsService {
     });
   }
 
-  setTenant(tenant: string, reload = true) {
+  setTenant(tenant: string, reload = true): void {
     this.storeService.persist('tenant', tenant);
     if (reload) {
       location.reload();
     }
   }
 
-  setTenantAndNavigate(tenant: string) {
+  setTenantAndNavigate(tenant: string): void {
     this.storeService.persist('tenant', tenant);
     this.router.navigate([routesList.dashboard]).then(() => {
       location.reload();
     });
   }
 
-  getTenant() {
+  getTenant(): string {
     return this.storeService.getPersisted('tenant');
   }
 
-  removeTenant() {
+  removeTenant(): void {
     this.storeService.removePersisted('tenant');
   }
 }

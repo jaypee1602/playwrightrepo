@@ -1,6 +1,6 @@
 {
   "name": "do24",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -49,9 +49,9 @@
     "@ngrx/store-devtools": "^12.4.0",
     "@ngx-translate/core": "^13.0.0",
     "@swimlane/ngx-graph": "^7.2.0",
+    "@types/luxon": "^2.0.3",
     "angular-oauth2-oidc": "^12.0.2",
     "angular-resizable-element": "^3.4.0",
-    "canvas": "^2.8.0",
     "canvas-confetti": "^1.4.0",
     "chart.js": "^2.9.3",
     "debounce-decorator": "^1.0.6",

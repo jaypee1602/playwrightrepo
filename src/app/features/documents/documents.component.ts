@@ -31,7 +31,7 @@ declare interface CategoryAugmented extends Category {
   styleUrls: ['./documents.component.scss'],
 })
 export class DocumentsComponent {
-  categories: Category[] = [];
+  categories: CategoryAugmented[] = [];
 
   informationUnits: InformationUnit[] = [];
 
@@ -95,7 +95,7 @@ export class DocumentsComponent {
     });
   }
 
-  getInfoUnitsCount(infoUnits) {
+  getInfoUnitsCount(infoUnits: InformationUnit[]): void | CategoryAugmented {
     if (infoUnits.length) {
       const categories = infoUnits.map((item) => item.category).filter((item) => !!item);
       const counts = {};
@@ -115,7 +115,7 @@ export class DocumentsComponent {
     }
   }
 
-  selectCategory(category?, setUrl = true) {
+  selectCategory(category?: Category, setUrl = true): void {
     this.selectedCategory = category;
     if (setUrl) {
       this.router.navigate([routesList.documents, category.name.toLowerCase()]);
@@ -126,7 +126,7 @@ export class DocumentsComponent {
         : this.informationUnits.filter((item) => item.category === category.name);
   }
 
-  onPreviewDocument(infoUnit) {
+  onPreviewDocument(infoUnit: InformationUnit): void {
     const previewFileUrl =
       infoUnit.fileData && this.infoUnitService.getFileDataStreamUrl(infoUnit.fileData.id);
     this.dialog.open(DocumentDialogComponent, {
@@ -137,7 +137,7 @@ export class DocumentsComponent {
     });
   }
 
-  onDisplaySummary(infoUnit) {
+  onDisplaySummary(infoUnit: InformationUnit): void {
     const { id, refObjectId, costCenter1Id, costCenter2Id, partnerId, accounting } = infoUnit;
     if (costCenter1Id || costCenter2Id) {
       this.store.dispatch(

@@ -46,17 +46,17 @@ export class PartnersSelectContainer implements AfterContentChecked {
     );
   }
 
-  validate() {
+  validate(): void {
     if (this.requiresValidation) {
       this.required = true;
     }
   }
 
-  reset() {
+  reset(): void {
     this.required = false;
   }
 
-  ngAfterContentChecked() {
+  ngAfterContentChecked(): void {
     this.initialized = true;
   }
 

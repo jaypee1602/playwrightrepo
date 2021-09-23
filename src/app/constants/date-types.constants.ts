@@ -9,3 +9,8 @@ export const DATE_TYPES = [
   { id: DateTypes.bookingDate, name: 'Booking date' },
   { id: DateTypes.documentDate, name: 'Document date' },
 ];
+
+export const YEAR_RANGE = {
+  min: '1920',
+  max: '2039',
+};

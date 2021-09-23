@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { Dictionary } from '@ngrx/entity';
-import { take } from 'rxjs/operators';
 import { UserService, AccountService } from '@app/core/services';
 import {
   JournalEntry,
@@ -10,8 +9,7 @@ import {
   InformationUnit,
   JournalEntrySourceType,
 } from '@app/core/models';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { FilterNames } from '@app/constants';
+import { FilterNames, JOURNAL_ENTRY_CLASS, JOURNAL_ENTRY_I18N_TAG, JournalEntryTag } from '@app/constants';
 
 interface GroupBy {
   informationUnitId: string;
@@ -24,7 +22,6 @@ interface FilterValue {
   [FilterNames.toDate]: Date | string;
 }
 
-@UntilDestroy()
 @Component({
   selector: 'do-booking-review-grid',
   templateUrl: './booking-review-grid.component.html',
@@ -46,6 +43,7 @@ export class BookingReviewGridComponent {
     'refObjectId',
     'creatorName',
     'status',
+    'reviewColumn',
     'editColumn',
     'deleteColumn',
   ];
@@ -53,6 +51,12 @@ export class BookingReviewGridComponent {
   journalEntryStatus = JournalEntryStatus;
 
   journalEntrySourceType = JournalEntrySourceType;
+
+  journalEntryI18NTag = JOURNAL_ENTRY_I18N_TAG;
+
+  journalEntryTag = JournalEntryTag;
+
+  journalEntryClass = JOURNAL_ENTRY_CLASS;
 
   _journalEntries: (JournalEntry | GroupBy)[] = [];
 
@@ -70,16 +74,6 @@ export class BookingReviewGridComponent {
     this._journalEntries = group?.journalEntries;
     this.dateType = group?.type;
     if (this._journalEntries?.length) {
-      const creatorIds = group.journalEntries.map((entry) => entry.createdBy);
-      this.userService
-        .getUsersEmailsArrayAsObservable(creatorIds)
-        .pipe(untilDestroyed(this))
-        .pipe(take(1))
-        .subscribe((result) => {
-          creatorIds.forEach((id, index) => {
-            this.creatorNames[id] = result[index] ? result[index] : `${id}`;
-          });
-        });
       this.headingDate = group.date;
       const journalEntries = this.groupByInfoUnitId(this._journalEntries);
       this.initTable(this.detectEntriesIsEditable(journalEntries));
@@ -104,7 +98,8 @@ export class BookingReviewGridComponent {
 
   constructor(private readonly userService: UserService, public accountService: AccountService) {}
 
-  initTable(data) {
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  initTable(data): void {
     this.dataSource = new MatTableDataSource<(JournalEntry | GroupBy)[]>(data);
     this.dataSource.filterPredicate = (journalEntry, filter) => {
       // if serviceDateEnd null use serviceDateStart
@@ -126,7 +121,7 @@ export class BookingReviewGridComponent {
     };
   }
 
-  setDataFilter(filterValue: FilterValue) {
+  setDataFilter(filterValue: FilterValue): void {
     if (this.dataSource && filterValue) {
       this.dataSource.filter =
         filterValue[FilterNames.fromDate] ||
@@ -137,23 +132,25 @@ export class BookingReviewGridComponent {
     }
   }
 
-  checkFilteredTable() {
+  checkFilteredTable(): (JournalEntry | GroupBy)[] {
     // check length without including row<GroupBy>
     return this.dataSource && this.dataSource.filteredData.filter((item) => !item.isGroupBy).length;
   }
 
-  preview(journalEntry: JournalEntry) {
+  preview(journalEntry: JournalEntry): void {
     this.selectForPreview.emit(journalEntry);
   }
 
-  update(journalEntry: JournalEntry) {
+  update(journalEntry: JournalEntry): void {
     this.selectForUpdate.emit(journalEntry);
   }
 
-  isGroup(item) {
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  isGroup(item): void {
     return item.isGroupBy && this.checkGroupRow(item);
   }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   checkGroupRow(groupRow) {
     const filteredDataIds =
       this.dataSource &&
@@ -162,7 +159,8 @@ export class BookingReviewGridComponent {
     return groupRow && groupRow.ids && groupRow.ids.some((item) => filteredDataIds.includes(item));
   }
 
-  groupByInfoUnitId(journalEntries) {
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  groupByInfoUnitId(journalEntries): JournalEntry[] {
     const newJournalEntries = [...journalEntries];
     newJournalEntries.sort((a: JournalEntry, b: JournalEntry) => b.informationUnitId - a.informationUnitId);
 
@@ -187,11 +185,11 @@ export class BookingReviewGridComponent {
     return newJournalEntries;
   }
 
-  onReview() {
+  onReview(): void {
     this.review.emit(this.dataSource.filteredData);
   }
 
-  checkReviewed() {
+  checkReviewed(): boolean {
     // filtered by id because we have objects for grouping (GroupBy interface)
     return (
       this.dataSource &&
@@ -204,11 +202,11 @@ export class BookingReviewGridComponent {
     );
   }
 
-  deleteEntry(journalEntry) {
+  deleteEntry(journalEntry: JournalEntry): void {
     this.deleteJournalEntry.emit(journalEntry.id);
   }
 
-  editEntry(journalEntry) {
+  editEntry(journalEntry: JournalEntry): void {
     this.editJournalEntry.emit(journalEntry);
   }
 

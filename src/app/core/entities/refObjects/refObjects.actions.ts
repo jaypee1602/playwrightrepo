@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { Account, RefObject, TotalsDescriptor, AccountTotalsDescriptor } from '@app/core/models';
+import { Account, RefObject, TotalsDescriptor, AccountAmountsCalculation } from '@app/core/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const RefObjLoad = createAction('[RefObjects API] Load RefObjects');
@@ -140,7 +140,7 @@ export const loadBookingAccountsTotalsSuccess = createAction(
     refObjectId: number;
     startDate: string;
     endDate: string;
-    totals: AccountTotalsDescriptor[];
+    totals: AccountAmountsCalculation;
   }>(),
 );
 

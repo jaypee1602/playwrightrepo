@@ -24,16 +24,16 @@ export class ImportContainersGridComponent {
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  initTable(data) {
+  initTable(data: ImportContainer[]): void {
     this.dataSource = new MatTableDataSource<ImportContainer>(data);
     this.dataSource.sort = this.sort;
   }
 
-  startDownload(container: ImportContainer) {
+  startDownload(container: ImportContainer): void {
     this.selectContainerForDownload.emit(container);
   }
 
-  onDeleteContainer(container: ImportContainer) {
+  onDeleteContainer(container: ImportContainer): void {
     this.selectContainerForDelete.emit(container);
   }
 }

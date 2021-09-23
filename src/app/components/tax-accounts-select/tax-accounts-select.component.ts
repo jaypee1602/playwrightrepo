@@ -26,12 +26,12 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
   private _isApplicableForReverseCharge = false;
 
   @Input()
-  set isApplicableForReverseCharge(value) {
+  set isApplicableForReverseCharge(value: boolean) {
     this._isApplicableForReverseCharge = value;
     this.getTaxAccounts();
   }
 
-  get isApplicableForReverseCharge() {
+  get isApplicableForReverseCharge(): boolean {
     return this._isApplicableForReverseCharge;
   }
 
@@ -43,7 +43,7 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
   @Output() taxAccountChange = new EventEmitter<number | string>();
 
   // abstract getter from CustomFormControlBaseClass
-  get empty() {
+  get empty(): boolean {
     return (
       this._value === null || this._value === '' || (typeof this._value !== 'string' && isNaN(this._value))
     );
@@ -58,7 +58,7 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
     super(_focusMonitor, _elementRef, ngControl);
   }
 
-  selectAccount(accountId) {
+  selectAccount(accountId: string | number): void {
     this.taxAccountChange.emit(accountId);
   }
 

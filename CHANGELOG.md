@@ -1,10 +1,32 @@
 # Changelog
 
+## v0.12.0
+- feat: provided source field on file upload 
+- feat: generated openAPI models, accounts amounts requests and models
+- feat: added changes to matching functionality
+- feat: disable button when booking is not approved and fixed creator name
+- feat: display infoUnits and transactions in the 'details' column
+- feat: added transaction assigns
+- feat: improved naming of amounts in journal entry lists
+- fix: sometimes the payment account is not shown 
+- fix: contract runtime year is of invalid range
+- fix: can't save infoUnit after refObject type change
+- fix: console error on the UPV page
+- fix: 400 error for cost centers when refObject changing and save 
+- fix: 'USt%' fields are enabled when the 'Detailerfassung' is disabled 
+- fix: the uuid request error when navigate to the 'pay-info-unit' page 
+- fix: wrong page redirect after logout and login
+- fix: select user permissions
+- fix: clear payment account when changing refObject on the UPV page
+- fix: UPV Payment account is not displayed
+- fix: can't update information units
+- refactor: refObject selection and fixed types
+- refactor: added “noImplicitAny” rule to the ESLint
+
 ## v0.11.0
 - feat: upgrade package.json dependencies to the latest versions
 - feat: pre-fill due date with invoice date after input/ocr in the workflow
 - refactor: invite user with providing user rights with one request
-
 
 ## v0.10.0
 - feat: disable possibility to review and export imported JE on the 'booking review' page and filter imported JE on the 'export' page

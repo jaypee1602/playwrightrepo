@@ -2,6 +2,7 @@ import { TranslateService } from '@ngx-translate/core';
 import { Injectable } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { filter, switchMap } from 'rxjs/operators';
+import { Observable, ObservableInput } from 'rxjs';
 import { ConfirmDialogComponent } from '../../components/confirm-dialog/confirm-dialog.component';
 
 @Injectable({
@@ -14,7 +15,11 @@ export class ConfirmDialogService {
 
   constructor(private dialog: MatDialog, private translateService: TranslateService) {}
 
-  open(title, confirmButtonLabel = this.confirmButtonLabel, cancelButtonLabel = this.cancelButtonLabel) {
+  open(
+    title: string,
+    confirmButtonLabel = this.confirmButtonLabel,
+    cancelButtonLabel = this.cancelButtonLabel,
+  ): Observable<boolean> {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       maxWidth: '450px',
       panelClass: 'dialog-centered',
@@ -27,7 +32,7 @@ export class ConfirmDialogService {
     return dialogRef.afterClosed();
   }
 
-  info(title, confirmButtonLabel = this.confirmButtonLabel) {
+  info(title: string, confirmButtonLabel = this.confirmButtonLabel): Observable<void> {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       maxWidth: '450px',
       panelClass: 'dialog-centered',
@@ -41,11 +46,11 @@ export class ConfirmDialogService {
   }
 
   openWithLink(
-    title,
-    linkObj,
+    title: string,
+    linkObj: { linkText: string; linkParam: number; helpText: string },
     confirmButtonLabel = this.confirmButtonLabel,
     cancelButtonLabel = this.cancelButtonLabel,
-  ) {
+  ): Observable<void> {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       maxWidth: '450px',
       panelClass: 'dialog-centered',
@@ -62,7 +67,10 @@ export class ConfirmDialogService {
     return dialogRef.afterClosed();
   }
 
-  afterConfirm(title, action) {
+  afterConfirm(
+    title: string,
+    action: (value: boolean, index: number) => ObservableInput<unknown>,
+  ): Observable<unknown> {
     return this.open(this.translateService.instant(title)).pipe(
       filter((toDelete) => toDelete),
       switchMap(action),

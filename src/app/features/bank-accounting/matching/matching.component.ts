@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable, Subject } from 'rxjs';
@@ -7,12 +7,19 @@ import {
   EntityActions,
   getInfoUnitsAll,
   getInfoUnitsIsLoading,
-  getTransactionsAll,
+  getMatchingsAll,
+  getTransactionAssignsAll,
 } from '@app/core/entities';
-import { InformationUnit, InfoUnitMatchingStatus, Transaction, TransactionAugmented } from '@app/core/models';
+import {
+  InformationUnit,
+  InfoUnitMatchingStatus,
+  Matching,
+  TransactionAssign,
+  TransactionAugmented,
+} from '@app/core/models';
 import { MatDialog } from '@angular/material/dialog';
 import { MatchingDialogComponent } from '@app/features/bank-accounting/matching/matching-dialog/matching-dialog.component';
-import * as actions from '../bank-accounting.actions';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 
 @UntilDestroy()
 @Component({
@@ -20,12 +27,12 @@ import * as actions from '../bank-accounting.actions';
   templateUrl: './matching.component.html',
   styleUrls: ['./matching.component.scss'],
 })
-export class MatchingComponent {
+export class MatchingComponent implements OnInit {
   isInfoUnitsLoading$: Observable<boolean>;
 
   notMatchedInfoUnits: InformationUnit[];
 
-  matchedInfoUnits: InformationUnit[];
+  matchings$: Observable<Matching[]>;
 
   transactionIds: number[] = [];
 
@@ -35,43 +42,46 @@ export class MatchingComponent {
 
   infoUnitsAmount: number;
 
-  transactions: Transaction[];
-
-  intoUnitTransactions: Transaction[];
-
   clearSelection: Subject<void> = new Subject();
 
   refIdFromTransactions: number;
 
   refIdFromInfoUnits: number;
 
-  constructor(private store: Store<State>, private dialogService: MatDialog) {
+  infoUnits: InformationUnit[];
+
+  transactionAssigns$: Observable<TransactionAssign[]>;
+
+  constructor(
+    private store: Store<State>,
+    private dialogService: MatDialog,
+    private confirmDialogService: ConfirmDialogService,
+  ) {
     this.isInfoUnitsLoading$ = store.select(getInfoUnitsIsLoading);
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
     this.store
       .select(getInfoUnitsAll)
       .pipe(untilDestroyed(this))
       .subscribe((infoUnits) => {
         if (infoUnits.length) {
+          this.infoUnits = [...infoUnits];
           this.notMatchedInfoUnits = infoUnits.filter(
             (infoUnit) =>
               infoUnit.status >= InfoUnitMatchingStatus.TO_BE_MATCHED &&
               infoUnit.status <= InfoUnitMatchingStatus.PARTIALLY_MATCHED,
           );
-          this.matchedInfoUnits = infoUnits.filter(
-            (infoUnit) => infoUnit.status === InfoUnitMatchingStatus.MATCHED,
-          );
         }
       });
-    this.store
-      .select(getTransactionsAll)
-      .pipe(untilDestroyed(this))
-      .subscribe((transactions) => {
-        this.transactions = transactions;
-      });
+    this.matchings$ = store.select(getMatchingsAll);
+    this.transactionAssigns$ = store.select(getTransactionAssignsAll);
   }
 
-  createMatching() {
+  ngOnInit(): void {
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
+    this.store.dispatch(EntityActions.MatchingsActions.LoadMatchings());
+    this.store.dispatch(EntityActions.TransactionAssignsActions.LoadTransactionAssigns());
+  }
+
+  createMatching(): void {
     const matchingObj = {
       informationUnitIds: this.infoUnitIds,
       transactionIds: this.transactionIds,
@@ -85,24 +95,26 @@ export class MatchingComponent {
       dialogRef.componentInstance.saveDifferenceAction
         .pipe(untilDestroyed(this))
         .subscribe((differenceAction) => {
-          this.store.dispatch(actions.createMatching({ ...matchingObj, differenceAction }));
+          this.store.dispatch(
+            EntityActions.MatchingsActions.CreateMatching({ ...matchingObj, differenceAction }),
+          );
           this.clearValues();
           dialogRef.componentInstance.saveDifferenceAction.unsubscribe();
           return dialogRef.close();
         });
     } else {
-      this.store.dispatch(actions.createMatching(matchingObj));
+      this.store.dispatch(EntityActions.MatchingsActions.CreateMatching(matchingObj));
       this.clearValues();
     }
   }
 
-  clearValues() {
+  clearValues(): void {
     this.clearSelection.next();
     this.infoUnitIds = [];
     this.transactionIds = [];
   }
 
-  onSelectTransactions(transactions: TransactionAugmented[]) {
+  onSelectTransactions(transactions: TransactionAugmented[]): void {
     // setTimeout to get rid of "expression has changed" error
     setTimeout(() => {
       this.refIdFromTransactions = transactions?.length ? transactions[0].refObjectId$ : null;
@@ -111,18 +123,34 @@ export class MatchingComponent {
     this.transactionsAmount = transactions.reduce((prev, next) => prev + Math.abs(next.amount), 0);
   }
 
-  onSelectInfoUnits(infoUnits) {
+  onSelectInfoUnits(infoUnits: InformationUnit[]): void {
     // setTimeout to get rid of "expression has changed" error
     setTimeout(() => {
       this.refIdFromInfoUnits = infoUnits?.length ? infoUnits[0].refObjectId : null;
     });
     this.infoUnitIds = infoUnits.map((item) => item.id);
-    this.infoUnitsAmount = infoUnits.reduce((prev, next) => prev + next.accounting.totalAmount, 0);
+    this.infoUnitsAmount = infoUnits.reduce((prev, next) => prev + next.accounting.matchingAmount, 0);
   }
 
-  selectMatchedInfoUnit(infoUnit) {
-    const transactionIdsArrays = infoUnit.matchings.map((item) => item.transactionIds);
-    const transactionIds = [...transactionIdsArrays];
-    this.intoUnitTransactions = this.transactions.filter((item) => transactionIds.includes(item.id));
+  onDeleteMatching(id: number): void {
+    this.confirmDialogService
+      .open('views.dialogues.deleteMatching')
+      .pipe(untilDestroyed(this))
+      .subscribe((result) => {
+        if (result) {
+          this.store.dispatch(EntityActions.MatchingsActions.DeleteMatching({ id }));
+        }
+      });
+  }
+
+  onDeleteTransactionAssign(id: number): void {
+    this.confirmDialogService
+      .open('views.dialogues.deleteTransactionAssign')
+      .pipe(untilDestroyed(this))
+      .subscribe((result) => {
+        if (result) {
+          this.store.dispatch(EntityActions.TransactionAssignsActions.DeleteTransactionAssign({ id }));
+        }
+      });
   }
 }

@@ -4,10 +4,15 @@ import { getCashBooksAll, getCashBooksIsLoading } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
-import { CashBook, NodeTypeIds } from '@app/core/models';
+import { CashBook, NodeTypeIds, RefObject } from '@app/core/models';
 import { MatDialog } from '@angular/material/dialog';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { UpsertCashBookDialogComponent } from './upsert-cash-book-dialog/upsert-cash-book-dialog.component';
+
+export interface FilterCashBook extends RefObject {
+  search: string;
+  refObjectId: string | number;
+}
 
 @UntilDestroy()
 @Component({
@@ -22,20 +27,20 @@ export class CashBooksComponent implements OnInit {
 
   nodeTypeIds = NodeTypeIds;
 
-  filterCashBooksValue = {
+  filterCashBooksValue: FilterCashBook = {
     search: '',
     refObjectId: '',
   };
 
   constructor(private store: Store<State>, private dialog: MatDialog) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.store.dispatch(CashBooksActions.CashBooksLoad());
     this.cashBooks$ = this.store.select(getCashBooksAll);
     this.isLoading$ = this.store.select(getCashBooksIsLoading);
   }
 
-  onSelectRefObjectFilter(refObject) {
+  onSelectRefObjectFilter(refObject: RefObject): void {
     const search = (this.filterCashBooksValue && this.filterCashBooksValue.search) || '';
     if (refObject) {
       this.filterCashBooksValue = { ...{ search, refObjectId: refObject.id } };
@@ -44,7 +49,7 @@ export class CashBooksComponent implements OnInit {
     }
   }
 
-  openDialog(cashBook = null) {
+  openDialog(cashBook = null): void {
     const dialogRef = this.dialog.open(UpsertCashBookDialogComponent, {
       width: '450px',
       panelClass: 'dialog-centered',
@@ -56,7 +61,7 @@ export class CashBooksComponent implements OnInit {
     });
   }
 
-  applyFilter(search) {
+  applyFilter(search: string): void {
     const refObjectId = (this.filterCashBooksValue && this.filterCashBooksValue.refObjectId) || '';
     this.filterCashBooksValue = { ...{ search, refObjectId } };
   }

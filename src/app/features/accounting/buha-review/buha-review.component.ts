@@ -4,7 +4,7 @@ import { State } from '@app/core/store';
 import { combineLatest } from 'rxjs';
 import { map, filter } from 'rxjs/operators';
 import { UtilsService } from '@app/core/services';
-import { TotalsDescriptor, AccountTotalsDescriptor } from '@app/core/models';
+import { TotalsDescriptor, AccountTotalsDescriptor, AccountAmountsCalculation } from '@app/core/models';
 import { Dictionary } from '@ngrx/entity';
 import { RRule } from 'rrule';
 
@@ -59,7 +59,7 @@ export class BuhaReviewComponent implements OnInit {
     this.calculateDatesRange();
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     const accountsTotalsLoadingSubscription = this.store.select(getAccountsTotalsLoading);
     const balanceSheetItemsLoadingSubscription = this.store.select(getBalanceSheetItemsLoading);
 
@@ -78,7 +78,7 @@ export class BuhaReviewComponent implements OnInit {
 
   // creates a list of dates with a first and a last days of the month
   // from beginning of a year until the current month
-  createDatesList() {
+  createDatesList(): void {
     this.datesRange.startDate = this.utilsService.dateToISODate(this.startDate);
     this.datesRange.endDate = this.utilsService.dateToISODate(this.endDate);
 
@@ -105,7 +105,7 @@ export class BuhaReviewComponent implements OnInit {
     this.fetchTotalsForDateList();
   }
 
-  fetchTotalsForDateList() {
+  fetchTotalsForDateList(): void {
     const queueObject = {
       ...this.datesRange,
       refObjectId: this.selectedRefObjectId,
@@ -123,13 +123,13 @@ export class BuhaReviewComponent implements OnInit {
         : this.utilsService.dateToEndOfYear(this.utilsService.yearNumberToDate(this.activeYear));
   }
 
-  onChangeYear(year: number) {
+  onChangeYear(year: number): void {
     this.activeYear = year;
     this.calculateDatesRange();
     this.createDatesList();
   }
 
-  handleSelectRefObject(refObjectId) {
+  handleSelectRefObject(refObjectId: number): void {
     const refObjectIdIsNew = this.selectedRefObjectId !== refObjectId;
     this.selectedRefObjectId = refObjectId;
 
@@ -139,7 +139,7 @@ export class BuhaReviewComponent implements OnInit {
     }
   }
 
-  getBuhaReview(refObjectId) {
+  getBuhaReview(refObjectId: number): void {
     // checking to prevent subsequent subscriptions for the current refObject
     if (!this.subscribedToRefObject.includes(refObjectId)) {
       this.subscribedToRefObject.push(refObjectId);
@@ -160,9 +160,10 @@ export class BuhaReviewComponent implements OnInit {
         .select(getAccountTotalsByRefObjectId, refObjectId)
         .pipe(untilDestroyed(this))
         .pipe(filter((x) => !!x))
-        .subscribe((data) => {
-          [...data].sort((a, b) => a.accountNumber - b.accountNumber);
-          this.accountTotals[refObjectId] = data.map((total) => ({
+        .subscribe((data: AccountAmountsCalculation) => {
+          const amountCalculations = data?.amountCalculations;
+          [...amountCalculations].sort((a, b) => a.accountNumber - b.accountNumber);
+          this.accountTotals[refObjectId] = amountCalculations.map((total) => ({
             ...total,
             displayName: total.accountName,
           }));

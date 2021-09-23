@@ -3,6 +3,8 @@ import { FormControl, FormGroup } from '@angular/forms';
 import { DateTypes } from '@app/core/models';
 import { DATE_TYPES, FilterNames } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { MatDatepicker } from '@angular/material/datepicker';
+import { DateTime } from 'luxon';
 
 interface FilterValue {
   [FilterNames.statusId]: string;
@@ -46,27 +48,27 @@ export class DateTypesComponent {
     this.filterDateSubscription();
   }
 
-  selectDateType(dateType) {
+  selectDateType(dateType: DateTypes): void {
     this.dateTypeChange.emit(dateType);
     this.clearDateFilters();
   }
 
-  clearDateFilters() {
+  clearDateFilters(): void {
     this.dateForm.controls.fromDate.patchValue(null);
     this.dateForm.controls.toDate.patchValue(null);
   }
 
-  chosenMonthHandlerFromDate(date, datepicker) {
+  chosenMonthHandlerFromDate(date: string, datepicker: MatDatepicker<Date>): void {
     this.dateForm.controls.fromDate.patchValue(date);
     datepicker.close();
   }
 
-  chosenMonthHandlerToDate(date, datepicker) {
+  chosenMonthHandlerToDate(date: DateTime, datepicker: MatDatepicker<Date>): void {
     this.dateForm.controls.toDate.patchValue(date.endOf('month'));
     datepicker.close();
   }
 
-  filterDateSubscription() {
+  filterDateSubscription(): void {
     this.dateForm
       .get([FilterNames.fromDate])
       .valueChanges.pipe(untilDestroyed(this))

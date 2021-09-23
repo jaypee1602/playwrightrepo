@@ -39,8 +39,4 @@ describe('DetailsRegistrationDatesComponent', () => {
     const app = spectator.component;
     expect(app).toBeTruthy();
   });
-
-  it('should match snapshot without params', () => {
-    expect(spectator.fixture).toMatchSnapshot();
-  });
 });

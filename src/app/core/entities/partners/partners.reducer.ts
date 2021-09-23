@@ -25,7 +25,7 @@ const reducer = createReducer(
   on(PartnersActions.DeletePartnerSuccess, (state, { id }) => adapter.removeOne(id, { ...state })),
 );
 
-export function PartnersReducer(state: PartnersState, action: Action) {
+export function PartnersReducer(state: PartnersState, action: Action): PartnersState {
   return reducer(state, action);
 }
 

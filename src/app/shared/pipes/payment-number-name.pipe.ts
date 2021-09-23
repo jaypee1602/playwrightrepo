@@ -4,7 +4,7 @@ import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
 import { distinctUntilChanged, map } from 'rxjs/operators';
 import { getCashBooksAll, getPaymentsAll } from '@app/core/entities';
-import { PaymentAccountObj, PaymentAccountType } from '@app/core/models';
+import { BankAccount, CashBook, PaymentAccountObj, PaymentAccountType } from '@app/core/models';
 
 @Pipe({
   name: 'paymentAccountName',
@@ -32,7 +32,7 @@ export class PaymentAccountNamePipe implements PipeTransform {
     return null;
   }
 
-  handleAccount(paymentAccountObj, accounts) {
+  handleAccount(paymentAccountObj: PaymentAccountObj, accounts: (BankAccount | CashBook)[]): string | null {
     const account = accounts && accounts.find((item) => item.id === paymentAccountObj.id);
     return account ? account.aliasName || account.name : null;
   }

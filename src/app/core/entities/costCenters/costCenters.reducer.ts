@@ -37,7 +37,7 @@ const reducer = createReducer(
   ),
 );
 
-export function CostCentersReducer(state: CostCentersState, action: Action) {
+export function CostCentersReducer(state: CostCentersState, action: Action): CostCentersState {
   return reducer(state, action);
 }
 

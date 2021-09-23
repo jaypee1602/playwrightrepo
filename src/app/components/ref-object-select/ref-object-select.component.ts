@@ -14,11 +14,11 @@ import { FilterSelectNames } from '@app/constants';
 export class RefObjectSelectComponent implements OnChanges {
   filterSelectNames = FilterSelectNames;
 
-  _selectedId: number | string;
+  _selectedId: number | number[];
 
   @Input() refObjects: RefObject[];
 
-  @Input() set disabled(value) {
+  @Input() set disabled(value: boolean) {
     if (this.formGroup) {
       if (value) {
         this.formGroup.controls.refObjectId.disable();
@@ -28,7 +28,7 @@ export class RefObjectSelectComponent implements OnChanges {
     }
   }
 
-  @Input() set selectedId(selectedId: number | string) {
+  @Input() set selectedId(selectedId: number | number[]) {
     this._selectedId = selectedId;
     if (selectedId) {
       // setTimeout is used for fix two ways data binding error: "Expression has changed after it was checked..."
@@ -79,14 +79,14 @@ export class RefObjectSelectComponent implements OnChanges {
     }
   }
 
-  onSelectRefObject(refObjectId) {
+  onSelectRefObject(refObjectId: number | number[]): void {
     const refObject = this.getSelectedRefObject(refObjectId);
     this.selectRefObject.emit(refObject);
   }
 
-  getSelectedRefObject(refObjectId) {
-    if (this.multiple) {
-      return this.refObjects.filter((item) => refObjectId.indexOf(item.id) !== -1);
+  getSelectedRefObject(refObjectId: number | number[]): RefObject | RefObject[] {
+    if (this.multiple && Array.isArray(refObjectId)) {
+      return this.refObjects.filter((item: RefObject) => refObjectId.indexOf(item.id) !== -1);
     }
     return this.refObjects.find((refObject) => refObject.id === refObjectId);
   }

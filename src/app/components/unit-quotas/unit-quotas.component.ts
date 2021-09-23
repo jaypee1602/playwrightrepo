@@ -127,7 +127,7 @@ export class UnitQuotasComponent {
     return quotas;
   }
 
-  onChangeYear(year) {
+  onChangeYear(year: number): void {
     this.items[year] = {
       year,
       yearQuota: this.setYearQuota(year),
@@ -149,26 +149,26 @@ export class UnitQuotasComponent {
     this.selectedYear = year;
   }
 
-  selectYearQuota(yearQuota, year) {
+  selectYearQuota(yearQuota: string, year: string): void {
     this.setMonthsQuotaByYearQuota(yearQuota, year);
     if (yearQuota !== 'custom') {
       this.changeQuotas.emit(this.getQuotas());
     }
   }
 
-  changeCustomMonthQuota() {
+  changeCustomMonthQuota(): void {
     setTimeout(() => this.changeQuotas.emit(this.getQuotas()));
   }
 
-  setYearQuota(year) {
+  setYearQuota(year: number): string | number {
     return this.items[year] ? this.items[year].yearQuota ?? this.items[year].yearQuota : null;
   }
 
-  setMonthQuotaById(year, id) {
+  setMonthQuotaById(year: number, id: string): number {
     return this.items[year] ? this.items[year].monthsQuota[id] ?? this.items[year].monthsQuota[id] : null;
   }
 
-  setMonthsQuotaByYearQuota(yearQuota, year) {
+  private setMonthsQuotaByYearQuota(yearQuota, year: string): void {
     const quota = yearQuota === 'custom' ? null : yearQuota;
     this.items[year].monthsQuota = {
       '01': quota,

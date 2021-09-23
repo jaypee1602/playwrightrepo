@@ -31,10 +31,6 @@ export class CostCentersSelectComponent implements OnChanges {
 
   @Input() selectedCost2Id: number;
 
-  @Input() controlNameCost1: string;
-
-  @Input() controlNameCost2: string;
-
   @Output() cost1Change = new EventEmitter<CostCenter>();
 
   @Output() cost2Change = new EventEmitter<CostCenter>();
@@ -48,16 +44,16 @@ export class CostCentersSelectComponent implements OnChanges {
     }
     if (currCost2 && currCost2.length) {
       const id = changes.selectedCost2Id ? changes.selectedCost2Id.currentValue : this.selectedCost2Id;
-      this.selectCost1(id);
+      this.selectCost2(id);
     }
   }
 
-  selectCost1(id) {
+  selectCost1(id: number): void {
     const costCenter = this._costCenters1.find((cost) => cost.id === id);
     this.cost1Change.emit(costCenter);
   }
 
-  selectCost2(id) {
+  selectCost2(id: number): void {
     const costCenter = this._costCenters2.find((cost) => cost.id === id);
     this.cost2Change.emit(costCenter);
   }

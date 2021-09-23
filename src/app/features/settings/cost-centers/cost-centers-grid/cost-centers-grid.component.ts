@@ -15,7 +15,7 @@ export class CostCentersGridComponent {
 
   selectedRowIndex = -1;
 
-  @Input() set costCenters(costCenters) {
+  @Input() set costCenters(costCenters: CostCenter[]) {
     if (costCenters) {
       this.displayedColumns = ['name', 'editColumn', 'deleteColumn'];
       this.initTable(costCenters);
@@ -24,21 +24,21 @@ export class CostCentersGridComponent {
 
   @Output() selectForEdit = new EventEmitter<CostCenter>();
 
-  @Output() deleteCostCenter = new EventEmitter<CostCenter>();
+  @Output() deleteCostCenter = new EventEmitter<number>();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  initTable(data) {
+  initTable(data: CostCenter[]): void {
     this.dataSource = new MatTableDataSource<CostCenter>(data);
     this.dataSource.sort = this.sort;
   }
 
-  onSelectCostCenter(costCenter) {
+  onSelectCostCenter(costCenter: CostCenter): void {
     this.selectForEdit.emit(costCenter);
     this.selectedRowIndex = costCenter.id;
   }
 
-  onDeleteCostCenter(costCenter) {
+  onDeleteCostCenter(costCenter: CostCenter): void {
     this.deleteCostCenter.emit(costCenter.id);
   }
 }

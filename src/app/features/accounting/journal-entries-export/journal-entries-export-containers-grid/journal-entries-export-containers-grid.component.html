@@ -54,7 +54,7 @@
 
   <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
   <tr mat-row *matRowDef="let costCenter; columns: displayedColumns" class="table-row"></tr>
-  <tr mat-row *matRowDef="let entry; columns: ['expandedDetail']" class="example-detail-row"></tr>
+  <tr mat-row *matRowDef="let entry; columns: ['expandedDetail']" class="detail-row"></tr>
 </table>
 <div
   *ngIf="dataSource?.filter && !dataSource?.filteredData.length || !dataSource?.data.length"

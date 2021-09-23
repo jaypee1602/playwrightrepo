@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import {
   PaymentAccountObj,
@@ -13,7 +13,7 @@ import {
   templateUrl: './payment-method-select.component.html',
   styleUrls: ['./payment-method-select.component.scss'],
 })
-export class PaymentMethodSelectComponent {
+export class PaymentMethodSelectComponent implements OnChanges {
   _disabled: boolean;
 
   _formGroup: FormGroup;
@@ -56,6 +56,7 @@ export class PaymentMethodSelectComponent {
     }
   }
 
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   @Input() set paymentAccounts(payments) {
     // Here we make checking for array to avoid chromium browser bug with input updating problem
     // (value which we get after subscribing not trigger @Input() update)
@@ -73,14 +74,13 @@ export class PaymentMethodSelectComponent {
     this.filterAccountsByRefObject();
   }
 
-  @Input() set selectedValue(selectedValue: PaymentAccountObj) {
-    this._selectedValue = selectedValue;
-    if (this._paymentAccounts && this._paymentAccounts.length && this._formGroup) {
-      this.setPaymentMethod(this._selectedValue);
-    }
-  }
+  @Input() selectedValue: PaymentAccountObj;
 
   @Output() selectPaymentAccount = new EventEmitter<BankAccount | CashBook>();
+
+  ngOnChanges(): void {
+    this.setSelectedValue(this.selectedValue);
+  }
 
   private filterAccountsByRefObject() {
     if (this.originalPaymentAccounts && this.refObjectId) {
@@ -90,7 +90,14 @@ export class PaymentMethodSelectComponent {
     }
   }
 
-  setPaymentMethod(selectedValue) {
+  private setSelectedValue(value: PaymentAccountObj): void {
+    this._selectedValue = value;
+    if (this._paymentAccounts && this._paymentAccounts.length && this._formGroup) {
+      this.setPaymentMethod(value);
+    }
+  }
+
+  setPaymentMethod(selectedValue: PaymentAccountObj): void {
     let paymentAccount;
     const bankAccounts = this._paymentAccounts.filter(
       (item) => item.accountType === PaymentAccountType.BANK_ACCOUNT,
@@ -105,15 +112,15 @@ export class PaymentMethodSelectComponent {
     } else {
       paymentAccount = null;
     }
-    setTimeout(() => this._formGroup.controls.paymentAccount.patchValue(paymentAccount));
+    this._formGroup.controls.paymentAccount.patchValue(paymentAccount);
     this.selectPaymentAccount.emit(paymentAccount);
   }
 
-  selectPaymentMethod(paymentAccount) {
+  selectPaymentMethod(paymentAccount: BankAccount): void {
     this.selectPaymentAccount.emit(paymentAccount);
   }
 
-  clearSelect() {
+  clearSelect(): void {
     this._formGroup.controls.paymentAccount.patchValue(null);
   }
 }

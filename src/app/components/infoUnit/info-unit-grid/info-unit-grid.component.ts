@@ -4,7 +4,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Subject } from 'rxjs';
 import { MatSort } from '@angular/material/sort';
 import { UtilsService } from '@app/core/services';
-import { InformationUnit, PartnerType, InfoUnitStatus } from '@app/core/models';
+import { InformationUnit, PartnerType, InfoUnitStatus, RefObject, Category } from '@app/core/models';
 import {
   TaskStatus,
   FilterSelectNames,
@@ -15,6 +15,7 @@ import {
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { FilterItemType, FilterType } from '@app/core/models/tableFilters.model';
 
 interface FilterValue {
   [FilterNames.category]?: string[];
@@ -56,10 +57,6 @@ export class InfoUnitGridComponent {
 
   _isSelection = false;
 
-  _isDeletable = false;
-
-  _isAmount = false;
-
   _isPaused = false;
 
   _isExpanded = false;
@@ -96,6 +93,8 @@ export class InfoUnitGridComponent {
 
   _refIdFromTransaction: number;
 
+  _amountName: string;
+
   @Input() set refIdFromTransaction(refIdFromTransaction: number) {
     this._refIdFromTransaction = refIdFromTransaction;
   }
@@ -106,7 +105,7 @@ export class InfoUnitGridComponent {
 
   @Input() isSelectionChecking = false;
 
-  @Input() set informationUnits(informationUnits) {
+  @Input() set informationUnits(informationUnits: InformationUnit[]) {
     if (informationUnits) {
       this._infoUnits = [...informationUnits];
       this.clearPurpose(this._infoUnits);
@@ -115,7 +114,7 @@ export class InfoUnitGridComponent {
     }
   }
 
-  @Input() set filter(filter) {
+  @Input() set filter(filter: { value: RefObject[]; name: FilterNames }) {
     if (filter) {
       this.handleFilter(filter.value, filter.name);
     } else if (this.dataSource) {
@@ -126,13 +125,18 @@ export class InfoUnitGridComponent {
 
   @Input() set clearSelection(clearSelection: Subject<void>) {
     if (clearSelection) {
-      clearSelection.pipe(untilDestroyed(this)).subscribe(() => this.selection.clear());
+      clearSelection.pipe(untilDestroyed(this)).subscribe(() => {
+        this.selectedRefObjectId = null;
+        this.selectedPartnerId = null;
+        this._refIdFromTransaction = null;
+        this.selection.clear();
+      });
     }
   }
 
-  @Input() set isAmount(isAmount: boolean) {
-    if (isAmount) {
-      this._isAmount = true;
+  @Input() set amountName(amountName: string) {
+    this._amountName = amountName;
+    if (amountName) {
       this.displayedColumns = [
         'status',
         'created',
@@ -143,6 +147,10 @@ export class InfoUnitGridComponent {
         'amount',
       ];
     }
+  }
+
+  get amountName(): string {
+    return this._amountName;
   }
 
   @Input() set isSelection(isSelection: boolean) {
@@ -156,21 +164,6 @@ export class InfoUnitGridComponent {
     if (!isPreview) {
       this._isPreview = false;
       this.displayedColumns = ['status', 'created', 'partnerId', 'category', 'refObjectId', 'userIds'];
-    }
-  }
-
-  @Input() set isDeletable(isDeletable: boolean) {
-    if (isDeletable) {
-      this._isDeletable = true;
-      this.displayedColumns = [
-        'status',
-        'created',
-        'partnerId',
-        'category',
-        'refObjectId',
-        'userIds',
-        'deleteColumn',
-      ];
     }
   }
 
@@ -200,7 +193,7 @@ export class InfoUnitGridComponent {
 
   constructor(private readonly route: ActivatedRoute, private readonly utilsService: UtilsService) {}
 
-  onInfoUnitClickHandler(event, infoUnit: InformationUnit) {
+  onInfoUnitClickHandler(event: KeyboardEvent, infoUnit: InformationUnit): void {
     if (event.shiftKey && this.selectedInformationUnit && !this.selectedRowIndexes.includes(infoUnit.id)) {
       this.isShiftPressed = true;
       if (!this.isSelectedInfoUnitSend) {
@@ -217,11 +210,11 @@ export class InfoUnitGridComponent {
     }
   }
 
-  onMultipleInfoUnitsSelect(infoUnit: InformationUnit) {
+  onMultipleInfoUnitsSelect(infoUnit: InformationUnit): void {
     this.selectMultipleInfoUnits.emit(infoUnit);
   }
 
-  onInfoUnitSelect(infoUnit: InformationUnit) {
+  onInfoUnitSelect(infoUnit: InformationUnit): void {
     if (
       infoUnit.id !== (this.selectedInformationUnit && this.selectedInformationUnit.id) ||
       this.selectedRowIndexes.length > 1
@@ -230,11 +223,11 @@ export class InfoUnitGridComponent {
     }
   }
 
-  onSetPreviewMode(infoUnit: InformationUnit) {
+  onSetPreviewMode(infoUnit: InformationUnit): void {
     this.previewMode.emit(infoUnit);
   }
 
-  initTable(infoUnits) {
+  initTable(infoUnits: InformationUnit[]): void {
     this.dataSource = new MatTableDataSource(infoUnits);
     this.dataSource.filterPredicate = (infoUnit: InformationUnit, filter) =>
       !!filter.refObjectId &&
@@ -251,7 +244,7 @@ export class InfoUnitGridComponent {
     this.dataSource.filter = this.filterValues;
   }
 
-  handleRoute() {
+  handleRoute(): void {
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       if (params.userId) {
         const filterName = FilterNames.userId;
@@ -275,7 +268,7 @@ export class InfoUnitGridComponent {
   }
 
   /** Whether the number of selected elements matches the total number of rows. */
-  isAllSelected() {
+  isAllSelected(): boolean {
     if (!this.dataSource) {
       return null;
     }
@@ -285,7 +278,7 @@ export class InfoUnitGridComponent {
   }
 
   /** Selects all rows if they are not all selected; otherwise clear selection. */
-  masterToggle() {
+  masterToggle(): void {
     if (!this.dataSource) {
       return;
     }
@@ -298,14 +291,14 @@ export class InfoUnitGridComponent {
   }
 
   /** The label for the checkbox on the passed row */
-  checkboxLabel(row?): string {
+  checkboxLabel(row?: InformationUnit): string {
     if (!row) {
       return `${this.isAllSelected() ? 'select' : 'deselect'} all`;
     }
     return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${row.position + 1}`;
   }
 
-  toggle(row: InformationUnit) {
+  toggle(row: InformationUnit): void {
     if (!this.selection.hasValue()) {
       this.selectedPartnerId = row.partnerId;
       this.selectedRefObjectId = row.refObjectId;
@@ -320,7 +313,7 @@ export class InfoUnitGridComponent {
     }
   }
 
-  checkInfoUnit(infoUnit: InformationUnit) {
+  checkInfoUnit(infoUnit: InformationUnit): boolean {
     if (!this._isSelection) {
       return null;
     }
@@ -335,19 +328,19 @@ export class InfoUnitGridComponent {
     return false;
   }
 
-  emitInfoUnits() {
+  emitInfoUnits(): void {
     const infoUnitsSelected = this.selection.selected;
     const infoUnitsFiltered = this.dataSource && this.dataSource.filteredData;
     const infoUnits = this.utilsService.filterArrayByArray(infoUnitsSelected, infoUnitsFiltered);
     this.selectInfoUnits.emit(infoUnits);
   }
 
-  handleFilter(filters, filterName) {
+  handleFilter(filters: FilterType, filterName: FilterNames): void {
     let filterValue = [...filters];
     if (filterName === FilterNames.category) {
-      filterValue = filterValue.map((item) => ({ ...item, id: item.name }));
+      filterValue = filterValue.map((item: Category) => ({ ...item, id: item.name }));
     }
-    this.filterValues[filterName] = filterValue.map((item) => item.id);
+    this.filterValues[filterName] = filterValue.map((item: FilterItemType) => item.id);
     this.dataSource.filter = this.filterValues;
     if (filterValue && !filterValue.length) {
       const isLength = Object.values(this.filterValues).some((item) => item && !!item.length);
@@ -357,17 +350,17 @@ export class InfoUnitGridComponent {
     }
   }
 
-  openSelect(name) {
+  openSelect(name: string): void {
     this.openChanges.next(name);
   }
 
-  changePurpose(value, infoUnit) {
+  changePurpose(value: string, infoUnit: InformationUnit): void {
     // eslint-disable-next-line no-param-reassign
     infoUnit.purpose = value;
     this.emitInfoUnits();
   }
 
-  clearPurpose(infoUnits) {
+  clearPurpose(infoUnits: InformationUnit[]): void {
     if (infoUnits.some((item) => item.purpose)) {
       // eslint-disable-next-line no-param-reassign
       infoUnits.forEach((item) => delete item.purpose);

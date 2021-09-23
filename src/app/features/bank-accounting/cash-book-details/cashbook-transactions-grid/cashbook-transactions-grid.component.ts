@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { CashBookTransaction, Transaction } from '@app/core/models';
+import { CashBookTransaction } from '@app/core/models';
 
 @Component({
   selector: 'do-cashbook-transactions-grid',
@@ -17,7 +17,7 @@ export class CashbookTransactionsGridComponent {
 
   @Input() currency: string;
 
-  @Input() set transactions(transactions) {
+  @Input() set transactions(transactions: CashBookTransaction[]) {
     if (transactions) {
       this.initTable(transactions);
     }
@@ -30,16 +30,16 @@ export class CashbookTransactionsGridComponent {
     }
   }
 
-  @Output() cancelTransaction = new EventEmitter<Transaction>();
+  @Output() cancelTransaction = new EventEmitter<CashBookTransaction>();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  initTable(data) {
+  initTable(data: CashBookTransaction[]): void {
     this.dataSource = new MatTableDataSource<CashBookTransaction>(data);
     this.dataSource.sort = this.sort;
   }
 
-  onCancelTransaction(transaction) {
+  onCancelTransaction(transaction: CashBookTransaction): void {
     this.cancelTransaction.emit(transaction);
   }
 }

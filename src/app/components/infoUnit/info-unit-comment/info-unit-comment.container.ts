@@ -28,7 +28,7 @@ export class InfoUnitCommentContainer {
     this.comments$ = this.store.select(getComments);
   }
 
-  openDialog() {
+  openDialog(): void {
     const infoUnitId = this.infoUnit.id;
     const dialogRef = this.dialog.open(CommentDialogComponent, {
       width: '450px',

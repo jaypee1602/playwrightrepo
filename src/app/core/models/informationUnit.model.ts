@@ -11,6 +11,8 @@ export interface InformationUnit extends InformationUnitDTO {
   paymentAccountType?: PaymentAccountType;
   lineItems?: LineItem[]; // TODO: remove this when lineItems type would be fixed (incorrect lineItemList)
   accounting?: Accounting;
+  purpose?: string;
+  position?: number;
 }
 
 export interface Accounting extends InformationUnitAccountingDTO {
@@ -69,7 +71,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
       paused: false,
       invoiceNumber: null,
       partnerId: null,
-      matchings: [],
+      matching: {},
       paymentAccountId: null,
       paymentAccountType: null,
       statusChanges: [
@@ -119,7 +121,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
       paused: false,
       invoiceNumber: null,
       partnerId: null,
-      matchings: [],
+      matching: {},
       paymentAccountId: null,
       paymentAccountType: null,
       statusChanges: [
@@ -173,7 +175,7 @@ export function generateMockInfoUnit(): InformationUnit {
     paused: false,
     invoiceNumber: null,
     partnerId: null,
-    matchings: [],
+    matching: {},
     paymentAccountId: null,
     paymentAccountType: null,
     statusChanges: [

@@ -62,7 +62,7 @@ const reducer = createReducer(
   })),
 );
 
-export function UsersReducer(state: UsersState, action: Action) {
+export function UsersReducer(state: UsersState, action: Action): UsersState {
   return reducer(state, action);
 }
 

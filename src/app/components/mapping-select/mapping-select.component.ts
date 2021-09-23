@@ -16,7 +16,7 @@ export class MappingSelectComponent {
 
   @Output() selectMapping = new EventEmitter();
 
-  onSelectMapping(mapping) {
+  onSelectMapping(mapping: ImportMapping): void {
     this.selectMapping.emit(mapping);
   }
 }

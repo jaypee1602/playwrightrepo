@@ -32,7 +32,7 @@ const reducer = createReducer(
   ),
 );
 
-export function ImportMappingsReducer(state: ImportMappingsState, action: Action) {
+export function ImportMappingsReducer(state: ImportMappingsState, action: Action): ImportMappingsState {
   return reducer(state, action);
 }
 

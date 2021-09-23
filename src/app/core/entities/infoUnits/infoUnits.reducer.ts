@@ -51,7 +51,7 @@ const reducer = createReducer(
   })),
 );
 
-export function InfoUnitsReducer(state: InfoUnitsState, action: Action) {
+export function InfoUnitsReducer(state: InfoUnitsState, action: Action): InfoUnitsState {
   return reducer(state, action);
 }
 

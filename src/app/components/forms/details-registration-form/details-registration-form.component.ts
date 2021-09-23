@@ -1,10 +1,10 @@
 import { distinctUntilChanged } from 'rxjs/operators';
 import { Component, EventEmitter, Input, Output, ElementRef } from '@angular/core';
-import { FormArray, FormGroup } from '@angular/forms';
+import { FormArray, FormGroup, AbstractControl } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { Account, CostCenter, JournalEntryAccounting, JournalEntrySourceType } from '@app/core/models';
-import { DATE_FORMATS } from '@app/constants';
+import { DATE_FORMATS, TaxAccountsNumbers } from '@app/constants';
 import { FormService, RefObjectService, AccountService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -89,7 +89,7 @@ export class DetailsRegistrationFormComponent {
 
   @Input() costCenters2: CostCenter[] = [];
 
-  @Input() set selectedRefObjectId(selectedRefObjectId) {
+  @Input() set selectedRefObjectId(selectedRefObjectId: number) {
     this._selectedRefObjectId = selectedRefObjectId;
     this.refObjectType = this.refObjectService.getRefObjectType(selectedRefObjectId);
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(selectedRefObjectId);
@@ -98,20 +98,14 @@ export class DetailsRegistrationFormComponent {
   @Input() set defaultCost1(cost: CostCenter) {
     this._defaultCost1 = cost;
     if (this._defaultCost1 && this.costCenters1.length) {
-      // setTimeout to get rid of "expression has changed" error
-      setTimeout(() => {
-        this.prefillValue('costCenter1Id', this._defaultCost1.id);
-      });
+      this.prefillValue('costCenter1Id', this._defaultCost1.id);
     }
   }
 
   @Input() set defaultCost2(cost: CostCenter) {
     this._defaultCost2 = cost;
     if (this._defaultCost2 && this.costCenters2.length) {
-      // setTimeout to get rid of "expression has changed" error
-      setTimeout(() => {
-        this.prefillValue('costCenter2Id', this._defaultCost2.id);
-      });
+      this.prefillValue('costCenter2Id', this._defaultCost2.id);
     }
   }
 
@@ -176,7 +170,7 @@ export class DetailsRegistrationFormComponent {
     private accountService: AccountService,
   ) {}
 
-  get formPositions() {
+  get formPositions(): FormArray {
     return this._formGroup.get('positions') as FormArray;
   }
 
@@ -196,11 +190,11 @@ export class DetailsRegistrationFormComponent {
     return base;
   }
 
-  setValue(key, value, index) {
+  setValue(key: string, value: number, index: number): void {
     this.formPositions.at(index).patchValue({ [key]: value });
   }
 
-  removePosition(position, index) {
+  removePosition(position: FormGroup, index: number): void {
     if (position.controls.id && position.controls.id.value) {
       this.deleteJournalEntry.emit(position.controls.id.value);
     } else {
@@ -210,7 +204,7 @@ export class DetailsRegistrationFormComponent {
     this.taxQuotePercentageArray = this.taxQuotePercentageArray.filter((item, i) => i !== index);
   }
 
-  get position() {
+  get position(): FormGroup {
     const position = this.formService.getPaymentPosition(this.sourceType);
     this.addPositionValidationHandlers(position);
     this.addPositionTaxQuotaHandlers(position, this.formPositions.getRawValue().length);
@@ -218,7 +212,7 @@ export class DetailsRegistrationFormComponent {
     return position;
   }
 
-  addPosition() {
+  addPosition(): void {
     const costCenter1Id = this._defaultCost1 && this._defaultCost1.id;
     const costCenter2Id = this._defaultCost2 && this._defaultCost2.id;
     this.formPositions.push(this.position);
@@ -230,13 +224,13 @@ export class DetailsRegistrationFormComponent {
     });
   }
 
-  changeUst(value, index) {
+  changeUst(value: number, index: number): void {
     const netto = this.formPositions.at(index).get('netto').value;
     const betrag = +(+value + (netto || 0)).toFixed(2);
     this.setValue('betrag', betrag, index);
   }
 
-  addPositionValidationHandlers(formGroup) {
+  addPositionValidationHandlers(formGroup: AbstractControl): void {
     // notifying conditional validator that the dependent field was changed
     formGroup
       .get('konto')
@@ -252,7 +246,7 @@ export class DetailsRegistrationFormComponent {
       });
   }
 
-  addPositionTaxQuotaHandlers(formGroup, i: number) {
+  addPositionTaxQuotaHandlers(formGroup: AbstractControl, i: number): void {
     formGroup
       .get('preliminaryVatReturnDate')
       .valueChanges.pipe(untilDestroyed(this))
@@ -261,13 +255,13 @@ export class DetailsRegistrationFormComponent {
       });
   }
 
-  handleVatReturnDateChange(value, i: number) {
+  handleVatReturnDateChange(value: { year: string; month: string }, i: number): void {
     const patchObj = this.checkTaxQuoteApplicabilityForPosition(value);
     this.taxQuoteApplicabilityArray[i] = patchObj.isTaxQuotaAvailable;
     this.taxQuotePercentageArray[i] = patchObj.taxQuotaPercentage;
   }
 
-  handleTaxChange(value, i: number) {
+  handleTaxChange(value: string | number, i: number): void {
     this.isReverseChargeValuesArray[i] = this.accountService.isIdOfReverseChargeTaxAccountGroup(value);
   }
 
@@ -280,13 +274,13 @@ export class DetailsRegistrationFormComponent {
     });
   }
 
-  changeNetto(netto, index) {
+  changeNetto(netto: number, index: number): void {
     const taxAccountId = this.formPositions.at(index).get('taxBookingAccountId').value;
     const account = this.accountService.getTaxAccountGroupById(taxAccountId);
     const taxRateValue = account?.value;
     let ust;
 
-    if (account && account.id !== 1400) {
+    if (account && account.id !== TaxAccountsNumbers.eigene) {
       ust = +(netto * taxRateValue).toFixed(2);
       this.setValue('ust', ust, index);
     } else {
@@ -296,7 +290,7 @@ export class DetailsRegistrationFormComponent {
     this.setValue('betrag', betrag, index);
   }
 
-  changeTaxRate(taxAccountId, index) {
+  changeTaxRate(taxAccountId: string | number, index: number): void {
     const account = this.accountService.getTaxAccountGroupById(taxAccountId);
     const taxRateValue = account?.value;
     const netto = this.formPositions.at(index).get('netto').value;
@@ -308,7 +302,7 @@ export class DetailsRegistrationFormComponent {
     }
   }
 
-  prefillValue(name, value, subName?, force = false) {
+  prefillValue(name: string, value: string | number, subName?: string, force = false): void {
     this.formPositions.controls.forEach((item, index) => {
       const positionItem = subName
         ? this.formPositions.at(index).get([name]).get([subName])

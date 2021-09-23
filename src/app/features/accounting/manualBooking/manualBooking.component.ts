@@ -71,7 +71,7 @@ export class ManualBookingComponent {
     });
   }
 
-  upsertJournalEntry(journalEntry: JournalEntry) {
+  upsertJournalEntry(journalEntry: JournalEntry): void {
     if (journalEntry?.id) {
       this.journalEntryService.updateJournalEntries([journalEntry]);
     } else {
@@ -79,7 +79,8 @@ export class ManualBookingComponent {
     }
   }
 
-  handleSelectRefObject(refObject) {
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  handleSelectRefObject(refObject): void {
     const { id } = refObject;
     if (this.selectedRefObjectId !== id) {
       this.selectedRefObjectId = id;
@@ -91,13 +92,13 @@ export class ManualBookingComponent {
     this.selectedRefObjectType = refObject.nodeType;
   }
 
-  getCostCenters(refObjectId) {
+  getCostCenters(refObjectId: number): void {
     this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }));
     this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
     this.costCenters2$ = this.store.select(getCostCenters2byRefObjectId, refObjectId);
   }
 
-  handleDeleteJournalEntry(entryId) {
+  handleDeleteJournalEntry(entryId: number): void {
     this.confirmDialogService
       .afterConfirm('views.dialogues.deleteJournalEntry', () =>
         this.journalEntryService.deleteJournalEntries([entryId], true),
@@ -110,36 +111,38 @@ export class ManualBookingComponent {
       });
   }
 
-  handleEditJournalEntry(journalEntry) {
+  handleEditJournalEntry(journalEntry: JournalEntry): void {
     this.selectedJournalEntry = journalEntry;
     this.scrollIntoForm();
   }
 
-  onResetForm() {
+  onResetForm(): void {
     this.selectedJournalEntry = null;
   }
 
-  checkDeletedJournalEntry(journalEntry) {
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  checkDeletedJournalEntry(journalEntry): void {
     if (this.selectedJournalEntry && this.selectedJournalEntry.id === journalEntry) {
       this.selectedJournalEntry = null;
     }
   }
 
-  scrollIntoForm() {
+  scrollIntoForm(): void {
     const headEl = this.el.nativeElement.querySelector('.column-head');
     headEl.scrollIntoView({ behavior: 'smooth' });
   }
 
-  onFilter(filterValue) {
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  onFilter(filterValue): void {
     const { statusId } = this.filterValues;
     this.filterValues = { ...filterValue, statusId };
   }
 
-  onChangeStatus(statusId) {
+  onChangeStatus(statusId: string): void {
     this.filterValues = { ...this.filterValues, statusId };
   }
 
-  onChangeDateType(dateType) {
+  onChangeDateType(dateType: DateTypes): void {
     this.dateType = dateType;
   }
 }

@@ -1,5 +1,5 @@
 // This file can be replaced during build by using the `fileReplacements` array.
-// `ng build --prod` replaces `environment.ts` with `environment.prod.ts`.
+// `ng build --configuration production` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
 // Don't push changes to this variables
@@ -7,7 +7,7 @@ const baseUrl = '${BACKEND_BASE_URL}' || 'http://18.196.100.136:2368';
 const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 
 const getApiUrl = () => {
-  return env.API_URL || baseUrl + '/' + apiVersion; // eslint-disable-line
+  return env.API_URL || baseUrl + '/' + apiVersion;
 };
 
 export const environment = {
@@ -29,6 +29,7 @@ export const environment = {
       cashBooksApi: `${getApiUrl()}/cashBooks`,
       widgetsApi: `${getApiUrl()}/settings/dashboard/widgets`,
       paymentsApi: `${getApiUrl()}/payments`,
+      transactionAssignsApi: `${getApiUrl()}/transactionAssigns`,
     };
   },
   // Don't push changes to this variables

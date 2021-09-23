@@ -100,7 +100,7 @@ export class ManualBookingFormComponent implements OnInit {
     public accountService: AccountService,
   ) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.createInitialForm();
     this.bookingFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe((value) => {
       const { netto, taxBookingAccountId, ust } = value;
@@ -159,7 +159,7 @@ export class ManualBookingFormComponent implements OnInit {
     this.taxQuoteApplicable = this.taxQuotePercentage !== null;
   }
 
-  onResetForm() {
+  onResetForm(): void {
     if (this.bookingFormGroup) {
       this.bookingFormGroup.reset();
       this.bookingFormGroup.clearValidators();
@@ -178,22 +178,22 @@ export class ManualBookingFormComponent implements OnInit {
     this.formService.setDefaultBookingFormValues(this.bookingFormGroup);
   }
 
-  changeBookingDate(value) {
+  changeBookingDate(value: Date): void {
     if (!this.minDate && !(this.maxDate && this.maxDate < value)) {
       this.minDate = value;
       this.bookingFormGroup.controls.serviceDateStart.patchValue(value);
     }
   }
 
-  changeTaxRate(taxBookingAccountId) {
+  changeTaxRate(taxBookingAccountId: number): void {
     this.formService.changeBookingTaxRate(taxBookingAccountId, this.bookingFormGroup);
   }
 
-  changeNetto(netto) {
+  changeNetto(netto: number): void {
     this.formService.changeBookingNetto(netto, this.bookingFormGroup);
   }
 
-  handleJournalEntryChange(journalEntry: JournalEntry) {
+  handleJournalEntryChange(journalEntry: JournalEntry): void {
     this.currentJournalEntry = journalEntry;
     this.useStoredJournalEntry = true;
   }
@@ -210,7 +210,7 @@ export class ManualBookingFormComponent implements OnInit {
     this.ignoreJournalEntryOnce = false;
   }
 
-  onUpsertJournalEntry() {
+  onUpsertJournalEntry(): void {
     if (!this.useStoredJournalEntry) {
       this.makeCurrentJournalEntry();
     }
@@ -219,7 +219,7 @@ export class ManualBookingFormComponent implements OnInit {
     this.onResetForm();
   }
 
-  setJournalEntry(journalEntry: JournalEntry) {
+  setJournalEntry(journalEntry: JournalEntry): void {
     if (!this.bookingFormGroup || !journalEntry) {
       return;
     }
@@ -230,7 +230,7 @@ export class ManualBookingFormComponent implements OnInit {
     this.maxDate = this.utilsService.dateStringToObject(journalEntry.serviceDateEnd);
   }
 
-  clearDates() {
+  clearDates(): void {
     this.minDate = null;
     this.maxDate = null;
   }

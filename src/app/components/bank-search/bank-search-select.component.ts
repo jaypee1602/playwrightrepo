@@ -32,13 +32,13 @@ export class BankSearchSelectComponent {
     return item ? `${item.name}, ${item.blz}${item.city ? `, ${item.city}` : ''}` : null;
   }
 
-  handleBankSelect(item: Bank) {
+  handleBankSelect(item: Bank): void {
     if (item) {
       this.bankSelect.emit(item.id);
     }
   }
 
-  handleSearchTextChange(searchText: string) {
+  handleSearchTextChange(searchText: string): void {
     this.searchTextChange.emit(searchText);
   }
 }

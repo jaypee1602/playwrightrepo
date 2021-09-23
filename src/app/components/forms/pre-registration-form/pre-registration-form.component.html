@@ -24,8 +24,6 @@
         [formGroup]="formGroup"
         [costCenters1]="costCenters1"
         [costCenters2]="costCenters2"
-        [controlNameCost1]="'costCenter1Id'"
-        [controlNameCost2]="'costCenter2Id'"
         [selectedCost1Id]="formGroup.controls.costCenter1Id.value"
         [selectedCost2Id]="formGroup.controls.costCenter2Id.value"
         (cost1Change)="cost1Change.emit($event)"

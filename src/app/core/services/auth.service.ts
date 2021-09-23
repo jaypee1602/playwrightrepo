@@ -12,7 +12,7 @@ import { StoreService, TenantsService } from '@app/core/services';
 export class AuthService {
   private _decodedAccessToken: string;
 
-  get decodedAccessToken() {
+  get decodedAccessToken(): string {
     return this._decodedAccessToken;
   }
 
@@ -24,7 +24,7 @@ export class AuthService {
     private storeService: StoreService,
   ) {}
 
-  async initAuth() {
+  async initAuth(): Promise<void> {
     return new Promise<void>((resolveFn) => {
       // setup oauthService
       this.oauthService.configure(this.authConfig);
@@ -65,22 +65,30 @@ export class AuthService {
       .then(() => this.store.dispatch(AuthActions.authSuccess({ token })));
   }
 
-  checkQueryParam() {
-    if (location.search) {
-      const callbackUuid = location.search.split('=')[1];
-      this.storeService.persist('callbackUuid', callbackUuid);
+  checkQueryParam(): void {
+    if (window.location.search) {
+      const callbackUuidParam = this.getQueryParam('callbackUuid');
+      if (callbackUuidParam) {
+        this.storeService.persist('callbackUuid', callbackUuidParam);
+      }
     }
   }
 
-  logout() {
+  getQueryParam(param: string): string {
+    const paramRegExp = new RegExp(`[?&]${param}=([^&]+).*$`);
+    const value = window.location.search.match(paramRegExp);
+    return value === null ? '' : decodeURIComponent(value[1].replace(/\+/g, ' '));
+  }
+
+  logout(): void {
     this.oauthService.logOut();
   }
 
-  hasValidIdToken() {
+  hasValidIdToken(): boolean {
     return this.oauthService.hasValidIdToken();
   }
 
-  hasValidAccessToken() {
+  hasValidAccessToken(): boolean {
     return this.oauthService.hasValidAccessToken();
   }
 }

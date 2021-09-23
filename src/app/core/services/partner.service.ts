@@ -7,7 +7,9 @@ import { getPartnersAll, getPartnersIsLoading, getCreditorsAll, getDebtorsAll } 
 import { PartnersActions } from '@app/core/entities/partners';
 import { catchError, map } from 'rxjs/operators';
 import { ApiService } from '@app/core/services/api.service';
-import { Categories, Partner, PartnerType } from '../models';
+import { HttpErrorResponse } from '@angular/common/http';
+import { TypedAction } from '@ngrx/store/src/models';
+import { Categories, InformationUnit, Partner, PartnerType } from '../models';
 
 @Injectable({
   providedIn: 'root',
@@ -66,15 +68,20 @@ export class PartnerService {
     return this.partners.find((partner) => partner.id === id);
   }
 
-  upsertPartner(partner: Partial<Partner>) {
+  upsertPartner(partner: Partial<Partner>): void {
     this.store.dispatch(PartnersActions.UpsertPartner({ partner }));
   }
 
-  deletePartner(id: number) {
+  deletePartner(id: number): void {
     this.store.dispatch(PartnersActions.DeletePartner({ id }));
   }
 
-  createPartnerOnInfoUnitSaving(partner, infoUnit) {
+  createPartnerOnInfoUnitSaving(
+    partner: Partner,
+    infoUnit: InformationUnit,
+  ): Promise<
+    Partner | ({ error: HttpErrorResponse } & TypedAction<'[Partners API] Create/Update Partner Failed'>)
+  > {
     const type = this.isDebtor(infoUnit.category) ? PartnerType.debtor : PartnerType.creditor;
     return this.apiService
       .createPartner({ ...partner, type })
@@ -88,7 +95,11 @@ export class PartnerService {
       .toPromise();
   }
 
-  updatePartnerOnInfoUnitSaving(partner) {
+  updatePartnerOnInfoUnitSaving(
+    partner: Partner,
+  ): Promise<
+    Partner | ({ error: HttpErrorResponse } & TypedAction<'[Partners API] Create/Update Partner Failed'>)
+  > {
     return this.apiService
       .updatePartner(partner)
       .pipe(
@@ -101,7 +112,7 @@ export class PartnerService {
       .toPromise();
   }
 
-  isDebtor(category) {
+  isDebtor(category: string): boolean {
     return (category && category === Categories.OUTGOING_INVOICE) || category === Categories.DEBIT_CONTRACT;
   }
 }

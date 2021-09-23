@@ -1,7 +1,7 @@
+// eslint-disable-next-line max-classes-per-file
 import { AuthConfig } from 'angular-oauth2-oidc';
 import { environment } from 'src/environments/environment';
 import { Injectable } from '@angular/core';
-
 
 export const authConfig: AuthConfig = {
   // Url of the Identity Provider
@@ -28,12 +28,12 @@ export const authConfig: AuthConfig = {
   scope: 'profile email offline_access',
 
   showDebugInformation: true,
+  postLogoutRedirectUri: window.location.origin,
 };
-
 
 @Injectable()
 export class OAuthModuleConfig {
-  resourceServer: OAuthResourceServerConfig = {sendAccessToken: false};
+  resourceServer: OAuthResourceServerConfig = { sendAccessToken: false };
 }
 
 export class OAuthResourceServerConfig {
@@ -43,6 +43,8 @@ export class OAuthResourceServerConfig {
    * If sendAccessToken is set to true, the access_token is send to them too.
    */
   allowedUrls?: Array<string>;
+
   sendAccessToken = true;
+
   customUrlValidation?: (url: string) => boolean;
 }

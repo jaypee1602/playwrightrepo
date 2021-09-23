@@ -120,28 +120,23 @@ import * as actions from './bank-accounting.actions';
 
 @Injectable()
 export class BankAccountingEffects {
-  createMatching$ = createEffect(() =>
+  loadInfoUnitsAfterActions$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(actions.createMatching),
-      switchMap(({ informationUnitIds, transactionIds, differenceAction }) =>
-        this.apiService.createMatching({ informationUnitIds, transactionIds, differenceAction }).pipe(
-          map(() => actions.createMatchingSuccess()),
-          catchError((error) => of(actions.createMatchingFail({ error }))),
-        ),
+      ofType(
+        EntityActions.MatchingsActions.CreateMatchingSuccess,
+        EntityActions.MatchingsActions.DeleteMatchingSuccess,
       ),
-    ),
-  );
-
-  loadInfoUnitsAfterMatchingSuccess$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(actions.createMatchingSuccess),
       map(() => EntityActions.InfoUnitsActions.loadInfoUnits()),
     ),
   );
 
-  loadTransactionsAfterMatchingSuccess$ = createEffect(() =>
+  loadTransactionsAfterActions$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(actions.createMatchingSuccess),
+      ofType(
+        EntityActions.MatchingsActions.CreateMatchingSuccess,
+        EntityActions.MatchingsActions.DeleteMatchingSuccess,
+        EntityActions.TransactionAssignsActions.CreateTransactionAssignSuccess,
+      ),
       withLatestFrom(this.store.select(getBankAccountIds)),
       map(([, bankAccountIds]) =>
         EntityActions.TransactionsActions.TransactionsLoad({ bankAccountIds, page: 0, size: 20 }),
@@ -225,6 +220,44 @@ export class BankAccountingEffects {
           // END OF SECTION TO REMOVE
           map((payments) => actions.getPaymentsSuccess({ payments })),
           catchError((error) => of(actions.getPaymentsFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  loadMatchingTransactions$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.loadMatchingTransactions),
+      switchMap(({ transactionIds }) =>
+        this.apiService.getBatchTransactions(transactionIds).pipe(
+          map((transactions) => actions.loadMatchingTransactionsSuccess({ transactions })),
+          catchError((error) => of(actions.loadMatchingTransactionsFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  getAssignedTransaction$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.getAssignedTransaction),
+      switchMap(({ id }) =>
+        this.apiService.getTransactionById(id).pipe(
+          map((transaction) => actions.getAssignedTransactionSuccess({ assignedTransaction: transaction })),
+          catchError((error) => of(actions.getAssignedTransactionFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  getAssignedJournalEntry$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.getAssignedJournalEntry),
+      switchMap(({ id }) =>
+        this.apiService.getJournalEntryById(id).pipe(
+          map((journalEntry) =>
+            actions.getAssignedJournalEntrySuccess({ assignedJournalEntry: journalEntry }),
+          ),
+          catchError((error) => of(actions.getAssignedJournalEntryFail({ error }))),
         ),
       ),
     ),

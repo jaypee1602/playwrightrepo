@@ -18,7 +18,7 @@ const CustomFormControlBaseClass = CustomFormControlBaseClassFactory<number>({
 })
 export class NumberInputComponent extends CustomFormControlBaseClass {
   // abstract getter from CustomFormControlBaseClass
-  get empty() {
+  get empty(): boolean {
     return this._value === null || isNaN(this._value) || (!this.allowNegativeNumbers && !(this._value > -1));
   }
 

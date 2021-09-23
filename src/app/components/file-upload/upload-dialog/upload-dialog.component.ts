@@ -1,5 +1,12 @@
 import { Component, EventEmitter, Output } from '@angular/core';
-import { Category, AfterUploadData, PaymentAccountType, RefObject } from '@app/core/models';
+import {
+  Category,
+  AfterUploadData,
+  PaymentAccountType,
+  RefObject,
+  CashBook,
+  BankAccount,
+} from '@app/core/models';
 import { ApiService } from '@app/core/services';
 
 @Component({
@@ -30,34 +37,34 @@ export class UploadDialogComponent {
 
   constructor(private apiService: ApiService) {}
 
-  onSelectRefObject(refObject) {
+  onSelectRefObject(refObject: RefObject): void {
     this.selectedRefObject = refObject;
     if (!refObject) {
       this.clearPaymentIds();
     }
   }
 
-  onSelectCategory(category) {
+  onSelectCategory(category: Category): void {
     this.selectedCategory = category;
   }
 
-  onSelectSubCategory(subCategory) {
+  onSelectSubCategory(subCategory: string): void {
     this.selectedSubCategoryName = subCategory;
   }
 
-  onSelectFiles(files) {
+  onSelectFiles(files: File[]): void {
     this.files = files;
   }
 
-  changePaid(paid) {
+  changePaid(paid: boolean): void {
     this.paid = paid;
   }
 
-  onSelectPaymentAccount(account) {
+  onSelectPaymentAccount(account: CashBook | BankAccount): void {
     this.checkAccount(account);
   }
 
-  checkAccount(account) {
+  checkAccount(account: CashBook | BankAccount): void {
     if (account) {
       this.paymentAccountId = account.id;
       this.paymentAccountType = account.accountType;
@@ -66,12 +73,12 @@ export class UploadDialogComponent {
     }
   }
 
-  clearPaymentIds() {
+  clearPaymentIds(): void {
     this.paymentAccountId = null;
     this.paymentAccountType = null;
   }
 
-  uploadFiles() {
+  uploadFiles(): void {
     this.errorMessage = '';
     this.isLoading = true;
     const upload$ = this.apiService.uploadFiles({

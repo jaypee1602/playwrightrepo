@@ -1,8 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Dictionary } from '@ngrx/entity';
-import { take } from 'rxjs/operators';
 import { MatTableDataSource } from '@angular/material/table';
-import { UserService } from '@app/core/services/user.service';
 import { DateTypes, JournalEntryStatus, JournalEntry, JournalEntrySourceType } from '@app/core/models';
 import { FilterNames } from '@app/constants';
 
@@ -38,44 +36,35 @@ export class JournalEntriesGridComponent {
 
   @Input() set journalEntries(journalEntries: JournalEntry[]) {
     if (journalEntries) {
-      const creatorIds = journalEntries.map((entry) => entry && entry.createdBy);
-      this.userService
-        .getUsersEmailsArrayAsObservable(creatorIds)
-        .pipe(take(1))
-        .subscribe((result) => {
-          creatorIds.forEach((id, index) => {
-            this.creatorNames[id] = result[index] ? result[index] : `${id}`;
-          });
-          this.displayedColumns = this.hideControls
-            ? [
-                'id',
-                'debit',
-                'credit',
-                'bookingDate',
-                'documentDate',
-                'serviceDateStart',
-                'serviceDateEnd',
-                'preliminaryVatReturnDate',
-                'creatorName',
-                'status',
-              ]
-            : [
-                'id',
-                'debit',
-                'credit',
-                'bookingDate',
-                'documentDate',
-                'serviceDateStart',
-                'serviceDateEnd',
-                'preliminaryVatReturnDate',
-                'creatorName',
-                'status',
-                'editColumn',
-                'deleteColumn',
-              ];
-          this.initTable(journalEntries);
-          this.setDataFilter(this.filterValue);
-        });
+      this.displayedColumns = this.hideControls
+        ? [
+            'id',
+            'debit',
+            'credit',
+            'bookingDate',
+            'documentDate',
+            'serviceDateStart',
+            'serviceDateEnd',
+            'preliminaryVatReturnDate',
+            'creatorName',
+            'status',
+          ]
+        : [
+            'id',
+            'debit',
+            'credit',
+            'bookingDate',
+            'documentDate',
+            'serviceDateStart',
+            'serviceDateEnd',
+            'preliminaryVatReturnDate',
+            'creatorName',
+            'status',
+            'editColumn',
+            'deleteColumn',
+          ];
+      this.initTable(journalEntries);
+      this.setDataFilter(this.filterValue);
     }
   }
 
@@ -88,9 +77,7 @@ export class JournalEntriesGridComponent {
 
   @Output() editJournalEntry = new EventEmitter<JournalEntry>();
 
-  constructor(private readonly userService: UserService) {}
-
-  initTable(data) {
+  initTable(data: JournalEntry[]): void {
     this.dataSource = new MatTableDataSource(data);
     this.dataSource.filterPredicate = (journalEntry, filter) => {
       // if serviceDateEnd null use serviceDateStart
@@ -109,7 +96,7 @@ export class JournalEntriesGridComponent {
     };
   }
 
-  setDataFilter(filterValue: FilterValue) {
+  setDataFilter(filterValue: FilterValue): void {
     if (this.dataSource && filterValue) {
       this.dataSource.filter =
         filterValue[FilterNames.fromDate] ||
@@ -120,11 +107,11 @@ export class JournalEntriesGridComponent {
     }
   }
 
-  deleteEntry(journalEntry) {
+  deleteEntry(journalEntry: JournalEntry): void {
     this.deleteJournalEntry.emit(journalEntry.id);
   }
 
-  editEntry(journalEntry) {
+  editEntry(journalEntry: JournalEntry): void {
     this.editJournalEntry.emit(journalEntry);
   }
 }

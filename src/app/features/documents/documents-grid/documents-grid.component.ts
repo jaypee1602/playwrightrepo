@@ -1,12 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
-import { PartnerType, InformationUnit, InfoUnitStatus } from '@app/core/models';
+import { PartnerType, InformationUnit, InfoUnitStatus, Category } from '@app/core/models';
 import { Subject } from 'rxjs';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { UtilsService } from '@app/core/services';
 import { FormControl, FormGroup } from '@angular/forms';
 import { FilterSelectNames, FilterNames, routesList } from '@app/constants';
+import { FilterItemType, FilterType } from '@app/core/models/tableFilters.model';
 
 @Component({
   selector: 'do-documents-grid',
@@ -63,14 +64,6 @@ export class DocumentsGridComponent implements OnInit {
     }
   }
 
-  @Input() set filter(filterValues) {
-    if (filterValues) {
-      this.dataSource.filter = filterValues;
-    } else if (this.dataSource) {
-      this.dataSource.filter = '';
-    }
-  }
-
   @Output() previewDocument = new EventEmitter();
 
   @Output() displaySummary = new EventEmitter();
@@ -79,7 +72,7 @@ export class DocumentsGridComponent implements OnInit {
 
   constructor(private readonly utilsService: UtilsService) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.dateForm.get([FilterNames.fromDate]).valueChanges.subscribe((fromDateValue) => {
       this.filterValues.fromDate = new Date(fromDateValue);
       this.dataSource.filter = this.filterValues;
@@ -90,7 +83,7 @@ export class DocumentsGridComponent implements OnInit {
     });
   }
 
-  initTable(infoUnits: InformationUnit[]) {
+  initTable(infoUnits: InformationUnit[]): void {
     this.dataSource = new MatTableDataSource(infoUnits);
     this.dataSource.filterPredicate = (infoUnit, filter) =>
       !!filter.refObjectId &&
@@ -109,12 +102,12 @@ export class DocumentsGridComponent implements OnInit {
     this.dataSource.filter = this.filterValues;
   }
 
-  handleFilter(filters, filterName) {
+  handleFilter(filters: FilterType, filterName: string): void {
     let filterValue = [...filters];
     if (filterName === FilterNames.category) {
-      filterValue = filterValue.map((item) => ({ ...item, id: item.name }));
+      filterValue = filterValue.map((item: Category) => ({ ...item, id: item.name }));
     }
-    this.filterValues[filterName] = filterValue.map((item) => item.id);
+    this.filterValues[filterName] = filterValue.map((item: FilterItemType) => item.id);
     this.dataSource.filter = this.filterValues;
     if (filterValue && !filterValue.length) {
       const isLength = Object.values(this.filterValues).some((item) => item && !!item.length);
@@ -124,22 +117,22 @@ export class DocumentsGridComponent implements OnInit {
     }
   }
 
-  openSelect(name) {
+  openSelect(name: string): void {
     this.openChanges.next(name);
   }
 
-  clearDateFilter() {
+  clearDateFilter(): void {
     this.dateForm.reset();
     this.filterValues.fromDate = null;
     this.filterValues.toDate = null;
     this.dataSource.filter = this.filterValues;
   }
 
-  onPreviewDocument(infoUnit: InformationUnit) {
+  onPreviewDocument(infoUnit: InformationUnit): void {
     this.previewDocument.emit(infoUnit);
   }
 
-  onDisplaySummary(infoUnit) {
+  onDisplaySummary(infoUnit: InformationUnit): void {
     this.displaySummary.emit(infoUnit);
   }
 }

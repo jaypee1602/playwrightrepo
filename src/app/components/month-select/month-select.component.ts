@@ -51,15 +51,13 @@ export class MonthSelectComponent {
 
   @Input() monthLabel = '';
 
-  @Input() controlName: string;
-
   @Input() isEmptyValue: boolean;
 
   @Output() dateChange = new EventEmitter<{ year: string; month: string }>();
 
   constructor(private translateService: TranslateService) {}
 
-  emitChanges() {
+  emitChanges(): void {
     this.dateChange.emit(this.formGroup.getRawValue());
   }
 }

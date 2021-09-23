@@ -30,7 +30,7 @@ export class InfoUnitPauseContainer {
     private notificationService: NotificationService,
   ) {}
 
-  openDialog() {
+  openDialog(): void {
     const { id, status } = this._infoUnit;
     if (this.isPaused) {
       this.infoUnitService.save({ id, status, paused: false }).subscribe(

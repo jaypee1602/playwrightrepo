@@ -22,13 +22,13 @@ export class JournalEntryExportService {
       .subscribe((exportContainers) => this.exportContainers$.next(exportContainers));
   }
 
-  getContainerName(container: JournalEntryExportContainer) {
+  getContainerName(container: JournalEntryExportContainer): string {
     const monthString = container.dateExported.split('-')[1];
     const monthName = this.languageService.getMonthByNumber(parseInt(monthString, 10));
     return `${monthName}_${container.index}`;
   }
 
-  export(yearMonth: string, refObjectId) {
+  export(yearMonth: string, refObjectId: number): void {
     this.store.dispatch(
       JournalEntriesActions.CreateNewExportContainer({
         refObjectId,
@@ -37,11 +37,11 @@ export class JournalEntryExportService {
     );
   }
 
-  load(refObjectId) {
+  load(refObjectId: number): void {
     this.store.dispatch(JournalEntriesActions.LoadExportContainers({ refObjectId }));
   }
 
-  download(journalEntryContainer: JournalEntryExportContainer) {
+  download(journalEntryContainer: JournalEntryExportContainer): void {
     this.store.dispatch(JournalEntriesActions.SaveExportContainerCsv({ journalEntryContainer }));
   }
 }

@@ -3,6 +3,9 @@
  * Do not make direct changes to the file.
  */
 
+import { Type } from "@angular/core";
+import { UserRights } from "./userRights.model";
+
 export interface paths {
   "/api/v1/workspace": {
     get: operations["getWorkspace"];
@@ -40,6 +43,11 @@ export interface paths {
     put: operations["updatePartnerV1"];
     delete: operations["deletePartnerV1"];
   };
+  "/api/v1/matchings/{matchingId}": {
+    get: operations["getMatching_1"];
+    put: operations["updateMatching"];
+    delete: operations["deleteMatching_1"];
+  };
   "/api/v1/journalEntries/{journalEntryId}": {
     get: operations["getJournalEntryV1"];
     put: operations["updateJournalEntryV1"];
@@ -61,6 +69,10 @@ export interface paths {
   "/api/v1/users": {
     get: operations["getUsersV1"];
     post: operations["createUserV1"];
+  };
+  "/api/v1/transactionAssigns": {
+    get: operations["getAllTransactionAssign"];
+    post: operations["createTransactionAssignment"];
   };
   "/api/v1/settings/dashboard/widgets": {
     get: operations["getUserSettingsV1"];
@@ -127,6 +139,10 @@ export interface paths {
   "/api/v1/users/me": {
     get: operations["getCurrentUserV1"];
   };
+  "/api/v1/transactionAssigns/{transactionAssignId}": {
+    get: operations["getMatching"];
+    delete: operations["deleteMatching"];
+  };
   "/api/v1/referenceObjects/{refObjectId}/journalEntryImportContainers/{importContainerId}": {
     get: operations["getJournalEntryImportContainerV1"];
     delete: operations["deleteJournalEntryImportContainerV1"];
@@ -155,9 +171,6 @@ export interface paths {
   };
   "/api/v1/referenceObjects/nodeTypes": {
     get: operations["getNodeTypesV1"];
-  };
-  "/api/v1/matchings/{matchingId}": {
-    get: operations["getMatching"];
   };
   "/api/v1/informationUnits/{informationUnitId}/comments/{commentId}": {
     get: operations["getInformationUnitCommentV1"];
@@ -197,6 +210,9 @@ export interface paths {
   "/api/v1/bankAccounts/transactions": {
     get: operations["getAllBankAccountTransactionsV1"];
   };
+  "/api/v1/bankAccounts/transactions/{transactionId}": {
+    get: operations["getBankAccountTransactionByIdV1"];
+  };
   "/api/v1/accounts": {
     get: operations["getCommonBookingAccountsV1"];
   };
@@ -214,14 +230,14 @@ export interface components {
     Workspace: {
       name: string;
     };
+    /** A response containing a workspace */
+    WorkspaceResponse: {
+      workspace?: components["schemas"]["Workspace"];
+    };
     /** A response containing a message and possibly a list of errors */
     MessageResponse: {
       message?: string;
       errors?: string[];
-    };
-    /** A response containing a workspace */
-    WorkspaceResponse: {
-      workspace?: components["schemas"]["Workspace"];
     };
     PaymentAccountRightsDTO: {
       paymentAccountId?: number;
@@ -362,6 +378,28 @@ export interface components {
       preferred?: boolean;
       aliasName?: string;
     };
+    /** The data needed to update a (partial) matching */
+    MatchingUpdateDTO: {
+      informationUnitIds?: number[];
+      transactionIds?: number[];
+    };
+    /** Data of a matching */
+    Matching: {
+      informationUnitIds?: number[];
+      transactionIds?: number[];
+      /** The action to take if a difference between the amount occurs */
+      differenceAction?: "PARTIAL_PAYMENT" | "SKONTO" | "DEFECTIVE_PERFORMANCE" | string;
+      id?: number;
+      uuid?: string;
+      created?: string;
+      updated?: string;
+      correctedDifference?: number;
+      journalEntryIds?: number[];
+    };
+    /** A response containing one matching */
+    MatchingResponse: {
+      matching?: components["schemas"]["Matching"];
+    };
     /** A position (credit or debit) of a journal entry */
     JournalEntryPositionDTO: {
       credit?: boolean;
@@ -383,19 +421,7 @@ export interface components {
       serviceDateEnd?: string;
       preliminaryVatReturnDate?: {
         year?: number;
-        month?:
-          | "JANUARY"
-          | "FEBRUARY"
-          | "MARCH"
-          | "APRIL"
-          | "MAY"
-          | "JUNE"
-          | "JULY"
-          | "AUGUST"
-          | "SEPTEMBER"
-          | "OCTOBER"
-          | "NOVEMBER"
-          | "DECEMBER";
+        month?: Month
         monthValue?: number;
         leapYear?: boolean;
       };
@@ -443,25 +469,14 @@ export interface components {
       documentDate?: string;
       preliminaryVatReturnDate?: {
         year?: number;
-        month?:
-          | "JANUARY"
-          | "FEBRUARY"
-          | "MARCH"
-          | "APRIL"
-          | "MAY"
-          | "JUNE"
-          | "JULY"
-          | "AUGUST"
-          | "SEPTEMBER"
-          | "OCTOBER"
-          | "NOVEMBER"
-          | "DECEMBER";
+        month?: Month;
         monthValue?: number;
         leapYear?: boolean;
       };
       dueDate?: string;
       bookingIds?: number[];
       totalAmount?: number;
+      matchingAmount?: number;
     };
     /** Data related to the information unit of the contract category type */
     InformationUnitContractDTO: {
@@ -488,7 +503,7 @@ export interface components {
       hiddenOnUpv?: boolean;
       invoiceNumber?: string;
       partnerId?: number;
-      matchings?: components["schemas"]["Matching"][];
+      matching?: components["schemas"]["Matching"];
       paymentAccountId?: number;
       paymentAccountType?: "CASH_BOOK" | "BANK_ACCOUNT";
       statusChanges?: components["schemas"]["InformationUnitStatusChangeDTO"][];
@@ -497,6 +512,7 @@ export interface components {
       scheduledPayments?: components["schemas"]["ScheduledPaymentDTO"][];
       lineItems?: components["schemas"]["LineItemDTO"][];
       executedPayments?: components["schemas"]["FinApiPaymentDTO"][];
+      reviewed?: boolean;
       id?: number;
       uuid?: string;
       created?: string;
@@ -534,19 +550,7 @@ export interface components {
       status?: string;
       preliminaryVatReturnDate: {
         year?: number;
-        month?:
-          | "JANUARY"
-          | "FEBRUARY"
-          | "MARCH"
-          | "APRIL"
-          | "MAY"
-          | "JUNE"
-          | "JULY"
-          | "AUGUST"
-          | "SEPTEMBER"
-          | "OCTOBER"
-          | "NOVEMBER"
-          | "DECEMBER";
+        month?: Month;
         monthValue?: number;
         leapYear?: boolean;
       };
@@ -564,21 +568,6 @@ export interface components {
       updated?: string;
       description?: string;
       lineItemList?: components["schemas"]["LineItemDTO"][];
-    };
-    /** Data of a matching */
-    Matching: {
-      informationUnitIds: number[];
-      transactionIds: number[];
-      /** The action to take if a difference between the amount occurs */
-      differenceAction?:
-        | "INVOICE_CORRECTION"
-        | "PARTIAL_PAYMENT"
-        | "SKONTO"
-        | "DEFECTIVE_PERFORMANCE";
-      id?: number;
-      uuid?: string;
-      created?: string;
-      updated?: string;
     };
     S3FileDTO: {
       id?: number;
@@ -663,9 +652,31 @@ export interface components {
       uuid?: string;
       created?: string;
       updated?: string;
+      userRightsDTO?: Partial<UserRights>;
     };
     UserResponse: {
       user?: components["schemas"]["UserDTO"];
+    };
+    /** The data needed to create a new Transaction Assign */
+    TransactionAssignCreateDTO: {
+      refObjectId: number;
+      transactionId: number;
+      taxValue: number;
+      bookingAccountId: number;
+      taxType: string;
+    };
+    /** Data of a transaction assign */
+    TransactionAssign: {
+      journalEntryId: number;
+      transactionId: number;
+      id?: number;
+      uuid?: string;
+      created?: string;
+      updated?: string;
+    };
+    /** A response containing a transaction assign */
+    TransactionAssignResponse: {
+      transactionAssign?: components["schemas"]["TransactionAssign"];
     };
     JournalEntryImportContainerCreateDTO: {
       s3FileId?: number;
@@ -755,15 +766,7 @@ export interface components {
       informationUnitIds: number[];
       transactionIds: number[];
       /** The action to take if a difference between the amount occurs */
-      differenceAction?:
-        | "INVOICE_CORRECTION"
-        | "PARTIAL_PAYMENT"
-        | "SKONTO"
-        | "DEFECTIVE_PERFORMANCE";
-    };
-    /** A response containing one matching */
-    MatchingResponse: {
-      matching?: components["schemas"]["Matching"];
+      differenceAction?: "PARTIAL_PAYMENT" | "SKONTO" | "DEFECTIVE_PERFORMANCE";
     };
     /** Data to create an information unit */
     InformationUnitCreateDTO: {
@@ -844,6 +847,10 @@ export interface components {
     UsersResponse: {
       users?: components["schemas"]["UserDTO"][];
     };
+    /** A response containing many transaction assign */
+    TransactionAssignsResponse: {
+      transactionAssigns?: components["schemas"]["TransactionAssign"][];
+    };
     JournalEntryImportContainersResponse: {
       importContainers?: components["schemas"]["JournalEntryImportContainerDTO"][];
     };
@@ -889,6 +896,85 @@ export interface components {
     };
     BankSearchResponse: {
       results?: components["schemas"]["BankDTO"][];
+    };
+    /** data of a bank transaction as returned by finApi */
+    FinApiBankTransactionDTO: {
+      id?: number;
+      uuid?: string;
+      created?: string;
+      updated?: string;
+      finApiId?: number;
+      accountId?: number;
+      counterpart?: components["schemas"]["FinApiPaymentCounterpartDTO"];
+      category?: components["schemas"]["FinApiPaymentCategoryDTO"];
+      labels?: components["schemas"]["FinApiPaymentLabelDTO"][];
+      valueDate?: string;
+      bankBookingDate?: string;
+      finApiBookingDate?: string;
+      amount?: number;
+      purpose?: string;
+      type?: string;
+      typeCodeZka?: string;
+      typeCodeSwift?: string;
+      sepaPurposeCode?: string;
+      primanota?: string;
+      isPotentialDuplicate?: boolean;
+      isAdjustingEntry?: boolean;
+      isNew?: boolean;
+      importDate?: string;
+      endToEndReference?: string;
+      compensationAmount?: number;
+      originalAmount?: number;
+      differentCreditor?: string;
+      differentDebtor?: string;
+      /** the following status values are possible: SYNCHRONIZED = 100L, PROPOSED_MATCHING = 200L, MATCHED = 300L */
+      status?: 100 | 200 | 300;
+      matching?: components["schemas"]["Matching"];
+      matchingDTO?: components["schemas"]["Matching"];
+      potentialDuplicate?: boolean;
+      adjustingEntry?: boolean;
+      new?: boolean;
+    };
+    /** single bank transaction */
+    FinApiBankTransactionResponse: {
+      transaction?: components["schemas"]["FinApiBankTransactionDTO"];
+    };
+    /** data of a payment category as returned by finApi */
+    FinApiPaymentCategoryDTO: {
+      id?: number;
+      uuid?: string;
+      created?: string;
+      updated?: string;
+      finApiId?: number;
+      name?: string;
+      isCustom?: boolean;
+      custom?: boolean;
+    };
+    /** data of a payment's counterpart as returned by finApi */
+    FinApiPaymentCounterpartDTO: {
+      id?: number;
+      uuid?: string;
+      created?: string;
+      updated?: string;
+      name?: string;
+      accountNumber?: string;
+      iban?: string;
+      blz?: string;
+      bic?: string;
+      bankName?: string;
+      mandateReference?: string;
+      customerReference?: string;
+      creditorId?: string;
+      debitorId?: string;
+    };
+    /** data of a payment label as returned by finApi */
+    FinApiPaymentLabelDTO: {
+      id?: number;
+      uuid?: string;
+      created?: string;
+      updated?: string;
+      finApiId?: number;
+      name?: string;
     };
   };
 }
@@ -1225,6 +1311,86 @@ export interface operations {
       };
     };
   };
+  getMatching_1: {
+    parameters: {
+      path: {
+        matchingId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MatchingResponse"];
+        };
+      };
+      /** in case the matching does not exist */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
+  updateMatching: {
+    parameters: {
+      path: {
+        matchingId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MatchingResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case the matching does not exist */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["MatchingUpdateDTO"];
+      };
+    };
+  };
+  deleteMatching_1: {
+    parameters: {
+      path: {
+        matchingId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MatchingResponse"];
+        };
+      };
+      /** the requested matching is not deletable */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the requested matching could not be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
   getJournalEntryV1: {
     parameters: {
       path: {
@@ -1441,6 +1607,49 @@ export interface operations {
     requestBody: {
       content: {
         "application/json": components["schemas"]["UserCreateDTO"];
+      };
+    };
+  };
+  getAllTransactionAssign: {
+    responses: {
+      /** default response */
+      default: {
+        content: {
+          "application/json": components["schemas"]["TransactionAssignsResponse"];
+        };
+      };
+    };
+  };
+  createTransactionAssignment: {
+    responses: {
+      /** the transaction assign was successfully created */
+      201: {
+        content: {
+          "application/json": components["schemas"]["TransactionAssignResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is missing the rights to view the information i.e. due to the status */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case a booking account or ref object or transaction couldn't be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["TransactionAssignCreateDTO"];
       };
     };
   };
@@ -1966,11 +2175,6 @@ export interface operations {
     };
   };
   createFileV1: {
-    parameters: {
-      query: {
-        source?: string;
-      };
-    };
     responses: {
       /** Created */
       201: {
@@ -2008,6 +2212,7 @@ export interface operations {
         "application/json": {
           file: string;
           infoUnitCreateDTO?: components["schemas"]["InformationUnitCreateDTO"];
+          source?: string;
         };
       };
     };
@@ -2125,6 +2330,54 @@ export interface operations {
       200: {
         content: {
           "application/json": components["schemas"]["Response"];
+        };
+      };
+    };
+  };
+  getMatching: {
+    parameters: {
+      path: {
+        transactionAssignId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["TransactionAssignResponse"];
+        };
+      };
+      /** the requested transaction assign could not be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["TransactionAssignResponse"];
+        };
+      };
+    };
+  };
+  deleteMatching: {
+    parameters: {
+      path: {
+        transactionAssignId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the requested transaction assign was already reviewed */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the requested transaction assign could not be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
         };
       };
     };
@@ -2438,27 +2691,6 @@ export interface operations {
       200: {
         content: {
           "application/json": components["schemas"]["NodeTypesDTO"];
-        };
-      };
-    };
-  };
-  getMatching: {
-    parameters: {
-      path: {
-        matchingId: number;
-      };
-    };
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/json": components["schemas"]["MatchingResponse"];
-        };
-      };
-      /** in case the matching does not exist */
-      404: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
         };
       };
     };
@@ -2806,6 +3038,33 @@ export interface operations {
       };
     };
   };
+  getBankAccountTransactionByIdV1: {
+    parameters: {
+      path: {
+        transactionId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["FinApiBankTransactionResponse"];
+        };
+      };
+      /** the user is not authorized to access the transaction */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the transaction was not found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
   getCommonBookingAccountsV1: {
     responses: {
       /** OK */
@@ -2842,5 +3101,18 @@ export interface operations {
     };
   };
 }
+
+export type Month = "JANUARY"
+| "FEBRUARY"
+| "MARCH"
+| "APRIL"
+| "MAY"
+| "JUNE"
+| "JULY"
+| "AUGUST"
+| "SEPTEMBER"
+| "OCTOBER"
+| "NOVEMBER"
+| "DECEMBER";
 
 export interface external {}

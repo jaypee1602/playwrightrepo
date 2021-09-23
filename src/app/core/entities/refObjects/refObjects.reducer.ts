@@ -1,6 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter, Dictionary } from '@ngrx/entity';
-import { Account, RefObject, TotalsDescriptor, AccountTotalsDescriptor } from '@app/core/models';
+import { Account, RefObject, TotalsDescriptor, AccountAmountsCalculation } from '@app/core/models';
 import { TAX_ACCOUNT_IDS } from '@app/constants';
 import { RefObjActions } from './refObjects.actions';
 
@@ -13,7 +13,7 @@ export interface RefObjectsState extends EntityState<RefObject> {
   guvAccountsTotalsLoading: boolean;
   entities: Dictionary<RefObject>;
   guvAccountTotals: Dictionary<TotalsDescriptor>;
-  accountTotals: Dictionary<AccountTotalsDescriptor[]>;
+  accountTotals: Dictionary<AccountAmountsCalculation>;
   accountCategories: Dictionary<TotalsDescriptor[]>;
   commonAccounts: Account[];
   taxAccounts: Account[];
@@ -194,7 +194,7 @@ const reducer = createReducer(
   ),
 );
 
-export function RefObjectsReducer(state: RefObjectsState, action: Action) {
+export function RefObjectsReducer(state: RefObjectsState, action: Action): RefObjectsState {
   return reducer(state, action);
 }
 

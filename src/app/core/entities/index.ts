@@ -81,6 +81,22 @@ import {
   ImportContainersSelectors,
 } from './importContainers';
 
+import {
+  MatchingsActions,
+  MatchingsReducer,
+  MatchingsState,
+  MatchingsEffects,
+  MatchingsSelectors,
+} from './matchings';
+
+import {
+  TransactionAssignsActions,
+  TransactionAssignsReducer,
+  TransactionAssignsState,
+  TransactionAssignsEffects,
+  TransactionAssignsSelectors,
+} from './transactionAssigns';
+
 export interface EntityState {
   categories: CategoriesState;
   refObjects: RefObjectsState;
@@ -94,9 +110,11 @@ export interface EntityState {
   journalEntries: JournalEntriesState;
   importMappings: ImportMappingsState;
   importContainers: ImportContainersState;
+  matchings: MatchingsState;
+  transactionAssigns: TransactionAssignsState;
 }
 
-export function EntityReducer(state: EntityState, action: Action) {
+export function EntityReducer(state: EntityState, action: Action): EntityState {
   return combineReducers({
     categories: CategoriesReducer,
     refObjects: RefObjectsReducer,
@@ -110,6 +128,8 @@ export function EntityReducer(state: EntityState, action: Action) {
     journalEntries: JournalEntriesReducer,
     importMappings: ImportMappingsReducer,
     importContainers: ImportContainersReducer,
+    matchings: MatchingsReducer,
+    transactionAssigns: TransactionAssignsReducer,
   })(state, action);
 }
 
@@ -126,6 +146,8 @@ export const EntityEffects = [
   JournalEntriesEffects,
   ImportMappingsEffects,
   ImportContainersEffects,
+  MatchingsEffects,
+  TransactionAssignsEffects,
 ];
 
 export const EntityActions = {
@@ -141,6 +163,8 @@ export const EntityActions = {
   JournalEntriesActions,
   ImportMappingsActions,
   ImportContainersActions,
+  MatchingsActions,
+  TransactionAssignsActions,
 };
 
 export const getEntityState = createFeatureSelector<EntityState>('entity');
@@ -377,4 +401,25 @@ export const getImportDataIsLoading = createSelector(
 export const getImportContainerIsCreating = createSelector(
   getImportContainersState,
   (state) => state.isCreating,
+);
+
+// --- Matchings ---
+export const matchingsState = createSelector(getEntityState, (state: EntityState) => state.matchings);
+
+export const getMatchingsAll = createSelector(matchingsState, MatchingsSelectors.selectAll);
+export const getMatchingsIsLoading = createSelector(matchingsState, (state) => state.isLoading);
+
+// --- TransactionAssigns ---
+export const transactionAssignsState = createSelector(
+  getEntityState,
+  (state: EntityState) => state.transactionAssigns,
+);
+
+export const getTransactionAssignsAll = createSelector(
+  transactionAssignsState,
+  TransactionAssignsSelectors.selectAll,
+);
+export const getTransactionAssignsIsLoading = createSelector(
+  transactionAssignsState,
+  (state) => state.isLoading,
 );

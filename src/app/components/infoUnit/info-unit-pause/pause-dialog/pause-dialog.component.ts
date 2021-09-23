@@ -9,11 +9,11 @@ export class PauseDialogComponent {
 
   @Output() saveClick = new EventEmitter<{ commentText: string }>();
 
-  onCommentChange(commentText) {
+  onCommentChange(commentText: string): void {
     this.commentText = commentText;
   }
 
-  onSave() {
+  onSave(): void {
     this.saveClick.emit({ commentText: this.commentText });
   }
 }

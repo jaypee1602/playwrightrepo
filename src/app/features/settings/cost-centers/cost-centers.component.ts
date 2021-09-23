@@ -31,7 +31,7 @@ export class CostCentersComponent {
 
   constructor(private store: Store<State>, private confirmDialogService: ConfirmDialogService) {}
 
-  handleSelectRefObject(refObjectId) {
+  handleSelectRefObject(refObjectId: number): void {
     this.onResetForm();
     this.selectedRefObjectId = refObjectId;
     if (refObjectId) {
@@ -39,7 +39,7 @@ export class CostCentersComponent {
     }
   }
 
-  getCostCenters(refObjectId) {
+  getCostCenters(refObjectId: number): void {
     this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }));
 
     this.isLoading$ = this.store.select(getCostCentersIsLoading);
@@ -54,7 +54,7 @@ export class CostCentersComponent {
       });
   }
 
-  onDeleteCostCenter(costCenterId) {
+  onDeleteCostCenter(costCenterId: number): void {
     const refObjectId = this.selectedRefObjectId;
     this.confirmDialogService
       .open('views.dialogues.deleteCostCenter')
@@ -72,11 +72,11 @@ export class CostCentersComponent {
       });
   }
 
-  onEditCostCenter(costCenter) {
+  onEditCostCenter(costCenter: CostCenter): void {
     this.selectedCostCenter = costCenter;
   }
 
-  onUpsertCostCenter(costCenter) {
+  onUpsertCostCenter(costCenter: CostCenter): void {
     this.store.dispatch(
       EntityActions.CostCentersActions.UpsertCostCenter({
         refObjectId: this.selectedRefObjectId,
@@ -85,13 +85,13 @@ export class CostCentersComponent {
     );
   }
 
-  checkDeletedCostCenter(id) {
+  checkDeletedCostCenter(id: number): void {
     if (this.selectedCostCenter && this.selectedCostCenter.id === id) {
       this.selectedCostCenter = null;
     }
   }
 
-  onResetForm() {
+  onResetForm(): void {
     this.selectedCostCenter = null;
   }
 }

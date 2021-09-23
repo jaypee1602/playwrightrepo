@@ -93,7 +93,7 @@ export class DashboardComponent {
     } catch (e) {} // eslint-disable-line
   }
 
-  batchTotalAmountAccounts(refObjects) {
+  batchTotalAmountAccounts(refObjects: RefObject[]): void {
     if (refObjects && refObjects.length) {
       const refObjectIds = refObjects.map((item) => item.id);
       const startOfTheYear = this.utilsService.startOfYear();
@@ -109,7 +109,7 @@ export class DashboardComponent {
     }
   }
 
-  saveLayout() {
+  saveLayout(): void {
     this.animationEnds = true;
     this.isEditMode = false;
     const userSettings = {
@@ -159,25 +159,28 @@ export class DashboardComponent {
     this.lastResizeDifference = 0;
   }
 
-  makeValidateResize = (type: string) => (event: ResizeEvent) => this.validateResize(event, type);
+  makeValidateResize =
+    (type: string) =>
+    (event: ResizeEvent): boolean =>
+      this.validateResize(event, type);
 
   // DnD section
-  onDragged(item) {
+  onDragged(item: WidgetDescriptor): void {
     const index = this.widgetsList.indexOf(item);
     this.widgetsList.splice(index, 1);
   }
 
-  onDrop(event: DndDropEvent) {
+  onDrop(event: DndDropEvent): void {
     const index = event.index > -1 ? event.index : this.widgetsList.length;
     this.widgetsList.splice(index, 0, event.data);
   }
 
-  onRemoveWidget(type) {
+  onRemoveWidget(type: string): void {
     this.widgetsList = this.widgetsList.filter((item) => item.type !== type);
     this.getRemovedWidgets();
   }
 
-  addWidget() {
+  addWidget(): void {
     const dialogRef = this.dialog.open(AddWidgetsDialogComponent, {
       width: '450px',
       panelClass: 'dialog-centered',
@@ -190,7 +193,7 @@ export class DashboardComponent {
     });
   }
 
-  getRemovedWidgets() {
+  getRemovedWidgets(): void {
     this.removedWidgets = this.defaultWidgetsList.filter(
       (item) => !this.widgetsList.map((widget) => widget.type).includes(item.type),
     );

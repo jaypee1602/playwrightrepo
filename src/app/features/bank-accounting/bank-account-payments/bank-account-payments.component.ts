@@ -36,11 +36,11 @@ export class BankAccountPaymentsComponent implements OnInit {
     this.isPaymentsLoading$ = store.select(getIsLoadingPayments);
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.store.dispatch(actions.getPayments());
   }
 
-  onSelectPaymentAccount(paymentId) {
+  onSelectPaymentAccount(paymentId: number): void {
     if (paymentId) {
       this.paymentId = paymentId;
       this.filterPaymentsValues = { ...{ paymentId, refObjectId: null } };
@@ -53,7 +53,7 @@ export class BankAccountPaymentsComponent implements OnInit {
     }
   }
 
-  onSelectRefObject(refObjectId) {
+  onSelectRefObject(refObjectId: number): void {
     if (refObjectId) {
       this.refObjectId = refObjectId;
       this.filterPaymentsValues = { ...{ refObjectId, paymentId: null } };

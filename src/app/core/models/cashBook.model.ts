@@ -5,6 +5,7 @@ export type CashBookDTO = components['schemas']['CashBookDTO'];
 
 export interface CashBook extends CashBookDTO {
   accountType?: PaymentAccountType.CASH_BOOK;
+  aliasName?: string;
 }
 
 export function generateMockCashBooks(): CashBook[] {

@@ -28,7 +28,7 @@ export const ImportBankFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
-export const LoadBankData = createAction('[Banks API] Load Bank Data', props<{ id: number }>());
+export const LoadBankData = createAction('[Banks API] Load Bank Data', props<{ id: number | string }>());
 
 export const LoadBankDataSuccess = createAction('[Banks API] Load Bank Data Success');
 

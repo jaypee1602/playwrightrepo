@@ -28,7 +28,7 @@ const reducer = createReducer(
   })),
 );
 
-export function TransactionsReducer(state: TransactionsState, action: Action) {
+export function TransactionsReducer(state: TransactionsState, action: Action): TransactionsState {
   return reducer(state, action);
 }
 

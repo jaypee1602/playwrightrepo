@@ -4,7 +4,7 @@ import { AuthService } from '@app/core/services/auth.service';
 import { authConfig, OAuthModuleConfig } from 'auth.config';
 
 export function initApp(authService: AuthService) {
-  return () => authService.initAuth();
+  return (): Promise<void> => authService.initAuth();
 }
 
 @NgModule({
