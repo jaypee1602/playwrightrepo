@@ -110,15 +110,12 @@ export class DetailsRegistrationDatesComponent
   }
 
   handleCategoryType(): void {
-    const dueDate = this.formAccounting.get('dueDate');
     const year = this.formAccounting.controls.preliminaryVatReturnDate.get('year');
     const month = this.formAccounting.controls.preliminaryVatReturnDate.get('month');
-
     if (this.isContract) {
       this.formGroup.removeControl('invoiceNumber');
       this.formGroup.addControl('contract', this.formService.getBlankContract());
       this.formGroup.addControl('notes', new FormControl(null));
-      dueDate.clearValidators();
       year.clearValidators();
       month.clearValidators();
     } else {
@@ -127,7 +124,6 @@ export class DetailsRegistrationDatesComponent
       }
       this.formGroup.removeControl('contract');
       this.formGroup.removeControl('notes');
-      dueDate.setValidators([Validators.required]);
       year.setValidators([Validators.required]);
       month.setValidators([Validators.required]);
       if (!year.value || !month.value) {
@@ -139,7 +135,6 @@ export class DetailsRegistrationDatesComponent
         }
       }
     }
-    dueDate.updateValueAndValidity();
     year.updateValueAndValidity();
     month.updateValueAndValidity();
   }
@@ -163,6 +158,7 @@ export class DetailsRegistrationDatesComponent
 
   setInitialValue(iu: InformationUnit): void {
     super.setInitialValue(iu);
+    this.formAccounting.get('dueDate').clearValidators();
     this.formAccounting.patchValue({ currency: 'EUR' });
   }
 
@@ -170,7 +166,10 @@ export class DetailsRegistrationDatesComponent
     const preliminaryVatReturnDate = this.formService.setPreliminaryVatReturnDate(
       iu.accounting.preliminaryVatReturnDate,
     );
-    const dueDate = iu.accounting.dueDate || this.formService.getDueDateFromOCR(iu?.lineItems);
+    const dueDate =
+      iu.accounting?.dueDate ||
+      this.formService.getDueDateFromOCR(iu?.lineItems) ||
+      iu.accounting?.documentDate;
     const accounting = { ...iu.accounting, preliminaryVatReturnDate, dueDate };
     this.formGroup.patchValue({ ...iu, accounting: accounting as JournalEntryAccounting });
     this.storeFormHash();
