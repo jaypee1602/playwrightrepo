@@ -7,7 +7,8 @@ import { AccountService } from '@app/core/services';
 export class AccountNamePipe implements PipeTransform {
   constructor(private accountService: AccountService) {}
 
-  transform(id: number): string {
+  transform(id: number, refId?: number): string {
+    if (refId) this.accountService.getBookingAccounts(refId);
     return id ? this.accountService.getAccountNameString(id) : '';
   }
 }

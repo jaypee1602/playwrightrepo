@@ -14,9 +14,10 @@
       <span translate>journalEntry.account</span>
     </th>
     <td mat-cell *matCellDef="let position">
-      {{position?.bookingAccountId | accountName}}
-      <ng-container *ngIf="position?.bookingAccountId | accountNumber | async">/</ng-container>
-      {{position?.bookingAccountId | accountNumber | async}}
+      {{position?.bookingAccountId | accountName: refObjectId}}
+      <ng-container *ngIf="position?.bookingAccountId | accountNumber | async as bookingAccountId">
+        / {{bookingAccountId}}
+      </ng-container>
     </td>
   </ng-container>
 
