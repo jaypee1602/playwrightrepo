@@ -149,6 +149,14 @@ export class UtilsService {
   }
 
   /**
+   * Converts a date to 'yyyy-MM-DD' format
+   * @param date - Date object
+   */
+  dateToStringOfYearAndMonthAndDay(date: string): string {
+    return DateTime.fromISO(date).toFormat('yyyy-MM-dd');
+  }
+
+  /**
    * Get current year as number
    */
   currentYearAsNumber(): number {
