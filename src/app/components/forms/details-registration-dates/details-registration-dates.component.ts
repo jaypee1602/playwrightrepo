@@ -105,7 +105,7 @@ export class DetailsRegistrationDatesComponent
     this.maxDate = null;
   }
 
-  constructor(private utilsService: UtilsService, public formService: FormService) {
+  constructor(public formService: FormService) {
     super(formService);
   }
 
