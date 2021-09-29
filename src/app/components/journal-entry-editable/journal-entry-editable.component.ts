@@ -69,10 +69,10 @@ export class JournalEntryEditableComponent implements OnInit {
   scheduled = false;
 
   @Input()
-  defaultCost1: string = null;
+  defaultCost1: CostCenter = null;
 
   @Input()
-  defaultCost2: string = null;
+  defaultCost2: CostCenter = null;
 
   @Input()
   costCenters1: CostCenter[];

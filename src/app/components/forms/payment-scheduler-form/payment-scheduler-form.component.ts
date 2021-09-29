@@ -164,7 +164,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
     }));
   }
 
-  @Input() partner: Partner;
+  @Input() partner: Partner | Partial<Partner>;
 
   @Input() isApplicableForReverseCharge: boolean;
 

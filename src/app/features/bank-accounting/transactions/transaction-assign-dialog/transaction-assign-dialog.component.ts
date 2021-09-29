@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { takeWhile } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AccountService, RefObjectService } from '@app/core/services';
-import { Account, TransactionAssignCreate } from '@app/core/models';
+import { Account, TaxAccountGroupType, TransactionAssignCreate } from '@app/core/models';
 import { Observable } from 'rxjs';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { TAX_VALUE_MAP } from '@app/constants';
@@ -25,6 +25,8 @@ export class TransactionAssignDialogComponent {
   refObjectId: number;
 
   isIdOfReverseChargeTaxAccountGroup: boolean;
+
+  taxAccountGroupType = TaxAccountGroupType;
 
   @Output() createAssigning = new EventEmitter<TransactionAssignCreate>();
 

@@ -3,7 +3,7 @@ import { CustomFormControlBaseClassFactory } from '@app/shared/abstracts/custom-
 import { FocusMonitor } from '@angular/cdk/a11y';
 import { NgControl } from '@angular/forms';
 import { AccountService } from '@app/core/services';
-import { NodeTypeIds } from '@app/core/models';
+import { NodeTypeIds, TaxAccountGroupType } from '@app/core/models';
 
 const selector = 'do-tax-accounts-select';
 
@@ -21,23 +21,22 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
 
   _refObjectType: NodeTypeIds;
 
+  _taxGroupType: TaxAccountGroupType = TaxAccountGroupType.STANDARD;
+
   @Input() label = '';
-
-  private _isApplicableForReverseCharge = false;
-
-  @Input()
-  set isApplicableForReverseCharge(value: boolean) {
-    this._isApplicableForReverseCharge = value;
-    this.getTaxAccounts();
-  }
-
-  get isApplicableForReverseCharge(): boolean {
-    return this._isApplicableForReverseCharge;
-  }
 
   @Input() set refObjectType(refObjectType: NodeTypeIds) {
     this._refObjectType = refObjectType;
-    this.getTaxAccounts();
+    this.getTaxAccountsByType(this._taxGroupType);
+  }
+
+  @Input() set taxGroupType(taxGroupType: TaxAccountGroupType) {
+    this._taxGroupType = taxGroupType;
+    this.getTaxAccountsByType(this._taxGroupType);
+  }
+
+  get taxGroupType(): TaxAccountGroupType {
+    return this._taxGroupType;
   }
 
   @Output() taxAccountChange = new EventEmitter<number | string>();
@@ -62,10 +61,7 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
     this.taxAccountChange.emit(accountId);
   }
 
-  private getTaxAccounts() {
-    this.taxAccounts = this.accountService.getTaxAccountGroups(
-      this._refObjectType,
-      this.isApplicableForReverseCharge,
-    );
+  private getTaxAccountsByType(taxTypeGroup: TaxAccountGroupType): void {
+    this.taxAccounts = this.accountService.getTaxAccountGroupsByType(this._refObjectType, taxTypeGroup);
   }
 }
