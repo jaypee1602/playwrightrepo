@@ -1,4 +1,4 @@
-import { FormService } from '@app/core/services';
+import { FormService, UtilsService } from '@app/core/services';
 import { Component, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
@@ -105,7 +105,7 @@ export class DetailsRegistrationDatesComponent
     this.maxDate = null;
   }
 
-  constructor(public formService: FormService) {
+  constructor(private utilsService: UtilsService, public formService: FormService) {
     super(formService);
   }
 
