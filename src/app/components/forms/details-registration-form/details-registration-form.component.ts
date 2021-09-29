@@ -333,20 +333,24 @@ export class DetailsRegistrationFormComponent {
         : TaxAccountGroupType.STANDARD;
       if (currTaxGroupType !== this.prevTaxGroupType) {
         this.formPositions.controls.forEach((item, index) => {
-          if (index > 0) {
-            this.setValue('taxBookingAccountId', null, index);
-            const netto = this.formPositions.at(index).get('netto').value;
-            if (netto) {
-              const betrag = +netto.toFixed(2);
-              this.setValue('betrag', betrag, index);
-            } else {
-              this.setValue('betrag', null, index);
-            }
-            this.setValue('ust', null, index);
-          }
+          this.setFieldsAfterTaxTypeChange(index);
         });
       }
       this.prevTaxGroupType = currTaxGroupType;
+    }
+  }
+
+  setFieldsAfterTaxTypeChange(index: number): void {
+    if (index > 0) {
+      this.setValue('taxBookingAccountId', null, index);
+      const netto = this.formPositions.at(index).get('netto').value;
+      if (netto) {
+        const betrag = +netto.toFixed(2);
+        this.setValue('betrag', betrag, index);
+      } else {
+        this.setValue('betrag', null, index);
+      }
+      this.setValue('ust', null, index);
     }
   }
 
