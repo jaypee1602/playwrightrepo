@@ -12,7 +12,13 @@ import {
   getCommonAccountsLoading,
   getTaxAccounts,
 } from '@app/core/entities';
-import { Account, TaxAccountPositionsDescriptor, TaxAccountGroup, NodeTypeIds } from '@app/core/models';
+import {
+  Account,
+  TaxAccountPositionsDescriptor,
+  TaxAccountGroup,
+  NodeTypeIds,
+  TaxAccountGroupType,
+} from '@app/core/models';
 import {
   REF_OBJ_TO_ACCOUNT_GROUP_MAP,
   REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP,
@@ -90,12 +96,21 @@ export class AccountService {
     return this.taxAccounts.find((account) => account.accountNumber === accountNumber)?.id;
   }
 
-  getTaxAccountGroups(refObjectType: NodeTypeIds, listReverseCharge = false): TaxAccountGroup[] {
-    if (!listReverseCharge) {
+  getTaxAccountGroupsByType(refObjectType: NodeTypeIds, groupType: string): TaxAccountGroup[] {
+    if (groupType === TaxAccountGroupType.STANDARD) {
       return DEFAULT_TAX_ACCOUNT_GROUPS;
     }
+    if (groupType === TaxAccountGroupType.REVERSE_CHARGE) {
+      return this.getReverseChargeTaxes(refObjectType);
+    }
+    if (groupType === TaxAccountGroupType.ALL) {
+      return [...DEFAULT_TAX_ACCOUNT_GROUPS, ...this.getReverseChargeTaxes(refObjectType)];
+    }
+    return DEFAULT_TAX_ACCOUNT_GROUPS;
+  }
+
+  getReverseChargeTaxes(refObjectType: NodeTypeIds): TaxAccountGroup[] {
     return [
-      ...DEFAULT_TAX_ACCOUNT_GROUPS,
       ...REVERSE_CHARGE_TAX_ACCOUNT_GROUPS.map((taxAccountGroup) => {
         return { ...taxAccountGroup, id: `${refObjectType}@${taxAccountGroup.id}` };
       }),

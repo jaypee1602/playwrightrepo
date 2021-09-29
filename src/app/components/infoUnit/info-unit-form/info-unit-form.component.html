@@ -219,7 +219,7 @@
                       <span class="fake-label"><span translate>journalEntry.account</span></span>
                       - {{position.controls.konto.value | accountName}} / {{position.controls.konto.value}}
                     </div>
-                    <div *ngIf="position.controls.netto.value  && !isRefObjectTypePerson">
+                    <div *ngIf="position.controls.netto.value && !isRefObjectTypePerson">
                       <span class="fake-label"><span translate>journalEntry.net</span> - </span>
                       <span class="no-wrap">
                         {{position.controls.netto.value}} {{accountingData?.currency}}
@@ -227,7 +227,10 @@
                     </div>
                     <div *ngIf="position.controls.betrag.value">
                       <span class="fake-label">
-                        <span>{{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}</span> - </span>
+                        <span>
+                          {{(isRefObjectTypePerson || isReverseChargeTaxGroupType ?
+                            'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}
+                        </span> - </span>
                       <span class="no-wrap">
                         {{position.controls.betrag.value}} {{accountingData?.currency}}
                       </span>
@@ -316,6 +319,7 @@
         [disabled]="isDetailsPanelDisabled || !detailsRegistrationDates?.isValid"
         [accountingData]="accountingData"
         (totalAmountChange)="getTotalAmount($event)"
+        (isReverseChargeTaxGroupTypeSelected)="isReverseChargeTaxGroupType = $event"
         (focusOut)="onFocusOutDetailsRegistration()">
       </do-details-registration-form>
 

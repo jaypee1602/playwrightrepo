@@ -363,7 +363,7 @@ export class FormService {
             (isReversed ? debitPositions : creditPositions).push({
               ...baseObject,
               bookingAccountId: positionsDescriptor.creditAccountNumber,
-              amount: isReverseChargeBooking ? +ust.toFixed(2) : ustFinal,
+              amount: isReverseChargeBooking ? +ust?.toFixed(2) : ustFinal,
             } as Position);
           }
           if (positionsDescriptor.debitAccountNumber) {
@@ -471,10 +471,9 @@ export class FormService {
       gegenKonto: creditPositions[0].bookingAccountId,
       taxBookingAccountId: this.getTaxBookingAccountGroupIdByJournalEntry(entry),
       ust: target?.amount ?? null,
-      betrag: (debitTaxAccountIndex > -1 ? debitPositions : creditPositions).reduce(
-        (acc, position) => acc + position.amount,
-        0,
-      ),
+      betrag: (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
+        .reduce((acc, position) => acc + position.amount, 0)
+        .toFixed(2),
       status,
     };
   }
