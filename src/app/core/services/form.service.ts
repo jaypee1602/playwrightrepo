@@ -124,7 +124,8 @@ export class FormService {
     }
     // get all dates list and return latest date
     const datesList = lineItems.map((item: LineItem) => item.created);
-    return datesList.reduce((a, b) => (a > b ? a : b));
+    const date = datesList.reduce((a, b) => (a > b ? a : b));
+    return this.utils.dateToStringOfYearAndMonthAndDay(date);
   }
 
   getPrePopulatedDetailsForm(lineItems: LineItem[]): FormGroup {
