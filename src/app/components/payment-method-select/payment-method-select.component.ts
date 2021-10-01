@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import {
   PaymentAccountObj,
@@ -78,8 +78,8 @@ export class PaymentMethodSelectComponent implements OnChanges {
 
   @Output() selectPaymentAccount = new EventEmitter<BankAccount | CashBook>();
 
-  ngOnChanges(): void {
-    this.setSelectedValue(this.selectedValue);
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes?.selectedValue) this.setSelectedValue(this.selectedValue);
   }
 
   private filterAccountsByRefObject() {
