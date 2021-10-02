@@ -8,7 +8,6 @@ import { JournalEntriesGridModule } from '@app/features/accounting/journal-entri
 import { MatchingComponent } from './matching.component';
 import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';
 import { MatchingsGridComponent } from './matchings-grid/matchings-grid.component';
-import { MatchingTransactionsGridComponent } from './matching-transactions-grid/matching-transactions-grid.component';
 import { TransactionAssignsGridComponent } from './transaction-assigns-grid/transaction-assigns-grid.component';
 
 @NgModule({
@@ -16,7 +15,6 @@ import { TransactionAssignsGridComponent } from './transaction-assigns-grid/tran
     MatchingComponent,
     MatchingDialogComponent,
     MatchingsGridComponent,
-    MatchingTransactionsGridComponent,
     TransactionAssignsGridComponent,
   ],
   imports: [

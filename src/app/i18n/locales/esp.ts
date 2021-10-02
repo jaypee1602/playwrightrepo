@@ -49,6 +49,7 @@ export const esp = {
     category: 'Categoría',
     partner: 'Partner',
     costCenter: 'Centre de coste',
+    confirmingPapers: 'Information units',
   },
   navigation: {
     upv: 'UnifiedProcessView',
@@ -254,11 +255,14 @@ export const esp = {
       paymentMethodsPage: 'payment methods page',
       bankAccountName: 'Kontenname',
       assignDialogTitle: 'Bank transaction assign',
+      matchingDialogTitle: 'Matching',
+      journalEntryDialogTitle: 'Journal Entry',
       assignColumn: 'Assign',
+      viewMatchingColumn: 'View Matching',
+      viewJournalEntryColumn: 'View Booking',
     },
     payInfoUnit: {
       numbers: 'Zahlen',
-      confirmingPapers: 'Belege',
       noPaymentAccounts: 'Please import bank to display payment accounts!',
       noInfoUnitsWithRequiredStatus: 'No information units with the required status',
       bankAccountsList: 'Bankverbindungen',
@@ -280,7 +284,6 @@ export const esp = {
     },
     matching: {
       createMatching: 'Create Matching',
-      confirmingPapers: 'Belege',
       intoUnitTransactions: 'Übereinstimmende Transaktionen',
       diffDialogTitle: 'Manage differences between amounts',
       diffDialogPlaceholder: 'Action',

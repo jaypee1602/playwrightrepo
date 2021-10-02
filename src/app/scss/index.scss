@@ -143,6 +143,8 @@ button:focus {
 .mat-table {
   width: 100%;
   border-collapse: separate;
+  .mat-column-viewMatchingColumn,
+  .mat-column-viewJournalEntryColumn,
   .mat-column-assignColumn,
   .mat-column-infoColumn,
   .mat-column-cancelColumn,
@@ -205,6 +207,9 @@ button:focus {
   tr.mat-header-row {
     height: 50px;
   }
+}
+
+.default-table-rows {
   .mat-table .table-row {
     cursor: auto;
     user-select: auto;

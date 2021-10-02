@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { Matching } from '@app/core/models';
+import { Matching, Transaction } from '@app/core/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const CreateMatching = createAction(
@@ -41,6 +41,21 @@ export const DeleteMatchingFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
+export const loadMatchingTransactions = createAction(
+  '[CashBook API] Load Matching Transaction',
+  props<{ transactionIds: number[] }>(),
+);
+
+export const loadMatchingTransactionsSuccess = createAction(
+  '[Matching API] Load Matching Transaction Success',
+  props<{ transactions: Transaction[] }>(),
+);
+
+export const loadMatchingTransactionsFail = createAction(
+  '[Matching API] Load Matching Transaction Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
 export const MatchingsActions = {
   LoadMatchings,
   LoadMatchingsSuccess,
@@ -51,4 +66,7 @@ export const MatchingsActions = {
   DeleteMatching,
   DeleteMatchingSuccess,
   DeleteMatchingFail,
+  loadMatchingTransactions,
+  loadMatchingTransactionsSuccess,
+  loadMatchingTransactionsFail,
 };

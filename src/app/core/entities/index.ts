@@ -352,6 +352,13 @@ export const getJournalEntriesExportContainers = createSelector(
   getJournalEntriesState,
   (state) => state.exportContainers,
 );
+export const getJournalEntryById = createSelector(getJournalEntriesAll, (journalEntries, id) =>
+  journalEntries.find((journalEntry) => journalEntry.id === id),
+);
+export const getIsLoadingAssignedJournalEntry = createSelector(
+  getJournalEntriesState,
+  (state) => state.isLoadingAssignedJournalEntry,
+);
 
 // --- ImportMappings ---
 export const getImportMappingsState = createSelector(
@@ -408,6 +415,11 @@ export const matchingsState = createSelector(getEntityState, (state: EntityState
 
 export const getMatchingsAll = createSelector(matchingsState, MatchingsSelectors.selectAll);
 export const getMatchingsIsLoading = createSelector(matchingsState, (state) => state.isLoading);
+export const getMatchingTransactions = createSelector(matchingsState, (state) => state.matchingTransactions);
+export const getIsLoadingMatchingTransactions = createSelector(
+  matchingsState,
+  (state) => state.isLoadingMatchingTransactions,
+);
 
 // --- TransactionAssigns ---
 export const transactionAssignsState = createSelector(

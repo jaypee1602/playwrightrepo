@@ -7,14 +7,8 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
-import {
-  getIsLoadingMatchingTransactions,
-  getMatchingTransactions,
-} from '@app/features/bank-accounting/bank-accounting.selectors';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import * as actions from '../../bank-accounting.actions';
+import { EntityActions, getIsLoadingMatchingTransactions, getMatchingTransactions } from '@app/core/entities';
 
-@UntilDestroy()
 @Component({
   selector: 'do-matchings-grid',
   templateUrl: './matchings-grid.component.html',
@@ -46,18 +40,13 @@ export class MatchingsGridComponent {
     'deleteColumn',
   ];
 
-  matchingTransactions: Transaction[];
+  matchingTransactions$: Observable<Transaction[]>;
 
-  isLoadingMatchingTransactions: Observable<boolean>;
+  isLoadingMatchingTransactions$: Observable<boolean>;
 
   constructor(private store: Store<State>) {
-    this.isLoadingMatchingTransactions = store.select(getIsLoadingMatchingTransactions);
-    store
-      .select(getMatchingTransactions)
-      .pipe(untilDestroyed(this))
-      .subscribe((transactions) => {
-        this.matchingTransactions = [...transactions];
-      });
+    this.isLoadingMatchingTransactions$ = store.select(getIsLoadingMatchingTransactions);
+    this.matchingTransactions$ = store.select(getMatchingTransactions);
   }
 
   @Input() set matchings(matchings: Matching[]) {
@@ -91,6 +80,6 @@ export class MatchingsGridComponent {
     this.filteredInfoUnits = this.infoUnits.filter((el: InformationUnit) =>
       informationUnitIds.some((item: number) => item === el.id),
     );
-    this.store.dispatch(actions.loadMatchingTransactions({ transactionIds }));
+    this.store.dispatch(EntityActions.MatchingsActions.loadMatchingTransactions({ transactionIds }));
   }
 }

@@ -21,13 +21,7 @@ export class InfoUnitsEffects {
       mergeMap(() =>
         this.apiService.getInformationUnitsForStatusRange().pipe(
           map((infoUnits) => InfoUnitsActions.loadInfoUnitsSuccess({ infoUnits })),
-          catchError((errorData) =>
-            of(
-              InfoUnitsActions.loadInfoUnitsFail({
-                error: (errorData.error && errorData.error.message) || errorData.message || errorData,
-              }),
-            ),
-          ),
+          catchError((error) => of(InfoUnitsActions.loadInfoUnitsFail({ error }))),
         ),
       ),
     ),

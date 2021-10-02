@@ -1,5 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import { CashBookTransaction, CreatePaymentData, JournalEntry, Payment, Transaction } from '@app/core/models';
+import { CashBookTransaction, CreatePaymentData, Payment, Transaction } from '@app/core/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const createTransaction = createAction(
@@ -68,21 +68,6 @@ export const loadBankDataFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
-export const loadMatchingTransactions = createAction(
-  '[CashBook API] Load Matching Transaction',
-  props<{ transactionIds: number[] }>(),
-);
-
-export const loadMatchingTransactionsSuccess = createAction(
-  '[Matching API] Load Matching Transaction Success',
-  props<{ transactions: Transaction[] }>(),
-);
-
-export const loadMatchingTransactionsFail = createAction(
-  '[Matching API] Load Matching Transaction Fail',
-  props<{ error: HttpErrorResponse }>(),
-);
-
 export const getAssignedTransaction = createAction(
   '[Transaction Assigns API] Get JournalEntry By Id',
   props<{ id: number }>(),
@@ -95,20 +80,5 @@ export const getAssignedTransactionSuccess = createAction(
 
 export const getAssignedTransactionFail = createAction(
   '[Transaction Assigns API] Get JournalEntry By Id Fail',
-  props<{ error: HttpErrorResponse }>(),
-);
-
-export const getAssignedJournalEntry = createAction(
-  '[Journal Entries API] Get Assigned Journal Entry',
-  props<{ id: number }>(),
-);
-
-export const getAssignedJournalEntrySuccess = createAction(
-  '[Journal Entries API] Get Assigned Journal Entry Success',
-  props<{ assignedJournalEntry: JournalEntry }>(),
-);
-
-export const getAssignedJournalEntryFail = createAction(
-  '[Journal Entries API] Get Assigned Journal Entry Fail',
   props<{ error: HttpErrorResponse }>(),
 );
