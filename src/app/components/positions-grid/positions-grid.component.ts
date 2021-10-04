@@ -20,4 +20,6 @@ export class PositionsGridComponent {
   }
 
   @Input() currency: string;
+
+  @Input() refObjectId: number;
 }
