@@ -1,10 +1,23 @@
+<div>
+  <div class="column-head">
+    <h4 translate>navigation.matching</h4>
+  </div>
+  <div class="column-body">
+    <div class="row">
+      <div class="col-sm-3">
+        <do-ref-object-select-container
+          [autoSelectLastUsed]="true"
+          (selectRefObject)="onSelectRefObject($event)">
+        </do-ref-object-select-container>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="row">
   <div class="col-sm-12 col-md-6 col-lg-6 column">
-    <div class="column-head">
-      <h4 translate>basicEntities.confirmingPapers</h4>
-    </div>
+    <h5 translate>basicEntities.confirmingPapers</h5>
     <div class="column-body has-table info-units-list">
-      <div class="filter has-btn"></div>
       <do-infounit-grid
         class="table-component"
         *ngIf="!(isInfoUnitsLoading$ | async)"
@@ -14,17 +27,18 @@
         [isSelection]="true"
         [isSelectionChecking]="true"
         [clearSelection]="clearSelection"
+        [filter]="filterValue"
+        [noTableFilter]="true"
         (selectInfoUnits)="onSelectInfoUnits($event)">
       </do-infounit-grid>
       <mat-spinner [diameter]="40" class="centered-spinner spinner-mt" *ngIf="isInfoUnitsLoading$ | async"></mat-spinner>
     </div>
   </div>
   <div class="col-sm-12 col-md-6 col-lg-6 column">
-    <div class="column-head">
-      <h4 translate>basicEntities.transactions</h4>
-    </div>
+    <h5 translate>basicEntities.transactions</h5>
     <div class="column-body has-table">
       <do-transactions
+        [selectedRefObject]="selectedRefObject"
         [refIdFromInfoUnits]="refIdFromInfoUnits"
         [isFilteredByStatus]="true"
         [isSelection]="true"
@@ -48,9 +62,7 @@
 
 <div class="row row-mb">
   <div class="col-sm-12">
-    <div class="column-head">
-      <h4 translate>views.matching.matchingsTitle</h4>
-    </div>
+    <h5 translate>views.matching.matchingsTitle</h5>
     <div class="column-body has-table">
       <do-matchings-grid
         class="table-component"
@@ -60,10 +72,11 @@
       </do-matchings-grid>
     </div>
   </div>
+</div>
+
+<div class="row">
   <div class="col-sm-12">
-    <div class="column-head">
-      <h4 translate>views.matching.transactionAssignsTitle</h4>
-    </div>
+    <h5 translate>views.matching.transactionAssignsTitle</h5>
     <div class="column-body has-table">
       <do-transaction-assigns-grid
         class="table-component"

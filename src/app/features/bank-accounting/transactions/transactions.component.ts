@@ -67,6 +67,10 @@ export class TransactionsComponent implements OnInit {
 
   @Input() isViewMode = true;
 
+  @Input() set selectedRefObject(selectedRefObject: RefObject) {
+    this.onSelectRefObject(selectedRefObject);
+  }
+
   @Output() selectTransactions = new EventEmitter<TransactionAugmented[]>();
 
   constructor(private store: Store<State>, private route: ActivatedRoute, private dialogService: MatDialog) {
