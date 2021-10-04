@@ -222,6 +222,10 @@ export class AccountService {
     return this.accountsDict[id] ? this.accountsDict[id].name : '';
   }
 
+  getAllAccountsNameById(refId: number, id: number): Observable<string> {
+    return this.getBookingAccounts(refId).pipe(map(() => this.getAccountNameString(id)));
+  }
+
   private mergeAccountsToDictionary(accounts: Account[] = []) {
     accounts.forEach((account) => {
       this.accountsDict[account.id] = account;

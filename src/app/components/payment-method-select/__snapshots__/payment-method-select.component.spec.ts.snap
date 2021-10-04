@@ -4,7 +4,6 @@ exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1
 <do-payment-method-select
   _disabled={[Function Boolean]}
   _paymentAccounts={[Function Array]}
-  _selectedValue="undefined"
   accountStatus={[Function Object]}
   originalPaymentAccounts={[Function Array]}
   paymentAccountType={[Function Object]}
@@ -18,7 +17,6 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
 <do-payment-method-select
   _formGroup={[Function FormGroup]}
   _paymentAccounts={[Function Array]}
-  _selectedValue="undefined"
   accountStatus={[Function Object]}
   originalPaymentAccounts={[Function Array]}
   paymentAccountType={[Function Object]}

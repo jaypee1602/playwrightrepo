@@ -217,7 +217,7 @@
                   <div [formGroupName]="i" class="position-item">
                     <div *ngIf="position.controls.konto.value">
                       <span class="fake-label"><span translate>journalEntry.account</span></span>
-                      - {{position.controls.konto.value | accountName}} / {{position.controls.konto.value}}
+                      - {{position.controls.konto.value | accountName | async}} / {{position.controls.konto.value}}
                     </div>
                     <div *ngIf="position.controls.netto.value && !isRefObjectTypePerson">
                       <span class="fake-label"><span translate>journalEntry.net</span> - </span>
