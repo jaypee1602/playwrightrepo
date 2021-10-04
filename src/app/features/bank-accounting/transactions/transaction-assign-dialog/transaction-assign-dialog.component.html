@@ -16,7 +16,7 @@
         formControlName="bookingAccountId"
         [formGroup]="formGroup"
         [isLoading]="isLoading$ | async"
-        [accounts]="accounts">
+        [accounts]="accounts$ | async">
       </do-accounts-select>
     </div>
   </div>
