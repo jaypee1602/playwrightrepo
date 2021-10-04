@@ -209,6 +209,18 @@ export class JournalEntriesEffects {
     ),
   );
 
+  getJournalEntryById$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(JournalEntriesActions.GetJournalEntryById),
+      mergeMap(({ id }) =>
+        this.apiService.getJournalEntryById(id).pipe(
+          map((journalEntry) => JournalEntriesActions.GetJournalEntryByIdSuccess({ journalEntry })),
+          catchError((error) => of(JournalEntriesActions.GetJournalEntryByIdFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
   constructor(
     private actions$: Actions,
     private apiService: ApiService,

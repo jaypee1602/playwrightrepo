@@ -7,12 +7,14 @@ export interface JournalEntriesState extends EntityState<JournalEntry> {
   isLoading: boolean;
   exportContainersIsLoading: boolean;
   exportContainers: JournalEntryExportContainer[];
+  isLoadingAssignedJournalEntry: boolean;
 }
 export const adapter: EntityAdapter<JournalEntry> = createEntityAdapter<JournalEntry>();
 export const initialState: JournalEntriesState = adapter.getInitialState({
   isLoading: false,
   exportContainersIsLoading: false,
   exportContainers: null,
+  isLoadingAssignedJournalEntry: false,
 });
 
 const reducer = createReducer(
@@ -30,8 +32,22 @@ const reducer = createReducer(
     ...state,
     isLoading: false,
   })),
-  on(JournalEntriesActions.UpdateJournalEntrySuccess, (state, { journalEntry }) =>
-    adapter.upsertOne(journalEntry, { ...state }),
+  on(JournalEntriesActions.GetJournalEntryById, (state) => ({
+    ...state,
+    isLoadingAssignedJournalEntry: true,
+  })),
+  on(
+    JournalEntriesActions.GetJournalEntryByIdSuccess,
+    JournalEntriesActions.GetJournalEntryByIdFail,
+    (state) => ({
+      ...state,
+      isLoadingAssignedJournalEntry: false,
+    }),
+  ),
+  on(
+    JournalEntriesActions.UpdateJournalEntrySuccess,
+    JournalEntriesActions.GetJournalEntryByIdSuccess,
+    (state, { journalEntry }) => adapter.upsertOne(journalEntry, { ...state }),
   ),
   on(JournalEntriesActions.DeleteJournalEntriesSuccess, (state, { entryIds }) =>
     adapter.removeMany(entryIds, { ...state }),

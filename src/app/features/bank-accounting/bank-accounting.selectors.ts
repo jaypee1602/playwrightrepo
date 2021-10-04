@@ -25,16 +25,6 @@ export const getIsLoadingBankData = createSelector(
   (state) => state.isLoadingBankData,
 );
 
-export const getMatchingTransactions = createSelector(
-  getBankAccountingState,
-  (state) => state.matchingTransactions,
-);
-
-export const getIsLoadingMatchingTransactions = createSelector(
-  getBankAccountingState,
-  (state) => state.isLoadingMatchingTransactions,
-);
-
 export const getAssignedTransaction = createSelector(
   getBankAccountingState,
   (state) => state.assignedTransaction,
@@ -43,14 +33,4 @@ export const getAssignedTransaction = createSelector(
 export const getIsLoadingAssignedTransaction = createSelector(
   getBankAccountingState,
   (state) => state.isLoadingAssignedTransaction,
-);
-
-export const getAssignedJournalEntry = createSelector(
-  getBankAccountingState,
-  (state) => state.assignedJournalEntry,
-);
-
-export const getIsLoadingAssignedJournalEntry = createSelector(
-  getBankAccountingState,
-  (state) => state.isLoadingAssignedJournalEntry,
 );

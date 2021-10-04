@@ -3,7 +3,7 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
-import { Paging, TransactionAugmented } from '@app/core/models';
+import { Paging, Transaction, TransactionAugmented, TransactionStatus } from '@app/core/models';
 import { Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -22,6 +22,8 @@ export class TransactionsGridComponent {
 
   _isSelection = false;
 
+  _isViewMode = false;
+
   pageEvent: { pageIndex: number; pageSize: number };
 
   length: number;
@@ -35,6 +37,8 @@ export class TransactionsGridComponent {
   _refIdFromInfoUnits: number;
 
   selectedRefObjectId: number;
+
+  transactionStatus = TransactionStatus;
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
 
@@ -71,11 +75,22 @@ export class TransactionsGridComponent {
     }
   }
 
+  @Input() set isViewMode(isViewMode: boolean) {
+    if (isViewMode) {
+      this._isViewMode = true;
+      this.displayedColumns.push(...['viewMatchingColumn', 'viewJournalEntryColumn']);
+    }
+  }
+
   @Output() paginate = new EventEmitter<{ page: number; size: number }>();
 
   @Output() selectTransactions = new EventEmitter<TransactionAugmented[]>();
 
-  @Output() selectForAssign = new EventEmitter<number>();
+  @Output() assign = new EventEmitter<number>();
+
+  @Output() viewMatching = new EventEmitter<Transaction>();
+
+  @Output() viewJournalEntry = new EventEmitter<number>();
 
   initTable(transactions: TransactionAugmented[]): void {
     this.dataSource = new MatTableDataSource<TransactionAugmented>(transactions);

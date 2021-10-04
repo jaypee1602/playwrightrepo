@@ -18,7 +18,6 @@ import { JournalEntriesGridModule } from '@app/features/accounting/journal-entri
 import { TransactionAssignsGridComponent } from './transaction-assigns-grid/transaction-assigns-grid.component';
 import { MatchingsGridComponent } from './matchings-grid/matchings-grid.component';
 import { MatchingComponent } from './matching.component';
-import { MatchingTransactionsGridComponent } from './matching-transactions-grid/matching-transactions-grid.component';
 
 describe('MatchingComponent', () => {
   let component: MatchingComponent;
@@ -27,12 +26,7 @@ describe('MatchingComponent', () => {
   beforeEach(
     waitForAsync(() => {
       TestBed.configureTestingModule({
-        declarations: [
-          MatchingComponent,
-          MatchingsGridComponent,
-          MatchingTransactionsGridComponent,
-          TransactionAssignsGridComponent,
-        ],
+        declarations: [MatchingComponent, MatchingsGridComponent, TransactionAssignsGridComponent],
         imports: [
           HttpClientModule,
           RouterModule.forRoot([]),

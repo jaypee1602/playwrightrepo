@@ -42,12 +42,4 @@ describe('CommentFormComponent', () => {
     });
     expect(spectator.fixture).toMatchSnapshot();
   });
-
-  // it('should match snapshot when tytle is set', () => {
-  //   let output;
-  //   spectator.output('commentSubmit').subscribe(result => output = result);
-  //   spectator.detectChanges();
-
-  //   expect(output).toMatchSnapshot();
-  // });
 });
