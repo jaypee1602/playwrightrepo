@@ -21,16 +21,22 @@ export interface Account {
   label?: string;
 }
 
-export enum TaxAccountGroupType {
+export enum TaxAccountType {
   RC19 = 'RC19',
   IG19 = 'IG19',
   IG7 = 'IG7',
   default = 'default',
 }
 
+export enum TaxAccountGroupType {
+  STANDARD = 'STANDARD',
+  REVERSE_CHARGE = 'REVERSE_CHARGE',
+  ALL = 'ALL',
+}
+
 export interface TaxAccountGroup {
   id: number | string;
-  type: TaxAccountGroupType;
+  type: TaxAccountType;
   value: number;
   label: string;
 }

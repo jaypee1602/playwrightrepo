@@ -143,6 +143,8 @@ export class InfoUnitFormComponent implements OnInit {
 
   status = InfoUnitStatus;
 
+  isReverseChargeTaxGroupType: boolean;
+
   @Input()
   set informationUnits(infoUnits: InformationUnit[]) {
     this.clearCostsValues();
