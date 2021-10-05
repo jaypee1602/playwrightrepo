@@ -1,7 +1,7 @@
 <div class="row">
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <div class="column-head">
-      <h4 translate>views.matching.confirmingPapers</h4>
+      <h4 translate>basicEntities.confirmingPapers</h4>
     </div>
     <div class="column-body has-table info-units-list">
       <div class="filter has-btn"></div>
@@ -28,6 +28,7 @@
         [refIdFromInfoUnits]="refIdFromInfoUnits"
         [isFilteredByStatus]="true"
         [isSelection]="true"
+        [isViewMode]="false"
         [clearSelection]="clearSelection"
         (selectTransactions)="onSelectTransactions($event)"
         class="transactions-list elements-list">

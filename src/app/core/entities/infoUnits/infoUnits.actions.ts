@@ -16,15 +16,15 @@ export const loadInfoUnitsFail = createAction(
 
 export const InfoUnitDelete = createAction('[InformationUnits Entity] Delete', props<{ id: number }>());
 
-export const InfoUnitUpdate = createAction('[InformationUnits API] InfoUnit Update');
+export const InfoUnitUpdate = createAction('[InformationUnits API] Update InfoUnit');
 
 export const InfoUnitUpdateSuccess = createAction(
-  '[InformationUnits API] InfoUnit Update Success',
+  '[InformationUnits API] Update InfoUnit Success',
   props<{ infoUnit: InformationUnit; successMessage?: string }>(),
 );
 
 export const InfoUnitUpdateFail = createAction(
-  '[InformationUnits API] InfoUnit Update Fail',
+  '[InformationUnits API] Update InfoUnit Fail',
   props<{ error: HttpErrorResponse }>(),
 );
 

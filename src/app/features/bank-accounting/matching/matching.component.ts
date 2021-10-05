@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable, Subject } from 'rxjs';
@@ -56,8 +56,8 @@ export class MatchingComponent implements OnInit {
     private store: Store<State>,
     private dialogService: MatDialog,
     private confirmDialogService: ConfirmDialogService,
+    private changeRef: ChangeDetectorRef,
   ) {
-    this.isInfoUnitsLoading$ = store.select(getInfoUnitsIsLoading);
     this.store
       .select(getInfoUnitsAll)
       .pipe(untilDestroyed(this))
@@ -76,9 +76,9 @@ export class MatchingComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
     this.store.dispatch(EntityActions.MatchingsActions.LoadMatchings());
-    this.store.dispatch(EntityActions.TransactionAssignsActions.LoadTransactionAssigns());
+    this.isInfoUnitsLoading$ = this.store.select(getInfoUnitsIsLoading);
+    this.changeRef.detectChanges();
   }
 
   createMatching(): void {

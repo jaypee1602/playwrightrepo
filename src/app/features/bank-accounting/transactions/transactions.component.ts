@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable, Subject } from 'rxjs';
@@ -17,10 +17,13 @@ import {
   RefObject,
   TransactionStatus,
   BankAccount,
+  Transaction,
 } from '@app/core/models';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatDialog } from '@angular/material/dialog';
+import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matching-dialog.component';
+import { ViewJournalEntryDialogComponent } from './view-journal-entry-dialog/view-journal-entry-dialog.component';
 import { TransactionAssignDialogComponent } from './transaction-assign-dialog/transaction-assign-dialog.component';
 
 @UntilDestroy()
@@ -29,7 +32,7 @@ import { TransactionAssignDialogComponent } from './transaction-assign-dialog/tr
   templateUrl: './transactions.component.html',
   styleUrls: ['./transactions.component.scss'],
 })
-export class TransactionsComponent {
+export class TransactionsComponent implements OnInit {
   transactions: TransactionAugmented[];
 
   paging$: Observable<Paging>;
@@ -61,6 +64,8 @@ export class TransactionsComponent {
   @Input() refIdFromInfoUnits: number;
 
   @Input() isFilteredByStatus = false;
+
+  @Input() isViewMode = true;
 
   @Output() selectTransactions = new EventEmitter<TransactionAugmented[]>();
 
@@ -98,6 +103,11 @@ export class TransactionsComponent {
     });
     this.paging$ = this.store.select(getPaging);
     this.isLoading$ = this.store.select(getTransactionsIsLoading);
+  }
+
+  ngOnInit(): void {
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
+    this.store.dispatch(EntityActions.TransactionAssignsActions.LoadTransactionAssigns());
   }
 
   onSelectPaymentAccount(payment: PaymentAccountObj): void {
@@ -167,5 +177,23 @@ export class TransactionsComponent {
         dialogRef.componentInstance.createAssigning.unsubscribe();
         return dialogRef.close();
       });
+  }
+
+  openViewMatchingDialog(transaction: Transaction): void {
+    this.dialogService.open(ViewMatchingDialogComponent, {
+      width: '1000px',
+      panelClass: 'dialog-centered',
+      data: transaction,
+      autoFocus: false,
+    });
+  }
+
+  openViewJournalEntryDialog(transactionId: number): void {
+    this.dialogService.open(ViewJournalEntryDialogComponent, {
+      width: '1300px',
+      panelClass: 'dialog-centered',
+      data: transactionId,
+      autoFocus: false,
+    });
   }
 }

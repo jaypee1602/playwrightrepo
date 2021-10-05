@@ -150,6 +150,21 @@ export const UpdateJournalEntriesFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
+export const GetJournalEntryById = createAction(
+  '[Journal Entries API] Get JournalEntry By Id',
+  props<{ id: number }>(),
+);
+
+export const GetJournalEntryByIdSuccess = createAction(
+  '[Journal Entries API] Get JournalEntry By Id Success',
+  props<{ journalEntry: JournalEntry }>(),
+);
+
+export const GetJournalEntryByIdFail = createAction(
+  '[Journal Entries API] Get JournalEntry By Id Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
 export const JournalEntriesActions = {
   JournalEntriesLoad,
   JournalEntriesLoadSuccess,
@@ -177,4 +192,7 @@ export const JournalEntriesActions = {
   SaveExportContainerCsvSuccess,
   SaveExportContainerCsvFail,
   SaveExportContainerCsv,
+  GetJournalEntryById,
+  GetJournalEntryByIdSuccess,
+  GetJournalEntryByIdFail,
 };

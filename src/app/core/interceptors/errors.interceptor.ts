@@ -28,7 +28,7 @@ export class ErrorsInterceptor implements HttpInterceptor {
         ) {
           try {
             this.notificationService.open(
-              (err.error && err.error.message) || err.message,
+              (err.error && err.error.message) || err.message || err,
               'Fail',
               'snackbar-fail',
             );

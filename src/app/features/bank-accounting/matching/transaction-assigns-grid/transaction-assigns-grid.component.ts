@@ -8,10 +8,9 @@ import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
 import {
   getAssignedTransaction,
-  getAssignedJournalEntry,
   getIsLoadingAssignedTransaction,
-  getIsLoadingAssignedJournalEntry,
 } from '@app/features/bank-accounting/bank-accounting.selectors';
+import { EntityActions, getIsLoadingAssignedJournalEntry, getJournalEntryById } from '@app/core/entities';
 import * as actions from '../../bank-accounting.actions';
 
 @Component({
@@ -45,7 +44,6 @@ export class TransactionAssignsGridComponent {
     this.isLoadingJournalEntry$ = store.select(getIsLoadingAssignedJournalEntry);
     this.isLoadingTransaction$ = store.select(getIsLoadingAssignedTransaction);
     this.transaction$ = store.select(getAssignedTransaction);
-    this.journalEntry$ = store.select(getAssignedJournalEntry);
   }
 
   @Input() set transactionAssigns(transactionAssigns: TransactionAssign[]) {
@@ -74,7 +72,8 @@ export class TransactionAssignsGridComponent {
 
   getData(transactionAssign: TransactionAssign): void {
     const { journalEntryId, transactionId } = transactionAssign;
-    this.store.dispatch(actions.getAssignedJournalEntry({ id: journalEntryId }));
+    this.store.dispatch(EntityActions.JournalEntriesActions.GetJournalEntryById({ id: journalEntryId }));
     this.store.dispatch(actions.getAssignedTransaction({ id: transactionId }));
+    this.journalEntry$ = this.store.select(getJournalEntryById, journalEntryId);
   }
 }

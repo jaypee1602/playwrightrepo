@@ -27,12 +27,4 @@ describe('ManualBookingFormComponent', () => {
     const app = spectator.component;
     expect(app).toBeTruthy();
   });
-
-  // it('should match snapshot when tytle is set', () => {
-  //   let output;
-  //   spectator.output('commentSubmit').subscribe(result => output = result);
-  //   spectator.detectChanges();
-
-  //   expect(output).toMatchSnapshot();
-  // });
 });
