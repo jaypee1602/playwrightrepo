@@ -8,6 +8,7 @@ import {
   CostCenter,
   JournalEntryAccounting,
   JournalEntrySourceType,
+  TaxAccountGroup,
   TaxAccountGroupType,
 } from '@app/core/models';
 import { DATE_FORMATS, TaxAccountsNumbers } from '@app/constants';
@@ -298,13 +299,10 @@ export class DetailsRegistrationFormComponent {
   }
 
   changeNetto(netto: number, index: number): void {
-    const taxAccountId = this.formPositions.at(index).get('taxBookingAccountId').value;
-    const account = this.accountService.getTaxAccountGroupById(taxAccountId);
-    const taxRateValue = account?.value;
+    const { value, account } = this.geTaxRate(index);
     let ust;
-
     if (account && account.id !== TaxAccountsNumbers.eigene) {
-      ust = +(netto * taxRateValue).toFixed(2);
+      ust = +(netto * value).toFixed(2);
       this.setValue('ust', ust, index);
     } else {
       ust = this.formPositions.at(index).get('ust').value;
@@ -313,12 +311,17 @@ export class DetailsRegistrationFormComponent {
     this.setValue('betrag', betrag, index);
   }
 
-  changeTaxRate(taxAccountId: string | number, index: number): void {
-    const account = this.accountService.getTaxAccountGroupById(taxAccountId);
-    const taxRateValue = account?.value;
+  changeBetrag(betrag: number, index: number): void {
+    const taxRateValue = this.geTaxRate(index)?.value;
+    const netto = +(betrag / (1 + taxRateValue)).toFixed(2);
+    this.setValue('netto', netto, index);
+  }
+
+  changeTaxRate(id: string | number, index: number): void {
+    const { value, taxAccountId } = this.geTaxRate(index, id);
     const netto = this.formPositions.at(index).get('netto').value;
     if (netto) {
-      const ust = +(netto * (taxRateValue || 0)).toFixed(2);
+      const ust = +(netto * (value || 0)).toFixed(2);
       this.setValue('ust', ust, index);
       const betrag = +(netto + ust).toFixed(2);
       this.setValue('betrag', betrag, index);
@@ -363,5 +366,14 @@ export class DetailsRegistrationFormComponent {
         positionItem.patchValue(value);
       }
     });
+  }
+
+  private geTaxRate(
+    index: number,
+    id?: string | number,
+  ): { value: number; account: TaxAccountGroup; taxAccountId: number } {
+    const taxAccountId = id || this.formPositions.at(index)?.get('taxBookingAccountId').value;
+    const account = this.accountService.getTaxAccountGroupById(taxAccountId);
+    return { value: account?.value, account, taxAccountId };
   }
 }
