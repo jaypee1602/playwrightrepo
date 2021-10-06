@@ -4,7 +4,15 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Subject } from 'rxjs';
 import { MatSort } from '@angular/material/sort';
 import { UtilsService } from '@app/core/services';
-import { InformationUnit, PartnerType, InfoUnitStatus, RefObject, Category } from '@app/core/models';
+import {
+  InformationUnit,
+  PartnerType,
+  InfoUnitStatus,
+  RefObject,
+  Category,
+  FilterItemType,
+  FilterType,
+} from '@app/core/models';
 import {
   TaskStatus,
   FilterSelectNames,
@@ -15,7 +23,6 @@ import {
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { FilterItemType, FilterType } from '@app/core/models/tableFilters.model';
 
 interface FilterValue {
   [FilterNames.category]?: string[];

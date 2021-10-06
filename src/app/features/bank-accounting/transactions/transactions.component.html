@@ -1,5 +1,5 @@
 <ng-container *ngIf="bankAccountIds.length">
-  <div class="filter d-flex">
+  <div class="filter d-flex" *ngIf="isViewMode">
     <div class="filter-select-holder">
       <span translate>labels.filterBy</span>
       <do-payment-method-select-container
