@@ -54,17 +54,16 @@
               </do-number-input>
             </div>
             <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
-              <mat-form-field class="full-width-field">
-                <mat-label>
-                  {{(isReverseChargeTaxGroupType ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}
-                </mat-label>
-                <input
-                  matInput
-                  [value]="position.controls.betrag.value"
-                  readonly
-                  formControlName="betrag"
-                >
-              </mat-form-field>
+              <do-number-input
+                class="full-width-field"
+                label="{{(isReverseChargeTaxGroupType ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}*"
+                formControlName="betrag"
+                [decimal]="true"
+                [value]="position.controls.betrag.value"
+                (drop)="changeBetrag($event.target.value, i)"
+                (paste)="changeBetrag($event.target.value, i)"
+                (input)="changeBetrag($event.target.value, i)">
+              </do-number-input>
             </div>
           </div>
         </div>
