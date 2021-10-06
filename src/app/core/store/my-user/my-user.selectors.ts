@@ -27,8 +27,10 @@ export const canUpload = createSelector(
   selectMyUserState,
   (state) =>
     state.userRights &&
-    state.userRights.refObjectRights.some((item) =>
-      item.permissions.some((permission) => RIGHTS_FOR_FILE_UPLOAD.includes(permission)),
+    state.userRights.refObjectRights.some(
+      (item) =>
+        item.permissions.some((permission) => RIGHTS_FOR_FILE_UPLOAD.includes(permission)) ||
+        state.userRights.roles.includes(UserRole.REFOBJECT_ADMIN),
     ),
 );
 
