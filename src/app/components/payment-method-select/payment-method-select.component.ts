@@ -79,7 +79,7 @@ export class PaymentMethodSelectComponent implements OnChanges {
   @Output() selectPaymentAccount = new EventEmitter<BankAccount | CashBook>();
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes?.selectedValue) this.setSelectedValue(this.selectedValue);
+    if (changes?.paymentAccounts || changes?.selectedValue) this.setSelectedValue(this.selectedValue);
   }
 
   private filterAccountsByRefObject() {
