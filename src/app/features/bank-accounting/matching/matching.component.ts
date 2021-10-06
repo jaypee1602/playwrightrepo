@@ -14,12 +14,14 @@ import {
   InformationUnit,
   InfoUnitMatchingStatus,
   Matching,
+  RefObject,
   TransactionAssign,
   TransactionAugmented,
 } from '@app/core/models';
 import { MatDialog } from '@angular/material/dialog';
 import { MatchingDialogComponent } from '@app/features/bank-accounting/matching/matching-dialog/matching-dialog.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { FilterNames } from '@app/constants';
 
 @UntilDestroy()
 @Component({
@@ -51,6 +53,10 @@ export class MatchingComponent implements OnInit {
   infoUnits: InformationUnit[];
 
   transactionAssigns$: Observable<TransactionAssign[]>;
+
+  selectedRefObject: RefObject;
+
+  filterValue: { value: RefObject[]; name: FilterNames };
 
   constructor(
     private store: Store<State>,
@@ -152,5 +158,11 @@ export class MatchingComponent implements OnInit {
           this.store.dispatch(EntityActions.TransactionAssignsActions.DeleteTransactionAssign({ id }));
         }
       });
+  }
+
+  onSelectRefObject(refObject: RefObject): void {
+    this.selectedRefObject = refObject;
+    this.filterValue = refObject ? { value: [refObject], name: FilterNames.refObjectId } : null;
+    this.clearValues();
   }
 }

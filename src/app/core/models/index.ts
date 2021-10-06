@@ -25,3 +25,4 @@ export * from './notifications.model';
 export * from './importDatev.model';
 export * from './auth.model';
 export * from './matching.model';
+export * from './tableFilters.model';
