@@ -1,4 +1,4 @@
-export const esp = {
+export const es = {
   months: {
     1: 'Enero',
     2: 'Febrero',

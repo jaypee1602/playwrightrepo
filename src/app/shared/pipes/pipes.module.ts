@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { CustomCurrencyPipe } from './custom-currency.pipe';
+import { LocalizedCurrencyPipe } from './localized-currency.pipe';
 import { CategoryNamePipe } from './category-name.pipe';
 import { RefObjectNamePipe } from './ref-object-name.pipe';
 import { PartnerNamePipe } from './partner-name.pipe';
@@ -17,7 +17,7 @@ import { JournalEntryTagPipe } from './journal-entry-tag.pipe';
 
 @NgModule({
   declarations: [
-    CustomCurrencyPipe,
+    LocalizedCurrencyPipe,
     CategoryNamePipe,
     RefObjectNamePipe,
     PartnerNamePipe,
@@ -34,7 +34,7 @@ import { JournalEntryTagPipe } from './journal-entry-tag.pipe';
     JournalEntryTagPipe,
   ],
   exports: [
-    CustomCurrencyPipe,
+    LocalizedCurrencyPipe,
     CategoryNamePipe,
     RefObjectNamePipe,
     PartnerNamePipe,

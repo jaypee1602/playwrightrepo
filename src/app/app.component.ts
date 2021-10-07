@@ -12,6 +12,6 @@ export class AppComponent {
 
   constructor(private loaderService: LoaderService, private languageService: LanguageService) {
     this.isLoading$ = this.loaderService.isLoading;
-    this.languageService.checkCurrentLocale();
+    this.languageService.setCurrentLocale();
   }
 }

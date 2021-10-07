@@ -5,7 +5,7 @@ import { CategoriesSelectContainer } from './categories-select.container';
 
 @NgModule({
   declarations: [CategoriesSelectComponent, CategoriesSelectContainer],
-  imports: [SharedModule.forRoot()],
+  imports: [SharedModule],
   exports: [CategoriesSelectContainer],
 })
 export class CategoriesSelectModule {}
