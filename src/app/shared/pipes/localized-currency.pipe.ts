@@ -16,7 +16,7 @@ export class LocalizedCurrencyPipe implements PipeTransform {
     paramLocale?: string,
   ): string | null {
     const locale = paramLocale || this.languageService.getCurrentLocale();
-    if (!value || !locale) {
+    if (!locale) {
       return '';
     }
     const currencyCode = paramCurrencyCode || 'EUR';
