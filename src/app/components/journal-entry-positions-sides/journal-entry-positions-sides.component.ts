@@ -22,16 +22,15 @@ export class JournalEntryPositionsSidesComponent {
 
   private currentJournalEntry: JournalEntry = null;
 
-  @Input()
-  public get journalEntry(): JournalEntry {
-    return this.currentJournalEntry;
-  }
-
-  public set journalEntry(value: JournalEntry) {
+  @Input() set journalEntry(value: JournalEntry) {
     this.currentJournalEntry = value;
     if (value === null) {
       this.resetDiff();
     }
+  }
+
+  get journalEntry(): JournalEntry {
+    return this.currentJournalEntry;
   }
 
   @Input() accounts: Account[];
