@@ -14,6 +14,7 @@ export class TasksNotificationsEffects {
         ofType(
           EntityActions.PaymentsActions.UpdatePaymentSuccess,
           EntityActions.PaymentsActions.PaymentsLoadSuccess,
+          EntityActions.PaymentsActions.BatchPaymentsUpdateSuccess,
         ),
         mergeMap(() =>
           this.store.pipe(
