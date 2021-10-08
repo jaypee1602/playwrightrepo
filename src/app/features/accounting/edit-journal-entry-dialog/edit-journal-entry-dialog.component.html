@@ -178,13 +178,13 @@
             <span translate>journalEntry.netAmount</span>
           </div>
           <div class="col-sm-6">
-            {{summ.netto | customcurrency: accountingFormGroup?.controls.currency.value || 'EUR'}}
+            {{summ.netto | localizedCurrency: accountingFormGroup?.controls.currency.value}}
           </div>
           <div class="col-sm-6">
             <span translate>journalEntry.vatAmount</span>
           </div>
           <div class="col-sm-6">
-            {{summ.ust | customcurrency: accountingFormGroup?.controls.currency.value || 'EUR'}}
+            {{summ.ust | localizedCurrency: accountingFormGroup?.controls.currency.value}}
           </div>
         </div>
         <div class="row" *ngIf="bookingFormGroup.controls.shouldApplyTaxQuota.value">
@@ -201,7 +201,7 @@
             <span translate>journalEntry.total</span>
           </div>
           <div class="col-sm-6">
-            {{(summ.netto + summ.ust) | customcurrency: accountingFormGroup?.controls.currency.value || 'EUR'}}
+            {{(summ.netto + summ.ust) | localizedCurrency: accountingFormGroup?.controls.currency.value}}
           </div>
         </div>
       </div>

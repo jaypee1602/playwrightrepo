@@ -8,7 +8,7 @@
       </p>
       <div *ngFor="let item of group?.amountCalculations" class="amounts-item">
         <div>{{item?.accountName}}</div>
-        <div class="amount">{{item?.totalAmount | currency: item?.currency || 'EUR'}}</div>
+        <div class="amount">{{item?.totalAmount | localizedCurrency: item?.currency}}</div>
       </div>
     </li>
   </ul>
