@@ -11,7 +11,7 @@ import { PositionsGridComponent } from '@app/components/positions-grid/positions
 import { DateTypesModule } from '@app/components/date-types/date-types.module';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { JournalEntriesGridComponent } from '../journal-entries-grid/journalEntries-grid.component';
-import { ManualBookingComponent } from './manualBooking.component';
+import { ManualBookingComponent } from './manual-booking.component';
 
 describe('ManualBookingComponent', () => {
   let component: ManualBookingComponent;

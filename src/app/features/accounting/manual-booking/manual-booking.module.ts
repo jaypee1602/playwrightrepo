@@ -4,7 +4,7 @@ import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-obj
 import { ManualBookingFormModule } from '@app/components/forms/manual-booking-form/manual-booking-form.module';
 import { PositionsGridModule } from '@app/components/positions-grid/positions-grid.module';
 import { DateTypesModule } from '@app/components/date-types/date-types.module';
-import { ManualBookingComponent } from './manualBooking.component';
+import { ManualBookingComponent } from './manual-booking.component';
 import { JournalEntriesGridModule } from '../journal-entries-grid/journalEntries-grid.component.module';
 
 @NgModule({

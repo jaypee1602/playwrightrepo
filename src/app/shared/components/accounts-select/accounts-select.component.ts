@@ -220,6 +220,9 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
       if (selectedAccount) {
         this.searchString = selectedAccount;
         this.selectAccount.emit(selectedAccount);
+      } else {
+        this.searchString = '';
+        this.selectAccount.emit(null);
       }
     }
   }
