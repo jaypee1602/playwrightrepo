@@ -96,10 +96,8 @@ export class FormService {
 
   private prePopulatePosition({ amount, amountExVat, title, vatAmount }: LineItemList) {
     let taxBookingAccountId;
-
     if (vatAmount) {
       const percent = (vatAmount / amountExVat).toFixed(2);
-
       if (percent === '0.19') {
         taxBookingAccountId = TaxAccountsNumbers['19%'];
       } else if (percent === '0.07') {
@@ -416,14 +414,13 @@ export class FormService {
     const debitIndex = this.getTaxBookingAccountIndex(debitPositions);
     const creditIndex = this.getTaxBookingAccountIndex(creditPositions);
     const taxAccountIndex = debitIndex > -1 ? debitIndex : creditIndex;
-
     if (taxAccountIndex > -1) {
       return this.accountService.getTaxAccountGroupIdByPositionAccountIds(
         debitPositions[taxAccountIndex]?.bookingAccountId,
         creditPositions[taxAccountIndex]?.bookingAccountId,
       );
     }
-    return null;
+    return 0;
   }
 
   setJournalEntry(entry: JournalEntry): unknown {
