@@ -3,7 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { routesList } from '@app/constants';
 import { ImportDatevComponent } from '@app/features/accounting/import-datev/import-datev.component';
 import { JournalEntriesExportComponent } from './journal-entries-export/journal-entries-export.component';
-import { ManualBookingComponent } from './manualBooking/manualBooking.component';
+import { ManualBookingComponent } from './manual-booking/manual-booking.component';
 import { BuhaReviewComponent } from './buha-review/buha-review.component';
 import { BookingsReviewComponent } from './bookings-review/bookings-review.component';
 

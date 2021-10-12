@@ -1,5 +1,5 @@
 import { Observable } from 'rxjs';
-import { Component, ElementRef } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { JournalEntry, CostCenter, DateTypes, JournalEntryStatus, NodeTypeIds } from '@app/core/models';
@@ -18,8 +18,8 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 @UntilDestroy()
 @Component({
   selector: 'do-manual-booking',
-  templateUrl: './manualBooking.component.html',
-  styleUrls: ['./manualBooking.component.scss'],
+  templateUrl: './manual-booking.component.html',
+  styleUrls: ['./manual-booking.component.scss'],
   providers: [
     {
       provide: DateAdapter,
@@ -65,6 +65,7 @@ export class ManualBookingComponent {
     private confirmDialogService: ConfirmDialogService,
     private journalEntryService: JournalEntryService,
     private el: ElementRef,
+    private changeRef: ChangeDetectorRef,
   ) {
     journalEntryService.isLoadingJournalEntries$.pipe(untilDestroyed(this)).subscribe((isLoading) => {
       this.isLoading = isLoading;
@@ -90,6 +91,7 @@ export class ManualBookingComponent {
     }
     this.isRefObjectTypePerson = refObject && refObject.nodeType === NodeTypeIds.RefPerson;
     this.selectedRefObjectType = refObject.nodeType;
+    this.changeRef.detectChanges();
   }
 
   getCostCenters(refObjectId: number): void {

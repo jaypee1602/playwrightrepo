@@ -2,6 +2,7 @@ import { Account, Position } from '@app/core/models';
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import isEqual from 'lodash/isEqual';
+import { FormBuilder, FormGroup } from '@angular/forms';
 
 @Component({
   selector: 'do-journal-entry-positions-list',
@@ -14,9 +15,20 @@ export class JournalEntryPositionsListComponent {
 
   filteredAccounts: Account[];
 
+  formGroup: FormGroup;
+
   private positionsList: Position[];
 
-  @Input() accounts: Account[] = [];
+  _accounts: Account[] = [];
+
+  @Input() set accounts(accounts: Account[]) {
+    this._accounts = accounts;
+    this.filteredAccounts = accounts;
+  }
+
+  get accounts(): Account[] {
+    return this._accounts;
+  }
 
   @Input() currency: string;
 
@@ -51,6 +63,13 @@ export class JournalEntryPositionsListComponent {
   }
 
   @Output() positionsChanged = new EventEmitter<Position[]>();
+
+  constructor(private fb: FormBuilder) {
+    // formGroup is added to the 'do-accounts-select' to clear value on refObject change
+    this.formGroup = this.fb.group({
+      bookingAccountId: [null],
+    });
+  }
 
   private emitChanges() {
     this.positionsChanged.emit(this.positionsList);
