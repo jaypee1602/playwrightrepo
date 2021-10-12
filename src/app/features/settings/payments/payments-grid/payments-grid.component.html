@@ -76,7 +76,7 @@
         <span translate>views.payment.balance</span>
       </th>
       <td mat-cell *matCellDef="let element" [ngClass]="{'text-danger': element?.balance < 0, 'text-success': element?.balance > 0}">
-        {{element?.balance === null ? 'n/a' : element?.balance | currency: element?.currency || 'EUR'}}
+        {{element?.balance === null ? 'n/a' : element?.balance | localizedCurrency: element?.currency}}
       </td>
     </ng-container>
 

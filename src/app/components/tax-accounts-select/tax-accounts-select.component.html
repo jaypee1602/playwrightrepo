@@ -6,10 +6,9 @@
     [required]="required"
     (blur)="onTouched()"
     [(ngModel)]="val">
-    <mat-option [value]="null"><span translate>labels.none</span></mat-option>
+    <mat-option [value]='0'><span translate>labels.none</span></mat-option>
     <mat-option *ngFor="let account of taxAccounts" [value]="account.id">
       {{account.label}}
     </mat-option>
   </mat-select>
 </mat-form-field>
-

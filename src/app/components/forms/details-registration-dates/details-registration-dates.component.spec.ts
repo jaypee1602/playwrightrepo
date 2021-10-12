@@ -4,13 +4,8 @@ import { TranslateModule } from '@ngx-translate/core';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import * as fromStore from '@app/core/store';
-
-import { registerLocaleData } from '@angular/common';
-import localeDe from '@angular/common/locales/de';
 import { DetailsRegistrationDatesModule } from './details-registration-dates.module';
 import { DetailsRegistrationDatesComponent } from './details-registration-dates.component';
-
-registerLocaleData(localeDe);
 
 describe('DetailsRegistrationDatesComponent', () => {
   const createComponent = createComponentFactory({

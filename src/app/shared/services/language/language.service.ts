@@ -9,9 +9,13 @@ export class LanguageService {
 
   constructor(private translate: TranslateService) {}
 
-  checkCurrentLocale(): void {
+  setCurrentLocale(): void {
     this.translate.setDefaultLang(this.defaultLanguage);
     this.translate.use(this.defaultLanguage);
+  }
+
+  getCurrentLocale(): string {
+    return this.translate.getDefaultLang();
   }
 
   getMonthByNumber(month: number): string {

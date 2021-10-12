@@ -5,7 +5,7 @@ import { JournalEntryPositionsListModule } from '../journal-entry-positions-list
 
 @NgModule({
   declarations: [JournalEntryPositionsSidesComponent],
-  imports: [JournalEntryPositionsListModule, SharedModule.forRoot()],
+  imports: [JournalEntryPositionsListModule, SharedModule],
   exports: [JournalEntryPositionsSidesComponent],
 })
 export class JournalEntryPositionsSidesModule {}

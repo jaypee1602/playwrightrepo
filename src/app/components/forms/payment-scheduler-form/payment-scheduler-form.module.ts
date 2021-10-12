@@ -9,7 +9,7 @@ import { PaymentSchedulerFormComponent } from './payment-scheduler-form.componen
 @NgModule({
   declarations: [PaymentSchedulerFormComponent],
   imports: [
-    SharedModule.forRoot(),
+    SharedModule,
     ScheduleGridModule,
     DetailsRegistrationFormModule,
     CostCentersSelectModule,

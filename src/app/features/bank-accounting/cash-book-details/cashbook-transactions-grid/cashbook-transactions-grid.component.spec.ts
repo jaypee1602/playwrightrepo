@@ -4,7 +4,7 @@ import { generateMockTransactions, Transaction } from '@app/core/models';
 import { TranslateModule } from '@ngx-translate/core';
 import { CashbookTransactionsGridComponent } from './cashbook-transactions-grid.component';
 
-describe('TransactionsGridComponent', () => {
+describe('CashbookTransactionsGridComponent', () => {
   const createComponent = createComponentFactory({
     component: CashbookTransactionsGridComponent,
     imports: [SharedTestModule.forRoot(), TranslateModule.forRoot()],

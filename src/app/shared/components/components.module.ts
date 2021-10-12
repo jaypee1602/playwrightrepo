@@ -15,6 +15,7 @@ import { LoaderComponent } from '@app/components/loader/loader.component';
 import { ScrollingModule } from '@angular/cdk/scrolling';
 import { MatTableModule } from '@angular/material/table';
 import { MatSortModule } from '@angular/material/sort';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
 import { RequestNotificationComponent } from './notifications/request-notification/request-notification.component';
 import { WidgetNotificationComponent } from './notifications/widget-notification/widget-notification.component';
@@ -58,6 +59,7 @@ const COMPONENTS_TO_EXPORT = [
     ScrollingModule,
     MatTableModule,
     MatSortModule,
+    PipesModule,
   ],
 })
 export class ComponentsModule {}

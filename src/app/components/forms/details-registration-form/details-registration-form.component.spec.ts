@@ -1,14 +1,9 @@
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { registerLocaleData } from '@angular/common';
-import localeDe from '@angular/common/locales/de';
 import { DetailsRegistrationFormModule } from './details-registration-form.module';
 import { DetailsRegistrationFormComponent } from './details-registration-form.component';
-
-registerLocaleData(localeDe);
 
 const fb = new FormBuilder();
 
