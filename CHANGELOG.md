@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.13.0
+- feat: improved UPV handling of taxation
+- feat: let user view transaction assign
+- feat: add global refObject selection to the matching page
+- feat: pre-fill dueDate with documentDate when the documentDate
+- feat: let users add the brutto amount for an invoice
+- fix: transaction assign dialogue sometimes doesn’t display the selected booking account correctly
+- fix: REFOBJECT_ADMIN can’t upload documents without info unit permissions
+- fix: currency displaying
+- fix: can save wrong refObject’s specific booking account
+- fix: UPV shows enterprise booking accounts for real estate refObjects
+- fix: can't update information units
+- fix: booking account name and number for JEs
+- fix: unsaved changes dialogue
+- fix: bank assigning notification
+- fix: "eigene" USt selection is not displayed as selected after saving
+
 ## v0.12.0
 - feat: provided source field on file upload 
 - feat: generated openAPI models, accounts amounts requests and models
