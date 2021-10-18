@@ -357,10 +357,10 @@ export class UnifiedProcessViewComponent implements OnDestroy {
   }
 
   private selectInformationUnitByParams(): void {
-    combineLatest(this.route.queryParams, this.getInformationUnits$())
+    combineLatest([this.route.queryParams, this.getInformationUnits$()])
       .pipe(
         untilDestroyed(this),
-        filter((val: unknown) => val[1]?.length),
+        filter(([params, infoUnits]) => infoUnits.length > 0),
         take(1),
       )
       .subscribe(([params, infoUnits]) => {
