@@ -10,11 +10,11 @@ import {
   LineItem,
   LineItemList,
   Partner,
+  Month,
 } from '@app/core/models';
 import { TaxAccountsNumbers, PHONE_NUMBER_PATTERN } from '@app/constants';
 import { AccountService } from './accounts.service';
 import { RefObjectService } from './ref-object.service';
-import { Month } from '../models/openapi';
 
 @Injectable({
   providedIn: 'root',

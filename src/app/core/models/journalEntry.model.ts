@@ -45,6 +45,20 @@ export enum DateTypes {
   documentDate = 'documentDate',
 }
 
+export type Month =
+  | 'JANUARY'
+  | 'FEBRUARY'
+  | 'MARCH'
+  | 'APRIL'
+  | 'MAY'
+  | 'JUNE'
+  | 'JULY'
+  | 'AUGUST'
+  | 'SEPTEMBER'
+  | 'OCTOBER'
+  | 'NOVEMBER'
+  | 'DECEMBER';
+
 export function generateMockJournalEntry(
   sourceType: JournalEntrySourceType = JournalEntrySourceType.UPV,
 ): JournalEntry {

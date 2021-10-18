@@ -3,9 +3,6 @@
  * Do not make direct changes to the file.
  */
 
-import { Type } from "@angular/core";
-import { UserRights } from "./userRights.model";
-
 export interface paths {
   "/api/v1/workspace": {
     get: operations["getWorkspace"];
@@ -219,9 +216,6 @@ export interface paths {
   "/api/v1/accounts/{accountId}": {
     get: operations["getBookingAccountV1"];
   };
-  "/api/v1/accountCategories": {
-    get: operations["getBookingAccountCategoryTreeV1"];
-  };
 }
 
 export interface components {
@@ -230,14 +224,14 @@ export interface components {
     Workspace: {
       name: string;
     };
-    /** A response containing a workspace */
-    WorkspaceResponse: {
-      workspace?: components["schemas"]["Workspace"];
-    };
     /** A response containing a message and possibly a list of errors */
     MessageResponse: {
       message?: string;
       errors?: string[];
+    };
+    /** A response containing a workspace */
+    WorkspaceResponse: {
+      workspace?: components["schemas"]["Workspace"];
     };
     PaymentAccountRightsDTO: {
       paymentAccountId?: number;
@@ -273,7 +267,7 @@ export interface components {
     /** for the widgets containing the index, type and width of the widget. */
     WidgetDTO: {
       orderIndex?: number;
-      type?: string;
+      type: string;
       width?: number;
     };
     Response: { [key: string]: unknown };
@@ -388,7 +382,7 @@ export interface components {
       informationUnitIds?: number[];
       transactionIds?: number[];
       /** The action to take if a difference between the amount occurs */
-      differenceAction?: "PARTIAL_PAYMENT" | "SKONTO" | "DEFECTIVE_PERFORMANCE" | string;
+      differenceAction?: "PARTIAL_PAYMENT" | "SKONTO" | "DEFECTIVE_PERFORMANCE";
       id?: number;
       uuid?: string;
       created?: string;
@@ -421,9 +415,21 @@ export interface components {
       serviceDateEnd?: string;
       preliminaryVatReturnDate?: {
         year?: number;
-        month?: Month
-        monthValue?: number;
+        month?:
+          | "JANUARY"
+          | "FEBRUARY"
+          | "MARCH"
+          | "APRIL"
+          | "MAY"
+          | "JUNE"
+          | "JULY"
+          | "AUGUST"
+          | "SEPTEMBER"
+          | "OCTOBER"
+          | "NOVEMBER"
+          | "DECEMBER";
         leapYear?: boolean;
+        monthValue?: number;
       };
       status?: string;
       debitPositions?: components["schemas"]["JournalEntryPositionDTO"][];
@@ -469,9 +475,21 @@ export interface components {
       documentDate?: string;
       preliminaryVatReturnDate?: {
         year?: number;
-        month?: Month;
-        monthValue?: number;
+        month?:
+          | "JANUARY"
+          | "FEBRUARY"
+          | "MARCH"
+          | "APRIL"
+          | "MAY"
+          | "JUNE"
+          | "JULY"
+          | "AUGUST"
+          | "SEPTEMBER"
+          | "OCTOBER"
+          | "NOVEMBER"
+          | "DECEMBER";
         leapYear?: boolean;
+        monthValue?: number;
       };
       dueDate?: string;
       bookingIds?: number[];
@@ -550,9 +568,21 @@ export interface components {
       status?: string;
       preliminaryVatReturnDate: {
         year?: number;
-        month?: Month;
-        monthValue?: number;
+        month?:
+          | "JANUARY"
+          | "FEBRUARY"
+          | "MARCH"
+          | "APRIL"
+          | "MAY"
+          | "JUNE"
+          | "JULY"
+          | "AUGUST"
+          | "SEPTEMBER"
+          | "OCTOBER"
+          | "NOVEMBER"
+          | "DECEMBER";
         leapYear?: boolean;
+        monthValue?: number;
       };
       cashBookTransactions?: components["schemas"]["CashBookTransactionDTO"][];
       id?: number;
@@ -590,11 +620,11 @@ export interface components {
     CashBookDTO: {
       accountType?: string;
       id?: number;
-      name?: string;
+      name: string;
       bookingAccountId?: number;
-      refObjectId?: number;
+      refObjectId: number;
       balance?: number;
-      currency?: string;
+      currency: string;
     };
     /** data of a bank account to be updated */
     FinApiBankAccountUpdateDTO: {
@@ -652,18 +682,25 @@ export interface components {
       uuid?: string;
       created?: string;
       updated?: string;
-      userRightsDTO?: Partial<UserRights>;
     };
     UserResponse: {
       user?: components["schemas"]["UserDTO"];
     };
-    /** The data needed to create a new Transaction Assign */
+    /** The data needed to create a new transaction assign */
     TransactionAssignCreateDTO: {
       refObjectId: number;
       transactionId: number;
       taxValue: number;
       bookingAccountId: number;
-      taxType: string;
+      /** The tax type for the created journal entry */
+      taxType?:
+        | "RC_19"
+        | "IG_ERW_19"
+        | "IG_ERW_7"
+        | "STANDARD_19"
+        | "STANDARD_7"
+        | "CUSTOM"
+        | "NONE";
     };
     /** Data of a transaction assign */
     TransactionAssign: {
@@ -707,33 +744,34 @@ export interface components {
       importData?: components["schemas"]["ImportDataDTO"];
     };
     BookingAccountMappingDTO: {
+      externalAccountNumber: number;
+      externalAccountDescription?: string;
+      bookingAccountId: number;
       id?: number;
       uuid?: string;
       created?: string;
       updated?: string;
-      externalAccountNumber?: number;
-      externalAccountDescription?: string;
-      bookingAccountId?: number;
     };
     CostCenterMappingDTO: {
+      externalCostCenterName: string;
+      externalCostCenterDescription?: string;
+      costCenterId: number;
+      isCostCenter1?: boolean;
       id?: number;
       uuid?: string;
       created?: string;
       updated?: string;
-      externalCostCenterName?: string;
-      externalCostCenterDescription?: string;
-      costCenterId?: number;
       costCenter1?: boolean;
     };
     ImportMappingDTO: {
+      name: string;
+      refObjectId: number;
+      accountMappings: components["schemas"]["BookingAccountMappingDTO"][];
+      costCenterMappings?: components["schemas"]["CostCenterMappingDTO"][];
       id?: number;
       uuid?: string;
       created?: string;
       updated?: string;
-      name?: string;
-      refObjectId?: number;
-      accountMappings?: components["schemas"]["BookingAccountMappingDTO"][];
-      costCenterMappings?: components["schemas"]["CostCenterMappingDTO"][];
     };
     ImportMappingResponse: {
       importMapping?: components["schemas"]["ImportMappingDTO"];
@@ -742,7 +780,6 @@ export interface components {
       name: string;
       datevReference?: string;
       costCenter1?: boolean;
-      isCostCenter1: boolean;
     };
     /** A list of payments for a bank account */
     CreatePayment: {
@@ -806,6 +843,10 @@ export interface components {
     BankImportRequestDTO: {
       bankId: number;
     };
+    FinApiNeedsWebFormResponse: {
+      webFormUri?: string;
+      callbackUuid?: string;
+    };
     /** Data returned by finApi for a bank connection */
     FinApiBankConnectionDTO: {
       id?: number;
@@ -816,7 +857,6 @@ export interface components {
       accounts?: components["schemas"]["FinApiBankAccountDTO"][];
       finApiId?: number;
       name?: string;
-      type?: string;
       updateStatus?: string;
       categorizationStatus?: string;
     };
@@ -839,10 +879,6 @@ export interface components {
       isTestBank?: boolean;
       popularity?: number;
       testBank?: boolean;
-    };
-    FinApiNeedsWebFormResponse: {
-      webFormUri?: string;
-      callbackUuid?: string;
     };
     UsersResponse: {
       users?: components["schemas"]["UserDTO"][];
@@ -871,16 +907,16 @@ export interface components {
       files?: components["schemas"]["S3FileDTO"][];
     };
     Pageable: {
+      offset?: number;
+      sort?: components["schemas"]["Sort"];
       pageNumber?: number;
       pageSize?: number;
-      sort?: components["schemas"]["Sort"];
       paged?: boolean;
       unpaged?: boolean;
-      offset?: number;
     };
     Sort: {
-      sorted?: boolean;
       unsorted?: boolean;
+      sorted?: boolean;
       empty?: boolean;
     };
     BankDTO: {
@@ -931,9 +967,9 @@ export interface components {
       status?: 100 | 200 | 300;
       matching?: components["schemas"]["Matching"];
       matchingDTO?: components["schemas"]["Matching"];
+      new?: boolean;
       potentialDuplicate?: boolean;
       adjustingEntry?: boolean;
-      new?: boolean;
     };
     /** single bank transaction */
     FinApiBankTransactionResponse: {
@@ -2350,7 +2386,7 @@ export interface operations {
       /** the requested transaction assign could not be found */
       404: {
         content: {
-          "application/json": components["schemas"]["TransactionAssignResponse"];
+          "application/json": components["schemas"]["MessageResponse"];
         };
       };
     };
@@ -3090,29 +3126,6 @@ export interface operations {
       };
     };
   };
-  getBookingAccountCategoryTreeV1: {
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/json": components["schemas"]["Response"];
-        };
-      };
-    };
-  };
 }
-
-export type Month = "JANUARY"
-| "FEBRUARY"
-| "MARCH"
-| "APRIL"
-| "MAY"
-| "JUNE"
-| "JULY"
-| "AUGUST"
-| "SEPTEMBER"
-| "OCTOBER"
-| "NOVEMBER"
-| "DECEMBER";
 
 export interface external {}
