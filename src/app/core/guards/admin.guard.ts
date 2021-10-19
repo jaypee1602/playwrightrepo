@@ -2,11 +2,10 @@ import { Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import { Store, select } from '@ngrx/store';
-import { filter, map, take } from 'rxjs/operators';
+import { map, take } from 'rxjs/operators';
 import { State } from '@app/core/store';
-import { getMyUserRights } from '@app/core/store/my-user';
+import { isMyUserAdmin } from '@app/core/store/my-user';
 import { routesList } from '@app/constants';
-import { UserRole } from '@app/core/models';
 
 @Injectable()
 export class AdminGuard implements CanActivate {
@@ -14,11 +13,10 @@ export class AdminGuard implements CanActivate {
 
   canActivate(): Observable<boolean> {
     return this.store.pipe(
-      select(getMyUserRights),
-      filter((isRights) => !!isRights),
+      select(isMyUserAdmin),
       take(1),
-      map((rights) => {
-        if (!rights.roles.includes(UserRole.USER_ADMIN)) {
+      map((isAdmin: boolean) => {
+        if (!isAdmin) {
           this.router.navigate([routesList.dashboard]);
           return false;
         }
