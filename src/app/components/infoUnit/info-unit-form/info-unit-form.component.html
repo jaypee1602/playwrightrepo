@@ -301,32 +301,30 @@
       (focusOut)="onFocusOutDetailsRegistration()">
     </do-details-registration-dates>
 
-    <ng-container *ngIf="!isInScheduledPaymentMode">
-      <do-details-registration-form
-        class="grid-sm"
-        [sourceType]="SOURCE_TYPE"
-        [accountFormName]="accountFormName"
-        [formGroup]="formGroup200"
-        [costCenters1]="costCenters1"
-        [costCenters2]="costCenters2"
-        [defaultCost1]="cost1"
-        [defaultCost2]="cost2"
-        (deleteJournalEntry)="onDeleteJournalEntry($event)"
-        [accounts]="accounts"
-        [isLoading]="isLoading"
-        [selectedRefObjectId]="selectedRefObjectId"
-        [isApplicableForReverseCharge]="isApplicableForReverseCharge"
-        [disabled]="isDetailsPanelDisabled || !detailsRegistrationDates?.isValid"
-        [accountingData]="accountingData"
-        (totalAmountChange)="getTotalAmount($event)"
-        (isReverseChargeTaxGroupTypeSelected)="isReverseChargeTaxGroupType = $event"
-        (focusOut)="onFocusOutDetailsRegistration()">
-      </do-details-registration-form>
+    <do-details-registration-form
+      class="grid-sm"
+      [sourceType]="SOURCE_TYPE"
+      [accountFormName]="accountFormName"
+      [formGroup]="formGroup200"
+      [costCenters1]="costCenters1"
+      [costCenters2]="costCenters2"
+      [defaultCost1]="cost1"
+      [defaultCost2]="cost2"
+      (deleteJournalEntry)="onDeleteJournalEntry($event)"
+      [accounts]="accounts"
+      [isLoading]="isLoading"
+      [selectedRefObjectId]="selectedRefObjectId"
+      [isApplicableForReverseCharge]="isApplicableForReverseCharge"
+      [disabled]="isDetailsPanelDisabled || !detailsRegistrationDates?.isValid"
+      [accountingData]="accountingData"
+      (totalAmountChange)="getTotalAmount($event)"
+      (isReverseChargeTaxGroupTypeSelected)="isReverseChargeTaxGroupType = $event"
+      (focusOut)="onFocusOutDetailsRegistration()">
+    </do-details-registration-form>
 
-      <h6 *ngIf="isFilledFromOCR">
-        Warning! Entry Values was pre-field by uploaded documents OCR
-      </h6>
-    </ng-container>
+    <h6 *ngIf="isFilledFromOCR">
+      Warning! Entry Values was pre-field by uploaded documents OCR
+    </h6>
 
     <do-payment-scheduler-form
       (scheduledModeToggled)="isInScheduledPaymentMode = $event"
