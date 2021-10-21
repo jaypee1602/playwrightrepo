@@ -184,16 +184,16 @@
               class="summary-item"
               matTooltip="{{'journalEntry.documentDate' | translate}}"
             >
-              <mat-icon>today</mat-icon>{{accountingData?.documentDate | date}}
+              <mat-icon>today</mat-icon>{{accountingData?.documentDate | localizedDate}}
             </div>
             <div
               *ngIf="accountingData?.serviceDateStart"
               class="summary-item"
               matTooltip="{{'journalEntry.serviceDateStart' | translate}}"
             >
-              <mat-icon>date_range</mat-icon>{{accountingData?.serviceDateStart | date}}
+              <mat-icon>date_range</mat-icon>{{accountingData?.serviceDateStart | localizedDate}}
               <ng-container *ngIf="accountingData?.serviceDateEnd">
-                &mdash; {{accountingData?.serviceDateEnd | date}}
+                &mdash; {{accountingData?.serviceDateEnd | localizedDate}}
               </ng-container>
             </div>
             <div
@@ -359,13 +359,13 @@
         <ng-container *ngIf="statusChange300?.created">
           <span translate>infoUnit.registrationCheckedBy</span>: <strong>
             {{[statusChange300?.executingUserId] | usersNames}}
-          </strong> | {{statusChange300?.created | date:'dd.MM.yyyy HH:mm'}}
+          </strong> | {{statusChange300?.created | localizedDate:'dd.MM.yyyy HH:mm'}}
           <br>
         </ng-container>
         <ng-container *ngIf="_infoUnit.status >= status.SERVICE_VALIDATED && statusChange400?.created">
           <span translate>infoUnit.performanceConfirmedBy</span>: <strong>
             {{[statusChange400?.executingUserId] | usersNames}}
-          </strong> | {{statusChange400?.created | date:'dd.MM.yyyy HH:mm'}}
+          </strong> | {{statusChange400?.created | localizedDate:'dd.MM.yyyy HH:mm'}}
         </ng-container>
       </div>
       <button mat-raised-button
