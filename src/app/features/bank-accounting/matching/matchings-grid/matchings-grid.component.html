@@ -5,7 +5,7 @@
     <th mat-header-cell id="date" *matHeaderCellDef mat-sort-header>
       <span translate>labels.date</span>
     </th>
-    <td mat-cell *matCellDef="let matching"> {{matching?.created | date}} </td>
+    <td mat-cell *matCellDef="let matching"> {{matching?.created | localizedDate}} </td>
   </ng-container>
 
   <!-- Action Column -->

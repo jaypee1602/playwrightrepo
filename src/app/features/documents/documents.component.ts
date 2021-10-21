@@ -150,7 +150,7 @@ export class DocumentsComponent {
       this.journalEntryService.loadJournalEntriesByInfoUnitId(id);
     }
     this.dialog.open(SummaryDialogComponent, {
-      width: '650px',
+      width: '750px',
       panelClass: ['dialog-centered'],
       data: {
         infoUnit,

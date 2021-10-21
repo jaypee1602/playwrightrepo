@@ -25,7 +25,7 @@ export enum TaxAccountType {
   RC19 = 'RC19',
   IG19 = 'IG19',
   IG7 = 'IG7',
-  default = 'default',
+  standard = 'standard',
 }
 
 export enum TaxAccountGroupType {

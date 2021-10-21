@@ -4,7 +4,7 @@
     <li *ngFor="let comment of comments">
       <div class="comment-details">
         <div class="name">{{usersById[comment.userId].email}}</div>
-        <span class="date">{{comment.created | date:'dd.MM.yyyy HH:mm'}}</span>
+        <span class="date">{{comment.created | localizedDate:'dd.MM.yyyy HH:mm'}}</span>
       </div>
       <div>{{comment.comment}}</div>
     </li>

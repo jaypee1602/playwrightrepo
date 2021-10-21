@@ -3,7 +3,13 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
-import { Paging, Transaction, TransactionAugmented, TransactionStatus } from '@app/core/models';
+import {
+  Paging,
+  PaymentAccountType,
+  Transaction,
+  TransactionAugmented,
+  TransactionStatus,
+} from '@app/core/models';
 import { Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -39,6 +45,8 @@ export class TransactionsGridComponent {
   selectedRefObjectId: number;
 
   transactionStatus = TransactionStatus;
+
+  bankAccoutType = PaymentAccountType.BANK_ACCOUNT;
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
 
@@ -76,10 +84,7 @@ export class TransactionsGridComponent {
   }
 
   @Input() set isViewMode(isViewMode: boolean) {
-    if (isViewMode) {
-      this._isViewMode = true;
-      this.displayedColumns.push(...['viewMatchingColumn', 'viewJournalEntryColumn']);
-    }
+    this.setAdditionalTableColumns(isViewMode);
   }
 
   @Output() paginate = new EventEmitter<{ page: number; size: number }>();
@@ -170,5 +175,14 @@ export class TransactionsGridComponent {
       return `${this.isAllSelected() ? 'select' : 'deselect'} all`;
     }
     return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${row.position + 1}`;
+  }
+
+  private setAdditionalTableColumns(isViewMode: boolean): void {
+    if (isViewMode) {
+      this._isViewMode = true;
+      this.displayedColumns = [...this.displayedColumns, 'viewMatchingColumn', 'viewJournalEntryColumn'];
+    } else {
+      this.displayedColumns = [...this.displayedColumns, 'bankAccountColumn'];
+    }
   }
 }
