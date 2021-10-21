@@ -1,4 +1,5 @@
 import { NgModule } from '@angular/core';
+import { TaxAccountLabelPipe } from './tax-account-label.pipe';
 import { LocalizedCurrencyPipe } from './localized-currency.pipe';
 import { CategoryNamePipe } from './category-name.pipe';
 import { RefObjectNamePipe } from './ref-object-name.pipe';
@@ -34,6 +35,7 @@ import { LocalizedDatePipe } from './localized-date.pipe';
     RefObjectNameByBankAccountIdPipe,
     ImportMappingNamePipe,
     JournalEntryTagPipe,
+    TaxAccountLabelPipe,
   ],
   exports: [
     LocalizedCurrencyPipe,
@@ -52,6 +54,7 @@ import { LocalizedDatePipe } from './localized-date.pipe';
     RefObjectNameByBankAccountIdPipe,
     ImportMappingNamePipe,
     JournalEntryTagPipe,
+    TaxAccountLabelPipe,
   ],
 })
 export class PipesModule {}

@@ -6,14 +6,14 @@ export enum TaxAccountsNumbers {
   '7%' = 1401,
 }
 
-export const BASIC_TAX_ACCOUNT_IDS = [
+export const STANDARD_TAX_ACCOUNT_NUMBERS = [
   TaxAccountsNumbers.eigene,
   TaxAccountsNumbers['19%'],
   TaxAccountsNumbers['7%'],
 ];
 
-export const TAX_ACCOUNT_IDS = [
-  ...BASIC_TAX_ACCOUNT_IDS,
+export const TAX_ACCOUNT_NUMBERS = [
+  ...STANDARD_TAX_ACCOUNT_NUMBERS,
   1402,
   1404,
   1407,
@@ -28,24 +28,24 @@ export const TAX_ACCOUNT_IDS = [
   3807,
 ];
 
-export const DEFAULT_TAX_ACCOUNT_GROUPS = [
+export const STANDARD_TAX_ACCOUNT_GROUPS = [
   {
     id: TaxAccountsNumbers.eigene,
     value: null,
     label: 'eigene',
-    type: TaxAccountType.default,
+    type: TaxAccountType.standard,
   },
   {
     id: TaxAccountsNumbers['19%'],
     value: 0.19,
     label: '19%',
-    type: TaxAccountType.default,
+    type: TaxAccountType.standard,
   },
   {
     id: TaxAccountsNumbers['7%'],
     value: 0.07,
     label: '7%',
-    type: TaxAccountType.default,
+    type: TaxAccountType.standard,
   },
 ] as TaxAccountGroup[];
 
@@ -110,4 +110,19 @@ export const TAX_VALUE_MAP = {
   [TaxAccountsNumbers['19%']]: 'STANDARD_19',
   [TaxAccountsNumbers['7%']]: 'STANDARD_7',
   [TaxAccountsNumbers.eigene]: 'CUSTOM',
+};
+
+export const TAX_ACCOUNT_NUMBER_TO_LABEL = {
+  [TaxAccountsNumbers.eigene]: 'eigene',
+  [TaxAccountsNumbers['19%']]: '19%',
+  [TaxAccountsNumbers['7%']]: '7%',
+  [`${NodeTypeIds.RefPerson}@${TaxAccountType.RC19}`]: 'RC 19%',
+  [`${NodeTypeIds.RefEstate}@${TaxAccountType.RC19}`]: 'RC 19%',
+  [`${NodeTypeIds.RefEnterprise}@${TaxAccountType.RC19}`]: 'RC 19%',
+  [`${NodeTypeIds.RefPerson}@${TaxAccountType.IG19}`]: 'IG Erw 19%',
+  [`${NodeTypeIds.RefEstate}@${TaxAccountType.IG19}`]: 'IG Erw 19%',
+  [`${NodeTypeIds.RefEnterprise}@${TaxAccountType.IG19}`]: 'IG Erw 19%',
+  [`${NodeTypeIds.RefPerson}@${TaxAccountType.IG7}`]: 'IG Erw 7%',
+  [`${NodeTypeIds.RefEstate}@${TaxAccountType.IG7}`]: 'IG Erw 7%',
+  [`${NodeTypeIds.RefEnterprise}@${TaxAccountType.IG7}`]: 'IG Erw 7%',
 };

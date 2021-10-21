@@ -222,8 +222,16 @@
                     <div *ngIf="position.controls.netto.value && !isRefObjectTypePerson">
                       <span class="fake-label"><span translate>journalEntry.net</span> - </span>
                       <span class="no-wrap">
-                        {{position.controls.netto.value}} {{accountingData?.currency}}
+                        {{position.controls.netto.value | localizedCurrency: accountingData?.currency}}
                       </span>
+                    </div>
+                    <div *ngIf="position.controls.taxBookingAccountId.value">
+                      <span class="fake-label"><span translate>journalEntry.vat</span>% - </span>
+                      {{position.controls.taxBookingAccountId.value | taxAccountLabel}}
+                    </div>
+                    <div *ngIf="!isReverseChargeTaxGroupType && position.controls.ust.value">
+                      <span class="fake-label"><span translate>journalEntry.ust</span> - </span>
+                      {{position.controls.ust.value | localizedCurrency: accountingData?.currency}}
                     </div>
                     <div *ngIf="position.controls.betrag.value">
                       <span class="fake-label">
@@ -232,7 +240,7 @@
                             'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}
                         </span> - </span>
                       <span class="no-wrap">
-                        {{position.controls.betrag.value}} {{accountingData?.currency}}
+                        {{position.controls.betrag.value | localizedCurrency: accountingData?.currency}}
                       </span>
                     </div>
                     <div *ngIf="position.controls.costCenter1Id.value">
