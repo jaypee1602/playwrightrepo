@@ -46,3 +46,28 @@ jobs:
           SLACK_TITLE: "New frontend has been released: :${{ github.event.release.tag_name }}"
           SLACK_FOOTER: ""
           SLACK_MESSAGE: "New frontend release available: 318497900215.dkr.ecr.eu-central-1.amazonaws.com/do24-frontend:${{ github.event.release.tag_name }}"
+
+  notify_qa_integration:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      QA_INTEGRATION_VAR_NAME: DO24_FRONTEND_TAG
+      GIT_USER_NAME: do24-bot
+      GIT_USER_EMAIL: bot@do24.eu
+    steps:
+      - name: Checkout qa-integration-test-infrastructure repo
+        uses: actions/checkout@v2
+        with:
+          repository: 'Digital-Office-24/qa-integration-test-infrastructure'
+          ssh-key: '${{ secrets.ORG_QA_INT_TEST_INFRA_SSH_KEY }}'
+          path: 'qa_integration'
+          submodules: false
+      - name: Push release tag
+        run: |
+          cd qa_integration
+          sed -i "s/${{ env.QA_INTEGRATION_VAR_NAME }}=.*/${{ env.QA_INTEGRATION_VAR_NAME }}=${{ github.event.release.tag_name }}/" versions.env
+          git add .
+          git config user.name ${{ env.GIT_USER_NAME }}
+          git config user.email ${{ env.GIT_USER_EMAIL }}
+          git commit -am "bot: release ${{ github.event.release.tag_name }} of ${{ github.event.repository.name }}"
+          git push

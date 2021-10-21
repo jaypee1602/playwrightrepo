@@ -45,7 +45,7 @@
     <th mat-header-cell id="valueDate" *matHeaderCellDef mat-sort-header>
       <span translate>labels.date</span>
     </th>
-    <td mat-cell *matCellDef="let transaction">{{transaction?.valueDate | date}}</td>
+    <td mat-cell *matCellDef="let transaction">{{transaction?.valueDate | localizedDate}}</td>
   </ng-container>
 
   <!-- Amount Column -->
@@ -103,6 +103,15 @@
         (click)="viewJournalEntry.emit(transaction?.id)">
         <mat-icon>library_books</mat-icon>
       </button>
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="bankAccountColumn" *ngIf="!_isViewMode">
+    <th mat-header-cell id="bankAccountColumn" *matHeaderCellDef mat-sort-header>
+      <span translate>views.payment.paymentAccounts</span>
+    </th>
+    <td mat-cell *matCellDef="let transaction">
+      {{ { id: transaction?.accountId, type: bankAccoutType } | paymentAccountName | async}}
     </td>
   </ng-container>
 

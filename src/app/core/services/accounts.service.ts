@@ -22,9 +22,9 @@ import {
 import {
   REF_OBJ_TO_ACCOUNT_GROUP_MAP,
   REF_OBJ_TO_ACCOUNT_GROUP_CAPTION_MAP,
-  BASIC_TAX_ACCOUNT_IDS,
+  STANDARD_TAX_ACCOUNT_NUMBERS,
   REVERSE_CHARGE_TAX_ACCOUNT_NUMBERS,
-  DEFAULT_TAX_ACCOUNT_GROUPS,
+  STANDARD_TAX_ACCOUNT_GROUPS,
   REVERSE_CHARGE_TAX_ACCOUNT_GROUPS,
 } from '@app/constants';
 
@@ -98,15 +98,15 @@ export class AccountService {
 
   getTaxAccountGroupsByType(refObjectType: NodeTypeIds, groupType: string): TaxAccountGroup[] {
     if (groupType === TaxAccountGroupType.STANDARD) {
-      return DEFAULT_TAX_ACCOUNT_GROUPS;
+      return STANDARD_TAX_ACCOUNT_GROUPS;
     }
     if (groupType === TaxAccountGroupType.REVERSE_CHARGE) {
       return this.getReverseChargeTaxes(refObjectType);
     }
     if (groupType === TaxAccountGroupType.ALL) {
-      return [...DEFAULT_TAX_ACCOUNT_GROUPS, ...this.getReverseChargeTaxes(refObjectType)];
+      return [...STANDARD_TAX_ACCOUNT_GROUPS, ...this.getReverseChargeTaxes(refObjectType)];
     }
-    return DEFAULT_TAX_ACCOUNT_GROUPS;
+    return STANDARD_TAX_ACCOUNT_GROUPS;
   }
 
   getReverseChargeTaxes(refObjectType: NodeTypeIds): TaxAccountGroup[] {
@@ -122,7 +122,7 @@ export class AccountService {
       return null;
     }
     if (typeof groupId === 'number') {
-      return DEFAULT_TAX_ACCOUNT_GROUPS.find((grp) => grp.id === groupId);
+      return STANDARD_TAX_ACCOUNT_GROUPS.find((grp) => grp.id === groupId);
     }
 
     const [refObjectType, accountGroupType] = groupId.split('@');
@@ -165,10 +165,10 @@ export class AccountService {
     const debitAccountNumber = this.getTaxAccountNumberById(debitAccountId);
     const creditAccountNumber = this.getTaxAccountNumberById(creditAccountId);
 
-    if (BASIC_TAX_ACCOUNT_IDS.includes(debitAccountNumber)) {
+    if (STANDARD_TAX_ACCOUNT_NUMBERS.includes(debitAccountNumber)) {
       return debitAccountNumber;
     }
-    if (BASIC_TAX_ACCOUNT_IDS.includes(creditAccountNumber)) {
+    if (STANDARD_TAX_ACCOUNT_NUMBERS.includes(creditAccountNumber)) {
       return creditAccountNumber;
     }
     let id: string | number = null;

@@ -29,7 +29,7 @@
     <th mat-header-cell id="valueDate" *matHeaderCellDef mat-sort-header>
       <span translate>labels.date</span>
     </th>
-    <td mat-cell *matCellDef="let element">{{element?.valueDate | date}}</td>
+    <td mat-cell *matCellDef="let element">{{element?.valueDate | localizedDate}}</td>
   </ng-container>
 
   <!--Amount Column -->
