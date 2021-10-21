@@ -225,7 +225,11 @@
                         {{position.controls.netto.value | localizedCurrency: accountingData?.currency}}
                       </span>
                     </div>
-                    <div *ngIf="position.controls.ust.value">
+                    <div *ngIf="position.controls.taxBookingAccountId.value">
+                      <span class="fake-label"><span translate>journalEntry.vat</span>% - </span>
+                      {{position.controls.taxBookingAccountId.value | taxAccountLabel}}
+                    </div>
+                    <div *ngIf="!isReverseChargeTaxGroupType && position.controls.ust.value">
                       <span class="fake-label"><span translate>journalEntry.ust</span> - </span>
                       {{position.controls.ust.value | localizedCurrency: accountingData?.currency}}
                     </div>
