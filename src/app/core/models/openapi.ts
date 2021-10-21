@@ -224,14 +224,14 @@ export interface components {
     Workspace: {
       name: string;
     };
+    /** A response containing a workspace */
+    WorkspaceResponse: {
+      workspace?: components["schemas"]["Workspace"];
+    };
     /** A response containing a message and possibly a list of errors */
     MessageResponse: {
       message?: string;
       errors?: string[];
-    };
-    /** A response containing a workspace */
-    WorkspaceResponse: {
-      workspace?: components["schemas"]["Workspace"];
     };
     PaymentAccountRightsDTO: {
       paymentAccountId?: number;
@@ -399,8 +399,6 @@ export interface components {
       credit?: boolean;
       bookingAccountId: number;
       amount: number;
-      bookingNote1?: string;
-      bookingNote2?: string;
       id?: number;
       uuid?: string;
       created?: string;
@@ -428,8 +426,8 @@ export interface components {
           | "OCTOBER"
           | "NOVEMBER"
           | "DECEMBER";
-        leapYear?: boolean;
         monthValue?: number;
+        leapYear?: boolean;
       };
       status?: string;
       debitPositions?: components["schemas"]["JournalEntryPositionDTO"][];
@@ -488,8 +486,8 @@ export interface components {
           | "OCTOBER"
           | "NOVEMBER"
           | "DECEMBER";
-        leapYear?: boolean;
         monthValue?: number;
+        leapYear?: boolean;
       };
       dueDate?: string;
       bookingIds?: number[];
@@ -581,10 +579,14 @@ export interface components {
           | "OCTOBER"
           | "NOVEMBER"
           | "DECEMBER";
-        leapYear?: boolean;
         monthValue?: number;
+        leapYear?: boolean;
       };
       cashBookTransactions?: components["schemas"]["CashBookTransactionDTO"][];
+      bookingNote1?: string;
+      bookingNote2?: string;
+      belegfeld1?: string;
+      belegfeld2?: string;
       id?: number;
       uuid?: string;
       created?: string;
@@ -843,10 +845,6 @@ export interface components {
     BankImportRequestDTO: {
       bankId: number;
     };
-    FinApiNeedsWebFormResponse: {
-      webFormUri?: string;
-      callbackUuid?: string;
-    };
     /** Data returned by finApi for a bank connection */
     FinApiBankConnectionDTO: {
       id?: number;
@@ -879,6 +877,10 @@ export interface components {
       isTestBank?: boolean;
       popularity?: number;
       testBank?: boolean;
+    };
+    FinApiNeedsWebFormResponse: {
+      webFormUri?: string;
+      callbackUuid?: string;
     };
     UsersResponse: {
       users?: components["schemas"]["UserDTO"][];
@@ -966,7 +968,7 @@ export interface components {
       /** the following status values are possible: SYNCHRONIZED = 100L, PROPOSED_MATCHING = 200L, MATCHED = 300L */
       status?: 100 | 200 | 300;
       matching?: components["schemas"]["Matching"];
-      matchingDTO?: components["schemas"]["Matching"];
+      transactionAssign?: components["schemas"]["TransactionAssign"];
       new?: boolean;
       potentialDuplicate?: boolean;
       adjustingEntry?: boolean;
