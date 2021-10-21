@@ -48,10 +48,6 @@ import { AppRoutingModule } from './app-routing.module';
       useClass: TokenInterceptor,
       multi: true,
     },
-    {
-      provide: LOCALE_ID,
-      useValue: 'de',
-    },
   ],
   bootstrap: [AppComponent],
 })
