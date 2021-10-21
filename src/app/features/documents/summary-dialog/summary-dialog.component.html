@@ -96,16 +96,16 @@
       class="summary-item"
       matTooltip="{{ 'journalEntry.documentDate' | translate }}">
       <mat-icon>today</mat-icon>
-      {{ infoUnit?.accounting?.documentDate | date }}
+      {{ infoUnit?.accounting?.documentDate | localizedDate }}
     </div>
     <div
       *ngIf="infoUnit?.accounting?.serviceDateStart"
       class="summary-item"
       matTooltip="{{ 'journalEntry.serviceDates' | translate }}">
       <mat-icon>date_range</mat-icon>
-      {{ infoUnit?.accounting?.serviceDateStart | date }}
+      {{ infoUnit?.accounting?.serviceDateStart | localizedDate }}
       <ng-container *ngIf="infoUnit?.accounting?.serviceDateEnd">
-        &mdash; {{ infoUnit?.accounting?.serviceDateEnd | date }}
+        &mdash; {{ infoUnit?.accounting?.serviceDateEnd | localizedDate }}
       </ng-container>
     </div>
     <div
