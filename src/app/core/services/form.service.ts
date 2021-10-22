@@ -310,11 +310,6 @@ export class FormService {
         shouldApplyTaxQuota,
       } = item;
 
-      const baseObject = {
-        bookingNote1,
-        bookingNote2,
-      };
-
       const preliminaryVatReturnDate = this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate);
 
       const creditBookingAccountId = isReversed ? gegenKonto : partner?.bookingAccountId ?? gegenKonto;
@@ -331,7 +326,6 @@ export class FormService {
 
       const creditPositions = [
         {
-          ...baseObject,
           amount: netto ? +netto.toFixed(2) : null,
           bookingAccountId: creditBookingAccountId,
         },
@@ -339,7 +333,6 @@ export class FormService {
 
       const debitPositions = [
         {
-          ...baseObject,
           amount: netto ? +netto.toFixed(2) : null,
           bookingAccountId: debitBookingAccountId,
         },
@@ -359,14 +352,12 @@ export class FormService {
         if (positionsDescriptor) {
           if (positionsDescriptor.creditAccountNumber) {
             (isReversed ? debitPositions : creditPositions).push({
-              ...baseObject,
               bookingAccountId: positionsDescriptor.creditAccountNumber,
               amount: isReverseChargeBooking ? +ust?.toFixed(2) : ustFinal,
             } as Position);
           }
           if (positionsDescriptor.debitAccountNumber) {
             (isReversed ? creditPositions : debitPositions).push({
-              ...baseObject,
               bookingAccountId: positionsDescriptor.debitAccountNumber,
               amount: ustFinal,
             } as Position);
@@ -396,6 +387,8 @@ export class FormService {
         id,
         status,
         refObjectId,
+        bookingNote1,
+        bookingNote2,
       } as JournalEntry);
     });
 
@@ -435,6 +428,8 @@ export class FormService {
       costCenter2Id,
       creditPositions,
       debitPositions,
+      bookingNote1,
+      bookingNote2,
       status,
     } = entry;
 
@@ -461,8 +456,8 @@ export class FormService {
       serviceDateEnd,
       costCenter1Id,
       costCenter2Id,
-      bookingNote1: creditPositions[0].bookingNote1,
-      bookingNote2: creditPositions[0].bookingNote2,
+      bookingNote1,
+      bookingNote2,
       netto: Math.min(debitPositions[0].amount, creditPositions[0].amount),
       konto: debitPositions[0].bookingAccountId,
       gegenKonto: creditPositions[0].bookingAccountId,
