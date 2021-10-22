@@ -11,7 +11,7 @@
     <th mat-header-cell id="executionDateTime" *matHeaderCellDef>
       <mat-label translate>labels.date</mat-label>
     </th>
-    <td mat-cell *matCellDef="let element">{{element?.executionDateTime | date}} </td>
+    <td mat-cell *matCellDef="let element">{{element?.executionDateTime | localizedDate}} </td>
   </ng-container>
 
   <!-- Created Column -->
@@ -131,6 +131,6 @@
 <div *ngIf="showDots" class="dots">. . .</div>
 <span *ngIf="nextSchedule && nextSchedule?.executionDateTime" class="next-schedule">
   <mat-icon>access_alarm</mat-icon>
-  {{nextSchedule?.executionDateTime | date}} -&nbsp;
+  {{nextSchedule?.executionDateTime | localizedDate}} -
   {{nextSchedule?.$amount && (nextSchedule.$amount | localizedCurrency: nextSchedule?.journalEntries[0].currency)}}
 </span>

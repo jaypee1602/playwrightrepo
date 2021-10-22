@@ -1,7 +1,7 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter, Dictionary } from '@ngrx/entity';
 import { Account, RefObject, TotalsDescriptor, AccountAmountsCalculation } from '@app/core/models';
-import { TAX_ACCOUNT_IDS } from '@app/constants';
+import { TAX_ACCOUNT_NUMBERS } from '@app/constants';
 import { RefObjActions } from './refObjects.actions';
 
 export interface RefObjectsState extends EntityState<RefObject> {
@@ -38,7 +38,7 @@ const getAccounts = (accounts) => {
   const commonAccounts = [];
   const taxAccounts = [];
   accounts.forEach((item) => {
-    if (TAX_ACCOUNT_IDS.includes(item.accountNumber)) {
+    if (TAX_ACCOUNT_NUMBERS.includes(item.accountNumber)) {
       taxAccounts.push(item);
     } else {
       commonAccounts.push(item);
