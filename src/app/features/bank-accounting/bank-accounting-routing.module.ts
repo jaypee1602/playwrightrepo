@@ -3,7 +3,6 @@ import { Routes, RouterModule } from '@angular/router';
 import { routesList } from '@app/constants';
 import { MatchingComponent } from './matching/matching.component';
 import { PayInfoUnitComponent } from './pay-info-unit/pay-info-unit.component';
-import { CashBooksComponent } from './cash-books/cash-books.component';
 import { CashBookDetailsComponent } from './cash-book-details/cash-book-details.component';
 import { BankAccountPaymentsComponent } from './bank-account-payments/bank-account-payments.component';
 import { TransactionsContainer } from './transactions/transactions.container';
@@ -24,10 +23,6 @@ const routes: Routes = [
       {
         path: routesList.payInfoUnit,
         component: PayInfoUnitComponent,
-      },
-      {
-        path: routesList.cashBooks,
-        component: CashBooksComponent,
       },
       {
         path: routesList.bankAccountPayments,
