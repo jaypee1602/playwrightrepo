@@ -8,6 +8,7 @@ import { PaymentsComponent } from './payments/payments.component';
 import { UsersRightsComponent } from './users-rights/users-rights.component';
 import { UsersComponent } from './users/users.component';
 import { CostCentersComponent } from './cost-centers/cost-centers.component';
+import { CashBooksComponent } from './cash-books/cash-books.component';
 
 const routes: Routes = [
   {
@@ -34,6 +35,10 @@ const routes: Routes = [
       {
         path: routesList.users,
         component: UsersComponent,
+      },
+      {
+        path: routesList.cashBooks,
+        component: CashBooksComponent,
       },
       {
         canActivate: [AdminGuard],
