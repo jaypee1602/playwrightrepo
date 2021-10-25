@@ -1,20 +1,8 @@
-export interface UserRights {
-  userId: number;
-  refObjectRights?: RefObjectRight[];
-  paymentAccountRights?: PaymentAccountRight[];
-  roles?: string[];
-}
+import { components } from './openapi';
 
-interface RefObjectRight {
-  refObjectId: number;
-  permissions: UserRefObjPermissionsEnum[];
-}
+export type UserRights = components['schemas']['UserRightsDTO'];
 
-interface PaymentAccountRight {
-  paymentAccountId: number;
-  paymentAccountType?: string;
-  permissions: string[];
-}
+export type PaymentAccountRights = components['schemas']['PaymentAccountRightsDTO'];
 
 export enum UserRefObjPermissionsEnum {
   ADMINISTRATION = 'ADMINISTRATION',

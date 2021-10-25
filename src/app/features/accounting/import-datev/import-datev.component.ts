@@ -216,9 +216,7 @@ export class ImportDatevComponent {
     });
   }
 
-  mapAccountNumbers(
-    externalAccountNumbers: number[],
-  ): { externalAccountNumber: number; externalAccountDescription: string; bookingAccountId: number }[] {
+  mapAccountNumbers(externalAccountNumbers: number[]): Partial<AccountMapping[]> {
     return externalAccountNumbers.map((accountNumber: number) => ({
       externalAccountNumber: accountNumber,
       externalAccountDescription: '',
@@ -226,12 +224,7 @@ export class ImportDatevComponent {
     }));
   }
 
-  mapCostCenters(externalCostCenters: string[]): {
-    externalCostCenterName: string;
-    externalCostCenterDescription: string;
-    costCenterId: number;
-    isCostCenter1: number;
-  }[] {
+  mapCostCenters(externalCostCenters: string[]): Partial<CostCenterMapping[]> {
     return externalCostCenters.map((costCenterName: string) => ({
       externalCostCenterName: costCenterName,
       externalCostCenterDescription: '',

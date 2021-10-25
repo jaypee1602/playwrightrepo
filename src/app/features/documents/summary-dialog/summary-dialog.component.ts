@@ -9,7 +9,7 @@ import {
   Account,
 } from '@app/core/models';
 import { Observable } from 'rxjs';
-import { FormService } from '@app/core/services';
+import { AccountService, FormService } from '@app/core/services';
 
 declare interface DialogData {
   infoUnit: InformationUnit;
@@ -41,7 +41,13 @@ export class SummaryDialogComponent {
 
   isRefObjectTypePerson: boolean;
 
-  constructor(@Inject(MAT_DIALOG_DATA) public dialogData: DialogData, private formService: FormService) {
+  isReverseChargeTaxGroupType: boolean;
+
+  constructor(
+    @Inject(MAT_DIALOG_DATA) public dialogData: DialogData,
+    private formService: FormService,
+    private accountService: AccountService,
+  ) {
     this.infoUnit = dialogData.infoUnit;
     this.costCenters1$ = dialogData.costCenters1$;
     this.costCenters2$ = dialogData.costCenters2$;
@@ -52,6 +58,9 @@ export class SummaryDialogComponent {
       dialogData.journalEntries$.subscribe((journalEntries) => {
         if (journalEntries && journalEntries.length) {
           this.journalEntries = journalEntries.map((item) => this.formService.setJournalEntry(item));
+          this.isReverseChargeTaxGroupType = this.accountService.isIdOfReverseChargeTaxAccountGroup(
+            this.journalEntries[0]?.taxBookingAccountId,
+          );
         }
       });
     } else {

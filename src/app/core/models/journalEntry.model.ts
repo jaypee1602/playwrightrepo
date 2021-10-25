@@ -45,6 +45,20 @@ export enum DateTypes {
   documentDate = 'documentDate',
 }
 
+export type Month =
+  | 'JANUARY'
+  | 'FEBRUARY'
+  | 'MARCH'
+  | 'APRIL'
+  | 'MAY'
+  | 'JUNE'
+  | 'JULY'
+  | 'AUGUST'
+  | 'SEPTEMBER'
+  | 'OCTOBER'
+  | 'NOVEMBER'
+  | 'DECEMBER';
+
 export function generateMockJournalEntry(
   sourceType: JournalEntrySourceType = JournalEntrySourceType.UPV,
 ): JournalEntry {
@@ -68,8 +82,6 @@ export function generateMockJournalEntry(
         credit: false,
         bookingAccountId: 100,
         amount: 100,
-        bookingNote1: null,
-        bookingNote2: null,
         value: -100,
       },
       {
@@ -80,8 +92,6 @@ export function generateMockJournalEntry(
         credit: false,
         bookingAccountId: 1020,
         amount: 19,
-        bookingNote1: null,
-        bookingNote2: null,
         value: -19,
       },
     ],
@@ -94,8 +104,6 @@ export function generateMockJournalEntry(
         credit: true,
         bookingAccountId: 100,
         amount: 119,
-        bookingNote1: null,
-        bookingNote2: null,
         value: 119,
       },
     ],
@@ -130,8 +138,6 @@ export function generateMockJournalEntries(
           credit: false,
           bookingAccountId: 100,
           amount: 100,
-          bookingNote1: null,
-          bookingNote2: null,
           value: -100,
         },
         {
@@ -142,8 +148,6 @@ export function generateMockJournalEntries(
           credit: false,
           bookingAccountId: 1020,
           amount: 19,
-          bookingNote1: null,
-          bookingNote2: null,
           value: -19,
         },
       ],
@@ -156,8 +160,6 @@ export function generateMockJournalEntries(
           credit: true,
           bookingAccountId: 100,
           amount: 119,
-          bookingNote1: null,
-          bookingNote2: null,
           value: 119,
         },
       ],
@@ -186,8 +188,6 @@ export function generateMockJournalEntries(
           credit: false,
           bookingAccountId: 1200,
           amount: 100,
-          bookingNote1: null,
-          bookingNote2: null,
           value: -100,
         },
         {
@@ -198,8 +198,6 @@ export function generateMockJournalEntries(
           credit: false,
           bookingAccountId: 1200,
           amount: 19,
-          bookingNote1: null,
-          bookingNote2: null,
           value: -19,
         },
       ],
@@ -212,8 +210,6 @@ export function generateMockJournalEntries(
           credit: true,
           bookingAccountId: 100,
           amount: 119,
-          bookingNote1: null,
-          bookingNote2: null,
           value: 119,
         },
       ],
