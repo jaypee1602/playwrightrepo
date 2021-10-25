@@ -29,7 +29,7 @@
     <th mat-header-cell id="bankAccountName" *matHeaderCellDef mat-sort-header>
       <span translate>views.transactions.bankAccountName</span>
     </th>
-    <td mat-cell *matCellDef="let transaction"> {{transaction?.account?.name}} </td>
+    <td mat-cell *matCellDef="let transaction"> {{transaction?.accountId | accountName | async}} </td>
   </ng-container>
 
   <!-- Purpose Column -->
