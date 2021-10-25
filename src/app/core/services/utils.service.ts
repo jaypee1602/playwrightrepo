@@ -195,8 +195,22 @@ export class UtilsService {
    * Converts a date to the string representation and sets time and zone to zero
    * @param date - date Object
    */
-  stringifyDate(date: Date): string {
+  stringifyJSDate(date: Date): string {
     return DateTime.fromJSDate(date).toUTC(0, { keepLocalTime: true }).toFormat("yyyy-MM-dd'T'HH:mm:ssZZ");
+  }
+
+  /**
+   * Check date type and converts a date to the string representation and sets time and zone to zero
+   */
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  stringifyDate(date): string {
+    if (date === null) {
+      return null;
+    }
+    const stringISODate = typeof date === 'string' ? date : date.format('YYYY-MM-DD');
+    return DateTime.fromISO(stringISODate)
+      .toUTC(0, { keepLocalTime: true })
+      .toFormat("yyyy-MM-dd'T'HH:mm:ssZZ");
   }
 
   /**

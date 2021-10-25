@@ -285,12 +285,14 @@ export class PaymentSchedulerFormComponent implements OnInit {
   createSchedule(): void {
     this.aggregateScheduleDates();
 
-    const ISOdatesArray = this.schedule.map((date) => ({
-      executionDateTime: this.utilsService.stringifyDate(date.executionDate),
-      bookingDate: this.utilsService.stringifyDate(date.bookingDate),
-    }));
+    const ISODatesArray = this.schedule.map((date) => {
+      return {
+        executionDateTime: this.utilsService.stringifyJSDate(date.executionDate),
+        bookingDate: this.utilsService.stringifyJSDate(date.bookingDate),
+      };
+    });
 
-    let scheduledPayments = ISOdatesArray.map(({ executionDateTime }) => ({
+    let scheduledPayments = ISODatesArray.map(({ executionDateTime }) => ({
       journalEntries: this.formService.getAccountingData(
         this.newPositionsFormGroup.value,
         this.SOURCE_TYPE,
@@ -302,7 +304,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
     }));
 
     scheduledPayments = scheduledPayments.map((item, index) => {
-      const { bookingDate } = ISOdatesArray[index];
+      const { bookingDate } = ISODatesArray[index];
       const newItem = { ...item };
       newItem.journalEntries = newItem.journalEntries.map((entry) => {
         const serviceDateStart = this.utilsService.fullDateStringToISODate(bookingDate);
@@ -316,7 +318,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
             }
           } else {
             newPosition.serviceDateEnd = this.utilsService.fullDateStringToISODate(
-              this.utilsService.stringifyDate(this.endDate),
+              this.utilsService.stringifyJSDate(this.endDate),
             );
           }
           return newPosition;
