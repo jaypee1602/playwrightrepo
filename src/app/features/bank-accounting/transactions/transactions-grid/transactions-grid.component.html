@@ -99,8 +99,8 @@
       <button
         id="view-journal-entry-btn"
         mat-icon-button
-        *ngIf="transaction?.status === transactionStatus.MATCHED && !transaction?.matching"
-        (click)="viewJournalEntry.emit(transaction?.id)">
+        *ngIf="transaction?.status === transactionStatus.MATCHED && transaction?.transactionAssign"
+        (click)="viewJournalEntry.emit(transaction)">
         <mat-icon>library_books</mat-icon>
       </button>
     </td>
