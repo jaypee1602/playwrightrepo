@@ -6,9 +6,9 @@ import { MATCHING_DIFFERENCE_I18N_NAME, MatchingDifferenceAction } from '@app/co
   templateUrl: './matching-dialog.component.html',
 })
 export class MatchingDialogComponent {
-  @Output() saveDifferenceAction = new EventEmitter<string>();
+  @Output() saveDifferenceAction = new EventEmitter<MatchingDifferenceAction>();
 
-  selectedAction: string;
+  selectedAction: MatchingDifferenceAction;
 
   matchingDifferenceName = MATCHING_DIFFERENCE_I18N_NAME;
 
