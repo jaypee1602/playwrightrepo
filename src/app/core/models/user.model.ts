@@ -2,6 +2,8 @@ import { components } from './openapi';
 
 export type User = components['schemas']['UserDTO'];
 
+export type UserCreate = components['schemas']['UserCreateDTO'];
+
 export function generateMockUsers(): User[] {
   return [
     {

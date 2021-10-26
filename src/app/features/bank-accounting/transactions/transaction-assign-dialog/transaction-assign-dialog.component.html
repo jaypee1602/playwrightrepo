@@ -4,13 +4,6 @@
 <div mat-dialog-content class="text-left" [formGroup]="formGroup">
   <div class="row">
     <div class="col-sm-6">
-      <do-ref-object-select-container
-        [autoSelectLastUsed]="true"
-        [formGroup]="formGroup"
-        (selectRefObject)="onSelectRefObject($event?.id)">
-      </do-ref-object-select-container>
-    </div>
-    <div class="col-sm-6">
       <do-accounts-select
         label="{{'journalEntry.account' | translate}}*"
         formControlName="bookingAccountId"
@@ -19,8 +12,6 @@
         [accounts]="accounts$ | async">
       </do-accounts-select>
     </div>
-  </div>
-  <div class="row">
     <div class="col-sm-6">
       <do-tax-accounts-select
         formControlName="taxType"
@@ -30,6 +21,8 @@
         (taxAccountChange)="changeTaxRate($event)">
       </do-tax-accounts-select>
     </div>
+  </div>
+  <div class="row">
     <div class="col-sm-6" *ngIf="!isIdOfReverseChargeTaxAccountGroup && formGroup.get('taxType').value">
       <do-number-input
         [decimal]="true"

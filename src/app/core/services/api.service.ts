@@ -36,6 +36,7 @@ import {
   CreatePaymentData,
   TransactionAssignCreate,
   TransactionAssign,
+  UserCreate,
 } from '@app/core/models';
 import { StoreService } from '@app/core/services/store.service';
 import { environment } from '../../../environments/environment';
@@ -260,7 +261,7 @@ export class ApiService {
     return this.http.put(`${environment.api().userRightsApi}/${userRights.userId}`, userRights);
   }
 
-  upsertUser(user: Partial<User>): Observable<User> {
+  upsertUser(user: Partial<UserCreate>): Observable<User> {
     return user.id ? this.updateUser(user) : this.createUser(user);
   }
 
@@ -667,8 +668,8 @@ export class ApiService {
       .pipe(map((data: { importMapping: ImportMapping }) => data.importMapping));
   }
 
-  deleteImportMapping(importMappingId: number, refObjectId: number): Observable<ImportMapping> {
-    return this.http.delete(
+  deleteImportMapping(importMappingId: number, refObjectId: number): Observable<DeleteResponse> {
+    return this.http.delete<DeleteResponse>(
       `${environment.api().refObjectsApi}/${refObjectId}/importMappings/${importMappingId}`,
     );
   }

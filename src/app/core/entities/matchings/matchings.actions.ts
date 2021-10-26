@@ -1,10 +1,15 @@
 import { createAction, props } from '@ngrx/store';
 import { Matching, Transaction } from '@app/core/models';
 import { HttpErrorResponse } from '@angular/common/http';
+import { MatchingDifferenceAction } from '@app/constants';
 
 export const CreateMatching = createAction(
   '[Matching API] Create Matching',
-  props<{ informationUnitIds: number[]; transactionIds: number[]; differenceAction?: string }>(),
+  props<{
+    informationUnitIds: number[];
+    transactionIds: number[];
+    differenceAction?: MatchingDifferenceAction;
+  }>(),
 );
 
 export const CreateMatchingSuccess = createAction(
