@@ -29,7 +29,8 @@
     <th mat-header-cell id="bankAccountName" *matHeaderCellDef mat-sort-header>
       <span translate>views.transactions.bankAccountName</span>
     </th>
-    <td mat-cell *matCellDef="let transaction"> {{transaction?.accountId | accountName | async}} </td>
+    <td mat-cell *matCellDef="let transaction">
+      {{ { id: transaction?.accountId, type: bankAccoutType } | paymentAccountName | async}} </td>
   </ng-container>
 
   <!-- Purpose Column -->
@@ -103,15 +104,6 @@
         (click)="viewJournalEntry.emit(transaction)">
         <mat-icon>library_books</mat-icon>
       </button>
-    </td>
-  </ng-container>
-
-  <ng-container matColumnDef="bankAccountColumn" *ngIf="!_isViewMode">
-    <th mat-header-cell id="bankAccountColumn" *matHeaderCellDef mat-sort-header>
-      <span translate>views.payment.paymentAccounts</span>
-    </th>
-    <td mat-cell *matCellDef="let transaction">
-      {{ { id: transaction?.accountId, type: bankAccoutType } | paymentAccountName | async}}
     </td>
   </ng-container>
 
