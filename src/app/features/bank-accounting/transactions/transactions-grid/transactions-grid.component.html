@@ -67,7 +67,7 @@
       <button
         id="assign-btn"
         mat-icon-button
-        (click)="assign.emit(transaction?.id); $event.stopPropagation()"
+        (click)="assign.emit(transaction); $event.stopPropagation()"
         [disabled]="!transaction?.amount || transaction?.status === transactionStatus.MATCHED">
         <mat-icon>assignment</mat-icon>
       </button>
