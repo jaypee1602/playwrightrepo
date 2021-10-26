@@ -111,7 +111,6 @@ export class TransactionsComponent implements OnInit {
 
   ngOnInit(): void {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
-    this.store.dispatch(EntityActions.TransactionAssignsActions.LoadTransactionAssigns());
   }
 
   onSelectPaymentAccount(payment: PaymentAccountObj): void {
@@ -192,11 +191,11 @@ export class TransactionsComponent implements OnInit {
     });
   }
 
-  openViewJournalEntryDialog(transactionId: number): void {
+  openViewJournalEntryDialog(transaction: Transaction): void {
     this.dialogService.open(ViewJournalEntryDialogComponent, {
       width: '1300px',
       panelClass: 'dialog-centered',
-      data: transactionId,
+      data: transaction,
       autoFocus: false,
     });
   }

@@ -95,7 +95,7 @@ export class TransactionsGridComponent {
 
   @Output() viewMatching = new EventEmitter<Transaction>();
 
-  @Output() viewJournalEntry = new EventEmitter<number>();
+  @Output() viewJournalEntry = new EventEmitter<Transaction>();
 
   initTable(transactions: TransactionAugmented[]): void {
     this.dataSource = new MatTableDataSource<TransactionAugmented>(transactions);
