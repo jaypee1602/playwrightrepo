@@ -46,7 +46,7 @@ export class TransactionAssignsGridComponent {
     this.transaction$ = store.select(getAssignedTransaction);
   }
 
-  @Input() refObjectId = 2;
+  @Input() refObjectId: number;
 
   @Input() set transactionAssigns(transactionAssigns: TransactionAssign[]) {
     if (transactionAssigns) {

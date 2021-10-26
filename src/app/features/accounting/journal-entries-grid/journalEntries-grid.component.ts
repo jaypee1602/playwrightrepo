@@ -34,7 +34,7 @@ export class JournalEntriesGridComponent {
 
   @Input() dateType = DateTypes.serviceDateEnd;
 
-  @Input() refObjectId;
+  @Input() refObjectId: number;
 
   @Input() set journalEntries(journalEntries: JournalEntry[]) {
     if (journalEntries) {
