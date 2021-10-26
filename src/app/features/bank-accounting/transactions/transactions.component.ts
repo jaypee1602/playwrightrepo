@@ -95,7 +95,7 @@ export class TransactionsComponent implements OnInit {
       }
     });
 
-    this.store.select(getTransactionsAll).subscribe((transactions) => {
+    this.store.select(getTransactionsAll).subscribe((transactions: Transaction[]) => {
       this.transactions = transactions.map((item) => {
         const refObjectId$ = this.bankAccounts.find((account) => account.id === item.accountId)?.refObjectId;
         return { ...item, refObjectId$ };
@@ -165,11 +165,12 @@ export class TransactionsComponent implements OnInit {
     );
   }
 
-  openAssignDialog(transactionId: number): void {
+  openAssignDialog(transaction: TransactionAugmented): void {
     const dialogRef = this.dialogService.open(TransactionAssignDialogComponent, {
       width: '600px',
       panelClass: 'dialog-centered',
-      data: transactionId,
+      data: transaction,
+      autoFocus: false,
     });
     dialogRef.componentInstance.createAssigning
       .pipe(untilDestroyed(this))
@@ -182,7 +183,7 @@ export class TransactionsComponent implements OnInit {
       });
   }
 
-  openViewMatchingDialog(transaction: Transaction): void {
+  openViewMatchingDialog(transaction: TransactionAugmented): void {
     this.dialogService.open(ViewMatchingDialogComponent, {
       width: '1000px',
       panelClass: 'dialog-centered',
@@ -191,7 +192,7 @@ export class TransactionsComponent implements OnInit {
     });
   }
 
-  openViewJournalEntryDialog(transaction: Transaction): void {
+  openViewJournalEntryDialog(transaction: TransactionAugmented): void {
     this.dialogService.open(ViewJournalEntryDialogComponent, {
       width: '1300px',
       panelClass: 'dialog-centered',
