@@ -62,7 +62,7 @@ export const en = {
     journalEntriesExport: 'Export Journal Entries',
     transactions: 'Transaktionen',
     matching: 'Matching',
-    cashBooks: 'Create cash management',
+    cashBooks: 'Cash books',
     bankAccountPayments: 'Accounts payments',
     payInfoUnit: 'Zahlen',
     bankAccounting: 'Finanzen',

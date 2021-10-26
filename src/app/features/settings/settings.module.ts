@@ -6,6 +6,7 @@ import { UsersRightsModule } from '@app/features/settings/users-rights/users-rig
 import { CostCentersModule } from '@app/features/settings/cost-centers/cost-centers.module';
 import { SettingsRefObjModule } from './refObjects/refObjects.module';
 import { SettingsRoutingModule } from './settings-routing.module';
+import { CashBooksModule } from './cash-books/cash-books.module';
 
 @NgModule({
   declarations: [],
@@ -17,6 +18,7 @@ import { SettingsRoutingModule } from './settings-routing.module';
     UsersModule,
     UsersRightsModule,
     CostCentersModule,
+    CashBooksModule,
   ],
 })
 export class SettingsModule {}
