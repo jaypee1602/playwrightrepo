@@ -83,6 +83,7 @@ export class MatchingComponent implements OnInit {
 
   ngOnInit(): void {
     this.store.dispatch(EntityActions.MatchingsActions.LoadMatchings());
+    this.store.dispatch(EntityActions.TransactionAssignsActions.LoadTransactionAssigns());
     this.isInfoUnitsLoading$ = this.store.select(getInfoUnitsIsLoading);
     this.changeRef.detectChanges();
   }
