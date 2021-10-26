@@ -1,7 +1,7 @@
 import { Component, Input, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { Transaction } from '@app/core/models';
+import { PaymentAccountType, Transaction } from '@app/core/models';
 
 @Component({
   selector: 'do-matching-transactions-grid',
@@ -12,6 +12,8 @@ export class MatchingTransactionsGridComponent {
   dataSource: MatTableDataSource<Transaction>;
 
   displayedColumns = ['name', 'purpose', 'bankAccountName', 'valueDate', 'amount'];
+
+  bankAccoutType = PaymentAccountType.BANK_ACCOUNT;
 
   @Input() set transactions(transactions: Transaction[]) {
     if (transactions) {
