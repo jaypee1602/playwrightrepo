@@ -174,6 +174,8 @@ export class PaymentSchedulerFormComponent implements OnInit {
   @Output()
   scheduledModeToggled = new EventEmitter<boolean>();
 
+  @Output() isPaymentShedulerChanged = new EventEmitter<boolean>();
+
   constructor(private utilsService: UtilsService, private formService: FormService) {
     this.newPositionsFormGroup = this.formService.getBlankDetailsForm(this.SOURCE_TYPE);
     this.patchStartDate();
