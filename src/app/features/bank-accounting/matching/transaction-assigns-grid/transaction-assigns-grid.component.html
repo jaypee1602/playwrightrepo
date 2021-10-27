@@ -49,6 +49,7 @@
               class="no-shadow"
               *ngIf="!(isLoadingJournalEntry$ | async)"
               [hideControls]=true
+              [refObjectId]="refObjectId"
               [journalEntries]="[journalEntry$ | async]">
             </do-journal-entries-grid>
             <mat-spinner *ngIf="isLoadingJournalEntry$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>

@@ -215,7 +215,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
   }
 
   private selectSingleInfoUnit(informationUnit: InformationUnit) {
-    if (this.selectedInfoUnit && informationUnit && this.selectedInfoUnit.id !== informationUnit.id) {
+    if (informationUnit && this.selectedInfoUnit?.id !== informationUnit.id) {
       this.store.dispatch(actions.selectInformationUnit({ id: informationUnit.id }));
       this.addRouteParamsToUrl(informationUnit.id);
     }

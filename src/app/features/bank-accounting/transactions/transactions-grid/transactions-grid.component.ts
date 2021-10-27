@@ -175,8 +175,6 @@ export class TransactionsGridComponent {
     if (isViewMode) {
       this._isViewMode = true;
       this.displayedColumns = [...this.displayedColumns, 'viewMatchingColumn', 'viewJournalEntryColumn'];
-    } else {
-      this.displayedColumns = [...this.displayedColumns, 'bankAccountColumn'];
     }
   }
 }
