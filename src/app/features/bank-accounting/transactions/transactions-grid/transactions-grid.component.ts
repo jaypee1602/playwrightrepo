@@ -3,13 +3,7 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
-import {
-  Paging,
-  PaymentAccountType,
-  Transaction,
-  TransactionAugmented,
-  TransactionStatus,
-} from '@app/core/models';
+import { Paging, PaymentAccountType, TransactionAugmented, TransactionStatus } from '@app/core/models';
 import { Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -91,11 +85,11 @@ export class TransactionsGridComponent {
 
   @Output() selectTransactions = new EventEmitter<TransactionAugmented[]>();
 
-  @Output() assign = new EventEmitter<number>();
+  @Output() assign = new EventEmitter<TransactionAugmented>();
 
-  @Output() viewMatching = new EventEmitter<Transaction>();
+  @Output() viewMatching = new EventEmitter<TransactionAugmented>();
 
-  @Output() viewJournalEntry = new EventEmitter<Transaction>();
+  @Output() viewJournalEntry = new EventEmitter<TransactionAugmented>();
 
   initTable(transactions: TransactionAugmented[]): void {
     this.dataSource = new MatTableDataSource<TransactionAugmented>(transactions);
@@ -181,8 +175,6 @@ export class TransactionsGridComponent {
     if (isViewMode) {
       this._isViewMode = true;
       this.displayedColumns = [...this.displayedColumns, 'viewMatchingColumn', 'viewJournalEntryColumn'];
-    } else {
-      this.displayedColumns = [...this.displayedColumns, 'bankAccountColumn'];
     }
   }
 }
