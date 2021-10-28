@@ -97,7 +97,14 @@ export class PaymentsEffects {
   RefreshBankConnectionSuccess$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.RefreshBankConnectionSuccess),
-      concatMapTo([EntityActions.PaymentsActions.PaymentsLoad()]),
+      map(() => EntityActions.PaymentsActions.PaymentsLoad()),
+    ),
+  );
+
+  BatchPaymentsUpdateSuccess$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(EntityActions.PaymentsActions.BatchPaymentsUpdateSuccess),
+      map(() => EntityActions.RefObjActions.RefObjLoad()),
     ),
   );
 
