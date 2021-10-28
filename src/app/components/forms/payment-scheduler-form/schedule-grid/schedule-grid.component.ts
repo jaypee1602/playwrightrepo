@@ -54,6 +54,8 @@ export class ScheduleGridComponent {
 
   expandedElement: PaymentScheduleAugmented | null;
 
+  schedules: PaymentScheduleAugmented[];
+
   private _accounts: Account[];
 
   @Input()
@@ -151,6 +153,8 @@ export class ScheduleGridComponent {
   @Output()
   deleteScheduleItem: EventEmitter<PaymentSchedule> = new EventEmitter();
 
+  @Output() changedPaymentSheduler: EventEmitter<boolean> = new EventEmitter<boolean>();
+
   constructor(private utilsService: UtilsService) {}
 
   handleEntryDateChange(schedule: PaymentScheduleAugmented, event: { value: Date }): void {
@@ -174,6 +178,7 @@ export class ScheduleGridComponent {
   }
 
   initTable(data: PaymentScheduleAugmented[]): void {
+    this.schedules = data;
     this.dataSource = new MatTableDataSource<PaymentScheduleAugmented>(data);
   }
 
@@ -213,6 +218,8 @@ export class ScheduleGridComponent {
         schedule.$isChanged =
           schedule.$isChanged || oldDate !== this.utilsService.fullDateStringToISODate(schedule.$newDate);
       }
+
+      this.onChangedPaymentScheduler();
     });
   }
 
@@ -224,6 +231,11 @@ export class ScheduleGridComponent {
         return current + acc;
       }, 0),
     };
+  }
+
+  private onChangedPaymentScheduler(): void {
+    const unsavedPaymentSchedules = this.schedules.filter((val) => val.$isChanged);
+    this.changedPaymentSheduler.emit(!!unsavedPaymentSchedules.length);
   }
 
   journalEntryChangeHandler(newEntry: JournalEntry, schedule: PaymentScheduleAugmented): void {
