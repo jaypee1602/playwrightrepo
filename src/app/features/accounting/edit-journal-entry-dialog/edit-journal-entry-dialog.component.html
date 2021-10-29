@@ -85,7 +85,7 @@
               [isLoading]="accountService.isLoadingBookingAccounts$ | async"
               [accounts]="bookingAccounts$ | async"
               [filterAccountId]="bookingFormGroup.controls.gegenKonto.value"
-              label="{{('journalEntry.account' | translate) + '*'}}">
+              label="{{'journalEntry.account' | translate}}*">
             </do-accounts-select>
           </div>
           <div class="col-sm-6">
@@ -95,7 +95,7 @@
               [isLoading]="accountService.isLoadingBookingAccounts$ | async"
               [accounts]="bookingAccounts$ | async"
               [filterAccountId]="bookingFormGroup.controls.konto.value"
-              label="{{('journalEntry.outgoingAccount' | translate) + '*'}}">
+              label="{{'journalEntry.outgoingAccount' | translate}}*">
             </do-accounts-select>
           </div>
         </div>

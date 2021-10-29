@@ -79,6 +79,7 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
         setTimeout(() => {
           if (!value && !this.disabled) {
             this.searchString = '';
+            this.calculateScrollHeight();
           } else {
             const account = this._accounts?.find((acc) => acc.id === value);
             if (account && this.searchString !== account && this.searchString !== account.name) {
