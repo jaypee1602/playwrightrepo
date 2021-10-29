@@ -98,8 +98,11 @@ export class EditJournalEntryDialogComponent {
   }
 
   private async subscribeToAccounts(dialogData) {
-    this.bookingAccounts$ = this.accountService.getBookingAccounts(this.dialogData.refObjectId);
-    this.setJournalEntry(dialogData.journalEntry);
+    // setTimeout is used for triggering valueChanges for the 'do-accounts-select' component
+    setTimeout(() => {
+      this.bookingAccounts$ = this.accountService.getBookingAccounts(dialogData.refObjectId);
+      this.setJournalEntry(dialogData.journalEntry);
+    });
   }
 
   calculateSum(): void {

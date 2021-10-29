@@ -171,6 +171,7 @@ export class ManualBookingFormComponent implements OnInit {
     this.currentJournalEntry = null;
     this.useStoredJournalEntry = false;
     this.isDetailsVisible = false;
+    this.accounts = [...this.accounts];
   }
 
   private setDefaultValues() {
