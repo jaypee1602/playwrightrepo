@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { map, withLatestFrom, switchMap, catchError } from 'rxjs/operators';
 import { ApiService } from '@app/core/services';
-import { EntityActions, getInfoUnitsByStatusRange } from '@app/core/entities';
+import { getInfoUnitsByStatusRange } from '@app/core/entities';
 import { State } from '@app/core/store';
 import { of } from 'rxjs';
 import { InfoUnitStatus } from '@app/core/models';
@@ -37,13 +37,6 @@ export class UnifiedProcessViewEffects {
         return +allInfoUnitsIds[nextIndex];
       }),
       map((id) => actions.selectInformationUnit({ id })),
-    ),
-  );
-
-  deleteInformationUnitSuccess$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(EntityActions.InfoUnitsActions.InfoUnitDelete),
-      map(() => actions.selectNextInformationUnit({ order: 1 })),
     ),
   );
 

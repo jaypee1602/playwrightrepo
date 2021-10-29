@@ -1,16 +1,14 @@
 import { SharedTestModule } from '@app/shared/shared.module';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { cold, hot } from 'jest-marbles';
 import { ApiService } from '@app/core/services';
-import { EntityActions } from '@app/core/entities';
 import { generateMockComment, generateMockComments, InformationUnitComment } from '@app/core/models';
 import { provideMockStore } from '@ngrx/store/testing';
 import { Action } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
-  selectNextInformationUnit,
   infoUnitCommentAdd,
   infoUnitCommentAddError,
   infoUnitCommentAddSuccess,
@@ -59,18 +57,6 @@ describe('UnifiedProcessViewEffects', () => {
 
   it('should be created', () => {
     expect(effects).toBeTruthy();
-  });
-
-  describe('deleteInformationUnitSuccess', () => {
-    it('should dispatch a selectNextInformationUnit action', () => {
-      const action = EntityActions.InfoUnitsActions.InfoUnitDelete({ id: 1 });
-      const expectedAction = selectNextInformationUnit({ order: 1 });
-
-      actions$ = of(action);
-
-      const expected = cold('(a|)', { a: expectedAction });
-      expect(effects.deleteInformationUnitSuccess$).toBeObservable(expected);
-    });
   });
 
   describe('getInfoUnitComments', () => {
