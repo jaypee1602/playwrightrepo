@@ -1,0 +1,18 @@
+<button class="btn"
+        [disabled]="disabled"
+        (click)="onButtonClick($event)"
+        (keyup)="onKeyUp($event)"
+        [attr.type]="type"
+        [ngClass]="{
+          'btn--primary': buttonClass === 'primary',
+          'btn--secondary': buttonClass === 'secondary',
+          'btn--tertiary': buttonClass === 'tertiary',
+          'btn--negative': buttonClass === 'negative',
+          'btn--ghost': buttonClass === 'ghost',
+
+          'small': size === 'small',
+          'medium': size === 'medium',
+          'large': size === 'large'
+        }">
+          {{ text ? text : ''}}
+</button>
