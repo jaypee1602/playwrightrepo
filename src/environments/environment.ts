@@ -3,8 +3,8 @@
 // The list of file replacements can be found in `angular.json`.
 
 // Don't push changes to this variables
-const baseUrl = 'http://localhost:2368'
-const apiVersion = 'api/v1';
+const baseUrl = '${BACKEND_BASE_URL}' || 'http://18.196.100.136:2368';
+const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
 
 const getApiUrl = () => {
   return env.API_URL || baseUrl + '/' + apiVersion;
@@ -34,9 +34,9 @@ export const environment = {
   },
   // Don't push changes to this variables
   keycloak: {
-    keycloakBaseUrl: 'http://localhost:28080/auth',
-    keycloakClientId: 'do24test',
-    keycloakClientSecret: '4f65297d-9b4e-4b89-8b9c-e2db12032db3',
+    keycloakBaseUrl: '${KEYCLOAK_BASE_URL}',
+    keycloakClientId: '${KEYCLOAK_CLIENT_ID}',
+    keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}',
   },
 };
 
