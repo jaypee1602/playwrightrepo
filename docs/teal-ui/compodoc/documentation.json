@@ -1,0 +1,294 @@
+{
+    "pipes": [],
+    "interfaces": [],
+    "injectables": [],
+    "guards": [],
+    "interceptors": [],
+    "classes": [],
+    "directives": [],
+    "components": [
+        {
+            "name": "ButtonComponent",
+            "id": "component-ButtonComponent-dc53689ef4e81845e06fe0a7e2fdbd4e",
+            "file": "projects/teal-ui/src/lib/button/button.component.ts",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "teal-button",
+            "styleUrls": [
+                "./button.component.scss"
+            ],
+            "styles": [],
+            "templateUrl": [
+                "./button.component.html"
+            ],
+            "viewProviders": [],
+            "inputsClass": [
+                {
+                    "name": "buttonClass",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 11,
+                    "type": "\"primary\" | \"secondary\" | \"tertiary\" | \"negative\" | \"ghost\""
+                },
+                {
+                    "name": "disabled",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 21,
+                    "type": "boolean"
+                },
+                {
+                    "name": "iconAfter",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 17,
+                    "type": "string"
+                },
+                {
+                    "name": "iconBefore",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 15,
+                    "type": "string"
+                },
+                {
+                    "name": "iconOnly",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 13,
+                    "type": "string"
+                },
+                {
+                    "name": "size",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 23,
+                    "type": "\"small\" | \"medium\" | \"large\""
+                },
+                {
+                    "name": "text",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 19,
+                    "type": "string"
+                },
+                {
+                    "name": "type",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 9,
+                    "type": "string"
+                }
+            ],
+            "outputsClass": [
+                {
+                    "name": "buttonClickHandler",
+                    "defaultValue": "new EventEmitter<Event>()",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 25,
+                    "type": "EventEmitter"
+                },
+                {
+                    "name": "keyUpEvent",
+                    "defaultValue": "new EventEmitter<Event>()",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "line": 27,
+                    "type": "EventEmitter"
+                }
+            ],
+            "propertiesClass": [],
+            "methodsClass": [
+                {
+                    "name": "onButtonClick",
+                    "args": [
+                        {
+                            "name": "event",
+                            "type": "Event",
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 29,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "modifierKind": [
+                        123
+                    ],
+                    "jsdoctags": [
+                        {
+                            "name": "event",
+                            "type": "Event",
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "onKeyUp",
+                    "args": [
+                        {
+                            "name": "event",
+                            "type": "Event",
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 33,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "modifierKind": [
+                        123
+                    ],
+                    "jsdoctags": [
+                        {
+                            "name": "event",
+                            "type": "Event",
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import { Component, EventEmitter, Input, Output } from '@angular/core';\n\n@Component({\n  selector: 'teal-button',\n  templateUrl: './button.component.html',\n  styleUrls: ['./button.component.scss'],\n})\nexport class ButtonComponent {\n  @Input() public type: string;\n\n  @Input() public buttonClass: 'primary' | 'secondary' | 'tertiary' | 'negative' | 'ghost';\n\n  @Input() public iconOnly: string;\n\n  @Input() public iconBefore: string;\n\n  @Input() public iconAfter: string;\n\n  @Input() public text: string;\n\n  @Input() public disabled: boolean;\n\n  @Input() public size: 'small' | 'medium' | 'large';\n\n  @Output() public buttonClickHandler = new EventEmitter<Event>();\n\n  @Output() public keyUpEvent = new EventEmitter<Event>();\n\n  public onButtonClick(event: Event): void {\n    this.buttonClickHandler.emit(event);\n  }\n\n  public onKeyUp(event: Event): void {\n    this.keyUpEvent.emit(event);\n  }\n}\n",
+            "assetsDirs": [],
+            "styleUrlsData": [
+                {
+                    "data": "@import '../scss/tools.scss';\n@import '../scss//colors.scss';\n\n.btn {\n  width: auto;\n  border-radius: to-rem(30px);\n  text-align: center;\n  font-size: to-rem(14px);\n  line-height: to-rem(20px);\n  min-width: to-rem(78px);\n\n  &.small {\n    height: to-rem(32px);\n    padding: list-to-rem(6px 16px);\n  }\n\n  &.medium {\n    height: to-rem(36px);\n    padding: list-to-rem(8px 16px);\n  }\n\n  &.large {\n    height: to-rem(40px);\n    padding: list-to-rem(10px 16px);\n  }\n\n}\n\n.btn:disabled {\n  background-color: $disabled;\n  color: $disabled-text;\n  border: none;\n  cursor: not-allowed;\n\n  &:hover {\n    background-color: $disabled;\n    color: $disabled-text;\n    border: none;\n  }\n}\n\n.btn--primary {\n  color: white;\n  background-color: $tial-850;\n\n  &:hover {\n    background-color: $tial-900;\n  }\n}\n\n.btn--secondary {\n  color: $tial-850;\n  border: to-rem(1px) solid $tial-850;\n  background-color: white;\n\n  &:hover {\n    border: none;\n    background-color: $tial-light-600;\n\n  }\n}\n\n.btn--tertiary {\n  color: $tial-900;\n  border: to-rem(1px) solid $tial-900;\n  background-color: white;\n\n  &:hover {\n    color: $tial-900;\n    border: to-rem(1px) solid $tial-900;\n    background-color: white;\n  }\n}\n\n.btn--negative {\n  color: white;\n  background-color: $negative-100;\n\n  &:hover {\n    background-color: $negative-200;\n  }\n}\n\n.btn--ghost {\n  color: $tial-850;\n  background-color: white;\n  border: none;\n}\n",
+                    "styleUrl": "./button.component.scss"
+                }
+            ],
+            "stylesData": "",
+            "templateData": "<button class=\"btn\"\n        [disabled]=\"disabled\"\n        (click)=\"onButtonClick($event)\"\n        (keyup)=\"onKeyUp($event)\"\n        [attr.type]=\"type\"\n        [ngClass]=\"{\n          'btn--primary': buttonClass === 'primary',\n          'btn--secondary': buttonClass === 'secondary',\n          'btn--tertiary': buttonClass === 'tertiary',\n          'btn--negative': buttonClass === 'negative',\n          'btn--ghost': buttonClass === 'ghost',\n\n          'small': size === 'small',\n          'medium': size === 'medium',\n          'large': size === 'large'\n        }\">\n          {{ text ? text : ''}}\n</button>\n"
+        }
+    ],
+    "modules": [
+        {
+            "name": "TealUIModule",
+            "id": "module-TealUIModule-26733f5ba4cc0b711606f5b020fdf01a",
+            "description": "",
+            "deprecationMessage": "",
+            "deprecated": false,
+            "file": "projects/teal-ui/src/lib/teal-ui.module.ts",
+            "methods": [],
+            "sourceCode": "import { CommonModule } from '@angular/common';\nimport { NgModule } from '@angular/core';\n\nimport { ButtonComponent } from './button/button.component';\n\n@NgModule({\n  imports: [CommonModule],\n  declarations: [ButtonComponent],\n  exports: [ButtonComponent],\n})\nexport class TealUIModule {}\n",
+            "children": [
+                {
+                    "type": "providers",
+                    "elements": []
+                },
+                {
+                    "type": "declarations",
+                    "elements": [
+                        {
+                            "name": "ButtonComponent"
+                        }
+                    ]
+                },
+                {
+                    "type": "imports",
+                    "elements": []
+                },
+                {
+                    "type": "exports",
+                    "elements": [
+                        {
+                            "name": "ButtonComponent"
+                        }
+                    ]
+                },
+                {
+                    "type": "bootstrap",
+                    "elements": []
+                },
+                {
+                    "type": "classes",
+                    "elements": []
+                }
+            ]
+        }
+    ],
+    "miscellaneous": {
+        "variables": [
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/teal-ui/src/lib/button/button.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "",
+                "defaultValue": "() => ({\n  component: ButtonComponent,\n  props: {\n    text: text('text', 'Click Button!'),\n    type: text('type', 'button'),\n    buttonClass: select(\n      'buttonClass',\n      {\n        primary: 'primary',\n        secondary: 'secondary',\n        tertiary: 'tertiary',\n        negative: 'negative',\n        ghost: 'ghost',\n      },\n      'primary',\n    ),\n    size: select(\n      'size',\n      {\n        Small: 'small',\n        Medium: 'medium',\n        Large: 'large',\n      },\n      'medium',\n    ),\n    disabled: boolean('disabled', false),\n  },\n})"
+            }
+        ],
+        "functions": [],
+        "typealiases": [],
+        "enumerations": [],
+        "groupedVariables": {
+            "projects/teal-ui/src/lib/button/button.stories.ts": [
+                {
+                    "name": "Default",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/teal-ui/src/lib/button/button.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "",
+                    "defaultValue": "() => ({\n  component: ButtonComponent,\n  props: {\n    text: text('text', 'Click Button!'),\n    type: text('type', 'button'),\n    buttonClass: select(\n      'buttonClass',\n      {\n        primary: 'primary',\n        secondary: 'secondary',\n        tertiary: 'tertiary',\n        negative: 'negative',\n        ghost: 'ghost',\n      },\n      'primary',\n    ),\n    size: select(\n      'size',\n      {\n        Small: 'small',\n        Medium: 'medium',\n        Large: 'large',\n      },\n      'medium',\n    ),\n    disabled: boolean('disabled', false),\n  },\n})"
+                }
+            ]
+        },
+        "groupedFunctions": {},
+        "groupedEnumerations": {},
+        "groupedTypeAliases": {}
+    },
+    "routes": [],
+    "coverage": {
+        "count": 0,
+        "status": "low",
+        "files": [
+            {
+                "filePath": "projects/teal-ui/src/lib/button/button.component.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "ButtonComponent",
+                "coveragePercent": 0,
+                "coverageCount": "0/13",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/teal-ui/src/lib/button/button.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "Default",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            }
+        ]
+    }
+}
