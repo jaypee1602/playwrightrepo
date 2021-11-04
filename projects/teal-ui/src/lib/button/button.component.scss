@@ -1,6 +1,10 @@
 @import '../scss/tools.scss';
 @import '../scss//colors.scss';
 
+:host {
+  padding-right: to-rem(8px);
+}
+
 .btn {
   width: auto;
   border-radius: to-rem(30px);
@@ -8,21 +12,50 @@
   font-size: to-rem(14px);
   line-height: to-rem(20px);
   min-width: to-rem(78px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: to-rem(6.67px);
+
+  &.icon-only {
+    border-radius: to-rem(30px);
+    min-width: to-rem(40px);
+    min-height: to-rem(40px);
+
+    mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+    }
+  }
 
   &.small {
     height: to-rem(32px);
     padding: list-to-rem(6px 16px);
+
+    &:not(.icon-only) {
+      padding: list-to-rem(6px 16px);
+    }
   }
 
   &.medium {
     height: to-rem(36px);
-    padding: list-to-rem(8px 16px);
+
+    &:not(.icon-only) {
+      padding: list-to-rem(8px 16px);
+    }
   }
+
 
   &.large {
     height: to-rem(40px);
     padding: list-to-rem(10px 16px);
+
+    &:not(.icon-only) {
+      padding: list-to-rem(10px 16px);
+    }
   }
+
 
 }
 

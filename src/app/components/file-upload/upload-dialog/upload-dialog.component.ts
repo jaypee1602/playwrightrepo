@@ -1,4 +1,5 @@
 import { Component, EventEmitter, Output } from '@angular/core';
+import { MatDialogRef } from '@angular/material/dialog';
 import {
   Category,
   AfterUploadData,
@@ -35,7 +36,7 @@ export class UploadDialogComponent {
 
   @Output() afterUpload = new EventEmitter<AfterUploadData>();
 
-  constructor(private apiService: ApiService) {}
+  constructor(private apiService: ApiService, public dialogRef: MatDialogRef<UploadDialogComponent>) {}
 
   onSelectRefObject(refObject: RefObject): void {
     this.selectedRefObject = refObject;

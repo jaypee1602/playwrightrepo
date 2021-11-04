@@ -10,7 +10,6 @@ import { TenantsModule } from '@app/features/tenants/tenants.module';
 import { OAuthModule } from 'angular-oauth2-oidc';
 import { AuthConfigModule } from '@app/auth/auth.module';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { TealUIModule } from '@teal-ui';
 import { DashboardModule } from './features/dashboard/dashboard.module';
 import { UnifiedProcessViewModule } from './features/unifiedProcessView/unifiedProcessView.module';
 import { TokenInterceptor } from './core/interceptors/token.interceptor';
@@ -22,7 +21,6 @@ import { AppRoutingModule } from './app-routing.module';
   declarations: [AppComponent],
   imports: [
     BrowserModule,
-    TealUIModule,
     BrowserAnimationsModule,
     AppRoutingModule,
     CoreModule,

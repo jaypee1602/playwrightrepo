@@ -7,6 +7,7 @@ import * as fromStore from '@app/core/store';
 import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
+import { TealUIModule } from '@teal-ui';
 import { PaymentAccountsSumComponent } from './payment-accounts-sum.component';
 
 describe('PaymentAccountsSumComponent', () => {
@@ -21,6 +22,7 @@ describe('PaymentAccountsSumComponent', () => {
           RouterModule.forRoot([]),
           SharedTestModule.forRoot(),
           CardViewModule,
+          TealUIModule,
           StoreModule.forRoot(fromStore.reducers, {
             metaReducers: fromStore.metaReducers,
           }),

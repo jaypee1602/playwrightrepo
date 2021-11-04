@@ -10,9 +10,11 @@
           'btn--negative': buttonClass === 'negative',
           'btn--ghost': buttonClass === 'ghost',
 
+          'icon-only': !!iconOnly,
           'small': size === 'small',
           'medium': size === 'medium',
           'large': size === 'large'
         }">
-          {{ text ? text : ''}}
+          <mat-icon *ngIf="iconBefore || iconOnly ">{{iconBefore || iconOnly}}</mat-icon>
+          <ng-container *ngIf="!iconOnly">{{ text ? text : ''}}</ng-container>
 </button>

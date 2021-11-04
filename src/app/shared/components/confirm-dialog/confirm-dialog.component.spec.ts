@@ -3,12 +3,13 @@ import { MatButtonModule } from '@angular/material/button';
 import { createComponentFactory } from '@ngneat/spectator/jest';
 import { CommonModule } from '@angular/common';
 import { RouterTestingModule } from '@angular/router/testing';
+import { TealUIModule } from '@teal-ui';
 import { ConfirmDialogComponent } from './confirm-dialog.component';
 
 describe('ConfirmDialogComponent', () => {
   const createComponent = createComponentFactory({
     component: ConfirmDialogComponent,
-    imports: [CommonModule, RouterTestingModule, MatDialogModule, MatButtonModule],
+    imports: [CommonModule, RouterTestingModule, MatDialogModule, MatButtonModule, TealUIModule],
     providers: [{ provide: MAT_DIALOG_DATA, useValue: {} }],
   });
 
