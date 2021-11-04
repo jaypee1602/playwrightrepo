@@ -52,7 +52,7 @@ export const de = {
     confirmingPapers: 'Belege',
   },
   navigation: {
-    upv: 'UnifiedProcessView',
+    upv: 'Workflow',
     dashboard: 'Dashboard',
     documents: 'Dokumente',
     accounting: 'Buchhaltung',
@@ -129,6 +129,8 @@ export const de = {
     custom: 'eigene',
     status: 'Status',
     amount: 'Betrag',
+    uploadDocument: 'Dokument hochladen',
+    logout: 'Abmelden',
   },
   views: {
     permissions: {

@@ -1,8 +1,8 @@
-@import url('https://fonts.googleapis.com/css?family=Lato:300,400,700');
 @import url('https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css');
 @import url('https://fonts.googleapis.com/icon?family=Material+Icons');
 @import url('https://use.fontawesome.com/releases/v5.6.3/css/all.css');
 
+@import '../scss/custom-fonts.scss';
 @import '../scss/variables.scss';
 
 html,
@@ -12,9 +12,8 @@ body {
 
 body {
   color: #333;
-  font-family: Lato, sans-serif;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
   font-size: 16px;
-  font-weight: 400;
   line-height: 1.4;
 }
 
@@ -202,7 +201,7 @@ button:focus {
   z-index: 1;
   h6 {
     margin-bottom: 12px;
-    font-weight: 400;
+    font-family: 'EuclidSquareRegularWebS', sans-serif;
   }
   tr.mat-header-row {
     height: 50px;
@@ -242,11 +241,6 @@ button:focus {
   font-size: 13px;
   min-width: 100px;
   justify-content: center;
-}
-
-.btn-wrap-right {
-  text-align: right;
-  margin-top: 20px;
 }
 
 .table-row td {
@@ -303,11 +297,6 @@ button:focus {
 .fake-label {
   color: rgba(0, 0, 0, .54);
   font-size: inherit;
-}
-
-::ng-deep .mat-menu-item {
-  height: 42px;
-  line-height: 42px;
 }
 
 .flex-h-center {
@@ -717,3 +706,49 @@ button.button-ml {
 .no-shadow {
   box-shadow: none !important;
 }
+
+
+// mat-menu
+.styled-mat-menu {
+  &.mat-menu-panel {
+    box-shadow: 4px 10px 30px rgba(0, 0, 0, 0.25);
+    border-radius: 8px;
+    margin-top: 4px;
+  }
+  .mat-menu-item {
+    font-size: 16px;
+    color: $primary-color;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    line-height: 52px;
+    height: 52px;
+    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    padding: 0 24px;
+    &:hover:not(.active) {
+      background: #D2D9D9;
+    }
+    &.active:hover,
+    &.active {
+      color: white;
+      background: $primary-color;
+    }
+    &.bordered-link {
+      border-bottom: 1px solid $primary-color;
+    }
+    &.profile-link {
+      padding-bottom: 10px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      min-width: 235px;
+      &:hover {
+        background: transparent;
+      }
+    }
+  }
+  .mat-menu-content:not(:empty) {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+}
+// End mat-menu

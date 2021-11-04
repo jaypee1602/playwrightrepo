@@ -2,9 +2,7 @@
 
 exports[`NavigationComponent should match snapshot without params 1`] = `
 <do-navigation
-  breakpointObserver={[Function BreakpointObserver]}
   canUpload$={[Function Store]}
-  isHandset$={[Function Observable]}
   isUserAdmin$={[Function Store]}
   isUserRefObjectAdmin$={[Function Store]}
   routesList={[Function Object]}
@@ -12,82 +10,17 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
   store={[Function Store]}
   tenantList={[Function Array]}
   tenantsService={[Function TenantsService]}
-  user$={[Function BehaviorSubject]}
   userService={[Function UserService]}
 >
-  <mat-sidenav-container
-    class="sidenav-container mat-drawer-container mat-sidenav-container"
+  <div
+    class="wrap-container"
   >
-    
-    <div
-      class="mat-drawer-backdrop"
-    />
-    <div
-      aria-hidden="true"
-      class="cdk-visually-hidden cdk-focus-trap-anchor"
-    />
-    <mat-sidenav
-      class="sidenav mat-drawer mat-sidenav ng-trigger ng-trigger-transform mat-drawer-side mat-sidenav-fixed"
-      fixedinviewport=""
-      role="navigation"
-      style="top:0px;bottom:0px;box-shadow:none;visibility:hidden;0:top;1:bottom;2:box-shadow;3:visibility;"
-      tabindex="-1"
+    <header
+      class="header"
     >
-      <div
-        cdkscrollable=""
-        class="mat-drawer-inner-container"
-      >
-        <mat-toolbar
-          class="mat-toolbar mat-toolbar-single-row"
-        >
-          <div
-            class="logo"
-          >
-            <img
-              alt="DigitalOffice24"
-              src="assets/images/logo.svg"
-            />
-          </div>
-        </mat-toolbar>
-        <mat-nav-list
-          class="mat-nav-list mat-list-base"
-          role="navigation"
-        >
-          <a
-            class="mat-list-item mat-focus-indicator"
-            href="/upv"
-            mat-list-item=""
-            routerlinkactive="active-link"
-          >
-            <div
-              class="mat-list-item-content"
-            >
-              <div
-                class="mat-list-item-ripple mat-ripple"
-                mat-ripple=""
-              />
-              <div
-                class="mat-list-text"
-              />
-              <span
-                translate=""
-              >
-                navigation.upv
-              </span>
-            </div>
-          </a>
-        </mat-nav-list>
-      </div>
-    </mat-sidenav>
-    <div
-      aria-hidden="true"
-      class="cdk-visually-hidden cdk-focus-trap-anchor"
-    />
-    <mat-sidenav-content
-      class="mat-drawer-content mat-sidenav-content"
-    >
-      <header
-        class="header"
+      <mat-toolbar
+        class="mat-toolbar mat-primary mat-toolbar-single-row"
+        color="primary"
       >
         <div
           class="logo"
@@ -98,159 +31,12 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           />
         </div>
         <div
-          class="header-btns-middle"
-        >
-          <do-file-upload-container
-            class="header-btn"
-          >
-            <do-button
-              type="note_add"
-            >
-              <button
-                aria-describedby="cdk-describedby-message-2"
-                cdk-describedby-host=""
-                class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary mat-button-disabled"
-                disabled="true"
-                mat-icon-button=""
-              >
-                <span
-                  class="mat-button-wrapper"
-                >
-                  <mat-icon
-                    aria-hidden="true"
-                    class="mat-icon notranslate material-icons mat-icon-no-color"
-                    data-mat-icon-type="font"
-                    role="img"
-                  >
-                    note_add
-                  </mat-icon>
-                </span>
-                <span
-                  class="mat-button-ripple mat-ripple mat-button-ripple-round"
-                  matripple=""
-                />
-                <span
-                  class="mat-button-focus-overlay"
-                />
-              </button>
-            </do-button>
-            
-          </do-file-upload-container>
-          <a
-            aria-disabled="false"
-            class="header-btn mat-focus-indicator mat-icon-button mat-button-base mat-primary"
-            color="primary"
-            href="/upv"
-            mat-icon-button=""
-            queryparamshandling="merge"
-            routerlinkactive="active-link"
-            tabindex="0"
-          >
-            <span
-              class="mat-button-wrapper"
-            >
-              <mat-icon
-                aria-hidden="true"
-                class="mat-icon notranslate material-icons mat-icon-no-color"
-                data-mat-icon-type="font"
-                role="img"
-              >
-                home
-              </mat-icon>
-            </span>
-            <span
-              class="mat-button-ripple mat-ripple mat-button-ripple-round"
-              matripple=""
-            />
-            <span
-              class="mat-button-focus-overlay"
-            />
-          </a>
-          <do-button
-            class="header-btn"
-            type="mail"
-          >
-            <button
-              aria-describedby="cdk-describedby-message-3"
-              cdk-describedby-host=""
-              class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary"
-              mat-icon-button=""
-            >
-              <span
-                class="mat-button-wrapper"
-              >
-                <mat-icon
-                  aria-hidden="true"
-                  class="mat-icon notranslate material-icons mat-icon-no-color"
-                  data-mat-icon-type="font"
-                  role="img"
-                >
-                  mail
-                </mat-icon>
-              </span>
-              <span
-                class="mat-button-ripple mat-ripple mat-button-ripple-round"
-                matripple=""
-              />
-              <span
-                class="mat-button-focus-overlay"
-              />
-            </button>
-          </do-button>
-        </div>
-        <div
-          class="header-btns-right"
-        >
-          
-          
-          <a
-            class="link"
-            href="/settings/users"
-          >
-              
-          </a>
-          <do-button
-            class="header-btn"
-            type="logout"
-          >
-            <button
-              class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary"
-              mat-icon-button=""
-            >
-              <span
-                class="mat-button-wrapper"
-              >
-                <mat-icon
-                  aria-hidden="true"
-                  class="mat-icon notranslate material-icons mat-icon-no-color"
-                  data-mat-icon-type="font"
-                  role="img"
-                >
-                  logout
-                </mat-icon>
-              </span>
-              <span
-                class="mat-button-ripple mat-ripple mat-button-ripple-round"
-                matripple=""
-              />
-              <span
-                class="mat-button-focus-overlay"
-              />
-            </button>
-          </do-button>
-        </div>
-      </header>
-      <mat-toolbar
-        class="mat-toolbar mat-primary mat-toolbar-single-row"
-        color="primary"
-      >
-        
-        <div
           class="menu"
         >
           <a
             aria-disabled="false"
             class="mat-focus-indicator mat-button mat-button-base"
+            disableripple=""
             href="/dashboard"
             mat-button=""
             routerlinkactive="active"
@@ -259,16 +45,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <span
               class="mat-button-wrapper"
             >
-              <mat-icon
-                aria-hidden="true"
-                class="mat-icon notranslate fas fa-home mat-icon-no-color"
-                data-mat-icon-name="fa-home"
-                data-mat-icon-namespace="fas"
-                data-mat-icon-type="font"
-                fonticon="fa-home"
-                fontset="fas"
-                role="img"
-              />
               <span
                 translate=""
               >
@@ -286,6 +62,34 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           <a
             aria-disabled="false"
             class="mat-focus-indicator mat-button mat-button-base"
+            disableripple=""
+            href="/upv"
+            mat-button=""
+            queryparamshandling="merge"
+            routerlinkactive="active"
+            tabindex="0"
+          >
+            <span
+              class="mat-button-wrapper"
+            >
+              <span
+                translate=""
+              >
+                navigation.upv
+              </span>
+            </span>
+            <span
+              class="mat-button-ripple mat-ripple"
+              matripple=""
+            />
+            <span
+              class="mat-button-focus-overlay"
+            />
+          </a>
+          <a
+            aria-disabled="false"
+            class="mat-focus-indicator mat-button mat-button-base"
+            disableripple=""
             href="/documents"
             mat-button=""
             routerlinkactive="active"
@@ -294,16 +98,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             <span
               class="mat-button-wrapper"
             >
-              <mat-icon
-                aria-hidden="true"
-                class="mat-icon notranslate fas fa-file-contract mat-icon-no-color"
-                data-mat-icon-name="fa-file-contract"
-                data-mat-icon-namespace="fas"
-                data-mat-icon-type="font"
-                fonticon="fa-file-contract"
-                fontset="fas"
-                role="img"
-              />
               <span
                 translate=""
               >
@@ -321,34 +115,17 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           <button
             aria-haspopup="true"
             class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
+            disableripple=""
             mat-button=""
           >
             <span
               class="mat-button-wrapper"
             >
-              <mat-icon
-                aria-hidden="true"
-                class="mat-icon notranslate fas fa-book-reader mat-icon-no-color"
-                data-mat-icon-name="fa-book-reader"
-                data-mat-icon-namespace="fas"
-                data-mat-icon-type="font"
-                fonticon="fa-book-reader"
-                fontset="fas"
-                role="img"
-              />
               <span
                 translate=""
               >
                 navigation.accounting
               </span>
-              <mat-icon
-                aria-hidden="true"
-                class="mat-icon notranslate material-icons mat-icon-no-color"
-                data-mat-icon-type="font"
-                role="img"
-              >
-                keyboard_arrow_down
-              </mat-icon>
             </span>
             <span
               class="mat-button-ripple mat-ripple"
@@ -364,77 +141,17 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           <button
             aria-haspopup="true"
             class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
+            disableripple=""
             mat-button=""
           >
             <span
               class="mat-button-wrapper"
             >
-              <mat-icon
-                aria-hidden="true"
-                class="mat-icon notranslate fas fa-wallet mat-icon-no-color"
-                data-mat-icon-name="fa-wallet"
-                data-mat-icon-namespace="fas"
-                data-mat-icon-type="font"
-                fonticon="fa-wallet"
-                fontset="fas"
-                role="img"
-              />
               <span
                 translate=""
               >
                 navigation.bankAccounting
               </span>
-              <mat-icon
-                aria-hidden="true"
-                class="mat-icon notranslate material-icons mat-icon-no-color"
-                data-mat-icon-type="font"
-                role="img"
-              >
-                keyboard_arrow_down
-              </mat-icon>
-            </span>
-            <span
-              class="mat-button-ripple mat-ripple"
-              matripple=""
-            />
-            <span
-              class="mat-button-focus-overlay"
-            />
-          </button>
-          <mat-menu>
-            
-          </mat-menu>
-          <button
-            aria-haspopup="true"
-            class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
-            mat-button=""
-          >
-            <span
-              class="mat-button-wrapper"
-            >
-              <mat-icon
-                aria-hidden="true"
-                class="mat-icon notranslate fas fa-cog mat-icon-no-color"
-                data-mat-icon-name="fa-cog"
-                data-mat-icon-namespace="fas"
-                data-mat-icon-type="font"
-                fonticon="fa-cog"
-                fontset="fas"
-                role="img"
-              />
-              <span
-                translate=""
-              >
-                navigation.settings
-              </span>
-              <mat-icon
-                aria-hidden="true"
-                class="mat-icon notranslate material-icons mat-icon-no-color"
-                data-mat-icon-type="font"
-                role="img"
-              >
-                keyboard_arrow_down
-              </mat-icon>
             </span>
             <span
               class="mat-button-ripple mat-ripple"
@@ -448,14 +165,95 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             
           </mat-menu>
         </div>
+        <div
+          class="nav-right"
+        >
+          
+          <do-file-upload-container
+            class="file-upload"
+          >
+            
+            
+            <button
+              class="open-upload-dialog-btn mat-focus-indicator mat-button mat-button-base mat-button-disabled"
+              disabled="true"
+              disableripple=""
+              mat-button=""
+            >
+              <span
+                class="mat-button-wrapper"
+              >
+                <span
+                  translate=""
+                >
+                  labels.uploadDocument
+                </span>
+              </span>
+              <span
+                class="mat-button-ripple mat-ripple"
+                matripple=""
+              />
+              <span
+                class="mat-button-focus-overlay"
+              />
+            </button>
+            
+          </do-file-upload-container>
+          
+          <do-button
+            aria-haspopup="true"
+            class="mat-menu-trigger"
+            type="settings"
+          >
+            <button
+              aria-describedby="cdk-describedby-message-1"
+              cdk-describedby-host=""
+              class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base"
+              mat-icon-button=""
+            >
+              <span
+                class="mat-button-wrapper"
+              >
+                <mat-icon
+                  aria-hidden="true"
+                  class="mat-icon notranslate material-icons mat-icon-no-color"
+                  data-mat-icon-type="font"
+                  role="img"
+                >
+                  settings
+                </mat-icon>
+              </span>
+              <span
+                class="mat-button-ripple mat-ripple mat-button-ripple-round"
+                matripple=""
+              />
+              <span
+                class="mat-button-focus-overlay"
+              />
+            </button>
+          </do-button>
+          <mat-menu>
+            
+          </mat-menu>
+          <do-profile>
+            <div
+              aria-haspopup="true"
+              class="avatar mat-menu-trigger"
+            >
+              
+            </div>
+            <mat-menu>
+              
+            </mat-menu>
+          </do-profile>
+        </div>
       </mat-toolbar>
-      <div
-        class="main-container"
-      >
-        <router-outlet />
-      </div>
-    </mat-sidenav-content>
-    
-  </mat-sidenav-container>
+    </header>
+    <div
+      class="main-container"
+    >
+      <router-outlet />
+    </div>
+  </div>
 </do-navigation>
 `;

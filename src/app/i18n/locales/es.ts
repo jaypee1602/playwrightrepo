@@ -52,7 +52,7 @@ export const es = {
     confirmingPapers: 'Information units',
   },
   navigation: {
-    upv: 'UnifiedProcessView',
+    upv: 'Workflow',
     dashboard: 'Dashboard',
     documents: 'Documento',
     accounting: 'Buchhaltung',
@@ -129,6 +129,8 @@ export const es = {
     custom: 'custom',
     status: 'Estado',
     amount: 'Monto',
+    uploadDocument: 'Upload document',
+    logout: 'Logout',
   },
   views: {
     permissions: {

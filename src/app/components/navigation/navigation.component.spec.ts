@@ -2,8 +2,6 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { LayoutModule } from '@angular/cdk/layout';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { MatSidenavModule } from '@angular/material/sidenav';
-
 import { FileUploadModule } from '@app/components/file-upload/file-upload.module';
 import { RouterTestingModule } from '@angular/router/testing';
 import { StoreModule } from '@ngrx/store';
@@ -13,10 +11,12 @@ import { HttpClientModule } from '@angular/common/http';
 import { TenantSelectModule } from '@app/components/tenant-select/tenant-select.module';
 import { TasksNotificationsModule } from '@app/components/tasks-notifications/tasks-notifications.module';
 import { NavigationComponent } from './navigation.component';
+import { ProfileComponent } from './profile/profile.component';
 
 describe('NavigationComponent', () => {
   const createComponent = createComponentFactory({
     component: NavigationComponent,
+    declarations: [ProfileComponent],
     imports: [
       NoopAnimationsModule,
       SharedTestModule.forRoot(),
@@ -26,7 +26,6 @@ describe('NavigationComponent', () => {
       RouterTestingModule,
       LayoutModule,
       TranslateModule.forRoot(),
-      MatSidenavModule,
       FileUploadModule,
       HttpClientModule,
       TenantSelectModule,
