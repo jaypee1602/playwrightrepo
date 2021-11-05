@@ -1,5 +1,5 @@
 <div [matMenuTriggerFor]="profile" class="avatar">{{(user$ | async) | userInitials}}</div>
-<mat-menu #profile="matMenu" class="styled-mat-menu">
+<mat-menu #profile="matMenu" class="styled-mat-menu profile-mat-menu">
   <a mat-menu-item
      disableRipple
      class="bordered-link profile-link"

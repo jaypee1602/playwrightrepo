@@ -724,20 +724,20 @@ button.button-ml {
     height: 52px;
     font-family: 'EuclidSquareRegularWebS', sans-serif;
     padding: 0 24px;
-    &:hover:not(.active) {
-      background: #D2D9D9;
-    }
+    &:hover:not(.active),
     &.active:hover,
     &.active {
-      color: white;
-      background: $primary-color;
+      background: #F0F2F2;
+    }
+    &.active {
+      font-family: 'EuclidSquareSemiboldWebS', sans-serif;
     }
     &.bordered-link {
       border-bottom: 1px solid $primary-color;
     }
     &.profile-link {
       padding-bottom: 10px;
-      height: 62px;
+      height: 65px;
       display: flex;
       align-items: center;
       min-width: 235px;
@@ -749,6 +749,13 @@ button.button-ml {
   .mat-menu-content:not(:empty) {
     padding-top: 15px;
     padding-bottom: 15px;
+  }
+}
+
+.profile-mat-menu {
+  .mat-menu-content:not(:empty) {
+    padding-top: 10px;
+    padding-bottom: 10px;
   }
 }
 // End mat-menu

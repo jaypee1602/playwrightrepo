@@ -1,3 +1,5 @@
+@import '../../scss/variables.scss';
+
 :host {
   line-height: 0;
 }
@@ -33,9 +35,13 @@
   border-radius: 25px;
   line-height: 33px;
   padding: 0 15px;
+  &:hover {
+    background: #fff;
+    color: $primary-color;
+  }
 }
 
 .open-upload-dialog-btn.mat-button-disabled {
-  color: #fff;
-  opacity: .7;
+  color: #96A6A6;
+  border-color: #96A6A6;
 }
