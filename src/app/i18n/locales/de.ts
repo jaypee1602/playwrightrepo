@@ -131,6 +131,7 @@ export const de = {
     amount: 'Betrag',
     uploadDocument: 'Dokument hochladen',
     logout: 'Abmelden',
+    workspace: 'Projekte',
   },
   views: {
     permissions: {

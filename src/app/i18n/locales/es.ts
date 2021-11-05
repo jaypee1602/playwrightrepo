@@ -131,6 +131,7 @@ export const es = {
     amount: 'Monto',
     uploadDocument: 'Upload document',
     logout: 'Logout',
+    workspace: 'Workspace',
   },
   views: {
     permissions: {

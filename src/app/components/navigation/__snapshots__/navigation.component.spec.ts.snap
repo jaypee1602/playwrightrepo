@@ -277,7 +277,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
         <div
           class="nav-right"
         >
-          
           <do-file-upload-container
             class="file-upload"
           >
@@ -344,6 +343,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           <mat-menu>
             
           </mat-menu>
+          
           <do-profile>
             <div
               aria-haspopup="true"

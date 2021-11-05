@@ -1,23 +1,10 @@
-:host {
-  .tenant-select-sm {
-    margin-right: 25px;
-    ::ng-deep {
-      .mat-select-value {
-        max-width: 100%;
-      }
-      .mat-form-field-infix,
-      .full-width-field {
-        width: auto;
-      }
-    }
-  }
-  .mat-toolbar-single-row {
-    height: 60px;
-    box-shadow: 0 1px 2px #AEB9D5;
-    position: fixed;
-    top: 0;
-    z-index: 5;
-  }
+.mat-toolbar {
+  height: 60px;
+  box-shadow: 0 1px 2px #AEB9D5;
+  position: fixed;
+  top: 0;
+  z-index: 5;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
 }
 
 .header {

@@ -2,6 +2,8 @@ import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatSelectModule } from '@angular/material/select';
+import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 import { TenantSelectComponent } from './tenant-select.component';
 
 describe('TenantSelectComponent', () => {
@@ -12,7 +14,12 @@ describe('TenantSelectComponent', () => {
     waitForAsync(() => {
       TestBed.configureTestingModule({
         declarations: [TenantSelectComponent],
-        imports: [BrowserAnimationsModule, MatSelectModule],
+        imports: [
+          BrowserAnimationsModule,
+          MatSelectModule,
+          SharedTestModule.forRoot(),
+          TranslateModule.forRoot(),
+        ],
       }).compileComponents();
     }),
   );

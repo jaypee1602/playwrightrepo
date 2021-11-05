@@ -118,13 +118,6 @@
         </mat-menu>
       </div>
       <div class="nav-right">
-        <do-tenant-select
-          *ngIf="tenantList?.length > 1"
-          class="tenant-select-sm"
-          [tenants]="tenantList"
-          [selectedTenant]="selectedTenant"
-          (selectTenant)="onSelectTenant($event)">
-        </do-tenant-select>
         <do-file-upload-container
           class="file-upload"
           [isButtonView]="true"
@@ -161,6 +154,13 @@
             <span translate>navigation.cashBooks</span>
           </a>
         </mat-menu>
+        <do-tenant-select
+          *ngIf="tenantList?.length > 1"
+          [isMenuView]="true"
+          [tenants]="tenantList"
+          [selectedTenant]="selectedTenant"
+          (selectTenant)="onSelectTenant($event)">
+        </do-tenant-select>
         <do-profile></do-profile>
       </div>
     </mat-toolbar>
