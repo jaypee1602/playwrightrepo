@@ -1,5 +1,8 @@
 :host {
   display: block;
+  ::ng-deep .overdraft-field .mat-form-field {
+    width: auto;
+  }
 }
 
 .mat-column-editAliasName,
