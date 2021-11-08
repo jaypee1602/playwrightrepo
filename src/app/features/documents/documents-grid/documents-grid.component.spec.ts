@@ -7,6 +7,7 @@ import { StatusSelectModule } from '@app/components/status-select/status-select.
 import { SharedTestModule } from '@app/shared/shared.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { TranslateModule } from '@ngx-translate/core';
+import { TealUIModule } from '@teal-ui';
 import { DocumentsGridComponent } from './documents-grid.component';
 
 describe('DocumentsGridComponent', () => {
@@ -26,6 +27,7 @@ describe('DocumentsGridComponent', () => {
           PartnersSelectModule,
           UsersSelectModule,
           StatusSelectModule,
+          TealUIModule,
         ],
       }).compileComponents();
     }),

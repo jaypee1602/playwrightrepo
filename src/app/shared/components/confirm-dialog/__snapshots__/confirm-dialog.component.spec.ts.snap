@@ -5,6 +5,7 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
   dialogData={[Function Object]}
+  dialogRef={[Function Object]}
   isInfoMode="false"
   linkObj="undefined"
   routesList={[Function Object]}
@@ -20,43 +21,35 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
     mat-dialog-actions=""
   >
     
-    <button
-      class="mat-focus-indicator mat-raised-button mat-button-base _mat-animation-noopable"
-      mat-dialog-close=""
-      mat-raised-button=""
+    <teal-button
+      buttonclass="negative"
+      size="medium"
       type="button"
     >
-      <span
-        class="mat-button-wrapper"
+      <button
+        class="btn btn--negative medium"
+        type="button"
       >
+        
+        
+        
         cancel button label
-      </span>
-      <span
-        class="mat-button-ripple mat-ripple"
-        matripple=""
-      />
-      <span
-        class="mat-button-focus-overlay"
-      />
-    </button>
-    <button
-      class="mat-focus-indicator mat-raised-button mat-button-base mat-warn _mat-animation-noopable"
-      mat-raised-button=""
+      </button>
+    </teal-button>
+    <teal-button
+      size="medium"
       type="button"
     >
-      <span
-        class="mat-button-wrapper"
+      <button
+        class="btn btn--secondary medium"
+        type="button"
       >
+        
+        
+        
         confirm button label
-      </span>
-      <span
-        class="mat-button-ripple mat-ripple"
-        matripple=""
-      />
-      <span
-        class="mat-button-focus-overlay"
-      />
-    </button>
+      </button>
+    </teal-button>
   </div>
 </do-confirm-dialog>
 `;
@@ -66,6 +59,7 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
   dialogData={[Function Object]}
+  dialogRef={[Function Object]}
   isInfoMode={[Function Boolean]}
   linkObj="undefined"
   routesList={[Function Object]}
@@ -81,24 +75,20 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
     mat-dialog-actions=""
   >
     
-    <button
-      class="mat-focus-indicator mat-raised-button mat-button-base mat-primary _mat-animation-noopable"
-      mat-raised-button=""
+    <teal-button
+      size="medium"
       type="button"
     >
-      <span
-        class="mat-button-wrapper"
+      <button
+        class="btn btn--primary medium"
+        type="button"
       >
+        
+        
+        
         confirm button label
-      </span>
-      <span
-        class="mat-button-ripple mat-ripple"
-        matripple=""
-      />
-      <span
-        class="mat-button-focus-overlay"
-      />
-    </button>
+      </button>
+    </teal-button>
   </div>
 </do-confirm-dialog>
 `;
@@ -108,6 +98,7 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
   dialogData={[Function Object]}
+  dialogRef={[Function Object]}
   isInfoMode="undefined"
   linkObj="undefined"
   routesList={[Function Object]}
@@ -123,43 +114,35 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
     mat-dialog-actions=""
   >
     
-    <button
-      class="mat-focus-indicator mat-raised-button mat-button-base _mat-animation-noopable"
-      mat-dialog-close=""
-      mat-raised-button=""
+    <teal-button
+      buttonclass="negative"
+      size="medium"
       type="button"
     >
-      <span
-        class="mat-button-wrapper"
+      <button
+        class="btn btn--negative medium"
+        type="button"
       >
+        
+        
+        
         Abbrechen
-      </span>
-      <span
-        class="mat-button-ripple mat-ripple"
-        matripple=""
-      />
-      <span
-        class="mat-button-focus-overlay"
-      />
-    </button>
-    <button
-      class="mat-focus-indicator mat-raised-button mat-button-base mat-warn _mat-animation-noopable"
-      mat-raised-button=""
+      </button>
+    </teal-button>
+    <teal-button
+      size="medium"
       type="button"
     >
-      <span
-        class="mat-button-wrapper"
+      <button
+        class="btn btn--secondary medium"
+        type="button"
       >
+        
+        
+        
         Bestätigen
-      </span>
-      <span
-        class="mat-button-ripple mat-ripple"
-        matripple=""
-      />
-      <span
-        class="mat-button-focus-overlay"
-      />
-    </button>
+      </button>
+    </teal-button>
   </div>
 </do-confirm-dialog>
 `;

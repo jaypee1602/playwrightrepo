@@ -9,6 +9,7 @@ import { StatusSelectModule } from '@app/components/status-select/status-select.
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { ScheduleGridModule } from '@app/components/forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
+import { TealUIModule } from '@teal-ui';
 import { DocumentsComponent } from './documents.component';
 
 describe('DocumentsComponent', () => {
@@ -29,6 +30,7 @@ describe('DocumentsComponent', () => {
           TranslateModule.forRoot(),
           FilePreviewModule,
           ScheduleGridModule,
+          TealUIModule,
         ],
       }).compileComponents();
     }),
