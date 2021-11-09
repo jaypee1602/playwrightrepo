@@ -49,3 +49,8 @@ Thumbs.db
 # sonar scan
 .scannerwork
 src/environments/environment.ts
+
+# doc
+/docs/teal-ui/compodoc
+
+

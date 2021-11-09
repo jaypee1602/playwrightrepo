@@ -14,12 +14,13 @@
     </mat-form-field>
   </div>
   <div class="col-lg-5">
-    <button
-      [disabled]="!selectedUserId"
-      mat-raised-button
-      color="primary"
-      (click)="onSaveUserRoles()">
-      <span translate>actions.save</span>
-    </button>
+    <teal-button
+        type="button"
+        size="medium"
+        buttonClass="primary"
+        [text]="'actions.save' | translate "
+        [disabled]="!selectedUserId"
+        (buttonClickHandler)="onSaveUserRoles()">
+      </teal-button>
   </div>
 </div>

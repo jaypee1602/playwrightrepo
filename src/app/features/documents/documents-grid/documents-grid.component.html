@@ -295,14 +295,15 @@
         <span translate>actions.edit</span>
       </th>
       <td mat-cell *matCellDef="let infoUnit">
-        <button
+        <teal-button
+          type="button"
+          size="medium"
+          buttonClass="primary"
+          iconOnly="edit"
           [disabled]="infoUnit?.status >= status.PAYMENT_APPROVED"
-          mat-icon-button
           routerLink="/{{ routesList.unifiedProcessView }}"
-          [queryParams]="{ infoUnitId: infoUnit?.id }"
-        >
-          <mat-icon>edit</mat-icon>
-        </button>
+          [queryParams]="{ infoUnitId: infoUnit?.id }">
+      </teal-button>
       </td>
     </ng-container>
 

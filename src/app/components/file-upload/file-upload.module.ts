@@ -4,6 +4,7 @@ import { CategoriesSelectModule } from '@app/components/categories-select/catego
 import { PaymentMethodSelectModule } from '@app/components/payment-method-select/payment-method-select.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { UploadButtonModule } from '@app/components/upload-button/upload-button.module';
+import { TealUIModule } from '@teal-ui';
 import { UploadDialogComponent } from './upload-dialog/upload-dialog.component';
 import { FileUploadContainer } from './file-upload.container';
 
@@ -16,6 +17,7 @@ import { FileUploadContainer } from './file-upload.container';
     RefObjectSelectModule,
     PaymentMethodSelectModule,
     UploadButtonModule,
+    TealUIModule,
   ],
   exports: [FileUploadContainer],
 })

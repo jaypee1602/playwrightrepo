@@ -3,12 +3,20 @@ import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-obj
 import { TagInputModule } from 'ngx-chips';
 import { PaymentMethodSelectModule } from '@app/components/payment-method-select/payment-method-select.module';
 import { SharedModule } from '@app/shared/shared.module';
+import { TealUIModule } from '@teal-ui';
 import { UsersRolesModule } from './users-roles/users-roles.module';
 import { UsersRightsComponent } from './users-rights.component';
 
 @NgModule({
   declarations: [UsersRightsComponent],
-  imports: [SharedModule, RefObjectSelectModule, PaymentMethodSelectModule, TagInputModule, UsersRolesModule],
+  imports: [
+    SharedModule,
+    RefObjectSelectModule,
+    PaymentMethodSelectModule,
+    TagInputModule,
+    UsersRolesModule,
+    TealUIModule,
+  ],
   exports: [UsersRightsComponent],
 })
 export class UsersRightsModule {}

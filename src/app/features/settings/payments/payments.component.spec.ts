@@ -11,6 +11,7 @@ import { BankSearchSelectModule } from '@app/components/bank-search/bank-search-
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { TranslateModule } from '@ngx-translate/core';
 import { NumberInputModule } from '@app/components/number-input/number-input.module';
+import { TealUIModule } from '@teal-ui';
 import { PaymentsComponent } from './payments.component';
 
 describe('PaymentComponent', () => {
@@ -32,6 +33,7 @@ describe('PaymentComponent', () => {
           TranslateModule.forRoot(),
           MatSnackBarModule,
           NumberInputModule,
+          TealUIModule,
         ],
       }).compileComponents();
     }),

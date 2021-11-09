@@ -11,6 +11,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { UsersRolesModule } from '@app/features/settings/users-rights/users-roles/users-roles.module';
+import { TealUIModule } from '@teal-ui';
 import { UsersRightsComponent } from './users-rights.component';
 
 describe('UserRightsComponent', () => {
@@ -34,6 +35,7 @@ describe('UserRightsComponent', () => {
           }),
           TranslateModule.forRoot(),
           UsersRolesModule,
+          TealUIModule,
         ],
       }).compileComponents();
     }),
