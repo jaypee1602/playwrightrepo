@@ -3,20 +3,19 @@
 @include mat.core();
 
 $mat-app-primary: (
-  50 : #e0eaf2,
-  100 : #b3cbde,
-  200 : #80a8c9,
-  300 : #4d85b3,
-  400 : #266aa2,
-  500 : #005092,
-  600 : #00498a,
-  700 : #00407f,
-  800 : #003775,
-  900 : #002763,
-  A100 : #93b4ff,
-  A200 : #6090ff,
-  A400 : #2d6cff,
-  A700 : #145aff,
+  50 : #F2FFFE,
+  100 : #D9FFFB,
+  200 : #B8F2E9,
+  300 : #96E4D7,
+  400 : #75D7C5,
+  500 : #50ADA0,
+  600 : #2B837A,
+  700 : #065955,
+  800 : #04403D,
+  900 : #022624,
+  A100 : #ECFDFC,
+  A400 : #DAF7F5,
+  A700 : #C5E8E7,
   contrast: (
     50 : #000000,
     100 : #000000,
@@ -35,7 +34,7 @@ $mat-app-primary: (
   )
 );
 
-$theme-primary: mat.define-palette($mat-app-primary);
+$theme-primary: mat.define-palette($mat-app-primary, 800);
 $theme-accent: mat.define-palette(mat.$orange-palette);
 
 $theme: mat.define-light-theme($theme-primary, $theme-accent);
