@@ -1,4 +1,5 @@
 import { Component, Input } from '@angular/core';
+import { ThemePalette } from '@angular/material/core/common-behaviors/color';
 
 @Component({
   selector: 'do-button',
@@ -21,7 +22,7 @@ export class ButtonComponent {
 
   @Input() type: string;
 
-  @Input() color = 'primary';
+  @Input() color: ThemePalette = 'primary';
 
   @Input() disabled: boolean;
 }
