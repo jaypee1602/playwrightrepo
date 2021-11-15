@@ -13,6 +13,7 @@ import {
 } from '@app/core/models';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import isEqual from 'lodash/isEqual';
+import { SelectionModel } from '@angular/cdk/collections';
 
 interface PaymentScheduleAugmented extends PaymentSchedule {
   $isChanged?: boolean;
@@ -55,6 +56,8 @@ export class ScheduleGridComponent {
   expandedElement: PaymentScheduleAugmented | null;
 
   schedules: PaymentScheduleAugmented[];
+
+  selection = new SelectionModel<PaymentScheduleAugmented>(true, []);
 
   private _accounts: Account[];
 
@@ -130,6 +133,7 @@ export class ScheduleGridComponent {
       } else {
         targetItemsArray = targetItemsArray.map(this.populateScheduleAmount);
         this.displayedColumns = [
+          'select',
           'executionDateTime',
           'accountName',
           'amount',
@@ -151,7 +155,7 @@ export class ScheduleGridComponent {
   editScheduleItem: EventEmitter<PaymentSchedule> = new EventEmitter();
 
   @Output()
-  deleteScheduleItem: EventEmitter<PaymentSchedule> = new EventEmitter();
+  deleteScheduleItem: EventEmitter<PaymentSchedule[]> = new EventEmitter();
 
   @Output() changedPaymentSheduler: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -163,8 +167,8 @@ export class ScheduleGridComponent {
     this.detectChanges(schedule);
   }
 
-  deleteEntry(entry: PaymentSchedule): void {
-    this.deleteScheduleItem.emit(entry);
+  deleteEntry(entry: PaymentSchedule | PaymentSchedule[]): void {
+    this.deleteScheduleItem.emit(Array.isArray(entry) ? entry : [entry]);
   }
 
   save(schedule: PaymentScheduleAugmented): void {
@@ -244,5 +248,24 @@ export class ScheduleGridComponent {
       schedule.$newValue = this.utilsService.removeEmptyFieldsFromObject(newEntry) as JournalEntry;
       this.detectChanges(schedule);
     }
+  }
+
+  public isAllSelected(): boolean {
+    const numSelected = this.selection.selected.length;
+    const numRows = this.dataSource.data.length;
+    return numSelected === numRows;
+  }
+
+  public masterToggle(): void {
+    if (this.isAllSelected()) {
+      this.selection.clear();
+      return;
+    }
+
+    this.selection.select(...this.dataSource.data);
+  }
+
+  public deleteEntries(): void {
+    this.deleteEntry(this.selection.selected);
   }
 }

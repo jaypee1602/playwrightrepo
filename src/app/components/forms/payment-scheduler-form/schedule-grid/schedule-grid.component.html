@@ -6,6 +6,24 @@
   [dataSource]="dataSource"
 >
 
+<!-- Checkbox Column -->
+<ng-container matColumnDef="select">
+  <th mat-header-cell *matHeaderCellDef>
+    <mat-checkbox (change)="$event ? masterToggle() : null"
+                  [checked]="selection.hasValue() && isAllSelected()"
+                  [indeterminate]="selection.hasValue() && !isAllSelected()"
+                  color="primary">
+    </mat-checkbox>
+  </th>
+  <td mat-cell *matCellDef="let row">
+    <mat-checkbox (click)="$event.stopPropagation()"
+                  (change)="$event ? selection.toggle(row) : null"
+                  [checked]="selection.isSelected(row)"
+                  color="primary">
+    </mat-checkbox>
+  </td>
+</ng-container>
+
   <!-- Created Column -->
   <ng-container matColumnDef="executionDateTime">
     <th mat-header-cell id="executionDateTime" *matHeaderCellDef>
@@ -134,3 +152,14 @@
   {{nextSchedule?.executionDateTime | localizedDate}} -
   {{nextSchedule?.$amount && (nextSchedule.$amount | localizedCurrency: nextSchedule?.journalEntries[0].currency)}}
 </span>
+<teal-button
+  [disabled]="!selection?.selected?.length"
+  *ngIf="this.viewMode !== 'next-schedule'"
+  type="button"
+  size="small"
+  buttonClass="primary"
+  [text]="selection?.selected?.length || '0'"
+  iconBefore="delete"
+  (buttonClickHandler)="deleteEntries()">
+</teal-button>
+
