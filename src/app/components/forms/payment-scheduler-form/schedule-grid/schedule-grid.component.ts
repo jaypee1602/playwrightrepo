@@ -169,6 +169,7 @@ export class ScheduleGridComponent {
 
   deleteEntry(entry: PaymentSchedule | PaymentSchedule[]): void {
     this.deleteScheduleItem.emit(Array.isArray(entry) ? entry : [entry]);
+    this.selection.clear();
   }
 
   save(schedule: PaymentScheduleAugmented): void {
