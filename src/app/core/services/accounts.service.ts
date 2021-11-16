@@ -178,8 +178,7 @@ export class AccountService {
           conditionKey = key;
         }
       });
-      const { taxAccountType } = JSON.parse(conditionKey);
-      return taxAccountType;
+      return JSON.parse(conditionKey)?.taxAccountType;
     }
     REVERSE_CHARGE_TAX_ACCOUNT_GROUPS_NUMBERS_MAP.forEach((value, key) => {
       if (
@@ -191,8 +190,7 @@ export class AccountService {
         conditionKey = key;
       }
     });
-    const { taxAccountType } = JSON.parse(conditionKey);
-    return taxAccountType;
+    return JSON.parse(conditionKey)?.taxAccountType;
   }
 
   getBookingAccounts(id: number): Observable<Account[]> {
