@@ -2,15 +2,17 @@
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <div class="column-head">
       <h4 translate>basicEntities.referenceObject</h4>
-      <button mat-raised-button
-              *ngIf="refObjects.length || refObjectsFormArray.controls.length"
-              class="save-ref-obj-btn"
-              color="primary"
-              (click)="saveRefObjects()"
-              [disabled]="formGroup.pristine || formGroup.invalid || !refObjectsForSave.length ||
-                (isLoading$ | async) || isAction">
-        <span translate>actions.save</span>
-      </button>
+      <teal-button
+        class="save-ref-obj-btn"
+        *ngIf="refObjects.length || refObjectsFormArray.controls.length"
+        type="button"
+        size="medium"
+        buttonClass="primary"
+        [text]="'actions.save' | translate "
+        [disabled]="formGroup.pristine || formGroup.invalid || !refObjectsForSave.length ||
+        (isLoading$ | async) || isAction"
+        (buttonClickHandler)="saveRefObjects()">
+      </teal-button>
     </div>
     <div class="column-body">
       <div [formGroup]="formGroup" class="ref-objects-list">

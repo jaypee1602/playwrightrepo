@@ -26,9 +26,14 @@
         [label]="'views.importDatev.uploadBtn' | translate"
         (changeFiles)="onChangeFiles($event)">
       </do-upload-button>
-      <button mat-raised-button color="primary" (click)="process()" [disabled]="!(selectedRefObjectId && files?.length)">
-        <span translate>views.importDatev.nextBtn</span>
-      </button>
+      <teal-button
+        type="button"
+        size="medium"
+        buttonClass="primary"
+        [text]="'views.importDatev.nextBtn' | translate "
+        [disabled]="!(selectedRefObjectId && files?.length)"
+        (buttonClickHandler)="process()">
+      </teal-button>
     </div>
   </div>
 

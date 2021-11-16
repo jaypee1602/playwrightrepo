@@ -23,6 +23,7 @@ export interface PartialPaymentAccount {
   id: number;
   aliasName: string;
   refObjectId: number;
+  overdraft: number;
   name?: string;
 }
 
@@ -189,14 +190,18 @@ export class PaymentsComponent {
     this.paymentsForSave = [];
     const paymentsEntityFromEdit = this.getPaymentsEntityFromEdit(payments);
     Object.values(paymentsEntityFromEdit).forEach((payment: PartialPaymentAccount) => {
-      const { id, aliasName, refObjectId } = payment;
+      const { id, aliasName, refObjectId, overdraft } = payment;
       const initPayment = this.payments.find((item) => item.id === id);
       const name = typeof aliasName === 'string' ? aliasName.trim() : '';
       const initAliasName = initPayment?.aliasName ?? '';
       const isAliasNameChanged = initAliasName !== name;
       const isRefObjectChanged = initPayment?.refObjectId !== refObjectId;
-      if (isRefObjectChanged || isAliasNameChanged) {
-        this.paymentsForSave.push(payment);
+      const isOverdraftChanged = initPayment?.overdraft !== overdraft;
+      if (isRefObjectChanged || isAliasNameChanged || isOverdraftChanged) {
+        this.paymentsForSave.push({
+          ...payment,
+          overdraft: overdraft ? +overdraft.toFixed(2) : overdraft,
+        });
       }
     });
   }

@@ -5,24 +5,30 @@
   <div class="col-sm-12 col-md-12 col-lg-12 column" *ngIf="!(userSettingsIsLoading$ | async)">
     <div class="column-head">
       <h4 translate>views.dashBoard.dashBoard</h4>
-      <do-button
+      <teal-button
         *ngIf="isEditMode && removedWidgets.length"
-        color="none"
-        type="add"
-        (click)="addWidget()"
-      ></do-button>
-      <do-button
+        type="button"
+        size="medium"
+        buttonClass="primary"
+        iconOnly="add"
+        (buttonClickHandler)="addWidget()">
+      </teal-button>
+      <teal-button
         *ngIf="!isEditMode"
-        color="none"
-        type="edit"
-        (click)="isEditMode = !isEditMode"
-      ></do-button>
-      <do-button
+        type="button"
+        size="medium"
+        buttonClass="primary"
+        iconOnly="edit"
+        (buttonClickHandler)="isEditMode = !isEditMode">
+      </teal-button>
+      <teal-button
         *ngIf="isEditMode"
-        color="none"
-        type="save"
-        (click)="saveLayout()"
-      ></do-button>
+        type="button"
+        size="medium"
+        buttonClass="primary"
+        iconOnly="save"
+        (buttonClickHandler)="saveLayout()">
+      </teal-button>
     </div>
     <div
       class="row dropzone"

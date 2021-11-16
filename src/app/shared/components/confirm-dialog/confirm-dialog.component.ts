@@ -1,5 +1,5 @@
 import { Component, Inject } from '@angular/core';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { routesList } from '@app/constants';
 
 declare interface DialogData {
@@ -27,7 +27,10 @@ export class ConfirmDialogComponent {
 
   routesList = routesList;
 
-  constructor(@Inject(MAT_DIALOG_DATA) public dialogData: DialogData) {
+  constructor(
+    @Inject(MAT_DIALOG_DATA) public dialogData: DialogData,
+    public dialogRef: MatDialogRef<ConfirmDialogComponent>,
+  ) {
     this.title = dialogData.text;
     this.linkObj = dialogData.linkObj;
     this.isInfoMode = dialogData.isInfoMode;

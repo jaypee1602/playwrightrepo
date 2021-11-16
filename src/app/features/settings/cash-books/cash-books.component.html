@@ -24,9 +24,13 @@
       (selectCashBookForEdit)="openDialog($event)">
     </do-cash-books-grid>
     <div class="table-buttons">
-      <button mat-raised-button color="primary" (click)="openDialog()">
-        <span translate>views.cashBook.newCashbook</span>
-      </button>
+      <teal-button
+        type="button"
+        size="medium"
+        buttonClass="primary"
+        [text]="'views.cashBook.newCashbook' | translate "
+        (buttonClickHandler)="openDialog()">
+      </teal-button>
     </div>
   </div>
   <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>

@@ -215,24 +215,29 @@
     </do-journal-entry-positions-sides>
   </mat-card-content>
   <div class="control-buttons">
-    <button mat-raised-button
-            color="primary"
-            class="save-btn"
-            (click)="onUpsertJournalEntry()"
-            [disabled]="(bookingFormGroup.pristine || bookingFormGroup.invalid) && !useStoredJournalEntry">
-      {{bookingFormGroup.controls.id.value ? ('actions.save' | translate) : ('actions.create' | translate)}}
-    </button>
-    <button  mat-raised-button (click)="onResetForm()">
-      <span translate>
-        actions.reset
-      </span>
-    </button>
-    <button mat-raised-button
-      color="primary"
-      (click)="isDetailsVisible = !isDetailsVisible"
-      [disabled]="bookingFormGroup.invalid">
-        {{isDetailsVisible ? ('actions.hideDetails' | translate ) : ('actions.showDetails' | translate)}}
-    </button>
+    <teal-button
+      type="button"
+      size="medium"
+      buttonClass="primary"
+      [text]="bookingFormGroup.controls.id.value ? ('actions.save' | translate) : ('actions.create' | translate)"
+      [disabled]="(bookingFormGroup.pristine || bookingFormGroup.invalid) && !useStoredJournalEntry"
+      (buttonClickHandler)="onUpsertJournalEntry()">
+    </teal-button>
+    <teal-button
+      type="button"
+      size="medium"
+      buttonClass="secondary"
+      [text]="'actions.reset' | translate"
+      (buttonClickHandler)="onResetForm()">
+    </teal-button>
+    <teal-button
+      type="button"
+      size="medium"
+      buttonClass="primary"
+      [text]="isDetailsVisible ? ('actions.hideDetails' | translate ) : ('actions.showDetails' | translate)"
+      [disabled]="bookingFormGroup.invalid"
+      (buttonClickHandler)="isDetailsVisible = !isDetailsVisible">
+    </teal-button>
   </div>
 </mat-card>
 

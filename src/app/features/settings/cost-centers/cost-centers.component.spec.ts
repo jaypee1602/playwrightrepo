@@ -10,6 +10,7 @@ import * as fromStore from '@app/core/store';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { TealUIModule } from '@teal-ui';
 import { CostCentersComponent } from './cost-centers.component';
 
 describe('CostCentersComponent', () => {
@@ -30,6 +31,7 @@ describe('CostCentersComponent', () => {
             metaReducers: fromStore.metaReducers,
           }),
           TranslateModule.forRoot(),
+          TealUIModule,
         ],
         declarations: [CostCentersComponent, CostCentersGridComponent, UpsertCostCenterComponent],
       }).compileComponents();

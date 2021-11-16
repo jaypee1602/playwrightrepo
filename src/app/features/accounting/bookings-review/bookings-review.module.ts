@@ -4,6 +4,7 @@ import { PositionsGridModule } from '@app/components/positions-grid/positions-gr
 import { DateTypesModule } from '@app/components/date-types/date-types.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { EditJournalEntryDialogModule } from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.module';
+import { TealUIModule } from '@teal-ui';
 import { BookingReviewGridComponent } from './booking-review-grid/booking-review-grid.component';
 import { BookingsReviewComponent } from './bookings-review.component';
 
@@ -15,6 +16,7 @@ import { BookingsReviewComponent } from './bookings-review.component';
     PositionsGridModule,
     DateTypesModule,
     EditJournalEntryDialogModule,
+    TealUIModule,
   ],
   exports: [BookingsReviewComponent, BookingReviewGridComponent],
 })

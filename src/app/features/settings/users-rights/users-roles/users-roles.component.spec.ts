@@ -6,6 +6,7 @@ import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import { TranslateModule } from '@ngx-translate/core';
 import { UsersSelectModule } from '@app/components/users-select/users-select.module';
+import { TealUIModule } from '@teal-ui';
 import { UsersRolesComponent } from './users-roles.component';
 
 describe('UsersRolesComponent', () => {
@@ -23,6 +24,7 @@ describe('UsersRolesComponent', () => {
         }),
         TranslateModule.forRoot(),
         UsersSelectModule,
+        TealUIModule,
       ],
     }).compileComponents();
   });
