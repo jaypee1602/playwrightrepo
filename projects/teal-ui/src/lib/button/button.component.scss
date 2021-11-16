@@ -1,0 +1,123 @@
+@import '../scss/tools.scss';
+@import '../scss//colors.scss';
+
+:host {
+  padding-right: to-rem(8px);
+}
+
+.btn {
+  width: auto;
+  border-radius: to-rem(30px);
+  text-align: center;
+  font-size: to-rem(14px);
+  line-height: to-rem(20px);
+  min-width: to-rem(78px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: to-rem(6.67px);
+  font-family: "EuclidSquareRegularWebS", sans-serif;
+
+  &.icon-only {
+    border-radius: to-rem(30px);
+    min-width: to-rem(40px);
+    min-height: to-rem(40px);
+
+    mat-icon {
+      font-size: 16px;
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &.small {
+    height: to-rem(32px);
+    padding: list-to-rem(6px 16px);
+
+    &:not(.icon-only) {
+      padding: list-to-rem(6px 16px);
+    }
+  }
+
+  &.medium {
+    height: to-rem(36px);
+
+    &:not(.icon-only) {
+      padding: list-to-rem(8px 16px);
+    }
+  }
+
+
+  &.large {
+    height: to-rem(40px);
+    padding: list-to-rem(10px 16px);
+
+    &:not(.icon-only) {
+      padding: list-to-rem(10px 16px);
+    }
+  }
+
+
+}
+
+.btn:disabled {
+  background-color: $disabled;
+  color: $disabled-text;
+  border: none;
+  cursor: not-allowed;
+  opacity: 1;
+
+  &:hover {
+    background-color: $disabled;
+    color: $disabled-text;
+    border: none;
+  }
+}
+
+.btn--primary {
+  color: white;
+  background-color: $tial-850;
+
+  &:hover {
+    background-color: $tial-900;
+  }
+}
+
+.btn--secondary {
+  color: $tial-850;
+  border: to-rem(1px) solid $tial-850;
+  background-color: white;
+
+  &:hover {
+    border: none;
+    background-color: $tial-light-600;
+
+  }
+}
+
+.btn--tertiary {
+  color: $tial-900;
+  border: to-rem(1px) solid $tial-900;
+  background-color: white;
+
+  &:hover {
+    color: $tial-900;
+    border: to-rem(1px) solid $tial-900;
+    background-color: white;
+  }
+}
+
+.btn--negative {
+  color: white;
+  background-color: $negative-100;
+
+  &:hover {
+    background-color: $negative-200;
+  }
+}
+
+.btn--ghost {
+  color: $tial-850;
+  background-color: white;
+  border: none;
+}

@@ -13,6 +13,7 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { TranslateModule } from '@ngx-translate/core';
+import { TealUIModule } from '@teal-ui';
 import { BookingsReviewComponent } from './bookings-review.component';
 
 describe('BookingsReviewComponent', () => {
@@ -36,6 +37,7 @@ describe('BookingsReviewComponent', () => {
           TranslateModule.forRoot(),
           PositionsGridModule,
           DateTypesModule,
+          TealUIModule,
         ],
         providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
       }).compileComponents();

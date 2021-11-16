@@ -28,6 +28,7 @@ module.exports = {
     '^@app/(.*)$': '<rootDir>/src/app/$1',
     '^assets/(.*)$': '<rootDir>/src/assets/$1',
     '^environments/(.*)$': '<rootDir>/src/environments/$1',
+    '@teal-ui': '<rootDir>/projects/teal-ui/src/public-api'
   },
   transformIgnorePatterns: ['node_modules/(?!@ngrx)'],
   modulePathIgnorePatterns: ['dist'],

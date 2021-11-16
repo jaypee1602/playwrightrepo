@@ -10,6 +10,7 @@ import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { TealUIModule } from '@teal-ui';
 import { CashBooksGridComponent } from './cash-books-grid/cash-books-grid.component';
 import { CashBookFieldsComponent } from './cash-book-fields/cash-book-fields.component';
 import { CashBooksComponent } from './cash-books.component';
@@ -32,6 +33,7 @@ describe('CashBooksComponent', () => {
           metaReducers: fromStore.metaReducers,
         }),
         TranslateModule.forRoot(),
+        TealUIModule,
       ],
       providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
     }).compileComponents();

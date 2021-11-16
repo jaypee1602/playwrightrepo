@@ -1,0 +1,17 @@
+{
+  "extends": "../tsconfig.app.json",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ]
+  },
+  "exclude": [
+    "../projects/**/*.spec.ts"
+  ],
+  "include": [
+    "../projects/teal-ui/**/*"
+  ],
+  "files": [
+    "./typings.d.ts"
+  ]
+}

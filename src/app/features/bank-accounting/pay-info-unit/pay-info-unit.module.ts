@@ -3,11 +3,12 @@ import { InfoUnitGridModule } from '@app/components/infoUnit/info-unit-grid/info
 import { PaymentsModule } from '@app/features/settings/payments/payments.module';
 import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { SharedModule } from '@app/shared/shared.module';
+import { TealUIModule } from '@teal-ui';
 import { PayInfoUnitComponent } from './pay-info-unit.component';
 
 @NgModule({
   declarations: [PayInfoUnitComponent],
-  imports: [SharedModule, InfoUnitGridModule, PaymentsModule, RefObjectSelectModule],
+  imports: [SharedModule, InfoUnitGridModule, PaymentsModule, RefObjectSelectModule, TealUIModule],
   exports: [PayInfoUnitComponent],
 })
 export class PayInfoUnitModule {}

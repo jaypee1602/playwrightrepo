@@ -1,6 +1,11 @@
-<button mat-raised-button color="primary" (click)="fileInput.click()">
-  <mat-icon>cloud_upload</mat-icon>{{label}}
-</button>
+<teal-button
+  type="button"
+  size="medium"
+  [text]="label"
+  iconBefore="cloud_upload"
+  buttonClass="primary"
+  (buttonClickHandler)="fileInput.click()">
+</teal-button>
 <input
   type="file"
   #fileInput

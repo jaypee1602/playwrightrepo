@@ -5,8 +5,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { UsersSelectModule } from '@app/components/users-select/users-select.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { generateMockUser, User } from '@app/core/models';
-import { By } from '@angular/platform-browser';
 import { TranslateModule } from '@ngx-translate/core';
+import { TealUIModule } from '@teal-ui';
 import { UpsertUserComponent } from './upsert-user.component';
 
 describe('UpsertUserComponent', () => {
@@ -21,6 +21,7 @@ describe('UpsertUserComponent', () => {
         metaReducers: fromStore.metaReducers,
       }),
       UsersSelectModule,
+      TealUIModule,
     ],
   });
 
@@ -52,21 +53,6 @@ describe('UpsertUserComponent', () => {
 
     spectator.setInput('user', user);
 
-    expect(component.formGroup.get('firstName').value).toBeNull();
-  });
-
-  it('should emit upsertUser event and reset form on click button', () => {
-    const { component } = spectator;
-    const { fixture } = spectator;
-
-    spectator.typeInElement('name', spectator.query('.mat-input-element'));
-
-    spyOn(component.upsertUser, 'emit');
-
-    const btnElement = fixture.debugElement.query(By.css('.update-btn'));
-    btnElement.triggerEventHandler('click', null);
-
-    expect(component.upsertUser.emit).toHaveBeenCalledTimes(1);
     expect(component.formGroup.get('firstName').value).toBeNull();
   });
 });

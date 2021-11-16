@@ -3,6 +3,7 @@ import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CardViewModule } from '@app/components/card-view/card-view.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { TealUIModule } from '@teal-ui';
 import { LiquidityComponent } from './liquidity.component';
 
 describe('LiquidityComponent', () => {
@@ -13,7 +14,7 @@ describe('LiquidityComponent', () => {
     waitForAsync(() => {
       TestBed.configureTestingModule({
         declarations: [LiquidityComponent],
-        imports: [SharedTestModule.forRoot(), TranslateModule.forRoot(), CardViewModule],
+        imports: [SharedTestModule.forRoot(), TranslateModule.forRoot(), CardViewModule, TealUIModule],
       }).compileComponents();
     }),
   );

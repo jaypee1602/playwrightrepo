@@ -6,6 +6,19 @@
   <ng-container *ngIf="linkObj?.helpText">{{linkObj?.helpText}}</ng-container>
 </h1>
 <div mat-dialog-actions>
-  <button *ngIf="!isInfoMode" mat-raised-button mat-dialog-close>{{cancelButtonLabel}}</button>
-  <button mat-raised-button [color]="isInfoMode ? 'primary' : 'warn'" [mat-dialog-close]="true">{{confirmButtonLabel}}</button>
+  <teal-button
+    *ngIf="!isInfoMode"
+    type="button"
+    size="medium"
+    buttonClass="negative"
+    [text]="cancelButtonLabel"
+    (buttonClickHandler)="dialogRef.close()">
+  </teal-button>
+  <teal-button
+    type="button"
+    size="medium"
+    [buttonClass]="isInfoMode ? 'primary' : 'secondary'"
+    [text]="confirmButtonLabel"
+    (buttonClickHandler)="dialogRef.close(true)">
+  </teal-button>
 </div>

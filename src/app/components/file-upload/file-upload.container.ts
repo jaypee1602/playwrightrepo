@@ -19,6 +19,8 @@ export class FileUploadContainer {
 
   @Input() hasDropzone = false;
 
+  @Input() isButtonView = false;
+
   @Input() disabled: boolean;
 
   constructor(private dialogService: MatDialog, private store: Store<State>) {}
