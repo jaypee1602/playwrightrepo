@@ -403,11 +403,10 @@ export class PaymentSchedulerFormComponent implements OnInit {
     this.scheduledModeToggled.emit(!this.scheduled);
   }
 
-  handleScheduledPaymentDelete(scheduledPayment: PaymentSchedule): void {
-    this.paymentScheduled.emit(
-      this.scheduledPayments
-        .filter((payment) => payment.id !== scheduledPayment.id)
-        .map(this.scheduleItemSanitizer),
-    );
+  handleScheduledPaymentDelete(scheduledPayments: PaymentSchedule[]): void {
+    const payments = this.scheduledPayments
+      .filter((payment) => !scheduledPayments?.some((deletePayment) => deletePayment?.id === payment?.id))
+      .map(this.scheduleItemSanitizer);
+    this.paymentScheduled.emit(payments);
   }
 }
