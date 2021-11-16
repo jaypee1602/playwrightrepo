@@ -24,7 +24,11 @@
       "dom"
     ],
     "paths": {
-      "@app/*": ["src/app/*"]
+      "@app/*": ["src/app/*"],
+      "@teal-ui": [
+        // "dist/teal-ui",
+        "projects/teal-ui/src/public-api"
+      ]
     }
   }
 }

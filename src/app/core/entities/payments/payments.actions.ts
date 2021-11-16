@@ -16,7 +16,7 @@ export const PaymentsLoadFail = createAction(
 
 export const UpdatePayment = createAction(
   '[Payments API] Update Payment',
-  props<{ id: number; aliasName: string; refObjectId: number }>(),
+  props<{ id: number; aliasName: string; refObjectId: number; overdraft: number }>(),
 );
 
 export const UpdatePaymentSuccess = createAction(

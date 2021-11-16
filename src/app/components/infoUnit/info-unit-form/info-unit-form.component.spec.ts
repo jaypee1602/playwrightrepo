@@ -12,6 +12,7 @@ import { PaymentSchedulerFormModule } from '@app/components/forms/payment-schedu
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { DetailsRegistrationDatesModule } from '@app/components/forms/details-registration-dates/details-registration-dates.module';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TealUIModule } from '@teal-ui';
 import { ScheduleGridModule } from '../../forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
 import { InfoUnitFormComponent } from './info-unit-form.component';
 
@@ -33,6 +34,7 @@ describe('InfoUnitFormComponent', () => {
       PartnersSelectModule,
       DetailsRegistrationDatesModule,
       ScheduleGridModule,
+      TealUIModule,
     ],
     providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
   });

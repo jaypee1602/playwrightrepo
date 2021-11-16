@@ -59,6 +59,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               mat-sort-header=""
             >
               <div
+                aria-describedby="cdk-describedby-message-0"
+                cdk-describedby-host=""
                 class="mat-sort-header-container mat-focus-indicator"
                 role="button"
                 tabindex="0"
@@ -245,6 +247,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
           style="top: 0px; z-index: 100;"
         >
           <div
+            aria-describedby="cdk-describedby-message-0"
+            cdk-describedby-host=""
             class="mat-sort-header-container mat-focus-indicator"
             role="button"
             tabindex="0"
@@ -301,6 +305,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               mat-sort-header=""
             >
               <div
+                aria-describedby="cdk-describedby-message-0"
+                cdk-describedby-host=""
                 class="mat-sort-header-container mat-focus-indicator"
                 role="button"
                 tabindex="0"
@@ -520,6 +526,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               mat-sort-header=""
             >
               <div
+                aria-describedby="cdk-describedby-message-0"
+                cdk-describedby-host=""
                 class="mat-sort-header-container mat-focus-indicator"
                 role="button"
                 tabindex="0"
@@ -719,6 +727,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               mat-sort-header=""
             >
               <div
+                aria-describedby="cdk-describedby-message-0"
+                cdk-describedby-host=""
                 class="mat-sort-header-container mat-focus-indicator"
                 role="button"
                 tabindex="0"
@@ -916,6 +926,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               mat-sort-header=""
             >
               <div
+                aria-describedby="cdk-describedby-message-0"
+                cdk-describedby-host=""
                 class="mat-sort-header-container mat-focus-indicator"
                 role="button"
                 tabindex="0"

@@ -11,6 +11,7 @@ import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-obj
 import { CategoriesTreeModule } from '@app/components/categories-tree/categories-tree.component.module';
 import { AddWidgetsDialogComponent } from '@app/features/dashboard/add-widgets-dialog/add-widgets-dialog.component';
 import { SharedModule } from '@app/shared/shared.module';
+import { TealUIModule } from '@teal-ui';
 import { DashboardComponent } from './dashboard.component';
 import { OrganigramComponent } from './organigram/organigram.component';
 import { OpenPositionsComponent } from './open-positions/open-positions.component';
@@ -52,6 +53,7 @@ import { PartnersWidgetComponent } from './partners-widget/partners-widget.compo
     CardViewModule,
     RefObjectSelectModule,
     CategoriesTreeModule,
+    TealUIModule,
   ],
   entryComponents: [AddWidgetsDialogComponent],
 })

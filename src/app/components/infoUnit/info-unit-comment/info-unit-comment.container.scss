@@ -1,3 +1,5 @@
+@import '../../../scss/variables.scss';
+
 :host {
   position: relative;
 }
@@ -11,10 +13,10 @@
   width: 19px;
   height: 19px;
   color: #fff;
-  font-weight: bold;
+  font-family: "EuclidSquareBoldWebS", sans-serif;
   text-align: center;
   line-height: 16px;
-  background: #005092;
+  background: $primary-color;
   border-radius: 50%;
   border: 2px solid #fafafa;
   margin-bottom: -8px;

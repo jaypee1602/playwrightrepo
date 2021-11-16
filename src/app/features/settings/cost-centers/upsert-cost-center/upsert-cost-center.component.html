@@ -40,24 +40,31 @@
 </div>
 
 <div class="form-buttons">
-  <button *ngIf="!formGroup.controls.id.value"
-          mat-raised-button
-          class="add-partner"
-          color="primary"
-          (click)="onUpsertCostCenter()"
-          [disabled]="!formGroup.valid || isNameExist">
-    <span translate>actions.create</span>
-  </button>
+  <teal-button
+    *ngIf="!formGroup.controls.id.value"
+    class="add-partner"
+    type="button"
+    size="medium"
+    buttonClass="primary"
+    [text]="'actions.create' | translate "
+    [disabled]="!formGroup.valid || isNameExist"
+    (buttonClickHandler)="onUpsertCostCenter()">
+  </teal-button>
   <ng-container *ngIf="formGroup.controls.id.value">
-    <button mat-raised-button
-            color="primary"
-            (click)="onUpsertCostCenter()"
-            [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist">
-      <span translate>actions.save</span>
-    </button>
-    <button mat-raised-button
-            (click)="onResetForm()">
-      <span translate>actions.cancel</span>
-    </button>
+    <teal-button
+      type="button"
+      size="medium"
+      buttonClass="primary"
+      [text]="'actions.save' | translate "
+      [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist"
+      (buttonClickHandler)="onUpsertCostCenter()">
+    </teal-button>
+    <teal-button
+      type="button"
+      size="medium"
+      buttonClass="negative"
+      [text]="'actions.cancel' | translate "
+      (buttonClickHandler)="onResetForm()">
+    </teal-button>
   </ng-container>
 </div>

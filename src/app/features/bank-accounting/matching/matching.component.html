@@ -51,13 +51,14 @@
   </div>
 </div>
 <div class="bottom-button text-center">
-  <button
-    mat-raised-button
-    (click)="createMatching()"
-    color="primary"
-    [disabled]="!(infoUnitIds.length && transactionIds.length)">
-    <span translate>views.matching.createMatching</span>
-  </button>
+  <teal-button
+    type="button"
+    size="medium"
+    buttonClass="primary"
+    [text]="'views.matching.createMatching' | translate "
+    [disabled]="!(infoUnitIds.length && transactionIds.length)"
+    (buttonClickHandler)="createMatching()">
+  </teal-button>
 </div>
 
 <div class="row row-mb">

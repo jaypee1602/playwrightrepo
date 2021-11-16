@@ -9,6 +9,7 @@ import { DetailsRegistrationDatesModule } from '@app/components/forms/details-re
 import { PartnersSelectModule } from '@app/components/partners-select/partners-select.module';
 import { PartnerFieldsModule } from '@app/components/forms/partner-fields/partner-fields.module';
 import { SharedModule } from '@app/shared/shared.module';
+import { TealUIModule } from '@teal-ui';
 import { ScheduleGridModule } from '../../forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
 import { InfoUnitFormComponent } from './info-unit-form.component';
 
@@ -26,6 +27,7 @@ import { InfoUnitFormComponent } from './info-unit-form.component';
     PaymentSchedulerFormModule,
     DetailsRegistrationDatesModule,
     ScheduleGridModule,
+    TealUIModule,
   ],
   exports: [InfoUnitFormComponent],
 })

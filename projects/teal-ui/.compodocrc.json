@@ -1,0 +1,7 @@
+{
+  "$schema": "../../node_modules/@compodoc/compodoc/src/config/schema.json",
+  "name": "DO24 Teal-UI",
+  "tsconfig": "projects/teal-ui/tsconfig.lib.json",
+  "output": "docs/teal-ui/compodoc",
+  "hideGenerator": true
+}

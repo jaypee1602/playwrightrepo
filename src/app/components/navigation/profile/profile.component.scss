@@ -1,0 +1,45 @@
+@import '../../../scss/variables.scss';
+
+:host {
+  display: flex;
+  margin-left: 12px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  color: $primary-color;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 0.2px;
+  line-height: 34px;
+  display: inline-block;
+  &.avatar-md {
+    width: 42px;
+    height: 42px;
+    line-height: 42px;
+    font-size: 16px;
+  }
+  &.bordered {
+    border: 1px solid $primary-color;
+    background: transparent;
+  }
+}
+
+.user-info {
+  color: $primary-color;
+  padding-left: 15px;
+  font-size: 16px;
+  line-height: 1.5;
+  & > span {
+    display: block;
+  }
+}
+
+.logout-link .mat-icon {
+  font-size: 20px;
+  margin-right: 4px;
+}

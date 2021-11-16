@@ -1,13 +1,15 @@
 <ng-container *ngIf="tasks.length">
-  <button mat-icon-button [ngClass]="{'opened': isOpened}" color="primary" (click)="isOpened = !isOpened">
+  <button mat-icon-button [ngClass]="{'opened': isOpened}" (click)="isOpened = !isOpened">
     <mat-icon fontSet="fas" fontIcon="fa-bell"></mat-icon>
   </button>
 
   <div *ngIf="isOpened" class="tasks-container">
     <mat-nav-list *ngFor="let task of tasks">
       <a mat-list-item routerLink="{{task.url}}" (click)="isOpened = !isOpened">
-        <span mat-line class="task-title">{{task.title}}</span>
-        <span mat-line>{{task.text}}</span>
+        <span class="task-content">
+          <span mat-line class="task-title">{{task.title}}</span>
+          <span mat-line>{{task.text}}</span>
+        </span>
       </a>
     </mat-nav-list>
   </div>
