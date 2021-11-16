@@ -44,7 +44,7 @@
     "@angular/platform-browser": "~12.2.10",
     "@angular/platform-browser-dynamic": "~12.2.10",
     "@angular/router": "~12.2.10",
-    "@ngneat/until-destroy": "^8.1.1",
+    "@ngneat/until-destroy": "^8.1.4",
     "@ngrx/core": "^1.2.0",
     "@ngrx/effects": "^12.4.0",
     "@ngrx/entity": "^12.4.0",
