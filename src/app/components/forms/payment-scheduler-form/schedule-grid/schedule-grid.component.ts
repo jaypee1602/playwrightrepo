@@ -75,6 +75,8 @@ export class ScheduleGridComponent {
 
   @Input() selectedRefObjectId: number;
 
+  @Input() selectedCategoryName: string;
+
   @Input()
   costCenters1: CostCenter[];
 
