@@ -5,6 +5,7 @@ exports[`UploadDialogComponent should match snapshot without params 1`] = `
   SUPPORTED_TYPES={[Function Array]}
   dialogService={[Function MatDialog]}
   hasDropzone="false"
+  isButtonView="false"
   store={[Function Store]}
 >
   <do-button
@@ -13,7 +14,7 @@ exports[`UploadDialogComponent should match snapshot without params 1`] = `
     <button
       aria-describedby="cdk-describedby-message-1"
       cdk-describedby-host=""
-      class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary"
+      class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base"
       mat-icon-button=""
     >
       <span

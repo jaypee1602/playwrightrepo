@@ -12,6 +12,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HttpClientModule } from '@angular/common/http';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { TealUIModule } from '@teal-ui';
 import { PayInfoUnitComponent } from './pay-info-unit.component';
 
 describe('PayInfoUnitComponent', () => {
@@ -35,6 +36,7 @@ describe('PayInfoUnitComponent', () => {
           PaymentsModule,
           TranslateModule.forRoot(),
           RefObjectSelectModule,
+          TealUIModule,
         ],
         providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
       }).compileComponents();

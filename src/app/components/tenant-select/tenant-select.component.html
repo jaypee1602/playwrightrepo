@@ -1,6 +1,20 @@
-<mat-form-field class="full-width-field" floatLabel="never">
-  <mat-label>Projekte</mat-label>
+<mat-form-field class="full-width-field" floatLabel="never" *ngIf="!isMenuView">
+  <mat-label translate>labels.workspace</mat-label>
   <mat-select (selectionChange)="onSelectTenant($event.value)" [(value)]="selectedTenant">
     <mat-option *ngFor="let tenant of tenants" [value]="tenant">{{tenant}}</mat-option>
   </mat-select>
 </mat-form-field>
+
+<div *ngIf="isMenuView" class="tenant-dropdown">
+  <span class="selected-tenant" [matMenuTriggerFor]="settings">
+    {{selectedTenant}}
+    <mat-icon>keyboard_arrow_down</mat-icon>
+  </span>
+  <mat-menu #settings="matMenu" class="styled-mat-menu">
+    <ng-container *ngFor="let tenant of tenants">
+      <a mat-menu-item (click)="onSelectTenant(tenant)" [ngClass]="{ 'active': selectedTenant === tenant }">
+        {{tenant}}
+      </a>
+    </ng-container>
+  </mat-menu>
+</div>

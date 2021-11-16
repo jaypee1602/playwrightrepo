@@ -1,125 +1,57 @@
-:host {
-  .tenant-select-sm {
-    margin-right: 25px;
-    ::ng-deep {
-      .mat-select-value {
-        max-width: 100%;
-      }
-      .mat-form-field-infix,
-      .full-width-field {
-        width: auto;
-      }
-    }
-  }
+.mat-toolbar {
+  height: 60px;
+  box-shadow: 0 1px 2px #AEB9D5;
+  position: fixed;
+  top: 0;
+  z-index: 5;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
 }
 
 .header {
-  padding: 0 15px;
-  display: flex;
-  align-items: center;
+  height: 60px;
 }
 
-.sidenav-container {
+.wrap-container {
   height: 100%;
 }
 
-.sidenav {
-  width: 200px;
-}
-
-.sidenav .mat-toolbar {
-  background: inherit;
-}
-
-.mat-toolbar.mat-primary {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-}
-
-.active-link {
-  background-color: #e9ecef;
-}
-
 .logo {
-  min-width: 130px;
-  padding: 0 10px;
+  padding: 0 9px;
+  margin-right: 39px;
   line-height: 1;
-
+  position: relative;
+  top: 3px;
   img {
-    max-width: 110px;
-    width: 100%;
+    min-width: 183px;
   }
 }
 
 .main-container {
-  height: calc(100% - 100px); // 100px - sidebar height
   padding: 0 20px;
   z-index: 1;
   position: relative;
 }
 
-.mat-list-base {
-  padding-top: 0;
-}
-
-.mat-toolbar-single-row {
-  padding: 0 15px;
-}
-
-.mat-toolbar-single-row,
-.header,
-.mat-nav-list .mat-list-item {
-  height: 50px;
-}
-
-.header-btn {
-  margin-right: 25px;
-
-  &:last-child {
-    margin-right: 0;
-  }
-}
-
 .menu {
   display: flex;
   flex: 1;
-  justify-content: center;
 
   .mat-button {
-    margin: 0 4px;
-    font-size: 13px;
-
-    &:last-of-type {
-      margin-right: 0;
+    margin: 0 12px;
+    padding: 0;
+    font-size: 16px;
+    min-width: 0;
+    letter-spacing: 0.3px;
+    border-top: 2px solid transparent;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    line-height: 30px;
+    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    &.active {
+      background: transparent;
+      border-bottom-color: white;
     }
   }
-
-  .mat-icon {
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
-  }
-
-  .fas {
-    font-size: 19px;
-    width: 19px;
-    height: 19px;
-    margin: -2px 9px 0 0;
-  }
-
-  .fa-file-contract {
-    font-size: 20px;
-  }
-
-  .fa-wallet {
-    font-size: 18px;
-  }
-}
-
-.header-btns-middle {
-  flex: 1;
-  padding: 0 55px;
 }
 
 a.mat-button:hover {
@@ -127,24 +59,41 @@ a.mat-button:hover {
   color: #fff;
 }
 
-a.active {
-  background: #1b649e;
+.nav-right {
+  align-items: center;
+  display: flex;
+  ::ng-deep .mat-icon-button {
+    margin: 0 4px;
+    line-height: 1;
+  }
 }
 
-// Media queries
-// Large devices (desktops, less than 1600px)
-@media (max-width: 1599.98px) {
-  .mat-toolbar-single-row {
-    overflow-y: auto;
+.file-upload {
+  margin-right: 12px;
+}
+
+// Large devices (desktops, less than 1400px)
+@media (max-width: 1399.98px) {
+  .logo {
+   margin-right: 20px;
+     svg {
+       width: 160px;
+     }
+  }
+  .menu .mat-button {
+    margin: 0 10px;
+    font-size: 15px;
+  }
+  .nav-right {
+    ::ng-deep .mat-icon-button {
+      margin: 0;
+    }
   }
 }
 
 // Medium devices (desktops, less than 1200px)
 @media (max-width: 1199.98px) {
-  .menu {
-    .mat-button {
-      padding: 0 5px;
-      font-size: 12px;
-    }
+  .menu .mat-button {
+    font-size: 14px;
   }
 }

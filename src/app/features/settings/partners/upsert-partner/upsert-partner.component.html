@@ -19,23 +19,30 @@
 </do-partner-fields-container>
 
 <div class="form-buttons">
-  <button *ngIf="!partnerFieldsContainer.value?.id"
-          mat-raised-button
-          class="add-partner"
-          color="primary"
-          (click)="onUpsertPartner()"
-          [disabled]="!partnerFieldsContainer.isValid || isNameExist">
-    <span translate>actions.create</span>
-  </button>
+  <teal-button
+    *ngIf="!partnerFieldsContainer.value?.id"
+    type="button"
+    size="medium"
+    buttonClass="primary"
+    [text]="'actions.create' | translate "
+    [disabled]="!partnerFieldsContainer.isValid || isNameExist"
+    (buttonClickHandler)="onUpsertPartner(group?.bankConnectionId)">
+  </teal-button>
   <ng-container *ngIf="partnerFieldsContainer.value?.id">
-    <button mat-raised-button
-            color="primary"
-            (click)="onUpsertPartner()"
-            [disabled]="!partnerFieldsContainer.isChanged || !partnerFieldsContainer.isValid || isNameExist">
-      <span translate>actions.save</span>
-    </button>
-    <button mat-raised-button (click)="reset()">
-      <span translate>actions.cancel</span>
-    </button>
+    <teal-button
+      type="button"
+      size="medium"
+      buttonClass="primary"
+      [text]="'actions.save' | translate "
+      [disabled]="!partnerFieldsContainer.isChanged || !partnerFieldsContainer.isValid || isNameExist"
+      (buttonClickHandler)="onUpsertPartner()">
+    </teal-button>
+    <teal-button
+      type="button"
+      size="medium"
+      buttonClass="negative"
+      [text]="'actions.cancel' | translate "
+      (buttonClickHandler)="reset()">
+    </teal-button>
   </ng-container>
 </div>

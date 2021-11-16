@@ -6,6 +6,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatRadioModule } from '@angular/material/radio';
+import { TealUIModule } from '@teal-ui';
 import { UpsertPartnerComponent } from './upsert-partner.component';
 
 describe('UpsertPartnerComponent', () => {
@@ -22,6 +23,7 @@ describe('UpsertPartnerComponent', () => {
         metaReducers: fromStore.metaReducers,
       }),
       PartnerFieldsModule,
+      TealUIModule,
     ],
   });
 

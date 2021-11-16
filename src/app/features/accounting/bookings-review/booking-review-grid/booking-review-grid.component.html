@@ -209,10 +209,13 @@
   </div>
 
   <div class="table-btns">
-    <button
+    <teal-button
+      type="button"
+      size="medium"
+      buttonClass="primary"
+      [text]="'labels.reviewPerMonth' | translate"
       [disabled]="!checkReviewed()"
-      mat-raised-button (click)="onReview()" color="primary">
-      <span translate>labels.reviewPerMonth</span>
-    </button>
+      (buttonClickHandler)="onReview()">
+    </teal-button>
   </div>
 </div>

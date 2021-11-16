@@ -41,20 +41,26 @@
         </div>
 
         <div *ngIf="!isMultipleForm" class="buttons-holder">
-          <button
+          <teal-button
             #preRegistrationProceedBtn
             *ngIf="_infoUnit.status < status.PRE_ASCERTAINED"
+            type="button"
+            size="medium"
+            buttonClass="primary"
+            [text]="'actions.create' | translate"
             [disabled]="!preRegistrationForm.isValid || isUpdating"
-            mat-raised-button (click)="proceed()" color="primary">
-              <span translate>actions.continue</span>
-          </button>
-
-          <button
+            (buttonClickHandler)="proceed()">
+          </teal-button>
+          <teal-button
+            #preRegistrationProceedBtn
             *ngIf="_infoUnit.status >= status.PRE_ASCERTAINED && preRegistrationForm.isChanged && preRegistrationForm.isValid"
+            type="button"
+            size="medium"
+            buttonClass="primary"
+            [text]="'actions.save' | translate"
             [disabled]="isUpdating"
-            mat-raised-button (click)="proceed()" color="primary">
-              <span translate>actions.save</span>
-          </button>
+            (buttonClickHandler)="proceed()">
+          </teal-button>
         </div>
 
       </div>
@@ -135,26 +141,28 @@
           </div>
         </div>
         <div *ngIf="!isMultipleForm" class="buttons-holder">
-          <button
+          <teal-button
             *ngIf="_infoUnit.status < status.PRE_ASCERTAINED_HAS_PARTNER"
+            type="button"
+            size="medium"
+            buttonClass="primary"
+            [text]="'actions.continue' | translate"
             [disabled]="!partnerFieldsContainer.isValid || isUpdating"
-            mat-raised-button (click)="proceed()" color="primary">
-              <span translate>actions.continue</span>
-          </button>
+            (buttonClickHandler)="proceed()">
+          </teal-button>
 
-          <button
+          <teal-button
             *ngIf="
-              _infoUnit.status >= status.PRE_ASCERTAINED_HAS_PARTNER
-              && (partnerFieldsContainer.isChanged || selectedPartnerId !== _infoUnit.partnerId)
-              && partnerFieldsContainer.isValid
-            "
+            _infoUnit.status >= status.PRE_ASCERTAINED_HAS_PARTNER
+            && (partnerFieldsContainer.isChanged || selectedPartnerId !== _infoUnit.partnerId)
+            && partnerFieldsContainer.isValid"
+            type="button"
+            size="medium"
+            buttonClass="primary"
+            [text]="'actions.save' | translate"
             [disabled]="isUpdating"
-            mat-raised-button
-            (click)="proceed()"
-            color="primary"
-          >
-              <span translate>actions.save</span>
-          </button>
+            (buttonClickHandler)="proceed()">
+          </teal-button>
         </div>
       </div>
     </mat-expansion-panel-header>
@@ -268,12 +276,14 @@
           </div>
         </div>
         <div class="buttons-holder">
-          <button
+
+          <teal-button
             #detailsRegistrationProceedBtn
             *ngIf="_infoUnit.status < status.ASCERTAINED"
-            mat-raised-button
-            (click)="proceed()"
-            color="primary"
+            type="button"
+            size="medium"
+            buttonClass="primary"
+            [text]="'actions.continue' | translate"
             [disabled]="
               isDetailsPanelDisabled
               || !formGroup200.valid
@@ -281,20 +291,21 @@
               || !form200IsChanged
               || isUpdating
             "
-          >
-              <span translate>actions.continue</span>
-          </button>
+            (buttonClickHandler)="proceed()">
+          </teal-button>
 
-          <button
+          <teal-button
+            #detailsRegistrationProceedBtn
             *ngIf="_infoUnit.status >= status.ASCERTAINED
               && ((detailsRegistrationDates?.isChanged && !!detailsRegistrationDates?.isValid)
               || (form200IsChanged && formGroup200.valid))"
+            type="button"
+            size="medium"
+            buttonClass="primary"
+            [text]="'actions.save' | translate"
             [disabled]="isUpdating"
-            mat-raised-button
-            (click)="proceed()"
-            color="primary">
-              <span translate>actions.save</span>
-          </button>
+            (buttonClickHandler)="proceed()">
+          </teal-button>
         </div>
       </div>
     </mat-expansion-panel-header>
@@ -369,24 +380,33 @@
           </strong> | {{statusChange400?.created | localizedDate:'dd.MM.yyyy HH:mm'}}
         </ng-container>
       </div>
-      <button mat-raised-button
+      <teal-button
         *ngIf="!isInScheduledPaymentMode"
-        color="primary"
-        (click)="isInScheduledPaymentMode = true">
-        <mat-label translate>views.scheduledPayments.addSchedule</mat-label>
-      </button>
-      <button mat-raised-button
-              *ngIf="_infoUnit.status < status.ASCERTAINMENT_VALIDATED"
-              (click)="proceed(status.ASCERTAINMENT_VALIDATED)"
-              color="primary" [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
-        <span translate>infoUnit.registrationChecked</span>
-      </button>
-      <button mat-raised-button
-              *ngIf="_infoUnit.status < status.SERVICE_VALIDATED"
-              (click)="proceed(status.SERVICE_VALIDATED)"
-              color="primary" [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
-        <span translate>infoUnit.performanceConfirmation</span>
-      </button>
+        type="button"
+        size="medium"
+        buttonClass="primary"
+        [text]="'views.scheduledPayments.addSchedule' | translate"
+        (buttonClickHandler)="isInScheduledPaymentMode = true">
+      </teal-button>
+
+      <teal-button
+        *ngIf="_infoUnit.status < status.ASCERTAINMENT_VALIDATED"
+        type="button"
+        size="medium"
+        buttonClass="primary"
+        [text]="'infoUnit.registrationChecked' | translate"
+        (buttonClickHandler)="proceed(status.ASCERTAINMENT_VALIDATED)"
+        [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
+      </teal-button>
+      <teal-button
+        *ngIf="_infoUnit.status < status.SERVICE_VALIDATED"
+        type="button"
+        size="medium"
+        buttonClass="primary"
+        [text]="'infoUnit.performanceConfirmation' | translate"
+        (buttonClickHandler)="proceed(status.SERVICE_VALIDATED)"
+        [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
+      </teal-button>
     </div>
   </mat-expansion-panel>
 
@@ -407,22 +427,26 @@
             <div *ngIf="isPaid"><span translate>infoUnit.paymentAccount</span>: {{paymentAccountObj | paymentAccountName | async}}</div>
           </ng-container>
           </div>
-        <button
-          *ngIf="hasApprovePaymentsRights && !isImportantDocument"
-          mat-raised-button
-          color="primary"
-          (click)="shareInfoUnit()"
-          [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
-          <span translate>actions.share</span>
-        </button>
-        <button
-          *ngIf="isImportantDocument"
-          mat-raised-button
-          color="primary"
-          (click)="hideInfoUnit()"
-          [disabled]="_infoUnit.status < status.PRE_ASCERTAINED || isUpdating">
-          <span translate>actions.save</span>
-        </button>
+
+          <teal-button
+            *ngIf="hasApprovePaymentsRights && !isImportantDocument"
+            type="button"
+            size="medium"
+            buttonClass="primary"
+            [text]="'actions.share' | translate"
+            (buttonClickHandler)="shareInfoUnit()"
+            [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
+          </teal-button>
+
+          <teal-button
+            *ngIf="isImportantDocument"
+            type="button"
+            size="medium"
+            buttonClass="primary"
+            [text]="'actions.save' | translate"
+            (buttonClickHandler)="hideInfoUnit()"
+            [disabled]="_infoUnit.status < status.PRE_ASCERTAINED || isUpdating">
+        </teal-button>
       </mat-panel-title>
     </mat-expansion-panel-header>
   </mat-expansion-panel>

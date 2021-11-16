@@ -10,6 +10,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { BankSearchSelectModule } from '@app/components/bank-search/bank-search-select.module';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { TranslateModule } from '@ngx-translate/core';
+import { NumberInputModule } from '@app/components/number-input/number-input.module';
+import { TealUIModule } from '@teal-ui';
 import { PaymentsComponent } from './payments.component';
 
 describe('PaymentComponent', () => {
@@ -30,6 +32,8 @@ describe('PaymentComponent', () => {
           RouterModule.forRoot([]),
           TranslateModule.forRoot(),
           MatSnackBarModule,
+          NumberInputModule,
+          TealUIModule,
         ],
       }).compileComponents();
     }),

@@ -62,13 +62,14 @@
   </div>
   <div class="bottom-button text-center"
     *ngIf="!(isLoadingInfoUnits$ | async) && !(isLoadingPayments$ | async)">
-    <button
+    <teal-button
       *ngIf="paymentAccounts.length"
-      mat-raised-button
-      (click)="pay()"
-      color="primary"
-      [disabled]="!(selectedPayment?.balance && totalAmount && selectedPayment?.balance >= totalAmount)">
-        <span translate>views.payInfoUnit.numbers</span>
-    </button>
+      type="button"
+      size="medium"
+      buttonClass="primary"
+      [text]="'views.payInfoUnit.numbers' | translate "
+      [disabled]="!(selectedPayment?.balance && totalAmount && selectedPayment?.balance >= totalAmount)"
+      (buttonClickHandler)="pay()">
+    </teal-button>
   </div>
 </div>

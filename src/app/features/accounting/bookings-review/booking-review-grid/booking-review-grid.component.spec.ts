@@ -6,6 +6,7 @@ import { PositionsGridModule } from '@app/components/positions-grid/positions-gr
 import * as fromStore from '@app/core/store';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { TealUIModule } from '@teal-ui';
 import { BookingReviewGridComponent } from './booking-review-grid.component';
 
 describe('BookingReviewGridComponent', () => {
@@ -24,6 +25,7 @@ describe('BookingReviewGridComponent', () => {
             metaReducers: fromStore.metaReducers,
           }),
           TranslateModule.forRoot(),
+          TealUIModule,
         ],
       }).compileComponents();
     }),

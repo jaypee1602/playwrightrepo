@@ -3,21 +3,27 @@
     <div class="column-body has-table">
       <div class="column-head flex-h-center">
         <h4 translate>views.payment.paymentAccountsList</h4>
-        <button mat-raised-button
-                color="primary"
-                class="button-ml"
-                *ngIf="payments.length"
-                (click)="saveBankAccounts()"
-                [disabled]="(isLoading$ | async) || !paymentsForSave?.length">
-          <span translate>actions.save</span>
-        </button>
-        <button mat-raised-button
-                color="primary"
-                class="button-ml"
-                (click)="openDialog()"
-                [disabled]="isLoadingBankData">
-          <span translate>views.payment.importBank</span>
-        </button>
+
+        <teal-button
+          *ngIf="payments.length"
+          class="button-ml"
+          type="button"
+          size="medium"
+          buttonClass="primary"
+          [text]="'actions.save' | translate "
+          [disabled]="(isLoading$ | async) || !paymentsForSave?.length"
+          (buttonClickHandler)="saveBankAccounts()">
+        </teal-button>
+
+          <teal-button
+            class="button-ml"
+            type="button"
+            size="medium"
+            buttonClass="primary"
+            [text]="'views.payment.importBank' | translate "
+            [disabled]="isLoadingBankData"
+            (buttonClickHandler)="openDialog()">
+          </teal-button>
       </div>
       <div class="column-body has-table">
         <div *ngFor="let group of groupedBookingAccounts">
@@ -31,12 +37,15 @@
               (paymentChange)="onPaymentChange($event)">
             </do-payment-grid>
             <div class="table-btns">
-              <button
+              <teal-button
                 *ngIf="isUserRefObjectAdmin$ | async"
+                type="button"
+                size="medium"
+                buttonClass="primary"
+                [text]="'actions.refresh' | translate "
                 [disabled]="(isLoading$ | async) || (isLoadingRefreshConnection$ | async)"
-                mat-raised-button (click)="refreshBankConnection(group?.bankConnectionId)" color="primary">
-                <span translate>actions.refresh</span>
-              </button>
+                (buttonClickHandler)="refreshBankConnection(group?.bankConnectionId)">
+              </teal-button>
             </div>
           </ng-container>
         </div>
