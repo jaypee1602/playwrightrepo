@@ -9,7 +9,7 @@ import {
 } from '@app/core/models';
 import { Observable } from 'rxjs';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { TAX_VALUE_MAP } from '@app/constants';
+import { TAX_ACCOUNT_GROUP_ID_TO_UNDERSCORED_ID } from '@app/constants';
 
 @Component({
   selector: 'do-transaction-assign-dialog',
@@ -62,7 +62,7 @@ export class TransactionAssignDialogComponent {
 
   onSave(): void {
     const { value } = this.formGroup;
-    const taxType = TAX_VALUE_MAP[value.taxType];
+    const taxType = TAX_ACCOUNT_GROUP_ID_TO_UNDERSCORED_ID[value.taxType];
     this.createAssigning.emit({
       ...value,
       transactionId: this.transaction?.id,

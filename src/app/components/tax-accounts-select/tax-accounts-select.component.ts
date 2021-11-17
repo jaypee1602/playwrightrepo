@@ -62,6 +62,6 @@ export class TaxAccountsSelectComponent extends CustomFormControlBaseClass {
   }
 
   private getTaxAccountsByType(taxTypeGroup: TaxAccountGroupType): void {
-    this.taxAccounts = this.accountService.getTaxAccountGroupsByType(this._refObjectType, taxTypeGroup);
+    this.taxAccounts = this.accountService.getTaxAccountGroupsByType(taxTypeGroup);
   }
 }
