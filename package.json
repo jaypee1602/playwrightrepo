@@ -49,7 +49,7 @@
     "@ngrx/effects": "^12.4.0",
     "@ngrx/entity": "^12.4.0",
     "@ngrx/store": "^12.4.0",
-    "@ngrx/store-devtools": "^12.4.0",
+    "@ngrx/store-devtools": "^12.5.1",
     "@ngx-translate/core": "^13.0.0",
     "@swimlane/ngx-graph": "^7.2.0",
     "@types/luxon": "^2.0.7",
