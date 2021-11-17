@@ -24,7 +24,7 @@ export class PaymentsGridComponent implements OnInit {
     'accountNumber',
     'subNumber',
     'overdraft',
-    'overdraftLimit',
+    'customOverdraftLimit',
     'balance',
     'refObjectId',
   ];
@@ -145,7 +145,7 @@ export class PaymentsGridComponent implements OnInit {
     return this.fb.group({
       aliasName: [account.aliasName],
       refObjectId: [account.refObjectId],
-      overdraft: [account.overdraft],
+      customOverdraftLimit: [account.customOverdraftLimit],
       id: [account.id],
     });
   }
