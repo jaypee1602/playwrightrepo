@@ -13,6 +13,7 @@ export type RefObjectType = RefObjectDTO & RefPerson & RefEnterprise & RefEstate
 
 export interface RefObject extends RefObjectType {
   bookingAccounts?: Account[];
+  nodeType?: NodeTypeIds;
 }
 
 export interface TotalsDescriptor {
@@ -73,7 +74,7 @@ export function generateMockRefObjects(): RefObject[] {
       uuid: '3af0d725-eab7-446b-bae8-f49952c4ea7d',
       created: '2019-10-28T11:33:41+01',
       updated: '2019-10-28T11:33:41+01',
-      nodeType: 'REF_ROOT',
+      nodeType: NodeTypeIds.RefPerson,
       datevMandatorNumber: null,
       description: null,
       parentIds: [],
@@ -86,7 +87,7 @@ export function generateMockRefObjects(): RefObject[] {
       uuid: '6105cb8c-b746-4340-a1a3-d7d841b26962',
       created: '2019-10-28T11:33:32+01',
       updated: null,
-      nodeType: 'REF_PERSON',
+      nodeType: NodeTypeIds.RefPerson,
       datevMandatorNumber: null,
       description: null,
       firstName: 'B',
@@ -114,7 +115,7 @@ export function generateMockRefObject(): RefObject {
     uuid: '6105cb8c-b746-4340-a1a3-d7d841b26962',
     created: '2019-10-28T11:33:32+01',
     updated: null,
-    nodeType: 'REF_PERSON',
+    nodeType: NodeTypeIds.RefPerson,
     datevMandatorNumber: null,
     description: null,
     firstName: 'B',

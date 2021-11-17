@@ -342,7 +342,7 @@
     </do-details-registration-form>
 
     <h6 *ngIf="isFilledFromOCR">
-      Warning! Entry Values was pre-field by uploaded documents OCR
+      Warning! Entry Values was pre-filed by uploaded documents OCR
     </h6>
 
     <do-payment-scheduler-form
@@ -363,8 +363,9 @@
       [accountingData]="accountingData"
       [preliminaryVatReturnDate]="accountingData?.preliminaryVatReturnDate"
       [documentDate]="accountingData?.documentDate"
-      [scheduledArray]="_infoUnit.scheduledPayments"
-    ></do-payment-scheduler-form>
+      [selectedCategoryName]="selectedCategoryName"
+      [scheduledArray]="_infoUnit.scheduledPayments">
+    </do-payment-scheduler-form>
 
     <div class="proceed-buttons" *ngIf="hasValidateRights">
       <div class="status-changes" *ngIf="_infoUnit.status >= status.ASCERTAINMENT_VALIDATED">

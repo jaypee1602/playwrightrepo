@@ -10,8 +10,9 @@ import {
   JournalEntrySourceType,
   TaxAccountGroup,
   TaxAccountGroupType,
+  TaxAccountType,
 } from '@app/core/models';
-import { DATE_FORMATS, TaxAccountsNumbers } from '@app/constants';
+import { DATE_FORMATS } from '@app/constants';
 import { FormService, RefObjectService, AccountService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -42,8 +43,6 @@ export class DetailsRegistrationFormComponent {
   _defaultCost2: CostCenter;
 
   _accounts: Account[] = [];
-
-  currencyList = [{ id: 1, name: 'EUR' }];
 
   _formGroup: FormGroup;
 
@@ -299,9 +298,9 @@ export class DetailsRegistrationFormComponent {
   }
 
   changeNetto(netto: number, index: number): void {
-    const { value, account } = this.geTaxRate(index);
+    const { value, account } = this.getTaxRate(index);
     let ust;
-    if (account && account.id !== TaxAccountsNumbers.eigene) {
+    if (account && account.id !== TaxAccountType.custom) {
       ust = +(netto * value).toFixed(2);
       this.setValue('ust', ust, index);
     } else {
@@ -312,13 +311,13 @@ export class DetailsRegistrationFormComponent {
   }
 
   changeBetrag(betrag: number, index: number): void {
-    const taxRateValue = this.geTaxRate(index)?.value;
+    const taxRateValue = this.getTaxRate(index)?.value;
     const netto = +(betrag / (1 + taxRateValue)).toFixed(2);
     this.setValue('netto', netto, index);
   }
 
   changeTaxRate(id: string | number, index: number): void {
-    const { value, taxAccountId } = this.geTaxRate(index, id);
+    const { value, taxAccountId } = this.getTaxRate(index, id);
     const netto = this.formPositions.at(index).get('netto').value;
     if (netto) {
       const ust = +(netto * (value || 0)).toFixed(2);
@@ -368,7 +367,7 @@ export class DetailsRegistrationFormComponent {
     });
   }
 
-  private geTaxRate(
+  private getTaxRate(
     index: number,
     id?: string | number,
   ): { value: number; account: TaxAccountGroup; taxAccountId: number } {

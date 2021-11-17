@@ -1,15 +1,21 @@
-import { NodeTypeIds, TaxAccountType, TaxAccountGroup } from '@app/core/models';
+import { NodeTypeIds, TaxAccountType, TaxAccountGroup, TaxAccountConditionKey } from '@app/core/models';
 
-export enum TaxAccountsNumbers {
-  eigene = 1400,
+export enum StandardTaxAccountNumbersForOCR {
+  custom = 1400,
   '19%' = 1406,
   '7%' = 1401,
 }
 
+export const CUSTOM_TAX_ACCOUNT_NUMBERS = [1400, 1403, 1410, 3800, 3803];
+
 export const STANDARD_TAX_ACCOUNT_NUMBERS = [
-  TaxAccountsNumbers.eigene,
-  TaxAccountsNumbers['19%'],
-  TaxAccountsNumbers['7%'],
+  ...CUSTOM_TAX_ACCOUNT_NUMBERS,
+  1401,
+  1406,
+  1411,
+  1416,
+  3801,
+  3806,
 ];
 
 export const TAX_ACCOUNT_NUMBERS = [
@@ -23,106 +29,149 @@ export const TAX_ACCOUNT_NUMBERS = [
   3837,
   3804,
   3802,
-  3835,
   3808,
-  3807,
 ];
 
-export const STANDARD_TAX_ACCOUNT_GROUPS = [
+export const STANDARD_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
   {
-    id: TaxAccountsNumbers.eigene,
+    id: TaxAccountType.custom,
     value: null,
     label: 'eigene',
-    type: TaxAccountType.standard,
   },
   {
-    id: TaxAccountsNumbers['19%'],
+    id: TaxAccountType['19%'],
     value: 0.19,
     label: '19%',
-    type: TaxAccountType.standard,
   },
   {
-    id: TaxAccountsNumbers['7%'],
+    id: TaxAccountType['7%'],
     value: 0.07,
     label: '7%',
-    type: TaxAccountType.standard,
   },
-] as TaxAccountGroup[];
+];
 
-export const REVERSE_CHARGE_TAX_ACCOUNT_GROUPS = [
+export const REVERSE_CHARGE_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
   {
     value: 0.19,
     label: 'RC 19%',
     id: TaxAccountType.RC19,
-    type: TaxAccountType.RC19,
   },
   {
     value: 0.19,
     label: 'IG Erw 19%',
     id: TaxAccountType.IG19,
-    type: TaxAccountType.IG19,
   },
   {
     value: 0.07,
     label: 'IG Erw 7%',
     id: TaxAccountType.IG7,
-    type: TaxAccountType.IG7,
   },
 ];
 
-export const REVERSE_CHARGE_TAX_ACCOUNT_NUMBERS = {
-  [`${NodeTypeIds.RefEnterprise}@${TaxAccountType.RC19}`]: {
-    creditAccountNumber: 1407,
-    debitAccountNumber: 3837,
-  },
-  [`${NodeTypeIds.RefEnterprise}@${TaxAccountType.IG19}`]: {
-    creditAccountNumber: 1404,
-    debitAccountNumber: 3804,
-  },
-  [`${NodeTypeIds.RefEnterprise}@${TaxAccountType.IG7}`]: {
-    creditAccountNumber: 1402,
-    debitAccountNumber: 3802,
-  },
-  [`${NodeTypeIds.RefEstate}@${TaxAccountType.RC19}`]: {
-    creditAccountNumber: 1419,
-    debitAccountNumber: 3835,
-  },
-  [`${NodeTypeIds.RefEstate}@${TaxAccountType.IG19}`]: {
-    creditAccountNumber: 1413,
-    debitAccountNumber: 3808,
-  },
-  [`${NodeTypeIds.RefEstate}@${TaxAccountType.IG7}`]: {
-    creditAccountNumber: 1412,
-    debitAccountNumber: 3807,
-  },
+export const REVERSE_CHARGE_TAX_ACCOUNT_TYPES: string[] = [
+  TaxAccountType.RC19,
+  TaxAccountType.IG19,
+  TaxAccountType.IG7,
+];
+
+const getConditionKey = (
+  isIncomingInvoice: boolean,
+  isQuota: boolean,
+  refObjectType: NodeTypeIds,
+  taxAccountType: TaxAccountType,
+): string => {
+  const conditionKey: TaxAccountConditionKey = { isIncomingInvoice, isQuota, refObjectType, taxAccountType };
+  return JSON.stringify(conditionKey);
 };
 
-export const TAX_VALUE_MAP = {
-  [`${NodeTypeIds.RefPerson}@${TaxAccountType.RC19}`]: 'RC_19',
-  [`${NodeTypeIds.RefPerson}@${TaxAccountType.IG19}`]: 'IG_ERW_19',
-  [`${NodeTypeIds.RefPerson}@${TaxAccountType.IG7}`]: 'IG_ERW_7',
-  [`${NodeTypeIds.RefEstate}@${TaxAccountType.RC19}`]: 'RC_19',
-  [`${NodeTypeIds.RefEstate}@${TaxAccountType.IG19}`]: 'IG_ERW_19',
-  [`${NodeTypeIds.RefEstate}@${TaxAccountType.IG7}`]: 'IG_ERW_7',
-  [`${NodeTypeIds.RefEnterprise}@${TaxAccountType.RC19}`]: 'RC_19',
-  [`${NodeTypeIds.RefEnterprise}@${TaxAccountType.IG19}`]: 'IG_ERW_19',
-  [`${NodeTypeIds.RefEnterprise}@${TaxAccountType.IG7}`]: 'IG_ERW_7',
-  [TaxAccountsNumbers['19%']]: 'STANDARD_19',
-  [TaxAccountsNumbers['7%']]: 'STANDARD_7',
-  [TaxAccountsNumbers.eigene]: 'CUSTOM',
+export const STANDARD_TAX_ACCOUNT_GROUPS_NUMBERS_MAP = new Map([
+  [getConditionKey(true, false, NodeTypeIds.RefEnterprise, TaxAccountType.custom), 1400],
+  [getConditionKey(true, false, NodeTypeIds.RefEstate, TaxAccountType.custom), 1403],
+  [getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType.custom), 1410],
+  [getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.custom), 1410],
+  [getConditionKey(false, false, NodeTypeIds.RefEnterprise, TaxAccountType.custom), 3800],
+  [getConditionKey(false, false, NodeTypeIds.RefEstate, TaxAccountType.custom), 3803],
+
+  [getConditionKey(true, false, NodeTypeIds.RefEnterprise, TaxAccountType['19%']), 1406],
+  [getConditionKey(true, false, NodeTypeIds.RefEstate, TaxAccountType['19%']), 1406],
+  [getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType['19%']), 1416],
+  [getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType['19%']), 1416],
+  [getConditionKey(false, false, NodeTypeIds.RefEnterprise, TaxAccountType['19%']), 3806],
+  [getConditionKey(false, false, NodeTypeIds.RefEstate, TaxAccountType['19%']), 3806],
+
+  [getConditionKey(true, false, NodeTypeIds.RefEnterprise, TaxAccountType['7%']), 1401],
+  [getConditionKey(true, false, NodeTypeIds.RefEstate, TaxAccountType['7%']), 1401],
+  [getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType['7%']), 1411],
+  [getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType['7%']), 1411],
+  [getConditionKey(false, false, NodeTypeIds.RefEnterprise, TaxAccountType['7%']), 3801],
+  [getConditionKey(false, false, NodeTypeIds.RefEstate, TaxAccountType['7%']), 3801],
+]);
+
+export const REVERSE_CHARGE_TAX_ACCOUNT_GROUPS_NUMBERS_MAP = new Map([
+  [
+    getConditionKey(true, false, NodeTypeIds.RefEnterprise, TaxAccountType.RC19),
+    { creditAccountNumber: 3837, debitAccountNumber: 1407 },
+  ],
+  [
+    getConditionKey(true, false, NodeTypeIds.RefEstate, TaxAccountType.RC19),
+    { creditAccountNumber: 3837, debitAccountNumber: 1407 },
+  ],
+  [
+    getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType.RC19),
+    { creditAccountNumber: 3837, debitAccountNumber: 1419 },
+  ],
+  [
+    getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.RC19),
+    { creditAccountNumber: 3837, debitAccountNumber: 1419 },
+  ],
+  [
+    getConditionKey(true, false, NodeTypeIds.RefEnterprise, TaxAccountType.IG19),
+    { creditAccountNumber: 3804, debitAccountNumber: 1404 },
+  ],
+  [
+    getConditionKey(true, false, NodeTypeIds.RefEstate, TaxAccountType.IG19),
+    { creditAccountNumber: 3804, debitAccountNumber: 1404 },
+  ],
+  [
+    getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType.IG19),
+    { creditAccountNumber: 3804, debitAccountNumber: 1413 },
+  ],
+  [
+    getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.IG19),
+    { creditAccountNumber: 3804, debitAccountNumber: 1413 },
+  ],
+  [
+    getConditionKey(true, false, NodeTypeIds.RefEnterprise, TaxAccountType.IG7),
+    { creditAccountNumber: 3802, debitAccountNumber: 1402 },
+  ],
+  [
+    getConditionKey(true, false, NodeTypeIds.RefEstate, TaxAccountType.IG7),
+    { creditAccountNumber: 3802, debitAccountNumber: 1402 },
+  ],
+  [
+    getConditionKey(true, true, NodeTypeIds.RefEnterprise, TaxAccountType.IG7),
+    { creditAccountNumber: 3802, debitAccountNumber: 1412 },
+  ],
+  [
+    getConditionKey(true, true, NodeTypeIds.RefEstate, TaxAccountType.IG7),
+    { creditAccountNumber: 3802, debitAccountNumber: 1412 },
+  ],
+]);
+
+export const TAX_ACCOUNT_GROUP_ID_TO_UNDERSCORED_ID = {
+  [TaxAccountType.custom]: 'CUSTOM',
+  [TaxAccountType['19%']]: 'STANDARD_19',
+  [TaxAccountType['7%']]: 'STANDARD_7',
+  [TaxAccountType.RC19]: 'RC_19',
+  [TaxAccountType.IG19]: 'IG_ERW_19',
+  [TaxAccountType.IG7]: 'IG_ERW_7',
 };
 
-export const TAX_ACCOUNT_NUMBER_TO_LABEL = {
-  [TaxAccountsNumbers.eigene]: 'eigene',
-  [TaxAccountsNumbers['19%']]: '19%',
-  [TaxAccountsNumbers['7%']]: '7%',
-  [`${NodeTypeIds.RefPerson}@${TaxAccountType.RC19}`]: 'RC 19%',
-  [`${NodeTypeIds.RefEstate}@${TaxAccountType.RC19}`]: 'RC 19%',
-  [`${NodeTypeIds.RefEnterprise}@${TaxAccountType.RC19}`]: 'RC 19%',
-  [`${NodeTypeIds.RefPerson}@${TaxAccountType.IG19}`]: 'IG Erw 19%',
-  [`${NodeTypeIds.RefEstate}@${TaxAccountType.IG19}`]: 'IG Erw 19%',
-  [`${NodeTypeIds.RefEnterprise}@${TaxAccountType.IG19}`]: 'IG Erw 19%',
-  [`${NodeTypeIds.RefPerson}@${TaxAccountType.IG7}`]: 'IG Erw 7%',
-  [`${NodeTypeIds.RefEstate}@${TaxAccountType.IG7}`]: 'IG Erw 7%',
-  [`${NodeTypeIds.RefEnterprise}@${TaxAccountType.IG7}`]: 'IG Erw 7%',
+export const TAX_ACCOUNT_GROUP_ID_TO_LABEL = {
+  [TaxAccountType.custom]: 'eigene',
+  [TaxAccountType['19%']]: '19%',
+  [TaxAccountType['7%']]: '7%',
+  [TaxAccountType.RC19]: 'RC 19%',
+  [TaxAccountType.IG19]: 'IG Erw 19%',
+  [TaxAccountType.IG7]: 'IG Erw 7%',
 };

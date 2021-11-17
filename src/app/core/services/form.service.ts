@@ -11,8 +11,9 @@ import {
   LineItemList,
   Partner,
   Month,
+  TaxAccountType,
 } from '@app/core/models';
-import { TaxAccountsNumbers, PHONE_NUMBER_PATTERN } from '@app/constants';
+import { StandardTaxAccountNumbersForOCR, PHONE_NUMBER_PATTERN } from '@app/constants';
 import { AccountService } from './accounts.service';
 import { RefObjectService } from './ref-object.service';
 
@@ -99,11 +100,17 @@ export class FormService {
     if (vatAmount) {
       const percent = (vatAmount / amountExVat).toFixed(2);
       if (percent === '0.19') {
-        taxBookingAccountId = TaxAccountsNumbers['19%'];
+        taxBookingAccountId = this.accountService.getTaxAccountIdByNumber(
+          StandardTaxAccountNumbersForOCR['19%'],
+        );
       } else if (percent === '0.07') {
-        taxBookingAccountId = TaxAccountsNumbers['7%'];
+        taxBookingAccountId = this.accountService.getTaxAccountIdByNumber(
+          StandardTaxAccountNumbersForOCR['7%'],
+        );
       } else {
-        taxBookingAccountId = TaxAccountsNumbers.eigene;
+        taxBookingAccountId = this.accountService.getTaxAccountIdByNumber(
+          StandardTaxAccountNumbersForOCR.custom,
+        );
       }
     }
 
@@ -273,7 +280,7 @@ export class FormService {
     return this.getCurrentTaxQuote(refObjectId, this.getPreliminaryVatReturnDate(preliminaryVatReturnDate));
   }
 
-  getCurrentTaxQuote(refObjectId: number, preliminaryVatReturnDate: string): number | number {
+  getCurrentTaxQuote(refObjectId: number, preliminaryVatReturnDate: string): number | null {
     const taxQuotas = this.refObjectService.getRefObjectTaxDeductionQuotas(refObjectId);
     if (!taxQuotas) {
       return null;
@@ -287,6 +294,7 @@ export class FormService {
     refObjectId: number = null,
     partner = null,
     isReversed = false,
+    category?: string,
   ): JournalEntry[] {
     const positions = form.positions || [form];
     const { documentDate, currency } = form.accounting || { documentDate: null, currency: null };
@@ -348,7 +356,12 @@ export class FormService {
       }
 
       if (taxBookingAccountId) {
-        const positionsDescriptor = this.accountService.getTaxAccountPositionsByGroupId(taxBookingAccountId);
+        const positionsDescriptor = this.accountService.getTaxAccountPositionsByGroupId(
+          taxBookingAccountId,
+          !!currentTaxQuote,
+          category,
+          this.refObjectService.getRefObjectType(refObjectId),
+        );
         if (positionsDescriptor) {
           if (positionsDescriptor.creditAccountNumber) {
             (isReversed ? debitPositions : creditPositions).push({
@@ -413,7 +426,7 @@ export class FormService {
         creditPositions[taxAccountIndex]?.bookingAccountId,
       );
     }
-    return 0;
+    return 0; // 0 is a value for 'none'('keine') option
   }
 
   setJournalEntry(entry: JournalEntry): unknown {
@@ -563,7 +576,7 @@ export class FormService {
     return partner;
   }
 
-  changeBookingTaxRate(taxBookingAccountId: number, bookingFormGroup: FormGroup): void {
+  changeBookingTaxRate(taxBookingAccountId: string, bookingFormGroup: FormGroup): void {
     const account = this.accountService.getTaxAccountGroupById(taxBookingAccountId);
     const taxRateValue = account?.value;
     const netto = bookingFormGroup.get('netto').value;
@@ -578,7 +591,7 @@ export class FormService {
     const account = this.accountService.getTaxAccountGroupById(taxBookingAccountId);
     const taxRateValue = account && account.value;
     let ust;
-    if (account && account.id !== TaxAccountsNumbers.eigene) {
+    if (account && account.id !== TaxAccountType.custom) {
       ust = +(netto * taxRateValue).toFixed(2);
     } else {
       ust = bookingFormGroup.get('ust').value;
