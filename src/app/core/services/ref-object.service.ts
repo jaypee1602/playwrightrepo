@@ -38,7 +38,7 @@ export class RefObjectService {
     return this.utilsService.getRefObjectName(id, this.refObjects);
   }
 
-  getRefObjectType(id: number): string {
+  getRefObjectType(id: number): NodeTypeIds {
     return this.utilsService.getRefObjectType(id, this.refObjects);
   }
 

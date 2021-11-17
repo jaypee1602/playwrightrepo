@@ -29,7 +29,6 @@ import {
   JournalEntry,
   BankAccount,
   RefObject,
-  Categories,
   Category,
 } from '@app/core/models';
 import hash from 'hash-it';
@@ -470,6 +469,7 @@ export class InfoUnitFormComponent implements OnInit {
         this._infoUnit.refObjectId,
         partner,
         this.accountFormName !== 'konto',
+        this.selectedCategoryName,
       ),
       isFormChanged: this.formGroup200.touched,
     };
@@ -795,7 +795,7 @@ export class InfoUnitFormComponent implements OnInit {
     }
   }
 
-  isDebtor(category: Categories): boolean {
+  isDebtor(category: string): boolean {
     return this.infoUnitService.isDebtor(category);
   }
 

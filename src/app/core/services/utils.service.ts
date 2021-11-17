@@ -12,6 +12,7 @@ import {
   Partner,
   User,
   InformationUnit,
+  NodeTypeIds,
 } from '@app/core/models';
 import { LESS_PAID_STATUS_ID, LESS_PRE_ASCERTAINED_HAS_PARTNER_ID } from '@app/constants';
 import { saveAs } from 'file-saver';
@@ -365,7 +366,7 @@ export class UtilsService {
       : null;
   }
 
-  getRefObjectType(id: number, refObjects: RefObject[]): string | null {
+  getRefObjectType(id: number, refObjects: RefObject[]): NodeTypeIds | null {
     if (!id) {
       return null;
     }
