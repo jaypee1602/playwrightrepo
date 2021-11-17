@@ -137,6 +137,8 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   @Input() selectedRefObjectId: number;
 
+  @Input() selectedCategoryName: string;
+
   @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: { year: string; month: string }) {
     this.newPositionsFormGroup.patchValue({
       accounting: { preliminaryVatReturnDate },
@@ -301,6 +303,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
         this.selectedRefObjectId,
         this.partner,
         this.accountFormName !== 'konto',
+        this.selectedCategoryName,
       ),
       executionDateTime,
     }));

@@ -186,7 +186,7 @@ export class ManualBookingFormComponent implements OnInit {
     }
   }
 
-  changeTaxRate(taxBookingAccountId: number): void {
+  changeTaxRate(taxBookingAccountId: string): void {
     this.formService.changeBookingTaxRate(taxBookingAccountId, this.bookingFormGroup);
   }
 

@@ -125,7 +125,7 @@ export class EditJournalEntryDialogComponent {
     }
   }
 
-  changeTaxRate(taxBookingAccountId: number): void {
+  changeTaxRate(taxBookingAccountId: string): void {
     this.formService.changeBookingTaxRate(taxBookingAccountId, this.bookingFormGroup);
   }
 
@@ -142,6 +142,9 @@ export class EditJournalEntryDialogComponent {
       },
       this.dialogData?.journalEntry?.sourceType,
       this.dialogData?.journalEntry?.refObjectId,
+      null,
+      false,
+      this.dialogData?.infoUnit?.category,
     );
     this.updateJournalEntry.emit(journalEntry);
   }
