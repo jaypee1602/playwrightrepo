@@ -206,7 +206,6 @@ export class PaymentsComponent {
         });
       }
     });
-    console.log('this.paymentsForSave', this.paymentsForSave);
   }
 
   /**
