@@ -32,6 +32,26 @@
           <span translate>basicEntities.release </span><span class="inline-badge">{{count.toBeApproved}}</span>
         </ng-template>
       </li>
+      <li>
+        <ng-container *ngIf="count.approved > 0; else noApproved">
+          <a routerLink="/bank-accounting/{{routesList.payInfoUnit}}" class="link">
+            <span translate>navigation.payInfoUnit</span><span class="inline-badge">{{count.approved}}</span>
+          </a>
+        </ng-container>
+        <ng-template #noApproved>
+         <span translate>navigation.payInfoUnit</span><span class="inline-badge">{{count.approved}}</span>
+        </ng-template>
+      </li>
+      <li>
+        <ng-container *ngIf="count.toBeMatched > 0; else noToBeMatched">
+          <a routerLink="/bank-accounting/{{routesList.matching}}" class="link">
+            <span translate>navigation.matching</span><span class="inline-badge">{{count.toBeMatched}}</span>
+          </a>
+        </ng-container>
+        <ng-template #noToBeMatched>
+         <span translate>navigation.matching</span><span class="inline-badge">{{count.toBeMatched}}</span>
+        </ng-template>
+      </li>
     </ul>
   </ng-container>
   <mat-spinner *ngIf="isLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
