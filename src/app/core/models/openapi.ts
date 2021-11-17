@@ -257,7 +257,7 @@ export interface components {
       userId?: number;
       refObjectRights?: components["schemas"]["RefObjectRightsDTO"][];
       paymentAccountRights?: components["schemas"]["PaymentAccountRightsDTO"][];
-      roles?: string[];
+      roles?: ("ADMIN" | "READ")[];
     };
     /** User's settings data */
     UserSettingsDTO: {
@@ -404,6 +404,7 @@ export interface components {
       created?: string;
       updated?: string;
     };
+    /** The data used to update a journal entry */
     JournalEntryUpdateDTO: {
       currency?: string;
       costCenter1Id?: number;
@@ -429,6 +430,8 @@ export interface components {
         monthValue?: number;
         leapYear?: boolean;
       };
+      bookingNote1?: string;
+      bookingNote2?: string;
       status?: string;
       debitPositions?: components["schemas"]["JournalEntryPositionDTO"][];
       creditPositions?: components["schemas"]["JournalEntryPositionDTO"][];
@@ -632,6 +635,7 @@ export interface components {
     FinApiBankAccountUpdateDTO: {
       aliasName?: string;
       refObjectId?: number;
+      customOverdraftLimit?: number;
     };
     /** a bank account */
     BankAccountResponse: {
@@ -658,6 +662,7 @@ export interface components {
       balance?: number;
       overdraft?: number;
       overdraftLimit?: number;
+      customOverdraftLimit?: number;
       availableFunds?: number;
       status?: string;
       isNew?: boolean;
@@ -909,16 +914,16 @@ export interface components {
       files?: components["schemas"]["S3FileDTO"][];
     };
     Pageable: {
+      pageSize?: number;
+      pageNumber?: number;
+      unpaged?: boolean;
+      paged?: boolean;
       offset?: number;
       sort?: components["schemas"]["Sort"];
-      pageNumber?: number;
-      pageSize?: number;
-      paged?: boolean;
-      unpaged?: boolean;
     };
     Sort: {
-      unsorted?: boolean;
       sorted?: boolean;
+      unsorted?: boolean;
       empty?: boolean;
     };
     BankDTO: {

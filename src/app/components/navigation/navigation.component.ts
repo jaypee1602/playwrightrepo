@@ -3,7 +3,7 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
 import { UserService } from '@app/core/services/user.service';
-import { canUpload, isMyUserAdmin, isMyUserRefObjectAdmin } from '@app/core/store/my-user';
+import { canUpload, isMyUserAdmin } from '@app/core/store/my-user';
 import { routesList } from '@app/constants';
 import { TenantsService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -21,8 +21,6 @@ export class NavigationComponent {
 
   isUserAdmin$: Observable<boolean>;
 
-  isUserRefObjectAdmin$: Observable<boolean>;
-
   selectedTenant: string;
 
   tenantList: string[] = [];
@@ -34,7 +32,6 @@ export class NavigationComponent {
   ) {
     this.canUpload$ = this.store.select(canUpload);
     this.isUserAdmin$ = this.store.select(isMyUserAdmin);
-    this.isUserRefObjectAdmin$ = this.store.select(isMyUserRefObjectAdmin);
     tenantsService.tenantList$.pipe(untilDestroyed(this)).subscribe((tenantList) => {
       this.tenantList = tenantList;
     });
