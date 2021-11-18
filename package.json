@@ -54,7 +54,7 @@
     "@swimlane/ngx-graph": "^7.2.0",
     "@types/luxon": "^2.0.7",
     "angular-oauth2-oidc": "^12.0.2",
-    "angular-resizable-element": "^3.4.0",
+    "angular-resizable-element": "^4.0.0",
     "canvas-confetti": "^1.4.0",
     "chart.js": "^2.9.3",
     "debounce-decorator": "^1.0.6",
