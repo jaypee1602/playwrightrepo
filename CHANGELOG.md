@@ -1,5 +1,60 @@
 # Changelog
 
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres
+to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+Any bug fixes based on user/tester tickets should be referenced as such. The following types of changes are there:
+
+- `Added` for new features.
+- `Changed` for changes in existing functionality.
+- `Deprecated` for soon-to-be removed features.
+- `Removed` for now removed features.
+- `Fixed` for any bug fixes.
+- `Security` in case of vulnerabilities.
+- `Internal` things that are frontend internal
+
+## Unreleased
+
+## [1.0.0] - 2021-11-17
+
+### Added
+- possibility to select the 'keine' option for taxes
+- moved 'Kassenbücher anlegen' to 'Einstellungen' and renamed it to 'Kassenbücher' (cash books)
+- added bank account as a (filterable) column to the transactions table on the matching page
+- displayed regular journal entries even when editing the scheduled payments
+- provided localized date format (not only 'de' format)
+- added USt and Ust amount to summaries (on ‘documents’ and UPV pages)
+- the scheduled payment component does not ask for confirmation before abandoning unsaved changes
+- initialised components library
+- initialised storybook for components
+- introduced redesigned navigation header
+- introduced new font
+- provided custom overdraft limit for bank accounts
+- introduced redesigned buttons
+- introduced redesigned checkboxes
+- provided deleting multiple/all scheduled payments
+- displayed 'pay' and 'match' as categories in the task manager widget
+- taxes are correctly booked depending on category/refObject type
+
+### Fixed
+- navigation highlights not properly working
+- transaction assigns can be created with a booking account from a different refObject
+- some dependency vulnerabilities
+- can’t update execution date for scheduled payment
+- no transactions after bank account assigning
+- when delete all infoUnits via multiple deleting we get 404 for comments request
+- ‘Rechnungsdatum’ ordering doesn't work
+- ‘Kontenname’ does not display on Transactions and Matchings tables
+- 'Konto' not displayed on Matching Page Transaction Assigns table
+- info units not selecting on ‘UPV’ page if route params with non-existing id
+- the 'Booking accounts' options list has wrong height
+
+### Changed
+- booking note fields moved from the `JournalEntryPosition` to the `JournalEntry`
+- refactored getting Journal Entry on the ‘transaction assign’ dialog (removed `GET` transaction assigns request, because transactions have ‘transactionAssign’ property in the newest backend release)
+- transaction assign creating and removed 'refObject' select from dialog
+- updated some frontend dependencies
+
 ## v0.13.0
 - feat: improved UPV handling of taxation
 - feat: let user view transaction assign
