@@ -16,6 +16,8 @@ export class UsersRolesComponent {
 
   isAdmin: boolean;
 
+  userRoles: UserRole[];
+
   constructor(private store: Store<UsersState>) {}
 
   onSelectUser(user: User): void {
@@ -26,6 +28,7 @@ export class UsersRolesComponent {
       .pipe(untilDestroyed(this))
       .subscribe((userRights) => {
         if (userRights) {
+          this.userRoles = userRights?.roles;
           this.isAdmin = userRights?.roles?.some((role) => role === UserRole.ADMIN);
         }
       });
@@ -34,7 +37,7 @@ export class UsersRolesComponent {
   onSaveUserRoles(): void {
     const userRights = {
       userId: this.selectedUserId,
-      roles: this.isAdmin ? [UserRole.ADMIN, UserRole.READ] : [UserRole.READ],
+      roles: this.isAdmin ? [UserRole.ADMIN, ...this.userRoles] : [UserRole.READ],
     };
     this.store.dispatch(UsersActions.UpdateUserRights({ userRights }));
   }
