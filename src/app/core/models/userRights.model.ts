@@ -40,9 +40,7 @@ export enum UserPermissionsEnum {
 
 export enum UserRole {
   READ = 'READ',
-  USER_ADMIN = 'USER_ADMIN',
-  REFOBJECT_ADMIN = 'REFOBJECT_ADMIN',
-  WORKSPACE_ADMIN = 'WORKSPACE_ADMIN',
+  ADMIN = 'ADMIN',
 }
 
 export function generateMockUserRights(): UserRights {
@@ -65,7 +63,7 @@ export function generateMockUserRights(): UserRights {
         permissions: [],
       },
     ],
-    roles: ['WORKSPACE_ADMIN', 'WORKSPACE_ADMIN'],
+    roles: ['ADMIN'],
     userId: 8,
   };
 }
@@ -91,7 +89,7 @@ export function generateMockUsersRights(): UserRights[] {
           permissions: [],
         },
       ],
-      roles: ['WORKSPACE_ADMIN', 'WORKSPACE_ADMIN'],
+      roles: ['ADMIN'],
       userId: 8,
     },
   ];

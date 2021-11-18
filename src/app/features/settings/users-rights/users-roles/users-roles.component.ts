@@ -15,22 +15,22 @@ import { TranslateService } from '@ngx-translate/core';
 export class UsersRolesComponent {
   userRoles = [
     {
-      id: UserRole.USER_ADMIN,
+      id: UserRole.ADMIN,
       name: this.translateService.instant('views.permissions.userAdmin'),
     },
     {
-      id: UserRole.REFOBJECT_ADMIN,
+      id: UserRole.ADMIN,
       name: this.translateService.instant('views.permissions.refObjectAdmin'),
     },
     {
-      id: UserRole.WORKSPACE_ADMIN,
+      id: UserRole.ADMIN,
       name: this.translateService.instant('views.permissions.workspaceAdmin'),
     },
   ];
 
   selectedUserId: number;
 
-  currentUserRoles: string[];
+  currentUserRoles: UserRole[];
 
   constructor(private store: Store<UsersState>, private translateService: TranslateService) {}
 
