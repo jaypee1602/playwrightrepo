@@ -11,7 +11,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Removed` for now removed features.
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities.
-- `Internal` things that are backend internal
+- `Internal` things that are frontend internal
 
 ## Unreleased
 
