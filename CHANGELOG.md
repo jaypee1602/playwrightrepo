@@ -15,6 +15,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
+## [1.0.1] - 2021-11-19
+
+### Fixed
+- the 'match' link doesn't work properly in the 'task manager' widget
+
+### Changed
+- updated ESLint's dependencies and the 'angular-oauth2-oidc' dependency
+
 ## [1.0.0] - 2021-11-19
 
 ### Added
