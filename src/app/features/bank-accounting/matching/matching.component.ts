@@ -12,7 +12,7 @@ import {
 } from '@app/core/entities';
 import {
   InformationUnit,
-  InfoUnitMatchingStatus,
+  InfoUnitStatus,
   Matching,
   RefObject,
   TransactionAssign,
@@ -72,8 +72,8 @@ export class MatchingComponent implements OnInit {
           this.infoUnits = [...infoUnits];
           this.notMatchedInfoUnits = infoUnits.filter(
             (infoUnit) =>
-              infoUnit.status >= InfoUnitMatchingStatus.TO_BE_MATCHED &&
-              infoUnit.status <= InfoUnitMatchingStatus.PARTIALLY_MATCHED,
+              infoUnit.status >= InfoUnitStatus.TO_BE_MATCHED &&
+              infoUnit.status <= InfoUnitStatus.PARTIALLY_MATCHED,
           );
         }
       });

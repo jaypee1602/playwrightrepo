@@ -19,12 +19,6 @@ export interface Accounting extends InformationUnitAccountingDTO {
   currency?: string; // this field we added for currency controlling
 }
 
-export enum InfoUnitMatchingStatus {
-  TO_BE_MATCHED = 650,
-  PARTIALLY_MATCHED = 660,
-  MATCHED = 675,
-}
-
 export enum InfoUnitStatus {
   CREATED = 0,
   UPLOADED = 50,
@@ -37,6 +31,9 @@ export enum InfoUnitStatus {
   SERVICE_VALIDATED = 400,
   PAYMENT_APPROVED = 500,
   PAID = 600,
+  TO_BE_MATCHED = 650,
+  PARTIALLY_MATCHED = 660,
+  MATCHED = 675,
   REVIEWED = 700,
   EXPORTED = 800,
 }
