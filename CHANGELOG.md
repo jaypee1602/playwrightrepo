@@ -35,6 +35,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - provided deleting multiple/all scheduled payments
 - displayed 'pay' and 'match' as categories in the task manager widget
 - taxes are correctly booked depending on category/refObject type
+- toggle for admin role
 
 ### Fixed
 - navigation highlights not properly working
