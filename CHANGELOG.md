@@ -15,7 +15,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
-## [1.0.0] - 2021-11-17
+## [1.0.0] - 2021-11-19
 
 ### Added
 - possibility to select the 'keine' option for taxes
