@@ -3,7 +3,7 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
 import { EntityActions, getInfoUnitsIsLoading, getInfoUnitsByStatusRange } from '@app/core/entities';
-import { InformationUnit, InfoUnitStatus } from '@app/core/models';
+import { InformationUnit, InfoUnitMatchingStatus, InfoUnitStatus } from '@app/core/models';
 import { routesList, TaskStatus } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -24,6 +24,8 @@ export class TaskManagerComponent {
     preAscertainment: 0,
     ascertainment: 0,
     toBeApproved: 0,
+    approved: 0,
+    toBeMatched: 0,
   };
 
   constructor(private store: Store<State>) {
@@ -33,7 +35,7 @@ export class TaskManagerComponent {
     this.store
       .select(getInfoUnitsByStatusRange, {
         min: InfoUnitStatus.CREATED,
-        max: InfoUnitStatus.PAYMENT_APPROVED,
+        max: InfoUnitMatchingStatus.PARTIALLY_MATCHED,
       })
       .pipe(untilDestroyed(this))
       .subscribe((infoUnits: InformationUnit[]) => {
@@ -44,8 +46,12 @@ export class TaskManagerComponent {
                 acc.preAscertainment += 1;
               } else if (status <= InfoUnitStatus.ASCERTAINED) {
                 acc.ascertainment += 1;
-              } else if (status < InfoUnitStatus.PAID) {
+              } else if (status < InfoUnitStatus.PAYMENT_APPROVED) {
                 acc.toBeApproved += 1;
+              } else if (status === InfoUnitStatus.PAYMENT_APPROVED) {
+                acc.approved += 1;
+              } else if (status === InfoUnitMatchingStatus.TO_BE_MATCHED) {
+                acc.toBeMatched += 1;
               }
               return acc;
             },
@@ -53,6 +59,8 @@ export class TaskManagerComponent {
               preAscertainment: 0,
               ascertainment: 0,
               toBeApproved: 0,
+              approved: 0,
+              toBeMatched: 0,
             },
           );
         }

@@ -32,6 +32,8 @@ export class JournalEntryEditableComponent implements OnInit {
 
   @Input() selectedRefObjectId: number;
 
+  @Input() selectedCategoryName: string;
+
   @Input() isApplicableForReverseCharge: boolean;
 
   @Input() accountFormName: 'gegenKonto' | 'konto' = 'konto';
@@ -69,10 +71,10 @@ export class JournalEntryEditableComponent implements OnInit {
   scheduled = false;
 
   @Input()
-  defaultCost1: string = null;
+  defaultCost1: CostCenter = null;
 
   @Input()
-  defaultCost2: string = null;
+  defaultCost2: CostCenter = null;
 
   @Input()
   costCenters1: CostCenter[];
@@ -111,6 +113,7 @@ export class JournalEntryEditableComponent implements OnInit {
       this.selectedRefObjectId,
       this.partner,
       this.accountFormName !== 'konto',
+      this.selectedCategoryName,
     );
     const source = this.currentEntry || {};
     return { ...source, ...changed };

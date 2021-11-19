@@ -3,7 +3,7 @@ import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
-import { Paging, TransactionAugmented } from '@app/core/models';
+import { Paging, PaymentAccountType, TransactionAugmented, TransactionStatus } from '@app/core/models';
 import { Subject } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -22,6 +22,8 @@ export class TransactionsGridComponent {
 
   _isSelection = false;
 
+  _isViewMode = false;
+
   pageEvent: { pageIndex: number; pageSize: number };
 
   length: number;
@@ -35,6 +37,10 @@ export class TransactionsGridComponent {
   _refIdFromInfoUnits: number;
 
   selectedRefObjectId: number;
+
+  transactionStatus = TransactionStatus;
+
+  bankAccoutType = PaymentAccountType.BANK_ACCOUNT;
 
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
 
@@ -71,11 +77,19 @@ export class TransactionsGridComponent {
     }
   }
 
+  @Input() set isViewMode(isViewMode: boolean) {
+    this.setAdditionalTableColumns(isViewMode);
+  }
+
   @Output() paginate = new EventEmitter<{ page: number; size: number }>();
 
   @Output() selectTransactions = new EventEmitter<TransactionAugmented[]>();
 
-  @Output() selectForAssign = new EventEmitter<number>();
+  @Output() assign = new EventEmitter<TransactionAugmented>();
+
+  @Output() viewMatching = new EventEmitter<TransactionAugmented>();
+
+  @Output() viewJournalEntry = new EventEmitter<TransactionAugmented>();
 
   initTable(transactions: TransactionAugmented[]): void {
     this.dataSource = new MatTableDataSource<TransactionAugmented>(transactions);
@@ -155,5 +169,12 @@ export class TransactionsGridComponent {
       return `${this.isAllSelected() ? 'select' : 'deselect'} all`;
     }
     return `${this.selection.isSelected(row) ? 'deselect' : 'select'} row ${row.position + 1}`;
+  }
+
+  private setAdditionalTableColumns(isViewMode: boolean): void {
+    if (isViewMode) {
+      this._isViewMode = true;
+      this.displayedColumns = [...this.displayedColumns, 'viewMatchingColumn', 'viewJournalEntryColumn'];
+    }
   }
 }

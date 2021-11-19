@@ -2,13 +2,14 @@ import { NgModule } from '@angular/core';
 import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { CardViewModule } from '@app/components/card-view/card-view.module';
 import { SharedModule } from '@app/shared/shared.module';
+import { TealUIModule } from '@teal-ui';
 import { CostCentersComponent } from './cost-centers.component';
 import { CostCentersGridComponent } from './cost-centers-grid/cost-centers-grid.component';
 import { UpsertCostCenterComponent } from './upsert-cost-center/upsert-cost-center.component';
 
 @NgModule({
   declarations: [CostCentersComponent, CostCentersGridComponent, UpsertCostCenterComponent],
-  imports: [SharedModule, RefObjectSelectModule, CardViewModule],
+  imports: [SharedModule, RefObjectSelectModule, CardViewModule, TealUIModule],
   exports: [CostCentersComponent],
 })
 export class CostCentersModule {}

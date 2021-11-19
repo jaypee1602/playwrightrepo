@@ -1,9 +1,9 @@
 import { Component, OnDestroy, ViewChild, HostListener } from '@angular/core';
-import { Observable, of } from 'rxjs';
-import { filter, takeWhile } from 'rxjs/operators';
+import { combineLatest, Observable, of } from 'rxjs';
+import { filter, map, take, takeWhile } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { InfoUnitFormComponent } from '@app/components/infoUnit/info-unit-form/info-unit-form.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {
@@ -33,6 +33,7 @@ import {
   InfoUnitStatus,
 } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { routesList } from '@app/constants';
 import {
   getIsLoadingComments,
   getSelectedInformationUnit,
@@ -86,8 +87,6 @@ export class UnifiedProcessViewComponent implements OnDestroy {
 
   costCenters2$: Observable<CostCenter[]>;
 
-  paramInfoUnitId: number;
-
   private subscribedRefObjectId: number = null;
 
   infoUnitRequestsLoadings$ = [
@@ -109,43 +108,20 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     private refObjectService: RefObjectService,
     private accountService: AccountService,
     private route: ActivatedRoute,
+    private router: Router,
   ) {
-    store
-      .select(getInfoUnitsByStatusRange, {
-        min: InfoUnitStatus.CREATED,
-        max: InfoUnitStatus.PAYMENT_APPROVED,
-      })
-      .pipe(untilDestroyed(this))
-      .subscribe((infoUnits: InformationUnit[]) => {
-        this.informationUnits = infoUnits
-          .filter((iu) => !iu.hiddenOnUpv)
-          .sort((a: InformationUnit, b: InformationUnit) => Number(a.paused) - Number(b.paused));
-
-        // Set selectedInfoUnit to first one infoUnit if there are infoUnits and no selectedInfoUnit
-        if (this.informationUnits.length && !this.selectedInfoUnit) {
-          const paramInfoUnitId = this.informationUnits.some((item) => item.id === this.paramInfoUnitId)
-            ? this.paramInfoUnitId
-            : null;
-          this.store.dispatch(
-            actions.selectInformationUnit({
-              id: paramInfoUnitId || this.informationUnits[0].id,
-            }),
-          );
-          if (!paramInfoUnitId) {
-            [this.selectedInfoUnit] = this.informationUnits;
-          }
-        }
-        // Set selectedInfoUnit to null if no infoUnits and there is selectedInfoUnit
-        if (!this.informationUnits.length && this.selectedInfoUnit) {
-          this.store.dispatch(actions.selectInformationUnit({ id: null }));
-        }
-      });
-
     this.isLoading$ = store.select(getInfoUnitsIsLoading);
     this.isInfoUnitUpdating$ = store.select(getInfoUnitIsUpdating);
     this.isLoadingAccounts$ = this.refObjectService.isLoadingRefObjAccounts$;
     this.canUpload$ = this.store.select(canUpload);
     this.isBumped$ = store.select(getInfoUnitIsBumped);
+
+    this.getInformationUnits$()
+      .pipe(untilDestroyed(this))
+      .subscribe((informationUnits: InformationUnit[]) => {
+        this.informationUnits = informationUnits;
+      });
+
     store
       .select(getSelectedInformationUnit)
       .pipe(untilDestroyed(this))
@@ -153,6 +129,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
         this.selectedInfoUnit = selectedInfoUnit;
         this.handleInfoUnitSelection();
       });
+
     store
       .select(getSelectedMultipleInformationUnits)
       .pipe(untilDestroyed(this))
@@ -164,13 +141,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     if (this.selectedInfoUnit) {
       this.handleInfoUnitSelection();
     }
-
-    this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
-      this.paramInfoUnitId = +params.infoUnitId;
-      if (this.informationUnits.some((item) => item.id === this.paramInfoUnitId)) {
-        this.store.dispatch(actions.selectInformationUnit({ id: this.paramInfoUnitId }));
-      }
-    });
+    this.selectInformationUnitByParams();
   }
 
   @HostListener('window:beforeunload', ['$event'])
@@ -244,8 +215,9 @@ export class UnifiedProcessViewComponent implements OnDestroy {
   }
 
   private selectSingleInfoUnit(informationUnit: InformationUnit) {
-    if (this.selectedInfoUnit && informationUnit && this.selectedInfoUnit.id !== informationUnit.id) {
+    if (informationUnit && this.selectedInfoUnit?.id !== informationUnit.id) {
       this.store.dispatch(actions.selectInformationUnit({ id: informationUnit.id }));
+      this.addRouteParamsToUrl(informationUnit.id);
     }
   }
 
@@ -360,6 +332,49 @@ export class UnifiedProcessViewComponent implements OnDestroy {
 
   private deselectInfoUnit(): void {
     this.store.dispatch(actions.selectInformationUnit({ id: null }));
+  }
+
+  private addRouteParamsToUrl(infoUnitId) {
+    this.router.navigate([routesList.unifiedProcessView], {
+      queryParams: { infoUnitId },
+      queryParamsHandling: 'merge',
+    });
+  }
+
+  private getInformationUnits$(): Observable<InformationUnit[]> {
+    return this.store
+      .select(getInfoUnitsByStatusRange, {
+        min: InfoUnitStatus.CREATED,
+        max: InfoUnitStatus.PAYMENT_APPROVED,
+      })
+      .pipe(
+        map((infoUnits: InformationUnit[]) =>
+          infoUnits
+            .filter((iu) => !iu.hiddenOnUpv)
+            .sort((a: InformationUnit, b: InformationUnit) => Number(a.paused) - Number(b.paused)),
+        ),
+      );
+  }
+
+  private selectInformationUnitByParams(): void {
+    combineLatest([this.route.queryParams, this.getInformationUnits$()])
+      .pipe(
+        untilDestroyed(this),
+        filter(([params, infoUnits]) => !!infoUnits.length),
+        take(1),
+      )
+      .subscribe(([params, infoUnits]) => {
+        const infoUnitId = +params?.infoUnitId;
+        const ifInfoUnitExists = infoUnits?.some((item) => item.id === infoUnitId);
+        if (ifInfoUnitExists && infoUnitId) {
+          this.store.dispatch(actions.selectInformationUnit({ id: infoUnitId }));
+        }
+        if (infoUnits?.length && !infoUnitId) {
+          const defaultInfoUnitId = infoUnits[0]?.id;
+          this.store.dispatch(actions.selectInformationUnit({ id: defaultInfoUnitId }));
+          this.addRouteParamsToUrl(defaultInfoUnitId);
+        }
+      });
   }
 
   ngOnDestroy(): void {

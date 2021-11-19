@@ -9,9 +9,6 @@ export class AccountNumberPipe implements PipeTransform {
   constructor(private accountService: AccountService) {}
 
   transform(id: number): Observable<number> {
-    if (!id) {
-      return null;
-    }
-    return this.accountService.getAccountNumberById(id);
+    return id ? this.accountService.getAccountNumberById(id) : null;
   }
 }

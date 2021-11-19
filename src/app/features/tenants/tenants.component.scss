@@ -17,9 +17,9 @@
 .logo {
   padding: 82px 0 78px;
   text-align: center;
-  img {
-    height: 53px;
-    width: 161px;
+  svg {
+    width: 250px;
+    height: 33px;
   }
 }
 
@@ -58,7 +58,6 @@
     color: #fff;
     background: $primary-color;
     border-color: $primary-color;
-    font-weight: normal;
 
     &.disabled,
     &:disabled {

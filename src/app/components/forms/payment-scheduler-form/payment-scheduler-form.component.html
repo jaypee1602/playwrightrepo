@@ -187,6 +187,8 @@
     (updateScheduleItem)="handleUpdateScheduleItem($event)"
     [preliminaryVatReturnDate]="_preliminaryVatReturnDate"
     [documentDate]="_documentDate"
+    [selectedCategoryName]="selectedCategoryName"
+    (changedPaymentSheduler)="isPaymentShedulerChanged.emit($event)"
     (deleteScheduleItem)="handleScheduledPaymentDelete($event)"
   ></do-schedule-grid>
 </ng-container>

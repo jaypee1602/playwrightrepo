@@ -13,6 +13,10 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { LoaderComponent } from '@app/components/loader/loader.component';
 import { ScrollingModule } from '@angular/cdk/scrolling';
+import { MatTableModule } from '@angular/material/table';
+import { MatSortModule } from '@angular/material/sort';
+import { PipesModule } from '@app/shared/pipes/pipes.module';
+import { TealUIModule } from '@teal-ui';
 import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
 import { RequestNotificationComponent } from './notifications/request-notification/request-notification.component';
 import { WidgetNotificationComponent } from './notifications/widget-notification/widget-notification.component';
@@ -21,6 +25,7 @@ import { ButtonComponent } from './button/button.component';
 import { GenericTypeAheadSelectComponent } from './type-ahead-select/type-ahead-select.component';
 import { AccountsSelectComponent } from './accounts-select/accounts-select.component';
 import { YearSliderComponent } from './year-slider/year-slider.component';
+import { MatchingTransactionsGridComponent } from './matching-transactions-grid/matching-transactions-grid.component';
 
 const COMPONENTS_TO_EXPORT = [
   ConfirmDialogComponent,
@@ -31,6 +36,7 @@ const COMPONENTS_TO_EXPORT = [
   AccountsSelectComponent,
   LoaderComponent,
   YearSliderComponent,
+  MatchingTransactionsGridComponent,
 ];
 
 @NgModule({
@@ -52,6 +58,10 @@ const COMPONENTS_TO_EXPORT = [
     TranslateModule,
     MatProgressSpinnerModule,
     ScrollingModule,
+    MatTableModule,
+    MatSortModule,
+    PipesModule,
+    TealUIModule,
   ],
 })
 export class ComponentsModule {}

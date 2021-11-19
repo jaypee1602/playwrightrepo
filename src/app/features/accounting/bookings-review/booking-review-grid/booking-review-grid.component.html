@@ -37,6 +37,7 @@
           <do-positions-grid
             [positions]="journalEntry?.debitPositions"
             [currency]="journalEntry?.currency"
+            [refObjectId]="journalEntry?.refObjectId"
             class="positions-grid">
           </do-positions-grid>
         </td>
@@ -51,6 +52,7 @@
           <do-positions-grid
             [positions]="journalEntry?.creditPositions"
             [currency]="journalEntry?.currency"
+            [refObjectId]="journalEntry?.refObjectId"
             class="positions-grid">
           </do-positions-grid>
         </td>
@@ -60,7 +62,7 @@
       <ng-container matColumnDef="bookingDate">
         <th mat-header-cell id="bookingDate" *matHeaderCellDef>Booking date</th>
         <td mat-cell *matCellDef="let journalEntry">
-          {{journalEntry?.bookingDate | date}}
+          {{journalEntry?.bookingDate | localizedDate}}
         </td>
       </ng-container>
 
@@ -70,7 +72,7 @@
           <span translate>journalEntry.documentDate</span>
         </th>
         <td mat-cell *matCellDef="let journalEntry">
-          {{journalEntry?.documentDate | date}}
+          {{journalEntry?.documentDate | localizedDate}}
         </td>
       </ng-container>
 
@@ -80,7 +82,7 @@
           <span translate>journalEntry.serviceDateStart</span>
         </th>
         <td mat-cell *matCellDef="let journalEntry">
-          {{journalEntry?.serviceDateStart | date}}
+          {{journalEntry?.serviceDateStart | localizedDate}}
         </td>
       </ng-container>
 
@@ -90,7 +92,7 @@
           <span translate>journalEntry.serviceDateEnd</span>
         </th>
         <td mat-cell *matCellDef="let journalEntry">
-          {{journalEntry?.serviceDateEnd | date}}
+          {{journalEntry?.serviceDateEnd | localizedDate}}
         </td>
       </ng-container>
 
@@ -100,7 +102,7 @@
           <span translate>journalEntry.preliminaryVatReturnDate</span>
         </th>
         <td mat-cell *matCellDef="let journalEntry">
-          {{journalEntry?.preliminaryVatReturnDate | date: 'LLLL yyyy'}}
+          {{journalEntry?.preliminaryVatReturnDate | localizedDate: 'LLLL yyyy'}}
         </td>
       </ng-container>
 
@@ -207,10 +209,13 @@
   </div>
 
   <div class="table-btns">
-    <button
+    <teal-button
+      type="button"
+      size="medium"
+      buttonClass="primary"
+      [text]="'labels.reviewPerMonth' | translate"
       [disabled]="!checkReviewed()"
-      mat-raised-button (click)="onReview()" color="primary">
-      <span translate>labels.reviewPerMonth</span>
-    </button>
+      (buttonClickHandler)="onReview()">
+    </teal-button>
   </div>
 </div>

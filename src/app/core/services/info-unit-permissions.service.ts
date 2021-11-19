@@ -18,7 +18,7 @@ import {
   CONTRACT_RIGHTS_FOR_VALIDATE,
   CONTRACT_RIGHTS_FOR_ASCERTAINMENT,
 } from '@app/constants';
-import { Categories } from '@app/core/models';
+import { Categories, UserRefObjPermissionsEnum } from '@app/core/models';
 
 @Injectable({
   providedIn: 'root',
@@ -54,7 +54,9 @@ export class InfoUnitPermissionsService {
           if (refObjectRight && refObjectRight.permissions) {
             this.permissions$.next(refObjectRight.permissions);
             this.categoryPermissions$.next(
-              refObjectRight.permissions.filter((permission) => CATEGORIES_RIGHTS.includes(permission)),
+              refObjectRight.permissions.filter((permission: UserRefObjPermissionsEnum) =>
+                CATEGORIES_RIGHTS.includes(permission),
+              ),
             );
           } else {
             this.permissions$.next(null);

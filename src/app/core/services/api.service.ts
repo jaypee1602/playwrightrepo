@@ -36,6 +36,7 @@ import {
   CreatePaymentData,
   TransactionAssignCreate,
   TransactionAssign,
+  UserCreate,
 } from '@app/core/models';
 import { StoreService } from '@app/core/services/store.service';
 import { environment } from '../../../environments/environment';
@@ -260,7 +261,7 @@ export class ApiService {
     return this.http.put(`${environment.api().userRightsApi}/${userRights.userId}`, userRights);
   }
 
-  upsertUser(user: Partial<User>): Observable<User> {
+  upsertUser(user: Partial<UserCreate>): Observable<User> {
     return user.id ? this.updateUser(user) : this.createUser(user);
   }
 
@@ -488,16 +489,21 @@ export class ApiService {
       .pipe(map((data: { bankAccounts: BankAccount[] }) => data.bankAccounts));
   }
 
-  updatePaymentAccount(id: number, aliasName: string, refObjectId: number): Observable<BankAccount> {
+  updatePaymentAccount(
+    id: number,
+    aliasName: string,
+    refObjectId: number,
+    customOverdraftLimit: number,
+  ): Observable<BankAccount> {
     return this.http
-      .put(`${environment.api().bankAccountsApi}/${id}`, { aliasName, refObjectId })
+      .put(`${environment.api().bankAccountsApi}/${id}`, { aliasName, refObjectId, customOverdraftLimit })
       .pipe(map((data: { bankAccount: BankAccount }) => data.bankAccount));
   }
 
   updateBatchPaymentAccounts(payments: BankAccount[]): Observable<BankAccount[]> {
     const payments$ = payments.map((payment) => {
-      const { id, aliasName, refObjectId } = payment;
-      return this.updatePaymentAccount(id, aliasName, refObjectId);
+      const { id, aliasName, refObjectId, customOverdraftLimit } = payment;
+      return this.updatePaymentAccount(id, aliasName, refObjectId, customOverdraftLimit);
     });
     return zip(...payments$);
   }
@@ -667,8 +673,8 @@ export class ApiService {
       .pipe(map((data: { importMapping: ImportMapping }) => data.importMapping));
   }
 
-  deleteImportMapping(importMappingId: number, refObjectId: number): Observable<ImportMapping> {
-    return this.http.delete(
+  deleteImportMapping(importMappingId: number, refObjectId: number): Observable<DeleteResponse> {
+    return this.http.delete<DeleteResponse>(
       `${environment.api().refObjectsApi}/${refObjectId}/importMappings/${importMappingId}`,
     );
   }

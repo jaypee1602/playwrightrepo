@@ -8,6 +8,7 @@ import { StatusSelectModule } from '@app/components/status-select/status-select.
 import { UsersSelectModule } from '@app/components/users-select/users-select.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { ScheduleGridModule } from '@app/components/forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
+import { TealUIModule } from '@teal-ui';
 import { SummaryDialogComponent } from './summary-dialog/summary-dialog.component';
 import { DocumentsGridComponent } from './documents-grid/documents-grid.component';
 import { DocumentsComponent } from './documents.component';
@@ -24,6 +25,7 @@ import { DocumentsComponent } from './documents.component';
     StatusSelectModule,
     DocumentDialogModule,
     ScheduleGridModule,
+    TealUIModule,
   ],
 })
 export class DocumentsModule {}

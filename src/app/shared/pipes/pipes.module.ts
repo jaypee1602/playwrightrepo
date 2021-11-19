@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
-import { CustomCurrencyPipe } from './custom-currency.pipe';
+import { TaxAccountLabelPipe } from './tax-account-label.pipe';
+import { LocalizedCurrencyPipe } from './localized-currency.pipe';
 import { CategoryNamePipe } from './category-name.pipe';
 import { RefObjectNamePipe } from './ref-object-name.pipe';
 import { PartnerNamePipe } from './partner-name.pipe';
@@ -14,10 +15,13 @@ import { PaymentAccountNamePipe } from './payment-number-name.pipe';
 import { RefObjectNameByBankAccountIdPipe } from './ref-object-name-by-bank-account-id.pipe';
 import { ImportMappingNamePipe } from './import-mapping-name.pipe';
 import { JournalEntryTagPipe } from './journal-entry-tag.pipe';
+import { LocalizedDatePipe } from './localized-date.pipe';
+import { UserInitialsPipe } from './user-initials.pipe';
 
 @NgModule({
   declarations: [
-    CustomCurrencyPipe,
+    LocalizedCurrencyPipe,
+    LocalizedDatePipe,
     CategoryNamePipe,
     RefObjectNamePipe,
     PartnerNamePipe,
@@ -32,9 +36,12 @@ import { JournalEntryTagPipe } from './journal-entry-tag.pipe';
     RefObjectNameByBankAccountIdPipe,
     ImportMappingNamePipe,
     JournalEntryTagPipe,
+    TaxAccountLabelPipe,
+    UserInitialsPipe,
   ],
   exports: [
-    CustomCurrencyPipe,
+    LocalizedCurrencyPipe,
+    LocalizedDatePipe,
     CategoryNamePipe,
     RefObjectNamePipe,
     PartnerNamePipe,
@@ -49,6 +56,8 @@ import { JournalEntryTagPipe } from './journal-entry-tag.pipe';
     RefObjectNameByBankAccountIdPipe,
     ImportMappingNamePipe,
     JournalEntryTagPipe,
+    TaxAccountLabelPipe,
+    UserInitialsPipe,
   ],
 })
 export class PipesModule {}

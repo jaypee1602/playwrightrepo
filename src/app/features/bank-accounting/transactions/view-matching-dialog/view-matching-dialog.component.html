@@ -1,0 +1,25 @@
+<h1 mat-dialog-title>
+  <span translate>views.transactions.matchingDialogTitle</span>
+</h1>
+<div mat-dialog-content class="text-left default-table-rows">
+  <h6 translate>basicEntities.confirmingPapers</h6>
+  <do-infounit-grid
+    *ngIf="!(isInfoUnitsLoading$ | async)"
+    [isPreview]="false"
+    [noTableFilter]="true"
+    [informationUnits]="filteredInfoUnits">
+  </do-infounit-grid>
+  <mat-spinner *ngIf="isInfoUnitsLoading$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+  <br>
+  <h6 translate>basicEntities.transactions</h6>
+  <do-matching-transactions-grid
+    *ngIf="!(isLoadingMatchingTransactions | async)"
+    [transactions]="matchingTransactions$ | async">
+  </do-matching-transactions-grid>
+  <mat-spinner *ngIf="isLoadingMatchingTransactions | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+</div>
+<div mat-dialog-actions>
+  <button mat-raised-button mat-dialog-close color="primary" id="close-dialog-btn">
+    <span translate>actions.cancel</span>
+  </button>
+</div>

@@ -4,6 +4,7 @@ import { Component, OnInit } from '@angular/core';
 import {
   BankAccount,
   CashBook,
+  PaymentAccountRights,
   RefObject,
   User,
   UserPermissionsEnum,
@@ -328,10 +329,11 @@ export class UsersRightsComponent implements OnInit {
         if (foundPaymentAccountRight) {
           foundPaymentAccountRight.permissions = [...foundPaymentAccountRight.permissions, permissionId];
         } else {
-          foundOriginalUserRights.paymentAccountRights.push({
+          const paymentAccountRights = {
             paymentAccountId: this.selectedPaymentAccountId,
             permissions: [permissionId],
-          });
+          } as PaymentAccountRights;
+          foundOriginalUserRights.paymentAccountRights.push(paymentAccountRights);
         }
       }
     });

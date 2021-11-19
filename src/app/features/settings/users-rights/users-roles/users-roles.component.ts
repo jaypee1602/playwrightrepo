@@ -4,7 +4,6 @@ import { User, UserRole } from '@app/core/models';
 import { Store } from '@ngrx/store';
 import { UsersActions, UsersState } from '@app/core/entities/users';
 import { getUserRightsById } from '@app/core/entities';
-import { TranslateService } from '@ngx-translate/core';
 
 @UntilDestroy()
 @Component({
@@ -13,26 +12,13 @@ import { TranslateService } from '@ngx-translate/core';
   styleUrls: ['./users-roles.component.scss'],
 })
 export class UsersRolesComponent {
-  userRoles = [
-    {
-      id: UserRole.USER_ADMIN,
-      name: this.translateService.instant('views.permissions.userAdmin'),
-    },
-    {
-      id: UserRole.REFOBJECT_ADMIN,
-      name: this.translateService.instant('views.permissions.refObjectAdmin'),
-    },
-    {
-      id: UserRole.WORKSPACE_ADMIN,
-      name: this.translateService.instant('views.permissions.workspaceAdmin'),
-    },
-  ];
-
   selectedUserId: number;
 
-  currentUserRoles: string[];
+  isAdmin: boolean;
 
-  constructor(private store: Store<UsersState>, private translateService: TranslateService) {}
+  userRoles: UserRole[];
+
+  constructor(private store: Store<UsersState>) {}
 
   onSelectUser(user: User): void {
     this.selectedUserId = user?.id;
@@ -42,13 +28,17 @@ export class UsersRolesComponent {
       .pipe(untilDestroyed(this))
       .subscribe((userRights) => {
         if (userRights) {
-          this.currentUserRoles = userRights.roles;
+          this.userRoles = userRights?.roles;
+          this.isAdmin = userRights?.roles?.some((role) => role === UserRole.ADMIN);
         }
       });
   }
 
   onSaveUserRoles(): void {
-    const userRights = { userId: this.selectedUserId, roles: this.currentUserRoles };
+    const userRights = {
+      userId: this.selectedUserId,
+      roles: this.isAdmin ? [UserRole.ADMIN, ...this.userRoles] : [UserRole.READ],
+    };
     this.store.dispatch(UsersActions.UpdateUserRights({ userRights }));
   }
 }

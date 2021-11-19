@@ -1,14 +1,16 @@
-import { Component, Output, EventEmitter, Optional, Inject } from '@angular/core';
+import { Component, Output, EventEmitter, Inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { takeWhile } from 'rxjs/operators';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { AccountService, RefObjectService } from '@app/core/services';
-import { Account, TransactionAssignCreate } from '@app/core/models';
+import {
+  Account,
+  TaxAccountGroupType,
+  TransactionAssignCreate,
+  TransactionAugmented,
+} from '@app/core/models';
 import { Observable } from 'rxjs';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { TAX_VALUE_MAP } from '@app/constants';
+import { TAX_ACCOUNT_GROUP_ID_TO_UNDERSCORED_ID } from '@app/constants';
 
-@UntilDestroy()
 @Component({
   selector: 'do-transaction-assign-dialog',
   templateUrl: './transaction-assign-dialog.component.html',
@@ -18,13 +20,13 @@ export class TransactionAssignDialogComponent {
 
   isLoading$: Observable<boolean>;
 
-  accounts: Account[];
+  accounts$: Observable<Account[]>;
 
   refObjectType: string;
 
-  refObjectId: number;
-
   isIdOfReverseChargeTaxAccountGroup: boolean;
+
+  taxAccountGroupType = TaxAccountGroupType;
 
   @Output() createAssigning = new EventEmitter<TransactionAssignCreate>();
 
@@ -32,32 +34,15 @@ export class TransactionAssignDialogComponent {
     private accountService: AccountService,
     private fb: FormBuilder,
     private refObjectService: RefObjectService,
-    @Optional() @Inject(MAT_DIALOG_DATA) public transactionId: number,
+    @Inject(MAT_DIALOG_DATA) public transaction: TransactionAugmented,
   ) {
-    this.formGroup = this.fb.group({
-      refObjectId: [null, Validators.required],
-      bookingAccountId: [{ value: null, disabled: true }, Validators.required],
-      taxType: [{ value: null, disabled: true }],
+    this.formGroup = fb.group({
+      bookingAccountId: [null, Validators.required],
+      taxType: [null],
       taxValue: [null],
     });
     this.isLoading$ = accountService.isLoadingBookingAccounts$;
-    this.formGroup.valueChanges.pipe(untilDestroyed(this)).subscribe((value) => {
-      const { refObjectId } = value;
-      this.getBookingAccounts(refObjectId);
-      this.refObjectType = this.refObjectService.getRefObjectType(refObjectId);
-    });
-  }
-
-  private getBookingAccounts(id): void {
-    this.accountService
-      .getBookingAccounts(id)
-      .pipe(
-        takeWhile(() => id === this.refObjectId),
-        untilDestroyed(this),
-      )
-      .subscribe(async (accounts) => {
-        this.accounts = [...accounts];
-      });
+    this.setRefObject(transaction);
   }
 
   changeTaxRate(tax: number | string): void {
@@ -67,21 +52,22 @@ export class TransactionAssignDialogComponent {
     }
   }
 
-  onSelectRefObject(refObjectId: number): void {
-    this.refObjectId = refObjectId;
-    this.enableFields(this.refObjectId);
-  }
-
-  enableFields(refObjectId: number): void {
-    if (refObjectId) {
-      this.formGroup.get('bookingAccountId').enable();
-      this.formGroup.get('taxType').enable();
+  setRefObject(transaction: TransactionAugmented): void {
+    if (transaction) {
+      const { refObjectId$ } = transaction;
+      this.refObjectType = this.refObjectService.getRefObjectType(refObjectId$);
+      this.accounts$ = this.accountService.getBookingAccounts(refObjectId$);
     }
   }
 
   onSave(): void {
     const { value } = this.formGroup;
-    const taxType = TAX_VALUE_MAP[value.taxType];
-    this.createAssigning.emit({ ...value, transactionId: this.transactionId, taxType });
+    const taxType = TAX_ACCOUNT_GROUP_ID_TO_UNDERSCORED_ID[value.taxType];
+    this.createAssigning.emit({
+      ...value,
+      transactionId: this.transaction?.id,
+      refObjectId: this.transaction?.refObjectId$,
+      taxType,
+    });
   }
 }

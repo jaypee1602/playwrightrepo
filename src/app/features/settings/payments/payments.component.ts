@@ -7,7 +7,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
 import { NotificationService, StoreService } from '@app/core/services';
 import { getPaymentsAll, getPaymentsIsLoading, EntityActions } from '@app/core/entities';
-import { isMyUserRefObjectAdmin } from '@app/core/store/my-user';
+import { isMyUserAdmin } from '@app/core/store/my-user';
 import {
   getIsLoadingBankData,
   getIsLoadingRefreshConnection,
@@ -23,6 +23,7 @@ export interface PartialPaymentAccount {
   id: number;
   aliasName: string;
   refObjectId: number;
+  customOverdraftLimit: number;
   name?: string;
 }
 
@@ -50,7 +51,7 @@ export class PaymentsComponent {
 
   isLoadingRefreshConnection$: Observable<boolean>;
 
-  isUserRefObjectAdmin$: Observable<boolean>;
+  isUserAdmin$: Observable<boolean>;
 
   snackBarRef: MatSnackBarRef<RequestNotificationComponent>;
 
@@ -99,7 +100,7 @@ export class PaymentsComponent {
         }
       });
     this.isLoadingRefreshConnection$ = this.store.select(getIsLoadingRefreshConnection);
-    this.isUserRefObjectAdmin$ = this.store.select(isMyUserRefObjectAdmin);
+    this.isUserAdmin$ = this.store.select(isMyUserAdmin);
     this.checkForCallbackAfterAuth();
   }
 
@@ -189,14 +190,20 @@ export class PaymentsComponent {
     this.paymentsForSave = [];
     const paymentsEntityFromEdit = this.getPaymentsEntityFromEdit(payments);
     Object.values(paymentsEntityFromEdit).forEach((payment: PartialPaymentAccount) => {
-      const { id, aliasName, refObjectId } = payment;
+      const { id, aliasName, refObjectId, customOverdraftLimit } = payment;
       const initPayment = this.payments.find((item) => item.id === id);
       const name = typeof aliasName === 'string' ? aliasName.trim() : '';
       const initAliasName = initPayment?.aliasName ?? '';
       const isAliasNameChanged = initAliasName !== name;
       const isRefObjectChanged = initPayment?.refObjectId !== refObjectId;
-      if (isRefObjectChanged || isAliasNameChanged) {
-        this.paymentsForSave.push(payment);
+      const isOverdraftChanged = initPayment?.customOverdraftLimit !== customOverdraftLimit;
+      if (isRefObjectChanged || isAliasNameChanged || isOverdraftChanged) {
+        this.paymentsForSave.push({
+          ...payment,
+          customOverdraftLimit: customOverdraftLimit
+            ? +customOverdraftLimit.toFixed(2)
+            : customOverdraftLimit,
+        });
       }
     });
   }

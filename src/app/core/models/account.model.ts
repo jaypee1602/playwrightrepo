@@ -1,3 +1,4 @@
+import { NodeTypeIds } from '@app/core/models/refObject.model';
 import { AccountType } from './paymentAccount.model';
 
 export interface AccountCategory {
@@ -21,16 +22,30 @@ export interface Account {
   label?: string;
 }
 
-export enum TaxAccountGroupType {
+export enum TaxAccountType {
+  custom = 'custom',
+  '19%' = '19%',
+  '7%' = '7%',
   RC19 = 'RC19',
   IG19 = 'IG19',
   IG7 = 'IG7',
-  default = 'default',
+}
+
+export enum TaxAccountGroupType {
+  STANDARD = 'STANDARD',
+  REVERSE_CHARGE = 'REVERSE_CHARGE',
+  ALL = 'ALL',
+}
+
+export interface TaxAccountConditionKey {
+  isIncomingInvoice: boolean;
+  isQuota: boolean;
+  refObjectType: NodeTypeIds;
+  taxAccountType: TaxAccountType;
 }
 
 export interface TaxAccountGroup {
-  id: number | string;
-  type: TaxAccountGroupType;
+  id: TaxAccountType;
   value: number;
   label: string;
 }

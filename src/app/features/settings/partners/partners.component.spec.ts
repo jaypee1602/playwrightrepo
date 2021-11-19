@@ -6,6 +6,7 @@ import { UpsertPartnerComponent } from '@app/features/settings/partners/upsert-p
 import { CardViewModule } from '@app/components/card-view/card-view.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TealUIModule } from '@teal-ui';
 import { PartnersGridComponent } from './partners-grid/partners-grid.component';
 import { PartnersComponent } from './partners.component';
 
@@ -23,6 +24,7 @@ describe('PartnersComponent', () => {
           TranslateModule.forRoot(),
           PartnerFieldsModule,
           CardViewModule,
+          TealUIModule,
         ],
       }).compileComponents();
     }),

@@ -1,12 +1,8 @@
 import { SharedTestModule } from '@app/shared/shared.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
-import { registerLocaleData } from '@angular/common';
-import localeDe from '@angular/common/locales/de';
 import { TranslateModule } from '@ngx-translate/core';
 import { EditJournalEntryDialogModule } from './edit-journal-entry-dialog.module';
 import { EditJournalEntryDialogComponent } from './edit-journal-entry-dialog.component';
-
-registerLocaleData(localeDe);
 
 describe('EditJournalEntryDialogComponent', () => {
   const createComponent = createComponentFactory({

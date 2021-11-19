@@ -15,10 +15,10 @@ import { APP_BASE_HREF } from '@angular/common';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { JournalEntriesGridModule } from '@app/features/accounting/journal-entries-grid/journalEntries-grid.component.module';
+import { TealUIModule } from '@teal-ui';
 import { TransactionAssignsGridComponent } from './transaction-assigns-grid/transaction-assigns-grid.component';
 import { MatchingsGridComponent } from './matchings-grid/matchings-grid.component';
 import { MatchingComponent } from './matching.component';
-import { MatchingTransactionsGridComponent } from './matching-transactions-grid/matching-transactions-grid.component';
 
 describe('MatchingComponent', () => {
   let component: MatchingComponent;
@@ -27,12 +27,7 @@ describe('MatchingComponent', () => {
   beforeEach(
     waitForAsync(() => {
       TestBed.configureTestingModule({
-        declarations: [
-          MatchingComponent,
-          MatchingsGridComponent,
-          MatchingTransactionsGridComponent,
-          TransactionAssignsGridComponent,
-        ],
+        declarations: [MatchingComponent, MatchingsGridComponent, TransactionAssignsGridComponent],
         imports: [
           HttpClientModule,
           RouterModule.forRoot([]),
@@ -49,6 +44,7 @@ describe('MatchingComponent', () => {
           TranslateModule.forRoot(),
           CashBookDetailsModule,
           JournalEntriesGridModule,
+          TealUIModule,
         ],
         providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
       }).compileComponents();

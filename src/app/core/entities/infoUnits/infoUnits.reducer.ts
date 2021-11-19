@@ -41,7 +41,6 @@ const reducer = createReducer(
   on(InfoUnitsActions.InfoUnitUpdateSuccess, (state, { infoUnit }) =>
     adapter.upsertOne(infoUnit, {
       ...state,
-      isBumped: false,
       isInfoUnitUpdating: false,
     }),
   ),

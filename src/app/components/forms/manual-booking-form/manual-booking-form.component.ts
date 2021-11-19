@@ -171,6 +171,7 @@ export class ManualBookingFormComponent implements OnInit {
     this.currentJournalEntry = null;
     this.useStoredJournalEntry = false;
     this.isDetailsVisible = false;
+    this.accounts = [...this.accounts];
   }
 
   private setDefaultValues() {
@@ -185,7 +186,7 @@ export class ManualBookingFormComponent implements OnInit {
     }
   }
 
-  changeTaxRate(taxBookingAccountId: number): void {
+  changeTaxRate(taxBookingAccountId: string): void {
     this.formService.changeBookingTaxRate(taxBookingAccountId, this.bookingFormGroup);
   }
 

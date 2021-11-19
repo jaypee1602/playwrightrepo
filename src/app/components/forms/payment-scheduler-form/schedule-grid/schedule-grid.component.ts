@@ -13,6 +13,7 @@ import {
 } from '@app/core/models';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import isEqual from 'lodash/isEqual';
+import { SelectionModel } from '@angular/cdk/collections';
 
 interface PaymentScheduleAugmented extends PaymentSchedule {
   $isChanged?: boolean;
@@ -54,6 +55,10 @@ export class ScheduleGridComponent {
 
   expandedElement: PaymentScheduleAugmented | null;
 
+  schedules: PaymentScheduleAugmented[];
+
+  selection = new SelectionModel<PaymentScheduleAugmented>(true, []);
+
   private _accounts: Account[];
 
   @Input()
@@ -72,6 +77,8 @@ export class ScheduleGridComponent {
   @Input() isApplicableForReverseCharge: boolean;
 
   @Input() selectedRefObjectId: number;
+
+  @Input() selectedCategoryName: string;
 
   @Input()
   costCenters1: CostCenter[];
@@ -128,6 +135,7 @@ export class ScheduleGridComponent {
       } else {
         targetItemsArray = targetItemsArray.map(this.populateScheduleAmount);
         this.displayedColumns = [
+          'select',
           'executionDateTime',
           'accountName',
           'amount',
@@ -149,7 +157,9 @@ export class ScheduleGridComponent {
   editScheduleItem: EventEmitter<PaymentSchedule> = new EventEmitter();
 
   @Output()
-  deleteScheduleItem: EventEmitter<PaymentSchedule> = new EventEmitter();
+  deleteScheduleItem: EventEmitter<PaymentSchedule[]> = new EventEmitter();
+
+  @Output() changedPaymentSheduler: EventEmitter<boolean> = new EventEmitter<boolean>();
 
   constructor(private utilsService: UtilsService) {}
 
@@ -159,8 +169,9 @@ export class ScheduleGridComponent {
     this.detectChanges(schedule);
   }
 
-  deleteEntry(entry: PaymentSchedule): void {
-    this.deleteScheduleItem.emit(entry);
+  deleteEntry(entry: PaymentSchedule | PaymentSchedule[]): void {
+    this.deleteScheduleItem.emit(Array.isArray(entry) ? entry : [entry]);
+    this.selection.clear();
   }
 
   save(schedule: PaymentScheduleAugmented): void {
@@ -174,6 +185,7 @@ export class ScheduleGridComponent {
   }
 
   initTable(data: PaymentScheduleAugmented[]): void {
+    this.schedules = data;
     this.dataSource = new MatTableDataSource<PaymentScheduleAugmented>(data);
   }
 
@@ -213,6 +225,8 @@ export class ScheduleGridComponent {
         schedule.$isChanged =
           schedule.$isChanged || oldDate !== this.utilsService.fullDateStringToISODate(schedule.$newDate);
       }
+
+      this.onChangedPaymentScheduler();
     });
   }
 
@@ -226,11 +240,35 @@ export class ScheduleGridComponent {
     };
   }
 
+  private onChangedPaymentScheduler(): void {
+    const unsavedPaymentSchedules = this.schedules.filter((val) => val.$isChanged);
+    this.changedPaymentSheduler.emit(!!unsavedPaymentSchedules.length);
+  }
+
   journalEntryChangeHandler(newEntry: JournalEntry, schedule: PaymentScheduleAugmented): void {
     if (newEntry) {
       // eslint-disable-next-line no-param-reassign
       schedule.$newValue = this.utilsService.removeEmptyFieldsFromObject(newEntry) as JournalEntry;
       this.detectChanges(schedule);
     }
+  }
+
+  public isAllSelected(): boolean {
+    const numSelected = this.selection.selected.length;
+    const numRows = this.dataSource.data.length;
+    return numSelected === numRows;
+  }
+
+  public masterToggle(): void {
+    if (this.isAllSelected()) {
+      this.selection.clear();
+      return;
+    }
+
+    this.selection.select(...this.dataSource.data);
+  }
+
+  public deleteEntries(): void {
+    this.deleteEntry(this.selection.selected);
   }
 }

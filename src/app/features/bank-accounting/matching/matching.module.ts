@@ -5,10 +5,10 @@ import { InfoUnitGridModule } from '@app/components/infoUnit/info-unit-grid/info
 import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { JournalEntriesGridModule } from '@app/features/accounting/journal-entries-grid/journalEntries-grid.component.module';
+import { TealUIModule } from '@teal-ui';
 import { MatchingComponent } from './matching.component';
 import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';
 import { MatchingsGridComponent } from './matchings-grid/matchings-grid.component';
-import { MatchingTransactionsGridComponent } from './matching-transactions-grid/matching-transactions-grid.component';
 import { TransactionAssignsGridComponent } from './transaction-assigns-grid/transaction-assigns-grid.component';
 
 @NgModule({
@@ -16,7 +16,6 @@ import { TransactionAssignsGridComponent } from './transaction-assigns-grid/tran
     MatchingComponent,
     MatchingDialogComponent,
     MatchingsGridComponent,
-    MatchingTransactionsGridComponent,
     TransactionAssignsGridComponent,
   ],
   imports: [
@@ -26,6 +25,7 @@ import { TransactionAssignsGridComponent } from './transaction-assigns-grid/tran
     TransactionsModule,
     PaymentMethodSelectModule,
     JournalEntriesGridModule,
+    TealUIModule,
   ],
   entryComponents: [MatchingDialogComponent],
   exports: [MatchingComponent],

@@ -74,14 +74,14 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
       this._formGroup = formGroup;
-      this._formGroup.valueChanges.subscribe((value) => {
-        const fieldValue = value[this.formControlName];
+      this._formGroup.controls[this.formControlName].valueChanges.subscribe((value) => {
         // timeout is required because the disabled state is updated after value change is triggered
         setTimeout(() => {
-          if (!fieldValue && !this.disabled) {
+          if (!value && !this.disabled) {
             this.searchString = '';
+            this.calculateScrollHeight();
           } else {
-            const account = this._accounts?.find((acc) => acc.id === fieldValue);
+            const account = this._accounts?.find((acc) => acc.id === value);
             if (account && this.searchString !== account && this.searchString !== account.name) {
               this.searchString = account;
               this.selectAccountById(account.id, false);
@@ -220,6 +220,9 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
       if (selectedAccount) {
         this.searchString = selectedAccount;
         this.selectAccount.emit(selectedAccount);
+      } else {
+        this.searchString = '';
+        this.selectAccount.emit(null);
       }
     }
   }

@@ -1,25 +1,26 @@
 <div class="row centered-row">
-  <div class="col-lg-3">
+  <div class="col-lg-2">
     <do-users-select-container
       title="{{'views.permissions.usersLabel' | translate}}"
       (selectUsers)="onSelectUser($event)">
     </do-users-select-container>
   </div>
-  <div class="col-lg-4">
-    <mat-form-field class="full-width-field" floatLabel="never">
-      <mat-label translate>views.permissions.rolesLabel</mat-label>
-      <mat-select multiple [(ngModel)]="currentUserRoles" [disabled]="!selectedUserId">
-        <mat-option *ngFor="let role of userRoles" [value]="role.id">{{role.name}}</mat-option>
-      </mat-select>
-    </mat-form-field>
-  </div>
-  <div class="col-lg-5">
-    <button
+  <div class="col-lg-2">
+    <mat-slide-toggle
+      [(ngModel)]="isAdmin"
       [disabled]="!selectedUserId"
-      mat-raised-button
-      color="primary"
-      (click)="onSaveUserRoles()">
-      <span translate>actions.save</span>
-    </button>
+      color="primary">
+      {{'views.permissions.userAdmin'| translate}}
+    </mat-slide-toggle>
+  </div>
+  <div class="col-lg-2">
+    <teal-button
+        type="button"
+        size="medium"
+        buttonClass="primary"
+        [text]="'actions.save' | translate "
+        [disabled]="!selectedUserId"
+        (buttonClickHandler)="onSaveUserRoles()">
+    </teal-button>
   </div>
 </div>

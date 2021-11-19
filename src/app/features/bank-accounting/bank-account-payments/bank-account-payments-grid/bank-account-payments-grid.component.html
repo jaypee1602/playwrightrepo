@@ -35,7 +35,7 @@
       <span translate>views.bankAccountPayments.amount</span>
     </th>
     <td mat-cell *matCellDef="let payment">
-      {{payment?.amount | currency: payment?.finApiBankAccount.currency}}
+      {{payment?.amount | localizedCurrency: payment?.finApiBankAccount.currency}}
     </td>
   </ng-container>
 
@@ -45,7 +45,7 @@
       <span translate>views.bankAccountPayments.requestDate</span>
     </th>
     <td mat-cell *matCellDef="let payment">
-      {{payment?.requestDate | date}}
+      {{payment?.requestDate | localizedDate}}
     </td>
   </ng-container>
 
@@ -55,7 +55,7 @@
       <span translate>views.bankAccountPayments.executionDate</span>
     </th>
     <td mat-cell *matCellDef="let payment">
-      {{payment?.executionDate | date}}
+      {{payment?.executionDate | localizedDate}}
     </td>
   </ng-container>
 
@@ -65,7 +65,7 @@
       <span translate>views.bankAccountPayments.updated</span>
     </th>
     <td mat-cell *matCellDef="let payment">
-      {{payment?.updated | date: 'MM.yyyy'}}
+      {{payment?.updated | localizedDate: 'MM.yyyy'}}
     </td>
   </ng-container>
 

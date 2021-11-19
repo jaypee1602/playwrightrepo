@@ -41,6 +41,19 @@
   <div class="error-msg">{{errorMessage}}</div>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>Abbrechen</button>
-  <button mat-raised-button color="primary" (click)="uploadFiles()" [disabled]="!files || isLoading">Upload</button>
+  <teal-button
+    type="button"
+    size="medium"
+    buttonClass="negative"
+    text="Abbrechen"
+    (buttonClickHandler)="dialogRef.close()">
+  </teal-button>
+  <teal-button
+    type="button"
+    size="medium"
+    buttonClass="primary"
+    text="Upload"
+    (buttonClickHandler)="uploadFiles()"
+    [disabled]="!files || isLoading">
+  </teal-button>
 </div>

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable, Subject } from 'rxjs';
@@ -14,12 +14,14 @@ import {
   InformationUnit,
   InfoUnitMatchingStatus,
   Matching,
+  RefObject,
   TransactionAssign,
   TransactionAugmented,
 } from '@app/core/models';
 import { MatDialog } from '@angular/material/dialog';
 import { MatchingDialogComponent } from '@app/features/bank-accounting/matching/matching-dialog/matching-dialog.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { FilterNames } from '@app/constants';
 
 @UntilDestroy()
 @Component({
@@ -52,12 +54,16 @@ export class MatchingComponent implements OnInit {
 
   transactionAssigns$: Observable<TransactionAssign[]>;
 
+  selectedRefObject: RefObject;
+
+  filterValue: { value: RefObject[]; name: FilterNames };
+
   constructor(
     private store: Store<State>,
     private dialogService: MatDialog,
     private confirmDialogService: ConfirmDialogService,
+    private changeRef: ChangeDetectorRef,
   ) {
-    this.isInfoUnitsLoading$ = store.select(getInfoUnitsIsLoading);
     this.store
       .select(getInfoUnitsAll)
       .pipe(untilDestroyed(this))
@@ -76,9 +82,10 @@ export class MatchingComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
     this.store.dispatch(EntityActions.MatchingsActions.LoadMatchings());
     this.store.dispatch(EntityActions.TransactionAssignsActions.LoadTransactionAssigns());
+    this.isInfoUnitsLoading$ = this.store.select(getInfoUnitsIsLoading);
+    this.changeRef.detectChanges();
   }
 
   createMatching(): void {
@@ -152,5 +159,11 @@ export class MatchingComponent implements OnInit {
           this.store.dispatch(EntityActions.TransactionAssignsActions.DeleteTransactionAssign({ id }));
         }
       });
+  }
+
+  onSelectRefObject(refObject: RefObject): void {
+    this.selectedRefObject = refObject;
+    this.filterValue = refObject ? { value: [refObject], name: FilterNames.refObjectId } : null;
+    this.clearValues();
   }
 }

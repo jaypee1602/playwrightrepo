@@ -243,6 +243,7 @@ export class BookingsReviewComponent implements OnInit {
         journalEntry,
         infoUnit,
       },
+      autoFocus: false,
     });
 
     dialogRef.componentInstance.updateJournalEntry.pipe(untilDestroyed(this)).subscribe((updatedEntry) => {

@@ -21,7 +21,7 @@
     </div>
     <ng-container *ngIf="!(isLoadingInfoUnits$ | async) && !(isLoadingPayments$ | async)">
       <div class="col-sm-12 col-md-6 col-lg-6 column">
-        <h5 translate>views.payInfoUnit.confirmingPapers</h5>
+        <h5 translate>basicEntities.confirmingPapers</h5>
         <div class="column-body has-table" *ngIf="!(isLoadingInfoUnits$ | async)">
           <do-infounit-grid
             class="table-component"
@@ -62,13 +62,14 @@
   </div>
   <div class="bottom-button text-center"
     *ngIf="!(isLoadingInfoUnits$ | async) && !(isLoadingPayments$ | async)">
-    <button
+    <teal-button
       *ngIf="paymentAccounts.length"
-      mat-raised-button
-      (click)="pay()"
-      color="primary"
-      [disabled]="!(selectedPayment?.balance && totalAmount && selectedPayment?.balance >= totalAmount)">
-        <span translate>views.payInfoUnit.numbers</span>
-    </button>
+      type="button"
+      size="medium"
+      buttonClass="primary"
+      [text]="'views.payInfoUnit.numbers' | translate "
+      [disabled]="!(selectedPayment?.balance && totalAmount && selectedPayment?.balance >= totalAmount)"
+      (buttonClickHandler)="pay()">
+    </teal-button>
   </div>
 </div>

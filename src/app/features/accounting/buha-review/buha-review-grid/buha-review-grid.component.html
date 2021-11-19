@@ -14,14 +14,14 @@
     <th mat-header-cell id="startDate" *matHeaderCellDef>
       <div class="table-date-wrapper">
         <strong>
-          {{item.startDate | date: 'LLLL yyyy'}}
+          {{item.startDate | localizedDate: 'LLLL yyyy'}}
         </strong>
       </div>
     </th>
     <td mat-cell *matCellDef="let element" [ngStyle]="{ width: (hideNames ? 100 / _datesList?.length : 75 / _datesList?.length) + '%' }">
       <ng-container *ngIf="element[item.monthKey]">
         <a class="link" routerLink="/accounting/{{routesList.bookingsReview}}" [queryParams]="{date: item.startDate.slice(0, -3)}">
-          {{element[item.monthKey] | customcurrency: 'EUR'}}
+          {{element[item.monthKey] | localizedCurrency}}
         </a>
       </ng-container>
       <ng-container *ngIf="!element[item.monthKey]">

@@ -1,8 +1,9 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { Dictionary } from '@ngrx/entity';
 import { MatTableDataSource } from '@angular/material/table';
 import { DateTypes, JournalEntryStatus, JournalEntry, JournalEntrySourceType } from '@app/core/models';
 import { FilterNames } from '@app/constants';
+import { MatSort } from '@angular/material/sort';
 
 interface FilterValue {
   [FilterNames.statusId]: string;
@@ -33,6 +34,8 @@ export class JournalEntriesGridComponent {
   @Input() hideControls = false;
 
   @Input() dateType = DateTypes.serviceDateEnd;
+
+  @Input() refObjectId: number;
 
   @Input() set journalEntries(journalEntries: JournalEntry[]) {
     if (journalEntries) {
@@ -77,8 +80,11 @@ export class JournalEntriesGridComponent {
 
   @Output() editJournalEntry = new EventEmitter<JournalEntry>();
 
+  @ViewChild(MatSort, { static: true }) sort: MatSort;
+
   initTable(data: JournalEntry[]): void {
     this.dataSource = new MatTableDataSource(data);
+    this.dataSource.sort = this.sort;
     this.dataSource.filterPredicate = (journalEntry, filter) => {
       // if serviceDateEnd null use serviceDateStart
       const date =

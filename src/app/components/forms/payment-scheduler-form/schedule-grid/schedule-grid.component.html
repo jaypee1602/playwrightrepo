@@ -6,12 +6,30 @@
   [dataSource]="dataSource"
 >
 
+<!-- Checkbox Column -->
+<ng-container matColumnDef="select">
+  <th mat-header-cell id="selectAll" *matHeaderCellDef>
+    <mat-checkbox (change)="$event ? masterToggle() : null"
+                  [checked]="selection.hasValue() && isAllSelected()"
+                  [indeterminate]="selection.hasValue() && !isAllSelected()"
+                  color="primary">
+    </mat-checkbox>
+  </th>
+  <td mat-cell *matCellDef="let row">
+    <mat-checkbox (click)="$event.stopPropagation()"
+                  (change)="$event ? selection.toggle(row) : null"
+                  [checked]="selection.isSelected(row)"
+                  color="primary">
+    </mat-checkbox>
+  </td>
+</ng-container>
+
   <!-- Created Column -->
   <ng-container matColumnDef="executionDateTime">
     <th mat-header-cell id="executionDateTime" *matHeaderCellDef>
       <mat-label translate>labels.date</mat-label>
     </th>
-    <td mat-cell *matCellDef="let element">{{element?.executionDateTime | date}} </td>
+    <td mat-cell *matCellDef="let element">{{element?.executionDateTime | localizedDate}} </td>
   </ng-container>
 
   <!-- Created Column -->
@@ -19,7 +37,7 @@
     <th mat-header-cell id="accountName" *matHeaderCellDef>
       <mat-label translate>journalEntry.account</mat-label>
     </th>
-    <td mat-cell *matCellDef="let element">{{element?.journalEntries[0].debitPositions[0].bookingAccountId | accountName}} </td>
+    <td mat-cell *matCellDef="let element">{{element?.journalEntries[0].debitPositions[0].bookingAccountId | accountName | async}} </td>
   </ng-container>
 
 
@@ -28,7 +46,9 @@
     <th mat-header-cell id="amount" *matHeaderCellDef>
       <mat-label translate>journalEntry.amount</mat-label>
     </th>
-    <td mat-cell *matCellDef="let element">{{element?.$amount ? (element?.$amount | currency: element?.journalEntries[0].currency) : null}}</td>
+    <td mat-cell *matCellDef="let element">
+      {{element?.$amount ? (element?.$amount | localizedCurrency: element?.journalEntries[0].currency) : ''}}
+    </td>
   </ng-container>
 
   <!-- Amount Column -->
@@ -110,6 +130,7 @@
             [costCenters2]="costCenters2"
             [preliminaryVatReturnDate]="preliminaryVatReturnDate"
             [documentDate]="documentDate"
+            [selectedCategoryName]="selectedCategoryName"
             (journalEntryChange)="journalEntryChangeHandler($event, entry)">
           </do-journal-entry-editable>
 
@@ -129,6 +150,17 @@
 <div *ngIf="showDots" class="dots">. . .</div>
 <span *ngIf="nextSchedule && nextSchedule?.executionDateTime" class="next-schedule">
   <mat-icon>access_alarm</mat-icon>
-  {{nextSchedule?.executionDateTime | date}} -&nbsp;
-  {{nextSchedule?.$amount && (nextSchedule.$amount | currency: nextSchedule?.journalEntries[0].currency || 'EUR')}}
+  {{nextSchedule?.executionDateTime | localizedDate}} -
+  {{nextSchedule?.$amount && (nextSchedule.$amount | localizedCurrency: nextSchedule?.journalEntries[0].currency)}}
 </span>
+<teal-button
+  [disabled]="!selection?.selected?.length"
+  *ngIf="this.viewMode !== 'next-schedule'"
+  type="button"
+  size="small"
+  buttonClass="primary"
+  [text]="selection?.selected?.length || '0'"
+  iconBefore="delete"
+  (buttonClickHandler)="deleteEntries()">
+</teal-button>
+

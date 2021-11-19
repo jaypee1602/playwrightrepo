@@ -1,20 +1,8 @@
-export interface UserRights {
-  userId: number;
-  refObjectRights?: RefObjectRight[];
-  paymentAccountRights?: PaymentAccountRight[];
-  roles?: string[];
-}
+import { components } from './openapi';
 
-interface RefObjectRight {
-  refObjectId: number;
-  permissions: UserRefObjPermissionsEnum[];
-}
+export type UserRights = components['schemas']['UserRightsDTO'];
 
-interface PaymentAccountRight {
-  paymentAccountId: number;
-  paymentAccountType?: string;
-  permissions: string[];
-}
+export type PaymentAccountRights = components['schemas']['PaymentAccountRightsDTO'];
 
 export enum UserRefObjPermissionsEnum {
   ADMINISTRATION = 'ADMINISTRATION',
@@ -52,9 +40,7 @@ export enum UserPermissionsEnum {
 
 export enum UserRole {
   READ = 'READ',
-  USER_ADMIN = 'USER_ADMIN',
-  REFOBJECT_ADMIN = 'REFOBJECT_ADMIN',
-  WORKSPACE_ADMIN = 'WORKSPACE_ADMIN',
+  ADMIN = 'ADMIN',
 }
 
 export function generateMockUserRights(): UserRights {
@@ -77,7 +63,7 @@ export function generateMockUserRights(): UserRights {
         permissions: [],
       },
     ],
-    roles: ['WORKSPACE_ADMIN', 'WORKSPACE_ADMIN'],
+    roles: ['ADMIN'],
     userId: 8,
   };
 }
@@ -103,7 +89,7 @@ export function generateMockUsersRights(): UserRights[] {
           permissions: [],
         },
       ],
-      roles: ['WORKSPACE_ADMIN', 'WORKSPACE_ADMIN'],
+      roles: ['ADMIN'],
       userId: 8,
     },
   ];

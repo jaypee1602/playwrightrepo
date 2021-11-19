@@ -98,8 +98,11 @@ export class EditJournalEntryDialogComponent {
   }
 
   private async subscribeToAccounts(dialogData) {
-    this.bookingAccounts$ = this.accountService.getBookingAccounts(this.dialogData.refObjectId);
-    this.setJournalEntry(dialogData.journalEntry);
+    // setTimeout is used for triggering valueChanges for the 'do-accounts-select' component
+    setTimeout(() => {
+      this.bookingAccounts$ = this.accountService.getBookingAccounts(dialogData.refObjectId);
+      this.setJournalEntry(dialogData.journalEntry);
+    });
   }
 
   calculateSum(): void {
@@ -122,7 +125,7 @@ export class EditJournalEntryDialogComponent {
     }
   }
 
-  changeTaxRate(taxBookingAccountId: number): void {
+  changeTaxRate(taxBookingAccountId: string): void {
     this.formService.changeBookingTaxRate(taxBookingAccountId, this.bookingFormGroup);
   }
 
@@ -139,6 +142,9 @@ export class EditJournalEntryDialogComponent {
       },
       this.dialogData?.journalEntry?.sourceType,
       this.dialogData?.journalEntry?.refObjectId,
+      null,
+      false,
+      this.dialogData?.infoUnit?.category,
     );
     this.updateJournalEntry.emit(journalEntry);
   }

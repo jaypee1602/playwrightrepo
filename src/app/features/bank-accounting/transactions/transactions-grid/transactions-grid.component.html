@@ -8,7 +8,8 @@
       <mat-checkbox (click)="$event.stopPropagation()"
                     (change)="$event ? toggle(row) : null"
                     [checked]="selection.isSelected(row)"
-                    [disabled]="selectedRefObjectId || _refIdFromInfoUnits ? row.refObjectId$ !== (selectedRefObjectId || _refIdFromInfoUnits) : null"
+                    [disabled]="selectedRefObjectId || _refIdFromInfoUnits ?
+                      row.refObjectId$ !== (selectedRefObjectId || _refIdFromInfoUnits) : null"
                     [aria-label]="checkboxLabel(row)"
                     color="primary">
       </mat-checkbox>
@@ -20,7 +21,7 @@
     <th mat-header-cell id="name" *matHeaderCellDef mat-sort-header>
       <span translate>basicEntities.name</span>
     </th>
-    <td mat-cell *matCellDef="let element"> {{element?.counterpart?.name}} </td>
+    <td mat-cell *matCellDef="let transaction"> {{transaction?.counterpart?.name}} </td>
   </ng-container>
 
   <!-- Bank Column -->
@@ -28,7 +29,8 @@
     <th mat-header-cell id="bankAccountName" *matHeaderCellDef mat-sort-header>
       <span translate>views.transactions.bankAccountName</span>
     </th>
-    <td mat-cell *matCellDef="let element"> {{element?.account?.name}} </td>
+    <td mat-cell *matCellDef="let transaction">
+      {{ { id: transaction?.accountId, type: bankAccoutType } | paymentAccountName | async}} </td>
   </ng-container>
 
   <!-- Purpose Column -->
@@ -36,7 +38,7 @@
     <th mat-header-cell id="purpose" *matHeaderCellDef mat-sort-header>
       <span translate>views.transactions.purpose</span>
     </th>
-    <td mat-cell *matCellDef="let element"> {{element?.purpose}} </td>
+    <td mat-cell *matCellDef="let transaction"> {{transaction?.purpose}} </td>
   </ng-container>
 
   <!-- Date Column -->
@@ -44,28 +46,63 @@
     <th mat-header-cell id="valueDate" *matHeaderCellDef mat-sort-header>
       <span translate>labels.date</span>
     </th>
-    <td mat-cell *matCellDef="let element">{{element?.valueDate | date}}</td>
+    <td mat-cell *matCellDef="let transaction">{{transaction?.valueDate | localizedDate}}</td>
   </ng-container>
 
-  <!--Amount Column -->
+  <!-- Amount Column -->
   <ng-container matColumnDef="amount">
     <th mat-header-cell id="amount" *matHeaderCellDef mat-sort-header>
       <span translate>journalEntry.amount</span>
     </th>
-    <td mat-cell *matCellDef="let element"> {{element?.amount | currency: element?.account?.currency || 'EUR'}} </td>
+    <td mat-cell *matCellDef="let transaction">
+      {{transaction?.amount | localizedCurrency: transaction?.account?.currency}}
+    </td>
   </ng-container>
 
-  <!--Assign Column -->
+  <!-- Assign Column -->
   <ng-container matColumnDef="assignColumn">
     <th mat-header-cell id="assign" *matHeaderCellDef>
       <span translate>views.transactions.assignColumn</span>
     </th>
-    <td mat-cell *matCellDef="let element">
+    <td mat-cell *matCellDef="let transaction">
       <button
+        id="assign-btn"
         mat-icon-button
-        (click)="selectForAssign.emit(element?.id); $event.stopPropagation()"
-        [disabled]="!element?.amount">
+        (click)="assign.emit(transaction); $event.stopPropagation()"
+        [disabled]="!transaction?.amount || transaction?.status === transactionStatus.MATCHED">
         <mat-icon>assignment</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <!-- View Matching Column -->
+  <ng-container matColumnDef="viewMatchingColumn" *ngIf="_isViewMode">
+    <th mat-header-cell id="viewMatchingColumn" *matHeaderCellDef>
+      <span translate>views.transactions.viewMatchingColumn</span>
+    </th>
+    <td mat-cell *matCellDef="let transaction">
+      <button
+        id="view-matching-btn"
+        mat-icon-button
+        *ngIf="transaction?.status === transactionStatus.MATCHED && transaction?.matching"
+        (click)="viewMatching.emit(transaction)">
+        <mat-icon>compare_arrows</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <!-- View Journal Entry Column -->
+  <ng-container matColumnDef="viewJournalEntryColumn" *ngIf="_isViewMode">
+    <th mat-header-cell id="viewJournalEntryColumn" *matHeaderCellDef>
+      <span translate>views.transactions.viewJournalEntryColumn</span>
+    </th>
+    <td mat-cell *matCellDef="let transaction">
+      <button
+        id="view-journal-entry-btn"
+        mat-icon-button
+        *ngIf="transaction?.status === transactionStatus.MATCHED && transaction?.transactionAssign"
+        (click)="viewJournalEntry.emit(transaction)">
+        <mat-icon>library_books</mat-icon>
       </button>
     </td>
   </ng-container>
@@ -74,8 +111,8 @@
   <tr mat-row *matRowDef="let row; columns: displayedColumns"
       (click)="toggle(row)"
       [class.selected]="_isSelection && selection.isSelected(row)"
-      [ngClass]="!(selectedRefObjectId || _refIdFromInfoUnits ? row.refObjectId$ !== (selectedRefObjectId || _refIdFromInfoUnits) : null) ?
-        'table-row' : 'disabled'">
+      [ngClass]="!(selectedRefObjectId || _refIdFromInfoUnits ?
+        row.refObjectId$ !== (selectedRefObjectId || _refIdFromInfoUnits) : null) ? 'table-row' : 'disabled'">
   </tr>
 </table>
 <div class="empty-table-msg" *ngIf="!dataSource?.filteredData.length">

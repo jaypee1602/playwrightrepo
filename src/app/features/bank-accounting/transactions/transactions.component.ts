@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable, Subject } from 'rxjs';
@@ -17,10 +17,13 @@ import {
   RefObject,
   TransactionStatus,
   BankAccount,
+  Transaction,
 } from '@app/core/models';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatDialog } from '@angular/material/dialog';
+import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matching-dialog.component';
+import { ViewJournalEntryDialogComponent } from './view-journal-entry-dialog/view-journal-entry-dialog.component';
 import { TransactionAssignDialogComponent } from './transaction-assign-dialog/transaction-assign-dialog.component';
 
 @UntilDestroy()
@@ -29,7 +32,7 @@ import { TransactionAssignDialogComponent } from './transaction-assign-dialog/tr
   templateUrl: './transactions.component.html',
   styleUrls: ['./transactions.component.scss'],
 })
-export class TransactionsComponent {
+export class TransactionsComponent implements OnInit {
   transactions: TransactionAugmented[];
 
   paging$: Observable<Paging>;
@@ -62,6 +65,12 @@ export class TransactionsComponent {
 
   @Input() isFilteredByStatus = false;
 
+  @Input() isViewMode = true;
+
+  @Input() set selectedRefObject(selectedRefObject: RefObject) {
+    this.onSelectRefObject(selectedRefObject);
+  }
+
   @Output() selectTransactions = new EventEmitter<TransactionAugmented[]>();
 
   constructor(private store: Store<State>, private route: ActivatedRoute, private dialogService: MatDialog) {
@@ -86,7 +95,7 @@ export class TransactionsComponent {
       }
     });
 
-    this.store.select(getTransactionsAll).subscribe((transactions) => {
+    this.store.select(getTransactionsAll).subscribe((transactions: Transaction[]) => {
       this.transactions = transactions.map((item) => {
         const refObjectId$ = this.bankAccounts.find((account) => account.id === item.accountId)?.refObjectId;
         return { ...item, refObjectId$ };
@@ -98,6 +107,10 @@ export class TransactionsComponent {
     });
     this.paging$ = this.store.select(getPaging);
     this.isLoading$ = this.store.select(getTransactionsIsLoading);
+  }
+
+  ngOnInit(): void {
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
   }
 
   onSelectPaymentAccount(payment: PaymentAccountObj): void {
@@ -152,11 +165,12 @@ export class TransactionsComponent {
     );
   }
 
-  openAssignDialog(transactionId: number): void {
+  openAssignDialog(transaction: TransactionAugmented): void {
     const dialogRef = this.dialogService.open(TransactionAssignDialogComponent, {
       width: '600px',
       panelClass: 'dialog-centered',
-      data: transactionId,
+      data: transaction,
+      autoFocus: false,
     });
     dialogRef.componentInstance.createAssigning
       .pipe(untilDestroyed(this))
@@ -167,5 +181,23 @@ export class TransactionsComponent {
         dialogRef.componentInstance.createAssigning.unsubscribe();
         return dialogRef.close();
       });
+  }
+
+  openViewMatchingDialog(transaction: TransactionAugmented): void {
+    this.dialogService.open(ViewMatchingDialogComponent, {
+      width: '1000px',
+      panelClass: 'dialog-centered',
+      data: transaction,
+      autoFocus: false,
+    });
+  }
+
+  openViewJournalEntryDialog(transaction: TransactionAugmented): void {
+    this.dialogService.open(ViewJournalEntryDialogComponent, {
+      width: '1300px',
+      panelClass: 'dialog-centered',
+      data: transaction,
+      autoFocus: false,
+    });
   }
 }

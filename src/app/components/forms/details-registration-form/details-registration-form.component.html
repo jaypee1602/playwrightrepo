@@ -35,7 +35,9 @@
                 formControlName="taxBookingAccountId"
                 [label]="('journalEntry.vat' | translate) + '%'"
                 [refObjectType]="refObjectType"
-                [isApplicableForReverseCharge]="isApplicableForReverseCharge"
+                [taxGroupType]="isApplicableForReverseCharge ?
+                  i > 0 ? taxGroupType : taxAccountGroupType.ALL
+                  : taxAccountGroupType.STANDARD"
                 (taxAccountChange)="changeTaxRate($event, i)">
               </do-tax-accounts-select>
             </div>
@@ -52,15 +54,16 @@
               </do-number-input>
             </div>
             <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
-              <mat-form-field class="full-width-field">
-                <mat-label translate>journalEntry.brutto</mat-label>
-                <input
-                  matInput
-                  [value]="position.controls.betrag.value"
-                  readonly
-                  formControlName="betrag"
-                >
-              </mat-form-field>
+              <do-number-input
+                class="full-width-field"
+                label="{{(isReverseChargeTaxGroupType ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}*"
+                formControlName="betrag"
+                [decimal]="true"
+                [value]="position.controls.betrag.value"
+                (drop)="changeBetrag($event.target.value, i)"
+                (paste)="changeBetrag($event.target.value, i)"
+                (input)="changeBetrag($event.target.value, i)">
+              </do-number-input>
             </div>
           </div>
         </div>
@@ -177,8 +180,7 @@
           <div>
             <mat-checkbox
               color="primary"
-              formControlName="shouldApplyTaxQuota"
-            >
+              formControlName="shouldApplyTaxQuota">
               <span translate>journalEntry.applyTaxQuota</span>
             </mat-checkbox>
           </div>
@@ -187,9 +189,9 @@
     </div>
   </div>
 </div>
-<div class="row" *ngIf="!singleLine" >
+<div class="row" *ngIf="!singleLine">
   <div class="col-sm-6">
-    <button [disabled]="isDisabled"
+    <button [disabled]="isDisabled || formPositions.invalid"
             (click)="addPosition()"
             mat-icon-button
             disableRipple
@@ -206,25 +208,26 @@
           journalEntry.Net
         </div>
         <div class="col-sm-6">
-          {{summ.netto | customcurrency: _accountingData?.currency}}
+          {{summ.netto | localizedCurrency: _accountingData?.currency}}
         </div>
       </div>
-      <div class="row">
+      <div class="row" *ngIf="!isReverseChargeTaxGroupType">
         <div translate class="col-sm-6">
           journalEntry.vat
         </div>
         <div class="col-sm-6">
-          {{summ.ust || 0 | customcurrency: _accountingData?.currency}}
+          {{summ.ust || 0 | localizedCurrency: _accountingData?.currency}}
         </div>
       </div>
     </ng-container>
     <mat-divider class="divider"></mat-divider>
     <div class="row">
       <div class="col-sm-6">
-        {{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}
+        {{(isRefObjectTypePerson || isReverseChargeTaxGroupType ?
+        'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}
       </div>
       <div class="col-sm-6">
-        {{(summ.netto + summ.ust || 0) | customcurrency: _accountingData?.currency}}
+        {{(summ.netto + summ.ust || 0) | localizedCurrency: _accountingData?.currency}}
       </div>
     </div>
   </div>

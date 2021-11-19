@@ -18,6 +18,7 @@
       <do-positions-grid
         [positions]="entry?.debitPositions"
         [currency]="entry?.currency"
+        [refObjectId]="refObjectId"
         class="positions-grid">
       </do-positions-grid>
     </td>
@@ -32,6 +33,7 @@
       <do-positions-grid
         [positions]="entry?.creditPositions"
         [currency]="entry?.currency"
+        [refObjectId]="refObjectId"
         class="positions-grid">
       </do-positions-grid>
     </td>
@@ -43,7 +45,7 @@
       <span translate>journalEntry.bookingDate</span>
     </th>
     <td mat-cell *matCellDef="let journalEntry">
-      {{journalEntry?.bookingDate | date}}
+      {{journalEntry?.bookingDate | localizedDate}}
     </td>
   </ng-container>
 
@@ -53,7 +55,7 @@
       <span translate>journalEntry.documentDate</span>
     </th>
     <td mat-cell *matCellDef="let journalEntry">
-      {{journalEntry?.documentDate | date}}
+      {{journalEntry?.documentDate | localizedDate}}
     </td>
   </ng-container>
 
@@ -62,7 +64,7 @@
     <th mat-header-cell id="serviceDateStart" *matHeaderCellDef>
       <span translate>journalEntry.serviceDateStart</span>
     </th>
-    <td mat-cell *matCellDef="let journalEntry"> {{journalEntry?.serviceDateStart | date}} </td>
+    <td mat-cell *matCellDef="let journalEntry"> {{journalEntry?.serviceDateStart | localizedDate}} </td>
   </ng-container>
 
   <!-- End Date Column -->
@@ -70,7 +72,7 @@
     <th mat-header-cell id="serviceDateEnd" *matHeaderCellDef>
       <span translate>journalEntry.serviceDateEnd</span>
     </th>
-    <td mat-cell *matCellDef="let journalEntry"> {{journalEntry?.serviceDateEnd | date}} </td>
+    <td mat-cell *matCellDef="let journalEntry"> {{journalEntry?.serviceDateEnd | localizedDate}} </td>
   </ng-container>
 
   <!-- Creator Column -->
@@ -87,7 +89,7 @@
       <span translate>journalEntry.preliminaryVatReturnDate</span>
     </th>
     <td mat-cell *matCellDef="let journalEntry">
-      {{journalEntry?.preliminaryVatReturnDate | date: 'LLLL yyyy'}}
+      {{journalEntry?.preliminaryVatReturnDate | localizedDate: 'LLLL yyyy'}}
     </td>
   </ng-container>
 

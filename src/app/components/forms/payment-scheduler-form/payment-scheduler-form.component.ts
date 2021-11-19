@@ -137,6 +137,8 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   @Input() selectedRefObjectId: number;
 
+  @Input() selectedCategoryName: string;
+
   @Input() set preliminaryVatReturnDate(preliminaryVatReturnDate: { year: string; month: string }) {
     this.newPositionsFormGroup.patchValue({
       accounting: { preliminaryVatReturnDate },
@@ -164,7 +166,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
     }));
   }
 
-  @Input() partner: Partner;
+  @Input() partner: Partner | Partial<Partner>;
 
   @Input() isApplicableForReverseCharge: boolean;
 
@@ -173,6 +175,8 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   @Output()
   scheduledModeToggled = new EventEmitter<boolean>();
+
+  @Output() isPaymentShedulerChanged = new EventEmitter<boolean>();
 
   constructor(private utilsService: UtilsService, private formService: FormService) {
     this.newPositionsFormGroup = this.formService.getBlankDetailsForm(this.SOURCE_TYPE);
@@ -285,24 +289,27 @@ export class PaymentSchedulerFormComponent implements OnInit {
   createSchedule(): void {
     this.aggregateScheduleDates();
 
-    const ISOdatesArray = this.schedule.map((date) => ({
-      executionDateTime: this.utilsService.stringifyDate(date.executionDate),
-      bookingDate: this.utilsService.stringifyDate(date.bookingDate),
-    }));
+    const ISODatesArray = this.schedule.map((date) => {
+      return {
+        executionDateTime: this.utilsService.stringifyJSDate(date.executionDate),
+        bookingDate: this.utilsService.stringifyJSDate(date.bookingDate),
+      };
+    });
 
-    let scheduledPayments = ISOdatesArray.map(({ executionDateTime }) => ({
+    let scheduledPayments = ISODatesArray.map(({ executionDateTime }) => ({
       journalEntries: this.formService.getAccountingData(
         this.newPositionsFormGroup.value,
         this.SOURCE_TYPE,
         this.selectedRefObjectId,
         this.partner,
         this.accountFormName !== 'konto',
+        this.selectedCategoryName,
       ),
       executionDateTime,
     }));
 
     scheduledPayments = scheduledPayments.map((item, index) => {
-      const { bookingDate } = ISOdatesArray[index];
+      const { bookingDate } = ISODatesArray[index];
       const newItem = { ...item };
       newItem.journalEntries = newItem.journalEntries.map((entry) => {
         const serviceDateStart = this.utilsService.fullDateStringToISODate(bookingDate);
@@ -316,7 +323,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
             }
           } else {
             newPosition.serviceDateEnd = this.utilsService.fullDateStringToISODate(
-              this.utilsService.stringifyDate(this.endDate),
+              this.utilsService.stringifyJSDate(this.endDate),
             );
           }
           return newPosition;
@@ -396,11 +403,10 @@ export class PaymentSchedulerFormComponent implements OnInit {
     this.scheduledModeToggled.emit(!this.scheduled);
   }
 
-  handleScheduledPaymentDelete(scheduledPayment: PaymentSchedule): void {
-    this.paymentScheduled.emit(
-      this.scheduledPayments
-        .filter((payment) => payment.id !== scheduledPayment.id)
-        .map(this.scheduleItemSanitizer),
-    );
+  handleScheduledPaymentDelete(scheduledPayments: PaymentSchedule[]): void {
+    const payments = this.scheduledPayments
+      .filter((payment) => !scheduledPayments?.some((deletePayment) => deletePayment?.id === payment?.id))
+      .map(this.scheduleItemSanitizer);
+    this.paymentScheduled.emit(payments);
   }
 }

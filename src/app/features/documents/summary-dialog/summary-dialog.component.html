@@ -96,16 +96,16 @@
       class="summary-item"
       matTooltip="{{ 'journalEntry.documentDate' | translate }}">
       <mat-icon>today</mat-icon>
-      {{ infoUnit?.accounting?.documentDate | date }}
+      {{ infoUnit?.accounting?.documentDate | localizedDate }}
     </div>
     <div
       *ngIf="infoUnit?.accounting?.serviceDateStart"
       class="summary-item"
       matTooltip="{{ 'journalEntry.serviceDates' | translate }}">
       <mat-icon>date_range</mat-icon>
-      {{ infoUnit?.accounting?.serviceDateStart | date }}
+      {{ infoUnit?.accounting?.serviceDateStart | localizedDate }}
       <ng-container *ngIf="infoUnit?.accounting?.serviceDateEnd">
-        &mdash; {{ infoUnit?.accounting?.serviceDateEnd | date }}
+        &mdash; {{ infoUnit?.accounting?.serviceDateEnd | localizedDate }}
       </ng-container>
     </div>
     <div
@@ -125,17 +125,26 @@
           <div class="position-item">
             <div *ngIf="position?.konto">
               <span class="fake-label"><span translate>journalEntry.account</span></span>
-              - {{ position?.konto | accountName }} / {{ position?.konto }}
+              - {{ position?.konto | accountName | async }} / {{ position?.konto }}
             </div>
             <div *ngIf="position?.netto && !isRefObjectTypePerson">
               <span class="fake-label"><span translate>journalEntry.Net</span> - </span>
-              <span class="no-wrap">{{ position?.netto }} {{ position?.currency }}</span>
+              <span class="no-wrap">{{position?.netto | localizedCurrency: position?.currency}}</span>
+            </div>
+            <div *ngIf="position.taxBookingAccountId">
+              <span class="fake-label"><span translate>journalEntry.vat</span>% - </span>
+              {{position.taxBookingAccountId | taxAccountLabel}}
+            </div>
+            <div *ngIf="!isReverseChargeTaxGroupType && position?.ust">
+              <span class="fake-label"><span translate>journalEntry.ust</span> - </span>
+              {{position?.ust | localizedCurrency: position?.currency}}
             </div>
             <div *ngIf="position?.betrag">
               <span class="fake-label">
-                {{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}} -
+                {{(isRefObjectTypePerson || isReverseChargeTaxGroupType ?
+                'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}} -
               </span>
-              <span class="no-wrap">{{ position?.betrag }} {{ position?.currency }}</span>
+              <span class="no-wrap">{{position?.betrag | localizedCurrency: position?.currency}}</span>
             </div>
             <div *ngIf="position?.costCenter1Id">
               <span class="fake-label"><span translate>journalEntry.cost1</span> - </span>

@@ -12,6 +12,7 @@ import {
   Partner,
   User,
   InformationUnit,
+  NodeTypeIds,
 } from '@app/core/models';
 import { LESS_PAID_STATUS_ID, LESS_PRE_ASCERTAINED_HAS_PARTNER_ID } from '@app/constants';
 import { saveAs } from 'file-saver';
@@ -149,6 +150,14 @@ export class UtilsService {
   }
 
   /**
+   * Converts a date to 'yyyy-MM-DD' format
+   * @param date - Date object
+   */
+  dateToStringOfYearAndMonthAndDay(date: string): string {
+    return DateTime.fromISO(date).toFormat('yyyy-MM-dd');
+  }
+
+  /**
    * Get current year as number
    */
   currentYearAsNumber(): number {
@@ -187,8 +196,22 @@ export class UtilsService {
    * Converts a date to the string representation and sets time and zone to zero
    * @param date - date Object
    */
-  stringifyDate(date: Date): string {
+  stringifyJSDate(date: Date): string {
     return DateTime.fromJSDate(date).toUTC(0, { keepLocalTime: true }).toFormat("yyyy-MM-dd'T'HH:mm:ssZZ");
+  }
+
+  /**
+   * Check date type and converts a date to the string representation and sets time and zone to zero
+   */
+  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
+  stringifyDate(date): string {
+    if (date === null) {
+      return null;
+    }
+    const stringISODate = typeof date === 'string' ? date : date.format('YYYY-MM-DD');
+    return DateTime.fromISO(stringISODate)
+      .toUTC(0, { keepLocalTime: true })
+      .toFormat("yyyy-MM-dd'T'HH:mm:ssZZ");
   }
 
   /**
@@ -343,7 +366,7 @@ export class UtilsService {
       : null;
   }
 
-  getRefObjectType(id: number, refObjects: RefObject[]): string | null {
+  getRefObjectType(id: number, refObjects: RefObject[]): NodeTypeIds | null {
     if (!id) {
       return null;
     }

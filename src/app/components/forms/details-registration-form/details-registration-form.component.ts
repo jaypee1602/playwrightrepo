@@ -3,8 +3,16 @@ import { Component, EventEmitter, Input, Output, ElementRef } from '@angular/cor
 import { FormArray, FormGroup, AbstractControl } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
-import { Account, CostCenter, JournalEntryAccounting, JournalEntrySourceType } from '@app/core/models';
-import { DATE_FORMATS, TaxAccountsNumbers } from '@app/constants';
+import {
+  Account,
+  CostCenter,
+  JournalEntryAccounting,
+  JournalEntrySourceType,
+  TaxAccountGroup,
+  TaxAccountGroupType,
+  TaxAccountType,
+} from '@app/core/models';
+import { DATE_FORMATS } from '@app/constants';
 import { FormService, RefObjectService, AccountService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -36,8 +44,6 @@ export class DetailsRegistrationFormComponent {
 
   _accounts: Account[] = [];
 
-  currencyList = [{ id: 1, name: 'EUR' }];
-
   _formGroup: FormGroup;
 
   _accountingData: JournalEntryAccounting = null;
@@ -53,6 +59,14 @@ export class DetailsRegistrationFormComponent {
   refObjectType: string;
 
   isRefObjectTypePerson: boolean;
+
+  isReverseChargeTaxGroupType: boolean;
+
+  taxAccountGroupType = TaxAccountGroupType;
+
+  taxGroupType: TaxAccountGroupType;
+
+  prevTaxGroupType: TaxAccountGroupType;
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
@@ -161,6 +175,8 @@ export class DetailsRegistrationFormComponent {
 
   @Output() totalAmountChange = new EventEmitter<number>();
 
+  @Output() isReverseChargeTaxGroupTypeSelected = new EventEmitter<boolean>();
+
   @Output() focusOut = new EventEmitter();
 
   constructor(
@@ -263,6 +279,13 @@ export class DetailsRegistrationFormComponent {
 
   handleTaxChange(value: string | number, i: number): void {
     this.isReverseChargeValuesArray[i] = this.accountService.isIdOfReverseChargeTaxAccountGroup(value);
+    if (i === 0 && value) {
+      this.taxGroupType = this.isReverseChargeValuesArray[i]
+        ? TaxAccountGroupType.REVERSE_CHARGE
+        : TaxAccountGroupType.STANDARD;
+      this.isReverseChargeTaxGroupType = this.taxGroupType === TaxAccountGroupType.REVERSE_CHARGE;
+      this.isReverseChargeTaxGroupTypeSelected.emit(this.isReverseChargeTaxGroupType);
+    }
   }
 
   private updateTaxQuoteDataForAllPositions() {
@@ -275,13 +298,10 @@ export class DetailsRegistrationFormComponent {
   }
 
   changeNetto(netto: number, index: number): void {
-    const taxAccountId = this.formPositions.at(index).get('taxBookingAccountId').value;
-    const account = this.accountService.getTaxAccountGroupById(taxAccountId);
-    const taxRateValue = account?.value;
+    const { value, account } = this.getTaxRate(index);
     let ust;
-
-    if (account && account.id !== TaxAccountsNumbers.eigene) {
-      ust = +(netto * taxRateValue).toFixed(2);
+    if (account && account.id !== TaxAccountType.custom) {
+      ust = +(netto * value).toFixed(2);
       this.setValue('ust', ust, index);
     } else {
       ust = this.formPositions.at(index).get('ust').value;
@@ -290,15 +310,49 @@ export class DetailsRegistrationFormComponent {
     this.setValue('betrag', betrag, index);
   }
 
-  changeTaxRate(taxAccountId: string | number, index: number): void {
-    const account = this.accountService.getTaxAccountGroupById(taxAccountId);
-    const taxRateValue = account?.value;
+  changeBetrag(betrag: number, index: number): void {
+    const taxRateValue = this.getTaxRate(index)?.value;
+    const netto = +(betrag / (1 + taxRateValue)).toFixed(2);
+    this.setValue('netto', netto, index);
+  }
+
+  changeTaxRate(id: string | number, index: number): void {
+    const { value, taxAccountId } = this.getTaxRate(index, id);
     const netto = this.formPositions.at(index).get('netto').value;
     if (netto) {
-      const ust = +(netto * (taxRateValue || 0)).toFixed(2);
+      const ust = +(netto * (value || 0)).toFixed(2);
       this.setValue('ust', ust, index);
       const betrag = +(netto + ust).toFixed(2);
       this.setValue('betrag', betrag, index);
+    }
+    this.handleTaxGroupType(taxAccountId, index);
+  }
+
+  handleTaxGroupType(value: string | number, i: number): void {
+    if (i === 0 && value) {
+      const currTaxGroupType = this.accountService.isIdOfReverseChargeTaxAccountGroup(value)
+        ? TaxAccountGroupType.REVERSE_CHARGE
+        : TaxAccountGroupType.STANDARD;
+      if (currTaxGroupType !== this.prevTaxGroupType) {
+        this.formPositions.controls.forEach((item, index) => {
+          this.setFieldsAfterTaxTypeChange(index);
+        });
+      }
+      this.prevTaxGroupType = currTaxGroupType;
+    }
+  }
+
+  setFieldsAfterTaxTypeChange(index: number): void {
+    if (index > 0) {
+      this.setValue('taxBookingAccountId', null, index);
+      const netto = this.formPositions.at(index).get('netto').value;
+      if (netto) {
+        const betrag = +netto.toFixed(2);
+        this.setValue('betrag', betrag, index);
+      } else {
+        this.setValue('betrag', null, index);
+      }
+      this.setValue('ust', null, index);
     }
   }
 
@@ -311,5 +365,14 @@ export class DetailsRegistrationFormComponent {
         positionItem.patchValue(value);
       }
     });
+  }
+
+  private getTaxRate(
+    index: number,
+    id?: string | number,
+  ): { value: number; account: TaxAccountGroup; taxAccountId: number } {
+    const taxAccountId = id || this.formPositions.at(index)?.get('taxBookingAccountId').value;
+    const account = this.accountService.getTaxAccountGroupById(taxAccountId);
+    return { value: account?.value, account, taxAccountId };
   }
 }

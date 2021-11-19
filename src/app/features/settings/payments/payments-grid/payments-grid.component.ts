@@ -6,7 +6,9 @@ import { Subject } from 'rxjs';
 import { FilterNames, FilterSelectNames } from '@app/constants';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { BankAccount } from '@app/core/models';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-payment-grid',
   templateUrl: './payments-grid.component.html',
@@ -22,7 +24,7 @@ export class PaymentsGridComponent implements OnInit {
     'accountNumber',
     'subNumber',
     'overdraft',
-    'overdraftLimit',
+    'customOverdraftLimit',
     'balance',
     'refObjectId',
   ];
@@ -32,10 +34,6 @@ export class PaymentsGridComponent implements OnInit {
   _isSelection = false;
 
   _isEditable = false;
-
-  aliasName = {};
-
-  refObjectId = {};
 
   filterSelectNames = FilterSelectNames;
 
@@ -50,9 +48,6 @@ export class PaymentsGridComponent implements OnInit {
   @Input() set payments(payments: BankAccount[]) {
     if (payments && payments.length) {
       const newPayments = payments.map((a) => ({ ...a }));
-      newPayments.forEach((item, i) => {
-        this.aliasName[i] = item.aliasName;
-      }); // set initial aliasNames to ngModel
       this.initTable(newPayments);
     }
   }
@@ -67,7 +62,7 @@ export class PaymentsGridComponent implements OnInit {
 
   @Input() set clearSelection(clearSelection: Subject<void>) {
     if (clearSelection) {
-      clearSelection.subscribe(() => this.selection.clear());
+      clearSelection.pipe(untilDestroyed(this)).subscribe(() => this.selection.clear());
     }
   }
 
@@ -108,7 +103,7 @@ export class PaymentsGridComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.tableForm.valueChanges.subscribe((values) => {
+    this.tableForm.valueChanges.pipe(untilDestroyed(this)).subscribe((values) => {
       this.paymentChange.emit(values.payments);
     });
   }
@@ -150,6 +145,7 @@ export class PaymentsGridComponent implements OnInit {
     return this.fb.group({
       aliasName: [account.aliasName],
       refObjectId: [account.refObjectId],
+      customOverdraftLimit: [account.customOverdraftLimit],
       id: [account.id],
     });
   }

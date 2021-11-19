@@ -14,7 +14,7 @@
             'text-success': paymentAccount.balance > 0,
             'text-danger': paymentAccount.balance < 0
           }">
-            {{(paymentAccount.balance ? paymentAccount.balance : 0) | currency: paymentAccount.currency}}
+            {{(paymentAccount.balance ? paymentAccount.balance : 0) | localizedCurrency: paymentAccount.currency}}
           </div>
         </a>
       </li>

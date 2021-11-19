@@ -29,7 +29,6 @@ import {
   JournalEntry,
   BankAccount,
   RefObject,
-  Categories,
   Category,
 } from '@app/core/models';
 import hash from 'hash-it';
@@ -142,6 +141,8 @@ export class InfoUnitFormComponent implements OnInit {
   statusChange400: StatusChanges = null;
 
   status = InfoUnitStatus;
+
+  isReverseChargeTaxGroupType: boolean;
 
   @Input()
   set informationUnits(infoUnits: InformationUnit[]) {
@@ -468,6 +469,7 @@ export class InfoUnitFormComponent implements OnInit {
         this._infoUnit.refObjectId,
         partner,
         this.accountFormName !== 'konto',
+        this.selectedCategoryName,
       ),
       isFormChanged: this.formGroup200.touched,
     };
@@ -793,7 +795,7 @@ export class InfoUnitFormComponent implements OnInit {
     }
   }
 
-  isDebtor(category: Categories): boolean {
+  isDebtor(category: string): boolean {
     return this.infoUnitService.isDebtor(category);
   }
 

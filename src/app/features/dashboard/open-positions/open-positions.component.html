@@ -1,10 +1,10 @@
 <do-card-view title="{{'views.dashBoard.openPositions' | translate}}">
   <div>
     <div class="float-left">
-      <p><strong><span translate>views.dashBoard.liabilities</span>: </strong>{{creditorsTotalAmountAccounts | currency: 'EUR'}}</p>
+      <p><strong><span translate>views.dashBoard.liabilities</span>: </strong>{{creditorsTotalAmountAccounts | localizedCurrency}}</p>
     </div>
     <div class="float-right">
-      <p><strong><span translate>views.dashBoard.demands</span>: </strong>{{debtorsTotalAmountAccounts | currency: 'EUR'}}</p>
+      <p><strong><span translate>views.dashBoard.demands</span>: </strong>{{debtorsTotalAmountAccounts | localizedCurrency}}</p>
     </div>
   </div>
 

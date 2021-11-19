@@ -85,7 +85,7 @@
               [isLoading]="accountService.isLoadingBookingAccounts$ | async"
               [accounts]="bookingAccounts$ | async"
               [filterAccountId]="bookingFormGroup.controls.gegenKonto.value"
-              label="{{('journalEntry.account' | translate) + '*'}}">
+              label="{{'journalEntry.account' | translate}}*">
             </do-accounts-select>
           </div>
           <div class="col-sm-6">
@@ -95,7 +95,7 @@
               [isLoading]="accountService.isLoadingBookingAccounts$ | async"
               [accounts]="bookingAccounts$ | async"
               [filterAccountId]="bookingFormGroup.controls.konto.value"
-              label="{{('journalEntry.outgoingAccount' | translate) + '*'}}">
+              label="{{'journalEntry.outgoingAccount' | translate}}*">
             </do-accounts-select>
           </div>
         </div>
@@ -178,13 +178,13 @@
             <span translate>journalEntry.netAmount</span>
           </div>
           <div class="col-sm-6">
-            {{summ.netto | customcurrency: accountingFormGroup?.controls.currency.value}}
+            {{summ.netto | localizedCurrency: accountingFormGroup?.controls.currency.value}}
           </div>
           <div class="col-sm-6">
             <span translate>journalEntry.vatAmount</span>
           </div>
           <div class="col-sm-6">
-            {{summ.ust | customcurrency: accountingFormGroup?.controls.currency.value}}
+            {{summ.ust | localizedCurrency: accountingFormGroup?.controls.currency.value}}
           </div>
         </div>
         <div class="row" *ngIf="bookingFormGroup.controls.shouldApplyTaxQuota.value">
@@ -201,7 +201,7 @@
             <span translate>journalEntry.total</span>
           </div>
           <div class="col-sm-6">
-            {{(summ.netto + summ.ust) | customcurrency: accountingFormGroup?.controls.currency.value}}
+            {{(summ.netto + summ.ust) | localizedCurrency: accountingFormGroup?.controls.currency.value}}
           </div>
         </div>
       </div>
