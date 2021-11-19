@@ -3,7 +3,7 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
 import { EntityActions, getInfoUnitsIsLoading, getInfoUnitsByStatusRange } from '@app/core/entities';
-import { InformationUnit, InfoUnitMatchingStatus, InfoUnitStatus } from '@app/core/models';
+import { InformationUnit, InfoUnitStatus } from '@app/core/models';
 import { routesList, TaskStatus } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -35,7 +35,7 @@ export class TaskManagerComponent {
     this.store
       .select(getInfoUnitsByStatusRange, {
         min: InfoUnitStatus.CREATED,
-        max: InfoUnitMatchingStatus.PARTIALLY_MATCHED,
+        max: InfoUnitStatus.MATCHED,
       })
       .pipe(untilDestroyed(this))
       .subscribe((infoUnits: InformationUnit[]) => {
@@ -50,7 +50,10 @@ export class TaskManagerComponent {
                 acc.toBeApproved += 1;
               } else if (status === InfoUnitStatus.PAYMENT_APPROVED) {
                 acc.approved += 1;
-              } else if (status === InfoUnitMatchingStatus.TO_BE_MATCHED) {
+              } else if (
+                status === InfoUnitStatus.TO_BE_MATCHED ||
+                status === InfoUnitStatus.PARTIALLY_MATCHED
+              ) {
                 acc.toBeMatched += 1;
               }
               return acc;
