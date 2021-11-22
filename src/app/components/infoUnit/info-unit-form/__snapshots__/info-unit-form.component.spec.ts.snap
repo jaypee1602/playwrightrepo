@@ -19,7 +19,6 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   handleFormsChanges={[Function Function]}
   hasApprovePaymentsRights="false"
   hasAscertainmentRights="false"
-  hasPayRights="false"
   hasValidateRights="false"
   infoUnitPermissionsService={[Function InfoUnitPermissionsService]}
   infoUnitService={[Function InfoUnitService]}
