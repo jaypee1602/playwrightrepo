@@ -15,6 +15,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
+## [1.1.0] - 2021-11-23
+
+### Changed
+- bank panel condition for the 'bank' panel displaying
+
+### Removed
+- infoUnits pay permission
+
 ## [1.0.1] - 2021-11-19
 
 ### Fixed
