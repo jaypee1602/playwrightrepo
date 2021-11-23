@@ -412,7 +412,7 @@
   </mat-expansion-panel>
 
   <mat-expansion-panel
-    *ngIf="hasPayRights && !isMultipleForm && (_infoUnit?.status >= status.PRE_ASCERTAINED_HAS_PARTNER)"
+    *ngIf="hasApprovePaymentsRights && !isMultipleForm && (_infoUnit?.status >= status.PRE_ASCERTAINED_HAS_PARTNER)"
     [hideToggle]="true" class="panel-no-toggle">
     <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="48px" expandedHeight="48px">
       <mat-panel-title (click)="$event.stopPropagation()">
@@ -430,7 +430,7 @@
           </div>
 
           <teal-button
-            *ngIf="hasApprovePaymentsRights && !isImportantDocument"
+            *ngIf="!isImportantDocument"
             type="button"
             size="medium"
             buttonClass="primary"
