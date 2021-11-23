@@ -65,11 +65,11 @@
     <!-- Overdraft Limit Column -->
     <ng-container matColumnDef="customOverdraftLimit">
       <th mat-header-cell id="customOverdraftLimit" *matHeaderCellDef mat-sort-header>
-        <span translate>views.payment.overdraftLimit</span>
+        <span>{{(_isEditable ? 'views.payment.overdraftLimit' : 'views.payment.creditLimit') | translate}}</span>
       </th>
       <td mat-cell *matCellDef="let element; let rowIndex = index" [formGroupName]="rowIndex">
         <ng-container *ngIf="!_isEditable">
-          {{element?.customOverdraftLimit | localizedCurrency: element?.currency}}
+          {{element?.customOverdraftLimit + element?.balance | localizedCurrency: element?.currency}}
         </ng-container>
         <do-number-input
           *ngIf="_isEditable"
