@@ -143,7 +143,6 @@ export const de = {
       detailedEntry: 'Detailerfassung',
       invoiceVerification: 'RE-Prüfung',
       share: 'Freigabe',
-      payment: 'Zahlung',
       auswertung: 'Auswertung',
       buHaReview: 'SuSa',
       read: 'Lesezugriff',

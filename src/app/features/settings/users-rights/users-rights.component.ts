@@ -107,10 +107,6 @@ export class UsersRightsComponent implements OnInit {
       name: this.translateService.instant('views.permissions.share'),
     },
     {
-      id: UserRefObjPermissionsEnum.INFO_UNIT_PAY,
-      name: this.translateService.instant('views.permissions.payment'),
-    },
-    {
       id: UserRefObjPermissionsEnum.INFO_UNIT_REVIEW,
       name: this.translateService.instant('views.permissions.auswertung'),
     },
@@ -136,10 +132,6 @@ export class UsersRightsComponent implements OnInit {
     {
       id: UserRefObjPermissionsEnum.INCOMING_INVOICE_APPROVE_PAYMENT,
       name: this.translateService.instant('views.permissions.share'),
-    },
-    {
-      id: UserRefObjPermissionsEnum.INCOMING_INVOICE_PAY,
-      name: this.translateService.instant('views.permissions.payment'),
     },
   ];
 
@@ -178,10 +170,6 @@ export class UsersRightsComponent implements OnInit {
     {
       id: UserRefObjPermissionsEnum.CONTRACT_APPROVE_PAYMENT,
       name: this.translateService.instant('views.permissions.share'),
-    },
-    {
-      id: UserRefObjPermissionsEnum.CONTRACT_PAY,
-      name: this.translateService.instant('views.permissions.payment'),
     },
   ];
 

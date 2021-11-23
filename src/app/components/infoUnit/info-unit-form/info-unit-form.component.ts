@@ -130,8 +130,6 @@ export class InfoUnitFormComponent implements OnInit {
 
   hasApprovePaymentsRights = false;
 
-  hasPayRights = false;
-
   selectedRefObjectId: number;
 
   selectedCategoryName: string;
@@ -804,7 +802,6 @@ export class InfoUnitFormComponent implements OnInit {
     this.hasAscertainmentRights = this.infoUnitPermissionsService.checkAscertainmentRights();
     this.hasValidateRights = this.infoUnitPermissionsService.checkValidateRights();
     this.hasApprovePaymentsRights = this.infoUnitPermissionsService.checkApprovePaymentsRights();
-    this.hasPayRights = this.infoUnitPermissionsService.checkPayRights();
   }
 
   handleProcessingUsers(users: User[], infoUnit: InformationUnit): void {

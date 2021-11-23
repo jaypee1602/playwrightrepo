@@ -143,7 +143,6 @@ export const es = {
       detailedEntry: 'Entrada detallada',
       invoiceVerification: 'Controles financieros',
       share: 'Comparte',
-      payment: 'Pago',
       auswertung: 'Evaluación',
       buHaReview: 'Revisión contabilidad',
       read: 'Acceso de lectura',
