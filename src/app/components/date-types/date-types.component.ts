@@ -85,7 +85,7 @@ export class DateTypesComponent {
       .subscribe((toDateValue) => {
         this.filterValues = {
           ...this.filterValues,
-          toDate: toDateValue ? new Date(toDateValue) : null,
+          toDate: toDateValue ? new Date(toDateValue.endOf('month')) : null,
         };
         this.filterChange.emit(this.filterValues);
       });
