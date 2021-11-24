@@ -275,6 +275,7 @@ export const de = {
       subNumber: 'Sub number',
       overdraft: 'Overdraft',
       overdraftLimit: 'Overdraft limit',
+      creditLimit: 'Verfügungsrahmen',
       balance: 'Balance',
       filterByRefObject: 'Filter by refObject',
       paymentAccountsList: 'Payment accounts list',

@@ -17,6 +17,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## [1.1.0] - 2021-11-23
 
+### Added
+- allowed payment for bank account with overdraft and negative balance
+
 ### Changed
 - bank panel condition for the 'bank' panel displaying
 
