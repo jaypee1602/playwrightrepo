@@ -15,10 +15,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
-## [1.1.0] - 2021-11-23
+## [1.1.0] - 2021-11-24
 
 ### Added
 - allowed payment for bank account with overdraft and negative balance
+
+### Fixed
+- table filtration for 'To Date' field when entering value via keyboard
 
 ### Changed
 - bank panel condition for the 'bank' panel displaying
