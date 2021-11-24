@@ -116,7 +116,7 @@
     "jest-environment-jsdom-fourteen": "^0.1.0",
     "jest-marbles": "^2.5.0",
     "jest-preset-angular": "^8.3.2",
-    "lint-staged": "^11.1.2",
+    "lint-staged": "^12.1.2",
     "ng-packagr": "^12.1.1",
     "prettier": "2.3.2",
     "ts-node": "^10.2.0",
