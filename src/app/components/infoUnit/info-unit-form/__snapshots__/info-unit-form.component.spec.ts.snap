@@ -2,7 +2,7 @@
 
 exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
 <do-info-unit-form
-  SOURCE_TYPE={[Function String]}
+  UPV_SOURCE_TYPE={[Function String]}
   accountFormName={[Function String]}
   changeRef={[Function ViewRef_]}
   confirmDialogService={[Function ConfirmDialogService]}

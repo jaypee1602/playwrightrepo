@@ -24,7 +24,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   ],
 })
 export class ManualBookingFormComponent implements OnInit {
-  readonly SOURCE_TYPE = JournalEntrySourceType.MANUAL_BOOKING;
+  readonly MANUAL_BOOKING_SOURCE_TYPE = JournalEntrySourceType.MANUAL_BOOKING;
 
   minDate: Date;
 
@@ -121,7 +121,7 @@ export class ManualBookingFormComponent implements OnInit {
   }
 
   private createInitialForm() {
-    this.bookingFormGroup = this.formService.getBlankDetailsForm(this.SOURCE_TYPE, true);
+    this.bookingFormGroup = this.formService.getBlankDetailsForm(this.MANUAL_BOOKING_SOURCE_TYPE, true);
     this.setDefaultValues();
     this.accountingFormGroup = this.bookingFormGroup.controls.accounting as FormGroup;
     this.preliminaryVatReturnDateFormGroup = this.bookingFormGroup.controls
@@ -203,7 +203,7 @@ export class ManualBookingFormComponent implements OnInit {
   private makeCurrentJournalEntry() {
     if (!this.ignoreJournalEntryOnce) {
       this.currentJournalEntry = this.formService
-        .getAccountingData(this.bookingFormGroup.value, this.SOURCE_TYPE, this.refObjectId)
+        .getAccountingData(this.bookingFormGroup.value, this.MANUAL_BOOKING_SOURCE_TYPE, this.refObjectId)
         .pop();
     }
     // telling submit handler to use newly created journal entry instead of stored one

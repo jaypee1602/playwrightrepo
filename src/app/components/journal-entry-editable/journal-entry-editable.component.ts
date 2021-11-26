@@ -21,14 +21,12 @@ import { FormService } from '@app/core/services';
 export class JournalEntryEditableComponent implements OnInit {
   entryFormGroup: FormGroup;
 
-  currentEntry: JournalEntry = null;
+  journalEntries: JournalEntry[] = null;
 
-  @Input()
-  isLoading = false;
+  @Input() isLoading = false;
 
   // TODO: make own subscription to not drill down the property from parent components
-  @Input()
-  accounts: Account[] = [];
+  @Input() accounts: Account[] = [];
 
   @Input() selectedRefObjectId: number;
 
@@ -38,10 +36,10 @@ export class JournalEntryEditableComponent implements OnInit {
 
   @Input() accountFormName: 'gegenKonto' | 'konto' = 'konto';
 
-  @Input() set journalEntry(journalEntry: JournalEntry) {
-    if (journalEntry) {
-      this.currentEntry = journalEntry;
-      this.formService.setAccountingData([journalEntry], this.entryFormGroup, this.journalEntrySourceType);
+  @Input() set journalEntry(journalEntries: JournalEntry[]) {
+    if (journalEntries) {
+      this.journalEntries = journalEntries;
+      this.formService.setAccountingData(journalEntries, this.entryFormGroup, this.journalEntrySourceType);
     }
   }
 
@@ -53,7 +51,7 @@ export class JournalEntryEditableComponent implements OnInit {
     }
   }
 
-  @Input() set documentDate(documentDate: { day: string; month: string }) {
+  @Input() set documentDate(documentDate: Date | string) {
     if (this.entryFormGroup) {
       this.entryFormGroup.patchValue({
         accounting: { documentDate },
@@ -61,53 +59,39 @@ export class JournalEntryEditableComponent implements OnInit {
     }
   }
 
-  @Input()
-  disabled: boolean;
+  @Input() disabled: boolean;
 
-  @Input()
-  journalEntrySourceType: JournalEntrySourceType = JournalEntrySourceType.UPV;
+  @Input() journalEntrySourceType: JournalEntrySourceType = JournalEntrySourceType.UPV;
 
-  @Input()
-  scheduled = false;
+  @Input() defaultCost1: CostCenter = null;
 
-  @Input()
-  defaultCost1: CostCenter = null;
+  @Input() defaultCost2: CostCenter = null;
 
-  @Input()
-  defaultCost2: CostCenter = null;
+  @Input() costCenters1: CostCenter[];
 
-  @Input()
-  costCenters1: CostCenter[];
+  @Input() costCenters2: CostCenter[];
 
-  @Input()
-  costCenters2: CostCenter[];
+  @Input() partner: Partner;
 
-  @Input()
-  partner: Partner;
-
-  @Output()
-  journalEntryChange = new EventEmitter<JournalEntry>();
+  @Output() journalEntryChange = new EventEmitter<JournalEntry[]>();
 
   constructor(private formService: FormService) {
     this.entryFormGroup = this.formService.getBlankDetailsForm(JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS);
   }
 
   ngOnInit(): void {
-    // to avoid onJournalEntryChange call on init
-    setTimeout(() => {
-      this.entryFormGroup.valueChanges.subscribe(this.onJournalEntryChange);
-    }, 50);
+    this.entryFormGroup.valueChanges.subscribe(this.onJournalEntryChange);
   }
 
   onJournalEntryChange = (): void => {
-    const entry = this.extractFormData();
-    if (entry) {
-      this.journalEntryChange.emit(entry);
+    const entries = this.extractFormData();
+    if (entries) {
+      this.journalEntryChange.emit(entries);
     }
   };
 
   private extractFormData() {
-    const [changed] = this.formService.getAccountingData(
+    const edited = this.formService.getAccountingData(
       this.entryFormGroup.value,
       this.journalEntrySourceType,
       this.selectedRefObjectId,
@@ -115,7 +99,6 @@ export class JournalEntryEditableComponent implements OnInit {
       this.accountFormName !== 'konto',
       this.selectedCategoryName,
     );
-    const source = this.currentEntry || {};
-    return { ...source, ...changed };
+    return this.entryFormGroup.dirty ? edited : null;
   }
 }

@@ -67,7 +67,7 @@
     <td mat-cell *matCellDef="let element">
       <button
         mat-icon-button
-        (click)="deleteEntry(element)"
+        (click)="deleteEntry([element])"
         [disabled]="element?.journalEntries[0]?.status === journalEntryStatus.EXPORTED">
         <mat-icon>delete</mat-icon>
       </button>
@@ -119,11 +119,11 @@
           </div>
 
           <do-journal-entry-editable
-            [journalEntrySourceType]="SOURCE_TYPE"
+            [journalEntrySourceType]="journalEntrySourceType.UPV_SCHEDULED_PAYMENTS"
             [accountFormName]="accountFormName"
             [selectedRefObjectId]="selectedRefObjectId"
             [isApplicableForReverseCharge]="isApplicableForReverseCharge"
-            [journalEntry]="entry?.journalEntries[0]"
+            [journalEntry]="entry?.journalEntries"
             [accounts]="accounts"
             [partner]="partner"
             [costCenters1]="costCenters1"

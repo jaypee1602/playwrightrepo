@@ -322,7 +322,7 @@
 
     <do-details-registration-form
       class="grid-sm"
-      [sourceType]="SOURCE_TYPE"
+      [sourceType]="UPV_SOURCE_TYPE"
       [accountFormName]="accountFormName"
       [formGroup]="formGroup200"
       [costCenters1]="costCenters1"
@@ -348,7 +348,7 @@
     <do-payment-scheduler-form
       (scheduledModeToggled)="isInScheduledPaymentMode = $event"
       (paymentScheduled)="handlePaymentScheduleUpdate($event)"
-      (isPaymentShedulerChanged)="isChanged.emit($event)"
+      (isScheduledPaymentChanged)="isChanged.emit($event)"
       [accountFormName]="accountFormName"
       [costCenters1]="costCenters1"
       [costCenters2]="costCenters2"
@@ -357,7 +357,7 @@
       [selectedRefObjectId]="selectedRefObjectId"
       [isApplicableForReverseCharge]="isApplicableForReverseCharge"
       [partner]="partnerFieldsContainer.value"
-      [scheduled]="isInScheduledPaymentMode"
+      [isInScheduledPaymentMode]="isInScheduledPaymentMode"
       [disabled]="isDetailsPanelDisabled || !detailsRegistrationDates?.isValid"
       [accounts]="accounts"
       [accountingData]="accountingData"

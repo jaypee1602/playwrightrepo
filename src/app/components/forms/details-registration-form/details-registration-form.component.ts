@@ -158,7 +158,7 @@ export class DetailsRegistrationFormComponent {
 
   @Input() sourceType: JournalEntrySourceType;
 
-  @Input() singleLine: boolean;
+  @Input() noSummary: boolean;
 
   @Input() set disabled(disabled: boolean) {
     this.isDisabled = disabled;
