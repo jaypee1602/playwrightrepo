@@ -119,6 +119,7 @@
           </div>
 
           <do-journal-entry-editable
+            class="d-block"
             [journalEntrySourceType]="journalEntrySourceType.UPV_SCHEDULED_PAYMENTS"
             [accountFormName]="accountFormName"
             [selectedRefObjectId]="selectedRefObjectId"
@@ -126,8 +127,11 @@
             [journalEntry]="entry?.journalEntries"
             [accounts]="accounts"
             [partner]="partner"
+            [defaultCost1]="defaultCost1"
+            [defaultCost2]="defaultCost2"
             [costCenters1]="costCenters1"
             [costCenters2]="costCenters2"
+            [accountingData]="accountingData"
             [preliminaryVatReturnDate]="preliminaryVatReturnDate"
             [documentDate]="documentDate"
             [selectedCategoryName]="selectedCategoryName"

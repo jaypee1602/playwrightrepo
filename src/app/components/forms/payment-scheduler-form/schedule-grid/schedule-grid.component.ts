@@ -9,6 +9,7 @@ import {
   CostCenter,
   JournalEntryStatus,
   JournalEntrySourceType,
+  JournalEntryAccounting,
 } from '@app/core/models';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import isEqual from 'lodash/isEqual';
@@ -84,6 +85,12 @@ export class ScheduleGridComponent {
   @Input() preliminaryVatReturnDate: { year: string; month: string };
 
   @Input() documentDate: Date | string;
+
+  @Input() accountingData: JournalEntryAccounting;
+
+  @Input() defaultCost1: CostCenter = null;
+
+  @Input() defaultCost2: CostCenter = null;
 
   @Input() set scheduleItemsArray(scheduleItemsArray: ScheduledPaymentAugmented[]) {
     if (scheduleItemsArray) {

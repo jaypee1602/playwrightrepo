@@ -6,10 +6,12 @@
   [isApplicableForReverseCharge]="isApplicableForReverseCharge"
   [selectedRefObjectId]="selectedRefObjectId"
   [formGroup]="entryFormGroup"
+  [accountingData]="accountingData"
   [defaultCost1]="defaultCost1"
   [defaultCost2]="defaultCost2"
   [costCenters1]="costCenters1"
   [costCenters2]="costCenters2"
+  (deleteJournalEntry)="onDeleteJournalEntry($event)"
   [accounts]="accounts"
   [isLoading]="!accounts">
 </do-details-registration-form>

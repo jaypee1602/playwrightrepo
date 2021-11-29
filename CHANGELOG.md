@@ -15,10 +15,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
-## [1.1.0] - 2021-11-24
+## [1.1.0] - 2021-11-29
 
 ### Added
 - allowed payment for bank account with overdraft and negative balance
+- a user can add more than one position that is scheduled
 
 ### Fixed
 - table filtration for 'To Date' field when entering value via keyboard

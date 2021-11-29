@@ -2,9 +2,16 @@ import { Component, Input, OnInit, EventEmitter, Output } from '@angular/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { DATE_FORMATS } from '@app/constants';
-import { Account, JournalEntry, JournalEntrySourceType, Partner, CostCenter } from '@app/core/models';
+import {
+  Account,
+  JournalEntry,
+  JournalEntrySourceType,
+  Partner,
+  CostCenter,
+  JournalEntryAccounting,
+} from '@app/core/models';
 import { FormGroup } from '@angular/forms';
-import { FormService } from '@app/core/services';
+import { FormService, InfoUnitService } from '@app/core/services';
 
 @Component({
   selector: 'do-journal-entry-editable',
@@ -73,9 +80,11 @@ export class JournalEntryEditableComponent implements OnInit {
 
   @Input() partner: Partner;
 
+  @Input() accountingData: JournalEntryAccounting;
+
   @Output() journalEntryChange = new EventEmitter<JournalEntry[]>();
 
-  constructor(private formService: FormService) {
+  constructor(private formService: FormService, private infoUnitService: InfoUnitService) {
     this.entryFormGroup = this.formService.getBlankDetailsForm(JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS);
   }
 
@@ -89,6 +98,10 @@ export class JournalEntryEditableComponent implements OnInit {
       this.journalEntryChange.emit(entries);
     }
   };
+
+  onDeleteJournalEntry(entryId: number): void {
+    this.infoUnitService.deleteJournalEntries([entryId]);
+  }
 
   private extractFormData() {
     const edited = this.formService.getAccountingData(
