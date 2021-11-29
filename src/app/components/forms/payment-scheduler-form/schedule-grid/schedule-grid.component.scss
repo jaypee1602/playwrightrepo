@@ -1,5 +1,6 @@
 :host {
   width: 100%;
+  display: block;
   table:not(.simple) {
     .table-row {
       user-select: none;
@@ -40,6 +41,15 @@
     line-height: 1em;
     text-align: center;
   }
+
+  td.mat-column-expandedDetail {
+    padding: 0;
+  }
+}
+
+.expandable-detail {
+  padding-left: 24px;
+  padding-right: 24px;
 }
 
 .next-schedule {

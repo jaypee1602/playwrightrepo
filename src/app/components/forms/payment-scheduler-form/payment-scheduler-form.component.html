@@ -1,8 +1,8 @@
-<ng-container *ngIf="scheduled">
+<ng-container *ngIf="isInScheduledPaymentMode">
   <do-details-registration-form
     class="grid-sm"
-    [singleLine]="true"
-    [sourceType]="SOURCE_TYPE"
+    [noSummary]="true"
+    [sourceType]="SCHEDULED_PAYMENTS_SOURCE_TYPE"
     [formGroup]="newPositionsFormGroup"
     [accountFormName]="accountFormName"
     [defaultCost1]="defaultCost1"
@@ -21,9 +21,8 @@
       <mat-form-field class="full-width-field">
         <mat-label translate>views.scheduledPayments.timeUnit</mat-label>
         <mat-select
-          (selectionChange)="onTimeUnitChange($event)"
-          [(ngModel)]="every"
-        >
+          (selectionChange)="onTimeUnitChange()"
+          [(ngModel)]="every">
           <mat-option *ngFor="let unit of timeSpansList" [value]="unit.value">
             {{unit.label}}
           </mat-option>
@@ -39,17 +38,16 @@
         [disabled]="endDateMode"
         (drop)="onTimeUnitChange()"
         (paste)="onTimeUnitChange()"
-        (input)="onTimeUnitChange()"
-      ></do-number-input>
+        (input)="onTimeUnitChange()">
+      </do-number-input>
     </div>
 
     <div class="col-sm-4">
       <mat-form-field class="full-width-field">
         <mat-label translate>views.scheduledPayments.dueDateDay</mat-label>
         <mat-select
-          (selectionChange)="onDueDateDayChange($event)"
-          [(ngModel)]="activeDueDateDay"
-        >
+          (selectionChange)="onDueDateDayChange()"
+          [(ngModel)]="activeDueDateDay">
           <mat-option *ngFor="let unit of dueDateDay" [value]="unit.value">
             {{unit.label}}
           </mat-option>
@@ -154,16 +152,15 @@
 </ng-container>
 
 <div class="button-wrapper">
-  <div class="row" *ngIf="scheduled">
+  <div class="row" *ngIf="isInScheduledPaymentMode">
     <div class="action-buttons col-sm-12">
       <button mat-raised-button
         color="primary"
         (click)="createSchedule()"
-        [disabled]="!isValid || !newPositionsFormGroup.valid || disabled"
-      >
+        [disabled]="!isValid || !newPositionsFormGroup.valid || disabled">
         <mat-label translate>views.scheduledPayments.createSchedule</mat-label>
       </button>
-      <button mat-button [disabled]="!scheduled"  (click)="onScheduledChange()">
+      <button mat-button [disabled]="!isInScheduledPaymentMode"  (click)="onScheduledChange()">
         <span translate>actions.cancel</span>
       </button>
     </div>
@@ -182,14 +179,17 @@
     [selectedRefObjectId]="selectedRefObjectId"
     [disabled]="disabled"
     [partner]="partner"
+    [accountingData]="_accountingData"
     [costCenters1]="costCenters1"
     [costCenters2]="costCenters2"
+    [defaultCost1]="defaultCost1"
+    [defaultCost2]="defaultCost2"
     (updateScheduleItem)="handleUpdateScheduleItem($event)"
     [preliminaryVatReturnDate]="_preliminaryVatReturnDate"
     [documentDate]="_documentDate"
     [selectedCategoryName]="selectedCategoryName"
-    (changedPaymentSheduler)="isPaymentShedulerChanged.emit($event)"
-    (deleteScheduleItem)="handleScheduledPaymentDelete($event)"
-  ></do-schedule-grid>
+    (isScheduledPaymentChanged)="isScheduledPaymentChanged.emit($event)"
+    (deleteScheduledPayments)="handleScheduledPaymentDelete($event)">
+  </do-schedule-grid>
 </ng-container>
 

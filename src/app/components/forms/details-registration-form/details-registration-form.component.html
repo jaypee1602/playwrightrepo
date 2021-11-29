@@ -189,7 +189,7 @@
     </div>
   </div>
 </div>
-<div class="row" *ngIf="!singleLine">
+<div class="row">
   <div class="col-sm-6">
     <button [disabled]="isDisabled || formPositions.invalid"
             (click)="addPosition()"
@@ -200,7 +200,7 @@
       <mat-icon>add</mat-icon>
     </button>
   </div>
-  <div class="col-sm-6" [ngClass]="{disabled: isDisabled}">
+  <div class="col-sm-6" [ngClass]="{disabled: isDisabled}" *ngIf="!noSummary">
     <ng-container *ngIf="!isRefObjectTypePerson">
       <mat-divider class="divider divider-mt"></mat-divider>
       <div class="row">

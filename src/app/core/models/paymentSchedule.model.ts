@@ -1,7 +1,8 @@
-import { JournalEntry } from './journalEntry.model';
+import { JournalEntry } from '@app/core/models';
+import { components } from './openapi';
 
-export interface PaymentSchedule {
-  id?: number;
-  executionDateTime: string;
+type ScheduledPaymentDTO = components['schemas']['ScheduledPaymentDTO'];
+
+export interface ScheduledPayment extends ScheduledPaymentDTO {
   journalEntries: JournalEntry[];
 }
