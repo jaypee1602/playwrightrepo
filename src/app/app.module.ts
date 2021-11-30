@@ -23,7 +23,7 @@ import { TokenInterceptor } from './core/interceptors/token.interceptor';
 import { CoreModule } from './core/core.module';
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
-import { TracingIDInterceptor } from './core/interceptors/tracingid.Interceptor';
+import { TracingIDInterceptor } from './core/interceptors/tracingid.interceptor';
 
 @NgModule({
   declarations: [AppComponent],

@@ -27,8 +27,6 @@ export const environment = {
     otelcolConfig: {
       url: traceUrl,
     },
-    jaegerPropagatorConfig: {
-    }
   },
   api() {
     return {
