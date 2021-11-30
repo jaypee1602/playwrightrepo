@@ -37,33 +37,32 @@
 
 <div class="form-buttons">
   <teal-button
-        class="update-btn"
-        *ngIf="!formGroup.controls.id.value"
-        type="button"
-        size="medium"
-        buttonClass="primary"
-        [text]="'views.user.addUser' | translate "
-        [disabled]="!formGroup.valid || isEmailExist"
-        (buttonClickHandler)="onUpsertUser()">
-      </teal-button>
+    class="update-btn"
+    *ngIf="!formGroup.controls.id.value"
+    type="button"
+    size="medium"
+    buttonClass="primary"
+    [text]="'views.user.addUser' | translate "
+    [disabled]="!formGroup.valid || isEmailExist"
+    (buttonClickHandler)="onUpsertUser()">
+  </teal-button>
+
   <ng-container *ngIf="formGroup.controls.id.value">
-
     <teal-button
-        type="button"
-        size="medium"
-        buttonClass="primary"
-        [text]="'actions.save' | translate "
-        [disabled]="!formGroup.dirty || !formGroup.valid || isEmailExist"
-        (buttonClickHandler)="onUpsertUser()">
-      </teal-button>
-
-      <teal-button
-        type="button"
-        size="medium"
-        buttonClass="negative"
-        [text]="'actions.cancel' | translate "
-        (buttonClickHandler)="onResetForm()">
+      type="button"
+      size="medium"
+      buttonClass="primary"
+      [text]="'actions.save' | translate "
+      [disabled]="!formGroup.dirty || !formGroup.valid || isEmailExist"
+      (buttonClickHandler)="onUpsertUser()">
     </teal-button>
 
+    <teal-button
+      type="button"
+      size="medium"
+      buttonClass="negative"
+      [text]="'actions.cancel' | translate "
+      (buttonClickHandler)="onResetForm()">
+    </teal-button>
   </ng-container>
 </div>
