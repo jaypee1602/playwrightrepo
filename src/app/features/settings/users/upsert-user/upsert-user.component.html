@@ -43,7 +43,7 @@
         size="medium"
         buttonClass="primary"
         [text]="'views.user.addUser' | translate "
-        [disabled]="!formGroup.valid || isEmailExist">
+        [disabled]="!formGroup.valid || isEmailExist"
         (buttonClickHandler)="onUpsertUser()">
       </teal-button>
   <ng-container *ngIf="formGroup.controls.id.value">
