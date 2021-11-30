@@ -1,7 +1,10 @@
+import { DiagLogLevel } from '@opentelemetry/api';
+
 let baseUrl = '${BACKEND_BASE_URL}';
 const baseName = '${BACKEND_BASE_NAME}';
 const baseTLD = '${BACKEND_BASE_TLD}';
 const apiVersion = '${BACKEND_API_VERSION}' || 'api/v1';
+const traceUrl = '';
 
 const getApiUrl = () => {
   if (baseUrl == 'FAKE_NOT_IN_USE') {
@@ -13,6 +16,19 @@ const getApiUrl = () => {
 
 export const environment = {
   production: true,
+  openTelemetryConfig: {
+    commonConfig: {
+      console: false,
+      production: true,
+      serviceName: 'web-frontend',
+      logBody: true,
+      probabilitySampler: '1',
+      logLevel: DiagLogLevel.ALL
+    },
+    otelcolConfig: {
+      url: traceUrl,
+    }
+  },
   api() {
     return {
       baseUrl,

@@ -10,12 +10,20 @@ import { TenantsModule } from '@app/features/tenants/tenants.module';
 import { OAuthModule } from 'angular-oauth2-oidc';
 import { AuthConfigModule } from '@app/auth/auth.module';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import {
+  CompositePropagatorModule,
+  JaegerHttpTracePropagatorModule,
+  OpenTelemetryInterceptorModule,
+  OtelColExporterModule,
+} from '@jufab/opentelemetry-angular-interceptor';
+import { environment } from 'src/environments/environment';
 import { DashboardModule } from './features/dashboard/dashboard.module';
 import { UnifiedProcessViewModule } from './features/unifiedProcessView/unifiedProcessView.module';
 import { TokenInterceptor } from './core/interceptors/token.interceptor';
 import { CoreModule } from './core/core.module';
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
+import { TracingIDInterceptor } from './core/interceptors/tracingid.Interceptor';
 
 @NgModule({
   declarations: [AppComponent],
@@ -32,12 +40,17 @@ import { AppRoutingModule } from './app-routing.module';
     AuthConfigModule,
     OAuthModule.forRoot(),
     MatProgressSpinnerModule,
+    OpenTelemetryInterceptorModule.forRoot(environment.openTelemetryConfig),
+    OtelColExporterModule,
+    CompositePropagatorModule,
+    JaegerHttpTracePropagatorModule,
   ],
   providers: [
     InitGuard,
     AuthGuard,
     AdminGuard,
     TenantGuard,
+    { provide: HTTP_INTERCEPTORS, useClass: TracingIDInterceptor, multi: true },
     {
       provide: HTTP_INTERCEPTORS,
       useClass: ErrorsInterceptor,
