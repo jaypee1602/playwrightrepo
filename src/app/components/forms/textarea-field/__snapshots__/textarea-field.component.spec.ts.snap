@@ -6,7 +6,7 @@ exports[`TextareaFieldComponent should match snapshot without params 1`] = `
   note={[Function FormControl]}
 >
   <mat-form-field
-    class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+    class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
   >
     <div
       class="mat-form-field-wrapper"

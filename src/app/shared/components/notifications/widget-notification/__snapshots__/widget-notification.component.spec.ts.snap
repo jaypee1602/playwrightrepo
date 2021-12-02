@@ -38,7 +38,7 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
       type="close"
     >
       <button
-        class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-none _mat-animation-noopable"
+        class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-none"
         mat-icon-button=""
       >
         <span
@@ -66,7 +66,7 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
     aria-valuemax="100"
     aria-valuemin="0"
     aria-valuenow="0"
-    class="bottom-progress mat-progress-bar mat-accent _mat-animation-noopable"
+    class="bottom-progress mat-progress-bar mat-accent"
     color="accent"
     mode="determinate"
     role="progressbar"
@@ -153,7 +153,7 @@ exports[`NotificationComponent should match snapshot without params 1`] = `
       type="close"
     >
       <button
-        class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-none _mat-animation-noopable"
+        class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-none"
         mat-icon-button=""
       >
         <span
@@ -181,7 +181,7 @@ exports[`NotificationComponent should match snapshot without params 1`] = `
     aria-valuemax="100"
     aria-valuemin="0"
     aria-valuenow="0"
-    class="bottom-progress mat-progress-bar mat-accent _mat-animation-noopable"
+    class="bottom-progress mat-progress-bar mat-accent"
     color="accent"
     mode="determinate"
     role="progressbar"

@@ -1,0 +1,11 @@
+@import '../scss/tools.scss';
+
+mat-drawer {
+  margin: to-rem(8px);
+  border-radius: to-rem(8px);
+  padding: to-rem(24px);
+}
+
+.mat-drawer:not(.mat-drawer-side) {
+  box-shadow: list-to-rem(4px 10px 30px 0px) hsba(187, 93%, 28%, 0,1);
+}
