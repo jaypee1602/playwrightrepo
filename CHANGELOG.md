@@ -27,6 +27,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Fixed
 - table filtration for 'To Date' field when entering value via keyboard
 - documents list on matching should have proper number format for monetary amount
+- can't add users anymore
 
 ### Changed
 - bank panel condition for the 'bank' panel displaying
