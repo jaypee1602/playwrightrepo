@@ -67,6 +67,7 @@ export class FormService {
       serviceDateStart: [null, isScheduled ? null : Validators.required],
       serviceDateEnd: [null],
       shouldApplyTaxQuota: [false],
+      taxDeductionQuota: [null],
       isAdvanced: [false], // added for handling 'advanced' position fields
       status: [null],
     };
@@ -273,14 +274,14 @@ export class FormService {
     return hash(localVal);
   }
 
-  getCurrentTaxQuoteByPreliminaryObject(
+  getCurrentTaxQuotaByPreliminaryObject(
     refObjectId: number,
     preliminaryVatReturnDate: string,
   ): number | null {
-    return this.getCurrentTaxQuote(refObjectId, this.getPreliminaryVatReturnDate(preliminaryVatReturnDate));
+    return this.getCurrentTaxQuota(refObjectId, this.getPreliminaryVatReturnDate(preliminaryVatReturnDate));
   }
 
-  getCurrentTaxQuote(refObjectId: number, preliminaryVatReturnDate: string): number | null {
+  getCurrentTaxQuota(refObjectId: number, preliminaryVatReturnDate: string): number | null {
     const taxQuotas = this.refObjectService.getRefObjectTaxDeductionQuotas(refObjectId);
     if (!taxQuotas) {
       return null;
@@ -327,10 +328,10 @@ export class FormService {
         this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId);
 
       // depending on tax quotas ust could be deduced for particular period of time
-      const currentTaxQuote = this.getCurrentTaxQuote(refObjectId, preliminaryVatReturnDate);
-      const taxQuoteIsExist = currentTaxQuote !== null && shouldApplyTaxQuota;
-      const ustFinal = taxQuoteIsExist ? +((currentTaxQuote / 100) * ust).toFixed(2) : +ust?.toFixed(2);
-      const ustDiff = taxQuoteIsExist ? +(ust - ustFinal).toFixed(2) : ustFinal;
+      const currentTaxQuota = this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate);
+      const taxQuotaIsExist = currentTaxQuota !== null && shouldApplyTaxQuota;
+      const ustFinal = taxQuotaIsExist ? +((currentTaxQuota / 100) * ust).toFixed(2) : +ust?.toFixed(2);
+      const ustDiff = taxQuotaIsExist ? +(ust - ustFinal).toFixed(2) : ustFinal;
 
       const creditPositions = [
         {
@@ -358,7 +359,7 @@ export class FormService {
       if (taxBookingAccountId) {
         const positionsDescriptor = this.accountService.getTaxAccountPositionsByGroupId(
           taxBookingAccountId,
-          !!currentTaxQuote,
+          !!currentTaxQuota,
           category,
           this.refObjectService.getRefObjectType(refObjectId),
         );
@@ -372,13 +373,13 @@ export class FormService {
           if (positionsDescriptor.debitAccountNumber) {
             (isReversed ? creditPositions : debitPositions).push({
               bookingAccountId: positionsDescriptor.debitAccountNumber,
-              amount: ustFinal,
+              amount: isReverseChargeBooking ? ustFinal : +ust?.toFixed(2),
             } as Position);
           }
         }
       }
 
-      if (ustDiff && taxQuoteIsExist) {
+      if (ustDiff && taxQuotaIsExist && isReverseChargeBooking) {
         const target = isReversed ? creditPositions : debitPositions;
         target[0] = {
           ...target[0],
@@ -402,6 +403,7 @@ export class FormService {
         refObjectId,
         bookingNote1,
         bookingNote2,
+        taxDeductionQuota: taxQuotaIsExist ? currentTaxQuota / 100 : null,
       } as JournalEntry);
     });
 
@@ -444,6 +446,7 @@ export class FormService {
       bookingNote1,
       bookingNote2,
       status,
+      taxDeductionQuota,
     } = entry;
 
     let target = null;
@@ -480,6 +483,7 @@ export class FormService {
         .reduce((acc, position) => acc + position.amount, 0)
         .toFixed(2),
       status,
+      taxDeductionQuota,
     };
   }
 
@@ -576,7 +580,7 @@ export class FormService {
     return partner;
   }
 
-  changeBookingTaxRate(taxBookingAccountId: string, bookingFormGroup: FormGroup): void {
+  changeBookingTaxRate(taxBookingAccountId: string | number, bookingFormGroup: FormGroup): void {
     const account = this.accountService.getTaxAccountGroupById(taxBookingAccountId);
     const taxRateValue = account?.value;
     const netto = bookingFormGroup.get('netto').value;
@@ -597,6 +601,48 @@ export class FormService {
       ust = bookingFormGroup.get('ust').value;
     }
     bookingFormGroup.get('ust').patchValue(ust);
+  }
+
+  changeBookingTaxQuota(
+    shouldApplyTaxQuota: boolean,
+    bookingFormGroup: FormGroup,
+    taxQuotaPercentage: number,
+  ): void {
+    if (shouldApplyTaxQuota) {
+      if (taxQuotaPercentage === null || taxQuotaPercentage === undefined) {
+        return;
+      }
+      const taxDeductionQuota = taxQuotaPercentage / 100;
+      if (taxDeductionQuota === 0) {
+        this.clearBookingTaxWhenQuotaIsZero(bookingFormGroup);
+      }
+      this.handleBookingFieldsWhenQuotaIsChecked(taxDeductionQuota, bookingFormGroup);
+    } else {
+      bookingFormGroup.get('taxBookingAccountId').enable();
+    }
+  }
+
+  clearBookingTaxWhenQuotaIsZero(bookingFormGroup: FormGroup): void {
+    bookingFormGroup.get('taxBookingAccountId').patchValue(0);
+    this.changeBookingTaxRate(0, bookingFormGroup);
+    bookingFormGroup.get('taxBookingAccountId').disable();
+  }
+
+  handleBookingFieldsWhenQuotaIsChecked(taxDeductionQuota: number, bookingFormGroup: FormGroup): void {
+    const taxBookingAccountId = bookingFormGroup.get('taxBookingAccountId').value;
+    const account = this.accountService.getTaxAccountGroupById(taxBookingAccountId);
+    const taxRate = account?.value;
+    if (taxRate) {
+      const netto = bookingFormGroup.get('netto').value;
+      if (netto) {
+        const ust = +(netto * taxRate).toFixed(2);
+        const ustWithQuota = +(taxDeductionQuota * ust).toFixed(2);
+        const ustDiff = +(ust - ustWithQuota).toFixed(2);
+
+        bookingFormGroup.get('ust').patchValue(ustWithQuota);
+        bookingFormGroup.get('netto').patchValue(+(netto + ustDiff).toFixed(2));
+      }
+    }
   }
 
   clearFormArray(formArray: FormArray): void {

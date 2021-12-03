@@ -6,7 +6,7 @@ exports[`ButtonComponent should match snapshot color param passed 1`] = `
   tooltips={[Function Object]}
 >
   <button
-    class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-accent"
+    class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base _mat-animation-noopable mat-accent"
     mat-icon-button=""
   >
     <span
@@ -39,7 +39,7 @@ exports[`ButtonComponent should match snapshot when disabled 1`] = `
   tooltips={[Function Object]}
 >
   <button
-    class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary mat-button-disabled"
+    class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary _mat-animation-noopable mat-button-disabled"
     disabled="true"
     mat-icon-button=""
   >
@@ -73,7 +73,7 @@ exports[`ButtonComponent should match snapshot with known type 1`] = `
   type={[Function String]}
 >
   <button
-    class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary"
+    class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
     mat-icon-button=""
   >
     <span

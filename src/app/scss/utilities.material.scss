@@ -1,5 +1,8 @@
 
-.mat-ripple { display: none; }
+.mat-ripple {
+  display: none;
+}
+
 .mat-checkbox-background {
   svg {
     path {
@@ -8,8 +11,11 @@
     }
   }
 }
+
+.mat-expansion-panel .mat-expansion-panel-header,
+.mat-expansion-panel .mat-expansion-panel-content,
 .mat-checkbox-label {
-  font-family: "EuclidSquareRegularWebS", sans-serif;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
 }
 
 .mat-checkbox.mat-checkbox-checked {
@@ -17,6 +23,7 @@
     border: 1px solid transparent;
   }
 }
+
 .mat-checkbox-inner-container {
   .mat-checkbox-frame {
     border: 1px solid #657373;

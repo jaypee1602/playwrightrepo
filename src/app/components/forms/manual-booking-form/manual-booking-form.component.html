@@ -134,7 +134,7 @@
       <div class="row">
         <div class="col-sm-8 offset-4">
           <div class="row">
-            <div class="col-sm-4">
+            <div class="col-sm-3">
               <do-cost-centers-select
                 [formGroup]="bookingFormGroup"
                 [costCenters1]="costCenters1"
@@ -155,13 +155,16 @@
                 <input matInput formControlName="bookingNote2">
               </mat-form-field>
             </div>
-            <div *ngIf="!isRefObjectTypePerson && taxQuoteApplicable" class="col-sm-2">
+            <div *ngIf="!isRefObjectTypePerson && taxQuotaApplicable" class="col-sm-3">
               <div class="no-label-mt">
                 <mat-checkbox
+                  id="applyTaxQuotaCheckbox"
                   color="primary"
-                  formControlName="shouldApplyTaxQuota"
-                >
-                  <span translate>journalEntry.applyTaxQuota</span>
+                  (change)="changeTaxQuota($event.checked)"
+                  formControlName="shouldApplyTaxQuota">
+                  <span translate>journalEntry.applyTaxQuotaLeft</span>
+                  {{taxQuotaPercentage}}%
+                  <span translate>journalEntry.applyTaxQuotaRight</span>
                 </mat-checkbox>
               </div>
             </div>
@@ -187,20 +190,15 @@
           </div>
         </div>
         <mat-divider *ngIf="bookingFormGroup.controls.taxBookingAccountId.value" class="divider"></mat-divider>
+        <div *ngIf="bookingFormGroup.controls.id.value && bookingFormGroup.controls.taxDeductionQuota.value !== null">
+          {{bookingFormGroup.controls.taxDeductionQuota.value * 100}}% tax quota was applied
+        </div>
         <div class="row">
           <div translate class="col-sm-6">
             journalEntry.total
           </div>
           <div class="col-sm-6">
             {{(summ.netto + summ.ust) | localizedCurrency: accountingFormGroup.controls?.currency.value}}
-          </div>
-        </div>
-        <div class="row" *ngIf="bookingFormGroup.controls.shouldApplyTaxQuota.value">
-          <div translate class="col-sm-6">
-            journalEntry.taxQuota
-          </div>
-          <div class="col-sm-6" >
-            {{taxQuotePercentage}} %
           </div>
         </div>
       </div>
@@ -210,8 +208,7 @@
       [journalEntry]="currentJournalEntry"
       [accounts]="allAccounts"
       [total]="summ.netto + summ.ust"
-      (journalEntryIsChanged)="handleJournalEntryChange($event)"
-    >
+      (journalEntryIsChanged)="handleJournalEntryChange($event)">
     </do-journal-entry-positions-sides>
   </mat-card-content>
   <div class="control-buttons">

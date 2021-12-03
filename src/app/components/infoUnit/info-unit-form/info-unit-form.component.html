@@ -336,6 +336,7 @@
       [isApplicableForReverseCharge]="isApplicableForReverseCharge"
       [disabled]="isDetailsPanelDisabled || !detailsRegistrationDates?.isValid"
       [accountingData]="accountingData"
+      [selectedCategoryName]="selectedCategoryName"
       (totalAmountChange)="getTotalAmount($event)"
       (isReverseChargeTaxGroupTypeSelected)="isReverseChargeTaxGroupType = $event"
       (focusOut)="onFocusOutDetailsRegistration()">
