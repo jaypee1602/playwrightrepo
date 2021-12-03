@@ -165,7 +165,6 @@
       </div>
       <div *ngIf="isIncomingInvoice && !isRefObjectTypePerson && taxQuotaApplicabilityArray[i]" class="quota-line">
         <mat-checkbox
-          [id]="'applyTaxQuotaCheckboxId' + (i + 1)"
           color="primary"
           (change)="changeTaxQuota($event.checked, i)"
           formControlName="shouldApplyTaxQuota">
