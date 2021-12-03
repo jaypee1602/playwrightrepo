@@ -1,15 +1,18 @@
 <do-details-registration-form
   class="grid-sm"
+  [noSummary]="true"
   [accountFormName]="accountFormName"
   [sourceType]="journalEntrySourceType"
   [isApplicableForReverseCharge]="isApplicableForReverseCharge"
   [selectedRefObjectId]="selectedRefObjectId"
-  [singleLine]="true"
   [formGroup]="entryFormGroup"
+  [accountingData]="accountingData"
   [defaultCost1]="defaultCost1"
   [defaultCost2]="defaultCost2"
   [costCenters1]="costCenters1"
   [costCenters2]="costCenters2"
+  (deleteJournalEntry)="onDeleteJournalEntry($event)"
   [accounts]="accounts"
+  [selectedCategoryName]="selectedCategoryName"
   [isLoading]="!accounts">
 </do-details-registration-form>

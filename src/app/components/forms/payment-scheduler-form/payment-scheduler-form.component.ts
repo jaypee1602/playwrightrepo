@@ -4,7 +4,7 @@ import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/materia
 import { DATE_FORMATS } from '@app/constants';
 import { RRule } from 'rrule';
 import {
-  PaymentSchedule,
+  ScheduledPayment,
   Account,
   Partner,
   CostCenter,
@@ -28,7 +28,7 @@ import { FormGroup } from '@angular/forms';
   ],
 })
 export class PaymentSchedulerFormComponent implements OnInit {
-  readonly SOURCE_TYPE = JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
+  readonly SCHEDULED_PAYMENTS_SOURCE_TYPE = JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
 
   today: Date = this.utilsService.today();
 
@@ -46,7 +46,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   activeDueDateDay = 1;
 
-  scheduledPayments: PaymentSchedule[] = [];
+  scheduledPayments: ScheduledPayment[] = [];
 
   newPositionsFormGroup: FormGroup;
 
@@ -108,32 +108,23 @@ export class PaymentSchedulerFormComponent implements OnInit {
     this.preCalculateSchedule();
   }
 
-  @Input()
-  isLoading = false;
+  @Input() isLoading = false;
 
-  @Input()
-  accounts: Account[] = [];
+  @Input() accounts: Account[] = [];
 
-  @Input()
-  disabled: boolean;
+  @Input() disabled: boolean;
 
-  @Input()
-  accountFormName: 'gegenKonto' | 'konto' = 'konto';
+  @Input() accountFormName: 'gegenKonto' | 'konto' = 'konto';
 
-  @Input()
-  scheduled = false;
+  @Input() isInScheduledPaymentMode = false;
 
-  @Input()
-  costCenters1: CostCenter[];
+  @Input() costCenters1: CostCenter[];
 
-  @Input()
-  costCenters2: CostCenter[];
+  @Input() costCenters2: CostCenter[];
 
-  @Input()
-  defaultCost1: CostCenter = null;
+  @Input() defaultCost1: CostCenter = null;
 
-  @Input()
-  defaultCost2: CostCenter = null;
+  @Input() defaultCost2: CostCenter = null;
 
   @Input() selectedRefObjectId: number;
 
@@ -155,8 +146,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
     });
   }
 
-  @Input()
-  set scheduledArray(scheduledPayments: PaymentSchedule[]) {
+  @Input() set scheduledArray(scheduledPayments: ScheduledPayment[]) {
     this.scheduledPayments = scheduledPayments.map((schedule) => ({
       ...schedule,
       journalEntries: schedule.journalEntries.map((entry) => ({
@@ -170,16 +160,14 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   @Input() isApplicableForReverseCharge: boolean;
 
-  @Output()
-  paymentScheduled = new EventEmitter<PaymentSchedule[]>();
+  @Output() paymentScheduled = new EventEmitter<Partial<ScheduledPayment>[]>();
 
-  @Output()
-  scheduledModeToggled = new EventEmitter<boolean>();
+  @Output() scheduledModeToggled = new EventEmitter<boolean>();
 
-  @Output() isPaymentShedulerChanged = new EventEmitter<boolean>();
+  @Output() isScheduledPaymentChanged = new EventEmitter<boolean>();
 
   constructor(private utilsService: UtilsService, private formService: FormService) {
-    this.newPositionsFormGroup = this.formService.getBlankDetailsForm(this.SOURCE_TYPE);
+    this.newPositionsFormGroup = this.formService.getBlankDetailsForm(this.SCHEDULED_PAYMENTS_SOURCE_TYPE);
     this.patchStartDate();
   }
 
@@ -296,10 +284,10 @@ export class PaymentSchedulerFormComponent implements OnInit {
       };
     });
 
-    let scheduledPayments = ISODatesArray.map(({ executionDateTime }) => ({
+    let scheduledPayments: Partial<ScheduledPayment>[] = ISODatesArray.map(({ executionDateTime }) => ({
       journalEntries: this.formService.getAccountingData(
         this.newPositionsFormGroup.value,
-        this.SOURCE_TYPE,
+        this.SCHEDULED_PAYMENTS_SOURCE_TYPE,
         this.selectedRefObjectId,
         this.partner,
         this.accountFormName !== 'konto',
@@ -339,7 +327,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
           preliminaryVatReturnDate: this.getPreliminaryDateByExecutionDate(item.executionDateTime),
         };
       });
-      return this.utilsService.removeEmptyFieldsFromObject(newItem) as PaymentSchedule;
+      return this.utilsService.removeEmptyFieldsFromObject(newItem);
     });
 
     const oldSchedule = this.scheduledPayments?.length ? this.scheduledPayments : [];
@@ -352,8 +340,8 @@ export class PaymentSchedulerFormComponent implements OnInit {
     );
   }
 
-  // we need to use it to remove all extra fields provided byu schedule-grid from PaymentSchedule objects
-  private scheduleItemSanitizer({ id, journalEntries, executionDateTime }): PaymentSchedule {
+  // we need to use it to remove all extra fields provided byu schedule-grid from ScheduledPayment objects
+  private scheduleItemSanitizer({ id, journalEntries, executionDateTime }): ScheduledPayment {
     return { id, journalEntries, executionDateTime };
   }
 
@@ -362,9 +350,9 @@ export class PaymentSchedulerFormComponent implements OnInit {
     this.paymentScheduled.emit([]);
   }
 
-  handleUpdateScheduleItem(item: PaymentSchedule): void {
+  handleUpdateScheduleItem(item: ScheduledPayment): void {
     const index = this.scheduledPayments.findIndex(
-      (scheduled) => scheduled.journalEntries[0].id === item.journalEntries[0].id,
+      (scheduledPayment) => scheduledPayment.journalEntries[0].id === item.journalEntries[0].id,
     );
     const newArray = this.scheduledPayments.map(this.scheduleItemSanitizer);
     newArray[index] = item;
@@ -400,10 +388,10 @@ export class PaymentSchedulerFormComponent implements OnInit {
   }
 
   onScheduledChange(): void {
-    this.scheduledModeToggled.emit(!this.scheduled);
+    this.scheduledModeToggled.emit(!this.isInScheduledPaymentMode);
   }
 
-  handleScheduledPaymentDelete(scheduledPayments: PaymentSchedule[]): void {
+  handleScheduledPaymentDelete(scheduledPayments: ScheduledPayment[]): void {
     const payments = this.scheduledPayments
       .filter((payment) => !scheduledPayments?.some((deletePayment) => deletePayment?.id === payment?.id))
       .map(this.scheduleItemSanitizer);

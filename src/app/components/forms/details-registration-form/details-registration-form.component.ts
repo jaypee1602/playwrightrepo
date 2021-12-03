@@ -50,9 +50,9 @@ export class DetailsRegistrationFormComponent {
 
   private _selectedRefObjectId: number = null;
 
-  taxQuoteApplicabilityArray: boolean[] = [];
+  taxQuotaApplicabilityArray: boolean[] = [];
 
-  taxQuotePercentageArray: number[] = [];
+  taxQuotaPercentageArray: number[] = [];
 
   isReverseChargeValuesArray: boolean[] = [];
 
@@ -67,6 +67,8 @@ export class DetailsRegistrationFormComponent {
   taxGroupType: TaxAccountGroupType;
 
   prevTaxGroupType: TaxAccountGroupType;
+
+  isIncomingInvoice: boolean;
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
@@ -140,11 +142,11 @@ export class DetailsRegistrationFormComponent {
     const { year, month } = accounting?.preliminaryVatReturnDate;
     if (year) {
       this.prefillValue('preliminaryVatReturnDate', year, 'year', true);
-      this.updateTaxQuoteDataForAllPositions();
+      this.updateVatReturnDateForAllPositions();
     }
     if (month) {
       this.prefillValue('preliminaryVatReturnDate', month, 'month', true);
-      this.updateTaxQuoteDataForAllPositions();
+      this.updateVatReturnDateForAllPositions();
     }
     if (serviceDateStart) {
       this.prefillValue('serviceDateStart', serviceDateStart, '', true);
@@ -158,7 +160,7 @@ export class DetailsRegistrationFormComponent {
 
   @Input() sourceType: JournalEntrySourceType;
 
-  @Input() singleLine: boolean;
+  @Input() noSummary: boolean;
 
   @Input() set disabled(disabled: boolean) {
     this.isDisabled = disabled;
@@ -169,6 +171,10 @@ export class DetailsRegistrationFormComponent {
         this._formGroup.enable();
       }
     }
+  }
+
+  @Input() set selectedCategoryName(selectedCategoryName: string) {
+    this.isIncomingInvoice = this.accountService.isIncomingInvoice(selectedCategoryName);
   }
 
   @Output() deleteJournalEntry = new EventEmitter<number>();
@@ -190,7 +196,7 @@ export class DetailsRegistrationFormComponent {
     return this._formGroup.get('positions') as FormArray;
   }
 
-  private checkTaxQuoteApplicabilityForPosition(preliminaryVatReturnDate) {
+  private checkTaxQuotaApplicabilityForPosition(preliminaryVatReturnDate) {
     const base = {
       isTaxQuotaAvailable: null,
       taxQuotaPercentage: null,
@@ -198,7 +204,7 @@ export class DetailsRegistrationFormComponent {
     if (this.isRefObjectTypePerson) {
       return base;
     }
-    base.taxQuotaPercentage = this.formService.getCurrentTaxQuoteByPreliminaryObject(
+    base.taxQuotaPercentage = this.formService.getCurrentTaxQuotaByPreliminaryObject(
       this._selectedRefObjectId,
       preliminaryVatReturnDate,
     );
@@ -206,7 +212,7 @@ export class DetailsRegistrationFormComponent {
     return base;
   }
 
-  setValue(key: string, value: number, index: number): void {
+  setValue(key: string, value: unknown, index: number): void {
     this.formPositions.at(index).patchValue({ [key]: value });
   }
 
@@ -216,8 +222,8 @@ export class DetailsRegistrationFormComponent {
     } else {
       this.formPositions.removeAt(index);
     }
-    this.taxQuoteApplicabilityArray = this.taxQuoteApplicabilityArray.filter((item, i) => i !== index);
-    this.taxQuotePercentageArray = this.taxQuotePercentageArray.filter((item, i) => i !== index);
+    this.taxQuotaApplicabilityArray = this.taxQuotaApplicabilityArray.filter((item, i) => i !== index);
+    this.taxQuotaPercentageArray = this.taxQuotaPercentageArray.filter((item, i) => i !== index);
   }
 
   get position(): FormGroup {
@@ -272,9 +278,9 @@ export class DetailsRegistrationFormComponent {
   }
 
   handleVatReturnDateChange(value: { year: string; month: string }, i: number): void {
-    const patchObj = this.checkTaxQuoteApplicabilityForPosition(value);
-    this.taxQuoteApplicabilityArray[i] = patchObj.isTaxQuotaAvailable;
-    this.taxQuotePercentageArray[i] = patchObj.taxQuotaPercentage;
+    const patchObj = this.checkTaxQuotaApplicabilityForPosition(value);
+    this.taxQuotaApplicabilityArray[i] = patchObj.isTaxQuotaAvailable;
+    this.taxQuotaPercentageArray[i] = patchObj.taxQuotaPercentage;
   }
 
   handleTaxChange(value: string | number, i: number): void {
@@ -288,7 +294,7 @@ export class DetailsRegistrationFormComponent {
     }
   }
 
-  private updateTaxQuoteDataForAllPositions() {
+  private updateVatReturnDateForAllPositions() {
     this.formPositions.controls.forEach((item, index) => {
       this.handleVatReturnDateChange(
         this.formPositions.at(index).get(['preliminaryVatReturnDate']).value,
@@ -374,5 +380,41 @@ export class DetailsRegistrationFormComponent {
     const taxAccountId = id || this.formPositions.at(index)?.get('taxBookingAccountId').value;
     const account = this.accountService.getTaxAccountGroupById(taxAccountId);
     return { value: account?.value, account, taxAccountId };
+  }
+
+  changeTaxQuota(shouldApplyTaxQuota: boolean, index: number): void {
+    if (shouldApplyTaxQuota) {
+      if (this.taxQuotaPercentageArray[index] === null || this.taxQuotaPercentageArray[index] === undefined) {
+        return;
+      }
+      const taxDeductionQuota = this.taxQuotaPercentageArray[index] / 100;
+      if (taxDeductionQuota === 0) {
+        this.clearTaxWhenQuotaIsZero(index);
+      }
+      this.handleFieldsWhenQuotaIsChecked(taxDeductionQuota, index);
+    } else {
+      this.formPositions.at(index).get('taxBookingAccountId').enable();
+    }
+  }
+
+  clearTaxWhenQuotaIsZero(index: number): void {
+    this.setValue('taxBookingAccountId', 0, index);
+    this.changeTaxRate(0, index);
+    this.formPositions.at(index).get('taxBookingAccountId').disable();
+  }
+
+  handleFieldsWhenQuotaIsChecked(taxDeductionQuota: number, index: number): void {
+    const taxRate = this.getTaxRate(index)?.value;
+    if (taxRate && !this.isReverseChargeValuesArray[index]) {
+      const netto = this.formPositions.at(index).get('netto').value;
+      if (netto) {
+        const ust = +(netto * taxRate).toFixed(2);
+        const ustWithQuota = +(taxDeductionQuota * ust).toFixed(2);
+        const ustDiff = +(ust - ustWithQuota).toFixed(2);
+
+        this.setValue('ust', ustWithQuota, index);
+        this.setValue('netto', +(netto + ustDiff).toFixed(2), index);
+      }
+    }
   }
 }

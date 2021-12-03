@@ -21,7 +21,7 @@ import {
   CostCenter,
   User,
   JournalEntryAccounting,
-  PaymentSchedule,
+  ScheduledPayment,
   PaymentAccountObj,
   StatusChanges,
   JournalEntrySourceType,
@@ -52,7 +52,7 @@ declare interface InfoUnitSaveSettings {
   styleUrls: ['./info-unit-form.component.scss'],
 })
 export class InfoUnitFormComponent implements OnInit {
-  readonly SOURCE_TYPE = JournalEntrySourceType.UPV;
+  readonly UPV_SOURCE_TYPE = JournalEntrySourceType.UPV;
 
   formGroup: FormGroup;
 
@@ -68,7 +68,7 @@ export class InfoUnitFormComponent implements OnInit {
 
   private form200Subscription: Subscription;
 
-  private scheduledPaymentsForUpdate: PaymentSchedule[] = null;
+  private scheduledPaymentsForUpdate: ScheduledPayment[] = null;
 
   selectedPartner: Partner = null;
 
@@ -130,8 +130,6 @@ export class InfoUnitFormComponent implements OnInit {
 
   hasApprovePaymentsRights = false;
 
-  hasPayRights = false;
-
   selectedRefObjectId: number;
 
   selectedCategoryName: string;
@@ -171,7 +169,7 @@ export class InfoUnitFormComponent implements OnInit {
     this.isJournalEntries = !!journalEntries?.length;
     if (this.isJournalEntries && this.isMultipleForm === false) {
       this.isFilledFromOCR = false;
-      this.formService.setAccountingData(journalEntries, this.formGroup200, this.SOURCE_TYPE);
+      this.formService.setAccountingData(journalEntries, this.formGroup200, this.UPV_SOURCE_TYPE);
     } else {
       // cleared form if we moved from selected infoUnit with journal entries
       this.createForm200();
@@ -254,7 +252,7 @@ export class InfoUnitFormComponent implements OnInit {
       this.isFilledFromOCR = !!(status < InfoUnitStatus.ASCERTAINED && lineItems?.length);
       this.formGroup200 = this.isFilledFromOCR
         ? this.formService.getPrePopulatedDetailsForm(lineItems)
-        : this.formService.getBlankDetailsForm(this.SOURCE_TYPE);
+        : this.formService.getBlankDetailsForm(this.UPV_SOURCE_TYPE);
     }
     this.form200IsChanged = false;
     if (this.form200Subscription) {
@@ -455,7 +453,7 @@ export class InfoUnitFormComponent implements OnInit {
     }
     // creating blank journalEntry to store nothing if a partner not selected
     return this.getJournalEntriesFormData({
-      ...this.formService.getBlankDetailsForm(this.SOURCE_TYPE).value,
+      ...this.formService.getBlankDetailsForm(this.UPV_SOURCE_TYPE).value,
       ...accountingData,
     });
   }
@@ -465,7 +463,7 @@ export class InfoUnitFormComponent implements OnInit {
     return {
       value: this.formService.getAccountingData(
         source,
-        this.SOURCE_TYPE,
+        this.UPV_SOURCE_TYPE,
         this._infoUnit.refObjectId,
         partner,
         this.accountFormName !== 'konto',
@@ -639,7 +637,7 @@ export class InfoUnitFormComponent implements OnInit {
     return true;
   }
 
-  handlePaymentScheduleUpdate(scheduledPayments: PaymentSchedule[]): void {
+  handlePaymentScheduleUpdate(scheduledPayments: ScheduledPayment[]): void {
     this.scheduledPaymentsForUpdate = scheduledPayments;
     this.proceed();
   }
@@ -804,7 +802,6 @@ export class InfoUnitFormComponent implements OnInit {
     this.hasAscertainmentRights = this.infoUnitPermissionsService.checkAscertainmentRights();
     this.hasValidateRights = this.infoUnitPermissionsService.checkValidateRights();
     this.hasApprovePaymentsRights = this.infoUnitPermissionsService.checkApprovePaymentsRights();
-    this.hasPayRights = this.infoUnitPermissionsService.checkPayRights();
   }
 
   handleProcessingUsers(users: User[], infoUnit: InformationUnit): void {

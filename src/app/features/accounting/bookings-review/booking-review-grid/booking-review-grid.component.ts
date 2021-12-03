@@ -35,6 +35,7 @@ export class BookingReviewGridComponent {
     'previewColumn',
     'debit',
     'credit',
+    'taxQuota',
     'bookingDate',
     'documentDate',
     'serviceDateStart',

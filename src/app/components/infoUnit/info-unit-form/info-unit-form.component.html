@@ -322,7 +322,7 @@
 
     <do-details-registration-form
       class="grid-sm"
-      [sourceType]="SOURCE_TYPE"
+      [sourceType]="UPV_SOURCE_TYPE"
       [accountFormName]="accountFormName"
       [formGroup]="formGroup200"
       [costCenters1]="costCenters1"
@@ -336,6 +336,7 @@
       [isApplicableForReverseCharge]="isApplicableForReverseCharge"
       [disabled]="isDetailsPanelDisabled || !detailsRegistrationDates?.isValid"
       [accountingData]="accountingData"
+      [selectedCategoryName]="selectedCategoryName"
       (totalAmountChange)="getTotalAmount($event)"
       (isReverseChargeTaxGroupTypeSelected)="isReverseChargeTaxGroupType = $event"
       (focusOut)="onFocusOutDetailsRegistration()">
@@ -348,7 +349,7 @@
     <do-payment-scheduler-form
       (scheduledModeToggled)="isInScheduledPaymentMode = $event"
       (paymentScheduled)="handlePaymentScheduleUpdate($event)"
-      (isPaymentShedulerChanged)="isChanged.emit($event)"
+      (isScheduledPaymentChanged)="isChanged.emit($event)"
       [accountFormName]="accountFormName"
       [costCenters1]="costCenters1"
       [costCenters2]="costCenters2"
@@ -357,7 +358,7 @@
       [selectedRefObjectId]="selectedRefObjectId"
       [isApplicableForReverseCharge]="isApplicableForReverseCharge"
       [partner]="partnerFieldsContainer.value"
-      [scheduled]="isInScheduledPaymentMode"
+      [isInScheduledPaymentMode]="isInScheduledPaymentMode"
       [disabled]="isDetailsPanelDisabled || !detailsRegistrationDates?.isValid"
       [accounts]="accounts"
       [accountingData]="accountingData"
@@ -412,7 +413,7 @@
   </mat-expansion-panel>
 
   <mat-expansion-panel
-    *ngIf="hasPayRights && !isMultipleForm && (_infoUnit?.status >= status.PRE_ASCERTAINED_HAS_PARTNER)"
+    *ngIf="hasApprovePaymentsRights && !isMultipleForm && (_infoUnit?.status >= status.PRE_ASCERTAINED_HAS_PARTNER)"
     [hideToggle]="true" class="panel-no-toggle">
     <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="48px" expandedHeight="48px">
       <mat-panel-title (click)="$event.stopPropagation()">
@@ -430,7 +431,7 @@
           </div>
 
           <teal-button
-            *ngIf="hasApprovePaymentsRights && !isImportantDocument"
+            *ngIf="!isImportantDocument"
             type="button"
             size="medium"
             buttonClass="primary"

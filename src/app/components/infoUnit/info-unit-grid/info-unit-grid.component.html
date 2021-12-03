@@ -197,7 +197,7 @@
     <th mat-header-cell id="amount" *matHeaderCellDef>
       <span translate>journalEntry.amount</span>
     </th>
-    <td mat-cell *matCellDef="let infoUnit">{{infoUnit?.accounting[amountName]}}</td>
+    <td mat-cell *matCellDef="let infoUnit">{{infoUnit?.accounting[amountName] | localizedCurrency}}</td>
   </ng-container>
 
   <!-- Paused Column -->

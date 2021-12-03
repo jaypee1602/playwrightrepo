@@ -68,7 +68,8 @@
       size="medium"
       buttonClass="primary"
       [text]="'views.payInfoUnit.numbers' | translate "
-      [disabled]="!(selectedPayment?.balance && totalAmount && selectedPayment?.balance >= totalAmount)"
+      [disabled]="!(selectedPayment?.balance && totalAmount &&
+        (selectedPayment?.customOverdraftLimit + selectedPayment?.balance >= totalAmount))"
       (buttonClickHandler)="pay()">
     </teal-button>
   </div>

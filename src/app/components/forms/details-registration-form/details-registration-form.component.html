@@ -163,33 +163,22 @@
           </div>
         </div>
       </div>
-      <div class="row" *ngIf="!isRefObjectTypePerson && taxQuoteApplicabilityArray[i]">
-        <div translate class="col-sm-6">
-          <div class="row">
-            <div class="col-sm-3">
-              <span translate>
-                journalEntry.taxQuota
-              </span>:
-            </div>
-            <div class="col-sm-2" >
-              {{taxQuotePercentageArray[i]}} %
-            </div>
-          </div>
-        </div>
-        <div class="col-sm-2">
-          <div>
-            <mat-checkbox
-              color="primary"
-              formControlName="shouldApplyTaxQuota">
-              <span translate>journalEntry.applyTaxQuota</span>
-            </mat-checkbox>
-          </div>
-        </div>
+      <div *ngIf="isIncomingInvoice && !isRefObjectTypePerson && taxQuotaApplicabilityArray[i]" class="quota-line">
+        <mat-checkbox
+          color="primary"
+          (change)="changeTaxQuota($event.checked, i)"
+          formControlName="shouldApplyTaxQuota">
+          <span translate>journalEntry.applyTaxQuotaLeft</span>
+          {{taxQuotaPercentageArray[i]}}%
+          <span translate>journalEntry.applyTaxQuotaRight</span>
+        </mat-checkbox>
+        <ng-container *ngIf="position.controls.id.value && position.controls.taxDeductionQuota.value !== null">
+          {{position.controls.taxDeductionQuota.value * 100}}% tax quota was applied
+        </ng-container>
       </div>
     </div>
-  </div>
 </div>
-<div class="row" *ngIf="!singleLine">
+<div class="row">
   <div class="col-sm-6">
     <button [disabled]="isDisabled || formPositions.invalid"
             (click)="addPosition()"
@@ -200,7 +189,7 @@
       <mat-icon>add</mat-icon>
     </button>
   </div>
-  <div class="col-sm-6" [ngClass]="{disabled: isDisabled}">
+  <div class="col-sm-6" [ngClass]="{disabled: isDisabled}" *ngIf="!noSummary">
     <ng-container *ngIf="!isRefObjectTypePerson">
       <mat-divider class="divider divider-mt"></mat-divider>
       <div class="row">
