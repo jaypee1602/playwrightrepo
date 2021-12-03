@@ -39,6 +39,16 @@
     </td>
   </ng-container>
 
+  <!-- Tax Quota Column -->
+  <ng-container matColumnDef="taxQuota">
+    <th mat-header-cell id="taxQuota" *matHeaderCellDef class="text-center">
+      <span translate>journalEntry.taxQuota</span>
+    </th>
+    <td mat-cell *matCellDef="let journalEntry" class="text-center">
+      {{journalEntry?.taxDeductionQuota !== null ? journalEntry?.taxDeductionQuota * 100 + '%' : ''}}
+    </td>
+  </ng-container>
+
   <!-- Booking Date Column -->
   <ng-container matColumnDef="bookingDate">
     <th mat-header-cell id="bookingDate" *matHeaderCellDef mat-sort-header>

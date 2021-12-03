@@ -707,6 +707,22 @@ button.button-ml {
   box-shadow: none !important;
 }
 
+.quota-line {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  .mat-checkbox {
+    margin-right: 20px;
+  }
+  .mat-checkbox-layout {
+    margin-bottom: 0;
+  }
+}
+
+.apply-quota {
+  margin-right: 20px;
+}
+
 
 // mat-menu
 .styled-mat-menu {

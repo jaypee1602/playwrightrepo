@@ -145,7 +145,7 @@ export class AccountService {
     return { debitAccountNumber: this.getTaxAccountIdByNumber(standardTaxAccountNumber) };
   }
 
-  getTaxAccountGroupById(groupId: string): TaxAccountGroup {
+  getTaxAccountGroupById(groupId: string | number): TaxAccountGroup {
     if (!groupId) return null;
 
     const groups = [...STANDARD_TAX_ACCOUNT_GROUPS, ...REVERSE_CHARGE_TAX_ACCOUNT_GROUPS];

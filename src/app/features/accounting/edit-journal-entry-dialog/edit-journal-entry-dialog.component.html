@@ -31,7 +31,7 @@
           </div>
           <div class="col-sm-6">
             <do-month-select
-              (dateChange)="checkTaxQuoteApplicability()"
+              (dateChange)="checkTaxQuotaApplicability()"
               [formGroup]="bookingFormGroup?.controls.preliminaryVatReturnDate">
             </do-month-select>
           </div>
@@ -103,7 +103,7 @@
 
       <div class="col-sm-12">
         <div class="row">
-          <div class="col-sm-3">
+          <div class="col-sm-4">
             <do-number-input
               class="full-width-field"
               label="{{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.net') | translate}}*"
@@ -115,7 +115,7 @@
             </do-number-input>
           </div>
           <ng-container *ngIf="!isRefObjectTypePerson">
-            <div class="col-sm-3">
+            <div class="col-sm-4">
               <do-tax-accounts-select
                 formControlName="taxBookingAccountId"
                 [label]="('journalEntry.vat' | translate) + '%'"
@@ -123,7 +123,7 @@
                 (taxAccountChange)="changeTaxRate($event)">
               </do-tax-accounts-select>
             </div>
-            <div class="col-sm-3">
+            <div class="col-sm-4">
               <do-number-input
                 *ngIf="bookingFormGroup.get('taxBookingAccountId').value"
                 class="full-width-field no-wrap"
@@ -132,17 +132,20 @@
                 formControlName="ust">
               </do-number-input>
             </div>
-            <div *ngIf="taxQuoteApplicable" class="col-sm-3">
-              <div class="no-label-mt">
-                <mat-checkbox
-                  color="primary"
-                  formControlName="shouldApplyTaxQuota">
-                  <span translate>journalEntry.applyTaxQuota</span>
-                </mat-checkbox>
-              </div>
-            </div>
           </ng-container>
         </div>
+      </div>
+
+      <div class="col-sm-12 text-left" *ngIf="!isRefObjectTypePerson && taxQuotaApplicable">
+        <mat-checkbox
+          id="applyTaxQuotaCheckbox"
+          color="primary"
+          (change)="changeTaxQuota($event.checked)"
+          formControlName="shouldApplyTaxQuota">
+          <span translate>journalEntry.applyTaxQuotaLeft</span>
+          {{taxQuotaPercentage}}%
+          <span translate>journalEntry.applyTaxQuotaRight</span>
+        </mat-checkbox>
       </div>
 
       <div class="col-sm-12">
@@ -187,13 +190,8 @@
             {{summ.ust | localizedCurrency: accountingFormGroup?.controls.currency.value}}
           </div>
         </div>
-        <div class="row" *ngIf="bookingFormGroup.controls.shouldApplyTaxQuota.value">
-          <div translate class="col-sm-6">
-            journalEntry.taxQuota
-          </div>
-          <div class="col-sm-6" >
-            {{taxQuotePercentage}} %
-          </div>
+        <div *ngIf="bookingFormGroup.controls.taxDeductionQuota.value !== null">
+          {{bookingFormGroup.controls.taxDeductionQuota.value * 100}}% tax quota was applied
         </div>
         <mat-divider *ngIf="bookingFormGroup.controls.taxBookingAccountId.value" class="divider"></mat-divider>
         <div class="row">

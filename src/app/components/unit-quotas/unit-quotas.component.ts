@@ -161,11 +161,11 @@ export class UnitQuotasComponent {
   }
 
   setYearQuota(year: number): string | number {
-    return this.items[year] ? this.items[year].yearQuota ?? this.items[year].yearQuota : null;
+    return this.items[year] ? this.items[year].yearQuota : null;
   }
 
   setMonthQuotaById(year: number, id: string): number {
-    return this.items[year] ? this.items[year].monthsQuota[id] ?? this.items[year].monthsQuota[id] : null;
+    return this.items[year] ? this.items[year].monthsQuota[id] : null;
   }
 
   private setMonthsQuotaByYearQuota(yearQuota, year: string): void {

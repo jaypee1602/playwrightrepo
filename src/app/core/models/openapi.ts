@@ -435,6 +435,7 @@ export interface components {
       status?: string;
       debitPositions?: components["schemas"]["JournalEntryPositionDTO"][];
       creditPositions?: components["schemas"]["JournalEntryPositionDTO"][];
+      taxDeductionQuota?: number;
     };
     /** data of a cash book transaction */
     CashBookTransactionDTO: {
@@ -590,6 +591,7 @@ export interface components {
       bookingNote2?: string;
       belegfeld1?: string;
       belegfeld2?: string;
+      taxDeductionQuota?: number;
       id?: number;
       uuid?: string;
       created?: string;
@@ -850,6 +852,10 @@ export interface components {
     BankImportRequestDTO: {
       bankId: number;
     };
+    FinApiNeedsWebFormResponse: {
+      webFormUri?: string;
+      callbackUuid?: string;
+    };
     /** Data returned by finApi for a bank connection */
     FinApiBankConnectionDTO: {
       id?: number;
@@ -883,10 +889,6 @@ export interface components {
       popularity?: number;
       testBank?: boolean;
     };
-    FinApiNeedsWebFormResponse: {
-      webFormUri?: string;
-      callbackUuid?: string;
-    };
     UsersResponse: {
       users?: components["schemas"]["UserDTO"][];
     };
@@ -914,16 +916,16 @@ export interface components {
       files?: components["schemas"]["S3FileDTO"][];
     };
     Pageable: {
-      pageSize?: number;
-      pageNumber?: number;
-      unpaged?: boolean;
-      paged?: boolean;
-      offset?: number;
       sort?: components["schemas"]["Sort"];
+      offset?: number;
+      pageNumber?: number;
+      pageSize?: number;
+      paged?: boolean;
+      unpaged?: boolean;
     };
     Sort: {
-      sorted?: boolean;
       unsorted?: boolean;
+      sorted?: boolean;
       empty?: boolean;
     };
     BankDTO: {
@@ -2936,7 +2938,7 @@ export interface operations {
   searchForBank: {
     parameters: {
       query: {
-        searchText: string;
+        searchText?: string;
       };
     };
     responses: {

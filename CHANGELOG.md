@@ -15,16 +15,18 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
-## [1.1.0] - 2021-11-30
+## [1.1.0] - 2021-12-03
 
 ### Added
 - allowed payment for bank account with overdraft and negative balance
 - a user can add more than one position that is scheduled
 - implemented tracing
+- applied tax quotas are displayed in the UPV and accounting pages
+- introduced 'side sheet' component
 
 ### Fixed
 - table filtration for 'To Date' field when entering value via keyboard
-- infoUnit amount format on the 'paying' page
+- documents list on matching should have proper number format for monetary amount
 
 ### Changed
 - bank panel condition for the 'bank' panel displaying

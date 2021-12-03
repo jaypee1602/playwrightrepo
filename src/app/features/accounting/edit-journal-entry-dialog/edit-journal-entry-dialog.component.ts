@@ -68,9 +68,9 @@ export class EditJournalEntryDialogComponent {
 
   isRefObjectTypePerson = false;
 
-  taxQuoteApplicable = false;
+  taxQuotaApplicable = false;
 
-  taxQuotePercentage: number = null;
+  taxQuotaPercentage: number = null;
 
   @Output() updateJournalEntry = new EventEmitter<JournalEntry>();
 
@@ -133,6 +133,14 @@ export class EditJournalEntryDialogComponent {
     this.formService.changeBookingNetto(netto, this.bookingFormGroup);
   }
 
+  changeTaxQuota(shouldApplyTaxQuota: boolean): void {
+    this.formService.changeBookingTaxQuota(
+      shouldApplyTaxQuota,
+      this.bookingFormGroup,
+      this.taxQuotaPercentage,
+    );
+  }
+
   onUpdateJournalEntry(): void {
     const [journalEntry] = this.formService.getAccountingData(
       {
@@ -183,24 +191,24 @@ export class EditJournalEntryDialogComponent {
     this.detectJournalEntryEditableFields(journalEntry, this.bookingFormGroup);
     this.minDate = this.utilsService.dateStringToObject(journalEntry.serviceDateStart);
     this.maxDate = this.utilsService.dateStringToObject(journalEntry.serviceDateEnd);
-    this.checkTaxQuoteApplicability();
+    this.checkTaxQuotaApplicability();
     this.bookingFormGroup.controls.preliminaryVatReturnDate.valueChanges
       .pipe(untilDestroyed(this))
       .subscribe(() => {
-        this.checkTaxQuoteApplicability();
+        this.checkTaxQuotaApplicability();
       });
   }
 
-  checkTaxQuoteApplicability(): void {
+  checkTaxQuotaApplicability(): void {
     if (this.isRefObjectTypePerson) {
-      this.taxQuoteApplicable = false;
+      this.taxQuotaApplicable = false;
       return;
     }
     const { preliminaryVatReturnDate } = this.bookingFormGroup.getRawValue();
-    this.taxQuotePercentage = this.formService.getCurrentTaxQuoteByPreliminaryObject(
+    this.taxQuotaPercentage = this.formService.getCurrentTaxQuotaByPreliminaryObject(
       this.dialogData.refObjectId,
       preliminaryVatReturnDate,
     );
-    this.taxQuoteApplicable = this.taxQuotePercentage !== null;
+    this.taxQuotaApplicable = this.taxQuotaPercentage !== null;
   }
 }
