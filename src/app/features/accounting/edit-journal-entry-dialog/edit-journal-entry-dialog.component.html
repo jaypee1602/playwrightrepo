@@ -19,7 +19,7 @@
                 </mat-form-field>
               </div>
               <div class="col-sm-7">
-                <mat-form-field class="full-width-field">
+                <mat-form-field class="full-width-field" hideRequiredMarker>
                   <mat-label><span translate>journalEntry.documentDate</span>*</mat-label>
                   <input matInput doMaskDate [matDatepicker]="documentDatePicker" placeholder="tt.mm.yyyy"
                          (dateChange)="changeBookingDate($event.value)" formControlName="documentDate">
@@ -44,7 +44,7 @@
             <span class="fake-label"><span translate>journalEntry.serviceDates</span></span>
           </div>
           <div class="col-sm-4">
-            <mat-form-field class="full-width-field">
+            <mat-form-field class="full-width-field" hideRequiredMarker>
               <mat-label><span translate>journalEntry.serviceDateStart</span>*</mat-label>
               <input
                 matInput

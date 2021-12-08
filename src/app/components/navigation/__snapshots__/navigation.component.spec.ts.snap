@@ -2,6 +2,7 @@
 
 exports[`NavigationComponent should match snapshot without params 1`] = `
 <do-navigation
+  __ngContext__={[Function LRootView]}
   canUpload$={[Function Store]}
   isUserAdmin$={[Function Store]}
   routesList={[Function Object]}
@@ -160,7 +161,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               </span>
             </span>
             <span
-              class="mat-button-ripple mat-ripple"
+              class="mat-ripple mat-button-ripple"
               matripple=""
             />
             <span
@@ -187,7 +188,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               </span>
             </span>
             <span
-              class="mat-button-ripple mat-ripple"
+              class="mat-ripple mat-button-ripple"
               matripple=""
             />
             <span
@@ -213,7 +214,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               </span>
             </span>
             <span
-              class="mat-button-ripple mat-ripple"
+              class="mat-ripple mat-button-ripple"
               matripple=""
             />
             <span
@@ -236,7 +237,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               </span>
             </span>
             <span
-              class="mat-button-ripple mat-ripple"
+              class="mat-ripple mat-button-ripple"
               matripple=""
             />
             <span
@@ -244,7 +245,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             />
           </button>
           <mat-menu>
-            
           </mat-menu>
           <button
             aria-haspopup="true"
@@ -262,7 +262,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               </span>
             </span>
             <span
-              class="mat-button-ripple mat-ripple"
+              class="mat-ripple mat-button-ripple"
               matripple=""
             />
             <span
@@ -270,7 +270,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             />
           </button>
           <mat-menu>
-            
           </mat-menu>
         </div>
         <div
@@ -279,10 +278,8 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
           <do-file-upload-container
             class="file-upload"
           >
-            
-            
             <button
-              class="open-upload-dialog-btn mat-focus-indicator mat-button mat-button-base mat-button-disabled"
+              class="mat-focus-indicator open-upload-dialog-btn mat-button mat-button-base mat-button-disabled"
               disabled="true"
               disableripple=""
               mat-button=""
@@ -297,16 +294,14 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 </span>
               </span>
               <span
-                class="mat-button-ripple mat-ripple"
+                class="mat-ripple mat-button-ripple"
                 matripple=""
               />
               <span
                 class="mat-button-focus-overlay"
               />
             </button>
-            
           </do-file-upload-container>
-          
           <do-button
             aria-haspopup="true"
             class="mat-menu-trigger"
@@ -331,7 +326,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 </mat-icon>
               </span>
               <span
-                class="mat-button-ripple mat-ripple mat-button-ripple-round"
+                class="mat-ripple mat-button-ripple mat-button-ripple-round"
                 matripple=""
               />
               <span
@@ -340,18 +335,14 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             </button>
           </do-button>
           <mat-menu>
-            
           </mat-menu>
-          
           <do-profile>
             <div
               aria-haspopup="true"
-              class="avatar mat-menu-trigger"
+              class="mat-menu-trigger avatar"
             >
-              
             </div>
             <mat-menu>
-              
             </mat-menu>
           </do-profile>
         </div>

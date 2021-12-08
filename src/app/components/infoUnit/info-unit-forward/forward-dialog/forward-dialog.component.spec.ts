@@ -42,7 +42,7 @@ describe('ForwardDialogComponent', () => {
     const { component } = spectator;
     const { fixture } = spectator;
 
-    spyOn(spectator.component.saveClick, 'emit');
+    jest.spyOn(spectator.component.saveClick, 'emit');
 
     const btnElement = fixture.debugElement.query(By.css('.save-btn'));
     btnElement.triggerEventHandler('click', null);

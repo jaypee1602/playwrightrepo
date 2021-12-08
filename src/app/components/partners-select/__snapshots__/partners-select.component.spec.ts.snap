@@ -2,6 +2,7 @@
 
 exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] = `
 <do-partners-select
+  __ngContext__={[Function LRootView]}
   _partners={[Function Array]}
   errorMatcher={[Function Object]}
   filterSelectNames={[Function Object]}
@@ -14,7 +15,7 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
     class="panel-select"
   >
     <mat-form-field
-      class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder"
+      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder"
       floatlabel="never"
     >
       <div
@@ -23,8 +24,6 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
         <div
           class="mat-form-field-flex"
         >
-          
-          
           <div
             class="mat-form-field-infix"
           >
@@ -46,13 +45,10 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
                 <div
                   class="mat-select-value"
                 >
-                  
                   <span
                     class="mat-select-placeholder mat-select-min-line"
                   >
-                    
                   </span>
-                  
                 </div>
                 <div
                   class="mat-select-arrow-wrapper"
@@ -62,14 +58,13 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
                   />
                 </div>
               </div>
-              
             </mat-select>
-            
             <mat-spinner
-              class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation"
+              class="mat-spinner mat-progress-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation"
               mode="indeterminate"
               role="progressbar"
               style="width: 25px; height: 25px;"
+              tabindex="-1"
             >
               <svg
                 aria-hidden="true"
@@ -78,36 +73,27 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
                 style="width: 25px; height: 25px;"
                 viewBox="0 0 17.5 17.5"
               >
-                
                 <circle
                   cx="50%"
                   cy="50%"
                   r="7.5"
                   style="animation-name: mat-progress-spinner-stroke-rotate-25; stroke-dasharray: 47.12388980384689px; stroke-width: 10%;"
                 />
-                
               </svg>
             </mat-spinner>
             <span
               class="mat-form-field-label-wrapper"
             >
-              
               <label
                 class="mat-form-field-label mat-empty mat-form-field-empty"
               >
-                
-                
                 <mat-label>
                   views.partner.selectExistingPartner
                 </mat-label>
-                
-                
               </label>
             </span>
           </div>
-          
         </div>
-        
         <div
           class="mat-form-field-underline"
         >
@@ -118,13 +104,10 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
         <div
           class="mat-form-field-subscript-wrapper"
         >
-          
-          
           <div
             class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
             style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
           >
-            
             <div
               class="mat-form-field-hint-spacer"
             />
@@ -138,18 +121,19 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
 
 exports[`PartnersSelectComponent should match snapshot without params 1`] = `
 <do-partners-select
+  __ngContext__={[Function LRootView]}
   _partners={[Function Array]}
   errorMatcher={[Function Object]}
   filterSelectNames={[Function Object]}
   initialized={[Function Boolean]}
   selectPartner={[Function EventEmitter_]}
 >
-  
 </do-partners-select>
 `;
 
 exports[`PartnersSelectComponent should see select options 1`] = `
 <do-partners-select
+  __ngContext__={[Function LRootView]}
   _partners={[Function Array]}
   _selectedId={[Function Number]}
   errorMatcher={[Function Object]}
@@ -162,7 +146,7 @@ exports[`PartnersSelectComponent should see select options 1`] = `
     class="panel-select"
   >
     <mat-form-field
-      class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder mat-focused"
+      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder mat-focused"
       floatlabel="never"
     >
       <div
@@ -171,8 +155,6 @@ exports[`PartnersSelectComponent should see select options 1`] = `
         <div
           class="mat-form-field-flex"
         >
-          
-          
           <div
             class="mat-form-field-infix"
           >
@@ -194,18 +176,14 @@ exports[`PartnersSelectComponent should see select options 1`] = `
                 <div
                   class="mat-select-value"
                 >
-                  
-                  
                   <span
                     class="mat-select-value-text"
                   >
-                    
                     <span
                       class="mat-select-min-line"
                     >
                       company name
                     </span>
-                    
                   </span>
                 </div>
                 <div
@@ -216,29 +194,20 @@ exports[`PartnersSelectComponent should see select options 1`] = `
                   />
                 </div>
               </div>
-              
             </mat-select>
-            
             <span
               class="mat-form-field-label-wrapper"
             >
-              
               <label
                 class="mat-form-field-label"
               >
-                
-                
                 <mat-label>
                   views.partner.selectExistingPartner
                 </mat-label>
-                
-                
               </label>
             </span>
           </div>
-          
         </div>
-        
         <div
           class="mat-form-field-underline"
         >
@@ -249,13 +218,10 @@ exports[`PartnersSelectComponent should see select options 1`] = `
         <div
           class="mat-form-field-subscript-wrapper"
         >
-          
-          
           <div
             class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
             style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
           >
-            
             <div
               class="mat-form-field-hint-spacer"
             />

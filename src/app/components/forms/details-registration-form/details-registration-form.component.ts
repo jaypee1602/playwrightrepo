@@ -139,7 +139,7 @@ export class DetailsRegistrationFormComponent {
     this._accountingData = { ...accounting };
 
     const { serviceDateStart, serviceDateEnd } = accounting;
-    const { year, month } = accounting?.preliminaryVatReturnDate;
+    const { year, month } = accounting?.preliminaryVatReturnDate || { year: null, month: null };
     if (year) {
       this.prefillValue('preliminaryVatReturnDate', year, 'year', true);
       this.updateVatReturnDateForAllPositions();

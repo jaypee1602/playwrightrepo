@@ -4,7 +4,7 @@ module.exports = {
   setupFilesAfterEnv: ['<rootDir>/src/setup-jest.ts'],
   globals: {
     'ts-jest': {
-      tsConfig: '<rootDir>/tsconfig.spec.json',
+      tsconfig: '<rootDir>/tsconfig.spec.json',
       stringifyContentPathRegex: '\\.html$',
       astTransformers: [
         'jest-preset-angular/build/InlineFilesTransformer',
@@ -18,10 +18,10 @@ module.exports = {
     }
   },
   transform: {
-    '^.+\\.(ts|js|html)$': 'ts-jest',
+    '^.+\\.(ts|js|mjs|html|svg)$': 'jest-preset-angular',
   },
-  testEnvironment: 'jest-environment-jsdom-fourteen',
-  moduleFileExtensions: ['ts', 'html', 'js', 'json'],
+  testEnvironment: 'jest-environment-jsdom',
+  moduleFileExtensions: ['ts', 'html', 'js', 'json', 'mjs'],
   coveragePathIgnorePatterns: ['/node_modules/', '/modules/*.*/'],
   moduleNameMapper: {
     '^src/(.*)$': '<rootDir>/src/$1',
@@ -30,7 +30,8 @@ module.exports = {
     '^environments/(.*)$': '<rootDir>/src/environments/$1',
     '@teal-ui': '<rootDir>/projects/teal-ui/src/public-api'
   },
-  transformIgnorePatterns: ['node_modules/(?!@ngrx)'],
+  resolver: 'jest-preset-angular/build/resolvers/ng-jest-resolver.js',
+  transformIgnorePatterns: ['node_modules/(?!.*\\.mjs$)'],
   modulePathIgnorePatterns: ['dist'],
   preset: "jest-preset-angular",
   snapshotSerializers: jestPresetAngularSerializers

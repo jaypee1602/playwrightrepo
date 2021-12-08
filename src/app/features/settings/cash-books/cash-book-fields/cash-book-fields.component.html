@@ -1,12 +1,12 @@
 <div *ngIf="formGroup" [formGroup]="formGroup">
   <div [ngClass]="{'row': isHorizontalFields}">
     <div [ngClass]="{'col-sm-4': isHorizontalFields}">
-      <mat-form-field class="full-width-field">
+      <mat-form-field class="full-width-field" hideRequiredMarker>
         <input formControlName="name" matInput placeholder="{{('basicEntities.name' | translate)}}*">
       </mat-form-field>
     </div>
     <div [ngClass]="{'col-sm-4': isHorizontalFields}" *ngIf="!isEditMode">
-      <mat-form-field class="full-width-field">
+      <mat-form-field class="full-width-field" hideRequiredMarker>
         <mat-label><span translate>journalEntry.currency</span>*</mat-label>
         <mat-select [value]="formGroup.controls.currency.value" formControlName="currency">
           <mat-option *ngFor="let currency of currencyList" [value]="currency.value">
