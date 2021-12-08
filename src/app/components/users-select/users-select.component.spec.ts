@@ -33,7 +33,7 @@ describe('UsersSelectComponent', () => {
 
     const selectEl = fixture.debugElement.query(By.css('mat-select'));
 
-    spyOn(spectator.component.selectUsers, 'emit');
+    jest.spyOn(spectator.component.selectUsers, 'emit');
 
     selectEl.triggerEventHandler('selectionChange', { value: [user.id] });
 

@@ -2,6 +2,7 @@
 
 exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=true 1`] = `
 <do-generic-type-ahead-select
+  __ngContext__={[Function LRootView]}
   _formGroup={[Function FormGroup]}
   _items={[Function Array]}
   fb={[Function FormBuilder]}
@@ -15,7 +16,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
 >
   <div>
     <mat-form-field
-      class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
     >
       <div
         class="mat-form-field-wrapper"
@@ -23,8 +24,6 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
         <div
           class="mat-form-field-flex"
         >
-          
-          
           <div
             class="mat-form-field-infix"
           >
@@ -35,7 +34,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
               aria-invalid="false"
               aria-required="false"
               autocomplete="off"
-              class="type-ahead-input mat-autocomplete-trigger mat-input-element mat-form-field-autofill-control ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
+              class="mat-autocomplete-trigger mat-input-element mat-form-field-autofill-control type-ahead-input ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
               data-placeholder="Enter at least 3 characters to see the list"
               matinput=""
               role="combobox"
@@ -44,14 +43,13 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
             <mat-autocomplete
               panelwidth="30"
             >
-              
             </mat-autocomplete>
-            
             <mat-spinner
-              class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation"
+              class="mat-spinner mat-progress-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation"
               mode="indeterminate"
               role="progressbar"
               style="width: 20px; height: 20px;"
+              tabindex="-1"
             >
               <svg
                 aria-hidden="true"
@@ -60,36 +58,26 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
                 style="width: 20px; height: 20px;"
                 viewBox="0 0 12 12"
               >
-                
                 <circle
                   cx="50%"
                   cy="50%"
                   r="5"
                   style="animation-name: mat-progress-spinner-stroke-rotate-20; stroke-dasharray: 31.41592653589793px; stroke-width: 10%;"
                 />
-                
               </svg>
             </mat-spinner>
             <span
               class="mat-form-field-label-wrapper"
             >
-              
               <label
                 class="mat-form-field-label mat-empty mat-form-field-empty"
               >
-                
-                
                 <mat-label>
-                  
                 </mat-label>
-                
-                
               </label>
             </span>
           </div>
-          
         </div>
-        
         <div
           class="mat-form-field-underline"
         >
@@ -100,13 +88,10 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
         <div
           class="mat-form-field-subscript-wrapper"
         >
-          
-          
           <div
             class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
             style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
           >
-            
             <div
               class="mat-form-field-hint-spacer"
             />
@@ -120,6 +105,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
 
 exports[`GenericTypeAheadSelectComponent should match snapshot with label and placeholder 1`] = `
 <do-generic-type-ahead-select
+  __ngContext__={[Function LRootView]}
   _formGroup={[Function FormGroup]}
   _items={[Function Array]}
   fb={[Function FormBuilder]}
@@ -134,7 +120,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
 >
   <div>
     <mat-form-field
-      class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
     >
       <div
         class="mat-form-field-wrapper"
@@ -142,8 +128,6 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
         <div
           class="mat-form-field-flex"
         >
-          
-          
           <div
             class="mat-form-field-infix"
           >
@@ -154,7 +138,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
               aria-invalid="false"
               aria-required="false"
               autocomplete="off"
-              class="type-ahead-input mat-autocomplete-trigger mat-input-element mat-form-field-autofill-control ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
+              class="mat-autocomplete-trigger mat-input-element mat-form-field-autofill-control type-ahead-input ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
               data-placeholder="test placeholder"
               matinput=""
               role="combobox"
@@ -163,29 +147,20 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
             <mat-autocomplete
               panelwidth="30"
             >
-              
             </mat-autocomplete>
-            
             <span
               class="mat-form-field-label-wrapper"
             >
-              
               <label
                 class="mat-form-field-label mat-empty mat-form-field-empty"
               >
-                
-                
                 <mat-label>
                   test label
                 </mat-label>
-                
-                
               </label>
             </span>
           </div>
-          
         </div>
-        
         <div
           class="mat-form-field-underline"
         >
@@ -196,13 +171,10 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
         <div
           class="mat-form-field-subscript-wrapper"
         >
-          
-          
           <div
             class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
             style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
           >
-            
             <div
               class="mat-form-field-hint-spacer"
             />

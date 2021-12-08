@@ -1,17 +1,17 @@
 <div *ngIf="formGroup" [formGroup]="formGroup">
   <div class="row">
     <div class="col-sm-6">
-      <mat-form-field class="full-width-field">
+      <mat-form-field class="full-width-field" hideRequiredMarker>
         <input formControlName="firstName" matInput placeholder="{{'views.user.firstName' | translate}}*">
       </mat-form-field>
     </div>
     <div class="col-sm-6">
-      <mat-form-field class="full-width-field">
+      <mat-form-field class="full-width-field" hideRequiredMarker>
         <input formControlName="lastName" matInput placeholder="{{'views.user.lastName' | translate}}*">
       </mat-form-field>
     </div>
     <div class="col-sm-6">
-      <mat-form-field class="full-width-field">
+      <mat-form-field class="full-width-field" hideRequiredMarker>
         <input formControlName="email" matInput placeholder="{{'views.user.email' | translate}}*">
       </mat-form-field>
     </div>

@@ -330,7 +330,8 @@ export class FormService {
       // depending on tax quotas ust could be deduced for particular period of time
       const currentTaxQuota = this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate);
       const taxQuotaIsExist = currentTaxQuota !== null && shouldApplyTaxQuota;
-      const ustFinal = taxQuotaIsExist ? +((currentTaxQuota / 100) * ust).toFixed(2) : +ust?.toFixed(2);
+      const ustNumber = ust ? +ust.toFixed(2) : null;
+      const ustFinal = taxQuotaIsExist ? +((currentTaxQuota / 100) * ust).toFixed(2) : ustNumber;
       const ustDiff = taxQuotaIsExist ? +(ust - ustFinal).toFixed(2) : ustFinal;
 
       const creditPositions = [
@@ -367,13 +368,13 @@ export class FormService {
           if (positionsDescriptor.creditAccountNumber) {
             (isReversed ? debitPositions : creditPositions).push({
               bookingAccountId: positionsDescriptor.creditAccountNumber,
-              amount: isReverseChargeBooking ? +ust?.toFixed(2) : ustFinal,
+              amount: isReverseChargeBooking ? ustNumber : ustFinal,
             } as Position);
           }
           if (positionsDescriptor.debitAccountNumber) {
             (isReversed ? creditPositions : debitPositions).push({
               bookingAccountId: positionsDescriptor.debitAccountNumber,
-              amount: isReverseChargeBooking ? ustFinal : +ust?.toFixed(2),
+              amount: isReverseChargeBooking ? ustFinal : ustNumber,
             } as Position);
           }
         }

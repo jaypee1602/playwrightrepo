@@ -30,7 +30,7 @@ describe('CancelTransactionDialogComponent', () => {
 
     spectator.typeInElement(cancelText, spectator.query('textarea'));
 
-    spyOn(component.cancelTransactionClick, 'emit');
+    jest.spyOn(component.cancelTransactionClick, 'emit');
 
     const btnElement = fixture.debugElement.query(By.css('.save-btn'));
     btnElement.triggerEventHandler('click', null);

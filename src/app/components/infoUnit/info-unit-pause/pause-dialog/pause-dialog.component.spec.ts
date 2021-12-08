@@ -37,7 +37,7 @@ describe('PauseDialogComponent', () => {
 
     spectator.typeInElement(inputValue, spectator.query('textarea'));
 
-    spyOn(component.saveClick, 'emit');
+    jest.spyOn(component.saveClick, 'emit');
 
     const btnElement = fixture.debugElement.query(By.css('.save-btn'));
     btnElement.triggerEventHandler('click', null);

@@ -45,8 +45,8 @@ describe('CategoriesSelectComponent', () => {
   });
 
   it('should react to category and subCategory selection', async () => {
-    spyOn(spectator.component.selectCategory, 'emit');
-    spyOn(spectator.component.selectSubCategory, 'emit');
+    jest.spyOn(spectator.component.selectCategory, 'emit');
+    jest.spyOn(spectator.component.selectSubCategory, 'emit');
 
     spectator.setInput('isHorizontalFields', false);
     const cat1 = { name: 'test name', subCategories: [] };
@@ -80,7 +80,7 @@ describe('CategoriesSelectComponent', () => {
     await spectator.fixture.whenStable();
 
     const optionsWithSubCategory = spectator.fixture.debugElement.queryAll(By.css('.mat-option-text'));
-    expect(optionsWithSubCategory.length).toEqual(3);
+    expect(optionsWithSubCategory.length).toEqual(1);
 
     optionToClick = optionsWithSubCategory[0].nativeElement;
     optionToClick.click();

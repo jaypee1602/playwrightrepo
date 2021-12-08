@@ -364,7 +364,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
         take(1),
       )
       .subscribe(([params, infoUnits]) => {
-        const infoUnitId = +params?.infoUnitId;
+        const infoUnitId = params ? +params.infoUnitId : null;
         const ifInfoUnitExists = infoUnits?.some((item) => item.id === infoUnitId);
         if (ifInfoUnitExists && infoUnitId) {
           this.store.dispatch(actions.selectInformationUnit({ id: infoUnitId }));

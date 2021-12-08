@@ -15,6 +15,20 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
+## [2.0.0] - 2021-12-08
+
+### Changed
+- updated to Angular version 13
+- updated to Angular Material version 13
+- updated some dependencies (ESLint, Jest, NgRx, Storybook etc.)
+
+### Fixed
+- ESLint errors
+- tests errors
+
+### Removed
+- webpack 'ignore plugin' to avoid build errors
+
 ## [1.1.0] - 2021-12-03
 
 ### Added

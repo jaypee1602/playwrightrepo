@@ -48,7 +48,7 @@ describe('AppEffects', () => {
   });
 
   describe('appLoadAfterAuthSuccess', () => {
-    it('should dispatch MyUserLoad and CategoriesLoad actions', (done) => {
+    it('should dispatch MyUserLoad and CategoriesLoad actions', () => {
       const action = authSuccess({ token });
       const expectedAction1 = MyUserLoad();
       const expectedAction2 = EntityActions.CategoriesActions.CategoriesLoad();
@@ -64,7 +64,6 @@ describe('AppEffects', () => {
 
       effects.appLoadAfterAuthSuccess$.subscribe(() => {
         expect(effects.appLoadAfterAuthSuccess$).toBeObservable(expected);
-        done();
       });
     });
   });

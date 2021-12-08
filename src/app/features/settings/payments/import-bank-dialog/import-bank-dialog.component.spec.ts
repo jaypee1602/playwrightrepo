@@ -49,7 +49,7 @@ describe('ImportBankDialogComponent', () => {
     const { fixture } = spectator;
 
     component.selectedBankId = 1;
-    spyOn(component.importBank, 'emit');
+    jest.spyOn(component.importBank, 'emit');
 
     const btnElement = fixture.debugElement.query(By.css('.import-btn'));
     btnElement.triggerEventHandler('click', null);

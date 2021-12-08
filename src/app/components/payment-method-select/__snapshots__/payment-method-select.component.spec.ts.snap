@@ -2,6 +2,7 @@
 
 exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1`] = `
 <do-payment-method-select
+  __ngContext__={[Function LRootView]}
   _disabled={[Function Boolean]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
@@ -9,12 +10,12 @@ exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1
   paymentAccountType={[Function Object]}
   selectPaymentAccount={[Function EventEmitter_]}
 >
-  
 </do-payment-method-select>
 `;
 
 exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
 <do-payment-method-select
+  __ngContext__={[Function LRootView]}
   _formGroup={[Function FormGroup]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
@@ -27,7 +28,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
     class="ng-untouched ng-pristine ng-valid"
   >
     <mat-form-field
-      class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
     >
       <div
         class="mat-form-field-wrapper"
@@ -35,8 +36,6 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
         <div
           class="mat-form-field-flex"
         >
-          
-          
           <div
             class="mat-form-field-infix"
           >
@@ -47,7 +46,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
               aria-haspopup="true"
               aria-invalid="false"
               aria-required="false"
-              class="mat-select mat-tooltip-trigger ng-untouched ng-pristine ng-valid mat-select-empty"
+              class="mat-select mat-tooltip-trigger mat-select-empty ng-untouched ng-pristine ng-valid"
               formcontrolname="paymentAccount"
               mattooltipposition="above"
               role="combobox"
@@ -60,13 +59,10 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
                 <div
                   class="mat-select-value"
                 >
-                  
                   <span
                     class="mat-select-placeholder mat-select-min-line"
                   >
-                    
                   </span>
-                  
                 </div>
                 <div
                   class="mat-select-arrow-wrapper"
@@ -76,30 +72,22 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
                   />
                 </div>
               </div>
-              
             </mat-select>
             <span
               class="mat-form-field-label-wrapper"
             >
-              
               <label
                 class="mat-form-field-label mat-empty mat-form-field-empty"
               >
-                
-                
                 <mat-label
                   translate=""
                 >
                   views.payment.paymentAccounts
                 </mat-label>
-                
-                
               </label>
             </span>
           </div>
-          
         </div>
-        
         <div
           class="mat-form-field-underline"
         >
@@ -110,13 +98,10 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
         <div
           class="mat-form-field-subscript-wrapper"
         >
-          
-          
           <div
             class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
             style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
           >
-            
             <div
               class="mat-form-field-hint-spacer"
             />
@@ -130,12 +115,12 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
 
 exports[`PaymentMethodSelectComponent should match snapshot without params 1`] = `
 <do-payment-method-select
+  __ngContext__={[Function LRootView]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
   originalPaymentAccounts={[Function Array]}
   paymentAccountType={[Function Object]}
   selectPaymentAccount={[Function EventEmitter_]}
 >
-  
 </do-payment-method-select>
 `;

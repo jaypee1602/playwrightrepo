@@ -52,7 +52,7 @@ describe('RefObjectSelectComponent', () => {
   });
 
   it('should see select options', async () => {
-    spyOn(spectator.component.selectRefObject, 'emit');
+    jest.spyOn(spectator.component.selectRefObject, 'emit');
     const refObjects: RefObject[] = generateMockRefObjects();
 
     spectator.setInput('refObjects', refObjects);
