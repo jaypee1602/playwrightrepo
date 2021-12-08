@@ -40,7 +40,7 @@ describe('AccountsSelectComponent', () => {
 
   it('should see filtered accounts in select', async () => {
     spectator.setInput('formControlName', 'accountNumber');
-    spyOn(spectator.component.selectAccount, 'emit');
+    jest.spyOn(spectator.component.selectAccount, 'emit');
     const accounts: Partial<Account[]> = [
       {
         id: 123,

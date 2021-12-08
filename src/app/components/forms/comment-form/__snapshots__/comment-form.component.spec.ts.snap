@@ -2,12 +2,13 @@
 
 exports[`CommentFormComponent should match snapshot when isSending=true 1`] = `
 <do-comment-form
+  __ngContext__={[Function LRootView]}
   commentSubmit={[Function EventEmitter_]}
   isSending={[Function Boolean]}
   note=""
 >
   <mat-form-field
-    class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+    class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
   >
     <div
       class="mat-form-field-wrapper"
@@ -15,8 +16,6 @@ exports[`CommentFormComponent should match snapshot when isSending=true 1`] = `
       <div
         class="mat-form-field-flex"
       >
-        
-        
         <div
           class="mat-form-field-infix"
         >
@@ -30,26 +29,18 @@ exports[`CommentFormComponent should match snapshot when isSending=true 1`] = `
             matinput=""
             rows="1"
           >
-              
           </textarea>
           <span
             class="mat-form-field-label-wrapper"
           >
-            
             <label
               class="mat-form-field-label mat-empty mat-form-field-empty"
             >
-              
-              
               <mat-label>
-                
               </mat-label>
-              
-              
             </label>
           </span>
         </div>
-        
         <div
           class="mat-form-field-suffix"
         >
@@ -73,7 +64,7 @@ exports[`CommentFormComponent should match snapshot when isSending=true 1`] = `
               </mat-icon>
             </span>
             <span
-              class="mat-button-ripple mat-ripple mat-button-ripple-round"
+              class="mat-ripple mat-button-ripple mat-button-ripple-round"
               matripple=""
             />
             <span
@@ -82,7 +73,6 @@ exports[`CommentFormComponent should match snapshot when isSending=true 1`] = `
           </button>
         </div>
       </div>
-      
       <div
         class="mat-form-field-underline"
       >
@@ -93,13 +83,10 @@ exports[`CommentFormComponent should match snapshot when isSending=true 1`] = `
       <div
         class="mat-form-field-subscript-wrapper"
       >
-        
-        
         <div
           class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
           style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
         >
-          
           <div
             class="mat-form-field-hint-spacer"
           />
@@ -112,13 +99,14 @@ exports[`CommentFormComponent should match snapshot when isSending=true 1`] = `
 
 exports[`CommentFormComponent should match snapshot when tytle is set 1`] = `
 <do-comment-form
+  __ngContext__={[Function LRootView]}
   commentSubmit={[Function EventEmitter_]}
   isSending="false"
   note=""
   title={[Function String]}
 >
   <mat-form-field
-    class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+    class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
   >
     <div
       class="mat-form-field-wrapper"
@@ -126,8 +114,6 @@ exports[`CommentFormComponent should match snapshot when tytle is set 1`] = `
       <div
         class="mat-form-field-flex"
       >
-        
-        
         <div
           class="mat-form-field-infix"
         >
@@ -141,26 +127,19 @@ exports[`CommentFormComponent should match snapshot when tytle is set 1`] = `
             matinput=""
             rows="1"
           >
-              
           </textarea>
           <span
             class="mat-form-field-label-wrapper"
           >
-            
             <label
               class="mat-form-field-label mat-empty mat-form-field-empty"
             >
-              
-              
               <mat-label>
                 My title
               </mat-label>
-              
-              
             </label>
           </span>
         </div>
-        
         <div
           class="mat-form-field-suffix"
         >
@@ -184,7 +163,7 @@ exports[`CommentFormComponent should match snapshot when tytle is set 1`] = `
               </mat-icon>
             </span>
             <span
-              class="mat-button-ripple mat-ripple mat-button-ripple-round"
+              class="mat-ripple mat-button-ripple mat-button-ripple-round"
               matripple=""
             />
             <span
@@ -193,7 +172,6 @@ exports[`CommentFormComponent should match snapshot when tytle is set 1`] = `
           </button>
         </div>
       </div>
-      
       <div
         class="mat-form-field-underline"
       >
@@ -204,13 +182,10 @@ exports[`CommentFormComponent should match snapshot when tytle is set 1`] = `
       <div
         class="mat-form-field-subscript-wrapper"
       >
-        
-        
         <div
           class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
           style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
         >
-          
           <div
             class="mat-form-field-hint-spacer"
           />
@@ -223,12 +198,13 @@ exports[`CommentFormComponent should match snapshot when tytle is set 1`] = `
 
 exports[`CommentFormComponent should match snapshot without params 1`] = `
 <do-comment-form
+  __ngContext__={[Function LRootView]}
   commentSubmit={[Function EventEmitter_]}
   isSending="false"
   note=""
 >
   <mat-form-field
-    class="full-width-field mat-form-field mat-primary"
+    class="mat-form-field full-width-field mat-primary"
   >
     <div
       class="mat-form-field-wrapper"
@@ -236,8 +212,6 @@ exports[`CommentFormComponent should match snapshot without params 1`] = `
       <div
         class="mat-form-field-flex"
       >
-        
-        
         <div
           class="mat-form-field-infix"
         >
@@ -249,22 +223,16 @@ exports[`CommentFormComponent should match snapshot without params 1`] = `
             matinput=""
             rows="1"
           >
-              
           </textarea>
           <span
             class="mat-form-field-label-wrapper"
           >
-            
           </span>
         </div>
-        
       </div>
-      
       <div
         class="mat-form-field-subscript-wrapper"
       >
-        
-        
       </div>
     </div>
   </mat-form-field>

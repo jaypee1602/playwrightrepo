@@ -16,7 +16,7 @@
             </div>
             <div class="col-sm-2">
               <div formGroupName="accounting" class="stretch-right-15">
-                <mat-form-field class="full-width-field">
+                <mat-form-field class="full-width-field" hideRequiredMarker>
                   <mat-label>{{'journalEntry.documentDate' | translate}}*</mat-label>
                   <input matInput doMaskDate [matDatepicker]="documentDatePicker" placeholder="tt.mm.yyyy"
                          (dateChange)="changeBookingDate($event.value)" formControlName="documentDate">
@@ -38,7 +38,7 @@
                   <span class="fake-label" translate>journalEntry.serviceDates</span>
                 </div>
                 <div class="col-sm-4">
-                  <mat-form-field class="full-width-field">
+                  <mat-form-field class="full-width-field" hideRequiredMarker>
                     <mat-label>{{'journalEntry.serviceDateStart' | translate}}*</mat-label>
                     <input
                       matInput

@@ -8,12 +8,11 @@ describe('AddWidgetDialogComponent', () => {
   let component: AddWidgetsDialogComponent;
   let fixture: ComponentFixture<AddWidgetsDialogComponent>;
 
-  beforeEach(async (done) => {
+  beforeEach(async () => {
     TestBed.configureTestingModule({
       declarations: [AddWidgetsDialogComponent],
       imports: [FormsModule, MatCheckboxModule],
     }).compileComponents();
-    done();
   });
 
   beforeEach(() => {

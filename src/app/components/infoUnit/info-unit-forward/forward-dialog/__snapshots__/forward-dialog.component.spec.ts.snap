@@ -2,6 +2,7 @@
 
 exports[`ForwardDialogComponent should match snapshot 1`] = `
 <do-forward-dialog
+  __ngContext__={[Function LRootView]}
   commentText=""
   processingUserIds={[Function Array]}
   saveClick={[Function EventEmitter_]}
@@ -17,13 +18,13 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
       infoUnit.forward
     </span>
   </h1><div
-    class="text-left mat-dialog-content"
+    class="mat-dialog-content text-left"
     mat-dialog-content=""
   >
     <do-users-select-container>
       <do-users-select>
         <mat-form-field
-          class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder mat-form-field-disabled"
+          class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder mat-form-field-disabled"
         >
           <div
             class="mat-form-field-wrapper"
@@ -31,8 +32,6 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
             <div
               class="mat-form-field-flex"
             >
-              
-              
               <div
                 class="mat-form-field-infix"
               >
@@ -54,13 +53,10 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                     <div
                       class="mat-select-value"
                     >
-                      
                       <span
                         class="mat-select-placeholder mat-select-min-line"
                       >
-                        
                       </span>
-                      
                     </div>
                     <div
                       class="mat-select-arrow-wrapper"
@@ -70,14 +66,13 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                       />
                     </div>
                   </div>
-                  
                 </mat-select>
-                
                 <mat-spinner
-                  class="spinner mat-spinner mat-progress-spinner mat-primary mat-progress-spinner-indeterminate-animation"
+                  class="mat-spinner mat-progress-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation"
                   mode="indeterminate"
                   role="progressbar"
                   style="width: 25px; height: 25px;"
+                  tabindex="-1"
                 >
                   <svg
                     aria-hidden="true"
@@ -86,36 +81,27 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                     style="width: 25px; height: 25px;"
                     viewBox="0 0 17.5 17.5"
                   >
-                    
                     <circle
                       cx="50%"
                       cy="50%"
                       r="7.5"
                       style="animation-name: mat-progress-spinner-stroke-rotate-25; stroke-dasharray: 47.12388980384689px; stroke-width: 10%;"
                     />
-                    
                   </svg>
                 </mat-spinner>
                 <span
                   class="mat-form-field-label-wrapper"
                 >
-                  
                   <label
                     class="mat-form-field-label mat-empty mat-form-field-empty"
                   >
-                    
-                    
                     <mat-label>
                       infoUnit.forwardTo
                     </mat-label>
-                    
-                    
                   </label>
                 </span>
               </div>
-              
             </div>
-            
             <div
               class="mat-form-field-underline"
             >
@@ -126,13 +112,10 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
             <div
               class="mat-form-field-subscript-wrapper"
             >
-              
-              
               <div
                 class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
                 style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
               >
-                
                 <div
                   class="mat-form-field-hint-spacer"
                 />
@@ -144,7 +127,7 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
     </do-users-select-container>
     <do-textarea-field>
       <mat-form-field
-        class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+        class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
       >
         <div
           class="mat-form-field-wrapper"
@@ -152,8 +135,6 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
           <div
             class="mat-form-field-flex"
           >
-            
-            
             <div
               class="mat-form-field-infix"
             >
@@ -167,28 +148,20 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                 matinput=""
                 rows="1"
               >
-                  
               </textarea>
               <span
                 class="mat-form-field-label-wrapper"
               >
-                
                 <label
                   class="mat-form-field-label mat-empty mat-form-field-empty"
                 >
-                  
-                  
                   <mat-label>
                     labels.annotation
                   </mat-label>
-                  
-                  
                 </label>
               </span>
             </div>
-            
           </div>
-          
           <div
             class="mat-form-field-underline"
           >
@@ -199,13 +172,10 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
           <div
             class="mat-form-field-subscript-wrapper"
           >
-            
-            
             <div
               class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
               style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
             >
-              
               <div
                 class="mat-form-field-hint-spacer"
               />
@@ -234,7 +204,7 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
         </span>
       </span>
       <span
-        class="mat-button-ripple mat-ripple"
+        class="mat-ripple mat-button-ripple"
         matripple=""
       />
       <span
@@ -242,7 +212,7 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
       />
     </button>
     <button
-      class="save-btn mat-focus-indicator mat-raised-button mat-button-base mat-primary"
+      class="mat-focus-indicator save-btn mat-raised-button mat-button-base mat-primary"
       color="primary"
       mat-raised-button=""
     >
@@ -256,7 +226,7 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
         </span>
       </span>
       <span
-        class="mat-button-ripple mat-ripple"
+        class="mat-ripple mat-button-ripple"
         matripple=""
       />
       <span

@@ -1,5 +1,5 @@
 import { createSelector, createFeatureSelector, combineReducers, Action } from '@ngrx/store';
-import { PartnerType } from '@app/core/models';
+import { PartnerType, RefObject } from '@app/core/models';
 import {
   CategoriesActions,
   CategoriesReducer,
@@ -197,7 +197,7 @@ export const getBookingAccounts = createSelector(
   getCommonAccounts,
   getRefObjectsAccountsLoading,
   getCommonAccountsLoading,
-  (refObject, commonAccounts, refObjectsAccountsLoading, commonAccountsLoading) => {
+  (refObject: RefObject, commonAccounts, refObjectsAccountsLoading, commonAccountsLoading) => {
     const bookingAccounts = (refObject && refObject.bookingAccounts) || [];
 
     return refObject && commonAccounts

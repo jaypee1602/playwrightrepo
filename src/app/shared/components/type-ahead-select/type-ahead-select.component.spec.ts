@@ -44,7 +44,7 @@ describe('GenericTypeAheadSelectComponent', () => {
   });
 
   it('should see items and emit select event', async () => {
-    spyOn(spectator.component.selectedItemChange, 'emit');
+    jest.spyOn(spectator.component.selectedItemChange, 'emit');
     spectator.setInput('displayFn', (item) => item.name);
     const items = [{ name: 'item1' }, { name: 'item2' }];
     spectator.setInput(

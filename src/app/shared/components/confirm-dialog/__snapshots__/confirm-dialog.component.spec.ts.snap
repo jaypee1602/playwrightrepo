@@ -2,6 +2,7 @@
 
 exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode = false 1`] = `
 <do-confirm-dialog
+  __ngContext__={[Function LRootView]}
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
   dialogData={[Function Object]}
@@ -20,7 +21,6 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
     class="mat-dialog-actions"
     mat-dialog-actions=""
   >
-    
     <teal-button
       buttonclass="negative"
       size="medium"
@@ -30,9 +30,6 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
         class="btn btn--negative medium"
         type="button"
       >
-        
-        
-        
         cancel button label
       </button>
     </teal-button>
@@ -44,9 +41,6 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
         class="btn btn--secondary medium"
         type="button"
       >
-        
-        
-        
         confirm button label
       </button>
     </teal-button>
@@ -56,6 +50,7 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
 
 exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode = true 1`] = `
 <do-confirm-dialog
+  __ngContext__={[Function LRootView]}
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
   dialogData={[Function Object]}
@@ -74,7 +69,6 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
     class="mat-dialog-actions"
     mat-dialog-actions=""
   >
-    
     <teal-button
       size="medium"
       type="button"
@@ -83,9 +77,6 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
         class="btn btn--primary medium"
         type="button"
       >
-        
-        
-        
         confirm button label
       </button>
     </teal-button>
@@ -95,6 +86,7 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
 
 exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
 <do-confirm-dialog
+  __ngContext__={[Function LRootView]}
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
   dialogData={[Function Object]}
@@ -108,12 +100,10 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
     class="mat-dialog-title"
     mat-dialog-title=""
   >
-    
   </h1><div
     class="mat-dialog-actions"
     mat-dialog-actions=""
   >
-    
     <teal-button
       buttonclass="negative"
       size="medium"
@@ -123,9 +113,6 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
         class="btn btn--negative medium"
         type="button"
       >
-        
-        
-        
         Abbrechen
       </button>
     </teal-button>
@@ -137,9 +124,6 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
         class="btn btn--secondary medium"
         type="button"
       >
-        
-        
-        
         Bestätigen
       </button>
     </teal-button>

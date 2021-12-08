@@ -97,7 +97,7 @@ describe('PaymentMethodSelectComponent', () => {
 
     const selectEl = fixture.debugElement.query(By.css('mat-select'));
 
-    spyOn(component.selectPaymentAccount, 'emit');
+    jest.spyOn(component.selectPaymentAccount, 'emit');
     component.selectPaymentMethod = jest.fn();
     selectEl.triggerEventHandler('selectionChange', { value: payment.id });
 

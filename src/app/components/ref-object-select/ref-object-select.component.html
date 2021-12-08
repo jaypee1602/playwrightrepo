@@ -1,5 +1,5 @@
 <div [formGroup]="formGroup">
-  <mat-form-field *ngIf="refObjects" class="full-width-field" [floatLabel]="floatLabel">
+  <mat-form-field *ngIf="refObjects" class="full-width-field" [floatLabel]="floatLabel" hideRequiredMarker>
     <mat-label>{{title ? title : ('basicEntities.referenceObject' | translate)}}</mat-label>
     <mat-select
       #select

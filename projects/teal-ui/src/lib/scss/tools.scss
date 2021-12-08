@@ -1,9 +1,10 @@
 @use "sass:list";
+@use "sass:math";
 
 $global-font-size: 16px !default;
 
 @function to-rem($number) {
-  @return $number / $global-font-size * 1rem;
+  @return math.div($number, $global-font-size) * 1rem;
 }
 
 @function list-to-rem($numberList) {

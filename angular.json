@@ -18,14 +18,13 @@
           "builder": "@angular-builders/custom-webpack:browser",
           "options": {
             "customWebpackConfig": {
-              "path": "extra-webpack.config.js"
+              "path": "./extra-webpack.config.js"
             },
             "outputPath": "dist/do24",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
-            "aot": false,
             "assets": [
               "src/favicon-16.png",
               "src/favicon-32.png",
@@ -79,9 +78,6 @@
         "serve": {
           "builder": "@angular-builders/custom-webpack:dev-server",
           "options": {
-            "customWebpackConfig": {
-              "path": "extra-webpack.config.js"
-            },
             "browserTarget": "do24:build"
           },
           "configurations": {
@@ -155,6 +151,11 @@
   "defaultProject": "do24",
   "cli": {
     "defaultCollection": "@ngrx/schematics",
-    "analytics": "b62c480d-6c4b-46b7-9f40-c3aa4a80509d"
+    "analytics": "b62c480d-6c4b-46b7-9f40-c3aa4a80509d",
+    "cache": {
+      "enabled": true,
+      "path": ".cache",
+      "environment": "all"
+    }
   }
 }

@@ -45,7 +45,7 @@ describe('PartnersSelectComponent', () => {
   });
 
   it('should see select options', fakeAsync(() => {
-    spyOn(spectator.component.selectPartner, 'emit');
+    jest.spyOn(spectator.component.selectPartner, 'emit');
 
     spectator.setInput('partners', [partner]);
 

@@ -390,7 +390,7 @@ export class InfoUnitFormComponent implements OnInit {
     const scheduledPayments = this.scheduledPaymentsForUpdate || this._infoUnit.scheduledPayments;
 
     if (status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER && !this.isImportantDocument) {
-      const { invoiceNumber, notes, contract, accounting: acc } = this.detailsRegistrationDates?.value;
+      const { invoiceNumber, notes, contract, accounting: acc } = this.detailsRegistrationDates?.value || {};
       const { currency, documentDate, dueDate, preliminaryVatReturnDate, serviceDateStart, serviceDateEnd } =
         acc;
       const accounting = {

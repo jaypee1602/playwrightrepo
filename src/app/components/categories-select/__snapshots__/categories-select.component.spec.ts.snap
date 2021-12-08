@@ -2,6 +2,7 @@
 
 exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields=false 1`] = `
 <do-categories-select
+  __ngContext__={[Function LRootView]}
   _categoryId={[Function String]}
   _formGroup={[Function FormGroup]}
   categories={[Function Array]}
@@ -17,7 +18,7 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
   >
     <div>
       <mat-form-field
-        class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label ng-untouched ng-pristine ng-valid mat-form-field-should-float"
+        class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label ng-untouched ng-pristine ng-valid mat-form-field-should-float"
       >
         <div
           class="mat-form-field-wrapper"
@@ -25,8 +26,6 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
           <div
             class="mat-form-field-flex"
           >
-            
-            
             <div
               class="mat-form-field-infix"
             >
@@ -49,18 +48,13 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                   <div
                     class="mat-select-value"
                   >
-                    
-                    
                     <span
                       class="mat-select-value-text"
                     >
-                      
                       <span
                         class="mat-select-min-line"
                       >
-                        
                       </span>
-                      
                     </span>
                   </div>
                   <div
@@ -71,28 +65,20 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                     />
                   </div>
                 </div>
-                
               </mat-select>
               <span
                 class="mat-form-field-label-wrapper"
               >
-                
                 <label
                   class="mat-form-field-label"
                 >
-                  
-                  
                   <mat-label>
                     views.categorySelect.selectCategory
                   </mat-label>
-                  
-                  
                 </label>
               </span>
             </div>
-            
           </div>
-          
           <div
             class="mat-form-field-underline"
           >
@@ -103,13 +89,10 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
           <div
             class="mat-form-field-subscript-wrapper"
           >
-            
-            
             <div
               class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
               style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
             >
-              
               <div
                 class="mat-form-field-hint-spacer"
               />
@@ -118,10 +101,9 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
         </div>
       </mat-form-field>
     </div>
-    
     <div>
       <mat-form-field
-        class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+        class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
       >
         <div
           class="mat-form-field-wrapper"
@@ -129,8 +111,6 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
           <div
             class="mat-form-field-flex"
           >
-            
-            
             <div
               class="mat-form-field-infix"
             >
@@ -141,7 +121,7 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                 aria-haspopup="true"
                 aria-invalid="false"
                 aria-required="false"
-                class="mat-select ng-untouched ng-pristine ng-valid mat-select-empty"
+                class="mat-select mat-select-empty ng-untouched ng-pristine ng-valid"
                 formcontrolname="subCategory"
                 role="combobox"
                 tabindex="0"
@@ -153,13 +133,10 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                   <div
                     class="mat-select-value"
                   >
-                    
                     <span
                       class="mat-select-placeholder mat-select-min-line"
                     >
-                      
                     </span>
-                    
                   </div>
                   <div
                     class="mat-select-arrow-wrapper"
@@ -169,30 +146,22 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                     />
                   </div>
                 </div>
-                
               </mat-select>
               <span
                 class="mat-form-field-label-wrapper"
               >
-                
                 <label
                   class="mat-form-field-label mat-empty mat-form-field-empty"
                 >
-                  
-                  
                   <mat-label
                     translate=""
                   >
                     views.categorySelect.subCategory
                   </mat-label>
-                  
-                  
                 </label>
               </span>
             </div>
-            
           </div>
-          
           <div
             class="mat-form-field-underline"
           >
@@ -203,13 +172,10 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
           <div
             class="mat-form-field-subscript-wrapper"
           >
-            
-            
             <div
               class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
               style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
             >
-              
               <div
                 class="mat-form-field-hint-spacer"
               />
@@ -224,6 +190,7 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
 
 exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields=true 1`] = `
 <do-categories-select
+  __ngContext__={[Function LRootView]}
   _categoryId={[Function String]}
   _formGroup={[Function FormGroup]}
   categories={[Function Array]}
@@ -241,7 +208,7 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
       class="col-sm-6"
     >
       <mat-form-field
-        class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label ng-untouched ng-pristine ng-valid mat-form-field-should-float"
+        class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label ng-untouched ng-pristine ng-valid mat-form-field-should-float"
       >
         <div
           class="mat-form-field-wrapper"
@@ -249,8 +216,6 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
           <div
             class="mat-form-field-flex"
           >
-            
-            
             <div
               class="mat-form-field-infix"
             >
@@ -273,18 +238,13 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                   <div
                     class="mat-select-value"
                   >
-                    
-                    
                     <span
                       class="mat-select-value-text"
                     >
-                      
                       <span
                         class="mat-select-min-line"
                       >
-                        
                       </span>
-                      
                     </span>
                   </div>
                   <div
@@ -295,28 +255,20 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                     />
                   </div>
                 </div>
-                
               </mat-select>
               <span
                 class="mat-form-field-label-wrapper"
               >
-                
                 <label
                   class="mat-form-field-label"
                 >
-                  
-                  
                   <mat-label>
                     views.categorySelect.selectCategory
                   </mat-label>
-                  
-                  
                 </label>
               </span>
             </div>
-            
           </div>
-          
           <div
             class="mat-form-field-underline"
           >
@@ -327,13 +279,10 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
           <div
             class="mat-form-field-subscript-wrapper"
           >
-            
-            
             <div
               class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
               style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
             >
-              
               <div
                 class="mat-form-field-hint-spacer"
               />
@@ -342,12 +291,11 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
         </div>
       </mat-form-field>
     </div>
-    
     <div
       class="col-sm-6"
     >
       <mat-form-field
-        class="full-width-field mat-form-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+        class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
       >
         <div
           class="mat-form-field-wrapper"
@@ -355,8 +303,6 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
           <div
             class="mat-form-field-flex"
           >
-            
-            
             <div
               class="mat-form-field-infix"
             >
@@ -367,7 +313,7 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                 aria-haspopup="true"
                 aria-invalid="false"
                 aria-required="false"
-                class="mat-select ng-untouched ng-pristine ng-valid mat-select-empty"
+                class="mat-select mat-select-empty ng-untouched ng-pristine ng-valid"
                 formcontrolname="subCategory"
                 role="combobox"
                 tabindex="0"
@@ -379,13 +325,10 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                   <div
                     class="mat-select-value"
                   >
-                    
                     <span
                       class="mat-select-placeholder mat-select-min-line"
                     >
-                      
                     </span>
-                    
                   </div>
                   <div
                     class="mat-select-arrow-wrapper"
@@ -395,30 +338,22 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                     />
                   </div>
                 </div>
-                
               </mat-select>
               <span
                 class="mat-form-field-label-wrapper"
               >
-                
                 <label
                   class="mat-form-field-label mat-empty mat-form-field-empty"
                 >
-                  
-                  
                   <mat-label
                     translate=""
                   >
                     views.categorySelect.subCategory
                   </mat-label>
-                  
-                  
                 </label>
               </span>
             </div>
-            
           </div>
-          
           <div
             class="mat-form-field-underline"
           >
@@ -429,13 +364,10 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
           <div
             class="mat-form-field-subscript-wrapper"
           >
-            
-            
             <div
               class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
               style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
             >
-              
               <div
                 class="mat-form-field-hint-spacer"
               />

@@ -76,7 +76,7 @@ export class JournalEntryService {
     queryDescriptor: JournalEntryQueryDescriptor,
   ): Promise<unknown> {
     return new Promise((resolve) => {
-      return this.store.dispatch(
+      this.store.dispatch(
         EntityActions.JournalEntriesActions.CreateNewJournalEntries({
           journalEntries,
           ...queryDescriptor,

@@ -17,7 +17,7 @@
         <div class="col-sm-7" formGroupName="accounting">
           <div class="row">
             <div class="col-sm-4">
-              <mat-form-field class="full-width-field">
+              <mat-form-field class="full-width-field" hideRequiredMarker>
                 <mat-label><span translate>journalEntry.currency</span>*</mat-label>
                 <mat-select [value]="formAccounting.controls.currency.value" formControlName="currency">
                   <mat-option *ngFor="let currency of currencyList" [value]="currency.name">
@@ -27,7 +27,7 @@
               </mat-form-field>
             </div>
             <div class="col-sm-8">
-              <mat-form-field class="full-width-field">
+              <mat-form-field class="full-width-field" hideRequiredMarker>
                 <mat-label>
                   {{(formContract ? 'infoUnit.contractDocumentDate' : 'journalEntry.documentDate') | translate}}*
                 </mat-label>
@@ -123,7 +123,7 @@
           </span>
         </div>
         <div class="col-sm-4">
-          <mat-form-field class="full-width-field">
+          <mat-form-field class="full-width-field" hideRequiredMarker>
             <mat-label>
               <span translate>journalEntry.serviceDateStart</span>*
             </mat-label>

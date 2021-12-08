@@ -2,6 +2,7 @@
 
 exports[`NumberInputComponent should match snapshot with inputs 1`] = `
 <do-number-input
+  __ngContext__={[Function LRootView]}
   _elementRef={[Function ElementRef]}
   _focusMonitor={[Function FocusMonitor]}
   _placeholder={[Function String]}
@@ -24,7 +25,7 @@ exports[`NumberInputComponent should match snapshot with inputs 1`] = `
   stateChanges={[Function Subject]}
 >
   <mat-form-field
-    class="mat-form-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+    class="mat-form-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
   >
     <div
       class="mat-form-field-wrapper"
@@ -32,8 +33,6 @@ exports[`NumberInputComponent should match snapshot with inputs 1`] = `
       <div
         class="mat-form-field-flex"
       >
-        
-        
         <div
           class="mat-form-field-infix"
         >
@@ -50,23 +49,15 @@ exports[`NumberInputComponent should match snapshot with inputs 1`] = `
           <span
             class="mat-form-field-label-wrapper"
           >
-            
             <label
               class="mat-form-field-label mat-empty mat-form-field-empty"
             >
-              
-              
               <mat-label>
-                
               </mat-label>
-              
-              
             </label>
           </span>
         </div>
-        
       </div>
-      
       <div
         class="mat-form-field-underline"
       >
@@ -77,13 +68,10 @@ exports[`NumberInputComponent should match snapshot with inputs 1`] = `
       <div
         class="mat-form-field-subscript-wrapper"
       >
-        
-        
         <div
           class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
           style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
         >
-          
           <div
             class="mat-form-field-hint-spacer"
           />
