@@ -15,19 +15,29 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
+## [2.0.2] - 2021-12-09
+
+### Fixed
+- url to main.js in the docker file 
+
+## [2.0.1] - 2021-12-09
+
+### Fixed
+- webpack config url
+
 ## [2.0.0] - 2021-12-08
 
 ### Changed
 - updated to Angular version 13
 - updated to Angular Material version 13
-- updated some dependencies (ESLint, Jest, NgRx, Storybook etc.)
+- updated some dependencies (ESLint, Jest, NgRx, Storybook, etc.)
 
 ### Fixed
 - ESLint errors
 - tests errors
 
 ### Removed
-- webpack 'ignore plugin' to avoid build errors
+- Webpack 'ignore plugin' to avoid build errors
 
 ## [1.1.0] - 2021-12-03
 
