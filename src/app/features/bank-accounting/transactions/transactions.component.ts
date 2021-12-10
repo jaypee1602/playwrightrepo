@@ -57,6 +57,8 @@ export class TransactionsComponent implements OnInit {
 
   pageSize: number;
 
+  startDate: string;
+
   @Input() isSelection: boolean;
 
   @Input() clearSelection: Subject<void>;
@@ -127,6 +129,7 @@ export class TransactionsComponent implements OnInit {
   }
 
   onSelectRefObject(refObject: RefObject): void {
+    this.startDate = refObject && !this.isViewMode ? refObject.startAccountingFrom : null;
     if (refObject) {
       this.loadTransactions(refObject?.bankAccountIds);
       if (this.paymentId) {
@@ -161,6 +164,7 @@ export class TransactionsComponent implements OnInit {
         bankAccountIds,
         page,
         size,
+        startDate: this.startDate,
       }),
     );
   }

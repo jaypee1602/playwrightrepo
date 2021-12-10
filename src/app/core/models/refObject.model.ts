@@ -14,6 +14,7 @@ export type RefObjectType = RefObjectDTO & RefPerson & RefEnterprise & RefEstate
 export interface RefObject extends RefObjectType {
   bookingAccounts?: Account[];
   nodeType?: NodeTypeIds;
+  startAccountingFrom?: string; // TODO: remove it after openApi generation
 }
 
 export interface TotalsDescriptor {

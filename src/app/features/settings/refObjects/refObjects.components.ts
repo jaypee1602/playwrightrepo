@@ -11,14 +11,24 @@ import { getMyUserRights, MyUserRightsLoad } from '@app/core/store/my-user';
 import Debounce from 'debounce-decorator';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { CLIENT_NUMBER_PATTERN, CONSULTANT_NUMBER_PATTERN } from '@app/constants';
+import { CLIENT_NUMBER_PATTERN, CONSULTANT_NUMBER_PATTERN, DATE_FORMATS } from '@app/constants';
 import isEqual from 'lodash/isEqual';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
+import { MomentDateAdapter } from '@angular/material-moment-adapter';
 
 @UntilDestroy()
 @Component({
   selector: 'do-ref-objects',
   templateUrl: './refObjects.component.html',
   styleUrls: ['./refObjects.component.scss'],
+  providers: [
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE],
+    },
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
+  ],
 })
 export class RefObjectsComponent implements OnInit {
   isLoading$: Observable<boolean>;
@@ -124,6 +134,7 @@ export class RefObjectsComponent implements OnInit {
       clientNumber: item.clientNumber,
       inputTaxDeductionQuotas: item.inputTaxDeductionQuotas,
       bookingIds: item.bookingIds,
+      startAccountingFrom: item.startAccountingFrom,
     }));
     const currNew = curr.map((item) => ({
       firstName: item.firstName,
@@ -135,6 +146,7 @@ export class RefObjectsComponent implements OnInit {
       clientNumber: item.clientNumber,
       inputTaxDeductionQuotas: item.inputTaxDeductionQuotas,
       bookingIds: item.bookingIds,
+      startAccountingFrom: item.startAccountingFrom,
     }));
     return isEqual(newPrev, currNew);
   }
@@ -165,6 +177,7 @@ export class RefObjectsComponent implements OnInit {
       childrenIds: [[]],
       bookingIds: [[]],
       inputTaxDeductionQuotas: [{}],
+      startAccountingFrom: [null],
     });
   }
 
@@ -205,6 +218,7 @@ export class RefObjectsComponent implements OnInit {
         consultantNumber: item.consultantNumber,
         clientNumber: item.clientNumber,
         inputTaxDeductionQuotas: item.inputTaxDeductionQuotas,
+        startAccountingFrom: item.startAccountingFrom,
       });
       this.getRefObjectFormGroup(index).controls.nodeType.disable();
     });
