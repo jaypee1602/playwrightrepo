@@ -799,9 +799,9 @@ export class InfoUnitFormComponent implements OnInit {
 
   handleUserRights(refObjectId: number, category: string): void {
     this.infoUnitPermissionsService.setUserPermissions(refObjectId, category);
-    this.hasAscertainmentRights = this.infoUnitPermissionsService.checkAscertainmentRights();
-    this.hasValidateRights = this.infoUnitPermissionsService.checkValidateRights();
-    this.hasApprovePaymentsRights = this.infoUnitPermissionsService.checkApprovePaymentsRights();
+    this.hasAscertainmentRights = this.infoUnitPermissionsService.hasAscertainmentRights();
+    this.hasValidateRights = this.infoUnitPermissionsService.hasValidateRights();
+    this.hasApprovePaymentsRights = this.infoUnitPermissionsService.hasApprovePaymentsRights();
   }
 
   handleProcessingUsers(users: User[], infoUnit: InformationUnit): void {

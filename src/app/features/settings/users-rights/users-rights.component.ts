@@ -10,12 +10,13 @@ import {
   UserPermissionsEnum,
   UserRefObjPermissionsEnum,
   UserRights,
+  UserRole,
 } from '@app/core/models';
 import { Store } from '@ngrx/store';
 import { UsersActions, UsersState } from '@app/core/entities/users';
 import { getRightsIsLoading, getUsersAll, getUsersRights } from '@app/core/entities';
 import { Observable } from 'rxjs';
-import { distinctUntilChanged } from 'rxjs/operators';
+import { distinctUntilChanged, tap } from 'rxjs/operators';
 import cloneDeep from 'lodash/cloneDeep';
 import isEqual from 'lodash/isEqual';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -43,6 +44,8 @@ export class UsersRightsComponent implements OnInit {
   selectedPaymentAccountType: string = null;
 
   users: User[];
+
+  notAdminUsers: User[] = [];
 
   isRightsLoading$: Observable<boolean>;
 
@@ -218,7 +221,11 @@ export class UsersRightsComponent implements OnInit {
       });
     this.store
       .select(getUsersRights)
-      .pipe(untilDestroyed(this), distinctUntilChanged(this.compareChanges))
+      .pipe(
+        untilDestroyed(this),
+        tap((usersRights: UserRights[]) => this.getNotAdminUsers(usersRights)),
+        distinctUntilChanged(this.compareChanges),
+      )
       .subscribe((usersRights) => {
         if (usersRights && usersRights.length) {
           this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
@@ -445,6 +452,13 @@ export class UsersRightsComponent implements OnInit {
 
   private detectChanges() {
     this.arePermissionsChanged = this.userRightsHash !== this.getHash();
+  }
+
+  private getNotAdminUsers(userRights: UserRights[]): void {
+    const notUsersAdminRights = userRights.filter((rights) => !rights?.roles.includes(UserRole.ADMIN));
+    this.notAdminUsers = (this.users || []).filter((user) =>
+      notUsersAdminRights.some((notUsersAdminRight) => notUsersAdminRight?.userId === user.id),
+    );
   }
 
   compareChanges(prev: UserRights[], curr: UserRights[]): boolean {
