@@ -17,9 +17,9 @@
 </div>
 
 <div class="bottom" *ngIf="selectedRefObject">
-    <!-- <div class="col-lg-12 loader-holder" *ngIf="(isLoadingInfoUnits$ | async) || (isLoadingPayments$ | async)">
+    <div class="col-lg-12 loader-holder" *ngIf="(isLoadingInfoUnits$ | async) || (isLoadingPayments$ | async)">
       <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
-    </div> -->
+    </div>
 
     <ng-container *ngIf="!(isLoadingInfoUnits$ | async) && !(isLoadingPayments$ | async)">
         <h5 translate>basicEntities.confirmingPapers</h5>
@@ -77,7 +77,6 @@
   <p class="bank-accounts-list-sup-title">Bitte wählen Sie ein Konto zur Zahlung der marktierten Belege aus.</p>
   <div class="bank_accounts-cards">
     <do-bank-account-card
-      class="wwwwer"
       *ngFor="let bankAccount of bankAccountsByRefObject"
       [bankAccount]="bankAccount"
       (selectPayment)="onSelectPayment($event)">
