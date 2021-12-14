@@ -15,7 +15,7 @@ import {
   CONTRACT_RIGHTS_FOR_VALIDATE,
   CONTRACT_RIGHTS_FOR_ASCERTAINMENT,
 } from '@app/constants';
-import { Categories, UserRefObjPermissionsEnum } from '@app/core/models';
+import { Categories, UserRefObjPermissionsEnum, UserRights, UserRole } from '@app/core/models';
 
 @Injectable({
   providedIn: 'root',
@@ -26,6 +26,8 @@ export class InfoUnitPermissionsService {
   categoryPermissions$ = new BehaviorSubject(null);
 
   category$ = new BehaviorSubject(null);
+
+  isMyUserAdmin = false;
 
   constructor(private store: Store<State>) {}
 
@@ -43,7 +45,7 @@ export class InfoUnitPermissionsService {
 
   setUserPermissions(refObjectId: number, category: string): void {
     if (refObjectId) {
-      this.store.select(getMyUserRights).subscribe((userRights) => {
+      this.store.select(getMyUserRights).subscribe((userRights: UserRights) => {
         if (userRights) {
           const refObjectRight = userRights.refObjectRights.find(
             (rights) => rights.refObjectId === refObjectId,
@@ -60,6 +62,7 @@ export class InfoUnitPermissionsService {
             this.categoryPermissions$.next(null);
           }
         }
+        this.setUserRole(userRights);
       });
     } else {
       this.permissions$.next(null);
@@ -68,55 +71,61 @@ export class InfoUnitPermissionsService {
     this.category$.next(category);
   }
 
-  checkAscertainmentRights(): boolean {
-    return this.handleRightsCheck(
+  hasAscertainmentRights(): boolean {
+    return this.handleRights(
       RIGHTS_FOR_ASCERTAINMENT,
       INCOMING_INVOICE_RIGHTS_FOR_ASCERTAINMENT,
       CONTRACT_RIGHTS_FOR_ASCERTAINMENT,
     );
   }
 
-  checkValidateRights(): boolean {
-    return this.handleRightsCheck(
+  hasValidateRights(): boolean {
+    return this.handleRights(
       RIGHTS_FOR_VALIDATE,
       INCOMING_INVOICE_RIGHTS_FOR_VALIDATE,
       CONTRACT_RIGHTS_FOR_VALIDATE,
     );
   }
 
-  checkApprovePaymentsRights(): boolean {
-    return this.handleRightsCheck(
+  hasApprovePaymentsRights(): boolean {
+    return this.handleRights(
       RIGHTS_FOR_APPROVE_PAYMENT,
       INCOMING_INVOICE_RIGHTS_FOR_APPROVE_PAYMENT,
       CONTRACT_RIGHTS_FOR_APPROVE_PAYMENT,
     );
   }
 
-  private handleRightsCheck(
-    mainCheckArray: string[],
-    incomingCheckArray: string[],
-    contractCheckArray: string[],
-  ) {
+  private handleRights(
+    mainPermissionsArray: string[],
+    incomingPermissionsArray: string[],
+    contractPermissionsArray: string[],
+  ): boolean {
+    if (this.isMyUserAdmin) {
+      return true;
+    }
     if (!this.permissions?.length) {
       return false;
     }
 
-    const mainCheckResults = this.checkPermissionsAgainstArray(mainCheckArray);
+    const hasMainPermissions = this.hasPermissions(mainPermissionsArray);
 
     if (this.categoryPermissions && this.categoryPermissions.length) {
       if (this.category === Categories.INCOMING_INVOICE) {
-        return this.checkPermissionsAgainstArray(incomingCheckArray) && mainCheckResults;
+        return this.hasPermissions(incomingPermissionsArray) && hasMainPermissions;
       }
       if (this.category === Categories.DEBIT_CONTRACT || this.category === Categories.CREDIT_CONTRACT) {
-        return this.checkPermissionsAgainstArray(contractCheckArray) && mainCheckResults;
+        return this.hasPermissions(contractPermissionsArray) && hasMainPermissions;
       }
-      return mainCheckResults;
+      return hasMainPermissions;
     }
-    return mainCheckResults;
+    return hasMainPermissions;
   }
 
-  // Checking general rights
-  private checkPermissionsAgainstArray(checkedArray: string[]) {
-    return this.permissions && this.permissions.some((permission) => checkedArray.includes(permission));
+  private hasPermissions(permissionsArray: string[]): boolean {
+    return this.permissions && this.permissions.some((permission) => permissionsArray.includes(permission));
+  }
+
+  private setUserRole(userRights: UserRights): void {
+    this.isMyUserAdmin = !!userRights?.roles?.includes(UserRole.ADMIN);
   }
 }
