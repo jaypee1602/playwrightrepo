@@ -53,4 +53,24 @@
   }
 }
 
+.mat-radio-button .mat-radio-container .mat-radio-outer-circle {
+  height: 16px;
+  width: 16px;
+}
+.mat-radio-button .mat-radio-container .mat-radio-inner-circle {
+  height: 16px;
+  width: 16px;
+}
+
+.mat-radio-button .mat-primary .mat-radio-checked {
+  .mat-radio-outer-circle {
+    border-width: 1px;
+  }
+}
+
+.mat-radio-button.mat-primary .mat-radio-outer-circle {
+  border-width: 1px;
+  border-color: #04403d;
+}
+
 
