@@ -47,6 +47,8 @@ export class PayInfoUnitComponent implements OnInit {
 
   payments: CreatePaymentData[];
 
+  bankAccountsByRefObject: BankAccount[];
+
   constructor(
     private store: Store<State>,
     private route: ActivatedRoute,
@@ -117,6 +119,7 @@ export class PayInfoUnitComponent implements OnInit {
     this.selectedRefObject = refObject;
     this.clearSelections();
     this.handleFilterValues(this.selectedRefObject);
+    this.bankAccountsByRefObject = this.getBankAccountsByRefObject(this.selectedRefObject);
   }
 
   getBankData(id: number | string): void {
@@ -143,5 +146,9 @@ export class PayInfoUnitComponent implements OnInit {
     if (callbackUuid) {
       this.getBankData(callbackUuid);
     }
+  }
+
+  getBankAccountsByRefObject(refObject: RefObject): BankAccount[] {
+    return this.paymentAccounts.filter((payment) => payment?.refObjectId === refObject?.id);
   }
 }
