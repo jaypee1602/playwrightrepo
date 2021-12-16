@@ -73,14 +73,72 @@
   </div>
 </ng-container>
 <ng-container class="teal-side-content">
-  <h5 class="bank-accounts-list-title" translate>views.payInfoUnit.bankAccountsList</h5>
-  <p class="bank-accounts-list-sup-title">Bitte wählen Sie ein Konto zur Zahlung der marktierten Belege aus.</p>
-  <div class="bank_accounts-cards">
-    <do-bank-account-card
-      *ngFor="let bankAccount of bankAccountsByRefObject"
-      [bankAccount]="bankAccount"
-      (selectPayment)="onSelectPayment($event)">
-    </do-bank-account-card>
+  <div class="teal-side-title">
+    <h5 class="bank-accounts-list-title" translate>views.payInfoUnit.bankAccountsList</h5>
+    <p class="bank-accounts-list-sup-title"
+      *ngIf="bankAccountsByRefObject?.length">
+      Bitte wählen Sie ein Konto zur Zahlung der marktierten Belege aus.
+    </p>
+    <p class="bank-accounts-list-sup-title"
+      *ngIf="!bankAccountsByRefObject?.length">
+      Aktuell ist noch keine Bank hinterlegt. Um Ihre Rechnungen zu begleichen fügen Sie ein Bankkonto für den Workspace hinzu.
+    </p>
   </div>
+  <div class="teal-side-body">
+    <div class="bank-import" *ngIf="!bankAccountsByRefObject?.length">
+      <mat-icon>credit_card</mat-icon>
+      <p>Bankkonto für diesen Workspace hinzufügen</p>
+      <teal-button
+        type="button"
+        size="medium"
+        buttonClass="primary"
+        text="Bank importieren"
+        [disabled]="isLoadingBankData"
+        (buttonClickHandler)="importBankDioalog()">
+      </teal-button>
+    </div>
+    <div class="bank_accounts-cards" *ngIf="bankAccountsByRefObject?.length">
+      <do-bank-account-card
+        *ngFor="let bankAccount of bankAccountsByRefObject"
+        [bankAccount]="bankAccount"
+        (selectPayment)="onSelectPayment($event)">
+      </do-bank-account-card>
+    </div>
+    <div class="bank-import-with-bank-crad">
+      <teal-button
+          *ngIf="bankAccountsByRefObject?.length"
+          type="button"
+          size="medium"
+          buttonClass="ghost"
+          iconBefore="add"
+          text="Bankkonto hinzufügen"
+          [disabled]="isLoadingBankData"
+          (buttonClickHandler)="importBankDioalog()">
+      </teal-button>
+      <div class="payments-list" *ngIf="paymentsItems?.length">
+         <do-payment-item
+          *ngFor="let paymentItem of paymentsItems"
+          [paymentItem]="paymentItem">
+        </do-payment-item>
+      </div>
+  </div>
+  </div>
+    <div class="total">
+      <div class="total-title" *ngIf="paymentsTotal">
+        <p>Gesamt:</p>
+        <p>{{ paymentsTotal | localizedCurrency: paymentsItems[0]?.currency}}</p>
+      </div>
+      <teal-button
+        *ngIf="paymentAccounts.length"
+        type="button"
+        size="medium"
+        buttonClass="primary"
+        [text]="'views.payInfoUnit.numbers' | translate "
+        [disabled]="!(selectedPayment?.balance && totalAmount &&
+          (selectedPayment?.customOverdraftLimit + selectedPayment?.balance >= totalAmount)) || isLoadingBankData"
+        (buttonClickHandler)="pay()">
+      </teal-button>
+    </div>
+
 </ng-container>
 </teal-side-sheet>
