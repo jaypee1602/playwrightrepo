@@ -220,6 +220,7 @@ export const de = {
       refSystem: 'Organigramm der Einheiten',
       consultantNumber: 'Consultant Number',
       clientNumber: 'Client Number',
+      accountingBeginsAtDate: 'Buchhaltung beginnen ab',
     },
     manualBooking: {
       pageTitle: 'Manuelle Buchung',

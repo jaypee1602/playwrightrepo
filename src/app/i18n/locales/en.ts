@@ -220,6 +220,7 @@ export const en = {
       refSystem: 'Organisation of Units Chart',
       consultantNumber: 'Consultant Number',
       clientNumber: 'Client Number',
+      accountingBeginsAtDate: 'Start Accounting from',
     },
     manualBooking: {
       pageTitle: 'Manual Booking',
