@@ -3,7 +3,12 @@ import { Observable, Subject } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService, PartnerService, StoreService } from '@app/core/services';
+import {
+  NotificationService,
+  InfoUnitSummaryService,
+  PartnerService,
+  StoreService,
+} from '@app/core/services';
 import {
   getInfoUnitsByStatusRange,
   getPaymentsAll,
@@ -21,10 +26,6 @@ import { MatSnackBarRef } from '@angular/material/snack-bar';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import * as actions from '../bank-accounting.actions';
 import * as BankActions from '../../settings/payments/payments.actions';
-
-declare interface InformationUnitAugmented extends InformationUnit {
-  purpose?: string;
-}
 
 @UntilDestroy()
 @Component({
@@ -59,9 +60,55 @@ export class PayInfoUnitComponent implements OnInit {
 
   snackBarRef: MatSnackBarRef<RequestNotificationComponent>;
 
-  paymentsItems; // test
+  selectedPaymentInstances; // test
 
-  paymentsTotal: number; // test
+  paymentInstanceMap = {
+    '2021-01': [
+      {
+        informationUnitId: 1,
+        dueDate: '2019-10-28T10:37:04Z',
+        partnerName: 'creditor',
+        amount: 100,
+        currency: 'EUR',
+        purpose: 'purpose',
+        scheduledPaymentId: null,
+      },
+      {
+        informationUnitId: 2,
+        dueDate: '2020-10-28T10:37:04Z',
+        partnerName: 'debtor',
+        amount: 200,
+        currency: 'EUR',
+        purpose: 'purpose',
+        scheduledPaymentId: 2,
+      },
+    ],
+    '2021-02': [
+      {
+        informationUnitId: 171,
+        dueDate: '2019-10-28T10:37:04Z',
+        partnerName: 'creditor',
+        amount: 500,
+        currency: 'EUR',
+        purpose: 'purpose',
+        scheduledPaymentId: null,
+      },
+      {
+        informationUnitId: 181,
+        dueDate: '2020-10-28T10:37:04Z',
+        partnerName: 'debtor',
+        amount: 600,
+        currency: 'EUR',
+        purpose: 'purpose',
+        scheduledPaymentId: 4,
+      },
+    ],
+  };
+
+  paymentInstanceArr = Object.keys(this.paymentInstanceMap).map((date) => ({
+    date,
+    paymentInstances: this.paymentInstanceMap[date],
+  }));
 
   constructor(
     private store: Store<State>,
@@ -69,6 +116,7 @@ export class PayInfoUnitComponent implements OnInit {
     private router: Router,
     private partnerService: PartnerService,
     private storeService: StoreService,
+    private infoUnitSummaryService: InfoUnitSummaryService,
     private dialog: MatDialog,
     private notificationService: NotificationService,
   ) {
@@ -98,52 +146,18 @@ export class PayInfoUnitComponent implements OnInit {
     this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
   }
 
-  onSelectInfoUnits(infoUnits: InformationUnit[]): void {
-    if (infoUnits && infoUnits.length) {
-      this.paymentsItems = [
-        {
-          informationUnitId: 1,
-          dueDate: '2019-10-28T10:37:04Z',
-          partnerName: 'creditor',
-          amount: 100,
-          currency: 'EUR',
-          purpose: 'purpose',
-          scheduledPaymentId: 1,
-        },
-        {
-          informationUnitId: 2,
-          dueDate: '2020-10-28T10:37:04Z',
-          partnerName: 'debtor',
-          amount: 200,
-          currency: 'EUR',
-          purpose: 'purpose',
-          scheduledPaymentId: 2,
-        },
-      ];
-      this.paymentsTotal = this.paymentsItems.reduce((sum, payment) => sum + payment.amount, 0);
-      this.totalAmount = infoUnits.reduce((initAmount, el) => initAmount + el.accounting.totalAmount, 0);
-      this.payments = infoUnits.map((item: InformationUnitAugmented) => ({
-        informationUnitId: item.id,
-        simpleBankAccountId: item.partnerId && this.getSimpleBankAccountId(item.partnerId),
-        recipient: this.partnerService.getPartnerName(item.partnerId),
-        purpose: item.purpose || item.invoiceNumber,
-      }));
+  onSelectPaymentInstances(paymentInstances): void {
+    this.selectedPaymentInstances = [...paymentInstances];
+    if (paymentInstances && paymentInstances.length) {
+      this.totalAmount = paymentInstances.reduce((sum, payment) => sum + payment.amount, 0);
     } else {
-      this.paymentsTotal = null;
-      this.paymentsItems = [];
       this.payments = [];
       this.totalAmount = null;
     }
   }
 
-  getSimpleBankAccountId(partnerId: number): number {
-    const partner = this.partnerService.getPartnerByID(partnerId);
-    const bankConnection = partner && partner.bankConnections.find((item) => item.preferred);
-    return bankConnection && bankConnection.id;
-  }
-
-  onSelectPayment(payment: [BankAccount]): void {
-    [this.selectedPayment] = payment;
+  onSelectPayment(bankAccount: BankAccount | null): void {
+    this.selectedPayment = bankAccount;
   }
 
   pay(): void {
@@ -192,7 +206,7 @@ export class PayInfoUnitComponent implements OnInit {
     return this.paymentAccounts.filter((payment) => payment?.refObjectId === refObject?.id);
   }
 
-  importBankDioalog(): void {
+  openImportBankDialog(): void {
     const dialogRef = this.dialog.open(ImportBankDialogComponent, {
       width: '550px',
       panelClass: 'dialog-centered',
@@ -232,5 +246,9 @@ export class PayInfoUnitComponent implements OnInit {
           this.snackBarRef.dismiss();
         }
       });
+  }
+
+  onDisplaySummary(infoUnitId: number): void {
+    this.infoUnitSummaryService.openSummaryDialogById(infoUnitId);
   }
 }

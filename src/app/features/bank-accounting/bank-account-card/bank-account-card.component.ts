@@ -10,12 +10,13 @@ import { BankAccount } from '@app/core/models/paymentAccount.model';
 export class BankAccountComponent {
   @Input() public bankAccount: BankAccount;
 
-  @Output() public selectPayment: EventEmitter<BankAccount[]> = new EventEmitter();
+  @Output() public selectPayment: EventEmitter<BankAccount | null> = new EventEmitter();
 
   public onSelectPayment(bankAccount: BankAccount, radio: MatRadioButton): void {
     // eslint-disable-next-line no-param-reassign
     radio.checked = !radio.checked;
     // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    radio.checked ? this.selectPayment.emit([bankAccount]) : this.selectPayment.emit([]);
+    const selectedBankAccount = radio.checked ? bankAccount : null;
+    this.selectPayment.emit(selectedBankAccount);
   }
 }

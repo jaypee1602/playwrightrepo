@@ -29,7 +29,6 @@ export const TAX_ACCOUNT_NUMBERS = [
   3837,
   3804,
   3802,
-  3808,
 ];
 
 export const STANDARD_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [

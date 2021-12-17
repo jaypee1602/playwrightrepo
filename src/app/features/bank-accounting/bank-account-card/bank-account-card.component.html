@@ -8,8 +8,10 @@
     </div>
     <mat-radio-button
       #radio
+      [disableRipple]="true"
       color="primary"
-      (click)="onSelectPayment(bankAccount, radio)"></mat-radio-button>
+      (click)="onSelectPayment(bankAccount, radio)">
+    </mat-radio-button>
   </div>
   <div class="bank_accounts-card-body">
     <p>{{bankAccount?.aliasName || bankAccount?.name}}</p>

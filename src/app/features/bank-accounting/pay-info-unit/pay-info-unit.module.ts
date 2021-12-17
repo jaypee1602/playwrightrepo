@@ -7,9 +7,10 @@ import { TealUIModule } from '@teal-ui';
 import { PayInfoUnitComponent } from './pay-info-unit.component';
 import { BankAccountComponent } from '../bank-account-card/bank-account-card.component';
 import { PaymentItemComponent } from '../payment-item/payment-item.component';
+import { PayInfoUnitGridComponent } from './pay-info-unit-grid/pay-info-unit-grid.component';
 
 @NgModule({
-  declarations: [PayInfoUnitComponent, BankAccountComponent, PaymentItemComponent],
+  declarations: [PayInfoUnitComponent, BankAccountComponent, PaymentItemComponent, PayInfoUnitGridComponent],
   imports: [SharedModule, InfoUnitGridModule, PaymentsModule, RefObjectSelectModule, TealUIModule],
   exports: [PayInfoUnitComponent],
 })

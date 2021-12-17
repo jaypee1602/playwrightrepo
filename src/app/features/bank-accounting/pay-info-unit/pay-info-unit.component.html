@@ -1,7 +1,6 @@
 <teal-side-sheet [isOpen]="true" [sideSheetWidth]="25" sideMode="side">
 <ng-container class="teal-content">
-<div>
-  <div class="column-head">
+  <div class="column-head column-head-md">
     <h4 translate>views.payInfoUnit.numbers</h4>
   </div>
   <div class="column-body">
@@ -13,63 +12,16 @@
         </do-ref-object-select-container>
       </div>
     </div>
-  </div>
-</div>
+    <h5 translate>basicEntities.confirmingPapers</h5>
 
-<div class="bottom" *ngIf="selectedRefObject">
-    <div class="col-lg-12 loader-holder" *ngIf="(isLoadingInfoUnits$ | async) || (isLoadingPayments$ | async)">
-      <mat-spinner [diameter]="40" class="centered-spinner"></mat-spinner>
-    </div>
-
-    <ng-container *ngIf="!(isLoadingInfoUnits$ | async) && !(isLoadingPayments$ | async)">
-        <h5 translate>basicEntities.confirmingPapers</h5>
-        <div class="column-body has-table" *ngIf="!(isLoadingInfoUnits$ | async)">
-          <do-infounit-grid
-            class="table-component"
-            *ngIf="(informationUnits$ | async).length"
-            [informationUnits]="informationUnits$ | async"
-            [filter]="filterValue"
-            [clearSelection]="clearSelection"
-            [amountName]="'totalAmount'"
-            [isSelection]="true"
-            [isExpanded]="true"
-            [noTableFilter]="true"
-            (selectInfoUnits)="onSelectInfoUnits($event)">
-          </do-infounit-grid>
-          <div *ngIf="!(informationUnits$ | async).length">
-            <span translate>views.payInfoUnit.noInfoUnitsWithRequiredStatus</span>
-          </div>
-        </div>
-        <h5 translate>views.payInfoUnit.bankAccountsList</h5>
-        <div class="column-body has-table" *ngIf="!(isLoadingPayments$ | async)">
-          <do-payment-grid
-            class="table-component"
-            *ngIf="paymentAccounts.length"
-            [payments]="paymentAccounts"
-            [filter]="filterValue"
-            [clearSelection]="clearSelection"
-            [isSelection]="true"
-            [noTableFilter]="true"
-            (selectPayment)="onSelectPayment($event)">
-          </do-payment-grid>
-          <div translate *ngIf="!paymentAccounts.length">
-            views.payInfoUnit.noPaymentAccounts
-          </div>
-        </div>
+    <ng-container *ngFor="let group of paymentInstanceArr">
+      <do-pay-info-unit-grid
+        class="instances-item"
+        [groupData]="group"
+        (displaySummary)="onDisplaySummary($event)"
+        (selectPaymentInstances)="onSelectPaymentInstances($event)">
+      </do-pay-info-unit-grid>
     </ng-container>
-  </div>
-  <div class="bottom-button text-center"
-    *ngIf="!(isLoadingInfoUnits$ | async) && !(isLoadingPayments$ | async)">
-    <teal-button
-      *ngIf="paymentAccounts.length"
-      type="button"
-      size="medium"
-      buttonClass="primary"
-      [text]="'views.payInfoUnit.numbers' | translate "
-      [disabled]="!(selectedPayment?.balance && totalAmount &&
-        (selectedPayment?.customOverdraftLimit + selectedPayment?.balance >= totalAmount))"
-      (buttonClickHandler)="pay()">
-    </teal-button>
   </div>
 </ng-container>
 <ng-container class="teal-side-content">
@@ -94,7 +46,7 @@
         buttonClass="primary"
         text="Bank importieren"
         [disabled]="isLoadingBankData"
-        (buttonClickHandler)="importBankDioalog()">
+        (buttonClickHandler)="openImportBankDialog()">
       </teal-button>
     </div>
     <div class="bank_accounts-cards" *ngIf="bankAccountsByRefObject?.length">
@@ -104,29 +56,29 @@
         (selectPayment)="onSelectPayment($event)">
       </do-bank-account-card>
     </div>
-    <div class="bank-import-with-bank-crad">
+    <div class="bank-import-with-bank-card">
       <teal-button
-          *ngIf="bankAccountsByRefObject?.length"
-          type="button"
-          size="medium"
-          buttonClass="ghost"
-          iconBefore="add"
-          text="Bankkonto hinzufügen"
-          [disabled]="isLoadingBankData"
-          (buttonClickHandler)="importBankDioalog()">
+        *ngIf="bankAccountsByRefObject?.length"
+        type="button"
+        size="medium"
+        buttonClass="ghost"
+        iconBefore="add"
+        text="Bankkonto hinzufügen"
+        [disabled]="isLoadingBankData"
+        (buttonClickHandler)="openImportBankDialog()">
       </teal-button>
-      <div class="payments-list" *ngIf="paymentsItems?.length">
+      <div class="payments-list" *ngIf="selectedPaymentInstances?.length">
          <do-payment-item
-          *ngFor="let paymentItem of paymentsItems"
+          *ngFor="let paymentItem of selectedPaymentInstances"
           [paymentItem]="paymentItem">
         </do-payment-item>
       </div>
   </div>
   </div>
     <div class="total">
-      <div class="total-title" *ngIf="paymentsTotal">
+      <div class="total-title" *ngIf="totalAmount">
         <p>Gesamt:</p>
-        <p>{{ paymentsTotal | localizedCurrency: paymentsItems[0]?.currency}}</p>
+        <p>{{ totalAmount | localizedCurrency: selectedPaymentInstances[0]?.currency}}</p>
       </div>
       <teal-button
         *ngIf="paymentAccounts.length"
@@ -139,6 +91,5 @@
         (buttonClickHandler)="pay()">
       </teal-button>
     </div>
-
 </ng-container>
 </teal-side-sheet>
