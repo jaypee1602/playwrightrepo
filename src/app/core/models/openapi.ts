@@ -224,14 +224,14 @@ export interface components {
     Workspace: {
       name: string;
     };
-    /** A response containing a workspace */
-    WorkspaceResponse: {
-      workspace?: components["schemas"]["Workspace"];
-    };
     /** A response containing a message and possibly a list of errors */
     MessageResponse: {
       message?: string;
       errors?: string[];
+    };
+    /** A response containing a workspace */
+    WorkspaceResponse: {
+      workspace?: components["schemas"]["Workspace"];
     };
     PaymentAccountRightsDTO: {
       paymentAccountId?: number;
@@ -307,6 +307,7 @@ export interface components {
       uuid?: string;
       created?: string;
       updated?: string;
+      accountingBeginsAtDate?: string;
       workspaceId?: number;
       datevMandatorNumber?: string;
       description?: string;
@@ -427,8 +428,8 @@ export interface components {
           | "OCTOBER"
           | "NOVEMBER"
           | "DECEMBER";
-        monthValue?: number;
         leapYear?: boolean;
+        monthValue?: number;
       };
       bookingNote1?: string;
       bookingNote2?: string;
@@ -490,8 +491,8 @@ export interface components {
           | "OCTOBER"
           | "NOVEMBER"
           | "DECEMBER";
-        monthValue?: number;
         leapYear?: boolean;
+        monthValue?: number;
       };
       dueDate?: string;
       bookingIds?: number[];
@@ -583,8 +584,8 @@ export interface components {
           | "OCTOBER"
           | "NOVEMBER"
           | "DECEMBER";
-        monthValue?: number;
         leapYear?: boolean;
+        monthValue?: number;
       };
       cashBookTransactions?: components["schemas"]["CashBookTransactionDTO"][];
       bookingNote1?: string;
@@ -852,10 +853,6 @@ export interface components {
     BankImportRequestDTO: {
       bankId: number;
     };
-    FinApiNeedsWebFormResponse: {
-      webFormUri?: string;
-      callbackUuid?: string;
-    };
     /** Data returned by finApi for a bank connection */
     FinApiBankConnectionDTO: {
       id?: number;
@@ -888,6 +885,10 @@ export interface components {
       isTestBank?: boolean;
       popularity?: number;
       testBank?: boolean;
+    };
+    FinApiNeedsWebFormResponse: {
+      webFormUri?: string;
+      callbackUuid?: string;
     };
     UsersResponse: {
       users?: components["schemas"]["UserDTO"][];
@@ -924,9 +925,9 @@ export interface components {
       unpaged?: boolean;
     };
     Sort: {
+      empty?: boolean;
       unsorted?: boolean;
       sorted?: boolean;
-      empty?: boolean;
     };
     BankDTO: {
       id?: number;
@@ -976,9 +977,9 @@ export interface components {
       status?: 100 | 200 | 300;
       matching?: components["schemas"]["Matching"];
       transactionAssign?: components["schemas"]["TransactionAssign"];
-      new?: boolean;
-      potentialDuplicate?: boolean;
       adjustingEntry?: boolean;
+      potentialDuplicate?: boolean;
+      new?: boolean;
     };
     /** single bank transaction */
     FinApiBankTransactionResponse: {
@@ -2938,7 +2939,7 @@ export interface operations {
   searchForBank: {
     parameters: {
       query: {
-        searchText?: string;
+        searchText: string;
       };
     };
     responses: {

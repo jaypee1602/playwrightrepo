@@ -134,7 +134,7 @@ export class RefObjectsComponent implements OnInit {
       clientNumber: item.clientNumber,
       inputTaxDeductionQuotas: item.inputTaxDeductionQuotas,
       bookingIds: item.bookingIds,
-      startAccountingFrom: item.startAccountingFrom,
+      accountingBeginsAtDate: item.accountingBeginsAtDate,
     }));
     const currNew = curr.map((item) => ({
       firstName: item.firstName,
@@ -146,7 +146,7 @@ export class RefObjectsComponent implements OnInit {
       clientNumber: item.clientNumber,
       inputTaxDeductionQuotas: item.inputTaxDeductionQuotas,
       bookingIds: item.bookingIds,
-      startAccountingFrom: item.startAccountingFrom,
+      accountingBeginsAtDate: item.accountingBeginsAtDate,
     }));
     return isEqual(newPrev, currNew);
   }
@@ -177,7 +177,7 @@ export class RefObjectsComponent implements OnInit {
       childrenIds: [[]],
       bookingIds: [[]],
       inputTaxDeductionQuotas: [{}],
-      startAccountingFrom: [null],
+      accountingBeginsAtDate: [null],
     });
   }
 
@@ -218,7 +218,7 @@ export class RefObjectsComponent implements OnInit {
         consultantNumber: item.consultantNumber,
         clientNumber: item.clientNumber,
         inputTaxDeductionQuotas: item.inputTaxDeductionQuotas,
-        startAccountingFrom: item.startAccountingFrom,
+        startAccountingFrom: item.accountingBeginsAtDate,
       });
       this.getRefObjectFormGroup(index).controls.nodeType.disable();
     });

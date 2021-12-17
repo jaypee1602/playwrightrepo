@@ -129,7 +129,7 @@ export class TransactionsComponent implements OnInit {
   }
 
   onSelectRefObject(refObject: RefObject): void {
-    this.startDate = refObject && !this.isViewMode ? refObject.startAccountingFrom : null;
+    this.startDate = refObject && !this.isViewMode ? refObject.accountingBeginsAtDate : null;
     if (refObject) {
       this.loadTransactions(refObject?.bankAccountIds);
       if (this.paymentId) {

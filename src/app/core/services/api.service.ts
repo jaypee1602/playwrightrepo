@@ -529,7 +529,7 @@ export class ApiService {
       httpParams = httpParams.append('size', size.toString());
     }
     if (startDate) {
-      httpParams = httpParams.append('startDate', startDate);
+      httpParams = httpParams.append('created', startDate);
     }
     if (bankAccountIds) {
       httpParams = httpParams.append('bankAccountIds', bankAccountIds.toString());

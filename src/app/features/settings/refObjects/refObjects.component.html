@@ -56,15 +56,15 @@
               <div class="row">
                 <div class="col-sm-12">
                   <mat-form-field class="full-width-field">
-                    <mat-label translate>views.refObject.startAccountingFrom</mat-label>
+                    <mat-label translate>views.refObject.accountingBeginsAtDate</mat-label>
                     <input
                       matInput
                       doMaskDate
-                      [matDatepicker]="startAccountingFrom"
+                      [matDatepicker]="accountingBeginsAtDate"
                       placeholder="tt.mm.yyyy"
-                      formControlName="startAccountingFrom">
-                    <mat-datepicker-toggle matSuffix [for]="startAccountingFrom"></mat-datepicker-toggle>
-                    <mat-datepicker #startAccountingFrom></mat-datepicker>
+                      formControlName="accountingBeginsAtDate">
+                    <mat-datepicker-toggle matSuffix [for]="accountingBeginsAtDate"></mat-datepicker-toggle>
+                    <mat-datepicker #accountingBeginsAtDate></mat-datepicker>
                   </mat-form-field>
                 </div>
               </div>

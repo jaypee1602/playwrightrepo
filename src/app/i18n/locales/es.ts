@@ -220,7 +220,7 @@ export const es = {
       refSystem: 'Organigrama',
       consultantNumber: 'Consultant Number',
       clientNumber: 'Client Number',
-      startAccountingFrom: 'Start Accounting from',
+      accountingBeginsAtDate: 'Start Accounting from',
     },
     manualBooking: {
       pageTitle: 'Manuelle Buchung',
