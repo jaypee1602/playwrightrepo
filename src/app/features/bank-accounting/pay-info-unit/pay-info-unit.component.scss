@@ -2,6 +2,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  margin-right: -20px;
 }
 
 .bottom {
@@ -20,3 +21,129 @@ h5 {
     margin-top: 54px;
   }
 }
+
+teal-side-sheet::ng-deep {
+  mat-drawer-content {
+    padding-right: 17.26px;
+  }
+  mat-drawer-container {
+    height: calc(100vh - 0.5rem - 60px);
+  }
+
+  .mat-drawer-inner-container {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}
+
+.teal-side-title {
+  height: 95px;
+}
+
+.teal-side-body {
+  height: calc(100% - (95px + 80px));
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+}
+
+.bank-accounts-list {
+    &-title {
+      color: #022624;
+      margin-bottom: 8px;
+    }
+
+    &-sup-title {
+      color: #657373;
+      margin-bottom: 37px;
+      font-size: 14px;
+    }
+}
+
+.bank_accounts-cards {
+  overflow: scroll;
+  min-height: 170px;
+}
+
+do-bank-account-card {
+
+  &:nth-child(3n + 1)::ng-deep {
+    .bank_accounts-card {
+      background-color: #CFEBE3;
+    }
+  }
+
+  &:nth-child(3n + 2)::ng-deep {
+    .bank_accounts-card {
+      background-color: #CFEBEA;
+    }
+  }
+
+  &:nth-child(3n + 3)::ng-deep {
+    .bank_accounts-card {
+      background-color: #CFE5EB;
+    }
+  }
+}
+
+.payments-list {
+  border-top: 1px solid #7F8C8C;
+  margin-top: 16px;
+  overflow: scroll;
+  max-height: 293px;
+}
+
+do-payment-item:nth-child(1)::ng-deep {
+  .payment {
+    margin-top: 8px;
+  }
+}
+
+.total {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #7F8C8C;
+  height: 80px;
+  padding-top: 8px;
+
+  &-title {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  teal-button {
+    align-self: flex-end;
+    padding: 0;
+  }
+}
+
+.bank-import {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  p {
+    font-size: 14px;
+    margin-bottom: 24px;
+    color: #04403D;
+    width: 80%;
+  }
+
+  mat-icon {
+    color: #04403D;
+    margin-bottom: 13.33px;
+    margin-top: 59px;
+  }
+}
+
+.bank-import-with-bank-crad {
+  teal-button::ng-deep {
+    .btn.medium {
+      padding: 0;
+    }
+  }
+}
+

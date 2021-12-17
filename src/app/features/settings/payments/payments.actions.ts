@@ -16,11 +16,14 @@ export const SearchBanksFail = createAction(
 
 export const ClearSearch = createAction('[Import Banks] Clear Search');
 
-export const ImportBank = createAction('[Banks API] Import Bank', props<{ bankId: number }>());
+export const ImportBank = createAction(
+  '[Banks API] Import Bank',
+  props<{ bankId: number; refObjectId?: number }>(),
+);
 
 export const ImportBankSuccess = createAction(
   '[Banks API] Import Bank Success',
-  props<{ bankConnection: BankConnection }>(),
+  props<{ bankConnection: BankConnection; refObjectId?: number }>(),
 );
 
 export const ImportBankFail = createAction(

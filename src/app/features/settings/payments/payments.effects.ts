@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { of } from 'rxjs';
+import { EMPTY, of } from 'rxjs';
 import { map, switchMap, catchError, takeUntil, mergeMap, concatMapTo, tap } from 'rxjs/operators';
 import { ApiService, StoreService, UtilsService } from '@app/core/services';
 import { EntityActions } from '@app/core/entities';
+import { PaymentsActions } from '@app/core/entities/payments/payments.actions';
 import * as actions from './payments.actions';
 
 @Injectable()
@@ -30,9 +31,9 @@ export class PaymentsEffects {
   importBank$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.ImportBank),
-      mergeMap(({ bankId }) =>
+      mergeMap(({ bankId, refObjectId }) =>
         this.apiService.importBank(bankId).pipe(
-          map((bankConnection) => actions.ImportBankSuccess({ bankConnection })),
+          map((bankConnection) => actions.ImportBankSuccess({ bankConnection, refObjectId })),
           catchError((error) => {
             if (error && error.status === 418) {
               this.utilsService.handleTeapotError(error.error);
@@ -41,6 +42,29 @@ export class PaymentsEffects {
           }),
         ),
       ),
+    ),
+  );
+
+  assignBankToRefObject$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.ImportBankSuccess),
+      mergeMap(({ bankConnection, refObjectId }) => {
+        if (refObjectId) {
+          return of(
+            PaymentsActions.BatchPaymentsUpdate({
+              payments: [
+                {
+                  aliasName: null,
+                  refObjectId,
+                  customOverdraftLimit: null,
+                  id: bankConnection?.id,
+                },
+              ],
+            }),
+          );
+        }
+        return EMPTY;
+      }),
     ),
   );
 

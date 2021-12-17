@@ -1,0 +1,13 @@
+<div class="payment">
+  <div class="payment-title">
+    <p>
+      <mat-icon *ngIf="paymentItem?.scheduledPaymentId">sync</mat-icon>
+      {{paymentItem?.partnerName}}
+    </p>
+    <p>{{paymentItem?.amount | localizedCurrency: paymentItem?.currency}}</p>
+  </div>
+  <div class="payment-footer">
+    <p>{{paymentItem?.dueDate | date: 'd.M.yyy'}}</p>
+    <p>{{paymentItem?.purpose}}</p>
+  </div>
+</div>

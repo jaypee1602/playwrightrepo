@@ -1,7 +1,7 @@
 <mat-drawer-container hasBackdrop="false">
   <mat-drawer
     [opened]="isOpen"
-    mode="over"
+    [mode]="sideMode"
     position="end"
     [style.width.%]="sideSheetWidth">
     <ng-content select=".teal-side-content"></ng-content>

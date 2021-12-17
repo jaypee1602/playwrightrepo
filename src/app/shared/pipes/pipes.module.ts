@@ -17,6 +17,7 @@ import { ImportMappingNamePipe } from './import-mapping-name.pipe';
 import { JournalEntryTagPipe } from './journal-entry-tag.pipe';
 import { LocalizedDatePipe } from './localized-date.pipe';
 import { UserInitialsPipe } from './user-initials.pipe';
+import { CardIbanPipe } from './card-iban.pipe';
 
 @NgModule({
   declarations: [
@@ -38,6 +39,7 @@ import { UserInitialsPipe } from './user-initials.pipe';
     JournalEntryTagPipe,
     TaxAccountLabelPipe,
     UserInitialsPipe,
+    CardIbanPipe,
   ],
   exports: [
     LocalizedCurrencyPipe,
@@ -58,6 +60,7 @@ import { UserInitialsPipe } from './user-initials.pipe';
     JournalEntryTagPipe,
     TaxAccountLabelPipe,
     UserInitialsPipe,
+    CardIbanPipe,
   ],
 })
 export class PipesModule {}
