@@ -1,4 +1,7 @@
 :host {
+  padding: 0 12px;
+  display: block;
+
   ::ng-deep .mat-radio-ripple {
     display: none;
   }

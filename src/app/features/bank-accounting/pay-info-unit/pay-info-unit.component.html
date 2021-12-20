@@ -69,11 +69,12 @@
       </teal-button>
       <div class="payments-list" *ngIf="selectedPaymentInstances?.length">
          <do-payment-item
-          *ngFor="let paymentItem of selectedPaymentInstances"
-          [paymentItem]="paymentItem">
+           class="d-block"
+           *ngFor="let paymentItem of selectedPaymentInstances"
+           [paymentItem]="paymentItem">
         </do-payment-item>
       </div>
-  </div>
+    </div>
   </div>
     <div class="total">
       <div class="total-title" *ngIf="totalAmount">

@@ -5,12 +5,6 @@
   margin-right: -20px;
 }
 
-.bottom {
-  flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
 h5 {
   margin: 23px 0 28px;
 }
@@ -37,34 +31,28 @@ teal-side-sheet::ng-deep {
 
   .mat-drawer-inner-container {
     display: flex;
-    justify-content: space-between;
     flex-direction: column;
-    overflow: hidden;
   }
 }
 
-.teal-side-title {
-  height: 95px;
-}
-
 .teal-side-body {
-  height: calc(100% - (95px + 80px));
   display: flex;
   justify-content: space-between;
   flex-direction: column;
+  flex: 1;
+  overflow: hidden;
 }
 
 .bank-accounts-list {
-    &-title {
-      color: #022624;
-      margin-bottom: 8px;
-    }
+  &-title {
+    color: #022624;
+    margin: 4px 0 11px;
+  }
 
-    &-sup-title {
-      color: #657373;
-      margin-bottom: 37px;
-      font-size: 14px;
-    }
+  &-sup-title {
+    color: #657373;
+    font-size: 14px;
+  }
 }
 
 .bank_accounts-cards {
@@ -96,21 +84,15 @@ do-bank-account-card {
 .payments-list {
   border-top: 1px solid #7F8C8C;
   margin-top: 16px;
-  overflow: auto;
-  max-height: 293px;
-}
-
-do-payment-item:nth-child(1)::ng-deep {
-  .payment {
-    margin-top: 8px;
-  }
+  overflow-y: auto;
+  padding-top: 8px;
+  flex: 1;
 }
 
 .total {
   display: flex;
   flex-direction: column;
   border-top: 1px solid #7F8C8C;
-  height: 80px;
   padding-top: 8px;
   background-color: white;
 
@@ -146,9 +128,15 @@ do-payment-item:nth-child(1)::ng-deep {
 }
 
 .bank-import-with-bank-card {
+  flex-direction: column;
+  display: flex;
+  overflow: hidden;
   teal-button::ng-deep {
-    .btn.medium {
-      padding: 0;
+    .btn {
+      box-shadow: none;
+      &.medium {
+        padding: 0;
+      }
     }
   }
 }
