@@ -16,7 +16,7 @@ export default {
 
 export const Default = () => ({
   component: SideSheetComponent,
-  template: `<teal-side-sheet [isOpen]="true" [sideSheetWidth]="50">
+  template: `<teal-side-sheet [isOpen]="true" [sideSheetWidth]="50" sideMode="over">
               <div class="teal-content">
                   <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
                       tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
