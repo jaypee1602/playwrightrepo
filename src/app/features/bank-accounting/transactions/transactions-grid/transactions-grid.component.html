@@ -30,7 +30,8 @@
       <span translate>views.transactions.bankAccountName</span>
     </th>
     <td mat-cell *matCellDef="let transaction">
-      {{ { id: transaction?.accountId, type: bankAccoutType } | paymentAccountName | async}} </td>
+      {{{ id: transaction?.accountId, type: bankAccoutType } | paymentAccountName | async}}
+    </td>
   </ng-container>
 
   <!-- Purpose Column -->
@@ -55,7 +56,7 @@
       <span translate>journalEntry.amount</span>
     </th>
     <td mat-cell *matCellDef="let transaction">
-      {{transaction?.amount | localizedCurrency: transaction?.account?.currency}}
+      {{transaction?.amount | localizedCurrency: (transaction?.accountId | bankAccountCurrency | async)}}
     </td>
   </ng-container>
 
