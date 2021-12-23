@@ -32,6 +32,20 @@ export class MatchingsEffects {
     ),
   );
 
+  updateMatching$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.UpdateMatching),
+      switchMap(({ matchingId, informationUnitIds, transactionIds, differenceAction }) =>
+        this.apiService
+          .updateMatching(matchingId, { informationUnitIds, transactionIds, differenceAction })
+          .pipe(
+            map((matching) => actions.CreateMatchingSuccess({ matching })),
+            catchError((error) => of(actions.CreateMatchingFail({ error }))),
+          ),
+      ),
+    ),
+  );
+
   deleteMatching$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.DeleteMatching),
