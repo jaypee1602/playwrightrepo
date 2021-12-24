@@ -15,11 +15,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
-## [2.1.0] - 2021-12-13
+## [2.1.0] - 2021-12-21
 
 ### Added
 - implemented possibility to limit transactions
 - the admin role has all info unit permissions
+
+### Fixed
+- document preview section is too small
 
 ## [2.0.2] - 2021-12-09
 
