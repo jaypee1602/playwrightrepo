@@ -21,7 +21,7 @@ import {
 import { MatDialog } from '@angular/material/dialog';
 import { MatchingDialogComponent } from '@app/features/bank-accounting/matching/matching-dialog/matching-dialog.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { FilterNames } from '@app/constants';
+import { FilterNames, MatchingDifferenceAction } from '@app/constants';
 
 @UntilDestroy()
 @Component({
@@ -93,8 +93,16 @@ export class MatchingComponent implements OnInit {
       informationUnitIds: this.infoUnitIds,
       transactionIds: this.transactionIds,
     };
-
-    if (this.infoUnitsAmount !== this.transactionsAmount) {
+    const matchedInfoUnits = this.infoUnits?.filter((infoUnit) =>
+      infoUnit?.matching?.informationUnitIds?.some(
+        (id) =>
+          this.infoUnitIds.includes(id) &&
+          infoUnit?.matching.differenceAction === MatchingDifferenceAction.PARTIAL_PAYMENT,
+      ),
+    );
+    if (matchedInfoUnits?.length) {
+      this.updateMatching(matchingObj, matchedInfoUnits);
+    } else if (this.infoUnitsAmount !== this.transactionsAmount) {
       const dialogRef = this.dialogService.open(MatchingDialogComponent, {
         width: '450px',
         panelClass: 'dialog-centered',
@@ -113,6 +121,20 @@ export class MatchingComponent implements OnInit {
       this.store.dispatch(EntityActions.MatchingsActions.CreateMatching(matchingObj));
       this.clearValues();
     }
+  }
+
+  updateMatching(
+    matchingObj: { informationUnitIds: number[]; transactionIds: number[] },
+    matchedInfoUnits: InformationUnit[],
+  ): void {
+    this.store.dispatch(
+      EntityActions.MatchingsActions.UpdateMatching({
+        ...matchingObj,
+        differenceAction: MatchingDifferenceAction.PARTIAL_PAYMENT,
+        matchingId: matchedInfoUnits[0].matching?.id,
+      }),
+    );
+    this.clearValues();
   }
 
   clearValues(): void {
