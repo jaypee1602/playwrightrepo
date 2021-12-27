@@ -19,7 +19,6 @@ import { GuvComponent } from './guv/guv.component';
 import { TransactionsWidgetComponent } from './transactions-widget/transactions-widget.component';
 import { TransactionsListComponent } from './transactions-widget/transactions-list/transactions-list.component';
 import { BankBalanceComponent } from './bank-balance/bank-balance.component';
-import { LiquidityComponent } from './liquidity/liquidity.component';
 import { WidgetsSelectorComponent } from './widgets-selector/widgets-selector.component';
 import { TaskManagerComponent } from './task-manager/task-manager.component';
 import { PaymentAccountsSumComponent } from './payment-accounts-sum/payment-accounts-sum.component';
@@ -34,7 +33,6 @@ import { PartnersWidgetComponent } from './partners-widget/partners-widget.compo
     TransactionsWidgetComponent,
     TransactionsListComponent,
     BankBalanceComponent,
-    LiquidityComponent,
     TaskManagerComponent,
     WidgetsSelectorComponent,
     PaymentAccountsSumComponent,

@@ -172,7 +172,6 @@ export const es = {
       addWidgets: 'Add widgets',
       bankBalance: 'Bank-Salden',
       guv: 'Cuenta de pérdidas y ganancias',
-      liquidity: 'Flujo',
       openPositions: 'Los elementos abiertos',
       demands: 'Cuentas por cobrar',
       liabilities: 'Responsabilidades',
