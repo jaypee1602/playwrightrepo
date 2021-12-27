@@ -22,6 +22,16 @@ export const CreateMatchingFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
+export const UpdateMatching = createAction(
+  '[Matching API] Update Matching',
+  props<{
+    matchingId: number;
+    informationUnitIds: number[];
+    transactionIds: number[];
+    differenceAction?: MatchingDifferenceAction;
+  }>(),
+);
+
 export const LoadMatchings = createAction('[Matching API] Load Matchings');
 
 export const LoadMatchingsSuccess = createAction(
@@ -66,6 +76,7 @@ export const MatchingsActions = {
   LoadMatchingsSuccess,
   LoadMatchingsFail,
   CreateMatching,
+  UpdateMatching,
   CreateMatchingSuccess,
   CreateMatchingFail,
   DeleteMatching,

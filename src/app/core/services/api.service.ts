@@ -572,6 +572,12 @@ export class ApiService {
       .pipe(map((data: { matching: Matching }) => data.matching));
   }
 
+  updateMatching(matchingId: number, matchObj: Matching): Observable<Matching> {
+    return this.http
+      .put(`${environment.api().matchingApi}/${matchingId}`, matchObj)
+      .pipe(map((data: { matching: Matching }) => data.matching));
+  }
+
   getMatching(): Observable<Matching[]> {
     return this.http
       .get(environment.api().matchingApi)
@@ -661,7 +667,7 @@ export class ApiService {
     }
     return this.http
       .get(environment.api().paymentsApi, { params })
-      .pipe(map((data: { finApiPaymentList: Payment[] }) => data.finApiPaymentList));
+      .pipe(map((data: { payments: Payment[] }) => data.payments));
   }
 
   getImportMappingsByRefObjectId(refObjectId: number): Observable<ImportMapping[]> {

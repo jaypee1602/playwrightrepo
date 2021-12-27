@@ -1,14 +1,14 @@
-import { Payment } from '@app/core/models';
+import { Payment, RefObject } from '@app/core/models';
 import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
+import { FormBuilder, FormGroup } from '@angular/forms';
 import { getIsLoadingPayments, getPaymentsList } from '../bank-accounting.selectors';
 import * as actions from '../bank-accounting.actions';
 
 declare interface FilterValues {
-  paymentId?: number;
-  refObjectId?: number;
+  paymentIds?: number[] | null;
 }
 
 @Component({
@@ -17,23 +17,26 @@ declare interface FilterValues {
   styleUrls: ['./bank-account-payments.component.scss'],
 })
 export class BankAccountPaymentsComponent implements OnInit {
+  paymentsList$: Observable<Payment[]>;
+
   isPaymentsLoading$: Observable<boolean>;
 
-  paymentsList$: Observable<Payment[]>;
+  formGroup: FormGroup;
 
   filterPaymentsValues: FilterValues;
 
   paymentId: number;
 
-  refObjectId: number;
+  refObject: RefObject;
 
-  selectedPayment = null;
-
-  selectedRefObjectId = null;
-
-  constructor(private store: Store<State>) {
+  constructor(private store: Store<State>, private fb: FormBuilder) {
     this.paymentsList$ = store.select(getPaymentsList);
     this.isPaymentsLoading$ = store.select(getIsLoadingPayments);
+
+    this.formGroup = this.fb.group({
+      refObjectId: [null],
+      paymentAccount: [null],
+    });
   }
 
   ngOnInit(): void {
@@ -42,27 +45,25 @@ export class BankAccountPaymentsComponent implements OnInit {
 
   onSelectPaymentAccount(paymentId: number): void {
     if (paymentId) {
-      this.paymentId = paymentId;
-      this.filterPaymentsValues = { ...{ paymentId, refObjectId: null } };
-      if (this.refObjectId) {
-        this.selectedRefObjectId = this.selectedRefObjectId === null ? '' : null;
+      if (this.refObject) {
+        this.formGroup.controls.refObjectId.patchValue(null);
       }
+      this.filterPaymentsValues = { ...{ paymentIds: [paymentId] } };
     } else {
-      const refObjectId = (this.filterPaymentsValues && this.filterPaymentsValues.refObjectId) || null;
-      this.filterPaymentsValues = { ...{ paymentId: null, refObjectId } };
+      this.filterPaymentsValues = { ...{ paymentIds: null } };
     }
+    this.paymentId = paymentId;
   }
 
-  onSelectRefObject(refObjectId: number): void {
-    if (refObjectId) {
-      this.refObjectId = refObjectId;
-      this.filterPaymentsValues = { ...{ refObjectId, paymentId: null } };
+  onSelectRefObject(refObject: RefObject): void {
+    if (refObject) {
       if (this.paymentId) {
-        this.selectedPayment = this.selectedPayment === null ? '' : null;
+        this.formGroup.controls.paymentAccount.patchValue(null);
       }
+      this.filterPaymentsValues = { ...{ paymentIds: refObject?.bankAccountIds } };
     } else {
-      const paymentId = (this.filterPaymentsValues && this.filterPaymentsValues.paymentId) || null;
-      this.filterPaymentsValues = { ...{ refObjectId: null, paymentId } };
+      this.filterPaymentsValues = { ...{ paymentIds: null } };
     }
+    this.refObject = refObject;
   }
 }
