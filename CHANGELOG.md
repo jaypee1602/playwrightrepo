@@ -19,11 +19,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Added
 - the admin role has all info unit permissions
-side sheet
+- side sheet
 
 ### Fixed
 - document preview section is too small
-payment list page is broken
+- payment list page is broken
 
 ### Changed
 - partial matching is not updated via put but recreated
