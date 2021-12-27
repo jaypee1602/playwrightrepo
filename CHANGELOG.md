@@ -15,6 +15,19 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
+## [2.1.0] - 2021-12-27
+
+### Added
+- the admin role has all info unit permissions
+- side sheet
+
+### Fixed
+- document preview section is too small
+- payment list page is broken
+
+### Changed
+- partial matching is not updated via put but recreated
+
 ## [2.0.2] - 2021-12-09
 
 ### Fixed

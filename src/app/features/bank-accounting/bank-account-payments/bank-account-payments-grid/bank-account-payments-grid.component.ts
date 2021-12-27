@@ -4,8 +4,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { Payment } from '@app/core/models';
 
 interface FilterValues {
-  paymentId?: number;
-  refObjectId?: number;
+  paymentIds?: number[] | null;
 }
 
 @Component({
@@ -36,8 +35,7 @@ export class BankAccountPaymentsGridComponent {
     if (!this.dataSource) {
       return;
     }
-    this.dataSource.filter =
-      filterValue && (filterValue.paymentId || filterValue.refObjectId) ? filterValue : '';
+    this.dataSource.filter = filterValue && filterValue.paymentIds ? filterValue : '';
   }
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
@@ -45,8 +43,7 @@ export class BankAccountPaymentsGridComponent {
   initTable(data: Payment[]): void {
     this.dataSource = new MatTableDataSource(data);
     this.dataSource.filterPredicate = (payment, filter) =>
-      (payment.finApiBankAccount.id && payment.finApiBankAccount.id === filter.paymentId) ||
-      (payment.finApiBankAccount.refObjectId && payment.finApiBankAccount.refObjectId === filter.refObjectId);
+      filter.paymentIds.includes(payment.finApiBankAccountId);
     this.dataSource.sort = this.sort;
   }
 }
