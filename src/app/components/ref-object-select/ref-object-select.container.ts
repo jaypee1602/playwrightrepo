@@ -122,6 +122,10 @@ export class RefObjectSelectContainer implements OnInit {
         this.onSelectRefObject(refObject);
       }
     }
+    if (!refObject) {
+      this.setRefObjectId(null);
+      this.onSelectRefObject(null);
+    }
   }
 
   private setRefObjectId(refObjectId: number) {

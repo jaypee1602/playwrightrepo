@@ -18,6 +18,7 @@ import { JournalEntryTagPipe } from './journal-entry-tag.pipe';
 import { LocalizedDatePipe } from './localized-date.pipe';
 import { UserInitialsPipe } from './user-initials.pipe';
 import { CardIbanPipe } from './card-iban.pipe';
+import { BankAccountCurrencyPipe } from './bank-account-currency.pipe';
 
 @NgModule({
   declarations: [
@@ -40,6 +41,7 @@ import { CardIbanPipe } from './card-iban.pipe';
     TaxAccountLabelPipe,
     UserInitialsPipe,
     CardIbanPipe,
+    BankAccountCurrencyPipe,
   ],
   exports: [
     LocalizedCurrencyPipe,
@@ -61,6 +63,7 @@ import { CardIbanPipe } from './card-iban.pipe';
     TaxAccountLabelPipe,
     UserInitialsPipe,
     CardIbanPipe,
+    BankAccountCurrencyPipe,
   ],
 })
 export class PipesModule {}
