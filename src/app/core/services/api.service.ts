@@ -663,7 +663,7 @@ export class ApiService {
     }
     return this.http
       .get(environment.api().paymentsApi, { params })
-      .pipe(map((data: { finApiPaymentList: Payment[] }) => data.finApiPaymentList));
+      .pipe(map((data: { payments: Payment[] }) => data.payments));
   }
 
   getImportMappingsByRefObjectId(refObjectId: number): Observable<ImportMapping[]> {
