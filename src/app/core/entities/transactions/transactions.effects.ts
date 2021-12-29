@@ -10,8 +10,8 @@ export class TransactionsEffects {
   loadTransactions$ = createEffect(() =>
     this.actions$.pipe(
       ofType(TransactionsActions.TransactionsLoad),
-      switchMap(({ bankAccountIds, page, size }) =>
-        this.apiService.getTransactions(bankAccountIds, page, size).pipe(
+      switchMap(({ bankAccountIds, page, size, startDate }) =>
+        this.apiService.getTransactions(bankAccountIds, page, size, startDate).pipe(
           map(({ transactions, pageable }) =>
             TransactionsActions.TransactionsLoadSuccess({
               transactions,

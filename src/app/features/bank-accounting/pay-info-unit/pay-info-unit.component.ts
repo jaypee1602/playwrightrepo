@@ -3,28 +3,23 @@ import { Observable, Subject } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NotificationService, PartnerService, StoreService } from '@app/core/services';
 import {
-  getInfoUnitsByStatusRange,
-  getPaymentsAll,
-  getPaymentsIsLoading,
-  EntityActions,
-  getInfoUnitsIsLoading,
-} from '@app/core/entities';
-import { InformationUnit, CreatePaymentData, RefObject, InfoUnitStatus, BankAccount } from '@app/core/models';
+  NotificationService,
+  InfoUnitSummaryService,
+  PartnerService,
+  StoreService,
+} from '@app/core/services';
+import { getPaymentsAll } from '@app/core/entities';
+import { RefObject, BankAccount, PaymentInstance } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { FilterNames } from '@app/constants';
 import { ImportBankDialogComponent } from '@app/features/settings/payments/import-bank-dialog/import-bank-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { getIsLoadingBankData } from '@app/features/settings/payments/payments.selectors';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
+import { getPaymentInstances, getPaymentInstancesIsLoading } from '../bank-accounting.selectors';
 import * as actions from '../bank-accounting.actions';
 import * as BankActions from '../../settings/payments/payments.actions';
-
-declare interface InformationUnitAugmented extends InformationUnit {
-  purpose?: string;
-}
 
 @UntilDestroy()
 @Component({
@@ -33,17 +28,9 @@ declare interface InformationUnitAugmented extends InformationUnit {
   styleUrls: ['./pay-info-unit.component.scss'],
 })
 export class PayInfoUnitComponent implements OnInit {
-  informationUnits$: Observable<InformationUnit[]>;
+  bankAccounts: BankAccount[] = [];
 
-  paymentAccounts: BankAccount[] = [];
-
-  selectedPayment: BankAccount;
-
-  isLoadingInfoUnits$: Observable<boolean>;
-
-  isLoadingPayments$: Observable<boolean>;
-
-  filterValue: { value: RefObject[]; name: FilterNames };
+  selectedBankAccount: BankAccount;
 
   selectedRefObject: RefObject;
 
@@ -51,17 +38,17 @@ export class PayInfoUnitComponent implements OnInit {
 
   clearSelection: Subject<void> = new Subject();
 
-  payments: CreatePaymentData[];
-
   bankAccountsByRefObject: BankAccount[];
 
   isLoadingBankData: boolean;
 
   snackBarRef: MatSnackBarRef<RequestNotificationComponent>;
 
-  paymentsItems; // test
+  selectedPaymentInstances: PaymentInstance[] = [];
 
-  paymentsTotal: number; // test
+  isLoadingPaymentInstances$: Observable<boolean>;
+
+  paymentInstancesArr: { date: string; paymentInstances: PaymentInstance[] }[] = [];
 
   constructor(
     private store: Store<State>,
@@ -69,22 +56,29 @@ export class PayInfoUnitComponent implements OnInit {
     private router: Router,
     private partnerService: PartnerService,
     private storeService: StoreService,
+    private infoUnitSummaryService: InfoUnitSummaryService,
     private dialog: MatDialog,
     private notificationService: NotificationService,
   ) {
     this.onLoadingBankData();
-    this.informationUnits$ = this.store.select(getInfoUnitsByStatusRange, {
-      min: InfoUnitStatus.PAYMENT_APPROVED,
-      max: InfoUnitStatus.PAID,
-    });
-    this.store
+    store
       .select(getPaymentsAll)
       .pipe(untilDestroyed(this))
       .subscribe((payments) => {
-        this.paymentAccounts = payments.filter((payment) => payment.type === 'Checking');
+        this.bankAccounts = payments.filter((payment) => payment.type === 'Checking');
       });
-    this.isLoadingInfoUnits$ = store.select(getInfoUnitsIsLoading);
-    this.isLoadingPayments$ = store.select(getPaymentsIsLoading);
+    store
+      .select(getPaymentInstances)
+      .pipe(untilDestroyed(this))
+      .subscribe((paymentInstances) => {
+        if (paymentInstances) {
+          this.paymentInstancesArr = Object.keys(paymentInstances).map((date) => ({
+            date,
+            paymentInstances: paymentInstances[date],
+          }));
+        }
+      });
+    this.isLoadingPaymentInstances$ = store.select(getPaymentInstancesIsLoading);
 
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       if (params.callbackUuid) {
@@ -95,70 +89,40 @@ export class PayInfoUnitComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
+    if (!this.selectedRefObject) {
+      this.store.dispatch(actions.loadPaymentInstances({ refObjectId: null }));
+    }
   }
 
-  onSelectInfoUnits(infoUnits: InformationUnit[]): void {
-    if (infoUnits && infoUnits.length) {
-      this.paymentsItems = [
-        {
-          informationUnitId: 1,
-          dueDate: '2019-10-28T10:37:04Z',
-          partnerName: 'creditor',
-          amount: 100,
-          currency: 'EUR',
-          purpose: 'purpose',
-          scheduledPaymentId: 1,
-        },
-        {
-          informationUnitId: 2,
-          dueDate: '2020-10-28T10:37:04Z',
-          partnerName: 'debtor',
-          amount: 200,
-          currency: 'EUR',
-          purpose: 'purpose',
-          scheduledPaymentId: 2,
-        },
-      ];
-      this.paymentsTotal = this.paymentsItems.reduce((sum, payment) => sum + payment.amount, 0);
-      this.totalAmount = infoUnits.reduce((initAmount, el) => initAmount + el.accounting.totalAmount, 0);
-      this.payments = infoUnits.map((item: InformationUnitAugmented) => ({
-        informationUnitId: item.id,
-        simpleBankAccountId: item.partnerId && this.getSimpleBankAccountId(item.partnerId),
-        recipient: this.partnerService.getPartnerName(item.partnerId),
-        purpose: item.purpose || item.invoiceNumber,
-      }));
+  onSelectPaymentInstances(paymentInstances): void {
+    this.selectedPaymentInstances = [...paymentInstances];
+    if (paymentInstances && paymentInstances.length) {
+      this.totalAmount = paymentInstances.reduce((sum, payment) => sum + payment.amount, 0);
     } else {
-      this.paymentsTotal = null;
-      this.paymentsItems = [];
-      this.payments = [];
       this.totalAmount = null;
     }
   }
 
-  getSimpleBankAccountId(partnerId: number): number {
-    const partner = this.partnerService.getPartnerByID(partnerId);
-    const bankConnection = partner && partner.bankConnections.find((item) => item.preferred);
-    return bankConnection && bankConnection.id;
-  }
-
-  onSelectPayment(payment: [BankAccount]): void {
-    [this.selectedPayment] = payment;
+  onSelectPayment(bankAccount: BankAccount | null): void {
+    this.selectedBankAccount = bankAccount;
   }
 
   pay(): void {
     this.store.dispatch(
       actions.createPayment({
-        finApiBankAccountId: this.selectedPayment.id,
-        payments: this.payments,
+        finApiBankAccountId: this.selectedBankAccount.id,
+        positions: this.selectedPaymentInstances.map((item: PaymentInstance) => {
+          const { informationUnitId, scheduledPaymentId, purpose } = item;
+          return { informationUnitId, scheduledPaymentId, purpose };
+        }),
       }),
     );
   }
 
   onSelectRefObject(refObject: RefObject): void {
     this.selectedRefObject = refObject;
+    this.store.dispatch(actions.loadPaymentInstances({ refObjectId: this.selectedRefObject?.id }));
     this.clearSelections();
-    this.handleFilterValues(this.selectedRefObject);
     this.bankAccountsByRefObject = this.getBankAccountsByRefObject(this.selectedRefObject);
   }
 
@@ -171,14 +135,10 @@ export class PayInfoUnitComponent implements OnInit {
     this.store.dispatch(actions.loadBankData({ id }));
   }
 
-  handleFilterValues(refObject: RefObject): void {
-    this.filterValue = refObject ? { value: [refObject], name: FilterNames.refObjectId } : null;
-  }
-
   clearSelections(): void {
     this.clearSelection.next();
     this.totalAmount = null;
-    this.selectedPayment = null;
+    this.selectedBankAccount = null;
   }
 
   checkForCallbackAfterAuth(): void {
@@ -189,10 +149,10 @@ export class PayInfoUnitComponent implements OnInit {
   }
 
   getBankAccountsByRefObject(refObject: RefObject): BankAccount[] {
-    return this.paymentAccounts.filter((payment) => payment?.refObjectId === refObject?.id);
+    return this.bankAccounts.filter((payment) => payment?.refObjectId === refObject?.id);
   }
 
-  importBankDioalog(): void {
+  openImportBankDialog(): void {
     const dialogRef = this.dialog.open(ImportBankDialogComponent, {
       width: '550px',
       panelClass: 'dialog-centered',
@@ -232,5 +192,9 @@ export class PayInfoUnitComponent implements OnInit {
           this.snackBarRef.dismiss();
         }
       });
+  }
+
+  onDisplaySummary(infoUnitId: number): void {
+    this.infoUnitSummaryService.openSummaryDialogById(infoUnitId);
   }
 }

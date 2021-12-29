@@ -26,6 +26,7 @@ import { GenericTypeAheadSelectComponent } from './type-ahead-select/type-ahead-
 import { AccountsSelectComponent } from './accounts-select/accounts-select.component';
 import { YearSliderComponent } from './year-slider/year-slider.component';
 import { MatchingTransactionsGridComponent } from './matching-transactions-grid/matching-transactions-grid.component';
+import { SummaryDialogComponent } from './summary-dialog/summary-dialog.component';
 
 const COMPONENTS_TO_EXPORT = [
   ConfirmDialogComponent,
@@ -37,6 +38,7 @@ const COMPONENTS_TO_EXPORT = [
   LoaderComponent,
   YearSliderComponent,
   MatchingTransactionsGridComponent,
+  SummaryDialogComponent,
 ];
 
 @NgModule({

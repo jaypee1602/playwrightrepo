@@ -1,0 +1,27 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
+import { PayInfoUnitGridComponent } from './pay-info-unit-grid.component';
+
+describe('PayInfoUnitGridComponent', () => {
+  let component: PayInfoUnitGridComponent;
+  let fixture: ComponentFixture<PayInfoUnitGridComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [PayInfoUnitGridComponent],
+      imports: [SharedTestModule.forRoot(), TranslateModule.forRoot()],
+    }).compileComponents();
+  });
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(PayInfoUnitGridComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
