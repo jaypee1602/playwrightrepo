@@ -15,6 +15,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
+## [2.2.0] - 2021-12-29
+
+### Added
+- a user can select what they want to pay per information unit
+
 ## [2.1.0] - 2021-12-27
 
 ### Added

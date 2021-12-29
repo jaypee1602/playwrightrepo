@@ -2,19 +2,50 @@
   padding: 0 12px;
   display: block;
 
-  ::ng-deep .mat-radio-ripple {
-    display: none;
+  ::ng-deep {
+    .mat-radio-ripple {
+      display: none;
+    }
+
+    .mat-radio-label {
+      position: relative;
+    }
+
+    .mat-radio-container {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+    }
+
+    .mat-radio-label-content {
+      padding-left: 0;
+    }
   }
 }
 
-.bank_accounts-card {
+.mat-radio-button {
+  margin-bottom: 24px;
+
+  &:nth-child(3n + 1) .bank_account-card {
+    background-color: #CFEBE3;
+  }
+
+  &:nth-child(3n + 2) .bank_account-card {
+    background-color: #CFEBEA;
+  }
+
+  &:nth-child(3n + 3) .bank_account-card {
+    background-color: #CFE5EB;
+  }
+}
+
+.bank_account-card {
   width: 248px;
   height: 146px;
   border-radius: 8px;
-  padding: 16px;
+  padding: 16px 38px 16px 16px;
   box-shadow: 0 3px 10px -1px rgb(167 173 180 / 25%);
-  margin-bottom: 24px;
-  cursor: pointer;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
 
   &-header {
     display: flex;
@@ -22,7 +53,6 @@
 
     .header-info {
       h6 {
-        font-weight: 400;
         font-size: 16px;
         color: #1A7157;
       }
@@ -37,7 +67,6 @@
     p:nth-child(1) {
       font-size: 12px;
       color: #022624;
-      font-weight: 900;
       margin-bottom: 8px;
     }
 
@@ -50,7 +79,6 @@
 
     p:nth-child(3) {
       font-size: 10px;
-      font-weight: 900;
       margin-bottom: 0;
       color: #022624;
     }

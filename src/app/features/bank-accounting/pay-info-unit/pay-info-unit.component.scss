@@ -52,33 +52,13 @@ teal-side-sheet::ng-deep {
   &-sup-title {
     color: #657373;
     font-size: 14px;
+    margin-bottom: 29px;
   }
 }
 
-.bank_accounts-cards {
+.bank_account-cards {
   overflow: auto;
   min-height: 170px;
-}
-
-do-bank-account-card {
-
-  &:nth-child(3n + 1)::ng-deep {
-    .bank_accounts-card {
-      background-color: #CFEBE3;
-    }
-  }
-
-  &:nth-child(3n + 2)::ng-deep {
-    .bank_accounts-card {
-      background-color: #CFEBEA;
-    }
-  }
-
-  &:nth-child(3n + 3)::ng-deep {
-    .bank_accounts-card {
-      background-color: #CFE5EB;
-    }
-  }
 }
 
 .payments-list {
@@ -136,7 +116,13 @@ do-bank-account-card {
       box-shadow: none;
       &.medium {
         padding: 0;
+        margin: 0 0 7px 15px;
       }
+    }
+    .mat-icon {
+      width: 18px;
+      height: 18px;
+      font-size: 18px;
     }
   }
 }

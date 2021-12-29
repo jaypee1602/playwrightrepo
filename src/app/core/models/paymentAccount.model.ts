@@ -30,13 +30,6 @@ export interface PaymentAccountObj {
   id: number;
 }
 
-export interface CreatePaymentData {
-  informationUnitId: number;
-  simpleBankAccountId: number;
-  recipient: string;
-  purpose: string;
-}
-
 export function generateMockPaymentAccounts(): BankAccount[] {
   return [
     {

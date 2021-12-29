@@ -14,8 +14,10 @@
     </div>
     <h5 translate>basicEntities.confirmingPapers</h5>
 
-    <ng-container *ngFor="let group of paymentInstanceArr">
+    <mat-spinner *ngIf="isLoadingPaymentInstances$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+    <ng-container *ngIf="!(isLoadingPaymentInstances$ | async)">
       <do-pay-info-unit-grid
+        *ngFor="let group of paymentInstancesArr"
         class="instances-item"
         [groupData]="group"
         (displaySummary)="onDisplaySummary($event)"
@@ -49,12 +51,11 @@
         (buttonClickHandler)="openImportBankDialog()">
       </teal-button>
     </div>
-    <div class="bank_accounts-cards" *ngIf="bankAccountsByRefObject?.length">
-      <do-bank-account-card
-        *ngFor="let bankAccount of bankAccountsByRefObject"
-        [bankAccount]="bankAccount"
+    <div class="bank_account-cards" *ngIf="bankAccountsByRefObject?.length">
+      <do-bank-account-cards
+        [bankAccounts]="bankAccountsByRefObject"
         (selectPayment)="onSelectPayment($event)">
-      </do-bank-account-card>
+      </do-bank-account-cards>
     </div>
     <div class="bank-import-with-bank-card">
       <teal-button
@@ -82,13 +83,13 @@
         <p>{{ totalAmount | localizedCurrency: selectedPaymentInstances[0]?.currency}}</p>
       </div>
       <teal-button
-        *ngIf="paymentAccounts.length"
+        *ngIf="bankAccounts.length"
         type="button"
         size="medium"
         buttonClass="primary"
         [text]="'views.payInfoUnit.numbers' | translate "
-        [disabled]="!(selectedPayment?.balance && totalAmount &&
-          (selectedPayment?.customOverdraftLimit + selectedPayment?.balance >= totalAmount)) || isLoadingBankData"
+        [disabled]="!(selectedBankAccount?.balance && totalAmount &&
+          (selectedBankAccount?.customOverdraftLimit + selectedBankAccount?.balance >= totalAmount)) || isLoadingBankData"
         (buttonClickHandler)="pay()">
       </teal-button>
     </div>

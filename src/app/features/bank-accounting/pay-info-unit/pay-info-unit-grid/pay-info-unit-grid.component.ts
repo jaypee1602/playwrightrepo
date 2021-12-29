@@ -1,15 +1,17 @@
-import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-pay-info-unit-grid',
   templateUrl: './pay-info-unit-grid.component.html',
   styleUrls: ['./pay-info-unit-grid.component.scss'],
 })
-export class PayInfoUnitGridComponent {
+export class PayInfoUnitGridComponent implements OnInit {
   dataSource;
 
   selection = new SelectionModel(true, []);
@@ -36,6 +38,12 @@ export class PayInfoUnitGridComponent {
   constructor(private fb: FormBuilder) {
     this.tableForm = this.fb.group({
       paymentInstances: this.fb.array([]),
+    });
+  }
+
+  ngOnInit(): void {
+    this.tableForm.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
+      this.selectPaymentInstances.emit(this.mapPaymentInstances());
     });
   }
 
@@ -78,7 +86,13 @@ export class PayInfoUnitGridComponent {
 
   toggle(row): void {
     this.selection.toggle(row);
-    this.selectPaymentInstances.emit(this.selection.selected);
+    this.selectPaymentInstances.emit(this.mapPaymentInstances());
+  }
+
+  mapPaymentInstances() {
+    return (this.selection.selected || []).map((item, i) => {
+      return { ...item, purpose: this.paymentInstancesFormArray.value[i]?.purpose };
+    });
   }
 
   /** Whether the number of selected elements matches the total number of rows. */
@@ -101,6 +115,6 @@ export class PayInfoUnitGridComponent {
     } else {
       this.selection.select(...this.dataSource.data);
     }
-    this.selectPaymentInstances.emit(this.selection.selected);
+    this.selectPaymentInstances.emit(this.mapPaymentInstances());
   }
 }
