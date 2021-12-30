@@ -132,6 +132,7 @@ export const es = {
     uploadDocument: 'Upload document',
     logout: 'Logout',
     workspace: 'Workspace',
+    purpose: 'Purpose',
   },
   views: {
     permissions: {
@@ -182,7 +183,6 @@ export const es = {
       preRegistration: 'Pre-grabación',
       detailsRecording: 'Entrada detallada',
       transactions: 'Las transacciones bancarias',
-      purpose: 'Purpose',
     },
     costCenter: {
       costCenter: 'Centre de coste',
@@ -219,6 +219,7 @@ export const es = {
       refSystem: 'Organigrama',
       consultantNumber: 'Consultant Number',
       clientNumber: 'Client Number',
+      accountingBeginsAtDate: 'Start Accounting from',
     },
     manualBooking: {
       pageTitle: 'Manuelle Buchung',
@@ -458,7 +459,6 @@ export const es = {
       category: 'Categoría',
       refObject: 'Referencia',
       users: 'Usuarios',
-      purpose: 'Purpose',
     },
     quotas: {
       title: 'Manage quotas for unit',

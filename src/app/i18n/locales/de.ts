@@ -132,6 +132,7 @@ export const de = {
     uploadDocument: 'Dokument hochladen',
     logout: 'Abmelden',
     workspace: 'Projekte',
+    purpose: 'Verwendungszweck',
   },
   views: {
     permissions: {
@@ -182,7 +183,6 @@ export const de = {
       preRegistration: 'Vorerfassung',
       detailsRecording: 'Detailerfassung',
       transactions: 'Bankbewegungen',
-      purpose: 'Verwendungszweck',
     },
     costCenter: {
       costCenter: 'Kostenstellen',
@@ -219,6 +219,7 @@ export const de = {
       refSystem: 'Organigramm der Einheiten',
       consultantNumber: 'Consultant Number',
       clientNumber: 'Client Number',
+      accountingBeginsAtDate: 'Buchhaltung beginnen ab',
     },
     manualBooking: {
       pageTitle: 'Manuelle Buchung',
@@ -459,7 +460,6 @@ export const de = {
       category: 'Kategorie',
       refObject: 'Einheit',
       users: 'Nutzer',
-      purpose: 'Purpose',
     },
     quotas: {
       title: 'Manage quotas for unit',

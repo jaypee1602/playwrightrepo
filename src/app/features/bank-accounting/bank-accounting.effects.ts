@@ -8,116 +8,6 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import * as actions from './bank-accounting.actions';
 
-// TODO: remove when actual payments would be available
-// const PAYMENTS_MOCK = [
-//   {
-//     id: 1,
-//     uuid: 'b6200898-d550-4685-a922-dcdb568a057a',
-//     created: '2020-08-11T08:31:36Z',
-//     updated: '2020-08-11T08:31:36Z',
-//     finApiId: 1154340,
-//     finApiBankAccount: {
-//       accountNumber: '0002222222',
-//       accountType: 'BANK_ACCOUNT',
-//       availableFunds: null,
-//       balance: -436.36,
-//       bic: null,
-//       bookingAccountId: 1154,
-//       currency: 'EUR',
-//       finApiId: 1154340,
-//       iban: 'DE33700800850002222222',
-//       id: 1,
-//       name: 'XS2A-Testaccount',
-//       new: true,
-//       overdraft: null,
-//       overdraftLimit: null,
-//       refObjectId: 2,
-//       subAccountNumber: null,
-//       type: 'Checking',
-//     },
-//     type: 'MONEY_TRANSFER',
-//     amount: 99.99,
-//     orderCount: 1,
-//     status: 'OPEN',
-//     bankMessage: 'string',
-//     requestDate: '2019-01-01 00:00:00.000',
-//     executionDate: '2019-01-01 00:00:00.000',
-//     submitted: true,
-//     bookings: [],
-//   },
-//   {
-//     id: 2,
-//     uuid: 'b6200898-d550-4685-a922-dcdb568a057a',
-//     updated: '2020-07-11T11:24:36Z',
-//     created: '2020-07-11T11:24:36Z',
-//     finApiId: 1154340,
-//     finApiBankAccount: {
-//       accountNumber: '0002222222',
-//       accountType: 'BANK_ACCOUNT',
-//       availableFunds: null,
-//       balance: -436.36,
-//       bic: null,
-//       bookingAccountId: 1154,
-//       currency: 'EUR',
-//       finApiId: 1154340,
-//       iban: 'DE33700800850002222222',
-//       id: 2,
-//       name: 'XS2A-Testaccount',
-//       new: true,
-//       overdraft: null,
-//       overdraftLimit: null,
-//       refObjectId: 3,
-//       subAccountNumber: null,
-//       type: 'Checking',
-//     },
-//     type: 'DIRECT_DEBIT',
-//     amount: 221,
-//     orderCount: 1,
-//     status: 'OPEN',
-//     bankMessage: 'string',
-//     requestDate: '2019-08-04 00:00:00.000',
-//     executionDate: '2019-08-05 00:00:00.000',
-//     submitted: false,
-//     bookings: [],
-//   },
-//   {
-//     id: 3,
-//     uuid: 'b6200898-d550-4685-a922-dcdb568a057a',
-//     created: '2020-08-09T11:24:36Z',
-//     updated: '2020-08-09T11:24:36Z',
-//     finApiId: 1154840,
-//     finApiBankAccount: {
-//       accountNumber: '0002222222',
-//       accountType: 'BANK_ACCOUNT',
-//       availableFunds: null,
-//       balance: -700.87,
-//       bic: null,
-//       bookingAccountId: 1163,
-//       currency: 'EUR',
-//       finApiId: 1154840,
-//       iban: 'DE33700800850002222222',
-//       id: 3,
-//       name: 'XS2A-Testaccount',
-//       new: true,
-//       overdraft: null,
-//       overdraftLimit: null,
-//       refObjectId: 4,
-//       subAccountNumber: null,
-//       type: 'Checking',
-//     },
-//     type: 'DIRECT_DEBIT',
-//     amount: 740,
-//     orderCount: 1,
-//     status: 'COMPLETE',
-//     bankMessage: 'string',
-//     requestDate: '2019-08-08 12:23:00.000',
-//     executionDate: '2019-08-08 12:24:00.000',
-//     submitted: true,
-//     bookings: [],
-//   },
-// ];
-// END OF SECTION TO REMOVE
-
 @Injectable()
 export class BankAccountingEffects {
   loadInfoUnitsAfterActions$ = createEffect(() =>
@@ -173,8 +63,8 @@ export class BankAccountingEffects {
   createPayment$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.createPayment),
-      switchMap(({ finApiBankAccountId, payments }) =>
-        this.apiService.createPayment(finApiBankAccountId, payments).pipe(
+      switchMap(({ finApiBankAccountId, positions }) =>
+        this.apiService.createPayment(finApiBankAccountId, positions).pipe(
           map(() => actions.createPaymentSuccess()),
           catchError((errorData) => {
             if (errorData && errorData.status === 418) {
@@ -215,9 +105,6 @@ export class BankAccountingEffects {
       ofType(actions.getPayments),
       switchMap(() =>
         this.apiService.getPayments().pipe(
-          // TODO: remove when actual payments would be available
-          // map(() => PAYMENTS_MOCK),
-          // END OF SECTION TO REMOVE
           map((payments) => actions.getPaymentsSuccess({ payments })),
           catchError((error) => of(actions.getPaymentsFail({ error }))),
         ),
@@ -227,11 +114,23 @@ export class BankAccountingEffects {
 
   getAssignedTransaction$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(actions.getAssignedTransaction),
+      ofType(actions.loadAssignedTransaction),
       switchMap(({ id }) =>
         this.apiService.getTransactionById(id).pipe(
-          map((transaction) => actions.getAssignedTransactionSuccess({ assignedTransaction: transaction })),
-          catchError((error) => of(actions.getAssignedTransactionFail({ error }))),
+          map((transaction) => actions.loadAssignedTransactionSuccess({ assignedTransaction: transaction })),
+          catchError((error) => of(actions.loadAssignedTransactionFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  loadPaymentInstances$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(actions.loadPaymentInstances),
+      switchMap(({ refObjectId }) =>
+        this.apiService.getPaymentInstances(refObjectId).pipe(
+          map((paymentInstances) => actions.loadPaymentInstancesSuccess({ paymentInstances })),
+          catchError((error) => of(actions.loadPaymentInstancesFail({ error }))),
         ),
       ),
     ),
