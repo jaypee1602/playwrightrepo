@@ -22,6 +22,7 @@ import {
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatDialog } from '@angular/material/dialog';
+import { UtilsService } from '@app/core/services';
 import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matching-dialog.component';
 import { ViewJournalEntryDialogComponent } from './view-journal-entry-dialog/view-journal-entry-dialog.component';
 import { TransactionAssignDialogComponent } from './transaction-assign-dialog/transaction-assign-dialog.component';
@@ -57,7 +58,7 @@ export class TransactionsComponent implements OnInit {
 
   pageSize: number;
 
-  startDate: string;
+  fromDate: string;
 
   @Input() isSelection: boolean;
 
@@ -75,7 +76,12 @@ export class TransactionsComponent implements OnInit {
 
   @Output() selectTransactions = new EventEmitter<TransactionAugmented[]>();
 
-  constructor(private store: Store<State>, private route: ActivatedRoute, private dialogService: MatDialog) {
+  constructor(
+    private store: Store<State>,
+    private route: ActivatedRoute,
+    private dialogService: MatDialog,
+    private utilsService: UtilsService,
+  ) {
     this.store
       .select(getPaymentsAll)
       .pipe(untilDestroyed(this))
@@ -129,7 +135,7 @@ export class TransactionsComponent implements OnInit {
   }
 
   onSelectRefObject(refObject: RefObject): void {
-    this.startDate = refObject && !this.isViewMode ? refObject.accountingBeginsAtDate : null;
+    this.fromDate = refObject && !this.isViewMode ? refObject.accountingBeginsAtDate : null;
     if (refObject) {
       this.loadTransactions(refObject?.bankAccountIds);
       if (this.paymentId) {
@@ -164,7 +170,7 @@ export class TransactionsComponent implements OnInit {
         bankAccountIds,
         page,
         size,
-        startDate: this.startDate,
+        fromDate: this.fromDate ? this.utilsService.dateToStringOfYearAndMonthAndDay(this.fromDate) : null,
       }),
     );
   }

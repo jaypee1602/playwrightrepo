@@ -520,7 +520,7 @@ export class ApiService {
     bankAccountIds: string[] | number[],
     page?: number,
     size?: number,
-    startDate?: string,
+    fromDate?: string,
   ): Observable<{ transactions: Transaction[]; pageable: Paging }> {
     let httpParams = new HttpParams();
     if (page) {
@@ -529,8 +529,8 @@ export class ApiService {
     if (size) {
       httpParams = httpParams.append('size', size.toString());
     }
-    if (startDate) {
-      httpParams = httpParams.append('created', startDate);
+    if (fromDate) {
+      httpParams = httpParams.append('fromDate', fromDate);
     }
     if (bankAccountIds) {
       httpParams = httpParams.append('bankAccountIds', bankAccountIds.toString());

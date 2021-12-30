@@ -5,7 +5,7 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { NodeTypeIds, RefObject, RefObjectsChart, User, UserRights } from '@app/core/models';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { ApiService, UserService, RefObjectService } from '@app/core/services';
+import { UserService, RefObjectService } from '@app/core/services';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { getMyUserRights, MyUserRightsLoad } from '@app/core/store/my-user';
 import Debounce from 'debounce-decorator';
@@ -73,7 +73,6 @@ export class RefObjectsComponent implements OnInit {
     private store: Store<State>,
     private confirmDialogService: ConfirmDialogService,
     private fb: FormBuilder,
-    private apiService: ApiService,
     private refObjectService: RefObjectService,
     private translateService: TranslateService,
     private readonly userService: UserService,
@@ -160,7 +159,17 @@ export class RefObjectsComponent implements OnInit {
         : [];
 
     this.refObjectsForSave = currFormRefObjects.filter((item, index) => {
-      return !isEqual(item, initFormRefObjects[index]);
+      const currRefObject = {
+        ...item,
+        accountingBeginsAtDate: this.refObjectService.stringifyDate(item.accountingBeginsAtDate),
+      };
+      const initRefObject = {
+        ...initFormRefObjects[index],
+        accountingBeginsAtDate: this.refObjectService.stringifyDate(
+          initFormRefObjects[index].accountingBeginsAtDate,
+        ),
+      };
+      return !isEqual(currRefObject, initRefObject);
     });
   }
 
@@ -218,7 +227,7 @@ export class RefObjectsComponent implements OnInit {
         consultantNumber: item.consultantNumber,
         clientNumber: item.clientNumber,
         inputTaxDeductionQuotas: item.inputTaxDeductionQuotas,
-        startAccountingFrom: item.accountingBeginsAtDate,
+        accountingBeginsAtDate: item.accountingBeginsAtDate,
       });
       this.getRefObjectFormGroup(index).controls.nodeType.disable();
     });
@@ -249,7 +258,7 @@ export class RefObjectsComponent implements OnInit {
       return newItem;
     });
 
-    this.apiService
+    this.refObjectService
       .saveBatchRefObjects(this.refObjectsForSave)
       .pipe(untilDestroyed(this))
       .subscribe(
@@ -259,10 +268,12 @@ export class RefObjectsComponent implements OnInit {
           if (refObjects) {
             this.refObjectService.reload();
           }
+          this.refObjectsForSave = [];
         },
         () => {
           this.isAction = false;
           this.isAddBtnDisabled = false;
+          this.refObjectsForSave = [];
         },
       );
   }

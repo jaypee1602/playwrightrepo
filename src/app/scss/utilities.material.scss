@@ -9,7 +9,7 @@
   font-family: 'EuclidSquareRegularWebS', sans-serif !important;
 }
 
-.mat-form-field-infix:hover {
+.mat-form-field:not(.mat-form-field-disabled) .mat-form-field-infix:hover {
   .mat-select-value,
   .mat-input-element {
     color: #065955;

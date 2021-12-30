@@ -15,10 +15,16 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
-## [2.2.0] - 2021-12-29
+## [2.2.0] - 2021-12-30
 
 ### Added
 - a user can select what they want to pay per information unit
+
+### Changed
+- limit transactions filtering
+
+### Fixed
+- payment disappears only after page refresh on the 'Zahlen' page
 
 ## [2.1.0] - 2021-12-27
 

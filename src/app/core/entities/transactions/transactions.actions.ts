@@ -4,7 +4,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 
 export const TransactionsLoad = createAction(
   '[Transactions API] Load Transactions',
-  props<{ bankAccountIds: number[] | string[]; page: number; size: number; startDate?: string }>(),
+  props<{ bankAccountIds: number[] | string[]; page: number; size: number; fromDate?: string }>(),
 );
 
 export const TransactionsLoadSuccess = createAction(
