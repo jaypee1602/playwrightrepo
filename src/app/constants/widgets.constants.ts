@@ -8,7 +8,6 @@ export enum WidgetName {
   openPositions = 'openPositions',
   guv = 'guv',
   transactionsWidget = 'transactionsWidget',
-  liquidity = 'liquidity',
   bankBalance = 'bankBalance',
 }
 
@@ -20,5 +19,4 @@ export const WIDGETS_LIST = [
   { width: 1, type: WidgetName.debtorsWidget },
   { width: 1, type: WidgetName.openPositions },
   { width: 1, type: WidgetName.guv },
-  { width: 1, type: WidgetName.liquidity },
 ];

@@ -173,7 +173,6 @@ export const de = {
       addWidgets: 'Add widgets',
       bankBalance: 'Bank-Salden',
       guv: 'Was habe ich verdient?',
-      liquidity: 'Zahlungen Vorschau',
       openPositions: 'Offene Rechnungen',
       demands: 'Forderungen',
       liabilities: 'Verbindlichkeiten',
