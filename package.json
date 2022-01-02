@@ -107,7 +107,7 @@
     "@opentelemetry/sdk-trace-base": "^1.0.1",
     "@opentelemetry/sdk-trace-web": "^1.0.1",
     "@opentelemetry/semantic-conventions": "^1.0.1",
-    "@storybook/addon-actions": "^6.3.12",
+    "@storybook/addon-actions": "^6.4.9",
     "@storybook/addon-essentials": "^6.4.9",
     "@storybook/addon-knobs": "^6.3.1",
     "@storybook/addon-links": "^6.3.12",
