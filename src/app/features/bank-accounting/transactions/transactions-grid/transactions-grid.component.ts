@@ -1,11 +1,12 @@
-import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { Paging, PaymentAccountType, TransactionAugmented, TransactionStatus } from '@app/core/models';
-import { Subject } from 'rxjs';
+import { Subject, merge } from 'rxjs';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { startWith, tap } from 'rxjs/operators';
 
 @UntilDestroy()
 @Component({
@@ -13,7 +14,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   templateUrl: './transactions-grid.component.html',
   styleUrls: ['./transactions-grid.component.scss'],
 })
-export class TransactionsGridComponent {
+export class TransactionsGridComponent implements AfterViewInit {
   dataSource: MatTableDataSource<TransactionAugmented>;
 
   displayedColumns = ['name', 'purpose', 'bankAccountName', 'valueDate', 'amount', 'assignColumn'];
@@ -28,7 +29,7 @@ export class TransactionsGridComponent {
 
   length: number;
 
-  pageSize: number;
+  pageSize = 20;
 
   pageIndex: number;
 
@@ -40,11 +41,11 @@ export class TransactionsGridComponent {
 
   transactionStatus = TransactionStatus;
 
-  bankAccoutType = PaymentAccountType.BANK_ACCOUNT;
+  bankAccountType = PaymentAccountType.BANK_ACCOUNT;
 
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
+  @ViewChild(MatPaginator) paginator: MatPaginator;
 
-  @ViewChild(MatSort, { static: true }) sort: MatSort;
+  @ViewChild(MatSort) sort: MatSort;
 
   @Input() set transactions(transactions: TransactionAugmented[]) {
     this.initTable(transactions || []);
@@ -81,7 +82,12 @@ export class TransactionsGridComponent {
     this.setAdditionalTableColumns(isViewMode);
   }
 
-  @Output() paginate = new EventEmitter<{ page: number; size: number }>();
+  @Output() paginate = new EventEmitter<{
+    page: number;
+    size: number;
+    sortProperty: string;
+    sortDirection: string;
+  }>();
 
   @Output() selectTransactions = new EventEmitter<TransactionAugmented[]>();
 
@@ -91,6 +97,23 @@ export class TransactionsGridComponent {
 
   @Output() viewJournalEntry = new EventEmitter<TransactionAugmented>();
 
+  ngAfterViewInit() {
+    merge(this.sort.sortChange, this.paginator.page)
+      .pipe(
+        untilDestroyed(this),
+        startWith({}),
+        tap(() => {
+          this.paginate.emit({
+            page: this.paginator.pageIndex,
+            size: this.paginator.pageSize,
+            sortProperty: this.sort.active,
+            sortDirection: this.sort.direction,
+          });
+        }),
+      )
+      .subscribe();
+  }
+
   initTable(transactions: TransactionAugmented[]): void {
     this.dataSource = new MatTableDataSource<TransactionAugmented>(transactions);
     this.dataSource.sortingDataAccessor = (item, property) => {
@@ -99,7 +122,6 @@ export class TransactionsGridComponent {
       }
       return item[property];
     };
-    this.dataSource.sort = this.sort;
     this.emitTransactions();
   }
 
@@ -107,19 +129,6 @@ export class TransactionsGridComponent {
     this.length = length;
     this.pageIndex = pageIndex;
     this.pageSize = pageSize;
-  }
-
-  onPaginationChange(event: { pageIndex: number; pageSize: number }): {
-    pageIndex: number;
-    pageSize: number;
-  } {
-    this.pageIndex = event.pageIndex;
-    this.pageSize = event.pageSize;
-    this.paginate.emit({
-      page: this.pageIndex,
-      size: this.pageSize,
-    });
-    return event;
   }
 
   toggle(transaction: TransactionAugmented): void {
