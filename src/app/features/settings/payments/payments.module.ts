@@ -11,7 +11,6 @@ import { PaymentsComponent } from './payments.component';
 
 @NgModule({
   declarations: [PaymentsComponent, PaymentsGridComponent, ImportBankDialogComponent],
-  entryComponents: [ImportBankDialogComponent],
   imports: [
     SharedModule,
     CardViewModule,

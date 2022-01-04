@@ -53,6 +53,5 @@ import { PartnersWidgetComponent } from './partners-widget/partners-widget.compo
     CategoriesTreeModule,
     TealUIModule,
   ],
-  entryComponents: [AddWidgetsDialogComponent],
 })
 export class DashboardModule {}
