@@ -21,6 +21,10 @@ import { getPaymentInstances, getPaymentInstancesIsLoading } from '../bank-accou
 import * as actions from '../bank-accounting.actions';
 import * as BankActions from '../../settings/payments/payments.actions';
 
+interface PaymentInstanceAugmented extends PaymentInstance {
+  $tableIndex?: number;
+}
+
 @UntilDestroy()
 @Component({
   selector: 'do-pay-info-unit',
@@ -44,7 +48,7 @@ export class PayInfoUnitComponent implements OnInit {
 
   snackBarRef: MatSnackBarRef<RequestNotificationComponent>;
 
-  selectedPaymentInstances: PaymentInstance[] = [];
+  selectedPaymentInstances: PaymentInstanceAugmented[] = [];
 
   isLoadingPaymentInstances$: Observable<boolean>;
 
@@ -94,10 +98,17 @@ export class PayInfoUnitComponent implements OnInit {
     }
   }
 
-  onSelectPaymentInstances(paymentInstances): void {
-    this.selectedPaymentInstances = [...paymentInstances];
-    if (paymentInstances && paymentInstances.length) {
-      this.totalAmount = paymentInstances.reduce((sum, payment) => sum + payment.amount, 0);
+  onSelectPaymentInstances(paymentInstances: PaymentInstance[], tableIndex: number): void {
+    this.selectedPaymentInstances = this.selectedPaymentInstances.filter(
+      (item) => item.$tableIndex !== tableIndex,
+    );
+    const paymentInstancesWithTableIndex = paymentInstances.map((item) => ({
+      ...item,
+      $tableIndex: tableIndex,
+    }));
+    this.selectedPaymentInstances.push(...paymentInstancesWithTableIndex);
+    if (this.selectedPaymentInstances.length) {
+      this.totalAmount = this.selectedPaymentInstances.reduce((sum, payment) => sum + payment.amount, 0);
     } else {
       this.totalAmount = null;
     }
@@ -111,7 +122,7 @@ export class PayInfoUnitComponent implements OnInit {
     this.store.dispatch(
       actions.createPayment({
         finApiBankAccountId: this.selectedBankAccount.id,
-        positions: this.selectedPaymentInstances.map((item: PaymentInstance) => {
+        positions: this.selectedPaymentInstances.map((item: PaymentInstanceAugmented) => {
           const { informationUnitId, scheduledPaymentId, purpose } = item;
           return { informationUnitId, scheduledPaymentId, purpose };
         }),
