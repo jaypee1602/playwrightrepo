@@ -73,4 +73,51 @@
   border-color: #04403d;
 }
 
+.mat-form-field-appearance-outline.mat-form-field-disabled {
+  .mat-form-field-outline {
+    background-color: #F0F2F2;
+    color: #96A6A6;
+    border-radius: 4px;
+  }
 
+  .mat-form-field-flex .mat-form-field-outline {
+    color: transparent;
+  }
+}
+
+.mat-form-field-appearance-outline.mat-form-field-disabled.mat-form-field-should-float {
+  .mat-form-field-outline {
+    background-color: transparent;
+    color: #96A6A6;
+    border-radius: 4px;
+  }
+}
+
+
+.mat-form-field-appearance-outline {
+  .mat-form-field-wrapper {
+    padding: 10px 0;
+  }
+
+  .mat-form-field-flex .mat-form-field-outline {
+    color: #04403D;
+  }
+
+  .mat-form-field-infix {
+    height: 32px;
+    position: relative;
+    top: -8px;
+  }
+
+  .mat-input-element {
+    position: relative;
+    top: -5px;
+    color: #364040;
+  }
+}
+
+.mat-form-field-appearance-outline.mat-focused {
+  .mat-input-element {
+    color: #022624;
+  }
+}
