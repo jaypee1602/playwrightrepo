@@ -38,14 +38,14 @@
                   <div class="col-sm-6">
                     <mat-form-field class="full-width-field">
                       <input matInput
-                             placeholder="{{('views.refObject.firstName' | translate)}}"
+                             placeholder="{{'views.refObject.firstName' | translate}}"
                              [value]="refObject.controls.firstName.value || ''" formControlName="firstName">
                     </mat-form-field>
                   </div>
                   <div class="col-sm-6">
                     <mat-form-field class="full-width-field">
                       <input matInput
-                             placeholder="{{('views.refObject.lastName' | translate)}}"
+                             placeholder="{{'views.refObject.lastName' | translate}}"
                              [value]="refObject.controls.lastName.value || ''"
                              formControlName="lastName">
                     </mat-form-field>
@@ -72,7 +72,7 @@
               <ng-template #fieldName>
                 <mat-form-field class="full-width-field">
                   <input matInput
-                         placeholder="{{('basicEntities.name' | translate)}}"
+                         placeholder="{{'basicEntities.name' | translate}}"
                          [value]="refObject.controls.name.value || ''" formControlName="name">
                 </mat-form-field>
               </ng-template>
@@ -95,7 +95,7 @@
                   <mat-form-field class="full-width-field">
                     <input matInput
                            type="number"
-                           placeholder="{{('views.refObject.consultantNumber' | translate)}}"
+                           placeholder="{{'views.refObject.consultantNumber' | translate}}"
                            [value]="refObject.controls.consultantNumber.value" formControlName="consultantNumber">
                   </mat-form-field>
                 </div>
@@ -122,7 +122,7 @@
                 ? ('views.refObject.unableToDeleteBooked' | translate)
                 : ('actions.remove' | translate)"
             >
-              <button mat-icon-button
+              <button class="delete-button" mat-icon-button
                       (click)="deleteRefObjectFormItem(refObject, i)"
                       [disabled]="!!refObject.controls.bookingIds?.value?.length">
                 <mat-icon>delete</mat-icon>
@@ -132,12 +132,13 @@
         </do-card-view>
       </div>
       <span [matTooltip]="!isAddBtnDisabled ? ('actions.add' | translate) : ''">
-        <button mat-icon-button
-          [disabled]="isAddBtnDisabled"
-          (click)="addRefObjectFormItem()"
-          color="primary"
-          class="add-ref-object">
-          <mat-icon>add</mat-icon>
+        <button id="addButton"
+                mat-icon-button
+                [disabled]="isAddBtnDisabled"
+                (click)="addRefObjectFormItem()"
+                color="primary"
+                class="add-ref-object">
+                <mat-icon>add</mat-icon>
         </button>
       </span>
 
