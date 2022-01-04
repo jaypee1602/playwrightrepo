@@ -520,6 +520,9 @@ export class ApiService {
     bankAccountIds: string[] | number[],
     page?: number,
     size?: number,
+    sortProperty?: string,
+    sortDirection?: string,
+    status?: number,
     fromDate?: string,
   ): Observable<{ transactions: Transaction[]; pageable: Paging }> {
     let httpParams = new HttpParams();
@@ -528,6 +531,12 @@ export class ApiService {
     }
     if (size) {
       httpParams = httpParams.append('size', size.toString());
+    }
+    if (sortProperty) {
+      httpParams = httpParams.append('sort', `${sortProperty},${sortDirection}`);
+    }
+    if (status) {
+      httpParams = httpParams.append('status', status.toString());
     }
     if (fromDate) {
       httpParams = httpParams.append('fromDate', fromDate);
