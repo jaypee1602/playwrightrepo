@@ -16,7 +16,6 @@ import { EditJournalEntryDialogComponent } from './edit-journal-entry-dialog.com
     TaxAccountsSelectModule,
     SharedModule,
   ],
-  entryComponents: [EditJournalEntryDialogComponent],
   exports: [EditJournalEntryDialogComponent],
   providers: [AccountService],
 })

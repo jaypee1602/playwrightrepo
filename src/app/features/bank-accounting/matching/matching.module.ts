@@ -27,7 +27,6 @@ import { TransactionAssignsGridComponent } from './transaction-assigns-grid/tran
     JournalEntriesGridModule,
     TealUIModule,
   ],
-  entryComponents: [MatchingDialogComponent],
   exports: [MatchingComponent],
 })
 export class MatchingModule {}

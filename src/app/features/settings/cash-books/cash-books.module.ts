@@ -15,7 +15,6 @@ import { UpsertCashBookDialogComponent } from './upsert-cash-book-dialog/upsert-
     CashBookFieldsComponent,
     UpsertCashBookDialogComponent,
   ],
-  entryComponents: [UpsertCashBookDialogComponent],
   imports: [SharedModule, RefObjectSelectModule, CardViewModule, TealUIModule],
   exports: [CashBooksComponent],
 })

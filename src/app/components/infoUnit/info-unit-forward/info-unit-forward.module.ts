@@ -7,7 +7,6 @@ import { InfoUnitForwardContainer } from './info-unit-forward.container';
 
 @NgModule({
   declarations: [InfoUnitForwardContainer, ForwardDialogComponent],
-  entryComponents: [ForwardDialogComponent],
   imports: [SharedModule, TextareaFieldModule, UsersSelectModule],
   exports: [InfoUnitForwardContainer],
 })

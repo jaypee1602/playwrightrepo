@@ -10,7 +10,6 @@ import { FileUploadContainer } from './file-upload.container';
 
 @NgModule({
   declarations: [FileUploadContainer, UploadDialogComponent],
-  entryComponents: [UploadDialogComponent],
   imports: [
     SharedModule,
     CategoriesSelectModule,

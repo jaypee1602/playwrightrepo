@@ -44,7 +44,6 @@ const COMPONENTS_TO_EXPORT = [
 @NgModule({
   declarations: [...COMPONENTS_TO_EXPORT],
   exports: [...COMPONENTS_TO_EXPORT],
-  entryComponents: [WidgetNotificationComponent, RequestNotificationComponent],
   imports: [
     CommonModule,
     FormsModule,

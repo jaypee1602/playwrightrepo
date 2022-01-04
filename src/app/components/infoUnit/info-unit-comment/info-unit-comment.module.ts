@@ -6,7 +6,6 @@ import { CommentDialogComponent } from './comment-dialog/comment-dialog.componen
 
 @NgModule({
   declarations: [InfoUnitCommentContainer, CommentDialogComponent],
-  entryComponents: [CommentDialogComponent],
   imports: [SharedModule, CommentFormModule],
   exports: [InfoUnitCommentContainer],
 })
