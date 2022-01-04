@@ -58,6 +58,10 @@ export class TransactionsComponent implements OnInit {
 
   pageSize: number;
 
+  sortProperty: string;
+
+  sortDirection: string;
+
   fromDate: string;
 
   @Input() isSelection: boolean;
@@ -108,10 +112,6 @@ export class TransactionsComponent implements OnInit {
         const refObjectId$ = this.bankAccounts.find((account) => account.id === item.accountId)?.refObjectId;
         return { ...item, refObjectId$ };
       });
-      // TODO: remove this checking when would be filtration by status with pagination
-      if (this.isFilteredByStatus) {
-        this.transactions = this.transactions.filter((item) => item.status !== TransactionStatus.MATCHED);
-      }
     });
     this.paging$ = this.store.select(getPaging);
     this.isLoading$ = this.store.select(getTransactionsIsLoading);
@@ -148,9 +148,21 @@ export class TransactionsComponent implements OnInit {
     this.refObject = refObject;
   }
 
-  onPaginate({ page, size }: { page: number; size: number }): void {
+  onPaginate({
+    page,
+    size,
+    sortProperty,
+    sortDirection,
+  }: {
+    page: number;
+    size: number;
+    sortProperty: string;
+    sortDirection: string;
+  }): void {
     this.pageIndex = page;
     this.pageSize = size;
+    this.sortProperty = sortProperty;
+    this.sortDirection = sortDirection;
     let bankAccountIds;
     if (this.paymentId) {
       bankAccountIds = [this.paymentId];
@@ -170,7 +182,10 @@ export class TransactionsComponent implements OnInit {
         bankAccountIds,
         page,
         size,
+        sortProperty: this.sortProperty,
+        sortDirection: this.sortDirection,
         fromDate: this.fromDate ? this.utilsService.dateToStringOfYearAndMonthAndDay(this.fromDate) : null,
+        status: this.isFilteredByStatus ? TransactionStatus.SYNCHRONIZED : null,
       }),
     );
   }

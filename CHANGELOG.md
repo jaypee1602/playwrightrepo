@@ -15,16 +15,20 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
-## [2.2.0] - 2021-12-30
+## [2.2.0] - 2022-01-03
 
 ### Added
 - a user can select what they want to pay per information unit
+- server side sorting for transactions 
 
 ### Changed
-- limit transactions filtering
+- limit and status transactions filtering
 
 ### Fixed
 - payment disappears only after page refresh on the 'Zahlen' page
+
+### Removed
+- the 'Zahlungen Vorschau' widget
 
 ## [2.1.0] - 2021-12-27
 
