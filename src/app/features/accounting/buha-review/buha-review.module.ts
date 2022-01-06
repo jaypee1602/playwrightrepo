@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { SharedModule } from '@app/shared/shared.module';
-import { CategoriesTreeModule } from '@app/components/categories-tree/categories-tree.component.module';
+import { CategoriesTreeModule } from '@app/components/categories-tree/categories-tree.module';
 import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { CardViewModule } from '@app/components/card-view/card-view.module';
 import { BuhaReviewComponent } from './buha-review.component';
