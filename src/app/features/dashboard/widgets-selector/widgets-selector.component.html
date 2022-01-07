@@ -6,7 +6,6 @@
   <do-guv class="widget" *ngSwitchCase="widgetName.guv"></do-guv>
   <do-bank-balance class="widget" *ngSwitchCase="widgetName.bankBalance"></do-bank-balance>
   <do-transactions-widget class="widget" *ngSwitchCase="widgetName.transactionsWidget"></do-transactions-widget>
-  <do-liquidity class="widget" *ngSwitchCase="widgetName.liquidity"></do-liquidity>
   <do-partners-widget class="widget" *ngSwitchCase="widgetName.creditorsWidget" [partnerType]="partnerType.creditor"></do-partners-widget>
   <do-partners-widget class="widget" *ngSwitchCase="widgetName.debtorsWidget" [partnerType]="partnerType.debtor"></do-partners-widget>
   <div *ngSwitchDefault>Type is not supported</div>

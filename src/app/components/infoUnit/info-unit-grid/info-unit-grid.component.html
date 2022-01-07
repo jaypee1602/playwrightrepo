@@ -211,7 +211,7 @@
   <!-- Edit Column -->
   <ng-container matColumnDef="editColumn" *ngIf="_isExpanded">
     <th mat-header-cell id="editColumn" *matHeaderCellDef>
-      <span translate>views.infoUnitGrid.purpose</span>
+      <span translate>labels.purpose</span>
     </th>
     <td mat-cell *matCellDef="let entry">
       <button mat-icon-button (click)="expandedElement = expandedElement === entry ? null : entry; $event.stopPropagation()">
@@ -228,7 +228,7 @@
           <div class="col-sm-4">
             <mat-form-field class="full-width-field" floatLabel="never">
               <mat-label>
-                <span translate>views.infoUnitGrid.purpose</span>
+                <span translate>labels.purpose</span>
               </mat-label>
               <input matInput (keyup)="changePurpose($event.target.value, infoUnit)" [value]="infoUnit?.invoiceNumber">
             </mat-form-field>

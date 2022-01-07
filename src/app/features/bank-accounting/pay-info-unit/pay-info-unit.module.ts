@@ -5,11 +5,17 @@ import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-obj
 import { SharedModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
 import { PayInfoUnitComponent } from './pay-info-unit.component';
-import { BankAccountComponent } from '../bank-account-card/bank-account-card.component';
+import { BankAccountCardsComponent } from '../bank-account-cards/bank-account-cards.component';
 import { PaymentItemComponent } from '../payment-item/payment-item.component';
+import { PayInfoUnitGridComponent } from './pay-info-unit-grid/pay-info-unit-grid.component';
 
 @NgModule({
-  declarations: [PayInfoUnitComponent, BankAccountComponent, PaymentItemComponent],
+  declarations: [
+    PayInfoUnitComponent,
+    BankAccountCardsComponent,
+    PaymentItemComponent,
+    PayInfoUnitGridComponent,
+  ],
   imports: [SharedModule, InfoUnitGridModule, PaymentsModule, RefObjectSelectModule, TealUIModule],
   exports: [PayInfoUnitComponent],
 })

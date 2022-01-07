@@ -6,10 +6,8 @@
 
     mat-icon {
       font-size: 12px;
-      background: #BEE6E3;
       width: 12px;
       height: 12px;
-      border-radius: 50%;
       color: #065955;
     }
 
@@ -19,10 +17,6 @@
       display: flex;
       gap: 8px;
       align-items: center;
-
-      &:nth-child(2) {
-        font-weight: 900;
-      }
     }
   }
 
