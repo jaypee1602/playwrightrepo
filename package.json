@@ -18,7 +18,8 @@
     "convert-api-types": "npx openapi-typescript https://raw.githubusercontent.com/Digital-Office-24/web-backend/master/src/docs/openapi-doc.yaml?token=AULCMU275R5PRWIJ2QCUSTDBCTQM6 --output src/app/core/models/openapi.ts",
     "docs:json": "npx compodoc --config projects/teal-ui/.compodocrc.json --exportFormat json",
     "storybook": "npm run docs:json && start-storybook -p 6006",
-    "build-storybook": "npm run docs:json && build-storybook --no-dll --port 6006"
+    "build-storybook": "npm run docs:json && build-storybook --no-dll --port 6006",
+    "preinstall": "npx npm-force-resolutions"
   },
   "husky": {
     "hooks": {
@@ -31,6 +32,11 @@
     ]
   },
   "private": true,
+  "resolutions": {
+    "immer": "9.0.7",
+    "trim": "1.0.1",
+    "node-forge": "1.2.0"
+  },
   "dependencies": {
     "@angular-builders/custom-webpack": "^13.0.0",
     "@angular/animations": "^13.1.1",
@@ -135,6 +141,7 @@
     "jest-preset-angular": "^11.0.1",
     "lint-staged": "^12.1.5",
     "ng-packagr": "^13.1.2",
+    "npm-force-resolutions": "0.0.10",
     "prettier": "2.5.1",
     "ts-node": "^10.4.0",
     "typescript": "~4.4.4",
