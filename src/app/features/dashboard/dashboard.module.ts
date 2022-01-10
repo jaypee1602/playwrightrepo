@@ -8,7 +8,7 @@ import { SettingsRefObjModule } from '@app/features/settings/refObjects/refObjec
 import { ResizableModule } from 'angular-resizable-element';
 import { CardViewModule } from '@app/components/card-view/card-view.module';
 import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
-import { CategoriesTreeModule } from '@app/components/categories-tree/categories-tree.component.module';
+import { CategoriesTreeModule } from '@app/components/categories-tree/categories-tree.module';
 import { AddWidgetsDialogComponent } from '@app/features/dashboard/add-widgets-dialog/add-widgets-dialog.component';
 import { SharedModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
@@ -53,6 +53,5 @@ import { PartnersWidgetComponent } from './partners-widget/partners-widget.compo
     CategoriesTreeModule,
     TealUIModule,
   ],
-  entryComponents: [AddWidgetsDialogComponent],
 })
 export class DashboardModule {}

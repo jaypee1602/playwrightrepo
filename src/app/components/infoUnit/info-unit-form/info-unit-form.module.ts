@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CardViewModule } from '@app/components/card-view/card-view.module';
-import { ConfirmDialogComponent } from '@app/shared/components/confirm-dialog/confirm-dialog.component';
 import { InfoUnitForwardModule } from '@app/components/infoUnit/info-unit-forward/info-unit-forward.module';
 import { PreRegistrationFormModule } from '@app/components/forms/pre-registration-form/pre-registration-form.module';
 import { PaymentSchedulerFormModule } from '@app/components/forms/payment-scheduler-form/payment-scheduler-form.module';
@@ -15,7 +14,6 @@ import { InfoUnitFormComponent } from './info-unit-form.component';
 
 @NgModule({
   declarations: [InfoUnitFormComponent],
-  entryComponents: [ConfirmDialogComponent],
   imports: [
     SharedModule,
     CardViewModule,

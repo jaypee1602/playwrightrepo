@@ -3,7 +3,6 @@ import { CategoriesSelectModule } from '@app/components/categories-select/catego
 import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { PartnersSelectModule } from '@app/components/partners-select/partners-select.module';
 import { DocumentDialogModule } from '@app/components/document-dialog/document-dialog.module';
-import { DocumentDialogComponent } from '@app/components/document-dialog/document-dialog.component';
 import { StatusSelectModule } from '@app/components/status-select/status-select.module';
 import { UsersSelectModule } from '@app/components/users-select/users-select.module';
 import { SharedModule } from '@app/shared/shared.module';
@@ -14,7 +13,6 @@ import { DocumentsComponent } from './documents.component';
 
 @NgModule({
   declarations: [DocumentsComponent, DocumentsGridComponent],
-  entryComponents: [DocumentDialogComponent],
   imports: [
     SharedModule,
     CategoriesSelectModule,

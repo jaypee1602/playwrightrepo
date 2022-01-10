@@ -17,11 +17,11 @@
     <mat-spinner *ngIf="isLoadingPaymentInstances$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
     <ng-container *ngIf="!(isLoadingPaymentInstances$ | async)">
       <do-pay-info-unit-grid
-        *ngFor="let group of paymentInstancesArr"
+        *ngFor="let group of paymentInstancesArr; let i = index"
         class="instances-item"
         [groupData]="group"
         (displaySummary)="onDisplaySummary($event)"
-        (selectPaymentInstances)="onSelectPaymentInstances($event)">
+        (selectPaymentInstances)="onSelectPaymentInstances($event, i)">
       </do-pay-info-unit-grid>
     </ng-container>
   </div>
@@ -84,6 +84,7 @@
       </div>
       <teal-button
         *ngIf="bankAccounts.length"
+        id="payButton"
         type="button"
         size="medium"
         buttonClass="primary"

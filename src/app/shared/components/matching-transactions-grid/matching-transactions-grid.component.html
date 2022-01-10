@@ -14,7 +14,7 @@
       <span translate>views.transactions.bankAccountName</span>
     </th>
     <td mat-cell *matCellDef="let element">
-      {{ { id: element?.accountId, type: bankAccoutType } | paymentAccountName | async}}
+      {{ { id: element?.accountId, type: bankAccountType } | paymentAccountName | async}}
     </td>
   </ng-container>
 

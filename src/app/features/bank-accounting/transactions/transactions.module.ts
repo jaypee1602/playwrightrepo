@@ -33,11 +33,6 @@ import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matchin
     JournalEntriesGridModule,
     InfoUnitGridModule,
   ],
-  entryComponents: [
-    TransactionAssignDialogComponent,
-    ViewMatchingDialogComponent,
-    ViewJournalEntryDialogComponent,
-  ],
   exports: [TransactionsComponent, TransactionsGridComponent],
 })
 export class TransactionsModule {}
