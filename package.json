@@ -89,7 +89,7 @@
     "@angular/language-service": "~13.1.1",
     "@babel/core": "^7.16.7",
     "@compodoc/compodoc": "^1.1.16",
-    "@ngneat/spectator": "^9.0.0",
+    "@ngneat/spectator": "^10.0.0",
     "@ngrx/schematics": "^13.0.2",
     "@opentelemetry/api": "^1.0.3",
     "@opentelemetry/context-zone-peer-dep": "^1.0.1",
