@@ -198,7 +198,7 @@ export const de = {
       alreadyExist: 'A user with that email already exists',
       invalidEmail: 'Please provide a valid email address',
       addUser: 'Nutzer hinzufügen',
-      addUsers: 'Nutzer hinzufügens',
+      addUsers: 'Nutzer hinzufügen',
       username: 'Nutzername',
       firstName: 'Vorname',
       lastName: 'Nachname',
