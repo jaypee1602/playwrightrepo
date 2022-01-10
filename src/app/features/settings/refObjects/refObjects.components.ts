@@ -163,12 +163,15 @@ export class RefObjectsComponent implements OnInit {
         ...item,
         accountingBeginsAtDate: this.refObjectService.stringifyDate(item.accountingBeginsAtDate),
       };
-      const initRefObject = {
-        ...initFormRefObjects[index],
-        accountingBeginsAtDate: this.refObjectService.stringifyDate(
-          initFormRefObjects[index].accountingBeginsAtDate,
-        ),
-      };
+      let initRefObject = {};
+      if (initFormRefObjects[index]) {
+        initRefObject = {
+          ...initFormRefObjects[index],
+          accountingBeginsAtDate: this.refObjectService.stringifyDate(
+            initFormRefObjects[index].accountingBeginsAtDate,
+          ),
+        };
+      }
       return !isEqual(currRefObject, initRefObject);
     });
   }
