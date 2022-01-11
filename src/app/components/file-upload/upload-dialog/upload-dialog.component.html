@@ -33,7 +33,7 @@
     accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
     label="Dateien auswählen"
     (changeFiles)="onSelectFiles($event)"
-    [filesState]="filesSate">
+    [filesState]="filesState">
   </do-upload-button>
 
   <div class="error-msg">{{errorMessage}}</div>
@@ -52,6 +52,6 @@
     buttonClass="primary"
     text="Upload"
     (buttonClickHandler)="uploadFiles()"
-    [disabled]="!files || filesSate[0]?.loading">
+    [disabled]="!files || filesState[0]?.loading">
   </teal-button>
 </div>

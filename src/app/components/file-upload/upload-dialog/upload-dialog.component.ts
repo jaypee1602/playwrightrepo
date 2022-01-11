@@ -26,7 +26,7 @@ export class UploadDialogComponent {
 
   files: File[];
 
-  filesSate = [];
+  filesState = [];
 
   errorMessage: string;
 
@@ -58,7 +58,7 @@ export class UploadDialogComponent {
   }
 
   onSelectFiles(files: File[]): void {
-    this.filesSate = [];
+    this.filesState = [];
     this.files = files;
   }
 
@@ -86,7 +86,7 @@ export class UploadDialogComponent {
 
   uploadFiles(): void {
     this.errorMessage = '';
-    this.filesSate = Object.entries(this.files).map((el) => ({ loading: !!el.length, icon: null }));
+    this.filesState = Object.entries(this.files).map((el) => ({ loading: !!el.length, icon: null }));
     const upload$ = this.apiService.uploadFiles({
       files: this.files,
       infoUnitCreateDTO: {
@@ -101,7 +101,7 @@ export class UploadDialogComponent {
 
     upload$.subscribe((next) => {
       this.files = null;
-      this.filesSate = next.map((res) => ({
+      this.filesState = next.map((res) => ({
         loading: false,
         icon: res?.file ? 'check_circle' : 'error_outline',
       }));
