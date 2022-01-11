@@ -14,6 +14,8 @@ export class UploadButtonComponent {
 
   @Input() accept: string;
 
+  @Input() filesState: [{ loading: boolean; icon: string }];
+
   @Output() changeFiles = new EventEmitter<File[]>();
 
   onSelectFiles(files: File[]): void {

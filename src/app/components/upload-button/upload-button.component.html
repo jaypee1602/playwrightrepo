@@ -14,8 +14,14 @@
   (change)="onSelectFiles($event.target.files)"
 >
 <div class="file-names">
-  <div *ngFor="let file of files" title="{{file.name}}">
-    {{file.name}}
+  <div *ngFor="let file of files; index as i" title="{{file.name}}">
+    <p>{{file.name}}</p>
+    <mat-spinner *ngIf="filesState[i]?.loading && !filesState[i]?.icon" [diameter]="20"></mat-spinner>
+    <mat-icon
+      [ngClass]="filesState[i]?.icon === 'check_circle' ? 'success' : 'danger'"
+      *ngIf="!filesState[i]?.loading && filesState[i]?.icon">
+      {{filesState[i]?.icon}}
+    </mat-icon>
   </div>
 </div>
 

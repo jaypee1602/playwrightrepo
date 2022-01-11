@@ -24,8 +24,22 @@ input[type="file"] {
   width: calc(100% - #{$upload-btn-width});
 
   > div {
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+
+    p {
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .danger {
+      color: #E50000;
+    }
+
+    .success {
+      color: #18ED77;
+    }
   }
 }

@@ -7,8 +7,10 @@ import {
   RefObject,
   CashBook,
   BankAccount,
+  UploadFileData,
 } from '@app/core/models';
 import { ApiService } from '@app/core/services';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'do-upload-dialog',
@@ -24,7 +26,7 @@ export class UploadDialogComponent {
 
   files: File[];
 
-  isLoading = false;
+  filesSate = [];
 
   errorMessage: string;
 
@@ -33,6 +35,8 @@ export class UploadDialogComponent {
   paymentAccountId: number;
 
   paymentAccountType: PaymentAccountType;
+
+  upload$: Observable<UploadFileData[]>;
 
   @Output() afterUpload = new EventEmitter<AfterUploadData>();
 
@@ -54,6 +58,7 @@ export class UploadDialogComponent {
   }
 
   onSelectFiles(files: File[]): void {
+    this.filesSate = [];
     this.files = files;
   }
 
@@ -81,7 +86,7 @@ export class UploadDialogComponent {
 
   uploadFiles(): void {
     this.errorMessage = '';
-    this.isLoading = true;
+    this.filesSate = Object.entries(this.files).map((el) => ({ loading: !!el.length, icon: null }));
     const upload$ = this.apiService.uploadFiles({
       files: this.files,
       infoUnitCreateDTO: {
@@ -94,17 +99,12 @@ export class UploadDialogComponent {
       },
     });
 
-    upload$.subscribe(
-      () => {
-        this.files = null;
-        this.afterUpload.emit({ success: true });
-        this.isLoading = false;
-      },
-      (error) => {
-        this.errorMessage = error.message;
-        this.afterUpload.emit({ success: false, error });
-        this.isLoading = false;
-      },
-    );
+    upload$.subscribe((next) => {
+      this.files = null;
+      this.filesSate = next.map((res) => ({
+        loading: false,
+        icon: res?.file ? 'check_circle' : 'error_outline',
+      }));
+    });
   }
 }
