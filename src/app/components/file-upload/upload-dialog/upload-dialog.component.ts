@@ -1,8 +1,7 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import {
   Category,
-  AfterUploadData,
   PaymentAccountType,
   RefObject,
   CashBook,
@@ -39,8 +38,6 @@ export class UploadDialogComponent {
   paymentAccountType: PaymentAccountType;
 
   upload$: Observable<UploadFileData[]>;
-
-  @Output() afterUpload = new EventEmitter<AfterUploadData>();
 
   constructor(private apiService: ApiService, public dialogRef: MatDialogRef<UploadDialogComponent>) {}
 
@@ -88,7 +85,7 @@ export class UploadDialogComponent {
 
   uploadFiles(): void {
     this.errorMessage = '';
-    const upload$ = this.apiService.uploadFiles({
+    this.filesState = this.apiService.uploadFiles({
       files: this.files,
       infoUnitCreateDTO: {
         category: this.selectedCategory && this.selectedCategory.name,
@@ -99,7 +96,5 @@ export class UploadDialogComponent {
         paymentAccountType: this.paymentAccountType,
       },
     });
-
-    this.filesState = upload$;
   }
 }
