@@ -28,6 +28,8 @@ export class UploadDialogComponent {
 
   filesState = [];
 
+  uploadStates: Observable<UploadFileData>[];
+
   errorMessage: string;
 
   paid = false;
@@ -86,7 +88,6 @@ export class UploadDialogComponent {
 
   uploadFiles(): void {
     this.errorMessage = '';
-    this.filesState = Object.entries(this.files).map((el) => ({ loading: !!el.length, icon: null }));
     const upload$ = this.apiService.uploadFiles({
       files: this.files,
       infoUnitCreateDTO: {
@@ -99,12 +100,6 @@ export class UploadDialogComponent {
       },
     });
 
-    upload$.subscribe((next) => {
-      this.files = null;
-      this.filesState = next.map((res) => ({
-        loading: false,
-        icon: res?.file ? 'check_circle' : 'error_outline',
-      }));
-    });
+    this.filesState = upload$;
   }
 }

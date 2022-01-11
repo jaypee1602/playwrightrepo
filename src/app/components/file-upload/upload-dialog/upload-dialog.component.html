@@ -52,6 +52,6 @@
     buttonClass="primary"
     text="Upload"
     (buttonClickHandler)="uploadFiles()"
-    [disabled]="!files || filesState[0]?.loading">
+    [disabled]="!files || filesState?.length">
   </teal-button>
 </div>

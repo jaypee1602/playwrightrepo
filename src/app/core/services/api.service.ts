@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
-import { combineLatest, forkJoin, Observable, of, zip } from 'rxjs';
+import { combineLatest, Observable, of, zip } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 import {
   RefObject,
@@ -157,9 +157,9 @@ export class ApiService {
     return this.http.post(environment.api().filesApi, fd).pipe(catchError((error) => of(error?.message)));
   }
 
-  uploadFiles(data: { files: File[]; infoUnitCreateDTO: InfoUnitCreate }): Observable<UploadFileData[]> {
+  uploadFiles(data: { files: File[]; infoUnitCreateDTO: InfoUnitCreate }): Observable<UploadFileData>[] {
     const { files, infoUnitCreateDTO } = data;
-    return forkJoin([...files].map((file) => this.uploadFile({ file, infoUnitCreateDTO })));
+    return [...files].map((file) => this.uploadFile({ file, infoUnitCreateDTO }));
   }
 
   getAllUsers(): Observable<User[]> {
