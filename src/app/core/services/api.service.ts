@@ -1,7 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
 import { combineLatest, Observable, of, zip } from 'rxjs';
-import { catchError, map } from 'rxjs/operators';
+import { catchError, map, shareReplay, tap } from 'rxjs/operators';
+
+import { State } from '@app/core/store';
+import { Store } from '@ngrx/store';
+
 import {
   RefObject,
   Category,
@@ -41,6 +45,7 @@ import {
 } from '@app/core/models';
 import { StoreService } from '@app/core/services/store.service';
 import { environment } from '../../../environments/environment';
+import { InfoUnitsActions } from '../entities/infoUnits';
 
 type DeleteResponse = { message: string; errors: string[] };
 
@@ -48,7 +53,7 @@ type DeleteResponse = { message: string; errors: string[] };
   providedIn: 'root',
 })
 export class ApiService {
-  constructor(private http: HttpClient, private storeService: StoreService) {}
+  constructor(private http: HttpClient, private storeService: StoreService, private store: Store<State>) {}
 
   getCategories(): Observable<Category[]> {
     return this.http
@@ -154,12 +159,25 @@ export class ApiService {
     });
     fd.append('infoUnitCreateDTO', infoUnitCreate);
 
-    return this.http.post(environment.api().filesApi, fd).pipe(catchError((error) => of(error?.message)));
+    return this.http.post(environment.api().filesApi, fd).pipe(
+      catchError((error) => of(error?.message)),
+      shareReplay(1),
+    );
   }
 
   uploadFiles(data: { files: File[]; infoUnitCreateDTO: InfoUnitCreate }): Observable<UploadFileData>[] {
     const { files, infoUnitCreateDTO } = data;
-    return [...files].map((file) => this.uploadFile({ file, infoUnitCreateDTO }));
+    const filesArray = [...files];
+    const lastFileIndex = filesArray.indexOf(filesArray[filesArray.length - 1]);
+    return filesArray.map((file, index) =>
+      this.uploadFile({ file, infoUnitCreateDTO }).pipe(
+        tap(() => {
+          if (lastFileIndex === index) {
+            this.store.dispatch(InfoUnitsActions.loadInfoUnits());
+          }
+        }),
+      ),
+    );
   }
 
   getAllUsers(): Observable<User[]> {
