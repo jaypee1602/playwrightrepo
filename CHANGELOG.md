@@ -14,6 +14,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 
 ## Unreleased
+### Added
+- upload state for documents
 
 ## [2.1.0] - 2021-12-27
 
