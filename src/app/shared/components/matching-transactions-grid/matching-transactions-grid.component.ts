@@ -13,7 +13,7 @@ export class MatchingTransactionsGridComponent {
 
   displayedColumns = ['name', 'purpose', 'bankAccountName', 'valueDate', 'amount'];
 
-  bankAccoutType = PaymentAccountType.BANK_ACCOUNT;
+  bankAccountType = PaymentAccountType.BANK_ACCOUNT;
 
   @Input() set transactions(transactions: Transaction[]) {
     if (transactions) {

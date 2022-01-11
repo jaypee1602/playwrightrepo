@@ -3,7 +3,7 @@ import { BehaviorSubject, Observable } from 'rxjs';
 
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { UtilsService } from '@app/core/services/utils.service';
+import { UtilsService, ApiService } from '@app/core/services';
 import { getRefObjectsAll, getRefObjectsLoading, getRefObjectsAccountsLoading } from '@app/core/entities';
 import { RefObjActions } from '@app/core/entities/refObjects';
 import { NodeTypeIds, RefObject } from '../models';
@@ -20,7 +20,11 @@ export class RefObjectService {
 
   refObjects$: BehaviorSubject<RefObject[]> = new BehaviorSubject([]);
 
-  constructor(private utilsService: UtilsService, private store: Store<State>) {
+  constructor(
+    private utilsService: UtilsService,
+    private store: Store<State>,
+    private apiService: ApiService,
+  ) {
     this.isLoading$ = this.store.select(getRefObjectsLoading);
     this.isLoadingRefObjAccounts$ = this.store.select(getRefObjectsAccountsLoading);
 
@@ -68,5 +72,15 @@ export class RefObjectService {
 
   reload(): void {
     this.store.dispatch(RefObjActions.RefObjLoadAfterBatchSaving());
+  }
+
+  stringifyDate(date: string): string {
+    return this.utilsService.stringifyDate(date);
+  }
+
+  saveBatchRefObjects(
+    refObjects: RefObject[],
+  ): Observable<[RefObject, RefObject[]] | RefObject[] | RefObject> {
+    return this.apiService.saveBatchRefObjects(refObjects);
   }
 }

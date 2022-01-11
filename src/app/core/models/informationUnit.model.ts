@@ -11,7 +11,6 @@ export interface InformationUnit extends InformationUnitDTO {
   paymentAccountType?: PaymentAccountType;
   lineItems?: LineItem[]; // TODO: remove this when lineItems type would be fixed (incorrect lineItemList)
   accounting?: Accounting;
-  purpose?: string;
   position?: number;
 }
 

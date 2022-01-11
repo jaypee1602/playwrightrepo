@@ -8,7 +8,7 @@ import { SettingsRefObjModule } from '@app/features/settings/refObjects/refObjec
 import { ResizableModule } from 'angular-resizable-element';
 import { CardViewModule } from '@app/components/card-view/card-view.module';
 import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
-import { CategoriesTreeModule } from '@app/components/categories-tree/categories-tree.component.module';
+import { CategoriesTreeModule } from '@app/components/categories-tree/categories-tree.module';
 import { AddWidgetsDialogComponent } from '@app/features/dashboard/add-widgets-dialog/add-widgets-dialog.component';
 import { SharedModule } from '@app/shared/shared.module';
 import { TealUIModule } from '@teal-ui';
@@ -19,7 +19,6 @@ import { GuvComponent } from './guv/guv.component';
 import { TransactionsWidgetComponent } from './transactions-widget/transactions-widget.component';
 import { TransactionsListComponent } from './transactions-widget/transactions-list/transactions-list.component';
 import { BankBalanceComponent } from './bank-balance/bank-balance.component';
-import { LiquidityComponent } from './liquidity/liquidity.component';
 import { WidgetsSelectorComponent } from './widgets-selector/widgets-selector.component';
 import { TaskManagerComponent } from './task-manager/task-manager.component';
 import { PaymentAccountsSumComponent } from './payment-accounts-sum/payment-accounts-sum.component';
@@ -34,7 +33,6 @@ import { PartnersWidgetComponent } from './partners-widget/partners-widget.compo
     TransactionsWidgetComponent,
     TransactionsListComponent,
     BankBalanceComponent,
-    LiquidityComponent,
     TaskManagerComponent,
     WidgetsSelectorComponent,
     PaymentAccountsSumComponent,
@@ -55,6 +53,5 @@ import { PartnersWidgetComponent } from './partners-widget/partners-widget.compo
     CategoriesTreeModule,
     TealUIModule,
   ],
-  entryComponents: [AddWidgetsDialogComponent],
 })
 export class DashboardModule {}

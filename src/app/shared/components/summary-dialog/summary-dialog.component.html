@@ -85,7 +85,7 @@
       infoUnit?.accounting?.serviceDateStart ||
       infoUnit?.accounting?.documentDate ||
       journalEntries.length ||
-      infoUnit?.scheduledPayments.length
+      infoUnit?.scheduledPayments?.length
     "
     translate>
     views.dashBoard.detailsRecording
@@ -159,7 +159,7 @@
       </div>
     </div>
     <div
-      *ngIf="infoUnit?.scheduledPayments.length"
+      *ngIf="infoUnit?.scheduledPayments?.length"
       class="summary-item"
       matTooltip="{{ 'infoUnit.scheduledPayment' | translate }}">
       <do-schedule-grid

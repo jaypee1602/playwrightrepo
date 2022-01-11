@@ -15,3 +15,4 @@ export * from './tasks-notifications.service';
 export * from './ref-object.service';
 export * from './accounts.service';
 export * from './journal-entry.service';
+export * from './info-unit-summary.service';

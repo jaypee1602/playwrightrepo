@@ -132,6 +132,7 @@ export const de = {
     uploadDocument: 'Dokument hochladen',
     logout: 'Abmelden',
     workspace: 'Projekte',
+    purpose: 'Verwendungszweck',
   },
   views: {
     permissions: {
@@ -172,7 +173,6 @@ export const de = {
       addWidgets: 'Add widgets',
       bankBalance: 'Bank-Salden',
       guv: 'Was habe ich verdient?',
-      liquidity: 'Zahlungen Vorschau',
       openPositions: 'Offene Rechnungen',
       demands: 'Forderungen',
       liabilities: 'Verbindlichkeiten',
@@ -183,7 +183,6 @@ export const de = {
       preRegistration: 'Vorerfassung',
       detailsRecording: 'Detailerfassung',
       transactions: 'Bankbewegungen',
-      purpose: 'Verwendungszweck',
     },
     costCenter: {
       costCenter: 'Kostenstellen',
@@ -199,7 +198,7 @@ export const de = {
       alreadyExist: 'A user with that email already exists',
       invalidEmail: 'Please provide a valid email address',
       addUser: 'Nutzer hinzufügen',
-      addUsers: 'Nutzer hinzufügens',
+      addUsers: 'Nutzer hinzufügen',
       username: 'Nutzername',
       firstName: 'Vorname',
       lastName: 'Nachname',
@@ -220,6 +219,7 @@ export const de = {
       refSystem: 'Organigramm der Einheiten',
       consultantNumber: 'Consultant Number',
       clientNumber: 'Client Number',
+      accountingBeginsAtDate: 'Buchhaltung beginnen ab',
     },
     manualBooking: {
       pageTitle: 'Manuelle Buchung',
@@ -460,7 +460,6 @@ export const de = {
       category: 'Kategorie',
       refObject: 'Einheit',
       users: 'Nutzer',
-      purpose: 'Purpose',
     },
     quotas: {
       title: 'Manage quotas for unit',

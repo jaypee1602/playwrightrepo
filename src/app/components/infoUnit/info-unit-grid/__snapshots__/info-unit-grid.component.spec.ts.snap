@@ -3,7 +3,6 @@
 exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
 <do-infounit-grid
   __ngContext__={[Function LRootView]}
-  _isExpanded="false"
   _isPaused="false"
   _isPreview={[Function Boolean]}
   _isSelection="false"

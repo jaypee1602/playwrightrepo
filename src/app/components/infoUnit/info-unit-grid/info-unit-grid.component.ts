@@ -20,7 +20,6 @@ import {
   LESS_PAID_STATUS_ID,
   LESS_PRE_ASCERTAINED_HAS_PARTNER_ID,
 } from '@app/constants';
-import { animate, state, style, transition, trigger } from '@angular/animations';
 import { ActivatedRoute } from '@angular/router';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -37,13 +36,6 @@ interface FilterValue {
   selector: 'do-infounit-grid',
   templateUrl: './info-unit-grid.component.html',
   styleUrls: ['./info-unit-grid.component.scss'],
-  animations: [
-    trigger('detailExpand', [
-      state('collapsed', style({ height: '0px', minHeight: '0' })),
-      state('expanded', style({ height: '*' })),
-      transition('expanded <=> collapsed', animate('225ms cubic-bezier(0.4, 0.0, 0.2, 1)')),
-    ]),
-  ],
 })
 export class InfoUnitGridComponent {
   dataSource;
@@ -65,8 +57,6 @@ export class InfoUnitGridComponent {
   _isSelection = false;
 
   _isPaused = false;
-
-  _isExpanded = false;
 
   _isPreview = true;
 
@@ -115,7 +105,6 @@ export class InfoUnitGridComponent {
   @Input() set informationUnits(informationUnits: InformationUnit[]) {
     if (informationUnits) {
       this._infoUnits = [...informationUnits];
-      this.clearPurpose(this._infoUnits);
       this.initTable(this._infoUnits);
       this.handleRoute();
     }
@@ -178,13 +167,6 @@ export class InfoUnitGridComponent {
     if (isPaused) {
       this._isPaused = true;
       this.displayedColumns.push('pauseColumn');
-    }
-  }
-
-  @Input() set isExpanded(isExpanded: boolean) {
-    if (isExpanded) {
-      this._isExpanded = true;
-      this.displayedColumns.push('editColumn');
     }
   }
 
@@ -359,18 +341,5 @@ export class InfoUnitGridComponent {
 
   openSelect(name: string): void {
     this.openChanges.next(name);
-  }
-
-  changePurpose(value: string, infoUnit: InformationUnit): void {
-    // eslint-disable-next-line no-param-reassign
-    infoUnit.purpose = value;
-    this.emitInfoUnits();
-  }
-
-  clearPurpose(infoUnits: InformationUnit[]): void {
-    if (infoUnits.some((item) => item.purpose)) {
-      // eslint-disable-next-line no-param-reassign
-      infoUnits.forEach((item) => delete item.purpose);
-    }
   }
 }
