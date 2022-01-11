@@ -19,7 +19,7 @@
     "docs:json": "npx compodoc --config projects/teal-ui/.compodocrc.json --exportFormat json",
     "storybook": "npm run docs:json && start-storybook -p 6006",
     "build-storybook": "npm run docs:json && build-storybook --no-dll --port 6006",
-    "preinstall": "npx npm-force-resolutions"
+    "preinstall": "([ ! -f package-lock.json ] && npm install --package-lock-only --ignore-scripts --no-audit); npx npm-force-resolutions"
   },
   "husky": {
     "hooks": {
@@ -61,7 +61,7 @@
     "@swimlane/ngx-graph": "^7.2.0",
     "@types/luxon": "^2.0.9",
     "angular-oauth2-oidc": "^12.1.0",
-    "angular-resizable-element": "^4.0.0",
+    "angular-resizable-element": "^5.0.0",
     "canvas-confetti": "^1.4.0",
     "chart.js": "^2.9.3",
     "debounce-decorator": "^1.0.6",
