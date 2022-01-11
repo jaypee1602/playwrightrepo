@@ -15,9 +15,36 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
+## Unreleased
+
+### Internal
+- updated some dependencies
+- added 'NPM Force Resolutions' to fix security vulnerabilities
+
+## [2.2.1] - 2022-01-10
+
+### Fixed
+- no ability to save new 'Ref Object'
+
+## [2.2.0] - 2022-01-07
+
+### Added
+- a user can select what they want to pay per information unit
+- server side sorting for transactions 
+
+### Changed
+- limit and status transactions filtering
+
+### Fixed
+- payment disappears only after page refresh on the 'Zahlen' page
+
+### Removed
+- the 'Zahlungen Vorschau' widget
+
 ## [2.1.0] - 2021-12-27
 
 ### Added
+- implemented possibility to limit transactions
 - the admin role has all info unit permissions
 - side sheet
 

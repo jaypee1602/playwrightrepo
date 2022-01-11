@@ -5,20 +5,30 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { NodeTypeIds, RefObject, RefObjectsChart, User, UserRights } from '@app/core/models';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
-import { ApiService, UserService, RefObjectService } from '@app/core/services';
+import { UserService, RefObjectService } from '@app/core/services';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { getMyUserRights, MyUserRightsLoad } from '@app/core/store/my-user';
 import Debounce from 'debounce-decorator';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { CLIENT_NUMBER_PATTERN, CONSULTANT_NUMBER_PATTERN } from '@app/constants';
+import { CLIENT_NUMBER_PATTERN, CONSULTANT_NUMBER_PATTERN, DATE_FORMATS } from '@app/constants';
 import isEqual from 'lodash/isEqual';
+import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
+import { MomentDateAdapter } from '@angular/material-moment-adapter';
 
 @UntilDestroy()
 @Component({
   selector: 'do-ref-objects',
   templateUrl: './refObjects.component.html',
   styleUrls: ['./refObjects.component.scss'],
+  providers: [
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: [MAT_DATE_LOCALE],
+    },
+    { provide: MAT_DATE_FORMATS, useValue: DATE_FORMATS },
+  ],
 })
 export class RefObjectsComponent implements OnInit {
   isLoading$: Observable<boolean>;
@@ -63,7 +73,6 @@ export class RefObjectsComponent implements OnInit {
     private store: Store<State>,
     private confirmDialogService: ConfirmDialogService,
     private fb: FormBuilder,
-    private apiService: ApiService,
     private refObjectService: RefObjectService,
     private translateService: TranslateService,
     private readonly userService: UserService,
@@ -124,6 +133,7 @@ export class RefObjectsComponent implements OnInit {
       clientNumber: item.clientNumber,
       inputTaxDeductionQuotas: item.inputTaxDeductionQuotas,
       bookingIds: item.bookingIds,
+      accountingBeginsAtDate: item.accountingBeginsAtDate,
     }));
     const currNew = curr.map((item) => ({
       firstName: item.firstName,
@@ -135,6 +145,7 @@ export class RefObjectsComponent implements OnInit {
       clientNumber: item.clientNumber,
       inputTaxDeductionQuotas: item.inputTaxDeductionQuotas,
       bookingIds: item.bookingIds,
+      accountingBeginsAtDate: item.accountingBeginsAtDate,
     }));
     return isEqual(newPrev, currNew);
   }
@@ -148,7 +159,20 @@ export class RefObjectsComponent implements OnInit {
         : [];
 
     this.refObjectsForSave = currFormRefObjects.filter((item, index) => {
-      return !isEqual(item, initFormRefObjects[index]);
+      const currRefObject = {
+        ...item,
+        accountingBeginsAtDate: this.refObjectService.stringifyDate(item.accountingBeginsAtDate),
+      };
+      let initRefObject = {};
+      if (initFormRefObjects[index]) {
+        initRefObject = {
+          ...initFormRefObjects[index],
+          accountingBeginsAtDate: this.refObjectService.stringifyDate(
+            initFormRefObjects[index].accountingBeginsAtDate,
+          ),
+        };
+      }
+      return !isEqual(currRefObject, initRefObject);
     });
   }
 
@@ -165,6 +189,7 @@ export class RefObjectsComponent implements OnInit {
       childrenIds: [[]],
       bookingIds: [[]],
       inputTaxDeductionQuotas: [{}],
+      accountingBeginsAtDate: [null],
     });
   }
 
@@ -205,6 +230,7 @@ export class RefObjectsComponent implements OnInit {
         consultantNumber: item.consultantNumber,
         clientNumber: item.clientNumber,
         inputTaxDeductionQuotas: item.inputTaxDeductionQuotas,
+        accountingBeginsAtDate: item.accountingBeginsAtDate,
       });
       this.getRefObjectFormGroup(index).controls.nodeType.disable();
     });
@@ -235,7 +261,7 @@ export class RefObjectsComponent implements OnInit {
       return newItem;
     });
 
-    this.apiService
+    this.refObjectService
       .saveBatchRefObjects(this.refObjectsForSave)
       .pipe(untilDestroyed(this))
       .subscribe(
@@ -245,10 +271,12 @@ export class RefObjectsComponent implements OnInit {
           if (refObjects) {
             this.refObjectService.reload();
           }
+          this.refObjectsForSave = [];
         },
         () => {
           this.isAction = false;
           this.isAddBtnDisabled = false;
+          this.refObjectsForSave = [];
         },
       );
   }

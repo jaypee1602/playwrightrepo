@@ -1,5 +1,11 @@
 import { createAction, props } from '@ngrx/store';
-import { CashBookTransaction, CreatePaymentData, Payment, Transaction } from '@app/core/models';
+import {
+  CashBookTransaction,
+  Payment,
+  Transaction,
+  PaymentInstance,
+  PaymentPositions,
+} from '@app/core/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const createTransaction = createAction(
@@ -34,7 +40,7 @@ export const loadCashBookTransactionsFail = createAction(
 
 export const createPayment = createAction(
   '[Payments API] Create Payment',
-  props<{ finApiBankAccountId: number; payments: CreatePaymentData[] }>(),
+  props<{ finApiBankAccountId: number; positions: PaymentPositions[] }>(),
 );
 
 export const createPaymentSuccess = createAction('[Payments API] Create Payment Success');
@@ -68,17 +74,32 @@ export const loadBankDataFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
-export const getAssignedTransaction = createAction(
+export const loadAssignedTransaction = createAction(
   '[Transaction Assigns API] Get JournalEntry By Id',
   props<{ id: number }>(),
 );
 
-export const getAssignedTransactionSuccess = createAction(
+export const loadAssignedTransactionSuccess = createAction(
   '[Transaction Assigns API] Get JournalEntry By Id Success',
   props<{ assignedTransaction: Transaction }>(),
 );
 
-export const getAssignedTransactionFail = createAction(
+export const loadAssignedTransactionFail = createAction(
   '[Transaction Assigns API] Get JournalEntry By Id Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
+export const loadPaymentInstances = createAction(
+  '[InformationUnits API] Load Payment Instances',
+  props<{ refObjectId: number }>(),
+);
+
+export const loadPaymentInstancesSuccess = createAction(
+  '[InformationUnits API] Load Payment Instances Success',
+  props<{ paymentInstances: PaymentInstance[] }>(),
+);
+
+export const loadPaymentInstancesFail = createAction(
+  '[InformationUnits API] Load Payment Instances Fail',
   props<{ error: HttpErrorResponse }>(),
 );

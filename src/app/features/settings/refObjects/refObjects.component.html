@@ -39,7 +39,7 @@
                     <mat-form-field class="full-width-field" appearance="outline">
                       <mat-label translate>views.refObject.firstName</mat-label>
                       <input matInput
-                             placeholder="{{('views.refObject.firstName' | translate)}}"
+                             placeholder="{{'views.refObject.firstName' | translate}}"
                              [value]="refObject.controls.firstName.value || ''" formControlName="firstName">
                     </mat-form-field>
                   </div>
@@ -47,7 +47,7 @@
                     <mat-form-field class="full-width-field" appearance="outline">
                       <mat-label translate>views.refObject.lastName</mat-label>
                       <input matInput
-                             placeholder="{{('views.refObject.lastName' | translate)}}"
+                             placeholder="{{'views.refObject.lastName' | translate}}"
                              [value]="refObject.controls.lastName.value || ''"
                              formControlName="lastName">
                     </mat-form-field>
@@ -55,11 +55,27 @@
                 </div>
               </ng-container>
 
+              <div class="row">
+                <div class="col-sm-12">
+                  <mat-form-field class="full-width-field">
+                    <mat-label translate>views.refObject.accountingBeginsAtDate</mat-label>
+                    <input
+                      matInput
+                      doMaskDate
+                      [matDatepicker]="accountingBeginsAtDate"
+                      placeholder="tt.mm.yyyy"
+                      formControlName="accountingBeginsAtDate">
+                    <mat-datepicker-toggle matSuffix [for]="accountingBeginsAtDate"></mat-datepicker-toggle>
+                    <mat-datepicker #accountingBeginsAtDate></mat-datepicker>
+                  </mat-form-field>
+                </div>
+              </div>
+
               <ng-template #fieldName>
                 <mat-form-field class="full-width-field" appearance="outline">
                   <mat-label translate>basicEntities.name</mat-label>
                   <input matInput
-                         placeholder="{{('basicEntities.name' | translate)}}"
+                         placeholder="{{'basicEntities.name' | translate}}"
                          [value]="refObject.controls.name.value || ''" formControlName="name">
                 </mat-form-field>
               </ng-template>
@@ -83,7 +99,7 @@
                     <mat-label translate>views.refObject.consultantNumber</mat-label>
                     <input matInput
                            type="number"
-                           placeholder="{{('views.refObject.consultantNumber' | translate)}}"
+                           placeholder="{{'views.refObject.consultantNumber' | translate}}"
                            [value]="refObject.controls.consultantNumber.value" formControlName="consultantNumber">
                   </mat-form-field>
                 </div>
@@ -111,7 +127,7 @@
                 ? ('views.refObject.unableToDeleteBooked' | translate)
                 : ('actions.remove' | translate)"
             >
-              <button mat-icon-button
+              <button class="delete-button" mat-icon-button
                       (click)="deleteRefObjectFormItem(refObject, i)"
                       [disabled]="!!refObject.controls.bookingIds?.value?.length">
                 <mat-icon>delete</mat-icon>
@@ -121,12 +137,13 @@
         </do-card-view>
       </div>
       <span [matTooltip]="!isAddBtnDisabled ? ('actions.add' | translate) : ''">
-        <button mat-icon-button
-          [disabled]="isAddBtnDisabled"
-          (click)="addRefObjectFormItem()"
-          color="primary"
-          class="add-ref-object">
-          <mat-icon>add</mat-icon>
+        <button id="addButton"
+                mat-icon-button
+                [disabled]="isAddBtnDisabled"
+                (click)="addRefObjectFormItem()"
+                color="primary"
+                class="add-ref-object">
+                <mat-icon>add</mat-icon>
         </button>
       </span>
 

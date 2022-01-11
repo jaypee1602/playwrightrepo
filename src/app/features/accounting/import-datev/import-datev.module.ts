@@ -18,7 +18,6 @@ import { ImportMappingsGridComponent } from './import-mappings-grid/import-mappi
     ImportContainersGridComponent,
     ImportMappingsGridComponent,
   ],
-  entryComponents: [CostCenterDialogComponent, MappingNameDialogComponent],
   imports: [RefObjectSelectModule, SharedModule, UploadButtonModule, MappingSelectModule, TealUIModule],
   exports: [ImportDatevComponent],
 })

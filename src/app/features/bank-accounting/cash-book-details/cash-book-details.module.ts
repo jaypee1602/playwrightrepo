@@ -15,7 +15,6 @@ import { CancelTransactionDialogComponent } from './cancel-transaction-dialog/ca
     CashbookTransactionsGridComponent,
     CancelTransactionDialogComponent,
   ],
-  entryComponents: [CancelTransactionDialogComponent],
   imports: [SharedModule, CardViewModule, NumberInputModule, TextareaFieldModule],
   exports: [CashBookDetailsComponent, CashbookTransactionsGridComponent],
 })

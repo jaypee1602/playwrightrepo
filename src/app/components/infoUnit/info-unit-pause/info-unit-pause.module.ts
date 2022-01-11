@@ -6,7 +6,6 @@ import { PauseDialogComponent } from './pause-dialog/pause-dialog.component';
 
 @NgModule({
   declarations: [InfoUnitPauseContainer, PauseDialogComponent],
-  entryComponents: [PauseDialogComponent],
   imports: [SharedModule, TextareaFieldModule],
   exports: [InfoUnitPauseContainer],
 })

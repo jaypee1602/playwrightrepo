@@ -6,11 +6,8 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
-import {
-  getAssignedTransaction,
-  getIsLoadingAssignedTransaction,
-} from '@app/features/bank-accounting/bank-accounting.selectors';
 import { EntityActions, getIsLoadingAssignedJournalEntry, getJournalEntryById } from '@app/core/entities';
+import { getAssignedTransaction, getIsLoadingAssignedTransaction } from '../../bank-accounting.selectors';
 import * as actions from '../../bank-accounting.actions';
 
 @Component({
@@ -75,7 +72,7 @@ export class TransactionAssignsGridComponent {
   getData(transactionAssign: TransactionAssign): void {
     const { journalEntryId, transactionId } = transactionAssign;
     this.store.dispatch(EntityActions.JournalEntriesActions.GetJournalEntryById({ id: journalEntryId }));
-    this.store.dispatch(actions.getAssignedTransaction({ id: transactionId }));
+    this.store.dispatch(actions.loadAssignedTransaction({ id: transactionId }));
     this.journalEntry$ = this.store.select(getJournalEntryById, journalEntryId);
   }
 }
