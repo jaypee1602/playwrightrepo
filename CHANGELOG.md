@@ -17,6 +17,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
+### Changed
+- redesigned form input fields
+
 ### Internal
 - updated some dependencies
 - added 'NPM Force Resolutions' to fix security vulnerabilities
