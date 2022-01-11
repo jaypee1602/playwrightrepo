@@ -29,8 +29,6 @@ export class UploadDialogComponent {
 
   uploadStates: Observable<UploadFileData>[];
 
-  errorMessage: string;
-
   paid = false;
 
   paymentAccountId: number;
@@ -84,7 +82,6 @@ export class UploadDialogComponent {
   }
 
   uploadFiles(): void {
-    this.errorMessage = '';
     this.filesState = this.apiService.uploadFiles({
       files: this.files,
       infoUnitCreateDTO: {
