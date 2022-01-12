@@ -73,7 +73,7 @@
     "mobile-drag-drop": "^2.3.0-rc.2",
     "ng2-charts": "^2.4.3",
     "ngx-chips": "^2.2.2",
-    "ngx-drag-drop": "^2.0.0",
+    "ngx-drag-drop": "^13.0.0",
     "o-ngx-tree": "^8.0.1",
     "rrule": "^2.6.8",
     "rxjs": "~6.6.6",
