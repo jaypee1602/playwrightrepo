@@ -42,7 +42,6 @@ import {
 } from '@app/core/models';
 import { StoreService } from '@app/core/services/store.service';
 import { environment } from '../../../environments/environment';
-import { InfoUnitsActions } from '../entities/infoUnits';
 import { InfoUnitService } from './info-unit.service';
 
 type DeleteResponse = { message: string; errors: string[] };
