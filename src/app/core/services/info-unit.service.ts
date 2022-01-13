@@ -21,7 +21,7 @@ export class InfoUnitService {
     private journalEntryService: JournalEntryService,
     private partnerService: PartnerService,
   ) {
-    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
+    this.loadInfoUnits();
   }
 
   save(infoUnit: InformationUnit, notify = false): Observable<InformationUnit> {
@@ -162,5 +162,9 @@ export class InfoUnitService {
 
   getFileDataStreamUrl(id: number): string {
     return this.apiService.getFileDataStreamUrl(id);
+  }
+
+  loadInfoUnits() {
+    this.store.dispatch(EntityActions.InfoUnitsActions.loadInfoUnits());
   }
 }

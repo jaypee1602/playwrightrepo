@@ -3,9 +3,6 @@ import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/comm
 import { combineLatest, Observable, of, zip } from 'rxjs';
 import { catchError, map, shareReplay, tap } from 'rxjs/operators';
 
-import { State } from '@app/core/store';
-import { Store } from '@ngrx/store';
-
 import {
   RefObject,
   Category,
@@ -46,6 +43,7 @@ import {
 import { StoreService } from '@app/core/services/store.service';
 import { environment } from '../../../environments/environment';
 import { InfoUnitsActions } from '../entities/infoUnits';
+import { InfoUnitService } from './info-unit.service';
 
 type DeleteResponse = { message: string; errors: string[] };
 
@@ -53,7 +51,11 @@ type DeleteResponse = { message: string; errors: string[] };
   providedIn: 'root',
 })
 export class ApiService {
-  constructor(private http: HttpClient, private storeService: StoreService, private store: Store<State>) {}
+  constructor(
+    private http: HttpClient,
+    private storeService: StoreService,
+    private infoUnitService: InfoUnitService,
+  ) {}
 
   getCategories(): Observable<Category[]> {
     return this.http
@@ -173,7 +175,7 @@ export class ApiService {
       this.uploadFile({ file, infoUnitCreateDTO }).pipe(
         tap(() => {
           if (lastFileIndex === index) {
-            this.store.dispatch(InfoUnitsActions.loadInfoUnits());
+            this.infoUnitService.loadInfoUnits();
           }
         }),
       ),
