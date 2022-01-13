@@ -35,8 +35,6 @@ export class UploadDialogComponent {
 
   paymentAccountType: PaymentAccountType;
 
-  upload$: Observable<UploadFileData[]>;
-
   constructor(private apiService: ApiService, public dialogRef: MatDialogRef<UploadDialogComponent>) {}
 
   onSelectRefObject(refObject: RefObject): void {
