@@ -15,11 +15,6 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
-## Unreleased
-
-### Added
-- implemented redesigned login page
-
 ### Internal
 - updated some dependencies
 - added 'NPM Force Resolutions' to fix security vulnerabilities
