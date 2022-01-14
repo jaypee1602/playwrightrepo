@@ -1,7 +1,8 @@
 <div *ngIf="formGroup" [formGroup]="formGroup">
   <div [ngClass]="{'row': isHorizontalFields}">
     <div [ngClass]="{'col-sm-4': isHorizontalFields}">
-      <mat-form-field class="full-width-field" hideRequiredMarker>
+      <mat-form-field appearance="outline" class="full-width-field" hideRequiredMarker>
+        <mat-label translate>basicEntities.name</mat-label>
         <input formControlName="name" matInput placeholder="{{('basicEntities.name' | translate)}}*">
       </mat-form-field>
     </div>

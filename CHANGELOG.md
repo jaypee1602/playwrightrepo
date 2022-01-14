@@ -26,6 +26,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Changed
 - replaced Digital Office favicon
+- redesigned form input fields
 
 ## [2.2.1] - 2022-01-10
 

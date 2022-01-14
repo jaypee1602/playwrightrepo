@@ -36,14 +36,16 @@
               <ng-container *ngIf="refObject.controls.nodeType.value === nodeTypeIds.RefPerson; else fieldName">
                 <div class="row">
                   <div class="col-sm-6">
-                    <mat-form-field class="full-width-field">
+                    <mat-form-field class="full-width-field" appearance="outline">
+                      <mat-label translate>views.refObject.firstName</mat-label>
                       <input matInput
                              placeholder="{{'views.refObject.firstName' | translate}}"
                              [value]="refObject.controls.firstName.value || ''" formControlName="firstName">
                     </mat-form-field>
                   </div>
                   <div class="col-sm-6">
-                    <mat-form-field class="full-width-field">
+                    <mat-form-field class="full-width-field" appearance="outline">
+                      <mat-label translate>views.refObject.lastName</mat-label>
                       <input matInput
                              placeholder="{{'views.refObject.lastName' | translate}}"
                              [value]="refObject.controls.lastName.value || ''"
@@ -70,7 +72,8 @@
               </div>
 
               <ng-template #fieldName>
-                <mat-form-field class="full-width-field">
+                <mat-form-field class="full-width-field" appearance="outline">
+                  <mat-label translate>basicEntities.name</mat-label>
                   <input matInput
                          placeholder="{{'basicEntities.name' | translate}}"
                          [value]="refObject.controls.name.value || ''" formControlName="name">
@@ -92,7 +95,8 @@
 
               <div class="row">
                 <div class="col-sm-6">
-                  <mat-form-field class="full-width-field">
+                  <mat-form-field class="full-width-field" appearance="outline">
+                    <mat-label translate>views.refObject.consultantNumber</mat-label>
                     <input matInput
                            type="number"
                            placeholder="{{'views.refObject.consultantNumber' | translate}}"
@@ -100,7 +104,8 @@
                   </mat-form-field>
                 </div>
                 <div class="col-sm-6">
-                  <mat-form-field class="full-width-field">
+                  <mat-form-field class="full-width-field" appearance="outline">
+                    <mat-label translate>views.refObject.clientNumber</mat-label>
                     <input matInput
                            type="number"
                            placeholder="{{('views.refObject.clientNumber' | translate)}}"
