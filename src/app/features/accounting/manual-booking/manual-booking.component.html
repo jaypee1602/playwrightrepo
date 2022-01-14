@@ -49,7 +49,9 @@
       [dateType]="dateType"
       (editJournalEntry)="handleEditJournalEntry($event)"
       (deleteJournalEntry)="handleDeleteJournalEntry($event)"
-      [isLoading]="false">
+      [isLoading]="false"
+      [paging]="paging$ | async"
+      (paginate)="onPaginate($event)">
     </do-journal-entries-grid>
   </ng-container>
 </div>

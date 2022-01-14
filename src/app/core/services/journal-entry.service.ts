@@ -12,6 +12,8 @@ import { EntityActions, getJournalEntriesAll, getJournalEntriesIsLoading } from 
 declare interface JournalEntryQueryDescriptor {
   infoUnitId?: number;
   refObjectId?: number;
+  page?: number;
+  size?: number;
 }
 
 @Injectable({

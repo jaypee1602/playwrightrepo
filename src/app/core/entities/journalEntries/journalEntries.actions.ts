@@ -1,15 +1,15 @@
 import { createAction, props } from '@ngrx/store';
-import { JournalEntryExportContainer, JournalEntry } from '@app/core/models';
+import { JournalEntryExportContainer, JournalEntry, Paging } from '@app/core/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const JournalEntriesLoad = createAction(
   '[Journal Entries API] Load JournalEntries',
-  props<{ infoUnitId?: number; refObjectId?: number }>(),
+  props<{ infoUnitId?: number; refObjectId?: number; page?: number; size?: number }>(),
 );
 
 export const JournalEntriesLoadSuccess = createAction(
   '[Journal Entries API] Load JournalEntries Success',
-  props<{ journalEntries: JournalEntry[]; infoUnitId?: number; refObjectId?: number }>(),
+  props<{ journalEntries: JournalEntry[]; pageable?: Paging; infoUnitId?: number; refObjectId?: number }>(),
 );
 
 export const JournalEntriesLoadFail = createAction(
