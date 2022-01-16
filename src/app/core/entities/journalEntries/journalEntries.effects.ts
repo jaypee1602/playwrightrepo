@@ -86,19 +86,24 @@ export class JournalEntriesEffects {
   loadJournalEntries$ = createEffect(() =>
     this.actions$.pipe(
       ofType(JournalEntriesActions.JournalEntriesLoad),
-      mergeMap(({ infoUnitId, refObjectId }) => {
+      mergeMap(({ infoUnitId, refObjectId, page, size }) => {
         const getHandler = () => {
           if (infoUnitId) {
             return this.apiService.getAllJournalEntriesByInfoUnitId(infoUnitId);
           }
           if (refObjectId) {
-            return this.apiService.getJournalEntriesByRefObjectId(refObjectId);
+            return this.apiService.getJournalEntriesByRefObjectId(refObjectId, page, size);
           }
           return this.apiService.getAllJournalEntries();
         };
         return getHandler().pipe(
-          map((journalEntries) =>
-            JournalEntriesActions.JournalEntriesLoadSuccess({ journalEntries, infoUnitId, refObjectId }),
+          map(({ journalEntries, pageable }) =>
+            JournalEntriesActions.JournalEntriesLoadSuccess({
+              journalEntries,
+              pageable,
+              infoUnitId,
+              refObjectId,
+            }),
           ),
           catchError((error) => of(JournalEntriesActions.JournalEntriesLoadFail({ error }))),
         );

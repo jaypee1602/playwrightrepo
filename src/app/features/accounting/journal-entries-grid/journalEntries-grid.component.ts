@@ -1,7 +1,13 @@
 import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { Dictionary } from '@ngrx/entity';
 import { MatTableDataSource } from '@angular/material/table';
-import { DateTypes, JournalEntryStatus, JournalEntry, JournalEntrySourceType } from '@app/core/models';
+import {
+  DateTypes,
+  JournalEntryStatus,
+  JournalEntry,
+  JournalEntrySourceType,
+  Paging,
+} from '@app/core/models';
 import { FilterNames } from '@app/constants';
 import { MatSort } from '@angular/material/sort';
 
@@ -28,6 +34,14 @@ export class JournalEntriesGridComponent {
   creatorNames: Dictionary<string> = {};
 
   filterValue: FilterValue;
+
+  length: number;
+
+  pageIndex: number;
+
+  pageSize: number;
+
+  pageSizeOptions: number[] = [5, 10, 20, 50, 100];
 
   @Input() isLoading = false;
 
@@ -78,9 +92,20 @@ export class JournalEntriesGridComponent {
     this.setDataFilter(this.filterValue);
   }
 
+  @Input() set paging(paging: Paging) {
+    if (paging) {
+      this.setPagination(paging.totalElements, paging.currentPageNumber, paging.pageSize);
+    }
+  }
+
   @Output() deleteJournalEntry = new EventEmitter<number>();
 
   @Output() editJournalEntry = new EventEmitter<JournalEntry>();
+
+  @Output() paginate = new EventEmitter<{
+    page: number;
+    size: number;
+  }>();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
@@ -121,5 +146,18 @@ export class JournalEntriesGridComponent {
 
   editEntry(journalEntry: JournalEntry): void {
     this.editJournalEntry.emit(journalEntry);
+  }
+
+  setPagination(length: number, pageIndex: number, pageSize: number): void {
+    this.length = length;
+    this.pageIndex = pageIndex;
+    this.pageSize = pageSize;
+  }
+
+  changePage(event): void {
+    this.paginate.emit({
+      page: event.pageIndex,
+      size: event.pageSize,
+    });
   }
 }

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-expressions */
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
 import { combineLatest, Observable, zip } from 'rxjs';
@@ -338,25 +339,38 @@ export class ApiService {
       .pipe(map((data: { userSettings: UserSettings }) => data.userSettings));
   }
 
-  getAllJournalEntries(): Observable<JournalEntry[]> {
-    return this.http
-      .get(environment.api().journalEntriesApi)
-      .pipe(map((data: { journalEntries: JournalEntry[] }) => data.journalEntries));
+  getAllJournalEntries(): Observable<{ journalEntries: JournalEntry[]; pageable?: Paging }> {
+    return this.http.get<{ journalEntries: JournalEntry[]; pageable?: Paging }>(
+      environment.api().journalEntriesApi,
+    );
   }
 
-  getAllJournalEntriesByInfoUnitId(infoUnitId: number): Observable<JournalEntry[]> {
+  getAllJournalEntriesByInfoUnitId(
+    infoUnitId: number,
+  ): Observable<{ journalEntries: JournalEntry[]; pageable?: Paging }> {
     const httpParams = new HttpParams().set('informationUnitId', infoUnitId);
     const httpOptions = { params: httpParams };
-    return this.http
-      .get<{ journalEntries: JournalEntry[] }>(environment.api().journalEntriesApi, httpOptions)
-      .pipe(map((data: { journalEntries: JournalEntry[] }) => data.journalEntries));
+    return this.http.get<{ journalEntries: JournalEntry[]; pageable?: Paging }>(
+      environment.api().journalEntriesApi,
+      httpOptions,
+    );
   }
 
-  getJournalEntriesByRefObjectId(refObjectId: number): Observable<JournalEntry[]> {
-    const params = new HttpParams().set('refObjectId', `${refObjectId}`);
-    return this.http
-      .get<{ journalEntries: JournalEntry[] }>(environment.api().journalEntriesApi, { params })
-      .pipe(map((data: { journalEntries: JournalEntry[] }) => data.journalEntries));
+  getJournalEntriesByRefObjectId(
+    refObjectId: number,
+    page?: number,
+    size?: number,
+  ): Observable<{ journalEntries: JournalEntry[]; pageable?: Paging }> {
+    let params = new HttpParams();
+    params = params.append('refObjectId', `${refObjectId}`);
+    // eslint-disable @typescript-eslint/no-unused-expressions
+    page && (params = params.append('page', `${page}`));
+    size && (params = params.append('size', `${size}`));
+    let JournalEntriesUrl = environment.api().journalEntriesApi;
+    (page || size) && (JournalEntriesUrl = `${JournalEntriesUrl}/paginated`);
+    return this.http.get<{ journalEntries: JournalEntry[]; pageable?: Paging }>(JournalEntriesUrl, {
+      params,
+    });
   }
 
   updateJournalEntry(journalEntry: Partial<JournalEntry>): Observable<JournalEntry> {
