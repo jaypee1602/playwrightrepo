@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
 import { combineLatest, Observable, zip } from 'rxjs';
 import { map } from 'rxjs/operators';
+
 import {
   RefObject,
   Category,
@@ -27,11 +28,9 @@ import {
   ImportMapping,
   ImportData,
   ImportContainer,
-  UploadFileData,
   Transaction,
   Paging,
   BankConnection,
-  InfoUnitCreate,
   AccountTotalsDescriptor,
   Matching,
   TransactionAssignCreate,
@@ -140,28 +139,6 @@ export class ApiService {
         `${environment.api().informationUnitsApi}/${infoUnitId}/comments`,
       )
       .pipe(map((data: { comments: InformationUnitComment[] }) => data.comments));
-  }
-
-  uploadFile(data: UploadFileData): Observable<UploadFileData> {
-    const { file, infoUnitCreateDTO } = data;
-
-    const fd = new FormData();
-
-    fd.append('source', 'WEB_UPLOAD');
-    fd.append('file', file, file.name);
-
-    const infoUnitCreate = new Blob([JSON.stringify(infoUnitCreateDTO)], {
-      type: 'application/json',
-    });
-    fd.append('infoUnitCreateDTO', infoUnitCreate);
-
-    return this.http.post(environment.api().filesApi, fd);
-  }
-
-  uploadFiles(data: { files: File[]; infoUnitCreateDTO: InfoUnitCreate }): Observable<UploadFileData[]> {
-    const { files, infoUnitCreateDTO } = data;
-    const uploads = [...files].map((file) => this.uploadFile({ file, infoUnitCreateDTO }));
-    return zip(...uploads);
   }
 
   getAllUsers(): Observable<User[]> {

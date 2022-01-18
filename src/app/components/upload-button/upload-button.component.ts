@@ -1,4 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { UploadFileData } from '@app/core/models';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'do-upload-button',
@@ -13,6 +15,8 @@ export class UploadButtonComponent {
   @Input() multiple = true;
 
   @Input() accept: string;
+
+  @Input() filesState: Observable<UploadFileData>[];
 
   @Output() changeFiles = new EventEmitter<File[]>();
 
