@@ -8,7 +8,7 @@ import {
   BankAccount,
   UploadFileData,
 } from '@app/core/models';
-import { ApiService } from '@app/core/services';
+import { UploadService } from '@app/core/services/upload.service';
 import { Observable } from 'rxjs';
 
 @Component({
@@ -35,7 +35,7 @@ export class UploadDialogComponent {
 
   paymentAccountType: PaymentAccountType;
 
-  constructor(private apiService: ApiService, public dialogRef: MatDialogRef<UploadDialogComponent>) {}
+  constructor(private uploadService: UploadService, public dialogRef: MatDialogRef<UploadDialogComponent>) {}
 
   onSelectRefObject(refObject: RefObject): void {
     this.selectedRefObject = refObject;
@@ -80,7 +80,7 @@ export class UploadDialogComponent {
   }
 
   uploadFiles(): void {
-    this.filesState = this.apiService.uploadFiles({
+    this.filesState = this.uploadService.uploadFiles({
       files: this.files,
       infoUnitCreateDTO: {
         category: this.selectedCategory && this.selectedCategory.name,

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
-import { combineLatest, Observable, of, zip } from 'rxjs';
-import { catchError, map, shareReplay, tap } from 'rxjs/operators';
+import { combineLatest, Observable, zip } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 import {
   RefObject,
@@ -27,11 +27,9 @@ import {
   ImportMapping,
   ImportData,
   ImportContainer,
-  UploadFileData,
   Transaction,
   Paging,
   BankConnection,
-  InfoUnitCreate,
   AccountTotalsDescriptor,
   Matching,
   TransactionAssignCreate,
@@ -42,7 +40,6 @@ import {
 } from '@app/core/models';
 import { StoreService } from '@app/core/services/store.service';
 import { environment } from '../../../environments/environment';
-import { InfoUnitService } from './info-unit.service';
 
 type DeleteResponse = { message: string; errors: string[] };
 
@@ -50,11 +47,7 @@ type DeleteResponse = { message: string; errors: string[] };
   providedIn: 'root',
 })
 export class ApiService {
-  constructor(
-    private http: HttpClient,
-    private storeService: StoreService,
-    private infoUnitService: InfoUnitService,
-  ) {}
+  constructor(private http: HttpClient, private storeService: StoreService) {}
 
   getCategories(): Observable<Category[]> {
     return this.http
@@ -145,40 +138,6 @@ export class ApiService {
         `${environment.api().informationUnitsApi}/${infoUnitId}/comments`,
       )
       .pipe(map((data: { comments: InformationUnitComment[] }) => data.comments));
-  }
-
-  uploadFile(data: UploadFileData): Observable<UploadFileData> {
-    const { file, infoUnitCreateDTO } = data;
-
-    const fd = new FormData();
-
-    fd.append('source', 'WEB_UPLOAD');
-    fd.append('file', file, file.name);
-
-    const infoUnitCreate = new Blob([JSON.stringify(infoUnitCreateDTO)], {
-      type: 'application/json',
-    });
-    fd.append('infoUnitCreateDTO', infoUnitCreate);
-
-    return this.http.post(environment.api().filesApi, fd).pipe(
-      catchError((error) => of(error?.message)),
-      shareReplay(1),
-    );
-  }
-
-  uploadFiles(data: { files: File[]; infoUnitCreateDTO: InfoUnitCreate }): Observable<UploadFileData>[] {
-    const { files, infoUnitCreateDTO } = data;
-    const filesArray = [...files];
-    const lastFileIndex = filesArray.indexOf(filesArray[filesArray.length - 1]);
-    return filesArray.map((file, index) =>
-      this.uploadFile({ file, infoUnitCreateDTO }).pipe(
-        tap(() => {
-          if (lastFileIndex === index) {
-            this.infoUnitService.loadInfoUnits();
-          }
-        }),
-      ),
-    );
   }
 
   getAllUsers(): Observable<User[]> {
