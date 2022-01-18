@@ -11,7 +11,8 @@
       </div>
       <div class="column-body has-table">
         <ng-container *ngIf="!(isLoadingUsers$ | async) && users.length">
-          <mat-form-field class="align-self-start">
+          <mat-form-field appearance="outline" class="align-self-start">
+            <mat-label>{{'actions.search' | translate}}</mat-label>
             <input matInput (keyup)="applyFilter($event.target.value)" placeholder="{{'actions.search' | translate}}">
           </mat-form-field>
           <do-users-grid

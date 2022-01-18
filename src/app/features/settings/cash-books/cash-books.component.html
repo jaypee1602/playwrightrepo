@@ -4,7 +4,8 @@
   </div>
   <div class="column-body has-table" *ngIf="!(isLoading$ | async)">
     <div class="filter d-flex">
-      <mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label translate>actions.search</mat-label>
         <input matInput (keyup)="applyFilter($event.target.value)" placeholder="{{('actions.search' | translate)}}">
       </mat-form-field>
       <div class="filter-select-holder">
