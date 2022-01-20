@@ -28,6 +28,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
 - bank cards 'disposition' title color
+- a 'green' button jumping on hover
 
 ## [2.2.1] - 2022-01-10
 
