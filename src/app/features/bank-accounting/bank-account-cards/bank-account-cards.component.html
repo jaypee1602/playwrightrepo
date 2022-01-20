@@ -8,8 +8,8 @@
     (change)="selectPayment.emit($event.value)">
     <div class="bank_account-card">
       <div class="bank_account-card-header">
-        <div class="header-info">
-          <h6 [ngClass]="{'text-danger': bankAccount?.balance < 0, 'text-success': bankAccount?.balance > 0}">
+        <div class="header-info" [ngClass]="{'text-danger': bankAccount?.balance < 0, 'text-success': bankAccount?.balance > 0}">
+          <h6>
             {{bankAccount?.balance === null ? 'n/a' : bankAccount?.balance | localizedCurrency: bankAccount?.currency}}
           </h6>
           <p>Dispolimit: {{ bankAccount?.customOverdraftLimit || bankAccount?.overdraftLimit}}</p>
