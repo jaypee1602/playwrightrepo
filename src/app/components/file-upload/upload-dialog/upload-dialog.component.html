@@ -33,7 +33,8 @@
     accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
     label="Dateien auswählen"
     (changeFiles)="onSelectFiles($event)"
-    [filesState]="filesState">
+    [filesState]="filesState"
+    [compressImages]="compressImages">
   </do-upload-button>
 </div>
 <div mat-dialog-actions>

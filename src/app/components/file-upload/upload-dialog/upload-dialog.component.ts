@@ -35,6 +35,8 @@ export class UploadDialogComponent {
 
   paymentAccountType: PaymentAccountType;
 
+  compressImages = (images: File[]) => this.uploadService.compressImages(images);
+
   constructor(private uploadService: UploadService, public dialogRef: MatDialogRef<UploadDialogComponent>) {}
 
   onSelectRefObject(refObject: RefObject): void {
