@@ -625,6 +625,9 @@ button.button-ml {
 .date-item {
   display: inline-block;
   margin-right: 30px;
+  .mat-form-field-appearance-outline {
+    font-size: 14px;
+  }
 }
 
 .no-click {
