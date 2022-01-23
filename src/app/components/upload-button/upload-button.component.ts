@@ -10,6 +10,8 @@ import { Observable } from 'rxjs';
 export class UploadButtonComponent {
   files: File[];
 
+  imageTypes: string[] = ['image/bmp', 'image/jpeg', 'image/png'];
+
   @Input() label: string;
 
   @Input() multiple = true;
@@ -18,12 +20,23 @@ export class UploadButtonComponent {
 
   @Input() filesState: Observable<UploadFileData>[];
 
+  @Input() compressImages: (images: File[]) => Promise<File[]>;
+
   @Output() changeFiles = new EventEmitter<File[]>();
 
-  onSelectFiles(files: File[]): void {
+  async onSelectFiles(files: File[]): Promise<void> {
+    const [images, documents] = this.getImagesAndDocuments(files, this.imageTypes);
     if (files && files.length) {
-      this.files = files;
+      this.files = this.compressImages ? [...(await this.compressImages(images)), ...documents] : files;
       this.changeFiles.emit(this.files);
     }
+  }
+
+  private getImagesAndDocuments(files: File[], imageTypes: string[]): File[][] {
+    return [...files].reduce(
+      ([imgs, docs], img) =>
+        imageTypes.includes(img.type) ? [[...imgs, img], docs] : [imgs, [...docs, img]],
+      [[], []],
+    );
   }
 }

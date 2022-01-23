@@ -16,12 +16,14 @@
 <div class="file-names">
   <div *ngFor="let file of files; index as i" title="{{file.name}}">
     <p>{{file.name}}</p>
-    <mat-spinner *ngIf="filesState?.length && !(filesState[i] | async)" [diameter]="20"></mat-spinner>
-    <mat-icon
-       *ngIf="(filesState[i] | async) as fileState"
-      [ngClass]="fileState?.file?.originalFileName ? 'success' : 'danger'">
-      {{fileState?.file?.originalFileName ? 'check_circle' : 'error_outline'}}
-    </mat-icon>
+    <ng-container *ngIf="filesState?.length">
+      <mat-spinner *ngIf="!(filesState[i] | async)" [diameter]="20"></mat-spinner>
+      <mat-icon
+        *ngIf="(filesState[i] | async) as fileState"
+        [ngClass]="fileState?.file?.originalFileName ? 'success' : 'danger'">
+        {{fileState?.file?.originalFileName ? 'check_circle' : 'error_outline'}}
+      </mat-icon>
+  </ng-container>
   </div>
 </div>
 
