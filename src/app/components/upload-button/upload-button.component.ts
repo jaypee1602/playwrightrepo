@@ -27,7 +27,9 @@ export class UploadButtonComponent {
   async onSelectFiles(files: File[]): Promise<void> {
     const [images, documents] = this.getImagesAndDocuments(files, this.imageTypes);
     if (files && files.length) {
-      this.files = [...(await this.compressImages(images)), ...documents];
+      this.files = this.compressImages
+        ? [...(await this.compressImages(images)), ...documents]
+        : [...images, ...documents];
       this.changeFiles.emit(this.files);
     }
   }
