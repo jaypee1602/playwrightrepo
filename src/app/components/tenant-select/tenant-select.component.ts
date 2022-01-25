@@ -12,6 +12,8 @@ export class TenantSelectComponent {
 
   @Input() isMenuView = false;
 
+  @Input() isExpansionPanelView = false;
+
   @Output() selectTenant = new EventEmitter<string>();
 
   onSelectTenant(tenant: string): void {

@@ -1,9 +1,8 @@
-import { Component } from '@angular/core';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { TasksNotificationsService } from '@app/core/services';
 import { Task } from '@app/core/models';
+import { Observable } from 'rxjs';
 
-@UntilDestroy()
 @Component({
   selector: 'do-tasks-notifications',
   templateUrl: './tasks-notifications.component.html',
@@ -12,11 +11,13 @@ import { Task } from '@app/core/models';
 export class TasksNotificationsComponent {
   isOpened = false;
 
-  tasks: Task[] = [];
+  tasks$: Observable<Task[]>;
+
+  @Input() showNotificationBadge: boolean;
+
+  @Output() toggle = new EventEmitter();
 
   constructor(private tasksNotificationsService: TasksNotificationsService) {
-    this.tasksNotificationsService.tasks$.pipe(untilDestroyed(this)).subscribe((tasks) => {
-      this.tasks = tasks;
-    });
+    this.tasks$ = this.tasksNotificationsService.tasks$;
   }
 }

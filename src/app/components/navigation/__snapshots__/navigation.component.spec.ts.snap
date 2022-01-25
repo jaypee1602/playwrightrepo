@@ -3,280 +3,38 @@
 exports[`NavigationComponent should match snapshot without params 1`] = `
 <do-navigation
   __ngContext__={[Function LRootView]}
+  breakpointObserver={[Function BreakpointObserver]}
   canUpload$={[Function Store]}
+  drawer={[Function ElementRef]}
+  isHandset$={[Function Observable]}
   isUserAdmin$={[Function Store]}
+  router={[Function Router]}
   routesList={[Function Object]}
   selectedTenant="null"
   store={[Function Store]}
   tenantList={[Function Array]}
   tenantsService={[Function TenantsService]}
+  user$={[Function BehaviorSubject]}
   userService={[Function UserService]}
 >
   <div
     class="wrap-container"
   >
-    <header
-      class="header"
+    <mat-sidenav-container
+      class="sidenav-container"
     >
-      <mat-toolbar
-        class="mat-toolbar mat-primary mat-toolbar-single-row"
-        color="primary"
+      <mat-sidenav
+        class="sidenav"
+        fixedinviewport=""
+        fixedtopgap="60"
+        position="end"
+        role="navigation"
       >
         <div
-          class="logo"
-        >
-          <svg
-            fill="none"
-            height="24"
-            viewBox="0 0 183 24"
-            width="183"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M42.9994 12.328C42.9994 8.68038 45.6834 5.6561 49.5344 5.6561C51.2148 5.6561 52.7319 6.21017 53.7588
-            7.3183V0H55.9994V18.7459H53.7588V17.3377C52.7085 18.4458 51.2148 18.9999 49.5344 18.9999C45.6834 19.023 42.9994
-            15.9756 42.9994 12.328ZM53.7822 14.8675V9.78851C53.0353 8.61112 51.6583 7.68768 49.7211 7.68768C47.1071 7.68768
-            45.31 9.76543 45.31 12.328C45.31 14.8905 47.1071 16.9683 49.7211 16.9683C51.6583 16.9914 53.0353 16.0679 53.7822
-            14.8675Z"
-              fill="white"
-            />
-            <path
-              d="M59.0006 1.57753C59.0006 0.719169 59.6794 0 60.5116 0C61.3437 0 62.0006 0.719169 62.0006 1.57753C62.0006
-            2.4591 61.3437 3.15507 60.5116 3.15507C59.6794 3.15507 59.0006 2.4591 59.0006 1.57753ZM59.4386
-            6.10134H61.5408V19H59.4386V6.10134Z"
-              fill="white"
-            />
-            <path
-              d="M80.0006 1.57753C80.0006 0.719169 80.6794 0 81.5116 0C82.3437 0 83.0006 0.719169 83.0006
-            1.57753C83.0006 2.4591 82.3437 3.15507 81.5116 3.15507C80.6794 3.15507 80.0006 2.4591 80.0006 1.57753ZM80.4386
-            6.10134H82.5408V19H80.4386V6.10134Z"
-              fill="white"
-            />
-            <path
-              d="M87.2258 14.2053V7.45908H84V5.50624H87.2258V2H89.4378V5.50624H93.4009V7.45908H89.4378V13.939C89.4378
-            15.5146 90.3364 16.0915 91.4885 16.0915C92.341 16.0915 92.9401 15.8474 93.3318 15.6255L94 17.423C93.47 17.6671
-            92.5484 18 91.235 18C89.0691 17.9778 87.2258 16.7795 87.2258 14.2053Z"
-              fill="white"
-            />
-            <path
-              d="M93.9994 12.4999C93.9994 8.94634 96.6834 6 100.534 6C102.215 6 103.732 6.53979 104.759
-            7.61936V6.2474H106.999V18.7525H104.759V17.3805C103.709 18.4601 102.215 18.9999 100.534 18.9999C96.6834 19.0224
-            93.9994 16.0535 93.9994 12.4999ZM104.782 14.974V10.0259C104.035 8.87887 102.658 7.97922 100.721 7.97922C98.1071
-            7.97922 96.31 10.0034 96.31 12.4999C96.31 14.9965 98.1071 17.0207 100.721 17.0207C102.658 17.0431 104.035
-            16.1435 104.782 14.974Z"
-              fill="white"
-            />
-            <path
-              d="M111 0H113V19H111V0Z"
-              fill="white"
-            />
-            <path
-              d="M120.999 12.4999C120.999 8.90136 123.769 6 127.522 6C131.252 6 133.999 8.90136 133.999 12.4999C133.999
-            16.0985 131.23 18.9999 127.522 18.9999C123.769 19.0224 120.999 16.121 120.999 12.4999ZM131.81 12.4999C131.81
-            10.0034 130.09 8.00171 127.499 8.00171C124.908 8.00171 123.166 10.0034 123.166 12.4999C123.166 14.9965 124.908
-            16.9982 127.499 16.9982C130.113 17.0207 131.81 15.0189 131.81 12.4999Z"
-              fill="white"
-            />
-            <path
-              d="M156.999 12.4999C156.999 8.87886 159.71 6 163.382 6C165.896 6 167.928 7.34947 168.999 9.35118L167.185
-            10.4083C166.508 8.99132 165.152 8.00171 163.382 8.00171C160.846 8.00171 159.12 10.0034 159.12 12.4999C159.12
-            14.9964 160.846 16.9982 163.382 16.9982C165.131 16.9982 166.486 16.031 167.185 14.5916L168.999 15.6487C167.928
-            17.6504 165.896 18.9999 163.382 18.9999C159.71 19.0224 156.999 16.1435 156.999 12.4999Z"
-              fill="white"
-            />
-            <path
-              d="M170.001 12.4999C170.001 8.85637 172.816 6 176.782 6C180.208 6 182.977 8.2716 183.001 12.275C183.001
-            12.4999 183.001 12.6574 182.977 12.9273H172.277C172.347 15.2888 174.201 17.0431 176.806 17.0431C178.824
-            17.0431 180.067 16.1885 180.889 14.8615L182.672 16.031C181.499 17.8528 179.504 18.9999 176.806 18.9999C172.723
-            19.0224 170.001 16.1885 170.001 12.4999ZM172.441 11.173H180.724C180.419 9.12627 178.706 7.88925 176.735
-            7.88925C174.764 7.91175 172.84 9.10378 172.441 11.173Z"
-              fill="white"
-            />
-            <path
-              d="M152.523 3C153.364 3 154 2.34091 154 1.5C154 0.681818 153.364 0 152.523 0C151.682 0 151 0.681818 151
-            1.5C151 2.31818 151.682 3 152.523 3Z"
-              fill="white"
-            />
-            <path
-              d="M148.563 6.3949H145.946V4.08627C145.946 2.5164 146.628 1.96233 147.971 1.96233C148.494 1.96233 149.131
-            2.05468 149.518 2.21628V0.323208C148.972 0.115432 148.335 0 147.584 0C145.445 0 143.807 1.22357 143.807
-            3.83232V6.41798H138.756V4.10936C138.756 2.53949 139.439 1.98542 140.804 1.98542C141.304 1.98542 141.964 2.07776
-            142.328 2.23937V0.346294C141.782 0.138518 141.145 0.0230859 140.394 0.0230859C138.255 0.0230859 136.617 1.24666
-            136.617 3.85541V6.44107H134.001V8.54192H136.617V18.9307H138.733V8.54192H143.784V18.9307H145.9V8.54192H148.517C150.451
-            8.54192 151.884 9.99636 151.907 11.9587V19H154V11.9587C154.023 8.86513 151.589 6.3949 148.563 6.3949Z"
-              fill="white"
-            />
-            <path
-              d="M76.9994 18.0149V6.2475H74.7669V7.61999C73.7204 6.54 72.2087 6 70.5576 6C66.7437 6 64.046 8.81248
-            63.9995 12.3C63.9763 15.8099 66.7437 18.6449 70.5576 18.6449C72.2087 18.6449 73.7436 18.1049 74.7669
-            17.0024V17.9474C74.7669 17.9699 74.7669 17.9924 74.7669 18.0149C74.7669 20.1524 72.9762 21.8624 70.7902
-            21.8624H66.4414V23.9999H70.7902C74.2087 24.0224 76.9994 21.3224 76.9994 18.0149ZM74.7669 14.5949C74.0227
-            15.7424 72.6506 16.6424 70.7204 16.6424C68.1623 16.6424 66.3251 14.7749 66.3018 12.3C66.2786 9.86997 68.1623
-            7.95749 70.7204 7.95749C72.6273 7.95749 73.9994 8.85748 74.7669 10.005V14.5949Z"
-              fill="white"
-            />
-            <path
-              d="M21.5802 0C16.3522 0 12.1374 4.26862 12.1374 9.5348C12.1374 12.8987 9.41976 15.6361 6.05721
-            15.6361H0.115156C0.0460624 15.6361 0 15.6825 0 15.7521V18.884C0 18.9536 0.0460624 19 0.115156 19H6.01114C11.2162
-            19 15.523 14.7546 15.5 9.5116C15.477 6.12454 18.2177 3.36386 21.5802 3.36386H30.8848C30.9539 3.36386 31 3.31746
-            31 3.24786V0.115995C31 0.046398 30.9539 0 30.8848 0H21.5802Z"
-              fill="white"
-            />
-            <path
-              d="M11.3967 5.91641C11.7734 4.83212 12.315 3.84213 12.9743 2.94642C13.0214 2.89927 12.9979 2.82856
-            12.9508 2.78142C11.2083 1.06071 8.83008 0 6.19283 0H0.117734C0.0470938 0 0 0.0471423 0 0.141428V3.32356C0
-            3.39427 0.0470938 3.44142 0.117734 3.44142H6.19283C8.21786 3.44142 10.031 4.43141 11.1612 5.93998C11.2319
-            6.03426 11.3496 6.01069 11.3967 5.91641Z"
-              fill="white"
-            />
-            <path
-              d="M26.0793 5.21361C27.0863 6.33903 27.6814 7.83959 27.6585 9.48083C27.6127 12.8336 24.9121 15.5768
-            21.6164 15.5768C19.6481 15.5768 17.8858 14.5921 16.7872 13.0915C16.7186 12.9978 16.6041 13.0212 16.5584
-            13.115C16.1922 14.1935 15.6658 15.1783 15.025 16.0692C14.9792 16.1161 15.0021 16.1865 15.0478 16.2333C16.7415
-            17.9449 19.053 19 21.6164 19C26.7888 19 31 14.6859 31 9.38704C31 7.83959 30.6338 6.36248 29.993 5.07293C29.9701
-            5.02604 29.9243 5.00259 29.8785 5.00259H26.148C26.0564 4.97915 25.9878 5.11983 26.0793 5.21361Z"
-              fill="white"
-            />
-          </svg>
-        </div>
-        <div
-          class="menu"
-        >
-          <a
-            aria-disabled="false"
-            class="mat-focus-indicator mat-button mat-button-base"
-            disableripple=""
-            href="/dashboard"
-            mat-button=""
-            routerlinkactive="active"
-            tabindex="0"
-          >
-            <span
-              class="mat-button-wrapper"
-            >
-              <span
-                translate=""
-              >
-                navigation.dashboard
-              </span>
-            </span>
-            <span
-              class="mat-ripple mat-button-ripple"
-              matripple=""
-            />
-            <span
-              class="mat-button-focus-overlay"
-            />
-          </a>
-          <a
-            aria-disabled="false"
-            class="mat-focus-indicator mat-button mat-button-base"
-            disableripple=""
-            href="/upv"
-            mat-button=""
-            queryparamshandling="merge"
-            routerlinkactive="active"
-            tabindex="0"
-          >
-            <span
-              class="mat-button-wrapper"
-            >
-              <span
-                translate=""
-              >
-                navigation.upv
-              </span>
-            </span>
-            <span
-              class="mat-ripple mat-button-ripple"
-              matripple=""
-            />
-            <span
-              class="mat-button-focus-overlay"
-            />
-          </a>
-          <a
-            aria-disabled="false"
-            class="mat-focus-indicator mat-button mat-button-base"
-            disableripple=""
-            href="/documents"
-            mat-button=""
-            routerlinkactive="active"
-            tabindex="0"
-          >
-            <span
-              class="mat-button-wrapper"
-            >
-              <span
-                translate=""
-              >
-                navigation.documents
-              </span>
-            </span>
-            <span
-              class="mat-ripple mat-button-ripple"
-              matripple=""
-            />
-            <span
-              class="mat-button-focus-overlay"
-            />
-          </a>
-          <button
-            aria-haspopup="true"
-            class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
-            disableripple=""
-            mat-button=""
-          >
-            <span
-              class="mat-button-wrapper"
-            >
-              <span
-                translate=""
-              >
-                navigation.accounting
-              </span>
-            </span>
-            <span
-              class="mat-ripple mat-button-ripple"
-              matripple=""
-            />
-            <span
-              class="mat-button-focus-overlay"
-            />
-          </button>
-          <mat-menu>
-          </mat-menu>
-          <button
-            aria-haspopup="true"
-            class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
-            disableripple=""
-            mat-button=""
-          >
-            <span
-              class="mat-button-wrapper"
-            >
-              <span
-                translate=""
-              >
-                navigation.bankAccounting
-              </span>
-            </span>
-            <span
-              class="mat-ripple mat-button-ripple"
-              matripple=""
-            />
-            <span
-              class="mat-button-focus-overlay"
-            />
-          </button>
-          <mat-menu>
-          </mat-menu>
-        </div>
-        <div
-          class="nav-right"
+          class="sidenav-upload"
         >
           <do-file-upload-container
-            class="file-upload"
+            class="file-upload file-upload-md"
           >
             <button
               class="mat-focus-indicator open-upload-dialog-btn mat-button mat-button-base mat-button-disabled"
@@ -287,6 +45,14 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               <span
                 class="mat-button-wrapper"
               >
+                <mat-icon
+                  aria-hidden="true"
+                  class="mat-icon notranslate material-icons mat-icon-no-color"
+                  data-mat-icon-type="font"
+                  role="img"
+                >
+                  add
+                </mat-icon>
                 <span
                   translate=""
                 >
@@ -302,57 +68,359 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               />
             </button>
           </do-file-upload-container>
-          <do-button
-            aria-haspopup="true"
-            class="mat-menu-trigger"
-            type="settings"
-          >
-            <button
-              aria-describedby="cdk-describedby-message-1"
-              cdk-describedby-host=""
-              class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base"
-              mat-icon-button=""
-            >
-              <span
-                class="mat-button-wrapper"
-              >
-                <mat-icon
-                  aria-hidden="true"
-                  class="mat-icon notranslate material-icons mat-icon-no-color"
-                  data-mat-icon-type="font"
-                  role="img"
-                >
-                  settings
-                </mat-icon>
-              </span>
-              <span
-                class="mat-ripple mat-button-ripple mat-button-ripple-round"
-                matripple=""
-              />
-              <span
-                class="mat-button-focus-overlay"
-              />
-            </button>
-          </do-button>
-          <mat-menu>
-          </mat-menu>
-          <do-profile>
-            <div
-              aria-haspopup="true"
-              class="mat-menu-trigger avatar"
-            >
-            </div>
-            <mat-menu>
-            </mat-menu>
-          </do-profile>
         </div>
-      </mat-toolbar>
-    </header>
-    <div
-      class="main-container"
-    >
-      <router-outlet />
-    </div>
+        <do-sidenav-menu />
+        <do-profile-inline
+          class="profile-inline"
+        />
+      </mat-sidenav>
+      <mat-sidenav-content>
+        <header
+          class="header"
+        >
+          <mat-toolbar
+            class="mat-toolbar mat-primary mat-toolbar-single-row"
+            color="primary"
+          >
+            <div
+              class="logo"
+            >
+              <svg
+                fill="none"
+                height="24"
+                viewBox="0 0 183 24"
+                width="183"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M42.9994 12.328C42.9994 8.68038 45.6834 5.6561 49.5344 5.6561C51.2148 5.6561 52.7319 6.21017 53.7588
+            7.3183V0H55.9994V18.7459H53.7588V17.3377C52.7085 18.4458 51.2148 18.9999 49.5344 18.9999C45.6834 19.023 42.9994
+            15.9756 42.9994 12.328ZM53.7822 14.8675V9.78851C53.0353 8.61112 51.6583 7.68768 49.7211 7.68768C47.1071 7.68768
+            45.31 9.76543 45.31 12.328C45.31 14.8905 47.1071 16.9683 49.7211 16.9683C51.6583 16.9914 53.0353 16.0679 53.7822
+            14.8675Z"
+                  fill="white"
+                />
+                <path
+                  d="M59.0006 1.57753C59.0006 0.719169 59.6794 0 60.5116 0C61.3437 0 62.0006 0.719169 62.0006 1.57753C62.0006
+            2.4591 61.3437 3.15507 60.5116 3.15507C59.6794 3.15507 59.0006 2.4591 59.0006 1.57753ZM59.4386
+            6.10134H61.5408V19H59.4386V6.10134Z"
+                  fill="white"
+                />
+                <path
+                  d="M80.0006 1.57753C80.0006 0.719169 80.6794 0 81.5116 0C82.3437 0 83.0006 0.719169 83.0006
+            1.57753C83.0006 2.4591 82.3437 3.15507 81.5116 3.15507C80.6794 3.15507 80.0006 2.4591 80.0006 1.57753ZM80.4386
+            6.10134H82.5408V19H80.4386V6.10134Z"
+                  fill="white"
+                />
+                <path
+                  d="M87.2258 14.2053V7.45908H84V5.50624H87.2258V2H89.4378V5.50624H93.4009V7.45908H89.4378V13.939C89.4378
+            15.5146 90.3364 16.0915 91.4885 16.0915C92.341 16.0915 92.9401 15.8474 93.3318 15.6255L94 17.423C93.47 17.6671
+            92.5484 18 91.235 18C89.0691 17.9778 87.2258 16.7795 87.2258 14.2053Z"
+                  fill="white"
+                />
+                <path
+                  d="M93.9994 12.4999C93.9994 8.94634 96.6834 6 100.534 6C102.215 6 103.732 6.53979 104.759
+            7.61936V6.2474H106.999V18.7525H104.759V17.3805C103.709 18.4601 102.215 18.9999 100.534 18.9999C96.6834 19.0224
+            93.9994 16.0535 93.9994 12.4999ZM104.782 14.974V10.0259C104.035 8.87887 102.658 7.97922 100.721 7.97922C98.1071
+            7.97922 96.31 10.0034 96.31 12.4999C96.31 14.9965 98.1071 17.0207 100.721 17.0207C102.658 17.0431 104.035
+            16.1435 104.782 14.974Z"
+                  fill="white"
+                />
+                <path
+                  d="M111 0H113V19H111V0Z"
+                  fill="white"
+                />
+                <path
+                  d="M120.999 12.4999C120.999 8.90136 123.769 6 127.522 6C131.252 6 133.999 8.90136 133.999 12.4999C133.999
+            16.0985 131.23 18.9999 127.522 18.9999C123.769 19.0224 120.999 16.121 120.999 12.4999ZM131.81 12.4999C131.81
+            10.0034 130.09 8.00171 127.499 8.00171C124.908 8.00171 123.166 10.0034 123.166 12.4999C123.166 14.9965 124.908
+            16.9982 127.499 16.9982C130.113 17.0207 131.81 15.0189 131.81 12.4999Z"
+                  fill="white"
+                />
+                <path
+                  d="M156.999 12.4999C156.999 8.87886 159.71 6 163.382 6C165.896 6 167.928 7.34947 168.999 9.35118L167.185
+            10.4083C166.508 8.99132 165.152 8.00171 163.382 8.00171C160.846 8.00171 159.12 10.0034 159.12 12.4999C159.12
+            14.9964 160.846 16.9982 163.382 16.9982C165.131 16.9982 166.486 16.031 167.185 14.5916L168.999 15.6487C167.928
+            17.6504 165.896 18.9999 163.382 18.9999C159.71 19.0224 156.999 16.1435 156.999 12.4999Z"
+                  fill="white"
+                />
+                <path
+                  d="M170.001 12.4999C170.001 8.85637 172.816 6 176.782 6C180.208 6 182.977 8.2716 183.001 12.275C183.001
+            12.4999 183.001 12.6574 182.977 12.9273H172.277C172.347 15.2888 174.201 17.0431 176.806 17.0431C178.824
+            17.0431 180.067 16.1885 180.889 14.8615L182.672 16.031C181.499 17.8528 179.504 18.9999 176.806 18.9999C172.723
+            19.0224 170.001 16.1885 170.001 12.4999ZM172.441 11.173H180.724C180.419 9.12627 178.706 7.88925 176.735
+            7.88925C174.764 7.91175 172.84 9.10378 172.441 11.173Z"
+                  fill="white"
+                />
+                <path
+                  d="M152.523 3C153.364 3 154 2.34091 154 1.5C154 0.681818 153.364 0 152.523 0C151.682 0 151 0.681818 151
+            1.5C151 2.31818 151.682 3 152.523 3Z"
+                  fill="white"
+                />
+                <path
+                  d="M148.563 6.3949H145.946V4.08627C145.946 2.5164 146.628 1.96233 147.971 1.96233C148.494 1.96233 149.131
+            2.05468 149.518 2.21628V0.323208C148.972 0.115432 148.335 0 147.584 0C145.445 0 143.807 1.22357 143.807
+            3.83232V6.41798H138.756V4.10936C138.756 2.53949 139.439 1.98542 140.804 1.98542C141.304 1.98542 141.964 2.07776
+            142.328 2.23937V0.346294C141.782 0.138518 141.145 0.0230859 140.394 0.0230859C138.255 0.0230859 136.617 1.24666
+            136.617 3.85541V6.44107H134.001V8.54192H136.617V18.9307H138.733V8.54192H143.784V18.9307H145.9V8.54192H148.517C150.451
+            8.54192 151.884 9.99636 151.907 11.9587V19H154V11.9587C154.023 8.86513 151.589 6.3949 148.563 6.3949Z"
+                  fill="white"
+                />
+                <path
+                  d="M76.9994 18.0149V6.2475H74.7669V7.61999C73.7204 6.54 72.2087 6 70.5576 6C66.7437 6 64.046 8.81248
+            63.9995 12.3C63.9763 15.8099 66.7437 18.6449 70.5576 18.6449C72.2087 18.6449 73.7436 18.1049 74.7669
+            17.0024V17.9474C74.7669 17.9699 74.7669 17.9924 74.7669 18.0149C74.7669 20.1524 72.9762 21.8624 70.7902
+            21.8624H66.4414V23.9999H70.7902C74.2087 24.0224 76.9994 21.3224 76.9994 18.0149ZM74.7669 14.5949C74.0227
+            15.7424 72.6506 16.6424 70.7204 16.6424C68.1623 16.6424 66.3251 14.7749 66.3018 12.3C66.2786 9.86997 68.1623
+            7.95749 70.7204 7.95749C72.6273 7.95749 73.9994 8.85748 74.7669 10.005V14.5949Z"
+                  fill="white"
+                />
+                <path
+                  d="M21.5802 0C16.3522 0 12.1374 4.26862 12.1374 9.5348C12.1374 12.8987 9.41976 15.6361 6.05721
+            15.6361H0.115156C0.0460624 15.6361 0 15.6825 0 15.7521V18.884C0 18.9536 0.0460624 19 0.115156 19H6.01114C11.2162
+            19 15.523 14.7546 15.5 9.5116C15.477 6.12454 18.2177 3.36386 21.5802 3.36386H30.8848C30.9539 3.36386 31 3.31746
+            31 3.24786V0.115995C31 0.046398 30.9539 0 30.8848 0H21.5802Z"
+                  fill="white"
+                />
+                <path
+                  d="M11.3967 5.91641C11.7734 4.83212 12.315 3.84213 12.9743 2.94642C13.0214 2.89927 12.9979 2.82856
+            12.9508 2.78142C11.2083 1.06071 8.83008 0 6.19283 0H0.117734C0.0470938 0 0 0.0471423 0 0.141428V3.32356C0
+            3.39427 0.0470938 3.44142 0.117734 3.44142H6.19283C8.21786 3.44142 10.031 4.43141 11.1612 5.93998C11.2319
+            6.03426 11.3496 6.01069 11.3967 5.91641Z"
+                  fill="white"
+                />
+                <path
+                  d="M26.0793 5.21361C27.0863 6.33903 27.6814 7.83959 27.6585 9.48083C27.6127 12.8336 24.9121 15.5768
+            21.6164 15.5768C19.6481 15.5768 17.8858 14.5921 16.7872 13.0915C16.7186 12.9978 16.6041 13.0212 16.5584
+            13.115C16.1922 14.1935 15.6658 15.1783 15.025 16.0692C14.9792 16.1161 15.0021 16.1865 15.0478 16.2333C16.7415
+            17.9449 19.053 19 21.6164 19C26.7888 19 31 14.6859 31 9.38704C31 7.83959 30.6338 6.36248 29.993 5.07293C29.9701
+            5.02604 29.9243 5.00259 29.8785 5.00259H26.148C26.0564 4.97915 25.9878 5.11983 26.0793 5.21361Z"
+                  fill="white"
+                />
+              </svg>
+            </div>
+            <div
+              class="menu-holder"
+            >
+              <div
+                class="menu"
+              >
+                <a
+                  aria-disabled="false"
+                  class="mat-focus-indicator mat-button mat-button-base"
+                  disableripple=""
+                  href="/dashboard"
+                  mat-button=""
+                  routerlinkactive="active"
+                  tabindex="0"
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <span
+                      translate=""
+                    >
+                      navigation.dashboard
+                    </span>
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </a>
+                <a
+                  aria-disabled="false"
+                  class="mat-focus-indicator mat-button mat-button-base"
+                  disableripple=""
+                  href="/upv"
+                  mat-button=""
+                  queryparamshandling="merge"
+                  routerlinkactive="active"
+                  tabindex="0"
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <span
+                      translate=""
+                    >
+                      navigation.upv
+                    </span>
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </a>
+                <a
+                  aria-disabled="false"
+                  class="mat-focus-indicator mat-button mat-button-base"
+                  disableripple=""
+                  href="/documents"
+                  mat-button=""
+                  routerlinkactive="active"
+                  tabindex="0"
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <span
+                      translate=""
+                    >
+                      navigation.documents
+                    </span>
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </a>
+                <button
+                  aria-haspopup="true"
+                  class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
+                  disableripple=""
+                  mat-button=""
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <span
+                      translate=""
+                    >
+                      navigation.accounting
+                    </span>
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </button>
+                <mat-menu>
+                </mat-menu>
+                <button
+                  aria-haspopup="true"
+                  class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
+                  disableripple=""
+                  mat-button=""
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <span
+                      translate=""
+                    >
+                      navigation.bankAccounting
+                    </span>
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </button>
+                <mat-menu>
+                </mat-menu>
+              </div>
+            </div>
+            <div
+              class="nav-right"
+            >
+              <do-file-upload-container
+                class="file-upload"
+              >
+                <button
+                  class="mat-focus-indicator open-upload-dialog-btn mat-button mat-button-base mat-button-disabled"
+                  disabled="true"
+                  disableripple=""
+                  mat-button=""
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <span
+                      translate=""
+                    >
+                      labels.uploadDocument
+                    </span>
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </button>
+              </do-file-upload-container>
+              <do-button
+                aria-haspopup="true"
+                class="mat-menu-trigger"
+                type="settings"
+              >
+                <button
+                  aria-describedby="cdk-describedby-message-1"
+                  cdk-describedby-host=""
+                  class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base"
+                  mat-icon-button=""
+                >
+                  <span
+                    class="mat-button-wrapper"
+                  >
+                    <mat-icon
+                      aria-hidden="true"
+                      class="mat-icon notranslate material-icons mat-icon-no-color"
+                      data-mat-icon-type="font"
+                      role="img"
+                    >
+                      settings
+                    </mat-icon>
+                  </span>
+                  <span
+                    class="mat-ripple mat-button-ripple mat-button-ripple-round"
+                    matripple=""
+                  />
+                  <span
+                    class="mat-button-focus-overlay"
+                  />
+                </button>
+              </do-button>
+              <mat-menu>
+              </mat-menu>
+              <do-profile
+                class="profile"
+              >
+                <div
+                  aria-haspopup="true"
+                  class="mat-menu-trigger avatar"
+                >
+                </div>
+                <mat-menu>
+                </mat-menu>
+              </do-profile>
+            </div>
+          </mat-toolbar>
+        </header>
+        <div
+          class="main-container"
+        >
+          <router-outlet />
+        </div>
+      </mat-sidenav-content>
+    </mat-sidenav-container>
   </div>
 </do-navigation>
 `;
