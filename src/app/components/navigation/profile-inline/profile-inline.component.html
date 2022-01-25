@@ -1,0 +1,8 @@
+<a routerLink="/settings/{{routesList.users}}" [queryParams]="{id: user?.id}" class="user-info" title="{{user?.email}}">
+  <span class="avatar">{{user | userInitials}}</span>
+  <span>{{user?.email}}</span>
+</a>
+
+<button mat-icon-button disableRipple (click)="onLogout()" class="logout-link">
+  <mat-icon>logout</mat-icon>
+</button>

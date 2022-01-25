@@ -1,10 +1,19 @@
-<do-button *ngIf="!isButtonView" type="note_add" (click)="openUploadDialog()" [color]="null" [disabled]="disabled"></do-button>
+<button
+  mat-icon-button
+  disableRipple
+  class="upload-button"
+  *ngIf="!isButtonView"
+  (click)="openUploadDialog()"
+  [disabled]="disabled">
+  <mat-icon>add</mat-icon>
+</button>
 <button mat-button
         disableRipple
         class="open-upload-dialog-btn"
-        *ngIf="isButtonView"
+        *ngIf="isButtonView && !hasDropzone"
         (click)="openUploadDialog()"
         [disabled]="disabled">
+  <mat-icon *ngIf="isButtonIcon">add</mat-icon>
   <span translate>labels.uploadDocument</span>
 </button>
 <div

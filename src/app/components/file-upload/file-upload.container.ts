@@ -1,7 +1,5 @@
 import { Component, Input } from '@angular/core';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
-import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { UploadDialogComponent } from './upload-dialog/upload-dialog.component';
 
@@ -20,13 +18,15 @@ export class FileUploadContainer {
 
   @Input() isButtonView = false;
 
+  @Input() isButtonIcon = false;
+
   @Input() disabled: boolean;
 
-  constructor(private dialogService: MatDialog, private store: Store<State>) {}
+  constructor(private dialogService: MatDialog) {}
 
   onFileDropped(event: DragEvent): void {
     if (this.hasDropzone && !this.disabled) {
-      // makes sure that we dropping the supported file type
+      // makes sure that we're dropping the supported file type
       const files = Array.from(event.dataTransfer.files).filter((file: { type: string }) =>
         this.SUPPORTED_TYPES.includes(file.type),
       );
