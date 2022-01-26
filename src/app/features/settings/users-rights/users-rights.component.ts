@@ -10,16 +10,16 @@ import {
   UserPermissionsEnum,
   UserRefObjPermissionsEnum,
   UserRights,
-  UserRole,
 } from '@app/core/models';
 import { Store } from '@ngrx/store';
 import { UsersActions, UsersState } from '@app/core/entities/users';
 import { getRightsIsLoading, getUsersAll, getUsersRights } from '@app/core/entities';
 import { Observable } from 'rxjs';
-import { distinctUntilChanged, tap } from 'rxjs/operators';
+import { distinctUntilChanged } from 'rxjs/operators';
 import cloneDeep from 'lodash/cloneDeep';
 import isEqual from 'lodash/isEqual';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { FormControl } from '@angular/forms';
 
 interface FormattedUsersRights {
   refObjectRights: { [refObjId: number]: { [permission: string]: User[] } };
@@ -45,8 +45,6 @@ export class UsersRightsComponent implements OnInit {
 
   users: User[];
 
-  notAdminUsers: User[] = [];
-
   isRightsLoading$: Observable<boolean>;
 
   isPaymentAccRightsLoading = false;
@@ -56,6 +54,8 @@ export class UsersRightsComponent implements OnInit {
   arePermissionsChanged = false;
 
   showDropdowns = false;
+
+  userCtrl = new FormControl();
 
   formattedUsersRights: FormattedUsersRights = {
     refObjectRights: {},
@@ -219,13 +219,10 @@ export class UsersRightsComponent implements OnInit {
           this.dispatchBatchUsersRightsLoad(this.users);
         }
       });
+
     this.store
       .select(getUsersRights)
-      .pipe(
-        untilDestroyed(this),
-        tap((usersRights: UserRights[]) => this.getNotAdminUsers(usersRights)),
-        distinctUntilChanged(this.compareChanges),
-      )
+      .pipe(untilDestroyed(this), distinctUntilChanged(this.compareChanges))
       .subscribe((usersRights) => {
         if (usersRights && usersRights.length) {
           this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
@@ -271,26 +268,86 @@ export class UsersRightsComponent implements OnInit {
     }[type];
   }
 
-  populateFormattedUserRights(usersRights: UserRights[]): void {
-    this.clearFormattedUsersRights();
-    usersRights.forEach((userRight) => {
-      this.populate(userRight, 'paymentAccountRights');
-      this.populate(userRight, 'refObjectRights');
-    });
+  removePermission(
+    selectedUser: User,
+    permissionId: UserRefObjPermissionsEnum,
+    rightIdentifier: string,
+    type: keyof FormattedUsersRights,
+  ): void {
+    const users = this.formattedUsersRights[type][rightIdentifier][permissionId] || [];
+    this.formattedUsersRights[type][rightIdentifier][permissionId] = users.filter(
+      (user) => user?.id !== selectedUser?.id,
+    );
+    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
+    type === 'refObjectRights'
+      ? this.filterOriginalRefObjectRights(permissionId)
+      : this.filterOriginalPaymentAccountRights(permissionId);
+    this.detectChanges();
   }
 
   onPermissionChange(
+    selectedUser: User,
+    permissionId: UserRefObjPermissionsEnum,
+    type: keyof FormattedUsersRights,
+  ): void {
+    let selectedUsers;
+    if (type === 'refObjectRights' && this.selectedRefObjectId) {
+      selectedUsers =
+        (this.formattedUsersRights[type][this.selectedRefObjectId] &&
+          this.formattedUsersRights[type][this.selectedRefObjectId][permissionId]) ||
+        [];
+      this.changeUsersRights(type, this.selectedRefObjectId, permissionId, selectedUser);
+    } else if (type === 'paymentAccountRights' && this.selectedPaymentAccountId) {
+      selectedUsers =
+        (this.formattedUsersRights[type][this.selectedPaymentAccountId] &&
+          this.formattedUsersRights[type][this.selectedPaymentAccountId][permissionId]) ||
+        [];
+      this.changeUsersRights(type, this.selectedPaymentAccountId, permissionId, selectedUser);
+    }
+    this.setPermissions([selectedUser, ...selectedUsers], permissionId, type);
+  }
+
+  onSelectRefObject(refObject: RefObject): void {
+    this.showDropdowns = false;
+    this.resetPermissionType();
+    this.arePermissionsChanged = false;
+
+    // this guard prevents tag dropdowns from opening on refObject changes
+    setTimeout(() => {
+      this.showDropdowns = true;
+    }, 500);
+
+    if (refObject?.id) {
+      this.selectedPaymentAccountId = null;
+      this.selectedRefObjectId = refObject.id;
+    } else {
+      this.selectedRefObjectId = null;
+    }
+  }
+
+  onSelectPaymentAccount(paymentAccount: BankAccount | CashBook): void {
+    this.arePermissionsChanged = false;
+
+    if (paymentAccount && paymentAccount.id) {
+      this.isPaymentAccRightsLoading = true;
+      this.selectedPaymentAccountId = paymentAccount.id;
+      this.selectedPaymentAccountType = paymentAccount.accountType;
+      // to prevent bug with all tags popups raising
+      setTimeout(() => {
+        this.isPaymentAccRightsLoading = false;
+      }, 200);
+    } else {
+      this.selectedPaymentAccountId = null;
+      this.selectedPaymentAccountType = null;
+    }
+  }
+
+  private setPermissions(
     users: User[],
     permissionId: UserRefObjPermissionsEnum,
     type: keyof FormattedUsersRights,
   ): void {
-    if (type === 'refObjectRights' && this.selectedRefObjectId) {
-      this.filterOriginalRefObjectRights(permissionId);
-    } else if (type === 'paymentAccountRights' && this.selectedPaymentAccountId) {
-      this.filterOriginalPaymentAccountRights(permissionId);
-    }
-
-    users.forEach((user) => {
+    users?.forEach((user) => {
       const foundOriginalUserRights = this.originalUsersRights.find(
         (originalUserRights) => originalUserRights.userId === user.id,
       );
@@ -335,46 +392,35 @@ export class UsersRightsComponent implements OnInit {
     this.detectChanges();
   }
 
-  onSelectRefObject(refObject: RefObject): void {
-    this.showDropdowns = false;
-    this.resetPermissionType();
-    this.arePermissionsChanged = false;
-
-    // this guard prevents tag dropdowns from opening on refObject changes
-    setTimeout(() => {
-      this.showDropdowns = true;
-    }, 500);
-
-    if (refObject?.id) {
-      this.selectedPaymentAccountId = null;
-      this.selectedRefObjectId = refObject.id;
-    } else {
-      this.selectedRefObjectId = null;
+  private changeUsersRights(
+    type: keyof FormattedUsersRights,
+    rightIdentifier: number,
+    permissionId: UserRefObjPermissionsEnum,
+    user: User,
+  ) {
+    if (!this.formattedUsersRights[type][rightIdentifier]) {
+      this.formattedUsersRights[type] = {
+        ...this.formattedUsersRights[type],
+        [rightIdentifier]: {},
+      };
     }
+    const users = this.formattedUsersRights[type][rightIdentifier][permissionId] || [];
+    this.formattedUsersRights[type][rightIdentifier][permissionId] = [...users, user];
   }
 
-  onSelectPaymentAccount(paymentAccount: BankAccount | CashBook): void {
-    this.arePermissionsChanged = false;
-
-    if (paymentAccount && paymentAccount.id) {
-      this.isPaymentAccRightsLoading = true;
-      this.selectedPaymentAccountId = paymentAccount.id;
-      this.selectedPaymentAccountType = paymentAccount.accountType;
-      // to prevent bug with all tags popups raising
-      setTimeout(() => {
-        this.isPaymentAccRightsLoading = false;
-      }, 200);
-    } else {
-      this.selectedPaymentAccountId = null;
-      this.selectedPaymentAccountType = null;
-    }
+  private populateFormattedUserRights(usersRights: UserRights[]): void {
+    this.clearFormattedUsersRights();
+    usersRights.forEach((userRight) => {
+      this.populate(userRight, 'paymentAccountRights');
+      this.populate(userRight, 'refObjectRights');
+    });
   }
 
-  private dispatchBatchUsersRightsLoad(users: User[]) {
+  private dispatchBatchUsersRightsLoad(users: User[]): void {
     this.store.dispatch(UsersActions.BatchUsersRightsLoad({ users }));
   }
 
-  private populate(userRight, type: keyof FormattedUsersRights) {
+  private populate(userRight: UserRights, type: keyof FormattedUsersRights): void {
     const foundUser = this.users.find((user) => user.id === userRight.userId);
     if (foundUser) {
       const rightIdentifier = type === 'paymentAccountRights' ? 'paymentAccountId' : 'refObjectId';
@@ -402,7 +448,7 @@ export class UsersRightsComponent implements OnInit {
     }
   }
 
-  private filterOriginalPaymentAccountRights(permissionId: string) {
+  private filterOriginalPaymentAccountRights(permissionId: UserRefObjPermissionsEnum): void {
     this.originalUsersRights.forEach((userRights) => {
       if (userRights.paymentAccountRights) {
         const foundPaymentAccountRight = userRights.paymentAccountRights.find(
@@ -419,7 +465,7 @@ export class UsersRightsComponent implements OnInit {
     });
   }
 
-  private filterOriginalRefObjectRights(permissionId) {
+  private filterOriginalRefObjectRights(permissionId: UserRefObjPermissionsEnum): void {
     this.originalUsersRights.forEach((userRights) => {
       if (userRights.refObjectRights) {
         const foundRefObjectRight = userRights.refObjectRights.find(
@@ -454,14 +500,7 @@ export class UsersRightsComponent implements OnInit {
     this.arePermissionsChanged = this.userRightsHash !== this.getHash();
   }
 
-  private getNotAdminUsers(userRights: UserRights[]): void {
-    const notUsersAdminRights = userRights.filter((rights) => !rights?.roles.includes(UserRole.ADMIN));
-    this.notAdminUsers = (this.users || []).filter((user) =>
-      notUsersAdminRights.some((notUsersAdminRight) => notUsersAdminRight?.userId === user.id),
-    );
-  }
-
-  compareChanges(prev: UserRights[], curr: UserRights[]): boolean {
+  private compareChanges(prev: UserRights[], curr: UserRights[]): boolean {
     // compare only fields which we edit on permissions block (not includes roles changes)
     const newPrev = prev.map(({ userId, refObjectRights, paymentAccountRights }) => ({
       userId,
