@@ -734,6 +734,64 @@ button.button-ml {
   margin-right: 20px;
 }
 
+.file-upload .open-upload-dialog-btn {
+  border: 1px solid #fff;
+  background: transparent;
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
+  border-radius: 35px;
+  line-height: 33px;
+  padding: 0 15px;
+  color: white;
+
+  &:hover {
+    background: #fff;
+    color: $primary-color;
+  }
+
+  &.mat-button.mat-button-disabled {
+    color: #96A6A6;
+    border-color: #96A6A6;
+    background: transparent;
+  }
+}
+
+.file-upload-md .open-upload-dialog-btn {
+  line-height: 48px;
+
+  .mat-icon {
+    height: 18px;
+    width: 18px;
+    font-size: 18px;
+    margin-right: 3px;
+  }
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  color: $primary-color;
+  text-align: center;
+  font-size: 12px;
+  line-height: 34px;
+  display: inline-block;
+  flex-shrink: 0;
+
+  &.avatar-md {
+    width: 42px;
+    height: 42px;
+    line-height: 42px;
+    font-size: 16px;
+  }
+
+  &.bordered {
+    border: 1px solid $primary-color;
+    background: transparent;
+  }
+}
+
 
 // mat-menu
 .styled-mat-menu {
@@ -783,6 +841,10 @@ button.button-ml {
   .mat-menu-content:not(:empty) {
     padding-top: 10px;
     padding-bottom: 10px;
+  }
+
+  &.mat-menu-panel {
+    max-width: 500px;
   }
 }
 // End mat-menu

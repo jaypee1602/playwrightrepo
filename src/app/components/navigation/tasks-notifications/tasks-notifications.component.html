@@ -1,10 +1,13 @@
-<ng-container *ngIf="tasks.length">
-  <button mat-icon-button [ngClass]="{'opened': isOpened}" (click)="isOpened = !isOpened">
-    <mat-icon fontSet="fas" fontIcon="fa-bell"></mat-icon>
-  </button>
+<ng-container *ngIf="(tasks$ | async).length">
+  <div class="button-holder">
+    <button mat-icon-button [ngClass]="{'opened': isOpened}" (click)="isOpened = !isOpened; toggle.emit()">
+      <mat-icon fontSet="fas" fontIcon="fa-bell"></mat-icon>
+    </button>
+    <span *ngIf="showNotificationBadge" class="tasks-badge"></span>
+  </div>
 
   <div *ngIf="isOpened" class="tasks-container">
-    <mat-nav-list *ngFor="let task of tasks">
+    <mat-nav-list *ngFor="let task of (tasks$ | async)">
       <a mat-list-item routerLink="{{task.url}}" (click)="isOpened = !isOpened">
         <span class="task-content">
           <span mat-line class="task-title">{{task.title}}</span>

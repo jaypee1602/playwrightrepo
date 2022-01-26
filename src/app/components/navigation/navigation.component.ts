@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
@@ -7,6 +7,12 @@ import { canUpload, isMyUserAdmin } from '@app/core/store/my-user';
 import { routesList } from '@app/constants';
 import { TenantsService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { filter, map, withLatestFrom } from 'rxjs/operators';
+import { User } from '@app/core/models';
+import { logout } from '@app/core/store/auth/auth.actions';
+import { NavigationEnd, Router } from '@angular/router';
+import { MatSidenav } from '@angular/material/sidenav';
 
 @UntilDestroy()
 @Component({
@@ -14,10 +20,12 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   templateUrl: './navigation.component.html',
   styleUrls: ['./navigation.component.scss'],
 })
-export class NavigationComponent {
+export class NavigationComponent implements OnInit {
   routesList = routesList;
 
   canUpload$: Observable<boolean>;
+
+  user$: Observable<User>;
 
   isUserAdmin$: Observable<boolean>;
 
@@ -25,17 +33,30 @@ export class NavigationComponent {
 
   tenantList: string[] = [];
 
+  isHandset$: Observable<boolean> = this.breakpointObserver
+    .observe(Breakpoints.Handset)
+    .pipe(map((result) => result.matches));
+
+  @ViewChild('drawer') drawer: MatSidenav;
+
   constructor(
     private readonly store: Store<State>,
     private readonly userService: UserService,
     private readonly tenantsService: TenantsService,
+    private readonly breakpointObserver: BreakpointObserver,
+    private router: Router,
   ) {
     this.canUpload$ = this.store.select(canUpload);
     this.isUserAdmin$ = this.store.select(isMyUserAdmin);
     tenantsService.tenantList$.pipe(untilDestroyed(this)).subscribe((tenantList) => {
       this.tenantList = tenantList;
     });
+    this.user$ = this.userService.myUser$;
     this.selectedTenant = tenantsService.getTenant();
+  }
+
+  ngOnInit(): void {
+    this.closeSidenavOnNavigation();
   }
 
   onSelectTenant(tenant: string): void {
@@ -47,5 +68,19 @@ export class NavigationComponent {
       // eslint-disable-next-line no-param-reassign
       tasksNotificationsComponent.isOpened = false;
     }
+  }
+
+  closeSidenavOnNavigation(): void {
+    this.router.events
+      .pipe(
+        untilDestroyed(this),
+        withLatestFrom(this.isHandset$),
+        filter(([a, b]) => b && a instanceof NavigationEnd),
+      )
+      .subscribe(() => this.drawer?.close());
+  }
+
+  onLogout(): void {
+    this.store.dispatch(logout());
   }
 }
