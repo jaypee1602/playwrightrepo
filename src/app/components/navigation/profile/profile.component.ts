@@ -1,11 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { routesList } from '@app/constants';
 import { User } from '@app/core/models';
 import { Observable } from 'rxjs';
-import { UserService } from '@app/core/services';
-import { Store } from '@ngrx/store';
-import { State } from '@app/core/store';
-import { logout } from '@app/core/store/auth/auth.actions';
 
 @Component({
   selector: 'do-profile',
@@ -17,11 +13,11 @@ export class ProfileComponent {
 
   routesList = routesList;
 
-  constructor(private readonly store: Store<State>, private readonly userService: UserService) {
-    this.user$ = this.userService.myUser$;
-  }
+  @Input() user: User;
 
-  logout(): void {
-    this.store.dispatch(logout());
+  @Output() logout = new EventEmitter();
+
+  onLogout(): void {
+    this.logout.emit();
   }
 }
