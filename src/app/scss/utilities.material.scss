@@ -173,3 +173,17 @@
   right: -3px;
 }
 // End mat-input
+
+
+// mat-chips
+.mat-form-field.mat-form-field-type-mat-chip-list {
+
+  .mat-form-field-flex {
+    background-color: transparent;
+  }
+  .mat-form-field-infix {
+    width: 100%;
+  }
+}
+
+// End mat-chips
