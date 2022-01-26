@@ -176,10 +176,10 @@
 
 
 // mat-chips
-.mat-form-field-type-mat-chip-list {
+.mat-form-field.mat-form-field-type-mat-chip-list {
 
   .mat-form-field-flex {
-    background-color: transparent !important;
+    background-color: transparent;
   }
   .mat-form-field-infix {
     width: 100%;
