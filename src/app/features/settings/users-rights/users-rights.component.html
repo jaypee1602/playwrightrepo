@@ -48,27 +48,27 @@
             <div class="permission-name">{{permission.name}}</div>
             <mat-form-field class="permission-chip-list" appearance="fill">
               <mat-chip-list #chipList>
-                <mat-chip *ngFor="let user of formattedUsersRights.refObjectRights[selectedRefObjectId]
-                && formattedUsersRights.refObjectRights[selectedRefObjectId][permission.id]">
+                <mat-chip
+                *ngFor="let user of formattedUsersRights?.refObjectRights?.[selectedRefObjectId]?.[permission.id]"
+                (removed)="removePermission(user, permission.id, selectedRefObjectId, usersRightsType.RefObjectType)">
                   {{user?.email}}
-                  <button matChipRemove (click)="removePermission(user, permission.id, selectedRefObjectId, 'refObjectRights')">
+                  <button matChipRemove>
                     <mat-icon>cancel</mat-icon>
                 </button>
               </mat-chip>
               <input
-                [formControl]="userCtrl"
+                [formControl]="refObjectPermissionCtrl"
                 [matAutocomplete]="auto"
                 [matChipInputFor]="chipList"
-                placeholder="+ {{'views.user.user' | translate}}"
-                [disabled]="!selectedRefObjectId">
+                [disableControl]="!selectedRefObjectId"
+                placeholder="+ {{'views.user.user' | translate}}">
             </mat-chip-list>
             <mat-autocomplete
                #auto="matAutocomplete"
-              (optionSelected)="onPermissionChange($event?.option?.value, permission.id, 'refObjectRights')">
+              (optionSelected)="onPermissionChange($event?.option?.value, permission.id, usersRightsType.RefObjectType)">
               <mat-option
                 *ngFor="let user of users | userRights: originalUsersRights:
-                userCtrl : formattedUsersRights.refObjectRights[selectedRefObjectId]
-                && formattedUsersRights.refObjectRights[selectedRefObjectId][permission.id]
+                refObjectPermissionCtrl : formattedUsersRights?.refObjectRights?.[selectedRefObjectId]?.[permission.id]
                 | async"
                 [value]="user">
                 {{user?.email}}
@@ -96,29 +96,26 @@
 
             <mat-form-field class="permission-chip-list" appearance="fill">
               <mat-chip-list #chipList>
-                <mat-chip *ngFor="let user of formattedUsersRights.paymentAccountRights[selectedPaymentAccountId] &&
-                formattedUsersRights.paymentAccountRights[selectedPaymentAccountId][permission.id]">
+                <mat-chip *ngFor="let user of formattedUsersRights?.paymentAccountRights?.[selectedPaymentAccountId]?.[permission.id]"
+                (removed)="removePermission(user, permission.id, selectedPaymentAccountId, usersRightsType.PaymentAccountType)">
                   {{user?.email}}
-                  <button
-                    matChipRemove
-                    (click)="removePermission(user, permission.id, selectedPaymentAccountId, 'paymentAccountRights')">
+                  <button matChipRemove>
                     <mat-icon>cancel</mat-icon>
                 </button>
               </mat-chip>
               <input
-                [formControl]="userCtrl"
+                [formControl]="paymentAccountPermissionCtrl"
                 [matAutocomplete]="auto"
                 [matChipInputFor]="chipList"
-                placeholder="+ {{'views.user.user' | translate}}"
-                [disabled]="!(selectedPaymentAccountId)">
+                [disableControl]="!(selectedPaymentAccountId)"
+                placeholder="+ {{'views.user.user' | translate}}">
             </mat-chip-list>
             <mat-autocomplete
                #auto="matAutocomplete"
-              (optionSelected)="onPermissionChange($event?.option?.value, permission.id, 'paymentAccountRights')">
+              (optionSelected)="onPermissionChange($event?.option?.value, permission.id, usersRightsType.PaymentAccountType)">
               <mat-option
                 *ngFor="let user of users | userRights: originalUsersRights:
-                userCtrl : formattedUsersRights.paymentAccountRights[selectedPaymentAccountId] &&
-                formattedUsersRights.paymentAccountRights[selectedPaymentAccountId][permission.id]
+                paymentAccountPermissionCtrl : formattedUsersRights?.paymentAccountRights?.[selectedPaymentAccountId]?.[permission.id]
                 | async"
                 [value]="user">
                 {{user?.email}}

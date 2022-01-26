@@ -30,6 +30,11 @@ interface FormattedUsersRights {
 
 declare type PermissionType = 'general' | 'incoming' | 'outgoing' | 'contract' | 'important';
 
+enum UsersRightsType {
+  RefObjectType = 'refObjectRights',
+  PaymentAccountType = 'paymentAccountRights',
+}
+
 @UntilDestroy()
 @Component({
   selector: 'do-users',
@@ -55,7 +60,9 @@ export class UsersRightsComponent implements OnInit {
 
   showDropdowns = false;
 
-  userCtrl = new FormControl();
+  paymentAccountPermissionCtrl: FormControl = new FormControl();
+
+  refObjectPermissionCtrl: FormControl = new FormControl();
 
   formattedUsersRights: FormattedUsersRights = {
     refObjectRights: {},
@@ -65,6 +72,8 @@ export class UsersRightsComponent implements OnInit {
   originalUsersRights: UserRights[] = [];
 
   selectedPermissionsType: PermissionType = 'general';
+
+  usersRightsType: typeof UsersRightsType = UsersRightsType;
 
   permissionTypesList = [
     {
@@ -291,17 +300,12 @@ export class UsersRightsComponent implements OnInit {
     type: keyof FormattedUsersRights,
   ): void {
     let selectedUsers;
-    if (type === 'refObjectRights' && this.selectedRefObjectId) {
-      selectedUsers =
-        (this.formattedUsersRights[type][this.selectedRefObjectId] &&
-          this.formattedUsersRights[type][this.selectedRefObjectId][permissionId]) ||
-        [];
+    if (type === UsersRightsType.RefObjectType && this.selectedRefObjectId) {
+      selectedUsers = this.formattedUsersRights?.[type]?.[this.selectedRefObjectId]?.[permissionId] || [];
       this.changeUsersRights(type, this.selectedRefObjectId, permissionId, selectedUser);
-    } else if (type === 'paymentAccountRights' && this.selectedPaymentAccountId) {
+    } else if (type === UsersRightsType.PaymentAccountType && this.selectedPaymentAccountId) {
       selectedUsers =
-        (this.formattedUsersRights[type][this.selectedPaymentAccountId] &&
-          this.formattedUsersRights[type][this.selectedPaymentAccountId][permissionId]) ||
-        [];
+        this.formattedUsersRights?.[type]?.[this.selectedPaymentAccountId]?.[permissionId] || [];
       this.changeUsersRights(type, this.selectedPaymentAccountId, permissionId, selectedUser);
     }
     this.setPermissions([selectedUser, ...selectedUsers], permissionId, type);
@@ -352,7 +356,7 @@ export class UsersRightsComponent implements OnInit {
         (originalUserRights) => originalUserRights.userId === user.id,
       );
 
-      if (type === 'refObjectRights' && this.selectedRefObjectId) {
+      if (type === UsersRightsType.RefObjectType && this.selectedRefObjectId) {
         if (!foundOriginalUserRights.refObjectRights) {
           foundOriginalUserRights.refObjectRights = [];
         }
@@ -369,7 +373,7 @@ export class UsersRightsComponent implements OnInit {
         }
       }
 
-      if (type === 'paymentAccountRights' && this.selectedPaymentAccountId) {
+      if (type === UsersRightsType.PaymentAccountType && this.selectedPaymentAccountId) {
         if (!foundOriginalUserRights.paymentAccountRights) {
           foundOriginalUserRights.paymentAccountRights = [];
         }
@@ -411,8 +415,8 @@ export class UsersRightsComponent implements OnInit {
   private populateFormattedUserRights(usersRights: UserRights[]): void {
     this.clearFormattedUsersRights();
     usersRights.forEach((userRight) => {
-      this.populate(userRight, 'paymentAccountRights');
-      this.populate(userRight, 'refObjectRights');
+      this.populate(userRight, UsersRightsType.PaymentAccountType);
+      this.populate(userRight, UsersRightsType.RefObjectType);
     });
   }
 
@@ -423,7 +427,8 @@ export class UsersRightsComponent implements OnInit {
   private populate(userRight: UserRights, type: keyof FormattedUsersRights): void {
     const foundUser = this.users.find((user) => user.id === userRight.userId);
     if (foundUser) {
-      const rightIdentifier = type === 'paymentAccountRights' ? 'paymentAccountId' : 'refObjectId';
+      const rightIdentifier =
+        type === UsersRightsType.PaymentAccountType ? 'paymentAccountId' : 'refObjectId';
       userRight[type].forEach((rightsItemOfType) => {
         rightsItemOfType.permissions.forEach((permission) => {
           if (

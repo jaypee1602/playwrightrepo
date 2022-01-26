@@ -6,6 +6,7 @@ import { MaskDateDirective } from './mask-date/mask-date.directive';
 import { AppDragDropDirective } from './app-drag-drop/app-drag-drop.directive';
 import { CommaToDecimalDirective } from './comma-to-decimal/comma-to-decimal.directive';
 import { ClickOutsideDirective } from './click-outside/click-outside.directive';
+import { DisableControlDirective } from './disable-control/disable-control.directive';
 
 const DIRECTIVES_TO_EXPORT = [
   ValidationErrorDirective,
@@ -14,6 +15,7 @@ const DIRECTIVES_TO_EXPORT = [
   CommaToDecimalDirective,
   ClickOutsideDirective,
   MaxInputValueDirective,
+  DisableControlDirective,
 ];
 
 @NgModule({
