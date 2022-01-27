@@ -63,7 +63,7 @@ export const de = {
     transactions: 'Transaktionen',
     matching: 'Matching',
     cashBooks: 'Kassenbücher',
-    bankAccountPayments: 'Accounts payments',
+    bankAccountPayments: 'Zahlungen',
     payInfoUnit: 'Zahlen',
     bankAccounting: 'Finanzen',
     settings: 'Einstellungen',
@@ -305,7 +305,7 @@ export const de = {
       },
     },
     bankAccountPayments: {
-      bankAccountsPayments: 'Banks accounts payments',
+      bankAccountsPayments: 'Getätigte und offene Zahlungen',
       type: 'Type',
       paymentId: 'Payment ID',
       submitted: 'Submitted',

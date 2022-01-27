@@ -13,7 +13,7 @@ import {
   Month,
   TaxAccountType,
 } from '@app/core/models';
-import { StandardTaxAccountNumbersForOCR, PHONE_NUMBER_PATTERN } from '@app/constants';
+import { StandardTaxAccountNumbersForOCR } from '@app/constants';
 import { AccountService } from './accounts.service';
 import { RefObjectService } from './ref-object.service';
 
@@ -199,8 +199,8 @@ export class FormService {
       company: [null, Validators.required],
       name: [null],
       email: [null, Validators.email],
-      phone1: [null, Validators.pattern(PHONE_NUMBER_PATTERN)],
-      phone2: [null, Validators.pattern(PHONE_NUMBER_PATTERN)],
+      phone1: [null],
+      phone2: [null],
       city: [null],
       zip: [null],
       street: [null],
