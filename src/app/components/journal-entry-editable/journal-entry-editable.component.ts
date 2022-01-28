@@ -78,7 +78,7 @@ export class JournalEntryEditableComponent implements OnInit {
 
   @Input() costCenters2: CostCenter[];
 
-  @Input() partner: Partner;
+  @Input() partner: Partner | Partial<Partner>;
 
   @Input() accountingData: JournalEntryAccounting;
 

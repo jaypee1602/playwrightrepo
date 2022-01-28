@@ -149,6 +149,7 @@ button:focus {
 .mat-table {
   width: 100%;
   border-collapse: separate;
+  .mat-column-approvedColumn,
   .mat-column-viewMatchingColumn,
   .mat-column-viewJournalEntryColumn,
   .mat-column-assignColumn,

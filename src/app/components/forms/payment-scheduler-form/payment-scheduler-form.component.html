@@ -190,7 +190,9 @@
     [documentDate]="_documentDate"
     [selectedCategoryName]="selectedCategoryName"
     (isScheduledPaymentChanged)="isScheduledPaymentChanged.emit($event)"
-    (deleteScheduledPayments)="handleScheduledPaymentDelete($event)">
+    (selectedAmountForApprove)="selectedAmountForApprove.emit($event)"
+    (approveScheduledPayments)="onApproveScheduledPayments($event)"
+    (deleteScheduledPayments)="onDeleteScheduledPayments($event)">
   </do-schedule-grid>
 </ng-container>
 

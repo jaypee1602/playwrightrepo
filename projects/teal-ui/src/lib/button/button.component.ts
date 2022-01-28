@@ -16,7 +16,7 @@ export class ButtonComponent {
 
   @Input() public iconAfter: string;
 
-  @Input() public text: string;
+  @Input() public text: string | number;
 
   @Input() public disabled: boolean;
 
