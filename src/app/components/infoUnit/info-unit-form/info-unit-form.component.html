@@ -350,6 +350,7 @@
       (scheduledModeToggled)="isInScheduledPaymentMode = $event"
       (paymentScheduled)="handlePaymentScheduleUpdate($event)"
       (isScheduledPaymentChanged)="isChanged.emit($event)"
+      (selectedAmountForApprove)="getScheduledTotalAmount($event)"
       [accountFormName]="accountFormName"
       [costCenters1]="costCenters1"
       [costCenters2]="costCenters2"
@@ -384,6 +385,7 @@
       </div>
       <teal-button
         *ngIf="!isInScheduledPaymentMode"
+        class="proceed-button"
         type="button"
         size="medium"
         buttonClass="primary"
@@ -393,6 +395,7 @@
 
       <teal-button
         *ngIf="_infoUnit.status < status.ASCERTAINMENT_VALIDATED"
+        class="proceed-button"
         type="button"
         size="medium"
         buttonClass="primary"
@@ -402,6 +405,7 @@
       </teal-button>
       <teal-button
         *ngIf="_infoUnit.status < status.SERVICE_VALIDATED"
+        class="proceed-button"
         type="button"
         size="medium"
         buttonClass="primary"
@@ -423,9 +427,8 @@
             <div>
               <span>
                 {{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}
-              </span>: {{totalAmount | localizedCurrency: accountingData?.currency}}
+              </span>: {{(totalAmount + scheduledTotalAmount) | localizedCurrency: accountingData?.currency}}
             </div>
-            <div *ngIf="!isPaid"><span translate>views.partner.iban</span>: {{partnerFieldsContainer.value?.preferredIban}}</div>
             <div *ngIf="isPaid"><span translate>infoUnit.paymentAccount</span>: {{paymentAccountObj | paymentAccountName | async}}</div>
           </ng-container>
           </div>

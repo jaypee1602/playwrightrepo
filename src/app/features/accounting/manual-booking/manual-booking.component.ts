@@ -2,13 +2,21 @@ import { Observable } from 'rxjs';
 import { ChangeDetectorRef, Component, ElementRef } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { JournalEntry, CostCenter, DateTypes, JournalEntryStatus, NodeTypeIds } from '@app/core/models';
+import {
+  JournalEntry,
+  CostCenter,
+  DateTypes,
+  JournalEntryStatus,
+  NodeTypeIds,
+  Paging,
+} from '@app/core/models';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { JournalEntryService } from '@app/core/services';
 import {
   EntityActions,
   getCostCenters1byRefObjectId,
   getCostCenters2byRefObjectId,
+  getJournalEntryPaging,
 } from '@app/core/entities';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
@@ -45,6 +53,8 @@ export class ManualBookingComponent {
   costCenters2$: Observable<CostCenter[]>;
 
   selectedJournalEntry: JournalEntry;
+
+  paging$: Observable<Paging>;
 
   filterValues = {
     [FilterNames.statusId]: '',
@@ -86,8 +96,9 @@ export class ManualBookingComponent {
     if (this.selectedRefObjectId !== id) {
       this.selectedRefObjectId = id;
       this.getCostCenters(id);
-      this.journalEntryService.loadJournalEntriesByRefObjectId(id);
+      this.loadJournalEntries(id);
       this.journalEntries$ = this.journalEntryService.getJournalEntriesByRefObjectId(id);
+      this.paging$ = this.store.select(getJournalEntryPaging);
     }
     this.isRefObjectTypePerson = refObject && refObject.nodeType === NodeTypeIds.RefPerson;
     this.selectedRefObjectType = refObject.nodeType;
@@ -146,5 +157,17 @@ export class ManualBookingComponent {
 
   onChangeDateType(dateType: DateTypes): void {
     this.dateType = dateType;
+  }
+
+  onPaginate({ page, size }): void {
+    this.loadJournalEntries(this.selectedRefObjectId, page, size);
+  }
+
+  loadJournalEntries(refObjectId: number, page?: number, size?: number) {
+    this.journalEntryService.loadJournalEntries({
+      refObjectId,
+      page: page || 0,
+      size: size || 20,
+    });
   }
 }

@@ -26,7 +26,7 @@
     buttonClass="primary"
     [text]="'actions.create' | translate "
     [disabled]="!partnerFieldsContainer.isValid || isNameExist"
-    (buttonClickHandler)="onUpsertPartner(group?.bankConnectionId)">
+    (buttonClickHandler)="onUpsertPartner()">
   </teal-button>
   <ng-container *ngIf="partnerFieldsContainer.value?.id">
     <teal-button

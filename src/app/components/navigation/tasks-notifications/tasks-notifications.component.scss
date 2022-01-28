@@ -43,3 +43,26 @@
     font-size: 16px;
   }
 }
+
+.button-holder {
+  position: relative;
+}
+
+.tasks-badge {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #7AF5BA;
+  position: absolute;
+  top: 4px;
+  right: 4px
+}
+
+// Medium devices (small tablet, less than 960px)
+@media (max-width: 959.98px) {
+  .tasks-container {
+    position: fixed;
+    width: 100%;
+    top: 60px;
+  }
+}

@@ -47,7 +47,6 @@
     }
   }
 
-
   &.large {
     height: to-rem(40px);
     padding: list-to-rem(10px 16px);
@@ -56,8 +55,6 @@
       padding: list-to-rem(10px 16px);
     }
   }
-
-
 }
 
 .btn:disabled {
@@ -89,9 +86,8 @@
   background-color: white;
 
   &:hover {
-    border: none;
+    border-color: transparent;
     background-color: $tial-light-600;
-
   }
 }
 

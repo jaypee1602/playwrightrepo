@@ -53,6 +53,7 @@ describe('JournalEntries Reducer', () => {
         ),
         ids: journalEntries.map((item) => item.id),
         isLoading: false,
+        pageable: undefined,
       });
     });
   });

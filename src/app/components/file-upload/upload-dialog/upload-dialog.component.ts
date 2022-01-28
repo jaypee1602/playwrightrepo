@@ -1,14 +1,15 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component } from '@angular/core';
 import { MatDialogRef } from '@angular/material/dialog';
 import {
   Category,
-  AfterUploadData,
   PaymentAccountType,
   RefObject,
   CashBook,
   BankAccount,
+  UploadFileData,
 } from '@app/core/models';
-import { ApiService } from '@app/core/services';
+import { UploadService } from '@app/core/services/upload.service';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'do-upload-dialog',
@@ -24,9 +25,9 @@ export class UploadDialogComponent {
 
   files: File[];
 
-  isLoading = false;
+  filesState = [];
 
-  errorMessage: string;
+  uploadStates: Observable<UploadFileData>[];
 
   paid = false;
 
@@ -34,9 +35,9 @@ export class UploadDialogComponent {
 
   paymentAccountType: PaymentAccountType;
 
-  @Output() afterUpload = new EventEmitter<AfterUploadData>();
+  compressImages = (images: File[]) => this.uploadService.compressImages(images);
 
-  constructor(private apiService: ApiService, public dialogRef: MatDialogRef<UploadDialogComponent>) {}
+  constructor(private uploadService: UploadService, public dialogRef: MatDialogRef<UploadDialogComponent>) {}
 
   onSelectRefObject(refObject: RefObject): void {
     this.selectedRefObject = refObject;
@@ -54,6 +55,7 @@ export class UploadDialogComponent {
   }
 
   onSelectFiles(files: File[]): void {
+    this.filesState = [];
     this.files = files;
   }
 
@@ -80,9 +82,7 @@ export class UploadDialogComponent {
   }
 
   uploadFiles(): void {
-    this.errorMessage = '';
-    this.isLoading = true;
-    const upload$ = this.apiService.uploadFiles({
+    this.filesState = this.uploadService.uploadFiles({
       files: this.files,
       infoUnitCreateDTO: {
         category: this.selectedCategory && this.selectedCategory.name,
@@ -93,18 +93,5 @@ export class UploadDialogComponent {
         paymentAccountType: this.paymentAccountType,
       },
     });
-
-    upload$.subscribe(
-      () => {
-        this.files = null;
-        this.afterUpload.emit({ success: true });
-        this.isLoading = false;
-      },
-      (error) => {
-        this.errorMessage = error.message;
-        this.afterUpload.emit({ success: false, error });
-        this.isLoading = false;
-      },
-    );
   }
 }

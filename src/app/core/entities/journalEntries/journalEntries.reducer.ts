@@ -1,6 +1,6 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
-import { JournalEntry, JournalEntryExportContainer } from '@app/core/models';
+import { JournalEntry, JournalEntryExportContainer, Paging } from '@app/core/models';
 import { JournalEntriesActions } from './journalEntries.actions';
 
 export interface JournalEntriesState extends EntityState<JournalEntry> {
@@ -8,6 +8,7 @@ export interface JournalEntriesState extends EntityState<JournalEntry> {
   exportContainersIsLoading: boolean;
   exportContainers: JournalEntryExportContainer[];
   isLoadingAssignedJournalEntry: boolean;
+  pageable: Paging;
 }
 export const adapter: EntityAdapter<JournalEntry> = createEntityAdapter<JournalEntry>();
 export const initialState: JournalEntriesState = adapter.getInitialState({
@@ -15,6 +16,7 @@ export const initialState: JournalEntriesState = adapter.getInitialState({
   exportContainersIsLoading: false,
   exportContainers: null,
   isLoadingAssignedJournalEntry: false,
+  pageable: null,
 });
 
 const reducer = createReducer(
@@ -23,10 +25,11 @@ const reducer = createReducer(
     ...state,
     isLoading: true,
   })),
-  on(
-    JournalEntriesActions.JournalEntriesLoadSuccess,
-    JournalEntriesActions.CreateNewJournalEntriesSuccess,
-    (state, { journalEntries }) => adapter.upsertMany(journalEntries, { ...state, isLoading: false }),
+  on(JournalEntriesActions.CreateNewJournalEntriesSuccess, (state, { journalEntries }) =>
+    adapter.upsertMany(journalEntries, { ...state, isLoading: false }),
+  ),
+  on(JournalEntriesActions.JournalEntriesLoadSuccess, (state, { journalEntries, pageable }) =>
+    adapter.setAll(journalEntries, { ...state, isLoading: false, pageable }),
   ),
   on(JournalEntriesActions.JournalEntriesLoadFail, (state) => ({
     ...state,

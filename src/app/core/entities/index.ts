@@ -360,6 +360,7 @@ export const getIsLoadingAssignedJournalEntry = createSelector(
   getJournalEntriesState,
   (state) => state.isLoadingAssignedJournalEntry,
 );
+export const getJournalEntryPaging = createSelector(getJournalEntriesState, (state) => state.pageable);
 
 // --- ImportMappings ---
 export const getImportMappingsState = createSelector(

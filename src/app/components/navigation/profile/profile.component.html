@@ -1,17 +1,17 @@
-<div [matMenuTriggerFor]="profile" class="avatar">{{(user$ | async) | userInitials}}</div>
+<div [matMenuTriggerFor]="profile" class="avatar">{{user | userInitials}}</div>
 <mat-menu #profile="matMenu" class="styled-mat-menu profile-mat-menu">
   <a mat-menu-item
      disableRipple
      class="bordered-link profile-link"
      routerLink="/settings/{{routesList.users}}"
-     [queryParams]="{id: (user$ | async)?.id}">
-    <span class="avatar avatar-md bordered">{{(user$ | async) | userInitials}}</span>
+     [queryParams]="{id: user?.id}">
+    <span class="avatar avatar-md bordered">{{user | userInitials}}</span>
     <span class="user-info">
-      <span>{{(user$ | async)?.firstName}} {{(user$ | async)?.lastName}}</span>
-      <span>{{(user$ | async)?.email}}</span>
+      <span>{{user?.firstName}} {{user?.lastName}}</span>
+      <span>{{user?.email}}</span>
     </span>
   </a>
-  <a mat-menu-item (click)="logout()" class="logout-link">
+  <a mat-menu-item (click)="onLogout()" class="logout-link">
     <mat-icon color="primary">logout</mat-icon>
     <span translate>labels.logout</span>
   </a>

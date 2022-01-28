@@ -49,9 +49,19 @@ describe('JournalEntriesEffects', () => {
 
   describe('loadJournalEntries', () => {
     it('should return an JournalEntriesLoadSuccess action, with the journalEntries, on success', () => {
-      const journalEntries = generateMockJournalEntries();
+      const journalEntries = {
+        journalEntries: generateMockJournalEntries(),
+        pageable: undefined,
+        infoUnitId: undefined,
+        refObjectId: undefined,
+      };
       const action = JournalEntriesLoad({});
-      const outcome = JournalEntriesLoadSuccess({ journalEntries });
+      const outcome = JournalEntriesLoadSuccess({
+        journalEntries: generateMockJournalEntries(),
+        pageable: undefined,
+        infoUnitId: undefined,
+        refObjectId: undefined,
+      });
 
       actions$ = hot('-a', { a: action });
       const response = cold('-a|', { a: journalEntries });

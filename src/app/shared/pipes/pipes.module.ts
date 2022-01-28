@@ -11,7 +11,7 @@ import { CostCenterNamePipe } from './cost-center-name.pipe';
 import { StatusIconNamePipe } from './status-icon-name.pipe';
 import { PartnerPanelNamePipe } from './partner-panel-name.pipe';
 import { AccountNumberPipe } from './account-number.pipe';
-import { PaymentAccountNamePipe } from './payment-number-name.pipe';
+import { PaymentAccountNamePipe } from './payment-account-name.pipe';
 import { RefObjectNameByBankAccountIdPipe } from './ref-object-name-by-bank-account-id.pipe';
 import { ImportMappingNamePipe } from './import-mapping-name.pipe';
 import { JournalEntryTagPipe } from './journal-entry-tag.pipe';
@@ -19,6 +19,7 @@ import { LocalizedDatePipe } from './localized-date.pipe';
 import { UserInitialsPipe } from './user-initials.pipe';
 import { CardIbanPipe } from './card-iban.pipe';
 import { BankAccountCurrencyPipe } from './bank-account-currency.pipe';
+import { UserRightsPipe } from './user-rights.pipe';
 
 @NgModule({
   declarations: [
@@ -42,6 +43,7 @@ import { BankAccountCurrencyPipe } from './bank-account-currency.pipe';
     UserInitialsPipe,
     CardIbanPipe,
     BankAccountCurrencyPipe,
+    UserRightsPipe,
   ],
   exports: [
     LocalizedCurrencyPipe,
@@ -64,6 +66,7 @@ import { BankAccountCurrencyPipe } from './bank-account-currency.pipe';
     UserInitialsPipe,
     CardIbanPipe,
     BankAccountCurrencyPipe,
+    UserRightsPipe,
   ],
 })
 export class PipesModule {}

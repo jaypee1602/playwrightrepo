@@ -1,0 +1,90 @@
+.sidenav-menu {
+  flex: 1;
+
+  .mat-accordion {
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  ::ng-deep {
+    .mat-accordion .mat-expansion-panel {
+      border-radius: 8px;
+    }
+
+    .mat-expansion-panel {
+      box-shadow: none;
+      color: #F0F2F2;
+      background: transparent;
+      margin-bottom: 1px;
+      border-radius: 8px;
+    }
+
+    .mat-expansion-panel-header {
+      padding: 0 16px;
+      font-size: 16px;
+      &.mat-expanded {
+        height: 48px;
+      }
+    }
+
+    .mat-expansion-panel .mat-expansion-panel-header:hover:not([aria-disabled=true]),
+    .mat-list-item.active,
+    .mat-list-item:hover {
+      background-color: rgba(92, 115, 114, 0.5);
+    }
+
+    .mat-expansion-panel .mat-expansion-panel-header:focus:not([aria-disabled=true]),
+    .mat-list-item:focus {
+      background-color: rgba(92, 115, 114, 0.7);
+    }
+
+    .mat-expansion-indicator::after {
+      color: #F0F2F2;
+      margin-top: -4px;
+    }
+
+    .mat-expansion-panel-body {
+      padding: 1px 0 0;
+    }
+
+    .mat-list-base .mat-list-item .mat-list-item-content {
+      padding-left: 48px;
+    }
+
+    .mat-expansion-panel-spacing {
+      margin: 0;
+    }
+  }
+
+  .mat-list-base .mat-list-item {
+    font-size: 14px
+  }
+}
+
+.icon-holder {
+  width: 28px;
+  margin-right: 4px;
+  text-align: center;
+  line-height: 0;
+  margin-top: -1px;
+
+  .fa,
+  .fas,
+  .far {
+    line-height: 24px;
+  }
+
+  .fa-file {
+    font-size: 18px;
+  }
+}
+
+.thin-hr {
+  margin: 0 4px;
+  border-top-color: rgba(92, 115, 114, 0.5);
+}
+
+.tenant-select {
+  display: block;
+  padding: 3px 0;
+}

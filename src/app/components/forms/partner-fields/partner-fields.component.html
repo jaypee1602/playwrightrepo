@@ -1,6 +1,7 @@
 <div *ngIf="_formGroup" [formGroup]="_formGroup" class="grid-sm">
   <div class="row">
-    <mat-form-field class="full-width-field col-sm-6" hideRequiredMarker>
+    <mat-form-field appearance="outline" class="full-width-field col-sm-6" hideRequiredMarker>
+      <mat-label translate>views.partner.company</mat-label>
       <input
         formControlName="company"
         matInput
@@ -8,7 +9,8 @@
       />
     </mat-form-field>
 
-    <mat-form-field class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline" class="full-width-field col-sm-6">
+      <mat-label translate>views.partner.name</mat-label>
       <input
         formControlName="name"
         matInput
@@ -16,7 +18,8 @@
       />
     </mat-form-field>
 
-    <mat-form-field class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline" class="full-width-field col-sm-6">
+      <mat-label translate>views.partner.phone1</mat-label>
       <input
         formControlName="phone1"
         matInput
@@ -25,7 +28,8 @@
       />
     </mat-form-field>
 
-    <mat-form-field class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline" class="full-width-field col-sm-6">
+      <mat-label translate>views.partner.phone2</mat-label>
       <input
         formControlName="phone2"
         matInput
@@ -34,7 +38,8 @@
       />
     </mat-form-field>
 
-    <mat-form-field class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline" class="full-width-field col-sm-6">
+      <mat-label translate>views.partner.email</mat-label>
       <input
         formControlName="email"
         matInput
@@ -43,7 +48,8 @@
       />
     </mat-form-field>
 
-    <mat-form-field class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline"  class="full-width-field col-sm-6">
+      <mat-label translate>views.partner.street</mat-label>
       <input
         formControlName="street"
         matInput
@@ -51,7 +57,8 @@
       />
     </mat-form-field>
 
-    <mat-form-field class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline" class="full-width-field col-sm-6">
+      <mat-label translate>views.partner.zip</mat-label>
       <input
         formControlName="zip"
         matInput
@@ -59,7 +66,8 @@
       />
     </mat-form-field>
 
-    <mat-form-field class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline" class="full-width-field col-sm-6">
+      <mat-label translate>views.partner.city</mat-label>
       <input
         formControlName="city"
         matInput
@@ -67,7 +75,8 @@
       />
     </mat-form-field>
 
-    <mat-form-field class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline" class="full-width-field col-sm-6">
+      <mat-label translate>views.partner.vatId</mat-label>
       <input
         formControlName="vatId"
         matInput
@@ -75,7 +84,8 @@
       />
     </mat-form-field>
 
-    <mat-form-field class="full-width-field col-sm-6">
+    <mat-form-field  appearance="outline"  class="full-width-field col-sm-6">
+      <mat-label translate>views.partner.vatId2</mat-label>
       <input
         formControlName="vatId2"
         matInput
@@ -83,7 +93,8 @@
       />
     </mat-form-field>
 
-    <mat-form-field class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline"  class="full-width-field col-sm-6">
+      <mat-label translate>views.partner.taxNo</mat-label>
       <input
         formControlName="taxNo"
         matInput
@@ -91,7 +102,8 @@
       />
     </mat-form-field>
 
-    <mat-form-field class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline" class="full-width-field col-sm-6">
+      <mat-label translate>views.partner.notes</mat-label>
       <input
         formControlName="notes"
         matInput
@@ -114,7 +126,8 @@
         <div [formGroupName]="i" class="col-sm-12 iban-col">
           <div class="row iban-fields">
             <div class="col-sm-7">
-              <mat-form-field class="full-width-field">
+              <mat-form-field  appearance="outline"  class="full-width-field">
+                <mat-label translate>views.partner.iban</mat-label>
                 <input
                   formControlName="iban"
                   matInput
@@ -124,7 +137,8 @@
               </mat-form-field>
             </div>
             <div class="col-sm-5">
-              <mat-form-field class="full-width-field">
+              <mat-form-field class="full-width-field" appearance="outline">
+                <mat-label translate>views.partner.aliasName</mat-label>
                 <input
                   formControlName="aliasName"
                   matInput

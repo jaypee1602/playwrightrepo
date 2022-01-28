@@ -169,6 +169,9 @@ export interface paths {
   "/api/v1/referenceObjects/nodeTypes": {
     get: operations["getNodeTypesV1"];
   };
+  "/api/v1/journalEntries/paginated": {
+    get: operations["getPaginatedJournalEntries"];
+  };
   "/api/v1/informationUnits/{informationUnitId}/comments/{commentId}": {
     get: operations["getInformationUnitCommentV1"];
     delete: operations["deleteInformationUnitCommentV1"];
@@ -223,32 +226,33 @@ export interface paths {
 
 export interface components {
   schemas: {
-    /** A workspace */
+    /** @description A workspace */
     Workspace: {
       name: string;
     };
-    /** A response containing a message and possibly a list of errors */
+    /** @description A response containing a message and possibly a list of errors */
     MessageResponse: {
       message?: string;
       errors?: string[];
     };
-    /** A response containing a workspace */
+    /** @description A response containing a workspace */
     WorkspaceResponse: {
       workspace?: components["schemas"]["Workspace"];
     };
-    /** The payment account permissions. */
     PaymentAccountRightsDTO: {
+      /** Format: int64 */
       paymentAccountId?: number;
       paymentAccountType: string;
       permissions?: string[];
     };
-    /** A DTO for retrieval and updating of a user's permissions for a reference object. */
     RefObjectRightsDTO: {
+      /** Format: int64 */
       refObjectId?: number;
       permissions?: string[];
     };
-    /** This class reflects the input DTO with all the fields that can be set. */
+    /** @description This class reflects the input DTO with all the fields that can be set. */
     UserCreateDTO: {
+      /** Format: int64 */
       id?: number;
       uuid?: string;
       firstName: string;
@@ -258,22 +262,25 @@ export interface components {
       userRightsDTO?: components["schemas"]["UserRightsDTO"];
       enabled?: boolean;
     };
-    /** A DTO for retrieval and updating of a user's permissions for a payment account. */
     UserRightsDTO: {
+      /** Format: int64 */
       userId?: number;
       refObjectRights?: components["schemas"]["RefObjectRightsDTO"][];
       paymentAccountRights?: components["schemas"]["PaymentAccountRightsDTO"][];
       roles?: ("ADMIN" | "READ")[];
     };
-    /** User's settings data */
+    /** @description User's settings data */
     UserSettingsDTO: {
       widgets?: components["schemas"]["WidgetDTO"][];
+      /** Format: int64 */
       userId?: number;
     };
-    /** for the widgets containing the index, type and width of the widget. */
+    /** @description for the widgets containing the index, type and width of the widget. */
     WidgetDTO: {
+      /** Format: int32 */
       orderIndex?: number;
       type: string;
+      /** Format: int32 */
       width?: number;
     };
     Response: { [key: string]: unknown };
@@ -285,35 +292,44 @@ export interface components {
       county?: string;
       country?: string;
     };
-    /** Reference object data of the `REF_ENTERPRISE` type. */
+    /** @description Reference object data of the `REF_ENTERPRISE` type. */
     RefEnterprise: components["schemas"]["RefObjectDTO"] & {
       name?: string;
       formOfOrganisation?: string;
       registeredOffice?: string;
       deductibleInputVAT?: boolean;
       vatId?: string;
+      /** Format: int32 */
       consultantNumber?: number;
+      /** Format: int32 */
       clientNumber?: number;
       address?: components["schemas"]["Address"];
       inputTaxDeductionQuotas?: { [key: string]: number };
       cashBookIds?: number[];
       bankAccountIds?: number[];
     };
-    /** Reference object data of the `REF_ESTATE` type. */
+    /** @description Reference object data of the `REF_ESTATE` type. */
     RefEstate: components["schemas"]["RefObjectDTO"] & {
       name?: string;
+      /** Format: int32 */
       consultantNumber?: number;
+      /** Format: int32 */
       clientNumber?: number;
       address?: components["schemas"]["Address"];
       inputTaxDeductionQuotas?: { [key: string]: number };
       bankAccountIds?: number[];
     };
     RefObjectDTO: {
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
+      /** Format: date-time */
       accountingBeginsAtDate?: string;
+      /** Format: int64 */
       workspaceId?: number;
       datevMandatorNumber?: string;
       description?: string;
@@ -323,12 +339,14 @@ export interface components {
       bookingAccountIds?: number[];
       nodeType?: string;
     };
-    /** Reference object data of the `REF_PERSON` type. */
+    /** @description Reference object data of the `REF_PERSON` type. */
     RefPerson: components["schemas"]["RefObjectDTO"] & {
       firstName?: string;
       lastName?: string;
       taxId?: string;
+      /** Format: int32 */
       consultantNumber?: number;
+      /** Format: int32 */
       clientNumber?: number;
       address?: components["schemas"]["Address"];
       cashBookIds?: number[];
@@ -350,14 +368,14 @@ export interface components {
         | components["schemas"]["RefPerson"]
         | components["schemas"]["RefRootDTO"];
     };
-    /** The data used to update a cost center. */
     CostCenterUpdateDTO: {
       name: string;
       datevReference?: string;
     };
-    /** Partner data. */
     PartnerDTO: {
+      /** Format: int64 */
       id?: number;
+      /** @enum {string} */
       type: "CREDITOR" | "DEBTOR";
       company: string;
       name?: string;
@@ -372,58 +390,76 @@ export interface components {
       vatId?: string;
       vatId2?: string;
       notes?: string;
+      /** Format: int64 */
       bookingAccountId?: number;
       bankConnections?: components["schemas"]["SimpleBankConnectionDTO"][];
     };
-    /** A DTO for a simple bank connection for a partner. */
     SimpleBankConnectionDTO: {
+      /** Format: int64 */
       id?: number;
       iban?: string;
       preferred?: boolean;
       aliasName?: string;
     };
-    /** The data needed to update a (partial) matching */
+    /** @description The data needed to update a (partial) matching */
     MatchingUpdateDTO: {
       informationUnitIds?: number[];
       transactionIds?: number[];
     };
-    /** Data of a matching */
+    /** @description Data of a matching */
     Matching: {
       informationUnitIds?: number[];
       transactionIds?: number[];
-      /** The action to take if a difference between the amount occurs */
+      /**
+       * @description The action to take if a difference between the amount occurs
+       * @enum {string}
+       */
       differenceAction?: "PARTIAL_PAYMENT" | "SKONTO" | "DEFECTIVE_PERFORMANCE";
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
       correctedDifference?: number;
       journalEntryIds?: number[];
     };
-    /** A response containing one matching */
+    /** @description A response containing one matching */
     MatchingResponse: {
       matching?: components["schemas"]["Matching"];
     };
-    /** A position (credit or debit) of a journal entry */
+    /** @description A position (credit or debit) of a journal entry */
     JournalEntryPositionDTO: {
       credit?: boolean;
+      /** Format: int64 */
       bookingAccountId: number;
       amount: number;
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
     };
-    /** The data used to update a journal entry */
+    /** @description The data used to update a journal entry */
     JournalEntryUpdateDTO: {
       currency?: string;
+      /** Format: int64 */
       costCenter1Id?: number;
+      /** Format: int64 */
       costCenter2Id?: number;
+      /** Format: date */
       documentDate?: string;
+      /** Format: date */
       serviceDateStart?: string;
+      /** Format: date */
       serviceDateEnd?: string;
       preliminaryVatReturnDate?: {
+        /** Format: int32 */
         year?: number;
+        /** @enum {string} */
         month?:
           | "JANUARY"
           | "FEBRUARY"
@@ -437,6 +473,7 @@ export interface components {
           | "OCTOBER"
           | "NOVEMBER"
           | "DECEMBER";
+        /** Format: int32 */
         monthValue?: number;
         leapYear?: boolean;
       };
@@ -445,63 +482,69 @@ export interface components {
       status?: string;
       debitPositions?: components["schemas"]["JournalEntryPositionDTO"][];
       creditPositions?: components["schemas"]["JournalEntryPositionDTO"][];
+      /** Format: double */
       taxDeductionQuota?: number;
     };
-    /** data of a cash book transaction */
+    /** @description data of a cash book transaction */
     CashBookTransactionDTO: {
+      /** Format: int64 */
       userId?: number;
+      /** Format: int64 */
       cashBookId?: number;
       amount?: number;
+      /** Format: date-time */
       valueDate?: string;
       bookingText?: string;
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
     };
-    /** A finApi payment booking/transaction being part of a FinApiPayment */
-    FinApiPaymentBookingDTO: {
-      partnerId?: number;
-      counterpartName?: string;
-      counterpartIban?: string;
-      counterpartBic?: string;
-      amount?: number;
-      purpose?: string;
-      sepaPurposeCode?: string;
-      endToEndId?: string;
-      id?: number;
-      uuid?: string;
-      created?: string;
-      updated?: string;
-    };
-    /** Payment data. */
+    /** @description Payment data. */
     FinApiPaymentDTO: {
+      /** Format: int64 */
       finApiId?: number;
+      /** Format: int64 */
       finApiBankAccountId?: number;
       type?: string;
       amount?: number;
+      /** Format: int32 */
       orderCount?: number;
       status?: string;
       bankMessage?: string;
+      /** Format: date-time */
       requestDate?: string;
+      /** Format: date-time */
       executionDate?: string;
       submitted?: boolean;
-      bookings?: components["schemas"]["FinApiPaymentBookingDTO"][];
+      bookings?: components["schemas"]["FinApiPaymentDTO"][];
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
     };
-    /** Accounting data of the information unit */
+    /** @description Accounting data of the information unit */
     InformationUnitAccountingDTO: {
       partnerAccountingNumber?: string;
       serviceType?: string;
+      /** Format: date */
       serviceDateStart?: string;
+      /** Format: date */
       serviceDateEnd?: string;
+      /** Format: date */
       dateOfPayment?: string;
+      /** Format: date */
       documentDate?: string;
       preliminaryVatReturnDate?: {
+        /** Format: int32 */
         year?: number;
+        /** @enum {string} */
         month?:
           | "JANUARY"
           | "FEBRUARY"
@@ -515,22 +558,27 @@ export interface components {
           | "OCTOBER"
           | "NOVEMBER"
           | "DECEMBER";
+        /** Format: int32 */
         monthValue?: number;
         leapYear?: boolean;
       };
+      /** Format: date */
       dueDate?: string;
       bookingIds?: number[];
       totalAmount?: number;
       matchingAmount?: number;
     };
-    /** Data related to the information unit of the contract category type */
+    /** @description Data related to the information unit of the contract category type */
     InformationUnitContractDTO: {
+      /** Format: date */
       latestTerminationDate?: string;
+      /** Format: date */
       resubmissionDate?: string;
       contractNumber?: string;
     };
-    /** Data that mainly represent accounting events mostly including a receipt or other document */
+    /** @description Data that mainly represent accounting events mostly including a receipt or other document */
     InformationUnitDTO: {
+      /** Format: int64 */
       workspaceId?: number;
       fileData?: components["schemas"]["S3FileDTO"];
       processingUserIds?: number[];
@@ -538,63 +586,92 @@ export interface components {
       notes?: string;
       category?: string;
       subCategory?: string;
+      /** Format: int64 */
       refObjectId?: number;
       accounting?: components["schemas"]["InformationUnitAccountingDTO"];
       contract?: components["schemas"]["InformationUnitContractDTO"];
+      /** Format: int64 */
       status?: number;
       paid?: boolean;
       relevantForTaxes?: boolean;
       paused?: boolean;
       hiddenOnUpv?: boolean;
       invoiceNumber?: string;
+      /** Format: int64 */
       partnerId?: number;
       matching?: components["schemas"]["Matching"];
+      /** Format: int64 */
       paymentAccountId?: number;
+      /** @enum {string} */
       paymentAccountType?: "CASH_BOOK" | "BANK_ACCOUNT";
       statusChanges?: components["schemas"]["InformationUnitStatusChangeDTO"][];
+      /** Format: int64 */
       costCenter1Id?: number;
+      /** Format: int64 */
       costCenter2Id?: number;
       scheduledPayments?: components["schemas"]["ScheduledPaymentDTO"][];
-      lineItems?: components["schemas"]["LineItemsDTO"][];
+      lineItems?: components["schemas"]["LineItemDTO"][];
       executedPayments?: components["schemas"]["FinApiPaymentDTO"][];
       reviewed?: boolean;
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
     };
-    /** Data for an information unit status change. */
+    /** @description Data for an information unit status change. */
     InformationUnitStatusChangeDTO: {
+      /** Format: date-time */
       executed?: string;
+      /** Format: int64 */
       executingUserId?: number;
+      /** Format: int64 */
       informationUnitId?: number;
       changedBySystemEvent?: boolean;
+      /** Format: int64 */
       oldStatus?: number;
+      /** Format: int64 */
       newStatus?: number;
       note?: string;
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
     };
-    /** Data of a journal entry record holding debit and credit positions */
+    /** @description Data of a journal entry record holding debit and credit positions */
     JournalEntryDTO: {
+      /** Format: int64 */
       refObjectId?: number;
+      /** Format: int64 */
       informationUnitId?: number;
+      /** Format: int64 */
       createdBy?: number;
+      /** Format: date */
       bookingDate?: string;
       currency: string;
       debitPositions: components["schemas"]["JournalEntryPositionDTO"][];
       creditPositions: components["schemas"]["JournalEntryPositionDTO"][];
+      /** Format: date */
       documentDate: string;
+      /** Format: int64 */
       costCenter1Id?: number;
+      /** Format: int64 */
       costCenter2Id?: number;
+      /** Format: date */
       serviceDateStart: string;
+      /** Format: date */
       serviceDateEnd?: string;
       sourceType: string;
       status?: string;
       preliminaryVatReturnDate: {
+        /** Format: int32 */
         year?: number;
+        /** @enum {string} */
         month?:
           | "JANUARY"
           | "FEBRUARY"
@@ -608,6 +685,7 @@ export interface components {
           | "OCTOBER"
           | "NOVEMBER"
           | "DECEMBER";
+        /** Format: int32 */
         monthValue?: number;
         leapYear?: boolean;
       };
@@ -616,86 +694,93 @@ export interface components {
       bookingNote2?: string;
       belegfeld1?: string;
       belegfeld2?: string;
+      /** Format: double */
       taxDeductionQuota?: number;
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
     };
-    /** A line item, representing a sub item of a purchase. */
+    /** @description A list of line items as returned by the ocr. */
     LineItemDTO: {
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
-      updated?: string;
-      amount?: number;
-      amountEach?: number;
-      amountExVat?: number;
-      description?: string;
-      quantity?: number;
-      sku?: string;
-      title?: string;
-      vatAmount?: number;
-      vatCode?: string;
-      vatPercentage?: number;
-    };
-    /** A list of line items as returned by the ocr. */
-    LineItemsDTO: {
-      id?: number;
-      uuid?: string;
-      created?: string;
+      /** Format: date-time */
       updated?: string;
       description?: string;
       lineItemList?: components["schemas"]["LineItemDTO"][];
     };
-    /** S3 file response container. */
     S3FileDTO: {
+      /** Format: int64 */
       id?: number;
       fileName?: string;
       contentType?: string;
       originalFileName?: string;
+      /** Format: int64 */
       createdByUserId?: number;
       source?: string;
+      /** Format: date */
       expirationDate?: string;
     };
-    /** Data for a scheduled payments */
+    /** @description Data for a scheduled payments */
     ScheduledPaymentDTO: {
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
+      /** Format: date-time */
       executionDateTime?: string;
+      approved?: boolean;
       journalEntries: components["schemas"]["JournalEntryDTO"][];
     };
-    /** Data for CashBook creation */
     CashBookDTO: {
       accountType?: string;
+      /** Format: int64 */
       id?: number;
       name: string;
+      /** Format: int64 */
       bookingAccountId?: number;
+      /** Format: int64 */
       refObjectId: number;
       balance?: number;
       currency: string;
     };
-    /** data of a bank account to be updated */
+    /** @description data of a bank account to be updated */
     FinApiBankAccountUpdateDTO: {
       aliasName?: string;
+      /** Format: int64 */
       refObjectId?: number;
+      /** Format: double */
       customOverdraftLimit?: number;
     };
-    /** a bank account */
+    /** @description a bank account */
     BankAccountResponse: {
       bankAccount?: components["schemas"]["FinApiBankAccountDTO"];
     };
-    /** data of a bank account as returned by finApi */
+    /** @description data of a bank account as returned by finApi */
     FinApiBankAccountDTO: {
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
       bankConnection?: components["schemas"]["FinApiBankConnectionIdDTO"];
+      /** Format: int64 */
       refObjectId?: number;
+      /** Format: int64 */
       bookingAccountId?: number;
+      /** Format: int64 */
       finApiId?: number;
       accountNumber?: string;
       subAccountNumber?: string;
@@ -708,6 +793,7 @@ export interface components {
       balance?: number;
       overdraft?: number;
       overdraftLimit?: number;
+      /** Format: double */
       customOverdraftLimit?: number;
       availableFunds?: number;
       status?: string;
@@ -716,12 +802,13 @@ export interface components {
       accountType?: string;
       new?: boolean;
     };
-    /** Data of a bank connection of a bank account */
+    /** @description Data of a bank connection of a bank account */
     FinApiBankConnectionIdDTO: {
+      /** Format: int64 */
       id?: number;
       bankName?: string;
     };
-    /** User's output data */
+    /** @description User's output data */
     UserDTO: {
       username?: string;
       email: string;
@@ -731,21 +818,31 @@ export interface components {
       userSettings?: components["schemas"]["UserSettingsDTO"];
       enabled?: boolean;
       processingInformationUnitIds?: number[];
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
     };
     UserResponse: {
       user?: components["schemas"]["UserDTO"];
     };
-    /** The data needed to create a new transaction assign */
+    /** @description The data needed to create a new transaction assign */
     TransactionAssignCreateDTO: {
+      /** Format: int64 */
       refObjectId: number;
+      /** Format: int64 */
       transactionId: number;
+      /** Format: double */
       taxValue: number;
+      /** Format: int64 */
       bookingAccountId: number;
-      /** The tax type for the created journal entry */
+      /**
+       * @description The tax type for the created journal entry
+       * @enum {string}
+       */
       taxType?:
         | "RC_19"
         | "IG_ERW_19"
@@ -755,134 +852,166 @@ export interface components {
         | "CUSTOM"
         | "NONE";
     };
-    /** Data of a transaction assign */
+    /** @description Data of a transaction assign */
     TransactionAssign: {
+      /** Format: int64 */
       journalEntryId: number;
+      /** Format: int64 */
       transactionId: number;
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
     };
-    /** A response containing a transaction assign */
+    /** @description A response containing a transaction assign */
     TransactionAssignResponse: {
       transactionAssign?: components["schemas"]["TransactionAssign"];
     };
-    /** Data to create the JournalEntryImportContainer. */
     JournalEntryImportContainerCreateDTO: {
+      /** Format: int64 */
       s3FileId?: number;
+      /** Format: int64 */
       importMappingId?: number;
     };
-    /** Container that keeps all journal entries that were imported from external applications. */
     JournalEntryImportContainerDTO: {
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
       s3File?: components["schemas"]["S3FileDTO"];
       name?: string;
+      /** Format: int64 */
       refObjectId?: number;
+      /** Format: int64 */
       importMappingId?: number;
       journalEntries?: components["schemas"]["JournalEntryDTO"][];
     };
     JournalEntryImportContainerResponse: {
       importContainer?: components["schemas"]["JournalEntryImportContainerDTO"];
     };
-    /** Intermediate data from parsed csv file. */
     ImportDataDTO: {
       externalAccountNumbers?: number[];
       externalCostCenters1?: string[];
       externalCostCenters2?: string[];
       importFilename?: string;
+      /** Format: int64 */
       s3FileId?: number;
     };
     ImportDataResponse: {
       importData?: components["schemas"]["ImportDataDTO"];
     };
-    /** This class stores import mapping of a single booking account. */
     BookingAccountMappingDTO: {
+      /** Format: int64 */
       externalAccountNumber: number;
       externalAccountDescription?: string;
+      /** Format: int64 */
       bookingAccountId: number;
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
     };
-    /** This class stores import mapping of a single cost center. */
     CostCenterMappingDTO: {
       externalCostCenterName: string;
       externalCostCenterDescription?: string;
+      /** Format: int64 */
       costCenterId: number;
       isCostCenter1?: boolean;
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
       costCenter1?: boolean;
     };
-    /** Import mapping object contains mappings for accounts and cost centers. */
     ImportMappingDTO: {
       name: string;
+      /** Format: int64 */
       refObjectId: number;
       accountMappings: components["schemas"]["BookingAccountMappingDTO"][];
       costCenterMappings?: components["schemas"]["CostCenterMappingDTO"][];
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
     };
     ImportMappingResponse: {
       importMapping?: components["schemas"]["ImportMappingDTO"];
     };
-    /** The data needed to create a new cost center. */
     CostCenterCreateDTO: {
       name: string;
       datevReference?: string;
       costCenter1?: boolean;
     };
-    /** A list of payments for a bank account */
+    /** @description A list of payments for a bank account */
     CreatePaymentDTO: {
+      /** Format: int64 */
       finApiBankAccountId: number;
       positions: components["schemas"]["CreatePaymentPositionDTO"][];
     };
-    /** Data of a position as part of a payment */
+    /** @description Data of a position as part of a payment */
     CreatePaymentPositionDTO: {
+      /** Format: int64 */
       informationUnitId?: number;
+      /** Format: int64 */
       scheduledPaymentId?: number;
       purpose?: string;
     };
-    /** a payment */
+    /** @description a payment */
     FinApiPaymentResponse: {
       payment?: components["schemas"]["FinApiPaymentDTO"];
     };
-    /** The data needed to create a new matching */
+    /** @description The data needed to create a new matching */
     MatchingCreateDTO: {
       informationUnitIds: number[];
       transactionIds: number[];
-      /** The action to take if a difference between the amount occurs */
+      /**
+       * @description The action to take if a difference between the amount occurs
+       * @enum {string}
+       */
       differenceAction?: "PARTIAL_PAYMENT" | "SKONTO" | "DEFECTIVE_PERFORMANCE";
     };
-    /** Data to create an information unit */
+    /** @description Data to create an information unit */
     InformationUnitCreateDTO: {
       category?: string;
       subCategory?: string;
+      /** Format: int64 */
       refObjectId?: number;
+      /** Format: int64 */
       paymentAccountId?: number;
+      /** @enum {string} */
       paymentAccountType?: "CASH_BOOK" | "BANK_ACCOUNT";
       paid?: boolean;
     };
-    /** A comment on an information unit when newly created. */
+    /** @description  A comment on an information unit when newly created. */
     InformationUnitCommentInDTO: {
       comment?: string;
     };
-    /** A comment on an information unit */
+    /** @description A comment on an information unit */
     InformationUnitCommentDTO: {
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
       comment?: string;
+      /** Format: int64 */
       userId?: number;
     };
     InformationUnitCommentResponse: {
@@ -891,43 +1020,53 @@ export interface components {
     S3FileResponse: {
       file?: components["schemas"]["S3FileDTO"];
     };
-    /** Data necessary to create a new cash book transaction */
+    /** @description Data necessary to create a new cash book transaction */
     CashBookTransactionCreationDTO: {
       amount: number;
+      /** Format: date-time */
       valueDate: string;
       bookingText?: string;
     };
-    /** Contains the bank id to import */
+    /** @description Contains the bank id to import */
     BankImportRequestDTO: {
+      /** Format: int64 */
       bankId: number;
     };
     FinApiNeedsWebFormResponse: {
       webFormUri?: string;
       callbackUuid?: string;
     };
-    /** Data returned by finApi for a bank connection */
+    /** @description Data returned by finApi for a bank connection */
     FinApiBankConnectionDTO: {
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
       finApiBank?: components["schemas"]["FinApiBankDTO"];
       accounts?: components["schemas"]["FinApiBankAccountDTO"][];
+      /** Format: int64 */
       finApiId?: number;
       name?: string;
       updateStatus?: string;
       categorizationStatus?: string;
     };
-    /** a bank connection */
+    /** @description a bank connection */
     FinApiBankConnectionResponse: {
       bankConnection?: components["schemas"]["FinApiBankConnectionDTO"];
     };
-    /** Data of a bank account as returned by finApi */
+    /** @description Data of a bank account as returned by finApi */
     FinApiBankDTO: {
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
+      /** Format: int64 */
       finApiId?: number;
       bankName?: string;
       bic?: string;
@@ -935,13 +1074,14 @@ export interface components {
       location?: string;
       city?: string;
       isTestBank?: boolean;
+      /** Format: int32 */
       popularity?: number;
       testBank?: boolean;
     };
     UsersResponse: {
       users?: components["schemas"]["UserDTO"][];
     };
-    /** A response containing many transaction assign */
+    /** @description A response containing many transaction assign */
     TransactionAssignsResponse: {
       transactionAssigns?: components["schemas"]["TransactionAssign"][];
     };
@@ -951,28 +1091,37 @@ export interface components {
     ImportMappingsResponse: {
       importMappings?: components["schemas"]["ImportMappingDTO"][];
     };
-    /** Response container for the definitive list of node types supported as reference objects. */
     NodeTypesDTO: {
       nodeTypes?: string[];
     };
-    /** A response containing a number of matchings */
+    /** @description A response containing a number of matchings */
     MatchingsResponse: {
       matchings?: components["schemas"]["Matching"][];
+    };
+    Pageable: {
+      /** Format: int32 */
+      page?: number;
+      /** Format: int32 */
+      size?: number;
+      sort?: string[];
     };
     InformationUnitCommentsResponse: {
       comments?: components["schemas"]["InformationUnitCommentDTO"][];
     };
-    /** Data to display possible payments */
+    /** @description Data to display possible payments */
     PaymentInstanceDTO: {
+      /** Format: int64 */
       informationUnitId?: number;
+      /** Format: date */
       dueDate?: string;
-      partnerName?: string;
+      partnerCompany?: string;
       amount?: number;
       currency?: string;
       purpose?: string;
+      /** Format: int64 */
       scheduledPaymentId?: number;
     };
-    /** A response holding a number of payment instances grouped by year/month. */
+    /** @description A response holding a number of payment instances grouped by year/month. */
     PaymentInstancesResponse: {
       paymentInstances?: {
         [key: string]: components["schemas"]["PaymentInstanceDTO"][];
@@ -981,19 +1130,15 @@ export interface components {
     S3FilesResponse: {
       files?: components["schemas"]["S3FileDTO"][];
     };
-    Pageable: {
-      page?: number;
-      size?: number;
-      sort?: string[];
-    };
-    /** Holds information about a finApi bank. */
     BankDTO: {
+      /** Format: int64 */
       id?: number;
       name?: string;
       bic?: string;
       blz?: string;
       location?: string;
       city?: string;
+      /** Format: double */
       popularity?: number;
       testBank?: boolean;
       isTestBank?: boolean;
@@ -1001,19 +1146,27 @@ export interface components {
     BankSearchResponse: {
       results?: components["schemas"]["BankDTO"][];
     };
-    /** data of a bank transaction as returned by finApi */
+    /** @description data of a bank transaction as returned by finApi */
     FinApiBankTransactionDTO: {
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
+      /** Format: int64 */
       finApiId?: number;
+      /** Format: int64 */
       accountId?: number;
       counterpart?: components["schemas"]["FinApiPaymentCounterpartDTO"];
       category?: components["schemas"]["FinApiPaymentCategoryDTO"];
       labels?: components["schemas"]["FinApiPaymentLabelDTO"][];
+      /** Format: date-time */
       valueDate?: string;
+      /** Format: date-time */
       bankBookingDate?: string;
+      /** Format: date-time */
       finApiBookingDate?: string;
       amount?: number;
       purpose?: string;
@@ -1025,13 +1178,18 @@ export interface components {
       isPotentialDuplicate?: boolean;
       isAdjustingEntry?: boolean;
       isNew?: boolean;
+      /** Format: date-time */
       importDate?: string;
       endToEndReference?: string;
       compensationAmount?: number;
       originalAmount?: number;
       differentCreditor?: string;
       differentDebtor?: string;
-      /** the following status values are possible: SYNCHRONIZED = 100L, PROPOSED_MATCHING = 200L, MATCHED = 300L */
+      /**
+       * Format: int64
+       * @description the following status values are possible: SYNCHRONIZED = 100L, PROPOSED_MATCHING = 200L, MATCHED = 300L
+       * @enum {integer}
+       */
       status?: 100 | 200 | 300;
       matching?: components["schemas"]["Matching"];
       transactionAssign?: components["schemas"]["TransactionAssign"];
@@ -1039,26 +1197,33 @@ export interface components {
       potentialDuplicate?: boolean;
       adjustingEntry?: boolean;
     };
-    /** single bank transaction */
+    /** @description single bank transaction */
     FinApiBankTransactionResponse: {
       transaction?: components["schemas"]["FinApiBankTransactionDTO"];
     };
-    /** data of a payment category as returned by finApi */
+    /** @description data of a payment category as returned by finApi */
     FinApiPaymentCategoryDTO: {
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
+      /** Format: int64 */
       finApiId?: number;
       name?: string;
       isCustom?: boolean;
       custom?: boolean;
     };
-    /** data of a payment's counterpart as returned by finApi */
+    /** @description data of a payment's counterpart as returned by finApi */
     FinApiPaymentCounterpartDTO: {
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
       name?: string;
       accountNumber?: string;
@@ -1071,12 +1236,16 @@ export interface components {
       creditorId?: string;
       debitorId?: string;
     };
-    /** data of a payment label as returned by finApi */
+    /** @description data of a payment label as returned by finApi */
     FinApiPaymentLabelDTO: {
+      /** Format: int64 */
       id?: number;
       uuid?: string;
+      /** Format: date-time */
       created?: string;
+      /** Format: date-time */
       updated?: string;
+      /** Format: int64 */
       finApiId?: number;
       name?: string;
     };
@@ -1900,6 +2069,7 @@ export interface operations {
     requestBody: {
       content: {
         "application/json": {
+          /** Format: binary */
           file: string;
         };
       };
@@ -2314,6 +2484,7 @@ export interface operations {
     requestBody: {
       content: {
         "application/json": {
+          /** Format: binary */
           file: string;
           infoUnitCreateDTO?: components["schemas"]["InformationUnitCreateDTO"];
           source?: string;
@@ -2795,6 +2966,22 @@ export interface operations {
       200: {
         content: {
           "application/json": components["schemas"]["NodeTypesDTO"];
+        };
+      };
+    };
+  };
+  getPaginatedJournalEntries: {
+    parameters: {
+      query: {
+        refObjectId: number;
+        pageable: components["schemas"]["Pageable"];
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["Response"];
         };
       };
     };

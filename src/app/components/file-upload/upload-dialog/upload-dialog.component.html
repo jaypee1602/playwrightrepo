@@ -32,13 +32,10 @@
   <do-upload-button
     accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
     label="Dateien auswählen"
-    (changeFiles)="onSelectFiles($event)">
+    (changeFiles)="onSelectFiles($event)"
+    [filesState]="filesState"
+    [compressImages]="compressImages">
   </do-upload-button>
-
-  <div class="progress-holder">
-    <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
-  </div>
-  <div class="error-msg">{{errorMessage}}</div>
 </div>
 <div mat-dialog-actions>
   <teal-button
@@ -54,6 +51,6 @@
     buttonClass="primary"
     text="Upload"
     (buttonClickHandler)="uploadFiles()"
-    [disabled]="!files || isLoading">
+    [disabled]="!files || filesState?.length">
   </teal-button>
 </div>
