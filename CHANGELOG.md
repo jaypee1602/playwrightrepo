@@ -18,6 +18,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - upload state for documents
 - introduced navigation bar for mobile
+- approving for scheduled payments
 
 ### Internal
 - updated some dependencies

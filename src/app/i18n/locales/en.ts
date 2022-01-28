@@ -371,6 +371,7 @@ export const en = {
       secondExecutionDate: 'Zweite Fälligkeit',
       lastExecutionDate: 'Letzte Fälligkeit',
       addSchedule: 'Add Scheduled Payment',
+      approved: 'Approved',
     },
     notifications: {
       infoUnitSaveSuccess: 'Information units are saved successfully',

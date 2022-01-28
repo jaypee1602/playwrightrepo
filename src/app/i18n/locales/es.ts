@@ -371,6 +371,7 @@ export const es = {
       secondExecutionDate: 'Zweite Fälligkeit',
       lastExecutionDate: 'Letzte Fälligkeit',
       addSchedule: 'Neu Wiederholung',
+      approved: 'Approved',
     },
     notifications: {
       infoUnitSaveSuccess: 'Information units are saved successfully',

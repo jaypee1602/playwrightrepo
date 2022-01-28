@@ -53,6 +53,10 @@ export class ScheduleGridComponent {
 
   selection = new SelectionModel<ScheduledPaymentAugmented>(true, []);
 
+  scheduledPaymentsForApprove: ScheduledPaymentAugmented[] = [];
+
+  amountForApprove: number | null = null;
+
   private _accounts: Account[];
 
   @Input()
@@ -64,7 +68,7 @@ export class ScheduleGridComponent {
     this._accounts = value;
   }
 
-  @Input() partner: Partner;
+  @Input() partner: Partner | Partial<Partner>;
 
   @Input() accountFormName: 'gegenKonto' | 'konto' = 'konto';
 
@@ -134,6 +138,7 @@ export class ScheduleGridComponent {
           'accountName',
           'amount',
           'bookingText',
+          'approvedColumn',
           'editColumn',
           'deleteColumn',
         ];
@@ -144,11 +149,13 @@ export class ScheduleGridComponent {
     }
   }
 
-  @Output() updateScheduleItem: EventEmitter<ScheduledPayment> = new EventEmitter();
+  @Output() updateScheduleItem: EventEmitter<ScheduledPaymentAugmented> = new EventEmitter();
 
-  @Output() editScheduleItem: EventEmitter<ScheduledPayment> = new EventEmitter();
+  @Output() approveScheduledPayments: EventEmitter<ScheduledPaymentAugmented[]> = new EventEmitter();
 
-  @Output() deleteScheduledPayments: EventEmitter<ScheduledPayment[]> = new EventEmitter();
+  @Output() deleteScheduledPayments: EventEmitter<ScheduledPaymentAugmented[]> = new EventEmitter();
+
+  @Output() selectedAmountForApprove: EventEmitter<number> = new EventEmitter();
 
   @Output() isScheduledPaymentChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -158,11 +165,6 @@ export class ScheduleGridComponent {
     // eslint-disable-next-line no-param-reassign
     schedule.$newDate = this.utilsService.stringifyDate(event.value);
     this.detectChanges(schedule);
-  }
-
-  deleteEntry(entries: ScheduledPayment[]): void {
-    this.deleteScheduledPayments.emit(entries);
-    this.selection.clear();
   }
 
   save(schedule: ScheduledPaymentAugmented): void {
@@ -247,13 +249,13 @@ export class ScheduleGridComponent {
     }
   }
 
-  public isAllSelected(): boolean {
+  isAllSelected(): boolean {
     const numSelected = this.selection.selected.length;
     const numRows = this.dataSource.data.length;
     return numSelected === numRows;
   }
 
-  public masterToggle(): void {
+  masterToggle(): void {
     if (this.isAllSelected()) {
       this.selection.clear();
       return;
@@ -261,7 +263,30 @@ export class ScheduleGridComponent {
     this.selection.select(...this.dataSource.data);
   }
 
-  public deleteEntries(): void {
-    this.deleteEntry(this.selection.selected);
+  deleteEntries(entries: ScheduledPaymentAugmented[]): void {
+    this.deleteScheduledPayments.emit(entries);
+    this.selection.clear();
+  }
+
+  approveEntries(): void {
+    this.approveScheduledPayments.emit(this.scheduledPaymentsForApprove);
+    this.scheduledPaymentsForApprove = [];
+    this.selection.clear();
+    this.setAmountForApprove(null);
+  }
+
+  changeSelected(): void {
+    if (this.selection?.selected?.length) {
+      this.scheduledPaymentsForApprove = this.selection.selected.filter((item) => !item.approved);
+    } else {
+      this.scheduledPaymentsForApprove = [];
+    }
+    const amount = this.scheduledPaymentsForApprove.reduce((curr, { $amount }) => curr + $amount, 0);
+    this.setAmountForApprove(amount);
+  }
+
+  setAmountForApprove(amount: number | null): void {
+    this.amountForApprove = amount;
+    this.selectedAmountForApprove.emit(this.amountForApprove);
   }
 }

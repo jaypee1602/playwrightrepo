@@ -18,7 +18,15 @@ export class PayInfoUnitGridComponent implements OnInit {
 
   tableForm: FormGroup;
 
-  displayedColumns = ['select', 'dueDate', 'partnerName', 'purpose', 'isScheduled', 'amount', 'infoColumn'];
+  displayedColumns = [
+    'select',
+    'dueDate',
+    'partnerCompany',
+    'purpose',
+    'isScheduled',
+    'amount',
+    'infoColumn',
+  ];
 
   headingDate = '';
 

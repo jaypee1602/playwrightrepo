@@ -94,6 +94,8 @@ export class InfoUnitFormComponent implements OnInit {
 
   totalAmount: number | null;
 
+  scheduledTotalAmount: number | null = null;
+
   partnerType = PartnerType;
 
   paymentAccountObj: PaymentAccountObj;
@@ -552,7 +554,7 @@ export class InfoUnitFormComponent implements OnInit {
       (this.refObjectTypeWasChanged || this.isImportantDocument) && this.isJournalEntriesExist();
 
     if (orphanedEntries) {
-      // if theres the orphaned journalEntries we ask user to confirm their deletion
+      // if there are the orphaned journalEntries we ask user to confirm their deletion
       if (!(await this.confirmDialogService.open('views.dialogues.confirmRefObjectChange').toPromise())) {
         return null;
       }
@@ -779,6 +781,10 @@ export class InfoUnitFormComponent implements OnInit {
 
   getTotalAmount(amount: number): void {
     this.totalAmount = amount;
+  }
+
+  getScheduledTotalAmount(amount: number): void {
+    this.scheduledTotalAmount = amount;
   }
 
   onFocusOutPreRegistration(): void {
