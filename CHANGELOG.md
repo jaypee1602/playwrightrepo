@@ -15,22 +15,31 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
+## [2.3.0] - 2022-01-28
+
 ### Added
 - upload state for documents
 - introduced navigation bar for mobile
-- approving for scheduled payments
+- possibility to approve scheduled payments
+- implemented files cropping on upload
 
 ### Internal
 - updated some dependencies
 - added 'NPM Force Resolutions' to fix security vulnerabilities
+- use Angular Material’s chips module instead of the "ngx-chips" library which is unmaintained now
 
 ### Changed
 - replaced Digital Office favicon
 - redesigned form input fields
+- renamed 'Banks accounts payments' page title
+
+### Removed
+- telephone number validation
 
 ### Fixed
 - bank cards 'disposition' title color
 - a 'green' button jumping on hover
+- navigation highlighting for dropdowns in menu
 
 ## [2.2.1] - 2022-01-10
 
