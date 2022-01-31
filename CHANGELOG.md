@@ -12,8 +12,15 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities.
 - `Internal` things that are frontend internal
+- `Dependency updates` for any dependency changes
 
 ## Unreleased
+
+### Dependency updates
+- upgraded `@angular/language-service` to `13.2.0`
+- upgraded `@storybook/angular` to `6.4.17`
+- upgraded `eslint` to `8.8.0`
+- upgraded `lint-staged` to `12.3.2`
 
 ## [2.3.0] - 2022-01-28
 
