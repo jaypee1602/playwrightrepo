@@ -8,6 +8,8 @@ import { InfoUnitForwardModule } from '@app/components/infoUnit/info-unit-forwar
 import { InfoUnitPauseModule } from '@app/components/infoUnit/info-unit-pause/info-unit-pause.module';
 import { FileUploadModule } from '@app/components/file-upload/file-upload.module';
 import { SharedModule } from '@app/shared/shared.module';
+import { StepperModule } from '@app/components/stepper/stepper.module';
+import { CdkStepperModule } from '@angular/cdk/stepper';
 import { UnifiedProcessViewComponent } from './unifiedProcessView.component';
 
 @NgModule({
@@ -22,6 +24,8 @@ import { UnifiedProcessViewComponent } from './unifiedProcessView.component';
     InfoUnitForwardModule,
     InfoUnitPauseModule,
     FileUploadModule,
+    StepperModule,
+    CdkStepperModule,
   ],
 })
 export class UnifiedProcessViewModule {}

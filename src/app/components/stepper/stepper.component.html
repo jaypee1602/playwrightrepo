@@ -1,0 +1,9 @@
+<ul class="stepper">
+  <li
+    *ngFor="let step of steps; let i = index"
+    [ngClass]="{'selected': selectedIndex === i, 'completed': step.completed}"
+    (click)="selectStep(i)">
+    {{ step?.label }}
+  </li>
+</ul>
+<ng-container [ngTemplateOutlet]="selected?.content"></ng-container>
