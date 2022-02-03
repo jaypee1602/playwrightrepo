@@ -3,13 +3,14 @@
 </h1>
 <div mat-dialog-content class="text-left">
   <do-users-select-container
-    title="{{('infoUnit.forwardTo' | translate)}}"
+    appearance="outline"
+    title="{{'infoUnit.forwardTo' | translate}}"
     [multiple]="true"
     [selectedUserIds]="selectedProcessingUserIds"
     (selectUsers)="onSelectUsers($event)">
   </do-users-select-container>
   <do-textarea-field
-    title="{{('labels.annotation' | translate)}}"
+    title="{{'labels.annotation' | translate}}"
     (commentChange)="onCommentChange($event.target.value)">
   </do-textarea-field>
 </div>

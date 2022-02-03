@@ -73,6 +73,7 @@
         </ng-container>
         <do-number-input
           *ngIf="_isEditable"
+          appearance="legacy"
           class="overdraft-field"
           label="{{'views.payment.overdraftLimit' | translate}}"
           floatLabel="never"
@@ -141,7 +142,7 @@
         <span translate>views.payment.aliasName</span>
       </th>
       <td mat-cell *matCellDef="let element; let rowIndex = index" [formGroupName]="rowIndex">
-        <mat-form-field floatLabel="never"  appearance="outline">
+        <mat-form-field floatLabel="never">
           <mat-label>Alias name</mat-label>
           <input matInput placeholder="Alias name" formControlName="aliasName">
         </mat-form-field>

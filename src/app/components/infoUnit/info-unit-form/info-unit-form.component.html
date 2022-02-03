@@ -94,7 +94,7 @@
             <do-partners-select-container
               #partnerSelect
               class="partner-select"
-              requiresValidation=true
+              [requiresValidation]="true"
               [disabled]="isPartnerDisabled"
               [selectedId]="selectedPartnerId"
               [isEmptyValue]="isImportantDocument"

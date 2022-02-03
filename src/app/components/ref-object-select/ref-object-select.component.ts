@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { Subject } from 'rxjs';
-import { FloatLabelType } from '@angular/material/form-field';
+import { FloatLabelType, MatFormFieldAppearance } from '@angular/material/form-field';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { RefObject } from '@app/core/models';
 import { FilterSelectNames } from '@app/constants';
@@ -57,6 +57,8 @@ export class RefObjectSelectComponent implements OnChanges {
   @Input() title: string;
 
   @Input() formGroup: FormGroup;
+
+  @Input() appearance: MatFormFieldAppearance;
 
   @Output() selectRefObject = new EventEmitter<RefObject | RefObject[]>();
 
