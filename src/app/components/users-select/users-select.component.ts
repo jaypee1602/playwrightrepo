@@ -3,6 +3,7 @@ import { Subject } from 'rxjs';
 import { User } from '@app/core/models';
 import { FilterSelectNames } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { MatFormFieldAppearance } from '@angular/material/form-field';
 
 @UntilDestroy()
 @Component({
@@ -25,6 +26,8 @@ export class UsersSelectComponent {
   @Input() multiple: boolean;
 
   @Input() isEmptyValue: boolean;
+
+  @Input() appearance: MatFormFieldAppearance;
 
   @Input() set openChanges(openChanges: Subject<string>) {
     if (openChanges) {

@@ -78,6 +78,7 @@
                 </th>
                 <td mat-cell *matCellDef="let row; let rowIndex = index" [formGroupName]="rowIndex">
                   <do-accounts-select
+                    appearance="legacy"
                     floatLabel="never"
                     label="{{'journalEntry.account' | translate}}"
                     formControlName="bookingAccountId"

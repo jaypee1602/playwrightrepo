@@ -2,7 +2,7 @@
   <span translate>views.matching.diffDialogTitle</span>
 </h1>
 <div mat-dialog-content class="text-left">
-  <mat-form-field class="full-width-field">
+  <mat-form-field class="full-width-field" appearance="outline">
     <mat-label translate>views.matching.diffDialogPlaceholder</mat-label>
     <mat-select (selectionChange)="selectAction($event.value)">
       <mat-option *ngFor="let action of differenceActions" [value]="action.id">
