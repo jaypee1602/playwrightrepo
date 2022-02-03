@@ -21,6 +21,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - upgraded `@storybook/angular` to `6.4.17`
 - upgraded `eslint` to `8.8.0`
 - upgraded `lint-staged` to `12.3.2`
+- upgraded `@angular/cli` to `13.2.1`
+- upgraded `@storybook/addon-essentials` to `6.4.17`
+- upgraded `@storybook/addon-links` to `6.4.18`
+- upgraded `jest-preset-angular` to `11.1.0`
+- upgraded `nginx` in the `Dockerfile` to `1.21.6-alpine`
 
 ### Changed
 - redesigned form selects
