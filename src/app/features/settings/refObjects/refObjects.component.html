@@ -22,7 +22,7 @@
           *ngFor="let refObject of refObjectsFormArray.controls; let i = index;">
           <div class="row" [formGroupName]="i">
             <div class="col-sm-6">
-              <mat-form-field class="full-width-field">
+              <mat-form-field class="full-width-field" appearance="outline">
                 <mat-label translate>views.refObject.nodeType</mat-label>
                 <mat-select (selectionChange)="selectRefObjectType($event.value, i)"
                             [(value)]="refObject.controls.nodeType.value"
@@ -82,7 +82,7 @@
 
             </div>
             <div class="col-sm-6">
-              <mat-form-field class="full-width-field">
+              <mat-form-field class="full-width-field" appearance="outline">
                 <mat-label translate>views.refObject.parents</mat-label>
                 <mat-select [(value)]="refObject.controls.parentIds.value" multiple formControlName="parentIds">
                   <mat-option

@@ -7,6 +7,7 @@ import {
   BankAccount,
   PaymentAccountType,
 } from '@app/core/models';
+import { MatFormFieldAppearance } from '@angular/material/form-field';
 
 @Component({
   selector: 'do-payment-method-select',
@@ -31,6 +32,8 @@ export class PaymentMethodSelectComponent implements OnChanges {
   private originalPaymentAccounts: (BankAccount | CashBook)[] | BankAccount[] | CashBook[] = [];
 
   @Input() tooltip: string;
+
+  @Input() appearance: MatFormFieldAppearance;
 
   @Input() set disabled(disabled: boolean) {
     this._disabled = disabled;

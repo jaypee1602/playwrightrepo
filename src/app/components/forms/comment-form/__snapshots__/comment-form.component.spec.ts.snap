@@ -8,7 +8,8 @@ exports[`CommentFormComponent should match snapshot when isSending=true 1`] = `
   note=""
 >
   <mat-form-field
-    class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+    appearance="outline"
+    class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
   >
     <div
       class="mat-form-field-wrapper"
@@ -16,6 +17,32 @@ exports[`CommentFormComponent should match snapshot when isSending=true 1`] = `
       <div
         class="mat-form-field-flex"
       >
+        <div
+          class="mat-form-field-outline"
+        >
+          <div
+            class="mat-form-field-outline-start"
+          />
+          <div
+            class="mat-form-field-outline-gap"
+          />
+          <div
+            class="mat-form-field-outline-end"
+          />
+        </div>
+        <div
+          class="mat-form-field-outline mat-form-field-outline-thick"
+        >
+          <div
+            class="mat-form-field-outline-start"
+          />
+          <div
+            class="mat-form-field-outline-gap"
+          />
+          <div
+            class="mat-form-field-outline-end"
+          />
+        </div>
         <div
           class="mat-form-field-infix"
         >
@@ -74,13 +101,6 @@ exports[`CommentFormComponent should match snapshot when isSending=true 1`] = `
         </div>
       </div>
       <div
-        class="mat-form-field-underline"
-      >
-        <span
-          class="mat-form-field-ripple"
-        />
-      </div>
-      <div
         class="mat-form-field-subscript-wrapper"
       >
         <div
@@ -106,7 +126,8 @@ exports[`CommentFormComponent should match snapshot when tytle is set 1`] = `
   title={[Function String]}
 >
   <mat-form-field
-    class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
+    appearance="outline"
+    class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
   >
     <div
       class="mat-form-field-wrapper"
@@ -114,6 +135,32 @@ exports[`CommentFormComponent should match snapshot when tytle is set 1`] = `
       <div
         class="mat-form-field-flex"
       >
+        <div
+          class="mat-form-field-outline"
+        >
+          <div
+            class="mat-form-field-outline-start"
+          />
+          <div
+            class="mat-form-field-outline-gap"
+          />
+          <div
+            class="mat-form-field-outline-end"
+          />
+        </div>
+        <div
+          class="mat-form-field-outline mat-form-field-outline-thick"
+        >
+          <div
+            class="mat-form-field-outline-start"
+          />
+          <div
+            class="mat-form-field-outline-gap"
+          />
+          <div
+            class="mat-form-field-outline-end"
+          />
+        </div>
         <div
           class="mat-form-field-infix"
         >
@@ -173,13 +220,6 @@ exports[`CommentFormComponent should match snapshot when tytle is set 1`] = `
         </div>
       </div>
       <div
-        class="mat-form-field-underline"
-      >
-        <span
-          class="mat-form-field-ripple"
-        />
-      </div>
-      <div
         class="mat-form-field-subscript-wrapper"
       >
         <div
@@ -204,6 +244,7 @@ exports[`CommentFormComponent should match snapshot without params 1`] = `
   note=""
 >
   <mat-form-field
+    appearance="outline"
     class="mat-form-field full-width-field mat-primary"
   >
     <div

@@ -1,5 +1,5 @@
 <div *ngIf="_formGroup" [formGroup]="_formGroup">
-  <mat-form-field class="full-width-field">
+  <mat-form-field class="full-width-field" [appearance]="appearance">
     <mat-label translate>views.payment.paymentAccounts</mat-label>
     <mat-select (selectionChange)="selectPaymentMethod($event.value)" matTooltipPosition="above"
                 [matTooltip]="_disabled ? null : tooltip"

@@ -1,6 +1,6 @@
 <div class="row" *ngIf="formGroup" [formGroup]="formGroup">
   <div class="col-sm-5">
-    <mat-form-field class="full-width-field" floatLabel="always" hideRequiredMarker>
+    <mat-form-field class="full-width-field" floatLabel="always" hideRequiredMarker appearance="outline">
       <mat-label>{{label || 'UStVA*'}}</mat-label>
       <mat-select (selectionChange)="emitChanges()" formControlName="year" placeholder="{{isEmptyValue ? 'year' : null}}">
         <mat-option *ngIf="isEmptyValue" [value]="null"><span translate>labels.none</span></mat-option>
@@ -11,7 +11,7 @@
     </mat-form-field>
   </div>
   <div class="col-sm-7">
-    <mat-form-field class="full-width-field" floatLabel="always" hideRequiredMarker>
+    <mat-form-field class="full-width-field" floatLabel="always" hideRequiredMarker appearance="outline">
       <mat-label>{{monthLabel}}</mat-label>
       <mat-select formControlName="month" (selectionChange)="emitChanges()" placeholder="{{isEmptyValue ? 'month' : null}}">
         <mat-option *ngIf="isEmptyValue" [value]="null"><span translate>labels.none</span></mat-option>

@@ -10,7 +10,7 @@
       <do-year-slider (changeYear)="onChangeYear($event)"></do-year-slider>
     </div>
     <div class="col-sm-6">
-      <mat-form-field floatLabel="never">
+      <mat-form-field floatLabel="never" appearance="outline">
         <mat-label>{{'views.quotas.perYearLabel' | translate}}</mat-label>
         <mat-select
           (selectionChange)="selectYearQuota($event.value, items[selectedYear].year)"

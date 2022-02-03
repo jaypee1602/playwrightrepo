@@ -20,6 +20,7 @@
     </div>
     <div class="col-sm-6" *ngIf="!formGroup.controls.id.value">
       <do-users-select-container
+        appearance="outline"
         title="{{'views.user.cloneUserRights' | translate}}"
         [selectedUserIds]="selectedUserId"
         [isEmptyValue]="true"

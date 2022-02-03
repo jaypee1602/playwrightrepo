@@ -22,6 +22,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - upgraded `eslint` to `8.8.0`
 - upgraded `lint-staged` to `12.3.2`
 
+### Changed
+- redesigned form selects
+
 ## [2.3.0] - 2022-01-28
 
 ### Added

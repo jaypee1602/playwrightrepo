@@ -7,6 +7,7 @@ import { State } from '@app/core/store';
 import { getCashBooksAll, getPaymentsAll } from '@app/core/entities';
 import { CashBooksActions } from '@app/core/entities/cashBooks';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { MatFormFieldAppearance } from '@angular/material/form-field';
 
 @UntilDestroy()
 @Component({
@@ -27,6 +28,8 @@ export class PaymentMethodSelectContainer {
   @Input() tooltip: string;
 
   @Input() limitByRefObject: number;
+
+  @Input() appearance: MatFormFieldAppearance;
 
   @Output() selectPaymentAccount = new EventEmitter<BankAccount | CashBook>();
 

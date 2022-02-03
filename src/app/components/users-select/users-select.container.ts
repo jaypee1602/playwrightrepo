@@ -2,6 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { UserService } from '@app/core/services/user.service';
 import { User } from '@app/core/models';
+import { MatFormFieldAppearance } from '@angular/material/form-field';
 
 @Component({
   selector: 'do-users-select-container',
@@ -21,6 +22,8 @@ export class UsersSelectContainer {
   @Input() openChanges: Subject<string>;
 
   @Input() isEmptyValue: boolean;
+
+  @Input() appearance: MatFormFieldAppearance;
 
   @Output() selectUsers = new EventEmitter<User[] | User>();
 
