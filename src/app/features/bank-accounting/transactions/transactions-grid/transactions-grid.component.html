@@ -71,7 +71,7 @@
         mat-icon-button
         (click)="assign.emit(transaction); $event.stopPropagation()"
         [disabled]="!transaction?.amount || transaction?.status === transactionStatus.MATCHED || !transaction?.refObjectId$" >
-        <mat-icon [matTooltip]="!transaction?.refObjectId$ ? 'Bank account has no refObject' : ''">assignment</mat-icon>
+        <mat-icon matTooltip="{{transaction?.refObjectId$ ? ('views.transactions.assignTooltip' | translate) : ''}}">assignment</mat-icon>
       </button>
     </td>
   </ng-container>
