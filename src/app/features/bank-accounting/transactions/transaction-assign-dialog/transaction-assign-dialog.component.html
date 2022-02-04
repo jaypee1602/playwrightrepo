@@ -9,7 +9,8 @@
         formControlName="bookingAccountId"
         [formGroup]="formGroup"
         [isLoading]="isLoading$ | async"
-        [accounts]="accounts$ | async">
+        [accounts]="accounts$ | async"
+        [groupAccountsByRefObjectType]="refObjectType">
       </do-accounts-select>
     </div>
     <div class="col-sm-6">

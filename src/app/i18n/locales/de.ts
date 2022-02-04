@@ -262,6 +262,7 @@ export const de = {
       assignColumn: 'Assign',
       viewMatchingColumn: 'View Matching',
       viewJournalEntryColumn: 'View Booking',
+      assignTooltip: 'Bank account has no refObject',
     },
     payInfoUnit: {
       numbers: 'Zahlen',
