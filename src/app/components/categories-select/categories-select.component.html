@@ -1,6 +1,6 @@
 <div [ngClass]="{'row': isHorizontalFields}" *ngIf="_formGroup" [formGroup]="_formGroup">
   <div [ngClass]="{'col-sm-6': isHorizontalFields}">
-    <mat-form-field class="full-width-field" [floatLabel]="floatLabel">
+    <mat-form-field class="full-width-field" [floatLabel]="floatLabel" appearance="outline">
       <mat-label>{{title ? title : ('views.categorySelect.selectCategory' | translate)}}</mat-label>
       <mat-select #categorySelect
                   (selectionChange)="onSelectCat($event.source.value)"
@@ -18,7 +18,7 @@
   </div>
 
   <div [ngClass]="{'col-sm-6': isHorizontalFields}" *ngIf="!onlyCategory">
-    <mat-form-field class="full-width-field">
+    <mat-form-field class="full-width-field" appearance="outline">
       <mat-label translate>views.categorySelect.subCategory</mat-label>
       <mat-select (selectionChange)="onSelectSubCat($event.source.value)" formControlName="subCategory">
         <mat-option *ngFor="let subCategory of subCategories" [value]="subCategory.name">

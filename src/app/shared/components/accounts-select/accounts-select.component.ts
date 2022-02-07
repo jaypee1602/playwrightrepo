@@ -15,7 +15,7 @@ import {
 import { Account, AccountsGroup } from '@app/core/models';
 import { FormBuilder, FormGroup, NgControl } from '@angular/forms';
 import { AccountService } from '@app/core/services';
-import { FloatLabelType } from '@angular/material/form-field';
+import { FloatLabelType, MatFormFieldAppearance } from '@angular/material/form-field';
 import { CdkVirtualScrollViewport } from '@angular/cdk/scrolling';
 import { CustomFormControlBaseClassFactory } from '../../abstracts/custom-form-control-base-class.factory';
 
@@ -70,6 +70,8 @@ export class AccountsSelectComponent extends CustomFormControlBaseClass implemen
   @Input() label: string;
 
   @Input() floatLabel: FloatLabelType;
+
+  @Input() appearance: MatFormFieldAppearance = 'outline';
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {

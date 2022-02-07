@@ -9,7 +9,7 @@
           <div class="col-sm-6">
             <div formGroupName="accounting" class="row">
               <div class="col-sm-5">
-                <mat-form-field class="full-width-field">
+                <mat-form-field class="full-width-field" appearance="outline">
                   <mat-label translate>journalEntry.currencyShort</mat-label>
                   <mat-select formControlName="currency">
                     <mat-option *ngFor="let currency of currencyList" [value]="currency.value">
@@ -19,7 +19,7 @@
                 </mat-form-field>
               </div>
               <div class="col-sm-7">
-                <mat-form-field class="full-width-field" hideRequiredMarker>
+                <mat-form-field class="full-width-field" hideRequiredMarker appearance="outline">
                   <mat-label><span translate>journalEntry.documentDate</span>*</mat-label>
                   <input matInput doMaskDate [matDatepicker]="documentDatePicker" placeholder="tt.mm.yyyy"
                          (dateChange)="changeBookingDate($event.value)" formControlName="documentDate">

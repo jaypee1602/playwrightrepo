@@ -12,8 +12,40 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities.
 - `Internal` things that are frontend internal
+- `Dependency updates` for any dependency changes
 
 ## Unreleased
+
+## [2.4.0] - 2022-02-07
+
+### Added
+- only show UPV accounts for the transaction assign
+- stepper component
+
+### Dependency updates
+- upgraded `@angular/language-service` to `~13.2.0`
+- upgraded `@storybook/angular` to `^6.4.17`
+- upgraded `eslint` to `^8.8.0`
+- upgraded `lint-staged` to `^12.3.3`
+- upgraded `@angular/cli` to `~13.2.1`
+- upgraded `@storybook/addon-essentials` to `^6.4.17`
+- upgraded `@storybook/addon-links` to `^6.4.18`
+- upgraded `jest-preset-angular` to `^11.1.0`
+- upgraded `nginx` in the `Dockerfile` to `1.21.6-alpine`
+- upgraded `jwalton/gh-ecr-login` for gitHub actions to `v2`
+- upgraded `@angular-builders/custom-webpack` to `^13.1.0`
+- upgraded `@typescript-eslint/parser` to `^5.10.2`
+- upgraded `ng-packagr` to `^13.2.1`
+- upgraded `typescript` to `~4.5.5`
+- updated `glob-parent` to `5.1.2` by `npm-force-resolutions`
+- updated `ssri` to `6.0.2` by `npm-force-resolutions`
+- updated `ansi-regex` to `5.0.1` by `npm-force-resolutions`
+- updated `browserslist` to `>=4.16.5` by `npm-force-resolutions`
+- updated `postcss` to `>=8.2.13` by `npm-force-resolutions`
+
+### Changed
+- redesigned form selects
+- amounts for matching 
 
 ## [2.3.0] - 2022-01-28
 

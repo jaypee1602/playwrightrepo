@@ -8,6 +8,7 @@
   </do-categories-select-container>
 
   <do-ref-object-select-container
+    appearance="outline"
     [isEmptyValue]="true"
     (selectRefObject)="onSelectRefObject($event)">
   </do-ref-object-select-container>
@@ -22,6 +23,7 @@
 
   <div [matTooltip]="!(paid && !!selectedRefObject) ? 'Um es zu aktivieren, wähle \'Bezugsobject\' und aktiviere das \'bezahlt': ''">
     <do-payment-method-select-container
+      appearance="outline"
       [displayCashBooks]="true"
       (selectPaymentAccount)="onSelectPaymentAccount($event)"
       [disabled]="!(paid && !!selectedRefObject)"

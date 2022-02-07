@@ -566,7 +566,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                 >
                   <div>
                     <mat-form-field
-                      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+                      appearance="outline"
+                      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
                     >
                       <div
                         class="mat-form-field-wrapper"
@@ -574,6 +575,32 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                         <div
                           class="mat-form-field-flex"
                         >
+                          <div
+                            class="mat-form-field-outline"
+                          >
+                            <div
+                              class="mat-form-field-outline-start"
+                            />
+                            <div
+                              class="mat-form-field-outline-gap"
+                            />
+                            <div
+                              class="mat-form-field-outline-end"
+                            />
+                          </div>
+                          <div
+                            class="mat-form-field-outline mat-form-field-outline-thick"
+                          >
+                            <div
+                              class="mat-form-field-outline-start"
+                            />
+                            <div
+                              class="mat-form-field-outline-gap"
+                            />
+                            <div
+                              class="mat-form-field-outline-end"
+                            />
+                          </div>
                           <div
                             class="mat-form-field-infix"
                           >
@@ -622,13 +649,6 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                               </label>
                             </span>
                           </div>
-                        </div>
-                        <div
-                          class="mat-form-field-underline"
-                        >
-                          <span
-                            class="mat-form-field-ripple"
-                          />
                         </div>
                         <div
                           class="mat-form-field-subscript-wrapper"

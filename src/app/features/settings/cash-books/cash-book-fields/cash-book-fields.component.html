@@ -7,7 +7,7 @@
       </mat-form-field>
     </div>
     <div [ngClass]="{'col-sm-4': isHorizontalFields}" *ngIf="!isEditMode">
-      <mat-form-field class="full-width-field" hideRequiredMarker>
+      <mat-form-field class="full-width-field" hideRequiredMarker appearance="outline">
         <mat-label><span translate>journalEntry.currency</span>*</mat-label>
         <mat-select [value]="formGroup.controls.currency.value" formControlName="currency">
           <mat-option *ngFor="let currency of currencyList" [value]="currency.value">
@@ -18,6 +18,7 @@
     </div>
     <div [ngClass]="{'col-sm-4': isHorizontalFields}" *ngIf="!isEditMode">
       <do-ref-object-select-container
+        appearance="outline"
         [title]="('basicEntities.referenceObject' | translate)+'*'"
         [filterRefObjectType]="nodeTypeIds.RefEstate"
         [formGroup]="formGroup">

@@ -8,6 +8,7 @@ exports[`NumberInputComponent should match snapshot with inputs 1`] = `
   _placeholder={[Function String]}
   _required="null"
   _value={[Function Number]}
+  appearance={[Function String]}
   controlTag={[Function String]}
   decimal={[Function Boolean]}
   describedBy=""
@@ -25,7 +26,6 @@ exports[`NumberInputComponent should match snapshot with inputs 1`] = `
   stateChanges={[Function Subject]}
 >
   <mat-form-field
-    appearance="outline"
     class="mat-form-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
   >
     <div
