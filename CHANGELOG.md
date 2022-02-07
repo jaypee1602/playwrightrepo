@@ -16,6 +16,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
+## [2.4.0] - 2022-02-07
+
 ### Added
 - only show UPV accounts for the transaction assign
 - stepper component
