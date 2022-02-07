@@ -230,14 +230,14 @@ export interface components {
     Workspace: {
       name: string;
     };
+    /** @description A response containing a workspace */
+    WorkspaceResponse: {
+      workspace?: components["schemas"]["Workspace"];
+    };
     /** @description A response containing a message and possibly a list of errors */
     MessageResponse: {
       message?: string;
       errors?: string[];
-    };
-    /** @description A response containing a workspace */
-    WorkspaceResponse: {
-      workspace?: components["schemas"]["Workspace"];
     };
     PaymentAccountRightsDTO: {
       /** Format: int64 */
@@ -566,7 +566,9 @@ export interface components {
       dueDate?: string;
       bookingIds?: number[];
       totalAmount?: number;
-      matchingAmount?: number;
+      totalDueAmount?: number;
+      currentlyMatchedAmount?: number;
+      currentlyUnmatchedAmount?: number;
     };
     /** @description Data related to the information unit of the contract category type */
     InformationUnitContractDTO: {
@@ -1032,10 +1034,6 @@ export interface components {
       /** Format: int64 */
       bankId: number;
     };
-    FinApiNeedsWebFormResponse: {
-      webFormUri?: string;
-      callbackUuid?: string;
-    };
     /** @description Data returned by finApi for a bank connection */
     FinApiBankConnectionDTO: {
       /** Format: int64 */
@@ -1077,6 +1075,10 @@ export interface components {
       /** Format: int32 */
       popularity?: number;
       testBank?: boolean;
+    };
+    FinApiNeedsWebFormResponse: {
+      webFormUri?: string;
+      callbackUuid?: string;
     };
     UsersResponse: {
       users?: components["schemas"]["UserDTO"][];
