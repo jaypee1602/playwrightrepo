@@ -320,7 +320,6 @@ export const es = {
     bookingReview: {
       bookingReview: 'Bookings review',
       journalEntryId: 'Buchungsnummer',
-      preview: 'Vista previa',
       debt: 'Soll',
       credit: 'Haben',
       setReviewLabel: 'Save as reviewed',
@@ -455,7 +454,6 @@ export const es = {
     },
     infoUnitGrid: {
       status: 'Estado',
-      preview: 'Vista previa',
       date: 'Fecha',
       partner: 'Compañía',
       category: 'Categoría',
@@ -493,6 +491,7 @@ export const es = {
     continue: 'Continuar',
     share: 'Aprobación',
     refresh: 'Refresh',
+    back: 'Back',
   },
   journalEntry: {
     monthOfService: 'Month of service',

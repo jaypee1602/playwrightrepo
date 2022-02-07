@@ -119,6 +119,7 @@ button:focus {
 
 .buttons-icon {
   flex: 1;
+  z-index: 1;
 }
 
 .mat-dialog-actions {
@@ -392,18 +393,18 @@ button.button-ml {
 
 .grid-sm {
   .row {
-    margin-left: -10px;
-    margin-right: -10px;
+    margin-left: -8px;
+    margin-right: -8px;
   }
   [class*='col-']:not(.no-padding) {
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-left: 8px;
+    padding-right: 8px;
   }
   [class*='col-'].padding-left {
-    padding-left: 20px;
+    padding-left: 16px;
   }
   [class*='col-'].padding-right {
-    padding-right: 20px;
+    padding-right: 16px;
   }
 }
 

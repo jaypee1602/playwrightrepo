@@ -217,7 +217,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
           <span
             translate=""
           >
-            views.infoUnitGrid.preview
+            actions.preview
           </span>
         </th>
         <th

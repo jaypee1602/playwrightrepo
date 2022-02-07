@@ -2,7 +2,10 @@
 @import '../scss/colors.scss';
 
 :host {
-  padding-right: to-rem(8px);
+  margin-right: to-rem(8px);
+  &:last-of-type {
+    margin-right: 0;
+  }
 }
 
 .btn {

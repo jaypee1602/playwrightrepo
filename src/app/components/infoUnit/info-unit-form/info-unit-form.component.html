@@ -77,7 +77,6 @@
       (selectRefObject)="onSelectRefObject($event)"
       (categoryChange)="onChangeCategory($event)"
       (changes)="handleFormsChanges($event)"
-      (selectPaymentMethod)="selectPaymentMethod($event)"
       (focusOut)="onFocusOutPreRegistration()">
     </do-pre-registration-form>
   </mat-expansion-panel>
@@ -385,7 +384,6 @@
       </div>
       <teal-button
         *ngIf="!isInScheduledPaymentMode"
-        class="proceed-button"
         type="button"
         size="medium"
         buttonClass="primary"
@@ -395,7 +393,6 @@
 
       <teal-button
         *ngIf="_infoUnit.status < status.ASCERTAINMENT_VALIDATED"
-        class="proceed-button"
         type="button"
         size="medium"
         buttonClass="primary"
@@ -405,7 +402,6 @@
       </teal-button>
       <teal-button
         *ngIf="_infoUnit.status < status.SERVICE_VALIDATED"
-        class="proceed-button"
         type="button"
         size="medium"
         buttonClass="primary"

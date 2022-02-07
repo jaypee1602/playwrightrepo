@@ -1,0 +1,40 @@
+<do-stepper>
+  <cdk-step [label]="'infoUnit.preRegistration' | translate">
+    <div class="step-head">
+      <h2 class="file-name-date">
+        {{infoUnit?.fileData?.originalFileName}}
+        <span>{{infoUnit?.accounting?.documentDate}}</span>
+      </h2>
+    </div>
+    <div class="step-body">
+      <do-pre-ascertained-form
+        [infoUnit]="infoUnit"
+        [isImportantDocument]="isImportantDocument"
+        [costCenters1]="costCenters1"
+        [costCenters2]="costCenters2"
+        [paymentAccountObj]="paymentAccountObj"
+        (selectRefObject)="onChangeRefObject($event)"
+        (categoryChange)="onChangeCategory($event)">
+      </do-pre-ascertained-form>
+    </div>
+    <div class="step-footer">
+      <teal-button
+        type="button"
+        size="medium"
+        buttonClass="secondary"
+        [text]="'actions.back' | translate"
+        (buttonClickHandler)="onPrev()">
+      </teal-button>
+      <teal-button
+        type="button"
+        size="medium"
+        buttonClass="secondary"
+        [text]="'actions.continue' | translate"
+        (buttonClickHandler)="onNext()">
+      </teal-button>
+    </div>
+  </cdk-step>
+  <cdk-step [completed]="true" label="My Step 1"> <p>This is any content of "Step 2"</p> </cdk-step>
+  <cdk-step label="My Step 2"> <p>This is any content of "Step 3"</p> </cdk-step>
+  <cdk-step label="My Step 2"> <p>This is any content of "Step 3"</p> </cdk-step>
+</do-stepper>

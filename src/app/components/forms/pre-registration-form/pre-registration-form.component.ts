@@ -87,8 +87,6 @@ export class PreRegistrationFormComponent
 
   @Output() selectRefObject = new EventEmitter<RefObject>();
 
-  @Output() selectPaymentMethod = new EventEmitter<BankAccount | CashBook>();
-
   @Output() changes = new EventEmitter();
 
   @Output() focusOut = new EventEmitter();
@@ -120,7 +118,10 @@ export class PreRegistrationFormComponent
 
   onSelectPaymentAccount(account: BankAccount | CashBook): void {
     this.setRefObjectId(account);
-    this.selectPaymentMethod.emit(account);
+    this.formGroup.patchValue({
+      paymentAccountId: account ? account.id : null,
+      paymentAccountType: account ? account.accountType : null,
+    });
   }
 
   setRefObjectId(account: BankAccount | CashBook): void {
@@ -140,11 +141,11 @@ export class PreRegistrationFormComponent
   changePaid(paidValue: boolean): void {
     this.setValue('paid', paidValue);
     if (!paidValue) {
-      this.clearPaymentIds();
+      this.clearPaymentValues();
     }
   }
 
-  clearPaymentIds(): void {
+  clearPaymentValues(): void {
     this.setValue('paymentAccountId', null);
     this.setValue('paymentAccountType', null);
   }

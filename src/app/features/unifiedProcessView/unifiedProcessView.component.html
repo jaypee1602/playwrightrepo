@@ -81,35 +81,35 @@
         ></do-infoUnit-comment-container>
       </div>
     </div>
-    <div class="column-body relative">
-      <do-loader *ngIf="selectedInfoUnit" [selectors]="infoUnitRequestsLoadings$">
-
-        <!-- <do-stepper>
-          <cdk-step label="My Step"> <p>This is any content of "Step 1"</p> </cdk-step>
-          <cdk-step [completed]="true" label="My Step 1"> <p>This is any content of "Step 2"</p> </cdk-step>
-          <cdk-step label="My Step 2"> <p>This is any content of "Step 3"</p> </cdk-step>
-          <cdk-step label="My Step 2"> <p>This is any content of "Step 3"</p> </cdk-step>
-        </do-stepper> -->
-
-
-        <do-info-unit-form
-          class="form-responsive"
-          [informationUnits]="
-            selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]
-          "
-          [journalEntries]="journalEntries"
-          [costCenters1]="costCenters1$ | async"
-          [costCenters2]="costCenters2$ | async"
-          [refObjectTypeWasChanged]="refObjectTypeWasChanged"
-          (selectRefObject)="onSelectRefObject($event)"
-          (isChanged)="handleInfoUnitChangedState($event)"
-          (infoUnitWasShared)="handleInfoUnitWasShared()"
-          [accounts]="accounts"
-          [isLoading]="isLoadingAccounts$ | async"
-          [isUpdating]="isInfoUnitUpdating$ | async"
-        >
-        </do-info-unit-form>
-      </do-loader>
+    <div class="relative column">
+      <do-workflow
+        [informationUnits]="selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]"
+        [journalEntries]="journalEntries"
+        [costCenters1]="costCenters1$ | async"
+        [costCenters2]="costCenters2$ | async"
+        (selectRefObject)="onSelectRefObject($event)"
+        (isChanged)="handleInfoUnitChangedState($event)"
+        [accounts]="accounts">
+      </do-workflow>
+<!--      <do-loader *ngIf="selectedInfoUnit" [selectors]="infoUnitRequestsLoadings$">-->
+<!--        <do-info-unit-form-->
+<!--          class="form-responsive"-->
+<!--          [informationUnits]="-->
+<!--            selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]-->
+<!--          "-->
+<!--          [journalEntries]="journalEntries"-->
+<!--          [costCenters1]="costCenters1$ | async"-->
+<!--          [costCenters2]="costCenters2$ | async"-->
+<!--          [refObjectTypeWasChanged]="refObjectTypeWasChanged"-->
+<!--          (selectRefObject)="onSelectRefObject($event)"-->
+<!--          (isChanged)="handleInfoUnitChangedState($event)"-->
+<!--          (infoUnitWasShared)="handleInfoUnitWasShared()"-->
+<!--          [accounts]="accounts"-->
+<!--          [isLoading]="isLoadingAccounts$ | async"-->
+<!--          [isUpdating]="isInfoUnitUpdating$ | async"-->
+<!--        >-->
+<!--        </do-info-unit-form>-->
+<!--      </do-loader>-->
       <div *ngIf="!selectedInfoUnit && informationUnits.length" class="info-text">
         <h5>
           <ng-container *ngIf="isBumped$ | async; else selectText" class="text-center">

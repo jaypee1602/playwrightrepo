@@ -1,0 +1,118 @@
+<div *ngIf="formGroup" [formGroup]="formGroup" class="grid-sm">
+  <div class="row">
+    <div class="col-sm-8">
+      <do-categories-select-container
+        [categoryId]="formGroup.controls.category.value"
+        [subCategoryId]="formGroup.controls.subCategory.value"
+        [isHorizontalFields]="true"
+        (selectCategory)="categoryChange.emit($event)"
+        (selectSubCategory)="subCategoryChange.emit($event)"
+        [formGroup]="formGroup">
+      </do-categories-select-container>
+    </div>
+    <div class="col-sm-4">
+      <do-ref-object-select-container
+        appearance="outline"
+        (selectRefObject)="onSelectRefObject($event)"
+        [selectedId]="formGroup.controls.refObjectId.value || refObjectIdFromAccount"
+        [formGroup]="formGroup"
+        [disabled]="initialValue?.status >= infoUnitStatus.PAYMENT_APPROVED">
+      </do-ref-object-select-container>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-sm-4">
+      <do-cost-centers-select
+        [formGroup]="formGroup"
+        [costCenters1]="costCenters1"
+        [costCenters2]="costCenters2"
+        [selectedCost1Id]="formGroup.controls.costCenter1Id.value"
+        [selectedCost2Id]="formGroup.controls.costCenter2Id.value"
+        (cost1Change)="cost1Change.emit($event)"
+        (cost2Change)="cost2Change.emit($event)">
+      </do-cost-centers-select>
+    </div>
+    <div class="col-sm-8">
+      <mat-form-field  appearance="outline"  class="full-width-field">
+        <mat-label translate>labels.description</mat-label>
+        <textarea matInput
+                  cdkTextareaAutosize
+                  #autosize="cdkTextareaAutosize"
+                  cdkAutosizeMinRows="1"
+                  cdkAutosizeMaxRows="5"
+                  formControlName="description">
+        </textarea>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="no-label-mt">
+    <mat-checkbox
+      color="primary"
+      formControlName="relevantForTaxes">
+      <span translate>labels.relevantForTaxes</span>
+    </mat-checkbox>
+  </div>
+
+  <div class="no-label-mt">
+    <mat-checkbox
+      color="primary"
+      formControlName="paid"
+      (change)="changePaid($event.checked)">
+      <span translate>labels.paid</span>
+    </mat-checkbox>
+  </div>
+
+  <do-payment-method-select-container
+    appearance="outline"
+    *ngIf="formGroup.controls.paid.value"
+    (focusout)="focusOut.emit()"
+    [selectedValue]="paymentAccountObj"
+    (selectPaymentAccount)="onSelectPaymentAccount($event)"
+    [displayCashBooks]="true"
+    [formGroup]="formGroup"
+    [limitByRefObject]="formGroup.controls.refObjectId.value">
+  </do-payment-method-select-container>
+
+
+
+<!--  <div class="row">-->
+<!--    <div class="col-sm-5">-->
+<!--      <div class="row">-->
+<!--        <div class="col-sm-7 text-center">-->
+<!--          <div class="no-label-mt">-->
+<!--            <mat-checkbox-->
+<!--              color="primary"-->
+<!--              formControlName="relevantForTaxes">-->
+<!--              <span translate>labels.relevantForTaxes</span>-->
+<!--            </mat-checkbox>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--        <div class="col-sm-5 text-center">-->
+<!--          <div class="no-label-mt">-->
+<!--            <mat-checkbox-->
+<!--              (focusout)="focusOutPaidCheckbox()"-->
+<!--              color="primary"-->
+<!--              formControlName="paid"-->
+<!--              (change)="changePaid($event.checked)">-->
+<!--              <span translate>labels.paid</span>-->
+<!--            </mat-checkbox>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+
+<!--    <div class="col-sm-3">-->
+<!--      <do-payment-method-select-container-->
+<!--        appearance="outline"-->
+<!--        (focusout)="focusOut.emit()"-->
+<!--        [selectedValue]="paymentAccountObj"-->
+<!--        (selectPaymentAccount)="onSelectPaymentAccount($event)"-->
+<!--        [displayCashBooks]="true"-->
+<!--        [formGroup]="formGroup"-->
+<!--        [disabled]="!formGroup.controls.paid.value"-->
+<!--        [limitByRefObject]="formGroup.controls.refObjectId.value">-->
+<!--      </do-payment-method-select-container>-->
+<!--    </div>-->
+<!--  </div>-->
+</div>

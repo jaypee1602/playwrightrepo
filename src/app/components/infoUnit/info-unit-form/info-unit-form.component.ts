@@ -747,18 +747,6 @@ export class InfoUnitFormComponent implements OnInit {
       this.infoUnitService.isCategoryApplicableForReverseCharge(categoryName);
   }
 
-  selectPaymentMethod(method: BankAccount | CashBook): void {
-    this.paymentMethod = method;
-    this.setPaymentMethod(this.paymentMethod);
-  }
-
-  setPaymentMethod(account: BankAccount | CashBook): void {
-    this.preRegistrationForm?.patchValue({
-      paymentAccountId: account ? account.id : null,
-      paymentAccountType: account ? account.accountType : null,
-    });
-  }
-
   shareInfoUnit(): void {
     this.infoUnitWasShared.emit();
     this.proceed(this.status.PAYMENT_APPROVED);
