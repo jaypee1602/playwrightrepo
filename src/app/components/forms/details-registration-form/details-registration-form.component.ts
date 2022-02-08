@@ -319,7 +319,7 @@ export class DetailsRegistrationFormComponent {
   changeBetrag(betrag: number, index: number): void {
     const taxRateValue = this.getTaxRate(index)?.value;
     const netto = +(betrag / (1 + taxRateValue)).toFixed(2);
-    this.setValue('netto', netto, index);
+    this.changeNetto(netto, index);
   }
 
   changeTaxRate(id: string | number, index: number): void {
