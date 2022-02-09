@@ -158,7 +158,10 @@ export class MatchingComponent implements OnInit {
       this.refIdFromInfoUnits = infoUnits?.length ? infoUnits[0].refObjectId : null;
     });
     this.infoUnitIds = infoUnits.map((item) => item.id);
-    this.infoUnitsAmount = infoUnits.reduce((prev, next) => prev + next.accounting.matchingAmount, 0);
+    this.infoUnitsAmount = infoUnits.reduce(
+      (prev, next) => prev + next.accounting.currentlyUnmatchedAmount,
+      0,
+    );
   }
 
   onDeleteMatching(id: number): void {
