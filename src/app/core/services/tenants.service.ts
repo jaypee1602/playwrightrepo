@@ -5,6 +5,7 @@ import { StoreService } from '@app/core/services/store.service';
 import { TokenDecoded } from '@app/core/models';
 import { Router } from '@angular/router';
 import { routesList } from '@app/constants';
+import { STORED_TENANT_KEY } from '@app/constants/store.constants';
 
 @Injectable({
   providedIn: 'root',
@@ -57,24 +58,24 @@ export class TenantsService {
   }
 
   setTenant(tenant: string, reload = true): void {
-    this.storeService.persist('tenant', tenant);
+    this.storeService.persist(STORED_TENANT_KEY, tenant);
     if (reload) {
       location.reload();
     }
   }
 
   setTenantAndNavigate(tenant: string): void {
-    this.storeService.persist('tenant', tenant);
+    this.storeService.persist(STORED_TENANT_KEY, tenant);
     this.router.navigate([routesList.dashboard]).then(() => {
       location.reload();
     });
   }
 
   getTenant(): string {
-    return this.storeService.getPersisted('tenant');
+    return this.storeService.getPersisted(STORED_TENANT_KEY);
   }
 
   removeTenant(): void {
-    this.storeService.removePersisted('tenant');
+    this.storeService.removePersisted(STORED_TENANT_KEY);
   }
 }

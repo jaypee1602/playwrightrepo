@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { switchMap, map, catchError, mergeMap, tap, withLatestFrom } from 'rxjs/operators';
+import { switchMap, map, catchError, mergeMap, tap } from 'rxjs/operators';
 import { ApiService, StoreService, UtilsService } from '@app/core/services';
 import { of } from 'rxjs';
-import { EntityActions, getBankAccountIds } from '@app/core/entities';
+import { EntityActions, getRefObjectById } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
+import { STORED_CALLBACK_UUID_KEY, STORED_REFOBJECT_KEY } from '@app/constants/store.constants';
 import * as actions from './bank-accounting.actions';
 
 @Injectable()
@@ -27,8 +28,12 @@ export class BankAccountingEffects {
         EntityActions.MatchingsActions.DeleteMatchingSuccess,
         EntityActions.TransactionAssignsActions.CreateTransactionAssignSuccess,
       ),
-      withLatestFrom(this.store.select(getBankAccountIds)),
-      map(([, bankAccountIds]) =>
+      switchMap(() =>
+        this.store.select(getRefObjectById, {
+          id: +this.storeService.getPersisted(STORED_REFOBJECT_KEY),
+        }),
+      ),
+      map(({ bankAccountIds }) =>
         EntityActions.TransactionsActions.TransactionsLoad({ bankAccountIds, page: 0, size: 20 }),
       ),
     ),
@@ -96,7 +101,7 @@ export class BankAccountingEffects {
           ),
         ),
       ),
-      tap(() => this.storeService.removePersisted('callbackUuid')),
+      tap(() => this.storeService.removePersisted(STORED_CALLBACK_UUID_KEY)),
     ),
   );
 
