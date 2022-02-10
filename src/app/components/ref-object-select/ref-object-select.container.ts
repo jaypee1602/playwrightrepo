@@ -7,6 +7,7 @@ import { StoreService, RefObjectService } from '@app/core/services';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { STORED_REFOBJECT_KEY } from '@app/constants/store.constants';
 
 @UntilDestroy()
 @Component({
@@ -20,7 +21,7 @@ export class RefObjectSelectContainer implements OnInit {
 
   nodeType: NodeTypeIds;
 
-  private storedRefObjectKey = 'lastUsedRefObjectId';
+  private storedRefObjectKey = STORED_REFOBJECT_KEY;
 
   @Input() selectedId: number;
 
