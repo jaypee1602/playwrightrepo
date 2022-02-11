@@ -176,7 +176,7 @@ export class TransactionsComponent implements OnInit {
     this.loadTransactions(bankAccountIds);
   }
 
-  loadTransactions(bankAccountIds: number[], pageIndex?: number, pageSize?: number): void {
+  loadTransactions(bankAccountIds: number[]): void {
     const page = this.pageIndex || 0;
     const size = this.pageSize || 20;
     this.store.dispatch(
