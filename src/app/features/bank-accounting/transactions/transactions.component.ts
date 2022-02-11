@@ -122,6 +122,7 @@ export class TransactionsComponent implements OnInit {
   }
 
   onSelectPaymentAccount(payment: PaymentAccountObj): void {
+    this.resetPaginate();
     if (payment) {
       this.loadTransactions([payment.id]);
       if (this.refObject) {
@@ -135,6 +136,7 @@ export class TransactionsComponent implements OnInit {
   }
 
   onSelectRefObject(refObject: RefObject): void {
+    this.resetPaginate();
     this.fromDate = refObject && !this.isViewMode ? refObject.accountingBeginsAtDate : null;
     if (refObject) {
       this.loadTransactions(refObject?.bankAccountIds);
@@ -174,7 +176,7 @@ export class TransactionsComponent implements OnInit {
     this.loadTransactions(bankAccountIds);
   }
 
-  loadTransactions(bankAccountIds: number[]): void {
+  loadTransactions(bankAccountIds: number[], pageIndex?: number, pageSize?: number): void {
     const page = this.pageIndex || 0;
     const size = this.pageSize || 20;
     this.store.dispatch(
@@ -224,5 +226,10 @@ export class TransactionsComponent implements OnInit {
       data: transaction,
       autoFocus: false,
     });
+  }
+
+  private resetPaginate(): void {
+    this.pageIndex = 0;
+    this.pageSize = 20;
   }
 }
