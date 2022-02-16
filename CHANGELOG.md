@@ -16,6 +16,16 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
+## [2.4.1] - 2022-02-16
+
+### Added
+- refObject column to the 'transactions' grid
+
+### Fixed
+- the 'ust betrag' is not calculated when entering the 'brutto' amount on the 'workflow' page
+- filtering transactions hides all transactions
+- issue when the transactions of a different refObject are shown on the 'matchings' page
+
 ## [2.4.0] - 2022-02-07
 
 ### Added
