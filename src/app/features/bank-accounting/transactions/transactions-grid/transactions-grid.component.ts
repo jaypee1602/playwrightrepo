@@ -55,8 +55,6 @@ export class TransactionsGridComponent implements AfterViewInit {
 
   @ViewChild(MatSort) sort: MatSort;
 
-  @Input() selectedRefObject: number;
-
   @Input() set transactions(transactions: TransactionAugmented[]) {
     this.initTable(transactions || []);
   }
