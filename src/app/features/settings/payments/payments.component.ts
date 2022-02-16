@@ -16,6 +16,7 @@ import { BankAccount } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
+import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
 import { ImportBankDialogComponent } from './import-bank-dialog/import-bank-dialog.component';
 import * as BankActions from './payments.actions';
 
@@ -169,7 +170,7 @@ export class PaymentsComponent {
   }
 
   checkForCallbackAfterAuth(): void {
-    const callbackUuid = this.storeService.getPersisted('callbackUuid');
+    const callbackUuid = this.storeService.getPersisted(STORED_CALLBACK_UUID_KEY);
     if (callbackUuid) {
       this.getBankData(callbackUuid);
     }
