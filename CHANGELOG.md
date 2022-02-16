@@ -25,6 +25,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Fixed
 - ust betrag is not calculated when entering a brutto amount in the workflow
+- filtering transactions hides all transactions
 - transaction assign 
 
 ### Dependency updates
