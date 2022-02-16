@@ -13,6 +13,19 @@
   margin: 14px 0 5px;
 }
 
+.step-body {
+  flex: 1;
+  overflow: hidden auto;
+  padding: 0 12px;
+  margin: 0 -12px;
+}
+
+.step-footer {
+  margin-top: 15px;
+  text-align: right;
+}
+
+// summary
 .file-name-date {
   color: #04403D;
   font-size: 18px;
@@ -22,12 +35,53 @@
   }
 }
 
-.step-body {
-  flex: 1;
-  overflow: hidden auto;
+.summary-list {
+  margin: 20px 0 7px;
+  font-size: 12px;
 }
 
-.step-footer {
-  margin-top: 15px;
-  text-align: right;
+.summary-group {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.summary-block {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 16px 11px 0;
+
+  &:last-of-type {
+    margin-right: 0;
+  }
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    color: #657373;
+  }
+
+  .mat-icon {
+    margin-right: 4px;
+  }
+
+  .icon-person {
+    font-size: 20px;
+    height: 20px;
+    width: 20px;
+  }
+
+  .fa-building,
+  .fa-file-alt,
+  .fa-file {
+    font-size: 14px;
+    height: 14px;
+    width: 14px;
+  }
+}
+// end summary
+
+.h3-title {
+  font-size: 16px;
+  color: #04403D;
+  margin: 17px 0 5px;
 }

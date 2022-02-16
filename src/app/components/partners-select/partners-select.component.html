@@ -1,5 +1,5 @@
 <div *ngIf="initialized" class="panel-select">
-  <mat-form-field class="full-width-field" floatLabel="never">
+  <mat-form-field class="full-width-field" floatLabel="never" [appearance]="appearance">
     <mat-label>{{title ? title : ('views.partner.selectExistingPartner' | translate)}}</mat-label>
     <mat-select
       #select

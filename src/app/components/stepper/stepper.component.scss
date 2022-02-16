@@ -19,6 +19,7 @@
     font-size: 14px;
     color: #96A6A6;
     cursor: pointer;
+    user-select: none;
 
     &::before {
       counter-increment: li-count;
@@ -57,6 +58,10 @@
 
     &.selected {
       color: #04403d;
+    }
+
+    &:not(.completed) {
+      pointer-events: none;
     }
 
     &.completed:before {

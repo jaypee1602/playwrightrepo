@@ -12,10 +12,12 @@ export interface InformationUnit extends InformationUnitDTO {
   lineItems?: LineItem[]; // TODO: remove this when lineItems type would be fixed (incorrect lineItemList)
   accounting?: Accounting;
   position?: number;
+  documentTitle?: string; // TODO: remove this when this field would be added to the backend
 }
 
 export interface Accounting extends InformationUnitAccountingDTO {
   currency?: string; // this field we added for currency controlling
+  preliminaryVatReturnDate: unknown; // TODO: fix incompatible types (we got string, but it's object in the openApi schema)
 }
 
 export enum InfoUnitStatus {
@@ -30,7 +32,6 @@ export enum InfoUnitStatus {
   ASCERTAINED_OCR = 210,
   ASCERTAINMENT_VALIDATED = 300,
   SERVICE_VALIDATED = 400,
-  RESCHEDULED_FOR_PAYMENT_APPROVAL = 490,
   PAYMENT_APPROVED = 500,
   PAID = 600,
   TO_BE_MATCHED = 650,
@@ -38,6 +39,13 @@ export enum InfoUnitStatus {
   MATCHED = 675,
   REVIEWED = 700,
   EXPORTED = 800,
+}
+
+export enum WorkflowStep {
+  PRE_ASCERTAINED,
+  PRE_ASCERTAINED_HAS_PARTNER,
+  ASCERTAINED,
+  PAYMENT_APPROVED,
 }
 
 export function generateMockInfoUnits(): InformationUnit[] {

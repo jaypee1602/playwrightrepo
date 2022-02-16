@@ -19,10 +19,10 @@
         </div>
         <div class="col-sm-6">
           <div class="row">
-            <div class="col-sm-3">
+            <div class="col-sm-4">
               <do-number-input
                 class="full-width-field"
-                label="{{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.net') | translate}}*"
+                label="{{(isRefObjectTypePerson ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.Net') | translate}}*"
                 formControlName="netto"
                 [decimal]="true"
                 (drop)="changeNetto($event.target.value, i)"
@@ -30,7 +30,7 @@
                 (input)="changeNetto($event.target.value, i)">
               </do-number-input>
             </div>
-            <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
+            <div class="col-sm-4" *ngIf="!isRefObjectTypePerson">
               <do-tax-accounts-select
                 formControlName="taxBookingAccountId"
                 [label]="('journalEntry.vat' | translate) + '%'"
@@ -41,19 +41,19 @@
                 (taxAccountChange)="changeTaxRate($event, i)">
               </do-tax-accounts-select>
             </div>
-            <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
-              <do-number-input
-                *ngIf="!isReverseChargeValuesArray[i] && formPositions.at(i).get('taxBookingAccountId').value"
-                [decimal]="true"
-                label="{{'journalEntry.ust' | translate}}*"
-                class="full-width-field no-wrap"
-                (drop)="changeUst($event.target.value, i)"
-                (paste)="changeUst($event.target.value, i)"
-                (input)="changeUst($event.target.value, i)"
-                formControlName="ust">
-              </do-number-input>
-            </div>
-            <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
+<!--            <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">-->
+<!--              <do-number-input-->
+<!--                *ngIf="!isReverseChargeValuesArray[i] && formPositions.at(i).get('taxBookingAccountId').value"-->
+<!--                [decimal]="true"-->
+<!--                label="{{'journalEntry.ust' | translate}}*"-->
+<!--                class="full-width-field no-wrap"-->
+<!--                (drop)="changeUst($event.target.value, i)"-->
+<!--                (paste)="changeUst($event.target.value, i)"-->
+<!--                (input)="changeUst($event.target.value, i)"-->
+<!--                formControlName="ust">-->
+<!--              </do-number-input>-->
+<!--            </div>-->
+            <div class="col-sm-4" *ngIf="!isRefObjectTypePerson">
               <do-number-input
                 class="full-width-field"
                 label="{{(isReverseChargeTaxGroupType ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}*"
@@ -69,25 +69,13 @@
         </div>
 
         <div class="col-sm-3">
-          <div class="row">
-            <div class="col-sm-8">
-              <mat-form-field  appearance="outline" class="full-width-field">
-                <mat-label translate>journalEntry.bookingNote1</mat-label>
-                <input
-                  matInput
-                  [value]="position.controls.bookingNote1.value"
-                  formControlName="bookingNote1"
-                >
-              </mat-form-field>
-            </div>
-            <div class="col-sm-4 toggle-block">
-              <mat-slide-toggle
-                matTooltip="{{'journalEntry.advanced' | translate}}"
-                formControlName="isAdvanced"
-                color="primary">
-              </mat-slide-toggle>
-            </div>
-          </div>
+          <mat-form-field appearance="outline" class="full-width-field">
+            <mat-label translate>journalEntry.bookingNote1</mat-label>
+            <input
+              matInput
+              [value]="position.controls.bookingNote1.value"
+              formControlName="bookingNote1">
+          </mat-form-field>
         </div>
 
         <button *ngIf="formPositions.controls.length > 1"
@@ -100,69 +88,76 @@
           <mat-icon>close</mat-icon>
         </button>
       </div>
-      <div class="row" *ngIf="position.controls.isAdvanced.value">
-        <div class="col-sm-3">
-          <do-month-select
-            (dateChange)="handleVatReturnDateChange($event, i)"
-            [formGroup]="position.controls.preliminaryVatReturnDate">
-          </do-month-select>
-        </div>
-        <div class="col-sm-9">
-          <div class="row">
-            <div class="col-sm-5">
-              <div class="row">
-                <div class="col-sm-6">
-                  <mat-form-field  appearance="outline" class="full-width-field" hideRequiredMarker>
-                    <mat-label><span translate>journalEntry.serviceDateStart</span>*</mat-label>
-                    <input
-                      matInput
-                      doMaskDate
-                      [matDatepicker]="serviceDateStartPickerJE"
-                      [max]="position.controls.serviceDateEnd.value"
-                      placeholder="tt.mm.yyyy"
-                      formControlName="serviceDateStart">
-                    <mat-datepicker-toggle matSuffix [for]="serviceDateStartPickerJE"></mat-datepicker-toggle>
-                    <mat-datepicker #serviceDateStartPickerJE></mat-datepicker>
-                  </mat-form-field>
-                </div>
-                <div class="col-sm-6">
-                  <mat-form-field  appearance="outline" class="full-width-field">
-                    <mat-label translate>journalEntry.serviceDateEnd</mat-label>
-                    <input
-                      matInput
-                      doMaskDate
-                      [matDatepicker]="serviceDateEndPickerJE"
-                      [min]="position.controls.serviceDateStart.value"
-                      placeholder="tt.mm.yyyy"
-                      formControlName="serviceDateEnd">
-                    <mat-datepicker-toggle matSuffix [for]="serviceDateEndPickerJE"></mat-datepicker-toggle>
-                    <mat-datepicker #serviceDateEndPickerJE></mat-datepicker>
-                  </mat-form-field>
-                </div>
+
+      <div class="toggle-block">
+        <mat-slide-toggle
+          formControlName="isAdvanced"
+          color="primary">
+          {{'journalEntry.advanced' | translate}}
+        </mat-slide-toggle>
+      </div>
+      <ng-container *ngIf="position.controls.isAdvanced.value">
+        <div class="row">
+          <div class="col-sm-6">
+            <do-month-select
+              (dateChange)="handleVatReturnDateChange($event, i)"
+              [formGroup]="position.controls.preliminaryVatReturnDate">
+            </do-month-select>
+          </div>
+          <div class="col-sm-6">
+            <div class="row">
+              <div class="col-sm-6">
+                <mat-form-field appearance="outline" class="full-width-field" hideRequiredMarker>
+                  <mat-label><span translate>journalEntry.serviceDateStart</span>*</mat-label>
+                  <input
+                    matInput
+                    doMaskDate
+                    [matDatepicker]="serviceDateStartPickerJE"
+                    [max]="position.controls.serviceDateEnd.value"
+                    placeholder="tt.mm.yyyy"
+                    formControlName="serviceDateStart">
+                  <mat-datepicker-toggle matSuffix [for]="serviceDateStartPickerJE"></mat-datepicker-toggle>
+                  <mat-datepicker #serviceDateStartPickerJE></mat-datepicker>
+                </mat-form-field>
               </div>
-            </div>
-            <div class="col-sm-7">
-              <div class="row">
-                <div class="col-sm-8">
-                  <do-cost-centers-select
-                    [formGroup]="position"
-                    [costCenters1]="costCenters1"
-                    [costCenters2]="costCenters2"
-                    [selectedCost1Id]="position.controls.costCenter1Id.value"
-                    [selectedCost2Id]="position.controls.costCenter2Id.value">
-                  </do-cost-centers-select>
-                </div>
-                <div class="col-sm-4">
-                  <mat-form-field appearance="outline" class="full-width-field">
-                    <mat-label translate>journalEntry.bookingNote2</mat-label>
-                    <input matInput [value]="position.controls.bookingNote2.value" formControlName="bookingNote2">
-                  </mat-form-field>
-                </div>
+              <div class="col-sm-6">
+                <mat-form-field appearance="outline" class="full-width-field">
+                  <mat-label translate>journalEntry.serviceDateEnd</mat-label>
+                  <input
+                    matInput
+                    doMaskDate
+                    [matDatepicker]="serviceDateEndPickerJE"
+                    [min]="position.controls.serviceDateStart.value"
+                    placeholder="tt.mm.yyyy"
+                    formControlName="serviceDateEnd">
+                  <mat-datepicker-toggle matSuffix [for]="serviceDateEndPickerJE"></mat-datepicker-toggle>
+                  <mat-datepicker #serviceDateEndPickerJE></mat-datepicker>
+                </mat-form-field>
               </div>
             </div>
           </div>
         </div>
-      </div>
+
+        <div class="row">
+          <div class="col-sm-4">
+            <do-cost-centers-select
+              [formGroup]="position"
+              [costCenters1]="costCenters1"
+              [costCenters2]="costCenters2"
+              [selectedCost1Id]="position.controls.costCenter1Id.value"
+              [selectedCost2Id]="position.controls.costCenter2Id.value">
+            </do-cost-centers-select>
+          </div>
+          <div class="col-sm-8">
+            <mat-form-field appearance="outline" class="full-width-field">
+              <mat-label translate>journalEntry.bookingNote2</mat-label>
+              <input matInput [value]="position.controls.bookingNote2.value" formControlName="bookingNote2">
+            </mat-form-field>
+          </div>
+        </div>
+      </ng-container>
+
+
       <div *ngIf="isIncomingInvoice && !isRefObjectTypePerson && taxQuotaApplicabilityArray[i]" class="quota-line">
         <mat-checkbox
           color="primary"
@@ -178,46 +173,62 @@
       </div>
     </div>
 </div>
-<div class="row">
-  <div class="col-sm-6">
-    <button [disabled]="isDisabled || formPositions.invalid"
-            (click)="addPosition()"
-            mat-icon-button
-            disableRipple
-            class="icon-btn"
-            matTooltip="{{'actions.add' | translate}}">
-      <mat-icon>add</mat-icon>
-    </button>
-  </div>
-  <div class="col-sm-6" [ngClass]="{disabled: isDisabled}" *ngIf="!noSummary">
+
+  <hr class="hr">
+
+  <teal-button
+    class="btn-add-position"
+    type="button"
+    size="medium"
+    buttonClass="ghost"
+    iconBefore="add"
+    [disabled]="isDisabled || formPositions.invalid"
+    [text]="'actions.addPosition' | translate"
+    (buttonClickHandler)="addPosition()">
+  </teal-button>
+
+  <hr class="hr">
+
+<div class="row bookings-summary">
+<!--  <div class="col-sm-6">-->
+<!--    <button [disabled]="isDisabled || formPositions.invalid"-->
+<!--            (click)="addPosition()"-->
+<!--            mat-icon-button-->
+<!--            disableRipple-->
+<!--            class="icon-btn"-->
+<!--            matTooltip="{{'actions.add' | translate}}">-->
+<!--      <mat-icon>add</mat-icon>-->
+<!--    </button>-->
+<!--  </div>-->
+  <div class="col-sm-6 offset-6" [ngClass]="{disabled: isDisabled}" *ngIf="!noSummary">
     <ng-container *ngIf="!isRefObjectTypePerson">
-      <mat-divider class="divider divider-mt"></mat-divider>
-      <div class="row">
+      <div class="row booking-summary-row">
         <div translate class="col-sm-6">
           journalEntry.Net
         </div>
-        <div class="col-sm-6">
-          {{summ.netto | localizedCurrency: _accountingData?.currency}}
+        <div class="col-sm-6 text-right">
+          <span class="summary-value">{{summ.netto | localizedCurrency: _accountingData?.currency}}</span>
         </div>
       </div>
-      <div class="row" *ngIf="!isReverseChargeTaxGroupType">
+      <div class="row booking-summary-row" *ngIf="!isReverseChargeTaxGroupType">
         <div translate class="col-sm-6">
-          journalEntry.vat
+          journalEntry.vat2
         </div>
-        <div class="col-sm-6">
-          {{summ.ust || 0 | localizedCurrency: _accountingData?.currency}}
+        <div class="col-sm-6 text-right">
+          <span class="summary-value">{{summ.ust || 0 | localizedCurrency: _accountingData?.currency}}</span>
         </div>
       </div>
     </ng-container>
-    <mat-divider class="divider"></mat-divider>
+    <hr class="hr">
     <div class="row">
       <div class="col-sm-6">
         {{(isRefObjectTypePerson || isReverseChargeTaxGroupType ?
         'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}
       </div>
-      <div class="col-sm-6">
-        {{(summ.netto + summ.ust || 0) | localizedCurrency: _accountingData?.currency}}
+      <div class="col-sm-6 text-right">
+        <span class="summary-value">{{(summ.netto + summ.ust || 0) | localizedCurrency: _accountingData?.currency}}</span>
       </div>
     </div>
   </div>
 </div>
+  <hr class="hr">

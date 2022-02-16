@@ -122,9 +122,9 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   @Input() costCenters2: CostCenter[];
 
-  @Input() defaultCost1: CostCenter = null;
+  @Input() defaultCost1Id: number = null;
 
-  @Input() defaultCost2: CostCenter = null;
+  @Input() defaultCost2Id: number = null;
 
   @Input() selectedRefObjectId: number;
 

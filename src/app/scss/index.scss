@@ -304,7 +304,7 @@ button:focus {
 }
 
 .fake-label {
-  color: rgba(0, 0, 0, .54);
+  color: #364040;
   font-size: inherit;
 }
 
@@ -1002,3 +1002,8 @@ button.button-ml {
   justify-content: flex-end;
 }
 // End mat-table
+
+.hr {
+  margin: 9px 0;
+  border-top-color: #B2BFBF;
+}

@@ -10,7 +10,6 @@ import {
   BankAccount,
   CashBook,
 } from '@app/core/models';
-import Debounce from 'debounce-decorator';
 import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detection-base.abstract';
 import { FormGroup } from '@angular/forms';
 
@@ -32,6 +31,8 @@ export class PreAscertainedFormComponent
 
   private _paymentAccountObj: PaymentAccountObj;
 
+  private _isImportantDocument: boolean;
+
   refObjectIdFromAccount: number;
 
   @Input() set infoUnit(infoUnit: InformationUnit) {
@@ -39,18 +40,22 @@ export class PreAscertainedFormComponent
     this.setInitialValue(infoUnit);
   }
 
-  @Input() set paymentAccountObj(value: PaymentAccountObj) {
-    this._paymentAccountObj = value;
-    this.formGroup.patchValue(value);
-    this.storeFormHash();
+  @Input() set paymentAccountObj(paymentAccountObj: PaymentAccountObj) {
+    this._paymentAccountObj = paymentAccountObj;
+    this.formGroup.patchValue(paymentAccountObj);
+    // this.storeFormHash();
   }
 
   get paymentAccountObj(): PaymentAccountObj {
     return this._paymentAccountObj;
   }
 
-  @Input() set isImportantDocument(value: boolean) {
-    this.handleSetIsImportantState(value);
+  @Input() set isImportantDocument(isImportantDocument: boolean) {
+    this._isImportantDocument = isImportantDocument;
+  }
+
+  get isImportantDocument(): boolean {
+    return this._isImportantDocument;
   }
 
   @Input() set costCenters1(costCenters1: CostCenter[]) {
@@ -105,17 +110,6 @@ export class PreAscertainedFormComponent
 
   protected afterChanges(value: InformationUnit): void {
     this.changes.emit(value);
-  }
-
-  @Debounce(5)
-  private handleSetIsImportantState(isImportantDocument) {
-    if (isImportantDocument) {
-      this.formGroup.controls.paid.disable();
-      this.formGroup.controls.relevantForTaxes.disable();
-    } else {
-      this.formGroup.controls.paid.enable();
-      this.formGroup.controls.relevantForTaxes.enable();
-    }
   }
 
   onSelectPaymentAccount(account: BankAccount | CashBook): void {

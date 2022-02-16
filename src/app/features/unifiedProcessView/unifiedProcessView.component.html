@@ -51,45 +51,36 @@
   <div class="col-lg-12 col-xl-6 column column-min-height">
     <div class="column-head text-right">
       <div class="buttons-icon" *ngIf="selectedInfoUnit">
-        <button
-          mat-icon-button
-          color="primary"
-          (click)="saveInfoUnit()"
-          [matTooltip]="'Speichern'"
-          [disabled]="!infoUnitWasChanged || (isInfoUnitUpdating$ | async)"
-        >
-          <mat-icon>save</mat-icon>
-        </button>
-        <do-infoUnit-pause-container *ngIf="!selectedMultipleInfoUnits.length" [infoUnit]="selectedInfoUnit">
-        </do-infoUnit-pause-container>
-        <do-infoUnit-forward-container
-          *ngIf="!selectedMultipleInfoUnits.length"
-          [infoUnit]="selectedInfoUnit"
-        >
-        </do-infoUnit-forward-container>
+<!--        <button-->
+<!--          mat-icon-button-->
+<!--          color="primary"-->
+<!--          (click)="saveInfoUnit()"-->
+<!--          [matTooltip]="'Speichern'"-->
+<!--          [disabled]="!infoUnitWasChanged || (isInfoUnitUpdating$ | async)">-->
+<!--          <mat-icon>save</mat-icon>-->
+<!--        </button>-->
+        <ng-continer *ngIf="!selectedMultipleInfoUnits.length">
+          <do-infoUnit-forward-container [infoUnit]="selectedInfoUnit"></do-infoUnit-forward-container>
+          <do-infoUnit-pause-container [infoUnit]="selectedInfoUnit"></do-infoUnit-pause-container>
+          <do-infoUnit-comment-container [infoUnit]="selectedInfoUnit"></do-infoUnit-comment-container>
+        </ng-continer>
         <do-button
           type="delete"
-          (click)="
-            deleteInfoUnits(
-              selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]
-            )
-          "
-        ></do-button>
-        <do-infoUnit-comment-container
-          *ngIf="!selectedMultipleInfoUnits.length"
-          [infoUnit]="selectedInfoUnit"
-        ></do-infoUnit-comment-container>
+          (click)="deleteInfoUnits(selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit])">
+        </do-button>
       </div>
     </div>
-    <div class="relative column">
+    <div class="relative column" style="height: calc(100% - 80px);">
       <do-workflow
+        *ngIf="selectedInfoUnit"
         [informationUnits]="selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]"
         [journalEntries]="journalEntries"
         [costCenters1]="costCenters1$ | async"
         [costCenters2]="costCenters2$ | async"
         (selectRefObject)="onSelectRefObject($event)"
         (isChanged)="handleInfoUnitChangedState($event)"
-        [accounts]="accounts">
+        [accounts]="accounts"
+        (infoUnitWasShared)="handleInfoUnitWasShared()">
       </do-workflow>
 <!--      <do-loader *ngIf="selectedInfoUnit" [selectors]="infoUnitRequestsLoadings$">-->
 <!--        <do-info-unit-form-->

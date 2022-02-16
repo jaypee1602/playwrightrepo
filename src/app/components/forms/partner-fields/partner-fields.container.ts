@@ -19,10 +19,8 @@ export class PartnerFieldsContainer extends FormChangeDetectorBase<Partner> impl
   isNameExist = false;
 
   @Input() set partner(partner: Partner) {
-    if (partner) {
-      // calling the base class entry point method
-      this.setInitialValue(partner);
-    }
+    // calling the base class entry point method
+    this.setInitialValue(partner);
   }
 
   @Input() set disabled(isDisabled: boolean) {

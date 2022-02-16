@@ -38,9 +38,9 @@ export class DetailsRegistrationFormComponent {
     ust: 0,
   };
 
-  _defaultCost1: CostCenter;
+  _defaultCost1Id: number;
 
-  _defaultCost2: CostCenter;
+  _defaultCost2Id: number;
 
   _accounts: Account[] = [];
 
@@ -111,17 +111,17 @@ export class DetailsRegistrationFormComponent {
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(selectedRefObjectId);
   }
 
-  @Input() set defaultCost1(cost: CostCenter) {
-    this._defaultCost1 = cost;
-    if (this._defaultCost1 && this.costCenters1.length) {
-      this.prefillValue('costCenter1Id', this._defaultCost1.id);
+  @Input() set defaultCost1Id(defaultCost1Id: number) {
+    this._defaultCost1Id = defaultCost1Id;
+    if (defaultCost1Id && this.costCenters1.length) {
+      this.prefillValue('costCenter1Id', defaultCost1Id);
     }
   }
 
-  @Input() set defaultCost2(cost: CostCenter) {
-    this._defaultCost2 = cost;
-    if (this._defaultCost2 && this.costCenters2.length) {
-      this.prefillValue('costCenter2Id', this._defaultCost2.id);
+  @Input() set defaultCost2Id(defaultCost2Id: number) {
+    this._defaultCost2Id = defaultCost2Id;
+    if (defaultCost2Id && this.costCenters2.length) {
+      this.prefillValue('costCenter2Id', defaultCost2Id);
     }
   }
 
@@ -235,8 +235,8 @@ export class DetailsRegistrationFormComponent {
   }
 
   addPosition(): void {
-    const costCenter1Id = this._defaultCost1 && this._defaultCost1.id;
-    const costCenter2Id = this._defaultCost2 && this._defaultCost2.id;
+    const costCenter1Id = this._defaultCost1Id;
+    const costCenter2Id = this._defaultCost2Id;
     this.formPositions.push(this.position);
     const index = this.formPositions.length - 1;
     this.formPositions.at(index).patchValue({ ...this._accountingData, costCenter1Id, costCenter2Id });

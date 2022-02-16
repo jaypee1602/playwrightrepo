@@ -92,9 +92,9 @@ export class ScheduleGridComponent {
 
   @Input() accountingData: JournalEntryAccounting;
 
-  @Input() defaultCost1: CostCenter = null;
+  @Input() defaultCost1Id: number = null;
 
-  @Input() defaultCost2: CostCenter = null;
+  @Input() defaultCost2Id: number = null;
 
   @Input() set scheduleItemsArray(scheduleItemsArray: ScheduledPaymentAugmented[]) {
     if (scheduleItemsArray) {

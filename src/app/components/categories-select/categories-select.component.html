@@ -1,14 +1,14 @@
 <div [ngClass]="{'row': isHorizontalFields}" *ngIf="_formGroup" [formGroup]="_formGroup">
-  <div [ngClass]="{'col-sm-6': isHorizontalFields}">
-    <mat-form-field class="full-width-field" [floatLabel]="floatLabel" appearance="outline">
-      <mat-label>{{title ? title : 'views.categorySelect.selectCategory' | translate}}</mat-label>
+  <div [ngClass]="{'col-sm-6': isHorizontalFields && !onlyCategory, 'col-sm-12': onlyCategory}">
+    <mat-form-field class="full-width-field" hideRequiredMarker [floatLabel]="floatLabel" appearance="outline">
+      <mat-label>{{title ? title : 'views.categorySelect.categoryLabel' | translate}}</mat-label>
       <mat-select #categorySelect
                   (selectionChange)="onSelectCat($event.source.value)"
                   [multiple]="multiple"
                   [(value)]="_categoryId"
                   formControlName="category">
         <mat-option *ngIf="isEmptyValue && !multiple">
-          <span translate>views.categorySelect.isEmptyValue</span>
+          <span translate>labels.isEmptyValue</span>
         </mat-option>
         <mat-option *ngFor="let category of categories" [value]="category.name">
           {{category.label}}
@@ -18,7 +18,7 @@
   </div>
 
   <div [ngClass]="{'col-sm-6': isHorizontalFields}" *ngIf="!onlyCategory">
-    <mat-form-field class="full-width-field" appearance="outline">
+    <mat-form-field class="full-width-field" hideRequiredMarker appearance="outline">
       <mat-label translate>views.categorySelect.subCategory</mat-label>
       <mat-select (selectionChange)="onSelectSubCat($event.source.value)" formControlName="subCategory">
         <mat-option *ngFor="let subCategory of subCategories" [value]="subCategory.name">
