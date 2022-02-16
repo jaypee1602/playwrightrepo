@@ -17,7 +17,15 @@ import { startWith, tap } from 'rxjs/operators';
 export class TransactionsGridComponent implements AfterViewInit {
   dataSource: MatTableDataSource<TransactionAugmented>;
 
-  displayedColumns = ['name', 'purpose', 'bankAccountName', 'valueDate', 'amount', 'assignColumn'];
+  displayedColumns = [
+    'name',
+    'purpose',
+    'bankAccountName',
+    'valueDate',
+    'amount',
+    'refObject',
+    'assignColumn',
+  ];
 
   selection = new SelectionModel<TransactionAugmented>(true, []);
 
