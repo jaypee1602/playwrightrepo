@@ -1,6 +1,6 @@
 {
   "name": "do24",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -37,7 +37,7 @@
     "trim": "1.0.1",
     "node-forge": "1.2.0",
     "marked": "4.0.10",
-    "follow-redirects": "1.14.7",
+    "follow-redirects": "1.14.8",
     "node-fetch": "2.6.7",
     "nanoid": "3.1.31",
     "glob-parent": "5.1.2",
