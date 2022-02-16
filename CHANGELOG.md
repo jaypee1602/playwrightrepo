@@ -21,9 +21,12 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Added
 - only show UPV accounts for the transaction assign
 - stepper component
+- added refObject to transaction grid
 
 ### Fixed
 - ust betrag is not calculated when entering a brutto amount in the workflow
+- filtering transactions hides all transactions
+- transaction assign 
 
 ### Dependency updates
 - upgraded `@angular/language-service` to `~13.2.0`
