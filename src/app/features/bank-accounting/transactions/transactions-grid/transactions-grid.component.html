@@ -60,6 +60,16 @@
     </td>
   </ng-container>
 
+ <!-- RefObject Column -->
+  <ng-container matColumnDef="refObject">
+    <th mat-header-cell id="refObject" *matHeaderCellDef>
+      <span translate>basicEntities.refObject</span>
+    </th>
+    <td mat-cell *matCellDef="let transaction">
+      {{transaction?.accountId | refObjectNameByBankAccountId | async}}
+    </td>
+  </ng-container>
+
   <!-- Assign Column -->
   <ng-container matColumnDef="assignColumn">
     <th mat-header-cell id="assign" *matHeaderCellDef>

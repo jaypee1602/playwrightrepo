@@ -17,7 +17,15 @@ import { startWith, tap } from 'rxjs/operators';
 export class TransactionsGridComponent implements AfterViewInit {
   dataSource: MatTableDataSource<TransactionAugmented>;
 
-  displayedColumns = ['name', 'purpose', 'bankAccountName', 'valueDate', 'amount', 'assignColumn'];
+  displayedColumns = [
+    'name',
+    'purpose',
+    'bankAccountName',
+    'valueDate',
+    'amount',
+    'refObject',
+    'assignColumn',
+  ];
 
   selection = new SelectionModel<TransactionAugmented>(true, []);
 
@@ -46,6 +54,8 @@ export class TransactionsGridComponent implements AfterViewInit {
   @ViewChild(MatPaginator) paginator: MatPaginator;
 
   @ViewChild(MatSort) sort: MatSort;
+
+  @Input() selectedRefObject: number;
 
   @Input() set transactions(transactions: TransactionAugmented[]) {
     this.initTable(transactions || []);
