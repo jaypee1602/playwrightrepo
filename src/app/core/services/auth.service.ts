@@ -5,6 +5,7 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import * as AuthActions from '@app/core/store/auth/auth.actions';
 import { StoreService, TenantsService } from '@app/core/services';
+import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
 
 @Injectable({
   providedIn: 'root',
@@ -67,9 +68,9 @@ export class AuthService {
 
   checkQueryParam(): void {
     if (window.location.search) {
-      const callbackUuidParam = this.getQueryParam('callbackUuid');
+      const callbackUuidParam = this.getQueryParam(STORED_CALLBACK_UUID_KEY);
       if (callbackUuidParam) {
-        this.storeService.persist('callbackUuid', callbackUuidParam);
+        this.storeService.persist(STORED_CALLBACK_UUID_KEY, callbackUuidParam);
       }
     }
   }

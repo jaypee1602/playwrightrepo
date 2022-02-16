@@ -5,6 +5,7 @@ import { map, switchMap, catchError, takeUntil, mergeMap, concatMapTo, tap } fro
 import { ApiService, StoreService, UtilsService } from '@app/core/services';
 import { EntityActions } from '@app/core/entities';
 import { PaymentsActions } from '@app/core/entities/payments/payments.actions';
+import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
 import * as actions from './payments.actions';
 
 @Injectable()
@@ -83,7 +84,7 @@ export class PaymentsEffects {
           ),
         ),
       ),
-      tap(() => this.storeService.removePersisted('callbackUuid')),
+      tap(() => this.storeService.removePersisted(STORED_CALLBACK_UUID_KEY)),
     ),
   );
 
