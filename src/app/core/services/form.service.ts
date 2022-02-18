@@ -490,7 +490,6 @@ export class FormService {
 
   setDefaultBookingFormValues(form: AbstractControl): void {
     form.patchValue({ currency: 'EUR' });
-    form.get('preliminaryVatReturnDate').patchValue(this.getCurrYearMonth());
   }
 
   formatDate(date: string): string {
@@ -503,12 +502,9 @@ export class FormService {
   } {
     if (typeof date === 'string') {
       const [year, month] = date.split('-');
-      return {
-        year,
-        month,
-      };
+      return { year, month };
     }
-    return this.getCurrYearMonth();
+    return { year: null, month: null };
   }
 
   // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types

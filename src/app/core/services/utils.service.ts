@@ -409,4 +409,8 @@ export class UtilsService {
         };
       });
   }
+
+  dateToISOString(date: Date): string {
+    return new Date(date)?.toISOString()?.substring(0, 10);
+  }
 }

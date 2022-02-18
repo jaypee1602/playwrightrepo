@@ -55,6 +55,8 @@ export class ManualBookingFormComponent implements OnInit {
 
   currentJournalEntry: JournalEntry;
 
+  initJournalEntry: JournalEntry;
+
   accounts: Account[] = [];
 
   allAccounts: Account[] = [];
@@ -86,6 +88,7 @@ export class ManualBookingFormComponent implements OnInit {
     }
     this.accounts = [...this.accounts]; // clear filtered accounts
     this.currentJournalEntry = journalEntry;
+    this.initJournalEntry = journalEntry;
     this.ignoreJournalEntryOnce = !!journalEntry;
     this.setJournalEntry(journalEntry);
   }
@@ -249,6 +252,19 @@ export class ManualBookingFormComponent implements OnInit {
     const isTaxBookingAccountIdDisabled = this.bookingFormGroup.get('taxBookingAccountId').disabled;
     if (isTaxBookingAccountIdDisabled) {
       this.bookingFormGroup.get('taxBookingAccountId').enable();
+    }
+  }
+
+  onServiceDateStartChange(date: Date): void {
+    this.minDate = date;
+    this.prefillPreliminaryVatReturnDateByServiceDate(this.utilsService.dateToISOString(date));
+  }
+
+  private prefillPreliminaryVatReturnDateByServiceDate(serviceDateStart: string): void {
+    const preliminaryVatReturnDate = this.initJournalEntry?.preliminaryVatReturnDate;
+    if (!preliminaryVatReturnDate && serviceDateStart) {
+      const newPreliminaryVatReturnDate = this.formService.setPreliminaryVatReturnDate(serviceDateStart);
+      this.preliminaryVatReturnDateFormGroup.patchValue(newPreliminaryVatReturnDate);
     }
   }
 }
