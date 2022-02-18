@@ -519,14 +519,6 @@ export class FormService {
     return `${year}-${month}`;
   }
 
-  getCurrYearMonth(): { year: string; month: string } {
-    const currentDate = new Date();
-    return {
-      year: currentDate.getFullYear().toString(),
-      month: `0${currentDate.getMonth() + 1}`.slice(-2),
-    };
-  }
-
   checkJournalEntryStatus(linesFormArray: FormArray, item: JournalEntry, i: number): void {
     if (item.status === JournalEntryStatus.EXPORTED) {
       setTimeout(() => linesFormArray.at(i).disable(), 200);
