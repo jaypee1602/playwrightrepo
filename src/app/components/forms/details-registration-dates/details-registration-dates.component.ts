@@ -196,14 +196,10 @@ export class DetailsRegistrationDatesComponent
 
   onServiceDateStartChange(date: Date): void {
     this.minDate = date;
-    this.prefillPreliminaryVatReturnDateByServiceDate(this.utilsService.dateToISOString(date));
-  }
-
-  private prefillPreliminaryVatReturnDateByServiceDate(serviceDateStart: string): void {
-    const preliminaryVatReturnDate = this.initialValue?.accounting?.preliminaryVatReturnDate;
-    if (!preliminaryVatReturnDate && serviceDateStart) {
-      const newPreliminaryVatReturnDate = this.formService.setPreliminaryVatReturnDate(serviceDateStart);
-      this.formAccounting.controls.preliminaryVatReturnDate.patchValue(newPreliminaryVatReturnDate);
-    }
+    this.formService.prefillPreliminaryVatReturnDateByServiceDate(
+      this.utilsService.dateToISOString(date),
+      this.initialValue?.accounting?.preliminaryVatReturnDate,
+      this.formAccounting.controls.preliminaryVatReturnDate,
+    );
   }
 }

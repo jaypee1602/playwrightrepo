@@ -257,14 +257,10 @@ export class ManualBookingFormComponent implements OnInit {
 
   onServiceDateStartChange(date: Date): void {
     this.minDate = date;
-    this.prefillPreliminaryVatReturnDateByServiceDate(this.utilsService.dateToISOString(date));
-  }
-
-  private prefillPreliminaryVatReturnDateByServiceDate(serviceDateStart: string): void {
-    const preliminaryVatReturnDate = this.initJournalEntry?.preliminaryVatReturnDate;
-    if (!preliminaryVatReturnDate && serviceDateStart) {
-      const newPreliminaryVatReturnDate = this.formService.setPreliminaryVatReturnDate(serviceDateStart);
-      this.preliminaryVatReturnDateFormGroup.patchValue(newPreliminaryVatReturnDate);
-    }
+    this.formService.prefillPreliminaryVatReturnDateByServiceDate(
+      this.utilsService.dateToISOString(date),
+      this.initJournalEntry?.preliminaryVatReturnDate,
+      this.preliminaryVatReturnDateFormGroup,
+    );
   }
 }

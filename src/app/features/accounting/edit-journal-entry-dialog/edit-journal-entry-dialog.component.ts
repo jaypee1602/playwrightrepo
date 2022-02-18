@@ -214,14 +214,10 @@ export class EditJournalEntryDialogComponent {
 
   onServiceDateStartChange(date: Date): void {
     this.minDate = date;
-    this.prefillPreliminaryVatReturnDateByServiceDate(this.utilsService.dateToISOString(date));
-  }
-
-  private prefillPreliminaryVatReturnDateByServiceDate(serviceDateStart: string): void {
-    const preliminaryVatReturnDate = this.dialogData?.journalEntry?.preliminaryVatReturnDate;
-    if (!preliminaryVatReturnDate && serviceDateStart) {
-      const newPreliminaryVatReturnDate = this.formService.setPreliminaryVatReturnDate(serviceDateStart);
-      this.bookingFormGroup.controls.preliminaryVatReturnDate.patchValue(newPreliminaryVatReturnDate);
-    }
+    this.formService.prefillPreliminaryVatReturnDateByServiceDate(
+      this.utilsService.dateToISOString(date),
+      this.dialogData?.journalEntry?.preliminaryVatReturnDate,
+      this.bookingFormGroup.controls.preliminaryVatReturnDate,
+    );
   }
 }

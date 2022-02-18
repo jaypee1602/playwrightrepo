@@ -668,4 +668,15 @@ export class FormService {
       }
     });
   }
+
+  prefillPreliminaryVatReturnDateByServiceDate(
+    serviceDateStart: string,
+    preliminaryVatReturnDate,
+    preliminaryVatReturnDateFormCotrol: AbstractControl,
+  ): void {
+    if (!preliminaryVatReturnDate && serviceDateStart) {
+      const newPreliminaryVatReturnDate = this.setPreliminaryVatReturnDate(serviceDateStart);
+      preliminaryVatReturnDateFormCotrol.patchValue(newPreliminaryVatReturnDate);
+    }
+  }
 }
