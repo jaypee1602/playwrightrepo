@@ -131,7 +131,7 @@
               matInput
               doMaskDate
               [matDatepicker]="serviceDateStartPicker"
-              (dateChange)="minDate = $event.value"
+              (dateChange)="onServiceDateStartChange($event.value);"
               [min]="yearRange?.min"
               [max]="formAccounting.controls.serviceDateEnd.value || yearRange?.max"
               placeholder="tt.mm.yyyy"
