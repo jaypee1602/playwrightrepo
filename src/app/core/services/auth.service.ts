@@ -85,6 +85,10 @@ export class AuthService {
     this.oauthService.logOut();
   }
 
+  getRefreshToken(): string {
+    return this.oauthService.getRefreshToken();
+  }
+
   hasValidIdToken(): boolean {
     return this.oauthService.hasValidIdToken();
   }
