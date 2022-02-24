@@ -11,16 +11,20 @@
   </do-bank-search-select>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>
-    <span translate>actions.cancel</span>
-  </button>
-  <button
-    mat-raised-button
-    [mat-dialog-close]="true"
-    class="import-btn"
-    color="primary"
+  <teal-button
+    mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="secondary"
+    [text]="'actions.cancel' | translate">
+  </teal-button>
+  <teal-button
+    mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="primary"
+    [text]="'actions.save' | translate "
     [disabled]="!selectedBankId"
-    (click)="onImportBank()">
-    <span translate>actions.save</span>
-  </button>
+    (buttonClickHandler)="onImportBank()">
+  </teal-button>
 </div>

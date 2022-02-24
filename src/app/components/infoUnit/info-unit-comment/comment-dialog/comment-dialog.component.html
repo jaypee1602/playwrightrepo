@@ -16,7 +16,11 @@
   ></do-comment-form>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>
-    <span translate>views.dialogues.cancelButtonLabel</span>
-  </button>
+  <teal-button
+    mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="secondary"
+    [text]="'views.dialogues.cancelButtonLabel' | translate">
+  </teal-button>
 </div>

@@ -3,6 +3,7 @@ import { CardViewModule } from '@app/components/card-view/card-view.module';
 import { NumberInputModule } from '@app/components/number-input/number-input.module';
 import { TextareaFieldModule } from '@app/components/forms/textarea-field/textarea-field.module';
 import { SharedModule } from '@app/shared/shared.module';
+import { TealUIModule } from '@teal-ui';
 import { CashBookDetailsComponent } from './cash-book-details.component';
 import { TransactionFieldsComponent } from './transaction-fields/transaction-fields.component';
 import { CashbookTransactionsGridComponent } from './cashbook-transactions-grid/cashbook-transactions-grid.component';
@@ -15,7 +16,7 @@ import { CancelTransactionDialogComponent } from './cancel-transaction-dialog/ca
     CashbookTransactionsGridComponent,
     CancelTransactionDialogComponent,
   ],
-  imports: [SharedModule, CardViewModule, NumberInputModule, TextareaFieldModule],
+  imports: [SharedModule, CardViewModule, NumberInputModule, TextareaFieldModule, TealUIModule],
   exports: [CashBookDetailsComponent, CashbookTransactionsGridComponent],
 })
 export class CashBookDetailsModule {}

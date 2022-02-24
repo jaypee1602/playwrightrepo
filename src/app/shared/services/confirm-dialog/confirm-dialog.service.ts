@@ -19,10 +19,11 @@ export class ConfirmDialogService {
     title: string,
     confirmButtonLabel = this.confirmButtonLabel,
     cancelButtonLabel = this.cancelButtonLabel,
+    customClass?: string,
   ): Observable<boolean> {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       maxWidth: '450px',
-      panelClass: 'dialog-centered',
+      panelClass: ['dialog-centered', customClass],
       data: {
         text: this.translateService.instant(title),
         confirmButtonLabel: this.translateService.instant(confirmButtonLabel),
@@ -70,8 +71,14 @@ export class ConfirmDialogService {
   afterConfirm(
     title: string,
     action: (value: boolean, index: number) => ObservableInput<unknown>,
+    customClass?: string,
   ): Observable<unknown> {
-    return this.open(this.translateService.instant(title)).pipe(
+    return this.open(
+      this.translateService.instant(title),
+      this.confirmButtonLabel,
+      this.cancelButtonLabel,
+      customClass,
+    ).pipe(
       filter((toDelete) => toDelete),
       switchMap(action),
     );

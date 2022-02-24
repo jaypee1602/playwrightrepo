@@ -12,15 +12,19 @@
   </mat-form-field>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>
-    <span translate>actions.cancel</span>
-  </button>
-  <button
-    class="save-btn"
-    mat-raised-button
-    color="primary"
+  <teal-button
+    mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="secondary"
+    [text]="'actions.cancel' | translate">
+  </teal-button>
+  <teal-button
+    type="button"
+    size="medium"
+    buttonClass="primary"
+    [text]="'actions.save' | translate "
     [disabled]="!selectedAction"
-    (click)="onSave()">
-    <span translate>actions.save</span>
-  </button>
+    (buttonClickHandler)="onSave()">
+  </teal-button>
 </div>

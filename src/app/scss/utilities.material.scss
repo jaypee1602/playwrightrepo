@@ -6,9 +6,6 @@
   font-family: 'EuclidSquareRegularWebS', sans-serif;
 }
 
-.mat-dialog-container {
-  font-size: 14px;
-}
 
 .mat-form-field {
   font-family: 'EuclidSquareRegularWebS', sans-serif !important;
@@ -195,3 +192,98 @@
   }
 }
 // End mat-chips
+
+
+// mat-dialog
+
+.mat-dialog-container {
+  min-width: 364px;
+  border-radius: 16px !important;
+  line-height: 18px;
+  box-shadow: 4px 10px 30px rgba(0, 0, 0, 0.25);
+  font-family: 'EuclidSquareRegularWebS', sans-serif;
+
+
+  .mat-dialog-title {
+    margin: 0;
+    color: #022624;
+    line-height: 18px;
+    padding-bottom: 20px;
+    text-align: start;
+    font-size: 14px;
+    font-weight: bold;
+    font-family: 'EuclidSquareRegularWebS', sans-serif;
+  }
+
+  .mat-dialog-content {
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 400;
+    margin: 0;
+    padding: 0;
+    padding-top: 16px;
+    border-top: 1px solid #D2D9D9;
+
+    h6,h5,h4,h3,h2,h3,h1 {
+      font-size: 12px;
+      font-weight: bold;
+    }
+  }
+
+
+  .mat-dialog-actions {
+    padding: 24px 0;
+    justify-content: flex-end;
+
+    teal-button {
+      padding-right: 0;
+    }
+
+    button {
+      margin: 0 0 0 6px;
+    }
+  }
+}
+
+.dialog-danger {
+  .mat-dialog-title {
+    color: #E50000;
+
+    &::before {
+      content: "!";
+      display: inline-block;
+      font-family: sans-serif;
+      font-weight: bold;
+      text-align: center;
+      font-size: 1em;
+      line-height: 0.9em;
+      border-radius: 50%;
+      padding: 0.13em 0.4em 0.09em 0.4em;
+      color: inherit;
+      border: 2px solid;
+      text-decoration: none;
+      margin-right: 12px;
+    }
+  }
+}
+
+.dialog-centered {
+  text-align: center;
+}
+
+.dialog-no-padding {
+  .mat-dialog-container {
+    padding: 0;
+  }
+}
+
+.dialog-visible {
+  .mat-dialog-container {
+    overflow: visible;
+  }
+}
+
+.cdk-overlay-dark-backdrop {
+  background: rgb(0 0 0 / 25%);
+}
+// End mat-dialog

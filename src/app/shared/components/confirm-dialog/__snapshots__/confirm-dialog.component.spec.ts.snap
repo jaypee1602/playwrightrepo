@@ -22,12 +22,12 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
     mat-dialog-actions=""
   >
     <teal-button
-      buttonclass="negative"
+      buttonclass="secondary"
       size="medium"
       type="button"
     >
       <button
-        class="btn btn--negative medium"
+        class="btn btn--secondary medium"
         type="button"
       >
         cancel button label
@@ -38,7 +38,7 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
       type="button"
     >
       <button
-        class="btn btn--secondary medium"
+        class="btn btn--negative medium"
         type="button"
       >
         confirm button label
@@ -105,12 +105,12 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
     mat-dialog-actions=""
   >
     <teal-button
-      buttonclass="negative"
+      buttonclass="secondary"
       size="medium"
       type="button"
     >
       <button
-        class="btn btn--negative medium"
+        class="btn btn--secondary medium"
         type="button"
       >
         Abbrechen
@@ -121,7 +121,7 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
       type="button"
     >
       <button
-        class="btn btn--secondary medium"
+        class="btn btn--negative medium"
         type="button"
       >
         Bestätigen
