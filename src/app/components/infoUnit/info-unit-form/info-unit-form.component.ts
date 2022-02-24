@@ -94,8 +94,6 @@ export class InfoUnitFormComponent implements OnInit {
 
   totalAmount: number | null;
 
-  scheduledTotalAmount: number | null = null;
-
   partnerType = PartnerType;
 
   paymentAccountObj: PaymentAccountObj;
@@ -769,10 +767,6 @@ export class InfoUnitFormComponent implements OnInit {
 
   getTotalAmount(amount: number): void {
     this.totalAmount = amount;
-  }
-
-  getScheduledTotalAmount(amount: number): void {
-    this.scheduledTotalAmount = amount;
   }
 
   onFocusOutPreRegistration(): void {

@@ -166,8 +166,6 @@ export class PaymentSchedulerFormComponent implements OnInit {
 
   @Output() isScheduledPaymentChanged = new EventEmitter<boolean>();
 
-  @Output() selectedAmountForApprove: EventEmitter<number> = new EventEmitter();
-
   constructor(private utilsService: UtilsService, private formService: FormService) {
     this.newPositionsFormGroup = this.formService.getBlankDetailsForm(this.SCHEDULED_PAYMENTS_SOURCE_TYPE);
     this.patchStartDate();
@@ -343,8 +341,8 @@ export class PaymentSchedulerFormComponent implements OnInit {
   }
 
   // we need to use it to remove all extra fields provided byu schedule-grid from ScheduledPayment objects
-  private scheduleItemSanitizer({ id, journalEntries, executionDateTime, approved }): ScheduledPayment {
-    return { id, journalEntries, executionDateTime, approved };
+  private scheduleItemSanitizer({ id, journalEntries, executionDateTime }): ScheduledPayment {
+    return { id, journalEntries, executionDateTime };
   }
 
   removeSchedule(): void {
@@ -398,20 +396,5 @@ export class PaymentSchedulerFormComponent implements OnInit {
       .filter((payment) => !scheduledPayments?.some((deletePayment) => deletePayment?.id === payment?.id))
       .map(this.scheduleItemSanitizer);
     this.paymentScheduled.emit(payments);
-  }
-
-  onApproveScheduledPayments(scheduledPayments: ScheduledPayment[]): void {
-    const scheduledPaymentsApproveIds = scheduledPayments.map((item) => item.id);
-    const mappedScheduledPayments = this.scheduledPayments.map(this.scheduleItemSanitizer).map((item) => {
-      if (scheduledPaymentsApproveIds.includes(item.id)) {
-        return {
-          ...item,
-          approved: true,
-        };
-      }
-      return item;
-    });
-
-    this.paymentScheduled.emit(mappedScheduledPayments);
   }
 }

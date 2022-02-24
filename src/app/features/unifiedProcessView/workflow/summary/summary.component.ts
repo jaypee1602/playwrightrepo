@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { InformationUnit } from '@app/core/models';
+import { InformationUnit, WorkflowStep } from '@app/core/models';
 
 @Component({
   selector: 'do-summary',
@@ -7,21 +7,11 @@ import { InformationUnit } from '@app/core/models';
   styleUrls: ['./summary.component.scss'],
 })
 export class SummaryComponent {
-  _initData: Partial<InformationUnit> = {};
+  readonly workflowStep = WorkflowStep;
 
-  _updatedData: Partial<InformationUnit> = {};
+  @Input() infoUnit: InformationUnit;
 
-  infoUnit: Partial<InformationUnit>;
+  @Input() isImportantDocument: boolean;
 
-  @Input() set initData(initData: Partial<InformationUnit>) {
-    this._initData = initData;
-    this.infoUnit = { ...this._initData, ...this._updatedData };
-  }
-
-  @Input() set updatedData(updatedData: Partial<InformationUnit>) {
-    this._updatedData = updatedData;
-    this.infoUnit = { ...this._initData, ...this._updatedData };
-  }
-
-  @Input() step: string;
+  @Input() step: WorkflowStep;
 }

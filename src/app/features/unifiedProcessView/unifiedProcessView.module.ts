@@ -24,6 +24,7 @@ import { PreAscertainedFormComponent } from './pre-ascertained-form/pre-ascertai
 import { WorkflowComponent } from './workflow/workflow.component';
 import { SummaryComponent } from './workflow/summary/summary.component';
 import { UnifiedProcessViewComponent } from './unifiedProcessView.component';
+import { PaymentsForApproveGridComponent } from './workflow/payments-for-approve-grid/payments-for-approve-grid.component';
 
 @NgModule({
   declarations: [
@@ -31,6 +32,7 @@ import { UnifiedProcessViewComponent } from './unifiedProcessView.component';
     WorkflowComponent,
     PreAscertainedFormComponent,
     SummaryComponent,
+    PaymentsForApproveGridComponent,
   ],
   imports: [
     SharedModule,

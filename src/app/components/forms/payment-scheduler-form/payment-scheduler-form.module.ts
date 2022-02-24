@@ -3,6 +3,7 @@ import { CostCentersSelectModule } from '@app/components/cost-center-select/cost
 import { NumberInputModule } from '@app/components/number-input/number-input.module';
 import { DetailsRegistrationFormModule } from '@app/components/forms/details-registration-form/details-registration-form.module';
 import { SharedModule } from '@app/shared/shared.module';
+import { TealUIModule } from '@teal-ui';
 import { ScheduleGridModule } from './schedule-grid/schedule-grid.module';
 import { PaymentSchedulerFormComponent } from './payment-scheduler-form.component';
 
@@ -14,6 +15,7 @@ import { PaymentSchedulerFormComponent } from './payment-scheduler-form.componen
     DetailsRegistrationFormModule,
     CostCentersSelectModule,
     NumberInputModule,
+    TealUIModule,
   ],
   exports: [PaymentSchedulerFormComponent],
 })

@@ -53,10 +53,6 @@ export class ScheduleGridComponent {
 
   selection = new SelectionModel<ScheduledPaymentAugmented>(true, []);
 
-  scheduledPaymentsForApprove: ScheduledPaymentAugmented[] = [];
-
-  amountForApprove: number | null = null;
-
   private _accounts: Account[];
 
   @Input()
@@ -132,16 +128,7 @@ export class ScheduleGridComponent {
         targetItemsArray = targetItemsArray.map(this.populateScheduleAmount);
       } else {
         targetItemsArray = targetItemsArray.map(this.populateScheduleAmount);
-        this.displayedColumns = [
-          'select',
-          'executionDateTime',
-          'accountName',
-          'amount',
-          'bookingText',
-          'approvedColumn',
-          'editColumn',
-          'deleteColumn',
-        ];
+        this.displayedColumns = ['select', 'executionDateTime', 'amount', 'editColumn', 'deleteColumn'];
         this.showDots = false;
       }
 
@@ -151,11 +138,7 @@ export class ScheduleGridComponent {
 
   @Output() updateScheduleItem: EventEmitter<ScheduledPaymentAugmented> = new EventEmitter();
 
-  @Output() approveScheduledPayments: EventEmitter<ScheduledPaymentAugmented[]> = new EventEmitter();
-
   @Output() deleteScheduledPayments: EventEmitter<ScheduledPaymentAugmented[]> = new EventEmitter();
-
-  @Output() selectedAmountForApprove: EventEmitter<number> = new EventEmitter();
 
   @Output() isScheduledPaymentChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
 
@@ -266,27 +249,5 @@ export class ScheduleGridComponent {
   deleteEntries(entries: ScheduledPaymentAugmented[]): void {
     this.deleteScheduledPayments.emit(entries);
     this.selection.clear();
-  }
-
-  approveEntries(): void {
-    this.approveScheduledPayments.emit(this.scheduledPaymentsForApprove);
-    this.scheduledPaymentsForApprove = [];
-    this.selection.clear();
-    this.setAmountForApprove(null);
-  }
-
-  changeSelected(): void {
-    if (this.selection?.selected?.length) {
-      this.scheduledPaymentsForApprove = this.selection.selected.filter((item) => !item.approved);
-    } else {
-      this.scheduledPaymentsForApprove = [];
-    }
-    const amount = this.scheduledPaymentsForApprove.reduce((curr, { $amount }) => curr + $amount, 0);
-    this.setAmountForApprove(amount);
-  }
-
-  setAmountForApprove(amount: number | null): void {
-    this.amountForApprove = amount;
-    this.selectedAmountForApprove.emit(this.amountForApprove);
   }
 }

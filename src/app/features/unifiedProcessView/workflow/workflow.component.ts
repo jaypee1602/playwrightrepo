@@ -27,6 +27,7 @@ import {
 import { UntilDestroy } from '@ngneat/until-destroy';
 import {
   FormService,
+  InfoUnitPermissionsService,
   InfoUnitService,
   PartnerService,
   UtilsService,
@@ -54,7 +55,7 @@ import { FormArray, FormGroup } from '@angular/forms';
 export class WorkflowComponent implements AfterViewInit {
   private _infoUnit: InformationUnit;
 
-  private scheduledPaymentsForUpdate: Partial<ScheduledPayment>[] = null;
+  scheduledPaymentsForUpdate: ScheduledPayment[] = null;
 
   selectedRefObjectId: number;
 
@@ -98,9 +99,19 @@ export class WorkflowComponent implements AfterViewInit {
 
   isJournalEntries = false;
 
-  scheduledTotalAmount: number | null = null;
-
   isInScheduledPaymentMode = false;
+
+  scheduledPaymentsApproveIds: number[] = [];
+
+  hasAscertainmentRights = false;
+
+  hasValidateRights = false;
+
+  hasApprovePaymentsRights = false;
+
+  isInfoUnitValidated: boolean;
+
+  isInfoUnitApproved: boolean;
 
   @Input() set informationUnits(infoUnits: InformationUnit[]) {
     if (infoUnits.length > 1) {
@@ -108,30 +119,12 @@ export class WorkflowComponent implements AfterViewInit {
     } else {
       [this._infoUnit] = infoUnits;
       // this.workflowService.setInitInfoUnit(this._infoUnit);
-      // console.log('this._infoUnit?.status', this._infoUnit?.status);
-      // if (this._infoUnit?.status >= 100) {
-      //   console.log('1');
-      //   // this.stepper.selectedIndex = 1;
-      //   setTimeout(() => {
-      //     this.stepper.selectedIndex = 1;
-      //   }, 0);
-      // } else if (this._infoUnit?.status >= 150) {
-      //   // this.stepper.selectedIndex = 2;
-      //   setTimeout(() => {
-      //     this.stepper.selectedIndex = 2;
-      //   }, 0);
-      //   console.log('2');
-      // } else {
-      //   // this.stepper.selectedIndex = 0;
-      //   setTimeout(() => {
-      //     this.stepper.selectedIndex = 0;
-      //   }, 0);
-      //   console.log('0');
-      // }
+      this.setStepAccordingStatus(this._infoUnit?.status);
       this.manageFields(this._infoUnit);
       if (this.formGroup200) {
         this.formGroup200.patchValue(this._infoUnit);
       }
+      this.setStatusCheckboxes(this._infoUnit?.status);
       this.storeLastFormData();
     }
   }
@@ -180,15 +173,14 @@ export class WorkflowComponent implements AfterViewInit {
     private partnerService: PartnerService,
     private utils: UtilsService,
     private formService: FormService,
+    private infoUnitPermissionsService: InfoUnitPermissionsService,
   ) {
     this.isUpdating$ = store.select(getInfoUnitIsUpdating);
-    setTimeout(() => {
-      this.stepper.selectedIndex = 2;
-    });
   }
 
   ngAfterViewInit() {
     this.changeRef.detectChanges();
+    this.setStepAccordingStatus(this._infoUnit?.status);
   }
 
   manageFields(infoUnit: InformationUnit) {
@@ -199,14 +191,11 @@ export class WorkflowComponent implements AfterViewInit {
       type: paymentAccountType,
       id: paymentAccountId,
     };
-    // if (partnerId && partnerId === this.selectedPartnerId) {
-    //   this.selectedPartner = { ...this.partnerService.getPartnerByID(partnerId) };
-    // }
-    // this.selectedPartnerId = partnerId;
 
     this.selectedPartner = { ...this.partnerService.getPartnerByID(partnerId) };
     this.selectedPartnerId = partnerId;
     this.handleCategoryType(this.selectedCategoryName);
+    this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
   }
 
   handleCategoryType(categoryName: string): void {
@@ -223,7 +212,7 @@ export class WorkflowComponent implements AfterViewInit {
   onChangeRefObject(refObject: RefObject): void {
     this.selectedRefObjectId = refObject.id;
     this.selectRefObject.emit(this.selectedRefObjectId);
-    // this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+    this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
   }
 
   onChangeCategory(category: Category): void {
@@ -234,11 +223,10 @@ export class WorkflowComponent implements AfterViewInit {
     }
     this.selectedCategoryName = category?.name;
     this.handleCategoryType(this.selectedCategoryName);
-    // this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+    this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
   }
 
   proceedPreAscertainedStep(stepStatus?: InfoUnitStatus): void {
-    const { id } = this.infoUnit;
     const preAscertainedFormData = this.preAscertainedForm.value;
     const dataIfImportantDocumentCategory = this.getDataIfImportantDocumentCategory();
     const status = Math.max(this.infoUnit.status, stepStatus);
@@ -246,9 +234,9 @@ export class WorkflowComponent implements AfterViewInit {
     this.infoUnitService
       .save(
         {
+          ...this.infoUnit,
           ...preAscertainedFormData,
           ...dataIfImportantDocumentCategory,
-          id,
           status,
           partnerId: this.selectedPartnerId,
         },
@@ -271,8 +259,11 @@ export class WorkflowComponent implements AfterViewInit {
     if (partner?.id && isFormChanged) {
       newPartner = await this.partnerService.updatePartnerOnInfoUnitSaving(partner);
     }
-    const status = Math.max(this.infoUnit.status, stepStatus);
+    if (newPartner?.error) {
+      return;
+    }
     const partnerId = newPartner ? newPartner.id : partner?.id;
+    const status = Math.max(this.infoUnit.status, stepStatus);
     this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
     this.infoUnitService.save({ ...this.infoUnit, partnerId, status }, true).subscribe(() => {
       this.changeRef.detectChanges();
@@ -282,31 +273,41 @@ export class WorkflowComponent implements AfterViewInit {
   }
 
   proceedAscertainedStep(stepStatus?: InfoUnitStatus) {
-    const formValues = this.getFormValues();
+    const accountingDataAndScheduledPayments = this.getAccountingDataAndScheduledPayments();
     const journalEntries = this.getJournalEntries();
-
     this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
-    // this.infoUnitService.save({ id, ...formValues }, true).subscribe(() => {
-    //   this.stepper.selected.completed = true;
-    //   this.stepper.next();
-    // });
     const partner = this.selectedPartner;
+    const status = this.getStatusFromCheckboxes(stepStatus);
+    return this.infoUnitService
+      .handleJournalEntries(
+        { ...this.infoUnit, ...accountingDataAndScheduledPayments },
+        journalEntries,
+        partner,
+        status,
+        true,
+      )
+      .then(() => {
+        this.changeRef.detectChanges();
+        this.stepper.selected.completed = true;
+        this.stepper.next();
+      });
+  }
+
+  proceedApprovingStep(stepStatus?: InfoUnitStatus) {
+    const { scheduledPayments } = this.infoUnit;
+    const mappedScheduledPayments = scheduledPayments.map((item) => {
+      const isApproved = this.scheduledPaymentsApproveIds.includes(item.id);
+      return { ...item, approved: isApproved };
+    });
     const status = Math.max(this.infoUnit.status, stepStatus);
-    // return this.infoUnitService.saveInfoUnit(
-    //   id ? { ...formValues, id } : formValues,
-    //   journalEntries,
-    //   partner,
-    //   this.isPartnerNameExist,
-    //   status,
-    //   { notify: true },
-    // );
-    return this.infoUnitService.handleJournalEntries(
-      { ...this.infoUnit, ...formValues },
-      journalEntries,
-      partner,
-      status,
-      true,
-    );
+    this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
+    this.infoUnitWasShared.emit();
+    this.infoUnitService
+      .save({ ...this.infoUnit, scheduledPayments: mappedScheduledPayments, status }, true)
+      .subscribe(() => {
+        this.stepper.selected.completed = true;
+        this.stepper.next();
+      });
   }
 
   hideInfoUnit(): void {
@@ -346,8 +347,6 @@ export class WorkflowComponent implements AfterViewInit {
       this.selectedPartnerId = null;
     }
     this.changeRef.detectChanges();
-    // this.handleFormsChanges();
-    // this.changeRef.detectChanges();
   }
 
   private getPartnerData(): { partner: Partial<Partner>; isFormChanged: boolean } {
@@ -373,14 +372,14 @@ export class WorkflowComponent implements AfterViewInit {
         };
       }
     }
-    // this.handleFormsChanges();
   }
 
-  private getFormValues(): Partial<InformationUnit> {
+  private getAccountingDataAndScheduledPayments(): Partial<InformationUnit> {
     if (this.isImportantDocument) {
       return null;
     }
 
+    const scheduledPayments = this.scheduledPaymentsForUpdate || this.infoUnit.scheduledPayments;
     const { invoiceNumber, notes, contract, accounting: acc } = this.detailsRegistrationDates?.value || {};
     const { currency, documentDate, dueDate, preliminaryVatReturnDate, serviceDateStart, serviceDateEnd } =
       acc;
@@ -402,6 +401,7 @@ export class WorkflowComponent implements AfterViewInit {
       contract,
       accounting,
       invoiceNumber,
+      scheduledPayments,
     };
   }
 
@@ -445,7 +445,7 @@ export class WorkflowComponent implements AfterViewInit {
       value: this.formService.getAccountingData(
         formGroup,
         this.UPV_SOURCE_TYPE,
-        this._infoUnit.refObjectId,
+        this.infoUnit.refObjectId,
         partner,
         this.accountFormName !== 'konto',
         this.selectedCategoryName,
@@ -454,20 +454,75 @@ export class WorkflowComponent implements AfterViewInit {
     };
   }
 
-  handlePaymentScheduleUpdate(scheduledPayments: Partial<ScheduledPayment>[]): void {
+  handlePaymentScheduleUpdate(scheduledPayments: ScheduledPayment[]): void {
     this.scheduledPaymentsForUpdate = scheduledPayments;
+    this.proceedAscertainedStep();
   }
 
-  getScheduledTotalAmount(amount: number): void {
-    this.scheduledTotalAmount = amount;
+  selectPaymentsForApprove(scheduledPayments: ScheduledPayment[]) {
+    this.scheduledPaymentsApproveIds = scheduledPayments.map((item) => item.id);
   }
+
+  handleUserRights(refObjectId: number, category: string): void {
+    this.infoUnitPermissionsService.setUserPermissions(refObjectId, category);
+    this.hasAscertainmentRights = this.infoUnitPermissionsService.hasAscertainmentRights();
+    this.hasValidateRights = this.infoUnitPermissionsService.hasValidateRights();
+    this.hasApprovePaymentsRights = this.infoUnitPermissionsService.hasApprovePaymentsRights();
+  }
+
+  setStatusCheckboxes(status: InfoUnitStatus) {
+    this.isInfoUnitValidated = status >= InfoUnitStatus.ASCERTAINMENT_VALIDATED;
+    this.isInfoUnitApproved = status >= InfoUnitStatus.SERVICE_VALIDATED;
+  }
+
+  getStatusFromCheckboxes(stepStatus: InfoUnitStatus): InfoUnitStatus {
+    if (this.infoUnit?.status > InfoUnitStatus.SERVICE_VALIDATED) {
+      return this.infoUnit?.status;
+    }
+    if (!this.isInfoUnitValidated && !this.isInfoUnitApproved) {
+      return stepStatus;
+    }
+    if (this.isInfoUnitValidated && !this.isInfoUnitApproved) {
+      return InfoUnitStatus.ASCERTAINMENT_VALIDATED;
+    }
+    return InfoUnitStatus.SERVICE_VALIDATED;
+  }
+
+  setStepAccordingStatus(status: InfoUnitStatus) {
+    if (!this.stepper) {
+      return;
+    }
+    this.stepper.reset();
+    const steps = [...this.stepper.steps];
+    if (status >= InfoUnitStatus.PRE_ASCERTAINED && status < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
+      this.stepper.selectedIndex = 1;
+      steps[0].completed = true;
+      steps[1].completed = true;
+    } else if (
+      status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER &&
+      status < InfoUnitStatus.SERVICE_VALIDATED
+    ) {
+      this.stepper.selectedIndex = 2;
+      steps[0].completed = true;
+      steps[1].completed = true;
+      steps[2].completed = true;
+    } else if (status >= InfoUnitStatus.SERVICE_VALIDATED) {
+      this.stepper.selectedIndex = 3;
+      steps[0].completed = true;
+      steps[1].completed = true;
+      steps[2].completed = true;
+      steps[3].completed = true;
+    } else {
+      this.stepper.selectedIndex = 0;
+      steps[0].completed = true;
+    }
+  }
+
+  validatePayments() {}
 
   handleMultipleSelection(): void {}
 
-  @Debounce(10)
-  onChangeForm(data: Partial<InformationUnit>): void {
-    // console.log('data', data);
-  }
+  onChangeForm(data: Partial<InformationUnit>): void {}
 
   onChangePartnerFields(): void {}
 }

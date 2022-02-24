@@ -59,11 +59,14 @@
 <!--          [disabled]="!infoUnitWasChanged || (isInfoUnitUpdating$ | async)">-->
 <!--          <mat-icon>save</mat-icon>-->
 <!--        </button>-->
-        <ng-continer *ngIf="!selectedMultipleInfoUnits.length">
-          <do-infoUnit-forward-container [infoUnit]="selectedInfoUnit"></do-infoUnit-forward-container>
-          <do-infoUnit-pause-container [infoUnit]="selectedInfoUnit"></do-infoUnit-pause-container>
-          <do-infoUnit-comment-container [infoUnit]="selectedInfoUnit"></do-infoUnit-comment-container>
-        </ng-continer>
+<!--        <ng-continer *ngIf="!selectedMultipleInfoUnits.length">-->
+<!--          <do-infoUnit-forward-container [infoUnit]="selectedInfoUnit"></do-infoUnit-forward-container>-->
+<!--          <do-infoUnit-pause-container [infoUnit]="selectedInfoUnit"></do-infoUnit-pause-container>-->
+<!--          <do-infoUnit-comment-container [infoUnit]="selectedInfoUnit"></do-infoUnit-comment-container>-->
+<!--        </ng-continer>-->
+        <do-infoUnit-forward-container [infoUnit]="selectedInfoUnit"></do-infoUnit-forward-container>
+        <do-infoUnit-pause-container [infoUnit]="selectedInfoUnit"></do-infoUnit-pause-container>
+        <do-infoUnit-comment-container [infoUnit]="selectedInfoUnit"></do-infoUnit-comment-container>
         <do-button
           type="delete"
           (click)="deleteInfoUnits(selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit])">
