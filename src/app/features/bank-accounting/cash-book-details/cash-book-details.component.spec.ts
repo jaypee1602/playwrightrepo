@@ -8,6 +8,7 @@ import * as fromStore from '@app/core/store';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { APP_BASE_HREF } from '@angular/common';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { TranslateModule } from '@ngx-translate/core';
 import { CashbookTransactionsGridComponent } from './cashbook-transactions-grid/cashbook-transactions-grid.component';
 import { TransactionFieldsComponent } from './transaction-fields/transaction-fields.component';
 import { CashBookDetailsComponent } from './cash-book-details.component';
@@ -22,6 +23,7 @@ describe('CashBookDetailsComponent', () => {
       MatDatepickerModule,
       CardViewModule,
       NumberInputModule,
+      TranslateModule.forRoot(),
       StoreModule.forRoot(fromStore.reducers, {
         metaReducers: fromStore.metaReducers,
       }),

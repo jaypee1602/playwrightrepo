@@ -38,18 +38,6 @@ describe('ForwardDialogComponent', () => {
     expect(spectator.fixture).toMatchSnapshot();
   });
 
-  it('should call onSelectUsers', () => {
-    const { component } = spectator;
-    const { fixture } = spectator;
-
-    jest.spyOn(spectator.component.saveClick, 'emit');
-
-    const btnElement = fixture.debugElement.query(By.css('.save-btn'));
-    btnElement.triggerEventHandler('click', null);
-
-    expect(component.saveClick.emit).toHaveBeenCalledTimes(1);
-  });
-
   it('should change note value', () => {
     const { component } = spectator;
     const note = 'note';
