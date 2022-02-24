@@ -5,15 +5,19 @@
   <do-cash-book-fields [formGroup]="formGroup" [isEditMode]="formGroup.controls.id.value"></do-cash-book-fields>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>
-    <span translate>actions.cancel</span>
-  </button>
-  <button
-    mat-raised-button
+  <teal-button
     mat-dialog-close
-    color="primary"
+    type="button"
+    size="medium"
+    buttonClass="secondary"
+    [text]="'actions.cancel' | translate">
+  </teal-button>
+  <teal-button
+    type="button"
+    size="medium"
+    buttonClass="primary"
+    [text]="'actions.save' | translate "
     [disabled]="formGroup.invalid || formGroup.pristine"
-    (click)="onUpsertCashBook()">
-    <span translate>actions.save</span>
-  </button>
+    (buttonClickHandler)="onUpsertCashBook()">
+  </teal-button>
 </div>

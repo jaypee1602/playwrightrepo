@@ -15,15 +15,18 @@
   </do-textarea-field>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>
-    <span translate>actions.cancel</span>
-  </button>
-  <button
-    class="save-btn"
-    mat-raised-button
-    color="primary"
-    (click)="onSave()"
-  >
-    <span translate>infoUnit.forward</span>
-  </button>
+  <teal-button
+    mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="secondary"
+    [text]="'actions.cancel' | translate">
+  </teal-button>
+  <teal-button
+      type="button"
+      size="medium"
+      buttonClass="primary"
+      [text]="'infoUnit.forward' | translate "
+      (buttonClickHandler)="onSave()">
+  </teal-button>
 </div>
