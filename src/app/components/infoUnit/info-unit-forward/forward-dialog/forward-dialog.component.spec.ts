@@ -4,7 +4,6 @@ import { TextareaFieldModule } from '@app/components/forms/textarea-field/textar
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { By } from '@angular/platform-browser';
 import { TranslateModule } from '@ngx-translate/core';
 import { ForwardDialogComponent } from './forward-dialog.component';
 
