@@ -8,6 +8,7 @@ declare interface DialogData {
   confirmButtonLabel?: string;
   cancelButtonLabel?: string;
   isInfoMode?: boolean;
+  customCancelButtonClass?: string;
 }
 
 @Component({
@@ -22,6 +23,8 @@ export class ConfirmDialogComponent {
   confirmButtonLabel = 'Bestätigen';
 
   cancelButtonLabel = 'Abbrechen';
+
+  cancelButtonClass = 'secondary';
 
   isInfoMode: boolean;
 
@@ -40,5 +43,8 @@ export class ConfirmDialogComponent {
     this.cancelButtonLabel = dialogData.cancelButtonLabel
       ? dialogData.cancelButtonLabel
       : this.cancelButtonLabel;
+    this.cancelButtonClass = dialogData.customCancelButtonClass
+      ? dialogData.customCancelButtonClass
+      : this.cancelButtonClass;
   }
 }
