@@ -49,7 +49,7 @@ export class PartnersComponent {
   onDeletePartner(partner: Partner): void {
     const { id } = partner;
     this.confirmDialogService
-      .open('views.dialogues.deletePartner')
+      .open('views.dialogues.deletePartner', undefined, undefined, 'dialog-danger')
       .pipe(untilDestroyed(this))
       .subscribe((result) => {
         if (result) {

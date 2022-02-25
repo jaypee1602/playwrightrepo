@@ -3,11 +3,13 @@
 exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode = false 1`] = `
 <do-confirm-dialog
   __ngContext__={[Function LRootView]}
+  cancelButtonClass={[Function String]}
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
   dialogData={[Function Object]}
   dialogRef={[Function Object]}
   isInfoMode="false"
+  isLogoutMode="undefined"
   linkObj="undefined"
   routesList={[Function Object]}
   title={[Function String]}
@@ -22,12 +24,11 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
     mat-dialog-actions=""
   >
     <teal-button
-      buttonclass="negative"
       size="medium"
       type="button"
     >
       <button
-        class="btn btn--negative medium"
+        class="btn btn--secondary medium"
         type="button"
       >
         cancel button label
@@ -38,7 +39,7 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
       type="button"
     >
       <button
-        class="btn btn--secondary medium"
+        class="btn btn--negative medium"
         type="button"
       >
         confirm button label
@@ -51,11 +52,13 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
 exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode = true 1`] = `
 <do-confirm-dialog
   __ngContext__={[Function LRootView]}
+  cancelButtonClass={[Function String]}
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
   dialogData={[Function Object]}
   dialogRef={[Function Object]}
   isInfoMode={[Function Boolean]}
+  isLogoutMode="undefined"
   linkObj="undefined"
   routesList={[Function Object]}
   title={[Function String]}
@@ -87,11 +90,13 @@ exports[`ConfirmDialogComponent should match snapshot with dialogData.isInfoMode
 exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
 <do-confirm-dialog
   __ngContext__={[Function LRootView]}
+  cancelButtonClass={[Function String]}
   cancelButtonLabel={[Function String]}
   confirmButtonLabel={[Function String]}
   dialogData={[Function Object]}
   dialogRef={[Function Object]}
   isInfoMode="undefined"
+  isLogoutMode="undefined"
   linkObj="undefined"
   routesList={[Function Object]}
   title="undefined"
@@ -105,12 +110,11 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
     mat-dialog-actions=""
   >
     <teal-button
-      buttonclass="negative"
       size="medium"
       type="button"
     >
       <button
-        class="btn btn--negative medium"
+        class="btn btn--secondary medium"
         type="button"
       >
         Abbrechen
@@ -121,7 +125,7 @@ exports[`ConfirmDialogComponent should match snapshot without dialogData 1`] = `
       type="button"
     >
       <button
-        class="btn btn--secondary medium"
+        class="btn btn--negative medium"
         type="button"
       >
         Bestätigen

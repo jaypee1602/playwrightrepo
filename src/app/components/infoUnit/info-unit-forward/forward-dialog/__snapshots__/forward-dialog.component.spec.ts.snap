@@ -229,51 +229,17 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
     class="mat-dialog-actions"
     mat-dialog-actions=""
   >
-    <button
-      class="mat-focus-indicator mat-raised-button mat-button-base"
+    <teal-button
+      buttonclass="secondary"
       mat-dialog-close=""
-      mat-raised-button=""
+      size="medium"
       type="button"
-    >
-      <span
-        class="mat-button-wrapper"
-      >
-        <span
-          translate=""
-        >
-          actions.cancel
-        </span>
-      </span>
-      <span
-        class="mat-ripple mat-button-ripple"
-        matripple=""
-      />
-      <span
-        class="mat-button-focus-overlay"
-      />
-    </button>
-    <button
-      class="mat-focus-indicator save-btn mat-raised-button mat-button-base mat-primary"
-      color="primary"
-      mat-raised-button=""
-    >
-      <span
-        class="mat-button-wrapper"
-      >
-        <span
-          translate=""
-        >
-          infoUnit.forward
-        </span>
-      </span>
-      <span
-        class="mat-ripple mat-button-ripple"
-        matripple=""
-      />
-      <span
-        class="mat-button-focus-overlay"
-      />
-    </button>
+    />
+    <teal-button
+      buttonclass="primary"
+      size="medium"
+      type="button"
+    />
   </div>
 </do-forward-dialog>
 `;

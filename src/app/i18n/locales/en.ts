@@ -420,6 +420,7 @@ export const en = {
       deleteImportContainer: 'Do you really want to delete the import container?',
       deleteMatching: 'Do you really want to delete the matching?',
       deleteTransactionAssign: 'Do you really want to delete the transaction assign?',
+      logOut: 'Sicher, das Du Dich melden möchtest?',
     },
     exportJournalEntry: {
       readyForExport: 'Ready for Export',

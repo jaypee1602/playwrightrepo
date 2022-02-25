@@ -6,15 +6,19 @@
   </do-textarea-field>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>
-    <span translate>views.dialogues.cancelButtonLabel</span>
-  </button>
-  <button
-    mat-raised-button
-    class="save-btn"
-    color="primary"
-    (click)="onSave()"
-    [disabled]="!commentText.length">
-    <span translate>views.dialogues.confirmButtonLabel</span>
-  </button>
+  <teal-button
+    mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="secondary"
+    [text]="'views.dialogues.cancelButtonLabel' | translate">
+  </teal-button>
+  <teal-button
+    type="button"
+    size="medium"
+    buttonClass="primary"
+    [text]="'views.dialogues.confirmButtonLabel' | translate"
+    [disabled]="!commentText.length"
+    (buttonClickHandler)="onSave()">
+  </teal-button>
 </div>

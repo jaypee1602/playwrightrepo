@@ -51,26 +51,6 @@ button:focus {
   min-height: calc(100% - 30px);
 }
 
-.dialog-centered {
-  text-align: center;
-
-  .mat-dialog-actions {
-    justify-content: center;
-    padding: 15px 0;
-  }
-}
-
-.dialog-no-padding {
-  .mat-dialog-container {
-    padding: 0;
-  }
-}
-
-.dialog-visible {
-  .mat-dialog-container {
-    overflow: visible;
-  }
-}
 
 .column {
   display: flex;
@@ -120,12 +100,6 @@ button:focus {
 .buttons-icon {
   flex: 1;
   z-index: 1;
-}
-
-.mat-dialog-actions {
-  button {
-    margin: 0 7px;
-  }
 }
 
 .error-msg {
@@ -888,16 +862,16 @@ button.button-ml {
   tr.mat-header-row:last-child,
   tr.mat-row:last-child {
     th.mat-header-cell,
-    td.mat-cell,{
+    td.mat-cell {
       border-bottom: none;
     }
   }
 
   tr.mat-row:last-child {
-    td.mat-cell:first-child,{
+    td.mat-cell:first-child {
       border-radius: 0 0 0 9px;
     }
-    td.mat-cell:last-child,{
+    td.mat-cell:last-child {
       border-radius: 0 0 9px 0;
     }
   }

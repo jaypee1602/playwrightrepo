@@ -5,6 +5,7 @@ import { MonthSelectModule } from '@app/components/month-select/month-select.mod
 import { SharedModule } from '@app/shared/shared.module';
 import { AccountService } from '@app/core/services';
 import { TaxAccountsSelectModule } from '@app/components/tax-accounts-select/tax-accounts-select.module';
+import { TealUIModule } from '@teal-ui';
 import { EditJournalEntryDialogComponent } from './edit-journal-entry-dialog.component';
 
 @NgModule({
@@ -15,6 +16,7 @@ import { EditJournalEntryDialogComponent } from './edit-journal-entry-dialog.com
     MonthSelectModule,
     TaxAccountsSelectModule,
     SharedModule,
+    TealUIModule,
   ],
   exports: [EditJournalEntryDialogComponent],
   providers: [AccountService],

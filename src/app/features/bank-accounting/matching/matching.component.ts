@@ -166,7 +166,7 @@ export class MatchingComponent implements OnInit {
 
   onDeleteMatching(id: number): void {
     this.confirmDialogService
-      .open('views.dialogues.deleteMatching')
+      .open('views.dialogues.deleteMatching', undefined, undefined, 'dialog-danger')
       .pipe(untilDestroyed(this))
       .subscribe((result) => {
         if (result) {
@@ -177,7 +177,7 @@ export class MatchingComponent implements OnInit {
 
   onDeleteTransactionAssign(id: number): void {
     this.confirmDialogService
-      .open('views.dialogues.deleteTransactionAssign')
+      .open('views.dialogues.deleteTransactionAssign', undefined, undefined, 'dialog-danger')
       .pipe(untilDestroyed(this))
       .subscribe((result) => {
         if (result) {

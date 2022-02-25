@@ -4,7 +4,6 @@ import { TextareaFieldModule } from '@app/components/forms/textarea-field/textar
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { By } from '@angular/platform-browser';
 import { TranslateModule } from '@ngx-translate/core';
 import { ForwardDialogComponent } from './forward-dialog.component';
 
@@ -36,18 +35,6 @@ describe('ForwardDialogComponent', () => {
 
   it('should match snapshot', () => {
     expect(spectator.fixture).toMatchSnapshot();
-  });
-
-  it('should call onSelectUsers', () => {
-    const { component } = spectator;
-    const { fixture } = spectator;
-
-    jest.spyOn(spectator.component.saveClick, 'emit');
-
-    const btnElement = fixture.debugElement.query(By.css('.save-btn'));
-    btnElement.triggerEventHandler('click', null);
-
-    expect(component.saveClick.emit).toHaveBeenCalledTimes(1);
   });
 
   it('should change note value', () => {

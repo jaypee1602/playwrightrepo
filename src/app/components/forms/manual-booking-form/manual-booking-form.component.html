@@ -44,7 +44,7 @@
                       matInput
                       doMaskDate
                       [matDatepicker]="serviceDateStartPicker"
-                      (dateChange)="minDate = $event.value"
+                      (dateChange)="onServiceDateStartChange($event.value);"
                       [max]="bookingFormGroup.controls.serviceDateEnd.value"
                       placeholder="tt.mm.yyyy"
                       formControlName="serviceDateStart">

@@ -17,6 +17,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { getIsLoadingBankData } from '@app/features/settings/payments/payments.selectors';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
+import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
 import { getPaymentInstances, getPaymentInstancesIsLoading } from '../bank-accounting.selectors';
 import * as actions from '../bank-accounting.actions';
 import * as BankActions from '../../settings/payments/payments.actions';
@@ -153,7 +154,7 @@ export class PayInfoUnitComponent implements OnInit {
   }
 
   checkForCallbackAfterAuth(): void {
-    const callbackUuid = this.storeService.getPersisted('callbackUuid');
+    const callbackUuid = this.storeService.getPersisted(STORED_CALLBACK_UUID_KEY);
     if (callbackUuid) {
       this.getBankData(callbackUuid);
     }

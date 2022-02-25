@@ -7,6 +7,7 @@ import { TaxAccountsSelectModule } from '@app/components/tax-accounts-select/tax
 import { NumberInputModule } from '@app/components/number-input/number-input.module';
 import { JournalEntriesGridModule } from '@app/features/accounting/journal-entries-grid/journalEntries-grid.component.module';
 import { InfoUnitGridModule } from '@app/components/infoUnit/info-unit-grid/info-unit-grid.module';
+import { TealUIModule } from '@teal-ui';
 import { TransactionsGridComponent } from './transactions-grid/transactions-grid.component';
 import { TransactionsComponent } from './transactions.component';
 import { TransactionsContainer } from './transactions.container';
@@ -32,6 +33,7 @@ import { ViewMatchingDialogComponent } from './view-matching-dialog/view-matchin
     NumberInputModule,
     JournalEntriesGridModule,
     InfoUnitGridModule,
+    TealUIModule,
   ],
   exports: [TransactionsComponent, TransactionsGridComponent],
 })

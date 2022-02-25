@@ -75,7 +75,7 @@ export class UsersComponent {
         .subscribe((result) => this.deleteUser(result, id));
     } else {
       this.confirmDialogService
-        .open('views.dialogues.deleteUser')
+        .open('views.dialogues.deleteUser', undefined, undefined, 'dialog-danger')
         .subscribe((result) => this.deleteUser(result, id));
     }
   }

@@ -70,7 +70,9 @@ export class TokenInterceptor implements HttpInterceptor {
             console.error(err);
 
             if (err.status === 401) {
-              return this.authService.logout();
+              if (!this.authService.getRefreshToken()) {
+                return this.authService.logout();
+              }
             }
             return next.handle(request);
           }

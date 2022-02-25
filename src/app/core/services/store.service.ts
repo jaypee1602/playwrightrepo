@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
+import { STORED_TOKEN_KEY } from '@app/constants/store.constants';
 
 @Injectable({
   providedIn: 'root',
 })
 export class StoreService {
-  private tokenKey = 'access_token';
+  private tokenKey = STORED_TOKEN_KEY;
 
   // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
   persist(key: string, data): void {
