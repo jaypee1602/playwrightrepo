@@ -16,12 +16,7 @@
 
 .remove-btn {
   font-size: 16px;
-  margin: 0px -5px -8px 10px;
-}
-
-.add-btn {
-  margin: 0 0 20px -2px;
-  display: flex;
+  margin: 0px -5px 0 10px;
 }
 
 .add-label {
@@ -31,4 +26,12 @@
 .col-text-field {
   padding-top: 1rem;
   padding-bottom: 1.25rem;
+
+  .fake-label {
+    margin-right: 7px;
+  }
+}
+
+.btn-add-iban {
+  margin-top: 4px;
 }

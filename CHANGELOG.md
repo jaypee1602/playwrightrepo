@@ -16,7 +16,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
+## [2.5.0] - 2022-02-25
+
 ### Added
+- introduce redesigned workflow
 - introduce redesigned modals
 - refObject to transaction grid
 - confirmation dialog before logging out

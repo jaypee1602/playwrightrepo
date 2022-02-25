@@ -1,7 +1,15 @@
-.stepper {
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.steps-list {
   counter-reset: li-count;
   display: flex;
   padding: 0;
+  position: relative;
+  z-index: 1;
 
   li {
     list-style-type: none;
@@ -11,6 +19,7 @@
     font-size: 14px;
     color: #96A6A6;
     cursor: pointer;
+    user-select: none;
 
     &::before {
       counter-increment: li-count;
@@ -23,7 +32,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      margin: 0 auto 10px;
+      margin: 0 auto 7px;
       color: #96a6a6;
       background-color: white;
     }
@@ -51,6 +60,10 @@
       color: #04403d;
     }
 
+    &:not(.completed) {
+      pointer-events: none;
+    }
+
     &.completed:before {
       content: url('../../../assets/images/icons/done_icon.svg');
       color: white;
@@ -73,6 +86,5 @@
     &.completed ~ .selected::after {
       background-color: #18ed77;
     }
-
   }
 }

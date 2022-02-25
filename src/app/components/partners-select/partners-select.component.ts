@@ -5,7 +5,7 @@ import { Partner } from '@app/core/models';
 import { FilterSelectNames } from '@app/constants';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatSelect } from '@angular/material/select';
-import Debounce from 'debounce-decorator';
+import { MatFormFieldAppearance } from '@angular/material/form-field';
 
 @UntilDestroy()
 @Component({
@@ -21,7 +21,9 @@ export class PartnersSelectComponent {
 
   _partners: Partner[] = [];
 
-  filterSelectNames = FilterSelectNames;
+  readonly filterSelectNames = FilterSelectNames;
+
+  @Input() appearance: MatFormFieldAppearance;
 
   @Input() set partners(partners: Partner[]) {
     this._partners = partners;
@@ -33,13 +35,13 @@ export class PartnersSelectComponent {
   @Input() set selectedId(selectedId: number) {
     this._selectedId = null;
 
-    setTimeout(() => {
-      if (selectedId) {
-        this._selectedId = selectedId;
-        this.select?.updateErrorState();
-        this.onSelectPartner(this._selectedId);
-      }
-    });
+    // setTimeout(() => {
+    if (selectedId) {
+      this._selectedId = selectedId;
+      this.select?.updateErrorState();
+      this.onSelectPartner(this._selectedId);
+    }
+    // });
   }
 
   @Input() set openChanges(openChanges: Subject<string>) {
@@ -90,12 +92,10 @@ export class PartnersSelectComponent {
     this.errorMatcher = this.getErrorMatcher();
   }
 
-  @Debounce(5)
+  // @Debounce(5)
   onSelectPartner(partnerId: number): void {
-    if (partnerId) {
-      const selectedPartner = this.getSelectedPartner(partnerId);
-      this.selectPartner.emit(selectedPartner);
-    }
+    const selectedPartner = this.getSelectedPartner(partnerId);
+    this.selectPartner.emit(selectedPartner);
   }
 
   getSelectedPartner(partnerId: number | number[]): Partner[] | Partner {

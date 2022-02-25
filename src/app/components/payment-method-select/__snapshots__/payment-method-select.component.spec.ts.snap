@@ -82,7 +82,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
                 <mat-label
                   translate=""
                 >
-                  views.payment.paymentAccounts
+                  views.payment.selectPaymentAccounts
                 </mat-label>
               </label>
             </span>

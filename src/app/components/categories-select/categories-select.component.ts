@@ -30,7 +30,7 @@ export class CategoriesSelectComponent {
       const selectedCategory = this.getSelectedCategory(categoryId) as Category;
       this.getSubCategories(selectedCategory);
     } else {
-      this.setSubCategoryState('disable');
+      // this.setSubCategoryState('disable');
     }
   }
 
@@ -93,10 +93,10 @@ export class CategoriesSelectComponent {
   getSubCategories(selectedCategory: Category): void {
     if (selectedCategory && selectedCategory.subCategories && selectedCategory.subCategories.length) {
       this.subCategories = selectedCategory.subCategories;
-      this.setSubCategoryState('enable');
+      // this.setSubCategoryState('enable');
     } else {
       this.subCategories = [];
-      this.setSubCategoryState('disable');
+      // this.setSubCategoryState('disable');
       if (this._formGroup) {
         this.onSelectSubCat(null);
         this._formGroup.controls.subCategory.patchValue(null);
