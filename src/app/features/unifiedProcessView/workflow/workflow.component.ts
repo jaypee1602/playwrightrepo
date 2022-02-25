@@ -1,0 +1,526 @@
+import {
+  AfterViewInit,
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+  ViewChild,
+} from '@angular/core';
+import {
+  Account,
+  Categories,
+  Category,
+  CostCenter,
+  InformationUnit,
+  InfoUnitStatus,
+  JournalEntry,
+  JournalEntryAccounting,
+  JournalEntrySourceType,
+  Partner,
+  PartnerType,
+  PaymentAccountObj,
+  RefObject,
+  ScheduledPayment,
+  WorkflowStep,
+} from '@app/core/models';
+import { UntilDestroy } from '@ngneat/until-destroy';
+import {
+  FormService,
+  InfoUnitPermissionsService,
+  InfoUnitService,
+  PartnerService,
+  UtilsService,
+  WorkflowService,
+} from '@app/core/services';
+import { PreAscertainedFormComponent } from '@app/features/unifiedProcessView/pre-ascertained-form/pre-ascertained-form.component';
+import { MatStepper } from '@angular/material/stepper';
+import Debounce from 'debounce-decorator';
+import { getInfoUnitIsUpdating } from '@app/core/entities';
+import { Store } from '@ngrx/store';
+import { State } from '@app/core/store';
+import { Observable, of } from 'rxjs';
+import { InfoUnitsActions } from '@app/core/entities/infoUnits';
+import { PartnerFieldsContainer } from '@app/components/forms/partner-fields/partner-fields.container';
+import { PartnersSelectContainer } from '@app/components/partners-select/partners-select.container';
+import { DetailsRegistrationDatesComponent } from '@app/components/forms/details-registration-dates/details-registration-dates.component';
+import { FormArray, FormGroup } from '@angular/forms';
+
+@UntilDestroy()
+@Component({
+  selector: 'do-workflow',
+  templateUrl: './workflow.component.html',
+  styleUrls: ['./workflow.component.scss'],
+})
+export class WorkflowComponent implements AfterViewInit {
+  private _infoUnit: InformationUnit;
+
+  scheduledPaymentsForUpdate: ScheduledPayment[] = null;
+
+  selectedRefObjectId: number;
+
+  selectedCategoryName: string;
+
+  readonly infoUnitStatus = InfoUnitStatus;
+
+  readonly partnerType = PartnerType;
+
+  readonly categories = Categories;
+
+  readonly workflowStep = WorkflowStep;
+
+  readonly UPV_SOURCE_TYPE = JournalEntrySourceType.UPV;
+
+  isPartnerNameExist = false;
+
+  paymentAccountObj: PaymentAccountObj;
+
+  isImportantDocument: boolean;
+
+  isUpdating$: Observable<boolean> = of(false);
+
+  selectedPartner: Partner = null;
+
+  selectedPartnerId: number = null;
+
+  isDebtor: boolean;
+
+  isContract = false;
+
+  accountingData: JournalEntryAccounting;
+
+  accountFormName: 'gegenKonto' | 'konto' = 'konto';
+
+  isApplicableForReverseCharge = false;
+
+  isReverseChargeTaxGroupType: boolean;
+
+  formGroup200: FormGroup;
+
+  isJournalEntries = false;
+
+  isInScheduledPaymentMode = false;
+
+  scheduledPaymentsApproveIds: number[] = [];
+
+  hasAscertainmentRights = false;
+
+  hasValidateRights = false;
+
+  hasApprovePaymentsRights = false;
+
+  isInfoUnitValidated: boolean;
+
+  isInfoUnitApproved: boolean;
+
+  @Input() set informationUnits(infoUnits: InformationUnit[]) {
+    if (infoUnits.length > 1) {
+      this.handleMultipleSelection();
+    } else {
+      [this._infoUnit] = infoUnits;
+      // this.workflowService.setInitInfoUnit(this._infoUnit);
+      this.setStepAccordingStatus(this._infoUnit?.status);
+      this.manageFields(this._infoUnit);
+      if (this.formGroup200) {
+        this.formGroup200.patchValue(this._infoUnit);
+      }
+      this.setStatusCheckboxes(this._infoUnit?.status);
+      this.storeLastFormData();
+    }
+  }
+
+  get infoUnit(): InformationUnit {
+    return this._infoUnit;
+  }
+
+  @Input() set journalEntries(journalEntries: JournalEntry[]) {
+    this.isJournalEntries = !!journalEntries?.length;
+    if (this.isJournalEntries) {
+      this.formService.setAccountingData(journalEntries, this.formGroup200, this.UPV_SOURCE_TYPE);
+    } else {
+      // cleared form if we moved from selected infoUnit with journal entries
+      this.createForm200();
+    }
+  }
+
+  @Input() accounts: Account[];
+
+  @Input() costCenters1: CostCenter[] = [];
+
+  @Input() costCenters2: CostCenter[] = [];
+
+  @Output() isChanged = new EventEmitter<boolean>();
+
+  @Output() selectRefObject = new EventEmitter<number>();
+
+  @ViewChild('stepper') stepper: MatStepper;
+
+  @ViewChild('preAscertainedForm') preAscertainedForm: PreAscertainedFormComponent;
+
+  @ViewChild('partnerSelect') partnerSelect: PartnersSelectContainer;
+
+  @ViewChild('partnerFieldsContainer') partnerFieldsContainer: PartnerFieldsContainer;
+
+  @ViewChild('detailsRegistrationDates') detailsRegistrationDates: DetailsRegistrationDatesComponent;
+
+  @Output() infoUnitWasShared = new EventEmitter<void>();
+
+  constructor(
+    private workflowService: WorkflowService,
+    private infoUnitService: InfoUnitService,
+    private store: Store<State>,
+    private changeRef: ChangeDetectorRef,
+    private partnerService: PartnerService,
+    private utils: UtilsService,
+    private formService: FormService,
+    private infoUnitPermissionsService: InfoUnitPermissionsService,
+  ) {
+    this.isUpdating$ = store.select(getInfoUnitIsUpdating);
+  }
+
+  ngAfterViewInit() {
+    this.changeRef.detectChanges();
+    this.setStepAccordingStatus(this._infoUnit?.status);
+  }
+
+  manageFields(infoUnit: InformationUnit) {
+    const { refObjectId, category, paymentAccountId, paymentAccountType, partnerId } = infoUnit || {};
+    this.selectedRefObjectId = refObjectId;
+    this.selectedCategoryName = category;
+    this.paymentAccountObj = {
+      type: paymentAccountType,
+      id: paymentAccountId,
+    };
+
+    this.selectedPartner = { ...this.partnerService.getPartnerByID(partnerId) };
+    this.selectedPartnerId = partnerId;
+    this.handleCategoryType(this.selectedCategoryName);
+    this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+  }
+
+  handleCategoryType(categoryName: string): void {
+    this.isDebtor = this.infoUnitService.isDebtor(this.selectedCategoryName);
+    this.isContract = this.infoUnitService.isCategoryContract(categoryName);
+    this.isImportantDocument = this.infoUnitService.isCategoryImportantDocument(categoryName);
+    this.accountFormName = this.infoUnitService.isCategoryDirectionReversed(categoryName)
+      ? 'gegenKonto'
+      : 'konto';
+    this.isApplicableForReverseCharge =
+      this.infoUnitService.isCategoryApplicableForReverseCharge(categoryName);
+  }
+
+  onChangeRefObject(refObject: RefObject): void {
+    this.selectedRefObjectId = refObject.id;
+    this.selectRefObject.emit(this.selectedRefObjectId);
+    this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+  }
+
+  onChangeCategory(category: Category): void {
+    if (
+      this.infoUnitService.isCategoryTypeChanged(this.selectedCategoryName, category ? category.name : null)
+    ) {
+      this.selectedPartnerId = null;
+    }
+    this.selectedCategoryName = category?.name;
+    this.handleCategoryType(this.selectedCategoryName);
+    this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
+  }
+
+  proceedPreAscertainedStep(stepStatus?: InfoUnitStatus): void {
+    const preAscertainedFormData = this.preAscertainedForm.value;
+    const dataIfImportantDocumentCategory = this.getDataIfImportantDocumentCategory();
+    const status = Math.max(this.infoUnit.status, stepStatus);
+    this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
+    this.infoUnitService
+      .save(
+        {
+          ...this.infoUnit,
+          ...preAscertainedFormData,
+          ...dataIfImportantDocumentCategory,
+          status,
+          partnerId: this.selectedPartnerId,
+        },
+        true,
+      )
+      .subscribe(() => {
+        this.changeRef.detectChanges();
+        this.stepper.selected.completed = true;
+        this.stepper.next();
+      });
+  }
+
+  async proceedPartnerStep(stepStatus?: InfoUnitStatus): Promise<void> {
+    const { partner, isFormChanged } = this.getPartnerData();
+    let newPartner;
+    if (partner?.company && !partner?.id) {
+      const type = this.isDebtor ? PartnerType.debtor : PartnerType.creditor;
+      newPartner = await this.partnerService.createPartnerOnInfoUnitSaving(partner, type);
+    }
+    if (partner?.id && isFormChanged) {
+      newPartner = await this.partnerService.updatePartnerOnInfoUnitSaving(partner);
+    }
+    if (newPartner?.error) {
+      return;
+    }
+    const partnerId = newPartner ? newPartner.id : partner?.id;
+    const status = Math.max(this.infoUnit.status, stepStatus);
+    this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
+    this.infoUnitService.save({ ...this.infoUnit, partnerId, status }, true).subscribe(() => {
+      this.changeRef.detectChanges();
+      this.stepper.selected.completed = true;
+      this.stepper.next();
+    });
+  }
+
+  proceedAscertainedStep(stepStatus?: InfoUnitStatus) {
+    const accountingDataAndScheduledPayments = this.getAccountingDataAndScheduledPayments();
+    const journalEntries = this.getJournalEntries();
+    this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
+    const partner = this.selectedPartner;
+    const status = this.getStatusFromCheckboxes(stepStatus);
+    return this.infoUnitService
+      .handleJournalEntries(
+        { ...this.infoUnit, ...accountingDataAndScheduledPayments },
+        journalEntries,
+        partner,
+        status,
+        true,
+      )
+      .then(() => {
+        this.changeRef.detectChanges();
+        this.stepper.selected.completed = true;
+        this.stepper.next();
+      });
+  }
+
+  proceedApprovingStep(stepStatus?: InfoUnitStatus) {
+    const { scheduledPayments } = this.infoUnit;
+    const mappedScheduledPayments = scheduledPayments.map((item) => {
+      const isApproved = this.scheduledPaymentsApproveIds.includes(item.id);
+      return { ...item, approved: isApproved };
+    });
+    const status = Math.max(this.infoUnit.status, stepStatus);
+    this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
+    this.infoUnitService
+      .save({ ...this.infoUnit, scheduledPayments: mappedScheduledPayments, status }, true)
+      .subscribe(() => {
+        this.infoUnitWasShared.emit();
+      });
+  }
+
+  hideInfoUnit(): void {
+    this.infoUnitWasShared.emit();
+    this.infoUnitService.save({
+      id: this.infoUnit?.id,
+      hiddenOnUpv: true,
+    });
+  }
+
+  getDataIfImportantDocumentCategory(): Partial<InformationUnit> {
+    let data = {};
+    if (this.isImportantDocument) {
+      data = {
+        relevantForTaxes: null,
+        paid: null,
+        paymentAccountId: null,
+        paymentAccountType: null,
+        subCategory: null,
+      };
+    }
+    return data;
+  }
+
+  @Debounce(5)
+  private storeLastFormData() {
+    this.preAscertainedForm?.resetChangeDetection();
+    this.detailsRegistrationDates?.resetChangeDetection();
+  }
+
+  setPartner(partner: Partner): void {
+    if (partner) {
+      this.selectedPartner = { ...partner };
+      this.selectedPartnerId = this.selectedPartner.id;
+    } else {
+      this.selectedPartner = null;
+      this.selectedPartnerId = null;
+    }
+    this.changeRef.detectChanges();
+  }
+
+  private getPartnerData(): { partner: Partial<Partner>; isFormChanged: boolean } {
+    return {
+      partner: this.partnerFieldsContainer.value,
+      isFormChanged: this.partnerFieldsContainer.isChanged,
+    };
+  }
+
+  isPartnerNameExistChange(isExist: boolean): void {
+    this.isPartnerNameExist = isExist;
+  }
+
+  onChangeAccountingDate(value: { accounting: JournalEntryAccounting }): void {
+    if (!value) return;
+
+    const { accounting } = value;
+    if (accounting) {
+      this.accountingData = { ...accounting };
+      if (accounting.preliminaryVatReturnDate) {
+        this.accountingData.preliminaryVatReturnDate = {
+          ...accounting.preliminaryVatReturnDate,
+        };
+      }
+    }
+  }
+
+  private getAccountingDataAndScheduledPayments(): Partial<InformationUnit> {
+    if (this.isImportantDocument) {
+      return null;
+    }
+
+    const scheduledPayments = this.scheduledPaymentsForUpdate || this.infoUnit.scheduledPayments;
+    const { invoiceNumber, notes, contract, accounting: acc } = this.detailsRegistrationDates?.value || {};
+    const { currency, documentDate, dueDate, preliminaryVatReturnDate, serviceDateStart, serviceDateEnd } =
+      acc;
+    const accounting = {
+      currency,
+      preliminaryVatReturnDate: this.formService.getPreliminaryVatReturnDate(preliminaryVatReturnDate),
+      documentDate: this.formatDate(documentDate),
+      dueDate: this.formatDate(dueDate),
+      serviceDateStart: this.formatDate(serviceDateStart),
+      serviceDateEnd: this.formatDate(serviceDateEnd),
+    };
+    if (contract) {
+      contract.latestTerminationDate = this.formatDate(contract.latestTerminationDate);
+      contract.resubmissionDate = this.formatDate(contract.resubmissionDate);
+    }
+
+    return {
+      notes,
+      contract,
+      accounting,
+      invoiceNumber,
+      scheduledPayments,
+    };
+  }
+
+  formatDate(date: string): string {
+    return this.utils.ensureDateIsInString(date);
+  }
+
+  onDeleteJournalEntry(entryId: number): void {
+    this.infoUnitService.deleteJournalEntries([entryId]);
+  }
+
+  get formPositions(): FormArray {
+    return this.formGroup200.get('positions') as FormArray;
+  }
+
+  private createForm200() {
+    this.formGroup200 = this.formService.getBlankDetailsForm(this.UPV_SOURCE_TYPE);
+  }
+
+  getJournalEntries(): { value: JournalEntry[]; isFormChanged: boolean } {
+    const accountingData = {
+      ...this.detailsRegistrationDates?.value,
+      accounting: this.detailsRegistrationDates?.value.accounting,
+    };
+    if (!this.formGroup200.invalid) {
+      return this.getJournalEntriesFormData({
+        ...this.formGroup200.value,
+        ...accountingData,
+      });
+    }
+    // creating blank journalEntry to store nothing if a partner not selected
+    return this.getJournalEntriesFormData({
+      ...this.formService.getBlankDetailsForm(this.UPV_SOURCE_TYPE).value,
+      ...accountingData,
+    });
+  }
+
+  private getJournalEntriesFormData(formGroup) {
+    const partner = this.partnerFieldsContainer?.value || this.selectedPartner;
+    return {
+      value: this.formService.getAccountingData(
+        formGroup,
+        this.UPV_SOURCE_TYPE,
+        this.infoUnit.refObjectId,
+        partner,
+        this.accountFormName !== 'konto',
+        this.selectedCategoryName,
+      ),
+      isFormChanged: this.formGroup200.touched,
+    };
+  }
+
+  handlePaymentScheduleUpdate(scheduledPayments: ScheduledPayment[]): void {
+    this.scheduledPaymentsForUpdate = scheduledPayments;
+    this.proceedAscertainedStep();
+  }
+
+  selectPaymentsForApprove(scheduledPayments: ScheduledPayment[]) {
+    this.scheduledPaymentsApproveIds = scheduledPayments.map((item) => item.id);
+  }
+
+  handleUserRights(refObjectId: number, category: string): void {
+    this.infoUnitPermissionsService.setUserPermissions(refObjectId, category);
+    this.hasAscertainmentRights = this.infoUnitPermissionsService.hasAscertainmentRights();
+    this.hasValidateRights = this.infoUnitPermissionsService.hasValidateRights();
+    this.hasApprovePaymentsRights = this.infoUnitPermissionsService.hasApprovePaymentsRights();
+  }
+
+  setStatusCheckboxes(status: InfoUnitStatus) {
+    this.isInfoUnitValidated = status >= InfoUnitStatus.ASCERTAINMENT_VALIDATED;
+    this.isInfoUnitApproved = status >= InfoUnitStatus.SERVICE_VALIDATED;
+  }
+
+  getStatusFromCheckboxes(stepStatus: InfoUnitStatus): InfoUnitStatus {
+    if (this.infoUnit?.status > InfoUnitStatus.SERVICE_VALIDATED) {
+      return this.infoUnit?.status;
+    }
+    if (!this.isInfoUnitValidated && !this.isInfoUnitApproved) {
+      return stepStatus;
+    }
+    if (this.isInfoUnitValidated && !this.isInfoUnitApproved) {
+      return InfoUnitStatus.ASCERTAINMENT_VALIDATED;
+    }
+    return InfoUnitStatus.SERVICE_VALIDATED;
+  }
+
+  setStepAccordingStatus(status: InfoUnitStatus) {
+    if (!this.stepper) {
+      return;
+    }
+    this.stepper.reset();
+    const steps = [...this.stepper.steps];
+    if (status >= InfoUnitStatus.PRE_ASCERTAINED && status < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
+      this.stepper.selectedIndex = 1;
+      steps[0].completed = true;
+      steps[1].completed = true;
+    } else if (
+      status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER &&
+      status < InfoUnitStatus.SERVICE_VALIDATED
+    ) {
+      this.stepper.selectedIndex = 2;
+      steps[0].completed = true;
+      steps[1].completed = true;
+      steps[2].completed = true;
+    } else if (status >= InfoUnitStatus.SERVICE_VALIDATED) {
+      this.stepper.selectedIndex = 3;
+      steps[0].completed = true;
+      steps[1].completed = true;
+      steps[2].completed = true;
+      steps[3].completed = true;
+    } else {
+      this.stepper.selectedIndex = 0;
+      steps[0].completed = true;
+    }
+  }
+
+  validatePayments() {}
+
+  handleMultipleSelection(): void {}
+
+  onChangeForm(data: Partial<InformationUnit>): void {}
+
+  onChangePartnerFields(): void {}
+}

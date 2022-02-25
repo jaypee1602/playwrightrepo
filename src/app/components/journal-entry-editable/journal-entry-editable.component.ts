@@ -70,9 +70,9 @@ export class JournalEntryEditableComponent implements OnInit {
 
   @Input() journalEntrySourceType: JournalEntrySourceType = JournalEntrySourceType.UPV;
 
-  @Input() defaultCost1: CostCenter = null;
+  @Input() defaultCost1Id: number = null;
 
-  @Input() defaultCost2: CostCenter = null;
+  @Input() defaultCost2Id: number = null;
 
   @Input() costCenters1: CostCenter[];
 

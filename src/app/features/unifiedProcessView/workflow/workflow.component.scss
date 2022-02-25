@@ -1,0 +1,51 @@
+:host {
+  box-shadow: 0 1px 2px #aeb9d5;
+  border-radius: 8px;
+  background-color: white;
+  margin: -72px -12px 8px 0;
+  padding: 80px 24px 24px;
+  font-size: 14px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.step-head {
+  margin: 14px 0 5px;
+}
+
+.step-body {
+  flex: 1;
+  overflow: hidden auto;
+  padding: 0 20px 20px;
+  margin: 0 -20px;
+}
+
+.step-footer {
+  margin-top: 15px;
+  text-align: right;
+}
+
+.payments-grid {
+  margin-bottom: 16px;
+}
+
+.new-payment-btn {
+  margin-bottom: 10px;
+}
+
+.scrollable-area {
+  overflow: hidden auto;
+  flex: 1;
+
+  .step-body {
+    overflow: auto;
+  }
+}
+
+.status-checkboxes {
+  padding-top: 10px;
+
+  ::ng-deep .mat-checkbox-layout {
+    margin-bottom: 15px;
+  }
+}

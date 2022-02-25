@@ -10,8 +10,9 @@ import { CdkStepper } from '@angular/cdk/stepper';
 export class StepperComponent extends CdkStepper {
   selectStep(stepIndex: number): void {
     const steps = [...this.steps];
-    const prevOrNextStep = steps[stepIndex - 1] || steps[stepIndex + 1];
-    // eslint-disable-next-line @typescript-eslint/no-unused-expressions
-    prevOrNextStep?.completed && (this.selectedIndex = stepIndex);
+    const step = steps[stepIndex];
+    if (step?.completed) {
+      this.selectedIndex = stepIndex;
+    }
   }
 }

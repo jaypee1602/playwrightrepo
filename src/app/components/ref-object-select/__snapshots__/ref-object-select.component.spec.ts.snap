@@ -85,7 +85,7 @@ exports[`RefObjectSelectComponent should see select options 1`] = `
                 class="mat-form-field-label"
               >
                 <mat-label>
-                  basicEntities.referenceObject
+                  views.refObject.select
                 </mat-label>
               </label>
             </span>

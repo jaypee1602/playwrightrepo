@@ -60,7 +60,7 @@
   <!-- Preview Column -->
   <ng-container matColumnDef="previewColumn" *ngIf="_isPreview">
     <th mat-header-cell id="previewColumn" *matHeaderCellDef>
-      <span translate>views.infoUnitGrid.preview</span>
+      <span translate>actions.preview</span>
     </th>
     <td mat-cell *matCellDef="let infoUnit">
       <button mat-icon-button (click)="onInfoUnitSelect(infoUnit); onSetPreviewMode(infoUnit);">

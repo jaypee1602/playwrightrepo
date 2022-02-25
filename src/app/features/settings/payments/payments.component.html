@@ -30,13 +30,13 @@
         <div *ngFor="let group of groupedBookingAccounts">
           <h5 class="table-heading">{{group?.bankName}}</h5>
           <ng-container *ngIf="!(isLoading$ | async) && payments.length">
-            <do-payment-grid
+            <do-payments-grid
               class="table-component"
               [payments]="group?.payments"
               [isEditable]="true"
               [isType]="true"
               (paymentChange)="onPaymentChange($event)">
-            </do-payment-grid>
+            </do-payments-grid>
             <div class="table-btns">
               <teal-button
                 *ngIf="isUserAdmin$ | async"

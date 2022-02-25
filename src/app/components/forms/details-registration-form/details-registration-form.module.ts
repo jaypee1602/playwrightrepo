@@ -4,6 +4,7 @@ import { NumberInputModule } from '@app/components/number-input/number-input.mod
 import { MonthSelectModule } from '@app/components/month-select/month-select.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { TaxAccountsSelectModule } from '@app/components/tax-accounts-select/tax-accounts-select.module';
+import { TealUIModule } from '@teal-ui';
 import { DetailsRegistrationFormComponent } from './details-registration-form.component';
 
 @NgModule({
@@ -14,6 +15,7 @@ import { DetailsRegistrationFormComponent } from './details-registration-form.co
     NumberInputModule,
     MonthSelectModule,
     TaxAccountsSelectModule,
+    TealUIModule,
   ],
   exports: [DetailsRegistrationFormComponent],
 })

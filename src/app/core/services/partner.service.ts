@@ -9,7 +9,7 @@ import { catchError, map } from 'rxjs/operators';
 import { ApiService } from '@app/core/services/api.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { TypedAction } from '@ngrx/store/src/models';
-import { Categories, InformationUnit, Partner, PartnerType } from '../models';
+import { Partner, PartnerType } from '../models';
 
 @Injectable({
   providedIn: 'root',
@@ -77,12 +77,11 @@ export class PartnerService {
   }
 
   createPartnerOnInfoUnitSaving(
-    partner: Partner,
-    infoUnit: InformationUnit,
+    partner: Partial<Partner>,
+    type: PartnerType.creditor | PartnerType.debtor,
   ): Promise<
     Partner | ({ error: HttpErrorResponse } & TypedAction<'[Partners API] Create/Update Partner Failed'>)
   > {
-    const type = this.isDebtor(infoUnit.category) ? PartnerType.debtor : PartnerType.creditor;
     return this.apiService
       .createPartner({ ...partner, type })
       .pipe(
@@ -96,7 +95,7 @@ export class PartnerService {
   }
 
   updatePartnerOnInfoUnitSaving(
-    partner: Partner,
+    partner: Partial<Partner>,
   ): Promise<
     Partner | ({ error: HttpErrorResponse } & TypedAction<'[Partners API] Create/Update Partner Failed'>)
   > {
@@ -110,9 +109,5 @@ export class PartnerService {
         catchError((error) => of(PartnersActions.UpsertPartnerFail({ error }))),
       )
       .toPromise();
-  }
-
-  isDebtor(category: string): boolean {
-    return (category && category === Categories.OUTGOING_INVOICE) || category === Categories.DEBIT_CONTRACT;
   }
 }

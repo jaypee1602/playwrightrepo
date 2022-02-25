@@ -6,8 +6,8 @@
 
 .remove-btn {
   position: absolute;
-  top: 18px;
-  right: -22px;
+  top: -9px;
+  right: 0;
 
   tr & {
     right: 15px !important;
@@ -35,12 +35,32 @@
   }
 }
 
+.btn-add-position {
+  margin: 7px 0;
+}
+
 .toggle-block {
-  font-size: 12px;
-  align-self: center;
+  margin: 5px 0 16px;
   ::ng-deep {
     .mat-slide-toggle-bar {
       margin-right: 6px;
     }
   }
+}
+
+.bookings-summary {
+  color: #5C7372;
+  padding: 6px 0;
+
+  .hr {
+    margin: 5px 0;
+  }
+}
+
+.booking-summary-row {
+  margin-bottom: 4px;
+}
+
+.summary-value {
+  padding-right: 20px;
 }

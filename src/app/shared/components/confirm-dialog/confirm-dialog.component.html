@@ -10,14 +10,14 @@
     *ngIf="!isInfoMode"
     type="button"
     size="medium"
-    buttonClass="secondary"
+    [buttonClass]="cancelButtonClass"
     [text]="cancelButtonLabel"
     (buttonClickHandler)="dialogRef.close()">
   </teal-button>
   <teal-button
     type="button"
     size="medium"
-    [buttonClass]="isInfoMode ? 'primary' : 'negative'"
+    [buttonClass]="isInfoMode || isLogoutMode ? 'primary' : 'negative'"
     [text]="confirmButtonLabel"
     (buttonClickHandler)="dialogRef.close(true)">
   </teal-button>

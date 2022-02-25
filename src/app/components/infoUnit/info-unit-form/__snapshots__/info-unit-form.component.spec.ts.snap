@@ -49,7 +49,6 @@ exports[`InfoUnitFormComponent should match snapshot without params 1`] = `
   processingUsers={[Function Array]}
   refObjectService={[Function RefObjectService]}
   scheduledPaymentsForUpdate="null"
-  scheduledTotalAmount="null"
   selectRefObject={[Function EventEmitter_]}
   selectedPartner="null"
   selectedPartnerId="null"

@@ -1,0 +1,279 @@
+<do-stepper #stepper>
+
+  <cdk-step [label]="'infoUnit.preRegistration' | translate">
+    <div class="step-head">
+      <do-summary [infoUnit]="infoUnit"></do-summary>
+    </div>
+    <div class="step-body">
+      <mat-spinner *ngIf="isUpdating$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+      <ng-container *ngIf="!(isUpdating$ | async)">
+        <do-pre-ascertained-form
+          #preAscertainedForm
+          [infoUnit]="infoUnit"
+          [isImportantDocument]="isImportantDocument"
+          [costCenters1]="costCenters1"
+          [costCenters2]="costCenters2"
+          [paymentAccountObj]="paymentAccountObj"
+          (selectRefObject)="onChangeRefObject($event)"
+          (changes)="onChangeForm($event)"
+          (categoryChange)="onChangeCategory($event)">
+        </do-pre-ascertained-form>
+      </ng-container>
+    </div>
+    <div class="step-footer">
+      <teal-button
+        type="button"
+        size="medium"
+        buttonClass="secondary"
+        [disabled]="true"
+        [text]="'actions.back' | translate"
+        (buttonClickHandler)="stepper.previous()">
+      </teal-button>
+      <teal-button
+        type="button"
+        size="medium"
+        buttonClass="secondary"
+        [disabled]="preAscertainedForm && !preAscertainedForm?.isValid || (isUpdating$ | async)"
+        [text]="'actions.continue' | translate"
+        (buttonClickHandler)="proceedPreAscertainedStep(infoUnitStatus.PRE_ASCERTAINED)">
+      </teal-button>
+    </div>
+  </cdk-step>
+
+  <cdk-step [label]="(isImportantDocument ? 'basicEntities.partner2' : 'basicEntities.partner') | translate">
+    <ng-container *ngIf="workflowStep.PRE_ASCERTAINED_HAS_PARTNER === stepper.selectedIndex">
+      <div class="step-head">
+        <do-summary
+          [isImportantDocument]="isImportantDocument"
+          [infoUnit]="infoUnit"
+          [step]="workflowStep.PRE_ASCERTAINED_HAS_PARTNER">
+        </do-summary>
+      </div>
+      <div class="step-body">
+        <mat-spinner *ngIf="isUpdating$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+        <ng-container *ngIf="!(isUpdating$ | async)">
+          <do-partners-select-container
+            #partnerSelect
+            class="partner-select"
+            appearance="outline"
+            [requiresValidation]="true"
+            [isEmptyValue]="true"
+            [partnerType]="isDebtor ? partnerType.debtor : partnerType.creditor"
+            [selectedId]="selectedPartnerId"
+            (selectPartner)="setPartner($event)">
+          </do-partners-select-container>
+
+          <hr class="hr">
+
+          <h3 *ngIf="selectedPartnerId" class="h3-title">{{selectedPartner?.company}}</h3>
+          <h3 *ngIf="!selectedPartnerId" class="h3-title" translate>views.partner.newPartner</h3>
+
+          <do-partner-fields-container
+            #partnerFieldsContainer
+            [partner]="selectedPartner"
+            (change)="onChangePartnerFields()"
+            (isNameExistChange)="isPartnerNameExistChange($event)">
+          </do-partner-fields-container>
+        </ng-container>
+      </div>
+      <div class="step-footer">
+        <teal-button
+          type="button"
+          size="medium"
+          buttonClass="secondary"
+          [text]="'actions.back' | translate"
+          (buttonClickHandler)="stepper.previous()">
+        </teal-button>
+        <teal-button
+          type="button"
+          size="medium"
+          buttonClass="secondary"
+          [disabled]="partnerFieldsContainer && !partnerFieldsContainer?.isValid || (isUpdating$ | async) || isPartnerNameExist"
+          [text]="'actions.continue' | translate"
+          (buttonClickHandler)="proceedPartnerStep(infoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER)">
+        </teal-button>
+      </div>
+    </ng-container>
+  </cdk-step>
+
+  <cdk-step *ngIf="hasAscertainmentRights" [label]="(isImportantDocument ? 'actions.store' : 'infoUnit.detailsRecording') | translate">
+    <ng-container *ngIf="workflowStep.ASCERTAINED === stepper.selectedIndex">
+      <div class="step-head">
+        <do-summary
+          [isImportantDocument]="isImportantDocument"
+          [infoUnit]="infoUnit"
+          [step]="workflowStep.ASCERTAINED">
+        </do-summary>
+      </div>
+      <div class="step-body">
+        <ng-container *ngIf="!isImportantDocument">
+          <mat-spinner *ngIf="isUpdating$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+          <ng-container *ngIf="!(isUpdating$ | async)">
+            <do-details-registration-dates
+              #detailsRegistrationDates
+              class="grid-sm"
+              [isContract]="isContract"
+              [infoUnit]="infoUnit"
+              (changes)="onChangeAccountingDate($event)">
+            </do-details-registration-dates>
+
+            <hr class="hr">
+
+            <h3 class="h3-title" translate>basicEntities.bookings</h3>
+
+            <do-details-registration-form
+              class="grid-sm"
+              [sourceType]="UPV_SOURCE_TYPE"
+              [accountFormName]="accountFormName"
+              [formGroup]="formGroup200"
+              [costCenters1]="costCenters1"
+              [costCenters2]="costCenters2"
+              [defaultCost1Id]="infoUnit?.costCenter1Id"
+              [defaultCost2Id]="infoUnit?.costCenter2Id"
+              (deleteJournalEntry)="onDeleteJournalEntry($event)"
+              [accounts]="accounts"
+              [selectedRefObjectId]="selectedRefObjectId"
+              [isApplicableForReverseCharge]="isApplicableForReverseCharge"
+              [disabled]="!detailsRegistrationDates?.isValid"
+              [accountingData]="accountingData"
+              [selectedCategoryName]="selectedCategoryName"
+              (isReverseChargeTaxGroupTypeSelected)="isReverseChargeTaxGroupType = $event">
+            </do-details-registration-form>
+
+            <teal-button
+              class="new-payment-btn"
+              type="button"
+              size="medium"
+              buttonClass="primary"
+              [disabled]="!detailsRegistrationDates?.isValid"
+              [text]="'views.scheduledPayments.addSchedule' | translate"
+              (buttonClickHandler)="isInScheduledPaymentMode = true">
+            </teal-button>
+
+            <do-payment-scheduler-form
+              (scheduledModeToggled)="isInScheduledPaymentMode = $event"
+              (paymentScheduled)="handlePaymentScheduleUpdate($event)"
+              (isScheduledPaymentChanged)="isChanged.emit($event)"
+              [accountFormName]="accountFormName"
+              [costCenters1]="costCenters1"
+              [costCenters2]="costCenters2"
+              [defaultCost1Id]="infoUnit?.costCenter1Id"
+              [defaultCost2Id]="infoUnit?.costCenter2Id"
+              [selectedRefObjectId]="selectedRefObjectId"
+              [isApplicableForReverseCharge]="isApplicableForReverseCharge"
+              [partner]="selectedPartner"
+              [isInScheduledPaymentMode]="isInScheduledPaymentMode"
+              [disabled]="!detailsRegistrationDates?.isValid"
+              [accounts]="accounts"
+              [accountingData]="accountingData"
+              [preliminaryVatReturnDate]="accountingData?.preliminaryVatReturnDate"
+              [documentDate]="accountingData?.documentDate"
+              [selectedCategoryName]="selectedCategoryName"
+              [scheduledArray]="infoUnit?.scheduledPayments">
+            </do-payment-scheduler-form>
+
+<!--            <div *ngIf="hasValidateRights" class="status-checkboxes">-->
+<!--              <div>-->
+<!--                <mat-checkbox-->
+<!--                  color="primary"-->
+<!--                  [(ngModel)]="isInfoUnitValidated"-->
+<!--                  [disabled]="infoUnit?.status < 200">-->
+<!--                  <span translate>infoUnit.ascertainmentValidated</span>-->
+<!--                </mat-checkbox>-->
+<!--              </div>-->
+<!--              <div>-->
+<!--                <mat-checkbox-->
+<!--                  color="primary"-->
+<!--                  [(ngModel)]="isInfoUnitApproved"-->
+<!--                  [disabled]="infoUnit?.status < 200">-->
+<!--                  <span translate>infoUnit.serviceValidated</span>-->
+<!--                </mat-checkbox>-->
+<!--              </div>-->
+<!--            </div>-->
+          </ng-container>
+        </ng-container>
+      </div>
+      <div class="step-footer">
+        <teal-button
+          type="button"
+          size="medium"
+          buttonClass="secondary"
+          [text]="'actions.back' | translate"
+          (buttonClickHandler)="stepper.previous()">
+        </teal-button>
+
+        <teal-button
+          *ngIf="isImportantDocument"
+          type="button"
+          size="medium"
+          buttonClass="primary"
+          [disabled]="infoUnit?.category !== categories.IMPORTANT_DOCUMENT || (isUpdating$ | async)"
+          [text]="'actions.store2' | translate"
+          (buttonClickHandler)="hideInfoUnit()">
+        </teal-button>
+
+        <teal-button
+          *ngIf="!isImportantDocument"
+          type="button"
+          size="medium"
+          buttonClass="secondary"
+          [disabled]="detailsRegistrationDates && !detailsRegistrationDates?.isValid
+            || !formGroup200.valid || (isUpdating$ | async)"
+          [text]="'actions.continue' | translate"
+          (buttonClickHandler)="proceedAscertainedStep(infoUnitStatus.SERVICE_VALIDATED)">
+        </teal-button>
+      </div>
+    </ng-container>
+  </cdk-step>
+
+  <cdk-step *ngIf="!isImportantDocument && hasApprovePaymentsRights" [label]="'basicEntities.release' | translate">
+    <mat-spinner *ngIf="isUpdating$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
+    <ng-container *ngIf="workflowStep.PAYMENT_APPROVED === stepper.selectedIndex && !(isUpdating$ | async)">
+      <div class="scrollable-area">
+        <div class="step-head">
+          <do-summary
+            [isImportantDocument]="isImportantDocument"
+            [infoUnit]="infoUnit"
+            [step]="workflowStep.PAYMENT_APPROVED">
+          </do-summary>
+        </div>
+        <div class="step-body">
+          <do-payments-for-approve-grid
+            class="payments-grid"
+            *ngIf="infoUnit?.scheduledPayments?.length"
+            [payments]="infoUnit?.scheduledPayments"
+            (selectPaymentsForApprove)="selectPaymentsForApprove($event)">
+          </do-payments-for-approve-grid>
+          <!--        <div class="text-right">-->
+          <!--          <teal-button-->
+          <!--            type="button"-->
+          <!--            size="medium"-->
+          <!--            buttonClass="secondary"-->
+          <!--            iconBefore="check"-->
+          <!--            [text]="'actions.validate' | translate"-->
+          <!--            (buttonClickHandler)="validatePayments()">-->
+          <!--          </teal-button>-->
+          <!--        </div>-->
+        </div>
+      </div>
+      <div class="step-footer">
+        <teal-button
+          type="button"
+          size="medium"
+          buttonClass="secondary"
+          [text]="'actions.back' | translate"
+          (buttonClickHandler)="stepper.previous()">
+        </teal-button>
+        <teal-button
+          type="button"
+          size="medium"
+          buttonClass="primary"
+          [disabled]="isUpdating$ | async"
+          [text]="(infoUnit?.paid ? 'views.scheduledPayments.approveForMatching' : 'views.scheduledPayments.approveForPayment') | translate"
+          (buttonClickHandler)="proceedApprovingStep(infoUnitStatus.PAYMENT_APPROVED)">
+        </teal-button>
+      </div>
+    </ng-container>
+  </cdk-step>
+
+</do-stepper>

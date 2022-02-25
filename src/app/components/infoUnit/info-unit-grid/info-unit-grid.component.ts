@@ -184,13 +184,13 @@ export class InfoUnitGridComponent {
 
   onInfoUnitClickHandler(event: KeyboardEvent, infoUnit: InformationUnit): void {
     if (event.shiftKey && this.selectedInformationUnit && !this.selectedRowIndexes.includes(infoUnit.id)) {
-      this.isShiftPressed = true;
-      if (!this.isSelectedInfoUnitSend) {
-        this.onMultipleInfoUnitsSelect(this.selectedInformationUnit);
-        this.isSelectedInfoUnitSend = true;
-      }
-      this.onMultipleInfoUnitsSelect(infoUnit);
-      this.selectedRowIndexes.push(infoUnit.id);
+      // this.isShiftPressed = true;
+      // if (!this.isSelectedInfoUnitSend) {
+      //   this.onMultipleInfoUnitsSelect(this.selectedInformationUnit);
+      //   this.isSelectedInfoUnitSend = true;
+      // }
+      // this.onMultipleInfoUnitsSelect(infoUnit);
+      // this.selectedRowIndexes.push(infoUnit.id);
     } else {
       this.isSelectedInfoUnitSend = false;
       this.selectInfoUnit.emit(infoUnit);
