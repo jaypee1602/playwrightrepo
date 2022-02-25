@@ -16,6 +16,15 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## Unreleased
 
+### Added
+- introduce redesigned modals
+- refObject to transaction grid
+- confirmation dialog before logging out
+
+### Changed
+- prefill UStVa based on service date
+- don't log out a user on 401 error
+
 ## [2.4.1] - 2022-02-16
 
 ### Added
