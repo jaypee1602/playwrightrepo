@@ -36,6 +36,7 @@ export class PreAscertainedFormComponent
   refObjectIdFromAccount: number;
 
   @Input() set infoUnit(infoUnit: InformationUnit) {
+    this.manageFieldsStates(infoUnit?.status);
     // calling the base class entry point method
     this.setInitialValue(infoUnit);
   }
@@ -144,6 +145,18 @@ export class PreAscertainedFormComponent
   clearPaymentValues(): void {
     this.setValue('paymentAccountId', null);
     this.setValue('paymentAccountType', null);
+  }
+
+  manageFieldsStates(status) {
+    if (status >= InfoUnitStatus.ASCERTAINED) {
+      this.formGroup.controls.refObjectId.disable();
+      this.formGroup.controls.category.disable();
+      this.formGroup.controls.subCategory.disable();
+    } else {
+      this.formGroup.controls.refObjectId.enable();
+      this.formGroup.controls.category.enable();
+      this.formGroup.controls.subCategory.enable();
+    }
   }
 
   ngOnDestroy(): void {
