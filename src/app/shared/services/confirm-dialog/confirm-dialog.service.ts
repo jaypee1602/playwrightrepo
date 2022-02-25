@@ -20,14 +20,14 @@ export class ConfirmDialogService {
     confirmButtonLabel = this.confirmButtonLabel,
     cancelButtonLabel = this.cancelButtonLabel,
     customClass?: string,
-    isInfoMode?: boolean,
+    isLogoutMode?: boolean,
     customCancelButtonClass?: string,
   ): Observable<boolean> {
     const dialogRef = this.dialog.open(ConfirmDialogComponent, {
       maxWidth: '450px',
       panelClass: ['dialog-centered', customClass],
       data: {
-        isInfoMode,
+        isLogoutMode,
         text: this.translateService.instant(title),
         confirmButtonLabel: this.translateService.instant(confirmButtonLabel),
         cancelButtonLabel: this.translateService.instant(cancelButtonLabel),

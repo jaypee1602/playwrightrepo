@@ -7,6 +7,7 @@
 </h1>
 <div mat-dialog-actions>
   <teal-button
+    *ngIf="!isInfoMode"
     type="button"
     size="medium"
     [buttonClass]="cancelButtonClass"
@@ -16,7 +17,7 @@
   <teal-button
     type="button"
     size="medium"
-    [buttonClass]="isInfoMode ? 'primary' : 'negative'"
+    [buttonClass]="isInfoMode || isLogoutMode ? 'primary' : 'negative'"
     [text]="confirmButtonLabel"
     (buttonClickHandler)="dialogRef.close(true)">
   </teal-button>
