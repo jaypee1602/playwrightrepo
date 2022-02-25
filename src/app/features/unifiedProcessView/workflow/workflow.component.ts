@@ -301,12 +301,10 @@ export class WorkflowComponent implements AfterViewInit {
     });
     const status = Math.max(this.infoUnit.status, stepStatus);
     this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
-    this.infoUnitWasShared.emit();
     this.infoUnitService
       .save({ ...this.infoUnit, scheduledPayments: mappedScheduledPayments, status }, true)
       .subscribe(() => {
-        this.stepper.selected.completed = true;
-        this.stepper.next();
+        this.infoUnitWasShared.emit();
       });
   }
 

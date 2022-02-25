@@ -270,7 +270,7 @@
           buttonClass="primary"
           [disabled]="isUpdating$ | async"
           [text]="(infoUnit?.paid ? 'views.scheduledPayments.approveForMatching' : 'views.scheduledPayments.approveForPayment') | translate"
-          (buttonClickHandler)="proceedApprovingStep(infoUnitStatus.SERVICE_VALIDATED)">
+          (buttonClickHandler)="proceedApprovingStep(infoUnitStatus.PAYMENT_APPROVED)">
         </teal-button>
       </div>
     </ng-container>
