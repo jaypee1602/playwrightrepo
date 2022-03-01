@@ -205,34 +205,32 @@
 
 
   .mat-dialog-title {
-    margin: 0;
     color: #022624;
     line-height: 18px;
-    padding-bottom: 20px;
     text-align: start;
     font-size: 14px;
-    font-weight: bold;
-    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    font-family: 'EuclidSquareMediumWebS', sans-serif;
   }
 
   .mat-dialog-content {
+    font-size: 14px;
     line-height: 18px;
-    font-weight: 400;
+    font-family: 'EuclidSquareRegularWebS', sans-serif;
     margin: 0;
-    padding: 0;
-    padding-top: 16px;
+    padding: 16px 0 0;
     border-top: 1px solid #D2D9D9;
+    overflow-x: hidden;
 
-    h6,h5,h4,h3,h2,h3,h1 {
+    h6, h5, h4, h3, h2, h3, h1 {
       font-size: 12px;
-      font-weight: bold;
+      font-family: 'EuclidSquareMediumWebS', sans-serif;
     }
   }
-
 
   .mat-dialog-actions {
     padding: 24px 0;
     justify-content: flex-end;
+    min-height: 0;
 
     teal-button {
       padding-right: 0;
@@ -251,8 +249,7 @@
     &::before {
       content: "!";
       display: inline-block;
-      font-family: sans-serif;
-      font-weight: bold;
+      font-family: 'EuclidSquareMediumWebS', sans-serif;
       text-align: center;
       font-size: 1em;
       line-height: 0.9em;
