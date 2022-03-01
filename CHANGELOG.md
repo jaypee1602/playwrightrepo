@@ -17,8 +17,8 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ## Unreleased
 
 ### Added
-- introduced redesigned workflow
-- introduced redesigned modals
+- redesigned workflow
+- redesigned modals
 - refObject to transaction grid
 - confirmation dialog before logging out
 - tooltip to JE when tax type is RC
