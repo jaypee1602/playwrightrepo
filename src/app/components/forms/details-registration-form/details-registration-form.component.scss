@@ -64,3 +64,70 @@
 .summary-value {
   padding-right: 20px;
 }
+
+.rc-summary-row {
+  color: #96A6A6;
+  position: relative;
+
+  .mat-icon {
+    color: #657373;
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+  }
+}
+
+.tax-tooltip-wrapper {
+  position: absolute;
+  right: 9px;
+  top: 3px;
+  line-height: 1;
+}
+
+.custom-tooltip {
+  position: absolute;
+  bottom: 100%;
+  right: -18px;
+  width: 237px;
+  border-radius: 16px;
+  background-color: #022624;
+  padding: 24px;
+  color: #D2D9D9;
+  font-size: 12px;
+  box-shadow: 4px 10px 30px rgb(0 0 0 / 25%);
+  margin-bottom: 14px;
+}
+
+.custom-tooltip::before {
+  content: '';
+  position: absolute;
+  right: 19px;
+  border-top: 8px solid #022624;
+  border-bottom: 6px solid transparent;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  top: 100%;
+}
+
+.custom-tooltip-title {
+  color: #F0F2F2;
+  font-size: 14px;
+  position: relative;
+  font-family: 'EuclidSquareMediumWebS', sans-serif;
+  padding-right: 20px;
+  line-height: 16px;
+  margin-bottom: 12px;
+
+  .mat-icon {
+    position: absolute;
+    top: 50%;
+    margin-top: -7px;
+    right: 2px;
+    font-size: 17px;
+    color: #fff;
+  }
+}
+
+.custom-tooltip-text {
+  line-height: 18px;
+}

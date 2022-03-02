@@ -22,7 +22,8 @@
 
 .step-footer {
   margin-top: 15px;
-  text-align: right;
+  display: flex;
+  justify-content: flex-end;
 }
 
 .payments-grid {

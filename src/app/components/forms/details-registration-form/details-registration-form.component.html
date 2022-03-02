@@ -187,7 +187,7 @@
 
   <hr class="hr" *ngIf="!noSummary">
 
-<div class="row bookings-summary"  *ngIf="!noSummary">
+  <div class="row bookings-summary"  *ngIf="!noSummary">
   <div class="col-sm-6 offset-6" [ngClass]="{disabled: isDisabled}">
     <ng-container *ngIf="!isRefObjectTypePerson">
       <div class="row booking-summary-row">
@@ -198,12 +198,26 @@
           <span class="summary-value">{{summ.netto | localizedCurrency: _accountingData?.currency}}</span>
         </div>
       </div>
-      <div class="row booking-summary-row" *ngIf="!isReverseChargeTaxGroupType">
+      <div class="row booking-summary-row" [ngClass]="{'rc-summary-row': isReverseChargeTaxGroupType}">
         <div translate class="col-sm-6">
           journalEntry.vat2
         </div>
         <div class="col-sm-6 text-right">
           <span class="summary-value">{{summ.ust || 0 | localizedCurrency: _accountingData?.currency}}</span>
+        </div>
+        <div
+          class="tax-tooltip-wrapper"
+          *ngIf="isReverseChargeTaxGroupType"
+          (mouseover)="isTaxTooltip = true"
+          (mouseleave)="isTaxTooltip = false">
+          <mat-icon fontSet="far" fontIcon="fa-question-circle"></mat-icon>
+          <div class="custom-tooltip" *ngIf="isTaxTooltip">
+            <div class="custom-tooltip-title" translate>
+              journalEntry.rcTooltipTitle
+              <mat-icon (click)="isTaxTooltip = false">close</mat-icon>
+            </div>
+            <div class="custom-tooltip-text" translate>journalEntry.rcTooltipText</div>
+          </div>
         </div>
       </div>
       <hr class="hr">
@@ -219,4 +233,5 @@
     </div>
   </div>
 </div>
-  <hr class="hr">
+</div>
+<hr class="hr">
