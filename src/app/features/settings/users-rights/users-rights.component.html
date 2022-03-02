@@ -5,7 +5,9 @@
   <div class="row">
     <div class="col-lg-12">
       <h5 translate>views.permissions.rolesTitle</h5>
-      <do-users-roles [lastUserWithAdminRole]="lastUserWithAdminRole"></do-users-roles>
+      <do-users-roles
+        [lastUserWithAdminRole]="lastUserWithAdminRole"
+        (saveUserRoles)="saveUserRoles($event)"></do-users-roles>
     </div>
     <div class="col-lg-12">
       <h5 translate>views.permissions.permissionsTitle</h5>
