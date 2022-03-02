@@ -511,6 +511,8 @@ export const en = {
     saveChanges: 'Save changes',
   },
   journalEntry: {
+    year: 'Year',
+    month: 'Month',
     vatMonth: 'VAT month',
     vatYear: 'VAT year',
     advanced: 'Advancned view',
