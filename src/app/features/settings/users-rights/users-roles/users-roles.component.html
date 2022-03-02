@@ -8,7 +8,7 @@
   <div class="col-lg-2">
     <mat-slide-toggle
       [(ngModel)]="isAdmin"
-      [disabled]="!selectedUserId"
+      [disabled]="!selectedUserId || lastUserWithAdminRole?.userId === selectedUserId"
       color="primary">
       {{'views.permissions.userAdmin'| translate}}
     </mat-slide-toggle>
@@ -19,7 +19,7 @@
         size="medium"
         buttonClass="primary"
         [text]="'actions.save' | translate "
-        [disabled]="!selectedUserId"
+        [disabled]="!selectedUserId || lastUserWithAdminRole?.userId === selectedUserId"
         (buttonClickHandler)="onSaveUserRoles()">
     </teal-button>
   </div>

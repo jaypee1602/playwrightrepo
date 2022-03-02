@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { User, UserRole } from '@app/core/models';
+import { User, UserRights, UserRole } from '@app/core/models';
 import { Store } from '@ngrx/store';
 import { UsersActions, UsersState } from '@app/core/entities/users';
 import { getUserRightsById } from '@app/core/entities';
@@ -17,6 +17,8 @@ export class UsersRolesComponent {
   isAdmin: boolean;
 
   userRoles: UserRole[];
+
+  @Input() lastUserWithAdminRole: UserRights;
 
   constructor(private store: Store<UsersState>) {}
 

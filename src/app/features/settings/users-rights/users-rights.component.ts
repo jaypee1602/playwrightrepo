@@ -71,6 +71,8 @@ export class UsersRightsComponent implements OnInit {
 
   originalUsersRights: UserRights[] = [];
 
+  lastUserWithAdminRole: UserRights;
+
   selectedPermissionsType: PermissionType = 'general';
 
   usersRightsType: typeof UsersRightsType = UsersRightsType;
@@ -237,6 +239,7 @@ export class UsersRightsComponent implements OnInit {
           this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
           this.populateFormattedUserRights(this.originalUsersRights);
           this.resetPermissionsIsChanged();
+          this.lastUserWithAdminRole = this.getLastUserWithAdminRole(this.originalUsersRights);
         }
       });
   }
@@ -518,5 +521,10 @@ export class UsersRightsComponent implements OnInit {
       paymentAccountRights,
     }));
     return isEqual(newPrev, currNew);
+  }
+
+  private getLastUserWithAdminRole(originalUsersRights: UserRights[]): UserRights {
+    const usersWithAdminRole = this.originalUsersRights.filter((user) => user?.roles?.includes('ADMIN'));
+    return usersWithAdminRole[usersWithAdminRole.length - 1];
   }
 }
