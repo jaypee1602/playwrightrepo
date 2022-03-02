@@ -512,6 +512,8 @@ export const de = {
     saveChanges: 'Änderungen speichern',
   },
   journalEntry: {
+    year: 'Jahr',
+    month: 'Monat',
     vatMonth: 'UstVA Monat',
     vatYear: 'UstVA Jahr',
     advanced: 'Erweiterte Ansicht',

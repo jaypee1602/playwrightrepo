@@ -22,9 +22,16 @@
 
   <div class="col-lg-12 col-xl-6 column">
     <div class="column-head">
-      <h4>{{ selectedInfoUnit?.fileData?.originalFileName }}</h4>
+      <h1 class="nav-title">
+        <button mat-icon-button color="primary" (click)="togglePreviewMode()" *ngIf="!showGrid">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <span [title]="selectedInfoUnit?.fileData?.originalFileName">
+          {{ selectedInfoUnit?.fileData?.originalFileName }}
+        </span>
+      </h1>
     </div>
-    <div class="column-body has-table">
+    <div class="column-body column-body-mb has-table">
       <do-infounit-grid
         class="table-component"
         (previewMode)="togglePreviewMode()"
