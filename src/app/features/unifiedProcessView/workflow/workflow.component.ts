@@ -118,7 +118,6 @@ export class WorkflowComponent implements AfterViewInit {
       this.handleMultipleSelection();
     } else {
       [this._infoUnit] = infoUnits;
-      // this.workflowService.setInitInfoUnit(this._infoUnit);
       this.setStepAccordingStatus(this._infoUnit?.status);
       this.manageFields(this._infoUnit);
       if (this.formGroup200) {
