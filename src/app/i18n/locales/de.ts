@@ -512,6 +512,8 @@ export const de = {
     saveChanges: 'Änderungen speichern',
   },
   journalEntry: {
+    year: 'Jahr',
+    month: 'Monat',
     vatMonth: 'UstVA Monat',
     vatYear: 'UstVA Jahr',
     advanced: 'Erweiterte Ansicht',
@@ -563,6 +565,10 @@ export const de = {
       exported: 'exportiert',
       imported: 'importiert',
     },
+    rcTooltipTitle: 'Reverse-Charge-Verfahren',
+    rcTooltipText:
+      'Das RC-Verfahren ist eine Sonderregelung bei der Umsatzsteuer. Nach diesem Spezialfall muss' +
+      ' der Leistungsempfänger (Kunde) und nicht der leistende Unternehmer die Umsatzsteuer entrichten.',
   },
   tasksNotifications: {
     assignRefObject: {
