@@ -26,6 +26,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 ### Changed
 - prefill UStVa based on service date
 - don't log out a user on 401 error
+- caret and dropdown styles to form selects
 
 ## [2.4.1] - 2022-02-16
 

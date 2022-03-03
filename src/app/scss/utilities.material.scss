@@ -90,6 +90,59 @@
   &.mat-form-field.mat-focused .mat-form-field-ripple {
     background-color: #065955;
   }
+
+  .mat-select-arrow {
+    border-color: transparent;
+    position: relative;
+
+    &:before {
+      font-family: 'Material Icons', serif;
+      content: '\e313';
+      font-size: 19px;
+      position: absolute;
+      top: -2px;
+      left: -7px;
+      line-height: 0;
+    }
+  }
+}
+
+.mat-select-panel-wrap {
+  .mat-select-panel {
+    border-radius: 8px;
+    padding: 8px;
+  }
+
+  .mat-select-panel:not([class*=mat-elevation-z]) {
+    box-shadow: 4px 10px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .mat-option:hover:not(.mat-option-disabled),
+  .mat-option:focus:not(.mat-option-disabled) {
+    background: #F0F2F2;
+  }
+
+  .mat-option {
+    border-radius: 4px;
+
+    &.mat-active {
+      color: #04403D;
+      background: #F0F2F2;
+      &:focus,
+      &:hover {
+        background: #F0F2F2;
+      }
+    }
+
+    &.mat-selected {
+      color: #022624;
+      background: #D2D9D9;
+    }
+  }
+
+  .mat-option-text {
+    color: #04403D;
+  }
 }
 // End mat-select
 
