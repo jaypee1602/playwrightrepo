@@ -274,10 +274,16 @@ export const en = {
       title: 'Transaction',
       assignDialog: {
         title: 'Bank transaction assign',
-        IGTaxAccountGroupWarning:
-          'Ein Innergemeinschaftlicher Erwerb liegt vor, wenn Ware von einem EU-Staat in einen anderen EU-Staat geliefert wird. Hier entfällt die Einfuhrumsatzsteuer an den Zoll und stattdessen ist eine Erwerbsbesteuerung durchzuführen.',
-        RCTaxAccountGroupWarning:
-          'Bei Reverse-Charge-Verfahren darf der Erbringer der Leistung dem Kunden nur das Nettoentgeld berechnen und der Empfänger muss die Umsatzsteuer an das Finanzamt entrichten. Bei Vorsteuerabzugsberechtigung kann die Umsatzsteuer gleich wieder als Vorsteuer abgezogen werden. Wir verrechnen dir das direkt im Tool.',
+        IGTaxAccountGroupWarning: `Ein Innergemeinschaftlicher Erwerb
+          liegt vor, wenn Ware von einem EU-Staat
+          in einen anderen EU-Staat geliefert wird. Hier
+          entfällt die Einfuhrumsatzsteuer an den Zoll und stattdessen ist
+          eine Erwerbsbesteuerung durchzuführen.`,
+        RCTaxAccountGroupWarning: `Bei Reverse-Charge-Verfahren darf der
+          Erbringer der Leistung dem Kunden nur
+          das Nettoentgeld berechnen und der Empfänger muss die
+          Umsatzsteuer an das Finanzamt entrichten. Bei Vorsteuerabzugsberechtigung kann
+          die Umsatzsteuer gleich wieder als Vorsteuer abgezogen werden. Wir verrechnen dir das direkt im Tool.`,
         subTitle: 'Bitte ordne der Transaktion ein passendes Buchhaltungskonto zu:',
         saveAction: 'Bankbuchhaltung für Transaktion erstellen',
       },
