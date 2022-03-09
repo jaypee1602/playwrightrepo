@@ -1,37 +1,58 @@
 <h1 mat-dialog-title>
-  <span translate>views.transactions.assignDialogTitle</span>
+  <span translate>views.transactions.assignDialog.title</span>
 </h1>
-<div mat-dialog-content class="text-left" [formGroup]="formGroup">
-  <div class="row">
-    <div class="col-sm-6">
-      <do-accounts-select
-        label="{{'journalEntry.account' | translate}}*"
-        formControlName="bookingAccountId"
-        [formGroup]="formGroup"
-        [isLoading]="isLoading$ | async"
-        [accounts]="accounts$ | async"
-        [groupAccountsByRefObjectType]="refObjectType">
-      </do-accounts-select>
-    </div>
-    <div class="col-sm-6">
-      <do-tax-accounts-select
-        formControlName="taxType"
-        [label]="('journalEntry.vat' | translate) + '%'"
-        [refObjectType]="refObjectType"
-        [taxGroupType]="taxAccountGroupType.ALL"
-        (taxAccountChange)="changeTaxRate($event)">
-      </do-tax-accounts-select>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-sm-6" *ngIf="!isIdOfReverseChargeTaxAccountGroup && formGroup.get('taxType').value">
-      <do-number-input
-        [decimal]="true"
-        label="{{'journalEntry.ust' | translate}}"
-        class="full-width-field no-wrap"
-        formControlName="taxValue">
-      </do-number-input>
-    </div>
+<div mat-dialog-content class="text-left">
+  <div class="transaction">
+    <h5 class="transaction-info_title" translate>views.transactions.title</h5>
+      <ul class="transaction-info">
+        <li>{{transaction?.valueDate | localizedDate}}</li>
+        <li>{{transaction?.counterpart?.name}}</li>
+        <li>{{transaction?.purpose}}</li>
+        <li> {{transaction?.accountId | refObjectNameByBankAccountId | async}}</li>
+        <li>{{{ id: transaction?.accountId, type: bankAccountType } | paymentAccountName | async}}</li>
+        <li>{{transaction?.amount | localizedCurrency: (transaction?.accountId | bankAccountCurrency | async)}}</li>
+      </ul>
+      <div class="transaction-form" [formGroup]="formGroup">
+        <h5 class="transaction-form_title" translate>views.transactions.assignDialog.subTitle</h5>
+        <div class="row">
+          <div class="col-sm-6">
+            <do-accounts-select
+              label="{{'journalEntry.account' | translate}}*"
+              formControlName="bookingAccountId"
+              [formGroup]="formGroup"
+              [isLoading]="isLoading$ | async"
+              [accounts]="accounts$ | async"
+              [groupAccountsByRefObjectType]="refObjectType">
+            </do-accounts-select>
+          </div>
+          <div class="col-sm-3">
+            <do-tax-accounts-select
+              formControlName="taxType"
+              [label]="('journalEntry.vat' | translate) + '%'"
+              [refObjectType]="refObjectType"
+              [taxGroupType]="taxAccountGroupType.ALL"
+              (taxAccountChange)="changeTaxRate($event)">
+            </do-tax-accounts-select>
+          </div>
+          <div class="col-sm-3">
+            <do-number-input
+              [decimal]="true"
+              [disabledControl]="isIdOfReverseChargeTaxAccountGroup &&
+              formGroup.get('taxType').value ||
+              formGroup.get('taxType').value === 0"
+              label="{{'journalEntry.ust' | translate}}"
+              class="full-width-field no-wrap"
+              formControlName="taxValue">
+            </do-number-input>
+          </div>
+        </div>
+        <div class="transaction-form_warning"
+          *ngIf="isIdOfReverseChargeTaxAccountGroup">
+          <mat-icon>info_outline</mat-icon>
+          <p *ngIf="!isIdOfIGTaxAccountGroup" translate>views.transactions.assignDialog.RCTaxAccountGroupWarning</p>
+          <p *ngIf="isIdOfIGTaxAccountGroup" translate>views.transactions.assignDialog.IGTaxAccountGroupWarning</p>
+        </div>
+      </div>
   </div>
 </div>
 <div mat-dialog-actions>
@@ -46,7 +67,7 @@
     type="button"
     size="medium"
     buttonClass="primary"
-    [text]="'actions.save' | translate "
+    [text]="'views.transactions.assignDialog.saveAction' | translate "
     [disabled]="!formGroup.valid"
     (buttonClickHandler)="onSave()">
  </teal-button>

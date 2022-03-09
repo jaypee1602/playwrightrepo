@@ -15,6 +15,7 @@ import {
 import { DATE_FORMATS } from '@app/constants';
 import { FormService, RefObjectService, AccountService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { BookingCalculationService } from '@app/core/services/booking-calculation.service';
 
 @UntilDestroy()
 @Component({
@@ -190,6 +191,7 @@ export class DetailsRegistrationFormComponent {
     private formService: FormService,
     private refObjectService: RefObjectService,
     private accountService: AccountService,
+    private bookingCalculationService: BookingCalculationService,
   ) {}
 
   get formPositions(): FormArray {
@@ -307,7 +309,7 @@ export class DetailsRegistrationFormComponent {
     const { value, account } = this.getTaxRate(index);
     let ust;
     if (account && account.id !== TaxAccountType.custom) {
-      ust = +(netto * value).toFixed(2);
+      ust = this.bookingCalculationService.calculateUst(netto, value);
       this.setValue('ust', ust, index);
     } else {
       ust = this.formPositions.at(index).get('ust').value;
@@ -326,7 +328,7 @@ export class DetailsRegistrationFormComponent {
     const { value, taxAccountId } = this.getTaxRate(index, id);
     const netto = this.formPositions.at(index).get('netto').value;
     if (netto) {
-      const ust = +(netto * (value || 0)).toFixed(2);
+      const ust = this.bookingCalculationService.calculateUst(netto, value);
       this.setValue('ust', ust, index);
       const betrag = +(netto + ust).toFixed(2);
       this.setValue('betrag', betrag, index);
@@ -408,7 +410,7 @@ export class DetailsRegistrationFormComponent {
     if (taxRate && !this.isReverseChargeValuesArray[index]) {
       const netto = this.formPositions.at(index).get('netto').value;
       if (netto) {
-        const ust = +(netto * taxRate).toFixed(2);
+        const ust = this.bookingCalculationService.calculateUst(netto, taxRate);
         const ustWithQuota = +(taxDeductionQuota * ust).toFixed(2);
         const ustDiff = +(ust - ustWithQuota).toFixed(2);
 
