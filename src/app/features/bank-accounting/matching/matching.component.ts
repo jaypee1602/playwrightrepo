@@ -134,7 +134,12 @@ export class MatchingComponent implements OnInit {
   ): void {
     this.store.dispatch(
       EntityActions.MatchingsActions.UpdateMatching({
-        ...{ ...matchingObj, informationUnitIds: [] },
+        ...{
+          ...matchingObj,
+          informationUnitIds: matchingObj.informationUnitIds.filter((id) =>
+            matchedInfoUnits.some((unit) => unit.id !== id),
+          ),
+        },
         differenceAction: MatchingDifferenceAction.PARTIAL_PAYMENT,
         matchingId: matchedInfoUnits[0].matching?.id,
       }),
