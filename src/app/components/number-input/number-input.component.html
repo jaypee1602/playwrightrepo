@@ -11,7 +11,7 @@
     [maxValue]="maxValue"
     [allowNegativeNumbers]="allowNegativeNumbers"
     [errorStateMatcher]="errorMatcher"
-    [disableControl]="disabledControl"
+    [disableControl]="disabledControl || disabled"
     [required]="required"
     (blur)="onTouched()"
   >

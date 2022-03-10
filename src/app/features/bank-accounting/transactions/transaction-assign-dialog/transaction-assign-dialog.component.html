@@ -12,7 +12,7 @@
         <li>{{{ id: transaction?.accountId, type: bankAccountType } | paymentAccountName | async}}</li>
         <li>{{transaction?.amount | localizedCurrency: (transaction?.accountId | bankAccountCurrency | async)}}</li>
       </ul>
-      <div class="transaction-form" [formGroup]="formGroup">
+      <div class="grid-sm transaction-form" [formGroup]="formGroup">
         <h5 class="transaction-form_title" translate>views.transactions.assignDialog.subTitle</h5>
         <div class="row">
           <div class="col-sm-6">
