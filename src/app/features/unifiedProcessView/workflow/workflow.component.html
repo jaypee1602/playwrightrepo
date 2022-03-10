@@ -88,7 +88,7 @@
           type="button"
           size="medium"
           buttonClass="secondary"
-          [disabled]="partnerFieldsContainer && !partnerFieldsContainer?.isValid || (isUpdating$ | async) || isPartnerNameExist"
+          [disabled]="!partnerFieldsContainer?.isValid || (isUpdating$ | async) || isPartnerNameExist"
           [text]="'actions.continue' | translate"
           (buttonClickHandler)="proceedPartnerStep(infoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER)">
         </teal-button>

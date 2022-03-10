@@ -10,12 +10,13 @@ import {
   UserPermissionsEnum,
   UserRefObjPermissionsEnum,
   UserRights,
+  UserRole,
 } from '@app/core/models';
 import { Store } from '@ngrx/store';
 import { UsersActions, UsersState } from '@app/core/entities/users';
 import { getRightsIsLoading, getUsersAll, getUsersRights } from '@app/core/entities';
 import { Observable } from 'rxjs';
-import { distinctUntilChanged } from 'rxjs/operators';
+import { distinctUntilChanged, tap } from 'rxjs/operators';
 import cloneDeep from 'lodash/cloneDeep';
 import isEqual from 'lodash/isEqual';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
@@ -70,6 +71,8 @@ export class UsersRightsComponent implements OnInit {
   };
 
   originalUsersRights: UserRights[] = [];
+
+  lastUserWithAdminRole: UserRights;
 
   selectedPermissionsType: PermissionType = 'general';
 
@@ -231,8 +234,16 @@ export class UsersRightsComponent implements OnInit {
 
     this.store
       .select(getUsersRights)
-      .pipe(untilDestroyed(this), distinctUntilChanged(this.compareChanges))
-      .subscribe((usersRights) => {
+      .pipe(
+        untilDestroyed(this),
+        tap((usersRights: UserRights[]) => {
+          if (usersRights && usersRights.length) {
+            this.lastUserWithAdminRole = this.getLastUserWithAdminRole(usersRights);
+          }
+        }),
+        distinctUntilChanged(this.compareChanges),
+      )
+      .subscribe((usersRights: UserRights[]) => {
         if (usersRights && usersRights.length) {
           this.originalUsersRights = usersRights.map((right) => cloneDeep(right));
           this.populateFormattedUserRights(this.originalUsersRights);
@@ -344,6 +355,10 @@ export class UsersRightsComponent implements OnInit {
       this.selectedPaymentAccountId = null;
       this.selectedPaymentAccountType = null;
     }
+  }
+
+  saveUserRoles(userRights: UserRights): void {
+    this.store.dispatch(UsersActions.UpdateUserRights({ userRights }));
   }
 
   private setPermissions(
@@ -518,5 +533,10 @@ export class UsersRightsComponent implements OnInit {
       paymentAccountRights,
     }));
     return isEqual(newPrev, currNew);
+  }
+
+  private getLastUserWithAdminRole(usersRights: UserRights[]): UserRights {
+    const usersWithAdminRole = usersRights.filter((user) => user?.roles?.includes(UserRole.ADMIN));
+    return usersWithAdminRole.length > 1 ? null : usersWithAdminRole[usersWithAdminRole.length - 1];
   }
 }
