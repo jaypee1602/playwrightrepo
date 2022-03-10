@@ -1,0 +1,49 @@
+.transaction {
+
+  &-form_title {
+    font-weight: normal;
+  }
+
+  &-info {
+    list-style: none;
+    margin: 0;
+    display: flex;
+    background: #F0F2F2;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    gap: 8px;
+    color: #022624;
+
+    &_title  {
+      color: #022624;
+    }
+
+    li {
+      &:nth-child(3) {
+        font-family: 'EuclidSquareMediumWebS', sans-serif;
+      }
+
+      &:nth-last-child(1) {
+        font-family: 'EuclidSquareMediumWebS', sans-serif;
+        margin-left: auto;
+      }
+    }
+  }
+
+  &-form {
+    margin-top: 32px;
+
+    &_warning {
+      color: #5C7372;
+      font-size: 12px;
+      line-height: 18px;
+      display: flex;
+      gap: 5.33px;
+
+      mat-icon {
+        font-size: 18px;
+      }
+    }
+  }
+}
