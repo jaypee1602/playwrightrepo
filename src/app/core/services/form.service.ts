@@ -16,6 +16,7 @@ import {
 import { StandardTaxAccountNumbersForOCR } from '@app/constants';
 import { AccountService } from './accounts.service';
 import { RefObjectService } from './ref-object.service';
+import { BookingCalculationService } from './booking-calculation.service';
 
 @Injectable({
   providedIn: 'root',
@@ -26,6 +27,7 @@ export class FormService {
     private utils: UtilsService,
     private accountService: AccountService,
     private refObjectService: RefObjectService,
+    private bookingCalculationService: BookingCalculationService,
   ) {}
 
   getPaymentPosition(sourceType: JournalEntrySourceType): FormGroup {
@@ -575,7 +577,7 @@ export class FormService {
     const taxRateValue = account?.value;
     const netto = bookingFormGroup.get('netto').value;
     if (netto) {
-      const ust = +(netto * (taxRateValue || 0)).toFixed(2);
+      const ust = this.bookingCalculationService.calculateUst(netto, taxRateValue);
       bookingFormGroup.get('ust').patchValue(ust);
     }
   }
@@ -586,7 +588,7 @@ export class FormService {
     const taxRateValue = account && account.value;
     let ust;
     if (account && account.id !== TaxAccountType.custom) {
-      ust = +(netto * taxRateValue).toFixed(2);
+      ust = this.bookingCalculationService.calculateUst(netto, taxRateValue);
     } else {
       ust = bookingFormGroup.get('ust').value;
     }
@@ -625,7 +627,7 @@ export class FormService {
     if (taxRate) {
       const netto = bookingFormGroup.get('netto').value;
       if (netto) {
-        const ust = +(netto * taxRate).toFixed(2);
+        const ust = this.bookingCalculationService.calculateUst(netto, taxRate);
         const ustWithQuota = +(taxDeductionQuota * ust).toFixed(2);
         const ustDiff = +(ust - ustWithQuota).toFixed(2);
 
