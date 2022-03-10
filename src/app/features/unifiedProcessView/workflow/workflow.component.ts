@@ -6,6 +6,7 @@ import {
   Input,
   Output,
   ViewChild,
+  AfterViewChecked,
 } from '@angular/core';
 import {
   Account,
@@ -52,7 +53,7 @@ import { FormArray, FormGroup } from '@angular/forms';
   templateUrl: './workflow.component.html',
   styleUrls: ['./workflow.component.scss'],
 })
-export class WorkflowComponent implements AfterViewInit {
+export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
   private _infoUnit: InformationUnit;
 
   scheduledPaymentsForUpdate: ScheduledPayment[] = null;
@@ -118,9 +119,8 @@ export class WorkflowComponent implements AfterViewInit {
       this.handleMultipleSelection();
     } else {
       [this._infoUnit] = infoUnits;
-      // this.workflowService.setInitInfoUnit(this._infoUnit);
-      this.setStepAccordingStatus(this._infoUnit?.status);
       this.manageFields(this._infoUnit);
+      this.setStepAccordingStatus(this._infoUnit?.status);
       if (this.formGroup200) {
         this.formGroup200.patchValue(this._infoUnit);
       }
@@ -179,8 +179,11 @@ export class WorkflowComponent implements AfterViewInit {
   }
 
   ngAfterViewInit() {
-    this.changeRef.detectChanges();
     this.setStepAccordingStatus(this._infoUnit?.status);
+  }
+
+  ngAfterViewChecked() {
+    this.changeRef.detectChanges();
   }
 
   manageFields(infoUnit: InformationUnit) {
@@ -486,11 +489,11 @@ export class WorkflowComponent implements AfterViewInit {
     return InfoUnitStatus.SERVICE_VALIDATED;
   }
 
-  setStepAccordingStatus(status: InfoUnitStatus) {
+  async setStepAccordingStatus(status: InfoUnitStatus) {
     if (!this.stepper) {
       return;
     }
-    this.stepper.reset();
+    await Promise.resolve().then(() => this.stepper.reset());
     const steps = [...this.stepper.steps];
     if (status >= InfoUnitStatus.PRE_ASCERTAINED && status < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
       this.stepper.selectedIndex = 1;

@@ -90,6 +90,59 @@
   &.mat-form-field.mat-focused .mat-form-field-ripple {
     background-color: #065955;
   }
+
+  .mat-select-arrow {
+    border-color: transparent;
+    position: relative;
+
+    &:before {
+      font-family: 'Material Icons', serif;
+      content: '\e313';
+      font-size: 19px;
+      position: absolute;
+      top: -2px;
+      left: -7px;
+      line-height: 0;
+    }
+  }
+}
+
+.mat-select-panel-wrap {
+  .mat-select-panel {
+    border-radius: 8px;
+    padding: 8px;
+  }
+
+  .mat-select-panel:not([class*=mat-elevation-z]) {
+    box-shadow: 4px 10px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .mat-option:hover:not(.mat-option-disabled),
+  .mat-option:focus:not(.mat-option-disabled) {
+    background: #F0F2F2;
+  }
+
+  .mat-option {
+    border-radius: 4px;
+
+    &.mat-active {
+      color: #04403D;
+      background: #F0F2F2;
+      &:focus,
+      &:hover {
+        background: #F0F2F2;
+      }
+    }
+
+    &.mat-selected {
+      color: #022624;
+      background: #D2D9D9;
+    }
+  }
+
+  .mat-option-text {
+    color: #04403D;
+  }
 }
 // End mat-select
 
@@ -205,34 +258,32 @@
 
 
   .mat-dialog-title {
-    margin: 0;
     color: #022624;
     line-height: 18px;
-    padding-bottom: 20px;
     text-align: start;
     font-size: 14px;
-    font-weight: bold;
-    font-family: 'EuclidSquareRegularWebS', sans-serif;
+    font-family: 'EuclidSquareMediumWebS', sans-serif;
   }
 
   .mat-dialog-content {
+    font-size: 14px;
     line-height: 18px;
-    font-weight: 400;
+    font-family: 'EuclidSquareRegularWebS', sans-serif;
     margin: 0;
-    padding: 0;
-    padding-top: 16px;
+    padding: 16px 0 0;
     border-top: 1px solid #D2D9D9;
+    overflow-x: hidden;
 
-    h6,h5,h4,h3,h2,h3,h1 {
+    h6, h5, h4, h3, h2, h3, h1 {
       font-size: 12px;
-      font-weight: bold;
+      font-family: 'EuclidSquareMediumWebS', sans-serif;
     }
   }
-
 
   .mat-dialog-actions {
     padding: 24px 0;
     justify-content: flex-end;
+    min-height: 0;
 
     teal-button {
       padding-right: 0;
@@ -251,8 +302,7 @@
     &::before {
       content: "!";
       display: inline-block;
-      font-family: sans-serif;
-      font-weight: bold;
+      font-family: 'EuclidSquareMediumWebS', sans-serif;
       text-align: center;
       font-size: 1em;
       line-height: 0.9em;

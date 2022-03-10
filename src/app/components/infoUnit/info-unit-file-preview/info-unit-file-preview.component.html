@@ -1,7 +1,8 @@
 <div class="preview-controls">
-  <button mat-icon-button color="primary" (click)="previewMode.emit()">
-    <mat-icon>arrow_back</mat-icon>
-  </button>
+  <h3 class="file-name-date">
+    <span [title]="informationUnit?.fileData?.originalFileName">{{informationUnit?.fileData?.originalFileName}}</span>
+    {{informationUnit?.created | localizedDate}}
+  </h3>
   <div class="nav-controls">
     <button mat-icon-button color="primary" (click)="previous.emit()">
       <mat-icon>chevron_left</mat-icon>

@@ -1,8 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { User, UserRole } from '@app/core/models';
+import { User, UserRights, UserRole } from '@app/core/models';
 import { Store } from '@ngrx/store';
-import { UsersActions, UsersState } from '@app/core/entities/users';
+import { UsersState } from '@app/core/entities/users';
 import { getUserRightsById } from '@app/core/entities';
 
 @UntilDestroy()
@@ -17,6 +17,10 @@ export class UsersRolesComponent {
   isAdmin: boolean;
 
   userRoles: UserRole[];
+
+  @Input() lastUserWithAdminRole: UserRights;
+
+  @Output() saveUserRoles = new EventEmitter<UserRights>();
 
   constructor(private store: Store<UsersState>) {}
 
@@ -39,6 +43,6 @@ export class UsersRolesComponent {
       userId: this.selectedUserId,
       roles: this.isAdmin ? [UserRole.ADMIN, ...this.userRoles] : [UserRole.READ],
     };
-    this.store.dispatch(UsersActions.UpdateUserRights({ userRights }));
+    this.saveUserRoles.emit(userRights);
   }
 }
