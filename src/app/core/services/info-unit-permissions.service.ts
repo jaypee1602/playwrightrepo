@@ -44,27 +44,27 @@ export class InfoUnitPermissionsService {
   }
 
   setUserPermissions(refObjectId: number, category: string): void {
-    if (refObjectId) {
-      this.store.select(getMyUserRights).subscribe((userRights: UserRights) => {
-        if (userRights) {
-          const refObjectRight = userRights.refObjectRights.find(
-            (rights) => rights.refObjectId === refObjectId,
+    this.store.select(getMyUserRights).subscribe((userRights: UserRights) => {
+      if (userRights) {
+        const refObjectRight = userRights.refObjectRights.find(
+          (rights) => rights.refObjectId === refObjectId,
+        );
+        if (refObjectRight && refObjectRight.permissions) {
+          this.permissions$.next(refObjectRight.permissions);
+          this.categoryPermissions$.next(
+            refObjectRight.permissions.filter((permission: UserRefObjPermissionsEnum) =>
+              CATEGORIES_RIGHTS.includes(permission),
+            ),
           );
-          if (refObjectRight && refObjectRight.permissions) {
-            this.permissions$.next(refObjectRight.permissions);
-            this.categoryPermissions$.next(
-              refObjectRight.permissions.filter((permission: UserRefObjPermissionsEnum) =>
-                CATEGORIES_RIGHTS.includes(permission),
-              ),
-            );
-          } else {
-            this.permissions$.next(null);
-            this.categoryPermissions$.next(null);
-          }
+        } else {
+          this.permissions$.next(null);
+          this.categoryPermissions$.next(null);
         }
-        this.setUserRole(userRights);
-      });
-    } else {
+      }
+      this.setUserRole(userRights);
+    });
+
+    if (!refObjectId) {
       this.permissions$.next(null);
       this.categoryPermissions$.next(null);
     }

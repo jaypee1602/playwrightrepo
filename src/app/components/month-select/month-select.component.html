@@ -2,7 +2,7 @@
   <div class="col-sm-6">
     <mat-form-field class="full-width-field" floatLabel="always" hideRequiredMarker appearance="outline">
       <mat-label>{{label || ('journalEntry.vatYear' | translate) + ' *' }}</mat-label>
-      <mat-select (selectionChange)="emitChanges()" formControlName="year" placeholder="{{isEmptyValue ? 'year' : null}}">
+      <mat-select (selectionChange)="emitChanges()" formControlName="year" placeholder="{{'journalEntry.year' | translate}}">
         <mat-option *ngIf="isEmptyValue" [value]="null"><span translate>labels.none</span></mat-option>
         <mat-option *ngFor="let year of yearsList" [value]="year.value">
           {{year.value}}
@@ -13,7 +13,7 @@
   <div class="col-sm-6">
     <mat-form-field class="full-width-field" floatLabel="always" hideRequiredMarker appearance="outline">
       <mat-label>{{monthLabel || 'journalEntry.vatMonth' | translate}}</mat-label>
-      <mat-select formControlName="month" (selectionChange)="emitChanges()" placeholder="{{isEmptyValue ? 'month' : null}}">
+      <mat-select formControlName="month" (selectionChange)="emitChanges()" placeholder="{{'journalEntry.month' | translate}}">
         <mat-option *ngIf="isEmptyValue" [value]="null"><span translate>labels.none</span></mat-option>
         <mat-option *ngFor="let month of monthsList" [value]="month.value">
           {{month.name}}

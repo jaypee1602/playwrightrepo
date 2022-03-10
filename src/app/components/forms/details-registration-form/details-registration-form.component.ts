@@ -71,6 +71,8 @@ export class DetailsRegistrationFormComponent {
 
   isIncomingInvoice: boolean;
 
+  isTaxTooltip = false;
+
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
       this._formGroup = formGroup;

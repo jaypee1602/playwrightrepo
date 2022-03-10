@@ -10,10 +10,16 @@ import { InfoUnitService } from '@app/core/services';
 export class InfoUnitFilePreviewComponent {
   previewFileUrl: string;
 
-  @Input()
-  set informationUnit(informationUnit: InformationUnit) {
+  _informationUnit: InformationUnit;
+
+  @Input() set informationUnit(informationUnit: InformationUnit) {
+    this._informationUnit = informationUnit;
     this.previewFileUrl =
       informationUnit.fileData && this.infoUnitService.getFileDataStreamUrl(informationUnit.fileData.id);
+  }
+
+  get informationUnit(): InformationUnit {
+    return this._informationUnit;
   }
 
   @Output() previewMode = new EventEmitter();
