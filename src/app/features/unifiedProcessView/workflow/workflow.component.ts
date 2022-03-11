@@ -126,6 +126,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       }
       this.setStatusCheckboxes(this._infoUnit?.status);
       this.storeLastFormData();
+      this.createForm200();
     }
   }
 

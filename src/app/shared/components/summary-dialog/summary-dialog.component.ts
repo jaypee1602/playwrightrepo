@@ -1,4 +1,4 @@
-import { Component, Inject } from '@angular/core';
+import { AfterViewInit, Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import {
   CostCenter,
@@ -9,7 +9,7 @@ import {
   Account,
 } from '@app/core/models';
 import { Observable } from 'rxjs';
-import { AccountService, FormService } from '@app/core/services';
+import { AccountService, FormService, InfoUnitService } from '@app/core/services';
 
 declare interface DialogData {
   infoUnit: InformationUnit;
@@ -26,7 +26,7 @@ declare interface DialogData {
   templateUrl: './summary-dialog.component.html',
   styleUrls: ['./summary-dialog.component.scss'],
 })
-export class SummaryDialogComponent {
+export class SummaryDialogComponent implements AfterViewInit {
   infoUnit: InformationUnit;
 
   costCenters1$: Observable<CostCenter[]>;
@@ -43,16 +43,31 @@ export class SummaryDialogComponent {
 
   isReverseChargeTaxGroupType: boolean;
 
+  previewFileUrl: string;
+
+  isImportantDocument: boolean;
+
+  isContract: boolean;
+
+  // flag to fix problem when expansion panels are all temporarily expanded, even though the "expanded"
+  // attribute is set to false.
+  disableAnimation = true;
+
+  mappedScheduledPayments: unknown = [];
+
   constructor(
     @Inject(MAT_DIALOG_DATA) public dialogData: DialogData,
     private formService: FormService,
     private accountService: AccountService,
+    private infoUnitService: InfoUnitService,
   ) {
     this.infoUnit = dialogData.infoUnit;
     this.costCenters1$ = dialogData.costCenters1$;
     this.costCenters2$ = dialogData.costCenters2$;
     this.partner = dialogData.partner;
     this.isRefObjectTypePerson = dialogData.isRefObjectTypePerson;
+    this.isImportantDocument = this.infoUnitService.isCategoryImportantDocument(this.infoUnit?.category);
+    this.isContract = this.infoUnitService.isCategoryContract(this.infoUnit?.category);
 
     if (dialogData && dialogData.journalEntries$) {
       dialogData.journalEntries$.subscribe((journalEntries) => {
@@ -66,5 +81,30 @@ export class SummaryDialogComponent {
     } else {
       this.journalEntries = [];
     }
+
+    this.previewFileUrl =
+      this.infoUnit?.fileData && this.infoUnitService.getFileDataStreamUrl(this.infoUnit.fileData.id);
+
+    if (this.infoUnit?.scheduledPayments.length) {
+      this.mappedScheduledPayments = this.infoUnit?.scheduledPayments.map((item) => {
+        return {
+          ...item,
+          $amount: item.journalEntries.reduce((acc, entry) => {
+            const current = entry.debitPositions.reduce((accum, { amount }) => accum + amount, 0);
+            return current + acc;
+          }, 0),
+          journalEntries: item.journalEntries.map((entry: JournalEntry) =>
+            this.formService.setJournalEntry(entry),
+          ),
+        };
+      });
+    }
+  }
+
+  ngAfterViewInit(): void {
+    // timeout required to avoid the dreaded 'ExpressionChangedAfterItHasBeenCheckedError'
+    setTimeout(() => {
+      this.disableAnimation = false;
+    });
   }
 }

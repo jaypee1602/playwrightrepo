@@ -1044,30 +1044,71 @@ button.button-ml {
 
 .summary-block {
   display: inline-flex;
-  align-items: center;
-  margin: 0 16px 9px 0;
+  margin: 0 16px 10px 0;
 
-  .summary-title {
-    display: inline-flex;
-    align-items: center;
-    color: #657373;
+  &.full-width {
+    flex: 1;
   }
 
-  .mat-icon {
-    margin-right: 8px;
-    text-align: center;
+  .summary-title {
+    color: #657373;
+    white-space: nowrap;
+    align-self: start;
+    min-height: 18px;
+
+    &:not(.no-icon) {
+      position: relative;
+      padding-left: 23px;
+    }
   }
 
   .mat-icon {
     font-size: 15px;
     height: 15px;
     width: 15px;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    text-align: center;
   }
 
   .icon-person {
     font-size: 20px;
     height: 20px;
     width: 20px;
+    margin-left: -2px;
   }
 }
+
+.summary-dialog {
+
+  .mat-dialog-container {
+    padding: 20px 16px 16px;
+    border-radius: 8px !important;
+    position: relative;
+
+    .mat-dialog-title {
+      margin-bottom: 23px;
+      padding-right: 23px;
+    }
+
+    .mat-dialog-content {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      max-height: 100%;
+      border: none;
+      padding: 0;
+    }
+
+    .mat-dialog-actions {
+      padding: 16px 0 0;
+      margin-bottom: 0;
+    }
+  }
+
+}
+
 // end summary

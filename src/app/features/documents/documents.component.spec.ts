@@ -3,7 +3,6 @@ import { DocumentsGridComponent } from '@app/features/documents/documents-grid/d
 import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { CategoriesSelectModule } from '@app/components/categories-select/categories-select.module';
 import { PartnersSelectModule } from '@app/components/partners-select/partners-select.module';
-import { FilePreviewModule } from '@app/components/file-preview/file-preview.module';
 import { UsersSelectModule } from '@app/components/users-select/users-select.module';
 import { StatusSelectModule } from '@app/components/status-select/status-select.module';
 import { SharedTestModule } from '@app/shared/shared.module';
@@ -28,7 +27,6 @@ describe('DocumentsComponent', () => {
           UsersSelectModule,
           StatusSelectModule,
           TranslateModule.forRoot(),
-          FilePreviewModule,
           ScheduleGridModule,
           TealUIModule,
         ],
