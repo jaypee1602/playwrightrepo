@@ -13,5 +13,7 @@ export class SummaryComponent {
 
   @Input() isImportantDocument: boolean;
 
+  @Input() isContract: boolean;
+
   @Input() step: WorkflowStep;
 }
