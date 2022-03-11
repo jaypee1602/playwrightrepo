@@ -11,7 +11,7 @@ import { getMyUserRights, MyUserRightsLoad } from '@app/core/store/my-user';
 import Debounce from 'debounce-decorator';
 import { distinctUntilChanged } from 'rxjs/operators';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { CLIENT_NUMBER_PATTERN, CONSULTANT_NUMBER_PATTERN, DATE_FORMATS } from '@app/constants';
+import { DATE_FORMATS } from '@app/constants';
 import isEqual from 'lodash/isEqual';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
@@ -183,8 +183,8 @@ export class RefObjectsComponent implements OnInit {
       firstName: [null],
       lastName: [null],
       name: [null, Validators.required],
-      consultantNumber: [null, [Validators.pattern(CONSULTANT_NUMBER_PATTERN)]],
-      clientNumber: [null, [Validators.pattern(CLIENT_NUMBER_PATTERN)]],
+      consultantNumber: [null],
+      clientNumber: [null],
       parentIds: [[]],
       childrenIds: [[]],
       bookingIds: [[]],
