@@ -26,6 +26,8 @@ export class NumberInputComponent extends CustomFormControlBaseClass {
 
   @Input() decimal: boolean;
 
+  @Input() disabledControl: boolean;
+
   // limiting max value by default to 100 Billions ;)
   @Input() maxValue = 100000000000;
 
