@@ -22,6 +22,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - refObject to transaction grid
 - confirmation dialog before logging out
 - tooltip to JE when tax type is RC
+- introduced redesigned document summary
 
 ### Changed
 - prefill UStVa based on service date

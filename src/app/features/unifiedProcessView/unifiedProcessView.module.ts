@@ -1,5 +1,4 @@
 import { NgModule } from '@angular/core';
-import { FilePreviewModule } from '@app/components/file-preview/file-preview.module';
 import { InfoUnitGridModule } from '@app/components/infoUnit/info-unit-grid/info-unit-grid.module';
 import { InfoUnitFilePreviewModule } from '@app/components/infoUnit/info-unit-file-preview/info-unit-file-preview.module';
 import { InfoUnitFormModule } from '@app/components/infoUnit/info-unit-form/info-unit-form.module';
@@ -36,7 +35,6 @@ import { PaymentsForApproveGridComponent } from './workflow/payments-for-approve
   ],
   imports: [
     SharedModule,
-    FilePreviewModule,
     InfoUnitGridModule,
     InfoUnitFilePreviewModule,
     InfoUnitFormModule,

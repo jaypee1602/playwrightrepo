@@ -1,0 +1,61 @@
+<ul class="activities-list" [ngClass]="{'show-only-first': isImportantDocument}">
+  <li [ngClass]="{'active': statusChanges.created.active}">
+    <span class="circle"><mat-icon>check</mat-icon></span>
+    {{statusChanges.created.name}}
+    <span class="details-info">
+      <span>{{statusChanges.created.created | localizedDate:'dd.MM.yyyy HH:mm'}}</span>
+      <span class="name">{{[statusChanges.created.executingUserId] | usersNames}}</span>
+    </span>
+  </li>
+  <li [ngClass]="{'active': statusChanges.ascertainedValidated.active || statusChanges.serviceValidated.active ||
+      statusChanges.paymentApproved.active}">
+    <span class="circle"><mat-icon>check</mat-icon></span>
+    {{statusChanges.ascertainedValidated.name}}
+    <span class="details-info">
+      <span>
+        {{statusChanges.ascertainedValidated.created || statusChanges.serviceValidated.created ||
+          statusChanges.paymentApproved.created | localizedDate:'dd.MM.yyyy HH:mm'}}
+      </span>
+      <span class="name">
+        {{[statusChanges.ascertainedValidated.executingUserId || statusChanges.serviceValidated.executingUserId ||
+          statusChanges.paymentApproved.executingUserId] | usersNames}}
+      </span>
+    </span>
+  </li>
+  <li [ngClass]="{'active': statusChanges.serviceValidated.active || statusChanges.paymentApproved.active}">
+    <span class="circle"><mat-icon>check</mat-icon></span>
+    {{statusChanges.serviceValidated.name}}
+    <span class="details-info">
+      <span>
+        {{statusChanges.serviceValidated.created || statusChanges.paymentApproved.created | localizedDate:'dd.MM.yyyy HH:mm'}}
+      </span>
+      <span class="name">
+        {{[statusChanges.serviceValidated.executingUserId || statusChanges.paymentApproved.executingUserId] | usersNames}}
+      </span>
+    </span>
+  </li>
+  <li [ngClass]="{'active': statusChanges.paymentApproved.active}">
+    <span class="circle"><mat-icon>check</mat-icon></span>
+    {{statusChanges.paymentApproved.name}}
+    <span class="details-info">
+      <span>
+        {{statusChanges.paymentApproved.created | localizedDate:'dd.MM.yyyy HH:mm'}}
+      </span>
+      <span class="name">
+        {{[statusChanges.paymentApproved.executingUserId] | usersNames}}
+      </span>
+    </span>
+  </li>
+  <li [ngClass]="{'active': statusChanges.matched.active}">
+    <span class="circle"><mat-icon>check</mat-icon></span>
+    {{statusChanges.matched.name}}
+    <span class="details-info">
+      <span>
+        {{statusChanges.matched.created | localizedDate:'dd.MM.yyyy HH:mm'}}
+      </span>
+      <span class="name">
+        {{[statusChanges.matched.executingUserId] | usersNames}}
+      </span>
+    </span>
+  </li>
+</ul>

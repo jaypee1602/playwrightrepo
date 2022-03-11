@@ -42,8 +42,9 @@ export class InfoUnitSummaryService {
     this.loadJournalEntries(id, refObjectId, accounting);
 
     this.dialog.open(SummaryDialogComponent, {
-      width: '750px',
-      panelClass: ['dialog-centered'],
+      width: '80%',
+      height: '90vh',
+      panelClass: ['summary-dialog'],
       data: {
         infoUnit,
         costCenters1$:

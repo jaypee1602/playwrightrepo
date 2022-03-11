@@ -248,7 +248,6 @@
 
 
 // mat-dialog
-
 .mat-dialog-container {
   min-width: 364px;
   border-radius: 16px !important;
@@ -283,11 +282,7 @@
   .mat-dialog-actions {
     padding: 24px 0;
     justify-content: flex-end;
-    min-height: 0;
-
-    teal-button {
-      padding-right: 0;
-    }
+    min-height: 36px;
 
     button {
       margin: 0 0 0 6px;
@@ -329,6 +324,12 @@
 .dialog-visible {
   .mat-dialog-container {
     overflow: visible;
+  }
+}
+
+.dialog-no-br {
+  .mat-dialog-container {
+    border-radius: 0 !important;
   }
 }
 

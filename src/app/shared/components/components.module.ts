@@ -17,6 +17,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatSortModule } from '@angular/material/sort';
 import { PipesModule } from '@app/shared/pipes/pipes.module';
 import { TealUIModule } from '@teal-ui';
+import { MatExpansionModule } from '@angular/material/expansion';
 import { ConfirmDialogComponent } from './confirm-dialog/confirm-dialog.component';
 import { RequestNotificationComponent } from './notifications/request-notification/request-notification.component';
 import { WidgetNotificationComponent } from './notifications/widget-notification/widget-notification.component';
@@ -27,6 +28,8 @@ import { AccountsSelectComponent } from './accounts-select/accounts-select.compo
 import { YearSliderComponent } from './year-slider/year-slider.component';
 import { MatchingTransactionsGridComponent } from './matching-transactions-grid/matching-transactions-grid.component';
 import { SummaryDialogComponent } from './summary-dialog/summary-dialog.component';
+import { FilePreviewComponent } from './file-preview/file-preview.component';
+import { DocumentActivitiesComponent } from './document-activities/document-activities.component';
 
 const COMPONENTS_TO_EXPORT = [
   ConfirmDialogComponent,
@@ -39,6 +42,8 @@ const COMPONENTS_TO_EXPORT = [
   YearSliderComponent,
   MatchingTransactionsGridComponent,
   SummaryDialogComponent,
+  FilePreviewComponent,
+  DocumentActivitiesComponent,
 ];
 
 @NgModule({
@@ -63,6 +68,7 @@ const COMPONENTS_TO_EXPORT = [
     MatSortModule,
     PipesModule,
     TealUIModule,
+    MatExpansionModule,
   ],
 })
 export class ComponentsModule {}
