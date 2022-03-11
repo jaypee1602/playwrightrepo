@@ -23,11 +23,17 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - confirmation dialog before logging out
 - tooltip to JE when tax type is RC
 - introduced redesigned document summary
+- redesigned transaction assign modal
 
 ### Changed
 - prefill UStVa based on service date
 - don't log out a user on 401 error
 - caret and dropdown styles to form selects
+- prevent admin permission removal if it's the only user with admin
+
+### Fixed
+- second partial matching
+- length restrictions for mandator/alias numbers for refObjects
 
 ## [2.4.1] - 2022-02-16
 
