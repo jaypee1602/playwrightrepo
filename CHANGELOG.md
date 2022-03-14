@@ -24,6 +24,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - tooltip to JE when tax type is RC
 - introduced redesigned document summary
 - redesigned transaction assign modal
+- redesigned the 'workspaces' page
 
 ### Changed
 - prefill UStVa based on service date

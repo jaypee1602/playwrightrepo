@@ -139,7 +139,7 @@ export const de = {
     amount: 'Betrag',
     uploadDocument: 'Dokument hochladen',
     logout: 'Abmelden',
-    workspace: 'Projekte',
+    workspace: 'Workspace',
     purpose: 'Verwendungszweck',
     recurring: 'Wiederkehrend',
     recurringBookings: 'Wiederkehrende Buchungen',
@@ -149,6 +149,7 @@ export const de = {
     created: 'Erstellt',
     approvedForPayment: 'Zur Zahlung freigegeben',
     matched: 'Matched',
+    slogan: 'Zusammen, zu jeder Zeit, egal wo.',
   },
   views: {
     permissions: {
@@ -535,6 +536,7 @@ export const de = {
     validate: 'Leistung bestätigen',
     saveChanges: 'Änderungen speichern',
     close: 'Schließen',
+    saveSelected: 'Auswahl speichern',
   },
   journalEntry: {
     year: 'Jahr',
@@ -549,6 +551,7 @@ export const de = {
     applyTaxQuotaLeft: 'Apply',
     applyTaxQuotaRight: 'tax quota',
     taxQuota: 'Tax quota',
+    quotaSummary: 'Vorsteuerquote',
     vat: 'USt',
     vat2: 'USt%',
     dueDate: 'Fällig am',

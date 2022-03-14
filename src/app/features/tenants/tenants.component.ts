@@ -17,8 +17,6 @@ export class TenantsComponent {
 
   selectedTenant: string;
 
-  showNavigation = false;
-
   routesList = routesList;
 
   constructor(private tenantsService: TenantsService, private readonly store: Store<State>) {
@@ -27,7 +25,6 @@ export class TenantsComponent {
     });
     tenantsService.hasTenant$.pipe(untilDestroyed(this)).subscribe((hasTenant) => {
       this.selectedTenant = hasTenant && tenantsService.getTenant();
-      this.showNavigation = hasTenant;
     });
   }
 
