@@ -31,7 +31,7 @@
         </span>
         {{infoUnit?.paid ? ('labels.paid' | translate) : ('labels.notPaid' | translate)}}
       </div>
-      <div class="summary-block" *ngIf="infoUnit?.relevantForTaxes">
+      <div class="summary-block" *ngIf="isRefObjectTypePerson">
         <span class="summary-title">
           <mat-icon class="icon-check-circle">check_circle_outline</mat-icon>
         </span>

@@ -13,6 +13,8 @@ export class SummaryComponent {
 
   @Input() isImportantDocument: boolean;
 
+  @Input() isRefObjectTypePerson: boolean;
+
   @Input() isContract: boolean;
 
   @Input() step: WorkflowStep;

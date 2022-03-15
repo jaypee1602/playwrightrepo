@@ -59,7 +59,7 @@
   </div>
 
   <ng-container *ngIf="!isImportantDocument">
-    <div class="no-label-mt">
+    <div class="no-label-mt" *ngIf="isRefObjectTypePerson">
       <mat-checkbox
         disableRipple
         color="primary"
