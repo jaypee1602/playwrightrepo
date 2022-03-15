@@ -81,6 +81,8 @@ export class PreAscertainedFormComponent
     return this._costCenters2;
   }
 
+  @Input() isRefObjectTypePerson: boolean;
+
   @Output() cost1Change = new EventEmitter<CostCenter>();
 
   @Output() cost2Change = new EventEmitter<CostCenter>();

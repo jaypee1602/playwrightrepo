@@ -31,6 +31,7 @@ import {
   InfoUnitPermissionsService,
   InfoUnitService,
   PartnerService,
+  RefObjectService,
   UtilsService,
   WorkflowService,
 } from '@app/core/services';
@@ -87,6 +88,8 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
   isDebtor: boolean;
 
   isContract = false;
+
+  isRefObjectTypePerson = false;
 
   accountingData: JournalEntryAccounting;
 
@@ -175,6 +178,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
     private utils: UtilsService,
     private formService: FormService,
     private infoUnitPermissionsService: InfoUnitPermissionsService,
+    private refObjectService: RefObjectService,
   ) {
     this.isUpdating$ = store.select(getInfoUnitIsUpdating);
   }
@@ -198,6 +202,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
 
     this.selectedPartner = { ...this.partnerService.getPartnerByID(partnerId) };
     this.selectedPartnerId = partnerId;
+    this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(infoUnit.refObjectId);
     this.handleCategoryType(this.selectedCategoryName);
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
   }
@@ -216,6 +221,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
   onChangeRefObject(refObject: RefObject): void {
     this.selectedRefObjectId = refObject.id;
     this.selectRefObject.emit(this.selectedRefObjectId);
+    this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(this.selectedRefObjectId);
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
   }
 

@@ -53,7 +53,7 @@
               </span>
               <span translate>labels.paid</span>
             </div>
-            <div class="summary-block">
+            <div class="summary-block" *ngIf="isRefObjectTypePerson">
               <span class="summary-title">
                 <mat-icon>{{infoUnit?.relevantForTaxes ? 'check_circle_outline' : 'remove_circle_outline'}}</mat-icon>
               </span>

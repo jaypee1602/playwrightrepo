@@ -11,6 +11,7 @@
           #preAscertainedForm
           [infoUnit]="infoUnit"
           [isImportantDocument]="isImportantDocument"
+          [isRefObjectTypePerson]="isRefObjectTypePerson"
           [costCenters1]="costCenters1"
           [costCenters2]="costCenters2"
           [paymentAccountObj]="paymentAccountObj"
@@ -45,6 +46,7 @@
       <div class="step-head">
         <do-summary
           [isImportantDocument]="isImportantDocument"
+          [isRefObjectTypePerson]="isRefObjectTypePerson"
           [infoUnit]="infoUnit"
           [step]="workflowStep.PRE_ASCERTAINED_HAS_PARTNER">
         </do-summary>
@@ -101,6 +103,7 @@
       <div class="step-head">
         <do-summary
           [isImportantDocument]="isImportantDocument"
+          [isRefObjectTypePerson]="isRefObjectTypePerson"
           [infoUnit]="infoUnit"
           [step]="workflowStep.ASCERTAINED">
         </do-summary>
@@ -233,6 +236,7 @@
         <div class="step-head">
           <do-summary
             [isImportantDocument]="isImportantDocument"
+            [isRefObjectTypePerson]="isRefObjectTypePerson"
             [isContract]="isContract"
             [infoUnit]="infoUnit"
             [step]="workflowStep.PAYMENT_APPROVED">
