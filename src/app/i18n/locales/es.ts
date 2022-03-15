@@ -148,6 +148,7 @@ export const es = {
     created: 'Created',
     approvedForPayment: 'Zur Zahlung freigegeben',
     matched: 'Matched',
+    slogan: 'Together, anytime, anywhere.',
   },
   views: {
     permissions: {
@@ -532,6 +533,7 @@ export const es = {
     validate: 'Confirm selected',
     saveChanges: 'Save changes',
     close: 'Close',
+    saveSelected: 'Save selected',
   },
   journalEntry: {
     year: 'Year',
@@ -548,6 +550,7 @@ export const es = {
     applyTaxQuotaLeft: 'Apply',
     applyTaxQuotaRight: 'tax quota',
     taxQuota: 'Tax quota',
+    quotaSummary: 'Tax quota',
     dueDate: 'Vencimiento',
     net: 'Net',
     Net: 'Net',

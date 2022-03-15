@@ -2,10 +2,10 @@
 <h1 mat-dialog-title>
   <span translate class="title-text">labels.summary</span>
   <ul class="title-data">
-    <li>{{infoUnit?.fileData?.originalFileName}}</li>
-    <li>{{infoUnit?.category | categoryName}}</li>
+    <li class="file-name">{{infoUnit?.fileData?.originalFileName}}</li>
+    <li *ngIf="infoUnit?.category">{{infoUnit?.category | categoryName}}</li>
     <li>{{infoUnit?.created | localizedDate}}</li>
-    <li>{{partner?.company}}</li>
+    <li *ngIf="partner?.company">{{partner?.company}}</li>
   </ul>
 </h1>
 <div mat-dialog-content [@.disabled]="disableAnimation">
@@ -82,13 +82,13 @@
           </div>
         </mat-expansion-panel-header>
         <div class="summary-group summary-group-equal">
-          <div class="summary-block" *ngIf="infoUnit?.costCenter1Id">
+          <div class="summary-block">
             <span class="summary-title no-icon">
               <span translate>journalEntry.cost1</span>:&nbsp;
             </span>
             {{infoUnit?.costCenter1Id | costCenterName: (costCenters1$ | async)}}
           </div>
-          <div class="summary-block" *ngIf="infoUnit?.costCenter2Id">
+          <div class="summary-block">
             <span class="summary-title no-icon">
               <span translate>journalEntry.cost2</span>:&nbsp;
             </span>
@@ -96,7 +96,7 @@
           </div>
         </div>
 
-        <div class="summary-group" *ngIf="infoUnit?.description">
+        <div class="summary-group">
           <div class="summary-block">
             <span class="summary-title no-icon">
               <span translate>labels.description</span>:&nbsp;
@@ -345,8 +345,7 @@
                   {{ position?.konto | accountName | async }} / #{{ position?.konto }}
                 </div>
                 <div class="summary-block">
-                  <span class="summary-title">
-                    <mat-icon class="icon-calendar">calendar_today</mat-icon>
+                  <span class="summary-title no-icon">
                     <span>{{(isRefObjectTypePerson || isReverseChargeTaxGroupType ?
                       'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}</span>:&nbsp;
                   </span>
@@ -432,6 +431,14 @@
               {{position?.bookingNote2}}
             </div>
 
+            <div class="summary-group">
+              <div class="summary-block">
+                <span class="summary-title no-icon">
+                  <span translate>journalEntry.quotaSummary</span>:&nbsp;
+                </span>
+                {{position?.taxDeductionQuota !== null ? position?.taxDeductionQuota * 100 + '%' : ''}}
+              </div>
+            </div>
           </mat-expansion-panel>
         </ng-container>
       </div>
@@ -452,8 +459,7 @@
                   {{scheduledPayment?.executionDateTime | localizedDate}}
                 </div>
                 <div class="summary-block">
-                  <span class="summary-title">
-                    <mat-icon class="icon-calendar">calendar_today</mat-icon>
+                  <span class="summary-title no-icon">
                     <span translate>journalEntry.brutto</span>:&nbsp;
                   </span>
                   {{scheduledPayment?.$amount | localizedCurrency: scheduledPayment?.journalEntries[0]?.currency}}
@@ -473,8 +479,7 @@
                       {{ position?.konto | accountName | async }} / #{{ position?.konto }}
                     </div>
                     <div class="summary-block">
-                      <span class="summary-title">
-                        <mat-icon class="icon-calendar">calendar_today</mat-icon>
+                      <span class="summary-title no-icon">
                         <span>{{(isRefObjectTypePerson || isReverseChargeTaxGroupType ?
                           'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}</span>:&nbsp;
                         </span>
@@ -558,6 +563,15 @@
                     <span translate>journalEntry.bookingNote2</span>:&nbsp;
                   </span>
                   {{position?.bookingNote2}}
+                </div>
+
+                <div class="summary-group">
+                  <div class="summary-block">
+                    <span class="summary-title no-icon">
+                      <span translate>journalEntry.quotaSummary</span>:&nbsp;
+                    </span>
+                    {{position?.taxDeductionQuota !== null ? position?.taxDeductionQuota * 100 + '%' : ''}}
+                  </div>
                 </div>
 
               </mat-expansion-panel>

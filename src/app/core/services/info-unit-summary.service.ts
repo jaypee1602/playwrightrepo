@@ -45,6 +45,7 @@ export class InfoUnitSummaryService {
       width: '80%',
       height: '90vh',
       panelClass: ['summary-dialog'],
+      backdropClass: 'summary-backdrop',
       data: {
         infoUnit,
         costCenters1$:
