@@ -7,7 +7,7 @@ import { UtilsService } from '@app/core/services';
 import {
   InformationUnit,
   PartnerType,
-  InfoUnitStatus,
+  InfoUnitStatusString,
   RefObject,
   Category,
   FilterItemType,
@@ -246,7 +246,10 @@ export class InfoUnitGridComponent {
           this.handleFilter([{ id: LESS_PRE_ASCERTAINED_HAS_PARTNER_ID }], filterName);
         } else if (status === TaskStatus.ascertainment) {
           this.handleFilter(
-            [{ id: InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER }, { id: InfoUnitStatus.ASCERTAINED }],
+            [
+              { id: InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER },
+              { id: InfoUnitStatusString.ASCERTAINED },
+            ],
             filterName,
           );
         } else if (status === TaskStatus.toBeApproved) {

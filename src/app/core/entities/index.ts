@@ -1,5 +1,5 @@
 import { createSelector, createFeatureSelector, combineReducers, Action } from '@ngrx/store';
-import { PartnerType, RefObject } from '@app/core/models';
+import { InfoUnitStatusNumber, PartnerType, RefObject } from '@app/core/models';
 import {
   CategoriesActions,
   CategoriesReducer,
@@ -235,7 +235,11 @@ export const getInfoUnitsState = createSelector(getEntityState, (state: EntitySt
 export const getInfoUnitsEntities = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectEntities);
 export const getInfoUnitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
 export const getInfoUnitsByStatusRange = createSelector(getInfoUnitsAll, (infoUnits, range) =>
-  infoUnits.filter((infoUnit) => infoUnit.status >= range.min && infoUnit.status < range.max),
+  infoUnits.filter(
+    (infoUnit) =>
+      InfoUnitStatusNumber[infoUnit.status] >= InfoUnitStatusNumber[range.min] &&
+      InfoUnitStatusNumber[infoUnit.status] < InfoUnitStatusNumber[range.max],
+  ),
 );
 export const getInfoUnitsIsLoading = createSelector(getInfoUnitsState, (state) => state.isLoading);
 export const getInfoUnitIsUpdating = createSelector(getInfoUnitsState, (state) => state.isInfoUnitUpdating);

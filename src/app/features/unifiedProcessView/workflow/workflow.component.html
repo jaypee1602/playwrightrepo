@@ -36,7 +36,7 @@
         buttonClass="secondary"
         [disabled]="preAscertainedForm && !preAscertainedForm?.isValid || (isUpdating$ | async)"
         [text]="'actions.continue' | translate"
-        (buttonClickHandler)="proceedPreAscertainedStep(infoUnitStatus.PRE_ASCERTAINED)">
+        (buttonClickHandler)="proceedPreAscertainedStep(InfoUnitStatusString.PRE_ASCERTAINED)">
       </teal-button>
     </div>
   </cdk-step>
@@ -92,7 +92,7 @@
           buttonClass="secondary"
           [disabled]="!partnerFieldsContainer?.isValid || (isUpdating$ | async) || isPartnerNameExist"
           [text]="'actions.continue' | translate"
-          (buttonClickHandler)="proceedPartnerStep(infoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER)">
+          (buttonClickHandler)="proceedPartnerStep(InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER)">
         </teal-button>
       </div>
     </ng-container>
@@ -223,7 +223,7 @@
           [disabled]="detailsRegistrationDates && !detailsRegistrationDates?.isValid
             || !formGroup200.valid || (isUpdating$ | async)"
           [text]="'actions.continue' | translate"
-          (buttonClickHandler)="proceedAscertainedStep(infoUnitStatus.SERVICE_VALIDATED)">
+          (buttonClickHandler)="proceedAscertainedStep(InfoUnitStatusString.SERVICE_VALIDATED)">
         </teal-button>
       </div>
     </ng-container>
@@ -275,7 +275,7 @@
           buttonClass="primary"
           [disabled]="isUpdating$ | async"
           [text]="(infoUnit?.paid ? 'views.scheduledPayments.approveForMatching' : 'views.scheduledPayments.approveForPayment') | translate"
-          (buttonClickHandler)="proceedApprovingStep(infoUnitStatus.PAYMENT_APPROVED)">
+          (buttonClickHandler)="proceedApprovingStep(InfoUnitStatusString.PAYMENT_APPROVED)">
         </teal-button>
       </div>
     </ng-container>

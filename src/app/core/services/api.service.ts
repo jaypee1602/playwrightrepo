@@ -38,6 +38,7 @@ import {
   UserCreate,
   PaymentInstance,
   PaymentPositions,
+  StatusMap,
 } from '@app/core/models';
 import { StoreService } from '@app/core/services/store.service';
 import { environment } from '../../../environments/environment';
@@ -64,9 +65,15 @@ export class ApiService {
     if (max) {
       params = params.set('maxStatus', max.toString());
     }
-    return this.http
-      .get(environment.api().informationUnitsApi, { params })
-      .pipe(map((data: { informationUnits: InformationUnit[] }) => data.informationUnits));
+    return this.http.get(environment.api().informationUnitsApi, { params }).pipe(
+      map((data: { informationUnits: InformationUnit[] }) => {
+        const mappedIU = data.informationUnits.map((item) => ({
+          ...item,
+          status: StatusMap[item.status],
+        }));
+        return mappedIU;
+      }),
+    );
   }
 
   getInformationUnitById(id: string | number): Observable<InformationUnit> {

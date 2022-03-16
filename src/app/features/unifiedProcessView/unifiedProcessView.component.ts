@@ -30,7 +30,7 @@ import {
   RefObject,
   CostCenter,
   Account,
-  InfoUnitStatus,
+  InfoUnitStatusString,
 } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { routesList } from '@app/constants';
@@ -279,18 +279,18 @@ export class UnifiedProcessViewComponent implements OnDestroy {
           if (result) {
             // TODO: refactor that, because we will not get all infoUnits' journalEntries by infoUnitForm.getJournalEntries()
             // it's better find the other solution to remove them all
-            if (this.infoUnitForm.getJournalEntries().isFormChanged && this.journalEntries?.length > 0) {
-              this.journalEntryService.deleteJournalEntries(
-                this.journalEntries.map((journalEntry) => journalEntry.id),
-              );
-            }
-            this.selectedMultipleInfoUnits.forEach(({ id }) => {
-              this.infoUnitForm.proceed(undefined, { notify: true, id });
-            });
+            // if (this.infoUnitForm.getJournalEntries().isFormChanged && this.journalEntries?.length > 0) {
+            //   this.journalEntryService.deleteJournalEntries(
+            //     this.journalEntries.map((journalEntry) => journalEntry.id),
+            //   );
+            // }
+            // this.selectedMultipleInfoUnits.forEach(({ id }) => {
+            //   this.infoUnitForm.proceed(undefined, { notify: true, id });
+            // });
           }
         });
     } else {
-      this.infoUnitForm.proceed(undefined, { notify: true });
+      // this.infoUnitForm.proceed(undefined, { notify: true });
     }
   }
 
@@ -348,8 +348,8 @@ export class UnifiedProcessViewComponent implements OnDestroy {
   private getInformationUnits$(): Observable<InformationUnit[]> {
     return this.store
       .select(getInfoUnitsByStatusRange, {
-        min: InfoUnitStatus.CREATED,
-        max: InfoUnitStatus.PAYMENT_APPROVED,
+        min: InfoUnitStatusString.CREATED,
+        max: InfoUnitStatusString.PAYMENT_APPROVED,
       })
       .pipe(
         map((infoUnits: InformationUnit[]) =>

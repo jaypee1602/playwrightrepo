@@ -4,7 +4,7 @@ import { of } from 'rxjs';
 import { map, switchMap, mergeMap, catchError } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { ApiService } from '@app/core/services/api.service';
-import { InformationUnit, InfoUnitStatus } from '@app/core/models';
+import { InformationUnit, InfoUnitStatusString } from '@app/core/models';
 import { InfoUnitsActions } from './infoUnits.actions';
 
 @Injectable()
@@ -53,6 +53,6 @@ export class InfoUnitsEffects {
 
   // TODO: implement the current user rights check to ensure it could view the infoUnits with status > 200
   isStatusHigherThanAllowedToUser(infoUnit: InformationUnit): boolean {
-    return infoUnit.status === InfoUnitStatus.ASCERTAINED;
+    return infoUnit.status === InfoUnitStatusString.ASCERTAINED;
   }
 }

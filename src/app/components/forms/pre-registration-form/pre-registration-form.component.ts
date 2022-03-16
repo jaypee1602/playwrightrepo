@@ -5,10 +5,10 @@ import {
   RefObject,
   CostCenter,
   PaymentAccountObj,
-  InfoUnitStatus,
   InformationUnit,
   BankAccount,
   CashBook,
+  InfoUnitStatusNumber,
 } from '@app/core/models';
 import Debounce from 'debounce-decorator';
 import { FormChangeDetectorBase } from '@app/shared/abstracts/form-change-detection-base.abstract';
@@ -25,7 +25,7 @@ export class PreRegistrationFormComponent
 {
   refObjectIdFromAccount: number;
 
-  infoUnitStatus = InfoUnitStatus;
+  readonly infoUnitStatusNumber = InfoUnitStatusNumber;
 
   _costCenters1 = [];
 

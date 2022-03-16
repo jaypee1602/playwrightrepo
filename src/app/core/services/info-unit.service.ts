@@ -9,9 +9,10 @@ import { Observable, zip } from 'rxjs';
 import {
   Categories,
   JournalEntryStatus,
-  InfoUnitStatus,
+  InfoUnitStatusNumber,
   InformationUnit,
   PartnerType,
+  InfoUnitStatusString,
 } from '@app/core/models';
 import { PartnerService } from '@app/core/services/partner.service';
 import { EntityActions } from '@app/core/entities';
@@ -50,7 +51,7 @@ export class InfoUnitService {
     journalEntries,
     partner,
     isPartnerNameExist: boolean,
-    status: number,
+    status: InfoUnitStatusString,
     settings: { notify?: boolean } = { notify: false },
   ): Promise<Observable<InformationUnit>> {
     this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
@@ -76,13 +77,13 @@ export class InfoUnitService {
     infoUnit: InformationUnit,
     journalEntries,
     partner,
-    status,
+    status: InfoUnitStatusString,
     notify = false,
   ): Promise<Observable<InformationUnit>> {
     const partnerId = partner && partner.id;
 
     if (
-      status >= InfoUnitStatus.ASCERTAINED &&
+      InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED &&
       journalEntries &&
       ((journalEntries.isFormChanged && infoUnit.refObjectId === journalEntries.value[0].refObjectId) ||
         infoUnit.refObjectId !== (journalEntries.value[0] && journalEntries.value[0].refObjectId))

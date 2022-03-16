@@ -13,6 +13,7 @@ export interface InformationUnit extends InformationUnitDTO {
   accounting?: Accounting;
   position?: number;
   documentTitle?: string; // TODO: remove this when this field would be added to the backend
+  status?: InfoUnitStatusString;
 }
 
 export interface Accounting extends InformationUnitAccountingDTO {
@@ -40,6 +41,68 @@ export enum InfoUnitStatus {
   REVIEWED = 700,
   EXPORTED = 800,
 }
+
+export enum InfoUnitStatusString {
+  CREATED = 'CREATED',
+  UPLOADED = 'UPLOADED',
+  UPLOADED_OCR = 'UPLOADED_OCR',
+  PRE_ASCERTAINED = 'PRE_ASCERTAINED',
+  PRE_ASCERTAINED_OCR = 'PRE_ASCERTAINED_OCR',
+  PRE_ASCERTAINED_HAS_PARTNER = 'PRE_ASCERTAINED_HAS_PARTNER',
+  PRE_ASCERTAINED_HAS_PARTNER_OCR = 'PRE_ASCERTAINED_HAS_PARTNER_OCR',
+  ASCERTAINED = 'ASCERTAINED',
+  ASCERTAINED_OCR = 'ASCERTAINED_OCR',
+  ASCERTAINMENT_VALIDATED = 'ASCERTAINMENT_VALIDATED',
+  SERVICE_VALIDATED = 'SERVICE_VALIDATED',
+  PAYMENT_APPROVED = 'PAYMENT_APPROVED',
+  PAID = 'PAID',
+  TO_BE_MATCHED = 'TO_BE_MATCHED',
+  PARTIALLY_MATCHED = 'PARTIALLY_MATCHED',
+  MATCHED = 'MATCHED',
+  REVIEWED = 'REVIEWED',
+  EXPORTED = 'EXPORTED',
+}
+
+export enum InfoUnitStatusNumber {
+  CREATED,
+  UPLOADED,
+  UPLOADED_OCR,
+  PRE_ASCERTAINED,
+  PRE_ASCERTAINED_OCR,
+  PRE_ASCERTAINED_HAS_PARTNER,
+  PRE_ASCERTAINED_HAS_PARTNER_OCR,
+  ASCERTAINED,
+  ASCERTAINED_OCR,
+  ASCERTAINMENT_VALIDATED,
+  SERVICE_VALIDATED,
+  PAYMENT_APPROVED,
+  PAID,
+  TO_BE_MATCHED, // TODO: remove this status after payment instance implementation
+  PARTIALLY_MATCHED, // TODO: remove this status after payment instance implementation
+  MATCHED,
+  REVIEWED,
+  EXPORTED,
+}
+
+export const StatusMap = {
+  0: InfoUnitStatusString.CREATED,
+  50: InfoUnitStatusString.UPLOADED,
+  80: InfoUnitStatusString.UPLOADED_OCR,
+  110: InfoUnitStatusString.PRE_ASCERTAINED_OCR,
+  150: InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER,
+  160: InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER_OCR,
+  200: InfoUnitStatusString.ASCERTAINED,
+  210: InfoUnitStatusString.ASCERTAINED_OCR,
+  300: InfoUnitStatusString.ASCERTAINMENT_VALIDATED,
+  400: InfoUnitStatusString.SERVICE_VALIDATED,
+  500: InfoUnitStatusString.PAYMENT_APPROVED,
+  600: InfoUnitStatusString.PAID,
+  650: InfoUnitStatusString.TO_BE_MATCHED,
+  660: InfoUnitStatusString.PARTIALLY_MATCHED,
+  675: InfoUnitStatusString.MATCHED,
+  700: InfoUnitStatusString.REVIEWED,
+  800: InfoUnitStatusString.EXPORTED,
+};
 
 export enum WorkflowStep {
   PRE_ASCERTAINED,
@@ -72,7 +135,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
         bookingIds: [],
         totalAmount: null,
       },
-      status: 300,
+      status: InfoUnitStatusString.ASCERTAINMENT_VALIDATED,
       paid: false,
       relevantForTaxes: false,
       paused: false,
@@ -91,7 +154,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
           executingUserId: 234,
           changedBySystemEvent: true,
           oldStatus: null,
-          newStatus: 300,
+          newStatus: InfoUnitStatusString.ASCERTAINMENT_VALIDATED,
           note: 'FILE_CREATED',
           informationUnitId: 236,
         },
@@ -122,7 +185,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
         bookingIds: [],
         totalAmount: null,
       },
-      status: 300,
+      status: InfoUnitStatusString.ASCERTAINMENT_VALIDATED,
       paid: false,
       relevantForTaxes: false,
       paused: false,
@@ -141,7 +204,7 @@ export function generateMockInfoUnits(): InformationUnit[] {
           executingUserId: 234,
           changedBySystemEvent: true,
           oldStatus: null,
-          newStatus: 300,
+          newStatus: InfoUnitStatusString.ASCERTAINMENT_VALIDATED,
           note: 'FILE_CREATED',
           informationUnitId: 236,
         },
@@ -176,7 +239,7 @@ export function generateMockInfoUnit(): InformationUnit {
       bookingIds: [],
       totalAmount: null,
     },
-    status: 300,
+    status: InfoUnitStatusString.ASCERTAINMENT_VALIDATED,
     paid: false,
     relevantForTaxes: false,
     paused: false,
@@ -195,7 +258,7 @@ export function generateMockInfoUnit(): InformationUnit {
         executingUserId: 234,
         changedBySystemEvent: true,
         oldStatus: null,
-        newStatus: 300,
+        newStatus: InfoUnitStatusString.ASCERTAINMENT_VALIDATED,
         note: 'FILE_CREATED',
         informationUnitId: 236,
       },

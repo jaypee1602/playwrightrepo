@@ -6,8 +6,8 @@
         (selectRefObject)="onSelectRefObject($event)"
         [selectedId]="formGroup.controls.refObjectId.value || refObjectIdFromAccount"
         [formGroup]="formGroup"
-        [disabled]="initialValue?.status >= infoUnitStatus.PAYMENT_APPROVED"
-      ></do-ref-object-select-container>
+        [disabled]="infoUnitStatusNumber[initialValue?.status] >= infoUnitStatusNumber.PAYMENT_APPROVED">
+      </do-ref-object-select-container>
     </div>
     <div class="col-sm-6">
       <do-categories-select-container
@@ -16,8 +16,8 @@
         [isHorizontalFields]="true"
         (selectCategory)="categoryChange.emit($event)"
         (selectSubCategory)="subCategoryChange.emit($event)"
-        [formGroup]="formGroup"
-      ></do-categories-select-container>
+        [formGroup]="formGroup">
+      </do-categories-select-container>
     </div>
 
     <div class="col-sm-3">
