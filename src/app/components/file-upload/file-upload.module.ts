@@ -7,9 +7,11 @@ import { UploadButtonModule } from '@app/components/upload-button/upload-button.
 import { TealUIModule } from '@teal-ui';
 import { UploadDialogComponent } from './upload-dialog/upload-dialog.component';
 import { FileUploadContainer } from './file-upload.container';
+import { UploadZoneComponent } from './upload-zone/upload-zone.component';
+import { DragAndDropDirective } from './upload-dialog/directives/drag-and-drop.directive';
 
 @NgModule({
-  declarations: [FileUploadContainer, UploadDialogComponent],
+  declarations: [FileUploadContainer, UploadDialogComponent, UploadZoneComponent, DragAndDropDirective],
   imports: [
     SharedModule,
     CategoriesSelectModule,

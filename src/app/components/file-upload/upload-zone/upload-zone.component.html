@@ -1,0 +1,36 @@
+<div class="upload-zone" dragAndDrop (fileDropped)="onSelectFiles($event)">
+	<input
+    type="file"
+    #fileDropRef
+    id="fileDropRef"
+    [multiple]="multiple"
+    [accept]="accept"
+    (change)="onSelectFiles($event.target.files)"/>
+	<h4>Drag & Drop oder</h4>
+	<label for="fileDropRef" [ngClass]="{'outline': files?.length}">
+    <mat-icon>insert_drive_file</mat-icon>
+    Dateien auswählen
+  </label>
+  <p>Wir unterstützen PDF, JPEG, BMP, TIFF und PNG Formate.</p>
+</div>
+<div class="upload-files">
+  <div class="file" *ngFor="let file of files; index as i">
+    <ng-container *ngIf="filesState?.length">
+      <mat-icon
+          *ngIf="(filesState[i] | async) as fileState"
+          [ngClass]="fileState?.file?.originalFileName ? 'success' : 'danger'">
+          {{fileState?.file?.originalFileName ? 'check_circle' : 'error_outline'}}
+      </mat-icon>
+      <mat-spinner *ngIf="!(filesState[i] | async)" [diameter]="15"></mat-spinner>
+    </ng-container>
+    <p *ngIf="!filesState?.length">{{file.name}}</p>
+    <ng-container *ngIf="filesState?.length">
+      <p *ngIf="(filesState[i] | async) as fileState"
+        [ngClass]="fileState?.file?.originalFileName ? 'success' : 'danger'"
+        [innerText]="fileState?.file?.originalFileName ?
+        file.name + ' wurde erfolgreich hochgeladen.' :
+        'Tut uns leid, beim Hochladen von ' + file.name + ' ist ein Fehler unterlaufen'"></p>
+      <p *ngIf="!(filesState[i] | async)">{{file.name}} wird geladen.</p>
+    </ng-container>
+  </div>
+</div>
