@@ -71,6 +71,7 @@ export class FormService {
       shouldApplyTaxQuota: [false],
       taxDeductionQuota: [null],
       isAdvanced: [false], // added for handling 'advanced' position fields
+      isRecurring: [false], // added for handling 'recurring' checkbox
       status: [null],
     };
   }

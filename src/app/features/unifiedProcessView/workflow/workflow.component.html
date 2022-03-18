@@ -175,24 +175,15 @@
               [scheduledArray]="infoUnit?.scheduledPayments">
             </do-payment-scheduler-form>
 
-<!--            <div *ngIf="hasValidateRights" class="status-checkboxes">-->
-<!--              <div>-->
-<!--                <mat-checkbox-->
-<!--                  color="primary"-->
-<!--                  [(ngModel)]="isInfoUnitValidated"-->
-<!--                  [disabled]="infoUnit?.status < 200">-->
-<!--                  <span translate>infoUnit.ascertainmentValidated</span>-->
-<!--                </mat-checkbox>-->
-<!--              </div>-->
-<!--              <div>-->
-<!--                <mat-checkbox-->
-<!--                  color="primary"-->
-<!--                  [(ngModel)]="isInfoUnitApproved"-->
-<!--                  [disabled]="infoUnit?.status < 200">-->
-<!--                  <span translate>infoUnit.serviceValidated</span>-->
-<!--                </mat-checkbox>-->
-<!--              </div>-->
-<!--            </div>-->
+            <div *ngIf="hasValidateRights" class="status-checkboxes">
+              <mat-checkbox
+                color="primary"
+                [(ngModel)]="isInfoUnitValidated"
+                [disabled]="infoUnit?.status < 200">
+                <span translate>infoUnit.ascertainmentValidated</span>
+                <mat-icon fontSet="far" fontIcon="fa-question-circle" class="tooltip-icon"></mat-icon>
+              </mat-checkbox>
+            </div>
           </ng-container>
         </ng-container>
       </div>

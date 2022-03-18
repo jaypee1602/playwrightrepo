@@ -702,7 +702,7 @@ button.button-ml {
 .quota-line {
   display: flex;
   align-items: center;
-  margin-bottom: 12px;
+  margin: 8px 0 12px;
   .mat-checkbox {
     margin-right: 20px;
   }
@@ -1000,6 +1000,16 @@ button.button-ml {
 
   .mat-icon {
     margin-right: 14px;
+  }
+}
+
+.tooltip-icon {
+  color: #657373;
+  cursor: pointer;
+
+  &.mat-icon {
+    width: 14px;
+    height: 14px;
   }
 }
 

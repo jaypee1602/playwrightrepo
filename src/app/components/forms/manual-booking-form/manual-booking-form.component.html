@@ -162,9 +162,7 @@
                   color="primary"
                   (change)="changeTaxQuota($event.checked)"
                   formControlName="shouldApplyTaxQuota">
-                  <span translate>journalEntry.applyTaxQuotaLeft</span>
-                  {{taxQuotaPercentage}}%
-                  <span translate>journalEntry.applyTaxQuotaRight</span>
+                  <span translate>journalEntry.applyTaxQuota</span> ({{taxQuotaPercentage}}%)
                 </mat-checkbox>
               </div>
             </div>
