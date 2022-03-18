@@ -579,8 +579,8 @@ export const es = {
     executionDate: 'Execution date',
     bookingNote1: 'Texto de contabilización 1',
     bookingNote2: 'Texto de contabilización 2',
-    cost1: 'Kost 1',
-    cost2: 'Kost 2',
+    cost1: 'Cost center 1',
+    cost2: 'Cost center 2',
     status: {
       notApproved: 'not approved',
       approved: 'approved',

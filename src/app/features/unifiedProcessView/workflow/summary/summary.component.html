@@ -1,8 +1,3 @@
-<h2 class="file-name-date">
-  <span [title]="infoUnit?.fileData?.originalFileName">{{infoUnit?.fileData?.originalFileName}}</span>
-  {{infoUnit?.created | localizedDate}}
-</h2>
-
 <div class="summary-list" *ngIf="step > workflowStep.PRE_ASCERTAINED">
 
   <ng-container *ngIf="step >= workflowStep.PRE_ASCERTAINED_HAS_PARTNER">

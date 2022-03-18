@@ -582,8 +582,8 @@ export const de = {
     executionDate: 'Execution date',
     bookingNote1: 'Buchungstext 1',
     bookingNote2: 'Buchungstext 2',
-    cost1: 'Kost 1',
-    cost2: 'Kost 2',
+    cost1: 'Kostenstelle 1',
+    cost2: 'Kostenstelle 2',
     status: {
       notApproved: 'nicht freigegeben',
       approved: 'zu zahlen',

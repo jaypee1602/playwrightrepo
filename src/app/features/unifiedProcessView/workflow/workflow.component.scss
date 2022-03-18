@@ -9,18 +9,23 @@
   overflow: hidden;
 }
 
+.scrollable-area {
+  overflow: hidden auto;
+  flex: 1;
+  padding: 0 20px;
+  margin: 0 -20px;
+}
+
 .step-head {
-  margin: 14px 0 5px;
+  margin: 5px 0;
 }
 
 .step-body {
   flex: 1;
-  overflow: hidden auto;
-  padding: 0 20px 20px;
-  margin: 0 -20px;
+  padding-bottom: 20px;
 }
 
-.step-footer {
+.step-buttons {
   margin-top: 15px;
   display: flex;
   justify-content: flex-end;
@@ -32,15 +37,6 @@
 
 .new-payment-btn {
   margin-bottom: 10px;
-}
-
-.scrollable-area {
-  overflow: hidden auto;
-  flex: 1;
-
-  .step-body {
-    overflow: auto;
-  }
 }
 
 .status-checkboxes {
