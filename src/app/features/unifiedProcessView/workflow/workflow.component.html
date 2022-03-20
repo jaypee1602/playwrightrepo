@@ -182,7 +182,8 @@
               <mat-checkbox
                 color="primary"
                 [(ngModel)]="isInfoUnitValidated"
-                [disabled]="infoUnit?.status < 200">
+                [disabled]="detailsRegistrationDates && !detailsRegistrationDates?.isValid ||
+                  !formGroup200.valid || infoUnit?.status >= infoUnitStatus.SERVICE_VALIDATED">
                 <span translate>infoUnit.ascertainmentValidated</span>
                 <mat-icon fontSet="far" fontIcon="fa-question-circle" class="tooltip-icon"></mat-icon>
               </mat-checkbox>
@@ -218,7 +219,7 @@
           [disabled]="detailsRegistrationDates && !detailsRegistrationDates?.isValid
             || !formGroup200.valid || (isUpdating$ | async)"
           [text]="'actions.continue' | translate"
-          (buttonClickHandler)="proceedAscertainedStep(infoUnitStatus.SERVICE_VALIDATED)">
+          (buttonClickHandler)="proceedAscertainedStep(infoUnitStatus.ASCERTAINED)">
         </teal-button>
       </div>
     </ng-container>

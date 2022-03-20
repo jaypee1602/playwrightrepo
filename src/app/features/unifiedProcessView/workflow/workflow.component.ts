@@ -481,19 +481,12 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
   }
 
   getStatusFromCheckboxes(stepStatus: InfoUnitStatus): InfoUnitStatus {
-    // if (this.infoUnit?.status > InfoUnitStatus.SERVICE_VALIDATED) {
-    //   return this.infoUnit?.status;
-    // }
-    // if (this.isInfoUnitValidated && this.infoUnit?.status < InfoUnitStatus.ASCERTAINMENT_VALIDATED) {
-    //   return InfoUnitStatus.ASCERTAINMENT_VALIDATED;
-    // }
-    // if (this.isInfoUnitValidated && this.infoUnit?.status >= InfoUnitStatus.ASCERTAINMENT_VALIDATED) {
-    //   return InfoUnitStatus.ASCERTAINMENT_VALIDATED;
-    // }
-    // if (!this.isInfoUnitValidated && this.infoUnit?.status >= InfoUnitStatus.ASCERTAINMENT_VALIDATED) {
-    //   return InfoUnitStatus.ASCERTAINMENT_VALIDATED;
-    // }
-    // return this.infoUnit?.status;
+    if (this.infoUnit?.status >= InfoUnitStatus.SERVICE_VALIDATED) {
+      return this.infoUnit?.status;
+    }
+    if (this.isInfoUnitValidated && this.infoUnit?.status < InfoUnitStatus.ASCERTAINMENT_VALIDATED) {
+      return InfoUnitStatus.ASCERTAINMENT_VALIDATED;
+    }
     return stepStatus;
   }
 
@@ -507,15 +500,12 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       this.stepper.selectedIndex = 1;
       steps[0].completed = true;
       steps[1].completed = true;
-    } else if (
-      status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER &&
-      status < InfoUnitStatus.SERVICE_VALIDATED
-    ) {
+    } else if (status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER && status < InfoUnitStatus.ASCERTAINED) {
       this.stepper.selectedIndex = 2;
       steps[0].completed = true;
       steps[1].completed = true;
       steps[2].completed = true;
-    } else if (status >= InfoUnitStatus.SERVICE_VALIDATED) {
+    } else if (status >= InfoUnitStatus.ASCERTAINED) {
       this.stepper.selectedIndex = 3;
       steps[0].completed = true;
       steps[1].completed = true;
