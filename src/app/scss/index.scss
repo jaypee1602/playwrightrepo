@@ -994,8 +994,8 @@ button.button-ml {
   display: flex;
   align-items: center;
 
-  &.no-mb {
-    margin-bottom: 0;
+  &.h3-title-mb {
+    margin-bottom: 12px;
   }
 
   .mat-icon {
@@ -1010,6 +1010,7 @@ button.button-ml {
   &.mat-icon {
     width: 14px;
     height: 14px;
+    font-size: 14px;
   }
 }
 

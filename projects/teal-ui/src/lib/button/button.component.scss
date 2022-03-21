@@ -63,14 +63,14 @@
 .btn:disabled {
   background-color: $disabled;
   color: $disabled-text;
-  border: none;
+  border-color: transparent;
   cursor: not-allowed;
   opacity: 1;
 
   &:hover {
     background-color: $disabled;
     color: $disabled-text;
-    border: none;
+    border-color: transparent;
   }
 }
 

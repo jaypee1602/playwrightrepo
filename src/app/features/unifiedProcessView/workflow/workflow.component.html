@@ -124,29 +124,6 @@
                 (changes)="onChangeAccountingDate($event)">
               </do-details-registration-dates>
 
-              <hr class="hr">
-
-              <h3 class="h3-title" translate>basicEntities.bookings</h3>
-
-              <do-details-registration-form
-                class="grid-sm"
-                [sourceType]="UPV_SOURCE_TYPE"
-                [accountFormName]="accountFormName"
-                [formGroup]="formGroup200"
-                [costCenters1]="costCenters1"
-                [costCenters2]="costCenters2"
-                [defaultCost1Id]="infoUnit?.costCenter1Id"
-                [defaultCost2Id]="infoUnit?.costCenter2Id"
-                (deleteJournalEntry)="onDeleteJournalEntry($event)"
-                [accounts]="accounts"
-                [selectedRefObjectId]="selectedRefObjectId"
-                [isApplicableForReverseCharge]="isApplicableForReverseCharge"
-                [disabled]="!detailsRegistrationDates?.isValid"
-                [accountingData]="accountingData"
-                [selectedCategoryName]="selectedCategoryName"
-                (isReverseChargeTaxGroupTypeSelected)="isReverseChargeTaxGroupType = $event">
-              </do-details-registration-form>
-
               <teal-button
                 class="new-payment-btn"
                 type="button"
@@ -178,6 +155,29 @@
                 [selectedCategoryName]="selectedCategoryName"
                 [scheduledArray]="infoUnit?.scheduledPayments">
               </do-payment-scheduler-form>
+
+              <hr class="hr">
+
+              <h3 class="h3-title" translate>basicEntities.bookings</h3>
+
+              <do-details-registration-form
+                class="grid-sm"
+                [sourceType]="UPV_SOURCE_TYPE"
+                [accountFormName]="accountFormName"
+                [formGroup]="formGroup200"
+                [costCenters1]="costCenters1"
+                [costCenters2]="costCenters2"
+                [defaultCost1Id]="infoUnit?.costCenter1Id"
+                [defaultCost2Id]="infoUnit?.costCenter2Id"
+                (deleteJournalEntry)="onDeleteJournalEntry($event)"
+                [accounts]="accounts"
+                [selectedRefObjectId]="selectedRefObjectId"
+                [isApplicableForReverseCharge]="isApplicableForReverseCharge"
+                [disabled]="!detailsRegistrationDates?.isValid"
+                [accountingData]="accountingData"
+                [selectedCategoryName]="selectedCategoryName"
+                (isReverseChargeTaxGroupTypeSelected)="isReverseChargeTaxGroupType = $event">
+              </do-details-registration-form>
 
               <div *ngIf="hasValidateRights" class="status-checkboxes">
                 <mat-checkbox

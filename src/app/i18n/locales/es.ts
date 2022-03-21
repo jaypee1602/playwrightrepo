@@ -149,6 +149,7 @@ export const es = {
     approvedForPayment: 'Zur Zahlung freigegeben',
     matched: 'Matched',
     slogan: 'Together, anytime, anywhere.',
+    bookingAccount: 'Booking account',
   },
   views: {
     permissions: {

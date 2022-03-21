@@ -150,6 +150,7 @@ export const de = {
     approvedForPayment: 'Zur Zahlung freigegeben',
     matched: 'Matched',
     slogan: 'Zusammen, zu jeder Zeit, egal wo.',
+    bookingAccount: 'Buchhaltungskonto',
   },
   views: {
     permissions: {
