@@ -4,7 +4,7 @@
     <div class="summary-group summary-group-equal">
       <div class="summary-block">
         <span class="summary-title">
-          <mat-icon fontSet="far" fontIcon="fa-file-alt"></mat-icon>
+          <mat-icon>folder_open</mat-icon>
           <span translate>basicEntities.category</span>:&nbsp;
         </span>
         {{infoUnit?.category | categoryName}}
@@ -22,15 +22,15 @@
     <div class="summary-group" *ngIf="!isImportantDocument">
       <div class="summary-block">
         <span class="summary-title">
-          <mat-icon class="icon-check-circle">add_circle_outline</mat-icon>
+          <mat-icon>{{infoUnit?.paid ? 'check_circle_outline' : 'remove_circle_outline'}}</mat-icon>
         </span>
         {{infoUnit?.paid ? ('labels.paid' | translate) : ('labels.notPaid' | translate)}}
       </div>
       <div class="summary-block" *ngIf="isRefObjectTypePerson">
         <span class="summary-title">
-          <mat-icon class="icon-check-circle">check_circle_outline</mat-icon>
+          <mat-icon>{{infoUnit?.relevantForTaxes ? 'check_circle_outline' : 'remove_circle_outline'}}</mat-icon>
         </span>
-        <span translate>labels.relevantForTaxes</span>
+        {{(infoUnit?.relevantForTaxes ? 'labels.relevantForTaxes' : 'labels.notRelevantForTaxes') | translate}}
       </div>
     </div>
 
@@ -40,7 +40,7 @@
           <mat-icon fontSet="far" fontIcon="fa-file"></mat-icon>
           <span translate>infoUnit.documentTitle</span>:&nbsp;
         </span>
-        {{infoUnit?.documentTitle}}
+        {{infoUnit?.documentTitle || '-'}}
       </div>
     </div>
 
@@ -68,7 +68,7 @@
           <mat-icon fontSet="far" fontIcon="fa-file-alt"></mat-icon>
           <span translate>infoUnit.contractNumberShort</span>:&nbsp;
         </span>
-        {{infoUnit?.contract?.contractNumber}}
+        {{infoUnit?.contract?.contractNumber || '-'}}
       </div>
 
       <div class="summary-block" *ngIf="!isContract">
@@ -76,7 +76,7 @@
           <mat-icon fontSet="far" fontIcon="fa-file-alt"></mat-icon>
           <span translate>journalEntry.invoiceNumber</span>:&nbsp;
         </span>
-        {{infoUnit?.invoiceNumber}}
+        {{infoUnit?.invoiceNumber || '-'}}
       </div>
 
       <div class="summary-block">
@@ -84,7 +84,7 @@
           <mat-icon class="icon-calendar">calendar_today</mat-icon>
           <span>{{(isContract ? 'infoUnit.contractDocumentDate' : 'journalEntry.documentDate') | translate}}</span>:&nbsp;
         </span>
-        {{infoUnit?.accounting?.documentDate | localizedDate}}
+        {{infoUnit?.accounting?.documentDate ? (infoUnit?.accounting?.documentDate | localizedDate) : '-'}}
       </div>
     </div>
 
@@ -94,7 +94,7 @@
           <mat-icon class="icon-calendar">calendar_today</mat-icon>
           <span translate>journalEntry.dueDate</span>:&nbsp;
         </span>
-        {{infoUnit?.accounting?.dueDate | localizedDate}}
+        {{infoUnit?.accounting?.dueDate ? (infoUnit?.accounting?.dueDate | localizedDate) : '-'}}
       </div>
     </div>
 
@@ -104,7 +104,8 @@
           <mat-icon class="icon-calendar">calendar_today</mat-icon>
           <span translate>journalEntry.preliminaryVatReturnDate</span>:&nbsp;
         </span>
-        {{infoUnit?.accounting.preliminaryVatReturnDate | localizedDate: 'yyyy'}}
+        {{infoUnit?.accounting.preliminaryVatReturnDate ?
+          (infoUnit?.accounting.preliminaryVatReturnDate | localizedDate: 'yyyy') : '-'}}
       </div>
 
       <div class="summary-block">
@@ -112,7 +113,7 @@
           <mat-icon class="icon-calendar">calendar_today</mat-icon>
           <span translate>journalEntry.serviceDateStart2</span>:&nbsp;
         </span>
-        {{infoUnit?.accounting.serviceDateStart | localizedDate}}
+        {{infoUnit?.accounting.serviceDateStart ? (infoUnit?.accounting.serviceDateStart | localizedDate) : '-'}}
       </div>
     </div>
 
@@ -122,7 +123,8 @@
           <mat-icon class="icon-calendar">calendar_today</mat-icon>
           <span translate>journalEntry.preliminaryVatReturnDateMonth</span>:&nbsp;
         </span>
-        {{infoUnit?.accounting.preliminaryVatReturnDate | localizedDate: 'LLLL'}}
+        {{infoUnit?.accounting.preliminaryVatReturnDate ?
+          (infoUnit?.accounting.preliminaryVatReturnDate | localizedDate: 'LLLL') : '-'}}
       </div>
 
       <div class="summary-block">
@@ -130,7 +132,7 @@
           <mat-icon class="icon-calendar">calendar_today</mat-icon>
           <span translate>journalEntry.serviceDateEnd2</span>:&nbsp;
         </span>
-        {{infoUnit?.accounting.serviceDateEnd | localizedDate}}
+        {{infoUnit?.accounting.serviceDateEnd ? (infoUnit?.accounting.serviceDateEnd | localizedDate) : '-'}}
       </div>
     </div>
 
