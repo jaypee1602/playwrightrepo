@@ -557,7 +557,7 @@ export const de = {
     dueDate: 'Fällig am',
     net: 'netto',
     Net: 'Netto',
-    total: 'Total',
+    total: 'Gesamtbetrag',
     bookingText: 'Buchungstext',
     ust: 'USt-Betrag',
     ust2: 'USt-Bet',

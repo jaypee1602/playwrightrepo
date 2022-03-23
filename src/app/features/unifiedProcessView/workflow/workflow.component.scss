@@ -20,6 +20,10 @@
   margin: 5px 0;
 }
 
+.step-head-mb {
+  margin-bottom: 25px;
+}
+
 .step-body {
   flex: 1;
   padding-bottom: 20px;
@@ -49,4 +53,10 @@
   .tooltip-icon {
     margin-left: 6px;
   }
+}
+
+.validate-btn-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: end;
 }

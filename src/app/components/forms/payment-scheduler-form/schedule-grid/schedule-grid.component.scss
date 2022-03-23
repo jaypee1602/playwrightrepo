@@ -60,62 +60,6 @@
 
 .payments-buttons {
   margin-top: 6px;
-  text-align: right;
-}
-
-th.mat-header-cell:first-of-type,
-td.mat-cell:first-of-type,
-td.mat-footer-cell:first-of-type {
-  padding-left: 0;
-}
-
-th.mat-header-cell:last-of-type,
-td.mat-cell:last-of-type,
-td.mat-footer-cell:last-of-type {
-  padding-right: 0;
-}
-
-tr.mat-header-row {
-  height: 32px;
-}
-
-tr:not(.detail-row).mat-row,
-tr:not(.detail-row).mat-footer-row {
-  height: 45px;
-}
-
-td.mat-cell {
-  border-bottom-width: 0;
-}
-
-.mat-column-editColumn,
-.mat-column-select {
-  width: 16px;
-  line-height: 1;
-}
-
-.mat-column-accountName,
-.mat-column-preliminaryVatReturnDate {
-  width: calc(40% - 16px);
-  padding: 0 8px;
-}
-
-.mat-column-executionDateTime,
-.mat-column-amount {
-  width: 10%;
-}
-
-.mat-column-executionDateTime {
-  padding-right: 8px;
-}
-
-.mat-table .mat-column-editColumn {
-  .mat-icon-button {
-    width: 24px;
-    height: 24px;
-  }
-
-  .mat-icon {
-    font-size: 21px;
-  }
+  display: flex;
+  justify-content: end;
 }

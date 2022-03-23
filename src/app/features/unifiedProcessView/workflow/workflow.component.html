@@ -231,7 +231,7 @@
       <div class="scrollable-area">
         <mat-spinner *ngIf="isUpdating$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
         <ng-container *ngIf="!(isUpdating$ | async)">
-          <div class="step-head">
+          <div class="step-head step-head-mb">
             <do-summary
               [isImportantDocument]="isImportantDocument"
               [isRefObjectTypePerson]="isRefObjectTypePerson"
@@ -241,22 +241,25 @@
             </do-summary>
           </div>
           <div class="step-body">
-            <do-payments-for-approve-grid
-              class="payments-grid"
-              *ngIf="infoUnit?.scheduledPayments?.length"
-              [payments]="infoUnit?.scheduledPayments"
-              (selectPaymentsForApprove)="selectPaymentsForApprove($event)">
-            </do-payments-for-approve-grid>
-            <!--        <div class="text-right">-->
-            <!--          <teal-button-->
-            <!--            type="button"-->
-            <!--            size="medium"-->
-            <!--            buttonClass="secondary"-->
-            <!--            iconBefore="check"-->
-            <!--            [text]="'actions.validate' | translate"-->
-            <!--            (buttonClickHandler)="validatePayments()">-->
-            <!--          </teal-button>-->
-            <!--        </div>-->
+            <ng-containe *ngIf="infoUnit?.scheduledPayments?.length">
+              <h3 class="h3-title h3-title-mb" translate>basicEntities.bookings</h3>
+              <do-payments-for-approve-grid
+                class="payments-grid"
+                [payments]="infoUnit?.scheduledPayments"
+                (selectPaymentsForApprove)="selectPaymentsForApprove($event)">
+              </do-payments-for-approve-grid>
+              <div class="validate-btn-wrap">
+                <teal-button
+                  type="button"
+                  size="small"
+                  buttonClass="secondary"
+                  iconBefore="check"
+                  [text]="'actions.validate' | translate"
+                  (buttonClickHandler)="validatePayments()">
+                </teal-button>
+                &nbsp;<mat-icon fontSet="far" fontIcon="fa-question-circle" class="tooltip-icon"></mat-icon>
+              </div>
+            </ng-containe>
           </div>
         </ng-container>
       </div>
@@ -274,7 +277,7 @@
           buttonClass="primary"
           [disabled]="isUpdating$ | async"
           [text]="(infoUnit?.paid ? 'views.scheduledPayments.approveForMatching' : 'views.scheduledPayments.approveForPayment') | translate"
-          (buttonClickHandler)="proceedApprovingStep(infoUnitStatus.PAYMENT_APPROVED)">
+          (buttonClickHandler)="proceedApprovingStep()">
         </teal-button>
       </div>
     </ng-container>

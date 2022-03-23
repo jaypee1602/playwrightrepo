@@ -301,19 +301,14 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       });
   }
 
-  proceedApprovingStep(stepStatus?: InfoUnitStatus) {
+  proceedApprovingStep() {
     const { scheduledPayments } = this.infoUnit;
     const mappedScheduledPayments = scheduledPayments.map((item) => {
       const isApproved = this.scheduledPaymentsApproveIds.includes(item.id);
-      return { ...item, approved: isApproved };
+      return { ...item, approved: item.approved || isApproved };
     });
-    const status = Math.max(this.infoUnit.status, stepStatus);
     this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
-    this.infoUnitService
-      .save({ ...this.infoUnit, scheduledPayments: mappedScheduledPayments, status }, true)
-      .subscribe(() => {
-        this.infoUnitWasShared.emit();
-      });
+    this.infoUnitService.save({ ...this.infoUnit, scheduledPayments: mappedScheduledPayments }, true);
   }
 
   hideInfoUnit(): void {

@@ -40,6 +40,12 @@
     &:not(.icon-only) {
       padding: list-to-rem(6px 16px);
     }
+
+    .mat-icon {
+      height: 16px;
+      width: 16px;
+      font-size: 16px;
+    }
   }
 
   &.medium {
