@@ -84,26 +84,6 @@ export enum InfoUnitStatusNumber {
   EXPORTED,
 }
 
-export const StatusMap = {
-  0: InfoUnitStatusString.CREATED,
-  50: InfoUnitStatusString.UPLOADED,
-  80: InfoUnitStatusString.UPLOADED_OCR,
-  110: InfoUnitStatusString.PRE_ASCERTAINED_OCR,
-  150: InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER,
-  160: InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER_OCR,
-  200: InfoUnitStatusString.ASCERTAINED,
-  210: InfoUnitStatusString.ASCERTAINED_OCR,
-  300: InfoUnitStatusString.ASCERTAINMENT_VALIDATED,
-  400: InfoUnitStatusString.SERVICE_VALIDATED,
-  500: InfoUnitStatusString.PAYMENT_APPROVED,
-  600: InfoUnitStatusString.PAID,
-  650: InfoUnitStatusString.TO_BE_MATCHED,
-  660: InfoUnitStatusString.PARTIALLY_MATCHED,
-  675: InfoUnitStatusString.MATCHED,
-  700: InfoUnitStatusString.REVIEWED,
-  800: InfoUnitStatusString.EXPORTED,
-};
-
 export enum WorkflowStep {
   PRE_ASCERTAINED,
   PRE_ASCERTAINED_HAS_PARTNER,
