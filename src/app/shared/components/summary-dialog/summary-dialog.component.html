@@ -64,7 +64,7 @@
           <div class="summary-group" *ngIf="!isImportantDocument && infoUnit?.paid">
             <div class="summary-block">
               <span class="summary-title">
-                <i *ngClass="paymentAccountType.BANK_ACCOUNT === infoUnit?.paymentAccountType ? 'mi-credit-card' : 'mi-bookmark'"></i>
+                <i [ngClass]="paymentAccountType.BANK_ACCOUNT === infoUnit?.paymentAccountType ? 'mi-credit-card' : 'mi-bookmark'"></i>
                 {{(paymentAccountType.BANK_ACCOUNT === infoUnit?.paymentAccountType ?
                   'labels.bankAccount' : 'basicEntities.cashbook') | translate}}:&nbsp;
               </span>

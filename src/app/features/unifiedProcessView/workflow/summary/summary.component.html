@@ -22,13 +22,13 @@
     <div class="summary-group" *ngIf="!isImportantDocument">
       <div class="summary-block">
         <span class="summary-title">
-          <i *ngClass="infoUnit?.paid ? 'mi-circle-check' : 'circle-remove'"></i>
+          <i [ngClass]="infoUnit?.paid ? 'mi-circle-check' : 'circle-remove'"></i>
         </span>
         {{infoUnit?.paid ? ('labels.paid' | translate) : ('labels.notPaid' | translate)}}
       </div>
       <div class="summary-block" *ngIf="isRefObjectTypePerson">
         <span class="summary-title">
-          <i *ngClass="infoUnit?.relevantForTaxes ? 'mi-circle-check' : 'circle-remove'"></i>
+          <i [ngClass]="infoUnit?.relevantForTaxes ? 'mi-circle-check' : 'circle-remove'"></i>
         </span>
         {{(infoUnit?.relevantForTaxes ? 'labels.relevantForTaxes' : 'labels.notRelevantForTaxes') | translate}}
       </div>
