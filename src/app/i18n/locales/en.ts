@@ -421,6 +421,12 @@ export const en = {
       pause: 'Stop',
       annotation: 'Annotation',
       comment: 'Comment',
+      commentDialog: {
+        title: 'Kommentieren',
+        cancelButtonLabel: 'Abbrechen',
+        confirmButtonLabel: 'Absenden',
+        addComent: 'Kommentar hinzufügen',
+      },
       confirmContinue: 'Are you sure you want to continue?',
       deleteInfoUnits: 'Wollen Sie das Dokument wirklich löschen?',
       deleteJournalEntry: 'Wollen Sie die Buchung wirklich löschen?',

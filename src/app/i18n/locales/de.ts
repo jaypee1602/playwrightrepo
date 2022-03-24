@@ -420,6 +420,12 @@ export const de = {
       pause: 'Pausieren',
       annotation: 'Anmerkung',
       comment: 'Kommentieren',
+      commentDialog: {
+        title: 'Kommentieren',
+        cancelButtonLabel: 'Abbrechen',
+        confirmButtonLabel: 'Absenden',
+        addComent: 'Kommentar hinzufügen',
+      },
       confirmContinue: 'Are you sure you want to continue?',
       deleteInfoUnits: 'Wollen Sie das Dokument wirklich löschen?',
       deleteJournalEntry: 'Wollen Sie die Buchung wirklich löschen?',
