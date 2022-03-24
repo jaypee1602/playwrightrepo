@@ -217,3 +217,11 @@ a.mat-button:hover {
     padding: 0 5px;
   }
 }
+
+do-button::ng-deep {
+  button {
+    font-size: 24px;
+  }
+}
+
+

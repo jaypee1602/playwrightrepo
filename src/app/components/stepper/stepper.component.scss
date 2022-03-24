@@ -65,10 +65,11 @@
     }
 
     &.completed:before {
-      content: url('../../../assets/images/icons/done_icon.svg');
+      content: "\f11b";
       color: white;
       border-color: #18ed77;
       background-color: #18ed77;
+      font-family: icons;
     }
 
     &.completed:after {
