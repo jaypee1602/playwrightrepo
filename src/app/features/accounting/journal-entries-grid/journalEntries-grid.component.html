@@ -139,10 +139,10 @@
       <button mat-icon-button class="edit-button" (click)="editEntry(journalEntry)"
               *ngIf="journalEntry.sourceType === journalEntrySourceType.MANUAL_BOOKING"
               [disabled]="journalEntry?.status === journalEntryStatus.EXPORTED">
-        <mat-icon>edit</mat-icon>
+        <i class="mi-edit"></i>
       </button>
       <button mat-icon-button disabled *ngIf="journalEntry.sourceType !== journalEntrySourceType.MANUAL_BOOKING">
-        <mat-icon>edit</mat-icon>
+        <i class="mi-edit"></i>
       </button>
     </td>
   </ng-container>
@@ -154,10 +154,10 @@
       <button mat-icon-button class="delete-button" (click)="deleteEntry(journalEntry)"
               *ngIf="journalEntry.sourceType === journalEntrySourceType.MANUAL_BOOKING"
               [disabled]="journalEntry?.status === journalEntryStatus.EXPORTED">
-        <mat-icon>delete</mat-icon>
+        <i class="mi-circle-error"></i>
       </button>
       <button mat-icon-button disabled *ngIf="journalEntry.sourceType !== journalEntrySourceType.MANUAL_BOOKING">
-        <mat-icon>delete</mat-icon>
+        <i class="mi-circle-error"></i>
       </button>
     </td>
   </ng-container>

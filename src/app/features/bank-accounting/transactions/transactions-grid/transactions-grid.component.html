@@ -87,7 +87,7 @@
         mat-icon-button
         (click)="assign.emit(transaction); $event.stopPropagation()"
         [disabled]="(!transaction?.amount || transaction?.status === transactionStatus.MATCHED) || !transaction?.refObjectId$" >
-        <mat-icon matTooltip="{{!transaction?.refObjectId$ ? ('views.transactions.assignTooltip' | translate) : ''}}">assignment</mat-icon>
+        <i class="mi-document-empty"  matTooltip="{{!transaction?.refObjectId$ ? ('views.transactions.assignTooltip' | translate) : ''}}"></i>
       </button>
     </td>
   </ng-container>
@@ -103,7 +103,7 @@
         mat-icon-button
         *ngIf="transaction?.status === transactionStatus.MATCHED && transaction?.matching"
         (click)="viewMatching.emit(transaction)">
-        <mat-icon>compare_arrows</mat-icon>
+        <i class="mi-switch"></i>
       </button>
     </td>
   </ng-container>
@@ -119,7 +119,7 @@
         mat-icon-button
         *ngIf="transaction?.status === transactionStatus.MATCHED && transaction?.transactionAssign"
         (click)="viewJournalEntry.emit(transaction)">
-        <mat-icon>library_books</mat-icon>
+        <i class="mi-document"></i>
       </button>
     </td>
   </ng-container>
