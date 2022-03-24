@@ -486,7 +486,10 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
     if (InfoUnitStatusNumber[this.infoUnit?.status] >= InfoUnitStatusNumber.SERVICE_VALIDATED) {
       return this.infoUnit?.status;
     }
-    if (this.isInfoUnitValidated && InfoUnitStatusNumber[this.infoUnit?.status] < InfoUnitStatusNumber.ASCERTAINMENT_VALIDATED) {
+    if (
+      this.isInfoUnitValidated &&
+      InfoUnitStatusNumber[this.infoUnit?.status] < InfoUnitStatusNumber.ASCERTAINMENT_VALIDATED
+    ) {
       return InfoUnitStatusString.ASCERTAINMENT_VALIDATED;
     }
     return stepStatus;
@@ -505,7 +508,10 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       this.stepper.selectedIndex = 1;
       steps[0].completed = true;
       steps[1].completed = true;
-    } else if (InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER && InfoUnitStatusNumber[status] < InfoUnitStatusNumber.ASCERTAINED) {
+    } else if (
+      InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER &&
+      InfoUnitStatusNumber[status] < InfoUnitStatusNumber.ASCERTAINED
+    ) {
       this.stepper.selectedIndex = 2;
       steps[0].completed = true;
       steps[1].completed = true;
