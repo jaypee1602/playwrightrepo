@@ -1,4 +1,4 @@
-<mat-icon mat-dialog-close class="close-dialog-btn">close</mat-icon>
+<i mat-dialog-close  class="close-dialog-btn mi-close"></i>
 <h1 mat-dialog-title>
   <span translate class="title-text">labels.summary</span>
   <ul class="title-data">
@@ -21,7 +21,7 @@
           <div class="summary-group summary-group-equal">
             <div class="summary-block">
               <span class="summary-title">
-                <mat-icon>folder_open</mat-icon>
+                <i class="mi-folder"></i>
                 <span translate>basicEntities.category</span>:&nbsp;
               </span>
               {{infoUnit?.category ? (infoUnit?.category | categoryName) : '-'}}
@@ -29,7 +29,7 @@
 
             <div class="summary-block">
               <span class="summary-title">
-                <mat-icon class="icon-person">person_outline</mat-icon>
+                <i class="mi-user"></i>
                 <span translate>basicEntities.referenceObject</span>:&nbsp;
               </span>
               {{infoUnit?.refObjectId ? (infoUnit?.refObjectId | refObjectName) : '-'}}
@@ -39,7 +39,7 @@
           <div class="summary-group" *ngIf="infoUnit?.subCategory">
             <div class="summary-block">
               <span class="summary-title">
-                <mat-icon fontSet="far" fontIcon="fa-file-alt"></mat-icon>
+                <i class="mi-folder"></i>
                 <span translate>basicEntities.subCategory</span>:&nbsp;
               </span>
               {{infoUnit?.subCategory | categoryName}}
@@ -49,13 +49,13 @@
           <div class="summary-group" *ngIf="!isImportantDocument">
             <div class="summary-block">
               <span class="summary-title">
-                <mat-icon>{{infoUnit?.paid ? 'check_circle_outline' : 'remove_circle_outline'}}</mat-icon>
+                <i [ngClass]="infoUnit?.paid ? 'mi-circle-check' : 'mi-circle-remove'"></i>
               </span>
               {{infoUnit?.paid ? ('labels.paid' | translate) : ('labels.notPaid' | translate)}}
             </div>
             <div class="summary-block" *ngIf="isRefObjectTypePerson">
               <span class="summary-title">
-                <mat-icon>{{infoUnit?.relevantForTaxes ? 'check_circle_outline' : 'remove_circle_outline'}}</mat-icon>
+                <i [ngClass]="infoUnit?.relevantForTaxes ? 'mi-circle-check' : 'mi-circle-remove'"></i>
               </span>
               {{(infoUnit?.relevantForTaxes ? 'labels.relevantForTaxes' : 'labels.notRelevantForTaxes') | translate}}
             </div>
@@ -64,8 +64,7 @@
           <div class="summary-group" *ngIf="!isImportantDocument && infoUnit?.paid">
             <div class="summary-block">
               <span class="summary-title">
-                <mat-icon>{{paymentAccountType.BANK_ACCOUNT === infoUnit?.paymentAccountType ?
-                  'credit_card' : 'bookmark_border'}}</mat-icon>
+                <i [ngClass]="paymentAccountType.BANK_ACCOUNT === infoUnit?.paymentAccountType ? 'mi-credit-card' : 'mi-bookmark'"></i>
                 {{(paymentAccountType.BANK_ACCOUNT === infoUnit?.paymentAccountType ?
                   'labels.bankAccount' : 'basicEntities.cashbook') | translate}}:&nbsp;
               </span>
@@ -77,7 +76,7 @@
           <div class="summary-group" *ngIf="isImportantDocument">
             <div class="summary-block">
               <span class="summary-title">
-                <mat-icon fontSet="far" fontIcon="fa-file"></mat-icon>
+                <i class="mi-document"></i>
                 <span translate>infoUnit.documentTitle</span>:&nbsp;
               </span>
               {{infoUnit?.documentTitle || '-'}}
@@ -118,7 +117,7 @@
           <div class="summary-group">
             <div class="summary-block">
               <span class="summary-title">
-                <mat-icon fontSet="far" fontIcon="fa-building"></mat-icon>
+                <i class="mi-tablet"></i>
                 <span translate>basicEntities.partner</span>:&nbsp;
               </span>
               {{infoUnit?.partnerId ? (infoUnit?.partnerId | partnerName | async) : '-'}}
@@ -128,7 +127,7 @@
         <div class="summary-group summary-group-equal">
           <div class="summary-block">
             <span class="summary-title">
-              <mat-icon class="icon-person">person_outline</mat-icon>
+              <i class="mi-user"></i>
               <span translate>views.partner.name2</span>:&nbsp;
             </span>
             {{partner?.name || '-'}}
@@ -144,7 +143,7 @@
         <div class="summary-group summary-group-equal">
           <div class="summary-block">
             <span class="summary-title">
-              <mat-icon>phone</mat-icon>
+              <i class="mi-call"></i>
               <span translate>views.partner.phone1Short</span>:&nbsp;
             </span>
             {{partner?.phone1 || '-'}}
@@ -160,7 +159,7 @@
         <div class="summary-group summary-group-equal">
           <div class="summary-block">
             <span class="summary-title">
-              <mat-icon>phone</mat-icon>
+              <i class="mi-call"></i>
               <span translate>views.partner.phone2Short</span>:&nbsp;
             </span>
             {{partner?.phone2 || '-'}}
@@ -176,7 +175,7 @@
         <div class="summary-group summary-group-equal">
           <div class="summary-block">
             <span class="summary-title">
-              <mat-icon>email</mat-icon>
+              <i class="mi-email"></i>
               <span translate>views.partner.email</span>:&nbsp;
             </span>
             {{partner?.email || '-'}}
@@ -194,7 +193,7 @@
         <div class="summary-group summary-group-equal">
           <div class="summary-block">
             <span class="summary-title">
-              <mat-icon class="icon-person">person_outline</mat-icon>
+              <i class="mi-user"></i>
               <span translate>views.partner.vatId</span>:&nbsp;
             </span>
             {{partner?.vatId || '-'}}
@@ -210,7 +209,7 @@
         <div class="summary-group summary-group-equal">
           <div class="summary-block">
             <span class="summary-title">
-              <mat-icon class="icon-person">person_outline</mat-icon>
+              <i class="mi-user"></i>
               <span translate>views.partner.vatId2</span>:&nbsp;
             </span>
             {{partner?.vatId2 || '-'}}
@@ -228,7 +227,7 @@
         <div class="summary-group summary-group-equal">
           <div class="summary-block">
             <span class="summary-title">
-              <mat-icon class="icon-person">credit_card</mat-icon>
+              <i class="mi-credit-card"></i>
               <span translate>views.partner.iban</span>:&nbsp;
             </span>
             {{partner?.id ? (partner?.id | partnerIban | async) : '-'}}
@@ -260,7 +259,7 @@
           <div class="summary-group summary-group-equal">
             <div class="summary-block" *ngIf="isContract">
               <span class="summary-title">
-                <mat-icon fontSet="far" fontIcon="fa-file-alt"></mat-icon>
+                <i class="mi-folder"></i>
                 <span translate>infoUnit.contractNumberShort</span>:&nbsp;
               </span>
               {{infoUnit?.contract?.contractNumber || '-'}}
@@ -268,7 +267,7 @@
 
             <div class="summary-block" *ngIf="!isContract">
               <span class="summary-title">
-                <mat-icon fontSet="far" fontIcon="fa-file-alt"></mat-icon>
+                <i class="mi-folder"></i>
                 <span translate>journalEntry.invoiceNumber</span>:&nbsp;
               </span>
               {{infoUnit?.invoiceNumber || '-'}}
@@ -276,7 +275,7 @@
 
             <div class="summary-block">
               <span class="summary-title">
-                <mat-icon class="icon-calendar">calendar_today</mat-icon>
+                <i class="mi-calendar"></i>
                 <span>{{(isContract ? 'infoUnit.contractDocumentDate' : 'journalEntry.documentDate') | translate}}</span>:&nbsp;
               </span>
               {{infoUnit?.accounting?.documentDate ? (infoUnit?.accounting?.documentDate | localizedDate) : '-'}}
@@ -286,7 +285,7 @@
           <div class="summary-group summary-group-equal">
             <div class="summary-block">
               <span class="summary-title">
-                <mat-icon class="icon-calendar">calendar_today</mat-icon>
+                <i class="mi-calendar"></i>
                 <span translate>journalEntry.dueDate</span>:&nbsp;
               </span>
               {{infoUnit?.accounting?.dueDate ? (infoUnit?.accounting?.dueDate | localizedDate) : '-'}}
@@ -296,7 +295,7 @@
           <div class="summary-group summary-group-equal">
             <div class="summary-block">
               <span class="summary-title">
-                <mat-icon class="icon-calendar">calendar_today</mat-icon>
+                <i class="mi-calendar"></i>
                 <span translate>journalEntry.preliminaryVatReturnDate</span>:&nbsp;
               </span>
               {{infoUnit?.accounting.preliminaryVatReturnDate ?
@@ -305,7 +304,7 @@
 
             <div class="summary-block">
               <span class="summary-title">
-                <mat-icon class="icon-calendar">calendar_today</mat-icon>
+                <i class="mi-calendar"></i>
                 <span translate>journalEntry.serviceDateStart2</span>:&nbsp;
               </span>
               {{infoUnit?.accounting.serviceDateStart ? (infoUnit?.accounting.serviceDateStart | localizedDate) : '-'}}
@@ -315,7 +314,7 @@
           <div class="summary-group summary-group-equal">
             <div class="summary-block">
               <span class="summary-title">
-                <mat-icon class="icon-calendar">calendar_today</mat-icon>
+                <i class="mi-calendar"></i>
                 <span translate>journalEntry.preliminaryVatReturnDateMonth</span>:&nbsp;
               </span>
               {{infoUnit?.accounting.preliminaryVatReturnDate ?
@@ -324,7 +323,7 @@
 
             <div class="summary-block">
               <span class="summary-title">
-                <mat-icon class="icon-calendar">calendar_today</mat-icon>
+                <i class="mi-calendar"></i>
                 <span translate>journalEntry.serviceDateEnd2</span>:&nbsp;
               </span>
               {{infoUnit?.accounting.serviceDateEnd ? (infoUnit?.accounting.serviceDateEnd | localizedDate) : '-'}}
@@ -343,7 +342,7 @@
               <div class="summary-group">
                 <div class="summary-block full-width">
                   <span class="summary-title">
-                    <mat-icon fontSet="fas" fontIcon="fa-book-open"></mat-icon>
+                    <i class="mi-book"></i>
                     <span translate>journalEntry.account</span>:&nbsp;
                   </span>
                   {{ position?.konto | accountName | async }} / #{{ position?.konto }}
@@ -382,7 +381,7 @@
             <div class="summary-group summary-group-equal">
               <div class="summary-block">
                 <span class="summary-title">
-                  <mat-icon class="icon-calendar">calendar_today</mat-icon>
+                  <i class="mi-calendar"></i>
                   <span translate>journalEntry.serviceDateStart2</span>:&nbsp;
                 </span>
                 {{position?.serviceDateStart ? (position?.serviceDateStart | localizedDate) : '-'}}
@@ -398,7 +397,7 @@
             <div class="summary-group summary-group-equal">
               <div class="summary-block">
                 <span class="summary-title">
-                  <mat-icon class="icon-calendar">calendar_today</mat-icon>
+                  <i class="mi-calendar"></i>
                   <span translate>journalEntry.serviceDateEnd2</span>:&nbsp;
                 </span>
                 {{position?.serviceDateEnd ? (position?.serviceDateEnd | localizedDate) : '-'}}
@@ -414,7 +413,7 @@
             <div class="summary-group summary-group-equal">
               <div class="summary-block">
                 <span class="summary-title">
-                  <mat-icon class="icon-calendar">calendar_today</mat-icon>
+                  <i class="mi-calendar"></i>
                   <span translate>journalEntry.preliminaryVatReturnDate</span>:&nbsp;
                 </span>
                 {{position?.preliminaryVatReturnDate?.year ?
@@ -459,7 +458,7 @@
               <div class="summary-group">
                 <div class="summary-block full-width">
                   <span class="summary-title">
-                    <mat-icon class="icon-calendar">calendar_today</mat-icon>
+                    <i class="mi-calendar"></i>
                     <span translate>views.scheduledPayments.dueDateDay</span>:&nbsp;
                   </span>
                   {{scheduledPayment?.executionDateTime ? (scheduledPayment?.executionDateTime | localizedDate) : '-'}}
@@ -480,7 +479,7 @@
                   <div class="summary-group">
                     <div class="summary-block full-width">
                       <span class="summary-title">
-                        <mat-icon fontSet="fas" fontIcon="fa-book-open"></mat-icon>
+                        <i class="mi-book"></i>
                         <span translate>journalEntry.account</span>:&nbsp;
                       </span>
                       {{position?.konto? (position?.konto | accountName | async) : '-'}} / #{{ position?.konto || '-'}}
@@ -519,7 +518,7 @@
                 <div class="summary-group summary-group-equal">
                   <div class="summary-block">
                     <span class="summary-title">
-                      <mat-icon class="icon-calendar">calendar_today</mat-icon>
+                      <i class="mi-calendar"></i>
                       <span translate>journalEntry.serviceDateStart2</span>:&nbsp;
                     </span>
                     {{position?.serviceDateStart ? (position?.serviceDateStart | localizedDate) : '-'}}
@@ -535,7 +534,7 @@
                 <div class="summary-group summary-group-equal">
                   <div class="summary-block">
                     <span class="summary-title">
-                      <mat-icon class="icon-calendar">calendar_today</mat-icon>
+                      <i class="mi-calendar"></i>
                       <span translate>journalEntry.serviceDateEnd2</span>:&nbsp;
                     </span>
                     {{position?.serviceDateEnd ? (position?.serviceDateEnd | localizedDate) : '-'}}
@@ -551,7 +550,7 @@
                 <div class="summary-group summary-group-equal">
                   <div class="summary-block">
                     <span class="summary-title">
-                      <mat-icon class="icon-calendar">calendar_today</mat-icon>
+                      <i class="mi-calendar"></i>
                       <span translate>journalEntry.preliminaryVatReturnDate</span>:&nbsp;
                     </span>
                     {{position?.preliminaryVatReturnDate?.year ?
@@ -597,14 +596,14 @@
           <div class="summary-group summary-group-equal">
             <div class="summary-block">
               <span class="summary-title">
-                <mat-icon>{{infoUnit?.paid ? 'check_circle_outline' : 'remove_circle_outline'}}</mat-icon>
+                <i [ngClass]="infoUnit?.paid ? 'mi-circle-check' : 'mi-circle-remove'"></i>
               </span>
               {{infoUnit?.paid ? ('labels.paid' | translate) : ('labels.notPaid' | translate)}}
             </div>
 
             <div class="summary-block">
               <span class="summary-title">
-                <mat-icon class="icon-person">credit_card</mat-icon>
+                <i class="mi-credit-card"></i>
                 <span translate>views.partner.iban</span>:&nbsp;
               </span>
               {{partner?.id ? (partner?.id | partnerIban | async) : '-'}}

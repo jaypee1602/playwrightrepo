@@ -441,7 +441,6 @@ button.button-ml {
     width: 30px;
     height: 30px;
     line-height: 30px;
-    margin-left: 5px;
   }
   .mat-icon {
     font-size: 20px;
@@ -1143,7 +1142,10 @@ button.button-ml {
 
     &:not(.no-icon) {
       position: relative;
-      padding-left: 23px;
+    }
+
+    i {
+      padding-right: 8px;
     }
   }
 

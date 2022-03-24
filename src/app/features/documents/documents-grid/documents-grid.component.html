@@ -22,7 +22,7 @@
                 ? 'primary'
                 : null
             "
-            type="filter_list"
+            type="filter-alt"
             (click)="openSelect(filterSelectNames.status)"
           >
           </do-button>
@@ -87,7 +87,7 @@
             [color]="
               filterValues[filterNames.fromDate] ? 'primary' : null
             "
-            type="date_range"
+            type="calendar"
             (click)="fromDate.open()"
           >
           </do-button>
@@ -98,7 +98,7 @@
               filterValues[filterNames.toDate] ? 'primary' : null
             "
             color="none"
-            type="date_range"
+            type="calendar"
             (click)="toDate.open()"
           >
           </do-button>
@@ -135,7 +135,7 @@
                 ? 'primary'
                 : null
             "
-            type="filter_list"
+            type="filter-alt"
             (click)="openSelect(filterSelectNames.partner)"
           >
           </do-button>
@@ -172,7 +172,7 @@
                 ? 'primary'
                 : null
             "
-            type="filter_list"
+            type="filter-alt"
             (click)="openSelect(filterSelectNames.category)"
           >
           </do-button>
@@ -208,7 +208,7 @@
                 ? 'primary'
                 : null
             "
-            type="filter_list"
+            type="filter-alt"
             (click)="openSelect(filterSelectNames.refObject)"
           >
           </do-button>
@@ -246,7 +246,7 @@
                 ? 'primary'
                 : null
             "
-            type="filter_list"
+            type="filter-alt"
             (click)="openSelect(filterSelectNames.user)"
           >
           </do-button>
@@ -272,7 +272,7 @@
       </th>
       <td mat-cell *matCellDef="let infoUnit">
         <button mat-icon-button (click)="onDisplaySummary(infoUnit)">
-          <mat-icon>info</mat-icon>
+          <i class="mi-circle-information"></i>
         </button>
       </td>
     </ng-container>
@@ -286,7 +286,7 @@
         <teal-button
           type="button"
           size="medium"
-          buttonClass="primary"
+          buttonClass="ghost"
           iconOnly="edit"
           [disabled]="infoUnit?.status >= status.PAYMENT_APPROVED"
           routerLink="/{{ routesList.unifiedProcessView }}"

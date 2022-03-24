@@ -8,16 +8,16 @@ import { ThemePalette } from '@angular/material/core/common-behaviors/color';
 export class ButtonComponent {
   tooltips = {
     save: 'Speichern',
-    forward: 'Weiterleiten',
+    send: 'Weiterleiten',
     pause: 'Pausieren',
     delete: 'Löschen',
     note_add: 'Upload',
     add: 'Add',
     home: 'Dashboard',
     mail: 'Inbox',
-    comment: 'Kommentieren',
+    message: 'Kommentieren',
     settings: 'Settings',
-    star: 'Remove widget',
+    'circle-remove': 'Remove widget',
   };
 
   @Input() type: string;
