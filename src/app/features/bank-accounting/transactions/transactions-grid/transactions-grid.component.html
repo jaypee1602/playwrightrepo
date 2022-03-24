@@ -1,5 +1,11 @@
-<table mat-table [dataSource]="dataSource" matSort matSortDisableClear
-       [ngClass]="{'table-row-pointer': _isSelection}" aria-label="Transactions list">
+<table mat-table
+       matSort
+       [dataSource]="dataSource"
+       [ngClass]="{'table-row-pointer': _isSelection}"
+       aria-label="Transactions list"
+       matSortActive="valueDate"
+       matSortDirection="desc"
+       matSortDisableClear>
 
   <!-- Checkbox Column -->
   <ng-container matColumnDef="select" *ngIf="_isSelection">

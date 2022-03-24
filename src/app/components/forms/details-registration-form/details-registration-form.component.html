@@ -3,7 +3,7 @@
        class="position-row">
     <div [formGroupName]="i">
       <div class="row">
-        <div class="col-sm-3">
+        <div class="col-sm-4">
           <div class="row">
             <div class="col-sm-12">
               <do-accounts-select
@@ -17,7 +17,7 @@
             </div>
           </div>
         </div>
-        <div class="col-sm-6">
+        <div class="col-sm-8">
           <div class="row">
             <div class="col-sm-3">
               <do-number-input
@@ -68,16 +68,6 @@
           </div>
         </div>
 
-        <div class="col-sm-3">
-          <mat-form-field appearance="outline" class="full-width-field">
-            <mat-label translate>journalEntry.bookingNote1</mat-label>
-            <input
-              matInput
-              [value]="position.controls.bookingNote1.value"
-              formControlName="bookingNote1">
-          </mat-form-field>
-        </div>
-
         <button *ngIf="formPositions.controls.length > 1"
                 (click)="removePosition(position, i)"
                 [disabled]="formPositions.at(i).disabled"
@@ -89,12 +79,20 @@
         </button>
       </div>
 
-      <div class="toggle-block">
+      <div class="options">
         <mat-slide-toggle
           formControlName="isAdvanced"
           color="primary">
-          {{'journalEntry.advanced' | translate}}
+          <span translate>journalEntry.advanced</span>
         </mat-slide-toggle>
+
+        <mat-checkbox
+          *ngIf="!position.controls.id.value"
+          disableRipple
+          color="primary"
+          formControlName="isRecurring">
+          <span translate>labels.recurring</span>
+        </mat-checkbox>
       </div>
       <ng-container *ngIf="position.controls.isAdvanced.value">
         <div class="row">
@@ -139,7 +137,7 @@
         </div>
 
         <div class="row">
-          <div class="col-sm-4">
+          <div class="col-sm-6">
             <do-cost-centers-select
               [formGroup]="position"
               [costCenters1]="costCenters1"
@@ -148,11 +146,22 @@
               [selectedCost2Id]="position.controls.costCenter2Id.value">
             </do-cost-centers-select>
           </div>
-          <div class="col-sm-8">
-            <mat-form-field appearance="outline" class="full-width-field">
-              <mat-label translate>journalEntry.bookingNote2</mat-label>
-              <input matInput [value]="position.controls.bookingNote2.value" formControlName="bookingNote2">
-            </mat-form-field>
+          <div class="col-sm-6">
+            <div class="row">
+              <div class="col-sm-6">
+                <mat-form-field appearance="outline" class="full-width-field">
+                  <mat-label translate>journalEntry.bookingNote2</mat-label>
+                  <input matInput [value]="position.controls.bookingNote2.value" formControlName="bookingNote2">
+                </mat-form-field>
+              </div>
+
+              <div class="col-sm-6">
+                <mat-form-field appearance="outline" class="full-width-field">
+                  <mat-label translate>journalEntry.bookingNote1</mat-label>
+                  <input matInput [value]="position.controls.bookingNote1.value" formControlName="bookingNote1">
+                </mat-form-field>
+              </div>
+            </div>
           </div>
         </div>
         <div *ngIf="isIncomingInvoice && !isRefObjectTypePerson && taxQuotaApplicabilityArray[i]" class="quota-line">
@@ -160,9 +169,7 @@
             color="primary"
             (change)="changeTaxQuota($event.checked, i)"
             formControlName="shouldApplyTaxQuota">
-            <span translate>journalEntry.applyTaxQuotaLeft</span>
-            {{taxQuotaPercentageArray[i]}}%
-            <span translate>journalEntry.applyTaxQuotaRight</span>
+            <span translate>journalEntry.applyTaxQuota</span> ({{taxQuotaPercentageArray[i]}}%)
           </mat-checkbox>
           <ng-container *ngIf="position.controls.id.value && position.controls.taxDeductionQuota.value !== null">
             {{position.controls.taxDeductionQuota.value * 100}}% tax quota was applied
@@ -170,11 +177,16 @@
         </div>
       </ng-container>
     </div>
+
+    <ng-container *ngIf="position.controls.isRecurring.value">
+
+    </ng-container>
 </div>
 
-  <hr class="hr">
+  <hr class="hr" *ngIf="!noSummary">
 
   <teal-button
+    *ngIf="!noSummary"
     class="btn-add-position"
     type="button"
     size="medium"
@@ -187,51 +199,51 @@
 
   <hr class="hr" *ngIf="!noSummary">
 
-  <div class="row bookings-summary"  *ngIf="!noSummary">
-  <div class="col-sm-6 offset-6" [ngClass]="{disabled: isDisabled}">
-    <ng-container *ngIf="!isRefObjectTypePerson">
-      <div class="row booking-summary-row">
-        <div translate class="col-sm-6">
-          journalEntry.Net
-        </div>
-        <div class="col-sm-6 text-right">
-          <span class="summary-value">{{summ.netto | localizedCurrency: _accountingData?.currency}}</span>
-        </div>
-      </div>
-      <div class="row booking-summary-row" [ngClass]="{'rc-summary-row': isReverseChargeTaxGroupType}">
-        <div translate class="col-sm-6">
-          journalEntry.vat2
-        </div>
-        <div class="col-sm-6 text-right">
-          <span class="summary-value">{{summ.ust || 0 | localizedCurrency: _accountingData?.currency}}</span>
-        </div>
-        <div
-          class="tax-tooltip-wrapper"
-          *ngIf="isReverseChargeTaxGroupType"
-          (mouseover)="isTaxTooltip = true"
-          (mouseleave)="isTaxTooltip = false">
-          <mat-icon fontSet="far" fontIcon="fa-question-circle"></mat-icon>
-          <div class="custom-tooltip" *ngIf="isTaxTooltip">
-            <div class="custom-tooltip-title" translate>
-              journalEntry.rcTooltipTitle
-              <mat-icon (click)="isTaxTooltip = false">close</mat-icon>
-            </div>
-            <div class="custom-tooltip-text" translate>journalEntry.rcTooltipText</div>
+  <div class="row bookings-summary" *ngIf="!noSummary">
+    <div class="col-sm-6 offset-6" [ngClass]="{disabled: isDisabled}">
+      <ng-container *ngIf="!isRefObjectTypePerson">
+        <div class="row booking-summary-row">
+          <div translate class="col-sm-6">
+            journalEntry.Net
+          </div>
+          <div class="col-sm-6 text-right">
+            <span class="summary-value">{{summ.netto | localizedCurrency: _accountingData?.currency}}</span>
           </div>
         </div>
-      </div>
-      <hr class="hr">
-    </ng-container>
-    <div class="row">
-      <div class="col-sm-6">
-        {{(isRefObjectTypePerson || isReverseChargeTaxGroupType ?
-        'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}
-      </div>
-      <div class="col-sm-6 text-right">
-        <span class="summary-value">{{(summ.netto + summ.ust || 0) | localizedCurrency: _accountingData?.currency}}</span>
+        <div class="row booking-summary-row" [ngClass]="{'rc-summary-row': isReverseChargeTaxGroupType}">
+          <div translate class="col-sm-6">
+            journalEntry.vat2
+          </div>
+          <div class="col-sm-6 text-right">
+            <span class="summary-value">{{summ.ust || 0 | localizedCurrency: _accountingData?.currency}}</span>
+          </div>
+          <div
+            class="tax-tooltip-wrapper"
+            *ngIf="isReverseChargeTaxGroupType"
+            (mouseover)="isTaxTooltip = true"
+            (mouseleave)="isTaxTooltip = false">
+            <mat-icon fontSet="far" fontIcon="fa-question-circle" class="tooltip-icon"></mat-icon>
+            <div class="custom-tooltip" *ngIf="isTaxTooltip">
+              <div class="custom-tooltip-title" translate>
+                journalEntry.rcTooltipTitle
+                <mat-icon (click)="isTaxTooltip = false">close</mat-icon>
+              </div>
+              <div class="custom-tooltip-text" translate>journalEntry.rcTooltipText</div>
+            </div>
+          </div>
+        </div>
+        <hr class="hr">
+      </ng-container>
+      <div class="row">
+        <div class="col-sm-6">
+          {{(isRefObjectTypePerson || isReverseChargeTaxGroupType ?
+          'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}
+        </div>
+        <div class="col-sm-6 text-right">
+          <span class="summary-value">{{(summ.netto + summ.ust || 0) | localizedCurrency: _accountingData?.currency}}</span>
+        </div>
       </div>
     </div>
   </div>
 </div>
-</div>
-<hr class="hr">
+<hr class="hr" *ngIf="!noSummary">
