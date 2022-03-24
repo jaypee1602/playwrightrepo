@@ -7,6 +7,7 @@ import { AppDragDropDirective } from './app-drag-drop/app-drag-drop.directive';
 import { CommaToDecimalDirective } from './comma-to-decimal/comma-to-decimal.directive';
 import { ClickOutsideDirective } from './click-outside/click-outside.directive';
 import { DisableControlDirective } from './disable-control/disable-control.directive';
+import { AvatarColorDirective } from './avatar-color/avatar-color.directive';
 
 const DIRECTIVES_TO_EXPORT = [
   ValidationErrorDirective,
@@ -16,6 +17,7 @@ const DIRECTIVES_TO_EXPORT = [
   ClickOutsideDirective,
   MaxInputValueDirective,
   DisableControlDirective,
+  AvatarColorDirective,
 ];
 
 @NgModule({

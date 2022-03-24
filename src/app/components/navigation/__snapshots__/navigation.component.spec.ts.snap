@@ -402,6 +402,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 <div
                   aria-haspopup="true"
                   class="mat-menu-trigger avatar"
+                  style="background: rgb(204, 102, 102); color: white;"
                 >
                 </div>
                 <mat-menu>

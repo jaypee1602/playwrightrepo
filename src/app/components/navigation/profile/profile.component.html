@@ -1,4 +1,7 @@
-<div [matMenuTriggerFor]="profile" class="avatar">{{user | userInitials}}</div>
+<div class="avatar"
+  [avatar]="user?.email"
+  [matMenuTriggerFor]="profile">
+{{user | userInitials}}</div>
 <mat-menu #profile="matMenu" class="styled-mat-menu profile-mat-menu">
   <a mat-menu-item
      disableRipple
