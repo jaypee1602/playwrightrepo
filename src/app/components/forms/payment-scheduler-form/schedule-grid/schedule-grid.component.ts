@@ -128,7 +128,7 @@ export class ScheduleGridComponent {
         targetItemsArray = targetItemsArray.map(this.populateScheduleAmount);
       } else {
         targetItemsArray = targetItemsArray.map(this.populateScheduleAmount);
-        this.displayedColumns = ['select', 'executionDateTime', 'amount', 'editColumn', 'deleteColumn'];
+        this.displayedColumns = ['select', 'editColumn', 'dueDate', 'accountName', 'serviceDates', 'amount'];
         this.showDots = false;
       }
 
