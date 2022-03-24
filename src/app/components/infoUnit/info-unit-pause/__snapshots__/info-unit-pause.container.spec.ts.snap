@@ -22,14 +22,9 @@ exports[`InfoUnitPauseContainer should match snapshot with refObjects 1`] = `
       <span
         class="mat-button-wrapper"
       >
-        <mat-icon
-          aria-hidden="true"
-          class="mat-icon notranslate material-icons mat-icon-no-color"
-          data-mat-icon-type="font"
-          role="img"
-        >
-          pause
-        </mat-icon>
+        <i
+          class="mi-pause"
+        />
       </span>
       <span
         class="mat-ripple mat-button-ripple mat-button-ripple-round"
@@ -63,14 +58,9 @@ exports[`InfoUnitPauseContainer should match snapshot without params 1`] = `
       <span
         class="mat-button-wrapper"
       >
-        <mat-icon
-          aria-hidden="true"
-          class="mat-icon notranslate material-icons mat-icon-no-color"
-          data-mat-icon-type="font"
-          role="img"
-        >
-          pause
-        </mat-icon>
+        <i
+          class="mi-pause"
+        />
       </span>
       <span
         class="mat-ripple mat-button-ripple mat-button-ripple-round"
