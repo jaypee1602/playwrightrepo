@@ -33,8 +33,8 @@ export class AvatarColorDirective implements OnInit {
 
   private generateAvatarColor(userEmail: string) {
     let hash = 0;
-    if (userEmail.length === 0) return hash;
-    for (let i = 0; i < userEmail.length; i += 1) {
+    if (userEmail?.length === 0) return hash;
+    for (let i = 0; i < userEmail?.length; i += 1) {
       // eslint-disable-next-line no-bitwise
       hash = userEmail.charCodeAt(i) + ((hash << 5) - hash);
       // eslint-disable-next-line no-bitwise
