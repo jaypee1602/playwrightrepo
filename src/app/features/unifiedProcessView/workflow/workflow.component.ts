@@ -115,8 +115,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
 
   isInfoUnitValidated: boolean;
 
-  isInfoUnitApproved: boolean;
-
   @Input() set informationUnits(infoUnits: InformationUnit[]) {
     if (infoUnits.length > 1) {
       this.handleMultipleSelection();
@@ -303,19 +301,14 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       });
   }
 
-  proceedApprovingStep(stepStatus?: InfoUnitStatus) {
+  proceedApprovingStep() {
     const { scheduledPayments } = this.infoUnit;
     const mappedScheduledPayments = scheduledPayments.map((item) => {
       const isApproved = this.scheduledPaymentsApproveIds.includes(item.id);
-      return { ...item, approved: isApproved };
+      return { ...item, approved: item.approved || isApproved };
     });
-    const status = Math.max(this.infoUnit.status, stepStatus);
     this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
-    this.infoUnitService
-      .save({ ...this.infoUnit, scheduledPayments: mappedScheduledPayments, status }, true)
-      .subscribe(() => {
-        this.infoUnitWasShared.emit();
-      });
+    this.infoUnitService.save({ ...this.infoUnit, scheduledPayments: mappedScheduledPayments }, true);
   }
 
   hideInfoUnit(): void {
@@ -480,20 +473,16 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
 
   setStatusCheckboxes(status: InfoUnitStatus) {
     this.isInfoUnitValidated = status >= InfoUnitStatus.ASCERTAINMENT_VALIDATED;
-    this.isInfoUnitApproved = status >= InfoUnitStatus.SERVICE_VALIDATED;
   }
 
   getStatusFromCheckboxes(stepStatus: InfoUnitStatus): InfoUnitStatus {
-    if (this.infoUnit?.status > InfoUnitStatus.SERVICE_VALIDATED) {
+    if (this.infoUnit?.status >= InfoUnitStatus.SERVICE_VALIDATED) {
       return this.infoUnit?.status;
     }
-    if (!this.isInfoUnitValidated && !this.isInfoUnitApproved) {
-      return stepStatus;
-    }
-    if (this.isInfoUnitValidated && !this.isInfoUnitApproved) {
+    if (this.isInfoUnitValidated && this.infoUnit?.status < InfoUnitStatus.ASCERTAINMENT_VALIDATED) {
       return InfoUnitStatus.ASCERTAINMENT_VALIDATED;
     }
-    return InfoUnitStatus.SERVICE_VALIDATED;
+    return stepStatus;
   }
 
   async setStepAccordingStatus(status: InfoUnitStatus) {
@@ -506,15 +495,12 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       this.stepper.selectedIndex = 1;
       steps[0].completed = true;
       steps[1].completed = true;
-    } else if (
-      status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER &&
-      status < InfoUnitStatus.SERVICE_VALIDATED
-    ) {
+    } else if (status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER && status < InfoUnitStatus.ASCERTAINED) {
       this.stepper.selectedIndex = 2;
       steps[0].completed = true;
       steps[1].completed = true;
       steps[2].completed = true;
-    } else if (status >= InfoUnitStatus.SERVICE_VALIDATED) {
+    } else if (status >= InfoUnitStatus.ASCERTAINED) {
       this.stepper.selectedIndex = 3;
       steps[0].completed = true;
       steps[1].completed = true;

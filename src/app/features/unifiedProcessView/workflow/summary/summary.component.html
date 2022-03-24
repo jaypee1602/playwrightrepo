@@ -1,8 +1,3 @@
-<h2 class="file-name-date">
-  <span [title]="infoUnit?.fileData?.originalFileName">{{infoUnit?.fileData?.originalFileName}}</span>
-  {{infoUnit?.created | localizedDate}}
-</h2>
-
 <div class="summary-list" *ngIf="step > workflowStep.PRE_ASCERTAINED">
 
   <ng-container *ngIf="step >= workflowStep.PRE_ASCERTAINED_HAS_PARTNER">
@@ -27,15 +22,15 @@
     <div class="summary-group" *ngIf="!isImportantDocument">
       <div class="summary-block">
         <span class="summary-title">
-          <i class="mi-circle-error"></i>
+          <i *ngClass="infoUnit?.paid ? 'mi-circle-check' : 'circle-remove'"></i>
         </span>
         {{infoUnit?.paid ? ('labels.paid' | translate) : ('labels.notPaid' | translate)}}
       </div>
       <div class="summary-block" *ngIf="isRefObjectTypePerson">
         <span class="summary-title">
-          <i class="mi-circle-check"></i>
+          <i *ngClass="infoUnit?.relevantForTaxes ? 'mi-circle-check' : 'circle-remove'"></i>
         </span>
-        <span translate>labels.relevantForTaxes</span>
+        {{(infoUnit?.relevantForTaxes ? 'labels.relevantForTaxes' : 'labels.notRelevantForTaxes') | translate}}
       </div>
     </div>
 
@@ -45,7 +40,7 @@
           <i class="mi-document"></i>
           <span translate>infoUnit.documentTitle</span>:&nbsp;
         </span>
-        {{infoUnit?.documentTitle}}
+        {{infoUnit?.documentTitle || '-'}}
       </div>
     </div>
 
@@ -73,7 +68,7 @@
           <i class="mi-folder"></i>
           <span translate>infoUnit.contractNumberShort</span>:&nbsp;
         </span>
-        {{infoUnit?.contract?.contractNumber}}
+        {{infoUnit?.contract?.contractNumber || '-'}}
       </div>
 
       <div class="summary-block" *ngIf="!isContract">
@@ -81,7 +76,7 @@
           <i class="mi-folder"></i>
           <span translate>journalEntry.invoiceNumber</span>:&nbsp;
         </span>
-        {{infoUnit?.invoiceNumber}}
+        {{infoUnit?.invoiceNumber || '-'}}
       </div>
 
       <div class="summary-block">
@@ -89,7 +84,7 @@
           <i class="mi-calendar"></i>
           <span>{{(isContract ? 'infoUnit.contractDocumentDate' : 'journalEntry.documentDate') | translate}}</span>:&nbsp;
         </span>
-        {{infoUnit?.accounting?.documentDate | localizedDate}}
+        {{infoUnit?.accounting?.documentDate ? (infoUnit?.accounting?.documentDate | localizedDate) : '-'}}
       </div>
     </div>
 
@@ -99,7 +94,7 @@
           <i class="mi-calendar"></i>
           <span translate>journalEntry.dueDate</span>:&nbsp;
         </span>
-        {{infoUnit?.accounting?.dueDate | localizedDate}}
+        {{infoUnit?.accounting?.dueDate ? (infoUnit?.accounting?.dueDate | localizedDate) : '-'}}
       </div>
     </div>
 
@@ -109,7 +104,8 @@
           <i class="mi-calendar"></i>
           <span translate>journalEntry.preliminaryVatReturnDate</span>:&nbsp;
         </span>
-        {{infoUnit?.accounting.preliminaryVatReturnDate | localizedDate: 'yyyy'}}
+        {{infoUnit?.accounting.preliminaryVatReturnDate ?
+          (infoUnit?.accounting.preliminaryVatReturnDate | localizedDate: 'yyyy') : '-'}}
       </div>
 
       <div class="summary-block">
@@ -117,7 +113,7 @@
           <i class="mi-calendar"></i>
           <span translate>journalEntry.serviceDateStart2</span>:&nbsp;
         </span>
-        {{infoUnit?.accounting.serviceDateStart | localizedDate}}
+        {{infoUnit?.accounting.serviceDateStart ? (infoUnit?.accounting.serviceDateStart | localizedDate) : '-'}}
       </div>
     </div>
 
@@ -127,7 +123,8 @@
           <i class="mi-calendar"></i>
           <span translate>journalEntry.preliminaryVatReturnDateMonth</span>:&nbsp;
         </span>
-        {{infoUnit?.accounting.preliminaryVatReturnDate | localizedDate: 'LLLL'}}
+        {{infoUnit?.accounting.preliminaryVatReturnDate ?
+          (infoUnit?.accounting.preliminaryVatReturnDate | localizedDate: 'LLLL') : '-'}}
       </div>
 
       <div class="summary-block">
@@ -135,7 +132,7 @@
           <i class="mi-calendar"></i>
           <span translate>journalEntry.serviceDateEnd2</span>:&nbsp;
         </span>
-        {{infoUnit?.accounting.serviceDateEnd | localizedDate}}
+        {{infoUnit?.accounting.serviceDateEnd ? (infoUnit?.accounting.serviceDateEnd | localizedDate) : '-'}}
       </div>
     </div>
 
