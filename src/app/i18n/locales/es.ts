@@ -418,6 +418,10 @@ export const es = {
       pause: 'Pausar',
       annotation: 'Anmerkung',
       comment: 'Comentar',
+      pauseDialog: {
+        confirmButtonLabel: 'Pausieren',
+        title: 'Bearbeitung pausieren',
+      },
       commentDialog: {
         title: 'Kommentieren',
         cancelButtonLabel: 'Abbrechen',

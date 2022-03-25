@@ -1,5 +1,9 @@
-<h1 mat-dialog-title><span translate>views.dialogues.pause</span></h1>
+<h1 mat-dialog-title>
+  <i class="mi-pause"></i>
+  <span translate>views.dialogues.pauseDialog.title</span>
+</h1>
 <div mat-dialog-content class="text-left">
+  <div [avatar]="(myUser$ | async).email" class="avatar avatar-sm">{{myUser$ | async | userInitials}}</div>
   <do-textarea-field
     title="{{'views.dialogues.annotation' | translate}}"
     (commentChange)="onCommentChange($event.target.value)">
@@ -17,7 +21,7 @@
     type="button"
     size="medium"
     buttonClass="primary"
-    [text]="'views.dialogues.confirmButtonLabel' | translate"
+    [text]="'views.dialogues.pauseDialog.confirmButtonLabel' | translate"
     [disabled]="!commentText.length"
     (buttonClickHandler)="onSave()">
   </teal-button>

@@ -1,18 +1,23 @@
 <h1 mat-dialog-title>
+  <i class="mi-send"></i>
   <span translate>infoUnit.forward</span>
 </h1>
 <div mat-dialog-content class="text-left">
   <do-users-select-container
     appearance="outline"
-    title="{{'infoUnit.forwardTo' | translate}}"
+    title="{{'views.user.user' | translate}}"
     [multiple]="true"
     [selectedUserIds]="selectedProcessingUserIds"
     (selectUsers)="onSelectUsers($event)">
   </do-users-select-container>
-  <do-textarea-field
-    title="{{'labels.annotation' | translate}}"
-    (commentChange)="onCommentChange($event.target.value)">
+  <div class="forward-form">
+    <div [avatar]="(myUser$ | async).email" class="avatar avatar-sm">{{myUser$ | async | userInitials}}</div>
+    <do-textarea-field
+      title="{{'views.dialogues.annotation' | translate}}"
+      (commentChange)="onCommentChange($event.target.value)">
   </do-textarea-field>
+  </div>
+
 </div>
 <div mat-dialog-actions>
   <teal-button
@@ -26,6 +31,7 @@
       type="button"
       size="medium"
       buttonClass="primary"
+      [disabled]="!commentText"
       [text]="'infoUnit.forward' | translate "
       (buttonClickHandler)="onSave()">
   </teal-button>

@@ -418,8 +418,12 @@ export const de = {
       confirmButtonLabel: 'Bestätigen',
       cancelButtonLabel: 'Abbrechen',
       pause: 'Pausieren',
-      annotation: 'Anmerkung',
+      annotation: 'Anmerkung hinzufügen',
       comment: 'Kommentieren',
+      pauseDialog: {
+        confirmButtonLabel: 'Pausieren',
+        title: 'Bearbeitung pausieren',
+      },
       commentDialog: {
         title: 'Kommentieren',
         cancelButtonLabel: 'Abbrechen',

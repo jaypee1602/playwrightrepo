@@ -1,19 +1,31 @@
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { User } from '@app/core/models';
+import { UserService } from '@app/core/services';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'do-pause-dialog',
   templateUrl: './pause-dialog.component.html',
+  styleUrls: ['./pause-dialog.component.scss'],
 })
-export class PauseDialogComponent {
+export class PauseDialogComponent implements OnInit {
+  myUser$: Observable<User>;
+
   commentText = '';
 
   @Output() saveClick = new EventEmitter<{ commentText: string }>();
 
-  onCommentChange(commentText: string): void {
+  constructor(private readonly userService: UserService) {}
+
+  public ngOnInit(): void {
+    this.myUser$ = this.userService.myUser$;
+  }
+
+  public onCommentChange(commentText: string): void {
     this.commentText = commentText;
   }
 
-  onSave(): void {
+  public onSave(): void {
     this.saveClick.emit({ commentText: this.commentText });
   }
 }

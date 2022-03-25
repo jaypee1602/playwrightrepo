@@ -1,4 +1,7 @@
-<h1 mat-dialog-title><span translate>views.dialogues.commentDialog.title</span></h1>
+<h1 mat-dialog-title>
+  <i class="mi-message"></i>
+  <span translate>views.dialogues.commentDialog.title</span>
+</h1>
 <div #inner mat-dialog-content class="text-left">
   <ul *ngIf="users.length && (this.myUser$ | async) && !(isBusy$ | async)" class="comments-container">
     <li *ngFor="let comment of comments">

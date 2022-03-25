@@ -87,7 +87,7 @@
         mat-icon-button
         (click)="assign.emit(transaction); $event.stopPropagation()"
         [disabled]="(!transaction?.amount || transaction?.status === transactionStatus.MATCHED) || !transaction?.refObjectId$" >
-        <i class="mi-document-empty"  matTooltip="{{!transaction?.refObjectId$ ? ('views.transactions.assignTooltip' | translate) : ''}}"></i>
+        <i class="mi-link"  matTooltip="{{!transaction?.refObjectId$ ? ('views.transactions.assignTooltip' | translate) : ''}}"></i>
       </button>
     </td>
   </ng-container>

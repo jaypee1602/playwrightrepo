@@ -1,13 +1,18 @@
-import { Component, Output, EventEmitter, Optional, Inject } from '@angular/core';
+import { Component, Output, EventEmitter, Optional, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { User } from '@app/core/models';
+import { UserService } from '@app/core/services';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'do-forward-dialog',
   templateUrl: './forward-dialog.component.html',
+  styleUrls: ['./forward-dialog.component.scss'],
 })
-export class ForwardDialogComponent {
+export class ForwardDialogComponent implements OnInit {
   @Output() saveClick = new EventEmitter<{ commentText: string; processingUserIds: number[] }>();
+
+  myUser$: Observable<User>;
 
   processingUserIds = [];
 
@@ -17,17 +22,22 @@ export class ForwardDialogComponent {
     @Optional()
     @Inject(MAT_DIALOG_DATA)
     public selectedProcessingUserIds: number[],
+    private readonly userService: UserService,
   ) {}
 
-  onSelectUsers(users: User[]): void {
+  public ngOnInit(): void {
+    this.myUser$ = this.userService.myUser$;
+  }
+
+  public onSelectUsers(users: User[]): void {
     this.processingUserIds = users.map((user) => user.id);
   }
 
-  onCommentChange(commentText: string): void {
+  public onCommentChange(commentText: string): void {
     this.commentText = commentText;
   }
 
-  onSave(): void {
+  public onSave(): void {
     const { commentText, processingUserIds } = this;
     this.saveClick.emit({ commentText, processingUserIds });
   }

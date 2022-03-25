@@ -1,0 +1,22 @@
+.mat-dialog-title {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  i {
+    font-size: 25px;
+  }
+}
+
+
+.mat-dialog-content {
+  display: flex;
+  border: none;
+  align-items: center;
+  gap: 10px;
+
+  do-textarea-field {
+    width: 100%;
+  }
+}
