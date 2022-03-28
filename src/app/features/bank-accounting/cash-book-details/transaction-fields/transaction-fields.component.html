@@ -3,7 +3,7 @@
     <div class="col-sm-6" *ngIf="cashBooks && cashBooks.length">
       <mat-form-field class="full-width-field" appearance="outline">
         <mat-label translate>
-          basicEntities.cashbook
+          basicEntities.cashbooks
         </mat-label>
         <mat-select (selectionChange)="selectCashBook.emit($event.value)" formControlName="cashBookId">
           <mat-option *ngFor="let cashBook of cashBooks" [value]="cashBook.id">

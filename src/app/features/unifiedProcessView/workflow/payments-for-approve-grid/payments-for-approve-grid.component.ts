@@ -35,7 +35,15 @@ export class PaymentsForApproveGridComponent {
 
   @Input() set payments(payments: ScheduledPayment[]) {
     this._payments = payments.map(this.populateScheduleAmount);
-    this.displayedColumns = ['select', 'booking'];
+    this.displayedColumns = [
+      'select',
+      'dueDate',
+      'accountName',
+      'serviceDates',
+      'amount',
+      'validated',
+      'approved',
+    ];
     this.initTable(this._payments);
   }
 
@@ -49,7 +57,6 @@ export class PaymentsForApproveGridComponent {
 
   initTable(payments: ScheduledPaymentAugmented[]): void {
     this.dataSource = new MatTableDataSource(payments);
-    this.selectOnlyApproved(payments);
   }
 
   /** Whether the number of selected elements matches the total number of rows. */
@@ -58,8 +65,8 @@ export class PaymentsForApproveGridComponent {
       return null;
     }
     const numSelected = this.selection.selected.length;
-    const numRows = this.dataSource.data.length;
-    return numSelected === numRows;
+    const notApproved = this.dataSource.data.filter((item) => !item.approved).length;
+    return numSelected === notApproved;
   }
 
   /** Whether all selected payments are approved */
@@ -75,12 +82,12 @@ export class PaymentsForApproveGridComponent {
     const payments = this.dataSource.data;
     if (this.isAllSelected()) {
       this.selection.clear();
-      this.selectOnlyApproved(this.payments);
+      this.selectPaymentsForApprove.emit([]);
     } else {
       const notApproved = payments.filter((item) => !item.approved);
       this.selection.select(...notApproved);
+      this.selectPaymentsForApprove.emit(notApproved);
     }
-    this.selectPaymentsForApprove.emit(this.selection.selected);
     this.calculateTotalAmount();
   }
 
@@ -107,10 +114,5 @@ export class PaymentsForApproveGridComponent {
     this.totalAmount = (this.selection.selected || []).reduce((acc, { approved, $amount }) => {
       return approved ? null : acc + $amount;
     }, 0);
-  }
-
-  selectOnlyApproved(payments: ScheduledPaymentAugmented[]) {
-    const approvedPayments = payments.filter((item) => !!item.approved);
-    this.selection.select(...approvedPayments);
   }
 }

@@ -33,7 +33,7 @@
   </div>
 
   <div class="row">
-    <div class="col-sm-4">
+    <div class="col-sm-8">
       <do-cost-centers-select
         [formGroup]="formGroup"
         [costCenters1]="costCenters1"
@@ -44,7 +44,7 @@
         (cost2Change)="cost2Change.emit($event)">
       </do-cost-centers-select>
     </div>
-    <div class="col-sm-8">
+    <div class="col-sm-4">
       <mat-form-field appearance="outline" class="full-width-field">
         <mat-label translate>labels.description</mat-label>
         <textarea matInput

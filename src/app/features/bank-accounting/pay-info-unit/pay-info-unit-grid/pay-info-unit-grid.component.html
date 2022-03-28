@@ -75,7 +75,7 @@
       </th>
       <td mat-cell *matCellDef="let paymentInstance">
         <button mat-icon-button (click)="displaySummary.emit(paymentInstance?.informationUnitId); $event.stopPropagation()">
-          <mat-icon fontSet="fa" fontIcon="fa-info-circle"></mat-icon>
+          <i class="mi-circle-information"></i>
         </button>
       </td>
     </ng-container>

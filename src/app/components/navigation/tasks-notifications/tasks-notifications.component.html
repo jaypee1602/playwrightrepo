@@ -1,7 +1,7 @@
 <ng-container *ngIf="(tasks$ | async).length">
   <div class="button-holder">
     <button mat-icon-button [ngClass]="{'opened': isOpened}" (click)="isOpened = !isOpened; toggle.emit()">
-      <mat-icon fontSet="fas" fontIcon="fa-bell"></mat-icon>
+      <i class="mi-notification"></i>
     </button>
     <span *ngIf="showNotificationBadge" class="tasks-badge"></span>
   </div>

@@ -175,10 +175,7 @@
 </div>
 
 <ng-container *ngIf="scheduledPayments.length">
-  <h3 class="h3-title no-mb" translate>
-    <mat-icon>repeat</mat-icon>
-    labels.recurringBookings
-  </h3>
+  <h3 class="h3-title h3-title-mb" translate>labels.recurringBookings</h3>
 
   <do-schedule-grid
     *ngIf="scheduledPayments.length && accounts && accounts.length"

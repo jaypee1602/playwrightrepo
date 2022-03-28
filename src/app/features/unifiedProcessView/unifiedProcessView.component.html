@@ -23,8 +23,12 @@
   <div class="col-lg-12 col-xl-6 column">
     <div class="column-head">
       <h1 class="nav-title">
-        <button mat-icon-button color="primary" (click)="togglePreviewMode()" *ngIf="!showGrid">
-          <mat-icon>arrow_back</mat-icon>
+        <button
+          mat-icon-button
+          color="primary"
+          (click)="togglePreviewMode()"
+          *ngIf="!showGrid">
+          <i class="mi-arrow-left"></i>
         </button>
         <span [title]="selectedInfoUnit?.fileData?.originalFileName">
           {{ selectedInfoUnit?.fileData?.originalFileName }}
@@ -75,6 +79,7 @@
         <do-infoUnit-pause-container [infoUnit]="selectedInfoUnit"></do-infoUnit-pause-container>
         <do-infoUnit-comment-container [infoUnit]="selectedInfoUnit"></do-infoUnit-comment-container>
         <do-button
+          class="delete-info-units-btn"
           type="delete"
           (click)="deleteInfoUnits(selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit])">
         </do-button>

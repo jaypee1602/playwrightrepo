@@ -40,6 +40,12 @@
     &:not(.icon-only) {
       padding: list-to-rem(6px 16px);
     }
+
+    .mat-icon {
+      height: 16px;
+      width: 16px;
+      font-size: 16px;
+    }
   }
 
   &.medium {
@@ -63,14 +69,14 @@
 .btn:disabled {
   background-color: $disabled;
   color: $disabled-text;
-  border: none;
+  border-color: transparent;
   cursor: not-allowed;
   opacity: 1;
 
   &:hover {
     background-color: $disabled;
     color: $disabled-text;
-    border: none;
+    border-color: transparent;
   }
 }
 
