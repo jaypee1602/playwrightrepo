@@ -3,6 +3,7 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { TextareaFieldModule } from '@app/components/forms/textarea-field/textarea-field.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
+import { UserService } from '@app/core/services';
 import { PauseDialogComponent } from './pause-dialog.component';
 
 describe('PauseDialogComponent', () => {
@@ -15,6 +16,7 @@ describe('PauseDialogComponent', () => {
       TranslateModule.forRoot(),
       TextareaFieldModule,
     ],
+    providers: [UserService],
   });
 
   let spectator: Spectator<PauseDialogComponent>;

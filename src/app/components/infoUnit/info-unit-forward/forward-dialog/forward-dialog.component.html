@@ -11,7 +11,7 @@
     (selectUsers)="onSelectUsers($event)">
   </do-users-select-container>
   <div class="forward-form">
-    <div [avatar]="(myUser$ | async).email" class="avatar avatar-sm">{{myUser$ | async | userInitials}}</div>
+    <div [avatar]="(myUser$ | async)?.email" class="avatar avatar-sm">{{myUser$ | async | userInitials}}</div>
     <do-textarea-field
       title="{{'views.dialogues.annotation' | translate}}"
       (commentChange)="onCommentChange($event.target.value)">

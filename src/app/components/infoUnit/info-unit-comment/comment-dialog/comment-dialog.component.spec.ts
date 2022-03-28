@@ -33,7 +33,6 @@ describe('CommentDialogComponent', () => {
             metaReducers: fromStore.metaReducers,
           }),
           BrowserAnimationsModule,
-          CommentFormModule,
           SharedTestModule.forRoot(),
           TranslateModule.forRoot(),
         ],

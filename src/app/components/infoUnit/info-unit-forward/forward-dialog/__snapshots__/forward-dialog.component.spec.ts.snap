@@ -4,14 +4,19 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
 <do-forward-dialog
   __ngContext__={[Function LRootView]}
   commentText=""
+  myUser$={[Function BehaviorSubject]}
   processingUserIds={[Function Array]}
   saveClick={[Function EventEmitter_]}
   selectedProcessingUserIds="null"
+  userService={[Function UserService]}
 >
   <h1
     class="mat-dialog-title"
     mat-dialog-title=""
   >
+    <i
+      class="mi-send"
+    />
     <span
       translate=""
     >
@@ -124,7 +129,7 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                     class="mat-form-field-label mat-empty mat-form-field-empty"
                   >
                     <mat-label>
-                      infoUnit.forwardTo
+                      views.user.user
                     </mat-label>
                   </label>
                 </span>
@@ -146,85 +151,94 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
         </mat-form-field>
       </do-users-select>
     </do-users-select-container>
-    <do-textarea-field>
-      <mat-form-field
-        appearance="outline"
-        class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+    <div
+      class="forward-form"
+    >
+      <div
+        class="avatar avatar-sm"
+        style="background: rgb(204, 102, 102); color: white;"
       >
-        <div
-          class="mat-form-field-wrapper"
+      </div>
+      <do-textarea-field>
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
         >
           <div
-            class="mat-form-field-flex"
+            class="mat-form-field-wrapper"
           >
             <div
-              class="mat-form-field-outline"
+              class="mat-form-field-flex"
             >
               <div
-                class="mat-form-field-outline-start"
-              />
-              <div
-                class="mat-form-field-outline-gap"
-              />
-              <div
-                class="mat-form-field-outline-end"
-              />
-            </div>
-            <div
-              class="mat-form-field-outline mat-form-field-outline-thick"
-            >
-              <div
-                class="mat-form-field-outline-start"
-              />
-              <div
-                class="mat-form-field-outline-gap"
-              />
-              <div
-                class="mat-form-field-outline-end"
-              />
-            </div>
-            <div
-              class="mat-form-field-infix"
-            >
-              <textarea
-                aria-invalid="false"
-                aria-required="false"
-                cdkautosizemaxrows="5"
-                cdkautosizeminrows="1"
-                cdktextareaautosize=""
-                class="cdk-textarea-autosize mat-input-element mat-form-field-autofill-control ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
-                matinput=""
-                rows="1"
+                class="mat-form-field-outline"
               >
-              </textarea>
-              <span
-                class="mat-form-field-label-wrapper"
+                <div
+                  class="mat-form-field-outline-start"
+                />
+                <div
+                  class="mat-form-field-outline-gap"
+                />
+                <div
+                  class="mat-form-field-outline-end"
+                />
+              </div>
+              <div
+                class="mat-form-field-outline mat-form-field-outline-thick"
               >
-                <label
-                  class="mat-form-field-label mat-empty mat-form-field-empty"
+                <div
+                  class="mat-form-field-outline-start"
+                />
+                <div
+                  class="mat-form-field-outline-gap"
+                />
+                <div
+                  class="mat-form-field-outline-end"
+                />
+              </div>
+              <div
+                class="mat-form-field-infix"
+              >
+                <textarea
+                  aria-invalid="false"
+                  aria-required="false"
+                  cdkautosizemaxrows="5"
+                  cdkautosizeminrows="1"
+                  cdktextareaautosize=""
+                  class="cdk-textarea-autosize mat-input-element mat-form-field-autofill-control ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
+                  matinput=""
+                  rows="1"
                 >
-                  <mat-label>
-                    labels.annotation
-                  </mat-label>
-                </label>
-              </span>
+                </textarea>
+                <span
+                  class="mat-form-field-label-wrapper"
+                >
+                  <label
+                    class="mat-form-field-label mat-empty mat-form-field-empty"
+                  >
+                    <mat-label>
+                      views.dialogues.annotation
+                    </mat-label>
+                  </label>
+                </span>
+              </div>
             </div>
-          </div>
-          <div
-            class="mat-form-field-subscript-wrapper"
-          >
             <div
-              class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
-              style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+              class="mat-form-field-subscript-wrapper"
             >
               <div
-                class="mat-form-field-hint-spacer"
-              />
+                class="mat-form-field-hint-wrapper ng-trigger ng-trigger-transitionMessages"
+                style="opacity:1;transform:translateY(0%);0:opacity;1:transform;"
+              >
+                <div
+                  class="mat-form-field-hint-spacer"
+                />
+              </div>
             </div>
           </div>
-        </div>
-      </mat-form-field>
-    </do-textarea-field>
+        </mat-form-field>
+      </do-textarea-field>
+    </div>
   </div><div
     class="mat-dialog-actions"
     mat-dialog-actions=""
