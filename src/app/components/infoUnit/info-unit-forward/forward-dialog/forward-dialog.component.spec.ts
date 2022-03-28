@@ -5,11 +5,13 @@ import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import { TranslateModule } from '@ngx-translate/core';
+import { UserService } from '@app/core/services';
 import { ForwardDialogComponent } from './forward-dialog.component';
 
 describe('ForwardDialogComponent', () => {
   const createComponent = createComponentFactory({
     component: ForwardDialogComponent,
+    providers: [UserService],
     imports: [
       TextareaFieldModule,
       UsersSelectModule,

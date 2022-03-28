@@ -418,6 +418,16 @@ export const es = {
       pause: 'Pausar',
       annotation: 'Anmerkung',
       comment: 'Comentar',
+      pauseDialog: {
+        confirmButtonLabel: 'Pausieren',
+        title: 'Bearbeitung pausieren',
+      },
+      commentDialog: {
+        title: 'Kommentieren',
+        cancelButtonLabel: 'Abbrechen',
+        confirmButtonLabel: 'Absenden',
+        addComent: 'Kommentar hinzufügen',
+      },
       confirmContinue: 'Are you sure you want to continue?',
       deleteInfoUnits: 'Wollen Sie das Dokument wirklich löschen?',
       deleteJournalEntry: 'Wollen Sie die Buchung wirklich löschen?',

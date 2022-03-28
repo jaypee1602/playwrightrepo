@@ -10,38 +10,54 @@
       flex-flow: column;
       padding: .5em;
       position: relative;
-      &:not(:last-child)::after {
-        border-bottom: 1px dotted rgba(80, 80, 80, .3);
-        content: '';
-        display: block;
-        position: absolute;
-        height: 2px;
-        width: 100%;
-        bottom: 0;
-        right: 0;
-        left: 0;
-      }
     }
   }
 }
 
 .comment-details {
   display: flex;
-  font-size: 0.8em;
-  color: #555;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
 }
 
 .name {
-  flex: 1;
-  padding-right: 15px;
-  word-break: break-all;
+  font-weight: bold;
+  color: #022624;
 }
 
 .date {
-  font-size: 0.9em;
+ color: #97A6A6;
+}
+
+.comment {
+  margin: 7px 0 0 40px;
+  color: #364040;
+  font-size: 12px;
+
+}
+
+.comment-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 8px;
 }
 
 .mat-dialog-content {
   display: flex;
   flex-direction: column;
+  border: none;
 }
+
+.mat-dialog-title {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  i {
+    font-size: 20px;
+  }
+}
+

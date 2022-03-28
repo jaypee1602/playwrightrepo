@@ -47,3 +47,14 @@
     }
   }
 }
+
+.mat-dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+
+  i {
+    font-size: 20px;
+  }
+}
