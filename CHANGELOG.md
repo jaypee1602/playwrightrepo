@@ -14,7 +14,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## Unreleased
+## [2.4.2] - 2022-03-30
 
 ### Added
 - redesigned workflow
@@ -25,12 +25,16 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - introduced redesigned document summary
 - redesigned transaction assign modal
 - redesigned the 'workspaces' page
+- new icons set
+- avatar component
+- sort bank transactions by most recent
 
 ### Changed
 - prefill UStVa based on service date
 - don't log out a user on 401 error
 - caret and dropdown styles to form selects
 - prevent admin permission removal if it's the only user with admin
+- redesigned workflow modals
 
 ### Fixed
 - second partial matching
