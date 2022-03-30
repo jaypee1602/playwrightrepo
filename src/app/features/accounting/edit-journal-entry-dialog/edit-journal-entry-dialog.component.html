@@ -50,7 +50,7 @@
                 matInput
                 doMaskDate
                 [matDatepicker]="serviceDateStartPicker"
-                (dateChange)="minDate = $event.value"
+                (dateChange)="onServiceDateStartChange($event.value)"
                 [max]="bookingFormGroup.controls.serviceDateEnd.value"
                 placeholder="tt.mm.yyyy"
                 formControlName="serviceDateStart">
@@ -142,9 +142,7 @@
           color="primary"
           (change)="changeTaxQuota($event.checked)"
           formControlName="shouldApplyTaxQuota">
-          <span translate>journalEntry.applyTaxQuotaLeft</span>
-          {{taxQuotaPercentage}}%
-          <span translate>journalEntry.applyTaxQuotaRight</span>
+          <span translate>journalEntry.applyTaxQuota</span> ({{taxQuotaPercentage}}%)
         </mat-checkbox>
       </div>
 
@@ -208,15 +206,19 @@
   </div>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button
-          mat-dialog-close
-          color="primary"
-          class="save-btn"
-          (click)="onUpdateJournalEntry()"
-          [disabled]="bookingFormGroup.pristine || bookingFormGroup.invalid">
-    <span translate>actions.save</span>
-  </button>
-  <button mat-raised-button mat-dialog-close>
-    <span translate>actions.cancel</span>
-  </button>
+  <teal-button
+    mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="secondary"
+    [text]="'actions.cancel' | translate">
+  </teal-button>
+  <teal-button
+      type="button"
+      size="medium"
+      buttonClass="primary"
+      [text]="'actions.save' | translate "
+      [disabled]="bookingFormGroup.pristine || bookingFormGroup.invalid"
+      (buttonClickHandler)="onUpdateJournalEntry()">
+  </teal-button>
 </div>

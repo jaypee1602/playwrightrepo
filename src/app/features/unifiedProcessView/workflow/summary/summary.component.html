@@ -1,0 +1,141 @@
+<div class="summary-list" *ngIf="step > workflowStep.PRE_ASCERTAINED">
+
+  <ng-container *ngIf="step >= workflowStep.PRE_ASCERTAINED_HAS_PARTNER">
+    <div class="summary-group summary-group-equal">
+      <div class="summary-block">
+        <span class="summary-title">
+          <i class="mi-folder"></i>
+          <span translate>basicEntities.category</span>:&nbsp;
+        </span>
+        {{infoUnit?.category | categoryName}}
+      </div>
+
+      <div class="summary-block">
+        <span class="summary-title">
+          <i class="mi-user"></i>
+          <span translate>basicEntities.referenceObject</span>:&nbsp;
+        </span>
+        {{infoUnit?.refObjectId | refObjectName}}
+      </div>
+    </div>
+
+    <div class="summary-group" *ngIf="!isImportantDocument">
+      <div class="summary-block">
+        <span class="summary-title">
+          <i [ngClass]="infoUnit?.paid ? 'mi-circle-check' : 'circle-remove'"></i>
+        </span>
+        {{infoUnit?.paid ? ('labels.paid' | translate) : ('labels.notPaid' | translate)}}
+      </div>
+      <div class="summary-block" *ngIf="isRefObjectTypePerson">
+        <span class="summary-title">
+          <i [ngClass]="infoUnit?.relevantForTaxes ? 'mi-circle-check' : 'circle-remove'"></i>
+        </span>
+        {{(infoUnit?.relevantForTaxes ? 'labels.relevantForTaxes' : 'labels.notRelevantForTaxes') | translate}}
+      </div>
+    </div>
+
+    <div class="summary-group" *ngIf="isImportantDocument">
+      <div class="summary-block">
+        <span class="summary-title">
+          <i class="mi-document"></i>
+          <span translate>infoUnit.documentTitle</span>:&nbsp;
+        </span>
+        {{infoUnit?.documentTitle || '-'}}
+      </div>
+    </div>
+
+    <hr class="hr">
+  </ng-container>
+
+  <ng-container *ngIf="step >= workflowStep.ASCERTAINED">
+    <div class="summary-group" *ngIf="infoUnit?.partnerId">
+      <div class="summary-block">
+        <span class="summary-title">
+          <i class="mi-tablet"></i>
+          <span translate>basicEntities.partner</span>:&nbsp;
+        </span>
+        {{infoUnit?.partnerId | partnerName | async}}
+      </div>
+    </div>
+
+    <hr class="hr">
+  </ng-container>
+
+  <ng-container *ngIf="step >= workflowStep.PAYMENT_APPROVED">
+    <div class="summary-group summary-group-equal">
+      <div class="summary-block" *ngIf="isContract">
+        <span class="summary-title">
+          <i class="mi-folder"></i>
+          <span translate>infoUnit.contractNumberShort</span>:&nbsp;
+        </span>
+        {{infoUnit?.contract?.contractNumber || '-'}}
+      </div>
+
+      <div class="summary-block" *ngIf="!isContract">
+        <span class="summary-title">
+          <i class="mi-folder"></i>
+          <span translate>journalEntry.invoiceNumber</span>:&nbsp;
+        </span>
+        {{infoUnit?.invoiceNumber || '-'}}
+      </div>
+
+      <div class="summary-block">
+        <span class="summary-title">
+          <i class="mi-calendar"></i>
+          <span>{{(isContract ? 'infoUnit.contractDocumentDate' : 'journalEntry.documentDate') | translate}}</span>:&nbsp;
+        </span>
+        {{infoUnit?.accounting?.documentDate ? (infoUnit?.accounting?.documentDate | localizedDate) : '-'}}
+      </div>
+    </div>
+
+    <div class="summary-group summary-group-equal">
+      <div class="summary-block">
+        <span class="summary-title">
+          <i class="mi-calendar"></i>
+          <span translate>journalEntry.dueDate</span>:&nbsp;
+        </span>
+        {{infoUnit?.accounting?.dueDate ? (infoUnit?.accounting?.dueDate | localizedDate) : '-'}}
+      </div>
+    </div>
+
+    <div class="summary-group summary-group-equal">
+      <div class="summary-block">
+        <span class="summary-title">
+          <i class="mi-calendar"></i>
+          <span translate>journalEntry.preliminaryVatReturnDate</span>:&nbsp;
+        </span>
+        {{infoUnit?.accounting.preliminaryVatReturnDate ?
+          (infoUnit?.accounting.preliminaryVatReturnDate | localizedDate: 'yyyy') : '-'}}
+      </div>
+
+      <div class="summary-block">
+        <span class="summary-title">
+          <i class="mi-calendar"></i>
+          <span translate>journalEntry.serviceDateStart2</span>:&nbsp;
+        </span>
+        {{infoUnit?.accounting.serviceDateStart ? (infoUnit?.accounting.serviceDateStart | localizedDate) : '-'}}
+      </div>
+    </div>
+
+    <div class="summary-group summary-group-equal">
+      <div class="summary-block">
+        <span class="summary-title">
+          <i class="mi-calendar"></i>
+          <span translate>journalEntry.preliminaryVatReturnDateMonth</span>:&nbsp;
+        </span>
+        {{infoUnit?.accounting.preliminaryVatReturnDate ?
+          (infoUnit?.accounting.preliminaryVatReturnDate | localizedDate: 'LLLL') : '-'}}
+      </div>
+
+      <div class="summary-block">
+        <span class="summary-title">
+          <i class="mi-calendar"></i>
+          <span translate>journalEntry.serviceDateEnd2</span>:&nbsp;
+        </span>
+        {{infoUnit?.accounting.serviceDateEnd ? (infoUnit?.accounting.serviceDateEnd | localizedDate) : '-'}}
+      </div>
+    </div>
+
+    <hr class="hr">
+  </ng-container>
+</div>

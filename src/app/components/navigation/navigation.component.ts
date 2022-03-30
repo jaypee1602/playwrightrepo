@@ -13,6 +13,7 @@ import { User } from '@app/core/models';
 import { logout } from '@app/core/store/auth/auth.actions';
 import { NavigationEnd, Router } from '@angular/router';
 import { MatSidenav } from '@angular/material/sidenav';
+import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 
 @UntilDestroy()
 @Component({
@@ -43,6 +44,7 @@ export class NavigationComponent implements OnInit {
     private readonly store: Store<State>,
     private readonly userService: UserService,
     private readonly tenantsService: TenantsService,
+    private confirmDialogService: ConfirmDialogService,
     private readonly breakpointObserver: BreakpointObserver,
     private router: Router,
   ) {
@@ -81,6 +83,13 @@ export class NavigationComponent implements OnInit {
   }
 
   onLogout(): void {
-    this.store.dispatch(logout());
+    this.confirmDialogService
+      .open('views.dialogues.logOut', 'labels.logout', undefined, undefined, true, 'ghost')
+      .pipe(untilDestroyed(this))
+      .subscribe((confirm) => {
+        if (confirm) {
+          this.store.dispatch(logout());
+        }
+      });
   }
 }

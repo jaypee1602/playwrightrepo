@@ -2,7 +2,10 @@
 @import '../scss/colors.scss';
 
 :host {
-  padding-right: to-rem(8px);
+  margin-right: to-rem(8px);
+  &:last-of-type {
+    margin-right: 0;
+  }
 }
 
 .btn {
@@ -37,6 +40,12 @@
     &:not(.icon-only) {
       padding: list-to-rem(6px 16px);
     }
+
+    .mat-icon {
+      height: 16px;
+      width: 16px;
+      font-size: 16px;
+    }
   }
 
   &.medium {
@@ -60,14 +69,14 @@
 .btn:disabled {
   background-color: $disabled;
   color: $disabled-text;
-  border: none;
+  border-color: transparent;
   cursor: not-allowed;
   opacity: 1;
 
   &:hover {
     background-color: $disabled;
     color: $disabled-text;
-    border: none;
+    border-color: transparent;
   }
 }
 
@@ -114,6 +123,27 @@
 
 .btn--ghost {
   color: $tial-850;
-  background-color: white;
+  background-color: transparent;
   border: none;
+  box-shadow: none;
+  padding: 0;
+  margin-left: 15px;
+  gap: to-rem(3px);
+
+  .mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+  }
+
+  &.medium:not(.icon-only) {
+    padding: 0;
+  }
+
+  &:disabled {
+    background-color: transparent;
+    &:hover {
+      background-color: transparent;
+    }
+  }
 }

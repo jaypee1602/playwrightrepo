@@ -1,4 +1,4 @@
-import { FormService } from '@app/core/services';
+import { FormService, UtilsService } from '@app/core/services';
 import { Component, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
@@ -105,7 +105,7 @@ export class DetailsRegistrationDatesComponent
     this.maxDate = null;
   }
 
-  constructor(public formService: FormService) {
+  constructor(public formService: FormService, private utilsService: UtilsService) {
     super(formService);
   }
 
@@ -164,7 +164,7 @@ export class DetailsRegistrationDatesComponent
 
   setFormValue(iu: InformationUnit): void {
     const preliminaryVatReturnDate = this.formService.setPreliminaryVatReturnDate(
-      iu.accounting.preliminaryVatReturnDate,
+      iu.accounting.preliminaryVatReturnDate || iu.accounting.serviceDateStart,
     );
     const dueDate =
       iu.accounting?.dueDate ||
@@ -192,5 +192,14 @@ export class DetailsRegistrationDatesComponent
 
   ngOnDestroy(): void {
     this.destroy();
+  }
+
+  onServiceDateStartChange(date: Date): void {
+    this.minDate = date;
+    this.formService.prefillPreliminaryVatReturnDateByServiceDate(
+      this.utilsService.dateToISOString(date),
+      this.initialValue?.accounting?.preliminaryVatReturnDate,
+      this.formAccounting.controls.preliminaryVatReturnDate,
+    );
   }
 }

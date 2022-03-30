@@ -4,6 +4,7 @@ import { takeWhile, filter } from 'rxjs/operators';
 import { PartnerService } from '@app/core/services';
 import { Partner, PartnerType } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { MatFormFieldAppearance } from '@angular/material/form-field';
 
 @UntilDestroy()
 @Component({
@@ -33,7 +34,7 @@ export class PartnersSelectContainer implements AfterContentChecked {
 
   @Input() openChanges: Subject<string>;
 
-  @Output() selectPartner = new EventEmitter<Partner>();
+  @Input() appearance: MatFormFieldAppearance;
 
   @Input() disabled: boolean;
 
@@ -45,6 +46,8 @@ export class PartnersSelectContainer implements AfterContentChecked {
       takeWhile(() => type === this.selectedType),
     );
   }
+
+  @Output() selectPartner = new EventEmitter<Partner>();
 
   validate(): void {
     if (this.requiresValidation) {

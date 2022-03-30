@@ -3,7 +3,6 @@ import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 import Debounce from 'debounce-decorator';
 import { UserService } from '@app/core/services/user.service';
-import { CommentFormComponent } from '@app/components/forms/comment-form/comment-form.component';
 import { InformationUnitComment, User } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
@@ -30,11 +29,11 @@ export class CommentDialogComponent {
 
   isBusy$: Observable<boolean>;
 
+  note: string;
+
   private isSending = false;
 
   private preventScroll = false;
-
-  @ViewChild(CommentFormComponent) input;
 
   @ViewChild('inner') innerContainer: ElementRef;
 
@@ -55,7 +54,6 @@ export class CommentDialogComponent {
 
       data.isCreating$.pipe(untilDestroyed(this)).subscribe((isSending) => {
         if (this.isSending && !isSending) {
-          this.input.reset();
           this.isSending = false;
         }
       });
@@ -75,11 +73,6 @@ export class CommentDialogComponent {
     }
   }
 
-  onSave = (note: string): void => {
-    this.isSending = true;
-    this.saveClick.emit(note);
-  };
-
   @Debounce(200)
   scrollIntoView(): void {
     if (this.comments.length && this.innerContainer.nativeElement && !this.preventScroll) {
@@ -87,5 +80,11 @@ export class CommentDialogComponent {
       lastLi.scrollIntoView({ behavior: 'smooth' });
     }
     this.preventScroll = false;
+  }
+
+  saveComment(): void {
+    this.isSending = true;
+    this.saveClick.emit(this.note);
+    this.note = '';
   }
 }

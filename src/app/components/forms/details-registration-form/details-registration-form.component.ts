@@ -15,6 +15,7 @@ import {
 import { DATE_FORMATS } from '@app/constants';
 import { FormService, RefObjectService, AccountService } from '@app/core/services';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { BookingCalculationService } from '@app/core/services/booking-calculation.service';
 
 @UntilDestroy()
 @Component({
@@ -38,9 +39,9 @@ export class DetailsRegistrationFormComponent {
     ust: 0,
   };
 
-  _defaultCost1: CostCenter;
+  _defaultCost1Id: number;
 
-  _defaultCost2: CostCenter;
+  _defaultCost2Id: number;
 
   _accounts: Account[] = [];
 
@@ -69,6 +70,8 @@ export class DetailsRegistrationFormComponent {
   prevTaxGroupType: TaxAccountGroupType;
 
   isIncomingInvoice: boolean;
+
+  isTaxTooltip = false;
 
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
@@ -111,17 +114,17 @@ export class DetailsRegistrationFormComponent {
     this.isRefObjectTypePerson = this.refObjectService.isRefObjectTypePerson(selectedRefObjectId);
   }
 
-  @Input() set defaultCost1(cost: CostCenter) {
-    this._defaultCost1 = cost;
-    if (this._defaultCost1 && this.costCenters1.length) {
-      this.prefillValue('costCenter1Id', this._defaultCost1.id);
+  @Input() set defaultCost1Id(defaultCost1Id: number) {
+    this._defaultCost1Id = defaultCost1Id;
+    if (defaultCost1Id && this.costCenters1.length) {
+      this.prefillValue('costCenter1Id', defaultCost1Id);
     }
   }
 
-  @Input() set defaultCost2(cost: CostCenter) {
-    this._defaultCost2 = cost;
-    if (this._defaultCost2 && this.costCenters2.length) {
-      this.prefillValue('costCenter2Id', this._defaultCost2.id);
+  @Input() set defaultCost2Id(defaultCost2Id: number) {
+    this._defaultCost2Id = defaultCost2Id;
+    if (defaultCost2Id && this.costCenters2.length) {
+      this.prefillValue('costCenter2Id', defaultCost2Id);
     }
   }
 
@@ -190,6 +193,7 @@ export class DetailsRegistrationFormComponent {
     private formService: FormService,
     private refObjectService: RefObjectService,
     private accountService: AccountService,
+    private bookingCalculationService: BookingCalculationService,
   ) {}
 
   get formPositions(): FormArray {
@@ -235,8 +239,8 @@ export class DetailsRegistrationFormComponent {
   }
 
   addPosition(): void {
-    const costCenter1Id = this._defaultCost1 && this._defaultCost1.id;
-    const costCenter2Id = this._defaultCost2 && this._defaultCost2.id;
+    const costCenter1Id = this._defaultCost1Id;
+    const costCenter2Id = this._defaultCost2Id;
     this.formPositions.push(this.position);
     const index = this.formPositions.length - 1;
     this.formPositions.at(index).patchValue({ ...this._accountingData, costCenter1Id, costCenter2Id });
@@ -307,7 +311,7 @@ export class DetailsRegistrationFormComponent {
     const { value, account } = this.getTaxRate(index);
     let ust;
     if (account && account.id !== TaxAccountType.custom) {
-      ust = +(netto * value).toFixed(2);
+      ust = this.bookingCalculationService.calculateUst(netto, value);
       this.setValue('ust', ust, index);
     } else {
       ust = this.formPositions.at(index).get('ust').value;
@@ -326,7 +330,7 @@ export class DetailsRegistrationFormComponent {
     const { value, taxAccountId } = this.getTaxRate(index, id);
     const netto = this.formPositions.at(index).get('netto').value;
     if (netto) {
-      const ust = +(netto * (value || 0)).toFixed(2);
+      const ust = this.bookingCalculationService.calculateUst(netto, value);
       this.setValue('ust', ust, index);
       const betrag = +(netto + ust).toFixed(2);
       this.setValue('betrag', betrag, index);
@@ -408,7 +412,7 @@ export class DetailsRegistrationFormComponent {
     if (taxRate && !this.isReverseChargeValuesArray[index]) {
       const netto = this.formPositions.at(index).get('netto').value;
       if (netto) {
-        const ust = +(netto * taxRate).toFixed(2);
+        const ust = this.bookingCalculationService.calculateUst(netto, taxRate);
         const ustWithQuota = +(taxDeductionQuota * ust).toFixed(2);
         const ustDiff = +(ust - ustWithQuota).toFixed(2);
 

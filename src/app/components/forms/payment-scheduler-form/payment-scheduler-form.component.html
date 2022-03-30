@@ -5,8 +5,8 @@
     [sourceType]="SCHEDULED_PAYMENTS_SOURCE_TYPE"
     [formGroup]="newPositionsFormGroup"
     [accountFormName]="accountFormName"
-    [defaultCost1]="defaultCost1"
-    [defaultCost2]="defaultCost2"
+    [defaultCost1Id]="defaultCost1Id"
+    [defaultCost2Id]="defaultCost2Id"
     [costCenters1]="costCenters1"
     [costCenters2]="costCenters2"
     [isApplicableForReverseCharge]="isApplicableForReverseCharge"
@@ -152,27 +152,33 @@
 
 </ng-container>
 
-<div class="button-wrapper">
-  <div class="row" *ngIf="isInScheduledPaymentMode">
-    <div class="action-buttons col-sm-12">
-      <button mat-raised-button
-        color="primary"
-        (click)="createSchedule()"
-        [disabled]="!isValid || !newPositionsFormGroup.valid || disabled">
-        <mat-label translate>views.scheduledPayments.createSchedule</mat-label>
-      </button>
-      <button mat-button [disabled]="!isInScheduledPaymentMode"  (click)="onScheduledChange()">
-        <span translate>actions.cancel</span>
-      </button>
-    </div>
+<div class="button-wrapper" *ngIf="isInScheduledPaymentMode">
+  <div class="action-buttons">
+    <teal-button
+      type="button"
+      size="medium"
+      buttonClass="secondary"
+      [disabled]="!isInScheduledPaymentMode"
+      [text]="'actions.cancel' | translate"
+      (buttonClickHandler)="onScheduledChange()">
+    </teal-button>
+
+    <teal-button
+      type="button"
+      size="medium"
+      buttonClass="primary"
+      [disabled]="!isValid || !newPositionsFormGroup.valid || disabled"
+      [text]="'views.scheduledPayments.createSchedule' | translate"
+      (buttonClickHandler)="createSchedule()">
+    </teal-button>
   </div>
 </div>
 
 <ng-container *ngIf="scheduledPayments.length">
+  <h3 class="h3-title h3-title-mb" translate>labels.recurringBookings</h3>
 
-  <h5 translate>views.scheduledPayments.schedulePayments</h5>
   <do-schedule-grid
-    *ngIf="accounts && accounts.length"
+    *ngIf="scheduledPayments.length && accounts && accounts.length"
     [accounts]="accounts"
     [accountFormName]="accountFormName"
     [scheduleItemsArray]="scheduledPayments"
@@ -183,15 +189,13 @@
     [accountingData]="_accountingData"
     [costCenters1]="costCenters1"
     [costCenters2]="costCenters2"
-    [defaultCost1]="defaultCost1"
-    [defaultCost2]="defaultCost2"
+    [defaultCost1Id]="defaultCost1Id"
+    [defaultCost2Id]="defaultCost2Id"
     (updateScheduleItem)="handleUpdateScheduleItem($event)"
     [preliminaryVatReturnDate]="_preliminaryVatReturnDate"
     [documentDate]="_documentDate"
     [selectedCategoryName]="selectedCategoryName"
     (isScheduledPaymentChanged)="isScheduledPaymentChanged.emit($event)"
-    (selectedAmountForApprove)="selectedAmountForApprove.emit($event)"
-    (approveScheduledPayments)="onApproveScheduledPayments($event)"
     (deleteScheduledPayments)="onDeleteScheduledPayments($event)">
   </do-schedule-grid>
 </ng-container>

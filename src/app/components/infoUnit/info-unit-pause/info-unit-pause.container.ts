@@ -10,6 +10,7 @@ import { PauseDialogComponent } from './pause-dialog/pause-dialog.component';
 @Component({
   selector: 'do-infoUnit-pause-container',
   templateUrl: './info-unit-pause.container.html',
+  styleUrls: ['./info-unit-pause.container.scss'],
 })
 export class InfoUnitPauseContainer {
   _infoUnit: InformationUnit;

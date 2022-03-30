@@ -55,10 +55,10 @@ describe('DetailsRegistrationFormComponent', () => {
     expect(spectator.fixture).toMatchSnapshot();
   });
 
-  xit('should match snapshot when defaultCost1 and defaultCost2 are set', () => {
+  xit('should match snapshot when defaultCost1Id and defaultCost2Id are set', () => {
     spectator.setInput({
-      defaultCost1: { id: 1, name: 'defaultCost1' },
-      defaultCost2: { id: 2, name: 'defaultCost2' },
+      defaultCost1Id: 1,
+      defaultCost2Id: 2,
     });
     expect(spectator.fixture).toMatchSnapshot();
   });

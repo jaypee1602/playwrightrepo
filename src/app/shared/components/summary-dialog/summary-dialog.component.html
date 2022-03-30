@@ -1,176 +1,634 @@
+<i mat-dialog-close  class="close-dialog-btn mi-close"></i>
 <h1 mat-dialog-title>
-  <span translate>labels.summary</span>
+  <span translate class="title-text">labels.summary</span>
+  <ul class="title-data">
+    <li class="file-name">{{infoUnit?.fileData?.originalFileName}}</li>
+    <li *ngIf="infoUnit?.category">{{infoUnit?.category | categoryName}}</li>
+    <li>{{infoUnit?.created | localizedDate}}</li>
+    <li *ngIf="partner?.company">{{partner?.company}}</li>
+  </ul>
 </h1>
-<div mat-dialog-content class="text-left">
-  <h5 translate>views.dashBoard.preRegistration</h5>
-  <div class="summary">
-    <div
-      *ngIf="infoUnit?.refObjectId"
-      class="summary-item"
-      matTooltip="{{ 'basicEntities.referenceObject' | translate }}">
-      <mat-icon>account_tree</mat-icon>
-      {{ infoUnit?.refObjectId | refObjectName }}
+<div mat-dialog-content [@.disabled]="disableAnimation">
+  <div class="summary-content">
+    <div class="preview-content">
+      <do-file-preview [url]="previewFileUrl"></do-file-preview>
     </div>
-    <div
-      *ngIf="infoUnit?.costCenter1Id"
-      class="summary-item"
-      matTooltip="{{ 'journalEntry.cost1' | translate }}">
-      <mat-icon>monetization_on</mat-icon>
-      {{infoUnit?.costCenter1Id | costCenterName: (costCenters1$ | async)}}
-    </div>
-    <div
-      *ngIf="infoUnit?.costCenter2Id"
-      class="summary-item"
-      matTooltip="{{ 'journalEntry.cost2' | translate }}">
-      <mat-icon>monetization_on</mat-icon>
-      {{infoUnit?.costCenter2Id | costCenterName: (costCenters2$ | async)}}
-    </div>
-    <div
-      *ngIf="infoUnit?.category"
-      class="summary-item"
-      matTooltip="{{ 'basicEntities.category' | translate }}">
-      <mat-icon>category</mat-icon>
-      {{ infoUnit?.category | categoryName }}
-    </div>
-    <div
-      class="summary-item"
-      matTooltip="{{ 'labels.Paid' | translate }}">
-      <mat-icon>money</mat-icon>
-      {{
-      infoUnit?.paid
-        ? ('labels.paidSummary' | translate)
-        : infoUnit?.status >= status.PAID
-        ? ('labels.notPaidMore600Status' | translate)
-        : ('labels.notPaid' | translate)
-      }}
-    </div>
-  </div>
-
-  <h5 *ngIf="partner?.company">
-    {{ infoUnit?.category | partnerPanelName }}
-  </h5>
-  <div class="summary">
-    <div
-      *ngIf="partner?.company"
-      class="summary-item"
-      matTooltip="{{ 'views.partner.company' | translate }}">
-      <mat-icon>apartment</mat-icon>
-      {{ partner?.company }}
-    </div>
-    <div
-      *ngIf="partner?.name"
-      class="summary-item"
-      matTooltip="{{ 'views.partner.name' | translate }}">
-      <mat-icon>person</mat-icon>
-      {{ partner?.name }}
-    </div>
-    <div
-      *ngIf="partner?.phone1"
-      class="summary-item"
-      matTooltip="{{ 'views.partner.phone' | translate }}">
-      <mat-icon>phone</mat-icon>
-      {{ partner?.phone1 }}
-    </div>
-    <div
-      *ngIf="partner?.email"
-      class="summary-item"
-      matTooltip="{{ 'views.partner.email' | translate }}">
-      <mat-icon>email</mat-icon>
-      {{ partner?.email }}
-    </div>
-  </div>
-
-  <h5
-    *ngIf="
-      infoUnit?.accounting?.serviceDateStart ||
-      infoUnit?.accounting?.documentDate ||
-      journalEntries.length ||
-      infoUnit?.scheduledPayments?.length
-    "
-    translate>
-    views.dashBoard.detailsRecording
-  </h5>
-  <div class="summary">
-    <div
-      *ngIf="infoUnit?.accounting?.documentDate"
-      class="summary-item"
-      matTooltip="{{ 'journalEntry.documentDate' | translate }}">
-      <mat-icon>today</mat-icon>
-      {{ infoUnit?.accounting?.documentDate | localizedDate }}
-    </div>
-    <div
-      *ngIf="infoUnit?.accounting?.serviceDateStart"
-      class="summary-item"
-      matTooltip="{{ 'journalEntry.serviceDates' | translate }}">
-      <mat-icon>date_range</mat-icon>
-      {{ infoUnit?.accounting?.serviceDateStart | localizedDate }}
-      <ng-container *ngIf="infoUnit?.accounting?.serviceDateEnd">
-        &mdash; {{ infoUnit?.accounting?.serviceDateEnd | localizedDate }}
-      </ng-container>
-    </div>
-    <div
-      *ngIf="infoUnit?.invoiceNumber"
-      class="summary-item"
-      matTooltip="{{ 'journalEntry.invoiceNumber' | translate }}">
-      <mat-icon>looks_one</mat-icon>
-      {{ infoUnit?.invoiceNumber }}
-    </div>
-    <div
-      *ngIf="journalEntries.length"
-      class="summary-item wide"
-      matTooltip="Positions">
-      <mat-icon>format_list_numbered</mat-icon>
-      <div class="positions-holder">
-        <div *ngFor="let position of journalEntries">
-          <div class="position-item">
-            <div *ngIf="position?.konto">
-              <span class="fake-label"><span translate>journalEntry.account</span></span>
-              - {{ position?.konto | accountName | async }} / {{ position?.konto }}
-            </div>
-            <div *ngIf="position?.netto && !isRefObjectTypePerson">
-              <span class="fake-label"><span translate>journalEntry.Net</span> - </span>
-              <span class="no-wrap">{{position?.netto | localizedCurrency: position?.currency}}</span>
-            </div>
-            <div *ngIf="position.taxBookingAccountId">
-              <span class="fake-label"><span translate>journalEntry.vat</span>% - </span>
-              {{position.taxBookingAccountId | taxAccountLabel}}
-            </div>
-            <div *ngIf="!isReverseChargeTaxGroupType && position?.ust">
-              <span class="fake-label"><span translate>journalEntry.ust</span> - </span>
-              {{position?.ust | localizedCurrency: position?.currency}}
-            </div>
-            <div *ngIf="position?.betrag">
-              <span class="fake-label">
-                {{(isRefObjectTypePerson || isReverseChargeTaxGroupType ?
-                'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}} -
+    <div class="scrollable-content">
+      <mat-expansion-panel class="summary-panel">
+        <mat-expansion-panel-header>
+          <mat-icon class="panel-arrow">keyboard_arrow_right</mat-icon>
+          <h3 translate>views.dashBoard.preRegistration</h3>
+          <div class="summary-group summary-group-equal">
+            <div class="summary-block">
+              <span class="summary-title">
+                <i class="mi-folder"></i>
+                <span translate>basicEntities.category</span>:&nbsp;
               </span>
-              <span class="no-wrap">{{position?.betrag | localizedCurrency: position?.currency}}</span>
+              {{infoUnit?.category ? (infoUnit?.category | categoryName) : '-'}}
             </div>
-            <div *ngIf="position?.costCenter1Id">
-              <span class="fake-label"><span translate>journalEntry.cost1</span> - </span>
-              {{position?.costCenter1Id | costCenterName: (costCenters1$ | async)}}
-            </div>
-            <div *ngIf="position?.costCenter2Id">
-              <span class="fake-label"><span translate>journalEntry.cost2</span> - </span>
-              {{position?.costCenter2Id | costCenterName: (costCenters2$ | async)}}
+
+            <div class="summary-block">
+              <span class="summary-title">
+                <i class="mi-user"></i>
+                <span translate>basicEntities.referenceObject</span>:&nbsp;
+              </span>
+              {{infoUnit?.refObjectId ? (infoUnit?.refObjectId | refObjectName) : '-'}}
             </div>
           </div>
+
+          <div class="summary-group" *ngIf="infoUnit?.subCategory">
+            <div class="summary-block">
+              <span class="summary-title">
+                <i class="mi-folder"></i>
+                <span translate>basicEntities.subCategory</span>:&nbsp;
+              </span>
+              {{infoUnit?.subCategory | categoryName}}
+            </div>
+          </div>
+
+          <div class="summary-group" *ngIf="!isImportantDocument">
+            <div class="summary-block">
+              <span class="summary-title">
+                <i [ngClass]="infoUnit?.paid ? 'mi-circle-check' : 'mi-circle-remove'"></i>
+              </span>
+              {{infoUnit?.paid ? ('labels.paid' | translate) : ('labels.notPaid' | translate)}}
+            </div>
+            <div class="summary-block" *ngIf="isRefObjectTypePerson">
+              <span class="summary-title">
+                <i [ngClass]="infoUnit?.relevantForTaxes ? 'mi-circle-check' : 'mi-circle-remove'"></i>
+              </span>
+              {{(infoUnit?.relevantForTaxes ? 'labels.relevantForTaxes' : 'labels.notRelevantForTaxes') | translate}}
+            </div>
+          </div>
+
+          <div class="summary-group" *ngIf="!isImportantDocument && infoUnit?.paid">
+            <div class="summary-block">
+              <span class="summary-title">
+                <i [ngClass]="paymentAccountType.BANK_ACCOUNT === infoUnit?.paymentAccountType ? 'mi-credit-card' : 'mi-bookmark'"></i>
+                {{(paymentAccountType.BANK_ACCOUNT === infoUnit?.paymentAccountType ?
+                  'labels.bankAccount' : 'basicEntities.cashbook') | translate}}:&nbsp;
+              </span>
+              {{infoUnit?.paymentAccountId ?
+                ({ id: infoUnit?.paymentAccountId, type: infoUnit?.paymentAccountType } | paymentAccountName | async) : '-'}}
+            </div>
+          </div>
+
+          <div class="summary-group" *ngIf="isImportantDocument">
+            <div class="summary-block">
+              <span class="summary-title">
+                <i class="mi-document"></i>
+                <span translate>infoUnit.documentTitle</span>:&nbsp;
+              </span>
+              {{infoUnit?.documentTitle || '-'}}
+            </div>
+          </div>
+        </mat-expansion-panel-header>
+        <div class="summary-group summary-group-equal">
+          <div class="summary-block">
+            <span class="summary-title no-icon">
+              <span translate>journalEntry.cost1</span>:&nbsp;
+            </span>
+            {{infoUnit?.costCenter1Id ? (infoUnit?.costCenter1Id | costCenterName: (costCenters1$ | async)) : '-'}}
+          </div>
+          <div class="summary-block">
+            <span class="summary-title no-icon">
+              <span translate>journalEntry.cost2</span>:&nbsp;
+            </span>
+            {{infoUnit?.costCenter2Id ? (infoUnit?.costCenter2Id | costCenterName: (costCenters2$ | async)) : '-'}}
+          </div>
         </div>
+
+        <div class="summary-group">
+          <div class="summary-block">
+            <span class="summary-title no-icon">
+              <span translate>labels.description</span>:&nbsp;
+            </span>
+            {{infoUnit?.description || '-'}}
+          </div>
+        </div>
+      </mat-expansion-panel>
+      <hr class="hr">
+
+      <mat-expansion-panel class="summary-panel">
+        <mat-expansion-panel-header>
+          <mat-icon class="panel-arrow">keyboard_arrow_right</mat-icon>
+          <h3>{{infoUnit?.category | partnerPanelName}}</h3>
+
+          <div class="summary-group">
+            <div class="summary-block">
+              <span class="summary-title">
+                <i class="mi-tablet"></i>
+                <span translate>basicEntities.partner</span>:&nbsp;
+              </span>
+              {{infoUnit?.partnerId ? (infoUnit?.partnerId | partnerName | async) : '-'}}
+            </div>
+          </div>
+        </mat-expansion-panel-header>
+        <div class="summary-group summary-group-equal">
+          <div class="summary-block">
+            <span class="summary-title">
+              <i class="mi-user"></i>
+              <span translate>views.partner.name2</span>:&nbsp;
+            </span>
+            {{partner?.name || '-'}}
+          </div>
+          <div class="summary-block">
+            <span class="summary-title no-icon">
+              <span translate>views.partner.street</span>:&nbsp;
+            </span>
+            {{partner?.street || '-'}}
+          </div>
+        </div>
+
+        <div class="summary-group summary-group-equal">
+          <div class="summary-block">
+            <span class="summary-title">
+              <i class="mi-call"></i>
+              <span translate>views.partner.phone1Short</span>:&nbsp;
+            </span>
+            {{partner?.phone1 || '-'}}
+          </div>
+          <div class="summary-block">
+            <span class="summary-title no-icon">
+              <span translate>views.partner.zip</span>:&nbsp;
+            </span>
+            {{partner?.zip || '-'}}
+          </div>
+        </div>
+
+        <div class="summary-group summary-group-equal">
+          <div class="summary-block">
+            <span class="summary-title">
+              <i class="mi-call"></i>
+              <span translate>views.partner.phone2Short</span>:&nbsp;
+            </span>
+            {{partner?.phone2 || '-'}}
+          </div>
+          <div class="summary-block">
+            <span class="summary-title no-icon">
+              <span translate>views.partner.city</span>:&nbsp;
+            </span>
+            {{partner?.city || '-'}}
+          </div>
+        </div>
+
+        <div class="summary-group summary-group-equal">
+          <div class="summary-block">
+            <span class="summary-title">
+              <i class="mi-email"></i>
+              <span translate>views.partner.email</span>:&nbsp;
+            </span>
+            {{partner?.email || '-'}}
+          </div>
+          <div class="summary-block">
+            <span class="summary-title no-icon">
+              <span translate>views.partner.country</span>:&nbsp;
+            </span>
+            {{partner?.country || '-'}}
+          </div>
+        </div>
+
+        <hr class="hr">
+
+        <div class="summary-group summary-group-equal">
+          <div class="summary-block">
+            <span class="summary-title">
+              <i class="mi-user"></i>
+              <span translate>views.partner.vatId</span>:&nbsp;
+            </span>
+            {{partner?.vatId || '-'}}
+          </div>
+          <div class="summary-block">
+            <span class="summary-title no-icon">
+              <span translate>views.partner.taxNo</span>:&nbsp;
+            </span>
+            {{partner?.taxNo || '-'}}
+          </div>
+        </div>
+
+        <div class="summary-group summary-group-equal">
+          <div class="summary-block">
+            <span class="summary-title">
+              <i class="mi-user"></i>
+              <span translate>views.partner.vatId2</span>:&nbsp;
+            </span>
+            {{partner?.vatId2 || '-'}}
+          </div>
+          <div class="summary-block">
+            <span class="summary-title no-icon">
+              <span translate>views.partner.notes</span>:&nbsp;
+            </span>
+            {{partner?.notes || '-'}}
+          </div>
+        </div>
+
+        <hr class="hr">
+
+        <div class="summary-group summary-group-equal">
+          <div class="summary-block">
+            <span class="summary-title">
+              <i class="mi-credit-card"></i>
+              <span translate>views.partner.iban</span>:&nbsp;
+            </span>
+            {{partner?.id ? (partner?.id | partnerIban | async) : '-'}}
+          </div>
+          <div class="summary-block">
+            <span class="summary-title no-icon">
+              <span translate>views.partner.notes</span>:&nbsp;
+            </span>
+            {{partner?.notes || '-'}}
+          </div>
+        </div>
+
+        <div class="summary-group">
+          <div class="summary-block">
+            <span class="summary-title no-icon">
+              <span translate>views.partner.bookingAccountId</span>:&nbsp;
+            </span>
+            {{partner?.bookingAccountId ? (partner?.bookingAccountId | accountNumber | async) : '-'}}
+          </div>
+        </div>
+
+      </mat-expansion-panel>
+      <hr class="hr">
+
+      <mat-expansion-panel class="summary-panel disabled-panel" *ngIf="!isImportantDocument">
+        <mat-expansion-panel-header>
+          <h3 translate>infoUnit.detailsRecording</h3>
+
+          <div class="summary-group summary-group-equal">
+            <div class="summary-block" *ngIf="isContract">
+              <span class="summary-title">
+                <i class="mi-folder"></i>
+                <span translate>infoUnit.contractNumberShort</span>:&nbsp;
+              </span>
+              {{infoUnit?.contract?.contractNumber || '-'}}
+            </div>
+
+            <div class="summary-block" *ngIf="!isContract">
+              <span class="summary-title">
+                <i class="mi-folder"></i>
+                <span translate>journalEntry.invoiceNumber</span>:&nbsp;
+              </span>
+              {{infoUnit?.invoiceNumber || '-'}}
+            </div>
+
+            <div class="summary-block">
+              <span class="summary-title">
+                <i class="mi-calendar"></i>
+                <span>{{(isContract ? 'infoUnit.contractDocumentDate' : 'journalEntry.documentDate') | translate}}</span>:&nbsp;
+              </span>
+              {{infoUnit?.accounting?.documentDate ? (infoUnit?.accounting?.documentDate | localizedDate) : '-'}}
+            </div>
+          </div>
+
+          <div class="summary-group summary-group-equal">
+            <div class="summary-block">
+              <span class="summary-title">
+                <i class="mi-calendar"></i>
+                <span translate>journalEntry.dueDate</span>:&nbsp;
+              </span>
+              {{infoUnit?.accounting?.dueDate ? (infoUnit?.accounting?.dueDate | localizedDate) : '-'}}
+            </div>
+          </div>
+
+          <div class="summary-group summary-group-equal">
+            <div class="summary-block">
+              <span class="summary-title">
+                <i class="mi-calendar"></i>
+                <span translate>journalEntry.preliminaryVatReturnDate</span>:&nbsp;
+              </span>
+              {{infoUnit?.accounting.preliminaryVatReturnDate ?
+                (infoUnit?.accounting.preliminaryVatReturnDate | localizedDate: 'yyyy') : '-'}}
+            </div>
+
+            <div class="summary-block">
+              <span class="summary-title">
+                <i class="mi-calendar"></i>
+                <span translate>journalEntry.serviceDateStart2</span>:&nbsp;
+              </span>
+              {{infoUnit?.accounting.serviceDateStart ? (infoUnit?.accounting.serviceDateStart | localizedDate) : '-'}}
+            </div>
+          </div>
+
+          <div class="summary-group summary-group-equal">
+            <div class="summary-block">
+              <span class="summary-title">
+                <i class="mi-calendar"></i>
+                <span translate>journalEntry.preliminaryVatReturnDateMonth</span>:&nbsp;
+              </span>
+              {{infoUnit?.accounting.preliminaryVatReturnDate ?
+                (infoUnit?.accounting.preliminaryVatReturnDate | localizedDate: 'LLLL') : '-'}}
+            </div>
+
+            <div class="summary-block">
+              <span class="summary-title">
+                <i class="mi-calendar"></i>
+                <span translate>journalEntry.serviceDateEnd2</span>:&nbsp;
+              </span>
+              {{infoUnit?.accounting.serviceDateEnd ? (infoUnit?.accounting.serviceDateEnd | localizedDate) : '-'}}
+            </div>
+          </div>
+        </mat-expansion-panel-header>
+      </mat-expansion-panel>
+      <hr class="hr" *ngIf="!isImportantDocument">
+
+      <div *ngIf="!isImportantDocument && journalEntries.length" class="sub-panel-holder">
+        <h4 translate>basicEntities.bookings</h4>
+        <ng-container *ngFor="let position of journalEntries">
+          <mat-expansion-panel class="summary-panel">
+            <mat-expansion-panel-header>
+              <mat-icon class="panel-arrow">keyboard_arrow_right</mat-icon>
+              <div class="summary-group">
+                <div class="summary-block full-width">
+                  <span class="summary-title">
+                    <i class="mi-book"></i>
+                    <span translate>journalEntry.account</span>:&nbsp;
+                  </span>
+                  {{ position?.konto | accountName | async }} / #{{ position?.konto }}
+                </div>
+                <div class="summary-block">
+                  <span class="summary-title no-icon">
+                    <span>{{(isRefObjectTypePerson || isReverseChargeTaxGroupType ?
+                      'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}</span>:&nbsp;
+                  </span>
+                  {{position?.betrag ? (position?.betrag | localizedCurrency: position?.currency) : '-'}}
+                </div>
+              </div>
+            </mat-expansion-panel-header>
+            <div class="summary-group">
+              <div class="summary-block full-width">
+                <span class="summary-title no-icon">
+                  <span translate>journalEntry.Net</span>:&nbsp;
+                </span>
+                {{position?.netto ? (position?.netto | localizedCurrency: position?.currency) : '-'}}
+              </div>
+              <div class="summary-block" *ngIf="position?.taxBookingAccountId">
+                <span class="summary-title no-icon">
+                  <span translate>journalEntry.vat2</span>:&nbsp;
+                </span>
+                {{position?.taxBookingAccountId ? (position?.taxBookingAccountId | taxAccountLabel) : '-'}}
+              </div>
+            </div>
+
+            <div class="summary-block">
+              <span class="summary-title no-icon">
+                <span translate>journalEntry.bookingNote1</span>:&nbsp;
+              </span>
+              {{position?.bookingNote1 || '-'}}
+            </div>
+
+            <div class="summary-group summary-group-equal">
+              <div class="summary-block">
+                <span class="summary-title">
+                  <i class="mi-calendar"></i>
+                  <span translate>journalEntry.serviceDateStart2</span>:&nbsp;
+                </span>
+                {{position?.serviceDateStart ? (position?.serviceDateStart | localizedDate) : '-'}}
+              </div>
+              <div class="summary-block">
+                <span class="summary-title no-icon">
+                  <span translate>journalEntry.cost1</span>:&nbsp;
+                </span>
+                {{position?.costCenter1Id ? (position?.costCenter1Id | costCenterName: (costCenters1$ | async)) : '-'}}
+              </div>
+            </div>
+
+            <div class="summary-group summary-group-equal">
+              <div class="summary-block">
+                <span class="summary-title">
+                  <i class="mi-calendar"></i>
+                  <span translate>journalEntry.serviceDateEnd2</span>:&nbsp;
+                </span>
+                {{position?.serviceDateEnd ? (position?.serviceDateEnd | localizedDate) : '-'}}
+              </div>
+              <div class="summary-block">
+                <span class="summary-title no-icon">
+                  <span translate>journalEntry.cost2</span>:&nbsp;
+                </span>
+                {{position?.costCenter2Id ? (position?.costCenter2Id | costCenterName: (costCenters2$ | async)) : '-'}}
+              </div>
+            </div>
+
+            <div class="summary-group summary-group-equal">
+              <div class="summary-block">
+                <span class="summary-title">
+                  <i class="mi-calendar"></i>
+                  <span translate>journalEntry.preliminaryVatReturnDate</span>:&nbsp;
+                </span>
+                {{position?.preliminaryVatReturnDate?.year ?
+                  (position?.preliminaryVatReturnDate?.year | localizedDate: 'yyyy') : '-'}}
+              </div>
+
+              <div class="summary-block">
+                <span class="summary-title no-icon">
+                  <span translate>journalEntry.preliminaryVatReturnDateMonth</span>:&nbsp;
+                </span>
+                {{position?.preliminaryVatReturnDate?.month ?
+                  (position?.preliminaryVatReturnDate?.month | localizedDate: 'LLLL') : '-'}}
+              </div>
+            </div>
+
+            <div class="summary-block">
+              <span class="summary-title no-icon">
+                <span translate>journalEntry.bookingNote2</span>:&nbsp;
+              </span>
+              {{position?.bookingNote2 || '-'}}
+            </div>
+
+            <div class="summary-group">
+              <div class="summary-block">
+                <span class="summary-title no-icon">
+                  <span translate>journalEntry.quotaSummary</span>:&nbsp;
+                </span>
+                {{position?.taxDeductionQuota !== null ? position?.taxDeductionQuota * 100 + '%' : '-'}}
+              </div>
+            </div>
+          </mat-expansion-panel>
+        </ng-container>
       </div>
-    </div>
-    <div
-      *ngIf="infoUnit?.scheduledPayments?.length"
-      class="summary-item"
-      matTooltip="{{ 'infoUnit.scheduledPayment' | translate }}">
-      <do-schedule-grid
-        viewMode="next-schedule"
-        [scheduleItemsArray]="infoUnit.scheduledPayments">
-      </do-schedule-grid>
+      <hr class="hr" *ngIf="!isImportantDocument && journalEntries.length">
+
+      <div *ngIf="!isImportantDocument && infoUnit?.scheduledPayments.length" class="sub-panel-holder">
+        <h4 translate>labels.recurringBookings</h4>
+        <ng-container *ngFor="let scheduledPayment of mappedScheduledPayments">
+          <mat-expansion-panel class="summary-panel">
+            <mat-expansion-panel-header>
+              <mat-icon class="panel-arrow">keyboard_arrow_right</mat-icon>
+              <div class="summary-group">
+                <div class="summary-block full-width">
+                  <span class="summary-title">
+                    <i class="mi-calendar"></i>
+                    <span translate>views.scheduledPayments.dueDateDay</span>:&nbsp;
+                  </span>
+                  {{scheduledPayment?.executionDateTime ? (scheduledPayment?.executionDateTime | localizedDate) : '-'}}
+                </div>
+                <div class="summary-block">
+                  <span class="summary-title no-icon">
+                    <span translate>journalEntry.brutto</span>:&nbsp;
+                  </span>
+                  {{scheduledPayment?.$amount ?
+                    (scheduledPayment?.$amount | localizedCurrency: scheduledPayment?.journalEntries[0]?.currency) : '-'}}
+                </div>
+              </div>
+            </mat-expansion-panel-header>
+            <ng-container *ngFor="let position of scheduledPayment.journalEntries">
+              <mat-expansion-panel class="summary-panel inner-panel">
+                <mat-expansion-panel-header>
+                  <mat-icon class="panel-arrow">keyboard_arrow_right</mat-icon>
+                  <div class="summary-group">
+                    <div class="summary-block full-width">
+                      <span class="summary-title">
+                        <i class="mi-book"></i>
+                        <span translate>journalEntry.account</span>:&nbsp;
+                      </span>
+                      {{position?.konto? (position?.konto | accountName | async) : '-'}} / #{{ position?.konto || '-'}}
+                    </div>
+                    <div class="summary-block">
+                      <span class="summary-title no-icon">
+                        <span>{{(isRefObjectTypePerson || isReverseChargeTaxGroupType ?
+                          'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}</span>:&nbsp;
+                        </span>
+                      {{position?.betrag ? (position?.betrag | localizedCurrency: position?.currency) : '-'}}
+                    </div>
+                  </div>
+                </mat-expansion-panel-header>
+                <div class="summary-group">
+                  <div class="summary-block full-width">
+                    <span class="summary-title no-icon">
+                      <span translate>journalEntry.Net</span>:&nbsp;
+                    </span>
+                    {{position?.netto ? (position?.netto | localizedCurrency: position?.currency) : '-'}}
+                  </div>
+                  <div class="summary-block" *ngIf="position?.taxBookingAccountId">
+                    <span class="summary-title no-icon">
+                      <span translate>journalEntry.vat2</span>:&nbsp;
+                    </span>
+                    {{position?.taxBookingAccountId ? (position?.taxBookingAccountId | taxAccountLabel) : '-'}}
+                  </div>
+                </div>
+
+                <div class="summary-block">
+                  <span class="summary-title no-icon">
+                    <span translate>journalEntry.bookingNote1</span>:&nbsp;
+                  </span>
+                  {{position?.bookingNote1 || '-'}}
+                </div>
+
+                <div class="summary-group summary-group-equal">
+                  <div class="summary-block">
+                    <span class="summary-title">
+                      <i class="mi-calendar"></i>
+                      <span translate>journalEntry.serviceDateStart2</span>:&nbsp;
+                    </span>
+                    {{position?.serviceDateStart ? (position?.serviceDateStart | localizedDate) : '-'}}
+                  </div>
+                  <div class="summary-block">
+                    <span class="summary-title no-icon">
+                      <span translate>journalEntry.cost1</span>:&nbsp;
+                    </span>
+                    {{position?.costCenter1Id ? (position?.costCenter1Id | costCenterName: (costCenters1$ | async)) : '-'}}
+                  </div>
+                </div>
+
+                <div class="summary-group summary-group-equal">
+                  <div class="summary-block">
+                    <span class="summary-title">
+                      <i class="mi-calendar"></i>
+                      <span translate>journalEntry.serviceDateEnd2</span>:&nbsp;
+                    </span>
+                    {{position?.serviceDateEnd ? (position?.serviceDateEnd | localizedDate) : '-'}}
+                  </div>
+                  <div class="summary-block">
+                    <span class="summary-title no-icon">
+                      <span translate>journalEntry.cost2</span>:&nbsp;
+                    </span>
+                    {{position?.costCenter2Id ? (position?.costCenter2Id | costCenterName: (costCenters2$ | async)) : '-'}}
+                  </div>
+                </div>
+
+                <div class="summary-group summary-group-equal">
+                  <div class="summary-block">
+                    <span class="summary-title">
+                      <i class="mi-calendar"></i>
+                      <span translate>journalEntry.preliminaryVatReturnDate</span>:&nbsp;
+                    </span>
+                    {{position?.preliminaryVatReturnDate?.year ?
+                      (position?.preliminaryVatReturnDate?.year | localizedDate: 'yyyy') : '-'}}
+                  </div>
+
+                  <div class="summary-block">
+                    <span class="summary-title no-icon">
+                      <span translate>journalEntry.preliminaryVatReturnDateMonth</span>:&nbsp;
+                    </span>
+                    {{position?.preliminaryVatReturnDate?.month ?
+                      (position?.preliminaryVatReturnDate?.month | localizedDate: 'LLLL') : '-'}}
+                  </div>
+                </div>
+
+                <div class="summary-block">
+                  <span class="summary-title no-icon">
+                    <span translate>journalEntry.bookingNote2</span>:&nbsp;
+                  </span>
+                  {{position?.bookingNote2 || '-'}}
+                </div>
+
+                <div class="summary-group">
+                  <div class="summary-block">
+                    <span class="summary-title no-icon">
+                      <span translate>journalEntry.quotaSummary</span>:&nbsp;
+                    </span>
+                    {{position?.taxDeductionQuota !== null ? position?.taxDeductionQuota * 100 + '%' : '-'}}
+                  </div>
+                </div>
+
+              </mat-expansion-panel>
+            </ng-container>
+          </mat-expansion-panel>
+        </ng-container>
+      </div>
+      <hr class="hr" *ngIf="!isImportantDocument && infoUnit?.scheduledPayments.length">
+
+      <mat-expansion-panel class="summary-panel disabled-panel" *ngIf="!isImportantDocument">
+        <mat-expansion-panel-header>
+          <h3 translate>labels.payment</h3>
+
+          <div class="summary-group summary-group-equal">
+            <div class="summary-block">
+              <span class="summary-title">
+                <i [ngClass]="infoUnit?.paid ? 'mi-circle-check' : 'mi-circle-remove'"></i>
+              </span>
+              {{infoUnit?.paid ? ('labels.paid' | translate) : ('labels.notPaid' | translate)}}
+            </div>
+
+            <div class="summary-block">
+              <span class="summary-title">
+                <i class="mi-credit-card"></i>
+                <span translate>views.partner.iban</span>:&nbsp;
+              </span>
+              {{partner?.id ? (partner?.id | partnerIban | async) : '-'}}
+            </div>
+          </div>
+        </mat-expansion-panel-header>
+      </mat-expansion-panel>
+      <hr class="hr" *ngIf="!isImportantDocument">
+
+      <mat-expansion-panel class="summary-panel" [ngClass]="{'no-arrow': isImportantDocument}">
+        <mat-expansion-panel-header>
+          <mat-icon class="panel-arrow">keyboard_arrow_right</mat-icon>
+          <h3 translate>labels.activities</h3>
+        </mat-expansion-panel-header>
+        <do-document-activities [infoUnit]="infoUnit" [isImportantDocument]="isImportantDocument"></do-document-activities>
+      </mat-expansion-panel>
     </div>
   </div>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>
-    <span translate>actions.cancel</span>
-  </button>
+  <teal-button
+    mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="primary"
+    [text]="'actions.close' | translate">
+  </teal-button>
 </div>

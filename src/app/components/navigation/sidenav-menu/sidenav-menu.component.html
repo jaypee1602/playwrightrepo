@@ -1,22 +1,30 @@
 <mat-nav-list class="sidenav-menu">
   <a mat-list-item disableRipple routerLink="/{{routesList.dashboard}}" routerLinkActive="active">
-    <span class="icon-holder"><mat-icon>bar_chart</mat-icon></span>
+    <span class="icon-holder">
+      <i class="mi-bar-chart-alt"></i>
+    </span>
     <span translate>navigation.dashboard</span>
   </a>
 
   <a mat-list-item disableRipple routerLink="/{{routesList.unifiedProcessView}}" routerLinkActive="active" queryParamsHandling="merge">
-    <span class="icon-holder"><mat-icon>playlist_add_check</mat-icon></span>
+    <span class="icon-holder">
+      <i class="mi-clipboard-check"></i>
+    </span>
     <span translate>navigation.upv</span>
   </a>
 
   <a mat-list-item disableRipple routerLink="/{{routesList.documents}}" routerLinkActive="active">
-    <span class="icon-holder"><mat-icon fontSet="far" fontIcon="fa-file"></mat-icon></span>
+    <span class="icon-holder">
+      <i class="mi-document-empty"></i>
+    </span>
     <span translate>navigation.documents</span>
   </a>
   <mat-accordion>
     <mat-expansion-panel #panel1 (afterExpand)="afterExpand(panel1)">
       <mat-expansion-panel-header>
-        <span class="icon-holder"><mat-icon fontSet="fas" fontIcon="fa-book-open"></mat-icon></span>
+        <span class="icon-holder">
+          <i class="mi-book"></i>
+        </span>
         <span translate>navigation.accounting</span>
       </mat-expansion-panel-header>
       <mat-nav-list>
@@ -39,7 +47,9 @@
     </mat-expansion-panel>
     <mat-expansion-panel #panel2 (afterExpand)="afterExpand(panel2)">
       <mat-expansion-panel-header>
-        <span class="icon-holder"><mat-icon fontSet="fas" fontIcon="fa-money-check"></mat-icon></span>
+        <span class="icon-holder">
+         <i class="mi-credit-card"></i>
+        </span>
         <span translate>navigation.bankAccounting</span>
       </mat-expansion-panel-header>
       <mat-nav-list>
@@ -59,7 +69,9 @@
     </mat-expansion-panel>
     <mat-expansion-panel #panel3 (afterExpand)="afterExpand(panel3)">
       <mat-expansion-panel-header>
-        <span class="icon-holder"><mat-icon>settings</mat-icon></span>
+        <span class="icon-holder">
+          <i class="mi-settings"></i>
+        </span>
         <span translate>navigation.settings</span>
       </mat-expansion-panel-header>
       <mat-nav-list>

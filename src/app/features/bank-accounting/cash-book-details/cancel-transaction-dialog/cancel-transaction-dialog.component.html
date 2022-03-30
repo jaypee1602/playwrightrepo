@@ -3,17 +3,21 @@
   <do-textarea-field title="Stornierung Text" (commentChange)="onCommentChange($event.target.value)"></do-textarea-field>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>
-    <span translate>actions.cancel</span>
-  </button>
-  <button
-    mat-raised-button
+  <teal-button
     mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="secondary"
+    [text]="'actions.cancel' | translate">
+  </teal-button>
+  <teal-button
     class="save-btn"
-    color="primary"
-    (click)="onSave()"
+    mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="primary"
+    [text]="'actions.save' | translate "
     [disabled]="!cancelText.length"
-  >
-    <span translate>actions.save</span>
-  </button>
+    (buttonClickHandler)="onSave()">
+ </teal-button>
 </div>

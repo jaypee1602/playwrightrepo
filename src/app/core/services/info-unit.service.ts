@@ -6,7 +6,13 @@ import { ApiService } from '@app/core/services/api.service';
 import { share } from 'rxjs/operators';
 import { InfoUnitsActions } from '@app/core/entities/infoUnits';
 import { Observable, zip } from 'rxjs';
-import { Categories, JournalEntryStatus, InfoUnitStatus, InformationUnit } from '@app/core/models';
+import {
+  Categories,
+  JournalEntryStatus,
+  InfoUnitStatus,
+  InformationUnit,
+  PartnerType,
+} from '@app/core/models';
 import { PartnerService } from '@app/core/services/partner.service';
 import { EntityActions } from '@app/core/entities';
 import { JournalEntryService } from './journal-entry.service';
@@ -51,7 +57,8 @@ export class InfoUnitService {
     const target = { ...infoUnit, paymentAccount: undefined };
     let newPartner;
     if (partner.value?.company && !partner.value?.id && !isPartnerNameExist) {
-      newPartner = await this.partnerService.createPartnerOnInfoUnitSaving(partner.value, target);
+      const type = this.isDebtor(infoUnit.category) ? PartnerType.debtor : PartnerType.creditor;
+      newPartner = await this.partnerService.createPartnerOnInfoUnitSaving(partner.value, type);
     }
     if (partner.value?.id && partner.isFormChanged) {
       newPartner = await this.partnerService.updatePartnerOnInfoUnitSaving(partner.value);
@@ -137,7 +144,7 @@ export class InfoUnitService {
   }
 
   isDebtor(category: string): boolean {
-    return this.partnerService.isDebtor(category);
+    return (category && category === Categories.OUTGOING_INVOICE) || category === Categories.DEBIT_CONTRACT;
   }
 
   isCategoryContract(category: string): boolean {

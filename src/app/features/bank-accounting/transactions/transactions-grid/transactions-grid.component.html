@@ -1,5 +1,11 @@
-<table mat-table [dataSource]="dataSource" matSort matSortDisableClear
-       [ngClass]="{'table-row-pointer': _isSelection}" aria-label="Transactions list">
+<table mat-table
+       matSort
+       [dataSource]="dataSource"
+       [ngClass]="{'table-row-pointer': _isSelection}"
+       aria-label="Transactions list"
+       matSortActive="valueDate"
+       matSortDirection="desc"
+       matSortDisableClear>
 
   <!-- Checkbox Column -->
   <ng-container matColumnDef="select" *ngIf="_isSelection">
@@ -80,8 +86,8 @@
         id="assign-btn"
         mat-icon-button
         (click)="assign.emit(transaction); $event.stopPropagation()"
-        [disabled]="!transaction?.amount || transaction?.status === transactionStatus.MATCHED || !transaction?.refObjectId$" >
-        <mat-icon matTooltip="{{transaction?.refObjectId$ ? ('views.transactions.assignTooltip' | translate) : ''}}">assignment</mat-icon>
+        [disabled]="(!transaction?.amount || transaction?.status === transactionStatus.MATCHED) || !transaction?.refObjectId$" >
+        <i class="mi-link"  matTooltip="{{!transaction?.refObjectId$ ? ('views.transactions.assignTooltip' | translate) : ''}}"></i>
       </button>
     </td>
   </ng-container>
@@ -97,7 +103,7 @@
         mat-icon-button
         *ngIf="transaction?.status === transactionStatus.MATCHED && transaction?.matching"
         (click)="viewMatching.emit(transaction)">
-        <mat-icon>compare_arrows</mat-icon>
+        <i class="mi-switch"></i>
       </button>
     </td>
   </ng-container>
@@ -113,7 +119,7 @@
         mat-icon-button
         *ngIf="transaction?.status === transactionStatus.MATCHED && transaction?.transactionAssign"
         (click)="viewJournalEntry.emit(transaction)">
-        <mat-icon>library_books</mat-icon>
+        <i class="mi-document"></i>
       </button>
     </td>
   </ng-container>

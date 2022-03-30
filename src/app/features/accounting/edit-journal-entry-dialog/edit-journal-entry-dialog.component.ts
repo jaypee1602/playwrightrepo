@@ -211,4 +211,13 @@ export class EditJournalEntryDialogComponent {
     );
     this.taxQuotaApplicable = this.taxQuotaPercentage !== null;
   }
+
+  onServiceDateStartChange(date: Date): void {
+    this.minDate = date;
+    this.formService.prefillPreliminaryVatReturnDateByServiceDate(
+      this.utilsService.dateToISOString(date),
+      this.dialogData?.journalEntry?.preliminaryVatReturnDate,
+      this.bookingFormGroup.controls.preliminaryVatReturnDate,
+    );
+  }
 }

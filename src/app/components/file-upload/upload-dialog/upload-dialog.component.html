@@ -1,5 +1,12 @@
-<h1 mat-dialog-title>Upload</h1>
+<h1 mat-dialog-title>Dokument hochladen</h1>
 <div mat-dialog-content class="text-left">
+
+  <do-upload-zone
+    accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
+    (changeFiles)="onSelectFiles($event)"
+    [filesState]="filesState"
+    [compressImages]="compressImages">
+  </do-upload-zone>
 
   <do-categories-select-container
     [isEmptyValue]="true"
@@ -16,34 +23,25 @@
   <div class="no-label-mt">
     <mat-checkbox
       color="primary"
-      (change)="changePaid($event.checked)">
+      (change)="changePaid($event.checked)"
+      [disabled]="!selectedRefObject">
       bezahlt
     </mat-checkbox>
   </div>
 
-  <div [matTooltip]="!(paid && !!selectedRefObject) ? 'Um es zu aktivieren, wähle \'Bezugsobject\' und aktiviere das \'bezahlt': ''">
-    <do-payment-method-select-container
-      appearance="outline"
-      [displayCashBooks]="true"
-      (selectPaymentAccount)="onSelectPaymentAccount($event)"
-      [disabled]="!(paid && !!selectedRefObject)"
-      [limitByRefObject]="selectedRefObject?.id">
-    </do-payment-method-select-container>
-  </div>
-
-  <do-upload-button
-    accept="image/bmp, image/jpeg, image/png, image/tiff, .pdf"
-    label="Dateien auswählen"
-    (changeFiles)="onSelectFiles($event)"
-    [filesState]="filesState"
-    [compressImages]="compressImages">
-  </do-upload-button>
+  <do-payment-method-select-container
+    *ngIf="paid"
+    appearance="outline"
+    [displayCashBooks]="true"
+    (selectPaymentAccount)="onSelectPaymentAccount($event)"
+    [limitByRefObject]="selectedRefObject?.id">
+  </do-payment-method-select-container>
 </div>
 <div mat-dialog-actions>
   <teal-button
     type="button"
     size="medium"
-    buttonClass="negative"
+    buttonClass="secondary"
     text="Abbrechen"
     (buttonClickHandler)="dialogRef.close()">
   </teal-button>

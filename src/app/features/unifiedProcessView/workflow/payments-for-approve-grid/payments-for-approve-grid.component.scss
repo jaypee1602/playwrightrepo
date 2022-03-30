@@ -1,0 +1,61 @@
+:host {
+  display: flex;
+  flex-direction: column;
+
+  ::ng-deep .mat-ripple-element {
+    display: none !important;
+  }
+}
+
+.total-amount {
+  text-align: right;
+  padding: 22px 68px 22px 8px;
+  border-top: 1px solid #B2BFBF;
+  border-bottom: 1px solid #B2BFBF;
+
+  .summary-block {
+    margin: 0;
+  }
+}
+
+th.mat-header-cell,
+td.mat-cell {
+  padding: 0 8px;
+}
+
+.status-icon {
+  height: 14px;
+  width: 14px;
+  font-size: 18px;
+
+  &.icon-check-circle {
+    font-size: 16px;
+  }
+
+  &.active {
+    color: #18ED77;
+  }
+}
+
+.mat-column-validated,
+.mat-column-approved {
+  width: 14px;
+}
+
+.scheduled-payments-table tr:not(.detail-row).mat-row,
+.scheduled-payments-table tr:not(.detail-row).mat-footer-row {
+  height: 40px;
+}
+
+.scheduled-payments-table th.mat-header-cell:last-of-type,
+.scheduled-payments-table td.mat-cell:last-of-type {
+  padding-right: 8px;
+}
+
+.table-row-pointer tr.mat-header-row {
+  cursor: default;
+}
+
+tr.disabled {
+  opacity: 1;
+}

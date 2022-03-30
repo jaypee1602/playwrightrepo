@@ -88,7 +88,7 @@ export class MatchingComponent implements OnInit {
     this.changeRef.detectChanges();
   }
 
-  createMatching(): void {
+  onMatching(): void {
     const matchingObj = {
       informationUnitIds: this.infoUnitIds,
       transactionIds: this.transactionIds,
@@ -110,17 +110,22 @@ export class MatchingComponent implements OnInit {
       dialogRef.componentInstance.saveDifferenceAction
         .pipe(untilDestroyed(this))
         .subscribe((differenceAction) => {
-          this.store.dispatch(
-            EntityActions.MatchingsActions.CreateMatching({ ...matchingObj, differenceAction }),
-          );
-          this.clearValues();
+          this.createMatching({ ...matchingObj, differenceAction });
           dialogRef.componentInstance.saveDifferenceAction.unsubscribe();
           return dialogRef.close();
         });
     } else {
-      this.store.dispatch(EntityActions.MatchingsActions.CreateMatching(matchingObj));
-      this.clearValues();
+      this.createMatching(matchingObj);
     }
+  }
+
+  createMatching(matchingObj: {
+    informationUnitIds: number[];
+    transactionIds: number[];
+    differenceAction?;
+  }): void {
+    this.store.dispatch(EntityActions.MatchingsActions.CreateMatching(matchingObj));
+    this.clearValues();
   }
 
   updateMatching(
@@ -129,7 +134,12 @@ export class MatchingComponent implements OnInit {
   ): void {
     this.store.dispatch(
       EntityActions.MatchingsActions.UpdateMatching({
-        ...matchingObj,
+        ...{
+          ...matchingObj,
+          informationUnitIds: matchingObj.informationUnitIds.filter((id) =>
+            matchedInfoUnits.some((unit) => unit.id !== id),
+          ),
+        },
         differenceAction: MatchingDifferenceAction.PARTIAL_PAYMENT,
         matchingId: matchedInfoUnits[0].matching?.id,
       }),
@@ -166,7 +176,7 @@ export class MatchingComponent implements OnInit {
 
   onDeleteMatching(id: number): void {
     this.confirmDialogService
-      .open('views.dialogues.deleteMatching')
+      .open('views.dialogues.deleteMatching', undefined, undefined, 'dialog-danger')
       .pipe(untilDestroyed(this))
       .subscribe((result) => {
         if (result) {
@@ -177,7 +187,7 @@ export class MatchingComponent implements OnInit {
 
   onDeleteTransactionAssign(id: number): void {
     this.confirmDialogService
-      .open('views.dialogues.deleteTransactionAssign')
+      .open('views.dialogues.deleteTransactionAssign', undefined, undefined, 'dialog-danger')
       .pipe(untilDestroyed(this))
       .subscribe((result) => {
         if (result) {

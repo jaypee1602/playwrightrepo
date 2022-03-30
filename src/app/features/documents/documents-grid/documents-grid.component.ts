@@ -25,7 +25,6 @@ export class DocumentsGridComponent implements OnInit {
 
   displayedColumns = [
     'status',
-    'previewColumn',
     'created',
     'partnerId',
     'category',
@@ -69,8 +68,6 @@ export class DocumentsGridComponent implements OnInit {
       this.initTable(informationUnits);
     }
   }
-
-  @Output() previewDocument = new EventEmitter();
 
   @Output() displaySummary = new EventEmitter();
 
@@ -132,10 +129,6 @@ export class DocumentsGridComponent implements OnInit {
     this.filterValues.fromDate = null;
     this.filterValues.toDate = null;
     this.dataSource.filter = this.filterValues;
-  }
-
-  onPreviewDocument(infoUnit: InformationUnit): void {
-    this.previewDocument.emit(infoUnit);
   }
 
   onDisplaySummary(infoUnit: InformationUnit): void {

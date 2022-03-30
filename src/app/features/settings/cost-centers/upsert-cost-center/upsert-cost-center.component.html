@@ -56,17 +56,17 @@
     <teal-button
       type="button"
       size="medium"
-      buttonClass="primary"
-      [text]="'actions.save' | translate "
-      [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist"
-      (buttonClickHandler)="onUpsertCostCenter()">
+      buttonClass="secondary"
+      [text]="'actions.cancel' | translate"
+      (buttonClickHandler)="onResetForm()">
     </teal-button>
     <teal-button
       type="button"
       size="medium"
-      buttonClass="negative"
-      [text]="'actions.cancel' | translate "
-      (buttonClickHandler)="onResetForm()">
+      buttonClass="primary"
+      [text]="'actions.save' | translate "
+      [disabled]="!formGroup.dirty || !formGroup.valid || isNameExist"
+      (buttonClickHandler)="onUpsertCostCenter()">
     </teal-button>
   </ng-container>
 </div>

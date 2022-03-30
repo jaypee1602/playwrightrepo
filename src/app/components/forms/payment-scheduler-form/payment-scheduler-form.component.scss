@@ -1,7 +1,7 @@
 :host {
   display: block;
-  padding: 10px 0;
-  padding-bottom: 0;
+  margin-bottom: 23px;
+
   .row {
     mat-button-toggle-group {
       margin-bottom: 1em;
@@ -19,11 +19,13 @@
   .before-label {
     padding-right: .5em;
   }
+
   .action-buttons {
     flex-direction: column-reverse;
   }
+
   .button-wrapper {
-    margin-bottom: 1em;
+    margin: 10px 0 15px;
     text-align: right;
   }
 

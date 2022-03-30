@@ -18,7 +18,7 @@
       />
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline" class="full-width-field col-sm-4">
       <mat-label translate>views.partner.phone1</mat-label>
       <input
         formControlName="phone1"
@@ -28,7 +28,7 @@
       />
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline" class="full-width-field col-sm-4">
       <mat-label translate>views.partner.phone2</mat-label>
       <input
         formControlName="phone2"
@@ -38,7 +38,7 @@
       />
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline" class="full-width-field col-sm-4">
       <mat-label translate>views.partner.email</mat-label>
       <input
         formControlName="email"
@@ -48,7 +48,7 @@
       />
     </mat-form-field>
 
-    <mat-form-field appearance="outline"  class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline"  class="full-width-field col-sm-4">
       <mat-label translate>views.partner.street</mat-label>
       <input
         formControlName="street"
@@ -57,7 +57,7 @@
       />
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline" class="full-width-field col-sm-4">
       <mat-label translate>views.partner.zip</mat-label>
       <input
         formControlName="zip"
@@ -66,7 +66,7 @@
       />
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline" class="full-width-field col-sm-4">
       <mat-label translate>views.partner.city</mat-label>
       <input
         formControlName="city"
@@ -75,7 +75,7 @@
       />
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline" class="full-width-field col-sm-4">
       <mat-label translate>views.partner.vatId</mat-label>
       <input
         formControlName="vatId"
@@ -84,7 +84,7 @@
       />
     </mat-form-field>
 
-    <mat-form-field  appearance="outline"  class="full-width-field col-sm-6">
+    <mat-form-field  appearance="outline"  class="full-width-field col-sm-4">
       <mat-label translate>views.partner.vatId2</mat-label>
       <input
         formControlName="vatId2"
@@ -93,7 +93,7 @@
       />
     </mat-form-field>
 
-    <mat-form-field appearance="outline"  class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline"  class="full-width-field col-sm-4">
       <mat-label translate>views.partner.taxNo</mat-label>
       <input
         formControlName="taxNo"
@@ -102,7 +102,7 @@
       />
     </mat-form-field>
 
-    <mat-form-field appearance="outline" class="full-width-field col-sm-6">
+    <mat-form-field appearance="outline" class="full-width-field col-sm-12">
       <mat-label translate>views.partner.notes</mat-label>
       <input
         formControlName="notes"
@@ -113,7 +113,7 @@
   </div>
 
   <div class="row">
-    <div class="col-sm-6" *ngIf="_formGroup.controls.bankConnections">
+    <div class="col-sm-12" *ngIf="_formGroup.controls.bankConnections">
       <div
         class="row"
         formArrayName="bankConnections"
@@ -125,7 +125,7 @@
       >
         <div [formGroupName]="i" class="col-sm-12 iban-col">
           <div class="row iban-fields">
-            <div class="col-sm-7">
+            <div class="col-sm-6">
               <mat-form-field  appearance="outline"  class="full-width-field">
                 <mat-label translate>views.partner.iban</mat-label>
                 <input
@@ -136,7 +136,7 @@
                 />
               </mat-form-field>
             </div>
-            <div class="col-sm-5">
+            <div class="col-sm-6">
               <mat-form-field class="full-width-field" appearance="outline">
                 <mat-label translate>views.partner.aliasName</mat-label>
                 <input
@@ -163,60 +163,35 @@
         </div>
       </div>
 
-      <div
-        class="row"
-        *ngIf="
-          checkConnections(_formGroup.controls.bankConnections.value)
-        "
-      >
+      <div class="row" *ngIf="checkConnections(_formGroup.controls.bankConnections.value)">
         <mat-form-field class="full-width-field col-sm-12" appearance="outline">
           <mat-label translate>views.partner.preferredIban</mat-label>
           <mat-select
             [value]="_formGroup.controls.preferredIban.value"
-            formControlName="preferredIban"
-          >
-            <mat-option
-              *ngFor="
-                let connection of filterConnections(
-                  _formGroup.controls.bankConnections.value
-                )
-              "
-              [value]="connection.iban"
-            >
+            formControlName="preferredIban">
+            <mat-option *ngFor="let connection of filterConnections(_formGroup.controls.bankConnections.value)"
+                        [value]="connection.iban">
               {{ connection.aliasName }}
-              <ng-container *ngIf="connection.aliasName"
-                >/</ng-container
-              >
+              <ng-container *ngIf="connection.aliasName">/</ng-container>
               {{ connection.iban }}
             </mat-option>
           </mat-select>
         </mat-form-field>
       </div>
-      <span class="add-btn">
-        <mat-icon
-          class="icon-btn"
-          (click)="addIbanFormItem()"
-          matTooltip="Add IBAN"
-          >add</mat-icon
-        >
-        <span translate class="add-label" (click)="addIbanFormItem()"
-          >views.partner.addIban</span
-        >
-      </span>
+      <teal-button
+        class="btn-add-iban"
+        type="button"
+        size="medium"
+        buttonClass="ghost"
+        iconBefore="add"
+        [text]="'views.partner.addIban' | translate"
+        (buttonClickHandler)="addIbanFormItem()">
+      </teal-button>
     </div>
 
-    <div
-      class="col-sm-6 col-text-field"
-      *ngIf="_formGroup.controls.bookingAccountId.value"
-    >
-      <span translate class="fake-label"
-        >views.partner.bookingAccountId</span
-      >
-      {{
-        _formGroup.controls.bookingAccountId.value
-          | accountNumber
-          | async
-      }}
+    <div class="col-text-field" *ngIf="_formGroup.controls.bookingAccountId.value">
+      <span translate class="fake-label">views.partner.bookingAccountId</span>:&nbsp;
+      {{ _formGroup.controls.bookingAccountId.value | accountNumber | async }}
     </div>
   </div>
 </div>

@@ -10,7 +10,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
 @Component({
-  selector: 'do-payment-grid',
+  selector: 'do-payments-grid',
   templateUrl: './payments-grid.component.html',
   styleUrls: ['./payments-grid.component.scss'],
 })

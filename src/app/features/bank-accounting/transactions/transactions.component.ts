@@ -194,7 +194,7 @@ export class TransactionsComponent implements OnInit {
 
   openAssignDialog(transaction: TransactionAugmented): void {
     const dialogRef = this.dialogService.open(TransactionAssignDialogComponent, {
-      width: '600px',
+      width: '700px',
       panelClass: 'dialog-centered',
       data: transaction,
       autoFocus: false,

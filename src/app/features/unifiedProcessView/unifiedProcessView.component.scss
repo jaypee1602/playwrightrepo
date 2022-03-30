@@ -41,3 +41,28 @@
   margin-top: 2rem;
   font-size: 20px;
 }
+
+.nav-title {
+  position: relative;
+  padding: 2px 0 2px 40px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  .mat-icon-button {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    font-size: 20px;
+  }
+}
+
+.delete-info-units-btn::ng-deep {
+  button {
+    font-size: 20px;
+  }
+}

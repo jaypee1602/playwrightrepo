@@ -1,14 +1,14 @@
 :host {
   width: 100%;
   display: block;
-  table:not(.simple) {
-    .table-row {
-      user-select: none;
-      cursor: pointer;
-    }
 
+  ::ng-deep .mat-ripple-element {
+    display: none !important;
+  }
+
+  table:not(.simple) {
     .expandable-description {
-      padding-top: 1em;
+      padding: 2px 0 7px;
       margin-bottom: 0;
     }
   }
@@ -48,8 +48,9 @@
 }
 
 .expandable-detail {
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-left: 35px;
+  padding-right: 0;
+  font-size: 14px;
 }
 
 .next-schedule {
@@ -58,5 +59,7 @@
 }
 
 .payments-buttons {
-  margin-top: 10px;
+  margin-top: 6px;
+  display: flex;
+  justify-content: flex-end;
 }

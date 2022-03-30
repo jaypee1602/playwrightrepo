@@ -14,7 +14,31 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## Unreleased
+## [2.4.2] - 2022-03-30
+
+### Added
+- redesigned workflow
+- redesigned modals
+- refObject to transaction grid
+- confirmation dialog before logging out
+- tooltip to JE when tax type is RC
+- introduced redesigned document summary
+- redesigned transaction assign modal
+- redesigned the 'workspaces' page
+- new icons set
+- avatar component
+- sort bank transactions by most recent
+
+### Changed
+- prefill UStVa based on service date
+- don't log out a user on 401 error
+- caret and dropdown styles to form selects
+- prevent admin permission removal if it's the only user with admin
+- redesigned workflow modals
+
+### Fixed
+- second partial matching
+- length restrictions for mandator/alias numbers for refObjects
 
 ## [2.4.1] - 2022-02-16
 

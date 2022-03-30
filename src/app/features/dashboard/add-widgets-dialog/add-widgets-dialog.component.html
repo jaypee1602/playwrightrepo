@@ -18,12 +18,20 @@
   <button mat-raised-button mat-dialog-close>
     <span translate>actions.cancel</span>
   </button>
-  <button
-    mat-raised-button
+  <teal-button
     mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="secondary"
+    [text]="'actions.cancel' | translate">
+  </teal-button>
+  <teal-button
+    mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="primary"
+    [text]="'actions.save' | translate "
     [disabled]="checkWidgetSelection()"
-    (click)="onSelectWidgets()"
-    color="primary">
-    <span translate>actions.save</span>
-  </button>
+    (buttonClickHandler)="onSelectWidgets()">
+  </teal-button>
 </div>

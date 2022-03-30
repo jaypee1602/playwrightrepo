@@ -2,32 +2,43 @@
   aria-label="Scheduled bookings list"
   mat-table
   multiTemplateDataRows
+  class="table-row-pointer scheduled-payments-table"
   [ngClass]="{simple: viewMode === 'simple'}"
-  [dataSource]="dataSource"
->
+  [dataSource]="dataSource">
 
-<!-- Checkbox Column -->
-<ng-container matColumnDef="select">
-  <th mat-header-cell id="selectAll" *matHeaderCellDef>
-    <mat-checkbox (change)="$event ? masterToggle() : null; changeSelected()"
-                  [checked]="selection.hasValue() && isAllSelected()"
-                  [indeterminate]="selection.hasValue() && !isAllSelected()"
-                  color="primary">
-    </mat-checkbox>
-  </th>
-  <td mat-cell *matCellDef="let row">
-    <mat-checkbox (click)="$event.stopPropagation()"
-                  (change)="$event ? selection.toggle(row) : null; changeSelected()"
-                  [checked]="selection.isSelected(row)"
-                  color="primary">
-    </mat-checkbox>
-  </td>
-</ng-container>
+  <!-- Checkbox Column -->
+  <ng-container matColumnDef="select">
+    <th mat-header-cell id="selectAll" *matHeaderCellDef>
+      <mat-checkbox (change)="$event ? masterToggle() : null"
+                    [checked]="selection.hasValue() && isAllSelected()"
+                    [indeterminate]="selection.hasValue() && !isAllSelected()"
+                    color="primary">
+      </mat-checkbox>
+    </th>
+    <td mat-cell *matCellDef="let row">
+      <mat-checkbox (click)="$event.stopPropagation()"
+                    (change)="$event ? selection.toggle(row) : null"
+                    [checked]="selection.isSelected(row)"
+                    color="primary">
+      </mat-checkbox>
+    </td>
+  </ng-container>
 
-  <!-- Created Column -->
-  <ng-container matColumnDef="executionDateTime">
-    <th mat-header-cell id="executionDateTime" *matHeaderCellDef>
-      <mat-label translate>labels.date</mat-label>
+  <!-- Edit Column -->
+  <ng-container matColumnDef="editColumn">
+    <th mat-header-cell id="editColumn" *matHeaderCellDef></th>
+    <td mat-cell *matCellDef="let entry">
+      <button mat-icon-button disableRipple
+              (click)="expandedElement = expandedElement === entry ? null : entry; $event.stopPropagation()">
+        <mat-icon>{{expandedElement === entry ? 'arrow_drop_down' : 'arrow_right'}}</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <!-- Execution Date Column -->
+  <ng-container matColumnDef="dueDate">
+    <th mat-header-cell id="dueDate" *matHeaderCellDef>
+      <mat-label translate>journalEntry.dueDate</mat-label>
     </th>
     <td mat-cell *matCellDef="let element">{{element?.executionDateTime | localizedDate}} </td>
   </ng-container>
@@ -35,64 +46,32 @@
   <!-- Account Column -->
   <ng-container matColumnDef="accountName">
     <th mat-header-cell id="accountName" *matHeaderCellDef>
-      <mat-label translate>journalEntry.account</mat-label>
+      <mat-label translate>labels.bookingAccount</mat-label>
     </th>
     <td mat-cell *matCellDef="let element">{{element?.journalEntries[0].debitPositions[0].bookingAccountId | accountName | async}} </td>
   </ng-container>
 
+  <!-- ServiceDates Column -->
+  <ng-container matColumnDef="serviceDates">
+    <th mat-header-cell id="serviceDates" *matHeaderCellDef>
+      <span translate>journalEntry.serviceDates</span>
+    </th>
+    <td mat-cell *matCellDef="let element">
+      {{element?.journalEntries[0].serviceDateStart | localizedDate}}
+      <ng-container *ngIf="element?.journalEntries[0].serviceDateEnd">-</ng-container>
+      {{element?.journalEntries[0].serviceDateEnd | localizedDate}}
+    </td>
+  </ng-container>
 
   <!-- Amount Column -->
   <ng-container matColumnDef="amount">
-    <th mat-header-cell id="amount" *matHeaderCellDef>
-      <mat-label translate>journalEntry.amount</mat-label>
+    <th mat-header-cell id="amount" *matHeaderCellDef class="no-wrap text-right">
+      <!--FIXME: Here could be 'Brutto' or 'Betrag' title. If tax accounts type is RC then 'Betrag'-->
+      <mat-label translate>journalEntry.brutto</mat-label>&nbsp;
+      <mat-icon fontSet="far" fontIcon="fa-question-circle" class="tooltip-icon"></mat-icon>
     </th>
-    <td mat-cell *matCellDef="let element">
+    <td mat-cell *matCellDef="let element" class="text-right">
       {{element?.$amount ? (element?.$amount | localizedCurrency: element?.journalEntries[0].currency) : ''}}
-    </td>
-  </ng-container>
-
-  <!-- Booking Text Column -->
-  <ng-container matColumnDef="bookingText">
-    <th mat-header-cell id="bookingText" *matHeaderCellDef>
-      <mat-label translate>journalEntry.bookingText</mat-label>
-    </th>
-    <td mat-cell *matCellDef="let element">{{element?.journalEntries[0].bookingNote1}}</td>
-  </ng-container>
-
-  <!-- Approved Column -->
-  <ng-container matColumnDef="approvedColumn">
-    <th mat-header-cell id="approvedColumn" *matHeaderCellDef>
-      <mat-label translate>views.scheduledPayments.approved</mat-label>
-    </th>
-    <td mat-cell *matCellDef="let element">
-      <mat-icon *ngIf="element?.approved">check</mat-icon>
-    </td>
-  </ng-container>
-
-  <!-- Delete Column -->
-  <ng-container matColumnDef="deleteColumn">
-    <th mat-header-cell id="deleteColumn" *matHeaderCellDef>
-      <span translate>actions.remove</span>
-    </th>
-    <td mat-cell *matCellDef="let element">
-      <button
-        mat-icon-button
-        (click)="deleteEntries([element])"
-        [disabled]="element?.journalEntries[0]?.status === journalEntryStatus.EXPORTED">
-        <mat-icon>delete</mat-icon>
-      </button>
-    </td>
-  </ng-container>
-
-  <!-- Edit Column -->
-  <ng-container matColumnDef="editColumn">
-    <th mat-header-cell id="editColumn" *matHeaderCellDef>
-      <span translate>actions.expand</span>
-    </th>
-    <td mat-cell *matCellDef="let entry">
-      <button mat-icon-button (click)="expandedElement = expandedElement === entry ? null : entry">
-        <mat-icon>{{expandedElement === entry ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}}</mat-icon>
-      </button>
     </td>
   </ng-container>
 
@@ -102,9 +81,9 @@
       <div class="expandable-detail" [@detailExpand]="entry === expandedElement ? 'expanded' : 'collapsed'">
         <div class="expandable-description">
 
-          <div class="row">
-            <div class="col-sm-10">
-              <mat-form-field  appearance="outline">
+          <div class="row centered-row">
+            <div class="col-sm-8">
+              <mat-form-field appearance="outline">
                 <mat-label translate>journalEntry.executionDate</mat-label>
                 <input
                   matInput
@@ -118,14 +97,6 @@
                 <mat-datepicker #endDatePicker></mat-datepicker>
               </mat-form-field>
             </div>
-            <div class="col-sm-2">
-              <button mat-raised-button
-                  color="primary"
-                  (click)="save(entry)"
-                  [disabled]="!entry.$isChanged || disabled">
-                <span translate>actions.update</span>
-              </button>
-            </div>
           </div>
 
           <do-journal-entry-editable
@@ -137,8 +108,8 @@
             [journalEntry]="entry?.journalEntries"
             [accounts]="accounts"
             [partner]="partner"
-            [defaultCost1]="defaultCost1"
-            [defaultCost2]="defaultCost2"
+            [defaultCost1Id]="defaultCost1Id"
+            [defaultCost2Id]="defaultCost2Id"
             [costCenters1]="costCenters1"
             [costCenters2]="costCenters2"
             [accountingData]="accountingData"
@@ -148,17 +119,30 @@
             (journalEntryChange)="journalEntryChangeHandler($event, entry)">
           </do-journal-entry-editable>
 
+          <div class="text-right">
+            <teal-button
+              type="button"
+              size="medium"
+              buttonClass="primary"
+              [disabled]="!entry.$isChanged || disabled"
+              [text]="'actions.save' | translate"
+              (buttonClickHandler)="save(entry)">
+            </teal-button>
+          </div>
+
         </div>
       </div>
     </td>
   </ng-container>
 
-  <tr mat-header-row *matHeaderRowDef="displayedColumns; sticky: true"></tr>
-  <tr mat-row *matRowDef="let entry; columns: displayedColumns;" class="table-row">
-  </tr>
-<ng-container *ngIf="viewMode !== 'simple'" >
-  <tr mat-row *matRowDef="let entry; columns: ['expandedDetail']" class="detail-row"></tr>
-</ng-container>
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row
+      *matRowDef="let entry; columns: displayedColumns;"
+      (click)="selection.toggle(entry)"
+      [class.selected]="selection.isSelected(entry)"></tr>
+  <ng-container *ngIf="viewMode !== 'simple'">
+    <tr mat-row *matRowDef="let entry; columns: ['expandedDetail']" class="detail-row"></tr>
+  </ng-container>
 
 </table>
 <div *ngIf="showDots" class="dots">. . .</div>
@@ -168,25 +152,14 @@
   {{nextSchedule?.$amount && (nextSchedule.$amount | localizedCurrency: nextSchedule?.journalEntries[0].currency)}}
 </span>
 
-<div class="d-flex payments-buttons" *ngIf="this.viewMode !== 'next-schedule'">
+<div class="payments-buttons" *ngIf="this.viewMode !== 'next-schedule'">
   <teal-button
     type="button"
-    size="small"
-    buttonClass="primary"
-    iconBefore="delete"
+    size="medium"
+    buttonClass="secondary"
     [disabled]="!selection?.selected?.length"
-    [text]="selection?.selected?.length || '0'"
+    [text]="'actions.deleteSelected' | translate"
     (buttonClickHandler)="deleteEntries(this.selection.selected)">
-  </teal-button>
-
-  <teal-button
-    type="button"
-    size="small"
-    buttonClass="primary"
-    iconBefore="check"
-    [text]="scheduledPaymentsForApprove.length || '0'"
-    [disabled]="!selection?.selected?.length || !scheduledPaymentsForApprove.length"
-    (buttonClickHandler)="approveEntries()">
   </teal-button>
 </div>
 

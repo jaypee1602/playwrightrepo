@@ -1,22 +1,49 @@
-<h1 mat-dialog-title><span translate>views.dialogues.comment</span></h1>
+<h1 mat-dialog-title>
+  <i class="mi-message"></i>
+  <span translate>views.dialogues.commentDialog.title</span>
+</h1>
 <div #inner mat-dialog-content class="text-left">
   <ul *ngIf="users.length && (this.myUser$ | async) && !(isBusy$ | async)" class="comments-container">
     <li *ngFor="let comment of comments">
       <div class="comment-details">
-        <div class="name">{{usersById[comment.userId].email}}</div>
-        <span class="date">{{comment.created | localizedDate:'dd.MM.yyyy HH:mm'}}</span>
+        <div [avatar]="usersById[comment.userId]?.email" class="avatar avatar-sm">{{usersById[comment.userId] | userInitials}}</div>
+        <div class="name">{{usersById[comment.userId]?.email}}</div>
+        <span class="date">{{comment.created | localizedDate:'dd.MM.yyyy'}}</span>
       </div>
-      <div>{{comment.comment}}</div>
+      <div class="comment">{{comment.comment}}</div>
     </li>
   </ul>
-  <do-comment-form
-    title="{{'views.dialogues.annotation' | translate}}"
-    [isSending]="isBusy$ | async"
-    (commentSubmit)="onSave($event)"
-  ></do-comment-form>
+  <div class="comment-form">
+    <div [avatar]="(myUser$ | async)?.email" class="avatar avatar-sm">{{myUser$ | async | userInitials}}</div>
+    <mat-form-field class="full-width-field" appearance="outline">
+      <mat-label>
+        {{comments.length ? ('views.dialogues.commentDialog.addComent'  | translate ): 'views.dialogues.commentDialog.title' | translate}}
+      </mat-label>
+      <textarea matInput
+                cdkTextareaAutosize
+                #autosize="cdkTextareaAutosize"
+                cdkAutosizeMinRows="1"
+                cdkAutosizeMaxRows="5"
+                [disabled]="isBusy$ | async"
+                [(ngModel)]="note">
+      </textarea>
+    </mat-form-field>
+  </div>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>
-    <span translate>views.dialogues.cancelButtonLabel</span>
-  </button>
+  <teal-button
+    mat-dialog-close
+    type="button"
+    size="medium"
+    buttonClass="secondary"
+    [text]="'views.dialogues.commentDialog.cancelButtonLabel' | translate">
+  </teal-button>
+  <teal-button
+      type="button"
+      size="medium"
+      [disabled]="!note"
+      buttonClass="primary"
+      [text]="'views.dialogues.commentDialog.confirmButtonLabel' | translate"
+      (buttonClickHandler)="saveComment()">
+    </teal-button>
 </div>

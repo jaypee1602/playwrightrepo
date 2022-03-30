@@ -37,7 +37,7 @@
           <do-button
             [class.filtering]="filterValues[filterNames.statusId].length"
             [color]="filterValues[filterNames.statusId].length ? 'primary' : null"
-            type="filter_list"
+            type="filter-alt"
             (click)="openSelect(filterSelectNames.status)">
           </do-button>
           <do-status-select
@@ -60,11 +60,11 @@
   <!-- Preview Column -->
   <ng-container matColumnDef="previewColumn" *ngIf="_isPreview">
     <th mat-header-cell id="previewColumn" *matHeaderCellDef>
-      <span translate>views.infoUnitGrid.preview</span>
+      <span translate>actions.preview</span>
     </th>
     <td mat-cell *matCellDef="let infoUnit">
       <button mat-icon-button (click)="onInfoUnitSelect(infoUnit); onSetPreviewMode(infoUnit);">
-        <mat-icon>remove_red_eye</mat-icon>
+        <i class="mi-circle-information"></i>
       </button>
     </td>
   </ng-container>
@@ -88,7 +88,7 @@
           <do-button
             [class.filtering]="filterValues[filterNames.partnerId].length"
             [color]="filterValues[filterNames.partnerId].length ? 'primary' : null"
-            type="filter_list"
+            type="filter-alt"
             (click)="openSelect(filterSelectNames.partner)">
           </do-button>
           <do-partners-select-container
@@ -119,7 +119,7 @@
           <do-button
             [class.filtering]="filterValues[filterNames.category].length"
             [color]="filterValues[filterNames.category].length ? 'primary' : null"
-            type="filter_list"
+            type="filter-alt"
             (click)="openSelect(filterSelectNames.category)">
           </do-button>
           <do-categories-select-container
@@ -147,7 +147,7 @@
           <do-button
             [class.filtering]="filterValues[filterNames.refObjectId].length"
             [color]="filterValues[filterNames.refObjectId].length ? 'primary' : null"
-            type="filter_list"
+            type="filter-alt"
             (click)="openSelect(filterSelectNames.refObject)">
           </do-button>
           <do-ref-object-select-container
@@ -175,7 +175,7 @@
           <do-button
             [class.filtering]="filterValues[filterNames.userId].length"
             [color]="filterValues[filterNames.userId].length ? 'primary' : null"
-            type="filter_list"
+            type="filter-alt"
             (click)="openSelect(filterSelectNames.user)">
           </do-button>
           <do-users-select-container

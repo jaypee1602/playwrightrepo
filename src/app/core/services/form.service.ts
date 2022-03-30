@@ -16,6 +16,7 @@ import {
 import { StandardTaxAccountNumbersForOCR } from '@app/constants';
 import { AccountService } from './accounts.service';
 import { RefObjectService } from './ref-object.service';
+import { BookingCalculationService } from './booking-calculation.service';
 
 @Injectable({
   providedIn: 'root',
@@ -26,6 +27,7 @@ export class FormService {
     private utils: UtilsService,
     private accountService: AccountService,
     private refObjectService: RefObjectService,
+    private bookingCalculationService: BookingCalculationService,
   ) {}
 
   getPaymentPosition(sourceType: JournalEntrySourceType): FormGroup {
@@ -69,6 +71,7 @@ export class FormService {
       shouldApplyTaxQuota: [false],
       taxDeductionQuota: [null],
       isAdvanced: [false], // added for handling 'advanced' position fields
+      isRecurring: [false], // added for handling 'recurring' checkbox
       status: [null],
     };
   }
@@ -190,6 +193,7 @@ export class FormService {
       costCenter1Id: [null],
       costCenter2Id: [null],
       processingUserIds: [[]], // this field we should always include on saving (backend need)
+      documentTitle: [null],
     });
   }
 
@@ -490,7 +494,6 @@ export class FormService {
 
   setDefaultBookingFormValues(form: AbstractControl): void {
     form.patchValue({ currency: 'EUR' });
-    form.get('preliminaryVatReturnDate').patchValue(this.getCurrYearMonth());
   }
 
   formatDate(date: string): string {
@@ -503,12 +506,9 @@ export class FormService {
   } {
     if (typeof date === 'string') {
       const [year, month] = date.split('-');
-      return {
-        year,
-        month,
-      };
+      return { year, month };
     }
-    return this.getCurrYearMonth();
+    return { year: null, month: null };
   }
 
   // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
@@ -521,14 +521,6 @@ export class FormService {
       return null;
     }
     return `${year}-${month}`;
-  }
-
-  getCurrYearMonth(): { year: string; month: string } {
-    const currentDate = new Date();
-    return {
-      year: currentDate.getFullYear().toString(),
-      month: `0${currentDate.getMonth() + 1}`.slice(-2),
-    };
   }
 
   checkJournalEntryStatus(linesFormArray: FormArray, item: JournalEntry, i: number): void {
@@ -586,7 +578,7 @@ export class FormService {
     const taxRateValue = account?.value;
     const netto = bookingFormGroup.get('netto').value;
     if (netto) {
-      const ust = +(netto * (taxRateValue || 0)).toFixed(2);
+      const ust = this.bookingCalculationService.calculateUst(netto, taxRateValue);
       bookingFormGroup.get('ust').patchValue(ust);
     }
   }
@@ -597,7 +589,7 @@ export class FormService {
     const taxRateValue = account && account.value;
     let ust;
     if (account && account.id !== TaxAccountType.custom) {
-      ust = +(netto * taxRateValue).toFixed(2);
+      ust = this.bookingCalculationService.calculateUst(netto, taxRateValue);
     } else {
       ust = bookingFormGroup.get('ust').value;
     }
@@ -636,7 +628,7 @@ export class FormService {
     if (taxRate) {
       const netto = bookingFormGroup.get('netto').value;
       if (netto) {
-        const ust = +(netto * taxRate).toFixed(2);
+        const ust = this.bookingCalculationService.calculateUst(netto, taxRate);
         const ustWithQuota = +(taxDeductionQuota * ust).toFixed(2);
         const ustDiff = +(ust - ustWithQuota).toFixed(2);
 
@@ -679,5 +671,16 @@ export class FormService {
         }
       }
     });
+  }
+
+  prefillPreliminaryVatReturnDateByServiceDate(
+    serviceDateStart: string,
+    preliminaryVatReturnDate,
+    preliminaryVatReturnDateFormCotrol: AbstractControl,
+  ): void {
+    if (!preliminaryVatReturnDate && serviceDateStart) {
+      const newPreliminaryVatReturnDate = this.setPreliminaryVatReturnDate(serviceDateStart);
+      preliminaryVatReturnDateFormCotrol.patchValue(newPreliminaryVatReturnDate);
+    }
   }
 }

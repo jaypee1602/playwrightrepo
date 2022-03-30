@@ -1,8 +1,6 @@
 import { TranslateModule } from '@ngx-translate/core';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { CommentFormModule } from '@app/components/forms/comment-form/comment-form.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { of } from 'rxjs';
@@ -35,7 +33,6 @@ describe('CommentDialogComponent', () => {
             metaReducers: fromStore.metaReducers,
           }),
           BrowserAnimationsModule,
-          CommentFormModule,
           SharedTestModule.forRoot(),
           TranslateModule.forRoot(),
         ],

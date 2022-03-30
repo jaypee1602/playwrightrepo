@@ -25,16 +25,19 @@
 </div>
 
 <div mat-dialog-actions>
-  <button mat-raised-button mat-dialog-close>
-    <span translate>actions.cancel</span>
-  </button>
-  <button
-    class="save-btn"
-    color="primary"
-    mat-raised-button
+  <teal-button
     mat-dialog-close
-    [disabled]="!costCenterName || isNameExist"
-    (click)="onSave()">
-    <span translate>actions.create</span>
-  </button>
+    type="button"
+    size="medium"
+    buttonClass="secondary"
+    [text]="'actions.cancel' | translate">
+  </teal-button>
+  <teal-button
+      type="button"
+      size="medium"
+      buttonClass="primary"
+      [text]="'actions.create' | translate "
+      [disabled]="!costCenterName || isNameExist"
+      (buttonClickHandler)="onSave()">
+  </teal-button>
 </div>

@@ -173,7 +173,7 @@ export class BookingsReviewComponent implements OnInit {
         this.dialog.open(DocumentDialogComponent, {
           width: '900px',
           height: '90vh',
-          panelClass: ['dialog-centered', 'dialog-no-padding', 'dialog-visible'],
+          panelClass: ['dialog-centered', 'dialog-no-padding', 'dialog-visible', 'dialog-no-br'],
           data: previewFileUrl,
         });
       });

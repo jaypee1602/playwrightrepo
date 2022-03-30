@@ -31,6 +31,7 @@ import {
   REVERSE_CHARGE_TAX_ACCOUNT_GROUPS,
   REVERSE_CHARGE_TAX_ACCOUNT_TYPES,
   STANDARD_TAX_ACCOUNT_GROUPS_NUMBERS_MAP,
+  IG_TAX_ACCOUNT_TYPES,
 } from '@app/constants';
 
 @Injectable({
@@ -158,6 +159,13 @@ export class AccountService {
       return false;
     }
     return REVERSE_CHARGE_TAX_ACCOUNT_TYPES.includes(groupId);
+  }
+
+  isIdOfIGTaxAccountGroup(groupId: string | number): boolean {
+    if (!groupId || typeof groupId === 'number') {
+      return false;
+    }
+    return IG_TAX_ACCOUNT_TYPES.includes(groupId);
   }
 
   getTaxAccountGroupIdByPositionAccountIds(debitAccountId: number, creditAccountId: number): string | number {
