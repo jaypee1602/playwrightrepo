@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v3
       - name: Install Dependencies
         run: npm install
       - name: Build
@@ -56,7 +56,7 @@ jobs:
       GIT_USER_EMAIL: bot@do24.eu
     steps:
       - name: Checkout qa-integration-test-infrastructure repo
-        uses: actions/checkout@v2
+        uses: actions/checkout@v3
         with:
           repository: 'Digital-Office-24/qa-integration-test-infrastructure'
           ssh-key: '${{ secrets.ORG_QA_INT_TEST_INFRA_SSH_KEY }}'
