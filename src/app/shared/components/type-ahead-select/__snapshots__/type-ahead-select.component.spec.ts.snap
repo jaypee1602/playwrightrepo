@@ -30,9 +30,11 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
           >
             <div
               class="mat-form-field-outline-start"
+              style="width: 0px;"
             />
             <div
               class="mat-form-field-outline-gap"
+              style="width: 0px;"
             />
             <div
               class="mat-form-field-outline-end"
@@ -43,9 +45,11 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
           >
             <div
               class="mat-form-field-outline-start"
+              style="width: 0px;"
             />
             <div
               class="mat-form-field-outline-gap"
+              style="width: 0px;"
             />
             <div
               class="mat-form-field-outline-end"
@@ -57,7 +61,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
             <input
               aria-autocomplete="list"
               aria-expanded="false"
-              aria-haspopup="true"
+              aria-haspopup="listbox"
               aria-invalid="false"
               aria-required="false"
               autocomplete="off"
@@ -72,7 +76,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
             >
             </mat-autocomplete>
             <mat-spinner
-              class="mat-spinner mat-progress-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation"
+              class="mat-progress-spinner mat-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation"
               mode="indeterminate"
               role="progressbar"
               style="width: 20px; height: 20px;"
@@ -89,7 +93,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
                   cx="50%"
                   cy="50%"
                   r="5"
-                  style="animation-name: mat-progress-spinner-stroke-rotate-20; stroke-dasharray: 31.41592653589793px; stroke-width: 10%;"
+                  style="animation-name: mat-progress-spinner-stroke-rotate-20; stroke-dasharray: 31.41592653589793px; stroke-width: 10%; transform-origin: 50% 50%;"
                 />
               </svg>
             </mat-spinner>
@@ -154,9 +158,11 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
           >
             <div
               class="mat-form-field-outline-start"
+              style="width: 0px;"
             />
             <div
               class="mat-form-field-outline-gap"
+              style="width: 0px;"
             />
             <div
               class="mat-form-field-outline-end"
@@ -167,9 +173,11 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
           >
             <div
               class="mat-form-field-outline-start"
+              style="width: 0px;"
             />
             <div
               class="mat-form-field-outline-gap"
+              style="width: 0px;"
             />
             <div
               class="mat-form-field-outline-end"
@@ -181,7 +189,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
             <input
               aria-autocomplete="list"
               aria-expanded="false"
-              aria-haspopup="true"
+              aria-haspopup="listbox"
               aria-invalid="false"
               aria-required="false"
               autocomplete="off"

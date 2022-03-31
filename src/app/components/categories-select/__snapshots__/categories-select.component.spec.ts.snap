@@ -14,12 +14,12 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
   subCategories={[Function Array]}
 >
   <div
-    class="ng-untouched ng-pristine ng-valid"
+    class="ng-untouched ng-valid ng-dirty"
   >
     <div>
       <mat-form-field
         appearance="outline"
-        class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label ng-untouched ng-pristine ng-valid mat-form-field-should-float"
+        class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label ng-untouched ng-valid mat-form-field-should-float ng-dirty"
         hiderequiredmarker=""
       >
         <div
@@ -64,7 +64,7 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                 aria-haspopup="true"
                 aria-invalid="false"
                 aria-required="false"
-                class="mat-select ng-untouched ng-pristine ng-valid"
+                class="mat-select ng-untouched ng-valid ng-dirty"
                 formcontrolname="category"
                 role="combobox"
                 tabindex="0"
@@ -140,14 +140,14 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
   subCategories={[Function Array]}
 >
   <div
-    class="ng-untouched ng-pristine ng-valid row"
+    class="ng-untouched ng-valid row ng-dirty"
   >
     <div
       class="col-sm-6"
     >
       <mat-form-field
         appearance="outline"
-        class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label ng-untouched ng-pristine ng-valid mat-form-field-should-float"
+        class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label ng-untouched ng-valid mat-form-field-should-float ng-dirty"
         hiderequiredmarker=""
       >
         <div
@@ -192,7 +192,7 @@ exports[`CategoriesSelectComponent should match snapshot with isHorizontalFields
                 aria-haspopup="true"
                 aria-invalid="false"
                 aria-required="false"
-                class="mat-select ng-untouched ng-pristine ng-valid"
+                class="mat-select ng-untouched ng-valid ng-dirty"
                 formcontrolname="category"
                 role="combobox"
                 tabindex="0"
