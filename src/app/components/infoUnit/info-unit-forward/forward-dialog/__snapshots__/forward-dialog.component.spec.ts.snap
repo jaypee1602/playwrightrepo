@@ -101,7 +101,7 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                   </div>
                 </mat-select>
                 <mat-spinner
-                  class="mat-spinner mat-progress-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation"
+                  class="mat-progress-spinner mat-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation"
                   mode="indeterminate"
                   role="progressbar"
                   style="width: 25px; height: 25px;"
@@ -118,7 +118,7 @@ exports[`ForwardDialogComponent should match snapshot 1`] = `
                       cx="50%"
                       cy="50%"
                       r="7.5"
-                      style="animation-name: mat-progress-spinner-stroke-rotate-25; stroke-dasharray: 47.12388980384689px; stroke-width: 10%;"
+                      style="animation-name: mat-progress-spinner-stroke-rotate-25; stroke-dasharray: 47.12388980384689px; stroke-width: 10%; transform-origin: 50% 50%;"
                     />
                   </svg>
                 </mat-spinner>
