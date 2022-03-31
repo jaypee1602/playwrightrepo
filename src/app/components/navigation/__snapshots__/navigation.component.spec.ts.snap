@@ -213,7 +213,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                   href="/dashboard"
                   mat-button=""
                   routerlinkactive="active"
-                  tabindex="0"
                 >
                   <span
                     class="mat-button-wrapper"
@@ -240,7 +239,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                   mat-button=""
                   queryparamshandling="merge"
                   routerlinkactive="active"
-                  tabindex="0"
                 >
                   <span
                     class="mat-button-wrapper"
@@ -266,7 +264,6 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                   href="/documents"
                   mat-button=""
                   routerlinkactive="active"
-                  tabindex="0"
                 >
                   <span
                     class="mat-button-wrapper"
@@ -373,8 +370,8 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 type="settings"
               >
                 <button
-                  aria-describedby="cdk-describedby-message-1"
-                  cdk-describedby-host=""
+                  aria-describedby="cdk-describedby-message-3"
+                  cdk-describedby-host="2"
                   class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base"
                   mat-icon-button=""
                 >
