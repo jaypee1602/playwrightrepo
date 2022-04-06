@@ -1115,30 +1115,22 @@ button.button-ml {
 
 .summary-list {
   margin: 15px 0 7px;
-  font-size: 14px;
-  padding: 0 20px;
-
-  .hr {
-    margin: 4px -20px 15px;
-  }
+  font-size: 12px;
+  display: grid;
+  row-gap: 10px;
 }
 
 .summary-group {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
 }
 
-.summary-group-equal {
-  .summary-block {
-    flex: 1;
-  }
-}
 
 .summary-block {
   display: inline-flex;
-  margin: 0 16px 10px 0;
 
   &.full-width {
-    flex: 1;
+    width: max-content;
   }
 
   .summary-title {
@@ -1152,19 +1144,8 @@ button.button-ml {
     }
 
     i {
-      padding-right: 8px;
+      padding-right: 6px;
     }
-  }
-
-  .mat-icon {
-    font-size: 15px;
-    height: 15px;
-    width: 15px;
-    position: absolute;
-    top: 50%;
-    left: 0;
-    transform: translateY(-50%);
-    text-align: center;
   }
 
   .icon-person {

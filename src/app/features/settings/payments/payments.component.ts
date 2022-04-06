@@ -118,20 +118,22 @@ export class PaymentsComponent {
   }
 
   groupBookingAccounts(payments: BankAccount[]): void {
+    console.log(payments, 'payments');
     if (payments && !payments.length) {
       return;
     }
 
     const newPayments = [...payments];
     const groups = newPayments.reduce((result, curr) => {
+      // console.log(result, curr);
       // eslint-disable-next-line no-param-reassign
-      (result[curr.bankConnection.id] = result[curr.bankConnection.id] || []).push(curr);
+      (result[curr.id] = result[curr.id] || []).push(curr);
       return result;
     }, {});
 
     // add array format
     this.groupedBookingAccounts = Object.keys(groups).map((bankConnectionId) => ({
-      bankName: groups[bankConnectionId][0].bankConnection.bankName,
+      bankName: groups[bankConnectionId][0].name,
       bankConnectionId,
       payments: groups[bankConnectionId],
     }));

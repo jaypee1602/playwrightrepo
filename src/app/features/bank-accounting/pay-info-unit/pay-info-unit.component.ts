@@ -120,6 +120,7 @@ export class PayInfoUnitComponent implements OnInit {
   }
 
   pay(): void {
+    console.log(this.selectedPaymentInstances, 'PAY');
     this.store.dispatch(
       actions.createPayment({
         finApiBankAccountId: this.selectedBankAccount.id,
