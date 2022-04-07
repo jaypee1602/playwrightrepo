@@ -1,14 +1,6 @@
 import { AfterViewInit, Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import {
-  CostCenter,
-  InformationUnit,
-  Partner,
-  JournalEntry,
-  InfoUnitStatus,
-  Account,
-  PaymentAccountType,
-} from '@app/core/models';
+import { CostCenter, InformationUnit, Partner, JournalEntry, Account, PaymentAccountType } from '@app/core/models';
 import { Observable } from 'rxjs';
 import { AccountService, FormService, InfoUnitService } from '@app/core/services';
 
@@ -37,8 +29,6 @@ export class SummaryDialogComponent implements AfterViewInit {
   partner: Partner;
 
   journalEntries = [];
-
-  status = InfoUnitStatus;
 
   isRefObjectTypePerson: boolean;
 

@@ -593,7 +593,7 @@ export interface components {
       accounting?: components["schemas"]["InformationUnitAccountingDTO"];
       contract?: components["schemas"]["InformationUnitContractDTO"];
       /** Format: int64 */
-      status?: number;
+      status?: string;
       paid?: boolean;
       relevantForTaxes?: boolean;
       paused?: boolean;
@@ -633,9 +633,9 @@ export interface components {
       informationUnitId?: number;
       changedBySystemEvent?: boolean;
       /** Format: int64 */
-      oldStatus?: number;
+      oldStatus?: string;
       /** Format: int64 */
-      newStatus?: number;
+      newStatus?: string;
       note?: string;
       /** Format: int64 */
       id?: number;

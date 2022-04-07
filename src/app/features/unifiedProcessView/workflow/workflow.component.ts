@@ -14,7 +14,8 @@ import {
   Category,
   CostCenter,
   InformationUnit,
-  InfoUnitStatus,
+  InfoUnitStatusNumber,
+  InfoUnitStatusString,
   JournalEntry,
   JournalEntryAccounting,
   JournalEntrySourceType,
@@ -63,7 +64,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
 
   selectedCategoryName: string;
 
-  readonly infoUnitStatus = InfoUnitStatus;
+  readonly InfoUnitStatusString = InfoUnitStatusString;
 
   readonly partnerType = PartnerType;
 
@@ -234,10 +235,13 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
     this.handleUserRights(this.selectedRefObjectId, this.selectedCategoryName);
   }
 
-  proceedPreAscertainedStep(stepStatus?: InfoUnitStatus): void {
+  proceedPreAscertainedStep(stepStatus?: InfoUnitStatusString): void {
     const preAscertainedFormData = this.preAscertainedForm.value;
     const dataIfImportantDocumentCategory = this.getDataIfImportantDocumentCategory();
-    const status = Math.max(this.infoUnit.status, stepStatus);
+    const status =
+      InfoUnitStatusNumber[this.infoUnit.status] > InfoUnitStatusNumber[stepStatus]
+        ? this.infoUnit.status
+        : stepStatus;
     this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
     this.infoUnitService
       .save(
@@ -257,7 +261,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       });
   }
 
-  async proceedPartnerStep(stepStatus?: InfoUnitStatus): Promise<void> {
+  async proceedPartnerStep(stepStatus?: InfoUnitStatusString): Promise<void> {
     const { partner, isFormChanged } = this.getPartnerData();
     let newPartner;
     if (partner?.company && !partner?.id) {
@@ -271,7 +275,10 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       return;
     }
     const partnerId = newPartner ? newPartner.id : partner?.id;
-    const status = Math.max(this.infoUnit.status, stepStatus);
+    const status =
+      InfoUnitStatusNumber[this.infoUnit.status] > InfoUnitStatusNumber[stepStatus]
+        ? this.infoUnit.status
+        : stepStatus;
     this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
     this.infoUnitService.save({ ...this.infoUnit, partnerId, status }, true).subscribe(() => {
       this.changeRef.detectChanges();
@@ -280,7 +287,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
     });
   }
 
-  proceedAscertainedStep(stepStatus?: InfoUnitStatus) {
+  proceedAscertainedStep(stepStatus?: InfoUnitStatusString) {
     const accountingDataAndScheduledPayments = this.getAccountingDataAndScheduledPayments();
     const journalEntries = this.getJournalEntries();
     this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
@@ -474,36 +481,45 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
     this.hasApprovePaymentsRights = this.infoUnitPermissionsService.hasApprovePaymentsRights();
   }
 
-  setStatusCheckboxes(status: InfoUnitStatus) {
-    this.isInfoUnitValidated = status >= InfoUnitStatus.ASCERTAINMENT_VALIDATED;
+  setStatusCheckboxes(status: InfoUnitStatusString) {
+    this.isInfoUnitValidated = InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINMENT_VALIDATED;
   }
 
-  getStatusFromCheckboxes(stepStatus: InfoUnitStatus): InfoUnitStatus {
-    if (this.infoUnit?.status >= InfoUnitStatus.SERVICE_VALIDATED) {
+  getStatusFromCheckboxes(stepStatus: InfoUnitStatusString): InfoUnitStatusString {
+    if (InfoUnitStatusNumber[this.infoUnit?.status] >= InfoUnitStatusNumber.SERVICE_VALIDATED) {
       return this.infoUnit?.status;
     }
-    if (this.isInfoUnitValidated && this.infoUnit?.status < InfoUnitStatus.ASCERTAINMENT_VALIDATED) {
-      return InfoUnitStatus.ASCERTAINMENT_VALIDATED;
+    if (
+      this.isInfoUnitValidated &&
+      InfoUnitStatusNumber[this.infoUnit?.status] < InfoUnitStatusNumber.ASCERTAINMENT_VALIDATED
+    ) {
+      return InfoUnitStatusString.ASCERTAINMENT_VALIDATED;
     }
     return stepStatus;
   }
 
-  async setStepAccordingStatus(status: InfoUnitStatus) {
+  async setStepAccordingStatus(status: InfoUnitStatusString) {
     if (!this.stepper) {
       return;
     }
     await Promise.resolve().then(() => this.stepper.reset());
     const steps = [...this.stepper.steps];
-    if (status >= InfoUnitStatus.PRE_ASCERTAINED && status < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
+    if (
+      InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.PRE_ASCERTAINED &&
+      InfoUnitStatusNumber[status] < InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER
+    ) {
       this.stepper.selectedIndex = 1;
       steps[0].completed = true;
       steps[1].completed = true;
-    } else if (status >= InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER && status < InfoUnitStatus.ASCERTAINED) {
+    } else if (
+      InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER &&
+      InfoUnitStatusNumber[status] < InfoUnitStatusNumber.ASCERTAINED
+    ) {
       this.stepper.selectedIndex = 2;
       steps[0].completed = true;
       steps[1].completed = true;
       steps[2].completed = true;
-    } else if (status >= InfoUnitStatus.ASCERTAINED) {
+    } else if (InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED) {
       this.stepper.selectedIndex = 3;
       steps[0].completed = true;
       steps[1].completed = true;

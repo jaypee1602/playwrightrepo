@@ -8,8 +8,8 @@ declare interface CategoryAugmented extends Category {
 }
 
 interface Status {
-  id: number;
-  name: string;
+  id: string;
+  name?: string;
 }
 
 export type FilterType =
