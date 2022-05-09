@@ -55,6 +55,7 @@ export const de = {
     confirmingPapers: 'Belege',
     bookings: 'Buchungen',
     booking: 'Buchung',
+    position: 'Positionen',
   },
   navigation: {
     upv: 'Workflow',
@@ -547,6 +548,7 @@ export const de = {
     addPosition: 'Position hinzufügen',
     deleteSelected: 'Auswahl löschen',
     validate: 'Leistung bestätigen',
+    unvalidated: 'Leistungsbestätigung widerrufen',
     saveChanges: 'Änderungen speichern',
     close: 'Schließen',
     saveSelected: 'Auswahl speichern',
@@ -597,6 +599,8 @@ export const de = {
     bookingNote2: 'Buchungstext 2',
     cost1: 'Kostenstelle 1',
     cost2: 'Kostenstelle 2',
+    period: 'Zahlungsweise',
+    recurrences: 'Anzahl Wiederh.',
     status: {
       notApproved: 'nicht freigegeben',
       approved: 'zu zahlen',

@@ -6,6 +6,8 @@ import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/materia
 import {
   Account,
   CostCenter,
+  InfoUnitStatus,
+  JournalEntry,
   JournalEntryAccounting,
   JournalEntrySourceType,
   TaxAccountGroup,
@@ -76,6 +78,7 @@ export class DetailsRegistrationFormComponent {
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
       this._formGroup = formGroup;
+
       this.formPositions.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
         this.summ = this.formPositions.getRawValue().reduce(
           (initSum, { netto, ust }) => {
@@ -186,7 +189,9 @@ export class DetailsRegistrationFormComponent {
 
   @Output() isReverseChargeTaxGroupTypeSelected = new EventEmitter<boolean>();
 
-  @Output() focusOut = new EventEmitter();
+  @Output() focusOut = new EventEmitter<void>();
+
+  @Output() savePaymentInstances = new EventEmitter<void>();
 
   constructor(
     private el: ElementRef,
@@ -245,9 +250,9 @@ export class DetailsRegistrationFormComponent {
     const index = this.formPositions.length - 1;
     this.formPositions.at(index).patchValue({ ...this._accountingData, costCenter1Id, costCenter2Id });
     // add focus to the last 'accounts' input
-    setTimeout(() => {
-      this.el.nativeElement.querySelector('.position-row:last-child .accounts-input').focus();
-    });
+    // setTimeout(() => {
+    //   this.el.nativeElement.querySelector('.position-row:last-child .accounts-input').focus();
+    // });
   }
 
   changeUst(value: number, index: number): void {
@@ -420,5 +425,10 @@ export class DetailsRegistrationFormComponent {
         this.setValue('netto', +(netto + ustDiff).toFixed(2), index);
       }
     }
+  }
+
+  onSavePaymentInstances() {
+    this.savePaymentInstances.emit();
+    this._formGroup.markAsUntouched();
   }
 }

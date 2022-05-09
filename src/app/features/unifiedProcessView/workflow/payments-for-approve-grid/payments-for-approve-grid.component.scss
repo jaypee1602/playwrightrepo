@@ -7,6 +7,10 @@
   }
 }
 
+.mat-table {
+  border-collapse: collapse;
+}
+
 .total-amount {
   text-align: right;
   padding: 22px 68px 22px 8px;
@@ -58,4 +62,8 @@ td.mat-cell {
 
 tr.disabled {
   opacity: 1;
+}
+
+tr.regularPayment {
+  border-top: 1px solid  #B2BFBF;
 }

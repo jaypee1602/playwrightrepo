@@ -19,6 +19,7 @@ export interface InformationUnit extends InformationUnitDTO {
 export interface Accounting extends InformationUnitAccountingDTO {
   currency?: string; // this field we added for currency controlling
   preliminaryVatReturnDate: unknown; // TODO: fix incompatible types (we got string, but it's object in the openApi schema)
+  regularPaymentInstanceId?: number;
 }
 
 export enum InfoUnitStatus {
@@ -29,6 +30,7 @@ export enum InfoUnitStatus {
   PRE_ASCERTAINED_OCR = 110,
   PRE_ASCERTAINED_HAS_PARTNER = 150,
   PRE_ASCERTAINED_HAS_PARTNER_OCR = 160,
+  ASCERTAINED_PAYMENT_INSTANCES = 250,
   ASCERTAINED = 200,
   ASCERTAINED_OCR = 210,
   ASCERTAINMENT_VALIDATED = 300,
@@ -50,6 +52,7 @@ export enum InfoUnitStatusString {
   PRE_ASCERTAINED_OCR = 'PRE_ASCERTAINED_OCR',
   PRE_ASCERTAINED_HAS_PARTNER = 'PRE_ASCERTAINED_HAS_PARTNER',
   PRE_ASCERTAINED_HAS_PARTNER_OCR = 'PRE_ASCERTAINED_HAS_PARTNER_OCR',
+  ASCERTAINED_PAYMENT_INSTANCES = 'ASCERTAINED_PAYMENT_INSTANCES',
   ASCERTAINED = 'ASCERTAINED',
   ASCERTAINED_OCR = 'ASCERTAINED_OCR',
   ASCERTAINMENT_VALIDATED = 'ASCERTAINMENT_VALIDATED',
@@ -73,6 +76,7 @@ export enum InfoUnitStatusNumber {
   PRE_ASCERTAINED_HAS_PARTNER_OCR,
   ASCERTAINED,
   ASCERTAINED_OCR,
+  ASCERTAINED_PAYMENT_INSTANCES,
   ASCERTAINMENT_VALIDATED,
   SERVICE_VALIDATED,
   PAYMENT_APPROVED,
@@ -88,6 +92,7 @@ export enum WorkflowStep {
   PRE_ASCERTAINED,
   PRE_ASCERTAINED_HAS_PARTNER,
   ASCERTAINED,
+  // ASCERTAINED_PAYMENT_INSTANCES,
   PAYMENT_APPROVED,
 }
 

@@ -8,6 +8,7 @@ export interface JournalEntry extends JournalEntryDTO {
   creditPositions: Position[];
   preliminaryVatReturnDate: unknown; // TODO: fix incompatible types (we got string, but it's object in the openApi schema)
   sourceType: JournalEntrySourceType;
+  isRecurring?: boolean;
 }
 
 export enum JournalEntrySourceType {

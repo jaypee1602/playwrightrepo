@@ -7,6 +7,8 @@ import {
   Output,
   ViewChild,
   AfterViewChecked,
+  OnChanges,
+  SimpleChanges,
 } from '@angular/core';
 import {
   Account,
@@ -48,6 +50,8 @@ import { PartnerFieldsContainer } from '@app/components/forms/partner-fields/par
 import { PartnersSelectContainer } from '@app/components/partners-select/partners-select.container';
 import { DetailsRegistrationDatesComponent } from '@app/components/forms/details-registration-dates/details-registration-dates.component';
 import { FormArray, FormGroup } from '@angular/forms';
+import { PaymentInstanceFacadeService } from '@app/core/services/paymentInstance/payment-instance-facade.service';
+import { PaymentInstanceService } from '@app/core/services/paymentInstance/payment-instance.service';
 
 @UntilDestroy()
 @Component({
@@ -116,6 +120,14 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
 
   isInfoUnitValidated: boolean;
 
+  infoUnitStatusNumber = InfoUnitStatusNumber;
+
+  _journalEntries: JournalEntry[];
+
+  paymentInstanceRevokeValidationIds: number[];
+
+  paymentInstanceForValidateIds: number[];
+
   @Input() set informationUnits(infoUnits: InformationUnit[]) {
     if (infoUnits.length > 1) {
       this.handleMultipleSelection();
@@ -128,7 +140,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       }
       this.setStatusCheckboxes(this._infoUnit?.status);
       this.storeLastFormData();
-      this.createForm200();
+      // this.createForm200();
     }
   }
 
@@ -139,12 +151,17 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
   @Input() set journalEntries(journalEntries: JournalEntry[]) {
     this.isJournalEntries = !!journalEntries?.length;
     if (this.isJournalEntries) {
+      this._journalEntries = journalEntries;
       this.formService.setAccountingData(journalEntries, this.formGroup200, this.UPV_SOURCE_TYPE);
     } else {
       // cleared form if we moved from selected infoUnit with journal entries
       this.createForm200();
     }
   }
+
+  @Input() scheduledJournalEntries: any[];
+
+  @Input() paymentsForApproveAndValidate: any[];
 
   @Input() accounts: Account[];
 
@@ -178,6 +195,8 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
     private formService: FormService,
     private infoUnitPermissionsService: InfoUnitPermissionsService,
     private refObjectService: RefObjectService,
+    private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+    private paymentInstanceService: PaymentInstanceService,
   ) {
     this.isUpdating$ = store.select(getInfoUnitIsUpdating);
   }
@@ -261,6 +280,31 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       });
   }
 
+  onSavePaymentInstances(stepStatus?: InfoUnitStatusString) {
+    console.log('onSavePaymentInstances');
+    const accountingDataAndScheduledPayments = this.getAccountingDataAndScheduledPayments();
+    const journalEntries = this.getJournalEntries();
+    console.log(journalEntries, 'journalEntries');
+    const partner = this.selectedPartner;
+    const status = this.getStatusFromCheckboxes(stepStatus);
+    return this.infoUnitService
+      .handleJournalEntries(
+        {
+          ...this.infoUnit,
+          ...accountingDataAndScheduledPayments,
+        },
+        journalEntries,
+        partner,
+        status,
+        true,
+      )
+      .then(() => {
+        this.changeRef.detectChanges();
+        // this.stepper.selected.completed = true;
+        // this.stepper.next();
+      });
+  }
+
   async proceedPartnerStep(stepStatus?: InfoUnitStatusString): Promise<void> {
     const { partner, isFormChanged } = this.getPartnerData();
     let newPartner;
@@ -288,37 +332,40 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
   }
 
   proceedAscertainedStep(stepStatus?: InfoUnitStatusString) {
-    const accountingDataAndScheduledPayments = this.getAccountingDataAndScheduledPayments();
-    const journalEntries = this.getJournalEntries();
-    this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
-    const partner = this.selectedPartner;
-    const status = this.getStatusFromCheckboxes(stepStatus);
-    return this.infoUnitService
-      .handleJournalEntries(
-        { ...this.infoUnit, ...accountingDataAndScheduledPayments },
-        journalEntries,
-        partner,
-        status,
+    if (this.isInfoUnitValidated) {
+      const accountingDataAndScheduledPayments = this.getAccountingDataAndScheduledPayments();
+      const status = this.InfoUnitStatusString.ASCERTAINMENT_VALIDATED;
+      this.infoUnitService.save(
+        {
+          ...this.infoUnit,
+          ...accountingDataAndScheduledPayments,
+          status,
+        },
         true,
-      )
-      .then(() => {
-        this.changeRef.detectChanges();
-        this.stepper.selected.completed = true;
-        this.stepper.next();
-      });
+      );
+    }
+    this.stepper.next();
+  }
+
+  upadateInfoUnit(stepStatus: InfoUnitStatusString): void {
+    const status =
+      InfoUnitStatusNumber[this.infoUnit.status] > InfoUnitStatusNumber[stepStatus]
+        ? this.infoUnit.status
+        : stepStatus;
+
+    const accountingDataAndScheduledPayments = this.getAccountingDataAndScheduledPayments();
+    this.infoUnitService.save(
+      {
+        ...this.infoUnit,
+        ...accountingDataAndScheduledPayments,
+        status,
+      },
+      true,
+    );
   }
 
   proceedApprovingStep() {
-    const { scheduledPayments } = this.infoUnit;
-    const mappedScheduledPayments = scheduledPayments.map((item) => {
-      const isApproved = this.scheduledPaymentsApproveIds.includes(item.id);
-      return { ...item, approved: item.approved || isApproved };
-    });
-    this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
-    this.infoUnitService.save(
-      { ...this.infoUnit, scheduledPayments: mappedScheduledPayments, status: 500 },
-      true,
-    );
+    this.paymentInstanceFacadeService.approvePaymentInstance(this.scheduledPaymentsApproveIds);
   }
 
   hideInfoUnit(): void {
@@ -371,7 +418,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
     this.isPartnerNameExist = isExist;
   }
 
-  onChangeAccountingDate(value: { accounting: JournalEntryAccounting }): void {
+  onChangeAccountingDate(value: { accounting: JournalEntryAccounting; formStatus: boolean }): void {
     if (!value) return;
 
     const { accounting } = value;
@@ -389,7 +436,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
     if (this.isImportantDocument) {
       return null;
     }
-
     const scheduledPayments = this.scheduledPaymentsForUpdate || this.infoUnit.scheduledPayments;
     const { invoiceNumber, notes, contract, accounting: acc } = this.detailsRegistrationDates?.value || {};
     const { currency, documentDate, dueDate, preliminaryVatReturnDate, serviceDateStart, serviceDateEnd } =
@@ -401,6 +447,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       dueDate: this.formatDate(dueDate),
       serviceDateStart: this.formatDate(serviceDateStart),
       serviceDateEnd: this.formatDate(serviceDateEnd),
+      regularPaymentInstanceId: this.infoUnit.accounting?.regularPaymentInstanceId,
     };
     if (contract) {
       contract.latestTerminationDate = this.formatDate(contract.latestTerminationDate);
@@ -412,7 +459,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       contract,
       accounting,
       invoiceNumber,
-      scheduledPayments,
+      // scheduledPayments,
     };
   }
 
@@ -421,7 +468,15 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
   }
 
   onDeleteJournalEntry(entryId: number): void {
-    this.infoUnitService.deleteJournalEntries([entryId]);
+    this.paymentInstanceFacadeService.deletePymentInstanceJournalEntry(
+      this.infoUnit?.accounting?.regularPaymentInstanceId,
+      entryId,
+      this.infoUnit.id,
+    );
+  }
+
+  onDeleteScheduledPaymentInstance(pymentInstanceId: number[]) {
+    this.paymentInstanceFacadeService.deletePaymentInstanceById(pymentInstanceId);
   }
 
   get formPositions(): FormArray {
@@ -437,6 +492,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       ...this.detailsRegistrationDates?.value,
       accounting: this.detailsRegistrationDates?.value.accounting,
     };
+
     if (!this.formGroup200.invalid) {
       return this.getJournalEntriesFormData({
         ...this.formGroup200.value,
@@ -451,7 +507,10 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
   }
 
   private getJournalEntriesFormData(formGroup) {
-    const partner = this.partnerFieldsContainer?.value || this.selectedPartner;
+    const partner = this.partnerFieldsContainer?.value || {
+      ...this.partnerService.getPartnerByID(this.selectedPartnerId),
+    };
+
     return {
       value: this.formService.getAccountingData(
         formGroup,
@@ -472,6 +531,15 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
 
   selectPaymentsForApprove(scheduledPayments: ScheduledPayment[]) {
     this.scheduledPaymentsApproveIds = scheduledPayments.map((item) => item.id);
+  }
+
+  selectPaymentsForValidate(paymentInstance: any[]) {
+    this.paymentInstanceRevokeValidationIds = paymentInstance
+      .filter((payment) => payment.validatedDate)
+      .map((payment) => payment.id);
+    this.paymentInstanceForValidateIds = paymentInstance
+      .filter((payment) => !payment.validatedDate)
+      .map((payment) => payment.id);
   }
 
   handleUserRights(refObjectId: number, category: string): void {
@@ -519,7 +587,15 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       steps[0].completed = true;
       steps[1].completed = true;
       steps[2].completed = true;
-    } else if (InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED) {
+    } else if (
+      InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED &&
+      InfoUnitStatusNumber[status] < InfoUnitStatusNumber.ASCERTAINED_PAYMENT_INSTANCES
+    ) {
+      this.stepper.selectedIndex = 2;
+      steps[0].completed = true;
+      steps[1].completed = true;
+      steps[2].completed = true;
+    } else if (InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED_PAYMENT_INSTANCES) {
       this.stepper.selectedIndex = 3;
       steps[0].completed = true;
       steps[1].completed = true;
@@ -531,7 +607,18 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
     }
   }
 
-  validatePayments() {}
+  validatePayments(): void {
+    if (this.paymentInstanceRevokeValidationIds?.length) {
+      this.paymentInstanceFacadeService.revokeValidatePaymentInstance(
+        this.paymentInstanceRevokeValidationIds,
+      );
+      this.paymentInstanceRevokeValidationIds = [];
+    }
+    if (this.paymentInstanceForValidateIds?.length) {
+      this.paymentInstanceFacadeService.validatePaymentInstance(this.paymentInstanceForValidateIds);
+      this.paymentInstanceForValidateIds = [];
+    }
+  }
 
   handleMultipleSelection(): void {}
 

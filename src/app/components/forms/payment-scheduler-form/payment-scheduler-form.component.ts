@@ -147,11 +147,13 @@ export class PaymentSchedulerFormComponent implements OnInit {
   }
 
   @Input() set scheduledArray(scheduledPayments: ScheduledPayment[]) {
+    this.scheduledPayments = [];
+    // old
     this.scheduledPayments = scheduledPayments.map((schedule) => ({
       ...schedule,
       journalEntries: schedule.journalEntries.map((entry) => ({
         ...entry,
-        preliminaryVatReturnDate: this.getPreliminaryDateByExecutionDate(schedule.executionDateTime),
+        // preliminaryVatReturnDate: this.getPreliminaryDateByExecutionDate(schedule.executionDateTime),
       })),
     }));
   }
@@ -165,6 +167,8 @@ export class PaymentSchedulerFormComponent implements OnInit {
   @Output() scheduledModeToggled = new EventEmitter<boolean>();
 
   @Output() isScheduledPaymentChanged = new EventEmitter<boolean>();
+
+  @Output() deleteScheduledPayments = new EventEmitter<number[]>();
 
   constructor(private utilsService: UtilsService, private formService: FormService) {
     this.newPositionsFormGroup = this.formService.getBlankDetailsForm(this.SCHEDULED_PAYMENTS_SOURCE_TYPE);
@@ -277,6 +281,7 @@ export class PaymentSchedulerFormComponent implements OnInit {
   createSchedule(): void {
     this.aggregateScheduleDates();
 
+    // old
     const ISODatesArray = this.schedule.map((date) => {
       return {
         executionDateTime: this.utilsService.stringifyJSDate(date.executionDate),
@@ -392,9 +397,14 @@ export class PaymentSchedulerFormComponent implements OnInit {
   }
 
   onDeleteScheduledPayments(scheduledPayments: ScheduledPayment[]): void {
-    const payments = this.scheduledPayments
-      .filter((payment) => !scheduledPayments?.some((deletePayment) => deletePayment?.id === payment?.id))
-      .map(this.scheduleItemSanitizer);
-    this.paymentScheduled.emit(payments);
+    const scheduledPaymentsIds = scheduledPayments.map(
+      (scheduledPayment: any) =>
+        scheduledPayment?.journalEntries.find((journalEntry) => journalEntry)?.paymentInstanceId,
+    );
+    this.deleteScheduledPayments.emit(scheduledPaymentsIds);
+    // const payments = this.scheduledPayments
+    //   .filter((payment) => !scheduledPayments?.some((deletePayment) => deletePayment?.id === payment?.id))
+    //   .map(this.scheduleItemSanitizer);
+    // this.paymentScheduled.emit(payments);
   }
 }

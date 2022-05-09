@@ -90,6 +90,8 @@
         *ngIf="selectedInfoUnit"
         [informationUnits]="selectedMultipleInfoUnits.length > 1 ? selectedMultipleInfoUnits : [selectedInfoUnit]"
         [journalEntries]="journalEntries"
+        [scheduledJournalEntries]="scheduledJournalEntries"
+        [paymentsForApproveAndValidate]="paymentsForApproveAndValidate"
         [costCenters1]="costCenters1$ | async"
         [costCenters2]="costCenters2$ | async"
         (selectRefObject)="onSelectRefObject($event)"

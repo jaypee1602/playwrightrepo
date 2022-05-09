@@ -1,5 +1,4 @@
 <do-stepper #stepper>
-
   <cdk-step [label]="'infoUnit.preRegistration' | translate">
     <div class="scrollable-area">
       <mat-spinner *ngIf="isUpdating$ | async" [diameter]="40" class="centered-spinner"></mat-spinner>
@@ -121,10 +120,20 @@
                 class="grid-sm"
                 [isContract]="isContract"
                 [infoUnit]="infoUnit"
-                (changes)="onChangeAccountingDate($event)">
+                (changes)="onChangeAccountingDate($event)"
+                [disabled]="formGroup200?.touched">
               </do-details-registration-dates>
-
               <teal-button
+                class="save-info-unit-btn"
+                type="button"
+                size="medium"
+                buttonClass="primary"
+                [text]="'actions.save' | translate"
+                (buttonClickHandler)="upadateInfoUnit(InfoUnitStatusString.ASCERTAINED)"
+                [disabled]="!detailsRegistrationDates?.isChanged || formGroup200?.touched">
+              </teal-button>
+
+              <!-- <teal-button
                 class="new-payment-btn"
                 type="button"
                 size="medium"
@@ -132,12 +141,13 @@
                 [disabled]="!detailsRegistrationDates?.isValid"
                 [text]="'views.scheduledPayments.addSchedule' | translate"
                 (buttonClickHandler)="isInScheduledPaymentMode = true">
-              </teal-button>
+              </teal-button> -->
 
               <do-payment-scheduler-form
                 (scheduledModeToggled)="isInScheduledPaymentMode = $event"
                 (paymentScheduled)="handlePaymentScheduleUpdate($event)"
                 (isScheduledPaymentChanged)="isChanged.emit($event)"
+                (deleteScheduledPayments)="onDeleteScheduledPaymentInstance($event)"
                 [accountFormName]="accountFormName"
                 [costCenters1]="costCenters1"
                 [costCenters2]="costCenters2"
@@ -153,13 +163,12 @@
                 [preliminaryVatReturnDate]="accountingData?.preliminaryVatReturnDate"
                 [documentDate]="accountingData?.documentDate"
                 [selectedCategoryName]="selectedCategoryName"
-                [scheduledArray]="infoUnit?.scheduledPayments">
+                [scheduledArray]="scheduledJournalEntries">
               </do-payment-scheduler-form>
 
               <hr class="hr">
 
-              <h3 class="h3-title" translate>basicEntities.bookings</h3>
-
+              <h3 class="h3-title" translate>basicEntities.position</h3>
               <do-details-registration-form
                 class="grid-sm"
                 [sourceType]="UPV_SOURCE_TYPE"
@@ -173,18 +182,26 @@
                 [accounts]="accounts"
                 [selectedRefObjectId]="selectedRefObjectId"
                 [isApplicableForReverseCharge]="isApplicableForReverseCharge"
-                [disabled]="!detailsRegistrationDates?.isValid"
+                [disabled]="detailsRegistrationDates?.isChanged || !detailsRegistrationDates.isValid"
                 [accountingData]="accountingData"
                 [selectedCategoryName]="selectedCategoryName"
-                (isReverseChargeTaxGroupTypeSelected)="isReverseChargeTaxGroupType = $event">
+                (isReverseChargeTaxGroupTypeSelected)="isReverseChargeTaxGroupType = $event"
+                (savePaymentInstances)="onSavePaymentInstances(InfoUnitStatusString.ASCERTAINED)">
               </do-details-registration-form>
+              <!-- <teal-button
+                type="button"
+                size="medium"
+                buttonClass="secondary"
+                [text]="'actions.save' | translate"
+                (buttonClickHandler)="savePaymentInstances(InfoUnitStatusString.ASCERTAINED)">
+              </teal-button> -->
 
               <div *ngIf="hasValidateRights" class="status-checkboxes">
                 <mat-checkbox
                   color="primary"
                   [(ngModel)]="isInfoUnitValidated"
                   [disabled]="detailsRegistrationDates && !detailsRegistrationDates?.isValid ||
-                  !formGroup200.valid || infoUnit?.status >= infoUnitStatus.SERVICE_VALIDATED">
+                  !formGroup200.valid || infoUnitStatusNumber[infoUnit?.status] >= infoUnitStatusNumber.SERVICE_VALIDATED">
                   <span translate>infoUnit.ascertainmentValidated</span>
                   <mat-icon fontSet="far" fontIcon="fa-question-circle" class="tooltip-icon"></mat-icon>
                 </mat-checkbox>
@@ -211,14 +228,15 @@
           [text]="'actions.store2' | translate"
           (buttonClickHandler)="hideInfoUnit()">
         </teal-button>
-
+        <!-- detailsRegistrationDates && !detailsRegistrationDates?.isValid
+            || !formGroup200.valid || (isUpdating$ | async) -->
         <teal-button
           *ngIf="!isImportantDocument"
           type="button"
           size="medium"
           buttonClass="secondary"
           [disabled]="detailsRegistrationDates && !detailsRegistrationDates?.isValid
-            || !formGroup200.valid || (isUpdating$ | async)"
+          || !formGroup200.valid || (isUpdating$ | async)"
           [text]="'actions.continue' | translate"
           (buttonClickHandler)="proceedAscertainedStep(InfoUnitStatusString.ASCERTAINED)">
         </teal-button>
@@ -241,21 +259,23 @@
             </do-summary>
           </div>
           <div class="step-body">
-            <ng-containe *ngIf="infoUnit?.scheduledPayments?.length">
+            <ng-containe *ngIf="paymentsForApproveAndValidate?.length">
               <h3 class="h3-title h3-title-mb" translate>basicEntities.bookings</h3>
               <do-payments-for-approve-grid
                 class="payments-grid"
-                [payments]="infoUnit?.scheduledPayments"
-                (selectPaymentsForApprove)="selectPaymentsForApprove($event)">
+                [payments]="paymentsForApproveAndValidate"
+                (selectPaymentsForApprove)="selectPaymentsForApprove($event)"
+                (selectPaymentsForValidate)="selectPaymentsForValidate($event)">
               </do-payments-for-approve-grid>
               <div class="validate-btn-wrap">
                 <teal-button
                   type="button"
                   size="small"
                   buttonClass="secondary"
-                  iconBefore="check"
-                  [text]="'actions.validate' | translate"
-                  (buttonClickHandler)="validatePayments()">
+                  [iconBefore]="paymentInstanceRevokeValidationIds?.length ? 'close': 'check'"
+                  [text]="paymentInstanceRevokeValidationIds?.length ? ('actions.unvalidated' | translate) : ('actions.validate' | translate)"
+                  (buttonClickHandler)="validatePayments()"
+                  [disabled]="(!paymentInstanceRevokeValidationIds?.length && !paymentInstanceForValidateIds?.length)">
                 </teal-button>
                 &nbsp;<mat-icon fontSet="far" fontIcon="fa-question-circle" class="tooltip-icon"></mat-icon>
               </div>

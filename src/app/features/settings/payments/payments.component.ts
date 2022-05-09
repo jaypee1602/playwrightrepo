@@ -118,14 +118,12 @@ export class PaymentsComponent {
   }
 
   groupBookingAccounts(payments: BankAccount[]): void {
-    console.log(payments, 'payments');
     if (payments && !payments.length) {
       return;
     }
 
     const newPayments = [...payments];
     const groups = newPayments.reduce((result, curr) => {
-      // console.log(result, curr);
       // eslint-disable-next-line no-param-reassign
       (result[curr.id] = result[curr.id] || []).push(curr);
       return result;

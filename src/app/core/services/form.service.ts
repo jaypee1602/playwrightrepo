@@ -73,6 +73,11 @@ export class FormService {
       isAdvanced: [false], // added for handling 'advanced' position fields
       isRecurring: [false], // added for handling 'recurring' checkbox
       status: [null],
+      period: [null],
+      recurrences: [null],
+      executionDate: [null],
+      scheduledServiceDateStart: [null],
+      scheduledServiceDateEnd: [null],
     };
   }
 
@@ -321,13 +326,18 @@ export class FormService {
         bookingNote2,
         status,
         shouldApplyTaxQuota,
+        isRecurring,
+        recurrences,
+        period,
+        executionDate,
+        scheduledServiceDateStart,
+        scheduledServiceDateEnd,
       } = item;
 
       const preliminaryVatReturnDate = this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate);
 
       const creditBookingAccountId = isReversed ? gegenKonto : partner?.bookingAccountId ?? gegenKonto;
       const debitBookingAccountId = isReversed ? partner?.bookingAccountId ?? konto : konto;
-
       const isReverseChargeBooking =
         this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId);
 
@@ -409,6 +419,12 @@ export class FormService {
         bookingNote1,
         bookingNote2,
         taxDeductionQuota: taxQuotaIsExist ? currentTaxQuota / 100 : null,
+        isRecurring,
+        recurrences,
+        period,
+        executionDate,
+        scheduledServiceDateStart,
+        scheduledServiceDateEnd,
       } as JournalEntry);
     });
 

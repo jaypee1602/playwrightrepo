@@ -17,7 +17,7 @@
             </div>
           </div>
         </div>
-        <div class="col-sm-8">
+        <div class="col-sm-7">
           <div class="row">
             <div class="col-sm-3">
               <do-number-input
@@ -30,70 +30,88 @@
                 (input)="changeNetto($event.target.value, i)">
               </do-number-input>
             </div>
-            <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
-              <do-tax-accounts-select
-                formControlName="taxBookingAccountId"
-                [label]="('journalEntry.vat' | translate) + '%'"
-                [refObjectType]="refObjectType"
-                [taxGroupType]="isApplicableForReverseCharge ?
-                  i > 0 ? taxGroupType : taxAccountGroupType.ALL
-                  : taxAccountGroupType.STANDARD"
-                (taxAccountChange)="changeTaxRate($event, i)">
-              </do-tax-accounts-select>
+            <div class="col-sm-6" class="options-wrapper" *ngIf="isRefObjectTypePerson">
+              <ng-template [ngTemplateOutlet]="options"></ng-template>
             </div>
-            <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
-              <do-number-input
-                *ngIf="!isReverseChargeValuesArray[i] && formPositions.at(i).get('taxBookingAccountId').value"
-                [decimal]="true"
-                label="{{'journalEntry.ust2' | translate}}*"
-                class="full-width-field no-wrap"
-                (drop)="changeUst($event.target.value, i)"
-                (paste)="changeUst($event.target.value, i)"
-                (input)="changeUst($event.target.value, i)"
-                formControlName="ust">
-              </do-number-input>
-            </div>
-            <div class="col-sm-3" *ngIf="!isRefObjectTypePerson">
-              <do-number-input
-                class="full-width-field"
-                label="{{(isReverseChargeTaxGroupType ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}*"
-                formControlName="betrag"
-                [decimal]="true"
-                [value]="position.controls.betrag.value"
-                (drop)="changeBetrag($event.target.value, i)"
-                (paste)="changeBetrag($event.target.value, i)"
-                (input)="changeBetrag($event.target.value, i)">
-              </do-number-input>
-            </div>
+            <ng-container *ngIf="!isRefObjectTypePerson">
+              <div class="col-sm-3">
+                <do-tax-accounts-select
+                  formControlName="taxBookingAccountId"
+                  [label]="('journalEntry.vat' | translate) + '%'"
+                  [refObjectType]="refObjectType"
+                  [taxGroupType]="isApplicableForReverseCharge ?
+                    i > 0 ? taxGroupType : taxAccountGroupType.ALL
+                    : taxAccountGroupType.STANDARD"
+                  (taxAccountChange)="changeTaxRate($event, i)">
+                </do-tax-accounts-select>
+              </div>
+              <div class="col-sm-3" *ngIf="!isReverseChargeValuesArray[i] && formPositions.at(i).get('taxBookingAccountId').value">
+                <do-number-input
+                  [decimal]="true"
+                  label="{{'journalEntry.ust2' | translate}}*"
+                  class="full-width-field no-wrap"
+                  (drop)="changeUst($event.target.value, i)"
+                  (paste)="changeUst($event.target.value, i)"
+                  (input)="changeUst($event.target.value, i)"
+                  formControlName="ust">
+                </do-number-input>
+              </div>
+              <div class="col-sm-3">
+                <do-number-input
+                  class="full-width-field"
+                  label="{{(isReverseChargeTaxGroupType ? 'journalEntry.amountWithoutTaxes' : 'journalEntry.brutto') | translate}}*"
+                  formControlName="betrag"
+                  [decimal]="true"
+                  [value]="position.controls.betrag.value"
+                  (drop)="changeBetrag($event.target.value, i)"
+                  (paste)="changeBetrag($event.target.value, i)"
+                  (input)="changeBetrag($event.target.value, i)">
+                </do-number-input>
+              </div>
+            </ng-container>
+
           </div>
         </div>
-
-        <button *ngIf="formPositions.controls.length > 1"
-                (click)="removePosition(position, i)"
-                [disabled]="formPositions.at(i).disabled"
-                mat-icon-button
-                disableRipple
-                class="icon-btn remove-btn"
-                matTooltip="{{'actions.remove' | translate}}">
-          <mat-icon>close</mat-icon>
-        </button>
+        <div class="col-sm-1 remove-btn_container">
+          <button *ngIf="position.controls.id.value || formPositions.controls.length > 1 "
+                  (click)="removePosition(position, i)"
+                  [disabled]="formPositions.at(i).disabled"
+                  mat-icon-button
+                  disableRipple
+                  class="icon-btn remove-btn"
+                  matTooltip="{{'actions.remove' | translate}}">
+            <i class="mi-delete"></i>
+          </button>
+        </div>
       </div>
 
-      <div class="options">
-        <mat-slide-toggle
-          formControlName="isAdvanced"
-          color="primary">
-          <span translate>journalEntry.advanced</span>
-        </mat-slide-toggle>
-
+      <ng-template #options>
+        <div class="options">
+          <mat-slide-toggle
+            formControlName="isAdvanced"
+            color="primary">
+            <span translate>journalEntry.advanced</span>
+          </mat-slide-toggle>
+          <mat-checkbox
+            *ngIf="!position.controls.id.value && !isRefObjectTypePerson"
+            disableRipple
+            color="primary"
+            formControlName="isRecurring">
+            <span translate>labels.recurring</span>
+        </mat-checkbox>
+        </div>
+      </ng-template>
+      <ng-template [ngTemplateOutlet]="options" *ngIf="!isRefObjectTypePerson"></ng-template>
+      <div class="option" *ngIf="isRefObjectTypePerson">
         <mat-checkbox
-          *ngIf="!position.controls.id.value"
-          disableRipple
-          color="primary"
-          formControlName="isRecurring">
-          <span translate>labels.recurring</span>
+            *ngIf="!position.controls.id.value"
+            disableRipple
+            color="primary"
+            formControlName="isRecurring">
+            <span translate>labels.recurring</span>
         </mat-checkbox>
       </div>
+
       <ng-container *ngIf="position.controls.isAdvanced.value">
         <div class="row">
           <div class="col-sm-6">
@@ -176,12 +194,84 @@
           </ng-container>
         </div>
       </ng-container>
+      <ng-container *ngIf="position.controls.isRecurring.value">
+        <div class="row">
+          <div class="col-sm-3">
+            <mat-form-field class="full-width-field" appearance="outline">
+              <mat-label translate>journalEntry.period</mat-label>
+              <mat-select
+              formControlName="period">
+                <mat-option value="MONTH">Monatlich</mat-option>
+                <mat-option value="QUARTER">Quartalsweise</mat-option>
+                <mat-option value="HALF_YEAR">Halbjährlich</mat-option>
+                <mat-option value="YEAR">Jährlich</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col-sm-3">
+            <do-number-input
+              class="full-width-field"
+              label="{{'journalEntry.recurrences'  | translate}}"
+              [decimal]="true"
+              formControlName="recurrences">
+            </do-number-input>
+        </div>
+        <div class="col-sm-2">
+          <mat-form-field appearance="outline" class="full-width-field">
+            <mat-label translate>journalEntry.dueDate</mat-label>
+            <input
+              matInput
+              doMaskDate
+              [matDatepicker]="executionDate"
+              placeholder="tt.mm.yyyy"
+              formControlName="executionDate">
+            <mat-datepicker-toggle matSuffix [for]="executionDate"></mat-datepicker-toggle>
+            <mat-datepicker #executionDate></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div class="col-sm-2">
+          <mat-form-field appearance="outline" class="full-width-field">
+            <mat-label translate>journalEntry.serviceDateStart</mat-label>
+            <input
+              matInput
+              doMaskDate
+              [matDatepicker]="scheduledServiceDateStart"
+              placeholder="tt.mm.yyyy"
+              formControlName="scheduledServiceDateStart">
+            <mat-datepicker-toggle matSuffix [for]="scheduledServiceDateStart"></mat-datepicker-toggle>
+            <mat-datepicker #scheduledServiceDateStart></mat-datepicker>
+          </mat-form-field>
+        </div>
+        <div class="col-sm-2">
+          <mat-form-field appearance="outline" class="full-width-field">
+            <mat-label translate>journalEntry.serviceDateEnd</mat-label>
+            <input
+              matInput
+              doMaskDate
+              [matDatepicker]="scheduledServiceDateEnd"
+              placeholder="tt.mm.yyyy"
+              formControlName="scheduledServiceDateEnd">
+            <mat-datepicker-toggle matSuffix [for]="scheduledServiceDateEnd"></mat-datepicker-toggle>
+            <mat-datepicker #scheduledServiceDateEnd></mat-datepicker>
+          </mat-form-field>
+        </div>
+
     </div>
 
-    <ng-container *ngIf="position.controls.isRecurring.value">
+      </ng-container>
+    </div>
 
-    </ng-container>
 </div>
+  <teal-button
+    class="save-payments-btn"
+    type="button"
+    size="medium"
+    buttonClass="primary"
+    [disabled]="!_formGroup.touched || !_formGroup.valid"
+    [text]="'actions.save' | translate"
+    (buttonClickHandler)="onSavePaymentInstances()">
+  </teal-button>
+
 
   <hr class="hr" *ngIf="!noSummary">
 

@@ -141,6 +141,12 @@ export class ApiService {
       .pipe(map((data: { comments: InformationUnitComment[] }) => data.comments));
   }
 
+  getInfoUnitById(infoUnitId: number): Observable<InformationUnit> {
+    return this.http
+      .get(`${environment.api().informationUnitsApi}/${infoUnitId}`)
+      .pipe(map((data: any) => data.informationUnit));
+  }
+
   getAllUsers(): Observable<User[]> {
     return this.http.get(environment.api().usersApi).pipe(map((data: { users: User[] }) => data.users));
   }

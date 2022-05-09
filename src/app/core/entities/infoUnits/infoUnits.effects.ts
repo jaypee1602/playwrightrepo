@@ -27,6 +27,18 @@ export class InfoUnitsEffects {
     ),
   );
 
+  loadInformationUnitById$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(InfoUnitsActions.loadInfoUnitById),
+      switchMap(({ infoUnitId }) =>
+        this.apiService.getInformationUnitById(infoUnitId).pipe(
+          map((infoUnit) => InfoUnitsActions.loadInfoUnitByIdSuccess({ infoUnit })),
+          catchError((error) => of(InfoUnitsActions.loadInfoUnitByIdFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
   // TODO: uncomment when we would use celebration
   // infoUnitUpdate$ = createEffect(() => this.actions$.pipe(
   //   ofType(InfoUnitsActions.InfoUnitUpdate),

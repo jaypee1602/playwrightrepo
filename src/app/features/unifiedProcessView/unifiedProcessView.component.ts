@@ -31,9 +31,12 @@ import {
   CostCenter,
   Account,
   InfoUnitStatusString,
+  JournalEntrySourceType,
 } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { routesList } from '@app/constants';
+import { PaymentInstanceActions } from '@app/core/entities/paymentInstance';
+import { PaymentInstanceFacadeService } from '@app/core/services/paymentInstance/payment-instance-facade.service';
 import {
   getIsLoadingComments,
   getSelectedInformationUnit,
@@ -77,7 +80,11 @@ export class UnifiedProcessViewComponent implements OnDestroy {
 
   refObjectTypeWasChanged = false;
 
-  journalEntries: JournalEntry[] = [];
+  journalEntries: JournalEntry[];
+
+  scheduledJournalEntries: any;
+
+  paymentsForApproveAndValidate: any;
 
   refObjects: RefObject[];
 
@@ -109,6 +116,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     private accountService: AccountService,
     private route: ActivatedRoute,
     private router: Router,
+    private paymentInstanceFacadeService: PaymentInstanceFacadeService,
   ) {
     this.isLoading$ = store.select(getInfoUnitsIsLoading);
     this.isInfoUnitUpdating$ = store.select(getInfoUnitIsUpdating);
@@ -158,17 +166,108 @@ export class UnifiedProcessViewComponent implements OnDestroy {
   }
 
   private handleInitJournalEntries(selectedInfoUnit) {
+    // old
     const { id } = selectedInfoUnit;
-    if (selectedInfoUnit.accounting.bookingIds.length) {
-      this.journalEntryService.loadJournalEntriesByInfoUnitId(id);
-    }
-    this.journalEntryService
-      .getJournalEntriesByInfoUnitId(id)
+    this.paymentInstanceFacadeService
+      .getRegularJournalEntriesByInfoUnitId(id)
+      .pipe(untilDestroyed(this))
+      .pipe(takeWhile(() => this.selectedInfoUnit?.id === id))
+      .subscribe((journalEntries) => {
+        this.journalEntries = journalEntries;
+        // if (journalEntries) {
+        //   this.journalEntries = journalEntries;
+        // }
+      });
+
+    this.paymentInstanceFacadeService
+      .getSheduledJournalEntriesByInfoUnitId(id)
       .pipe(untilDestroyed(this))
       .pipe(takeWhile(() => this.selectedInfoUnit?.id === id))
       .subscribe((journalEntries = []) => {
-        this.journalEntries = journalEntries;
+        if (journalEntries) {
+          this.scheduledJournalEntries = journalEntries.filter((val) => val.journalEntries?.length);
+        }
       });
+
+    this.paymentInstanceFacadeService
+      .getPaymentsForApproveAndValidateByInfoUnitId(id)
+      .pipe(untilDestroyed(this))
+      .pipe(takeWhile(() => this.selectedInfoUnit?.id === id))
+      .subscribe((journalEntries = []) => {
+        if (journalEntries) {
+          this.paymentsForApproveAndValidate = journalEntries.filter((val) => val.journalEntries?.length);
+        }
+      });
+
+    // if (selectedInfoUnit.accounting.bookingIds.length) {
+    /// this.journalEntryService.loadJournalEntriesByInfoUnitId(id);
+    //   this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(id);
+    // }
+
+    // if (selectedInfoUnit.accounting.regularPaymentInstanceId) {
+    //   this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(id);
+    // }
+
+    // this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(id);
+
+    // console.log('handleInitJournalEntries');
+    // this.store.dispatch(PaymentInstanceActions.PaymentInstancesLoad({ informationUnitId: 1 }));
+
+    // this.journalEntryService
+    //   .getJournalEntriesByInfoUnitId(id)
+    //   .pipe(untilDestroyed(this))
+    //   .pipe(takeWhile(() => this.selectedInfoUnit?.id === id))
+    //   .subscribe((journalEntries = []) => {
+    //     this.journalEntries = [
+    //       {
+    //         id: 230,
+    //         uuid: '0532a88c-e4c7-4a2d-a276-cdc0681e19ed',
+    //         created: '2022-04-05T15:35:44.000+00:00',
+    //         updated: null,
+    //         refObjectId: 2,
+    //         informationUnitId: 393,
+    //         createdBy: 1,
+    //         bookingDate: '2022-04-05',
+    //         currency: 'EUR',
+    //         debitPositions: [
+    //           {
+    //             id: 532,
+    //             uuid: '57e2b6c3-8cb8-4997-b5e4-82cb673fa19d',
+    //             created: '2022-04-05T15:35:44.000+00:00',
+    //             updated: null,
+    //             credit: false,
+    //             bookingAccountId: 1386,
+    //             amount: 150, // REGULAR
+    //           },
+    //         ],
+    //         creditPositions: [
+    //           {
+    //             id: 531,
+    //             uuid: '6f603e36-6edb-4fd1-99f1-e94f944dcd35',
+    //             created: '2022-04-05T15:35:44.000+00:00',
+    //             updated: null,
+    //             credit: true,
+    //             bookingAccountId: 1007,
+    //             amount: 150,
+    //           },
+    //         ],
+    //         documentDate: '2022-04-06',
+    //         costCenter1Id: null,
+    //         costCenter2Id: null,
+    //         serviceDateStart: '2022-04-06',
+    //         serviceDateEnd: null,
+    //         sourceType: JournalEntrySourceType.UPV,
+    //         status: 'CREATED',
+    //         preliminaryVatReturnDate: '2022-01',
+    //         cashBookTransactions: [],
+    //         bookingNote1: null,
+    //         bookingNote2: null,
+    //         belegfeld1: null,
+    //         belegfeld2: null,
+    //         taxDeductionQuota: null,
+    //       },
+    //     ];
+    //   });
   }
 
   async handleInitAccounts(): Promise<void> {
@@ -217,6 +316,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
   private selectSingleInfoUnit(informationUnit: InformationUnit) {
     if (informationUnit && this.selectedInfoUnit?.id !== informationUnit.id) {
       this.store.dispatch(actions.selectInformationUnit({ id: informationUnit.id }));
+      this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(informationUnit.id);
       this.addRouteParamsToUrl(informationUnit.id);
     }
   }
@@ -323,10 +423,10 @@ export class UnifiedProcessViewComponent implements OnDestroy {
 
   private handleInfoUnitSelection(selectedInfoUnit = this.selectedInfoUnit) {
     if (selectedInfoUnit) {
-      this.handleInitJournalEntries(selectedInfoUnit);
       this.handleInitAccounts();
       this.getComments(selectedInfoUnit);
       this.getCostCenters(selectedInfoUnit.refObjectId);
+      this.handleInitJournalEntries(selectedInfoUnit);
     }
   }
 
@@ -372,10 +472,12 @@ export class UnifiedProcessViewComponent implements OnDestroy {
         const ifInfoUnitExists = infoUnits?.some((item) => item.id === infoUnitId);
         if (ifInfoUnitExists && infoUnitId) {
           this.store.dispatch(actions.selectInformationUnit({ id: infoUnitId }));
+          this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(infoUnitId);
         }
         if (infoUnits?.length && !infoUnitId) {
           const defaultInfoUnitId = infoUnits[0]?.id;
           this.store.dispatch(actions.selectInformationUnit({ id: defaultInfoUnitId }));
+          this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(defaultInfoUnitId);
           this.addRouteParamsToUrl(defaultInfoUnitId);
         }
       });

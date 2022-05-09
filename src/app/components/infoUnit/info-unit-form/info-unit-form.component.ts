@@ -671,10 +671,7 @@ export class InfoUnitFormComponent implements OnInit {
     });
   }
 
-  saveInfoUnit(
-    status: InfoUnitStatusString,
-    settings: InfoUnitSaveSettings = {},
-  ): Promise<Observable<InformationUnit>> {
+  saveInfoUnit(status: InfoUnitStatusString, settings: InfoUnitSaveSettings = {}) {
     const { id, orphanedEntries } = settings;
     const formValues = this.getFormValues();
     const journalEntries = orphanedEntries ? null : this.getJournalEntries();
@@ -688,14 +685,14 @@ export class InfoUnitFormComponent implements OnInit {
     }
     this.scheduledPaymentsForUpdate = null;
 
-    return this.infoUnitService.saveInfoUnit(
-      id ? { ...formValues, id } : formValues,
-      journalEntries,
-      partner,
-      this.isPartnerNameExist,
-      status,
-      settings,
-    );
+    // return this.infoUnitService.saveInfoUnit(
+    //   id ? { ...formValues, id } : formValues,
+    //   journalEntries,
+    //   partner,
+    //   this.isPartnerNameExist,
+    //   status,
+    //   settings,
+    // );
   }
 
   private isPartnerExist() {

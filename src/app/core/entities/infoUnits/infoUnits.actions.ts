@@ -33,6 +33,21 @@ export const InfoUnitStatusBumped = createAction(
   props<{ infoUnit: InformationUnit }>(),
 );
 
+export const loadInfoUnitById = createAction(
+  '[InformationUnits API] Load InfoUnit',
+  props<{ infoUnitId: number }>(),
+);
+
+export const loadInfoUnitByIdSuccess = createAction(
+  '[InformationUnits API] Load InfoUnit Success',
+  props<{ infoUnit }>(),
+);
+
+export const loadInfoUnitByIdFail = createAction(
+  '[InformationUnits API] Load InfoUnit Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
 export const InfoUnitsActions = {
   loadInfoUnits,
   loadInfoUnitsSuccess,
@@ -42,4 +57,7 @@ export const InfoUnitsActions = {
   InfoUnitUpdateSuccess,
   InfoUnitUpdateFail,
   InfoUnitStatusBumped,
+  loadInfoUnitById,
+  loadInfoUnitByIdSuccess,
+  loadInfoUnitByIdFail,
 };
