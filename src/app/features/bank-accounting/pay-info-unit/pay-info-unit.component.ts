@@ -12,7 +12,6 @@ import {
 import { getPaymentsAll } from '@app/core/entities';
 import { RefObject, BankAccount, PaymentInstance } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { ImportBankDialogComponent } from '@app/features/settings/payments/import-bank-dialog/import-bank-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { getIsLoadingBankData } from '@app/features/settings/payments/payments.selectors';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
@@ -20,7 +19,6 @@ import { RequestNotificationComponent } from '@app/shared/components/notificatio
 import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
 import { getPaymentInstances, getPaymentInstancesIsLoading } from '../bank-accounting.selectors';
 import * as actions from '../bank-accounting.actions';
-import * as BankActions from '../../settings/payments/payments.actions';
 
 interface PaymentInstanceAugmented extends PaymentInstance {
   $tableIndex?: number;
@@ -162,34 +160,6 @@ export class PayInfoUnitComponent implements OnInit {
 
   getBankAccountsByRefObject(refObject: RefObject): BankAccount[] {
     return this.bankAccounts.filter((payment) => payment?.refObjectId === refObject?.id);
-  }
-
-  openImportBankDialog(): void {
-    const dialogRef = this.dialog.open(ImportBankDialogComponent, {
-      width: '550px',
-      panelClass: 'dialog-centered',
-    });
-
-    dialogRef.componentInstance.importBank
-      .pipe(untilDestroyed(this))
-      .subscribe(({ bankId }) => this.importBank(bankId));
-    dialogRef
-      .afterClosed()
-      .pipe(untilDestroyed(this))
-      .subscribe((result) => {
-        if (!result) {
-          this.store.dispatch(BankActions.ClearSearch());
-        }
-      });
-  }
-
-  importBank(bankId: number): void {
-    this.store.dispatch(
-      BankActions.ImportBank({
-        bankId,
-        refObjectId: this.selectedRefObject?.id,
-      }),
-    );
   }
 
   onLoadingBankData() {

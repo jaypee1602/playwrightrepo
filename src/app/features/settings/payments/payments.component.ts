@@ -17,7 +17,6 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
-import { ImportBankDialogComponent } from './import-bank-dialog/import-bank-dialog.component';
 import * as BankActions from './payments.actions';
 
 export interface PartialPaymentAccount {
@@ -137,10 +136,6 @@ export class PaymentsComponent {
     }));
   }
 
-  importBank(bankId: number): void {
-    this.store.dispatch(BankActions.ImportBank({ bankId }));
-  }
-
   getBankData(id: string | number): void {
     this.router.navigate([], {
       relativeTo: this.route,
@@ -148,25 +143,6 @@ export class PaymentsComponent {
       queryParamsHandling: '',
     });
     this.store.dispatch(BankActions.LoadBankData({ id }));
-  }
-
-  openDialog(): void {
-    const dialogRef = this.dialog.open(ImportBankDialogComponent, {
-      width: '550px',
-      panelClass: 'dialog-centered',
-    });
-
-    dialogRef.componentInstance.importBank
-      .pipe(untilDestroyed(this))
-      .subscribe(({ bankId }) => this.importBank(bankId));
-    dialogRef
-      .afterClosed()
-      .pipe(untilDestroyed(this))
-      .subscribe((result) => {
-        if (!result) {
-          this.store.dispatch(BankActions.ClearSearch());
-        }
-      });
   }
 
   checkForCallbackAfterAuth(): void {

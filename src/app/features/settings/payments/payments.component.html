@@ -15,16 +15,17 @@
           (buttonClickHandler)="saveBankAccounts()">
         </teal-button>
 
-        <teal-button
-          id="importBankButton"
-          class="button-ml"
-          type="button"
-          size="medium"
-          buttonClass="primary"
-          [text]="'views.payment.importBank' | translate "
-          [disabled]="isLoadingBankData"
-          (buttonClickHandler)="openDialog()">
-        </teal-button>
+        <button
+          importBank
+          #bank="importBank"
+          mat-raised-button
+          color="primary"
+          [disabled]="bank?.isBankImporting">
+          <mat-icon *ngIf="bank?.isBankImporting">
+            <mat-spinner diameter="20"></mat-spinner>
+          </mat-icon>
+          {{'views.payment.importBank' | translate }}
+        </button>
       </div>
       <div class="column-body has-table">
         <div *ngFor="let group of groupedBookingAccounts">

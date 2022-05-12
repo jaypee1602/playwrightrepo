@@ -8,6 +8,7 @@ import { CommaToDecimalDirective } from './comma-to-decimal/comma-to-decimal.dir
 import { ClickOutsideDirective } from './click-outside/click-outside.directive';
 import { DisableControlDirective } from './disable-control/disable-control.directive';
 import { AvatarColorDirective } from './avatar-color/avatar-color.directive';
+import { ImportBankDirective } from './import-bank/import-bank.directive';
 
 const DIRECTIVES_TO_EXPORT = [
   ValidationErrorDirective,
@@ -18,6 +19,7 @@ const DIRECTIVES_TO_EXPORT = [
   MaxInputValueDirective,
   DisableControlDirective,
   AvatarColorDirective,
+  ImportBankDirective,
 ];
 
 @NgModule({
