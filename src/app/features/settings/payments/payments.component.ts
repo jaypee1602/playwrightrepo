@@ -17,7 +17,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
-import { ImportBankDialogComponent } from './import-bank-dialog/import-bank-dialog.component';
+import { BankService } from '@app/core/services/bank.service';
 import * as BankActions from './payments.actions';
 
 export interface PartialPaymentAccount {
@@ -74,6 +74,7 @@ export class PaymentsComponent {
     private storeService: StoreService,
     private notificationService: NotificationService,
     private confirmDialogService: ConfirmDialogService,
+    private bankService: BankService,
   ) {
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       if (params.callbackUuid) {
@@ -137,10 +138,6 @@ export class PaymentsComponent {
     }));
   }
 
-  importBank(bankId: number): void {
-    this.store.dispatch(BankActions.ImportBank({ bankId }));
-  }
-
   getBankData(id: string | number): void {
     this.router.navigate([], {
       relativeTo: this.route,
@@ -151,22 +148,25 @@ export class PaymentsComponent {
   }
 
   openDialog(): void {
-    const dialogRef = this.dialog.open(ImportBankDialogComponent, {
-      width: '550px',
-      panelClass: 'dialog-centered',
-    });
+    this.bankService
+      .importBank('https://b-backend.do24.eu/api/v1/public/finApi/callbacks')
+      .subscribe((val) => console.log(val, 'bankService'));
+    // const dialogRef = this.dialog.open(ImportBankDialogComponent, {
+    //   width: '550px',
+    //   panelClass: 'dialog-centered',
+    // });
 
-    dialogRef.componentInstance.importBank
-      .pipe(untilDestroyed(this))
-      .subscribe(({ bankId }) => this.importBank(bankId));
-    dialogRef
-      .afterClosed()
-      .pipe(untilDestroyed(this))
-      .subscribe((result) => {
-        if (!result) {
-          this.store.dispatch(BankActions.ClearSearch());
-        }
-      });
+    // dialogRef.componentInstance.importBank
+    //   .pipe(untilDestroyed(this))
+    //   .subscribe(({ bankId }) => this.importBank(bankId));
+    // dialogRef
+    //   .afterClosed()
+    //   .pipe(untilDestroyed(this))
+    //   .subscribe((result) => {
+    //     if (!result) {
+    //       this.store.dispatch(BankActions.ClearSearch());
+    //     }
+    //   });
   }
 
   checkForCallbackAfterAuth(): void {

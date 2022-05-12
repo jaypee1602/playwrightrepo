@@ -5,12 +5,11 @@ import { BankSearchSelectModule } from '@app/components/bank-search/bank-search-
 import { SharedModule } from '@app/shared/shared.module';
 import { NumberInputModule } from '@app/components/number-input/number-input.module';
 import { TealUIModule } from '@teal-ui';
-import { ImportBankDialogComponent } from './import-bank-dialog/import-bank-dialog.component';
 import { PaymentsGridComponent } from './payments-grid/payments-grid.component';
 import { PaymentsComponent } from './payments.component';
 
 @NgModule({
-  declarations: [PaymentsComponent, PaymentsGridComponent, ImportBankDialogComponent],
+  declarations: [PaymentsComponent, PaymentsGridComponent],
   imports: [
     SharedModule,
     CardViewModule,
