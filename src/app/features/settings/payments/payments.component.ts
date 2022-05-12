@@ -74,7 +74,6 @@ export class PaymentsComponent {
     private storeService: StoreService,
     private notificationService: NotificationService,
     private confirmDialogService: ConfirmDialogService,
-    private bankService: BankService,
   ) {
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       if (params.callbackUuid) {
@@ -145,28 +144,6 @@ export class PaymentsComponent {
       queryParamsHandling: '',
     });
     this.store.dispatch(BankActions.LoadBankData({ id }));
-  }
-
-  openDialog(): void {
-    this.bankService
-      .importBank('https://b-backend.do24.eu/api/v1/public/finApi/callbacks')
-      .subscribe((val) => console.log(val, 'bankService'));
-    // const dialogRef = this.dialog.open(ImportBankDialogComponent, {
-    //   width: '550px',
-    //   panelClass: 'dialog-centered',
-    // });
-
-    // dialogRef.componentInstance.importBank
-    //   .pipe(untilDestroyed(this))
-    //   .subscribe(({ bankId }) => this.importBank(bankId));
-    // dialogRef
-    //   .afterClosed()
-    //   .pipe(untilDestroyed(this))
-    //   .subscribe((result) => {
-    //     if (!result) {
-    //       this.store.dispatch(BankActions.ClearSearch());
-    //     }
-    //   });
   }
 
   checkForCallbackAfterAuth(): void {
