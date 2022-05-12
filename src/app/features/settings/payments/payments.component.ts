@@ -17,7 +17,6 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
-import { BankService } from '@app/core/services/bank.service';
 import * as BankActions from './payments.actions';
 
 export interface PartialPaymentAccount {
