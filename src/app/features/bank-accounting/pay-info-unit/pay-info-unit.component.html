@@ -42,14 +42,17 @@
     <div class="bank-import" *ngIf="!bankAccountsByRefObject?.length">
       <i class="mi-credit-card"></i>
       <p>Bankkonto für diesen Workspace hinzufügen</p>
-      <teal-button
-        type="button"
-        size="medium"
-        buttonClass="primary"
-        text="Bank importieren"
-        [disabled]="isLoadingBankData"
-        (buttonClickHandler)="openImportBankDialog()">
-      </teal-button>
+      <button
+        importBank
+        #bank="importBank"
+        mat-raised-button
+        color="primary"
+        [disabled]="bank?.isBankImporting">
+        <mat-icon *ngIf="bank?.isBankImporting">
+          <mat-spinner diameter="20"></mat-spinner>
+        </mat-icon>
+        Bank importieren
+      </button>
     </div>
     <div class="bank_account-cards" *ngIf="bankAccountsByRefObject?.length">
       <do-bank-account-cards
@@ -58,16 +61,19 @@
       </do-bank-account-cards>
     </div>
     <div class="bank-import-with-bank-card">
-      <teal-button
+      <button
         *ngIf="bankAccountsByRefObject?.length"
-        type="button"
-        size="medium"
-        buttonClass="ghost"
-        iconBefore="add"
-        text="Bankkonto hinzufügen"
-        [disabled]="isLoadingBankData"
-        (buttonClickHandler)="openImportBankDialog()">
-      </teal-button>
+        importBank
+        #bank="importBank"
+        mat-button
+        color="primary"
+        [disabled]="bank?.isBankImporting">
+        <i class="mi-add" *ngIf="!bank?.isBankImporting"></i>
+        <mat-icon *ngIf="bank?.isBankImporting">
+          <mat-spinner diameter="15"></mat-spinner>
+        </mat-icon>
+        Bankkonto hinzufügen
+      </button>
       <div class="payments-list" *ngIf="selectedPaymentInstances?.length">
          <do-payment-item
            class="d-block"

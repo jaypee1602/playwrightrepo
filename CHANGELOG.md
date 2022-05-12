@@ -16,6 +16,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ## [2.4.3] - 2022-03-30
 
+### Changed
+- finApi bank import
+## [2.4.3] - 2022-03-30
+
 ### Dependency updates
 - upgraded `node-forge` to `1.3.1`
 

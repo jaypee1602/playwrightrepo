@@ -12,7 +12,6 @@ import {
   User,
   JournalEntry,
   Account,
-  Bank,
   CashBook,
   CashBookTransaction,
   InformationUnitComment,
@@ -542,29 +541,12 @@ export class ApiService {
     );
   }
 
-  importBank(bankId: number): Observable<BankConnection> {
-    return this.http
-      .post(`${environment.api().banksApi}/import`, {
-        bankId,
-      })
-      .pipe(map((data: { bankConnection: BankConnection }) => data.bankConnection));
-  }
-
   getBankData(id: number | string): Observable<BankConnection> {
     return this.http.get(`${environment.api().banksApi}/callback/${id}`);
   }
 
   refreshBankConnections(id: number): Observable<BankConnection> {
     return this.http.get(`${environment.api().banksApi}/connection/update/${id}`);
-  }
-
-  searchBanks(searchText: string): Observable<Bank[]> {
-    const params = new HttpParams().append('searchText', searchText);
-    return this.http
-      .get<{ results: Bank[] }>(`${environment.api().banksApi}/search`, {
-        params,
-      })
-      .pipe(map((data: { results: Bank[] }) => data.results));
   }
 
   createMatching(matchObj: Matching): Observable<Matching> {

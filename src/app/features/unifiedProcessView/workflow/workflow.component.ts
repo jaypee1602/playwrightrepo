@@ -308,7 +308,10 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       return { ...item, approved: item.approved || isApproved };
     });
     this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
-    this.infoUnitService.save({ ...this.infoUnit, scheduledPayments: mappedScheduledPayments }, true);
+    this.infoUnitService.save(
+      { ...this.infoUnit, scheduledPayments: mappedScheduledPayments, status: 500 },
+      true,
+    );
   }
 
   hideInfoUnit(): void {
