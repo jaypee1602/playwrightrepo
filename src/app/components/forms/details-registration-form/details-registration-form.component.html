@@ -12,7 +12,8 @@
                 [isLoading]="isLoading"
                 [accounts]="_accounts"
                 [groupAccountsByRefObjectType]="refObjectType"
-                label="{{'journalEntry.account' | translate}}*">
+                label="{{'journalEntry.account' | translate}}*"
+                [disableControl]="formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved">
               </do-accounts-select>
             </div>
           </div>
@@ -27,7 +28,8 @@
                 [decimal]="true"
                 (drop)="changeNetto($event.target.value, i)"
                 (paste)="changeNetto($event.target.value, i)"
-                (input)="changeNetto($event.target.value, i)">
+                (input)="changeNetto($event.target.value, i)"
+                [disableControl]="formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved">
               </do-number-input>
             </div>
             <div class="col-sm-6" class="options-wrapper" *ngIf="isRefObjectTypePerson">
@@ -42,7 +44,8 @@
                   [taxGroupType]="isApplicableForReverseCharge ?
                     i > 0 ? taxGroupType : taxAccountGroupType.ALL
                     : taxAccountGroupType.STANDARD"
-                  (taxAccountChange)="changeTaxRate($event, i)">
+                  (taxAccountChange)="changeTaxRate($event, i)"
+                  [disableControl]="formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved">
                 </do-tax-accounts-select>
               </div>
               <div class="col-sm-3" *ngIf="!isReverseChargeValuesArray[i] && formPositions.at(i).get('taxBookingAccountId').value">
@@ -53,7 +56,8 @@
                   (drop)="changeUst($event.target.value, i)"
                   (paste)="changeUst($event.target.value, i)"
                   (input)="changeUst($event.target.value, i)"
-                  formControlName="ust">
+                  formControlName="ust"
+                  [disableControl]="formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved">
                 </do-number-input>
               </div>
               <div class="col-sm-3">
@@ -65,7 +69,8 @@
                   [value]="position.controls.betrag.value"
                   (drop)="changeBetrag($event.target.value, i)"
                   (paste)="changeBetrag($event.target.value, i)"
-                  (input)="changeBetrag($event.target.value, i)">
+                  (input)="changeBetrag($event.target.value, i)"
+                  [disableControl]="formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved">
                 </do-number-input>
               </div>
             </ng-container>
@@ -75,13 +80,14 @@
         <div class="col-sm-1 remove-btn_container">
           <button *ngIf="position.controls.id.value || formPositions.controls.length > 1 "
                   (click)="removePosition(position, i)"
-                  [disabled]="formPositions.at(i).disabled"
+                  [disabled]="formPositions.at(i).disabled || formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved"
                   mat-icon-button
                   disableRipple
                   class="icon-btn remove-btn"
                   matTooltip="{{'actions.remove' | translate}}">
             <i class="mi-delete"></i>
           </button>
+          <!-- <p>{{formPositions.at(i).controls.id.value }}</p> -->
         </div>
       </div>
 
@@ -89,16 +95,18 @@
         <div class="options">
           <mat-slide-toggle
             formControlName="isAdvanced"
-            color="primary">
+            color="primary"
+            [disableControl]="formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved">
             <span translate>journalEntry.advanced</span>
           </mat-slide-toggle>
           <mat-checkbox
             *ngIf="!position.controls.id.value && !isRefObjectTypePerson"
             disableRipple
             color="primary"
-            formControlName="isRecurring">
+            formControlName="isRecurring"
+            (click)="!isRegularPaymentInstanceApproved ?? $event.preventDefault()">
             <span translate>labels.recurring</span>
-        </mat-checkbox>
+          </mat-checkbox>
         </div>
       </ng-template>
       <ng-template [ngTemplateOutlet]="options" *ngIf="!isRefObjectTypePerson"></ng-template>
@@ -107,7 +115,9 @@
             *ngIf="!position.controls.id.value"
             disableRipple
             color="primary"
-            formControlName="isRecurring">
+            formControlName="isRecurring"
+            (click)="!isRegularPaymentInstanceApproved ?? $event.preventDefault()"
+            [disableRipple]="true">
             <span translate>labels.recurring</span>
         </mat-checkbox>
       </div>
@@ -211,7 +221,7 @@
           <div class="col-sm-3">
             <do-number-input
               class="full-width-field"
-              label="{{'journalEntry.recurrences'  | translate}}"
+              label="{{'journalEntry.recurrences'  | translate}}*"
               [decimal]="true"
               formControlName="recurrences">
             </do-number-input>
@@ -286,6 +296,7 @@
     [text]="'actions.addPosition' | translate"
     (buttonClickHandler)="addPosition()">
   </teal-button>
+
 
   <hr class="hr" *ngIf="!noSummary">
 

@@ -247,11 +247,15 @@ export const getInfoUnitsState = createSelector(getEntityState, (state: EntitySt
 export const getInfoUnitsEntities = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectEntities);
 export const getInfoUnitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
 export const getInfoUnitsByStatusRange = createSelector(getInfoUnitsAll, (infoUnits, range) =>
-  infoUnits.filter(
-    (infoUnit) =>
+  infoUnits.filter((infoUnit) => {
+    if (range?.min && !range?.max) {
+      return InfoUnitStatusNumber[infoUnit.status] >= InfoUnitStatusNumber[range.min];
+    }
+    return (
       InfoUnitStatusNumber[infoUnit.status] >= InfoUnitStatusNumber[range.min] &&
-      InfoUnitStatusNumber[infoUnit.status] < InfoUnitStatusNumber[range.max],
-  ),
+      InfoUnitStatusNumber[infoUnit.status] < InfoUnitStatusNumber[range.max]
+    );
+  }),
 );
 export const getInfoUnitsIsLoading = createSelector(getInfoUnitsState, (state) => state.isLoading);
 export const getInfoUnitIsUpdating = createSelector(getInfoUnitsState, (state) => state.isInfoUnitUpdating);
@@ -510,4 +514,17 @@ export const getPaymentsForApproveAndValidateByInfoUnitId = (id: number) =>
       validatedDate: paymentInstace?.validatedDate,
       id: paymentInstace?.id,
     })),
+  );
+
+export const getpaymentInstancesSortedByDueDate = () =>
+  createSelector(getPaymentInstanceAll, (paymentInstances: any) =>
+    paymentInstances.reduce((groups, paymentInstance) => {
+      const date = paymentInstance.dueDate.slice(0, 7);
+      if (!groups[date]) {
+        // eslint-disable-next-line no-param-reassign
+        groups[date] = [];
+      }
+      groups[date].push(paymentInstance);
+      return groups;
+    }, {}),
   );

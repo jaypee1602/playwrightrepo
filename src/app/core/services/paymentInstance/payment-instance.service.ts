@@ -18,10 +18,16 @@ export class PaymentInstanceService {
       .pipe(map((data: { paymentInstances: any }) => data.paymentInstances));
   }
 
-  public getPaymentInstancesByRefObjectId(refObjectId: number): any {
-    const httpParams = new HttpParams().set('refObjectId', refObjectId);
+  public getPaymentInstancesByRefObjectId(refObjectId: number, status?: string) {
+    let httpParams = new HttpParams();
+    httpParams = httpParams.append('refObjectId', refObjectId);
+    if (status) {
+      httpParams = httpParams.append('status', status);
+    }
     const httpOptions = { params: httpParams };
-    return this.http.get(environment.api().paymentInstanceAPI, httpOptions);
+    return this.http
+      .get(environment.api().paymentInstanceAPI, httpOptions)
+      .pipe(map((data: { paymentInstances: any }) => data.paymentInstances));
   }
 
   public deletePaymentInstancesById(paymentInstanceId: number) {

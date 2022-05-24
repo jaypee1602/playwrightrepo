@@ -449,7 +449,7 @@
       </div>
       <hr class="hr" *ngIf="!isImportantDocument && journalEntries.length">
 
-      <div *ngIf="!isImportantDocument && infoUnit?.scheduledPayments.length" class="sub-panel-holder">
+      <div *ngIf="!isImportantDocument && mappedScheduledPayments" class="sub-panel-holder">
         <h4 translate>labels.recurringBookings</h4>
         <ng-container *ngFor="let scheduledPayment of mappedScheduledPayments">
           <mat-expansion-panel class="summary-panel">
@@ -587,7 +587,7 @@
           </mat-expansion-panel>
         </ng-container>
       </div>
-      <hr class="hr" *ngIf="!isImportantDocument && infoUnit?.scheduledPayments.length">
+      <!-- <hr class="hr" *ngIf="!isImportantDocument && infoUnit?.scheduledPayments.length"> -->
 
       <mat-expansion-panel class="summary-panel disabled-panel" *ngIf="!isImportantDocument">
         <mat-expansion-panel-header>

@@ -4,9 +4,10 @@ import { State } from '@app/core/store';
 import {
   getpaymentInstanceById,
   getpaymentInstanceByInfoUnitId,
-  getPaymentsForApproveAndValidateByInfoUnitId,
+  getpaymentInstancesSortedByDueDate,
   getRegularJournalEntriesByInfoUnitId,
   getSheduledJournalEntriesByInfoUnitId,
+  getPaymentsForApproveAndValidateByInfoUnitId,
 } from '@app/core/entities';
 import { PaymentInstanceActions } from '@app/core/entities/paymentInstance';
 import { PaymentInstance } from '@app/core/models';
@@ -17,10 +18,6 @@ import { Observable } from 'rxjs';
 })
 export class PaymentInstanceFacadeService {
   constructor(private store: Store<State>) {}
-
-  public loadPaymentInstancesByInfoUnitId(informationUnitId: number) {
-    return this.store.dispatch(PaymentInstanceActions.PaymentInstancesLoad({ informationUnitId }));
-  }
 
   public getRegularJournalEntriesByInfoUnitId(informationUnitId: number) {
     return this.store.select(getRegularJournalEntriesByInfoUnitId(informationUnitId));
@@ -34,14 +31,31 @@ export class PaymentInstanceFacadeService {
     return this.store.select(getPaymentsForApproveAndValidateByInfoUnitId(informationUnitId));
   }
 
+  public getpaymentInstancesSortedByDueDate() {
+    return this.store.select(getpaymentInstancesSortedByDueDate());
+  }
+
   public getPymentInstanceByInfoUnitId(
     informationUnitId: number,
+    type?: string,
   ): Observable<PaymentInstance | PaymentInstance[]> {
-    return this.store.select(getpaymentInstanceByInfoUnitId(informationUnitId));
+    return this.store.select(getpaymentInstanceByInfoUnitId(informationUnitId, type));
   }
 
   public getPymentInstanceById(paymentInstanceId: number): Observable<PaymentInstance> {
     return this.store.select(getpaymentInstanceById(paymentInstanceId));
+  }
+
+  public loadPaymentInstancesByInfoUnitId(informationUnitId: number) {
+    return this.store.dispatch(
+      PaymentInstanceActions.PaymentInstancesLoadByInfoUnitId({ informationUnitId }),
+    );
+  }
+
+  public loadPaymentInstancesByRefObjectId(refObjectId: number, status?: string) {
+    return this.store.dispatch(
+      PaymentInstanceActions.PaymentInstancesLoadByRefObjectId({ refObjectId, status }),
+    );
   }
 
   public createRegularPaymentInstance(informationUnitId: number, journalEntries): void {

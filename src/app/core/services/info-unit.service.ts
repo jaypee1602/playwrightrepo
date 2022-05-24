@@ -20,6 +20,7 @@ import { EntityActions } from '@app/core/entities';
 import { JournalEntryService } from './journal-entry.service';
 import { PaymentInstanceFacadeService } from './paymentInstance/payment-instance-facade.service';
 import { PaymentInstanceService } from './paymentInstance/payment-instance.service';
+import { UtilsService } from './utils.service';
 
 @Injectable({
   providedIn: 'root',
@@ -32,6 +33,7 @@ export class InfoUnitService {
     private partnerService: PartnerService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
     private paymentInstanceService: PaymentInstanceService,
+    private utilsService: UtilsService,
   ) {
     this.loadInfoUnits();
   }
@@ -111,16 +113,15 @@ export class InfoUnitService {
       if (filteredJournalEntries.length) {
         const scheduledJournalEntries = filteredJournalEntries.filter((entry) => entry.isRecurring);
         const regularJournalEntries = filteredJournalEntries.filter((entry) => !entry.isRecurring);
-        console.log(infoUnit, 'infoUnit');
         if (scheduledJournalEntries.length) {
           const scheduledJournalEntriesData = scheduledJournalEntries.map((val) => ({
             informationUnitId: infoUnit.id,
             journalEntry: {
               ...val,
             },
-            serviceDateEnd: new Date(val.scheduledServiceDateEnd).toISOString().slice(0, 7),
-            serviceDateStart: new Date(val.scheduledServiceDateStart).toISOString().slice(0, 7),
-            executionDate: new Date(val.scheduledServiceDateStart).toISOString().slice(0, 10),
+            serviceDateEnd: this.utilsService.dateToISOString(val.scheduledServiceDateEnd, false),
+            serviceDateStart: this.utilsService.dateToISOString(val.scheduledServiceDateStart, false),
+            executionDate: this.utilsService.dateToISOString(val.scheduledServiceDateStart, true),
             period: val.period,
             recurrences: val.recurrences,
           }));

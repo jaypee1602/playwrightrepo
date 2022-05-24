@@ -15,11 +15,25 @@ export class PaymentInstanceEffects {
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
   ) {}
 
-  loadPaymentInstances$ = createEffect(() =>
+  loadPaymentInstancesByInfoUnitId$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(paymentInstanceAction.PaymentInstancesLoad),
+      ofType(paymentInstanceAction.PaymentInstancesLoadByInfoUnitId),
       switchMap(({ informationUnitId }) =>
         this.paymentInstanceService.getPaymentInstancesByInformationUnitId(informationUnitId).pipe(
+          map((paymentInstances: any[]) =>
+            paymentInstanceAction.PaymentInstancesLoadSuccess({ paymentInstances }),
+          ),
+          catchError((error) => of(paymentInstanceAction.PaymentInstancesLoadFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  loadPaymentInstancesByRefObjectId$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.PaymentInstancesLoadByRefObjectId),
+      switchMap(({ refObjectId, status }) =>
+        this.paymentInstanceService.getPaymentInstancesByRefObjectId(refObjectId, status).pipe(
           map((paymentInstances: any[]) =>
             paymentInstanceAction.PaymentInstancesLoadSuccess({ paymentInstances }),
           ),
@@ -83,33 +97,8 @@ export class PaymentInstanceEffects {
           }),
         ),
       ),
-
-      // switchMap(
-      //   (action) =>
-      //     of(action).pipe(
-      //       withLatestFrom(this.paymentInstanceFacadeService.getPymentInstanceById(action.paymentInstanceId)),
-      //     ),
-      //   map((val) => EMPTY),
-      //   // map(([action, paymentInstance]: any) => {
-      //   //   if (paymentInstance?.approvedDate) {
-      //   //     return EMPTY;
-      //   //   }
-      //   //   return EMPTY;
-      //   // }),
-      // ),
     ),
   );
-
-  // this.paymentInstanceService
-  //           .updatePaymentInstance(action.paymentInstanceId, action.journalEntries)
-  //           .pipe(
-  //             map((data: any) =>
-  //               paymentInstanceAction.UpdatePaymentInstanceSuccess({
-  //                 paymentInstance: data?.paymentInstance,
-  //               }),
-  //             ),
-  //             catchError((error) => of(paymentInstanceAction.UpdatePaymentInstanceFail({ error }))),
-  //           );
 
   deletePaymentInstanceJournalEntry$ = createEffect(() =>
     this.actions$.pipe(
@@ -210,42 +199,4 @@ export class PaymentInstanceEffects {
       ),
     ),
   );
-
-  // updateMatching$ = createEffect(() =>
-  //   this.actions$.pipe(
-  //     ofType(actions.UpdateMatching),
-  //     switchMap(({ matchingId, informationUnitIds, transactionIds, differenceAction }) =>
-  //       this.apiService
-  //         .updateMatching(matchingId, { informationUnitIds, transactionIds, differenceAction })
-  //         .pipe(
-  //           map((matching) => actions.CreateMatchingSuccess({ matching })),
-  //           catchError((error) => of(actions.CreateMatchingFail({ error }))),
-  //         ),
-  //     ),
-  //   ),
-  // );
-
-  // deleteMatching$ = createEffect(() =>
-  //   this.actions$.pipe(
-  //     ofType(actions.DeleteMatching),
-  //     mergeMap(({ id }) =>
-  //       this.apiService.deleteMatching(id).pipe(
-  //         map(() => actions.DeleteMatchingSuccess({ id })),
-  //         catchError((error) => of(actions.DeleteMatchingFail({ error }))),
-  //       ),
-  //     ),
-  //   ),
-  // );
-
-  // loadMatchingTransactions$ = createEffect(() =>
-  //   this.actions$.pipe(
-  //     ofType(actions.loadMatchingTransactions),
-  //     switchMap(({ transactionIds }) =>
-  //       this.apiService.getBatchTransactions(transactionIds).pipe(
-  //         map((transactions) => actions.loadMatchingTransactionsSuccess({ transactions })),
-  //         catchError((error) => of(actions.loadMatchingTransactionsFail({ error }))),
-  //       ),
-  //     ),
-  //   ),
-  // );
 }

@@ -416,7 +416,8 @@ export class UtilsService {
       });
   }
 
-  dateToISOString(date: Date): string {
-    return new Date(date)?.toISOString()?.substring(0, 10);
+  dateToISOString(date: Date, isFullDate?: boolean): string {
+    const isoString = new Date(date)?.toISOString();
+    return isFullDate ? isoString.substring(0, 10) : isoString.substring(0, 7);
   }
 }

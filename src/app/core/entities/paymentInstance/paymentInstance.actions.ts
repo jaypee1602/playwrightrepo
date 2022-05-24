@@ -1,9 +1,14 @@
 import { createAction, props } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
 
-export const PaymentInstancesLoad = createAction(
-  '[PaymentInstance API] Load PaymentInstances',
+export const PaymentInstancesLoadByInfoUnitId = createAction(
+  '[PaymentInstance API] Load PaymentInstances By InfoUnit Id',
   props<{ informationUnitId: number }>(),
+);
+
+export const PaymentInstancesLoadByRefObjectId = createAction(
+  '[PaymentInstance API] Load PaymentInstances By RefObject Id',
+  props<{ refObjectId: number; status?: string }>(),
 );
 
 export const PaymentInstancesLoadSuccess = createAction(
@@ -137,7 +142,8 @@ export const ApprovePaymentInstanceFail = createAction(
 );
 
 export const PaymentInstanceActions = {
-  PaymentInstancesLoad,
+  PaymentInstancesLoadByInfoUnitId,
+  PaymentInstancesLoadByRefObjectId,
   PaymentInstancesLoadSuccess,
   PaymentInstancesLoadFail,
   CreateScheduledPaymentInstance,

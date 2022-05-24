@@ -38,7 +38,6 @@ export class FormService {
     const isScheduled = sourceType === JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
     const isManualBooking = sourceType === JournalEntrySourceType.MANUAL_BOOKING;
     const isUPV = sourceType === JournalEntrySourceType.UPV;
-
     return {
       id: [null],
       konto: [

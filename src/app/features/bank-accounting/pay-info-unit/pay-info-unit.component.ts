@@ -12,15 +12,14 @@ import {
 import { getPaymentsAll } from '@app/core/entities';
 import { RefObject, BankAccount, PaymentInstance } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { ImportBankDialogComponent } from '@app/features/settings/payments/import-bank-dialog/import-bank-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
 import { getIsLoadingBankData } from '@app/features/settings/payments/payments.selectors';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
+import { PaymentInstanceFacadeService } from '@app/core/services/paymentInstance/payment-instance-facade.service';
 import { getPaymentInstances, getPaymentInstancesIsLoading } from '../bank-accounting.selectors';
 import * as actions from '../bank-accounting.actions';
-import * as BankActions from '../../settings/payments/payments.actions';
 
 interface PaymentInstanceAugmented extends PaymentInstance {
   $tableIndex?: number;
@@ -49,7 +48,7 @@ export class PayInfoUnitComponent implements OnInit {
 
   snackBarRef: MatSnackBarRef<RequestNotificationComponent>;
 
-  selectedPaymentInstances: PaymentInstanceAugmented[] = [];
+  selectedPaymentInstances: any[] = [];
 
   isLoadingPaymentInstances$: Observable<boolean>;
 
@@ -64,6 +63,7 @@ export class PayInfoUnitComponent implements OnInit {
     private infoUnitSummaryService: InfoUnitSummaryService,
     private dialog: MatDialog,
     private notificationService: NotificationService,
+    private paymentInstanceFacadeService: PaymentInstanceFacadeService,
   ) {
     this.onLoadingBankData();
     store
@@ -72,8 +72,19 @@ export class PayInfoUnitComponent implements OnInit {
       .subscribe((payments) => {
         this.bankAccounts = payments.filter((payment) => payment.type === 'Checking');
       });
-    store
-      .select(getPaymentInstances)
+    // store
+    //   .select(getPaymentInstances)
+    //   .pipe(untilDestroyed(this))
+    //   .subscribe((paymentInstances) => {
+    //     if (paymentInstances) {
+    //       this.paymentInstancesArr = Object.keys(paymentInstances).map((date) => ({
+    //         date,
+    //         paymentInstances: paymentInstances[date],
+    //       }));
+    //     }
+    //   });
+    this.paymentInstanceFacadeService
+      .getpaymentInstancesSortedByDueDate()
       .pipe(untilDestroyed(this))
       .subscribe((paymentInstances) => {
         if (paymentInstances) {
@@ -83,6 +94,7 @@ export class PayInfoUnitComponent implements OnInit {
           }));
         }
       });
+
     this.isLoadingPaymentInstances$ = store.select(getPaymentInstancesIsLoading);
 
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
@@ -95,11 +107,11 @@ export class PayInfoUnitComponent implements OnInit {
 
   ngOnInit(): void {
     if (!this.selectedRefObject) {
-      this.store.dispatch(actions.loadPaymentInstances({ refObjectId: null }));
+      // this.store.dispatch(actions.loadPaymentInstances({ refObjectId: null }));
     }
   }
 
-  onSelectPaymentInstances(paymentInstances: PaymentInstance[], tableIndex: number): void {
+  onSelectPaymentInstances(paymentInstances: any[], tableIndex: number): void {
     this.selectedPaymentInstances = this.selectedPaymentInstances.filter(
       (item) => item.$tableIndex !== tableIndex,
     );
@@ -109,7 +121,7 @@ export class PayInfoUnitComponent implements OnInit {
     }));
     this.selectedPaymentInstances.push(...paymentInstancesWithTableIndex);
     if (this.selectedPaymentInstances.length) {
-      this.totalAmount = this.selectedPaymentInstances.reduce((sum, payment) => sum + payment.amount, 0);
+      this.totalAmount = this.selectedPaymentInstances.reduce((sum, payment) => sum + payment.totalAmount, 0);
     } else {
       this.totalAmount = null;
     }
@@ -133,7 +145,11 @@ export class PayInfoUnitComponent implements OnInit {
 
   onSelectRefObject(refObject: RefObject): void {
     this.selectedRefObject = refObject;
-    this.store.dispatch(actions.loadPaymentInstances({ refObjectId: this.selectedRefObject?.id }));
+    // this.store.dispatch(actions.loadPaymentInstances({ refObjectId: this.selectedRefObject?.id }));
+    this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(
+      this.selectedRefObject?.id,
+      'PAYMENT_APPROVED',
+    );
     this.clearSelections();
     this.bankAccountsByRefObject = this.getBankAccountsByRefObject(this.selectedRefObject);
   }
@@ -162,34 +178,6 @@ export class PayInfoUnitComponent implements OnInit {
 
   getBankAccountsByRefObject(refObject: RefObject): BankAccount[] {
     return this.bankAccounts.filter((payment) => payment?.refObjectId === refObject?.id);
-  }
-
-  openImportBankDialog(): void {
-    const dialogRef = this.dialog.open(ImportBankDialogComponent, {
-      width: '550px',
-      panelClass: 'dialog-centered',
-    });
-
-    dialogRef.componentInstance.importBank
-      .pipe(untilDestroyed(this))
-      .subscribe(({ bankId }) => this.importBank(bankId));
-    dialogRef
-      .afterClosed()
-      .pipe(untilDestroyed(this))
-      .subscribe((result) => {
-        if (!result) {
-          this.store.dispatch(BankActions.ClearSearch());
-        }
-      });
-  }
-
-  importBank(bankId: number): void {
-    this.store.dispatch(
-      BankActions.ImportBank({
-        bankId,
-        refObjectId: this.selectedRefObject?.id,
-      }),
-    );
   }
 
   onLoadingBankData() {

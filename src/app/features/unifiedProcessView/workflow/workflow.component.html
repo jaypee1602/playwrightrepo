@@ -183,19 +183,12 @@
                 [selectedRefObjectId]="selectedRefObjectId"
                 [isApplicableForReverseCharge]="isApplicableForReverseCharge"
                 [disabled]="detailsRegistrationDates?.isChanged || !detailsRegistrationDates.isValid"
+                [isRegularPaymentInstanceApproved]="infoUnitStatusNumber[regularPaymentInstance?.status] >= infoUnitStatusNumber.PAYMENT_APPROVED"
                 [accountingData]="accountingData"
                 [selectedCategoryName]="selectedCategoryName"
                 (isReverseChargeTaxGroupTypeSelected)="isReverseChargeTaxGroupType = $event"
                 (savePaymentInstances)="onSavePaymentInstances(InfoUnitStatusString.ASCERTAINED)">
               </do-details-registration-form>
-              <!-- <teal-button
-                type="button"
-                size="medium"
-                buttonClass="secondary"
-                [text]="'actions.save' | translate"
-                (buttonClickHandler)="savePaymentInstances(InfoUnitStatusString.ASCERTAINED)">
-              </teal-button> -->
-
               <div *ngIf="hasValidateRights" class="status-checkboxes">
                 <mat-checkbox
                   color="primary"
@@ -238,7 +231,7 @@
           [disabled]="detailsRegistrationDates && !detailsRegistrationDates?.isValid
           || !formGroup200.valid || (isUpdating$ | async)"
           [text]="'actions.continue' | translate"
-          (buttonClickHandler)="proceedAscertainedStep(InfoUnitStatusString.ASCERTAINED)">
+          (buttonClickHandler)="proceedAscertainedStep()">
         </teal-button>
       </div>
     </ng-container>
@@ -295,7 +288,7 @@
           type="button"
           size="medium"
           buttonClass="primary"
-          [disabled]="isUpdating$ | async"
+          [disabled]="(!paymentInstanceRevokeValidationIds?.length && !paymentInstanceForValidateIds?.length)"
           [text]="(infoUnit?.paid ? 'views.scheduledPayments.approveForMatching' : 'views.scheduledPayments.approveForPayment') | translate"
           (buttonClickHandler)="proceedApprovingStep()">
         </teal-button>

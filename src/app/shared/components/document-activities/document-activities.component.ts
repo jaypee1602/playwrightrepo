@@ -47,13 +47,21 @@ export class DocumentActivitiesComponent {
     if (!infoUnit) {
       return;
     }
-    const { statusChanges = [] } = infoUnit;
+    const { statusChanges = [], status, updated } = infoUnit;
+
+    if (status === InfoUnitStatusString.PAYMENT_APPROVED) {
+      this.statusChanges.paymentApproved = {
+        active: true,
+        executingUserId: statusChanges[0].executingUserId,
+        created: updated,
+        name: this.statusChanges.paymentApproved.name,
+      };
+    }
 
     // eslint-disable-next-line no-plusplus
     for (let i = statusChanges.length - 1; i >= 0; i--) {
       const curr: StatusChanges = statusChanges[i];
       const { executingUserId, created } = curr;
-
       if (curr.newStatus === InfoUnitStatusString.MATCHED) {
         this.statusChanges.matched = {
           active: true,
@@ -82,7 +90,7 @@ export class DocumentActivitiesComponent {
           created,
           name: this.statusChanges.ascertainedValidated.name,
         };
-      } else if (curr.oldStatus === InfoUnitStatusString.CREATED) {
+      } else if (curr.newStatus === InfoUnitStatusString.UPLOADED) {
         this.statusChanges.created = {
           active: true,
           executingUserId,

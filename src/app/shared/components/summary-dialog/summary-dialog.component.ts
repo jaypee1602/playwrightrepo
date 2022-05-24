@@ -1,6 +1,13 @@
 import { AfterViewInit, Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { CostCenter, InformationUnit, Partner, JournalEntry, Account, PaymentAccountType } from '@app/core/models';
+import {
+  CostCenter,
+  InformationUnit,
+  Partner,
+  JournalEntry,
+  Account,
+  PaymentAccountType,
+} from '@app/core/models';
 import { Observable } from 'rxjs';
 import { AccountService, FormService, InfoUnitService } from '@app/core/services';
 
@@ -9,7 +16,8 @@ declare interface DialogData {
   costCenters1$: Observable<CostCenter[]>;
   costCenters2$: Observable<CostCenter[]>;
   partner: Partner;
-  journalEntries$: Observable<JournalEntry[]>;
+  regularJournalEntries$: Observable<JournalEntry[]>;
+  sheduledJournalEntries$: Observable<JournalEntry[]>;
   accounts$: Observable<Account[]>;
   isRefObjectTypePerson: boolean;
 }
@@ -62,8 +70,8 @@ export class SummaryDialogComponent implements AfterViewInit {
     this.isImportantDocument = this.infoUnitService.isCategoryImportantDocument(this.infoUnit?.category);
     this.isContract = this.infoUnitService.isCategoryContract(this.infoUnit?.category);
 
-    if (dialogData && dialogData.journalEntries$) {
-      dialogData.journalEntries$.subscribe((journalEntries) => {
+    if (dialogData && dialogData.regularJournalEntries$) {
+      dialogData.regularJournalEntries$.subscribe((journalEntries) => {
         if (journalEntries && journalEntries.length) {
           this.journalEntries = journalEntries.map((item) => this.formService.setJournalEntry(item));
           this.isReverseChargeTaxGroupType = this.accountService.isIdOfReverseChargeTaxAccountGroup(
@@ -75,23 +83,25 @@ export class SummaryDialogComponent implements AfterViewInit {
       this.journalEntries = [];
     }
 
-    this.previewFileUrl =
-      this.infoUnit?.fileData && this.infoUnitService.getFileDataStreamUrl(this.infoUnit.fileData.id);
-
-    if (this.infoUnit?.scheduledPayments.length) {
-      this.mappedScheduledPayments = this.infoUnit?.scheduledPayments.map((item) => {
-        return {
-          ...item,
-          $amount: item.journalEntries.reduce((acc, entry) => {
-            const current = entry.debitPositions.reduce((accum, { amount }) => accum + amount, 0);
-            return current + acc;
-          }, 0),
-          journalEntries: item.journalEntries.map((entry: JournalEntry) =>
-            this.formService.setJournalEntry(entry),
-          ),
-        };
+    if (dialogData && dialogData.sheduledJournalEntries$) {
+      dialogData.sheduledJournalEntries$.subscribe((journalEntries: any) => {
+        this.mappedScheduledPayments = journalEntries.map((item) => {
+          return {
+            ...item,
+            $amount: item.journalEntries.reduce((acc, entry) => {
+              const current = entry.debitPositions.reduce((accum, { amount }) => accum + amount, 0);
+              return current + acc;
+            }, 0),
+            journalEntries: item.journalEntries.map((entry: JournalEntry) =>
+              this.formService.setJournalEntry(entry),
+            ),
+          };
+        });
       });
     }
+
+    this.previewFileUrl =
+      this.infoUnit?.fileData && this.infoUnitService.getFileDataStreamUrl(this.infoUnit.fileData.id);
   }
 
   ngAfterViewInit(): void {

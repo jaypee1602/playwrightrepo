@@ -10,6 +10,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { JournalEntryService, PartnerService, RefObjectService, ApiService } from '@app/core/services';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
+import { of } from 'rxjs';
+import { PaymentInstanceFacadeService } from './paymentInstance/payment-instance-facade.service';
 
 @Injectable({
   providedIn: 'root',
@@ -22,6 +24,7 @@ export class InfoUnitSummaryService {
     private refObjectService: RefObjectService,
     private partnerService: PartnerService,
     private apiService: ApiService,
+    private paymentInstanceFacadeService: PaymentInstanceFacadeService,
   ) {}
 
   openSummaryDialog(infoUnit: InformationUnit): void {
@@ -35,11 +38,12 @@ export class InfoUnitSummaryService {
   }
 
   getDataAndShowDialog(infoUnit: InformationUnit): void {
+    console.log(infoUnit, 'infoUnit');
     const { id, refObjectId, costCenter1Id, costCenter2Id, partnerId, accounting } = infoUnit;
 
     this.loadCostCenters(refObjectId, costCenter1Id, costCenter2Id);
 
-    this.loadJournalEntries(id, refObjectId, accounting);
+    /// this.loadJournalEntries(id, refObjectId, accounting);
 
     this.dialog.open(SummaryDialogComponent, {
       width: '80%',
@@ -53,10 +57,11 @@ export class InfoUnitSummaryService {
         costCenters2$:
           refObjectId && costCenter2Id ? this.store.select(getCostCenters2byRefObjectId, refObjectId) : null,
         partner: partnerId ? this.partnerService.getPartnerByID(partnerId) : null,
-        journalEntries$:
-          refObjectId && accounting.bookingIds.length
-            ? this.journalEntryService.getJournalEntriesByInfoUnitId(id)
-            : null,
+        regularJournalEntries$: this.paymentInstanceFacadeService.getRegularJournalEntriesByInfoUnitId(id),
+        sheduledJournalEntries$: this.paymentInstanceFacadeService.getSheduledJournalEntriesByInfoUnitId(id),
+        // refObjectId && accounting.bookingIds.length
+        //   ? this.journalEntryService.getJournalEntriesByInfoUnitId(id)
+        //   : null,
         isRefObjectTypePerson: this.refObjectService.isRefObjectTypePerson(infoUnit.refObjectId),
       },
     });

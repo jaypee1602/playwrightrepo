@@ -19,7 +19,6 @@ export const initialState: PaymentInstanceState = adapter.getInitialState({
 const reducer = createReducer(
   initialState,
   on(
-    PaymentInstanceActions.PaymentInstancesLoad,
     PaymentInstanceActions.UpdatePaymentInstance,
     PaymentInstanceActions.DeletePaymentInstance,
     PaymentInstanceActions.ApprovePaymentInstance,
@@ -27,6 +26,8 @@ const reducer = createReducer(
     PaymentInstanceActions.CreateRegularPaymentInstance,
     PaymentInstanceActions.RevokeValidatePaymentInstance,
     PaymentInstanceActions.CreateScheduledPaymentInstance,
+    PaymentInstanceActions.PaymentInstancesLoadByInfoUnitId,
+    PaymentInstanceActions.PaymentInstancesLoadByRefObjectId,
     (state) => ({
       ...state,
       isLoading: true,
