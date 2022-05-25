@@ -11,7 +11,7 @@ export class ImportBankDirective {
 
   @HostListener('click') onClick() {
     this.isBankImporting = true;
-    this.bankService.importBank(environment.callbackUrlBasePath).subscribe(
+    this.bankService.importBank(environment.api().callbackUrlBasePath).subscribe(
       (webFormUri) => {
         window.open(webFormUri);
         this.isBankImporting = false;

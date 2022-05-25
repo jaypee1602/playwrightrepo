@@ -46,7 +46,8 @@ export const environment = {
       cashBooksApi: `${getApiUrl()}/cashBooks`,
       widgetsApi: `${getApiUrl()}/settings/dashboard/widgets`,
       paymentsApi: `${getApiUrl()}/payments`,
-      transactionAssignsApi: `${getApiUrl()}/transactionAssigns`
+      transactionAssignsApi: `${getApiUrl()}/transactionAssigns`,
+      callbackUrlBasePath: `${getApiUrl()}/public/finApi/callbacks`,
     };
   },
   keycloak: {
@@ -54,5 +55,4 @@ export const environment = {
     keycloakClientId: '${KEYCLOAK_CLIENT_ID}',
     keycloakClientSecret: '${KEYCLOAK_CLIENT_SECRET}',
   },
-  callbackUrlBasePath: 'https://b-backend.do24.eu/api/v1/public/finApi/callbacks',
 };

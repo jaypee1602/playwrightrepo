@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [2.5.1] - 2022-05-25
+
+### Fixed
+- finApi callback url base path
+
 ## [2.5.0] - 2022-03-30
 
 ### Changed
