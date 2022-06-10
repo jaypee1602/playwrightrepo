@@ -43,7 +43,7 @@
     "glob-parent": "5.1.2",
     "ssri": "6.0.2",
     "ansi-regex": "5.0.1",
-    "browserslist": ">=4.16.5",
+    "browserslist": "4.20.4",
     "postcss": ">=8.2.13"
   },
   "dependencies": {
