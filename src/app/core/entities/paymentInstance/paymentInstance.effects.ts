@@ -1,9 +1,11 @@
 import { Injectable } from '@angular/core';
-import { EMPTY, forkJoin, Observable, of } from 'rxjs';
-import { catchError, map, switchMap, tap, withLatestFrom } from 'rxjs/operators';
+import { EMPTY, forkJoin, of } from 'rxjs';
+import { catchError, map, switchMap, withLatestFrom } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { PaymentInstanceService } from '@app/core/services/paymentInstance/payment-instance.service';
 import { PaymentInstanceFacadeService } from '@app/core/services/paymentInstance/payment-instance-facade.service';
+import { InfoUnitStatusString, PaymentInstance } from '@app/core/models';
+import { EntityActions } from '@app/core/entities';
 import * as paymentInstanceAction from './paymentInstance.actions';
 import { InfoUnitsActions } from '../infoUnits/infoUnits.actions';
 
@@ -20,7 +22,7 @@ export class PaymentInstanceEffects {
       ofType(paymentInstanceAction.PaymentInstancesLoadByInfoUnitId),
       switchMap(({ informationUnitId }) =>
         this.paymentInstanceService.getPaymentInstancesByInformationUnitId(informationUnitId).pipe(
-          map((paymentInstances: any[]) =>
+          map((paymentInstances: PaymentInstance[]) =>
             paymentInstanceAction.PaymentInstancesLoadSuccess({ paymentInstances }),
           ),
           catchError((error) => of(paymentInstanceAction.PaymentInstancesLoadFail({ error }))),
@@ -34,7 +36,7 @@ export class PaymentInstanceEffects {
       ofType(paymentInstanceAction.PaymentInstancesLoadByRefObjectId),
       switchMap(({ refObjectId, status }) =>
         this.paymentInstanceService.getPaymentInstancesByRefObjectId(refObjectId, status).pipe(
-          map((paymentInstances: any[]) =>
+          map((paymentInstances: PaymentInstance[]) =>
             paymentInstanceAction.PaymentInstancesLoadSuccess({ paymentInstances }),
           ),
           catchError((error) => of(paymentInstanceAction.PaymentInstancesLoadFail({ error }))),
@@ -50,9 +52,9 @@ export class PaymentInstanceEffects {
         this.paymentInstanceService
           .createRegularPaymentInstance(informationUnitId, journalEntries.journalEntriesToCreate)
           .pipe(
-            map((data: any) =>
+            map((paymentInstance) =>
               paymentInstanceAction.CreateRegularPaymentInstanceSuccess({
-                paymentInstance: data.paymentInstance,
+                paymentInstance,
                 infoUnitId: informationUnitId,
               }),
             ),
@@ -67,7 +69,7 @@ export class PaymentInstanceEffects {
       ofType(paymentInstanceAction.CreateScheduledPaymentInstance),
       switchMap(({ paymentInstance }) =>
         this.paymentInstanceService.createScheduledPaymentInstance(paymentInstance).pipe(
-          map((paymentInstances) => {
+          map((paymentInstances: PaymentInstance[]) => {
             return paymentInstanceAction.CreateScheduledPaymentInstanceSuccess({ paymentInstances });
           }),
           catchError((error) => of(paymentInstanceAction.CreateScheduledPaymentInstanceFail({ error }))),
@@ -81,15 +83,15 @@ export class PaymentInstanceEffects {
       ofType(paymentInstanceAction.UpdatePaymentInstance),
       switchMap(({ paymentInstanceId, journalEntries }) =>
         of({ paymentInstanceId, journalEntries }).pipe(
-          withLatestFrom(this.paymentInstanceFacadeService.getPymentInstanceById(paymentInstanceId)),
-          switchMap(([, paymentInstance]: any) => {
-            if (paymentInstance?.approvedDate) {
+          withLatestFrom(this.paymentInstanceFacadeService.getPaymentInstanceById(paymentInstanceId)),
+          switchMap(([, data]) => {
+            if (data?.approvedDate) {
               return EMPTY;
             }
             return this.paymentInstanceService.updatePaymentInstance(paymentInstanceId, journalEntries).pipe(
-              map((data: any) =>
+              map((paymentInstance: PaymentInstance) =>
                 paymentInstanceAction.UpdatePaymentInstanceSuccess({
-                  paymentInstance: data?.paymentInstance,
+                  paymentInstance,
                 }),
               ),
               catchError((error) => of(paymentInstanceAction.UpdatePaymentInstanceFail({ error }))),
@@ -105,7 +107,7 @@ export class PaymentInstanceEffects {
       ofType(paymentInstanceAction.DeletePaymentInstanceJournalEntry),
       switchMap(({ paymentInstanceId, JournalEntryId, infoUnitId }) =>
         this.paymentInstanceService.deletePaymentInstanceJournalEntry(paymentInstanceId, JournalEntryId).pipe(
-          map((data: any) =>
+          map((data: { paymentInstance?: PaymentInstance }) =>
             paymentInstanceAction.DeletePaymentInstanceJournalEntrySuccess({
               successMessage: 'views.notifications.journalEntryDeleteSuccess',
               paymentInstance: data?.paymentInstance || null,
@@ -154,10 +156,10 @@ export class PaymentInstanceEffects {
       ofType(paymentInstanceAction.ValidatePaymentInstance),
       switchMap(({ paymentInstanceId }) =>
         this.paymentInstanceService.validatePaymentInstance(paymentInstanceId).pipe(
-          map((data: any) =>
+          map((paymentInstances: PaymentInstance[]) =>
             paymentInstanceAction.ValidatePaymentInstanceSuccess({
               successMessage: 'views.notifications.journalEntryDeleteSuccess',
-              paymentInstances: data?.paymentInstances,
+              paymentInstances,
             }),
           ),
           catchError((error) => of(paymentInstanceAction.ValidatePaymentInstanceFail({ error }))),
@@ -171,10 +173,10 @@ export class PaymentInstanceEffects {
       ofType(paymentInstanceAction.RevokeValidatePaymentInstance),
       switchMap(({ paymentInstanceId }) =>
         this.paymentInstanceService.revokePaymentInstanceValidation(paymentInstanceId).pipe(
-          map((data: any) =>
+          map((paymentInstances) =>
             paymentInstanceAction.RevokeValidatePaymentInstanceSuccess({
               successMessage: 'views.notifications.journalEntryDeleteSuccess',
-              paymentInstances: data?.paymentInstances,
+              paymentInstances,
             }),
           ),
           catchError((error) => of(paymentInstanceAction.RevokeValidatePaymentInstanceFail({ error }))),
@@ -188,14 +190,29 @@ export class PaymentInstanceEffects {
       ofType(paymentInstanceAction.ApprovePaymentInstance),
       switchMap(({ paymentInstanceId }) =>
         this.paymentInstanceService.approvePaymentInstance(paymentInstanceId).pipe(
-          map((data: any) =>
+          map((paymentInstances: PaymentInstance[]) =>
             paymentInstanceAction.ApprovePaymentInstanceSuccess({
               successMessage: 'views.notifications.journalEntryDeleteSuccess',
-              paymentInstances: data?.paymentInstances,
+              paymentInstances,
             }),
           ),
           catchError((error) => of(paymentInstanceAction.ApprovePaymentInstanceFail({ error }))),
         ),
+      ),
+    ),
+  );
+
+  loadInfoPaymentInstanceAfterMatchingActions$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(
+        EntityActions.MatchingsActions.CreateMatchingSuccess,
+        EntityActions.MatchingsActions.DeleteMatchingSuccess,
+      ),
+      map(({ refObjectId }) =>
+        paymentInstanceAction.PaymentInstancesLoadByRefObjectId({
+          refObjectId,
+          status: InfoUnitStatusString.PAID,
+        }),
       ),
     ),
   );

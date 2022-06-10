@@ -35,21 +35,17 @@ export class FormService {
   }
 
   private getPaymentPositionData(sourceType: JournalEntrySourceType) {
-    const isScheduled = sourceType === JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
     const isManualBooking = sourceType === JournalEntrySourceType.MANUAL_BOOKING;
     const isUPV = sourceType === JournalEntrySourceType.UPV;
     return {
       id: [null],
-      konto: [
-        null,
-        isUPV || isScheduled ? this.utils.getConditionalRequiredValidator('gegenKonto') : Validators.required,
-      ],
+      konto: [null, isUPV ? this.utils.getConditionalRequiredValidator('gegenKonto') : Validators.required],
       gegenKonto: [
         null,
         // eslint-disable-next-line
         isManualBooking
           ? Validators.required
-          : isUPV || isScheduled
+          : isUPV
           ? this.utils.getConditionalRequiredValidator('konto')
           : null,
       ],
@@ -62,10 +58,10 @@ export class FormService {
       bookingNote1: [null],
       bookingNote2: [null],
       preliminaryVatReturnDate: this.fb.group({
-        year: [null, isScheduled ? null : Validators.required],
-        month: [null, isScheduled ? null : Validators.required],
+        year: [null, Validators.required],
+        month: [null, Validators.required],
       }),
-      serviceDateStart: [null, isScheduled ? null : Validators.required],
+      serviceDateStart: [null, Validators.required],
       serviceDateEnd: [null],
       shouldApplyTaxQuota: [false],
       taxDeductionQuota: [null],

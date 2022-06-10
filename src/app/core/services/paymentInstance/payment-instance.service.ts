@@ -1,5 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { PaymentInstance } from '@app/core/models/payment.model';
+import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
 import { environment } from '../../../../environments/environment';
@@ -10,15 +12,18 @@ import { environment } from '../../../../environments/environment';
 export class PaymentInstanceService {
   constructor(private http: HttpClient) {}
 
-  public getPaymentInstancesByInformationUnitId(infoUnitId: number) {
+  public getPaymentInstancesByInformationUnitId(infoUnitId: number): Observable<PaymentInstance[]> {
     const httpParams = new HttpParams().set('informationUnitId', infoUnitId);
     const httpOptions = { params: httpParams };
     return this.http
       .get(environment.api().paymentInstanceAPI, httpOptions)
-      .pipe(map((data: { paymentInstances: any }) => data.paymentInstances));
+      .pipe(map((data: { paymentInstances: PaymentInstance[] }) => data.paymentInstances));
   }
 
-  public getPaymentInstancesByRefObjectId(refObjectId: number, status?: string) {
+  public getPaymentInstancesByRefObjectId(
+    refObjectId: number,
+    status?: string,
+  ): Observable<PaymentInstance[]> {
     let httpParams = new HttpParams();
     httpParams = httpParams.append('refObjectId', refObjectId);
     if (status) {
@@ -27,50 +32,66 @@ export class PaymentInstanceService {
     const httpOptions = { params: httpParams };
     return this.http
       .get(environment.api().paymentInstanceAPI, httpOptions)
-      .pipe(map((data: { paymentInstances: any }) => data.paymentInstances));
+      .pipe(map((data: { paymentInstances: PaymentInstance[] }) => data.paymentInstances));
   }
 
-  public deletePaymentInstancesById(paymentInstanceId: number) {
+  public deletePaymentInstancesById(paymentInstanceId: number): Observable<PaymentInstance> {
     return this.http.delete(`${environment.api().paymentInstanceAPI}/${paymentInstanceId}`);
   }
 
-  public deletePaymentInstanceJournalEntry(paymentInstanceId: number, journalEntryId: number) {
+  public deletePaymentInstanceJournalEntry(
+    paymentInstanceId: number,
+    journalEntryId: number,
+  ): Observable<{ paymentInstance?: PaymentInstance }> {
     return this.http.delete(
       `${environment.api().paymentInstanceAPI}/${paymentInstanceId}/journalEntries/${journalEntryId}`,
     );
   }
 
-  public createScheduledPaymentInstance(paymentInstaces: any[]) {
+  public createScheduledPaymentInstance(paymentInstaces: PaymentInstance): Observable<PaymentInstance[]> {
     return this.http
       .post(`${environment.api().paymentInstanceAPI}/scheduled`, { ...paymentInstaces })
-      .pipe(map((data: any) => data.paymentInstances));
+      .pipe(map((data: { paymentInstances: PaymentInstance[] }) => data.paymentInstances));
   }
 
-  public createRegularPaymentInstance(informationUnitId: number, journalEntries) {
-    return this.http.post(`${environment.api().paymentInstanceAPI}/regular`, {
-      informationUnitId,
-      journalEntries,
-    });
+  public createRegularPaymentInstance(
+    informationUnitId: number,
+    journalEntries,
+  ): Observable<PaymentInstance> {
+    return this.http
+      .post(`${environment.api().paymentInstanceAPI}/regular`, {
+        informationUnitId,
+        journalEntries,
+      })
+      .pipe(map((data: { paymentInstance: PaymentInstance }) => data.paymentInstance));
   }
 
-  public updatePaymentInstance(paymentInstanceId: number, journalEntries) {
-    return this.http.put(`${environment.api().paymentInstanceAPI}/${paymentInstanceId}`, {
-      ...journalEntries,
-    });
+  public updatePaymentInstance(paymentInstanceId: number, journalEntries): Observable<PaymentInstance> {
+    return this.http
+      .put(`${environment.api().paymentInstanceAPI}/${paymentInstanceId}`, {
+        ...journalEntries,
+      })
+      .pipe(map((data: { paymentInstance: PaymentInstance }) => data.paymentInstance));
   }
 
-  public approvePaymentInstance(paymentInstanceIds: number[]) {
+  public approvePaymentInstance(paymentInstanceIds: number[]): Observable<PaymentInstance[]> {
     const params = paymentInstanceIds.map((id) => `ids=${id}`).join('&');
-    return this.http.put(`${environment.api().paymentInstanceAPI}/approve/?${params}`, {});
+    return this.http
+      .put(`${environment.api().paymentInstanceAPI}/approve/?${params}`, {})
+      .pipe(map((data: { paymentInstances: PaymentInstance[] }) => data.paymentInstances));
   }
 
-  public validatePaymentInstance(paymentInstanceIds: number[]) {
+  public validatePaymentInstance(paymentInstanceIds: number[]): Observable<PaymentInstance[]> {
     const params = paymentInstanceIds.map((id) => `ids=${id}`).join('&');
-    return this.http.put(`${environment.api().paymentInstanceAPI}/validate/?${params}`, {});
+    return this.http
+      .put(`${environment.api().paymentInstanceAPI}/validate/?${params}`, {})
+      .pipe(map((data: { paymentInstances: PaymentInstance[] }) => data.paymentInstances));
   }
 
-  public revokePaymentInstanceValidation(paymentInstanceIds: number[]) {
+  public revokePaymentInstanceValidation(paymentInstanceIds: number[]): Observable<PaymentInstance[]> {
     const params = paymentInstanceIds.map((id) => `ids=${id}`).join('&');
-    return this.http.delete(`${environment.api().paymentInstanceAPI}/validate/?${params}`, {});
+    return this.http
+      .delete(`${environment.api().paymentInstanceAPI}/validate/?${params}`, {})
+      .pipe(map((data: { paymentInstances: PaymentInstance[] }) => data.paymentInstances));
   }
 }

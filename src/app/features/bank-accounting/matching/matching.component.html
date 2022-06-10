@@ -18,20 +18,12 @@
   <div class="col-sm-12 col-md-6 col-lg-6 column">
     <h5 translate>basicEntities.confirmingPapers</h5>
     <div class="column-body has-table info-units-list">
-      <do-infounit-grid
-        class="table-component"
-        *ngIf="!(isInfoUnitsLoading$ | async)"
-        [informationUnits]="notMatchedInfoUnits"
-        [refIdFromTransaction]="refIdFromTransactions"
-        [amountName]="'currentlyUnmatchedAmount'"
-        [isSelection]="true"
-        [isSelectionChecking]="true"
-        [clearSelection]="clearSelection"
-        [filter]="filterValue"
-        [noTableFilter]="true"
-        (selectInfoUnits)="onSelectInfoUnits($event)">
-      </do-infounit-grid>
-      <mat-spinner [diameter]="40" class="centered-spinner spinner-mt" *ngIf="isInfoUnitsLoading$ | async"></mat-spinner>
+      <do-payment-instances-grid
+        *ngIf="(paymentInstances$ | async).length"
+        [paymentInstances]="paymentInstances$ | async"
+        (selectPaymentInstances)="onSelectPaymentInstances($event)">
+      </do-payment-instances-grid>
+      <mat-spinner [diameter]="40" class="centered-spinner spinner-mt" *ngIf="isPaymentInstancesLoading$ | async"></mat-spinner>
     </div>
   </div>
   <div class="col-sm-12 col-md-6 col-lg-6 column">
@@ -50,13 +42,13 @@
     </div>
   </div>
 </div>
-<div class="bottom-button text-center">
+<div class="bottom-button text-right">
   <teal-button
     type="button"
     size="medium"
     buttonClass="primary"
     [text]="'views.matching.createMatching' | translate "
-    [disabled]="!(infoUnitIds.length && transactionIds.length)"
+    [disabled]="!(paymentInstancesId.length && transactionIds.length)"
     (buttonClickHandler)="onMatching()">
   </teal-button>
 </div>

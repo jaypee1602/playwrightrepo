@@ -50,11 +50,6 @@ export class TaskManagerComponent {
                 acc.toBeApproved += 1;
               } else if (status === InfoUnitStatusString.PAYMENT_APPROVED) {
                 acc.approved += 1;
-              } else if (
-                status === InfoUnitStatusString.TO_BE_MATCHED ||
-                status === InfoUnitStatusString.PARTIALLY_MATCHED
-              ) {
-                acc.toBeMatched += 1;
               }
               return acc;
             },

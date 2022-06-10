@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { FormArray, FormBuilder, FormControl, FormGroup } from '@angular/forms';
-import { BankAccount, BankConnection } from '@app/core/models';
+import { BankAccount } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
 @UntilDestroy()
@@ -50,7 +50,7 @@ export class PartnerFieldsComponent {
     }
   }
 
-  filterConnections(connections: BankAccount[]): BankConnection[] {
+  filterConnections(connections: BankAccount[]): BankAccount[] {
     return connections.filter((item) => item.iban);
   }
 

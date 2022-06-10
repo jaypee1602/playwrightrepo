@@ -45,25 +45,23 @@ export enum InfoUnitStatus {
 }
 
 export enum InfoUnitStatusString {
+  MIN_STATUS = 'MIN_STATUS',
   CREATED = 'CREATED',
   UPLOADED = 'UPLOADED',
-  UPLOADED_OCR = 'UPLOADED_OCR',
   PRE_ASCERTAINED = 'PRE_ASCERTAINED',
   PRE_ASCERTAINED_OCR = 'PRE_ASCERTAINED_OCR',
   PRE_ASCERTAINED_HAS_PARTNER = 'PRE_ASCERTAINED_HAS_PARTNER',
   PRE_ASCERTAINED_HAS_PARTNER_OCR = 'PRE_ASCERTAINED_HAS_PARTNER_OCR',
-  ASCERTAINED_PAYMENT_INSTANCES = 'ASCERTAINED_PAYMENT_INSTANCES',
   ASCERTAINED = 'ASCERTAINED',
-  ASCERTAINED_OCR = 'ASCERTAINED_OCR',
+  ASCERTAINED_PAYMENT_INSTANCES = 'ASCERTAINED_PAYMENT_INSTANCES',
   ASCERTAINMENT_VALIDATED = 'ASCERTAINMENT_VALIDATED',
   SERVICE_VALIDATED = 'SERVICE_VALIDATED',
   PAYMENT_APPROVED = 'PAYMENT_APPROVED',
   PAID = 'PAID',
-  TO_BE_MATCHED = 'TO_BE_MATCHED',
-  PARTIALLY_MATCHED = 'PARTIALLY_MATCHED',
   MATCHED = 'MATCHED',
   REVIEWED = 'REVIEWED',
   EXPORTED = 'EXPORTED',
+  MAX_STATUS = 'MAX_STATUS',
 }
 
 export enum InfoUnitStatusNumber {
@@ -81,8 +79,6 @@ export enum InfoUnitStatusNumber {
   SERVICE_VALIDATED,
   PAYMENT_APPROVED,
   PAID,
-  TO_BE_MATCHED, // TODO: remove this status after payment instance implementation
-  PARTIALLY_MATCHED, // TODO: remove this status after payment instance implementation
   MATCHED,
   REVIEWED,
   EXPORTED,
@@ -100,7 +96,6 @@ export function generateMockInfoUnits(): InformationUnit[] {
   return [
     {
       id: 236,
-      workspaceId: 233,
       created: '2019-10-28T11:36:04+01',
       updated: null,
       fileData: null,
@@ -117,7 +112,6 @@ export function generateMockInfoUnits(): InformationUnit[] {
         dateOfPayment: null,
         documentDate: null,
         preliminaryVatReturnDate: null,
-        bookingIds: [],
         totalAmount: null,
       },
       status: InfoUnitStatusString.ASCERTAINMENT_VALIDATED,
@@ -150,7 +144,6 @@ export function generateMockInfoUnits(): InformationUnit[] {
     },
     {
       id: 1,
-      workspaceId: 233,
       created: '2019-10-28T11:36:04+01',
       updated: null,
       fileData: null,
@@ -167,7 +160,6 @@ export function generateMockInfoUnits(): InformationUnit[] {
         dateOfPayment: null,
         documentDate: null,
         preliminaryVatReturnDate: null,
-        bookingIds: [],
         totalAmount: null,
       },
       status: InfoUnitStatusString.ASCERTAINMENT_VALIDATED,
@@ -204,7 +196,6 @@ export function generateMockInfoUnits(): InformationUnit[] {
 export function generateMockInfoUnit(): InformationUnit {
   return {
     id: 236,
-    workspaceId: 233,
     created: '2019-10-28T11:36:04+01',
     updated: null,
     fileData: null,
@@ -221,7 +212,6 @@ export function generateMockInfoUnit(): InformationUnit {
       dateOfPayment: null,
       documentDate: null,
       preliminaryVatReturnDate: null,
-      bookingIds: [],
       totalAmount: null,
     },
     status: InfoUnitStatusString.ASCERTAINMENT_VALIDATED,

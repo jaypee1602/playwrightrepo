@@ -21,7 +21,6 @@ import {
   CostCenter,
   User,
   JournalEntryAccounting,
-  ScheduledPayment,
   PaymentAccountObj,
   StatusChanges,
   JournalEntrySourceType,
@@ -31,6 +30,7 @@ import {
   Category,
   InfoUnitStatusNumber,
   InfoUnitStatusString,
+  PaymentInstance,
 } from '@app/core/models';
 import hash from 'hash-it';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
@@ -69,7 +69,7 @@ export class InfoUnitFormComponent implements OnInit {
 
   private form200Subscription: Subscription;
 
-  private scheduledPaymentsForUpdate: ScheduledPayment[] = null;
+  private scheduledPaymentsForUpdate: PaymentInstance[] = null;
 
   selectedPartner: Partner = null;
 
@@ -392,7 +392,7 @@ export class InfoUnitFormComponent implements OnInit {
 
   private getFormValues() {
     const { status, id } = this._infoUnit;
-    const scheduledPayments = this.scheduledPaymentsForUpdate || this._infoUnit.scheduledPayments;
+    const scheduledPayments = this.scheduledPaymentsForUpdate;
 
     if (
       InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER &&
@@ -434,10 +434,7 @@ export class InfoUnitFormComponent implements OnInit {
 
     if (
       InfoUnitStatusNumber[this._infoUnit.status] >= InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER &&
-      (this.formGroup200.valid ||
-        this.isJournalEntries ||
-        this._infoUnit.scheduledPayments?.length ||
-        this.scheduledPaymentsForUpdate?.length)
+      (this.formGroup200.valid || this.isJournalEntries || this.scheduledPaymentsForUpdate?.length)
     ) {
       status = InfoUnitStatusString.ASCERTAINED;
     } else if ((id ?? company) || partner.isFormChanged || this._infoUnit.partnerId) {
@@ -646,17 +643,14 @@ export class InfoUnitFormComponent implements OnInit {
     if (InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED) {
       return (
         this.partnerFieldsContainer.isValid &&
-        (this.formGroup200.disabled ||
-          this.formGroup200.valid ||
-          this._infoUnit.scheduledPayments?.length ||
-          this.scheduledPaymentsForUpdate) &&
+        (this.formGroup200.disabled || this.formGroup200.valid || this.scheduledPaymentsForUpdate) &&
         this.detailsRegistrationDates.isValid
       );
     }
     return true;
   }
 
-  handlePaymentScheduleUpdate(scheduledPayments: ScheduledPayment[]): void {
+  handlePaymentScheduleUpdate(scheduledPayments: any[]): void {
     this.scheduledPaymentsForUpdate = scheduledPayments;
     this.proceed();
   }
@@ -672,11 +666,8 @@ export class InfoUnitFormComponent implements OnInit {
   }
 
   saveInfoUnit(status: InfoUnitStatusString, settings: InfoUnitSaveSettings = {}) {
-    const { id, orphanedEntries } = settings;
-    const formValues = this.getFormValues();
-    const journalEntries = orphanedEntries ? null : this.getJournalEntries();
+    const { orphanedEntries } = settings;
     const partner = this.getPartner();
-
     this.isJournalEntries = !orphanedEntries && this.isJournalEntriesExist();
 
     // if it's a new partner creation then reset form
@@ -684,15 +675,6 @@ export class InfoUnitFormComponent implements OnInit {
       this.partnerFieldsContainer.reset();
     }
     this.scheduledPaymentsForUpdate = null;
-
-    // return this.infoUnitService.saveInfoUnit(
-    //   id ? { ...formValues, id } : formValues,
-    //   journalEntries,
-    //   partner,
-    //   this.isPartnerNameExist,
-    //   status,
-    //   settings,
-    // );
   }
 
   private isPartnerExist() {
@@ -703,11 +685,7 @@ export class InfoUnitFormComponent implements OnInit {
   private isJournalEntriesExist(): boolean {
     const { value = [] } = this.getJournalEntries();
 
-    return (
-      value.some((entry) => !!entry.id) ||
-      !!this._infoUnit.scheduledPayments?.length ||
-      !!this.scheduledPaymentsForUpdate?.length
-    );
+    return value.some((entry) => !!entry.id) || !!this.scheduledPaymentsForUpdate?.length;
   }
 
   checkPartnerSelectStatus(): void {

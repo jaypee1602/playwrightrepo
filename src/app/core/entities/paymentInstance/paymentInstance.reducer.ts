@@ -1,14 +1,9 @@
 import { Action, createReducer, on } from '@ngrx/store';
 import { EntityState, createEntityAdapter, EntityAdapter } from '@ngrx/entity';
+import { PaymentInstance } from '@app/core/models/payment.model';
 import { PaymentInstanceActions } from './paymentInstance.actions';
 
-export interface PaymentInstance {
-  id: number;
-  journalEntries: any[];
-  informationUnitId: number;
-}
-
-export interface PaymentInstanceState extends EntityState<any> {
+export interface PaymentInstanceState extends EntityState<PaymentInstance> {
   isLoading: boolean;
 }
 export const adapter: EntityAdapter<PaymentInstance> = createEntityAdapter<PaymentInstance>();
@@ -82,6 +77,9 @@ const reducer = createReducer(
     (state, { paymentInstances: paymentInstance }) =>
       adapter.upsertMany(paymentInstance, { ...state, isLoading: false }),
   ),
+  on(PaymentInstanceActions.PaymentInstancesClearState, () => ({
+    ...initialState,
+  })),
 );
 
 export function PaymentInstanceReducer(state: PaymentInstanceState, action: Action): PaymentInstanceState {

@@ -2,7 +2,6 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { UtilsService } from '@app/core/services';
 import {
-  ScheduledPayment,
   Account,
   JournalEntry,
   Partner,
@@ -15,12 +14,13 @@ import { animate, state, style, transition, trigger } from '@angular/animations'
 import isEqual from 'lodash/isEqual';
 import { SelectionModel } from '@angular/cdk/collections';
 
-interface ScheduledPaymentAugmented extends ScheduledPayment {
-  $isChanged?: boolean;
-  $amount?: number;
-  $newDate?: string;
-  $newValue?: JournalEntry[];
-}
+// interface ScheduledPaymentAugmented extends {
+//   $isChanged?: boolean;
+//   $amount?: number;
+//   $newDate?: string;
+//   $newValue?: JournalEntry[];
+//   executionDateTime: string;
+// }
 
 @Component({
   selector: 'do-schedule-grid',
@@ -39,7 +39,7 @@ export class ScheduleGridComponent {
 
   readonly journalEntryStatus = JournalEntryStatus;
 
-  dataSource: MatTableDataSource<ScheduledPaymentAugmented>;
+  dataSource: MatTableDataSource<any>;
 
   displayedColumns: string[];
 
@@ -47,22 +47,13 @@ export class ScheduleGridComponent {
 
   showDots = false;
 
-  nextSchedule: ScheduledPaymentAugmented;
+  nextSchedule: any;
 
-  expandedElement: ScheduledPaymentAugmented | null;
+  expandedElement: any | null;
 
-  selection = new SelectionModel<ScheduledPaymentAugmented>(true, []);
+  selection = new SelectionModel<any>(true, []);
 
-  private _accounts: Account[];
-
-  @Input()
-  public get accounts(): Account[] {
-    return this._accounts;
-  }
-
-  public set accounts(value: Account[]) {
-    this._accounts = value;
-  }
+  @Input() accounts: Account[];
 
   @Input() partner: Partner | Partial<Partner>;
 
@@ -92,7 +83,7 @@ export class ScheduleGridComponent {
 
   @Input() defaultCost2Id: number = null;
 
-  @Input() set scheduleItemsArray(scheduleItemsArray: ScheduledPaymentAugmented[]) {
+  @Input() set scheduleItemsArray(scheduleItemsArray: any[]) {
     if (scheduleItemsArray) {
       if (this.viewMode === 'next-schedule') {
         const now = Date.now();
@@ -111,7 +102,7 @@ export class ScheduleGridComponent {
           };
         } else {
           // Clear nextSchedule when switching between infoUnits
-          this.nextSchedule = {} as ScheduledPaymentAugmented;
+          this.nextSchedule = {} as any;
         }
         return;
       }
@@ -136,21 +127,21 @@ export class ScheduleGridComponent {
     }
   }
 
-  @Output() updateScheduleItem: EventEmitter<ScheduledPaymentAugmented> = new EventEmitter();
+  @Output() updateScheduleItem: EventEmitter<any> = new EventEmitter();
 
-  @Output() deleteScheduledPayments: EventEmitter<ScheduledPaymentAugmented[]> = new EventEmitter();
+  @Output() deleteScheduledPayments: EventEmitter<any[]> = new EventEmitter();
 
   @Output() isScheduledPaymentChanged: EventEmitter<boolean> = new EventEmitter<boolean>();
 
   constructor(private utilsService: UtilsService) {}
 
-  handleEntryDateChange(schedule: ScheduledPaymentAugmented, event: { value: Date }): void {
+  handleEntryDateChange(schedule: any, event: { value: Date }): void {
     // eslint-disable-next-line no-param-reassign
     schedule.$newDate = this.utilsService.stringifyDate(event.value);
     this.detectChanges(schedule);
   }
 
-  save(schedule: ScheduledPaymentAugmented): void {
+  save(schedule: any): void {
     const newSchedule = {
       executionDateTime: schedule.$newDate ? schedule.$newDate : schedule.executionDateTime,
       journalEntries: schedule.$newValue ? schedule.$newValue : schedule.journalEntries,
@@ -160,8 +151,8 @@ export class ScheduleGridComponent {
     schedule.$isChanged = false;
   }
 
-  initTable(scheduledPayments: ScheduledPaymentAugmented[]): void {
-    this.dataSource = new MatTableDataSource<ScheduledPaymentAugmented>(scheduledPayments);
+  initTable(scheduledPayments: any[]): void {
+    this.dataSource = new MatTableDataSource<any>(scheduledPayments);
   }
 
   cleanUpJournalEntry(entry: JournalEntry): Partial<JournalEntry> | null {
@@ -199,7 +190,7 @@ export class ScheduleGridComponent {
     };
   }
 
-  private detectChanges(schedule: ScheduledPaymentAugmented) {
+  private detectChanges(schedule: any) {
     const currJournalEntries = (schedule.journalEntries || []).map(this.cleanUpJournalEntry);
     const newJournalEntries = (schedule.$newValue || []).map(this.cleanUpJournalEntry);
     // eslint-disable-next-line no-param-reassign
@@ -214,7 +205,7 @@ export class ScheduleGridComponent {
     this.isScheduledPaymentChanged.emit(schedule.$isChanged);
   }
 
-  private populateScheduleAmount(schedule: ScheduledPaymentAugmented) {
+  private populateScheduleAmount(schedule: any) {
     return {
       ...schedule,
       $amount: schedule.journalEntries.reduce((acc, entry) => {
@@ -224,7 +215,7 @@ export class ScheduleGridComponent {
     };
   }
 
-  journalEntryChangeHandler(newEntries: JournalEntry[], schedule: ScheduledPaymentAugmented): void {
+  journalEntryChangeHandler(newEntries: JournalEntry[], schedule: any): void {
     if (newEntries) {
       // eslint-disable-next-line no-param-reassign
       schedule.$newValue = newEntries;
@@ -246,7 +237,7 @@ export class ScheduleGridComponent {
     this.selection.select(...this.dataSource.data);
   }
 
-  deleteEntries(entries: ScheduledPaymentAugmented[]): void {
+  deleteEntries(entries: any[]): void {
     this.deleteScheduledPayments.emit(entries);
     this.selection.clear();
   }

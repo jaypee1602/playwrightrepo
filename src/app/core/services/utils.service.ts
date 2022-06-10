@@ -4,7 +4,6 @@ import { from, Observable } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { DateTime } from 'luxon';
 import {
-  CallbackData,
   Categories,
   Category,
   RefObject,
@@ -395,7 +394,7 @@ export class UtilsService {
     }
   }
 
-  handleTeapotError(callbackData: CallbackData): void {
+  handleTeapotError(callbackData: any): void {
     const { webFormUri, callbackUuid } = callbackData;
     const url = `${webFormUri}?redirectUrl=${window.location.href}?callbackUuid=${callbackUuid}`;
     window.open(url, '_self');

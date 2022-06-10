@@ -1,5 +1,8 @@
 import { createAction, props } from '@ngrx/store';
 import { HttpErrorResponse } from '@angular/common/http';
+import { PaymentInstance } from '@app/core/models/payment.model';
+
+export const PaymentInstancesClearState = createAction('[PaymentInstance API] Clear PaymentInstances State');
 
 export const PaymentInstancesLoadByInfoUnitId = createAction(
   '[PaymentInstance API] Load PaymentInstances By InfoUnit Id',
@@ -13,7 +16,7 @@ export const PaymentInstancesLoadByRefObjectId = createAction(
 
 export const PaymentInstancesLoadSuccess = createAction(
   '[PaymentInstance API] Loaded PaymentInstances Successfully',
-  props<{ paymentInstances: any[] }>(),
+  props<{ paymentInstances: PaymentInstance[] }>(),
 );
 
 export const PaymentInstancesLoadFail = createAction(
@@ -23,12 +26,12 @@ export const PaymentInstancesLoadFail = createAction(
 
 export const CreateScheduledPaymentInstance = createAction(
   '[PaymentInstance API] Create Scheduled PaymentInstance',
-  props<{ paymentInstance: any }>(),
+  props<{ paymentInstance: PaymentInstance }>(),
 );
 
 export const CreateScheduledPaymentInstanceSuccess = createAction(
   '[PaymentInstance API] Create Scheduled PaymentInstance Success',
-  props<{ paymentInstances: any[] }>(),
+  props<{ paymentInstances: PaymentInstance[] }>(),
 );
 
 export const CreateScheduledPaymentInstanceFail = createAction(
@@ -43,7 +46,7 @@ export const CreateRegularPaymentInstance = createAction(
 
 export const CreateRegularPaymentInstanceSuccess = createAction(
   '[PaymentInstance API] Create Regular PaymentInstance Success',
-  props<{ paymentInstance: any; infoUnitId: number }>(),
+  props<{ paymentInstance: PaymentInstance; infoUnitId: number }>(),
 );
 
 export const CreateRegularPaymentInstanceFail = createAction(
@@ -58,7 +61,7 @@ export const UpdatePaymentInstance = createAction(
 
 export const UpdatePaymentInstanceSuccess = createAction(
   '[PaymentInstance API] Update PaymentInstance Success',
-  props<{ paymentInstance: any }>(),
+  props<{ paymentInstance: PaymentInstance }>(),
 );
 
 export const UpdatePaymentInstanceFail = createAction(
@@ -88,7 +91,12 @@ export const DeletePaymentInstanceJournalEntry = createAction(
 
 export const DeletePaymentInstanceJournalEntrySuccess = createAction(
   '[PaymentInstance API] Delete PaymentInstance JournalEntry Success',
-  props<{ successMessage?: string; paymentInstanceId?: number; paymentInstance: any; infoUnitId: number }>(),
+  props<{
+    successMessage?: string;
+    paymentInstanceId?: number;
+    paymentInstance: PaymentInstance | null;
+    infoUnitId: number;
+  }>(),
 );
 
 export const DeletePaymentInstanceJournalEntryFail = createAction(
@@ -170,4 +178,5 @@ export const PaymentInstanceActions = {
   ApprovePaymentInstance,
   ApprovePaymentInstanceSuccess,
   ApprovePaymentInstanceFail,
+  PaymentInstancesClearState,
 };

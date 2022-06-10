@@ -1,5 +1,5 @@
 import { FormService, UtilsService } from '@app/core/services';
-import { Component, EventEmitter, Input, Output, OnDestroy, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnDestroy } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
@@ -22,7 +22,7 @@ import { JournalEntryAccounting, InformationUnit } from '@app/core/models';
 })
 export class DetailsRegistrationDatesComponent
   extends FormChangeDetectorBase<InformationUnit>
-  implements OnInit, OnDestroy
+  implements OnDestroy
 {
   minDate: Date;
 
@@ -79,10 +79,6 @@ export class DetailsRegistrationDatesComponent
 
   public ngOnDestroy(): void {
     this.destroy();
-  }
-
-  public ngOnInit(): void {
-    this.onDetailsRegistationFormChange();
   }
 
   public changeDocumentDate(value: Date): void {
@@ -209,10 +205,6 @@ export class DetailsRegistrationDatesComponent
       this.initialValue?.accounting?.preliminaryVatReturnDate,
       this.formAccounting.controls.preliminaryVatReturnDate,
     );
-  }
-
-  public onDetailsRegistationFormChange() {
-    this.formGroup.statusChanges.subscribe((val) => console.log(val));
   }
 
   private clearDates() {

@@ -10,7 +10,6 @@ import { MatDialog } from '@angular/material/dialog';
 import { JournalEntryService, PartnerService, RefObjectService, ApiService } from '@app/core/services';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { of } from 'rxjs';
 import { PaymentInstanceFacadeService } from './paymentInstance/payment-instance-facade.service';
 
 @Injectable({
@@ -38,12 +37,9 @@ export class InfoUnitSummaryService {
   }
 
   getDataAndShowDialog(infoUnit: InformationUnit): void {
-    console.log(infoUnit, 'infoUnit');
     const { id, refObjectId, costCenter1Id, costCenter2Id, partnerId, accounting } = infoUnit;
 
     this.loadCostCenters(refObjectId, costCenter1Id, costCenter2Id);
-
-    /// this.loadJournalEntries(id, refObjectId, accounting);
 
     this.dialog.open(SummaryDialogComponent, {
       width: '80%',
@@ -59,9 +55,6 @@ export class InfoUnitSummaryService {
         partner: partnerId ? this.partnerService.getPartnerByID(partnerId) : null,
         regularJournalEntries$: this.paymentInstanceFacadeService.getRegularJournalEntriesByInfoUnitId(id),
         sheduledJournalEntries$: this.paymentInstanceFacadeService.getSheduledJournalEntriesByInfoUnitId(id),
-        // refObjectId && accounting.bookingIds.length
-        //   ? this.journalEntryService.getJournalEntriesByInfoUnitId(id)
-        //   : null,
         isRefObjectTypePerson: this.refObjectService.isRefObjectTypePerson(infoUnit.refObjectId),
       },
     });
@@ -77,9 +70,9 @@ export class InfoUnitSummaryService {
     }
   }
 
-  loadJournalEntries(id: number, refObjectId: number, accounting: Accounting) {
-    if (refObjectId && accounting.bookingIds.length) {
-      this.journalEntryService.loadJournalEntriesByInfoUnitId(id);
-    }
-  }
+  // loadJournalEntries(id: number, refObjectId: number, accounting: Accounting) {
+  //   if (refObjectId && accounting.bookingIds.length) {
+  //     this.journalEntryService.loadJournalEntriesByInfoUnitId(id);
+  //   }
+  // }
 }

@@ -322,7 +322,7 @@ export const de = {
       pleaseAssignRefObject: 'Bankkonten einer Einheit zuordnen',
     },
     matching: {
-      createMatching: 'Create Matching',
+      createMatching: 'Matching erstellen',
       intoUnitTransactions: 'Übereinstimmende Transaktionen',
       diffDialogTitle: 'Manage differences between amounts',
       diffDialogPlaceholder: 'Action',

@@ -14,7 +14,6 @@
             [costCenters2]="costCenters2"
             [paymentAccountObj]="paymentAccountObj"
             (selectRefObject)="onChangeRefObject($event)"
-            (changes)="onChangeForm($event)"
             (categoryChange)="onChangeCategory($event)">
           </do-pre-ascertained-form>
         </div>
@@ -73,7 +72,6 @@
             <do-partner-fields-container
               #partnerFieldsContainer
               [partner]="selectedPartner"
-              (change)="onChangePartnerFields()"
               (isNameExistChange)="isPartnerNameExistChange($event)">
             </do-partner-fields-container>
           </div>
@@ -133,18 +131,7 @@
                 [disabled]="!detailsRegistrationDates?.isChanged || formGroup200?.touched">
               </teal-button>
 
-              <!-- <teal-button
-                class="new-payment-btn"
-                type="button"
-                size="medium"
-                buttonClass="primary"
-                [disabled]="!detailsRegistrationDates?.isValid"
-                [text]="'views.scheduledPayments.addSchedule' | translate"
-                (buttonClickHandler)="isInScheduledPaymentMode = true">
-              </teal-button> -->
-
               <do-payment-scheduler-form
-                (scheduledModeToggled)="isInScheduledPaymentMode = $event"
                 (paymentScheduled)="handlePaymentScheduleUpdate($event)"
                 (isScheduledPaymentChanged)="isChanged.emit($event)"
                 (deleteScheduledPayments)="onDeleteScheduledPaymentInstance($event)"
@@ -156,14 +143,14 @@
                 [selectedRefObjectId]="selectedRefObjectId"
                 [isApplicableForReverseCharge]="isApplicableForReverseCharge"
                 [partner]="selectedPartner"
-                [isInScheduledPaymentMode]="isInScheduledPaymentMode"
                 [disabled]="!detailsRegistrationDates?.isValid"
                 [accounts]="accounts"
                 [accountingData]="accountingData"
                 [preliminaryVatReturnDate]="accountingData?.preliminaryVatReturnDate"
                 [documentDate]="accountingData?.documentDate"
                 [selectedCategoryName]="selectedCategoryName"
-                [scheduledArray]="scheduledJournalEntries">
+                [scheduledArray]="scheduledJournalEntries"
+                (savePaymentInstances)="onSavePaymentInstances(InfoUnitStatusString.ASCERTAINED)">
               </do-payment-scheduler-form>
 
               <hr class="hr">
@@ -221,8 +208,6 @@
           [text]="'actions.store2' | translate"
           (buttonClickHandler)="hideInfoUnit()">
         </teal-button>
-        <!-- detailsRegistrationDates && !detailsRegistrationDates?.isValid
-            || !formGroup200.valid || (isUpdating$ | async) -->
         <teal-button
           *ngIf="!isImportantDocument"
           type="button"

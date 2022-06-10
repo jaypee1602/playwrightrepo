@@ -35,6 +35,19 @@ export interface paths {
     put: operations["updateCostCenter"];
     delete: operations["deleteCostCenter"];
   };
+  "/api/v1/paymentInstances/{paymentInstanceId}": {
+    get: operations["getById"];
+    put: operations["update"];
+    delete: operations["delete"];
+  };
+  "/api/v1/paymentInstances/validate": {
+    put: operations["validate"];
+    delete: operations["cancelValidation"];
+  };
+  "/api/v1/paymentInstances/approve": {
+    put: operations["approve"];
+    delete: operations["cancelApproval"];
+  };
   "/api/v1/partners/{partnerId}": {
     get: operations["getPartnerV1"];
     put: operations["updatePartnerV1"];
@@ -94,9 +107,18 @@ export interface paths {
     get: operations["getCostCenters"];
     post: operations["createCostCenter"];
   };
+  "/api/v1/public/finApi/callbacks": {
+    post: operations["handleCallback"];
+  };
   "/api/v1/payments": {
     get: operations["getPayments"];
     post: operations["createPayment"];
+  };
+  "/api/v1/paymentInstances/scheduled": {
+    post: operations["createScheduled"];
+  };
+  "/api/v1/paymentInstances/regular": {
+    post: operations["createRegular"];
   };
   "/api/v1/partners": {
     get: operations["getPartnersV1"];
@@ -132,6 +154,9 @@ export interface paths {
   };
   "/api/v1/banks/import": {
     post: operations["importNewBankConnection"];
+  };
+  "/api/v1/banks/connection/update/{bankConnectionId}": {
+    post: operations["updateBankConnection"];
   };
   "/api/v1/users/me": {
     get: operations["getCurrentUserV1"];
@@ -169,6 +194,9 @@ export interface paths {
   "/api/v1/referenceObjects/nodeTypes": {
     get: operations["getNodeTypesV1"];
   };
+  "/api/v1/paymentInstances": {
+    get: operations["getByParameters"];
+  };
   "/api/v1/journalEntries/paginated": {
     get: operations["getPaginatedJournalEntries"];
   };
@@ -178,9 +206,6 @@ export interface paths {
   };
   "/api/v1/informationUnits/search": {
     get: operations["searchInformationUnitsV1"];
-  };
-  "/api/v1/informationUnits/paymentInstances": {
-    get: operations["getPaymentInstances"];
   };
   "/api/v1/informationUnits/count": {
     get: operations["countInformationUnitsByStatusV1"];
@@ -198,15 +223,6 @@ export interface paths {
   "/api/v1/files/{id}/download": {
     get: operations["getFileStreamV1"];
   };
-  "/api/v1/banks/search": {
-    get: operations["searchForBank"];
-  };
-  "/api/v1/banks/connection/update/{bankConnectionId}": {
-    get: operations["updateBankConnection"];
-  };
-  "/api/v1/banks/callback/{uuid}": {
-    get: operations["continueFromCallback"];
-  };
   "/api/v1/bankAccounts": {
     get: operations["getAllBankAccountsV1"];
   };
@@ -221,6 +237,9 @@ export interface paths {
   };
   "/api/v1/accounts/{accountId}": {
     get: operations["getBookingAccountV1"];
+  };
+  "/api/v1/paymentInstances/{paymentInstanceId}/journalEntries/{journalEntryId}": {
+    delete: operations["deleteJournalEntry"];
   };
 }
 
@@ -329,8 +348,6 @@ export interface components {
       updated?: string;
       /** Format: date-time */
       accountingBeginsAtDate?: string;
-      /** Format: int64 */
-      workspaceId?: number;
       datevMandatorNumber?: string;
       description?: string;
       parentIds?: number[];
@@ -372,49 +389,16 @@ export interface components {
       name: string;
       datevReference?: string;
     };
-    PartnerDTO: {
+    /** @description data of a cash book transaction */
+    CashBookTransactionDTO: {
       /** Format: int64 */
-      id?: number;
-      /** @enum {string} */
-      type: "CREDITOR" | "DEBTOR";
-      company: string;
-      name?: string;
-      phone1?: string;
-      email?: string;
-      phone2?: string;
-      street?: string;
-      zip?: string;
-      city?: string;
-      country?: string;
-      taxNo?: string;
-      vatId?: string;
-      vatId2?: string;
-      notes?: string;
+      userId?: number;
       /** Format: int64 */
-      bookingAccountId?: number;
-      bankConnections?: components["schemas"]["SimpleBankConnectionDTO"][];
-    };
-    SimpleBankConnectionDTO: {
-      /** Format: int64 */
-      id?: number;
-      iban?: string;
-      preferred?: boolean;
-      aliasName?: string;
-    };
-    /** @description The data needed to update a (partial) matching */
-    MatchingUpdateDTO: {
-      informationUnitIds?: number[];
-      transactionIds?: number[];
-    };
-    /** @description Data of a matching */
-    Matching: {
-      informationUnitIds?: number[];
-      transactionIds?: number[];
-      /**
-       * @description The action to take if a difference between the amount occurs
-       * @enum {string}
-       */
-      differenceAction?: "PARTIAL_PAYMENT" | "SKONTO" | "DEFECTIVE_PERFORMANCE";
+      cashBookId?: number;
+      amount?: number;
+      /** Format: date-time */
+      valueDate?: string;
+      bookingText?: string;
       /** Format: int64 */
       id?: number;
       uuid?: string;
@@ -422,12 +406,76 @@ export interface components {
       created?: string;
       /** Format: date-time */
       updated?: string;
-      correctedDifference?: number;
-      journalEntryIds?: number[];
     };
-    /** @description A response containing one matching */
-    MatchingResponse: {
-      matching?: components["schemas"]["Matching"];
+    /** @description Data of a journal entry record holding debit and credit positions */
+    JournalEntryDTO: {
+      /** Format: int64 */
+      refObjectId?: number;
+      /** Format: int64 */
+      paymentInstanceId?: number;
+      /** Format: int64 */
+      createdBy?: number;
+      /** Format: date */
+      bookingDate?: string;
+      currency: string;
+      debitPositions: components["schemas"]["JournalEntryPositionDTO"][];
+      creditPositions: components["schemas"]["JournalEntryPositionDTO"][];
+      /** Format: date */
+      documentDate: string;
+      /** Format: int64 */
+      costCenter1Id?: number;
+      /** Format: int64 */
+      costCenter2Id?: number;
+      /** Format: date */
+      serviceDateStart: string;
+      /** Format: date */
+      serviceDateEnd?: string;
+      /**
+       * @description The source type of the journal entry
+       * @enum {string}
+       */
+      sourceType:
+        | "UPV"
+        | "MANUAL_BOOKING"
+        | "MATCHING"
+        | "IMPORT"
+        | "TX_ASSIGN";
+      status?: string;
+      preliminaryVatReturnDate: {
+        /** Format: int32 */
+        year?: number;
+        /** @enum {string} */
+        month?:
+          | "JANUARY"
+          | "FEBRUARY"
+          | "MARCH"
+          | "APRIL"
+          | "MAY"
+          | "JUNE"
+          | "JULY"
+          | "AUGUST"
+          | "SEPTEMBER"
+          | "OCTOBER"
+          | "NOVEMBER"
+          | "DECEMBER";
+        /** Format: int32 */
+        monthValue?: number;
+        leapYear?: boolean;
+      };
+      cashBookTransactions?: components["schemas"]["CashBookTransactionDTO"][];
+      bookingNote1?: string;
+      bookingNote2?: string;
+      belegfeld1?: string;
+      belegfeld2?: string;
+      /** Format: double */
+      taxDeductionQuota?: number;
+      /** Format: int64 */
+      id?: number;
+      uuid?: string;
+      /** Format: date-time */
+      created?: string;
+      /** Format: date-time */
+      updated?: string;
     };
     /** @description A position (credit or debit) of a journal entry */
     JournalEntryPositionDTO: {
@@ -445,6 +493,8 @@ export interface components {
     };
     /** @description The data used to update a journal entry */
     JournalEntryUpdateDTO: {
+      /** Format: int64 */
+      id?: number;
       currency?: string;
       /** Format: int64 */
       costCenter1Id?: number;
@@ -479,22 +529,27 @@ export interface components {
       };
       bookingNote1?: string;
       bookingNote2?: string;
-      status?: string;
       debitPositions?: components["schemas"]["JournalEntryPositionDTO"][];
       creditPositions?: components["schemas"]["JournalEntryPositionDTO"][];
+      /** @enum {string} */
+      status?: "CREATED" | "REVIEWED" | "EXPORTED" | "IMPORTED";
       /** Format: double */
       taxDeductionQuota?: number;
     };
-    /** @description data of a cash book transaction */
-    CashBookTransactionDTO: {
-      /** Format: int64 */
-      userId?: number;
-      /** Format: int64 */
-      cashBookId?: number;
-      amount?: number;
-      /** Format: date-time */
-      valueDate?: string;
-      bookingText?: string;
+    /** @description A data to update journal entries of the payment instance. */
+    PaymentInstanceUpdateDTO: {
+      journalEntriesToUpdate?: components["schemas"]["JournalEntryUpdateDTO"][];
+      journalEntriesToCreate?: components["schemas"]["JournalEntryDTO"][];
+    };
+    /** @description Data of a matching */
+    Matching: {
+      paymentInstanceIds?: number[];
+      transactionIds?: number[];
+      /**
+       * @description The action to take if a difference between the amount occurs
+       * @enum {string}
+       */
+      differenceAction?: "PARTIAL_PAYMENT" | "SKONTO" | "DEFECTIVE_PERFORMANCE";
       /** Format: int64 */
       id?: number;
       uuid?: string;
@@ -502,6 +557,99 @@ export interface components {
       created?: string;
       /** Format: date-time */
       updated?: string;
+      correctedDifference?: number;
+      journalEntryIds?: number[];
+    };
+    /** @description Response representation of a payment instance. */
+    PaymentInstanceDTO: {
+      /** Format: int64 */
+      id?: number;
+      uuid?: string;
+      /** Format: date-time */
+      created?: string;
+      /** Format: date-time */
+      updated?: string;
+      /** Format: int64 */
+      informationUnitId?: number;
+      /** Format: date */
+      executionDate?: string;
+      /** @enum {string} */
+      type?: "REGULAR" | "SCHEDULED";
+      /** @enum {string} */
+      status?:
+        | "CREATED"
+        | "SERVICE_VALIDATED"
+        | "PAYMENT_APPROVED"
+        | "PAYMENT_PENDING"
+        | "PAID"
+        | "PARTIALLY_MATCHED"
+        | "MATCHED";
+      journalEntries?: components["schemas"]["JournalEntryDTO"][];
+      totalAmount?: number;
+      totalDueAmount?: number;
+      currentlyMatchedAmount?: number;
+      currentlyUnmatchedAmount?: number;
+      matching?: components["schemas"]["Matching"];
+      partnerCompany?: string;
+      currency?: string;
+      purpose?: string;
+      /** Format: date */
+      dueDate?: string;
+      /** Format: int64 */
+      validatedBy?: number;
+      /** Format: date */
+      validatedDate?: string;
+      /** Format: int64 */
+      approvedBy?: number;
+      /** Format: date */
+      approvedDate?: string;
+      paid?: boolean;
+    };
+    /** @description A response containing one payment instance */
+    PaymentInstanceResponse: {
+      paymentInstance?: components["schemas"]["PaymentInstanceDTO"];
+    };
+    /** @description A response containing list of payment instances */
+    PaymentInstancesResponse: {
+      paymentInstances?: components["schemas"]["PaymentInstanceDTO"][];
+    };
+    PartnerDTO: {
+      /** Format: int64 */
+      id?: number;
+      /** @enum {string} */
+      type: "CREDITOR" | "DEBTOR";
+      company: string;
+      name?: string;
+      phone1?: string;
+      email?: string;
+      phone2?: string;
+      street?: string;
+      zip?: string;
+      city?: string;
+      country?: string;
+      taxNo?: string;
+      vatId?: string;
+      vatId2?: string;
+      notes?: string;
+      /** Format: int64 */
+      bookingAccountId?: number;
+      bankConnections?: components["schemas"]["SimpleBankConnectionDTO"][];
+    };
+    SimpleBankConnectionDTO: {
+      /** Format: int64 */
+      id?: number;
+      iban?: string;
+      preferred?: boolean;
+      aliasName?: string;
+    };
+    /** @description The data needed to update a (partial) matching */
+    MatchingUpdateDTO: {
+      paymentInstanceIds?: number[];
+      transactionIds?: number[];
+    };
+    /** @description A response containing one matching */
+    MatchingResponse: {
+      matching?: components["schemas"]["Matching"];
     };
     /** @description Payment data. */
     FinApiPaymentDTO: {
@@ -564,7 +712,9 @@ export interface components {
       };
       /** Format: date */
       dueDate?: string;
-      bookingIds?: number[];
+      /** Format: int64 */
+      regularPaymentInstanceId?: number;
+      scheduledPaymentInstanceIds?: number[];
       totalAmount?: number;
       totalDueAmount?: number;
       currentlyMatchedAmount?: number;
@@ -580,8 +730,6 @@ export interface components {
     };
     /** @description Data that mainly represent accounting events mostly including a receipt or other document */
     InformationUnitDTO: {
-      /** Format: int64 */
-      workspaceId?: number;
       fileData?: components["schemas"]["S3FileDTO"];
       processingUserIds?: number[];
       description?: string;
@@ -592,8 +740,25 @@ export interface components {
       refObjectId?: number;
       accounting?: components["schemas"]["InformationUnitAccountingDTO"];
       contract?: components["schemas"]["InformationUnitContractDTO"];
-      /** Format: int64 */
-      status?: string;
+      /** @enum {string} */
+      status?:
+        | "MIN_STATUS"
+        | "CREATED"
+        | "UPLOADED"
+        | "PRE_ASCERTAINED"
+        | "PRE_ASCERTAINED_OCR"
+        | "PRE_ASCERTAINED_HAS_PARTNER"
+        | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
+        | "ASCERTAINED"
+        | "ASCERTAINED_PAYMENT_INSTANCES"
+        | "ASCERTAINMENT_VALIDATED"
+        | "SERVICE_VALIDATED"
+        | "PAYMENT_APPROVED"
+        | "PAID"
+        | "MATCHED"
+        | "REVIEWED"
+        | "EXPORTED"
+        | "MAX_STATUS";
       paid?: boolean;
       relevantForTaxes?: boolean;
       paused?: boolean;
@@ -611,7 +776,6 @@ export interface components {
       costCenter1Id?: number;
       /** Format: int64 */
       costCenter2Id?: number;
-      scheduledPayments?: components["schemas"]["ScheduledPaymentDTO"][];
       lineItems?: components["schemas"]["LineItemDTO"][];
       executedPayments?: components["schemas"]["FinApiPaymentDTO"][];
       reviewed?: boolean;
@@ -632,72 +796,45 @@ export interface components {
       /** Format: int64 */
       informationUnitId?: number;
       changedBySystemEvent?: boolean;
-      /** Format: int64 */
-      oldStatus?: string;
-      /** Format: int64 */
-      newStatus?: string;
+      /** @enum {string} */
+      oldStatus?:
+        | "MIN_STATUS"
+        | "CREATED"
+        | "UPLOADED"
+        | "PRE_ASCERTAINED"
+        | "PRE_ASCERTAINED_OCR"
+        | "PRE_ASCERTAINED_HAS_PARTNER"
+        | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
+        | "ASCERTAINED"
+        | "ASCERTAINED_PAYMENT_INSTANCES"
+        | "ASCERTAINMENT_VALIDATED"
+        | "SERVICE_VALIDATED"
+        | "PAYMENT_APPROVED"
+        | "PAID"
+        | "MATCHED"
+        | "REVIEWED"
+        | "EXPORTED"
+        | "MAX_STATUS";
+      /** @enum {string} */
+      newStatus?:
+        | "MIN_STATUS"
+        | "CREATED"
+        | "UPLOADED"
+        | "PRE_ASCERTAINED"
+        | "PRE_ASCERTAINED_OCR"
+        | "PRE_ASCERTAINED_HAS_PARTNER"
+        | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
+        | "ASCERTAINED"
+        | "ASCERTAINED_PAYMENT_INSTANCES"
+        | "ASCERTAINMENT_VALIDATED"
+        | "SERVICE_VALIDATED"
+        | "PAYMENT_APPROVED"
+        | "PAID"
+        | "MATCHED"
+        | "REVIEWED"
+        | "EXPORTED"
+        | "MAX_STATUS";
       note?: string;
-      /** Format: int64 */
-      id?: number;
-      uuid?: string;
-      /** Format: date-time */
-      created?: string;
-      /** Format: date-time */
-      updated?: string;
-    };
-    /** @description Data of a journal entry record holding debit and credit positions */
-    JournalEntryDTO: {
-      /** Format: int64 */
-      refObjectId?: number;
-      /** Format: int64 */
-      informationUnitId?: number;
-      /** Format: int64 */
-      createdBy?: number;
-      /** Format: date */
-      bookingDate?: string;
-      currency: string;
-      debitPositions: components["schemas"]["JournalEntryPositionDTO"][];
-      creditPositions: components["schemas"]["JournalEntryPositionDTO"][];
-      /** Format: date */
-      documentDate: string;
-      /** Format: int64 */
-      costCenter1Id?: number;
-      /** Format: int64 */
-      costCenter2Id?: number;
-      /** Format: date */
-      serviceDateStart: string;
-      /** Format: date */
-      serviceDateEnd?: string;
-      sourceType: string;
-      status?: string;
-      preliminaryVatReturnDate: {
-        /** Format: int32 */
-        year?: number;
-        /** @enum {string} */
-        month?:
-          | "JANUARY"
-          | "FEBRUARY"
-          | "MARCH"
-          | "APRIL"
-          | "MAY"
-          | "JUNE"
-          | "JULY"
-          | "AUGUST"
-          | "SEPTEMBER"
-          | "OCTOBER"
-          | "NOVEMBER"
-          | "DECEMBER";
-        /** Format: int32 */
-        monthValue?: number;
-        leapYear?: boolean;
-      };
-      cashBookTransactions?: components["schemas"]["CashBookTransactionDTO"][];
-      bookingNote1?: string;
-      bookingNote2?: string;
-      belegfeld1?: string;
-      belegfeld2?: string;
-      /** Format: double */
-      taxDeductionQuota?: number;
       /** Format: int64 */
       id?: number;
       uuid?: string;
@@ -729,20 +866,6 @@ export interface components {
       source?: string;
       /** Format: date */
       expirationDate?: string;
-    };
-    /** @description Data for a scheduled payments */
-    ScheduledPaymentDTO: {
-      /** Format: int64 */
-      id?: number;
-      uuid?: string;
-      /** Format: date-time */
-      created?: string;
-      /** Format: date-time */
-      updated?: string;
-      /** Format: date-time */
-      executionDateTime?: string;
-      approved?: boolean;
-      journalEntries: components["schemas"]["JournalEntryDTO"][];
     };
     CashBookDTO: {
       accountType?: string;
@@ -777,7 +900,6 @@ export interface components {
       created?: string;
       /** Format: date-time */
       updated?: string;
-      bankConnection?: components["schemas"]["FinApiBankConnectionIdDTO"];
       /** Format: int64 */
       refObjectId?: number;
       /** Format: int64 */
@@ -803,12 +925,6 @@ export interface components {
       inUse?: boolean;
       accountType?: string;
       new?: boolean;
-    };
-    /** @description Data of a bank connection of a bank account */
-    FinApiBankConnectionIdDTO: {
-      /** Format: int64 */
-      id?: number;
-      bankName?: string;
     };
     /** @description User's output data */
     UserDTO: {
@@ -959,8 +1075,49 @@ export interface components {
       datevReference?: string;
       costCenter1?: boolean;
     };
+    CallbackDTO: {
+      /** @enum {string} */
+      status?:
+        | "NOT_YET_STARTED"
+        | "IN_PROGRESS"
+        | "WEB_FORM_REQUIRED"
+        | "COMPLETED"
+        | "COMPLETED_WITH_ERROR";
+    };
+    UpdateBankCallbackDTO: components["schemas"]["CallbackDTO"] & {
+      taskId?: string;
+      webForm?: components["schemas"]["WebFormDTO"];
+    };
+    WebFormDTO: {
+      id?: string;
+      url?: string;
+      /** Format: date-time */
+      createdAt?: string;
+      /** Format: date-time */
+      expiresAt?: string;
+      /** @enum {string} */
+      type?:
+        | "BANK_CONNECTION_IMPORT"
+        | "BANK_CONNECTION_UPDATE"
+        | "PAYMENT_WITH_ACCOUNT_ID"
+        | "STANDALONE_PAYMENT"
+        | "DIRECT_DEBIT_WITH_ACCOUNT_ID"
+        | "STANDING_ORDER";
+      /** @enum {string} */
+      status?:
+        | "NOT_YET_OPENED"
+        | "IN_PROGRESS"
+        | "COMPLETED"
+        | "COMPLETED_WITH_ERROR"
+        | "EXPIRED"
+        | "ABORTED";
+    };
+    WebFormFinalisedCallbackDTO: components["schemas"]["CallbackDTO"] & {
+      webFormId?: string;
+    };
     /** @description A list of payments for a bank account */
     CreatePaymentDTO: {
+      callbackUrlBasePath: string;
       /** Format: int64 */
       finApiBankAccountId: number;
       positions: components["schemas"]["CreatePaymentPositionDTO"][];
@@ -968,18 +1125,26 @@ export interface components {
     /** @description Data of a position as part of a payment */
     CreatePaymentPositionDTO: {
       /** Format: int64 */
-      informationUnitId?: number;
-      /** Format: int64 */
-      scheduledPaymentId?: number;
+      paymentInstanceId?: number;
       purpose?: string;
     };
     /** @description a payment */
     FinApiPaymentResponse: {
       payment?: components["schemas"]["FinApiPaymentDTO"];
     };
+    /** @description Data to create scheduled payment instance */
+    PaymentInstanceCreateScheduledDTO: {
+      createScheduledDTOList: components["schemas"]["PaymentInstanceCreateScheduledDTO"][];
+    };
+    /** @description Data to create regular payment instance */
+    PaymentInstanceCreateRegularDTO: {
+      /** Format: int64 */
+      informationUnitId: number;
+      journalEntries: components["schemas"]["JournalEntryDTO"][];
+    };
     /** @description The data needed to create a new matching */
     MatchingCreateDTO: {
-      informationUnitIds: number[];
+      paymentInstanceIds: number[];
       transactionIds: number[];
       /**
        * @description The action to take if a difference between the amount occurs
@@ -1029,56 +1194,12 @@ export interface components {
       valueDate: string;
       bookingText?: string;
     };
-    /** @description Contains the bank id to import */
-    BankImportRequestDTO: {
-      /** Format: int64 */
-      bankId: number;
+    /** @description Data that is needed to create a request to import or update a bank with the finApi WebForm2.0 API. */
+    WebForm2RequestWithCallbackDTO: {
+      callbackUrlBasePath: string;
     };
-    /** @description Data returned by finApi for a bank connection */
-    FinApiBankConnectionDTO: {
-      /** Format: int64 */
-      id?: number;
-      uuid?: string;
-      /** Format: date-time */
-      created?: string;
-      /** Format: date-time */
-      updated?: string;
-      finApiBank?: components["schemas"]["FinApiBankDTO"];
-      accounts?: components["schemas"]["FinApiBankAccountDTO"][];
-      /** Format: int64 */
-      finApiId?: number;
-      name?: string;
-      updateStatus?: string;
-      categorizationStatus?: string;
-    };
-    /** @description a bank connection */
-    FinApiBankConnectionResponse: {
-      bankConnection?: components["schemas"]["FinApiBankConnectionDTO"];
-    };
-    /** @description Data of a bank account as returned by finApi */
-    FinApiBankDTO: {
-      /** Format: int64 */
-      id?: number;
-      uuid?: string;
-      /** Format: date-time */
-      created?: string;
-      /** Format: date-time */
-      updated?: string;
-      /** Format: int64 */
-      finApiId?: number;
-      bankName?: string;
-      bic?: string;
-      blz?: string;
-      location?: string;
-      city?: string;
-      isTestBank?: boolean;
-      /** Format: int32 */
-      popularity?: number;
-      testBank?: boolean;
-    };
-    FinApiNeedsWebFormResponse: {
+    WebFormUrlResponse: {
       webFormUri?: string;
-      callbackUuid?: string;
     };
     UsersResponse: {
       users?: components["schemas"]["UserDTO"][];
@@ -1110,43 +1231,8 @@ export interface components {
     InformationUnitCommentsResponse: {
       comments?: components["schemas"]["InformationUnitCommentDTO"][];
     };
-    /** @description Data to display possible payments */
-    PaymentInstanceDTO: {
-      /** Format: int64 */
-      informationUnitId?: number;
-      /** Format: date */
-      dueDate?: string;
-      partnerCompany?: string;
-      amount?: number;
-      currency?: string;
-      purpose?: string;
-      /** Format: int64 */
-      scheduledPaymentId?: number;
-    };
-    /** @description A response holding a number of payment instances grouped by year/month. */
-    PaymentInstancesResponse: {
-      paymentInstances?: {
-        [key: string]: components["schemas"]["PaymentInstanceDTO"][];
-      };
-    };
     S3FilesResponse: {
       files?: components["schemas"]["S3FileDTO"][];
-    };
-    BankDTO: {
-      /** Format: int64 */
-      id?: number;
-      name?: string;
-      bic?: string;
-      blz?: string;
-      location?: string;
-      city?: string;
-      /** Format: double */
-      popularity?: number;
-      testBank?: boolean;
-      isTestBank?: boolean;
-    };
-    BankSearchResponse: {
-      results?: components["schemas"]["BankDTO"][];
     };
     /** @description data of a bank transaction as returned by finApi */
     FinApiBankTransactionDTO: {
@@ -1532,6 +1618,242 @@ export interface operations {
       200: {
         content: {
           "application/json": components["schemas"]["Response"];
+        };
+      };
+    };
+  };
+  getById: {
+    parameters: {
+      path: {
+        paymentInstanceId: number;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PaymentInstanceResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object or is missing the rights */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case a payment instance couldn't be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
+  update: {
+    parameters: {
+      path: {
+        paymentInstanceId: number;
+      };
+    };
+    responses: {
+      /** the payment instance was successfully updated */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PaymentInstanceResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object or is missing the rights */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case a payment instance couldn't be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PaymentInstanceUpdateDTO"];
+      };
+    };
+  };
+  delete: {
+    parameters: {
+      path: {
+        paymentInstanceId: number;
+      };
+    };
+    responses: {
+      /** the payment instance was successfully deleted */
+      200: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object or is missing the rights */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case a payment instance couldn't be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
+  validate: {
+    parameters: {
+      query: {
+        ids: number[];
+      };
+    };
+    responses: {
+      /** the payment instances was successfully validated */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PaymentInstancesResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object or is missing the rights */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case a payment instance couldn't be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
+  cancelValidation: {
+    parameters: {
+      query: {
+        ids: number[];
+      };
+    };
+    responses: {
+      /** validation was successfully revoked from the payment instances */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PaymentInstancesResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object or is missing the rights */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case a payment instance couldn't be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
+  approve: {
+    parameters: {
+      query: {
+        ids: number[];
+      };
+    };
+    responses: {
+      /** the payment instances was successfully approved */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PaymentInstancesResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object or is missing the rights */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case a payment instance couldn't be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
+  cancelApproval: {
+    parameters: {
+      query: {
+        ids: number[];
+      };
+    };
+    responses: {
+      /** approval was successfully revoked from the payment instances */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PaymentInstancesResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object or is missing the rights */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case a payment instance couldn't be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
         };
       };
     };
@@ -2228,6 +2550,40 @@ export interface operations {
       };
     };
   };
+  handleCallback: {
+    parameters: {
+      query: {
+        token: string;
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": unknown;
+        };
+      };
+      /** Unauthorized */
+      401: {
+        content: {
+          "application/json": unknown;
+        };
+      };
+      /** Not Found */
+      404: {
+        content: {
+          "application/json": unknown;
+        };
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json":
+          | components["schemas"]["UpdateBankCallbackDTO"]
+          | components["schemas"]["WebFormFinalisedCallbackDTO"];
+      };
+    };
+  };
   getPayments: {
     parameters: {
       query: {
@@ -2241,6 +2597,18 @@ export interface operations {
           "application/json": components["schemas"]["FinApiPaymentResponse"];
         };
       };
+      /** Unauthorized */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Not Found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
     };
   };
   createPayment: {
@@ -2251,10 +2619,100 @@ export interface operations {
           "application/json": components["schemas"]["FinApiPaymentResponse"];
         };
       };
+      /** Bad Request */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Unauthorized */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Not Found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** Internal Server Error */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
     };
     requestBody: {
       content: {
         "application/json": components["schemas"]["CreatePaymentDTO"];
+      };
+    };
+  };
+  createScheduled: {
+    responses: {
+      /** the payment instances were successfully created */
+      201: {
+        content: {
+          "application/json": components["schemas"]["PaymentInstancesResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object or is missing the rights */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case an info unit couldn't be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PaymentInstanceCreateScheduledDTO"];
+      };
+    };
+  };
+  createRegular: {
+    responses: {
+      /** the payment instance was successfully created */
+      201: {
+        content: {
+          "application/json": components["schemas"]["PaymentInstanceResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object or is missing the rights */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case an info unit couldn't be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PaymentInstanceCreateRegularDTO"];
       };
     };
   };
@@ -2334,7 +2792,6 @@ export interface operations {
   getJournalEntriesV1: {
     parameters: {
       query: {
-        informationUnitId?: number;
         refObjectId?: number;
       };
     };
@@ -2350,8 +2807,7 @@ export interface operations {
   createJournalEntryV1: {
     parameters: {
       query: {
-        informationUnitId?: number;
-        refObjectId?: number;
+        refObjectId: number;
       };
     };
     responses: {
@@ -2371,8 +2827,42 @@ export interface operations {
   getInformationUnitsV1: {
     parameters: {
       query: {
-        minStatus?: number;
-        maxStatus?: number;
+        minStatus?:
+          | "MIN_STATUS"
+          | "CREATED"
+          | "UPLOADED"
+          | "PRE_ASCERTAINED"
+          | "PRE_ASCERTAINED_OCR"
+          | "PRE_ASCERTAINED_HAS_PARTNER"
+          | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
+          | "ASCERTAINED"
+          | "ASCERTAINED_PAYMENT_INSTANCES"
+          | "ASCERTAINMENT_VALIDATED"
+          | "SERVICE_VALIDATED"
+          | "PAYMENT_APPROVED"
+          | "PAID"
+          | "MATCHED"
+          | "REVIEWED"
+          | "EXPORTED"
+          | "MAX_STATUS";
+        maxStatus?:
+          | "MIN_STATUS"
+          | "CREATED"
+          | "UPLOADED"
+          | "PRE_ASCERTAINED"
+          | "PRE_ASCERTAINED_OCR"
+          | "PRE_ASCERTAINED_HAS_PARTNER"
+          | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
+          | "ASCERTAINED"
+          | "ASCERTAINED_PAYMENT_INSTANCES"
+          | "ASCERTAINMENT_VALIDATED"
+          | "SERVICE_VALIDATED"
+          | "PAYMENT_APPROVED"
+          | "PAID"
+          | "MATCHED"
+          | "REVIEWED"
+          | "EXPORTED"
+          | "MAX_STATUS";
       };
     };
     responses: {
@@ -2564,26 +3054,14 @@ export interface operations {
   };
   importNewBankConnection: {
     responses: {
-      /** Created */
+      /** The bank import will start once the user is redirected to the returned url */
       201: {
         content: {
-          "application/json": components["schemas"]["FinApiBankConnectionResponse"];
+          "application/json": components["schemas"]["WebFormUrlResponse"];
         };
       };
-      /** Bad Request */
+      /** The bank import couldn't be started due to a bad request (invalid callback url provided) */
       400: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the finApi web form flow needs to be executed */
-      418: {
-        content: {
-          "application/json": components["schemas"]["FinApiNeedsWebFormResponse"];
-        };
-      };
-      /** this bank was imported already */
-      422: {
         content: {
           "application/json": components["schemas"]["MessageResponse"];
         };
@@ -2597,7 +3075,51 @@ export interface operations {
     };
     requestBody: {
       content: {
-        "application/json": components["schemas"]["BankImportRequestDTO"];
+        "application/json": components["schemas"]["WebForm2RequestWithCallbackDTO"];
+      };
+    };
+  };
+  updateBankConnection: {
+    parameters: {
+      path: {
+        bankConnectionId: number;
+      };
+    };
+    responses: {
+      /** A background update has been started */
+      201: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** The request was invalid (missing user agent or the provided callback url is invalid) */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** The given bank connection was not found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** The user needs to complete the returned web form to authorize the update */
+      418: {
+        content: {
+          "application/json": components["schemas"]["WebFormUrlResponse"];
+        };
+      };
+      /** Either we or finApi ran into an issue which we can't recover from */
+      500: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["WebForm2RequestWithCallbackDTO"];
       };
     };
   };
@@ -2972,6 +3494,36 @@ export interface operations {
       };
     };
   };
+  getByParameters: {
+    parameters: {
+      query: {
+        informationUnitId?: number;
+        refObjectId?: number;
+        status?:
+          | "CREATED"
+          | "SERVICE_VALIDATED"
+          | "PAYMENT_APPROVED"
+          | "PAYMENT_PENDING"
+          | "PAID"
+          | "PARTIALLY_MATCHED"
+          | "MATCHED";
+      };
+    };
+    responses: {
+      /** OK */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PaymentInstancesResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+    };
+  };
   getPaginatedJournalEntries: {
     parameters: {
       query: {
@@ -3027,7 +3579,24 @@ export interface operations {
         category?: string;
         subCategory?: string;
         refObjectId?: number;
-        status?: number;
+        status?:
+          | "MIN_STATUS"
+          | "CREATED"
+          | "UPLOADED"
+          | "PRE_ASCERTAINED"
+          | "PRE_ASCERTAINED_OCR"
+          | "PRE_ASCERTAINED_HAS_PARTNER"
+          | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
+          | "ASCERTAINED"
+          | "ASCERTAINED_PAYMENT_INSTANCES"
+          | "ASCERTAINMENT_VALIDATED"
+          | "SERVICE_VALIDATED"
+          | "PAYMENT_APPROVED"
+          | "PAID"
+          | "MATCHED"
+          | "REVIEWED"
+          | "EXPORTED"
+          | "MAX_STATUS";
       };
     };
     responses: {
@@ -3039,38 +3608,45 @@ export interface operations {
       };
     };
   };
-  getPaymentInstances: {
-    parameters: {
-      query: {
-        refObjectId?: number;
-      };
-    };
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/json": components["schemas"]["PaymentInstancesResponse"];
-        };
-      };
-      /** the user is not authorized to access the reference object */
-      401: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** in case the reference object does not exist */
-      404: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-    };
-  };
   countInformationUnitsByStatusV1: {
     parameters: {
       query: {
-        minStatus?: number;
-        maxStatus?: number;
+        minStatus?:
+          | "MIN_STATUS"
+          | "CREATED"
+          | "UPLOADED"
+          | "PRE_ASCERTAINED"
+          | "PRE_ASCERTAINED_OCR"
+          | "PRE_ASCERTAINED_HAS_PARTNER"
+          | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
+          | "ASCERTAINED"
+          | "ASCERTAINED_PAYMENT_INSTANCES"
+          | "ASCERTAINMENT_VALIDATED"
+          | "SERVICE_VALIDATED"
+          | "PAYMENT_APPROVED"
+          | "PAID"
+          | "MATCHED"
+          | "REVIEWED"
+          | "EXPORTED"
+          | "MAX_STATUS";
+        maxStatus?:
+          | "MIN_STATUS"
+          | "CREATED"
+          | "UPLOADED"
+          | "PRE_ASCERTAINED"
+          | "PRE_ASCERTAINED_OCR"
+          | "PRE_ASCERTAINED_HAS_PARTNER"
+          | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
+          | "ASCERTAINED"
+          | "ASCERTAINED_PAYMENT_INSTANCES"
+          | "ASCERTAINMENT_VALIDATED"
+          | "SERVICE_VALIDATED"
+          | "PAYMENT_APPROVED"
+          | "PAID"
+          | "MATCHED"
+          | "REVIEWED"
+          | "EXPORTED"
+          | "MAX_STATUS";
       };
     };
     responses: {
@@ -3089,7 +3665,24 @@ export interface operations {
         category?: string;
         subCategory?: string;
         refObjectId?: number;
-        status?: number;
+        status?:
+          | "MIN_STATUS"
+          | "CREATED"
+          | "UPLOADED"
+          | "PRE_ASCERTAINED"
+          | "PRE_ASCERTAINED_OCR"
+          | "PRE_ASCERTAINED_HAS_PARTNER"
+          | "PRE_ASCERTAINED_HAS_PARTNER_OCR"
+          | "ASCERTAINED"
+          | "ASCERTAINED_PAYMENT_INSTANCES"
+          | "ASCERTAINMENT_VALIDATED"
+          | "SERVICE_VALIDATED"
+          | "PAYMENT_APPROVED"
+          | "PAID"
+          | "MATCHED"
+          | "REVIEWED"
+          | "EXPORTED"
+          | "MAX_STATUS";
       };
     };
     responses: {
@@ -3210,123 +3803,6 @@ export interface operations {
       };
     };
   };
-  searchForBank: {
-    parameters: {
-      query: {
-        searchText: string;
-      };
-    };
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/json": components["schemas"]["BankSearchResponse"];
-        };
-      };
-      /** Bad Request */
-      400: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** Unauthorized */
-      401: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** Internal Server Error */
-      500: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-    };
-  };
-  updateBankConnection: {
-    parameters: {
-      path: {
-        bankConnectionId: number;
-      };
-    };
-    responses: {
-      /** OK */
-      200: {
-        content: {
-          "application/json": components["schemas"]["FinApiBankConnectionResponse"];
-        };
-      };
-      /** Bad Request */
-      400: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the given bank connection was not found */
-      404: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the finApi web form flow needs to be executed */
-      418: {
-        content: {
-          "application/json": components["schemas"]["FinApiNeedsWebFormResponse"];
-        };
-      };
-      /** Internal Server Error */
-      500: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-    };
-  };
-  continueFromCallback: {
-    parameters: {
-      path: {
-        uuid: string;
-      };
-    };
-    responses: {
-      /** Created */
-      201: {
-        content: {
-          "application/json": components["schemas"]["FinApiBankConnectionResponse"];
-        };
-      };
-      /** Bad Request */
-      400: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the user is not authorized to execute the callback's intented action */
-      401: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the given callback or any other entity used in the process was not found */
-      404: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-      /** the finApi web form flow needs to be executed */
-      418: {
-        content: {
-          "application/json": components["schemas"]["FinApiNeedsWebFormResponse"];
-        };
-      };
-      /** Internal Server Error */
-      500: {
-        content: {
-          "application/json": components["schemas"]["MessageResponse"];
-        };
-      };
-    };
-  };
   getAllBankAccountsV1: {
     parameters: {
       query: {
@@ -3408,6 +3884,40 @@ export interface operations {
       200: {
         content: {
           "application/json": components["schemas"]["Response"];
+        };
+      };
+    };
+  };
+  deleteJournalEntry: {
+    parameters: {
+      path: {
+        journalEntryId: number;
+        paymentInstanceId: number;
+      };
+    };
+    responses: {
+      /** the journal entry was successfully deleted */
+      200: {
+        content: {
+          "application/json": components["schemas"]["PaymentInstanceResponse"];
+        };
+      };
+      /** the request was not valid */
+      400: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** the user is not authorized to access the reference object or is missing the rights */
+      401: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
+        };
+      };
+      /** in case the payment instance or journal entry couldn't be found */
+      404: {
+        content: {
+          "application/json": components["schemas"]["MessageResponse"];
         };
       };
     };

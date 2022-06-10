@@ -1,11 +1,10 @@
 import { Action, createReducer, on } from '@ngrx/store';
-import { Bank } from '@app/core/models';
 import * as actions from './payments.actions';
 
 export interface PaymentsState {
   isSearchingBanks: boolean;
   errorMessage: Error | string;
-  banks: Bank[];
+  banks: any[];
   isLoadingBankData: boolean;
   isLoadingRefreshConnection: boolean;
 }

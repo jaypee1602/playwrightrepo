@@ -43,8 +43,6 @@ export class DetailsRegistrationFormComponent {
 
   _defaultCost2Id: number;
 
-  _accounts: Account[] = [];
-
   _formGroup: FormGroup;
 
   _accountingData: JournalEntryAccounting = null;
@@ -111,6 +109,8 @@ export class DetailsRegistrationFormComponent {
 
   @Input() public isRegularPaymentInstanceApproved: boolean;
 
+  @Input() public accounts: Account[];
+
   @Input() set selectedRefObjectId(selectedRefObjectId: number) {
     this._selectedRefObjectId = selectedRefObjectId;
     this.refObjectType = this.refObjectService.getRefObjectType(selectedRefObjectId);
@@ -128,12 +128,6 @@ export class DetailsRegistrationFormComponent {
     this._defaultCost2Id = defaultCost2Id;
     if (defaultCost2Id && this.costCenters2.length) {
       this.prefillValue('costCenter2Id', defaultCost2Id);
-    }
-  }
-
-  @Input() set accounts(accounts: Account[]) {
-    if (accounts) {
-      this._accounts = accounts;
     }
   }
 

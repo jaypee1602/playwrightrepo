@@ -31,15 +31,15 @@ export class JournalEntryTagPipe implements PipeTransform {
         return null;
       }
       const infoUnit = infoUnits.find((item) => item.id === journalEntry.informationUnitId);
-      if (InfoUnitStatusNumber[infoUnit.status] < InfoUnitStatusNumber.PAYMENT_APPROVED) {
+      if (InfoUnitStatusNumber[infoUnit?.status] < InfoUnitStatusNumber.PAYMENT_APPROVED) {
         return JournalEntryTag.notApproved;
       }
-      if (infoUnit.status === InfoUnitStatusString.PAYMENT_APPROVED) {
+      if (infoUnit?.status === InfoUnitStatusString.PAYMENT_APPROVED) {
         return JournalEntryTag.approved;
       }
       if (
-        InfoUnitStatusNumber[infoUnit.status] > InfoUnitStatusNumber.PAID &&
-        InfoUnitStatusNumber[infoUnit.status] < InfoUnitStatusNumber.REVIEWED
+        InfoUnitStatusNumber[infoUnit?.status] > InfoUnitStatusNumber.PAID &&
+        InfoUnitStatusNumber[infoUnit?.status] < InfoUnitStatusNumber.REVIEWED
       ) {
         return JournalEntryTag.toBeReviewed;
       }

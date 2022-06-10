@@ -68,8 +68,8 @@ export class BankAccountingEffects {
   createPayment$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.createPayment),
-      switchMap(({ finApiBankAccountId, positions }) =>
-        this.apiService.createPayment(finApiBankAccountId, positions).pipe(
+      switchMap(({ callbackUrlBasePath, finApiBankAccountId, positions }) =>
+        this.apiService.createPayment(callbackUrlBasePath, finApiBankAccountId, positions).pipe(
           map(() => actions.createPaymentSuccess()),
           catchError((errorData) => {
             if (errorData && errorData.status === 418) {
@@ -124,18 +124,6 @@ export class BankAccountingEffects {
         this.apiService.getTransactionById(id).pipe(
           map((transaction) => actions.loadAssignedTransactionSuccess({ assignedTransaction: transaction })),
           catchError((error) => of(actions.loadAssignedTransactionFail({ error }))),
-        ),
-      ),
-    ),
-  );
-
-  loadPaymentInstances$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(actions.loadPaymentInstances),
-      switchMap(({ refObjectId }) =>
-        this.apiService.getPaymentInstances(refObjectId).pipe(
-          map((paymentInstances) => actions.loadPaymentInstancesSuccess({ paymentInstances })),
-          catchError((error) => of(actions.loadPaymentInstancesFail({ error }))),
         ),
       ),
     ),

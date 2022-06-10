@@ -1,5 +1,5 @@
 import { createSelector, createFeatureSelector, combineReducers, Action } from '@ngrx/store';
-import { InfoUnitStatusNumber, PartnerType, RefObject } from '@app/core/models';
+import { InfoUnitStatusNumber, PartnerType, PaymentInstance, RefObject } from '@app/core/models';
 import {
   CategoriesActions,
   CategoriesReducer,
@@ -467,9 +467,11 @@ export const paymentInstanceState = createSelector(
 
 export const getPaymentInstanceAll = createSelector(paymentInstanceState, PaymentInstanceSelectors.selectAll);
 
+export const getPaymentInstancesIsLoading = createSelector(paymentInstanceState, (state) => state.isLoading);
+
 export const getpaymentInstanceById = (id: number) =>
   createSelector(getPaymentInstanceAll, (paymentInstances) =>
-    paymentInstances?.find((paymentInstance: any) => paymentInstance.id === id),
+    paymentInstances?.find((paymentInstance: PaymentInstance) => paymentInstance.id === id),
   );
 
 export const getpaymentInstanceByInfoUnitId = (id: number, type?: string) =>
@@ -478,12 +480,14 @@ export const getpaymentInstanceByInfoUnitId = (id: number, type?: string) =>
     (paymentInstances) => {
       if (type === 'SCHEDULED') {
         return paymentInstances.filter(
-          (paymentInstance: any) => paymentInstance.informationUnitId === id && paymentInstance.type === type,
+          (paymentInstance: PaymentInstance) =>
+            paymentInstance.informationUnitId === id && paymentInstance.type === type,
         );
       }
       if (type === 'REGULAR') {
         return paymentInstances?.find(
-          (paymentInstance: any) => paymentInstance.informationUnitId === id && paymentInstance.type === type,
+          (paymentInstance: PaymentInstance) =>
+            paymentInstance.informationUnitId === id && paymentInstance.type === type,
         );
       }
       return paymentInstances.filter((paymentInstance) => paymentInstance.informationUnitId === id);
@@ -498,7 +502,7 @@ export const getRegularJournalEntriesByInfoUnitId = (id: number) =>
   );
 
 export const getSheduledJournalEntriesByInfoUnitId = (id: number) =>
-  createSelector(getpaymentInstanceByInfoUnitId(id, 'SCHEDULED'), (paymentInstaces: any[]) =>
+  createSelector(getpaymentInstanceByInfoUnitId(id, 'SCHEDULED'), (paymentInstaces: PaymentInstance[]) =>
     paymentInstaces.map((paymentInstace) => ({
       journalEntries: paymentInstace.journalEntries,
       executionDateTime: paymentInstace?.executionDate,
@@ -506,7 +510,7 @@ export const getSheduledJournalEntriesByInfoUnitId = (id: number) =>
   );
 
 export const getPaymentsForApproveAndValidateByInfoUnitId = (id: number) =>
-  createSelector(getpaymentInstanceByInfoUnitId(id), (paymentInstaces: any[]) =>
+  createSelector(getpaymentInstanceByInfoUnitId(id), (paymentInstaces: PaymentInstance[]) =>
     paymentInstaces.map((paymentInstace) => ({
       journalEntries: paymentInstace.journalEntries,
       executionDateTime: paymentInstace?.executionDate,
@@ -516,8 +520,8 @@ export const getPaymentsForApproveAndValidateByInfoUnitId = (id: number) =>
     })),
   );
 
-export const getpaymentInstancesSortedByDueDate = () =>
-  createSelector(getPaymentInstanceAll, (paymentInstances: any) =>
+export const getPaymentInstancesSortedByDueDate = () =>
+  createSelector(getPaymentInstanceAll, (paymentInstances: PaymentInstance[]) =>
     paymentInstances.reduce((groups, paymentInstance) => {
       const date = paymentInstance.dueDate.slice(0, 7);
       if (!groups[date]) {

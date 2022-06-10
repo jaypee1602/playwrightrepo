@@ -1,0 +1,55 @@
+<table mat-table
+  [dataSource]="dataSource"
+  class="styled-table table-row-pointer matching-payment"
+  aria-label="Matchings list"
+  multiTemplateDataRows>
+
+  <ng-container matColumnDef="select">
+    <th mat-header-cell *matHeaderCellDef></th>
+    <td mat-cell *matCellDef="let row">
+      <mat-checkbox
+        (change)="$event ? toggle(row) : null"
+        [checked]="selection.isSelected(row)"
+        color="primary">
+      </mat-checkbox>
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="partnerCompany">
+    <th mat-header-cell *matHeaderCellDef> Partner </th>
+    <td mat-cell *matCellDef="let element"> {{element.partnerCompany}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="purpose">
+    <th mat-header-cell *matHeaderCellDef> Beleg-Nr. </th>
+    <td mat-cell *matCellDef="let element"> {{element.purpose}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="informationUnitId">
+    <th mat-header-cell *matHeaderCellDef> Kategorie </th>
+    <td mat-cell *matCellDef="let element"> {{element.informationUnitId | category | async | categoryName}} </td>
+  </ng-container>
+
+  <ng-container matColumnDef="dueDate">
+    <th mat-header-cell *matHeaderCellDef> Datum </th>
+    <td mat-cell *matCellDef="let element"> {{element.dueDate | localizedDate}} </td>
+  </ng-container>
+
+
+  <ng-container matColumnDef="type">
+    <th mat-header-cell *matHeaderCellDef></th>
+    <td mat-cell *matCellDef="let element">
+      <mat-icon *ngIf="element?.type === 'SCHEDULED'">sync</mat-icon>
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="totalAmount">
+    <th mat-header-cell *matHeaderCellDef> Betrag </th>
+    <td mat-cell *matCellDef="let element"> {{element.totalAmount | localizedCurrency: element?.currency}} </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;"
+      (click)="toggle(row)">
+  </tr>
+</table>

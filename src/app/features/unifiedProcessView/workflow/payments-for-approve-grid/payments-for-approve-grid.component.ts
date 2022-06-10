@@ -1,12 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { ScheduledPayment } from '@app/core/models';
 import { SelectionModel } from '@angular/cdk/collections';
 import { animate, state, style, transition, trigger } from '@angular/animations';
-
-interface ScheduledPaymentAugmented extends ScheduledPayment {
-  $amount?: number;
-}
 
 @Component({
   selector: 'do-payments-for-approve-grid',
@@ -27,7 +22,7 @@ export class PaymentsForApproveGridComponent {
 
   selection = new SelectionModel(true, []);
 
-  expandedElement: ScheduledPayment | null;
+  expandedElement: any | null;
 
   totalAmount = 0;
 
@@ -59,7 +54,7 @@ export class PaymentsForApproveGridComponent {
 
   @Output() selectPaymentsForApprove: EventEmitter<any[]> = new EventEmitter();
 
-  initTable(payments: ScheduledPaymentAugmented[]): void {
+  initTable(payments: any[]): void {
     this.dataSource = new MatTableDataSource(payments);
   }
 

@@ -31,17 +31,12 @@ import {
   CostCenter,
   Account,
   InfoUnitStatusString,
-  JournalEntrySourceType,
+  PaymentInstance,
 } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { routesList } from '@app/constants';
-import { PaymentInstanceActions } from '@app/core/entities/paymentInstance';
 import { PaymentInstanceFacadeService } from '@app/core/services/paymentInstance/payment-instance-facade.service';
-import {
-  getIsLoadingComments,
-  getSelectedInformationUnit,
-  getSelectedMultipleInformationUnits,
-} from './unifiedProcessView.selectors';
+import { getIsLoadingComments, getSelectedInformationUnit } from './unifiedProcessView.selectors';
 import * as actions from './unifiedProcessView.actions';
 
 interface CustomEvent {
@@ -80,11 +75,11 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   journalEntries: JournalEntry[];
 
-  scheduledJournalEntries: any;
+  scheduledJournalEntries: { journalEntries: any; executionDateTime: any }[];
 
-  paymentsForApproveAndValidate: any;
+  paymentsForApproveAndValidate: PaymentInstance[];
 
-  regularPaymentInstance: any;
+  regularPaymentInstance: PaymentInstance | PaymentInstance[];
 
   refObjects: RefObject[];
 
@@ -147,9 +142,10 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
 
   public ngOnDestroy(): void {
     this.deselectInfoUnit();
+    this.paymentInstanceFacadeService.clearPaymentInstance();
   }
 
-  private handleInitJournalEntries(selectedInfoUnit) {
+  private handleInitJournalEntries(selectedInfoUnit: InformationUnit): void {
     const { id } = selectedInfoUnit;
     this.paymentInstanceFacadeService
       .getRegularJournalEntriesByInfoUnitId(id)
@@ -180,7 +176,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       });
 
     this.paymentInstanceFacadeService
-      .getPymentInstanceByInfoUnitId(id, 'REGULAR')
+      .getPaymentInstanceByInfoUnitId(id, 'REGULAR')
       .pipe(untilDestroyed(this))
       .pipe(takeWhile(() => this.selectedInfoUnit?.id === id))
       .subscribe((paymentInstance) => {
@@ -188,7 +184,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
       });
   }
 
-  async handleInitAccounts(): Promise<void> {
+  public async handleInitAccounts(): Promise<void> {
     const { refObjectId } = this.selectedInfoUnit;
     if (refObjectId) {
       if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length) {
@@ -231,7 +227,7 @@ export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
     }
   }
 
-  private selectSingleInfoUnit(informationUnit: InformationUnit) {
+  private selectSingleInfoUnit(informationUnit: InformationUnit): void {
     if (informationUnit && this.selectedInfoUnit?.id !== informationUnit.id) {
       this.store.dispatch(actions.selectInformationUnit({ id: informationUnit.id }));
       this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(informationUnit.id);

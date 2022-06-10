@@ -10,10 +10,10 @@
                 [formControlName]="accountFormName"
                 [formGroup]="position"
                 [isLoading]="isLoading"
-                [accounts]="_accounts"
+                [accounts]="accounts"
                 [groupAccountsByRefObjectType]="refObjectType"
                 label="{{'journalEntry.account' | translate}}*"
-                [disableControl]="formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved">
+                [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
               </do-accounts-select>
             </div>
           </div>
@@ -29,7 +29,7 @@
                 (drop)="changeNetto($event.target.value, i)"
                 (paste)="changeNetto($event.target.value, i)"
                 (input)="changeNetto($event.target.value, i)"
-                [disableControl]="formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved">
+                [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
               </do-number-input>
             </div>
             <div class="col-sm-6" class="options-wrapper" *ngIf="isRefObjectTypePerson">
@@ -45,7 +45,7 @@
                     i > 0 ? taxGroupType : taxAccountGroupType.ALL
                     : taxAccountGroupType.STANDARD"
                   (taxAccountChange)="changeTaxRate($event, i)"
-                  [disableControl]="formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved">
+                  [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
                 </do-tax-accounts-select>
               </div>
               <div class="col-sm-3" *ngIf="!isReverseChargeValuesArray[i] && formPositions.at(i).get('taxBookingAccountId').value">
@@ -57,7 +57,7 @@
                   (paste)="changeUst($event.target.value, i)"
                   (input)="changeUst($event.target.value, i)"
                   formControlName="ust"
-                  [disableControl]="formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved">
+                  [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
                 </do-number-input>
               </div>
               <div class="col-sm-3">
@@ -70,7 +70,7 @@
                   (drop)="changeBetrag($event.target.value, i)"
                   (paste)="changeBetrag($event.target.value, i)"
                   (input)="changeBetrag($event.target.value, i)"
-                  [disableControl]="formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved">
+                  [disableControl]="(formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved) || isDisabled">
                 </do-number-input>
               </div>
             </ng-container>
@@ -78,7 +78,7 @@
           </div>
         </div>
         <div class="col-sm-1 remove-btn_container">
-          <button *ngIf="position.controls.id.value || formPositions.controls.length > 1 "
+          <button *ngIf="(position.controls.id.value || formPositions.controls.length > 1) && !noSummary"
                   (click)="removePosition(position, i)"
                   [disabled]="formPositions.at(i).disabled || formPositions.at(i).controls.id.value && isRegularPaymentInstanceApproved"
                   mat-icon-button
@@ -87,7 +87,6 @@
                   matTooltip="{{'actions.remove' | translate}}">
             <i class="mi-delete"></i>
           </button>
-          <!-- <p>{{formPositions.at(i).controls.id.value }}</p> -->
         </div>
       </div>
 
