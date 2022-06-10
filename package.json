@@ -44,7 +44,7 @@
     "ssri": "6.0.2",
     "ansi-regex": "5.0.1",
     "browserslist": "4.20.4",
-    "postcss": ">=8.2.13"
+    "postcss": "8.2.14"
   },
   "dependencies": {
     "@angular-builders/custom-webpack": "^13.1.0",
