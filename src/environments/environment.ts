@@ -46,6 +46,7 @@ export const environment = {
       widgetsApi: `${getApiUrl()}/settings/dashboard/widgets`,
       paymentsApi: `${getApiUrl()}/payments`,
       transactionAssignsApi: `${getApiUrl()}/transactionAssigns`,
+      callbackUrlBasePath: `${getApiUrl()}/public/finApi/callbacks`,
     };
   },
   // Don't push changes to this variables
