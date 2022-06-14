@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Accounting, InformationUnit } from '@app/core/models';
+import { InformationUnit } from '@app/core/models';
 import {
   EntityActions,
   getCostCenters1byRefObjectId,
@@ -7,7 +7,7 @@ import {
 } from '@app/core/entities';
 import { SummaryDialogComponent } from '@app/shared/components/summary-dialog/summary-dialog.component';
 import { MatDialog } from '@angular/material/dialog';
-import { JournalEntryService, PartnerService, RefObjectService, ApiService } from '@app/core/services';
+import { PartnerService, RefObjectService, ApiService } from '@app/core/services';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { PaymentInstanceFacadeService } from './paymentInstance/payment-instance-facade.service';
@@ -19,7 +19,6 @@ export class InfoUnitSummaryService {
   constructor(
     private store: Store<State>,
     private dialog: MatDialog,
-    private journalEntryService: JournalEntryService,
     private refObjectService: RefObjectService,
     private partnerService: PartnerService,
     private apiService: ApiService,
@@ -37,7 +36,7 @@ export class InfoUnitSummaryService {
   }
 
   getDataAndShowDialog(infoUnit: InformationUnit): void {
-    const { id, refObjectId, costCenter1Id, costCenter2Id, partnerId, accounting } = infoUnit;
+    const { id, refObjectId, costCenter1Id, costCenter2Id, partnerId } = infoUnit;
 
     this.loadCostCenters(refObjectId, costCenter1Id, costCenter2Id);
 
@@ -69,10 +68,4 @@ export class InfoUnitSummaryService {
       );
     }
   }
-
-  // loadJournalEntries(id: number, refObjectId: number, accounting: Accounting) {
-  //   if (refObjectId && accounting.bookingIds.length) {
-  //     this.journalEntryService.loadJournalEntriesByInfoUnitId(id);
-  //   }
-  // }
 }
