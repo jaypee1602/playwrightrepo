@@ -6,7 +6,7 @@ import { ApiService } from '@app/core/services';
 import { getInfoUnitsByStatusRange } from '@app/core/entities';
 import { State } from '@app/core/store';
 import { of } from 'rxjs';
-import { InfoUnitStatus } from '@app/core/models';
+import { InfoUnitStatusString } from '@app/core/models';
 import * as actions from './unifiedProcessView.actions';
 import { getSelectedInformationUnitId } from './unifiedProcessView.selectors';
 
@@ -20,8 +20,8 @@ export class UnifiedProcessViewEffects {
         this.store.select(getSelectedInformationUnitId),
         // making sure that we only navigating between the infoUnit's that visible at UPV
         this.store.select(getInfoUnitsByStatusRange, {
-          min: InfoUnitStatus.UPLOADED,
-          max: InfoUnitStatus.SERVICE_VALIDATED,
+          min: InfoUnitStatusString.UPLOADED,
+          max: InfoUnitStatusString.SERVICE_VALIDATED,
         }),
       ),
       // leaving only infoUnits ids

@@ -9,6 +9,7 @@ import {
   Partner,
   CostCenter,
   JournalEntryAccounting,
+  InfoUnitStatusString,
 } from '@app/core/models';
 import { FormGroup } from '@angular/forms';
 import { FormService, InfoUnitService } from '@app/core/services';
@@ -29,6 +30,8 @@ export class JournalEntryEditableComponent implements OnInit {
   entryFormGroup: FormGroup;
 
   journalEntries: JournalEntry[] = null;
+
+  infoUnitStatusString = InfoUnitStatusString;
 
   @Input() isLoading = false;
 
@@ -85,7 +88,7 @@ export class JournalEntryEditableComponent implements OnInit {
   @Output() journalEntryChange = new EventEmitter<JournalEntry[]>();
 
   constructor(private formService: FormService, private infoUnitService: InfoUnitService) {
-    this.entryFormGroup = this.formService.getBlankDetailsForm(JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS);
+    this.entryFormGroup = this.formService.getBlankDetailsForm(JournalEntrySourceType.UPV);
   }
 
   ngOnInit(): void {
@@ -114,4 +117,6 @@ export class JournalEntryEditableComponent implements OnInit {
     );
     return this.entryFormGroup.dirty ? edited : null;
   }
+
+  onSaveScheduledPaymentInstances(status) {}
 }

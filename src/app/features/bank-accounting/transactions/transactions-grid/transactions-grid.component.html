@@ -1,7 +1,7 @@
 <table mat-table
        matSort
        [dataSource]="dataSource"
-       [ngClass]="{'table-row-pointer': _isSelection}"
+       [ngClass]="{'table-row-pointer': _isSelection, 'styled-table': true,  'matching-payment': true}"
        aria-label="Transactions list"
        matSortActive="valueDate"
        matSortDirection="desc"
@@ -141,5 +141,5 @@
   [pageSize]="pageSize"
   [length]="length"
   [pageSizeOptions]="pageSizeOptions"
-  class="mat-paginator-sticky">
+  class="mat-paginator-sticky styled-paginator">
 </mat-paginator>

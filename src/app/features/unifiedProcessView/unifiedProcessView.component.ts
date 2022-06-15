@@ -1,4 +1,4 @@
-import { Component, OnDestroy, ViewChild, HostListener } from '@angular/core';
+import { Component, OnDestroy, ViewChild, HostListener, OnInit } from '@angular/core';
 import { combineLatest, Observable, of } from 'rxjs';
 import { filter, map, take, takeWhile } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
@@ -30,15 +30,13 @@ import {
   RefObject,
   CostCenter,
   Account,
-  InfoUnitStatus,
+  InfoUnitStatusString,
+  PaymentInstance,
 } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { routesList } from '@app/constants';
-import {
-  getIsLoadingComments,
-  getSelectedInformationUnit,
-  getSelectedMultipleInformationUnits,
-} from './unifiedProcessView.selectors';
+import { PaymentInstanceFacadeService } from '@app/core/services/paymentInstance/payment-instance-facade.service';
+import { getIsLoadingComments, getSelectedInformationUnit } from './unifiedProcessView.selectors';
 import * as actions from './unifiedProcessView.actions';
 
 interface CustomEvent {
@@ -52,7 +50,7 @@ interface CustomEvent {
   templateUrl: './unifiedProcessView.component.html',
   styleUrls: ['./unifiedProcessView.component.scss'],
 })
-export class UnifiedProcessViewComponent implements OnDestroy {
+export class UnifiedProcessViewComponent implements OnInit, OnDestroy {
   isLoading$: Observable<boolean>;
 
   isInfoUnitUpdating$: Observable<boolean>;
@@ -67,8 +65,6 @@ export class UnifiedProcessViewComponent implements OnDestroy {
 
   selectedInfoUnit: InformationUnit;
 
-  selectedMultipleInfoUnits: InformationUnit[] = [];
-
   showGrid = true;
 
   isPartnerNameExist = false;
@@ -77,7 +73,13 @@ export class UnifiedProcessViewComponent implements OnDestroy {
 
   refObjectTypeWasChanged = false;
 
-  journalEntries: JournalEntry[] = [];
+  journalEntries: JournalEntry[];
+
+  scheduledJournalEntries: { journalEntries: any; executionDateTime: any }[];
+
+  paymentsForApproveAndValidate: PaymentInstance[];
+
+  regularPaymentInstance: PaymentInstance | PaymentInstance[];
 
   refObjects: RefObject[];
 
@@ -109,40 +111,8 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     private accountService: AccountService,
     private route: ActivatedRoute,
     private router: Router,
-  ) {
-    this.isLoading$ = store.select(getInfoUnitsIsLoading);
-    this.isInfoUnitUpdating$ = store.select(getInfoUnitIsUpdating);
-    this.isLoadingAccounts$ = this.refObjectService.isLoadingRefObjAccounts$;
-    this.canUpload$ = this.store.select(canUpload);
-    this.isBumped$ = store.select(getInfoUnitIsBumped);
-
-    this.getInformationUnits$()
-      .pipe(untilDestroyed(this))
-      .subscribe((informationUnits: InformationUnit[]) => {
-        this.informationUnits = informationUnits;
-      });
-
-    store
-      .select(getSelectedInformationUnit)
-      .pipe(untilDestroyed(this))
-      .subscribe((selectedInfoUnit) => {
-        this.selectedInfoUnit = selectedInfoUnit;
-        this.handleInfoUnitSelection();
-      });
-
-    store
-      .select(getSelectedMultipleInformationUnits)
-      .pipe(untilDestroyed(this))
-      .subscribe((selectedMultipleInfoUnits) => {
-        this.selectedMultipleInfoUnits = selectedMultipleInfoUnits;
-      });
-
-    this.refObjects = this.refObjectService.refObjects;
-    if (this.selectedInfoUnit) {
-      this.handleInfoUnitSelection();
-    }
-    this.selectInformationUnitByParams();
-  }
+    private paymentInstanceFacadeService: PaymentInstanceFacadeService,
+  ) {}
 
   @HostListener('window:beforeunload', ['$event'])
   @HostListener('window:pagehide', ['$event'])
@@ -157,21 +127,64 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     return $event;
   }
 
-  private handleInitJournalEntries(selectedInfoUnit) {
+  public ngOnInit(): void {
+    this.isLoading$ = this.store.select(getInfoUnitsIsLoading);
+    this.isInfoUnitUpdating$ = this.store.select(getInfoUnitIsUpdating);
+    this.isLoadingAccounts$ = this.refObjectService.isLoadingRefObjAccounts$;
+    this.canUpload$ = this.store.select(canUpload);
+    this.isBumped$ = this.store.select(getInfoUnitIsBumped);
+    this.refObjects = this.refObjectService.refObjects;
+
+    this.selectInformationUnits();
+    this.getSelectedInformationUnit();
+    this.selectInformationUnitByParams();
+  }
+
+  public ngOnDestroy(): void {
+    this.deselectInfoUnit();
+    this.paymentInstanceFacadeService.clearPaymentInstance();
+  }
+
+  private handleInitJournalEntries(selectedInfoUnit: InformationUnit): void {
     const { id } = selectedInfoUnit;
-    if (selectedInfoUnit.accounting.bookingIds.length) {
-      this.journalEntryService.loadJournalEntriesByInfoUnitId(id);
-    }
-    this.journalEntryService
-      .getJournalEntriesByInfoUnitId(id)
+    this.paymentInstanceFacadeService
+      .getRegularJournalEntriesByInfoUnitId(id)
+      .pipe(untilDestroyed(this))
+      .pipe(takeWhile(() => this.selectedInfoUnit?.id === id))
+      .subscribe((journalEntries) => {
+        this.journalEntries = journalEntries;
+      });
+
+    this.paymentInstanceFacadeService
+      .getSheduledJournalEntriesByInfoUnitId(id)
       .pipe(untilDestroyed(this))
       .pipe(takeWhile(() => this.selectedInfoUnit?.id === id))
       .subscribe((journalEntries = []) => {
-        this.journalEntries = journalEntries;
+        if (journalEntries) {
+          this.scheduledJournalEntries = journalEntries.filter((val) => val.journalEntries?.length);
+        }
+      });
+
+    this.paymentInstanceFacadeService
+      .getPaymentsForApproveAndValidateByInfoUnitId(id)
+      .pipe(untilDestroyed(this))
+      .pipe(takeWhile(() => this.selectedInfoUnit?.id === id))
+      .subscribe((journalEntries = []) => {
+        if (journalEntries) {
+          this.paymentsForApproveAndValidate = journalEntries.filter((val) => val.journalEntries?.length);
+        }
+      });
+
+    this.paymentInstanceFacadeService
+      .getPaymentInstanceByInfoUnitId(id, 'REGULAR')
+      .pipe(untilDestroyed(this))
+      .pipe(takeWhile(() => this.selectedInfoUnit?.id === id))
+      .subscribe((paymentInstance) => {
+        this.regularPaymentInstance = paymentInstance;
       });
   }
 
-  async handleInitAccounts(): Promise<void> {
+  public async handleInitAccounts(): Promise<void> {
     const { refObjectId } = this.selectedInfoUnit;
     if (refObjectId) {
       if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length) {
@@ -192,14 +205,14 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     }
   }
 
-  confirmRedirect(): boolean | Observable<boolean> {
+  public confirmRedirect(): boolean | Observable<boolean> {
     if (this.infoUnitWasChanged) {
       return this.confirmDialogService.open('views.dialogues.confirmUnsavedInfoUnitChange');
     }
     return true;
   }
 
-  selectInfoUnit(informationUnit: InformationUnit): void {
+  public selectInfoUnit(informationUnit: InformationUnit): void {
     if (this.infoUnitWasChanged) {
       this.confirmDialogService
         .open('views.dialogues.confirmUnsavedInfoUnitChange')
@@ -214,19 +227,20 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     }
   }
 
-  private selectSingleInfoUnit(informationUnit: InformationUnit) {
+  private selectSingleInfoUnit(informationUnit: InformationUnit): void {
     if (informationUnit && this.selectedInfoUnit?.id !== informationUnit.id) {
       this.store.dispatch(actions.selectInformationUnit({ id: informationUnit.id }));
+      this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(informationUnit.id);
       this.addRouteParamsToUrl(informationUnit.id);
     }
   }
 
-  selectMultipleInfoUnits(informationUnit: InformationUnit): void {
+  public selectMultipleInfoUnits(informationUnit: InformationUnit): void {
     const { id } = informationUnit;
     this.store.dispatch(actions.selectMultipleInformationUnits({ id }));
   }
 
-  handleInfoUnitWasShared(): void {
+  public handleInfoUnitWasShared(): void {
     if (!this.showGrid) {
       this.togglePreviewMode();
     }
@@ -238,19 +252,19 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     }
   }
 
-  togglePreviewMode(): void {
+  public togglePreviewMode(): void {
     this.showGrid = !this.showGrid;
   }
 
-  selectNextInfoUnit(): void {
+  public selectNextInfoUnit(): void {
     this.store.dispatch(actions.selectNextInformationUnit({ order: 1 }));
   }
 
-  selectPrevInfoUnit(): void {
+  public selectPrevInfoUnit(): void {
     this.store.dispatch(actions.selectNextInformationUnit({ order: -1 }));
   }
 
-  deleteInfoUnits(infoUnits: InformationUnit[]): void {
+  public deleteInfoUnits(infoUnits: InformationUnit[]): void {
     this.confirmDialogService
       // TODO: refactor to use the fully qualified set of NgRx actions and notification at app.effects
       .afterConfirm(
@@ -270,35 +284,11 @@ export class UnifiedProcessViewComponent implements OnDestroy {
       });
   }
 
-  saveInfoUnit(): void {
-    if (this.selectedMultipleInfoUnits.length > 1) {
-      this.confirmDialogService
-        .open('views.dialogues.confirmMultipleInfoUnitsChange')
-        .pipe(untilDestroyed(this))
-        .subscribe((result) => {
-          if (result) {
-            // TODO: refactor that, because we will not get all infoUnits' journalEntries by infoUnitForm.getJournalEntries()
-            // it's better find the other solution to remove them all
-            if (this.infoUnitForm.getJournalEntries().isFormChanged && this.journalEntries?.length > 0) {
-              this.journalEntryService.deleteJournalEntries(
-                this.journalEntries.map((journalEntry) => journalEntry.id),
-              );
-            }
-            this.selectedMultipleInfoUnits.forEach(({ id }) => {
-              this.infoUnitForm.proceed(undefined, { notify: true, id });
-            });
-          }
-        });
-    } else {
-      this.infoUnitForm.proceed(undefined, { notify: true });
-    }
-  }
-
-  handleInfoUnitChangedState(isChanged: boolean): void {
+  public handleInfoUnitChangedState(isChanged: boolean): void {
     this.infoUnitWasChanged = isChanged;
   }
 
-  onSelectRefObject(refObjectId: number): void {
+  public onSelectRefObject(refObjectId: number): void {
     if (this.subscribedRefObjectId !== refObjectId && this.refObjects && this.refObjects.length) {
       const selectedRefObjectNodeType =
         this.selectedInfoUnit && this.refObjectService.getRefObjectType(this.selectedInfoUnit.refObjectId);
@@ -310,7 +300,7 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     this.getCostCenters(refObjectId, false);
   }
 
-  getCostCenters(refObjectId: number, isLoading?: boolean): void {
+  public getCostCenters(refObjectId: number, isLoading?: boolean): void {
     if (refObjectId) {
       this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId, isLoading }));
       this.costCenters1$ = this.store.select(getCostCenters1byRefObjectId, refObjectId);
@@ -323,14 +313,14 @@ export class UnifiedProcessViewComponent implements OnDestroy {
 
   private handleInfoUnitSelection(selectedInfoUnit = this.selectedInfoUnit) {
     if (selectedInfoUnit) {
-      this.handleInitJournalEntries(selectedInfoUnit);
       this.handleInitAccounts();
       this.getComments(selectedInfoUnit);
       this.getCostCenters(selectedInfoUnit.refObjectId);
+      this.handleInitJournalEntries(selectedInfoUnit);
     }
   }
 
-  getComments(selectedInfoUnit: InformationUnit): void {
+  public getComments(selectedInfoUnit: InformationUnit): void {
     this.store.dispatch(actions.infoUnitCommentsLoad({ infoUnitId: selectedInfoUnit.id }));
   }
 
@@ -345,11 +335,28 @@ export class UnifiedProcessViewComponent implements OnDestroy {
     });
   }
 
+  private selectInformationUnits(): void {
+    this.getInformationUnits$()
+      .pipe(untilDestroyed(this))
+      .subscribe((informationUnits: InformationUnit[]) => {
+        this.informationUnits = informationUnits;
+      });
+  }
+
+  private getSelectedInformationUnit(): void {
+    this.store
+      .select(getSelectedInformationUnit)
+      .pipe(untilDestroyed(this))
+      .subscribe((selectedInfoUnit) => {
+        this.selectedInfoUnit = selectedInfoUnit;
+        this.handleInfoUnitSelection();
+      });
+  }
+
   private getInformationUnits$(): Observable<InformationUnit[]> {
     return this.store
       .select(getInfoUnitsByStatusRange, {
-        min: InfoUnitStatus.CREATED,
-        max: InfoUnitStatus.PAYMENT_APPROVED,
+        min: InfoUnitStatusString.CREATED,
       })
       .pipe(
         map((infoUnits: InformationUnit[]) =>
@@ -372,16 +379,14 @@ export class UnifiedProcessViewComponent implements OnDestroy {
         const ifInfoUnitExists = infoUnits?.some((item) => item.id === infoUnitId);
         if (ifInfoUnitExists && infoUnitId) {
           this.store.dispatch(actions.selectInformationUnit({ id: infoUnitId }));
+          this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(infoUnitId);
         }
         if (infoUnits?.length && !infoUnitId) {
           const defaultInfoUnitId = infoUnits[0]?.id;
           this.store.dispatch(actions.selectInformationUnit({ id: defaultInfoUnitId }));
+          this.paymentInstanceFacadeService.loadPaymentInstancesByInfoUnitId(defaultInfoUnitId);
           this.addRouteParamsToUrl(defaultInfoUnitId);
         }
       });
-  }
-
-  ngOnDestroy(): void {
-    this.deselectInfoUnit();
   }
 }

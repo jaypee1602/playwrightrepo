@@ -1,12 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { ScheduledPayment } from '@app/core/models';
 import { SelectionModel } from '@angular/cdk/collections';
 import { animate, state, style, transition, trigger } from '@angular/animations';
-
-interface ScheduledPaymentAugmented extends ScheduledPayment {
-  $amount?: number;
-}
 
 @Component({
   selector: 'do-payments-for-approve-grid',
@@ -27,14 +22,17 @@ export class PaymentsForApproveGridComponent {
 
   selection = new SelectionModel(true, []);
 
-  expandedElement: ScheduledPayment | null;
+  expandedElement: any | null;
 
   totalAmount = 0;
 
-  _payments: ScheduledPayment[] = [];
+  _payments = [];
 
-  @Input() set payments(payments: ScheduledPayment[]) {
-    this._payments = payments.map(this.populateScheduleAmount);
+  @Input() set payments(payments) {
+    const scheduledPayments = payments.filter((payment) => payment.executionDateTime);
+    const regularPayments = payments.filter((payment) => !payment.executionDateTime);
+    const allPayments = [...scheduledPayments, ...regularPayments];
+    this._payments = allPayments.map(this.populateScheduleAmount);
     this.displayedColumns = [
       'select',
       'dueDate',
@@ -45,17 +43,18 @@ export class PaymentsForApproveGridComponent {
       'approved',
     ];
     this.initTable(this._payments);
+    this.selection?.clear();
   }
 
-  get payments(): ScheduledPayment[] {
+  get payments() {
     return this._payments;
   }
 
-  @Output() validateScheduledPayments: EventEmitter<ScheduledPayment[]> = new EventEmitter();
+  @Output() selectPaymentsForValidate: EventEmitter<any[]> = new EventEmitter();
 
-  @Output() selectPaymentsForApprove: EventEmitter<ScheduledPayment[]> = new EventEmitter();
+  @Output() selectPaymentsForApprove: EventEmitter<any[]> = new EventEmitter();
 
-  initTable(payments: ScheduledPaymentAugmented[]): void {
+  initTable(payments: any[]): void {
     this.dataSource = new MatTableDataSource(payments);
   }
 
@@ -65,13 +64,13 @@ export class PaymentsForApproveGridComponent {
       return null;
     }
     const numSelected = this.selection.selected.length;
-    const notApproved = this.dataSource.data.filter((item) => !item.approved).length;
+    const notApproved = this.dataSource.data.filter((item) => !item.approvedDate).length;
     return numSelected === notApproved;
   }
 
   /** Whether all selected payments are approved */
   isAllApproved(): boolean {
-    return this.payments.every((item) => item.approved);
+    return this.payments.every((item) => item.approvedDate);
   }
 
   /** Selects all rows if they are not all selected; otherwise clear selection. */
@@ -82,25 +81,28 @@ export class PaymentsForApproveGridComponent {
     const payments = this.dataSource.data;
     if (this.isAllSelected()) {
       this.selection.clear();
+      this.selectPaymentsForValidate.emit([]);
       this.selectPaymentsForApprove.emit([]);
     } else {
-      const notApproved = payments.filter((item) => !item.approved);
-      this.selection.select(...notApproved);
-      this.selectPaymentsForApprove.emit(notApproved);
+      const notApprovedPayments = payments.filter((payment) => !payment.approvedDate);
+      this.selection.select(...notApprovedPayments);
+      this.selectPaymentsForValidate.emit(this.selection.selected);
+      this.selectPaymentsForApprove.emit(this.selection.selected);
     }
     this.calculateTotalAmount();
   }
 
-  toggle(payment: ScheduledPayment): void {
-    if (payment?.approved) {
+  toggle(payment): void {
+    if (payment?.approvedDate) {
       return;
     }
     this.selection.toggle(payment);
+    this.selectPaymentsForValidate.emit(this.selection.selected);
     this.selectPaymentsForApprove.emit(this.selection.selected);
     this.calculateTotalAmount();
   }
 
-  private populateScheduleAmount(schedule: ScheduledPaymentAugmented) {
+  private populateScheduleAmount(schedule) {
     return {
       ...schedule,
       $amount: schedule.journalEntries.reduce((acc, entry) => {

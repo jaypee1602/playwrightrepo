@@ -11,6 +11,10 @@
   margin-bottom: 20px;
 }
 
+.summary-group-title {
+  margin-bottom: 10px;
+}
+
 .title-text {
   font-size: 18px;
   padding: 4px 20px 4px 0;
@@ -80,12 +84,15 @@
 
   ::ng-deep {
     .mat-content {
-      display: block;
+      display: grid;
+      gap: 10px;
     }
 
     .mat-expansion-panel-body {
       padding: 0 24px;
-      margin-bottom: -4px;
+      display: grid;
+      gap: 10px;
+
 
       .hr {
         margin: 8px -24px 17px;

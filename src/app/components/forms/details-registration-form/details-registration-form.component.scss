@@ -4,14 +4,28 @@
   padding-top: 5px;
 }
 
-.remove-btn {
-  position: absolute;
-  top: -9px;
-  right: 0;
+.remove-btn_container {
+  display: flex;
+  align-items: center;
 
-  tr & {
-    right: 15px !important;
+  .remove-btn {
+    color: #065955;
+
+    tr & {
+      right: 15px !important;
+    }
+
+    &:disabled {
+     i {
+       opacity: 0.5;
+     }
+    }
   }
+}
+
+.save-payments-btn {
+  display: flex;
+  justify-content: right;
 }
 
 .position-row {
@@ -37,6 +51,16 @@
 
 .btn-add-position {
   margin: 7px 0;
+}
+
+.options-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .options {
+    margin: 0;
+  }
 }
 
 .options {

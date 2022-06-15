@@ -43,7 +43,7 @@
         <div *ngIf="!isMultipleForm" class="buttons-holder">
           <teal-button
             #preRegistrationProceedBtn
-            *ngIf="_infoUnit.status < status.PRE_ASCERTAINED"
+            *ngIf="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.PRE_ASCERTAINED"
             type="button"
             size="medium"
             buttonClass="primary"
@@ -53,7 +53,8 @@
           </teal-button>
           <teal-button
             #preRegistrationProceedBtn
-            *ngIf="_infoUnit.status >= status.PRE_ASCERTAINED && preRegistrationForm.isChanged && preRegistrationForm.isValid"
+            *ngIf="infoUnitStatusNumber[_infoUnit.status] >= infoUnitStatusNumber.PRE_ASCERTAINED &&
+              preRegistrationForm.isChanged && preRegistrationForm.isValid"
             type="button"
             size="medium"
             buttonClass="primary"
@@ -141,7 +142,7 @@
         </div>
         <div *ngIf="!isMultipleForm" class="buttons-holder">
           <teal-button
-            *ngIf="_infoUnit.status < status.PRE_ASCERTAINED_HAS_PARTNER"
+            *ngIf="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER"
             type="button"
             size="medium"
             buttonClass="primary"
@@ -152,7 +153,7 @@
 
           <teal-button
             *ngIf="
-            _infoUnit.status >= status.PRE_ASCERTAINED_HAS_PARTNER
+            infoUnitStatusNumber[_infoUnit.status] >= infoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER
             && (partnerFieldsContainer.isChanged || selectedPartnerId !== _infoUnit.partnerId)
             && partnerFieldsContainer.isValid"
             type="button"
@@ -175,7 +176,8 @@
   </mat-expansion-panel>
 
   <mat-expansion-panel
-    *ngIf="hasAscertainmentRights && !isMultipleForm && !isImportantDocument && (_infoUnit?.status >= status.PRE_ASCERTAINED_HAS_PARTNER)"
+    *ngIf="hasAscertainmentRights && !isMultipleForm && !isImportantDocument &&
+      (infoUnitStatusNumber[_infoUnit?.status] >= infoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER)"
     [expanded]="detailsRegistrationPanelState"
     (opened)="detailsRegistrationPanelState = true"
     (closed)="detailsRegistrationPanelState = false">
@@ -278,7 +280,7 @@
 
           <teal-button
             #detailsRegistrationProceedBtn
-            *ngIf="_infoUnit.status < status.ASCERTAINED"
+            *ngIf="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.ASCERTAINED"
             type="button"
             size="medium"
             buttonClass="primary"
@@ -295,7 +297,7 @@
 
           <teal-button
             #detailsRegistrationProceedBtn
-            *ngIf="_infoUnit.status >= status.ASCERTAINED
+            *ngIf="infoUnitStatusNumber[_infoUnit.status] >= infoUnitStatusNumber.ASCERTAINED
               && ((detailsRegistrationDates?.isChanged && !!detailsRegistrationDates?.isValid)
               || (form200IsChanged && formGroup200.valid))"
             type="button"
@@ -368,14 +370,14 @@
     </do-payment-scheduler-form>
 
     <div class="proceed-buttons" *ngIf="hasValidateRights">
-      <div class="status-changes" *ngIf="_infoUnit.status >= status.ASCERTAINMENT_VALIDATED">
+      <div class="status-changes" *ngIf="infoUnitStatusNumber[_infoUnit.status] >= infoUnitStatusNumber.ASCERTAINMENT_VALIDATED">
         <ng-container *ngIf="statusChange300?.created">
           <span translate>infoUnit.registrationCheckedBy</span>: <strong>
             {{[statusChange300?.executingUserId] | usersNames}}
           </strong> | {{statusChange300?.created | localizedDate:'dd.MM.yyyy HH:mm'}}
           <br>
         </ng-container>
-        <ng-container *ngIf="_infoUnit.status >= status.SERVICE_VALIDATED && statusChange400?.created">
+        <ng-container *ngIf="infoUnitStatusNumber[_infoUnit.status] >= infoUnitStatusNumber.SERVICE_VALIDATED && statusChange400?.created">
           <span translate>infoUnit.performanceConfirmedBy</span>: <strong>
             {{[statusChange400?.executingUserId] | usersNames}}
           </strong> | {{statusChange400?.created | localizedDate:'dd.MM.yyyy HH:mm'}}
@@ -391,28 +393,29 @@
       </teal-button>
 
       <teal-button
-        *ngIf="_infoUnit.status < status.ASCERTAINMENT_VALIDATED"
+        *ngIf="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.ASCERTAINMENT_VALIDATED"
         type="button"
         size="medium"
         buttonClass="primary"
         [text]="'infoUnit.registrationChecked' | translate"
-        (buttonClickHandler)="proceed(status.ASCERTAINMENT_VALIDATED)"
-        [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
+        (buttonClickHandler)="proceed(infoUnitStatusString.ASCERTAINMENT_VALIDATED)"
+        [disabled]="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.ASCERTAINED || isUpdating">
       </teal-button>
       <teal-button
-        *ngIf="_infoUnit.status < status.SERVICE_VALIDATED"
+        *ngIf="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.SERVICE_VALIDATED"
         type="button"
         size="medium"
         buttonClass="primary"
         [text]="'infoUnit.performanceConfirmation' | translate"
-        (buttonClickHandler)="proceed(status.SERVICE_VALIDATED)"
-        [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
+        (buttonClickHandler)="proceed(infoUnitStatusString.SERVICE_VALIDATED)"
+        [disabled]="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.ASCERTAINED || isUpdating">
       </teal-button>
     </div>
   </mat-expansion-panel>
 
   <mat-expansion-panel
-    *ngIf="hasApprovePaymentsRights && !isMultipleForm && (_infoUnit?.status >= status.PRE_ASCERTAINED_HAS_PARTNER)"
+    *ngIf="hasApprovePaymentsRights && !isMultipleForm &&
+      (infoUnitStatusNumber[_infoUnit?.status] >= infoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER)"
     [hideToggle]="true" class="panel-no-toggle">
     <mat-expansion-panel-header (keydown.enter)="$event.stopImmediatePropagation()" collapsedHeight="48px" expandedHeight="48px">
       <mat-panel-title (click)="$event.stopPropagation()">
@@ -435,7 +438,7 @@
             buttonClass="primary"
             [text]="'actions.share' | translate"
             (buttonClickHandler)="shareInfoUnit()"
-            [disabled]="_infoUnit.status < status.ASCERTAINED || isUpdating">
+            [disabled]="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.ASCERTAINED || isUpdating">
           </teal-button>
 
           <teal-button
@@ -445,7 +448,7 @@
             buttonClass="primary"
             [text]="'actions.save' | translate"
             (buttonClickHandler)="hideInfoUnit()"
-            [disabled]="_infoUnit.status < status.PRE_ASCERTAINED || isUpdating">
+            [disabled]="infoUnitStatusNumber[_infoUnit.status] < infoUnitStatusNumber.PRE_ASCERTAINED || isUpdating">
         </teal-button>
       </mat-panel-title>
     </mat-expansion-panel-header>

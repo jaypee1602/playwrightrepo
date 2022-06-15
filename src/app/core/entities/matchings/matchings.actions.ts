@@ -6,15 +6,16 @@ import { MatchingDifferenceAction } from '@app/constants';
 export const CreateMatching = createAction(
   '[Matching API] Create Matching',
   props<{
-    informationUnitIds: number[];
+    paymentInstanceIds: number[];
     transactionIds: number[];
     differenceAction?: MatchingDifferenceAction;
+    refObjectId: number;
   }>(),
 );
 
 export const CreateMatchingSuccess = createAction(
   '[Matching API] Create Matching Success',
-  props<{ matching: Matching }>(),
+  props<{ matching: Matching; refObjectId?: number }>(),
 );
 
 export const CreateMatchingFail = createAction(
@@ -44,11 +45,14 @@ export const LoadMatchingsFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
-export const DeleteMatching = createAction('[Matching API] Delete Matching', props<{ id: number }>());
+export const DeleteMatching = createAction(
+  '[Matching API] Delete Matching',
+  props<{ id: number; refObjectId: number }>(),
+);
 
 export const DeleteMatchingSuccess = createAction(
   '[Matching API] Delete Matching Success',
-  props<{ id: number }>(),
+  props<{ id: number; refObjectId: number }>(),
 );
 
 export const DeleteMatchingFail = createAction(

@@ -7,7 +7,6 @@ import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-obj
 import { HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { BankSearchSelectModule } from '@app/components/bank-search/bank-search-select.module';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { TranslateModule } from '@ngx-translate/core';
 import { NumberInputModule } from '@app/components/number-input/number-input.module';
@@ -28,7 +27,6 @@ describe('PaymentComponent', () => {
           CardViewModule,
           RefObjectSelectModule,
           HttpClientModule,
-          BankSearchSelectModule,
           RouterModule.forRoot([]),
           TranslateModule.forRoot(),
           MatSnackBarModule,

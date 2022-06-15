@@ -1,6 +1,6 @@
 {
   "name": "do24",
-  "version": "2.5.1",
+  "version": "3.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -15,7 +15,7 @@
     "build:prod": "ng build --build-optimizer --configuration production",
     "build:prod-stats": "ng build --build-optimizer --configuration production --stats-json",
     "bundle-report": "webpack-bundle-analyzer dist/do24/stats.json",
-    "convert-api-types": "npx openapi-typescript https://raw.githubusercontent.com/Digital-Office-24/web-backend/master/src/docs/openapi-doc.yaml?token=AULCMU275R5PRWIJ2QCUSTDBCTQM6 --output src/app/core/models/openapi.ts",
+    "convert-api-types": "npx openapi-typescript https://raw.githubusercontent.com/Digital-Office-24/web-backend/develop/src/docs/openapi-doc.yaml?token=GHSAT0AAAAAABKZIL5FLTCPLIXCBN4MPU4SYSYGGOA --output src/app/core/models/openapi.ts",
     "docs:json": "npx compodoc --config projects/teal-ui/.compodocrc.json --exportFormat json",
     "storybook": "npm run docs:json && start-storybook -p 6006",
     "build-storybook": "npm run docs:json && build-storybook --no-dll --port 6006",
@@ -43,8 +43,8 @@
     "glob-parent": "5.1.2",
     "ssri": "6.0.2",
     "ansi-regex": "5.0.1",
-    "browserslist": ">=4.16.5",
-    "postcss": ">=8.2.13"
+    "browserslist": "4.20.4",
+    "postcss": "8.2.14"
   },
   "dependencies": {
     "@angular-builders/custom-webpack": "^13.1.0",

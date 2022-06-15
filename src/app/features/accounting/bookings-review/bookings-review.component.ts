@@ -229,10 +229,10 @@ export class BookingsReviewComponent implements OnInit {
   editJournalEntry(journalEntry: JournalEntry): void {
     const { refObjectId } = journalEntry;
     this.getCostCenters(refObjectId);
-    let infoUnit: InformationUnit = null;
-    if (journalEntry.sourceType === JournalEntrySourceType.UPV) {
-      infoUnit = this.infoUnits.find((iu) => iu.accounting?.bookingIds.includes(journalEntry.id));
-    }
+    const infoUnit: InformationUnit = null;
+    // if (journalEntry.sourceType === JournalEntrySourceType.UPV) {
+    //   infoUnit = this.infoUnits.find((iu) => iu.accounting?.bookingIds.includes(journalEntry.id));
+    // }
     const dialogRef = this.dialog.open(EditJournalEntryDialogComponent, {
       width: '640px',
       panelClass: 'dialog-centered',

@@ -1,11 +1,5 @@
 import { createAction, props } from '@ngrx/store';
-import {
-  CashBookTransaction,
-  Payment,
-  Transaction,
-  PaymentInstance,
-  PaymentPositions,
-} from '@app/core/models';
+import { CashBookTransaction, Payment, Transaction, PaymentPositions } from '@app/core/models';
 import { HttpErrorResponse } from '@angular/common/http';
 
 export const createTransaction = createAction(
@@ -40,7 +34,7 @@ export const loadCashBookTransactionsFail = createAction(
 
 export const createPayment = createAction(
   '[Payments API] Create Payment',
-  props<{ finApiBankAccountId: number; positions: PaymentPositions[] }>(),
+  props<{ callbackUrlBasePath: string; finApiBankAccountId: number; positions: PaymentPositions[] }>(),
 );
 
 export const createPaymentSuccess = createAction('[Payments API] Create Payment Success');
@@ -86,20 +80,5 @@ export const loadAssignedTransactionSuccess = createAction(
 
 export const loadAssignedTransactionFail = createAction(
   '[Transaction Assigns API] Get JournalEntry By Id Fail',
-  props<{ error: HttpErrorResponse }>(),
-);
-
-export const loadPaymentInstances = createAction(
-  '[InformationUnits API] Load Payment Instances',
-  props<{ refObjectId: number }>(),
-);
-
-export const loadPaymentInstancesSuccess = createAction(
-  '[InformationUnits API] Load Payment Instances Success',
-  props<{ paymentInstances: PaymentInstance[] }>(),
-);
-
-export const loadPaymentInstancesFail = createAction(
-  '[InformationUnits API] Load Payment Instances Fail',
   props<{ error: HttpErrorResponse }>(),
 );

@@ -34,10 +34,3 @@ export const getIsLoadingAssignedTransaction = createSelector(
   getBankAccountingState,
   (state) => state.isLoadingAssignedTransaction,
 );
-
-export const getPaymentInstances = createSelector(getBankAccountingState, (state) => state.paymentInstances);
-
-export const getPaymentInstancesIsLoading = createSelector(
-  getBankAccountingState,
-  (state) => state.isLoadingPaymentInstances,
-);

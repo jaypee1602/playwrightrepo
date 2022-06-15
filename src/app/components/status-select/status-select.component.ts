@@ -29,7 +29,7 @@ export class StatusSelectComponent {
 
   @Output() selectStatuses = new EventEmitter();
 
-  onSelectStatuses(ids: number[]): void {
+  onSelectStatuses(ids: string[]): void {
     const statuses = ids.map((id) => this.statuses.find((item) => item.id === id));
     this.selectStatuses.emit(statuses);
   }

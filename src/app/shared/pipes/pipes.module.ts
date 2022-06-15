@@ -21,6 +21,7 @@ import { CardIbanPipe } from './card-iban.pipe';
 import { BankAccountCurrencyPipe } from './bank-account-currency.pipe';
 import { UserRightsPipe } from './user-rights.pipe';
 import { PartnerIbanPipe } from './partner-iban.pipe';
+import { CategoryPipe } from './category.pipe';
 
 @NgModule({
   declarations: [
@@ -46,6 +47,7 @@ import { PartnerIbanPipe } from './partner-iban.pipe';
     BankAccountCurrencyPipe,
     UserRightsPipe,
     PartnerIbanPipe,
+    CategoryPipe,
   ],
   exports: [
     LocalizedCurrencyPipe,
@@ -70,6 +72,7 @@ import { PartnerIbanPipe } from './partner-iban.pipe';
     BankAccountCurrencyPipe,
     UserRightsPipe,
     PartnerIbanPipe,
+    CategoryPipe,
   ],
 })
 export class PipesModule {}

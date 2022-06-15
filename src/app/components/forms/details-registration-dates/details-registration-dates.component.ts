@@ -34,6 +34,8 @@ export class DetailsRegistrationDatesComponent
 
   currencyList = [{ id: 1, name: 'EUR' }];
 
+  private _isContract: boolean;
+
   @Input() set infoUnit(iu: InformationUnit) {
     if (!iu) return;
     this.setInitialValue(iu);
@@ -53,8 +55,6 @@ export class DetailsRegistrationDatesComponent
     }
   }
 
-  private _isContract: boolean;
-
   @Input() set isContract(value: boolean) {
     this._isContract = value;
     this.handleCategoryType();
@@ -67,29 +67,41 @@ export class DetailsRegistrationDatesComponent
 
   @Output() focusOut = new EventEmitter();
 
-  @Output() changes = new EventEmitter<{ invoiceNumber: string; accounting: JournalEntryAccounting }>();
+  @Output() changes = new EventEmitter<{
+    invoiceNumber: string;
+    accounting: JournalEntryAccounting;
+    formStatus: boolean;
+  }>();
 
-  changeDocumentDate(value: Date): void {
+  constructor(public formService: FormService, private utilsService: UtilsService) {
+    super(formService);
+  }
+
+  public ngOnDestroy(): void {
+    this.destroy();
+  }
+
+  public changeDocumentDate(value: Date): void {
     if (!this.minDate && value && !(this.maxDate && this.maxDate < value)) {
       this.minDate = value;
       this.formAccounting.controls.serviceDateStart.patchValue(value);
     }
   }
 
-  changeDueDate(value: Date): void {
+  public changeDueDate(value: Date): void {
     if (!this.formAccounting.value.documentDate) {
       this.formAccounting.controls.documentDate.patchValue(value);
       this.changeDocumentDate(value);
     }
   }
 
-  changeTerminationDate(): void {
+  public changeTerminationDate(): void {
     this.resubmissionDate = null;
     this.formContract.controls.resubmissionDate.patchValue(null);
   }
 
   // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-  setMaxResubmissionDate(date): Date {
+  public setMaxResubmissionDate(date): Date {
     if (date) {
       // max resubmissionDate = latestTerminationDate - 14 days
       const formatDate = typeof date === 'string' ? date : date.format('YYYY-MM-DD');
@@ -100,16 +112,7 @@ export class DetailsRegistrationDatesComponent
     return null;
   }
 
-  private clearDates() {
-    this.minDate = null;
-    this.maxDate = null;
-  }
-
-  constructor(public formService: FormService, private utilsService: UtilsService) {
-    super(formService);
-  }
-
-  handleCategoryType(): void {
+  public handleCategoryType(): void {
     const year = this.formAccounting.controls.preliminaryVatReturnDate.get('year');
     const month = this.formAccounting.controls.preliminaryVatReturnDate.get('month');
     if (this.isContract) {
@@ -148,21 +151,25 @@ export class DetailsRegistrationDatesComponent
   }
 
   protected afterChanges(value: { invoiceNumber: string; accounting: JournalEntryAccounting }): void {
-    this.changes.emit({ ...value, accounting: value.accounting as JournalEntryAccounting });
+    this.changes.emit({
+      ...value,
+      accounting: value.accounting as JournalEntryAccounting,
+      formStatus: this.formGroup.dirty,
+    });
   }
 
   // abstract methods of the base class //
-  createInitialForm(): FormGroup {
+  public createInitialForm(): FormGroup {
     return this.formService.getBlankDetailsAccounting();
   }
 
-  setInitialValue(iu: InformationUnit): void {
+  public setInitialValue(iu: InformationUnit): void {
     super.setInitialValue(iu);
     this.formAccounting.get('dueDate').clearValidators();
     this.formAccounting.patchValue({ currency: 'EUR' });
   }
 
-  setFormValue(iu: InformationUnit): void {
+  public setFormValue(iu: InformationUnit): void {
     const preliminaryVatReturnDate = this.formService.setPreliminaryVatReturnDate(
       iu.accounting.preliminaryVatReturnDate || iu.accounting.serviceDateStart,
     );
@@ -172,34 +179,36 @@ export class DetailsRegistrationDatesComponent
       iu.accounting?.documentDate;
     const accounting = { ...iu.accounting, preliminaryVatReturnDate, dueDate };
     this.formGroup.patchValue({ ...iu, accounting: accounting as JournalEntryAccounting });
+    // this.formAccounting.patchValue({ accounting });
     this.storeFormHash();
   }
   // --------------------------------- //
 
-  disable(): void {
+  public disable(): void {
     super.disable();
     if (this.formContract) {
       this.formContract.disable();
     }
   }
 
-  enable(): void {
+  public enable(): void {
     super.enable();
     if (this.formContract) {
       this.formContract.enable();
     }
   }
 
-  ngOnDestroy(): void {
-    this.destroy();
-  }
-
-  onServiceDateStartChange(date: Date): void {
+  public onServiceDateStartChange(date: Date): void {
     this.minDate = date;
     this.formService.prefillPreliminaryVatReturnDateByServiceDate(
       this.utilsService.dateToISOString(date),
       this.initialValue?.accounting?.preliminaryVatReturnDate,
       this.formAccounting.controls.preliminaryVatReturnDate,
     );
+  }
+
+  private clearDates() {
+    this.minDate = null;
+    this.maxDate = null;
   }
 }

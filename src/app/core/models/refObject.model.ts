@@ -80,7 +80,6 @@ export function generateMockRefObjects(): RefObject[] {
       parentIds: [],
       childrenIds: [],
       bookingIds: [],
-      workspaceId: 12851,
     },
     {
       id: 11565,
@@ -104,7 +103,6 @@ export function generateMockRefObjects(): RefObject[] {
       parentIds: [11561],
       childrenIds: [],
       bookingIds: [],
-      workspaceId: 11562,
     },
   ];
 }
@@ -132,6 +130,5 @@ export function generateMockRefObject(): RefObject {
     parentIds: [11561],
     childrenIds: [],
     bookingIds: [],
-    workspaceId: 11562,
   };
 }
