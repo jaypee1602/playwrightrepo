@@ -23,35 +23,35 @@ export class MatchingsEffects {
   createMatching$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.CreateMatching),
-      mergeMap(({ informationUnitIds, transactionIds, differenceAction }) =>
-        this.apiService.createMatching({ informationUnitIds, transactionIds, differenceAction }).pipe(
-          map((matching) => actions.CreateMatchingSuccess({ matching })),
+      mergeMap(({ paymentInstanceIds, transactionIds, differenceAction, refObjectId }) =>
+        this.apiService.createMatching({ paymentInstanceIds, transactionIds, differenceAction }).pipe(
+          map((matching) => actions.CreateMatchingSuccess({ matching, refObjectId })),
           catchError((error) => of(actions.CreateMatchingFail({ error }))),
         ),
       ),
     ),
   );
 
-  updateMatching$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(actions.UpdateMatching),
-      switchMap(({ matchingId, informationUnitIds, transactionIds, differenceAction }) =>
-        this.apiService
-          .updateMatching(matchingId, { informationUnitIds, transactionIds, differenceAction })
-          .pipe(
-            map((matching) => actions.CreateMatchingSuccess({ matching })),
-            catchError((error) => of(actions.CreateMatchingFail({ error }))),
-          ),
-      ),
-    ),
-  );
+  // updateMatching$ = createEffect(() =>
+  //   this.actions$.pipe(
+  //     ofType(actions.UpdateMatching),
+  //     switchMap(({ matchingId, informationUnitIds, transactionIds, differenceAction }) =>
+  //       this.apiService
+  //         .updateMatching(matchingId, { informationUnitIds, transactionIds, differenceAction })
+  //         .pipe(
+  //           map((matching) => actions.CreateMatchingSuccess({ matching })),
+  //           catchError((error) => of(actions.CreateMatchingFail({ error }))),
+  //         ),
+  //     ),
+  //   ),
+  // );
 
   deleteMatching$ = createEffect(() =>
     this.actions$.pipe(
       ofType(actions.DeleteMatching),
-      mergeMap(({ id }) =>
+      mergeMap(({ id, refObjectId }) =>
         this.apiService.deleteMatching(id).pipe(
-          map(() => actions.DeleteMatchingSuccess({ id })),
+          map(() => actions.DeleteMatchingSuccess({ id, refObjectId })),
           catchError((error) => of(actions.DeleteMatchingFail({ error }))),
         ),
       ),

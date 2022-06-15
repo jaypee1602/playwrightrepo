@@ -1,5 +1,5 @@
 import { createSelector, createFeatureSelector, combineReducers, Action } from '@ngrx/store';
-import { PartnerType, RefObject } from '@app/core/models';
+import { InfoUnitStatusNumber, PartnerType, PaymentInstance, RefObject } from '@app/core/models';
 import {
   CategoriesActions,
   CategoriesReducer,
@@ -97,6 +97,14 @@ import {
   TransactionAssignsSelectors,
 } from './transactionAssigns';
 
+import {
+  PaymentInstanceEffects,
+  PaymentInstanceActions,
+  PaymentInstanceReducer,
+  PaymentInstanceState,
+  PaymentInstanceSelectors,
+} from './paymentInstance';
+
 export interface EntityState {
   categories: CategoriesState;
   refObjects: RefObjectsState;
@@ -112,6 +120,7 @@ export interface EntityState {
   importContainers: ImportContainersState;
   matchings: MatchingsState;
   transactionAssigns: TransactionAssignsState;
+  paymentInstance: PaymentInstanceState;
 }
 
 export function EntityReducer(state: EntityState, action: Action): EntityState {
@@ -130,6 +139,7 @@ export function EntityReducer(state: EntityState, action: Action): EntityState {
     importContainers: ImportContainersReducer,
     matchings: MatchingsReducer,
     transactionAssigns: TransactionAssignsReducer,
+    paymentInstance: PaymentInstanceReducer,
   })(state, action);
 }
 
@@ -148,6 +158,7 @@ export const EntityEffects = [
   ImportContainersEffects,
   MatchingsEffects,
   TransactionAssignsEffects,
+  PaymentInstanceEffects,
 ];
 
 export const EntityActions = {
@@ -165,6 +176,7 @@ export const EntityActions = {
   ImportContainersActions,
   MatchingsActions,
   TransactionAssignsActions,
+  PaymentInstanceActions,
 };
 
 export const getEntityState = createFeatureSelector<EntityState>('entity');
@@ -235,7 +247,15 @@ export const getInfoUnitsState = createSelector(getEntityState, (state: EntitySt
 export const getInfoUnitsEntities = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectEntities);
 export const getInfoUnitsAll = createSelector(getInfoUnitsState, InfoUnitsSelectors.selectAll);
 export const getInfoUnitsByStatusRange = createSelector(getInfoUnitsAll, (infoUnits, range) =>
-  infoUnits.filter((infoUnit) => infoUnit.status >= range.min && infoUnit.status < range.max),
+  infoUnits.filter((infoUnit) => {
+    if (range?.min && !range?.max) {
+      return InfoUnitStatusNumber[infoUnit.status] >= InfoUnitStatusNumber[range.min];
+    }
+    return (
+      InfoUnitStatusNumber[infoUnit.status] >= InfoUnitStatusNumber[range.min] &&
+      InfoUnitStatusNumber[infoUnit.status] < InfoUnitStatusNumber[range.max]
+    );
+  }),
 );
 export const getInfoUnitsIsLoading = createSelector(getInfoUnitsState, (state) => state.isLoading);
 export const getInfoUnitIsUpdating = createSelector(getInfoUnitsState, (state) => state.isInfoUnitUpdating);
@@ -437,3 +457,78 @@ export const getTransactionAssignsIsLoading = createSelector(
   transactionAssignsState,
   (state) => state.isLoading,
 );
+
+// --- PaymentInstance ---
+
+export const paymentInstanceState = createSelector(
+  getEntityState,
+  (state: EntityState) => state.paymentInstance,
+);
+
+export const getPaymentInstanceAll = createSelector(paymentInstanceState, PaymentInstanceSelectors.selectAll);
+
+export const getPaymentInstancesIsLoading = createSelector(paymentInstanceState, (state) => state.isLoading);
+
+export const getpaymentInstanceById = (id: number) =>
+  createSelector(getPaymentInstanceAll, (paymentInstances) =>
+    paymentInstances?.find((paymentInstance: PaymentInstance) => paymentInstance.id === id),
+  );
+
+export const getpaymentInstanceByInfoUnitId = (id: number, type?: string) =>
+  createSelector(
+    getPaymentInstanceAll,
+    (paymentInstances) => {
+      if (type === 'SCHEDULED') {
+        return paymentInstances.filter(
+          (paymentInstance: PaymentInstance) =>
+            paymentInstance.informationUnitId === id && paymentInstance.type === type,
+        );
+      }
+      if (type === 'REGULAR') {
+        return paymentInstances?.find(
+          (paymentInstance: PaymentInstance) =>
+            paymentInstance.informationUnitId === id && paymentInstance.type === type,
+        );
+      }
+      return paymentInstances.filter((paymentInstance) => paymentInstance.informationUnitId === id);
+    },
+    // paymentInstances?.find((paymentInstance) => paymentInstance.informationUnitId === id),
+  );
+
+export const getRegularJournalEntriesByInfoUnitId = (id: number) =>
+  createSelector(
+    getpaymentInstanceByInfoUnitId(id, 'REGULAR'),
+    (paymentInstace: any) => paymentInstace?.journalEntries,
+  );
+
+export const getSheduledJournalEntriesByInfoUnitId = (id: number) =>
+  createSelector(getpaymentInstanceByInfoUnitId(id, 'SCHEDULED'), (paymentInstaces: PaymentInstance[]) =>
+    paymentInstaces.map((paymentInstace) => ({
+      journalEntries: paymentInstace.journalEntries,
+      executionDateTime: paymentInstace?.executionDate,
+    })),
+  );
+
+export const getPaymentsForApproveAndValidateByInfoUnitId = (id: number) =>
+  createSelector(getpaymentInstanceByInfoUnitId(id), (paymentInstaces: PaymentInstance[]) =>
+    paymentInstaces.map((paymentInstace) => ({
+      journalEntries: paymentInstace.journalEntries,
+      executionDateTime: paymentInstace?.executionDate,
+      approvedDate: paymentInstace?.approvedDate,
+      validatedDate: paymentInstace?.validatedDate,
+      id: paymentInstace?.id,
+    })),
+  );
+
+export const getPaymentInstancesSortedByDueDate = () =>
+  createSelector(getPaymentInstanceAll, (paymentInstances: PaymentInstance[]) =>
+    paymentInstances.reduce((groups, paymentInstance) => {
+      const date = paymentInstance.dueDate.slice(0, 7);
+      if (!groups[date]) {
+        // eslint-disable-next-line no-param-reassign
+        groups[date] = [];
+      }
+      groups[date].push(paymentInstance);
+      return groups;
+    }, {}),
+  );

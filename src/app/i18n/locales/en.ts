@@ -54,6 +54,7 @@ export const en = {
     confirmingPapers: 'Information units',
     bookings: 'Bookings',
     booking: 'Booking',
+    position: 'Position',
   },
   navigation: {
     upv: 'Workflow',
@@ -547,6 +548,7 @@ export const en = {
     addPosition: 'Add position',
     deleteSelected: 'Delete selected',
     validate: 'Confirm selected',
+    unvalidated: 'Revoke confirmation',
     saveChanges: 'Save changes',
     close: 'Close',
     saveSelected: 'Save selected',
@@ -597,6 +599,8 @@ export const en = {
     bookingNote2: 'Buchungstext 2',
     cost1: 'Cost center 1',
     cost2: 'cost center 2',
+    period: 'Zahlungsweise',
+    recurrences: 'Anzahl Wiederh.',
     status: {
       notApproved: 'not approved',
       approved: 'approved',

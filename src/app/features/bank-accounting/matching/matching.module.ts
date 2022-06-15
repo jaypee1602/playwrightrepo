@@ -10,6 +10,7 @@ import { MatchingComponent } from './matching.component';
 import { MatchingDialogComponent } from './matching-dialog/matching-dialog.component';
 import { MatchingsGridComponent } from './matchings-grid/matchings-grid.component';
 import { TransactionAssignsGridComponent } from './transaction-assigns-grid/transaction-assigns-grid.component';
+import { PaymentInstancesGridComponent } from './payment-instances-grid/payment-instances-grid.component';
 
 @NgModule({
   declarations: [
@@ -17,6 +18,7 @@ import { TransactionAssignsGridComponent } from './transaction-assigns-grid/tran
     MatchingDialogComponent,
     MatchingsGridComponent,
     TransactionAssignsGridComponent,
+    PaymentInstancesGridComponent,
   ],
   imports: [
     SharedModule,

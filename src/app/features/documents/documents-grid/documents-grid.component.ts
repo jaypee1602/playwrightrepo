@@ -3,7 +3,7 @@ import { SelectionModel } from '@angular/cdk/collections';
 import {
   PartnerType,
   InformationUnit,
-  InfoUnitStatus,
+  InfoUnitStatusNumber,
   Category,
   FilterItemType,
   FilterType,
@@ -44,7 +44,7 @@ export class DocumentsGridComponent implements OnInit {
 
   filterNames = FilterNames;
 
-  status = InfoUnitStatus;
+  infoUnitStatusNumber = InfoUnitStatusNumber;
 
   routesList = routesList;
 

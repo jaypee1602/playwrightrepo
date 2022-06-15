@@ -6,6 +6,7 @@ import { PayInfoUnitComponent } from './pay-info-unit/pay-info-unit.component';
 import { CashBookDetailsComponent } from './cash-book-details/cash-book-details.component';
 import { BankAccountPaymentsComponent } from './bank-account-payments/bank-account-payments.component';
 import { TransactionsContainer } from './transactions/transactions.container';
+import { MatchingResolver } from './matching/matching.resolver';
 
 const routes: Routes = [
   {
@@ -19,6 +20,9 @@ const routes: Routes = [
       {
         path: routesList.matching,
         component: MatchingComponent,
+        resolve: {
+          matching: MatchingResolver,
+        },
       },
       {
         path: routesList.payInfoUnit,

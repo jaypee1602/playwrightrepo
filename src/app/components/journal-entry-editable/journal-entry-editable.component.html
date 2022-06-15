@@ -1,6 +1,7 @@
 <do-details-registration-form
   class="grid-sm"
   [noSummary]="true"
+  [accounts]="accounts"
   [accountFormName]="accountFormName"
   [sourceType]="journalEntrySourceType"
   [isApplicableForReverseCharge]="isApplicableForReverseCharge"
@@ -12,7 +13,7 @@
   [costCenters1]="costCenters1"
   [costCenters2]="costCenters2"
   (deleteJournalEntry)="onDeleteJournalEntry($event)"
-  [accounts]="accounts"
+  (savePaymentInstances)="onSaveScheduledPaymentInstances(infoUnitStatusString.ASCERTAINED)">
   [selectedCategoryName]="selectedCategoryName"
   [isLoading]="!accounts">
 </do-details-registration-form>

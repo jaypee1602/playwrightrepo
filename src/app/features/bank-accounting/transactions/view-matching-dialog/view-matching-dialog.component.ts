@@ -39,7 +39,7 @@ export class ViewMatchingDialogComponent implements OnInit {
       .pipe(untilDestroyed(this))
       .subscribe((infoUnits) => {
         this.infoUnits = [...infoUnits];
-        this.getInfoUnits(this.transaction?.matching?.informationUnitIds);
+        this.getInfoUnits();
       });
   }
 
@@ -51,9 +51,10 @@ export class ViewMatchingDialogComponent implements OnInit {
     this.store.dispatch(EntityActions.MatchingsActions.loadMatchingTransactions({ transactionIds }));
   }
 
-  getInfoUnits(informationUnitIds: number[]): void {
-    this.filteredInfoUnits = this.infoUnits.filter((el: InformationUnit) =>
-      informationUnitIds.some((item: number) => item === el.id),
-    );
+  getInfoUnits(): void {
+    this.filteredInfoUnits = [];
+    // this.infoUnits.filter((el: InformationUnit) =>
+    //   informationUnitIds.some((item: number) => item === el.id),
+    // );
   }
 }

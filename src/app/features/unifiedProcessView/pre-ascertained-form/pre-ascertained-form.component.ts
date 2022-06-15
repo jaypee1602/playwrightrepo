@@ -5,7 +5,7 @@ import {
   RefObject,
   CostCenter,
   PaymentAccountObj,
-  InfoUnitStatus,
+  InfoUnitStatusNumber,
   InformationUnit,
   BankAccount,
   CashBook,
@@ -26,8 +26,6 @@ export class PreAscertainedFormComponent
   private _costCenters1 = [];
 
   private _costCenters2 = [];
-
-  readonly infoUnitStatus = InfoUnitStatus;
 
   private _paymentAccountObj: PaymentAccountObj;
 
@@ -149,8 +147,8 @@ export class PreAscertainedFormComponent
     this.setValue('paymentAccountType', null);
   }
 
-  manageFieldsStates(status) {
-    if (status >= InfoUnitStatus.ASCERTAINED) {
+  manageFieldsStates(status: string) {
+    if (InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED) {
       this.formGroup.controls.refObjectId.disable();
       this.formGroup.controls.category.disable();
       this.formGroup.controls.subCategory.disable();

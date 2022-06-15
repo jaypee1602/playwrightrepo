@@ -38,11 +38,14 @@ const reducer = createReducer(
     ...state,
     isInfoUnitUpdating: true,
   })),
-  on(InfoUnitsActions.InfoUnitUpdateSuccess, (state, { infoUnit }) =>
-    adapter.upsertOne(infoUnit, {
-      ...state,
-      isInfoUnitUpdating: false,
-    }),
+  on(
+    InfoUnitsActions.InfoUnitUpdateSuccess,
+    InfoUnitsActions.loadInfoUnitByIdSuccess,
+    (state, { infoUnit }) =>
+      adapter.upsertOne(infoUnit, {
+        ...state,
+        isInfoUnitUpdating: false,
+      }),
   ),
   on(InfoUnitsActions.InfoUnitUpdateFail, (state) => ({
     ...state,

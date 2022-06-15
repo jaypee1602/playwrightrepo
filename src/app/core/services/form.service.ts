@@ -35,22 +35,17 @@ export class FormService {
   }
 
   private getPaymentPositionData(sourceType: JournalEntrySourceType) {
-    const isScheduled = sourceType === JournalEntrySourceType.UPV_SCHEDULED_PAYMENTS;
     const isManualBooking = sourceType === JournalEntrySourceType.MANUAL_BOOKING;
     const isUPV = sourceType === JournalEntrySourceType.UPV;
-
     return {
       id: [null],
-      konto: [
-        null,
-        isUPV || isScheduled ? this.utils.getConditionalRequiredValidator('gegenKonto') : Validators.required,
-      ],
+      konto: [null, isUPV ? this.utils.getConditionalRequiredValidator('gegenKonto') : Validators.required],
       gegenKonto: [
         null,
         // eslint-disable-next-line
         isManualBooking
           ? Validators.required
-          : isUPV || isScheduled
+          : isUPV
           ? this.utils.getConditionalRequiredValidator('konto')
           : null,
       ],
@@ -63,16 +58,21 @@ export class FormService {
       bookingNote1: [null],
       bookingNote2: [null],
       preliminaryVatReturnDate: this.fb.group({
-        year: [null, isScheduled ? null : Validators.required],
-        month: [null, isScheduled ? null : Validators.required],
+        year: [null, Validators.required],
+        month: [null, Validators.required],
       }),
-      serviceDateStart: [null, isScheduled ? null : Validators.required],
+      serviceDateStart: [null, Validators.required],
       serviceDateEnd: [null],
       shouldApplyTaxQuota: [false],
       taxDeductionQuota: [null],
       isAdvanced: [false], // added for handling 'advanced' position fields
       isRecurring: [false], // added for handling 'recurring' checkbox
       status: [null],
+      period: [null],
+      recurrences: [null],
+      executionDate: [null],
+      scheduledServiceDateStart: [null],
+      scheduledServiceDateEnd: [null],
     };
   }
 
@@ -321,13 +321,18 @@ export class FormService {
         bookingNote2,
         status,
         shouldApplyTaxQuota,
+        isRecurring,
+        recurrences,
+        period,
+        executionDate,
+        scheduledServiceDateStart,
+        scheduledServiceDateEnd,
       } = item;
 
       const preliminaryVatReturnDate = this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate);
 
       const creditBookingAccountId = isReversed ? gegenKonto : partner?.bookingAccountId ?? gegenKonto;
       const debitBookingAccountId = isReversed ? partner?.bookingAccountId ?? konto : konto;
-
       const isReverseChargeBooking =
         this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId);
 
@@ -409,6 +414,12 @@ export class FormService {
         bookingNote1,
         bookingNote2,
         taxDeductionQuota: taxQuotaIsExist ? currentTaxQuota / 100 : null,
+        isRecurring,
+        recurrences,
+        period,
+        executionDate,
+        scheduledServiceDateStart,
+        scheduledServiceDateEnd,
       } as JournalEntry);
     });
 

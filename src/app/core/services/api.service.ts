@@ -29,13 +29,11 @@ import {
   ImportContainer,
   Transaction,
   Paging,
-  BankConnection,
   AccountTotalsDescriptor,
   Matching,
   TransactionAssignCreate,
   TransactionAssign,
   UserCreate,
-  PaymentInstance,
   PaymentPositions,
 } from '@app/core/models';
 import { StoreService } from '@app/core/services/store.service';
@@ -110,6 +108,7 @@ export class ApiService {
 
   updateInfoUnit(infoUnit: Partial<InformationUnit>): Observable<InformationUnit> {
     const { id, ...fields } = infoUnit;
+
     return this.http
       .put(`${environment.api().informationUnitsApi}/${id}`, fields)
       .pipe(map((data: { informationUnit: InformationUnit }) => data.informationUnit));
@@ -138,6 +137,12 @@ export class ApiService {
         `${environment.api().informationUnitsApi}/${infoUnitId}/comments`,
       )
       .pipe(map((data: { comments: InformationUnitComment[] }) => data.comments));
+  }
+
+  getInfoUnitById(infoUnitId: number): Observable<InformationUnit> {
+    return this.http
+      .get(`${environment.api().informationUnitsApi}/${infoUnitId}`)
+      .pipe(map((data: { informationUnit: InformationUnit }) => data.informationUnit));
   }
 
   getAllUsers(): Observable<User[]> {
@@ -541,18 +546,18 @@ export class ApiService {
     );
   }
 
-  getBankData(id: number | string): Observable<BankConnection> {
+  getBankData(id: number | string): Observable<any> {
     return this.http.get(`${environment.api().banksApi}/callback/${id}`);
   }
 
-  refreshBankConnections(id: number): Observable<BankConnection> {
+  refreshBankConnections(id: number): Observable<any> {
     return this.http.get(`${environment.api().banksApi}/connection/update/${id}`);
   }
 
-  createMatching(matchObj: Matching): Observable<Matching> {
+  createMatching(matchObj: any): Observable<Matching> {
     return this.http
       .post(environment.api().matchingApi, matchObj)
-      .pipe(map((data: { matching: Matching }) => data.matching));
+      .pipe(map((data: { matching: any }) => data.matching));
   }
 
   updateMatching(matchingId: number, matchObj: Matching): Observable<Matching> {
@@ -634,9 +639,14 @@ export class ApiService {
     return this.http.delete(`${environment.api().refObjectsApi}/${refObjectId}/costCenters/${costCenterId}`);
   }
 
-  createPayment(finApiBankAccountId: number, positions: PaymentPositions[]): Observable<Payment> {
+  createPayment(
+    callbackUrlBasePath: string,
+    finApiBankAccountId: number,
+    positions: PaymentPositions[],
+  ): Observable<Payment> {
     return this.http
       .post(environment.api().paymentsApi, {
+        callbackUrlBasePath,
         finApiBankAccountId,
         positions,
       })
@@ -765,13 +775,5 @@ export class ApiService {
 
   deleteTransactionAssign(id: number): Observable<DeleteResponse> {
     return this.http.delete<DeleteResponse>(`${environment.api().transactionAssignsApi}/${id}`);
-  }
-
-  getPaymentInstances(refObjectId): Observable<PaymentInstance[]> {
-    const params = new HttpParams().set('refObjectId', refObjectId || '');
-
-    return this.http
-      .get(`${environment.api().informationUnitsApi}/paymentInstances`, { params })
-      .pipe(map((data: { paymentInstances: PaymentInstance[] }) => data.paymentInstances));
   }
 }

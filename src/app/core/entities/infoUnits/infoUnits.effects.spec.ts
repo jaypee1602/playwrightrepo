@@ -3,7 +3,7 @@ import { Observable, of } from 'rxjs';
 import { TestBed, waitForAsync } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { InfoUnitsEffects, InfoUnitStatusBumped } from '@app/core/entities/infoUnits';
-import { InformationUnit, generateMockInfoUnit, InfoUnitStatus } from '@app/core/models';
+import { InformationUnit, generateMockInfoUnit, InfoUnitStatusString } from '@app/core/models';
 import { Action } from '@ngrx/store';
 
 describe('InfoUnitsEffects', () => {
@@ -95,9 +95,11 @@ describe('InfoUnitsEffects', () => {
     it(
       'should return false if infoUnit.status !== ASCERTAINED',
       waitForAsync(() => {
-        effects.isStatusHigherThanAllowedToUser = jest.fn((iu) => iu.status === InfoUnitStatus.ASCERTAINED);
+        effects.isStatusHigherThanAllowedToUser = jest.fn(
+          (iu) => iu.status === InfoUnitStatusString.ASCERTAINED,
+        );
 
-        infoUnit.status = InfoUnitStatus.PRE_ASCERTAINED;
+        infoUnit.status = InfoUnitStatusString.PRE_ASCERTAINED;
 
         expect(effects.isStatusHigherThanAllowedToUser(infoUnit)).toBe(false);
       }),
@@ -106,9 +108,11 @@ describe('InfoUnitsEffects', () => {
     it(
       'should return true if infoUnit.status === ASCERTAINED',
       waitForAsync(() => {
-        effects.isStatusHigherThanAllowedToUser = jest.fn((iu) => iu.status === InfoUnitStatus.ASCERTAINED);
+        effects.isStatusHigherThanAllowedToUser = jest.fn(
+          (iu) => iu.status === InfoUnitStatusString.ASCERTAINED,
+        );
 
-        infoUnit.status = InfoUnitStatus.ASCERTAINED;
+        infoUnit.status = InfoUnitStatusString.ASCERTAINED;
 
         expect(effects.isStatusHigherThanAllowedToUser(infoUnit)).toBe(true);
       }),

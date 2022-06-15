@@ -983,6 +983,36 @@ button.button-ml {
   // End table's input styles
 }
 
+.styled-paginator {
+  border-radius: 0 0 9px 9px;
+  box-shadow: 0 1px 2px #aeb9d5;
+
+   &.mat-paginator-sticky:before {
+    background-color: #B2BFBF;;
+  }
+}
+
+.styled-table.matching-payment {
+
+  tbody {
+    border-radius: 9px;
+    box-shadow: 0 1px 2px #aeb9d5;
+    background-color: white;
+  }
+
+  tr.mat-row:first-child {
+    td.mat-cell:first-child {
+      border-radius: 9px 0 0 0;
+    }
+
+    td.mat-cell:last-child {
+      border-radius: 0 9px 0 0;
+    }
+  }
+
+
+}
+
 .header-align-right .mat-sort-header-container {
   text-align: right;
   justify-content: flex-end;
@@ -1115,30 +1145,22 @@ button.button-ml {
 
 .summary-list {
   margin: 15px 0 7px;
-  font-size: 14px;
-  padding: 0 20px;
-
-  .hr {
-    margin: 4px -20px 15px;
-  }
+  font-size: 12px;
+  display: grid;
+  row-gap: 10px;
 }
 
 .summary-group {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
 }
 
-.summary-group-equal {
-  .summary-block {
-    flex: 1;
-  }
-}
 
 .summary-block {
   display: inline-flex;
-  margin: 0 16px 10px 0;
 
   &.full-width {
-    flex: 1;
+    width: max-content;
   }
 
   .summary-title {
@@ -1152,19 +1174,8 @@ button.button-ml {
     }
 
     i {
-      padding-right: 8px;
+      padding-right: 6px;
     }
-  }
-
-  .mat-icon {
-    font-size: 15px;
-    height: 15px;
-    width: 15px;
-    position: absolute;
-    top: 50%;
-    left: 0;
-    transform: translateY(-50%);
-    text-align: center;
   }
 
   .icon-person {

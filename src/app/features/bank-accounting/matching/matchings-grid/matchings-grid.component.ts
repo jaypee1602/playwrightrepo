@@ -76,10 +76,11 @@ export class MatchingsGridComponent {
   }
 
   getData(matching: Matching): void {
-    const { informationUnitIds, transactionIds } = matching;
-    this.filteredInfoUnits = this.infoUnits.filter((el: InformationUnit) =>
-      informationUnitIds.some((item: number) => item === el.id),
-    );
+    const { transactionIds } = matching;
+    this.filteredInfoUnits = [];
+    // this.infoUnits.filter((el: InformationUnit) =>
+    //   informationUnitIds.some((item: number) => item === el.id),
+    // );
     this.store.dispatch(EntityActions.MatchingsActions.loadMatchingTransactions({ transactionIds }));
   }
 }

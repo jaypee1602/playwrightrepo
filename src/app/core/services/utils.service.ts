@@ -4,15 +4,15 @@ import { from, Observable } from 'rxjs';
 import { Injectable } from '@angular/core';
 import { DateTime } from 'luxon';
 import {
-  CallbackData,
   Categories,
-  InfoUnitStatus,
   Category,
   RefObject,
   Partner,
   User,
   InformationUnit,
   NodeTypeIds,
+  InfoUnitStatusString,
+  InfoUnitStatusNumber,
 } from '@app/core/models';
 import { LESS_PAID_STATUS_ID, LESS_PRE_ASCERTAINED_HAS_PARTNER_ID } from '@app/constants';
 import { saveAs } from 'file-saver';
@@ -288,15 +288,18 @@ export class UtilsService {
   }
 
   // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-  filterByStatus(infoUnit, filterStatuses): void {
-    const infoUnitStatus = infoUnit.status;
-    if (infoUnitStatus < InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER) {
+  filterByStatus(infoUnit: InformationUnit, filterStatuses): void {
+    const { status } = infoUnit;
+    if (InfoUnitStatusNumber[status] < InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER) {
       return filterStatuses.includes(LESS_PRE_ASCERTAINED_HAS_PARTNER_ID);
     }
-    if (infoUnitStatus > InfoUnitStatus.ASCERTAINED && infoUnitStatus < InfoUnitStatus.PAID) {
+    if (
+      InfoUnitStatusNumber[status] > InfoUnitStatusNumber.ASCERTAINED &&
+      InfoUnitStatusNumber[status] < InfoUnitStatusNumber.PAID
+    ) {
       return filterStatuses.includes(LESS_PAID_STATUS_ID);
     }
-    return filterStatuses.includes(infoUnitStatus);
+    return filterStatuses.includes(status);
   }
 
   filterArrayByArray(arr: InformationUnit[], arrFilter: InformationUnit[]): InformationUnit[] {
@@ -346,7 +349,7 @@ export class UtilsService {
     category: string,
     refObjectId: number,
     refObjects: RefObject[],
-    status: InfoUnitStatus,
+    status: InfoUnitStatusString,
   ): string {
     const categoryType = this.getCategory(category);
     const refObjectType = this.getRefObjectType(refObjectId, refObjects);
@@ -374,22 +377,24 @@ export class UtilsService {
     return refObject && refObject.nodeType;
   }
 
-  getStatusType(status: InfoUnitStatus): string {
+  getStatusType(status: InfoUnitStatusString): string {
     switch (true) {
-      case status === InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER:
+      case status === InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER:
         return '01';
-      case status > InfoUnitStatus.PRE_ASCERTAINED_HAS_PARTNER && status <= InfoUnitStatus.ASCERTAINED:
+      case InfoUnitStatusNumber[status] > InfoUnitStatusNumber.PRE_ASCERTAINED_HAS_PARTNER &&
+        InfoUnitStatusNumber[status] <= InfoUnitStatusNumber.ASCERTAINED:
         return '02';
-      case status > InfoUnitStatus.ASCERTAINED && status < InfoUnitStatus.PAID:
+      case InfoUnitStatusNumber[status] > InfoUnitStatusNumber.ASCERTAINED &&
+        InfoUnitStatusNumber[status] < InfoUnitStatusNumber.PAID:
         return '03';
-      case status >= InfoUnitStatus.PAID:
+      case InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.PAID:
         return '04';
       default:
         return '';
     }
   }
 
-  handleTeapotError(callbackData: CallbackData): void {
+  handleTeapotError(callbackData: any): void {
     const { webFormUri, callbackUuid } = callbackData;
     const url = `${webFormUri}?redirectUrl=${window.location.href}?callbackUuid=${callbackUuid}`;
     window.open(url, '_self');
@@ -410,7 +415,8 @@ export class UtilsService {
       });
   }
 
-  dateToISOString(date: Date): string {
-    return new Date(date)?.toISOString()?.substring(0, 10);
+  dateToISOString(date: Date, isFullDate?: boolean): string {
+    const isoString = new Date(date)?.toISOString();
+    return isFullDate ? isoString.substring(0, 10) : isoString.substring(0, 7);
   }
 }

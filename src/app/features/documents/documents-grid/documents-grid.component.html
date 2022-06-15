@@ -288,7 +288,7 @@
           size="medium"
           buttonClass="ghost"
           iconOnly="edit"
-          [disabled]="infoUnit?.status >= status.PAYMENT_APPROVED"
+          [disabled]="infoUnitStatusNumber[infoUnit?.status] >= infoUnitStatusNumber.PAYMENT_APPROVED"
           routerLink="/{{ routesList.unifiedProcessView }}"
           [queryParams]="{ infoUnitId: infoUnit?.id }">
       </teal-button>
