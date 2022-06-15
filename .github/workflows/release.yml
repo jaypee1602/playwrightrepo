@@ -16,6 +16,8 @@ jobs:
     steps:
       - uses: actions/checkout@v3
       - name: Install Dependencies
+        with:
+          node-version: 16.10.0
         run: npm install
       - name: Build
         run: node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng build --build-optimizer --configuration production
