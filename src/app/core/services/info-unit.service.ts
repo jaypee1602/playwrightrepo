@@ -13,13 +13,11 @@ import {
   InformationUnit,
   PartnerType,
   InfoUnitStatusString,
-  JournalEntrySourceType,
 } from '@app/core/models';
 import { PartnerService } from '@app/core/services/partner.service';
 import { EntityActions } from '@app/core/entities';
 import { JournalEntryService } from './journal-entry.service';
 import { PaymentInstanceFacadeService } from './paymentInstance/payment-instance-facade.service';
-import { PaymentInstanceService } from './paymentInstance/payment-instance.service';
 import { UtilsService } from './utils.service';
 
 @Injectable({
@@ -32,7 +30,6 @@ export class InfoUnitService {
     private journalEntryService: JournalEntryService,
     private partnerService: PartnerService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
-    private paymentInstanceService: PaymentInstanceService,
     private utilsService: UtilsService,
   ) {
     this.loadInfoUnits();
@@ -53,31 +50,15 @@ export class InfoUnitService {
     return api$;
   }
 
-  async saveInfoUnit(
-    infoUnit,
-    journalEntries,
-    partner,
-    isPartnerNameExist: boolean,
-    status: InfoUnitStatusString,
-    settings: { notify?: boolean } = { notify: false },
-  ) {
+  async saveInfoUnit(infoUnit, partner, isPartnerNameExist: boolean) {
     this.store.dispatch(InfoUnitsActions.InfoUnitUpdate());
-    const target = { ...infoUnit, paymentAccount: undefined };
-    let newPartner;
     if (partner.value?.company && !partner.value?.id && !isPartnerNameExist) {
       const type = this.isDebtor(infoUnit.category) ? PartnerType.debtor : PartnerType.creditor;
-      newPartner = await this.partnerService.createPartnerOnInfoUnitSaving(partner.value, type);
+      await this.partnerService.createPartnerOnInfoUnitSaving(partner.value, type);
     }
     if (partner.value?.id && partner.isFormChanged) {
-      newPartner = await this.partnerService.updatePartnerOnInfoUnitSaving(partner.value);
+      await this.partnerService.updatePartnerOnInfoUnitSaving(partner.value);
     }
-    // return this.handleJournalEntries(
-    //   target,
-    //   journalEntries,
-    //   newPartner || partner.value,
-    //   status,
-    //   settings.notify,
-    // );
   }
 
   async handleJournalEntries(
@@ -85,16 +66,13 @@ export class InfoUnitService {
     journalEntries,
     partner,
     status: InfoUnitStatusString,
-    notify = false,
   ) {
-    // const partnerId = partner && partner.id;
     if (
       InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED &&
       journalEntries &&
       ((journalEntries.isFormChanged && infoUnit.refObjectId === journalEntries.value[0].refObjectId) ||
         infoUnit.refObjectId !== (journalEntries.value[0] && journalEntries.value[0].refObjectId))
     ) {
-      // filter invalid positions and exported journal entries
       const filteredJournalEntries = journalEntries.value
         .filter((item) => item.debitPositions[0])
         .filter((item) => item.debitPositions[0].bookingAccountId)
@@ -144,18 +122,8 @@ export class InfoUnitService {
             this.paymentInstanceFacadeService.createRegularPaymentInstance(infoUnit.id, journalEntriesData);
           }
         }
-
-        // if (newJournalEntries.length) {
-        //   await this.journalEntryService.createJournalEntriesByInfoUnitId(newJournalEntries, infoUnit.id);
-        // }
-
-        // if (existingJournalEntries.length) {
-        //   await this.journalEntryService.updateJournalEntries(existingJournalEntries);
-        // }
       }
     }
-
-    // return this.save({ ...infoUnit, partnerId, status }, notify);
   }
 
   updatePaymentInstance() {}
