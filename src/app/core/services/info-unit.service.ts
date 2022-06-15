@@ -126,8 +126,6 @@ export class InfoUnitService {
     }
   }
 
-  updatePaymentInstance() {}
-
   deleteJournalEntries(journalEntryIds: number[]): Promise<boolean> {
     return this.journalEntryService.deleteJournalEntries(journalEntryIds);
   }

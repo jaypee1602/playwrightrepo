@@ -284,7 +284,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       journalEntries,
       partner,
       status,
-      true,
     );
   }
 
