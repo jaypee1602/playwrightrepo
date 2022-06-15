@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-expressions */
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams, HttpResponse } from '@angular/common/http';
-import { combineLatest, Observable, of, zip } from 'rxjs';
+import { combineLatest, Observable, zip } from 'rxjs';
 import { map } from 'rxjs/operators';
 
 import {
@@ -479,87 +479,10 @@ export class ApiService {
       .pipe(map((data: { accounts: Account[] }) => data));
   }
 
-  // this.http
-  //     .get(environment.api().bankAccountsApi)
-  //     .pipe(map((data: { bankAccounts: BankAccount[] }) => data.bankAccounts));
   getPaymentAccounts(): Observable<BankAccount[]> {
-    return of([
-      {
-        id: 1,
-        uuid: '51a87ad7-779d-4c5c-acea-1b6a4b8a4782',
-        created: '2022-05-31T01:30:22Z',
-        updated: '2022-05-31T01:30:22Z',
-        refObjectId: null,
-        bookingAccountId: 1409,
-        finApiId: 1944522,
-        accountNumber: '111111100',
-        subAccountNumber: null,
-        name: 'Main-TestAccount',
-        aliasName: null,
-        iban: 'DE77533700080111111100',
-        bic: null,
-        currency: 'EUR',
-        type: 'Checking',
-        balance: 12004.51,
-        overdraft: null,
-        overdraftLimit: null,
-        customOverdraftLimit: null,
-        availableFunds: null,
-        status: 'IMPORTED',
-        isNew: true,
-        inUse: false,
-      },
-      {
-        id: 2,
-        uuid: 'a766f96e-aa55-4894-9ebf-cabc9ed947d4',
-        created: '2022-05-31T01:30:22Z',
-        updated: '2022-05-31T01:32:47Z',
-        refObjectId: null,
-        bookingAccountId: 1410,
-        finApiId: 1944523,
-        accountNumber: '111111101',
-        subAccountNumber: null,
-        name: 'Savings-TestAccount',
-        aliasName: null,
-        iban: 'DE50533700080111111101',
-        bic: null,
-        currency: 'EUR',
-        type: 'Savings',
-        balance: 0,
-        overdraft: null,
-        overdraftLimit: null,
-        customOverdraftLimit: null,
-        availableFunds: null,
-        status: 'IMPORTED',
-        isNew: true,
-        inUse: false,
-      },
-      {
-        id: 3,
-        uuid: '37a032d1-a639-493c-9ea9-6eaea14f867b',
-        created: '2022-05-31T01:30:22Z',
-        updated: '2022-05-31T01:32:47Z',
-        refObjectId: 2,
-        bookingAccountId: 1411,
-        finApiId: 1944524,
-        accountNumber: '111111102',
-        subAccountNumber: null,
-        name: 'Secondary-TestAccount',
-        aliasName: null,
-        iban: 'DE23533700080111111102',
-        bic: null,
-        currency: 'EUR',
-        type: 'Checking',
-        balance: 12004.51,
-        overdraft: null,
-        overdraftLimit: null,
-        customOverdraftLimit: null,
-        availableFunds: null,
-        status: 'IMPORTED',
-        isNew: true,
-        inUse: false,
-      },
-    ]);
+    return this.http
+      .get(environment.api().bankAccountsApi)
+      .pipe(map((data: { bankAccounts: BankAccount[] }) => data.bankAccounts));
   }
 
   updatePaymentAccount(
@@ -617,69 +540,10 @@ export class ApiService {
       httpParams = httpParams.append('bankAccountIds', bankAccountIds.toString());
     }
     const httpOptions = { params: httpParams };
-    // this.http.get<{ transactions: Transaction[]; pageable: Paging }>(
-    //   `${environment.api().bankAccountsApi}/transactions`,
-    //   httpOptions,
-    // );
-    return of({
-      transactions: [
-        {
-          id: 1,
-          uuid: 'eb84dcf6-68a5-4b5a-8663-51dbe9969ee9',
-          created: '2022-05-31T01:30:22Z',
-          updated: '2022-06-01T03:08:09Z',
-          finApiId: 1944524,
-          accountId: 3,
-          counterpart: {
-            id: 23547,
-            uuid: '1ac59e14-4e05-4586-ad75-9ebf3018b7e7',
-            created: '2022-06-01T03:08:09Z',
-            updated: null,
-            name: 'TueV Bayern',
-            accountNumber: '111111102',
-            iban: 'DE13700800000061110500',
-            blz: '70080000',
-            bic: 'DRESDEFF700',
-            bankName: 'Commerzbank vormals Dresdner Bank',
-            mandateReference: null,
-            customerReference: null,
-            creditorId: null,
-            debitorId: null,
-          },
-          category: null,
-          labels: [],
-          valueDate: '2014-04-24T10:00:00Z',
-          bankBookingDate: '2014-04-24T10:00:00Z',
-          finApiBookingDate: '2014-04-24T10:00:00Z',
-          amount: -89.81,
-          purpose: 'RE. 745259',
-          type: null,
-          typeCodeZka: null,
-          typeCodeSwift: null,
-          sepaPurposeCode: null,
-          primanota: null,
-          isPotentialDuplicate: false,
-          isAdjustingEntry: false,
-          isNew: true,
-          importDate: '2022-05-30T02:24:09Z',
-          endToEndReference: null,
-          compensationAmount: null,
-          originalAmount: null,
-          differentCreditor: null,
-          differentDebtor: null,
-          status: 100,
-          matching: null,
-          transactionAssign: null,
-        },
-      ],
-      pageable: {
-        currentPageNumber: 0,
-        pageSize: 20,
-        nextPageNumber: 1,
-        hasPreviousPage: false,
-        totalElements: 5886,
-      },
-    });
+    return this.http.get<{ transactions: Transaction[]; pageable: Paging }>(
+      `${environment.api().bankAccountsApi}/transactions`,
+      httpOptions,
+    );
   }
 
   getBankData(id: number | string): Observable<any> {
