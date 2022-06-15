@@ -15,9 +15,11 @@ jobs:
 
     steps:
       - uses: actions/checkout@v3
-      - name: Install Dependencies
+      - name: Use Node.js 16
+        uses: actions/setup-node@v3
         with:
           node-version: 16.10.0
+      - name: Install Dependencies
         run: npm install
       - name: Build
         run: node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng build --build-optimizer --configuration production

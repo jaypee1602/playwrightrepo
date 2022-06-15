@@ -14,7 +14,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
-## [3.0.0] - 2022-06-15
+## [3.0.2] - 2022-06-15
 ### Changed
 - release yml
 
