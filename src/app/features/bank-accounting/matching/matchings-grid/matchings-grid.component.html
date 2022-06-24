@@ -29,12 +29,12 @@
   </ng-container>
 
   <!-- InfoUnit IDs Column -->
-  <ng-container matColumnDef="informationUnitIds">
-    <th mat-header-cell id="informationUnitIds" *matHeaderCellDef mat-sort-header>
-      <span translate>views.matching.infoUnitIdsColumn</span>
+  <ng-container matColumnDef="paymentInstanceIds">
+    <th mat-header-cell id="paymentInstanceIds" *matHeaderCellDef mat-sort-header>
+      <span translate>views.matching.paymentInstanceIdsColumn</span>
     </th>
     <td mat-cell *matCellDef="let matching">
-      {{matching?.informationUnitIds.join(', ')}}
+      {{matching?.paymentInstanceIds.join(', ')}}
     </td>
   </ng-container>
 

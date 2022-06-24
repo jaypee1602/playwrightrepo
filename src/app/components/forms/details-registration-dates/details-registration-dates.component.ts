@@ -82,16 +82,13 @@ export class DetailsRegistrationDatesComponent
   }
 
   public changeDocumentDate(value: Date): void {
-    if (!this.minDate && value && !(this.maxDate && this.maxDate < value)) {
-      this.minDate = value;
-      this.formAccounting.controls.serviceDateStart.patchValue(value);
-    }
+    this.changeServiceDateStart(value);
   }
 
   public changeDueDate(value: Date): void {
     if (!this.formAccounting.value.documentDate) {
       this.formAccounting.controls.documentDate.patchValue(value);
-      this.changeDocumentDate(value);
+      this.changeServiceDateStart(value);
     }
   }
 
@@ -180,7 +177,7 @@ export class DetailsRegistrationDatesComponent
     const accounting = { ...iu.accounting, preliminaryVatReturnDate, dueDate };
     this.formGroup.patchValue({ ...iu, accounting: accounting as JournalEntryAccounting });
     // this.formAccounting.patchValue({ accounting });
-    this.storeFormHash();
+    // this.storeFormHash();
   }
   // --------------------------------- //
 
@@ -210,5 +207,12 @@ export class DetailsRegistrationDatesComponent
   private clearDates() {
     this.minDate = null;
     this.maxDate = null;
+  }
+
+  private changeServiceDateStart(value) {
+    if (!this.minDate && value && !(this.maxDate && this.maxDate < value)) {
+      this.minDate = value;
+      this.formAccounting.controls.serviceDateStart.patchValue(value);
+    }
   }
 }

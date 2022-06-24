@@ -61,12 +61,7 @@ export class InfoUnitService {
     }
   }
 
-  async handleJournalEntries(
-    infoUnit: InformationUnit,
-    journalEntries,
-    partner,
-    status: InfoUnitStatusString,
-  ) {
+  handleJournalEntries(infoUnit: InformationUnit, journalEntries, partner, status: InfoUnitStatusString) {
     if (
       InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED &&
       journalEntries &&

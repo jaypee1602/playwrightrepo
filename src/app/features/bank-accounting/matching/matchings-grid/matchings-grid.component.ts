@@ -34,7 +34,7 @@ export class MatchingsGridComponent {
     'date',
     'differenceAction',
     'correctedDifference',
-    'informationUnitIds',
+    'paymentInstanceIds',
     'transactionIds',
     'expandColumn',
     'deleteColumn',
@@ -54,8 +54,6 @@ export class MatchingsGridComponent {
       this.initTable(matchings);
     }
   }
-
-  @Input() infoUnits: InformationUnit[];
 
   @Output() deleteMatching = new EventEmitter<Matching>();
 

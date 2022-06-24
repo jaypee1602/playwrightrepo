@@ -60,7 +60,6 @@
       <do-matchings-grid
         class="table-component"
         [matchings]="matchings$ | async"
-        [infoUnits]="infoUnits"
         (deleteMatching)="onDeleteMatching($event?.id)">
       </do-matchings-grid>
     </div>
