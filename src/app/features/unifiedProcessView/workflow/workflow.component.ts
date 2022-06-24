@@ -7,6 +7,8 @@ import {
   Output,
   ViewChild,
   AfterViewChecked,
+  OnChanges,
+  SimpleChanges,
 } from '@angular/core';
 import {
   Account,
@@ -54,7 +56,7 @@ import { PaymentInstanceFacadeService } from '@app/core/services/paymentInstance
   templateUrl: './workflow.component.html',
   styleUrls: ['./workflow.component.scss'],
 })
-export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
+export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnChanges {
   private _infoUnit: InformationUnit;
 
   scheduledPaymentsForUpdate: PaymentInstance[] = null;
@@ -78,6 +80,8 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
   paymentAccountObj: PaymentAccountObj;
 
   isImportantDocument: boolean;
+
+  isUpdateDetailsRegistrationForm: boolean;
 
   isUpdating$: Observable<boolean> = of(false);
 
@@ -115,8 +119,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
 
   infoUnitStatusNumber = InfoUnitStatusNumber;
 
-  _journalEntries: JournalEntry[];
-
   paymentInstanceRevokeValidationIds: number[];
 
   paymentInstanceForValidateIds: number[];
@@ -125,12 +127,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
     [this._infoUnit] = infoUnits;
     this.manageFields(this._infoUnit);
     this.setStepAccordingStatus(this._infoUnit?.status);
-    if (!this.formGroup200?.controls) {
-      this.createForm200();
-    }
-    if (this.formGroup200) {
-      this.formGroup200.patchValue(this._infoUnit);
-    }
     this.setStatusCheckboxes(this._infoUnit?.status);
     this.storeLastFormData();
   }
@@ -139,18 +135,20 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
     return this._infoUnit;
   }
 
-  @Input() set journalEntries(journalEntries: JournalEntry[]) {
-    this.isJournalEntries = !!journalEntries?.length;
-    if (this.isJournalEntries) {
-      this._journalEntries = journalEntries;
-      this.formService.setAccountingData(journalEntries, this.formGroup200, this.UPV_SOURCE_TYPE);
-    } else {
-      // cleared form if we moved from selected infoUnit with journal entries
-      this.createForm200();
-    }
-  }
+  // @Input() set journalEntries(journalEntries: JournalEntry[]) {
+  //   this.isJournalEntries = !!journalEntries?.length;
+  //   if (this.isJournalEntries) {
+  //     this._journalEntries = journalEntries;
+  //     this.updateDetailsRegistrationForm(journalEntries);
+  //   } else {
+  //     // cleared form if we moved from selected infoUnit with journal entries
+  //     this.createForm200();
+  //   }
+  // }
 
-  @Input() scheduledJournalEntries: any[];
+  @Input() journalEntries: JournalEntry[];
+
+  @Input() scheduledJournalEntries: JournalEntry[];
 
   @Input() paymentsForApproveAndValidate: PaymentInstance[];
 
@@ -198,6 +196,20 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
 
   public ngAfterViewChecked(): void {
     this.changeRef.detectChanges();
+  }
+
+  public ngOnChanges(changes: SimpleChanges): void {
+    const { scheduledJournalEntries, journalEntries } = changes;
+    if (
+      (scheduledJournalEntries?.currentValue?.length ||
+        journalEntries?.currentValue?.length ||
+        this.journalEntries) &&
+      this.formGroup200
+    ) {
+      this.updateDetailsRegistrationForm(journalEntries?.currentValue || this.journalEntries);
+    } else {
+      this.createForm200();
+    }
   }
 
   public manageFields(infoUnit: InformationUnit): void {
@@ -276,7 +288,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
     const journalEntries = this.getJournalEntries();
     const partner = this.selectedPartner;
     const status = this.getStatusFromCheckboxes(stepStatus);
-    return this.infoUnitService.handleJournalEntries(
+    this.infoUnitService.handleJournalEntries(
       {
         ...this.infoUnit,
         ...accountingData,
@@ -588,5 +600,9 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked {
       this.paymentInstanceFacadeService.validatePaymentInstance(this.paymentInstanceForValidateIds);
       this.paymentInstanceForValidateIds = [];
     }
+  }
+
+  private updateDetailsRegistrationForm(journalEntries): void {
+    this.formService.setAccountingData(journalEntries, this.formGroup200, this.UPV_SOURCE_TYPE);
   }
 }

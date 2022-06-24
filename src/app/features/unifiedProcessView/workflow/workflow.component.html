@@ -89,7 +89,7 @@
           type="button"
           size="medium"
           buttonClass="secondary"
-          [disabled]="!partnerFieldsContainer?.isValid || (isUpdating$ | async) || isPartnerNameExist"
+          [disabled]="!(!!selectedPartnerId) && (!partnerFieldsContainer?.isValid || (isUpdating$ | async) || isPartnerNameExist)"
           [text]="'actions.continue' | translate"
           (buttonClickHandler)="proceedPartnerStep(InfoUnitStatusString.PRE_ASCERTAINED_HAS_PARTNER)">
         </teal-button>
@@ -128,7 +128,8 @@
                 buttonClass="primary"
                 [text]="'actions.save' | translate"
                 (buttonClickHandler)="upadateInfoUnit(InfoUnitStatusString.ASCERTAINED)"
-                [disabled]="!detailsRegistrationDates?.isChanged || formGroup200?.touched">
+                [disabled]="(!detailsRegistrationDates?.isChanged ||formGroup200?.touched) &&
+                !(infoUnitStatusNumber[infoUnit?.status] < infoUnitStatusNumber.ASCERTAINED) || !detailsRegistrationDates.isValid ">
               </teal-button>
 
               <do-payment-scheduler-form
@@ -169,7 +170,9 @@
                 [accounts]="accounts"
                 [selectedRefObjectId]="selectedRefObjectId"
                 [isApplicableForReverseCharge]="isApplicableForReverseCharge"
-                [disabled]="detailsRegistrationDates?.isChanged || !detailsRegistrationDates.isValid"
+                [disabled]="detailsRegistrationDates?.isChanged
+                || !detailsRegistrationDates.isValid
+                || infoUnitStatusNumber[infoUnit?.status] < infoUnitStatusNumber.ASCERTAINED"
                 [isRegularPaymentInstanceApproved]="infoUnitStatusNumber[regularPaymentInstance?.status] >= infoUnitStatusNumber.PAYMENT_APPROVED"
                 [accountingData]="accountingData"
                 [selectedCategoryName]="selectedCategoryName"
@@ -181,7 +184,7 @@
                   color="primary"
                   [(ngModel)]="isInfoUnitValidated"
                   [disabled]="detailsRegistrationDates && !detailsRegistrationDates?.isValid ||
-                  !formGroup200.valid || infoUnitStatusNumber[infoUnit?.status] >= infoUnitStatusNumber.SERVICE_VALIDATED">
+                  !formGroup200.valid || infoUnitStatusNumber[infoUnit?.status] >= infoUnitStatusNumber.ASCERTAINMENT_VALIDATED">
                   <span translate>infoUnit.ascertainmentValidated</span>
                   <mat-icon fontSet="far" fontIcon="fa-question-circle" class="tooltip-icon"></mat-icon>
                 </mat-checkbox>
@@ -214,7 +217,7 @@
           size="medium"
           buttonClass="secondary"
           [disabled]="detailsRegistrationDates && !detailsRegistrationDates?.isValid
-          || !formGroup200.valid || (isUpdating$ | async)"
+          || !formGroup200.valid || (isUpdating$ | async) || infoUnitStatusNumber[infoUnit?.status] < infoUnitStatusNumber.ASCERTAINED"
           [text]="'actions.continue' | translate"
           (buttonClickHandler)="proceedAscertainedStep()">
         </teal-button>

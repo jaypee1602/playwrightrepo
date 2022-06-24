@@ -330,6 +330,7 @@ export const de = {
       transactionAssignsTitle: 'Transaction Assigns',
       differenceColumn: 'Difference',
       infoUnitIdsColumn: 'InfoUnit IDs',
+      paymentInstanceIdsColumn: 'PaymentInstance IDs',
       transactionIdsColumn: 'Transaction IDs',
       journalEntryIdColumn: 'Journal Entry ID',
       transactionIdColumn: 'Transaction ID',
