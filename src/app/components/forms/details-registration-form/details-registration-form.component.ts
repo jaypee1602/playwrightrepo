@@ -74,7 +74,6 @@ export class DetailsRegistrationFormComponent {
   @Input() set formGroup(formGroup: FormGroup) {
     if (formGroup) {
       this._formGroup = formGroup;
-
       this.formPositions.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
         this.summ = this.formPositions.getRawValue().reduce(
           (initSum, { netto, ust }) => {
