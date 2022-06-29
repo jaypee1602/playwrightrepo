@@ -1,18 +1,12 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { ActivatedRoute, Router } from '@angular/router';
-import {
-  NotificationService,
-  InfoUnitSummaryService,
-  PartnerService,
-  StoreService,
-} from '@app/core/services';
+import { NotificationService, InfoUnitSummaryService, StoreService } from '@app/core/services';
 import { getPaymentsAll } from '@app/core/entities';
 import { RefObject, BankAccount, InfoUnitStatusString } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
-import { MatDialog } from '@angular/material/dialog';
 import { getIsLoadingBankData } from '@app/features/settings/payments/payments.selectors';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
@@ -27,7 +21,7 @@ import * as actions from '../bank-accounting.actions';
   templateUrl: './pay-info-unit.component.html',
   styleUrls: ['./pay-info-unit.component.scss'],
 })
-export class PayInfoUnitComponent implements OnInit, OnDestroy {
+export class PayInfoUnitComponent implements OnDestroy {
   bankAccounts: BankAccount[] = [];
 
   selectedBankAccount: BankAccount;
@@ -50,14 +44,14 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
 
   paymentInstancesArr: { date: string; paymentInstances: any[] }[] = [];
 
+  isBankImportedSuccess: boolean;
+
   constructor(
     private store: Store<State>,
     private route: ActivatedRoute,
     private router: Router,
-    private partnerService: PartnerService,
     private storeService: StoreService,
     private infoUnitSummaryService: InfoUnitSummaryService,
-    private dialog: MatDialog,
     private notificationService: NotificationService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
   ) {
@@ -88,12 +82,6 @@ export class PayInfoUnitComponent implements OnInit, OnDestroy {
       }
     });
     this.checkForCallbackAfterAuth();
-  }
-
-  public ngOnInit(): void {
-    if (!this.selectedRefObject) {
-      // this.store.dispatch(actions.loadPaymentInstances({ refObjectId: null }));
-    }
   }
 
   public ngOnDestroy(): void {

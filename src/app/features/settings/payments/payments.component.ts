@@ -3,7 +3,6 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
-import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
 import { NotificationService, StoreService } from '@app/core/services';
 import { getPaymentsAll, getPaymentsIsLoading, EntityActions } from '@app/core/entities';
@@ -69,7 +68,6 @@ export class PaymentsComponent {
     private store: Store<State>,
     private route: ActivatedRoute,
     private router: Router,
-    private dialog: MatDialog,
     private storeService: StoreService,
     private notificationService: NotificationService,
     private confirmDialogService: ConfirmDialogService,
