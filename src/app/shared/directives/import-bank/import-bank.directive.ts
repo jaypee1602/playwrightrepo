@@ -13,7 +13,7 @@ export class ImportBankDirective implements OnInit {
 
   @HostListener('click') onClick() {
     this.isBankImporting = true;
-    this.bankService.importBank(environment.api().callbackUrlBasePath).subscribe(
+    this.bankService.importBank(environment.api().baseUrl).subscribe(
       (webFormUri) => {
         const currentUrl = window.location.href;
         window.open(

@@ -144,7 +144,7 @@
                 [selectedRefObjectId]="selectedRefObjectId"
                 [isApplicableForReverseCharge]="isApplicableForReverseCharge"
                 [partner]="selectedPartner"
-                [disabled]="!detailsRegistrationDates?.isValid"
+                [disabled]="detailsRegistrationDates?.isChanged || !detailsRegistrationDates?.isValid"
                 [accounts]="accounts"
                 [accountingData]="accountingData"
                 [preliminaryVatReturnDate]="accountingData?.preliminaryVatReturnDate"
