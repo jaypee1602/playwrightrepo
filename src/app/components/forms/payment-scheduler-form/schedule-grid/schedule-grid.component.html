@@ -12,14 +12,16 @@
       <mat-checkbox (change)="$event ? masterToggle() : null"
                     [checked]="selection.hasValue() && isAllSelected()"
                     [indeterminate]="selection.hasValue() && !isAllSelected()"
-                    color="primary">
+                    color="primary"
+                    [disabled]="disabled">
       </mat-checkbox>
     </th>
     <td mat-cell *matCellDef="let row">
       <mat-checkbox (click)="$event.stopPropagation()"
                     (change)="$event ? selection.toggle(row) : null"
                     [checked]="selection.isSelected(row)"
-                    color="primary">
+                    color="primary"
+                    [disabled]="disabled">
       </mat-checkbox>
     </td>
   </ng-container>
@@ -92,6 +94,7 @@
                   [ngModel]="entry.executionDateTime"
                   (dateChange)="handleEntryDateChange(entry, $event)"
                   [min]="today"
+                  [disableControl]="disabled"
                   placeholder="tt.mm.yyyy">
                 <mat-datepicker-toggle matSuffix [for]="endDatePicker"></mat-datepicker-toggle>
                 <mat-datepicker #endDatePicker></mat-datepicker>
@@ -101,6 +104,7 @@
 
           <do-journal-entry-editable
             class="d-block"
+            [disabled]="disabled"
             [journalEntrySourceType]="journalEntrySourceType.UPV_SCHEDULED_PAYMENTS"
             [accountFormName]="accountFormName"
             [selectedRefObjectId]="selectedRefObjectId"
@@ -157,7 +161,7 @@
     type="button"
     size="medium"
     buttonClass="secondary"
-    [disabled]="!selection?.selected?.length"
+    [disabled]="!selection?.selected?.length || disabled"
     [text]="'actions.deleteSelected' | translate"
     (buttonClickHandler)="deleteEntries(this.selection.selected)">
   </teal-button>
