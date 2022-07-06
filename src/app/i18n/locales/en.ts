@@ -519,6 +519,7 @@ export const en = {
     },
   },
   actions: {
+    action: 'Actions',
     pickOne: 'Pick one',
     create: 'Create',
     save: 'Save',

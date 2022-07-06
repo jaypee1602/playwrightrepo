@@ -522,13 +522,16 @@ export const getPaymentsForApproveAndValidateByInfoUnitId = (id: number) =>
 
 export const getPaymentInstancesSortedByDueDate = () =>
   createSelector(getPaymentInstanceAll, (paymentInstances: PaymentInstance[]) =>
-    paymentInstances.reduce((groups, paymentInstance) => {
-      const date = paymentInstance.dueDate.slice(0, 7);
-      if (!groups[date]) {
-        // eslint-disable-next-line no-param-reassign
-        groups[date] = [];
-      }
-      groups[date].push(paymentInstance);
-      return groups;
-    }, {}),
+    paymentInstances
+      .filter((paymentInstance) => paymentInstance?.approvedDate)
+      .filter((paymentInstance) => !paymentInstance?.paid)
+      .reduce((groups, paymentInstance) => {
+        const date = paymentInstance.dueDate.slice(0, 7);
+        if (!groups[date]) {
+          // eslint-disable-next-line no-param-reassign
+          groups[date] = [];
+        }
+        groups[date].push(paymentInstance);
+        return groups;
+      }, {}),
   );

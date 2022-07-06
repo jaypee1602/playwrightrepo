@@ -5,8 +5,10 @@ import { InfoUnitService, NotificationService } from '@app/core/services';
 import * as UnifiedProcessViewActions from '@app/features/unifiedProcessView/unifiedProcessView.actions';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ForwardDialogComponent } from './forward-dialog/forward-dialog.component';
 
+@UntilDestroy()
 @Component({
   selector: 'do-infoUnit-forward-container',
   templateUrl: './info-unit-forward.container.html',
@@ -30,29 +32,32 @@ export class InfoUnitForwardContainer {
     });
 
     // Used nesting subscription for handling next action after error request
-    dialogRef.componentInstance.saveClick.subscribe(({ commentText, processingUserIds }) => {
-      // status should be included on saving (backend need)
-      this.infoUnitService
-        .save({
-          id: this.infoUnit.id,
-          processingUserIds,
-          status: this.infoUnit.status,
-        })
-        .subscribe(
-          () => {
-            if (commentText) {
-              this.store.dispatch(
-                UnifiedProcessViewActions.infoUnitCommentAdd({
-                  infoUnitId: this.infoUnit.id,
-                  commentText,
-                }),
-              );
-            }
-            dialogRef.componentInstance.saveClick.unsubscribe();
-            return dialogRef.close();
-          },
-          (error) => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail'),
-        );
-    });
+    dialogRef.componentInstance.saveClick
+      .pipe(untilDestroyed(this))
+      .subscribe(({ commentText, processingUserIds }) => {
+        // status should be included on saving (backend need)
+        this.infoUnitService
+          .save({
+            id: this.infoUnit.id,
+            processingUserIds,
+            status: this.infoUnit.status,
+          })
+          .pipe(untilDestroyed(this))
+          .subscribe(
+            () => {
+              if (commentText) {
+                this.store.dispatch(
+                  UnifiedProcessViewActions.infoUnitCommentAdd({
+                    infoUnitId: this.infoUnit.id,
+                    commentText,
+                  }),
+                );
+              }
+              dialogRef.componentInstance.saveClick.unsubscribe();
+              return dialogRef.close();
+            },
+            (error) => this.notificationService.open(error.message || error, 'Fail', 'snackbar-fail'),
+          );
+      });
   }
 }

@@ -365,3 +365,24 @@
 }
 
 // End mat-snack-bar
+
+
+// mat-menu
+
+.payment-instances-mat-menu {
+  .mat-menu-content:not(:empty) {
+    border-radius: 8px;
+
+    .mat-menu-item {
+      color: #022624;
+      font-size: 14px;
+      font-family: 'EuclidSquareRegularWebS', sans-serif;
+    }
+  }
+
+  &.mat-menu-panel {
+    max-width: 500px;
+  }
+}
+
+// End mat-menu

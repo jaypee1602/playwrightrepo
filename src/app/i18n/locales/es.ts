@@ -516,6 +516,7 @@ export const es = {
     },
   },
   actions: {
+    action: 'Actions',
     pickOne: 'Escoge uno',
     create: 'Crear',
     save: 'Guardar',

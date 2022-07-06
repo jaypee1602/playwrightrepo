@@ -21,7 +21,9 @@
         class="instances-item"
         [groupData]="group"
         (displaySummary)="onDisplaySummary($event)"
-        (selectPaymentInstances)="onSelectPaymentInstances($event, i)">
+        (selectPaymentInstances)="onSelectPaymentInstances($event, i)"
+        (revokePaymentInstanceApproval)="onRevokePaymentInstanceApproval($event)"
+        (payPaymentInstance)="onPayPaymentInstance($event)">
       </do-pay-info-unit-grid>
     </ng-container>
   </div>

@@ -14,6 +14,16 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.3.3] - 2022-07-6
+
+### Added
+- cancel payment status
+- change payment status to paid
+- change payment status to not paid
+
+### Fixed
+- bank import redirection
+
 ## [3.2.3] - 2022-06-29
 ### Changed
 - finApi bank import

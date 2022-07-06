@@ -48,6 +48,23 @@
     <td mat-cell *matCellDef="let element"> {{element.totalAmount | localizedCurrency: element?.currency}} </td>
   </ng-container>
 
+   <ng-container matColumnDef="action">
+    <th mat-header-cell id="action" *matHeaderCellDef>
+      <span translate>actions.action</span>
+    </th>
+    <td mat-cell *matCellDef="let paymentInstance">
+      <button mat-icon-button [matMenuTriggerFor]="paymentInstancesMenu" aria-label="payment instances action menu">
+       <i class="mi-options-vertical"></i>
+      </button>
+      <mat-menu #paymentInstancesMenu="matMenu" class="payment-instances-mat-menu">
+        <button mat-menu-item (click)="onNotPaidPaymentInstance(paymentInstance?.id)">
+          <i class="mi-credit-card"></i>
+          <span> Zahlungsstatus ändern zu “nicht bezahlt”</span>
+        </button>
+      </mat-menu>
+    </td>
+  </ng-container>
+
   <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
   <tr mat-row *matRowDef="let row; columns: displayedColumns;"
       (click)="toggle(row)">

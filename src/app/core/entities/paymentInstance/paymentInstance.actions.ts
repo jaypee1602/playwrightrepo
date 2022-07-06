@@ -134,6 +134,21 @@ export const RevokeValidatePaymentInstanceFail = createAction(
   props<{ error: HttpErrorResponse }>(),
 );
 
+export const RevokeApprovalPaymentInstance = createAction(
+  '[PaymentInstance API] Revoke Approval PaymentInstance',
+  props<{ paymentInstanceId: number[] }>(),
+);
+
+export const RevokeApprovalPaymentInstanceSuccess = createAction(
+  '[PaymentInstance API] Revoke Approval PaymentInstance Success',
+  props<{ successMessage?: string; paymentInstances: any }>(),
+);
+
+export const RevokeApprovalPaymentInstanceFail = createAction(
+  '[PaymentInstance API] Revoke Approval PaymentInstance Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
 export const ApprovePaymentInstance = createAction(
   '[PaymentInstance API] Approve PaymentInstance',
   props<{ paymentInstanceId: number[] }>(),
@@ -146,6 +161,36 @@ export const ApprovePaymentInstanceSuccess = createAction(
 
 export const ApprovePaymentInstanceFail = createAction(
   '[PaymentInstance API] Approve PaymentInstance Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
+export const PayPaymentInstance = createAction(
+  '[PaymentInstance API] Pay PaymentInstance',
+  props<{ paymentInstanceId: number }>(),
+);
+
+export const PayPaymentInstanceSuccess = createAction(
+  '[PaymentInstance API] Pay PaymentInstance Success',
+  props<{ successMessage?: string; paymentInstance: PaymentInstance }>(),
+);
+
+export const PayPaymentInstanceFail = createAction(
+  '[PaymentInstance API] Pay PaymentInstance Fail',
+  props<{ error: HttpErrorResponse }>(),
+);
+
+export const NotPayPaymentInstance = createAction(
+  '[PaymentInstance API] Not Pay PaymentInstance',
+  props<{ paymentInstanceId: number }>(),
+);
+
+export const NotPayPaymentInstanceSuccess = createAction(
+  '[PaymentInstance API] Not Pay PaymentInstance Success',
+  props<{ successMessage?: string; paymentInstance: PaymentInstance }>(),
+);
+
+export const NotPayPaymentInstanceFail = createAction(
+  '[PaymentInstance API] Not Pay PaymentInstance Fail',
   props<{ error: HttpErrorResponse }>(),
 );
 
@@ -178,5 +223,14 @@ export const PaymentInstanceActions = {
   ApprovePaymentInstance,
   ApprovePaymentInstanceSuccess,
   ApprovePaymentInstanceFail,
+  RevokeApprovalPaymentInstance,
+  RevokeApprovalPaymentInstanceSuccess,
+  RevokeApprovalPaymentInstanceFail,
+  PayPaymentInstance,
+  PayPaymentInstanceSuccess,
+  PayPaymentInstanceFail,
   PaymentInstancesClearState,
+  NotPayPaymentInstance,
+  NotPayPaymentInstanceSuccess,
+  NotPayPaymentInstanceFail,
 };
