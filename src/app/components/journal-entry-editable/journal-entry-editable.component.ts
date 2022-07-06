@@ -13,7 +13,9 @@ import {
 } from '@app/core/models';
 import { FormGroup } from '@angular/forms';
 import { FormService, InfoUnitService } from '@app/core/services';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 
+@UntilDestroy()
 @Component({
   selector: 'do-journal-entry-editable',
   templateUrl: './journal-entry-editable.component.html',
@@ -92,7 +94,7 @@ export class JournalEntryEditableComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.entryFormGroup.valueChanges.subscribe(this.onJournalEntryChange);
+    this.entryFormGroup.valueChanges.pipe(untilDestroyed(this)).subscribe(this.onJournalEntryChange);
   }
 
   onJournalEntryChange = (): void => {

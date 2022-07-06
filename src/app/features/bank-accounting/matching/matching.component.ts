@@ -23,6 +23,7 @@ import { MatchingDialogComponent } from '@app/features/bank-accounting/matching/
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { FilterNames, MatchingDifferenceAction } from '@app/constants';
 import { PaymentInstanceFacadeService } from '@app/core/services/paymentInstance/payment-instance-facade.service';
+import { map } from 'rxjs/operators';
 
 @UntilDestroy()
 @Component({
@@ -73,7 +74,9 @@ export class MatchingComponent implements OnInit, OnDestroy {
 
   public ngOnInit(): void {
     this.isInfoUnitsLoading$ = this.store.select(getInfoUnitsIsLoading);
-    this.paymentInstances$ = this.paymentInstanceFacadeService.getAllPaymentInstances();
+    this.paymentInstances$ = this.paymentInstanceFacadeService
+      .getAllPaymentInstances()
+      .pipe(map((paymentInstances) => paymentInstances.filter((paymentInstance) => paymentInstance?.paid)));
     this.matchings$ = this.store.select(getMatchingsAll);
     this.transactionAssigns$ = this.store.select(getTransactionAssignsAll);
     this.isPaymentInstancesLoading$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
@@ -211,5 +214,9 @@ export class MatchingComponent implements OnInit, OnDestroy {
     );
     this.refIdFromInfoUnits = this.selectedRefObject?.id;
     this.clearValues();
+  }
+
+  public onNotPaidPaymentInstance(id: number): void {
+    this.paymentInstanceFacadeService.notPayPaymentInstance(id);
   }
 }

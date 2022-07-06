@@ -171,7 +171,15 @@ export class PayInfoUnitComponent implements OnDestroy {
       });
   }
 
-  onDisplaySummary(infoUnitId: number): void {
+  public onDisplaySummary(infoUnitId: number): void {
     this.infoUnitSummaryService.openSummaryDialogById(infoUnitId);
+  }
+
+  public onRevokePaymentInstanceApproval(id: number): void {
+    this.paymentInstanceFacadeService.revokeApprovalPaymentInstance([id]);
+  }
+
+  public onPayPaymentInstance(id: number): void {
+    this.paymentInstanceFacadeService.payPaymentInstance(id);
   }
 }

@@ -14,12 +14,15 @@ export const initialState: PaymentInstanceState = adapter.getInitialState({
 const reducer = createReducer(
   initialState,
   on(
+    PaymentInstanceActions.PayPaymentInstance,
+    PaymentInstanceActions.NotPayPaymentInstance,
     PaymentInstanceActions.UpdatePaymentInstance,
     PaymentInstanceActions.DeletePaymentInstance,
     PaymentInstanceActions.ApprovePaymentInstance,
     PaymentInstanceActions.ValidatePaymentInstance,
     PaymentInstanceActions.CreateRegularPaymentInstance,
     PaymentInstanceActions.RevokeValidatePaymentInstance,
+    PaymentInstanceActions.RevokeApprovalPaymentInstance,
     PaymentInstanceActions.CreateScheduledPaymentInstance,
     PaymentInstanceActions.PaymentInstancesLoadByInfoUnitId,
     PaymentInstanceActions.PaymentInstancesLoadByRefObjectId,
@@ -29,13 +32,16 @@ const reducer = createReducer(
     }),
   ),
   on(
+    PaymentInstanceActions.PayPaymentInstanceFail,
     PaymentInstanceActions.PaymentInstancesLoadFail,
+    PaymentInstanceActions.NotPayPaymentInstanceFail,
     PaymentInstanceActions.UpdatePaymentInstanceFail,
     PaymentInstanceActions.DeletePaymentInstanceFail,
     PaymentInstanceActions.ApprovePaymentInstanceFail,
     PaymentInstanceActions.ValidatePaymentInstanceFail,
     PaymentInstanceActions.CreateRegularPaymentInstanceFail,
     PaymentInstanceActions.RevokeValidatePaymentInstanceFail,
+    PaymentInstanceActions.RevokeApprovalPaymentInstanceFail,
     (state) => ({
       ...state,
       isLoading: false,
@@ -44,8 +50,12 @@ const reducer = createReducer(
   on(PaymentInstanceActions.PaymentInstancesLoadSuccess, (state, { paymentInstances }) =>
     adapter.setAll(paymentInstances, { ...state, isLoading: false }),
   ),
-  on(PaymentInstanceActions.UpdatePaymentInstanceSuccess, (state, { paymentInstance }) =>
-    adapter.updateOne({ id: paymentInstance.id, changes: paymentInstance }, { ...state, isLoading: false }),
+  on(
+    PaymentInstanceActions.PayPaymentInstanceSuccess,
+    PaymentInstanceActions.UpdatePaymentInstanceSuccess,
+    PaymentInstanceActions.NotPayPaymentInstanceSuccess,
+    (state, { paymentInstance }) =>
+      adapter.updateOne({ id: paymentInstance.id, changes: paymentInstance }, { ...state, isLoading: false }),
   ),
   on(
     PaymentInstanceActions.DeletePaymentInstanceJournalEntrySuccess,
@@ -74,6 +84,7 @@ const reducer = createReducer(
     PaymentInstanceActions.ApprovePaymentInstanceSuccess,
     PaymentInstanceActions.ValidatePaymentInstanceSuccess,
     PaymentInstanceActions.RevokeValidatePaymentInstanceSuccess,
+    PaymentInstanceActions.RevokeApprovalPaymentInstanceSuccess,
     (state, { paymentInstances: paymentInstance }) =>
       adapter.upsertMany(paymentInstance, { ...state, isLoading: false }),
   ),

@@ -21,7 +21,8 @@
       <do-payment-instances-grid
         *ngIf="(paymentInstances$ | async).length"
         [paymentInstances]="paymentInstances$ | async"
-        (selectPaymentInstances)="onSelectPaymentInstances($event)">
+        (selectPaymentInstances)="onSelectPaymentInstances($event)"
+        (notPaidPaymentInstance)="onNotPaidPaymentInstance($event)">
       </do-payment-instances-grid>
       <mat-spinner [diameter]="40" class="centered-spinner spinner-mt" *ngIf="isPaymentInstancesLoading$ | async"></mat-spinner>
     </div>

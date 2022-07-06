@@ -94,4 +94,23 @@ export class PaymentInstanceService {
       .delete(`${environment.api().paymentInstanceAPI}/validate/?${params}`, {})
       .pipe(map((data: { paymentInstances: PaymentInstance[] }) => data.paymentInstances));
   }
+
+  public revokePaymentInstanceApproval(paymentInstanceIds: number[]): Observable<PaymentInstance[]> {
+    const params = paymentInstanceIds.map((id) => `ids=${id}`).join('&');
+    return this.http
+      .delete(`${environment.api().paymentInstanceAPI}/approve/?${params}`, {})
+      .pipe(map((data: { paymentInstances: PaymentInstance[] }) => data.paymentInstances));
+  }
+
+  public payPaymentInstance(paymentInstanceId: number): Observable<PaymentInstance> {
+    return this.http
+      .put(`${environment.api().paymentInstanceAPI}/${paymentInstanceId}/pay`, {})
+      .pipe(map((data: { paymentInstance: PaymentInstance }) => data.paymentInstance));
+  }
+
+  public notPayPaymentInstance(paymentInstanceId: number): Observable<PaymentInstance> {
+    return this.http
+      .delete(`${environment.api().paymentInstanceAPI}/${paymentInstanceId}/pay`, {})
+      .pipe(map((data: { paymentInstance: PaymentInstance }) => data.paymentInstance));
+  }
 }
