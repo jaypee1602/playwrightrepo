@@ -1,11 +1,5 @@
 import { createSelector, createFeatureSelector, combineReducers, Action } from '@ngrx/store';
-import {
-  InfoUnitStatusNumber,
-  InfoUnitStatusString,
-  PartnerType,
-  PaymentInstance,
-  RefObject,
-} from '@app/core/models';
+import { InfoUnitStatusNumber, PartnerType, PaymentInstance, RefObject } from '@app/core/models';
 import {
   CategoriesActions,
   CategoriesReducer,
