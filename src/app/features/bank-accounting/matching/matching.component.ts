@@ -23,7 +23,7 @@ import { MatchingDialogComponent } from '@app/features/bank-accounting/matching/
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { FilterNames, MatchingDifferenceAction } from '@app/constants';
 import { PaymentInstanceFacadeService } from '@app/core/services/paymentInstance/payment-instance-facade.service';
-import { filter, map, tap } from 'rxjs/operators';
+import { map } from 'rxjs/operators';
 
 @UntilDestroy()
 @Component({
