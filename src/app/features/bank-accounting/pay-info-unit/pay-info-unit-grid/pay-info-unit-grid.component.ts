@@ -18,15 +18,7 @@ export class PayInfoUnitGridComponent implements OnInit {
 
   tableForm: FormGroup;
 
-  displayedColumns = [
-    'select',
-    'dueDate',
-    'partnerCompany',
-    'purpose',
-    'isScheduled',
-    'amount',
-    'infoColumn',
-  ];
+  displayedColumns = ['select', 'dueDate', 'partnerCompany', 'purpose', 'isScheduled', 'amount', 'action'];
 
   headingDate = '';
 
@@ -39,6 +31,10 @@ export class PayInfoUnitGridComponent implements OnInit {
 
   @Output() selectPaymentInstances = new EventEmitter();
 
+  @Output() revokePaymentInstanceApproval = new EventEmitter<number>();
+
+  @Output() payPaymentInstance = new EventEmitter<number>();
+
   @Output() displaySummary = new EventEmitter<number>();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
@@ -49,13 +45,13 @@ export class PayInfoUnitGridComponent implements OnInit {
     });
   }
 
-  ngOnInit(): void {
+  public ngOnInit(): void {
     this.tableForm.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
       this.selectPaymentInstances.emit(this.mapPaymentInstances());
     });
   }
 
-  initTable(paymentInstances): void {
+  public initTable(paymentInstances): void {
     this.dataSource = new MatTableDataSource(paymentInstances);
     this.dataSource.sort = this.sort;
     this.setPaymentInstancesToForm(paymentInstances);
@@ -92,19 +88,13 @@ export class PayInfoUnitGridComponent implements OnInit {
     });
   }
 
-  toggle(row): void {
+  public toggle(row): void {
     this.selection.toggle(row);
     this.selectPaymentInstances.emit(this.mapPaymentInstances());
   }
 
-  mapPaymentInstances() {
-    return (this.selection.selected || []).map((item, i) => {
-      return { ...item, purpose: this.paymentInstancesFormArray.value[i]?.purpose };
-    });
-  }
-
   /** Whether the number of selected elements matches the total number of rows. */
-  isAllSelected(): boolean {
+  public isAllSelected(): boolean {
     if (!this.dataSource) {
       return null;
     }
@@ -114,7 +104,7 @@ export class PayInfoUnitGridComponent implements OnInit {
   }
 
   /** Selects all rows if they are not all selected; otherwise clear selection. */
-  masterToggle(): void {
+  public masterToggle(): void {
     if (!this.dataSource) {
       return;
     }
@@ -124,5 +114,19 @@ export class PayInfoUnitGridComponent implements OnInit {
       this.selection.select(...this.dataSource.data);
     }
     this.selectPaymentInstances.emit(this.mapPaymentInstances());
+  }
+
+  public onPayPaymentInstance(id: number): void {
+    this.payPaymentInstance.emit(id);
+  }
+
+  public onRevokePaymentInstanceApproval(id: number): void {
+    this.revokePaymentInstanceApproval.emit(id);
+  }
+
+  private mapPaymentInstances() {
+    return (this.selection.selected || []).map((item, i) => {
+      return { ...item, purpose: this.paymentInstancesFormArray.value[i]?.purpose };
+    });
   }
 }

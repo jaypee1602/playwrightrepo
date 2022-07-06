@@ -202,6 +202,57 @@ export class PaymentInstanceEffects {
     ),
   );
 
+  revokeApprovalPaymentInstance$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.RevokeApprovalPaymentInstance),
+      switchMap(({ paymentInstanceId }) =>
+        this.paymentInstanceService.revokePaymentInstanceApproval(paymentInstanceId).pipe(
+          map((paymentInstances) =>
+            paymentInstanceAction.RevokeApprovalPaymentInstanceSuccess({
+              successMessage: 'views.notifications.journalEntryDeleteSuccess',
+              paymentInstances,
+            }),
+          ),
+          catchError((error) => of(paymentInstanceAction.RevokeApprovalPaymentInstanceFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  payPaymentInstance$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.PayPaymentInstance),
+      switchMap(({ paymentInstanceId }) =>
+        this.paymentInstanceService.payPaymentInstance(paymentInstanceId).pipe(
+          map((paymentInstance) =>
+            paymentInstanceAction.PayPaymentInstanceSuccess({
+              successMessage: 'views.notifications.journalEntryDeleteSuccess',
+              paymentInstance,
+            }),
+          ),
+          catchError((error) => of(paymentInstanceAction.PayPaymentInstanceFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
+  notPayPaymentInstance$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(paymentInstanceAction.NotPayPaymentInstance),
+      switchMap(({ paymentInstanceId }) =>
+        this.paymentInstanceService.notPayPaymentInstance(paymentInstanceId).pipe(
+          map((paymentInstance) =>
+            paymentInstanceAction.NotPayPaymentInstanceSuccess({
+              successMessage: 'views.notifications.journalEntryDeleteSuccess',
+              paymentInstance,
+            }),
+          ),
+          catchError((error) => of(paymentInstanceAction.NotPayPaymentInstanceFail({ error }))),
+        ),
+      ),
+    ),
+  );
+
   loadInfoPaymentInstanceAfterMatchingActions$ = createEffect(() =>
     this.actions$.pipe(
       ofType(

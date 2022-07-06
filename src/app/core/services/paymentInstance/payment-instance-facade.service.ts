@@ -112,6 +112,18 @@ export class PaymentInstanceFacadeService {
     this.store.dispatch(PaymentInstanceActions.ApprovePaymentInstance({ paymentInstanceId }));
   }
 
+  public revokeApprovalPaymentInstance(paymentInstanceId: number[]): void {
+    this.store.dispatch(PaymentInstanceActions.RevokeApprovalPaymentInstance({ paymentInstanceId }));
+  }
+
+  public payPaymentInstance(paymentInstanceId: number): void {
+    this.store.dispatch(PaymentInstanceActions.PayPaymentInstance({ paymentInstanceId }));
+  }
+
+  public notPayPaymentInstance(paymentInstanceId: number): void {
+    this.store.dispatch(PaymentInstanceActions.NotPayPaymentInstance({ paymentInstanceId }));
+  }
+
   public clearPaymentInstance(): void {
     this.store.dispatch(PaymentInstanceActions.PaymentInstancesClearState());
   }

@@ -24,9 +24,6 @@ export const environment = {
       logBody: true,
       probabilitySampler: '1',
       logLevel: DiagLogLevel.ALL
-    },
-    otelcolConfig: {
-      url: traceUrl,
     }
   },
   api() {
