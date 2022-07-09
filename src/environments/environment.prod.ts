@@ -45,7 +45,6 @@ export const environment = {
       paymentsApi: `${getApiUrl()}/payments`,
       transactionAssignsApi: `${getApiUrl()}/transactionAssigns`,
       paymentInstanceAPI: `${getApiUrl()}/paymentInstances`,
-      callbackUrlBasePath: `${getApiUrl()}/public/finApi/callbacks`,
     };
   },
   keycloak: {

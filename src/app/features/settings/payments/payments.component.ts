@@ -16,7 +16,7 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
-import * as BankActions from './payments.actions';
+import { BankFacadeService } from './services/bank/bank-facade.service';
 
 export interface PartialPaymentAccount {
   id: number;
@@ -71,6 +71,7 @@ export class PaymentsComponent {
     private storeService: StoreService,
     private notificationService: NotificationService,
     private confirmDialogService: ConfirmDialogService,
+    private bankFacadeService: BankFacadeService,
   ) {
     this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
       if (params.callbackUuid) {
@@ -140,7 +141,7 @@ export class PaymentsComponent {
       queryParams: {},
       queryParamsHandling: '',
     });
-    this.store.dispatch(BankActions.LoadBankData({ id }));
+    this.bankFacadeService.getBankData(id);
   }
 
   checkForCallbackAfterAuth(): void {
@@ -151,7 +152,7 @@ export class PaymentsComponent {
   }
 
   refreshBankConnection(id: number): void {
-    this.store.dispatch(BankActions.RefreshBankConnection({ id }));
+    this.bankFacadeService.refreshBankConnection(id);
   }
 
   /**

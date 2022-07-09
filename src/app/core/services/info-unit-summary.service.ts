@@ -10,7 +10,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { PartnerService, RefObjectService, ApiService } from '@app/core/services';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { PaymentInstanceFacadeService } from './paymentInstance/payment-instance-facade.service';
+import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 
 @Injectable({
   providedIn: 'root',

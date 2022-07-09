@@ -10,11 +10,21 @@ import { environment } from 'src/environments/environment';
 export class BankService {
   constructor(private http: HttpClient) {}
 
-  public importBank(callbackUrlBasePath: string): Observable<string> {
+  public importBank(): Observable<string> {
     return this.http
       .post(`${environment.api().banksApi}/import`, {
-        callbackUrlBasePath,
+        callbackUrlBasePath: environment.api().baseUrl,
       })
       .pipe(map((data: { webFormUri: string }) => data.webFormUri));
+  }
+
+  public getBankData(id: number | string): Observable<any> {
+    return this.http.get(`${environment.api().banksApi}/callback/${id}`);
+  }
+
+  public refreshBankConnections(id: number): Observable<any> {
+    return this.http.post(`${environment.api().banksApi}/connection/update/${id}`, {
+      callbackUrlBasePath: environment.api().baseUrl,
+    });
   }
 }

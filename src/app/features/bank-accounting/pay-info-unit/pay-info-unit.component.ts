@@ -11,8 +11,8 @@ import { getIsLoadingBankData } from '@app/features/settings/payments/payments.s
 import { MatSnackBarRef } from '@angular/material/snack-bar';
 import { RequestNotificationComponent } from '@app/shared/components/notifications/request-notification/request-notification.component';
 import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
-import { PaymentInstanceFacadeService } from '@app/core/services/paymentInstance/payment-instance-facade.service';
 import { environment } from 'src/environments/environment';
+import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import * as actions from '../bank-accounting.actions';
 
 @UntilDestroy()
@@ -111,7 +111,7 @@ export class PayInfoUnitComponent implements OnDestroy {
   pay(): void {
     this.store.dispatch(
       actions.createPayment({
-        callbackUrlBasePath: environment.api().callbackUrlBasePath,
+        callbackUrlBasePath: environment.api().baseUrl,
         finApiBankAccountId: this.selectedBankAccount.id,
         positions: this.selectedPaymentInstances.map((item) => {
           const { id, purpose } = item;

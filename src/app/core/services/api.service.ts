@@ -546,14 +546,6 @@ export class ApiService {
     );
   }
 
-  getBankData(id: number | string): Observable<any> {
-    return this.http.get(`${environment.api().banksApi}/callback/${id}`);
-  }
-
-  refreshBankConnections(id: number): Observable<any> {
-    return this.http.get(`${environment.api().banksApi}/connection/update/${id}`);
-  }
-
   createMatching(matchObj: any): Observable<Matching> {
     return this.http
       .post(environment.api().matchingApi, matchObj)
