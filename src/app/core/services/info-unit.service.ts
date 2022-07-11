@@ -16,8 +16,8 @@ import {
 } from '@app/core/models';
 import { PartnerService } from '@app/core/services/partner.service';
 import { EntityActions } from '@app/core/entities';
+import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { JournalEntryService } from './journal-entry.service';
-import { PaymentInstanceFacadeService } from './paymentInstance/payment-instance-facade.service';
 import { UtilsService } from './utils.service';
 
 @Injectable({

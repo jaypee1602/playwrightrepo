@@ -2,10 +2,11 @@ import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
 import { map, catchError, mergeMap, concatMapTo, tap } from 'rxjs/operators';
-import { ApiService, StoreService, UtilsService } from '@app/core/services';
+import { StoreService, UtilsService } from '@app/core/services';
 import { EntityActions } from '@app/core/entities';
 import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
 import * as actions from './payments.actions';
+import { BankService } from './services/bank/bank.service';
 
 @Injectable()
 export class PaymentsEffects {
@@ -13,7 +14,7 @@ export class PaymentsEffects {
     this.actions$.pipe(
       ofType(actions.LoadBankData),
       mergeMap(({ id }) =>
-        this.apiService.getBankData(id).pipe(
+        this.bankService.getBankData(id).pipe(
           map(() => actions.LoadBankDataSuccess()),
           catchError((errorData) =>
             of(
@@ -42,7 +43,7 @@ export class PaymentsEffects {
     this.actions$.pipe(
       ofType(actions.RefreshBankConnection),
       mergeMap(({ id }) =>
-        this.apiService.refreshBankConnections(id).pipe(
+        this.bankService.refreshBankConnections(id).pipe(
           map(() => actions.RefreshBankConnectionSuccess()),
           catchError((errorData) => {
             if (errorData && errorData.status === 418) {
@@ -75,8 +76,8 @@ export class PaymentsEffects {
 
   constructor(
     private actions$: Actions,
-    private apiService: ApiService,
     private utilsService: UtilsService,
     private storeService: StoreService,
+    private bankService: BankService,
   ) {}
 }

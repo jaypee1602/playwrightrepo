@@ -8,6 +8,7 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { STORED_CALLBACK_UUID_KEY, STORED_REFOBJECT_KEY } from '@app/constants/store.constants';
 import * as actions from './bank-accounting.actions';
+import { BankService } from '../settings/payments/services/bank/bank.service';
 
 @Injectable()
 export class BankAccountingEffects {
@@ -90,7 +91,7 @@ export class BankAccountingEffects {
     this.actions$.pipe(
       ofType(actions.loadBankData),
       mergeMap(({ id }) =>
-        this.apiService.getBankData(id).pipe(
+        this.bankService.getBankData(id).pipe(
           map(() => actions.loadBankDataSuccess()),
           catchError((errorData) =>
             of(
@@ -135,5 +136,6 @@ export class BankAccountingEffects {
     private apiService: ApiService,
     private utilsService: UtilsService,
     private storeService: StoreService,
+    private bankService: BankService,
   ) {}
 }

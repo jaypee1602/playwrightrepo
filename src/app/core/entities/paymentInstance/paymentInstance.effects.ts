@@ -2,10 +2,10 @@ import { Injectable } from '@angular/core';
 import { EMPTY, forkJoin, of } from 'rxjs';
 import { catchError, map, switchMap, withLatestFrom } from 'rxjs/operators';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { PaymentInstanceService } from '@app/core/services/paymentInstance/payment-instance.service';
-import { PaymentInstanceFacadeService } from '@app/core/services/paymentInstance/payment-instance-facade.service';
 import { InfoUnitStatusString, PaymentInstance } from '@app/core/models';
 import { EntityActions } from '@app/core/entities';
+import { PaymentInstanceService } from '@app/shared/services/paymentInstance/payment-instance.service';
+import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import * as paymentInstanceAction from './paymentInstance.actions';
 import { InfoUnitsActions } from '../infoUnits/infoUnits.actions';
 

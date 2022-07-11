@@ -22,8 +22,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatchingDialogComponent } from '@app/features/bank-accounting/matching/matching-dialog/matching-dialog.component';
 import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import { FilterNames, MatchingDifferenceAction } from '@app/constants';
-import { PaymentInstanceFacadeService } from '@app/core/services/paymentInstance/payment-instance-facade.service';
 import { map } from 'rxjs/operators';
+import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 
 @UntilDestroy()
 @Component({
@@ -103,6 +103,9 @@ export class MatchingComponent implements OnInit, OnDestroy {
         dialogRef.componentInstance.saveDifferenceAction.unsubscribe();
         return dialogRef.close();
       });
+
+    // repeat partial matching should be refactored
+
     // const matchedInfoUnits = this.infoUnits?.filter((infoUnit) =>
     //   infoUnit?.matching?.informationUnitIds?.some(
     //     (id) =>
