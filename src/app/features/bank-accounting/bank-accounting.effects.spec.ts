@@ -6,7 +6,7 @@ import { cold, hot } from 'jest-marbles';
 import { ApiService } from '@app/core/services';
 import { Action, StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { HttpClientModule, HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse } from '@angular/common/http';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { BankAccountingEffects } from './bank-accounting.effects';
 import {
