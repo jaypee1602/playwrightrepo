@@ -6,7 +6,8 @@ import { cold, hot } from 'jest-marbles';
 import { ApiService } from '@app/core/services';
 import { Action, StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { HttpErrorResponse } from '@angular/common/http';
+import { HttpClientModule, HttpErrorResponse } from '@angular/common/http';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { BankAccountingEffects } from './bank-accounting.effects';
 import {
   createTransaction,
@@ -16,6 +17,7 @@ import {
   loadCashBookTransactionsSuccess,
   loadCashBookTransactionsFail,
 } from './bank-accounting.actions';
+import { BankService } from '../settings/payments/services/bank/bank.service';
 
 describe('BankAccountingEffects', () => {
   let apiService: ApiService;
@@ -41,11 +43,13 @@ describe('BankAccountingEffects', () => {
           },
         },
         provideMockActions(() => actions$),
+        BankService,
       ],
       imports: [
         StoreModule.forRoot(fromStore.reducers, {
           metaReducers: fromStore.metaReducers,
         }),
+        HttpClientTestingModule,
         TranslateModule.forRoot(),
       ],
     });
