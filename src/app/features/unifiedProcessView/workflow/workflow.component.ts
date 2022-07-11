@@ -48,7 +48,7 @@ import { PartnerFieldsContainer } from '@app/components/forms/partner-fields/par
 import { PartnersSelectContainer } from '@app/components/partners-select/partners-select.container';
 import { DetailsRegistrationDatesComponent } from '@app/components/forms/details-registration-dates/details-registration-dates.component';
 import { FormArray, FormGroup } from '@angular/forms';
-import { PaymentInstanceFacadeService } from '@app/core/services/paymentInstance/payment-instance-facade.service';
+import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 
 @UntilDestroy()
 @Component({
@@ -134,17 +134,6 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
   get infoUnit(): InformationUnit {
     return this._infoUnit;
   }
-
-  // @Input() set journalEntries(journalEntries: JournalEntry[]) {
-  //   this.isJournalEntries = !!journalEntries?.length;
-  //   if (this.isJournalEntries) {
-  //     this._journalEntries = journalEntries;
-  //     this.updateDetailsRegistrationForm(journalEntries);
-  //   } else {
-  //     // cleared form if we moved from selected infoUnit with journal entries
-  //     this.createForm200();
-  //   }
-  // }
 
   @Input() journalEntries: JournalEntry[];
 

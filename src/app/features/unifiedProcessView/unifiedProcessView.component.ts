@@ -35,7 +35,7 @@ import {
 } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { routesList } from '@app/constants';
-import { PaymentInstanceFacadeService } from '@app/core/services/paymentInstance/payment-instance-facade.service';
+import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { getIsLoadingComments, getSelectedInformationUnit } from './unifiedProcessView.selectors';
 import * as actions from './unifiedProcessView.actions';
 
