@@ -3,9 +3,10 @@ import { BehaviorSubject, Observable } from 'rxjs';
 
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { UtilsService, ApiService } from '@app/core/services';
+import { UtilsService, ApiService, StoreService } from '@app/core/services';
 import { getRefObjectsAll, getRefObjectsLoading, getRefObjectsAccountsLoading } from '@app/core/entities';
 import { RefObjActions } from '@app/core/entities/refObjects';
+import { STORED_REFOBJECT_KEY } from '@app/constants/store.constants';
 import { NodeTypeIds, RefObject } from '../models';
 
 @Injectable({
@@ -24,6 +25,7 @@ export class RefObjectService {
     private utilsService: UtilsService,
     private store: Store<State>,
     private apiService: ApiService,
+    private storeService: StoreService,
   ) {
     this.isLoading$ = this.store.select(getRefObjectsLoading);
     this.isLoadingRefObjAccounts$ = this.store.select(getRefObjectsAccountsLoading);
@@ -82,5 +84,9 @@ export class RefObjectService {
     refObjects: RefObject[],
   ): Observable<[RefObject, RefObject[]] | RefObject[] | RefObject> {
     return this.apiService.saveBatchRefObjects(refObjects);
+  }
+
+  getLastStoredRefObjectId(): number {
+    return +this.storeService.getPersisted(STORED_REFOBJECT_KEY);
   }
 }

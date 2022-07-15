@@ -1,5 +1,4 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { CategoriesSelectModule } from '@app/components/categories-select/categories-select.module';
 import { PartnersSelectModule } from '@app/components/partners-select/partners-select.module';
 import { UsersSelectModule } from '@app/components/users-select/users-select.module';
@@ -8,6 +7,7 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { TranslateModule } from '@ngx-translate/core';
 import { TealUIModule } from '@teal-ui';
+import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { DocumentsGridComponent } from './documents-grid.component';
 
 describe('DocumentsGridComponent', () => {

@@ -1,6 +1,5 @@
 import { SharedTestModule } from '@app/shared/shared.module';
 import { CategoriesSelectModule } from '@app/components/categories-select/categories-select.module';
-import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { MatDialogModule } from '@angular/material/dialog';
 import { HttpClientModule } from '@angular/common/http';
 import { StoreModule } from '@ngrx/store';
@@ -9,6 +8,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { PaymentMethodSelectModule } from '@app/components/payment-method-select/payment-method-select.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { FileUploadContainer } from '@app/components/file-upload/file-upload.container';
+import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 
 describe('UploadDialogComponent', () => {
   const createComponent = createComponentFactory({

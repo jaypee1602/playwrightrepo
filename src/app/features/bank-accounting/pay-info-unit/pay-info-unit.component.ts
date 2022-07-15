@@ -1,11 +1,11 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService, InfoUnitSummaryService, StoreService } from '@app/core/services';
 import { getPaymentsAll } from '@app/core/entities';
-import { RefObject, BankAccount, InfoUnitStatusString } from '@app/core/models';
+import { RefObject, BankAccount, InfoUnitStatusString, PaymentInstance } from '@app/core/models';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { getIsLoadingBankData } from '@app/features/settings/payments/payments.selectors';
 import { MatSnackBarRef } from '@angular/material/snack-bar';
@@ -14,6 +14,7 @@ import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
 import { environment } from 'src/environments/environment';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import * as actions from '../bank-accounting.actions';
+import { getIsLoadingPaymentProcess } from '../bank-accounting.selectors';
 
 @UntilDestroy()
 @Component({
@@ -21,7 +22,7 @@ import * as actions from '../bank-accounting.actions';
   templateUrl: './pay-info-unit.component.html',
   styleUrls: ['./pay-info-unit.component.scss'],
 })
-export class PayInfoUnitComponent implements OnDestroy {
+export class PayInfoUnitComponent implements OnInit, OnDestroy {
   bankAccounts: BankAccount[] = [];
 
   selectedBankAccount: BankAccount;
@@ -42,7 +43,9 @@ export class PayInfoUnitComponent implements OnDestroy {
 
   isLoadingPaymentInstances$: Observable<boolean>;
 
-  paymentInstancesArr: { date: string; paymentInstances: any[] }[] = [];
+  isLoadingPaymentProcess$: Observable<boolean>;
+
+  paymentInstancesArr: { date: string; paymentInstances: PaymentInstance[] }[] = [];
 
   isBankImportedSuccess: boolean;
 
@@ -54,14 +57,38 @@ export class PayInfoUnitComponent implements OnDestroy {
     private infoUnitSummaryService: InfoUnitSummaryService,
     private notificationService: NotificationService,
     private paymentInstanceFacadeService: PaymentInstanceFacadeService,
-  ) {
+  ) {}
+
+  public ngOnInit(): void {
     this.onLoadingBankData();
-    store
+    this.getBankAccounts();
+    this.getPaymentInstancesSortedByDueDate();
+    this.isLoadingPaymentInstances$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
+    this.isLoadingPaymentProcess$ = this.store.select(getIsLoadingPaymentProcess); // move to facade service
+    // check if it work
+    this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
+      if (params.callbackUuid) {
+        this.getBankData(params.callbackUuid);
+      }
+    });
+    // check if it work
+    this.checkForCallbackAfterAuth();
+  }
+
+  public ngOnDestroy(): void {
+    this.paymentInstanceFacadeService.clearPaymentInstance();
+  }
+
+  public getBankAccounts(): void {
+    this.store
       .select(getPaymentsAll)
       .pipe(untilDestroyed(this))
       .subscribe((payments) => {
         this.bankAccounts = payments.filter((payment) => payment.type === 'Checking');
       });
+  }
+
+  public getPaymentInstancesSortedByDueDate(): void {
     this.paymentInstanceFacadeService
       .getpaymentInstancesSortedByDueDate()
       .pipe(untilDestroyed(this))
@@ -73,19 +100,6 @@ export class PayInfoUnitComponent implements OnDestroy {
           }));
         }
       });
-
-    this.isLoadingPaymentInstances$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
-
-    this.route.queryParams.pipe(untilDestroyed(this)).subscribe((params) => {
-      if (params.callbackUuid) {
-        this.getBankData(params.callbackUuid);
-      }
-    });
-    this.checkForCallbackAfterAuth();
-  }
-
-  public ngOnDestroy(): void {
-    this.paymentInstanceFacadeService.clearPaymentInstance();
   }
 
   onSelectPaymentInstances(paymentInstances: any[], tableIndex: number): void {

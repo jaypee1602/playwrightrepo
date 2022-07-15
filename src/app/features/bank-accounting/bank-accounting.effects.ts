@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { switchMap, map, catchError, mergeMap, tap } from 'rxjs/operators';
-import { ApiService, StoreService, UtilsService } from '@app/core/services';
+import { ApiService, RefObjectService, StoreService, UtilsService } from '@app/core/services';
 import { of } from 'rxjs';
 import { EntityActions, getRefObjectById } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
-import { STORED_CALLBACK_UUID_KEY, STORED_REFOBJECT_KEY } from '@app/constants/store.constants';
+import { STORED_CALLBACK_UUID_KEY } from '@app/constants/store.constants';
+import { FinApiService } from '@app/shared/services/fin-api/fin-api.service';
 import * as actions from './bank-accounting.actions';
 import { BankService } from '../settings/payments/services/bank/bank.service';
 
@@ -31,7 +32,7 @@ export class BankAccountingEffects {
       ),
       switchMap(() =>
         this.store.select(getRefObjectById, {
-          id: +this.storeService.getPersisted(STORED_REFOBJECT_KEY),
+          id: this.refObjectService.getLastStoredRefObjectId(),
         }),
       ),
       map(({ bankAccountIds }) =>
@@ -71,7 +72,7 @@ export class BankAccountingEffects {
       ofType(actions.createPayment),
       switchMap(({ callbackUrlBasePath, finApiBankAccountId, positions }) =>
         this.apiService.createPayment(callbackUrlBasePath, finApiBankAccountId, positions).pipe(
-          map(() => actions.createPaymentSuccess()),
+          map(({ url }) => actions.createPaymentSuccess({ webFormUri: url })),
           catchError((errorData) => {
             if (errorData && errorData.status === 418) {
               this.utilsService.handleTeapotError(errorData.error);
@@ -85,6 +86,19 @@ export class BankAccountingEffects {
         ),
       ),
     ),
+  );
+
+  createPaymentSucces$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(actions.createPaymentSuccess),
+        tap(({ webFormUri }) => {
+          this.finApiService.redirectToWebForm(webFormUri);
+        }),
+      ),
+    {
+      dispatch: false,
+    },
   );
 
   loadBankData$ = createEffect(() =>
@@ -137,5 +151,7 @@ export class BankAccountingEffects {
     private utilsService: UtilsService,
     private storeService: StoreService,
     private bankService: BankService,
+    private finApiService: FinApiService,
+    private refObjectService: RefObjectService,
   ) {}
 }

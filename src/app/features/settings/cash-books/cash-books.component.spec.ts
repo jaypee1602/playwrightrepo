@@ -1,7 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MatDialogModule } from '@angular/material/dialog';
-import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { CardViewModule } from '@app/components/card-view/card-view.module';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
@@ -11,6 +10,7 @@ import { APP_BASE_HREF } from '@angular/common';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { TealUIModule } from '@teal-ui';
+import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { CashBooksGridComponent } from './cash-books-grid/cash-books-grid.component';
 import { CashBookFieldsComponent } from './cash-book-fields/cash-book-fields.component';
 import { CashBooksComponent } from './cash-books.component';

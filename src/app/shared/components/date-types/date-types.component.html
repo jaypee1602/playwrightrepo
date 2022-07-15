@@ -1,0 +1,39 @@
+<form [formGroup]="dateForm">
+  <span class="date-item">
+    <mat-form-field class="date-field styled-field" appearance="outline">
+      <mat-select (selectionChange)="selectDateType($event.value)" formControlName="dateType">
+        <mat-option *ngFor="let date of dateTypes" [value]="date.id">
+          {{date.name}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </span>
+  <span class="date-item">
+    <mat-form-field class="date-field styled-field" appearance="outline">
+      <mat-date-range-input [rangePicker]="picker">
+        <input
+          matStartDate
+          matInput
+          doMaskDate
+          [noDays]="true"
+          [max]="dateForm.controls.toDate.value"
+          placeholder="{{ 'views.infoUnitGrid.date' | translate }}"
+          formControlName="fromDate"
+          (dateChange)="startDateChange($event)">
+          <input
+            matEndDate
+            matInput
+            doMaskDate
+            [noDays]="true"
+            [min]="dateForm.controls.fromDate.value"
+            formControlName="toDate"
+            (dateChange)="endDateChange($event)">
+      </mat-date-range-input>
+      <mat-datepicker-toggle matSuffix [for]="picker">
+        <i matDatepickerToggleIcon class="mi-calendar"></i>
+      </mat-datepicker-toggle>
+      <mat-date-range-picker #picker>
+      </mat-date-range-picker>
+    </mat-form-field>
+  </span>
+</form>

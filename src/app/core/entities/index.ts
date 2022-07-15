@@ -1,5 +1,12 @@
 import { createSelector, createFeatureSelector, combineReducers, Action } from '@ngrx/store';
-import { InfoUnitStatusNumber, PartnerType, PaymentInstance, RefObject } from '@app/core/models';
+import {
+  InfoUnitStatusNumber,
+  JournalEntry,
+  JournalEntryStatus,
+  PartnerType,
+  PaymentInstance,
+  RefObject,
+} from '@app/core/models';
 import {
   CategoriesActions,
   CategoriesReducer,
@@ -357,107 +364,6 @@ export const getCostCenterNameExists = createSelector(
     ),
 );
 
-// --- JournalEntries ---
-export const getJournalEntriesState = createSelector(
-  getEntityState,
-  (state: EntityState) => state.journalEntries,
-);
-
-export const getJournalEntriesAll = createSelector(getJournalEntriesState, JournalEntriesSelectors.selectAll);
-export const getJournalEntriesIsLoading = createSelector(getJournalEntriesState, (state) => state.isLoading);
-export const getJournalEntriesExportContainersIsLoading = createSelector(
-  getJournalEntriesState,
-  (state) => state.exportContainersIsLoading,
-);
-export const getJournalEntriesExportContainers = createSelector(
-  getJournalEntriesState,
-  (state) => state.exportContainers,
-);
-export const getJournalEntryById = createSelector(getJournalEntriesAll, (journalEntries, id) =>
-  journalEntries.find((journalEntry) => journalEntry.id === id),
-);
-export const getIsLoadingAssignedJournalEntry = createSelector(
-  getJournalEntriesState,
-  (state) => state.isLoadingAssignedJournalEntry,
-);
-export const getJournalEntryPaging = createSelector(getJournalEntriesState, (state) => state.pageable);
-
-// --- ImportMappings ---
-export const getImportMappingsState = createSelector(
-  getEntityState,
-  (state: EntityState) => state.importMappings,
-);
-
-export const getImportMappingsAll = createSelector(getImportMappingsState, ImportMappingsSelectors.selectAll);
-export const getImportMappingsIsLoading = createSelector(getImportMappingsState, (state) => state.isLoading);
-export const getImportMappingsByRefObjectId = createSelector(
-  getImportMappingsAll,
-  (importMappings, refObjectId) =>
-    importMappings.filter((importMapping) => importMapping.refObjectId === refObjectId),
-);
-export const getImportMappingNameExists = createSelector(
-  getImportMappingsAll,
-  (importMappings, { name }) =>
-    !!importMappings.find(
-      (importMapping) => name && importMapping?.name?.toLowerCase() === name.toLowerCase(),
-    ),
-);
-
-// --- ImportContainers ---
-export const getImportContainersState = createSelector(
-  getEntityState,
-  (state: EntityState) => state.importContainers,
-);
-
-export const getImportContainersAll = createSelector(
-  getImportContainersState,
-  ImportContainersSelectors.selectAll,
-);
-export const getImportContainersIsLoading = createSelector(
-  getImportContainersState,
-  (state) => state.isLoading,
-);
-export const getImportContainersByRefObjectId = createSelector(
-  getImportContainersAll,
-  (importContainers, refObjectId) =>
-    importContainers.filter((importMapping) => importMapping.refObjectId === refObjectId),
-);
-export const getImportData = createSelector(getImportContainersState, (state) => state.importData);
-export const getImportDataIsLoading = createSelector(
-  getImportContainersState,
-  (state) => state.importDataIsLoading,
-);
-export const getImportContainerIsCreating = createSelector(
-  getImportContainersState,
-  (state) => state.isCreating,
-);
-
-// --- Matchings ---
-export const matchingsState = createSelector(getEntityState, (state: EntityState) => state.matchings);
-
-export const getMatchingsAll = createSelector(matchingsState, MatchingsSelectors.selectAll);
-export const getMatchingsIsLoading = createSelector(matchingsState, (state) => state.isLoading);
-export const getMatchingTransactions = createSelector(matchingsState, (state) => state.matchingTransactions);
-export const getIsLoadingMatchingTransactions = createSelector(
-  matchingsState,
-  (state) => state.isLoadingMatchingTransactions,
-);
-
-// --- TransactionAssigns ---
-export const transactionAssignsState = createSelector(
-  getEntityState,
-  (state: EntityState) => state.transactionAssigns,
-);
-
-export const getTransactionAssignsAll = createSelector(
-  transactionAssignsState,
-  TransactionAssignsSelectors.selectAll,
-);
-export const getTransactionAssignsIsLoading = createSelector(
-  transactionAssignsState,
-  (state) => state.isLoading,
-);
-
 // --- PaymentInstance ---
 
 export const paymentInstanceState = createSelector(
@@ -535,3 +441,143 @@ export const getPaymentInstancesSortedByDueDate = () =>
         return groups;
       }, {}),
   );
+
+// --- JournalEntries ---
+export const getJournalEntriesState = createSelector(
+  getEntityState,
+  (state: EntityState) => state.journalEntries,
+);
+
+export const getJournalEntriesAll = createSelector(getJournalEntriesState, JournalEntriesSelectors.selectAll);
+export const getJournalEntriesIsLoading = createSelector(getJournalEntriesState, (state) => state.isLoading);
+export const getJournalEntriesExportContainersIsLoading = createSelector(
+  getJournalEntriesState,
+  (state) => state.exportContainersIsLoading,
+);
+export const getJournalEntriesExportContainers = createSelector(
+  getJournalEntriesState,
+  (state) => state.exportContainers,
+);
+export const getJournalEntryById = createSelector(getJournalEntriesAll, (journalEntries, id) =>
+  journalEntries.find((journalEntry) => journalEntry.id === id),
+);
+export const getIsLoadingAssignedJournalEntry = createSelector(
+  getJournalEntriesState,
+  (state) => state.isLoadingAssignedJournalEntry,
+);
+export const getJournalEntryPaging = createSelector(getJournalEntriesState, (state) => state.pageable);
+
+export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses }) =>
+  createSelector(
+    getJournalEntriesAll,
+    paymentInstanceState,
+    (journalEntries: JournalEntry[], { entities }) => {
+      return journalEntries
+        .filter((journalEntrie) => refObjectId ?? journalEntrie.refObjectId === refObjectId)
+        .filter((journalEntrie) => journalEntrie[dateType])
+        .map((journalEntrie) => ({
+          ...journalEntrie,
+          paymentInstance: entities[journalEntrie.paymentInstanceId],
+        }))
+        .filter((journalEntrie) =>
+          journalEntrie?.paymentInstance
+            ? InfoUnitStatusNumber[journalEntrie?.paymentInstance?.status] >=
+              InfoUnitStatusNumber.PAYMENT_APPROVED
+            : journalEntrie,
+        )
+        .filter((journalEntrie) =>
+          statuses.review || statuses.exported || statuses.reviewed
+            ? (journalEntrie.status === JournalEntryStatus.CREATED && statuses.review) ||
+              (journalEntrie.status === JournalEntryStatus.APPROVED && statuses.review) ||
+              (journalEntrie.status === JournalEntryStatus.PAID && statuses.review) ||
+              (journalEntrie.status === JournalEntryStatus.EXPORTED && statuses.exported) ||
+              (journalEntrie.status === JournalEntryStatus.REVIEWED && statuses.reviewed)
+            : journalEntrie,
+        )
+        .reduce((groups, journalEntrie) => {
+          const date = (journalEntrie[dateType] as string).slice(0, 7);
+          if (!groups[date]) {
+            // eslint-disable-next-line no-param-reassign
+            groups[date] = [];
+          }
+          groups[date].push(journalEntrie);
+          return groups;
+        }, {});
+    },
+  );
+
+// --- ImportMappings ---
+export const getImportMappingsState = createSelector(
+  getEntityState,
+  (state: EntityState) => state.importMappings,
+);
+
+export const getImportMappingsAll = createSelector(getImportMappingsState, ImportMappingsSelectors.selectAll);
+export const getImportMappingsIsLoading = createSelector(getImportMappingsState, (state) => state.isLoading);
+export const getImportMappingsByRefObjectId = createSelector(
+  getImportMappingsAll,
+  (importMappings, refObjectId) =>
+    importMappings.filter((importMapping) => importMapping.refObjectId === refObjectId),
+);
+export const getImportMappingNameExists = createSelector(
+  getImportMappingsAll,
+  (importMappings, { name }) =>
+    !!importMappings.find(
+      (importMapping) => name && importMapping?.name?.toLowerCase() === name.toLowerCase(),
+    ),
+);
+
+// --- ImportContainers ---
+export const getImportContainersState = createSelector(
+  getEntityState,
+  (state: EntityState) => state.importContainers,
+);
+
+export const getImportContainersAll = createSelector(
+  getImportContainersState,
+  ImportContainersSelectors.selectAll,
+);
+export const getImportContainersIsLoading = createSelector(
+  getImportContainersState,
+  (state) => state.isLoading,
+);
+export const getImportContainersByRefObjectId = createSelector(
+  getImportContainersAll,
+  (importContainers, refObjectId) =>
+    importContainers.filter((importMapping) => importMapping.refObjectId === refObjectId),
+);
+export const getImportData = createSelector(getImportContainersState, (state) => state.importData);
+export const getImportDataIsLoading = createSelector(
+  getImportContainersState,
+  (state) => state.importDataIsLoading,
+);
+export const getImportContainerIsCreating = createSelector(
+  getImportContainersState,
+  (state) => state.isCreating,
+);
+
+// --- Matchings ---
+export const matchingsState = createSelector(getEntityState, (state: EntityState) => state.matchings);
+
+export const getMatchingsAll = createSelector(matchingsState, MatchingsSelectors.selectAll);
+export const getMatchingsIsLoading = createSelector(matchingsState, (state) => state.isLoading);
+export const getMatchingTransactions = createSelector(matchingsState, (state) => state.matchingTransactions);
+export const getIsLoadingMatchingTransactions = createSelector(
+  matchingsState,
+  (state) => state.isLoadingMatchingTransactions,
+);
+
+// --- TransactionAssigns ---
+export const transactionAssignsState = createSelector(
+  getEntityState,
+  (state: EntityState) => state.transactionAssigns,
+);
+
+export const getTransactionAssignsAll = createSelector(
+  transactionAssignsState,
+  TransactionAssignsSelectors.selectAll,
+);
+export const getTransactionAssignsIsLoading = createSelector(
+  transactionAssignsState,
+  (state) => state.isLoading,
+);

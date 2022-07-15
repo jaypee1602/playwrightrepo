@@ -1,0 +1,67 @@
+.filters-conatiner {
+  display: flex;
+  gap: 8px;
+  margin-left: 8px;
+
+  .filter {
+    display: block;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+
+    &-conatiner {
+      font-size: 14px;
+      width: 130px;
+      height: 43px;
+      background-color: #D8E5E5;
+      border-radius: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid #D8E5E5;
+    }
+
+    input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+
+      &:checked ~ .filter-conatiner {
+        border: 1px solid #04403D;
+      }
+
+      &:hover ~ .filter-conatiner {
+        border: 1px solid #04403D;
+      }
+    }
+
+    &-label {
+      color: #04403D;
+    }
+
+
+    &-status {
+      width: 8px;
+      height: 8px;
+      min-width: 8px;
+      min-height: 8px;
+      border-radius: 10px;
+    }
+
+    .review-status {
+      background-color: #FFAC80;
+    }
+
+    .reviewed-status {
+      background-color: #8FCCB9;
+    }
+
+    .exported-status {
+      background-color: #80A8FF;
+    }
+  }
+
+}

@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CategoriesSelectModule } from '@app/components/categories-select/categories-select.module';
-import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { PartnersSelectModule } from '@app/components/partners-select/partners-select.module';
 import { DocumentDialogModule } from '@app/components/document-dialog/document-dialog.module';
 import { StatusSelectModule } from '@app/components/status-select/status-select.module';
@@ -8,6 +7,7 @@ import { UsersSelectModule } from '@app/components/users-select/users-select.mod
 import { SharedModule } from '@app/shared/shared.module';
 import { ScheduleGridModule } from '@app/components/forms/payment-scheduler-form/schedule-grid/schedule-grid.module';
 import { TealUIModule } from '@teal-ui';
+import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { DocumentsGridComponent } from './documents-grid/documents-grid.component';
 import { DocumentsComponent } from './documents.component';
 
