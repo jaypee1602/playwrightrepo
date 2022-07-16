@@ -1,5 +1,5 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { PartnerService } from '@app/core/services';
 import { StoreModule } from '@ngrx/store';
@@ -16,7 +16,7 @@ describe('PartnersSelectContainer', () => {
       TestBed.configureTestingModule({
         declarations: [PartnersSelectContainer, PartnersSelectComponent],
         imports: [
-          BrowserAnimationsModule,
+          NoopAnimationsModule,
           SharedTestModule.forRoot(),
           StoreModule.forRoot(fromStore.reducers, {
             metaReducers: fromStore.metaReducers,

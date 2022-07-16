@@ -7,7 +7,7 @@ import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-obj
 import { CardViewModule } from '@app/components/card-view/card-view.module';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { TealUIModule } from '@teal-ui';
@@ -21,7 +21,7 @@ describe('CostCentersComponent', () => {
     waitForAsync(() => {
       TestBed.configureTestingModule({
         imports: [
-          BrowserAnimationsModule,
+          NoopAnimationsModule,
           SharedTestModule.forRoot(),
           MatDialogModule,
           RefObjectSelectModule,

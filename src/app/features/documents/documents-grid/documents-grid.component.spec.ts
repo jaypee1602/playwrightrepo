@@ -5,7 +5,7 @@ import { PartnersSelectModule } from '@app/components/partners-select/partners-s
 import { UsersSelectModule } from '@app/components/users-select/users-select.module';
 import { StatusSelectModule } from '@app/components/status-select/status-select.module';
 import { SharedTestModule } from '@app/shared/shared.module';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { TranslateModule } from '@ngx-translate/core';
 import { TealUIModule } from '@teal-ui';
 import { DocumentsGridComponent } from './documents-grid.component';
@@ -20,7 +20,7 @@ describe('DocumentsGridComponent', () => {
         declarations: [DocumentsGridComponent],
         imports: [
           SharedTestModule.forRoot(),
-          BrowserAnimationsModule,
+          NoopAnimationsModule,
           RefObjectSelectModule,
           TranslateModule.forRoot(),
           CategoriesSelectModule,

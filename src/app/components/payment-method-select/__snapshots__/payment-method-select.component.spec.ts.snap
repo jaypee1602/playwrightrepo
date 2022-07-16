@@ -2,7 +2,7 @@
 
 exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1`] = `
 <do-payment-method-select
-  __ngContext__={[Function LRootView]}
+  __ngContext__={[Function Number]}
   _disabled={[Function Boolean]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
@@ -15,7 +15,7 @@ exports[`PaymentMethodSelectComponent should match snapshot when disabled=true 1
 
 exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
 <do-payment-method-select
-  __ngContext__={[Function LRootView]}
+  __ngContext__={[Function Number]}
   _formGroup={[Function FormGroup]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
@@ -28,7 +28,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
     class="ng-untouched ng-pristine ng-valid"
   >
     <mat-form-field
-      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
     >
       <div
         class="mat-form-field-wrapper"
@@ -115,7 +115,7 @@ exports[`PaymentMethodSelectComponent should match snapshot with tooltip 1`] = `
 
 exports[`PaymentMethodSelectComponent should match snapshot without params 1`] = `
 <do-payment-method-select
-  __ngContext__={[Function LRootView]}
+  __ngContext__={[Function Number]}
   _paymentAccounts={[Function Array]}
   accountStatus={[Function Object]}
   originalPaymentAccounts={[Function Array]}

@@ -1,7 +1,7 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { NgModule } from '@angular/core';
 import { NavigationModule } from '@app/components/navigation/navigation.module';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { AuthGuard, InitGuard, TenantGuard, AdminGuard } from '@app/core/guards';
 import { ErrorsInterceptor } from '@app/core/interceptors/errors.interceptor';
@@ -29,7 +29,7 @@ import { TracingIDInterceptor } from './core/interceptors/tracingid.interceptor'
   declarations: [AppComponent],
   imports: [
     BrowserModule,
-    BrowserAnimationsModule,
+    NoopAnimationsModule,
     AppRoutingModule,
     CoreModule,
     NavigationModule,

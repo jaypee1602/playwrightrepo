@@ -2,7 +2,7 @@
 
 exports[`InfoUnitForwardContainer should match snapshot with infoUnits 1`] = `
 <do-infoUnit-forward-container
-  __ngContext__={[Function LRootView]}
+  __ngContext__={[Function Number]}
   dialog={[Function MatDialog]}
   infoUnit={[Function Object]}
   infoUnitService={[Function InfoUnitService]}
@@ -13,9 +13,9 @@ exports[`InfoUnitForwardContainer should match snapshot with infoUnits 1`] = `
     type="send"
   >
     <button
-      aria-describedby="cdk-describedby-message-5"
-      cdk-describedby-host="4"
-      class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary"
+      aria-describedby="cdk-describedby-message-a-7-8"
+      cdk-describedby-host="a-7"
+      class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
       mat-icon-button=""
     >
       <span
@@ -39,7 +39,7 @@ exports[`InfoUnitForwardContainer should match snapshot with infoUnits 1`] = `
 
 exports[`InfoUnitForwardContainer should match snapshot without params 1`] = `
 <do-infoUnit-forward-container
-  __ngContext__={[Function LRootView]}
+  __ngContext__={[Function Number]}
   dialog={[Function MatDialog]}
   infoUnitService={[Function InfoUnitService]}
   notificationService={[Function NotificationService]}
@@ -49,9 +49,9 @@ exports[`InfoUnitForwardContainer should match snapshot without params 1`] = `
     type="send"
   >
     <button
-      aria-describedby="cdk-describedby-message-3"
-      cdk-describedby-host="2"
-      class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary"
+      aria-describedby="cdk-describedby-message-a-4-5"
+      cdk-describedby-host="a-4"
+      class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
       mat-icon-button=""
     >
       <span

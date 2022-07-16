@@ -1,7 +1,7 @@
 import { SharedTestModule } from '@app/shared/shared.module';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { UsersSelectModule } from '@app/components/users-select/users-select.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { generateMockUser, User } from '@app/core/models';
@@ -14,7 +14,7 @@ describe('UpsertUserComponent', () => {
     component: UpsertUserComponent,
     declarations: [UpsertUserComponent],
     imports: [
-      BrowserAnimationsModule,
+      NoopAnimationsModule,
       SharedTestModule.forRoot(),
       TranslateModule.forRoot(),
       StoreModule.forRoot(fromStore.reducers, {

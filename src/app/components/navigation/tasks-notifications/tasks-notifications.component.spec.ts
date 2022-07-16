@@ -1,6 +1,6 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TasksNotificationsService } from '@app/core/services';
 import { TasksNotificationsComponent } from './tasks-notifications.component';
@@ -14,7 +14,7 @@ describe('TasksNotificationsComponent', () => {
       TestBed.configureTestingModule({
         providers: [TasksNotificationsService],
         declarations: [TasksNotificationsComponent],
-        imports: [BrowserAnimationsModule, SharedTestModule.forRoot()],
+        imports: [NoopAnimationsModule, SharedTestModule.forRoot()],
       }).compileComponents();
     }),
   );

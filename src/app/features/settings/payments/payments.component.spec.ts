@@ -6,7 +6,7 @@ import { PaymentsGridComponent } from '@app/features/settings/payments/payments-
 import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { TranslateModule } from '@ngx-translate/core';
 import { NumberInputModule } from '@app/components/number-input/number-input.module';
@@ -23,7 +23,7 @@ describe('PaymentComponent', () => {
         declarations: [PaymentsComponent, PaymentsGridComponent],
         imports: [
           SharedTestModule.forRoot(),
-          BrowserAnimationsModule,
+          NoopAnimationsModule,
           CardViewModule,
           RefObjectSelectModule,
           HttpClientModule,

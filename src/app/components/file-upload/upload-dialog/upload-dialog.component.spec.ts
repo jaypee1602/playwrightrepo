@@ -5,7 +5,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { HttpClientModule } from '@angular/common/http';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { PaymentMethodSelectModule } from '@app/components/payment-method-select/payment-method-select.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { FileUploadContainer } from '@app/components/file-upload/file-upload.container';
@@ -15,7 +15,7 @@ describe('UploadDialogComponent', () => {
     component: FileUploadContainer,
     imports: [
       HttpClientModule,
-      BrowserAnimationsModule,
+      NoopAnimationsModule,
       SharedTestModule.forRoot(),
       CategoriesSelectModule,
       RefObjectSelectModule,
