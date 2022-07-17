@@ -9,7 +9,6 @@ import { FileUploadModule } from '@app/components/file-upload/file-upload.module
 import { SharedModule } from '@app/shared/shared.module';
 import { StepperModule } from '@app/components/stepper/stepper.module';
 import { CdkStepperModule } from '@angular/cdk/stepper';
-import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { CostCentersSelectModule } from '@app/components/cost-center-select/cost-centers-select.module';
 import { CategoriesSelectModule } from '@app/components/categories-select/categories-select.module';
 import { PaymentMethodSelectModule } from '@app/components/payment-method-select/payment-method-select.module';
@@ -19,6 +18,7 @@ import { PartnerFieldsModule } from '@app/components/forms/partner-fields/partne
 import { DetailsRegistrationDatesModule } from '@app/components/forms/details-registration-dates/details-registration-dates.module';
 import { DetailsRegistrationFormModule } from '@app/components/forms/details-registration-form/details-registration-form.module';
 import { PaymentSchedulerFormModule } from '@app/components/forms/payment-scheduler-form/payment-scheduler-form.module';
+import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { PreAscertainedFormComponent } from './pre-ascertained-form/pre-ascertained-form.component';
 import { WorkflowComponent } from './workflow/workflow.component';
 import { SummaryComponent } from './workflow/summary/summary.component';

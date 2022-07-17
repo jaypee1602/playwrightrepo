@@ -90,17 +90,20 @@
         <p>Gesamt:</p>
         <p>{{ totalAmount | localizedCurrency: selectedPaymentInstances[0]?.currency}}</p>
       </div>
-      <teal-button
+
+      <button
         *ngIf="bankAccounts.length"
-        id="payButton"
-        type="button"
-        size="medium"
-        buttonClass="primary"
-        [text]="'views.payInfoUnit.numbers' | translate "
+        mat-raised-button
+        color="primary"
+        class="primary-btn_spinner"
         [disabled]="!(selectedBankAccount?.balance && totalAmount &&
-          (selectedBankAccount?.customOverdraftLimit + selectedBankAccount?.balance >= totalAmount)) || isLoadingBankData"
-        (buttonClickHandler)="pay()">
-      </teal-button>
+        (selectedBankAccount?.customOverdraftLimit + selectedBankAccount?.balance >= totalAmount)) || isLoadingBankData"
+        (click)="pay()">
+        <mat-icon  *ngIf="isLoadingPaymentProcess$ | async">
+          <mat-spinner diameter="20"></mat-spinner>
+        </mat-icon>
+        {{'views.payInfoUnit.numbers' | translate }}
+      </button>
     </div>
 </ng-container>
 </teal-side-sheet>

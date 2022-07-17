@@ -1,0 +1,97 @@
+<h5 class="table-heading">UStVA {{bookingReviewTableData?.date | date: 'MMMM yyyy'}}</h5>
+<table mat-table
+  [dataSource]="dataSource"
+  class="styled-table table-row-pointer matching-payment"
+  aria-label="Booking Review List">
+
+  <ng-container matColumnDef="select">
+    <th mat-header-cell *matHeaderCellDef></th>
+    <td mat-cell *matCellDef="let row">
+      <mat-checkbox
+        (change)="$event ? toggle(row) : null"
+        [checked]="selection.isSelected(row)"
+        color="primary">
+      </mat-checkbox>
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="status" class="statuses-icons">
+    <th mat-header-cell *matHeaderCellDef> Status </th>
+    <td mat-cell *matCellDef="let element">
+      <div class="reviewed-status" *ngIf="element?.status === 'REVIEWED'"></div>
+      <div class="created-status" *ngIf="element?.status === 'CREATED'"></div>
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="preview">
+    <th mat-header-cell *matHeaderCellDef></th>
+    <td mat-cell *matCellDef="let element">
+      <i class="mi-document"></i>
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="type">
+    <th mat-header-cell *matHeaderCellDef> Typ </th> -->
+    <td mat-cell *matCellDef="let element" class="types-icons">
+      <mat-icon *ngIf="element?.paymentInstance?.type === 'SCHEDULED'">sync</mat-icon>
+      <div class="regular-type" *ngIf="element?.paymentInstance?.type === 'REGULAR'"><span>•</span></div>
+      <i *ngIf="element?.paymentInstance?.type !== 'REGULAR' && element?.paymentInstance?.type !== 'SCHEDULED'" class="mi-edit-alt"></i>
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="totalAmount">
+    <th mat-header-cell *matHeaderCellDef> Betrag </th>
+    <td mat-cell *matCellDef="let element">
+      {{((element.informationUnitId | infoUnit | async)?.accounting?.totalAmount | localizedCurrency: element?.currency)}}
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="konto">
+    <th mat-header-cell *matHeaderCellDef> Konto </th>
+    <td mat-cell *matCellDef="let element">
+      {{element?.debitPositions[0]?.bookingAccountId}}
+    </td>
+  </ng-container>
+
+
+  <ng-container matColumnDef="gegenKonto">
+    <th mat-header-cell *matHeaderCellDef>Gegenkonto</th>
+    <td mat-cell *matCellDef="let element">
+      {{element?.creditPositions[0]?.bookingAccountId}}
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="invoiceNumber">
+    <th mat-header-cell *matHeaderCellDef> RE-Nummer </th>
+    <td mat-cell *matCellDef="let element">
+      {{(element?.informationUnitId | infoUnit | async)?.invoiceNumber || '-'}}
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="created">
+    <th mat-header-cell *matHeaderCellDef> RE-Datum </th>
+    <td mat-cell *matCellDef="let element">
+      {{((element?.informationUnitId | infoUnit | async)?.created | localizedDate: 'MM.dd.yyy')  || '-'}}
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="costCenter">
+    <th mat-header-cell *matHeaderCellDef> Kost1 </th>
+    <td mat-cell *matCellDef="let element">
+       {{(element?.costCenter1Id | costCenterName) || '-'}}
+    </td>
+  </ng-container>
+
+
+  <ng-container matColumnDef="action">
+    <th mat-header-cell *matHeaderCellDef> Aktion </th>
+    <td mat-cell *matCellDef="let element">
+      <i class="mi-document-check"></i>
+    </td>
+  </ng-container>
+
+
+  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+  <tr mat-row *matRowDef="let row; columns: displayedColumns;">
+  </tr>
+</table>

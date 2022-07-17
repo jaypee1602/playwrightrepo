@@ -1,8 +1,8 @@
 import { SharedTestModule } from '@app/shared/shared.module';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { CashBookFieldsComponent } from './cash-book-fields.component';
 
 describe('CashBookFieldsComponent', () => {

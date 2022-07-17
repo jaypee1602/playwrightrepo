@@ -35,6 +35,7 @@ import {
   TransactionAssign,
   UserCreate,
   PaymentPositions,
+  CreatePayment,
 } from '@app/core/models';
 import { StoreService } from '@app/core/services/store.service';
 import { environment } from '../../../environments/environment';
@@ -635,14 +636,14 @@ export class ApiService {
     callbackUrlBasePath: string,
     finApiBankAccountId: number,
     positions: PaymentPositions[],
-  ): Observable<Payment> {
+  ): Observable<CreatePayment> {
     return this.http
       .post(environment.api().paymentsApi, {
         callbackUrlBasePath,
         finApiBankAccountId,
         positions,
       })
-      .pipe(map((data: { payment: Payment }) => data.payment));
+      .pipe(map((data: { webForm: CreatePayment }) => data.webForm));
   }
 
   getPayments(finApiBankAccountId?: number): Observable<Payment[]> {

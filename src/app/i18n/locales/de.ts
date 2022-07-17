@@ -354,7 +354,7 @@ export const de = {
       status: 'Status',
     },
     bookingReview: {
-      bookingReview: 'Bookings review',
+      bookingReview: 'BuHa Review',
       journalEntryId: 'Buchungsnummer',
       debt: 'Soll',
       credit: 'Haben',

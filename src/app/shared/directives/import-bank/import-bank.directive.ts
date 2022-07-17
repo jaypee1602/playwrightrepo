@@ -2,6 +2,7 @@ import { Directive, HostListener, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotificationService } from '@app/core/services/notification.service';
 import { BankService } from '@app/features/settings/payments/services/bank/bank.service';
+import { FinApiService } from '@app/shared/services/fin-api/fin-api.service';
 import { take } from 'rxjs/operators';
 
 @Directive({
@@ -18,11 +19,7 @@ export class ImportBankDirective implements OnInit {
       .pipe(take(1))
       .subscribe(
         (webFormUri) => {
-          const currentUrl = window.location.href;
-          window.open(
-            `${webFormUri}?redirectUrl=${currentUrl}?bankImport=success&errorRedirectUrl=${currentUrl}?bankImport=fail`,
-            '_self',
-          );
+          this.finApiService.redirectToWebForm(webFormUri, true);
           this.isBankImporting = false;
         },
         () => {
@@ -54,5 +51,6 @@ export class ImportBankDirective implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private notificationService: NotificationService,
+    private finApiService: FinApiService,
   ) {}
 }
