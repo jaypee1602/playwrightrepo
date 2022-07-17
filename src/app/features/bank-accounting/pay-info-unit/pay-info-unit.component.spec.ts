@@ -6,13 +6,15 @@ import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
-import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { PaymentsModule } from '@app/features/settings/payments/payments.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { HttpClientModule } from '@angular/common/http';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { TealUIModule } from '@teal-ui';
+import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
+import { FinApiService } from '@app/shared/services/fin-api/fin-api.service';
+import { WINDOW } from '@app/core/services/window.service';
 import { PayInfoUnitComponent } from './pay-info-unit.component';
 
 describe('PayInfoUnitComponent', () => {
@@ -38,7 +40,11 @@ describe('PayInfoUnitComponent', () => {
           RefObjectSelectModule,
           TealUIModule,
         ],
-        providers: [{ provide: APP_BASE_HREF, useValue: '/' }],
+        providers: [
+          { provide: APP_BASE_HREF, useValue: '/' },
+          FinApiService,
+          { provide: WINDOW, useValue: {} },
+        ],
       }).compileComponents();
     }),
   );

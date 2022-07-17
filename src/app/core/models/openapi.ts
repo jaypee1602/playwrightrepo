@@ -1121,6 +1121,7 @@ export interface components {
       /** Format: int64 */
       finApiBankAccountId: number;
       positions: components["schemas"]["CreatePaymentPositionDTO"][];
+      url: string;
     };
     /** @description Data of a position as part of a payment */
     CreatePaymentPositionDTO: {

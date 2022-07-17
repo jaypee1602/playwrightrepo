@@ -1,6 +1,5 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { TransactionsModule } from '@app/features/bank-accounting/transactions/transactions.module';
 import { PaymentMethodSelectModule } from '@app/components/payment-method-select/payment-method-select.module';
 import { MatDialogModule } from '@angular/material/dialog';
@@ -16,6 +15,7 @@ import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
 import { JournalEntriesGridModule } from '@app/features/accounting/journal-entries-grid/journalEntries-grid.component.module';
 import { TealUIModule } from '@teal-ui';
+import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { TransactionAssignsGridComponent } from './transaction-assigns-grid/transaction-assigns-grid.component';
 import { MatchingsGridComponent } from './matchings-grid/matchings-grid.component';
 import { MatchingComponent } from './matching.component';

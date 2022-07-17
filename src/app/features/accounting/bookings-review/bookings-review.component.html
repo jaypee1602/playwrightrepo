@@ -2,24 +2,28 @@
   <div class="column-head">
     <h4 translate>views.bookingReview.bookingReview</h4>
   </div>
-  <div class="column-body" *ngIf="!((isLoadingInfoUnits$ | async) && (isLoadingJournalEntries$ | async)) && journalEntries.length">
+  <div class="column-body" *ngIf="!((isLoadingInfoUnits$ | async) && (isLoadingJournalEntries$ | async))">
     <div class="filter d-flex">
+        <do-ref-object-select-container
+          #refObject
+          class="inline-select"
+          [autoSelectLastUsed]="true"
+          appearance="outline"
+          (selectRefObject)="onSelectRefObject($event.id)">
+        </do-ref-object-select-container>
+
+        <do-bookings-review-filter (filterStatus)="onFilterSatus($event, refObject?.selectedId)"></do-bookings-review-filter>
+
+      <div class="filter-select-holder">
       <do-date-types
         [selectedDate]="paramDate"
         (filterChange)="onFilter($event)"
-        (dateTypeChange)="selectDateType($event)">
+        (dateTypeChange)="selectDateType($event, refObject?.selectedId)">
       </do-date-types>
-
-      <div class="filter-select-holder">
-        <do-ref-object-select-container
-          class="inline-select"
-          [isEmptyValue]="true"
-          (selectRefObject)="onSelectRefObjectFilter($event)">
-        </do-ref-object-select-container>
       </div>
     </div>
 
-    <div class="journals-group">
+    <!-- <div class="journals-group">
       <div *ngFor="let group of groupedJournalEntries">
         <do-booking-review-grid
           [infoUnits]="infoUnits"
@@ -32,7 +36,15 @@
           (deleteJournalEntry)="deleteJournalEntry($event)">
         </do-booking-review-grid>
       </div>
+    </div> -->
+    <div class="journals-group" *ngIf="(filteredJournalEntries$ | async)?.length">
+      <div *ngFor="let bookingReviewTableData of filteredJournalEntries$ | async">
+        <do-booking-review-grid-test
+          [bookingReviewTableData]="bookingReviewTableData">
+        </do-booking-review-grid-test>
+      </div>
     </div>
+
   </div>
   <mat-spinner *ngIf="(isLoadingInfoUnits$ | async) && (isLoadingJournalEntries$ | async)" [diameter]="40" class="centered-spinner"></mat-spinner>
 </div>

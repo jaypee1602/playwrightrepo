@@ -3,6 +3,11 @@ import { BankAccountingState } from './bank-accounting.reducer';
 
 export const getBankAccountingState = createFeatureSelector<BankAccountingState>('bankAccounting');
 
+export const getIsLoadingPaymentProcess = createSelector(
+  getBankAccountingState,
+  (state) => state.isLoadingPaymentProcess,
+);
+
 export const getCashBookTransactions = createSelector(
   getBankAccountingState,
   (state) => state.cashBookTransactions,

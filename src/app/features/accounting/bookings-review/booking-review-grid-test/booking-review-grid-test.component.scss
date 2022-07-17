@@ -1,0 +1,61 @@
+
+.types-icons {
+  .mat-icon {
+    background-color: #C5E8E7;
+    border-radius: 100%;
+    font-size: 16px;
+    width: auto;
+    height: auto;
+  }
+
+  i {
+    background-color: #C5E8E7;
+    border-radius: 20px;
+    font-size: 12px;
+    max-width: 17px;
+    height: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .regular-type {
+    background-color: #C5E8E7;
+    border-radius: 20px;
+    font-size: 19px;
+    max-width: 17px;
+    height: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    span {
+      height: 21px;
+    }
+  }
+}
+
+.reviewed-status {
+  min-width: 8px;
+  min-height: 8px;
+  width: 8px;
+  height: 8px;
+  background: #8FCCB9;
+  border-radius: 16px;
+}
+
+.created-status {
+  min-width: 8px;
+  min-height: 8px;
+  width: 8px;
+  height: 8px;
+  background: #FFAC80;
+  border-radius: 16px;
+}
+
+.table-heading {
+  margin-top: 20px;
+  color: #022624;
+  font-weight: 500;
+  font-size: 18px;
+}

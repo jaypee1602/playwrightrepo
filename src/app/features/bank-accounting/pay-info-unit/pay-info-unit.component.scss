@@ -81,10 +81,6 @@ teal-side-sheet::ng-deep {
     justify-content: space-between;
   }
 
-  teal-button {
-    align-self: flex-end;
-    padding: 0;
-  }
 }
 
 .bank-import {
@@ -106,8 +102,14 @@ teal-side-sheet::ng-deep {
   flex-direction: column;
   display: flex;
   overflow: hidden;
-  teal-button {
-    margin-bottom: 7px;
+}
+
+.primary-btn_spinner {
+  width: 100px;
+  align-self: flex-end;
+
+  &::ng-deep circle  {
+    stroke: white;
   }
 }
 

@@ -14,6 +14,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.4.4] - 2022-07-15
+
+### Fixed
+- updating a bank connection [DWA-288]
+- ongoing bank import notification [DWA-287]
+- payment process [DWA-294]
+
 ## [3.4.3] - 2022-07-9
 ### Fixed
 - updating a bank connection
