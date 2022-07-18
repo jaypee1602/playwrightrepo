@@ -11,7 +11,7 @@ describe('CategoriesTreeComponent', () => {
     waitForAsync(() => {
       TestBed.configureTestingModule({
         declarations: [CategoriesTreeComponent],
-        imports: [TreeModule],
+        imports: [],
       }).compileComponents();
     }),
   );
