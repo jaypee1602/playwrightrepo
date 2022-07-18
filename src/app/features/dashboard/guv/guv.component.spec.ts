@@ -22,7 +22,6 @@ describe('GuvComponent', () => {
           NoopAnimationsModule,
           SharedTestModule.forRoot(),
           TranslateModule.forRoot(),
-          CategoriesTreeModule,
         ],
       }).compileComponents();
     }),
