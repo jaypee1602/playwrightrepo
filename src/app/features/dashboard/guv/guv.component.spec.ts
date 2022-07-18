@@ -1,6 +1,5 @@
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { CategoriesTreeModule } from '@app/components/categories-tree/categories-tree.module';
 
 import { CardViewModule } from '@app/components/card-view/card-view.module';
 import { SharedTestModule } from '@app/shared/shared.module';
