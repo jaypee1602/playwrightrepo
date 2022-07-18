@@ -10,6 +10,7 @@ export interface BankAccountingState {
   isLoadingBankData: boolean;
   assignedTransaction: Transaction;
   isLoadingAssignedTransaction: boolean;
+  isLoadingPaymentProcess: boolean;
 }
 
 export const initialState: BankAccountingState = {
@@ -20,6 +21,7 @@ export const initialState: BankAccountingState = {
   isLoadingBankData: false,
   assignedTransaction: null,
   isLoadingAssignedTransaction: false,
+  isLoadingPaymentProcess: false,
 };
 
 const bankAccountingReducer = createReducer(
@@ -33,6 +35,18 @@ const bankAccountingReducer = createReducer(
   on(actions.getPaymentsFail, (state) => ({
     ...state,
     isLoadingPayments: false,
+  })),
+  on(actions.createPayment, (state) => ({
+    ...state,
+    isLoadingPaymentProcess: true,
+  })),
+  on(actions.createPaymentSuccess, (state) => ({
+    ...state,
+    isLoadingPaymentProcess: false,
+  })),
+  on(actions.createPaymentFail, (state) => ({
+    ...state,
+    isLoadingPaymentProcess: false,
   })),
   on(actions.createTransactionSuccess, (state, { cashBookTransaction }) => ({
     ...state,
@@ -48,7 +62,7 @@ const bankAccountingReducer = createReducer(
     cashBookTransactions,
     isLoadingTransactions: false,
   })),
-  on(actions.loadCashBookTransactionsFail, (state) => ({
+  on(actions.loadCashBookTransactionsFail, actions.createPaymentFail, (state) => ({
     ...state,
     isLoadingTransactions: false,
   })),

@@ -1,13 +1,13 @@
 import { NgModule } from '@angular/core';
 import { PaymentMethodSelectModule } from '@app/components/payment-method-select/payment-method-select.module';
 import { CashBookDetailsModule } from '@app/features/bank-accounting/cash-book-details/cash-book-details.module';
-import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { SharedModule } from '@app/shared/shared.module';
 import { TaxAccountsSelectModule } from '@app/components/tax-accounts-select/tax-accounts-select.module';
 import { NumberInputModule } from '@app/components/number-input/number-input.module';
 import { JournalEntriesGridModule } from '@app/features/accounting/journal-entries-grid/journalEntries-grid.component.module';
 import { InfoUnitGridModule } from '@app/components/infoUnit/info-unit-grid/info-unit-grid.module';
 import { TealUIModule } from '@teal-ui';
+import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { TransactionsGridComponent } from './transactions-grid/transactions-grid.component';
 import { TransactionsComponent } from './transactions.component';
 import { TransactionsContainer } from './transactions.container';

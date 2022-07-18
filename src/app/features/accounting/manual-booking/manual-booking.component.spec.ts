@@ -5,11 +5,11 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { ManualBookingFormModule } from '@app/components/forms/manual-booking-form/manual-booking-form.module';
 import { PositionsGridComponent } from '@app/components/positions-grid/positions-grid.component';
-import { DateTypesModule } from '@app/components/date-types/date-types.module';
 import { SharedTestModule } from '@app/shared/shared.module';
+import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
+import { DateTypesModule } from '@app/shared/components/date-types/date-types.module';
 import { JournalEntriesGridComponent } from '../journal-entries-grid/journalEntries-grid.component';
 import { ManualBookingComponent } from './manual-booking.component';
 

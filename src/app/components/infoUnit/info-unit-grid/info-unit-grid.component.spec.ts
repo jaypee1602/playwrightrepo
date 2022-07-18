@@ -6,12 +6,12 @@ import { APP_BASE_HREF } from '@angular/common';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { InfoUnitGridComponent } from '@app/components/infoUnit/info-unit-grid/info-unit-grid.component';
 import { CategoriesSelectModule } from '@app/components/categories-select/categories-select.module';
-import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import { UsersSelectModule } from '@app/components/users-select/users-select.module';
 import { StatusSelectModule } from '@app/components/status-select/status-select.module';
 import { RouterModule } from '@angular/router';
+import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 
 describe('InfoUnitGridComponent', () => {
   const createComponent = createComponentFactory({

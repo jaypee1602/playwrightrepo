@@ -5,3 +5,5 @@ export type Payment = components['schemas']['FinApiPaymentDTO'];
 export type PaymentInstance = components['schemas']['PaymentInstanceDTO'];
 
 export type PaymentPositions = components['schemas']['CreatePaymentPositionDTO'];
+
+export type CreatePayment = components['schemas']['CreatePaymentDTO']; // generate API model

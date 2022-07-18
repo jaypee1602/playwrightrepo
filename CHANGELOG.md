@@ -13,9 +13,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Security` in case of vulnerabilities.
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
-
-
-## [3.4.4] - 2022-07-13
+## [3.4.5] - 2022-07-13
 
 ### Dependency updates
 - added `d3-scale` v `4.0.2`
@@ -44,6 +42,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - upgraded `ng-packagr` to `14.0.3`
 - upgraded `ts-node` to `10.9.1`
 - upgraded `typescript` to `4.7.4`
+
+
+## [3.4.4] - 2022-07-15
+
+### Fixed
+- updating a bank connection [DWA-288]
+- ongoing bank import notification [DWA-287]
+- payment process [DWA-294]
 
 
 ## [3.4.3] - 2022-07-9

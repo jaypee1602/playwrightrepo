@@ -1,11 +1,11 @@
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { CategoriesTreeModule } from '@app/components/categories-tree/categories-tree.module';
-import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 
 import { CardViewModule } from '@app/components/card-view/card-view.module';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { GuvComponent } from './guv.component';
 
 describe('GuvComponent', () => {

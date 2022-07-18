@@ -8,6 +8,8 @@ import { Action, StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
 import { HttpErrorResponse } from '@angular/common/http';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { FinApiService } from '@app/shared/services/fin-api/fin-api.service';
+import { WINDOW } from '@app/core/services/window.service';
 import { BankAccountingEffects } from './bank-accounting.effects';
 import {
   createTransaction,
@@ -44,6 +46,8 @@ describe('BankAccountingEffects', () => {
         },
         provideMockActions(() => actions$),
         BankService,
+        FinApiService,
+        { provide: WINDOW, useValue: {} },
       ],
       imports: [
         StoreModule.forRoot(fromStore.reducers, {

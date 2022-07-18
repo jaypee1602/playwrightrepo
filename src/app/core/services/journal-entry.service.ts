@@ -19,6 +19,7 @@ declare interface JournalEntryQueryDescriptor {
 @Injectable({
   providedIn: 'root',
 })
+// should be removed and use  JournalEntryServiceFacadeService
 export class JournalEntryService {
   isLoadingJournalEntries$: Observable<boolean>;
 
@@ -44,6 +45,7 @@ export class JournalEntryService {
     this.store.dispatch(EntityActions.JournalEntriesActions.JournalEntriesLoad(queryDescriptor));
   }
 
+  // should be on selectors
   getJournalEntriesByInfoUnitId(
     infoUnitId: number,
     type: JournalEntrySourceType = JournalEntrySourceType.UPV,
@@ -58,6 +60,7 @@ export class JournalEntryService {
     );
   }
 
+  // should be on selectors
   getJournalEntriesByRefObjectId(refObjectId: number): Observable<JournalEntry[]> {
     return this.journalEntries$.pipe(
       map((entries) => entries.filter((entry) => entry.refObjectId === refObjectId)),

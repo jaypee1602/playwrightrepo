@@ -9,10 +9,10 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { CashBookDetailsModule } from '@app/features/bank-accounting/cash-book-details/cash-book-details.module';
 import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
-import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { HttpClientModule } from '@angular/common/http';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
+import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { TransactionsComponent } from './transactions.component';
 
 describe('TransactionsComponent', () => {

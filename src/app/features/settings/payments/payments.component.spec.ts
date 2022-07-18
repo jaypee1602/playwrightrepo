@@ -3,7 +3,6 @@ import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CardViewModule } from '@app/components/card-view/card-view.module';
 import { PaymentsGridComponent } from '@app/features/settings/payments/payments-grid/payments-grid.component';
-import { RefObjectSelectModule } from '@app/components/ref-object-select/ref-object-select.module';
 import { HttpClientModule } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
@@ -11,6 +10,9 @@ import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { TranslateModule } from '@ngx-translate/core';
 import { NumberInputModule } from '@app/components/number-input/number-input.module';
 import { TealUIModule } from '@teal-ui';
+import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
+import { FinApiService } from '@app/shared/services/fin-api/fin-api.service';
+import { WINDOW } from '@app/core/services/window.service';
 import { PaymentsComponent } from './payments.component';
 
 describe('PaymentComponent', () => {
@@ -33,6 +35,7 @@ describe('PaymentComponent', () => {
           NumberInputModule,
           TealUIModule,
         ],
+        providers: [FinApiService, { provide: WINDOW, useValue: {} }],
       }).compileComponents();
     }),
   );

@@ -24,6 +24,7 @@ import { CoreModule } from './core/core.module';
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
 import { TracingIDInterceptor } from './core/interceptors/tracingid.interceptor';
+import { WINDOW_PROVIDERS } from './core/services/window.service';
 
 @NgModule({
   declarations: [AppComponent],
@@ -50,6 +51,7 @@ import { TracingIDInterceptor } from './core/interceptors/tracingid.interceptor'
     AuthGuard,
     AdminGuard,
     TenantGuard,
+    WINDOW_PROVIDERS,
     { provide: HTTP_INTERCEPTORS, useClass: TracingIDInterceptor, multi: true },
     {
       provide: HTTP_INTERCEPTORS,

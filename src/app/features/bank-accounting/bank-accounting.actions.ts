@@ -37,7 +37,10 @@ export const createPayment = createAction(
   props<{ callbackUrlBasePath: string; finApiBankAccountId: number; positions: PaymentPositions[] }>(),
 );
 
-export const createPaymentSuccess = createAction('[Payments API] Create Payment Success');
+export const createPaymentSuccess = createAction(
+  '[Payments API] Create Payment Success',
+  props<{ webFormUri: string }>(),
+);
 
 export const createPaymentFail = createAction(
   '[Payments API] Create Payment Fail',
