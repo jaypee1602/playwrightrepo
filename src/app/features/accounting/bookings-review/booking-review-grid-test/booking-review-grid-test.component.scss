@@ -53,9 +53,35 @@
   border-radius: 16px;
 }
 
+.exported-status {
+  min-width: 8px;
+  min-height: 8px;
+  width: 8px;
+  height: 8px;
+  background: #80A8FF;
+  border-radius: 16px;
+}
+
 .table-heading {
   margin-top: 20px;
   color: #022624;
   font-weight: 500;
   font-size: 18px;
+}
+
+.status-colum {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: inherit;
+  gap: 25px;
+}
+
+.review-btn {
+  font-size: 14px;
+
+  mat-icon {
+    font-size: 16px;
+    line-height: 20px;
+  }
 }

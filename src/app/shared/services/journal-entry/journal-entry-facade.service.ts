@@ -86,6 +86,7 @@ export class JournalEntryFacadeService {
     refObjectId: number;
     dateType: DateTypes;
     statuses: any;
+    dateRange: { fromDate: Date; toDate: Date };
   }): Observable<any> {
     return this.store.select(getFilteredJournalEntry(filters));
   }

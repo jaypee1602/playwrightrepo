@@ -1,10 +1,12 @@
 import { createSelector, createFeatureSelector, combineReducers, Action } from '@ngrx/store';
 import {
+  DateTypes,
   InfoUnitStatusNumber,
   JournalEntry,
   JournalEntryStatus,
   PartnerType,
   PaymentInstance,
+  PaymentInstanceTypes,
   RefObject,
 } from '@app/core/models';
 import {
@@ -384,13 +386,13 @@ export const getpaymentInstanceByInfoUnitId = (id: number, type?: string) =>
   createSelector(
     getPaymentInstanceAll,
     (paymentInstances) => {
-      if (type === 'SCHEDULED') {
+      if (type === PaymentInstanceTypes.SCHEDULED) {
         return paymentInstances.filter(
           (paymentInstance: PaymentInstance) =>
             paymentInstance.informationUnitId === id && paymentInstance.type === type,
         );
       }
-      if (type === 'REGULAR') {
+      if (type === PaymentInstanceTypes.REGULAR) {
         return paymentInstances?.find(
           (paymentInstance: PaymentInstance) =>
             paymentInstance.informationUnitId === id && paymentInstance.type === type,
@@ -403,16 +405,18 @@ export const getpaymentInstanceByInfoUnitId = (id: number, type?: string) =>
 
 export const getRegularJournalEntriesByInfoUnitId = (id: number) =>
   createSelector(
-    getpaymentInstanceByInfoUnitId(id, 'REGULAR'),
+    getpaymentInstanceByInfoUnitId(id, PaymentInstanceTypes.REGULAR),
     (paymentInstace: any) => paymentInstace?.journalEntries,
   );
 
 export const getSheduledJournalEntriesByInfoUnitId = (id: number) =>
-  createSelector(getpaymentInstanceByInfoUnitId(id, 'SCHEDULED'), (paymentInstaces: PaymentInstance[]) =>
-    paymentInstaces.map((paymentInstace) => ({
-      journalEntries: paymentInstace.journalEntries,
-      executionDateTime: paymentInstace?.executionDate,
-    })),
+  createSelector(
+    getpaymentInstanceByInfoUnitId(id, PaymentInstanceTypes.SCHEDULED),
+    (paymentInstaces: PaymentInstance[]) =>
+      paymentInstaces.map((paymentInstace) => ({
+        journalEntries: paymentInstace.journalEntries,
+        executionDateTime: paymentInstace?.executionDate,
+      })),
   );
 
 export const getPaymentsForApproveAndValidateByInfoUnitId = (id: number) =>
@@ -467,7 +471,7 @@ export const getIsLoadingAssignedJournalEntry = createSelector(
 );
 export const getJournalEntryPaging = createSelector(getJournalEntriesState, (state) => state.pageable);
 
-export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses }) =>
+export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses, dateRange }) =>
   createSelector(
     getJournalEntriesAll,
     paymentInstanceState,
@@ -494,6 +498,12 @@ export const getFilteredJournalEntry = ({ refObjectId, dateType, statuses }) =>
               (journalEntrie.status === JournalEntryStatus.REVIEWED && statuses.reviewed)
             : journalEntrie,
         )
+        .filter((journalEntrie) => {
+          const date = new Date(journalEntrie[dateType]);
+          return dateRange?.fromDate
+            ? date >= dateRange?.fromDate && date <= dateRange?.toDate
+            : journalEntrie;
+        })
         .reduce((groups, journalEntrie) => {
           const date = (journalEntrie[dateType] as string).slice(0, 7);
           if (!groups[date]) {

@@ -4,6 +4,7 @@ import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import { FormArray, FormBuilder, FormGroup } from '@angular/forms';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
+import { PaymentInstance, PaymentInstanceTypes } from '@app/core/models';
 
 @UntilDestroy()
 @Component({
@@ -12,43 +13,51 @@ import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
   styleUrls: ['./pay-info-unit-grid.component.scss'],
 })
 export class PayInfoUnitGridComponent implements OnInit {
-  dataSource;
+  public dataSource: MatTableDataSource<PaymentInstance>;
 
-  selection = new SelectionModel(true, []);
+  public selection: SelectionModel<PaymentInstance>;
 
-  tableForm: FormGroup;
+  public tableForm: FormGroup;
 
-  displayedColumns = ['select', 'dueDate', 'partnerCompany', 'purpose', 'isScheduled', 'amount', 'action'];
+  public displayedColumns = [
+    'select',
+    'dueDate',
+    'partnerCompany',
+    'purpose',
+    'isScheduled',
+    'amount',
+    'action',
+  ];
 
-  headingDate = '';
+  public headingDate = '';
 
-  @Input() set groupData(group: { date: string; paymentInstances }) {
+  public paymentInstanceTypes: typeof PaymentInstanceTypes;
+
+  @Input() set groupData(group: { date: string; paymentInstances: PaymentInstance[] }) {
     if (group?.paymentInstances && group?.paymentInstances.length) {
       this.headingDate = group.date;
       this.initTable(group?.paymentInstances);
     }
   }
 
-  @Output() selectPaymentInstances = new EventEmitter();
+  @Output() public selectPaymentInstances = new EventEmitter<PaymentInstance[]>();
 
-  @Output() revokePaymentInstanceApproval = new EventEmitter<number>();
+  @Output() public revokePaymentInstanceApproval = new EventEmitter<number>();
 
-  @Output() payPaymentInstance = new EventEmitter<number>();
+  @Output() public payPaymentInstance = new EventEmitter<number>();
 
-  @Output() displaySummary = new EventEmitter<number>();
+  @Output() public displaySummary = new EventEmitter<number>();
 
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
-  constructor(private fb: FormBuilder) {
-    this.tableForm = this.fb.group({
-      paymentInstances: this.fb.array([]),
-    });
+  constructor(private formBuilder: FormBuilder) {
+    this.tableForm = this.createPayInfoUnitForm(this.formBuilder);
   }
 
   public ngOnInit(): void {
-    this.tableForm.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
-      this.selectPaymentInstances.emit(this.mapPaymentInstances());
-    });
+    this.paymentInstanceTypes = PaymentInstanceTypes;
+    this.selection = new SelectionModel(true, []);
+    this.onPaymentInstancesChange();
   }
 
   public initTable(paymentInstances): void {
@@ -64,31 +73,7 @@ export class PayInfoUnitGridComponent implements OnInit {
     return this.tableForm.get('paymentInstances') as FormArray;
   }
 
-  /**
-   * Sets payment instances to the form
-   * @param paymentInstances - list of payment instances
-   * @private
-   */
-  private setPaymentInstancesToForm(paymentInstances) {
-    paymentInstances.forEach((paymentInstance) => {
-      this.paymentInstancesFormArray.push(this.setFormArray(paymentInstance));
-    });
-  }
-
-  /**
-   * Sets payment instance to the form array
-   * @param paymentInstance - payment instance
-   * @private
-   */
-  private setFormArray(paymentInstance) {
-    return this.fb.group({
-      informationUnitId: [paymentInstance.informationUnitId],
-      scheduledPaymentId: [paymentInstance.scheduledPaymentId],
-      purpose: [paymentInstance.purpose],
-    });
-  }
-
-  public toggle(row): void {
+  public toggle(row: PaymentInstance): void {
     this.selection.toggle(row);
     this.selectPaymentInstances.emit(this.mapPaymentInstances());
   }
@@ -124,9 +109,45 @@ export class PayInfoUnitGridComponent implements OnInit {
     this.revokePaymentInstanceApproval.emit(id);
   }
 
+  /**
+   * Sets payment instance to the form array
+   * @param paymentInstance - payment instance
+   * @private
+   */
+  private setFormArray(paymentInstance) {
+    return this.formBuilder.group({
+      informationUnitId: [paymentInstance.informationUnitId],
+      scheduledPaymentId: [paymentInstance.scheduledPaymentId],
+      purpose: [paymentInstance.purpose],
+    });
+  }
+
+  /**
+   * Sets payment instances to the form
+   * @param paymentInstances - list of payment instances
+   * @private
+   */
+  private setPaymentInstancesToForm(paymentInstances) {
+    paymentInstances.forEach((paymentInstance) => {
+      this.paymentInstancesFormArray.push(this.setFormArray(paymentInstance));
+    });
+  }
+
   private mapPaymentInstances() {
     return (this.selection.selected || []).map((item, i) => {
       return { ...item, purpose: this.paymentInstancesFormArray.value[i]?.purpose };
+    });
+  }
+
+  private onPaymentInstancesChange(): void {
+    this.tableForm.valueChanges.pipe(untilDestroyed(this)).subscribe(() => {
+      this.selectPaymentInstances.emit(this.mapPaymentInstances());
+    });
+  }
+
+  private createPayInfoUnitForm(formBuilder: FormBuilder): FormGroup {
+    return formBuilder.group({
+      paymentInstances: this.formBuilder.array([]),
     });
   }
 }

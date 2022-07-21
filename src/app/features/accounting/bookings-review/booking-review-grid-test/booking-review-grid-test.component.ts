@@ -1,9 +1,8 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
-import { JournalEntry } from '@app/core/models';
-// in progress
-// should be replace do-booking-review-grid
+import { JournalEntry, JournalEntryStatus, PaymentInstanceTypes } from '@app/core/models';
+
 @Component({
   selector: 'do-booking-review-grid-test',
   templateUrl: './booking-review-grid-test.component.html',
@@ -13,36 +12,58 @@ export class BookingReviewGridTestComponent implements OnInit {
   @Input() public bookingReviewTableData: {
     date: string;
     journalEntries: JournalEntry[];
-    type: string;
   };
+
+  @Output() public review = new EventEmitter<JournalEntry[]>();
 
   public displayedColumns: string[];
 
-  public dataSource: MatTableDataSource<JournalEntry[]>;
+  public dataSource: MatTableDataSource<JournalEntry>;
 
-  public selection: SelectionModel<any>;
+  public selection: SelectionModel<JournalEntry>;
+
+  public journalEntryStatus: typeof JournalEntryStatus;
+
+  public paymentInstanceTypes: typeof PaymentInstanceTypes;
+
+  public isReviewed: boolean;
 
   public ngOnInit(): void {
+    this.journalEntryStatus = JournalEntryStatus;
+    this.paymentInstanceTypes = PaymentInstanceTypes;
     this.displayedColumns = this.getDisplayedColumns();
-    this.selection = new SelectionModel<any>(true, []);
-    this.dataSource = new MatTableDataSource<any>(this.bookingReviewTableData?.journalEntries);
+    this.selection = new SelectionModel<JournalEntry>(true, []);
+    this.dataSource = new MatTableDataSource<JournalEntry>(this.bookingReviewTableData?.journalEntries);
   }
 
-  public toggle(row: JournalEntry[]): void {
+  public toggle(row: JournalEntry): void {
     this.selection.toggle(row);
+    this.isReviewed = this.isJournalEntriesReviwed();
+  }
+
+  public onReview(journalEntries: JournalEntry[]): void {
+    this.review.emit(journalEntries);
+  }
+
+  private isJournalEntriesReviwed(): boolean {
+    return this.selection.selected.some(
+      (journalEntry) => journalEntry?.status === JournalEntryStatus.REVIEWED,
+    );
   }
 
   private getDisplayedColumns(): string[] {
     return [
       'select',
       'status',
-      'preview',
       'type',
       'totalAmount',
       'konto',
+      'konto_name',
       'gegenKonto',
+      'gegenKonto_name',
       'invoiceNumber',
       'created',
+      'serviceDateStart',
       'costCenter',
       'action',
     ];
