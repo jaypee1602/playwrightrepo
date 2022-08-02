@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 
-import { Observable, of } from 'rxjs';
+import { Observable, of, Subject } from 'rxjs';
 import { catchError, shareReplay, tap } from 'rxjs/operators';
 
 import { NgxImageCompressService } from 'ngx-image-compress';
@@ -14,13 +14,15 @@ import { InfoUnitService } from './info-unit.service';
   providedIn: 'root',
 })
 export class UploadService {
+  closeUpload: Subject<boolean> = new Subject();
+
   constructor(
     private http: HttpClient,
     private imageCompress: NgxImageCompressService,
     private infoUnitService: InfoUnitService,
   ) {}
 
-  uploadFile(data: UploadFileData): Observable<UploadFileData> {
+  private uploadFile(data: UploadFileData): Observable<UploadFileData> {
     const { file, infoUnitCreateDTO } = data;
 
     const fd = new FormData();
@@ -33,28 +35,36 @@ export class UploadService {
     });
     fd.append('infoUnitCreateDTO', infoUnitCreate);
 
-    return this.http.post(environment.api().filesApi, fd).pipe(
-      catchError((error) => of(error?.message)),
-      shareReplay(1),
-    );
+    return this.http.post(environment.api().filesApi, fd).pipe(shareReplay(1));
   }
 
-  uploadFiles(data: { files: File[]; infoUnitCreateDTO: InfoUnitCreate }): Observable<UploadFileData>[] {
+   public uploadFiles(data: { files: File[]; infoUnitCreateDTO: InfoUnitCreate }): Observable<UploadFileData>[] {
+    let uploadFailed = false;
+    let countRequests = 0;
     const { files, infoUnitCreateDTO } = data;
     const filesArray = [...files];
-    const lastFileIndex = filesArray.indexOf(filesArray[filesArray.length - 1]);
+    const filesLength = filesArray.length;
     return filesArray.map((file, index) =>
       this.uploadFile({ file, infoUnitCreateDTO }).pipe(
+        catchError((error) => {
+          uploadFailed = true;
+          return of(error?.message);
+        }),
         tap(() => {
-          if (lastFileIndex === index) {
+          countRequests += 1;
+          if (countRequests === filesLength) {
             this.infoUnitService.loadInfoUnits();
+            if (!uploadFailed) {
+              this.closeUpload.next(true);
+            }
           }
         }),
+        shareReplay(1),
       ),
     );
   }
 
-  compressImages(images: File[]): Promise<File[]> {
+  public compressImages(images: File[]): Promise<File[]> {
     return Promise.all(
       images.map((image: File) => {
         return new Promise((resolve) => {
@@ -66,7 +76,7 @@ export class UploadService {
     ) as Promise<File[]>;
   }
 
-  compressImage(imageDataURL: string, { name: fileName, type }): Promise<File> {
+  private compressImage(imageDataURL: string, { name: fileName, type }): Promise<File> {
     return this.imageCompress.compressFile(imageDataURL, -1, 50, 50).then((base64) =>
       fetch(base64)
         .then((img) => img.blob())

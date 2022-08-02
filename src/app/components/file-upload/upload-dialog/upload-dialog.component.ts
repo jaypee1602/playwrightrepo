@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatDialogRef } from '@angular/material/dialog';
 import {
   Category,
@@ -11,12 +12,13 @@ import {
 import { UploadService } from '@app/core/services/upload.service';
 import { Observable } from 'rxjs';
 
+@UntilDestroy()
 @Component({
   selector: 'do-upload-dialog',
   templateUrl: './upload-dialog.component.html',
   styleUrls: ['./upload-dialog.component.scss'],
 })
-export class UploadDialogComponent {
+export class UploadDialogComponent implements OnInit {
   selectedCategory: Category;
 
   selectedSubCategoryName: string;
@@ -38,6 +40,12 @@ export class UploadDialogComponent {
   compressImages = (images: File[]) => this.uploadService.compressImages(images);
 
   constructor(private uploadService: UploadService, public dialogRef: MatDialogRef<UploadDialogComponent>) {}
+
+  ngOnInit() {
+    this.uploadService.closeUpload.pipe(untilDestroyed(this)).subscribe(() => {
+      this.dialogRef.close();
+    });
+  }
 
   onSelectRefObject(refObject: RefObject): void {
     this.selectedRefObject = refObject;
