@@ -42,6 +42,10 @@ export class UploadDialogComponent implements OnInit {
   constructor(private uploadService: UploadService, public dialogRef: MatDialogRef<UploadDialogComponent>) {}
 
   ngOnInit() {
+    this.listeners();
+  }
+
+  listeners() {
     this.uploadService.closeUpload.pipe(untilDestroyed(this)).subscribe(() => {
       this.dialogRef.close();
     });
