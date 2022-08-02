@@ -38,7 +38,10 @@ export class UploadService {
     return this.http.post(environment.api().filesApi, fd).pipe(shareReplay(1));
   }
 
-   public uploadFiles(data: { files: File[]; infoUnitCreateDTO: InfoUnitCreate }): Observable<UploadFileData>[] {
+  public uploadFiles(data: {
+    files: File[];
+    infoUnitCreateDTO: InfoUnitCreate;
+  }): Observable<UploadFileData>[] {
     let uploadFailed = false;
     let countRequests = 0;
     const { files, infoUnitCreateDTO } = data;
