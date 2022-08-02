@@ -14,6 +14,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.4.5] - 2022-08-02
+
+### Added
+- close popup after files upload [DWA-288]
+
 ## [3.4.4] - 2022-07-15
 
 ### Fixed
