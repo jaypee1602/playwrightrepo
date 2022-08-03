@@ -18,8 +18,8 @@ import {
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatTableDataSource } from '@angular/material/table';
 import { Observable } from 'rxjs';
-import { AccountService } from '@app/core/services';
-import { distinctUntilChanged, takeWhile } from 'rxjs/operators';
+import { AccountService, ApiService } from '@app/core/services';
+import { distinctUntilChanged, first, takeWhile } from 'rxjs/operators';
 import {
   Account,
   AccountMapping,
@@ -100,6 +100,7 @@ export class ImportDatevComponent {
     private dialog: MatDialog,
     private store: Store<State>,
     private fb: FormBuilder,
+    private apiService: ApiService,
     private accountService: AccountService,
     public confirmDialogService: ConfirmDialogService,
   ) {
@@ -354,6 +355,10 @@ export class ImportDatevComponent {
       width: '450px',
       panelClass: 'dialog-centered',
       data: this.selectedRefObjectId,
+    });
+
+    this.apiService.closeCostCenterPopUp.pipe(first()).subscribe(() => {
+      dialogRef.close();
     });
 
     dialogRef.componentInstance.createCostCenter

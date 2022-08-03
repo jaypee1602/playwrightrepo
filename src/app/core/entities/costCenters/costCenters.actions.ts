@@ -24,7 +24,7 @@ export const UpsertCostCenter = createAction(
 
 export const UpsertCostCenterSuccess = createAction(
   '[CostCenters API] Create/Upsert Cost Center Success',
-  props<{ costCenter: CostCenter }>(),
+  props<{ costCenter: CostCenter; successMessage: string }>(),
 );
 
 export const UpsertCostCenterFail = createAction(

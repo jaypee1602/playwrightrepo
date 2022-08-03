@@ -14,10 +14,16 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+## [3.4.6] - 2022-08-03
+
+### Added
+- cost center notification on success [DWA-323]
+- close pop up after create [DWA-323]
+
 ## [3.4.5] - 2022-08-02
 
 ### Added
-- close popup after files upload [DWA-288]
+- close popup after files upload [DWA-309]
 
 ## [3.4.4] - 2022-07-15
 
