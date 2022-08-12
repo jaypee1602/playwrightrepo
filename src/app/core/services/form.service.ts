@@ -73,6 +73,7 @@ export class FormService {
       executionDate: [null],
       scheduledServiceDateStart: [null],
       scheduledServiceDateEnd: [null],
+      internalTaxId: ['I_0'],
     };
   }
 
@@ -327,6 +328,7 @@ export class FormService {
         executionDate,
         scheduledServiceDateStart,
         scheduledServiceDateEnd,
+        internalTaxId,
       } = item;
 
       const preliminaryVatReturnDate = this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate);
@@ -420,6 +422,7 @@ export class FormService {
         executionDate,
         scheduledServiceDateStart,
         scheduledServiceDateEnd,
+        internalTaxId,
       } as JournalEntry);
     });
 
@@ -586,6 +589,8 @@ export class FormService {
 
   changeBookingTaxRate(taxBookingAccountId: string | number, bookingFormGroup: FormGroup): void {
     const account = this.accountService.getTaxAccountGroupById(taxBookingAccountId);
+    const internalId = account ? account.internalId : 'I_0';
+    bookingFormGroup.get('internalTaxId').setValue(internalId);
     const taxRateValue = account?.value;
     const netto = bookingFormGroup.get('netto').value;
     if (netto) {
