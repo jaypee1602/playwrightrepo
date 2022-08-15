@@ -7,21 +7,22 @@ import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/materia
 import { MatDialog } from '@angular/material/dialog';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DocumentDialogComponent } from '@app/components/document-dialog/document-dialog.component';
-import { EditJournalEntryDialogComponent } from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.component';
 import { InfoUnitService } from '@app/core/services';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
 import {
   JournalEntry,
   JournalEntryStatus,
   DateTypes,
   InformationUnit,
   JournalEntrySourceType,
+  PaymentInstance,
 } from '@app/core/models';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/constants';
 import { JournalEntryFacadeService } from '@app/shared/services/journal-entry/journal-entry-facade.service';
 import { map } from 'rxjs/operators';
+import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
 import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings-review-filter.component';
-// in progress
+import { EditBookingDialogComponent } from './edit-booking-dialog/edit-booking-dialog.component';
+
 @Component({
   selector: 'do-bookings-review',
   templateUrl: './bookings-review.component.html',
@@ -38,9 +39,7 @@ import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings
 export class BookingsReviewComponent implements OnInit {
   @ViewChild(BookingsReviewFilterComponent) bookingsReviewFilter: BookingsReviewFilterComponent;
 
-  journalEntries: JournalEntry[] = [];
-
-  public filteredJournalEntries$: Observable<any>;
+  public filteredJournalEntries$: Observable<{ date: string; journalEntries: JournalEntry[] }[]>;
 
   public filterStatus = {
     review: true,
@@ -48,19 +47,21 @@ export class BookingsReviewComponent implements OnInit {
     exported: false,
   };
 
-  infoUnits: InformationUnit[] = [];
+  public infoUnits$: Observable<InformationUnit[]>;
 
-  infoUnits$: Observable<InformationUnit[]>;
+  public paymentInstances$: Observable<PaymentInstance[]>;
 
-  groupedJournalEntries: {
+  public groupedJournalEntries: {
     date: string;
     journalEntries: JournalEntry[];
     type: DateTypes;
   }[] = [];
 
-  isLoadingInfoUnits$: Observable<boolean>;
+  public isLoadingInfoUnits$: Observable<boolean>;
 
-  isLoadingJournalEntries$: Observable<boolean>;
+  public isLoadingJournalEntries$: Observable<boolean>;
+
+  public isLoadingPaymentInstances$: Observable<boolean>;
 
   filterValues = {
     [FilterNames.refObjectId]: '',
@@ -80,18 +81,21 @@ export class BookingsReviewComponent implements OnInit {
   constructor(
     private store: Store<State>,
     private dialog: MatDialog,
-    private confirmDialogService: ConfirmDialogService,
     private infoUnitService: InfoUnitService,
     private journalEntryFacadeService: JournalEntryFacadeService,
+    private paymentInstanceFacadeService: PaymentInstanceFacadeService,
   ) {}
 
   public ngOnInit(): void {
     this.isLoadingInfoUnits$ = this.store.select(getInfoUnitsIsLoading); // move to InfoUnit facade serivce
     this.isLoadingJournalEntries$ = this.journalEntryFacadeService.isJournalEntriesLoading();
+    this.isLoadingPaymentInstances$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
     this.infoUnits$ = this.store.select(getInfoUnitsAll); // move to InfoUnit facade serivce
+    this.paymentInstances$ = this.paymentInstanceFacadeService.getAllPaymentInstances();
   }
 
   public onSelectRefObject(refObjectId: number): void {
+    this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(refObjectId);
     this.filteredJournalEntries$ = this.groupJournalEntries({
       refObjectId,
       dateType: this.dateType,
@@ -107,7 +111,7 @@ export class BookingsReviewComponent implements OnInit {
     this.filteredJournalEntries$ = this.groupJournalEntries({ refObjectId, dateType, statuses, dateRange });
   }
 
-  public selectDateRange(dateRange, refObjectId): void {
+  public selectDateRange(dateRange: { fromDate: Date; toDate: Date }, refObjectId: number): void {
     this.dateRange = { fromDate: dateRange?.fromDate, toDate: dateRange?.toDate };
     this.filteredJournalEntries$ = this.groupJournalEntries({
       refObjectId,
@@ -117,7 +121,7 @@ export class BookingsReviewComponent implements OnInit {
     });
   }
 
-  public onFilterSatus(statuses, refObjectId: number): void {
+  public onFilterSatus(statuses: any, refObjectId: number): void {
     const { dateType, dateRange } = this;
     this.filterStatus = statuses;
     this.filteredJournalEntries$ = this.groupJournalEntries({ refObjectId, dateType, statuses, dateRange });
@@ -127,6 +131,30 @@ export class BookingsReviewComponent implements OnInit {
     this.journalEntryFacadeService.updateJournalEntries(this.mapForReview(journalEntries));
     this.bookingsReviewFilter.setActiveFilter('review');
     this.bookingsReviewFilter.setActiveFilter('reviewed');
+  }
+
+  public onSelectForPreview(informationUnit: InformationUnit): void {
+    const previewFileUrl = this.infoUnitService.getFileDataStreamUrl(informationUnit?.fileData.id);
+    this.dialog.open(DocumentDialogComponent, {
+      width: '900px',
+      height: '90vh',
+      panelClass: ['dialog-centered', 'dialog-no-padding', 'dialog-visible', 'dialog-no-br'],
+      data: previewFileUrl,
+    });
+  }
+
+  public onEditBooking({ informationUnit, paymentInstances, journalEntry }, refObjectId: number): void {
+    this.dialog.open(EditBookingDialogComponent, {
+      width: '95%',
+      height: '90vh',
+      panelClass: [''],
+      data: {
+        informationUnit,
+        paymentInstances,
+        journalEntry,
+        refObjectId,
+      },
+    });
   }
 
   private groupJournalEntries(filters: {
@@ -159,58 +187,4 @@ export class BookingsReviewComponent implements OnInit {
         };
       });
   }
-
-  // onSelectForPreview(journalEntry: JournalEntry): void {
-  //   const { informationUnitId } = journalEntry;
-  //   this.store
-  //     .select(getInfoUnitById, informationUnitId)
-  //     .pipe(untilDestroyed(this))
-  //     .subscribe((infoUnit) => {
-  //       const previewFileUrl = this.infoUnitService.getFileDataStreamUrl(infoUnit.fileData.id);
-  //       this.dialog.open(DocumentDialogComponent, {
-  //         width: '900px',
-  //         height: '90vh',
-  //         panelClass: ['dialog-centered', 'dialog-no-padding', 'dialog-visible', 'dialog-no-br'],
-  //         data: previewFileUrl,
-  //       });
-  //     });
-  // }
-
-  // deleteJournalEntry(entryId: number): void {
-  //   this.confirmDialogService
-  //     .afterConfirm('views.dialogues.deleteJournalEntry', () =>
-  //       this.journalEntryService.deleteJournalEntries([entryId], true),
-  //     )
-  //     .pipe(untilDestroyed(this))
-  //     .subscribe();
-  // }
-
-  // editJournalEntry(journalEntry: JournalEntry): void {
-  //   const { refObjectId } = journalEntry;
-  //   this.getCostCenters(refObjectId);
-  //   const infoUnit: InformationUnit = null;
-  //   // if (journalEntry.sourceType === JournalEntrySourceType.UPV) {
-  //   //   infoUnit = this.infoUnits.find((iu) => iu.accounting?.bookingIds.includes(journalEntry.id));
-  //   // }
-  //   const dialogRef = this.dialog.open(EditJournalEntryDialogComponent, {
-  //     width: '640px',
-  //     panelClass: 'dialog-centered',
-  //     data: {
-  //       refObjectId,
-  //       costCenters1$: this.store.select(getCostCenters1byRefObjectId, refObjectId),
-  //       costCenters2$: this.store.select(getCostCenters2byRefObjectId, refObjectId),
-  //       journalEntry,
-  //       infoUnit,
-  //     },
-  //     autoFocus: false,
-  //   });
-
-  //   dialogRef.componentInstance.updateJournalEntry.pipe(untilDestroyed(this)).subscribe((updatedEntry) => {
-  //     this.journalEntryService.updateJournalEntries([updatedEntry]);
-  //   });
-  // }
-
-  // private getCostCenters(refObjectId) {
-  //   this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }));
-  // }
 }

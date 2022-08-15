@@ -598,7 +598,7 @@ export const es = {
     preliminaryVatReturnDate: 'Año del IVA',
     preliminaryVatReturnDateMonth: 'Leistungsmonat',
     createdBy: 'Creator',
-    currency: 'Währung',
+    currency: 'Currency',
     currencyShort: 'Wkz',
     debt: 'Soll',
     credit: 'Haben',

@@ -30,7 +30,9 @@
         <div class="reviewed-status" *ngIf="element?.status === journalEntryStatus.REVIEWED"></div>
         <div class="created-status" *ngIf="element?.status === journalEntryStatus.CREATED"></div>
         <div class="exported-status" *ngIf="element?.status === journalEntryStatus.EXPORTED"></div>
-        <i class="mi-attachment" *ngIf="element?.informationUnitId"></i>
+        <i class="mi-attachment"
+         *ngIf="(element?.informationUnitId | infoUnit | async) as informationUnit"
+          (click)="onSelectForPreview(informationUnit)"></i>
         <i class="mi-remove" *ngIf="!element?.informationUnitId"></i>
       </td>
     </ng-container>
@@ -137,7 +139,11 @@
         <span translate>actions.action</span>
       </th>
       <td mat-cell *matCellDef="let element">
-        <i class="mi-document-check"></i>
+        <i *ngIf="(element?.informationUnitId | infoUnit | async) as informationUnit else noInformationUnit"
+        (click)="onEditBooking(informationUnit, element)" class="mi-document-check"></i>
+        <ng-template #noInformationUnit>
+          <i class="mi-document-check" (click)="onEditBooking(informationUnit ,element)"></i>
+        </ng-template>
       </td>
     </ng-container>
 

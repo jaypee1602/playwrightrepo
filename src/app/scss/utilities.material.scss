@@ -12,6 +12,7 @@
   font-family: 'EuclidSquareRegularWebS', sans-serif !important;
 }
 
+
 .mat-form-field:not(.mat-form-field-disabled) .mat-form-field-infix:hover {
   .mat-select-value,
   .mat-input-element {
@@ -229,7 +230,6 @@
   }
 }
 
-
 .mat-form-field-appearance-outline {
   .mat-form-field-flex .mat-form-field-outline {
     color: #04403D;
@@ -426,3 +426,12 @@
 }
 
 // End mat-menu
+
+
+// mat-accordion
+
+.mat-accordion.styled-accordion .mat-expansion-panel:not([class*=mat-elevation-z]) {
+  box-shadow: none;
+}
+
+// End mat-accordion

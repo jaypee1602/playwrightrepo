@@ -1,7 +1,13 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
-import { JournalEntry, JournalEntryStatus, PaymentInstanceTypes } from '@app/core/models';
+import {
+  InformationUnit,
+  JournalEntry,
+  JournalEntryStatus,
+  PaymentInstance,
+  PaymentInstanceTypes,
+} from '@app/core/models';
 
 @Component({
   selector: 'do-booking-review-grid-test',
@@ -14,7 +20,13 @@ export class BookingReviewGridTestComponent implements OnInit {
     journalEntries: JournalEntry[];
   };
 
+  @Input() public paymentInstances: PaymentInstance[];
+
   @Output() public review = new EventEmitter<JournalEntry[]>();
+
+  @Output() public selectForPreview = new EventEmitter<InformationUnit>();
+
+  @Output() public editBooking = new EventEmitter<any>();
 
   public displayedColumns: string[];
 
@@ -43,6 +55,17 @@ export class BookingReviewGridTestComponent implements OnInit {
 
   public onReview(journalEntries: JournalEntry[]): void {
     this.review.emit(journalEntries);
+  }
+
+  public onSelectForPreview(informationUnit: InformationUnit): void {
+    this.selectForPreview.emit(informationUnit);
+  }
+
+  public onEditBooking(informationUnit: InformationUnit, journalEntry: JournalEntry): void {
+    const paymentInstances = this.paymentInstances.filter(
+      ({ informationUnitId }) => informationUnitId === informationUnit?.id,
+    );
+    this.editBooking.emit({ informationUnit, paymentInstances, journalEntry });
   }
 
   private isJournalEntriesReviwed(): boolean {

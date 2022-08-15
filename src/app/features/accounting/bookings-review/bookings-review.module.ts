@@ -9,6 +9,7 @@ import { BookingReviewGridComponent } from './booking-review-grid/booking-review
 import { BookingsReviewComponent } from './bookings-review.component';
 import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings-review-filter.component';
 import { BookingReviewGridTestComponent } from './booking-review-grid-test/booking-review-grid-test.component';
+import { EditBookingDialogModule } from './edit-booking-dialog/edit-booking-dialog.module';
 
 @NgModule({
   declarations: [
@@ -24,6 +25,7 @@ import { BookingReviewGridTestComponent } from './booking-review-grid-test/booki
     DateTypesModule,
     EditJournalEntryDialogModule,
     TealUIModule,
+    EditBookingDialogModule,
   ],
   exports: [
     BookingsReviewComponent,

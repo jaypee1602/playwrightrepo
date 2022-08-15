@@ -1,0 +1,66 @@
+<div class="general-info">
+  <div class="general-info_title">
+    <h5>Allgemeine Informationen</h5>
+    <div class="general-info_title-badge">
+      Das Ändern der Informationen hat starke Konsequenzen.
+    </div>
+  </div>
+  <div class="info_content">
+    <div class="info_content-left">
+      <div class="info_content-category">
+        <i class="mi-tablet"></i>
+        <p translate>basicEntities.referenceObject<span>:</span></p>
+        <p>{{((editBookingDialogData?.informationUnit?.refObjectId
+          || editBookingDialogData?.journalEntry?.refObjectId) | refObjectName) || '-'}}</p>
+      </div>
+      <div class="info_content-category">
+        <i class="mi-folder"></i>
+        <p translate>basicEntities.category<span>:</span></p>
+        <p> {{(editBookingDialogData?.informationUnit?.category | categoryName) || '-'}}</p>
+      </div>
+    </div>
+    <div class="info_content-right">
+      <div class="info_content-category">
+        <i class="mi-user"></i>
+        <p translate>basicEntities.partner<span>:</span></p>
+        <p> {{(editBookingDialogData?.informationUnit?.partnerId| partnerName | async) || '-'}}</p>
+      </div>
+      <div class="info_content-category">
+        <i class="mi-folder"></i>
+        <p translate>basicEntities.subCategory<span>:</span></p>
+        <p>{{(editBookingDialogData?.informationUnit?.subCategory | categoryName) || '-'}}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="booking-info">
+  <div class="booking-info_title">
+    <h5>Buchungsinformationen</h5>
+    <div class="booking-info_title-badge">
+      Informationen sind leicht änderbar.
+    </div>
+  </div>
+  <div class="info_content">
+    <div class="info_content-left">
+      <div class="info_content-category">
+        <i class="mi-document"></i>
+        <p>Rechnungsnummer:</p>
+        <p>{{(editBookingDialogData?.informationUnit?.invoiceNumber) || '-'}}</p>
+      </div>
+      <div class="info_content-category">
+        <i class="mi-database"></i>
+        <p translate>journalEntry.currency<span>:</span> </p>
+        <p>{{(editBookingDialogData?.informationUnit?.journalEntries &&
+          editBookingDialogData?.informationUnit?.journalEntries[0]?.currency) || editBookingDialogData?.journalEntry?.currency}}</p>
+      </div>
+    </div>
+    <div class="info_content-right">
+      <div class="info_content-category">
+        <i class="mi-calendar"></i>
+        <p translate>journalEntry.documentDate<span>:</span></p>
+        <p>{{(editBookingDialogData?.informationUnit?.accounting?.documentDate | localizedDate)  || '-'}}</p>
+      </div>
+    </div>
+  </div>
+</div>
+

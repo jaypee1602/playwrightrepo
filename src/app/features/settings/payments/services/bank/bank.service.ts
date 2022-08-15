@@ -13,7 +13,7 @@ export class BankService {
   public importBank(): Observable<string> {
     return this.http
       .post(`${environment.api().banksApi}/import`, {
-        callbackUrlBasePath: environment.api().baseUrl,
+        callbackUrlBasePath: 'https://do24.eu',
       })
       .pipe(map((data: { webFormUri: string }) => data.webFormUri));
   }

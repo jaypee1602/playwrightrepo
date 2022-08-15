@@ -601,7 +601,7 @@ export const en = {
     preliminaryVatReturnDate: 'VAT year',
     preliminaryVatReturnDateMonth: 'Leistungsmonat',
     createdBy: 'Creator',
-    currency: 'Währung',
+    currency: 'Currency',
     currencyShort: 'Wkz',
     debt: 'Soll',
     credit: 'Haben',

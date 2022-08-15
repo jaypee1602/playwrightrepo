@@ -1,0 +1,35 @@
+import { NgModule } from '@angular/core';
+import { CostCentersSelectModule } from '@app/components/cost-center-select/cost-centers-select.module';
+import { MonthSelectModule } from '@app/components/month-select/month-select.module';
+import { NumberInputModule } from '@app/components/number-input/number-input.module';
+import { TaxAccountsSelectModule } from '@app/components/tax-accounts-select/tax-accounts-select.module';
+import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
+import { SharedModule } from '@app/shared/shared.module';
+import { BookingInformationComponent } from './booking-information/booking-information.component';
+import { EditBookingDialogComponent } from './edit-booking-dialog.component';
+import { PositionAccordionComponent } from './position-accordion/position-accordion.component';
+import { PositionFormComponent } from './position-form/position-form.component';
+
+@NgModule({
+  declarations: [
+    EditBookingDialogComponent,
+    PositionAccordionComponent,
+    BookingInformationComponent,
+    PositionFormComponent,
+  ],
+  imports: [
+    SharedModule,
+    RefObjectSelectModule,
+    NumberInputModule,
+    CostCentersSelectModule,
+    MonthSelectModule,
+    TaxAccountsSelectModule,
+  ],
+  exports: [
+    EditBookingDialogComponent,
+    PositionAccordionComponent,
+    BookingInformationComponent,
+    PositionFormComponent,
+  ],
+})
+export class EditBookingDialogModule {}
