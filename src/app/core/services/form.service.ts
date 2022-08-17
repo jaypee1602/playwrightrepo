@@ -697,6 +697,7 @@ export class FormService {
   }
 
   public getPositionFromJournalEntry(entry: JournalEntry, informationUnit: InformationUnit): unknown {
+    const sourceTypes = JournalEntrySourceType;
     const {
       preliminaryVatReturnDate,
       serviceDateStart,
@@ -709,6 +710,7 @@ export class FormService {
       bookingNote2,
       documentDate,
       currency,
+      id,
     } = entry;
 
     let target = null;
@@ -725,25 +727,30 @@ export class FormService {
       target = creditPositions[creditTaxAccountIndex];
     }
 
-    return {
+    let position = {
+      id,
       currency,
-      preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(preliminaryVatReturnDate),
       serviceDateStart,
       serviceDateEnd,
       costCenter1Id,
       costCenter2Id,
       bookingNote1,
       bookingNote2,
+      ust: target?.amount ?? null,
+      isRecurring: false,
       netto: Math.min(debitPositions[0].amount, creditPositions[0].amount),
       konto: debitPositions[0].bookingAccountId,
       taxBookingAccountId: this.getTaxBookingAccountGroupIdByJournalEntry(entry),
-      ust: target?.amount ?? null,
-      isRecurring: false,
+      preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(preliminaryVatReturnDate),
       documentDate: informationUnit?.accounting?.documentDate || documentDate,
       betrag: (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
-        .reduce((acc, position) => acc + position.amount, 0)
+        .reduce((acc, val) => acc + val.amount, 0)
         .toFixed(2),
-    };
+    } as any;
+    if (entry.sourceType === sourceTypes.MANUAL_BOOKING) {
+      position = { ...position, gegenKonto: creditPositions[0].bookingAccountId };
+    }
+    return position;
   }
 
   public createJornalEntryFromPosition(
@@ -752,7 +759,7 @@ export class FormService {
     refObjectId: number,
     sourceType: JournalEntrySourceType,
   ): JournalEntry {
-    const { konto, taxBookingAccountId, ust, betrag, ...newPostion } = position;
+    const { konto, gegenKonto, taxBookingAccountId, ust, betrag, ...newPostion } = position;
     return {
       ...newPostion,
       sourceType,
@@ -766,7 +773,7 @@ export class FormService {
       debitPositions: [
         {
           amount: position.netto ? +position.netto.toFixed(2) : null,
-          bookingAccountId: partner?.bookingAccountId ?? position?.gegenKonto,
+          bookingAccountId: partner?.bookingAccountId ?? gegenKonto,
         },
       ],
       documentDate: this.utils.dateToStringOfYearAndMonthAndDay(position.documentDate),

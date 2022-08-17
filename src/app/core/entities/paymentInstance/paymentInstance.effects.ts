@@ -82,11 +82,11 @@ export class PaymentInstanceEffects {
   updatePaymentInstance$ = createEffect(() =>
     this.actions$.pipe(
       ofType(paymentInstanceAction.UpdatePaymentInstance),
-      switchMap(({ paymentInstanceId, journalEntries }) =>
+      switchMap(({ paymentInstanceId, journalEntries, isbookingsReview }) =>
         of({ paymentInstanceId, journalEntries }).pipe(
           withLatestFrom(this.paymentInstanceFacadeService.getPaymentInstanceById(paymentInstanceId)),
           switchMap(([, data]) => {
-            if (data?.approvedDate) {
+            if (data?.approvedDate && !isbookingsReview) {
               return of(
                 paymentInstanceAction.UpdatePaymentInstanceFail(
                   new HttpErrorResponse({ error: 'payment instance was approved' }),

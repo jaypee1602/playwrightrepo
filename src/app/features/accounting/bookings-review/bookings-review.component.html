@@ -29,20 +29,20 @@
       [diameter]="40" class="centered-spinner">
     </mat-spinner>
 
-    <ng-template #bookingReview>
-        <div class="journals-group"
+      <div class="journals-group"
         *ngIf="(filteredJournalEntries$ | async)?.length">
         <div *ngFor="let bookingReviewTableData of filteredJournalEntries$ | async">
           <do-booking-review-grid-test
             [bookingReviewTableData]="bookingReviewTableData"
+            [informationUnits]="infoUnits$ | async"
             [paymentInstances]="paymentInstances$ | async"
             (review)="onReview($event)"
             (selectForPreview)="onSelectForPreview($event)"
-            (editBooking)="onEditBooking($event, refObject?.selectedId)">
+            (editBooking)="onEditBooking($event, refObject?.selectedId)"
+            (updateEditBookingDialog)="onUpdateEditBookingDialog($event, refObject?.selectedId)">
           </do-booking-review-grid-test>
         </div>
       </div>
-    </ng-template>
   </div>
 </div>
 

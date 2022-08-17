@@ -140,9 +140,9 @@
       </th>
       <td mat-cell *matCellDef="let element">
         <i *ngIf="(element?.informationUnitId | infoUnit | async) as informationUnit else noInformationUnit"
-        (click)="onEditBooking(informationUnit, element)" class="mi-document-check"></i>
+        (click)="onEditBooking(informationUnit, element, bookingReviewTableData?.date)" class="mi-document-check"></i>
         <ng-template #noInformationUnit>
-          <i class="mi-document-check" (click)="onEditBooking(informationUnit ,element)"></i>
+          <i class="mi-document-check" (click)="onEditBooking(informationUnit ,element, bookingReviewTableData?.date)"></i>
         </ng-template>
       </td>
     </ng-container>

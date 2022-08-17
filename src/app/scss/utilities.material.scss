@@ -388,6 +388,10 @@
   box-shadow: none !important;
 }
 
+.mat-raised-button.mat-button-disabled.mat-button-disabled {
+  background-color: transparent !important;
+}
+
 // End mat-button
 
 //mat-snack-bar

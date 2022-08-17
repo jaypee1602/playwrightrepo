@@ -1,5 +1,5 @@
 import { Directive, ElementRef, Host, Input, OnDestroy } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, FormGroup } from '@angular/forms';
 import { ReactiveFormGroupDirective } from './reactive-form-group.directive';
 
 @Directive({
@@ -8,7 +8,7 @@ import { ReactiveFormGroupDirective } from './reactive-form-group.directive';
 export class ReactiveInputDirective implements OnDestroy {
   private controlName;
 
-  private formGroup;
+  private formGroup: FormGroup;
 
   constructor(
     @Host() private reactiveFormGroup: ReactiveFormGroupDirective,
@@ -27,18 +27,18 @@ export class ReactiveInputDirective implements OnDestroy {
     this.formGroup = value;
   }
 
-  ngOnDestroy() {
+  public ngOnDestroy(): void {
     this.removeFormControl();
   }
 
-  private removeFormControl() {
+  private removeFormControl(): void {
     const controlName = this.elementRef?.nativeElement?.attributes?.formcontrolname?.nodeValue;
     if (this.formGroup && controlName) {
       this.reactiveFormGroup.removeControl(this.formGroup, controlName);
     }
   }
 
-  private attachFormControl() {
+  private attachFormControl(): void {
     const { controlName } = this;
     if (typeof controlName !== 'undefined') {
       this.reactiveFormGroup.registerControl(

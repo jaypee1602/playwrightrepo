@@ -13,32 +13,46 @@
 <div class="dialog">
   <do-file-preview [url]="filePreviewUrl"></do-file-preview>
   <div class="dialog-content">
+
     <do-booking-information
       [editBookingDialogData]="editBookingDialogData">
     </do-booking-information>
 
     <div class="edit-jornal_entries_btn">
-      <h3 class="h3-title" translate>basicEntities.position</h3>
+      <h5 class="table-heading">
+        <span translate>journalEntry.preliminaryVatReturnDate </span>
+        {{preliminaryVatReturnDate | date: 'MMMM yyyy'}}
+      </h5>
       <button mat-raised-button (click)="editJornalEntries()">
         <i class="mi-edit"></i>
       </button>
     </div>
 
+    <p class="edit-info" *ngIf="isEditJornalEntries">
+      Dieses Dokument wurde bereits gezahlt und gematched.
+      Positionen können nur gelöscht, geändert oder
+      hinzugefügt werden, wenn der Gesamtbetrag des Dokuments gleich bleibt.
+    </p>
 
-    <do-position-accordion
-      *ngIf="!isEditJornalEntries"
+    <do-position-accordion *ngIf="!isEditJornalEntries"
       [editBookingDialogData]="editBookingDialogData">
     </do-position-accordion>
 
-    <do-position-form
-      *ngIf="isEditJornalEntries"
+    <do-position-form *ngIf="isEditJornalEntries"
       [partner]="partner"
       [accounts]="accounts$ | async"
+      [editBookingDialogData]="editBookingDialogData"
       [selectedRefObjectId]="editBookingDialogData.refObjectId"
-      [journalEntries]="journalEntries"
       [informationUnit]="editBookingDialogData?.informationUnit"
-      [sourceType]="editBookingDialogData?.paymentInstances.length ? sourceTypes.UPV : sourceTypes.MANUAL_BOOKING">
+      [sourceType]="editBookingDialogData?.paymentInstances.length ? sourceTypes.UPV : sourceTypes.MANUAL_BOOKING"
+      (createEditJournalEntries)="createEditJournalEntries($event)"
+      (deleteJournalEntries)="deletePymentInstanceOrJournalEntry($event)">
     </do-position-form>
+
+    <do-history-information
+      *ngIf="editBookingDialogData?.informationUnit?.statusChanges?.length"
+      [editBookingDialogData]="editBookingDialogData">
+    </do-history-information>
   </div>
 </div>
 <div mat-dialog-actions>

@@ -36,7 +36,9 @@
             <div class="flex-row" role="cell">
               {{ journalEntry?.creditPositions[0]?.bookingAccountId | accountName | async }}
             </div>
-            <div class="flex-row tag" role="cell">Reviewed</div>
+            <div class="flex-row tag"
+            [ngClass]="journalEntry?.status | lowercase"
+            role="cell">{{journalEntry?.status | lowercase}}</div>
             <div class="flex-row full" role="cell"><i class="mi-document-check"></i></div>
           </div>
         </mat-panel-title>

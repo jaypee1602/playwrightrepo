@@ -4,6 +4,11 @@
     <div class="general-info_title-badge">
       Das Ändern der Informationen hat starke Konsequenzen.
     </div>
+    <button *ngIf="editBookingDialogData?.informationUnit"
+      mat-raised-button
+      (click)="editInformationUnit()">
+      <i class="mi-edit"></i>
+    </button>
   </div>
   <div class="info_content">
     <div class="info_content-left">

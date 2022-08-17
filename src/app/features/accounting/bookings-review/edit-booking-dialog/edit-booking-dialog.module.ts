@@ -5,9 +5,12 @@ import { NumberInputModule } from '@app/components/number-input/number-input.mod
 import { TaxAccountsSelectModule } from '@app/components/tax-accounts-select/tax-accounts-select.module';
 import { RefObjectSelectModule } from '@app/shared/components/ref-object-select/ref-object-select.module';
 import { SharedModule } from '@app/shared/shared.module';
+
 import { BookingInformationComponent } from './booking-information/booking-information.component';
 import { EditBookingDialogComponent } from './edit-booking-dialog.component';
+import { HistoryInformationComponent } from './history-information/history-information.component';
 import { PositionAccordionComponent } from './position-accordion/position-accordion.component';
+
 import { PositionFormComponent } from './position-form/position-form.component';
 
 @NgModule({
@@ -15,6 +18,7 @@ import { PositionFormComponent } from './position-form/position-form.component';
     EditBookingDialogComponent,
     PositionAccordionComponent,
     BookingInformationComponent,
+    HistoryInformationComponent,
     PositionFormComponent,
   ],
   imports: [
@@ -29,6 +33,7 @@ import { PositionFormComponent } from './position-form/position-form.component';
     EditBookingDialogComponent,
     PositionAccordionComponent,
     BookingInformationComponent,
+    HistoryInformationComponent,
     PositionFormComponent,
   ],
 })

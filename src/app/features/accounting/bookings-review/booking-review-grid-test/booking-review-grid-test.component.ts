@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
 import { SelectionModel } from '@angular/cdk/collections';
 import {
@@ -14,7 +14,7 @@ import {
   templateUrl: './booking-review-grid-test.component.html',
   styleUrls: ['./booking-review-grid-test.component.scss'],
 })
-export class BookingReviewGridTestComponent implements OnInit {
+export class BookingReviewGridTestComponent implements OnInit, OnChanges {
   @Input() public bookingReviewTableData: {
     date: string;
     journalEntries: JournalEntry[];
@@ -22,11 +22,15 @@ export class BookingReviewGridTestComponent implements OnInit {
 
   @Input() public paymentInstances: PaymentInstance[];
 
+  @Input() public informationUnits: InformationUnit[];
+
   @Output() public review = new EventEmitter<JournalEntry[]>();
 
   @Output() public selectForPreview = new EventEmitter<InformationUnit>();
 
   @Output() public editBooking = new EventEmitter<any>();
+
+  @Output() public updateEditBookingDialog = new EventEmitter<any>();
 
   public displayedColumns: string[];
 
@@ -48,6 +52,21 @@ export class BookingReviewGridTestComponent implements OnInit {
     this.dataSource = new MatTableDataSource<JournalEntry>(this.bookingReviewTableData?.journalEntries);
   }
 
+  public ngOnChanges(changes: SimpleChanges): void {
+    const { bookingReviewTableData, informationUnits, paymentInstances } = changes;
+    if (
+      bookingReviewTableData?.currentValue &&
+      informationUnits?.currentValue &&
+      paymentInstances?.currentValue
+    ) {
+      this.onUpdateEditBookingDialog(
+        bookingReviewTableData?.currentValue.journalEntries,
+        informationUnits?.currentValue,
+        paymentInstances?.currentValue,
+      );
+    }
+  }
+
   public toggle(row: JournalEntry): void {
     this.selection.toggle(row);
     this.isReviewed = this.isJournalEntriesReviwed();
@@ -61,11 +80,25 @@ export class BookingReviewGridTestComponent implements OnInit {
     this.selectForPreview.emit(informationUnit);
   }
 
-  public onEditBooking(informationUnit: InformationUnit, journalEntry: JournalEntry): void {
+  public onEditBooking(informationUnit: InformationUnit, journalEntry: JournalEntry, date: string): void {
     const paymentInstances = this.paymentInstances.filter(
       ({ informationUnitId }) => informationUnitId === informationUnit?.id,
     );
-    this.editBooking.emit({ informationUnit, paymentInstances, journalEntry });
+    this.editBooking.emit({ informationUnit, paymentInstances, journalEntry, date });
+  }
+
+  public onUpdateEditBookingDialog(
+    journalEntries: JournalEntry[],
+    informationUnits: InformationUnit[],
+    allPaymentInstances: PaymentInstance[],
+  ): void {
+    if (journalEntries && informationUnits && allPaymentInstances) {
+      this.updateEditBookingDialog.emit({
+        journalEntries,
+        informationUnits,
+        allPaymentInstances,
+      });
+    }
   }
 
   private isJournalEntriesReviwed(): boolean {

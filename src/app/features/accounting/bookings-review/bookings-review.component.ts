@@ -4,7 +4,7 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DocumentDialogComponent } from '@app/components/document-dialog/document-dialog.component';
 import { InfoUnitService } from '@app/core/services';
@@ -62,6 +62,10 @@ export class BookingsReviewComponent implements OnInit {
   public isLoadingJournalEntries$: Observable<boolean>;
 
   public isLoadingPaymentInstances$: Observable<boolean>;
+
+  public selectedJournalEntryId: number;
+
+  private editBookingDialogRef: MatDialogRef<EditBookingDialogComponent>;
 
   filterValues = {
     [FilterNames.refObjectId]: '',
@@ -143,8 +147,9 @@ export class BookingsReviewComponent implements OnInit {
     });
   }
 
-  public onEditBooking({ informationUnit, paymentInstances, journalEntry }, refObjectId: number): void {
-    this.dialog.open(EditBookingDialogComponent, {
+  public onEditBooking({ informationUnit, paymentInstances, journalEntry, date }, refObjectId: number): void {
+    this.selectedJournalEntryId = journalEntry?.id;
+    this.editBookingDialogRef = this.dialog.open(EditBookingDialogComponent, {
       width: '95%',
       height: '90vh',
       panelClass: [''],
@@ -153,8 +158,28 @@ export class BookingsReviewComponent implements OnInit {
         paymentInstances,
         journalEntry,
         refObjectId,
+        date,
       },
     });
+  }
+
+  public onUpdateEditBookingDialog(
+    { journalEntries, informationUnits, allPaymentInstances },
+    refObjectId,
+  ): void {
+    const journalEntry = journalEntries.find((value) => value?.id === this.selectedJournalEntryId);
+    const informationUnit = informationUnits.find((value) => value?.id === journalEntry?.informationUnitId);
+    const paymentInstances = allPaymentInstances?.filter(
+      (val) => val?.informationUnitId === informationUnit?.id,
+    );
+    if (this.editBookingDialogRef?.componentInstance?.editBookingDialogData) {
+      this.editBookingDialogRef.componentInstance.editBookingDialogData = {
+        informationUnit,
+        paymentInstances: paymentInstances || [],
+        journalEntry,
+        refObjectId,
+      };
+    }
   }
 
   private groupJournalEntries(filters: {

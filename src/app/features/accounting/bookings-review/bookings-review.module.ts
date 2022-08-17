@@ -10,6 +10,8 @@ import { BookingsReviewComponent } from './bookings-review.component';
 import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings-review-filter.component';
 import { BookingReviewGridTestComponent } from './booking-review-grid-test/booking-review-grid-test.component';
 import { EditBookingDialogModule } from './edit-booking-dialog/edit-booking-dialog.module';
+// eslint-disable-next-line max-len
+import { InformationUnitEditDialogComponent } from './edit-booking-dialog/information-unit-edit-dialog/information-unit-edit-dialog.component';
 
 @NgModule({
   declarations: [
@@ -17,6 +19,7 @@ import { EditBookingDialogModule } from './edit-booking-dialog/edit-booking-dial
     BookingReviewGridComponent,
     BookingsReviewFilterComponent,
     BookingReviewGridTestComponent,
+    InformationUnitEditDialogComponent,
   ],
   imports: [
     SharedModule,
@@ -32,6 +35,7 @@ import { EditBookingDialogModule } from './edit-booking-dialog/edit-booking-dial
     BookingReviewGridComponent,
     BookingsReviewFilterComponent,
     BookingReviewGridTestComponent,
+    InformationUnitEditDialogComponent,
   ],
 })
 export class BookingsReviewModule {}
