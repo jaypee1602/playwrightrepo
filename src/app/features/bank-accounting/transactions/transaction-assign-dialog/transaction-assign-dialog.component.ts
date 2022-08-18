@@ -53,6 +53,9 @@ export class TransactionAssignDialogComponent {
     this.isIdOfIGTaxAccountGroup = this.accountService.isIdOfIGTaxAccountGroup(tax);
     this.isIdOfReverseChargeTaxAccountGroup = this.accountService.isIdOfReverseChargeTaxAccountGroup(tax);
     this.setUstAmount(tax);
+    const account = this.accountService.getTaxAccountGroupById(tax);
+    const internalId = account ? account.internalId : 'I_0';
+    this.formGroup.controls?.internalTaxId.patchValue(internalId);
     if (this.isIdOfReverseChargeTaxAccountGroup) {
       this.formGroup.controls?.taxValue.patchValue(null);
     }
@@ -91,6 +94,7 @@ export class TransactionAssignDialogComponent {
       bookingAccountId: [null, Validators.required],
       taxType: [null],
       taxValue: [null],
+      internalTaxId: ['I_0'],
     });
   }
 }

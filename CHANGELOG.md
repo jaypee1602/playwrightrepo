@@ -14,6 +14,16 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - `Internal` things that are frontend internal
 - `Dependency updates` for any dependency changes
 
+
+## [3.4.5] - 2022-08-09
+
+### Added
+- close popup after files upload [DWA-309]
+- cost center notification on success [DWA-323]
+- close pop up after create [DWA-323]
+- apply a tax quota to a journal entry [DWA-284]
+- internalTaxID for UST [DWA-329]
+
 ## [3.4.4] - 2022-07-15
 
 ### Fixed

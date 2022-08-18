@@ -74,6 +74,7 @@ export class AppEffects {
           EntityActions.UsersActions.DeleteUserSuccess,
           EntityActions.JournalEntriesActions.DeleteJournalEntriesSuccess,
           EntityActions.PaymentInstanceActions.DeletePaymentInstanceJournalEntrySuccess,
+          EntityActions.CostCentersActions.UpsertCostCenterSuccess,
           InfoUnitsActions.InfoUnitUpdateSuccess,
         ),
         map(({ successMessage }) => successMessage),

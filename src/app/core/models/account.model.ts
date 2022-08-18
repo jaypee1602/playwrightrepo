@@ -48,6 +48,7 @@ export interface TaxAccountGroup {
   id: TaxAccountType;
   value: number;
   label: string;
+  internalId: string;
 }
 
 export interface TaxAccountPositionsDescriptor {

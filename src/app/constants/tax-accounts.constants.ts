@@ -36,16 +36,19 @@ export const STANDARD_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
     id: TaxAccountType.custom,
     value: null,
     label: 'eigene',
+    internalId: null,
   },
   {
     id: TaxAccountType['19%'],
     value: 0.19,
     label: '19%',
+    internalId: 'I_19',
   },
   {
     id: TaxAccountType['7%'],
     value: 0.07,
     label: '7%',
+    internalId: 'I_7',
   },
 ];
 
@@ -54,16 +57,19 @@ export const REVERSE_CHARGE_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
     value: 0.19,
     label: 'RC 19%',
     id: TaxAccountType.RC19,
+    internalId: 'I_RC_19',
   },
   {
     value: 0.19,
     label: 'IG Erw 19%',
     id: TaxAccountType.IG19,
+    internalId: 'I_RC_ICA_19',
   },
   {
     value: 0.07,
     label: 'IG Erw 7%',
     id: TaxAccountType.IG7,
+    internalId: 'I_RC_ICA_7',
   },
 ];
 
