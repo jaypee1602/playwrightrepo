@@ -24,6 +24,7 @@ import {
 
 import { FormService, NotificationService, RefObjectService } from '@app/core/services';
 import { ReactiveFormComponent } from '@app/shared/abstracts/reactive-form.component';
+// eslint-disable-next-line import/no-cycle
 import { EditBookingDialogData } from '../edit-booking-dialog.component';
 import { PositionService } from '../position.service';
 
@@ -113,7 +114,7 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
       );
       this.createEditJournalEntries.emit(formValue);
     } else {
-      this.notificationService.open('fill required fields', 'Fail', 'snackbar-fail');
+      this.notificationService.open('fill required fields *', 'Fail', 'snackbar-fail');
     }
   }
 
@@ -122,16 +123,16 @@ export class PositionFormComponent extends ReactiveFormComponent implements OnIn
   }
 
   public onRemovePosition(position): void {
-    const curentJournalEntries = this.formService.createJornalEntryFromPosition(
-      position,
-      this.partner,
-      this.selectedRefObjectId,
-      this.sourceType,
-    );
     if (position?.id) {
+      const curentJournalEntries = this.formService.createJornalEntryFromPosition(
+        position,
+        this.partner,
+        this.selectedRefObjectId,
+        this.sourceType,
+      );
       this.deleteJournalEntries.emit(curentJournalEntries);
     } else {
-      this.positions = this.positions.filter((val) => val?.id);
+      this.positions = this.positions.filter((val) => val);
     }
   }
 

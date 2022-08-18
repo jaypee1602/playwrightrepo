@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
 
@@ -14,6 +14,8 @@ import {
 import { AccountService, InfoUnitService, PartnerService } from '@app/core/services';
 import { JournalEntryFacadeService } from '@app/shared/services/journal-entry/journal-entry-facade.service';
 import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+// eslint-disable-next-line import/no-cycle
+import { PositionFormComponent } from './position-form/position-form.component';
 
 export interface EditBookingDialogData {
   informationUnit: InformationUnit;
@@ -41,6 +43,8 @@ export class EditBookingDialogComponent implements OnInit {
 
   public preliminaryVatReturnDate: string;
 
+  @ViewChild(PositionFormComponent) public positionFormComponent: PositionFormComponent;
+
   constructor(
     @Inject(MAT_DIALOG_DATA)
     public editBookingDialogData: EditBookingDialogData,
@@ -62,6 +66,10 @@ export class EditBookingDialogComponent implements OnInit {
 
   public editJornalEntries(): void {
     this.isEditJornalEntries = !this.isEditJornalEntries;
+  }
+
+  public onSave(): void {
+    this.positionFormComponent.onFormSubmit();
   }
 
   public createEditJournalEntries(formValue: JournalEntry[]): void {

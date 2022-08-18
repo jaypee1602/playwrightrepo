@@ -56,13 +56,18 @@
   </div>
 </div>
 <div mat-dialog-actions>
-  <button mat-raised-button
+  <button
+    mat-stroked-button
     mat-dialog-close
     color="primary">
     {{'actions.back' | translate }}
   </button>
-
-
+  <button mat-raised-button
+    color="primary"
+    (click)="onSave()"
+    [disabled]="!isEditJornalEntries">
+    {{'actions.continue' | translate }}
+  </button>
 </div>
 
 

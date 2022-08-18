@@ -1,6 +1,5 @@
 import { createSelector, createFeatureSelector, combineReducers, Action } from '@ngrx/store';
 import {
-  DateTypes,
   InfoUnitStatusNumber,
   JournalEntry,
   JournalEntryStatus,

@@ -1,230 +1,127 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { MatTableDataSource } from '@angular/material/table';
-import { Dictionary } from '@ngrx/entity';
-import { UserService, AccountService } from '@app/core/services';
+import { SelectionModel } from '@angular/cdk/collections';
 import {
+  InformationUnit,
   JournalEntry,
   JournalEntryStatus,
-  DateTypes,
-  InformationUnit,
-  JournalEntrySourceType,
+  PaymentInstance,
+  PaymentInstanceTypes,
 } from '@app/core/models';
-import { FilterNames, JOURNAL_ENTRY_CLASS, JOURNAL_ENTRY_I18N_TAG, JournalEntryTag } from '@app/constants';
-
-interface GroupBy {
-  informationUnitId: string;
-  isGroupBy: boolean;
-  ids: number[];
-}
-interface FilterValue {
-  [FilterNames.refObjectId]: string;
-  [FilterNames.fromDate]: Date | string;
-  [FilterNames.toDate]: Date | string;
-}
 
 @Component({
   selector: 'do-booking-review-grid',
   templateUrl: './booking-review-grid.component.html',
   styleUrls: ['./booking-review-grid.component.scss'],
 })
-export class BookingReviewGridComponent {
-  dataSource;
+export class BookingReviewGridComponent implements OnInit, OnChanges {
+  @Input() public bookingReviewTableData: {
+    date: string;
+    journalEntries: JournalEntry[];
+  };
 
-  displayedColumns = [
-    'id',
-    'previewColumn',
-    'debit',
-    'credit',
-    'taxQuota',
-    'bookingDate',
-    'documentDate',
-    'serviceDateStart',
-    'serviceDateEnd',
-    'preliminaryVatReturnDate',
-    'refObjectId',
-    'creatorName',
-    'status',
-    'reviewColumn',
-    'editColumn',
-    'deleteColumn',
-  ];
+  @Input() public paymentInstances: PaymentInstance[];
 
-  journalEntryStatus = JournalEntryStatus;
+  @Input() public informationUnits: InformationUnit[];
 
-  journalEntrySourceType = JournalEntrySourceType;
+  @Output() public review = new EventEmitter<JournalEntry[]>();
 
-  journalEntryI18NTag = JOURNAL_ENTRY_I18N_TAG;
+  @Output() public selectForPreview = new EventEmitter<InformationUnit>();
 
-  journalEntryTag = JournalEntryTag;
+  @Output() public editBooking = new EventEmitter<any>();
 
-  journalEntryClass = JOURNAL_ENTRY_CLASS;
+  @Output() public updateEditBookingDialog = new EventEmitter<any>();
 
-  _journalEntries: (JournalEntry | GroupBy)[] = [];
+  public displayedColumns: string[];
 
-  headingDate = '';
+  public dataSource: MatTableDataSource<JournalEntry>;
 
-  dateType: string;
+  public selection: SelectionModel<JournalEntry>;
 
-  creatorNames: Dictionary<string> = {};
+  public journalEntryStatus: typeof JournalEntryStatus;
 
-  filterValue: FilterValue;
+  public paymentInstanceTypes: typeof PaymentInstanceTypes;
 
-  @Input() infoUnits: InformationUnit[] = [];
+  public isReviewed: boolean;
 
-  @Input() set groupData(group: { date: string; journalEntries: JournalEntry[]; type: DateTypes }) {
-    this._journalEntries = group?.journalEntries;
-    this.dateType = group?.type;
-    if (this._journalEntries?.length) {
-      this.headingDate = group.date;
-      const journalEntries = this.groupByInfoUnitId(this._journalEntries);
-      this.initTable(this.detectEntriesIsEditable(journalEntries));
-      this.setDataFilter(this.filterValue);
-    }
+  public ngOnInit(): void {
+    this.journalEntryStatus = JournalEntryStatus;
+    this.paymentInstanceTypes = PaymentInstanceTypes;
+    this.displayedColumns = this.getDisplayedColumns();
+    this.selection = new SelectionModel<JournalEntry>(true, []);
+    this.dataSource = new MatTableDataSource<JournalEntry>(this.bookingReviewTableData?.journalEntries);
   }
 
-  @Input() set filter(filterValue: FilterValue) {
-    this.filterValue = { ...filterValue };
-    this.setDataFilter(this.filterValue);
-  }
-
-  @Output() selectForPreview = new EventEmitter<JournalEntry>();
-
-  @Output() selectForUpdate = new EventEmitter<JournalEntry>();
-
-  @Output() review = new EventEmitter<JournalEntry[]>();
-
-  @Output() deleteJournalEntry = new EventEmitter<number>();
-
-  @Output() editJournalEntry = new EventEmitter<JournalEntry>();
-
-  constructor(private readonly userService: UserService, public accountService: AccountService) {}
-
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-  initTable(data): void {
-    this.dataSource = new MatTableDataSource<(JournalEntry | GroupBy)[]>(data);
-    this.dataSource.filterPredicate = (journalEntry, filter) => {
-      // if serviceDateEnd null use serviceDateStart
-      const date =
-        // eslint-disable-next-line
-        this.dateType === DateTypes.serviceDateEnd
-          ? journalEntry[DateTypes.serviceDateEnd]
-            ? new Date(journalEntry[DateTypes.serviceDateEnd])
-            : new Date(journalEntry.serviceDateStart)
-          : new Date(journalEntry[this.dateType]);
-
-      // here we not filter row<GroupBy> (this row hide or show by 'isGroup' function)
-      return (
-        ((!filter.refObjectId || journalEntry.refObjectId === filter.refObjectId) &&
-          (!filter.fromDate || date >= filter.fromDate) &&
-          (!filter.toDate || date <= filter.toDate)) ||
-        journalEntry.isGroupBy
+  public ngOnChanges(changes: SimpleChanges): void {
+    const { bookingReviewTableData, informationUnits, paymentInstances } = changes;
+    if (
+      bookingReviewTableData?.currentValue &&
+      informationUnits?.currentValue &&
+      paymentInstances?.currentValue
+    ) {
+      this.onUpdateEditBookingDialog(
+        bookingReviewTableData?.currentValue.journalEntries,
+        informationUnits?.currentValue,
+        paymentInstances?.currentValue,
       );
-    };
-  }
-
-  setDataFilter(filterValue: FilterValue): void {
-    if (this.dataSource && filterValue) {
-      this.dataSource.filter =
-        filterValue[FilterNames.fromDate] ||
-        filterValue[FilterNames.toDate] ||
-        filterValue[FilterNames.refObjectId]
-          ? filterValue
-          : '';
     }
   }
 
-  checkFilteredTable(): (JournalEntry | GroupBy)[] {
-    // check length without including row<GroupBy>
-    return this.dataSource && this.dataSource.filteredData.filter((item) => !item.isGroupBy).length;
+  public toggle(row: JournalEntry): void {
+    this.selection.toggle(row);
+    this.isReviewed = this.isJournalEntriesReviwed();
   }
 
-  preview(journalEntry: JournalEntry): void {
-    this.selectForPreview.emit(journalEntry);
+  public onReview(journalEntries: JournalEntry[]): void {
+    this.review.emit(journalEntries);
   }
 
-  update(journalEntry: JournalEntry): void {
-    this.selectForUpdate.emit(journalEntry);
+  public onSelectForPreview(informationUnit: InformationUnit): void {
+    this.selectForPreview.emit(informationUnit);
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-  isGroup(item): void {
-    return item.isGroupBy && this.checkGroupRow(item);
+  public onEditBooking(informationUnit: InformationUnit, journalEntry: JournalEntry, date: string): void {
+    const paymentInstances = this.paymentInstances.filter(
+      ({ informationUnitId }) => informationUnitId === informationUnit?.id,
+    );
+    this.editBooking.emit({ informationUnit, paymentInstances, journalEntry, date });
   }
 
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-  checkGroupRow(groupRow) {
-    const filteredDataIds =
-      this.dataSource &&
-      this.dataSource.filteredData &&
-      this.dataSource.filteredData.filter((item) => item.id).map((item) => item.id);
-    return groupRow && groupRow.ids && groupRow.ids.some((item) => filteredDataIds.includes(item));
-  }
-
-  // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-  groupByInfoUnitId(journalEntries): JournalEntry[] {
-    const newJournalEntries = [...journalEntries];
-    newJournalEntries.sort((a: JournalEntry, b: JournalEntry) => b.informationUnitId - a.informationUnitId);
-
-    // find unique informationUnitId's
-    const uniqueIds = newJournalEntries
-      .map((item) => item.informationUnitId)
-      .filter((value, index, arr) => arr.indexOf(value) === index);
-
-    for (let i = 0; i < uniqueIds.length; i += 1) {
-      const allJournalEntriesForIU = newJournalEntries.filter(
-        (item) => item.informationUnitId === uniqueIds[i],
-      );
-      const ids = allJournalEntriesForIU.map((item) => item.id);
-      const groupByObj = {
-        infoUnit: this.infoUnits.find((item) => item.id === uniqueIds[i]),
-        ids,
-        isGroupBy: true,
-      };
-      const index = newJournalEntries.findIndex((item) => item.informationUnitId === uniqueIds[i]);
-      newJournalEntries.splice(index, 0, groupByObj);
+  public onUpdateEditBookingDialog(
+    journalEntries: JournalEntry[],
+    informationUnits: InformationUnit[],
+    allPaymentInstances: PaymentInstance[],
+  ): void {
+    if (journalEntries && informationUnits && allPaymentInstances) {
+      this.updateEditBookingDialog.emit({
+        journalEntries,
+        informationUnits,
+        allPaymentInstances,
+      });
     }
-    return newJournalEntries;
   }
 
-  onReview(): void {
-    this.review.emit(this.dataSource.filteredData);
-  }
-
-  checkReviewed(): boolean {
-    // filtered by id because we have objects for grouping (GroupBy interface)
-    return (
-      this.dataSource &&
-      this.dataSource.filteredData
-        .filter((item) => item.id)
-        .some(
-          (item) =>
-            item.status === JournalEntryStatus.CREATED && item.sourceType !== JournalEntrySourceType.IMPORT,
-        )
+  private isJournalEntriesReviwed(): boolean {
+    return this.selection.selected.some(
+      (journalEntry) => journalEntry?.status === JournalEntryStatus.REVIEWED,
     );
   }
 
-  deleteEntry(journalEntry: JournalEntry): void {
-    this.deleteJournalEntry.emit(journalEntry.id);
-  }
-
-  editEntry(journalEntry: JournalEntry): void {
-    this.editJournalEntry.emit(journalEntry);
-  }
-
-  private detectEntriesIsEditable(entries: JournalEntry[]) {
-    return entries.map((entry) => {
-      let $isEditable = false;
-
-      if (
-        entry.sourceType === JournalEntrySourceType.MATCHING ||
-        entry.sourceType === JournalEntrySourceType.MANUAL_BOOKING ||
-        (entry.sourceType === JournalEntrySourceType.UPV &&
-          !(entry.status === JournalEntryStatus.EXPORTED || entry.status === JournalEntryStatus.PAID))
-      ) {
-        $isEditable = true;
-      }
-
-      return { ...entry, $isEditable };
-    });
+  private getDisplayedColumns(): string[] {
+    return [
+      'select',
+      'status',
+      'type',
+      'totalAmount',
+      'konto',
+      'konto_name',
+      'gegenKonto',
+      'gegenKonto_name',
+      'invoiceNumber',
+      'created',
+      'serviceDateStart',
+      'costCenter',
+      'action',
+    ];
   }
 }

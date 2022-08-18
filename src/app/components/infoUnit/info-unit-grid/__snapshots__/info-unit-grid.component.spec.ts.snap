@@ -748,7 +748,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                   class="ng-untouched ng-pristine ng-valid"
                 >
                   <mat-form-field
-                    class="mat-form-field full-width-field styled-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+                    class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
                     hiderequiredmarker=""
                   >
                     <div

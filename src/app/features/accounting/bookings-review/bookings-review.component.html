@@ -32,7 +32,7 @@
       <div class="journals-group"
         *ngIf="(filteredJournalEntries$ | async)?.length">
         <div *ngFor="let bookingReviewTableData of filteredJournalEntries$ | async">
-          <do-booking-review-grid-test
+          <do-booking-review-grid
             [bookingReviewTableData]="bookingReviewTableData"
             [informationUnits]="infoUnits$ | async"
             [paymentInstances]="paymentInstances$ | async"
@@ -40,7 +40,7 @@
             (selectForPreview)="onSelectForPreview($event)"
             (editBooking)="onEditBooking($event, refObject?.selectedId)"
             (updateEditBookingDialog)="onUpdateEditBookingDialog($event, refObject?.selectedId)">
-          </do-booking-review-grid-test>
+          </do-booking-review-grid>
         </div>
       </div>
   </div>

@@ -759,6 +759,7 @@ export class FormService {
     refObjectId: number,
     sourceType: JournalEntrySourceType,
   ): JournalEntry {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { konto, gegenKonto, taxBookingAccountId, ust, betrag, ...newPostion } = position;
     return {
       ...newPostion,
