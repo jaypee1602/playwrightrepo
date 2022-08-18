@@ -15,3 +15,42 @@
   flex: 1;
   overflow-y: auto;
 }
+
+do-ref-object-select-container::ng-deep {
+  .mat-form-field {
+    font-size: 14px;
+    line-height: 25px;
+
+    .mat-form-field-outline-start {
+      border-radius: 28px 0 0 28px;
+      min-width: 40px;
+    }
+
+    .mat-form-field-outline-end {
+      border-radius: 0 28px 28px 0;
+    }
+
+    .mat-form-field-flex {
+      padding: 0 1em 0 1em ;
+    }
+
+    i {
+      color: #364040;
+      font-size: 16px;
+    }
+
+    .mat-date-range-input-separator {
+      visibility: hidden;
+    }
+
+    .mat-form-field-suffix {
+      top: 0;
+    }
+
+    .mat-date-range-input-start-wrapper {
+      input::placeholder {
+        color: #364040;
+      }
+    }
+  }
+}

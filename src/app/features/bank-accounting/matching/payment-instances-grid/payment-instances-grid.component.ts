@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { SelectionModel } from '@angular/cdk/collections';
 import { MatTableDataSource } from '@angular/material/table';
-import { PaymentInstance } from '@app/core/models';
+import { PaymentInstance, PaymentInstanceTypes } from '@app/core/models';
 
 @Component({
   selector: 'do-payment-instances-grid',
@@ -9,21 +9,24 @@ import { PaymentInstance } from '@app/core/models';
   styleUrls: ['./payment-instances-grid.component.scss'],
 })
 export class PaymentInstancesGridComponent implements OnInit, OnChanges {
+  @Input() public paymentInstances: PaymentInstance[];
+
+  @Output() public notPaidPaymentInstance = new EventEmitter<number>();
+
+  @Output() public selectPaymentInstances = new EventEmitter<PaymentInstance[]>();
+
   public displayedColumns: string[];
 
   public dataSource: MatTableDataSource<PaymentInstance[]>;
 
-  public selection: SelectionModel<any>;
+  public selection: SelectionModel<PaymentInstance>;
 
-  @Input() public paymentInstances: PaymentInstance[];
-
-  @Output() public selectPaymentInstances = new EventEmitter();
-
-  @Output() public notPaidPaymentInstance = new EventEmitter<number>();
+  public paymentInstanceTypes: typeof PaymentInstanceTypes;
 
   public ngOnInit(): void {
+    this.paymentInstanceTypes = PaymentInstanceTypes;
     this.displayedColumns = this.getDisplayedColumns();
-    this.selection = new SelectionModel<any>(true, []);
+    this.selection = new SelectionModel<PaymentInstance>(true, []);
   }
 
   public ngOnChanges(changes: SimpleChanges): void {
@@ -37,7 +40,7 @@ export class PaymentInstancesGridComponent implements OnInit, OnChanges {
     this.selectPaymentInstances.emit(this.selection.selected);
   }
 
-  public onNotPaidPaymentInstance(id: number) {
+  public onNotPaidPaymentInstance(id: number): void {
     this.notPaidPaymentInstance.emit(id);
   }
 

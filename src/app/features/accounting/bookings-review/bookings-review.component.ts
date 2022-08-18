@@ -1,35 +1,28 @@
-import { Component, OnInit } from '@angular/core';
-import {
-  EntityActions,
-  getCostCenters1byRefObjectId,
-  getCostCenters2byRefObjectId,
-  getInfoUnitById,
-  getInfoUnitsAll,
-  getInfoUnitsIsLoading,
-} from '@app/core/entities';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { getInfoUnitsAll, getInfoUnitsIsLoading } from '@app/core/entities';
 import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { Observable } from 'rxjs';
-import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { DateAdapter, MAT_DATE_FORMATS, MAT_DATE_LOCALE } from '@angular/material/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { MomentDateAdapter } from '@angular/material-moment-adapter';
 import { DocumentDialogComponent } from '@app/components/document-dialog/document-dialog.component';
-import { EditJournalEntryDialogComponent } from '@app/features/accounting/edit-journal-entry-dialog/edit-journal-entry-dialog.component';
-import { InfoUnitService, JournalEntryService } from '@app/core/services';
-import { ConfirmDialogService } from '@app/shared/services/confirm-dialog/confirm-dialog.service';
+import { InfoUnitService } from '@app/core/services';
 import {
   JournalEntry,
   JournalEntryStatus,
   DateTypes,
   InformationUnit,
   JournalEntrySourceType,
+  PaymentInstance,
 } from '@app/core/models';
 import { DATE_FORMATS_NO_DAYS, FilterNames } from '@app/constants';
 import { JournalEntryFacadeService } from '@app/shared/services/journal-entry/journal-entry-facade.service';
 import { map } from 'rxjs/operators';
-// in progress
-@UntilDestroy()
+import { PaymentInstanceFacadeService } from '@app/shared/services/paymentInstance/payment-instance-facade.service';
+import { BookingsReviewFilterComponent } from './bookings-review-filter/bookings-review-filter.component';
+import { EditBookingDialogComponent } from './edit-booking-dialog/edit-booking-dialog.component';
+
 @Component({
   selector: 'do-bookings-review',
   templateUrl: './bookings-review.component.html',
@@ -44,9 +37,9 @@ import { map } from 'rxjs/operators';
   ],
 })
 export class BookingsReviewComponent implements OnInit {
-  journalEntries: JournalEntry[] = [];
+  @ViewChild(BookingsReviewFilterComponent) bookingsReviewFilter: BookingsReviewFilterComponent;
 
-  public filteredJournalEntries$: Observable<any>;
+  public filteredJournalEntries$: Observable<{ date: string; journalEntries: JournalEntry[] }[]>;
 
   public filterStatus = {
     review: true,
@@ -54,19 +47,25 @@ export class BookingsReviewComponent implements OnInit {
     exported: false,
   };
 
-  infoUnits: InformationUnit[] = [];
+  public infoUnits$: Observable<InformationUnit[]>;
 
-  infoUnits$: Observable<InformationUnit[]>;
+  public paymentInstances$: Observable<PaymentInstance[]>;
 
-  groupedJournalEntries: {
+  public groupedJournalEntries: {
     date: string;
     journalEntries: JournalEntry[];
     type: DateTypes;
   }[] = [];
 
-  isLoadingInfoUnits$: Observable<boolean>;
+  public isLoadingInfoUnits$: Observable<boolean>;
 
-  isLoadingJournalEntries$: Observable<boolean>;
+  public isLoadingJournalEntries$: Observable<boolean>;
+
+  public isLoadingPaymentInstances$: Observable<boolean>;
+
+  public selectedJournalEntryId: number;
+
+  private editBookingDialogRef: MatDialogRef<EditBookingDialogComponent>;
 
   filterValues = {
     [FilterNames.refObjectId]: '',
@@ -79,141 +78,138 @@ export class BookingsReviewComponent implements OnInit {
     [FilterNames.toDate]: null,
   };
 
-  dateType = DateTypes.serviceDateEnd;
+  public dateType = DateTypes.serviceDateEnd;
+
+  public dateRange;
 
   constructor(
     private store: Store<State>,
     private dialog: MatDialog,
-    private confirmDialogService: ConfirmDialogService,
     private infoUnitService: InfoUnitService,
-    private journalEntryService: JournalEntryService,
     private journalEntryFacadeService: JournalEntryFacadeService,
+    private paymentInstanceFacadeService: PaymentInstanceFacadeService,
   ) {}
 
   public ngOnInit(): void {
     this.isLoadingInfoUnits$ = this.store.select(getInfoUnitsIsLoading); // move to InfoUnit facade serivce
     this.isLoadingJournalEntries$ = this.journalEntryFacadeService.isJournalEntriesLoading();
+    this.isLoadingPaymentInstances$ = this.paymentInstanceFacadeService.isPaymentInstancesLoading();
     this.infoUnits$ = this.store.select(getInfoUnitsAll); // move to InfoUnit facade serivce
+    this.paymentInstances$ = this.paymentInstanceFacadeService.getAllPaymentInstances();
   }
 
   public onSelectRefObject(refObjectId: number): void {
+    this.paymentInstanceFacadeService.loadPaymentInstancesByRefObjectId(refObjectId);
     this.filteredJournalEntries$ = this.groupJournalEntries({
       refObjectId,
       dateType: this.dateType,
       statuses: this.filterStatus,
+      dateRange: this.dateRange,
     });
   }
 
   public selectDateType(dateType: DateTypes, refObjectId: number): void {
     const statuses = this.filterStatus;
+    const { dateRange } = this;
     this.dateType = dateType;
-    this.filteredJournalEntries$ = this.groupJournalEntries({ refObjectId, dateType, statuses });
+    this.filteredJournalEntries$ = this.groupJournalEntries({ refObjectId, dateType, statuses, dateRange });
   }
 
-  public onFilterSatus(statuses, refObjectId: number): void {
-    const { dateType } = this;
+  public selectDateRange(dateRange: { fromDate: Date; toDate: Date }, refObjectId: number): void {
+    this.dateRange = { fromDate: dateRange?.fromDate, toDate: dateRange?.toDate };
+    this.filteredJournalEntries$ = this.groupJournalEntries({
+      refObjectId,
+      dateType: this.dateType,
+      statuses: this.filterStatus,
+      dateRange: this.dateRange,
+    });
+  }
+
+  public onFilterSatus(statuses: any, refObjectId: number): void {
+    const { dateType, dateRange } = this;
     this.filterStatus = statuses;
-    this.filteredJournalEntries$ = this.groupJournalEntries({ refObjectId, dateType, statuses });
+    this.filteredJournalEntries$ = this.groupJournalEntries({ refObjectId, dateType, statuses, dateRange });
   }
 
-  private groupJournalEntries(filters: { refObjectId: number; dateType: DateTypes; statuses: any }) {
+  public onReview(journalEntries: JournalEntry[]): void {
+    this.journalEntryFacadeService.updateJournalEntries(this.mapForReview(journalEntries));
+    this.bookingsReviewFilter.setActiveFilter('review');
+    this.bookingsReviewFilter.setActiveFilter('reviewed');
+  }
+
+  public onSelectForPreview(informationUnit: InformationUnit): void {
+    const previewFileUrl = this.infoUnitService.getFileDataStreamUrl(informationUnit?.fileData.id);
+    this.dialog.open(DocumentDialogComponent, {
+      width: '900px',
+      height: '90vh',
+      panelClass: ['dialog-centered', 'dialog-no-padding', 'dialog-visible', 'dialog-no-br'],
+      data: previewFileUrl,
+    });
+  }
+
+  public onEditBooking({ informationUnit, paymentInstances, journalEntry, date }, refObjectId: number): void {
+    this.selectedJournalEntryId = journalEntry?.id;
+    this.editBookingDialogRef = this.dialog.open(EditBookingDialogComponent, {
+      width: '95%',
+      height: '90vh',
+      panelClass: [''],
+      data: {
+        informationUnit,
+        paymentInstances,
+        journalEntry,
+        refObjectId,
+        date,
+      },
+    });
+  }
+
+  public onUpdateEditBookingDialog(
+    { journalEntries, informationUnits, allPaymentInstances },
+    refObjectId,
+  ): void {
+    const journalEntry = journalEntries.find((value) => value?.id === this.selectedJournalEntryId);
+    const informationUnit = informationUnits.find((value) => value?.id === journalEntry?.informationUnitId);
+    const paymentInstances = allPaymentInstances?.filter(
+      (val) => val?.informationUnitId === informationUnit?.id,
+    );
+    if (this.editBookingDialogRef?.componentInstance?.editBookingDialogData) {
+      this.editBookingDialogRef.componentInstance.editBookingDialogData = {
+        informationUnit,
+        paymentInstances: paymentInstances || [],
+        journalEntry,
+        refObjectId,
+      };
+    }
+  }
+
+  private groupJournalEntries(filters: {
+    refObjectId: number;
+    dateType: DateTypes;
+    statuses: any;
+    dateRange: { fromDate: Date; toDate: Date };
+  }) {
     return this.journalEntryFacadeService.getFilteredJournalEntry(filters).pipe(
       map((groups) =>
         Object.keys(groups).map((date) => ({
           date,
           journalEntries: groups[date],
-          type: filters.dateType,
         })),
       ),
     );
   }
 
-  onFilter(filterValue): void {
-    const { refObjectId } = this.filterValues;
-    this.filterValues = { ...filterValue, refObjectId };
-  }
-
-  onSelectForPreview(journalEntry: JournalEntry): void {
-    const { informationUnitId } = journalEntry;
-    this.store
-      .select(getInfoUnitById, informationUnitId)
-      .pipe(untilDestroyed(this))
-      .subscribe((infoUnit) => {
-        const previewFileUrl = this.infoUnitService.getFileDataStreamUrl(infoUnit.fileData.id);
-        this.dialog.open(DocumentDialogComponent, {
-          width: '900px',
-          height: '90vh',
-          panelClass: ['dialog-centered', 'dialog-no-padding', 'dialog-visible', 'dialog-no-br'],
-          data: previewFileUrl,
-        });
-      });
-  }
-
-  onSelectForUpdate(journalEntry: JournalEntry): void {
-    const { id, status } = journalEntry;
-    const updatedStatus =
-      status === JournalEntryStatus.CREATED ? JournalEntryStatus.REVIEWED : JournalEntryStatus.CREATED;
-    this.journalEntryService.updateJournalEntries([
-      {
-        id,
-        status: updatedStatus,
-      },
-    ]);
-  }
-
-  onReview(journalEntries: JournalEntry[]): void {
-    this.journalEntryService.updateJournalEntries(this.mapForReview(journalEntries));
-  }
-
   private mapForReview(journalEntries: JournalEntry[]) {
-    // filtered by id because we have objects for grouping (GroupBy interface)
-    const createdJournalEntries = journalEntries.filter(
-      (item) =>
-        item.id &&
-        item.status === JournalEntryStatus.CREATED &&
-        item.sourceType !== JournalEntrySourceType.IMPORT,
-    );
-    return createdJournalEntries.map((item) => ({
-      id: item.id,
-      status: JournalEntryStatus.REVIEWED,
-    }));
-  }
-
-  deleteJournalEntry(entryId: number): void {
-    this.confirmDialogService
-      .afterConfirm('views.dialogues.deleteJournalEntry', () =>
-        this.journalEntryService.deleteJournalEntries([entryId], true),
-      )
-      .pipe(untilDestroyed(this))
-      .subscribe();
-  }
-
-  editJournalEntry(journalEntry: JournalEntry): void {
-    const { refObjectId } = journalEntry;
-    this.getCostCenters(refObjectId);
-    const infoUnit: InformationUnit = null;
-    // if (journalEntry.sourceType === JournalEntrySourceType.UPV) {
-    //   infoUnit = this.infoUnits.find((iu) => iu.accounting?.bookingIds.includes(journalEntry.id));
-    // }
-    const dialogRef = this.dialog.open(EditJournalEntryDialogComponent, {
-      width: '640px',
-      panelClass: 'dialog-centered',
-      data: {
-        refObjectId,
-        costCenters1$: this.store.select(getCostCenters1byRefObjectId, refObjectId),
-        costCenters2$: this.store.select(getCostCenters2byRefObjectId, refObjectId),
-        journalEntry,
-        infoUnit,
-      },
-      autoFocus: false,
-    });
-
-    dialogRef.componentInstance.updateJournalEntry.pipe(untilDestroyed(this)).subscribe((updatedEntry) => {
-      this.journalEntryService.updateJournalEntries([updatedEntry]);
-    });
-  }
-
-  private getCostCenters(refObjectId) {
-    this.store.dispatch(EntityActions.CostCentersActions.CostCentersLoad({ refObjectId }));
+    return journalEntries
+      .filter((journalEntry) => journalEntry?.id && journalEntry.sourceType !== JournalEntrySourceType.IMPORT)
+      .map((journalEntry) => {
+        const status =
+          journalEntry.status === JournalEntryStatus.CREATED
+            ? JournalEntryStatus.REVIEWED
+            : JournalEntryStatus.CREATED;
+        return {
+          id: journalEntry.id,
+          status,
+        };
+      });
   }
 }

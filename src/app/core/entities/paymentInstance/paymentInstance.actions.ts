@@ -56,7 +56,7 @@ export const CreateRegularPaymentInstanceFail = createAction(
 
 export const UpdatePaymentInstance = createAction(
   '[PaymentInstance API] Update PaymentInstance',
-  props<{ paymentInstanceId: number; journalEntries: any }>(),
+  props<{ paymentInstanceId: number; journalEntries: any; isbookingsReview?: boolean }>(),
 );
 
 export const UpdatePaymentInstanceSuccess = createAction(

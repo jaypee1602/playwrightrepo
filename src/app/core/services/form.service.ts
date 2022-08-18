@@ -12,6 +12,7 @@ import {
   Partner,
   Month,
   TaxAccountType,
+  InformationUnit,
 } from '@app/core/models';
 import { StandardTaxAccountNumbersForOCR } from '@app/constants';
 import { AccountService } from './accounts.service';
@@ -698,5 +699,93 @@ export class FormService {
       const newPreliminaryVatReturnDate = this.setPreliminaryVatReturnDate(serviceDateStart);
       preliminaryVatReturnDateFormCotrol.patchValue(newPreliminaryVatReturnDate);
     }
+  }
+
+  public getPositionFromJournalEntry(entry: JournalEntry, informationUnit: InformationUnit): unknown {
+    const sourceTypes = JournalEntrySourceType;
+    const {
+      preliminaryVatReturnDate,
+      serviceDateStart,
+      serviceDateEnd,
+      costCenter1Id,
+      costCenter2Id,
+      creditPositions,
+      debitPositions,
+      bookingNote1,
+      bookingNote2,
+      documentDate,
+      currency,
+      id,
+    } = entry;
+
+    let target = null;
+    const debitTaxAccountIndex = debitPositions.findIndex((position) =>
+      this.accountService.isIdBelongToTaxAccount(position.bookingAccountId),
+    );
+    const creditTaxAccountIndex = creditPositions.findIndex((position) =>
+      this.accountService.isIdBelongToTaxAccount(position.bookingAccountId),
+    );
+
+    if (debitTaxAccountIndex > -1) {
+      target = debitPositions[debitTaxAccountIndex];
+    } else if (creditTaxAccountIndex > -1) {
+      target = creditPositions[creditTaxAccountIndex];
+    }
+
+    let position = {
+      id,
+      currency,
+      serviceDateStart,
+      serviceDateEnd,
+      costCenter1Id,
+      costCenter2Id,
+      bookingNote1,
+      bookingNote2,
+      ust: target?.amount ?? null,
+      isRecurring: false,
+      netto: Math.min(debitPositions[0].amount, creditPositions[0].amount),
+      konto: debitPositions[0].bookingAccountId,
+      taxBookingAccountId: this.getTaxBookingAccountGroupIdByJournalEntry(entry),
+      preliminaryVatReturnDate: this.setPreliminaryVatReturnDate(preliminaryVatReturnDate),
+      documentDate: informationUnit?.accounting?.documentDate || documentDate,
+      betrag: (debitTaxAccountIndex > -1 ? debitPositions : creditPositions)
+        .reduce((acc, val) => acc + val.amount, 0)
+        .toFixed(2),
+    } as any;
+    if (entry.sourceType === sourceTypes.MANUAL_BOOKING) {
+      position = { ...position, gegenKonto: creditPositions[0].bookingAccountId };
+    }
+    return position;
+  }
+
+  public createJornalEntryFromPosition(
+    position,
+    partner: Partner,
+    refObjectId: number,
+    sourceType: JournalEntrySourceType,
+  ): JournalEntry {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    const { konto, gegenKonto, taxBookingAccountId, ust, betrag, ...newPostion } = position;
+    return {
+      ...newPostion,
+      sourceType,
+      refObjectId,
+      creditPositions: [
+        {
+          amount: position.netto ? +position.netto.toFixed(2) : null,
+          bookingAccountId: konto,
+        },
+      ],
+      debitPositions: [
+        {
+          amount: position.netto ? +position.netto.toFixed(2) : null,
+          bookingAccountId: partner?.bookingAccountId ?? gegenKonto,
+        },
+      ],
+      documentDate: this.utils.dateToStringOfYearAndMonthAndDay(position.documentDate),
+      serviceDateEnd: this.utils.dateToStringOfYearAndMonthAndDay(position?.serviceDateEnd),
+      serviceDateStart: this.utils.dateToStringOfYearAndMonthAndDay(position?.serviceDateStart),
+      preliminaryVatReturnDate: this.getPreliminaryVatReturnDate(position?.preliminaryVatReturnDate),
+    };
   }
 }

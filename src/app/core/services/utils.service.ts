@@ -153,8 +153,10 @@ export class UtilsService {
    * Converts a date to 'yyyy-MM-DD' format
    * @param date - Date object
    */
-  dateToStringOfYearAndMonthAndDay(date: string): string {
-    return DateTime.fromISO(date).toFormat('yyyy-MM-dd');
+  dateToStringOfYearAndMonthAndDay(date: string | Date): string {
+    return typeof date === 'string'
+      ? DateTime.fromISO(date).toFormat('yyyy-MM-dd')
+      : DateTime.fromJSDate(date).toFormat('yyyy-MM-dd');
   }
 
   /**
