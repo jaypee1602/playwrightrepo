@@ -5,7 +5,6 @@ import { NumberInputModule } from '@app/components/number-input/number-input.mod
 import { MonthSelectModule } from '@app/components/month-select/month-select.module';
 import { TaxAccountsSelectModule } from '@app/components/tax-accounts-select/tax-accounts-select.module';
 import { TealUIModule } from '@teal-ui';
-import { JournalEntryPositionsSidesModule } from '../../journal-entry-positions-sides/journal-entry-positions-sides.module';
 import { ManualBookingFormComponent } from './manual-booking-form.component';
 
 @NgModule({
@@ -14,7 +13,6 @@ import { ManualBookingFormComponent } from './manual-booking-form.component';
     CostCentersSelectModule,
     NumberInputModule,
     MonthSelectModule,
-    JournalEntryPositionsSidesModule,
     TaxAccountsSelectModule,
     SharedModule,
     TealUIModule,

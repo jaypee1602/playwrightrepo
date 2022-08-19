@@ -201,13 +201,6 @@
         </div>
       </div>
     </div>
-    <do-journal-entry-positions-sides
-      *ngIf="isDetailsVisible"
-      [journalEntry]="currentJournalEntry"
-      [accounts]="allAccounts"
-      [total]="summ.netto + summ.ust"
-      (journalEntryIsChanged)="handleJournalEntryChange($event)">
-    </do-journal-entry-positions-sides>
   </mat-card-content>
   <div class="control-buttons">
     <teal-button
@@ -224,14 +217,6 @@
       buttonClass="secondary"
       [text]="'actions.reset' | translate"
       (buttonClickHandler)="onResetForm()">
-    </teal-button>
-    <teal-button
-      type="button"
-      size="medium"
-      buttonClass="primary"
-      [text]="isDetailsVisible ? ('actions.hideDetails' | translate ) : ('actions.showDetails' | translate)"
-      [disabled]="bookingFormGroup.invalid"
-      (buttonClickHandler)="isDetailsVisible = !isDetailsVisible">
     </teal-button>
   </div>
 </mat-card>
