@@ -1,45 +1,87 @@
-:host {
-  display: block;
-  margin-bottom: 40px;
-}
 
-.mat-success {
+.types-icons {
   .mat-icon {
-    color: #48c774;
+    background-color: #C5E8E7;
+    border-radius: 100%;
+    font-size: 16px;
+    width: auto;
+    height: auto;
+  }
+
+  i {
+    background-color: #C5E8E7;
+    border-radius: 20px;
+    font-size: 12px;
+    max-width: 17px;
+    height: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .regular-type {
+    background-color: #C5E8E7;
+    border-radius: 20px;
+    font-size: 19px;
+    max-width: 17px;
+    height: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    span {
+      height: 21px;
+    }
   }
 }
 
-.table-btns {
-  text-align: right;
-  margin: 15px 0;
+.reviewed-status {
+  min-width: 8px;
+  min-height: 8px;
+  width: 8px;
+  height: 8px;
+  background: #8FCCB9;
+  border-radius: 16px;
 }
 
-.tag {
-  background-color: rgba(0, 0, 0, 0.15);
-  border-radius: 4px;
-  color: white;
-  padding: 4px 12px;
-  white-space: nowrap;
-  user-select: none;
-  &.imported {
-    color: #4a4a4a;
-  }
-  &.exported {
-    background-color: #48c774;
-  }
-  &.reviewed {
-    background-color: #ff9800;
-  }
-  &.not-approved {
-    background-color: #ff6b6b;
-  }
-  &.manual {
-    background-color: #7579E7;
-  }
-  &.approved {
-    background-color: #3db2ff;
-  }
-  &.to-be-reviewed {
-    background-color: #c68b59;
+.created-status {
+  min-width: 8px;
+  min-height: 8px;
+  width: 8px;
+  height: 8px;
+  background: #FFAC80;
+  border-radius: 16px;
+}
+
+.exported-status {
+  min-width: 8px;
+  min-height: 8px;
+  width: 8px;
+  height: 8px;
+  background: #80A8FF;
+  border-radius: 16px;
+}
+
+.table-heading {
+  margin-top: 20px;
+  color: #022624;
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.status-colum {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: inherit;
+  gap: 25px;
+}
+
+.review-btn {
+  font-size: 14px;
+
+  mat-icon {
+    font-size: 16px;
+    line-height: 20px;
   }
 }

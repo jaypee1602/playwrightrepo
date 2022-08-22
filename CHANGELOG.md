@@ -22,6 +22,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - cost center notification on success [DWA-323]
 - close pop up after create [DWA-323]
 - apply a tax quota to a journal entry [DWA-284]
+- internalTaxID for UST [DWA-329]
 
 ## [3.4.4] - 2022-07-15
 

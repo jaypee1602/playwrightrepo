@@ -4,7 +4,12 @@ import { Store } from '@ngrx/store';
 import { State } from '@app/core/store';
 import { DateTypes, JournalEntry } from '@app/core/models';
 
-import { EntityActions, getFilteredJournalEntry, getJournalEntriesIsLoading } from '@app/core/entities';
+import {
+  EntityActions,
+  getFilteredJournalEntry,
+  getJournalEntriesAll,
+  getJournalEntriesIsLoading,
+} from '@app/core/entities';
 import { Observable } from 'rxjs/internal/Observable';
 
 declare interface JournalEntryQueryDescriptor {
@@ -22,6 +27,10 @@ export class JournalEntryFacadeService {
 
   public isJournalEntriesLoading(): Observable<boolean> {
     return this.store.select(getJournalEntriesIsLoading);
+  }
+
+  public getAllJournalEntries(): Observable<JournalEntry[]> {
+    return this.store.select(getJournalEntriesAll);
   }
 
   public loadJournalEntriesByRefObjectId(refObjectId: number): void {
@@ -86,6 +95,7 @@ export class JournalEntryFacadeService {
     refObjectId: number;
     dateType: DateTypes;
     statuses: any;
+    dateRange: { fromDate: Date; toDate: Date };
   }): Observable<any> {
     return this.store.select(getFilteredJournalEntry(filters));
   }

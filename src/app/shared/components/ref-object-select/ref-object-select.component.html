@@ -1,6 +1,6 @@
 <div [formGroup]="formGroup">
   <mat-form-field
-    class="full-width-field styled-field"
+    class="full-width-field"
     hideRequiredMarker
     *ngIf="refObjects"
     [floatLabel]="floatLabel"
@@ -11,7 +11,8 @@
       (selectionChange)="onSelectRefObject($event.value)"
       [(value)]="_selectedId"
       [multiple]="multiple"
-      formControlName="refObjectId">
+      formControlName="refObjectId"
+      [placeholder]="appearance === 'outline' ? title ? title : ('views.refObject.select' | translate) : ''">
       <mat-option *ngIf="isEmptyValue && !multiple">
         <span translate>labels.isEmptyValue</span>
       </mat-option>
