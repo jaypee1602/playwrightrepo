@@ -65,6 +65,7 @@ export class FormService {
       serviceDateEnd: [null],
       shouldApplyTaxQuota: [false],
       taxDeductionQuota: [null],
+      taxDeductionQuotaOption: [null],
       isAdvanced: [false], // added for handling 'advanced' position fields
       isRecurring: [false], // added for handling 'recurring' checkbox
       status: [null],
@@ -300,6 +301,7 @@ export class FormService {
     partner = null,
     isReversed = false,
     category?: string,
+    workflow = false,
   ): JournalEntry[] {
     const positions = form.positions || [form];
     const { documentDate, currency } = form.accounting || { documentDate: null, currency: null };
@@ -327,6 +329,7 @@ export class FormService {
         executionDate,
         scheduledServiceDateStart,
         scheduledServiceDateEnd,
+        taxDeductionQuotaOption,
       } = item;
 
       const preliminaryVatReturnDate = this.getPreliminaryVatReturnDate(item.preliminaryVatReturnDate);
@@ -337,7 +340,10 @@ export class FormService {
         this.accountService.isIdOfReverseChargeTaxAccountGroup(taxBookingAccountId);
 
       // depending on tax quotas ust could be deduced for particular period of time
-      const currentTaxQuota = this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate);
+      const currentTaxQuota =
+        taxDeductionQuotaOption === 'custom' || !workflow
+          ? this.getCurrentTaxQuota(refObjectId, preliminaryVatReturnDate)
+          : taxDeductionQuotaOption;
       const taxQuotaIsExist = currentTaxQuota !== null && shouldApplyTaxQuota;
       const ustNumber = ust ? +ust.toFixed(2) : null;
       const ustFinal = taxQuotaIsExist ? +((currentTaxQuota / 100) * ust).toFixed(2) : ustNumber;

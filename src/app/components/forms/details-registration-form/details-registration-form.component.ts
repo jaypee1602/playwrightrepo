@@ -112,6 +112,7 @@ export class DetailsRegistrationFormComponent {
       });
       const positionsArray = this.formPositions.getRawValue();
       positionsArray.forEach((item, i) => {
+        this.nettAmountTyped[i] = item.netto;
         this.addPositionValidationHandlers(this.formPositions.at(i));
         this.addPositionTaxQuotaHandlers(this.formPositions.at(i), i);
       });
@@ -401,6 +402,7 @@ export class DetailsRegistrationFormComponent {
 
   public onChangeQuoteAmount(optionTaxQuote: number | string, index: number) {
     this.selectedQuoteOption[index] = optionTaxQuote;
+    this.formPositions.at(index).get('shouldApplyTaxQuota').setValue(true);
     switch (optionTaxQuote) {
       case 'custom': {
         this.calculateTaxQuota(this.taxQuotaPercentageArray[index], index);
