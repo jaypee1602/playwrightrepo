@@ -195,6 +195,7 @@
           <mat-form-field floatLabel="never" appearance="outline">
             <mat-label>{{'journalEntry.quotaSummary' | translate}}</mat-label>
             <mat-select
+              formControlName="taxDeductionQuotaOption"
               (selectionChange)="onChangeQuoteAmount($event.value, i)">
               <mat-option [value]="null"><span translate>labels.isEmptyValue</span></mat-option>
               <mat-option *ngFor="let quota of quotaPerYearList" [value]="quota.value">

@@ -499,6 +499,7 @@ export class WorkflowComponent implements AfterViewInit, AfterViewChecked, OnCha
         partner,
         this.accountFormName !== 'konto',
         this.selectedCategoryName,
+        true,
       ),
       isFormChanged: this.formGroup200.touched,
     };
