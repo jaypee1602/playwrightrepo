@@ -33,12 +33,6 @@ export const TAX_ACCOUNT_NUMBERS = [
 
 export const STANDARD_TAX_ACCOUNT_GROUPS: TaxAccountGroup[] = [
   {
-    id: TaxAccountType.custom,
-    value: null,
-    label: 'eigene',
-    internalId: null,
-  },
-  {
     id: TaxAccountType['19%'],
     value: 0.19,
     label: '19%',
