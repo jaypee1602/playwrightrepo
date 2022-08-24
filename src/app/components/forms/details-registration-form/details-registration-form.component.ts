@@ -112,6 +112,10 @@ export class DetailsRegistrationFormComponent {
       });
       const positionsArray = this.formPositions.getRawValue();
       positionsArray.forEach((item, i) => {
+        const account = this.accountService.getTaxAccountGroupById(item.taxBookingAccountId);
+        if (account) {
+          this.formPositions.at(i).get('internalTaxId').setValue(account.internalId);
+        }
         this.nettAmountTyped[i] = item.netto;
         this.addPositionValidationHandlers(this.formPositions.at(i));
         this.addPositionTaxQuotaHandlers(this.formPositions.at(i), i);
