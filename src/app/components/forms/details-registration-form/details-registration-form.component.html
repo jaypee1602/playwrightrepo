@@ -197,7 +197,6 @@
             <mat-select
               formControlName="taxDeductionQuotaOption"
               (selectionChange)="onChangeQuoteAmount($event.value, i)">
-              <mat-option [value]="null"><span translate>labels.isEmptyValue</span></mat-option>
               <mat-option *ngFor="let quota of quotaPerYearList" [value]="quota.value">
                 {{quota.name}}
               </mat-option>

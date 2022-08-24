@@ -343,9 +343,7 @@ export class DetailsRegistrationFormComponent {
   }
 
   public changeTaxRate(id: string | number, index: number): void {
-    const { value, account, taxAccountId } = this.getTaxRate(index, id);
-    const internalId = account ? account.internalId : 'I_0';
-    this.formPositions.at(index).get('internalTaxId').setValue(internalId);
+    const { value, taxAccountId } = this.getTaxRate(index, id);
     const netto = +this.nettAmountTyped[index];
     if (netto) {
       const ust = this.bookingCalculationService.calculateUst(netto, value);

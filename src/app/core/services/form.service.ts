@@ -66,7 +66,7 @@ export class FormService {
       serviceDateEnd: [null],
       shouldApplyTaxQuota: [false],
       taxDeductionQuota: [null],
-      taxDeductionQuotaOption: [null],
+      taxDeductionQuotaOption: [100],
       isAdvanced: [false], // added for handling 'advanced' position fields
       isRecurring: [false], // added for handling 'recurring' checkbox
       status: [null],
@@ -310,6 +310,7 @@ export class FormService {
     const journalEntries: JournalEntry[] = [];
 
     positions.forEach((item) => {
+      let internalTaxId = 'I_0';
       const {
         id,
         netto,
@@ -331,7 +332,6 @@ export class FormService {
         executionDate,
         scheduledServiceDateStart,
         scheduledServiceDateEnd,
-        internalTaxId,
         taxDeductionQuotaOption,
       } = item;
 
@@ -396,6 +396,9 @@ export class FormService {
             } as Position);
           }
         }
+
+        const account = this.accountService.getTaxAccountGroupById(item.taxBookingAccountId);
+        internalTaxId = account.internalId;
       }
 
       if (ustDiff && taxQuotaIsExist && isReverseChargeBooking) {
@@ -596,8 +599,6 @@ export class FormService {
 
   changeBookingTaxRate(taxBookingAccountId: string | number, bookingFormGroup: FormGroup): void {
     const account = this.accountService.getTaxAccountGroupById(taxBookingAccountId);
-    const internalId = account ? account.internalId : 'I_0';
-    bookingFormGroup.get('internalTaxId').setValue(internalId);
     const taxRateValue = account?.value;
     const netto = bookingFormGroup.get('netto').value;
     if (netto) {
