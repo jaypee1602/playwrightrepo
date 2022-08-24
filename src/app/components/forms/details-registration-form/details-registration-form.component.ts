@@ -112,10 +112,6 @@ export class DetailsRegistrationFormComponent {
       });
       const positionsArray = this.formPositions.getRawValue();
       positionsArray.forEach((item, i) => {
-        const account = this.accountService.getTaxAccountGroupById(item.taxBookingAccountId);
-        if (account) {
-          this.formPositions.at(i).get('internalTaxId').setValue(account.internalId);
-        }
         this.nettAmountTyped[i] = item.netto;
         this.addPositionValidationHandlers(this.formPositions.at(i));
         this.addPositionTaxQuotaHandlers(this.formPositions.at(i), i);
@@ -347,9 +343,7 @@ export class DetailsRegistrationFormComponent {
   }
 
   public changeTaxRate(id: string | number, index: number): void {
-    const { value, account, taxAccountId } = this.getTaxRate(index, id);
-    const internalId = account ? account.internalId : 'I_0';
-    this.formPositions.at(index).get('internalTaxId').setValue(internalId);
+    const { value, taxAccountId } = this.getTaxRate(index, id);
     const netto = +this.nettAmountTyped[index];
     if (netto) {
       const ust = this.bookingCalculationService.calculateUst(netto, value);
