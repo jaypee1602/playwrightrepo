@@ -13,6 +13,7 @@ import {
   InformationUnit,
   PartnerType,
   InfoUnitStatusString,
+  Partner,
 } from '@app/core/models';
 import { PartnerService } from '@app/core/services/partner.service';
 import { EntityActions } from '@app/core/entities';
@@ -61,12 +62,18 @@ export class InfoUnitService {
     }
   }
 
-  handleJournalEntries(infoUnit: InformationUnit, journalEntries, partner, status: InfoUnitStatusString) {
+  handleJournalEntries(
+    infoUnit: InformationUnit,
+    journalEntries,
+    partner: Partner,
+    status: InfoUnitStatusString,
+    isbookingsReview?: boolean,
+  ) {
     if (
-      InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED &&
-      journalEntries &&
-      ((journalEntries.isFormChanged && infoUnit.refObjectId === journalEntries.value[0].refObjectId) ||
-        infoUnit.refObjectId !== (journalEntries.value[0] && journalEntries.value[0].refObjectId))
+      InfoUnitStatusNumber[status] >= InfoUnitStatusNumber.ASCERTAINED ||
+      (journalEntries &&
+        ((journalEntries.isFormChanged && infoUnit.refObjectId === journalEntries.value[0].refObjectId) ||
+          infoUnit.refObjectId !== (journalEntries.value[0] && journalEntries.value[0].refObjectId)))
     ) {
       const filteredJournalEntries = journalEntries.value
         .filter((item) => item.debitPositions[0])
@@ -84,20 +91,23 @@ export class InfoUnitService {
         });
 
       if (filteredJournalEntries.length) {
-        const scheduledJournalEntries = filteredJournalEntries.filter((entry) => entry.isRecurring);
-        const regularJournalEntries = filteredJournalEntries.filter((entry) => !entry.isRecurring);
+        const scheduledJournalEntries = filteredJournalEntries.filter((entry) => entry?.isRecurring);
+        const regularJournalEntries = filteredJournalEntries.filter((entry) => !entry?.isRecurring);
         if (scheduledJournalEntries.length) {
-          const scheduledJournalEntriesData = scheduledJournalEntries.map((val) => ({
-            informationUnitId: infoUnit.id,
-            journalEntry: {
-              ...val,
-            },
-            serviceDateEnd: this.utilsService.dateToISOString(val.scheduledServiceDateEnd, false),
-            serviceDateStart: this.utilsService.dateToISOString(val.scheduledServiceDateStart, false),
-            executionDate: this.utilsService.dateToISOString(val.scheduledServiceDateStart, true),
-            period: val.period,
-            recurrences: val.recurrences,
-          }));
+          const scheduledJournalEntriesData = scheduledJournalEntries.map((val) => {
+            const { executionDate, scheduledServiceDateEnd, scheduledServiceDateStart, ...rest } = val;
+            return {
+              informationUnitId: infoUnit?.id,
+              journalEntry: {
+                ...rest,
+              },
+              serviceDateEnd: this.utilsService.dateToISOString(scheduledServiceDateEnd, false),
+              serviceDateStart: this.utilsService.dateToISOString(scheduledServiceDateStart, false),
+              executionDate: this.utilsService.dateToISOString(executionDate, true),
+              period: val?.period,
+              recurrences: val?.recurrences,
+            };
+          });
           const createScheduledJournalEntries = { createScheduledDTOList: scheduledJournalEntriesData };
           this.paymentInstanceFacadeService.createScheduledPaymentInstance(createScheduledJournalEntries);
         }
@@ -106,13 +116,18 @@ export class InfoUnitService {
           const journalEntriesToCreate = regularJournalEntries.filter((entry) => !entry.id);
           const journalEntriesToUpdate = regularJournalEntries.filter((entry) => !!entry.id);
           const regularPaymentInstanceId = infoUnit.accounting?.regularPaymentInstanceId;
+          const scheduledJournalEntriesId = infoUnit.accounting.scheduledPaymentInstanceIds?.length;
           const journalEntriesData = { journalEntriesToCreate, journalEntriesToUpdate };
 
-          if (regularPaymentInstanceId) {
-            this.paymentInstanceFacadeService.updatePymentInstance(regularPaymentInstanceId, {
-              journalEntriesToCreate,
-              journalEntriesToUpdate,
-            });
+          if (regularPaymentInstanceId || scheduledJournalEntriesId) {
+            this.paymentInstanceFacadeService.updatePymentInstance(
+              regularPaymentInstanceId,
+              {
+                journalEntriesToCreate,
+                journalEntriesToUpdate,
+              },
+              isbookingsReview,
+            );
           } else {
             this.paymentInstanceFacadeService.createRegularPaymentInstance(infoUnit.id, journalEntriesData);
           }

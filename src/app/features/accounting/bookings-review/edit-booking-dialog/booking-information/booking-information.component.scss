@@ -1,0 +1,73 @@
+.general-info {
+  width: 100%;
+  margin-bottom: 60px;
+
+  &_title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 24px;
+
+
+    h5 {
+      font-size: 16px;
+      color: #022624;
+    }
+
+    &-badge {
+      font-size: 12px;
+      background-color: #E5B545;
+      border-radius: 8px;
+      color: #022624;
+      padding: 5px;
+    }
+
+  }
+}
+
+.booking-info {
+  width: 100%;
+
+  &_title {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    margin-bottom: 24px;
+
+    h5 {
+      font-size: 16px;
+      color: #022624;
+    }
+
+    &-badge {
+      font-size: 12px;
+      color: #657373;
+    }
+
+  }
+
+}
+
+.info_content {
+  display: flex;
+  justify-content: space-between;
+  width: 95%;
+
+  &-category {
+    display: flex;
+    gap: 8px;
+    font-size: 14px;
+
+    p:nth-child(2) {
+      color: #5C7372;
+    }
+
+    p:nth-child(3) {
+      color: #022624;
+    }
+
+    i {
+      color: #04403D;
+    }
+  }
+}

@@ -78,8 +78,10 @@ export class PaymentInstanceFacadeService {
     this.store.dispatch(PaymentInstanceActions.CreateScheduledPaymentInstance({ paymentInstance }));
   }
 
-  public updatePymentInstance(paymentInstanceId: number, journalEntries): void {
-    this.store.dispatch(PaymentInstanceActions.UpdatePaymentInstance({ paymentInstanceId, journalEntries }));
+  public updatePymentInstance(paymentInstanceId: number, journalEntries, isbookingsReview?: boolean): void {
+    this.store.dispatch(
+      PaymentInstanceActions.UpdatePaymentInstance({ paymentInstanceId, journalEntries, isbookingsReview }),
+    );
   }
 
   public deletePymentInstanceJournalEntry(

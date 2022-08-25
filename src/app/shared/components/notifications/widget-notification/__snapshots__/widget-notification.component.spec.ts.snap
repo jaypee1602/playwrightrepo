@@ -2,12 +2,12 @@
 
 exports[`NotificationComponent should match snapshot with action name 1`] = `
 <do-notification
-  __ngContext__={[Function LContext]}
+  __ngContext__={[Function LRootView]}
   action={[Function String]}
   data={[Function Object]}
   duration="NaN"
   snackBarRef={[Function Object]}
-  timerSubscription={[Function SafeSubscriber]}
+  timerSubscription={[Function Subscriber]}
   value="0"
 >
   <div
@@ -113,12 +113,12 @@ exports[`NotificationComponent should match snapshot with action name 1`] = `
 
 exports[`NotificationComponent should match snapshot without params 1`] = `
 <do-notification
-  __ngContext__={[Function LContext]}
+  __ngContext__={[Function LRootView]}
   action="undefined"
   data={[Function Object]}
   duration="NaN"
   snackBarRef={[Function Object]}
-  timerSubscription={[Function SafeSubscriber]}
+  timerSubscription={[Function Subscriber]}
   value="0"
 >
   <div

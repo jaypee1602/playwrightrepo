@@ -2,7 +2,7 @@
 
 exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=true 1`] = `
 <do-generic-type-ahead-select
-  __ngContext__={[Function Number]}
+  __ngContext__={[Function LRootView]}
   _formGroup={[Function FormGroup]}
   _items={[Function Array]}
   fb={[Function FormBuilder]}
@@ -68,7 +68,6 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
               class="mat-autocomplete-trigger mat-input-element mat-form-field-autofill-control type-ahead-input ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
               data-placeholder="Enter at least 3 characters to see the list"
               matinput=""
-              placeholder="Enter at least 3 characters to see the list"
               role="combobox"
               type="text"
             />
@@ -130,7 +129,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
 
 exports[`GenericTypeAheadSelectComponent should match snapshot with label and placeholder 1`] = `
 <do-generic-type-ahead-select
-  __ngContext__={[Function Number]}
+  __ngContext__={[Function LRootView]}
   _formGroup={[Function FormGroup]}
   _items={[Function Array]}
   fb={[Function FormBuilder]}
@@ -197,7 +196,6 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
               class="mat-autocomplete-trigger mat-input-element mat-form-field-autofill-control type-ahead-input ng-untouched ng-pristine ng-valid cdk-text-field-autofill-monitored"
               data-placeholder="test placeholder"
               matinput=""
-              placeholder="test placeholder"
               role="combobox"
               type="text"
             />

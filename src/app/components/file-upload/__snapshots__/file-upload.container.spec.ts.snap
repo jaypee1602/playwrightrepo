@@ -3,7 +3,7 @@
 exports[`FileUploadContainer should match snapshot without params 1`] = `
 <do-file-upload-container
   SUPPORTED_TYPES={[Function Array]}
-  __ngContext__={[Function Number]}
+  __ngContext__={[Function LRootView]}
   dialogService={[Function MatDialog]}
   hasDropzone="false"
   isButtonIcon="false"

@@ -39,7 +39,7 @@
   <ng-container matColumnDef="type">
     <th mat-header-cell *matHeaderCellDef></th>
     <td mat-cell *matCellDef="let element">
-      <mat-icon *ngIf="element?.type === 'SCHEDULED'">sync</mat-icon>
+      <mat-icon *ngIf="element?.type === paymentInstanceTypes.SCHEDULED">sync</mat-icon>
     </td>
   </ng-container>
 

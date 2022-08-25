@@ -9,6 +9,8 @@ import { ClickOutsideDirective } from './click-outside/click-outside.directive';
 import { DisableControlDirective } from './disable-control/disable-control.directive';
 import { AvatarColorDirective } from './avatar-color/avatar-color.directive';
 import { ImportBankDirective } from './import-bank/import-bank.directive';
+import { ReactiveFormGroupDirective } from './reactive-form/reactive-form-group.directive';
+import { ReactiveInputDirective } from './reactive-form/reactive-input.directive';
 
 const DIRECTIVES_TO_EXPORT = [
   ValidationErrorDirective,
@@ -20,6 +22,8 @@ const DIRECTIVES_TO_EXPORT = [
   DisableControlDirective,
   AvatarColorDirective,
   ImportBankDirective,
+  ReactiveFormGroupDirective,
+  ReactiveInputDirective,
 ];
 
 @NgModule({
