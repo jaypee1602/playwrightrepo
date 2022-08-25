@@ -17,7 +17,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
   <div>
     <mat-form-field
       appearance="outline"
-      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
     >
       <div
         class="mat-form-field-wrapper"
@@ -76,7 +76,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot when isLoading=tr
             >
             </mat-autocomplete>
             <mat-spinner
-              class="mat-progress-spinner mat-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation"
+              class="mat-progress-spinner mat-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation _mat-animation-noopable"
               mode="indeterminate"
               role="progressbar"
               style="width: 20px; height: 20px;"
@@ -145,7 +145,7 @@ exports[`GenericTypeAheadSelectComponent should match snapshot with label and pl
   <div>
     <mat-form-field
       appearance="outline"
-      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-input mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
     >
       <div
         class="mat-form-field-wrapper"

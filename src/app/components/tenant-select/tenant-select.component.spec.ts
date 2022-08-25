@@ -1,6 +1,6 @@
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatSelectModule } from '@angular/material/select';
 import { SharedTestModule } from '@app/shared/shared.module';
 import { TranslateModule } from '@ngx-translate/core';
@@ -15,7 +15,7 @@ describe('TenantSelectComponent', () => {
       TestBed.configureTestingModule({
         declarations: [TenantSelectComponent],
         imports: [
-          BrowserAnimationsModule,
+          NoopAnimationsModule,
           MatSelectModule,
           SharedTestModule.forRoot(),
           TranslateModule.forRoot(),

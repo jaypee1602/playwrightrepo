@@ -1,6 +1,6 @@
 import { TranslateModule } from '@ngx-translate/core';
 import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { StoreModule } from '@ngrx/store';
@@ -21,7 +21,7 @@ describe('UsersSelectContainer', () => {
           StoreModule.forRoot(fromStore.reducers, {
             metaReducers: fromStore.metaReducers,
           }),
-          BrowserAnimationsModule,
+          NoopAnimationsModule,
           MatProgressSpinnerModule,
           TranslateModule.forRoot(),
           MatSelectModule,

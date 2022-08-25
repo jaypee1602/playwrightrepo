@@ -16,7 +16,7 @@ exports[`InfoUnitPauseContainer should match snapshot with refObjects 1`] = `
     <button
       aria-describedby="cdk-describedby-message-5"
       cdk-describedby-host="4"
-      class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary"
+      class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
       mat-icon-button=""
     >
       <span
@@ -52,7 +52,7 @@ exports[`InfoUnitPauseContainer should match snapshot without params 1`] = `
     <button
       aria-describedby="cdk-describedby-message-3"
       cdk-describedby-host="2"
-      class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary"
+      class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base mat-primary _mat-animation-noopable"
       mat-icon-button=""
     >
       <span

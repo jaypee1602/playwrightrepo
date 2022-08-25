@@ -102,7 +102,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               type="filter-alt"
             >
               <button
-                class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base"
+                class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base _mat-animation-noopable"
                 mat-icon-button=""
               >
                 <span
@@ -125,7 +125,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               class="filter-select hidden-select"
             >
               <mat-form-field
-                class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-hide-placeholder"
+                class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-hide-placeholder _mat-animation-noopable"
               >
                 <div
                   class="mat-form-field-wrapper"
@@ -327,7 +327,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               type="filter-alt"
             >
               <button
-                class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base"
+                class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base _mat-animation-noopable"
                 mat-icon-button=""
               >
                 <span
@@ -355,7 +355,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                   class="panel-select"
                 >
                   <mat-form-field
-                    class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder"
+                    class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder _mat-animation-noopable"
                     floatlabel="never"
                   >
                     <div
@@ -400,7 +400,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                             </div>
                           </mat-select>
                           <mat-spinner
-                            class="mat-progress-spinner mat-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation"
+                            class="mat-progress-spinner mat-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation _mat-animation-noopable"
                             mode="indeterminate"
                             role="progressbar"
                             style="width: 25px; height: 25px;"
@@ -521,7 +521,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               type="filter-alt"
             >
               <button
-                class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base"
+                class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base _mat-animation-noopable"
                 mat-icon-button=""
               >
                 <span
@@ -554,7 +554,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                   >
                     <mat-form-field
                       appearance="outline"
-                      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+                      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-outline mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
                       hiderequiredmarker=""
                     >
                       <div
@@ -719,7 +719,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               type="filter-alt"
             >
               <button
-                class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base"
+                class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base _mat-animation-noopable"
                 mat-icon-button=""
               >
                 <span
@@ -748,7 +748,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                   class="ng-untouched ng-pristine ng-valid"
                 >
                   <mat-form-field
-                    class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid"
+                    class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder ng-untouched ng-pristine ng-valid _mat-animation-noopable"
                     hiderequiredmarker=""
                   >
                     <div
@@ -893,7 +893,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               type="filter-alt"
             >
               <button
-                class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base"
+                class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base _mat-animation-noopable"
                 mat-icon-button=""
               >
                 <span
@@ -917,7 +917,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
             >
               <do-users-select>
                 <mat-form-field
-                  class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder mat-form-field-disabled"
+                  class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-can-float mat-form-field-has-label mat-form-field-hide-placeholder mat-form-field-disabled _mat-animation-noopable"
                 >
                   <div
                     class="mat-form-field-wrapper"
@@ -961,7 +961,7 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
                           </div>
                         </mat-select>
                         <mat-spinner
-                          class="mat-progress-spinner mat-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation"
+                          class="mat-progress-spinner mat-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation _mat-animation-noopable"
                           mode="indeterminate"
                           role="progressbar"
                           style="width: 25px; height: 25px;"

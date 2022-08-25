@@ -38,7 +38,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
             class="file-upload file-upload-md"
           >
             <button
-              class="mat-focus-indicator open-upload-dialog-btn mat-button mat-button-base mat-button-disabled"
+              class="mat-focus-indicator open-upload-dialog-btn mat-button mat-button-base _mat-animation-noopable mat-button-disabled"
               disabled="true"
               disableripple=""
               mat-button=""
@@ -208,7 +208,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
               >
                 <a
                   aria-disabled="false"
-                  class="mat-focus-indicator mat-button mat-button-base"
+                  class="mat-focus-indicator mat-button mat-button-base _mat-animation-noopable"
                   disableripple=""
                   href="/dashboard"
                   mat-button=""
@@ -233,7 +233,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 </a>
                 <a
                   aria-disabled="false"
-                  class="mat-focus-indicator mat-button mat-button-base"
+                  class="mat-focus-indicator mat-button mat-button-base _mat-animation-noopable"
                   disableripple=""
                   href="/upv"
                   mat-button=""
@@ -259,7 +259,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 </a>
                 <a
                   aria-disabled="false"
-                  class="mat-focus-indicator mat-button mat-button-base"
+                  class="mat-focus-indicator mat-button mat-button-base _mat-animation-noopable"
                   disableripple=""
                   href="/documents"
                   mat-button=""
@@ -284,7 +284,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 </a>
                 <button
                   aria-haspopup="true"
-                  class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
+                  class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
                   disableripple=""
                   mat-button=""
                 >
@@ -309,7 +309,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 </mat-menu>
                 <button
                   aria-haspopup="true"
-                  class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base"
+                  class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
                   disableripple=""
                   mat-button=""
                 >
@@ -341,7 +341,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 class="file-upload"
               >
                 <button
-                  class="mat-focus-indicator open-upload-dialog-btn mat-button mat-button-base mat-button-disabled"
+                  class="mat-focus-indicator open-upload-dialog-btn mat-button mat-button-base _mat-animation-noopable mat-button-disabled"
                   disabled="true"
                   disableripple=""
                   mat-button=""
@@ -372,7 +372,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 <button
                   aria-describedby="cdk-describedby-message-3"
                   cdk-describedby-host="2"
-                  class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base"
+                  class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base _mat-animation-noopable"
                   mat-icon-button=""
                 >
                   <span

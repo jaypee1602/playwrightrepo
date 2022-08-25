@@ -3,7 +3,7 @@ import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 import { BookingReviewGridComponent } from '@app/features/accounting/bookings-review/booking-review-grid/booking-review-grid.component';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { PositionsGridModule } from '@app/components/positions-grid/positions-grid.module';
 import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
@@ -27,7 +27,7 @@ describe('BookingsReviewComponent', () => {
         imports: [
           RouterModule.forRoot([]),
           SharedTestModule.forRoot(),
-          BrowserAnimationsModule,
+          NoopAnimationsModule,
           MatSnackBarModule,
           MatDialogModule,
           RefObjectSelectModule,

@@ -2,7 +2,7 @@ import { waitForAsync, ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PositionsGridModule } from '@app/components/positions-grid/positions-grid.module';
 import { SharedTestModule } from '@app/shared/shared.module';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { TranslateModule } from '@ngx-translate/core';
 import { BankAccountPaymentsGridComponent } from './bank-account-payments-grid.component';
 
@@ -15,7 +15,7 @@ describe('BankAccountPaymentsGridComponent', () => {
       TestBed.configureTestingModule({
         declarations: [BankAccountPaymentsGridComponent],
         imports: [
-          BrowserAnimationsModule,
+          NoopAnimationsModule,
           SharedTestModule.forRoot(),
           TranslateModule.forRoot(),
           PositionsGridModule,

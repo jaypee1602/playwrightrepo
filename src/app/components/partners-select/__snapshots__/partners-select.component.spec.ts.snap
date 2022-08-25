@@ -15,7 +15,7 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
     class="panel-select"
   >
     <mat-form-field
-      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder"
+      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder _mat-animation-noopable"
       floatlabel="never"
     >
       <div
@@ -60,7 +60,7 @@ exports[`PartnersSelectComponent should match snapshot with isLoading=true 1`] =
               </div>
             </mat-select>
             <mat-spinner
-              class="mat-progress-spinner mat-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation"
+              class="mat-progress-spinner mat-spinner spinner mat-primary mat-progress-spinner-indeterminate-animation _mat-animation-noopable"
               mode="indeterminate"
               role="progressbar"
               style="width: 25px; height: 25px;"
@@ -146,7 +146,7 @@ exports[`PartnersSelectComponent should see select options 1`] = `
     class="panel-select"
   >
     <mat-form-field
-      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder mat-focused"
+      class="mat-form-field full-width-field mat-primary mat-form-field-type-mat-select mat-form-field-appearance-legacy mat-form-field-has-label mat-form-field-hide-placeholder _mat-animation-noopable mat-focused"
       floatlabel="never"
     >
       <div

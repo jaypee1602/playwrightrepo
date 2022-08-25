@@ -5,7 +5,7 @@ import { MatDialogModule } from '@angular/material/dialog';
 import { TransactionsGridComponent } from '@app/features/bank-accounting/transactions/transactions-grid/transactions-grid.component';
 import { StoreModule } from '@ngrx/store';
 import * as fromStore from '@app/core/store';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { CashBookDetailsModule } from '@app/features/bank-accounting/cash-book-details/cash-book-details.module';
 import { RouterModule } from '@angular/router';
 import { APP_BASE_HREF } from '@angular/common';
@@ -26,7 +26,7 @@ describe('TransactionsComponent', () => {
         imports: [
           HttpClientModule,
           RouterModule.forRoot([]),
-          BrowserAnimationsModule,
+          NoopAnimationsModule,
           SharedTestModule.forRoot(),
           MatDialogModule,
           StoreModule.forRoot(fromStore.reducers, {

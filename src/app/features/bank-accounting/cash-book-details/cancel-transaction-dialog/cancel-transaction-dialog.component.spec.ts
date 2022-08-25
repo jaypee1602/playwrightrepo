@@ -1,4 +1,4 @@
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { TextareaFieldModule } from '@app/components/forms/textarea-field/textarea-field.module';
 import { createComponentFactory, Spectator } from '@ngneat/spectator/jest';
 import { TranslateModule } from '@ngx-translate/core';
@@ -8,7 +8,7 @@ describe('CancelTransactionDialogComponent', () => {
   const createComponent = createComponentFactory({
     component: CancelTransactionDialogComponent,
     declarations: [CancelTransactionDialogComponent],
-    imports: [BrowserAnimationsModule, TextareaFieldModule, TranslateModule.forRoot()],
+    imports: [NoopAnimationsModule, TextareaFieldModule, TranslateModule.forRoot()],
   });
 
   let spectator: Spectator<CancelTransactionDialogComponent>;
