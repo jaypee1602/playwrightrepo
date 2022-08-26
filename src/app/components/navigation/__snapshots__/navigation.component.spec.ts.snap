@@ -2,7 +2,7 @@
 
 exports[`NavigationComponent should match snapshot without params 1`] = `
 <do-navigation
-  __ngContext__={[Function LRootView]}
+  __ngContext__={[Function LContext]}
   breakpointObserver={[Function BreakpointObserver]}
   canUpload$={[Function Store]}
   confirmDialogService={[Function ConfirmDialogService]}
@@ -283,7 +283,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                   />
                 </a>
                 <button
-                  aria-haspopup="true"
+                  aria-haspopup="menu"
                   class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
                   disableripple=""
                   mat-button=""
@@ -308,7 +308,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 <mat-menu>
                 </mat-menu>
                 <button
-                  aria-haspopup="true"
+                  aria-haspopup="menu"
                   class="mat-focus-indicator mat-menu-trigger mat-button mat-button-base _mat-animation-noopable"
                   disableripple=""
                   mat-button=""
@@ -365,13 +365,13 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 </button>
               </do-file-upload-container>
               <do-button
-                aria-haspopup="true"
+                aria-haspopup="menu"
                 class="mat-menu-trigger"
                 type="settings"
               >
                 <button
-                  aria-describedby="cdk-describedby-message-3"
-                  cdk-describedby-host="2"
+                  aria-describedby="cdk-describedby-message-a-4-5"
+                  cdk-describedby-host="a-4"
                   class="mat-focus-indicator mat-tooltip-trigger mat-icon-button mat-button-base _mat-animation-noopable"
                   mat-icon-button=""
                 >
@@ -397,7 +397,7 @@ exports[`NavigationComponent should match snapshot without params 1`] = `
                 class="profile"
               >
                 <div
-                  aria-haspopup="true"
+                  aria-haspopup="menu"
                   class="mat-menu-trigger avatar"
                   style="background: rgb(204, 102, 102); color: white;"
                 >
