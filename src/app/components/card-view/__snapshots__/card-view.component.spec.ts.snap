@@ -2,7 +2,7 @@
 
 exports[`CardViewComponent should match snapshot with title 1`] = `
 <do-card-view
-  __ngContext__={[Function LRootView]}
+  __ngContext__={[Function Number]}
   title={[Function String]}
 >
   <mat-card
@@ -34,7 +34,7 @@ exports[`CardViewComponent should match snapshot with title 1`] = `
 
 exports[`CardViewComponent should match snapshot without params 1`] = `
 <do-card-view
-  __ngContext__={[Function LRootView]}
+  __ngContext__={[Function Number]}
 >
   <mat-card
     class="mat-card mat-focus-indicator _mat-animation-noopable"
