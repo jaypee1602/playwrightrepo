@@ -2,7 +2,7 @@
 
 exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
 <do-infounit-grid
-  __ngContext__={[Function LRootView]}
+  __ngContext__={[Function Number]}
   _isPaused="false"
   _isPreview={[Function Boolean]}
   _isSelection="false"
@@ -57,8 +57,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               mat-sort-header=""
             >
               <div
-                aria-describedby="cdk-describedby-message-3"
-                cdk-describedby-host="2"
+                aria-describedby="cdk-describedby-message-a-4-5"
+                cdk-describedby-host="a-4"
                 class="mat-sort-header-container mat-focus-indicator"
                 role="button"
                 tabindex="0"
@@ -225,8 +225,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
           style="top: 0px; z-index: 100;"
         >
           <div
-            aria-describedby="cdk-describedby-message-3"
-            cdk-describedby-host="2"
+            aria-describedby="cdk-describedby-message-a-4-5"
+            cdk-describedby-host="a-4"
             class="mat-sort-header-container mat-focus-indicator"
             role="button"
             tabindex="0"
@@ -282,8 +282,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               mat-sort-header=""
             >
               <div
-                aria-describedby="cdk-describedby-message-3"
-                cdk-describedby-host="2"
+                aria-describedby="cdk-describedby-message-a-4-5"
+                cdk-describedby-host="a-4"
                 class="mat-sort-header-container mat-focus-indicator"
                 role="button"
                 tabindex="0"
@@ -476,8 +476,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               mat-sort-header=""
             >
               <div
-                aria-describedby="cdk-describedby-message-3"
-                cdk-describedby-host="2"
+                aria-describedby="cdk-describedby-message-a-4-5"
+                cdk-describedby-host="a-4"
                 class="mat-sort-header-container mat-focus-indicator"
                 role="button"
                 tabindex="0"
@@ -674,8 +674,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               mat-sort-header=""
             >
               <div
-                aria-describedby="cdk-describedby-message-3"
-                cdk-describedby-host="2"
+                aria-describedby="cdk-describedby-message-a-4-5"
+                cdk-describedby-host="a-4"
                 class="mat-sort-header-container mat-focus-indicator"
                 role="button"
                 tabindex="0"
@@ -848,8 +848,8 @@ exports[`InfoUnitGridComponent should match snapshot without params 1`] = `
               mat-sort-header=""
             >
               <div
-                aria-describedby="cdk-describedby-message-3"
-                cdk-describedby-host="2"
+                aria-describedby="cdk-describedby-message-a-4-5"
+                cdk-describedby-host="a-4"
                 class="mat-sort-header-container mat-focus-indicator"
                 role="button"
                 tabindex="0"
