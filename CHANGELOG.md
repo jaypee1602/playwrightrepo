@@ -22,6 +22,14 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - close pop up after create [DWA-323]
 - apply a tax quota to a journal entry [DWA-284]
 - internalTaxID for UST [DWA-329]
+- booking review reverse charge taxation [DWA-161]
+
+### Removed
+- manual booking journal entries multiple positions [DWA-302]
+
+### Changed
+- redesign of the booking review page [DWA-276]
+- dashboard widget only shows unpaid amounts [DWA-38]
 
 ### Dependency updates
 - added `d3-scale` v `4.0.2`

@@ -31,7 +31,8 @@ export interface TotalsDescriptor {
 export type AccountAmountType =
   | 'amountCalculations'
   | 'nonApprovedAmountCalculations'
-  | 'paidAmountCalculations';
+  | 'paidAmountCalculations'
+  | 'unpaidAmountCalculations';
 
 export type AccountAmountsCalculation = Record<AccountAmountType, AccountTotalsDescriptor[]>;
 
