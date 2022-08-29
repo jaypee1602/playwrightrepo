@@ -33,31 +33,38 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 
 ### Dependency updates
 - added `d3-scale` v `4.0.2`
-- upgraded `@angular/language-service` to `14.0.6`
+- upgraded `@angular/language-service` to `14.2.0`
 - upgraded `@ngrx` to `14.0.2`
 - upgraded `@ngrx/schematics"` to `14.0.2`
-- upgraded `@angular/cli` to `14.0.6`
-- upgraded `@types/node` to `18.0.5`
+- upgraded `@angular/cli` to `14.2.0`
+- upgraded `@types/node` to `18.7.13`
 - upgraded `@swimlane/ngx-graph` to `8.0.1`
 - upgraded `luxon` to `3.0.1`
 - upgraded `@types/luxon` to `2.3.2`
-- upgraded `@types/node` to `18.0.5`
+- upgraded `@types/node` to `18.7.13`
 - upgraded `rxjs` to `7.5.6`
 - upgraded `@storybook` to `6.5.9`
 - upgraded `uuid` to `3.4`
 - upgraded `zone.js` to `0.11.6`
 - upgraded `@angular-eslint` to `14.0.2`
-- upgraded `@angular/cdk, @angular/material, @angular/material-moment-adapter` to `4.0.5"`
+- upgraded `@angular/cdk, @angular/material, @angular/material-moment-adapter` to `14.2.0"`
 - upgraded `@ngneat/until-destroy` to `9.2.1`
-- upgraded `@angular/animations, @angular/common, @angular/compiler, @angular/core, @angular/forms, @angular/platform-browser, @angular/platform-browser-dynamic, @angular/router` to `14.0.5`
-- upgraded `jest` to `28.1.3`
-- upgraded `jest-environment-jsdom` to `28.1.3`
+- upgraded `@angular/animations, @angular/common, @angular/compiler, @angular/core, @angular/forms, @angular/platform-browser, @angular/platform-browser-dynamic, @angular/router` to `14.2.0`
+- upgraded `jest` to `28.1.6`
+- upgraded `jest-environment-jsdom` to `29.0.0`
 - upgraded `jest-marbles` to `3.0.3`
 - upgraded `jest-preset-angular` to `12.2.0`
 - upgraded `lint-staged` to `13.0.3`
 - upgraded `ng-packagr` to `14.0.3`
 - upgraded `ts-node` to `10.9.1`
 - upgraded `typescript` to `4.7.4`
+- upgraded `@typescript-eslint/eslint-plugin` to `5.35.1`
+- upgraded `@jufab/opentelemetry-angular-interceptor` to `1.1.0-2`
+- upgraded `@storybook/manager-webpack5` to `6.5.10`
+- upgraded `rrule ` to `2.7.1`
+- upgraded `ngx-image-compress` to `13.1.13`
+- upgraded `@swimlane/ngx-graph` to `8.0.2`
+- upgraded `@ngrx/effects, @ngrx/entity, @ngrx/store, store-devtools` to `14.3.0`
 
 
 ## [3.4.4] - 2022-07-15
