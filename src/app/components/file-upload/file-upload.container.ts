@@ -14,17 +14,17 @@ export class FileUploadContainer {
 
   private SUPPORTED_TYPES = ['application/pdf', 'image/bmp', 'image/jpeg', 'image/png', 'image/tiff'];
 
-  @Input() hasDropzone = false;
+  @Input() public hasDropzone = false;
 
-  @Input() isButtonView = false;
+  @Input() public isButtonView = false;
 
-  @Input() isButtonIcon = false;
+  @Input() public isButtonIcon = false;
 
-  @Input() disabled: boolean;
+  @Input() public disabled: boolean;
 
   constructor(private dialogService: MatDialog) {}
 
-  onFileDropped(event: DragEvent): void {
+  public onFileDropped(event: DragEvent): void {
     if (this.hasDropzone && !this.disabled) {
       // makes sure that we're dropping the supported file type
       const files = Array.from(event.dataTransfer.files).filter((file: { type: string }) =>
@@ -32,12 +32,12 @@ export class FileUploadContainer {
       );
       if (files.length) {
         this.openUploadDialog();
-        this.dialogRef.componentInstance.onSelectFiles(files);
+        this.dialogRef.componentInstance?.uploadZone(files);
       }
     }
   }
 
-  openUploadDialog(): void {
+  private openUploadDialog(): void {
     if (this.disabled) {
       return;
     }

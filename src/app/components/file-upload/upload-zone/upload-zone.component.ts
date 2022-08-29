@@ -8,23 +8,23 @@ import { Observable } from 'rxjs';
   styleUrls: ['./upload-zone.component.scss'],
 })
 export class UploadZoneComponent {
-  files: File[];
+  public files: File[];
 
-  imageTypes: string[] = ['image/bmp', 'image/jpeg', 'image/png'];
+  public imageTypes: string[] = ['image/bmp', 'image/jpeg', 'image/png'];
 
-  @Input() label: string;
+  @Input() public label: string;
 
-  @Input() multiple = true;
+  @Input() public multiple = true;
 
-  @Input() accept: string;
+  @Input() public accept: string;
 
-  @Input() filesState: Observable<UploadFileData>[];
+  @Input() public filesState: Observable<UploadFileData>[];
 
-  @Input() compressImages: (images: File[]) => Promise<File[]>;
+  @Input() public compressImages: (images: File[]) => Promise<File[]>;
 
   @Output() changeFiles = new EventEmitter<File[]>();
 
-  async onSelectFiles(files: File[]): Promise<void> {
+  public async onSelectFiles(files: File[]): Promise<void> {
     const [images, documents] = this.getImagesAndDocuments(files, this.imageTypes);
     if (files && files.length) {
       this.files = this.compressImages ? [...(await this.compressImages(images)), ...documents] : files;
