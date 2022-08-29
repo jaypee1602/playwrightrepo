@@ -56,6 +56,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - upgraded `rrule ` to `2.7.1`
 - upgraded `ngx-image-compress` to `13.1.13`
 - upgraded `@swimlane/ngx-graph` to `8.0.2`
+- upgraded `@ngrx/effects, @ngrx/entity, @ngrx/store, store-devtools` to `14.3.0`
 
 
 ## [3.4.4] - 2022-07-15
