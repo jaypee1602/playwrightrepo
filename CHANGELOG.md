@@ -36,16 +36,16 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - upgraded `@angular/language-service` to `14.2.0`
 - upgraded `@ngrx` to `14.0.2`
 - upgraded `@ngrx/schematics"` to `14.0.2`
-- upgraded `@angular/cli` to `14.2.0`
+- upgraded `@angular/cli` to `14.2.1`
 - upgraded `@types/node` to `18.7.13`
 - upgraded `@swimlane/ngx-graph` to `8.0.1`
 - upgraded `luxon` to `3.0.1`
-- upgraded `@types/luxon` to `2.3.2`
+- upgraded `@types/luxon` to `2.4.0`
 - upgraded `@types/node` to `18.7.13`
 - upgraded `rxjs` to `7.5.6`
 - upgraded `@storybook` to `6.5.9`
 - upgraded `uuid` to `3.4`
-- upgraded `zone.js` to `0.11.6`
+- upgraded `zone.js` to `0.11.8`
 - upgraded `@angular-eslint` to `14.0.2`
 - upgraded `@angular/cdk, @angular/material, @angular/material-moment-adapter` to `14.2.0"`
 - upgraded `@ngneat/until-destroy` to `9.2.1`
@@ -64,7 +64,11 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - upgraded `rrule ` to `2.7.1`
 - upgraded `ngx-image-compress` to `13.1.13`
 - upgraded `@swimlane/ngx-graph` to `8.0.2`
+- upgraded `tslib` to `2.4.0`
 - upgraded `@ngrx/effects, @ngrx/entity, @ngrx/store, store-devtools` to `14.3.0`
+- upgraded `@opentelemetry/instrumentation-fetch` to `0.32.0`
+- upgraded `@opentelemetry/sdk-trace-base` to `1.6.0`
+- upgraded `@typescript-eslint/eslint-plugin` to `5.36.0`
 
 
 ## [3.4.4] - 2022-07-15
