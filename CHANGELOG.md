@@ -31,6 +31,10 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - redesign of the booking review page [DWA-276]
 - dashboard widget only shows unpaid amounts [DWA-38]
 
+### Fixed 
+- save button close Create new Cashbook pop up [DWA-324]
+- drag'n'drop upload on Workflow page [DWA-336]
+
 ### Dependency updates
 - added `d3-scale` v `4.0.2`
 - upgraded `@angular/language-service` to `14.2.0`
