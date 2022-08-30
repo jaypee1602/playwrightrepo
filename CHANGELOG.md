@@ -66,9 +66,13 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - upgraded `@swimlane/ngx-graph` to `8.0.2`
 - upgraded `tslib` to `2.4.0`
 - upgraded `@ngrx/effects, @ngrx/entity, @ngrx/store, store-devtools` to `14.3.0`
-- upgraded `@opentelemetry/instrumentation-fetch` to `0.32.0`
+- upgraded `@opentelemetry/instrumentation-fetch, @opentelemetry/exporter-trace-otlp-http, @opentelemetry/instrumentation, @opentelemetry/instrumentation-xml-http-request` to `0.32.0`
 - upgraded `@opentelemetry/sdk-trace-base` to `1.6.0`
+- upgraded `@opentelemetry/api` to `1.1.0`
+- upgraded `@opentelemetry/context-zone-peer-dep, core, exporter-zipkin, propagator-b3, propagator-jaeger,sdk-trace-web, semantic-conventions, resources` to `1.6.0`
+- upgraded `@opentelemetry/exporter-trace-otlp-http` to `1.1.0`
 - upgraded `@typescript-eslint/eslint-plugin` to `5.36.0`
+- upgraded `ngx-drag-drop` to `14.0.0`
 
 
 ## [3.4.4] - 2022-07-15
