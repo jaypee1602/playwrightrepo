@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { UntilDestroy, untilDestroyed } from '@ngneat/until-destroy';
 import { MatDialogRef } from '@angular/material/dialog';
 import {
@@ -11,6 +11,7 @@ import {
 } from '@app/core/models';
 import { UploadService } from '@app/core/services/upload.service';
 import { Observable } from 'rxjs';
+import { UploadZoneComponent } from '../upload-zone/upload-zone.component';
 
 @UntilDestroy()
 @Component({
@@ -19,67 +20,65 @@ import { Observable } from 'rxjs';
   styleUrls: ['./upload-dialog.component.scss'],
 })
 export class UploadDialogComponent implements OnInit {
-  selectedCategory: Category;
+  @ViewChild(UploadZoneComponent, { static: true }) public uploadZoneComponent: UploadZoneComponent;
 
-  selectedSubCategoryName: string;
+  public paid = false;
 
-  selectedRefObject: RefObject;
+  public files: File[];
 
-  files: File[];
+  public filesState = [];
 
-  filesState = [];
+  public paymentAccountId: number;
 
-  uploadStates: Observable<UploadFileData>[];
+  public selectedCategory: Category;
 
-  paid = false;
+  public selectedRefObject: RefObject;
 
-  paymentAccountId: number;
+  public selectedSubCategoryName: string;
 
-  paymentAccountType: PaymentAccountType;
+  public paymentAccountType: PaymentAccountType;
 
-  compressImages = (images: File[]) => this.uploadService.compressImages(images);
+  public uploadStates: Observable<UploadFileData>[];
+
+  public compressImages = (images: File[]) => this.uploadService.compressImages(images);
+
+  public uploadZone = (files: File[]) => this.uploadZoneComponent.onSelectFiles(files);
 
   constructor(private uploadService: UploadService, public dialogRef: MatDialogRef<UploadDialogComponent>) {}
 
-  ngOnInit() {
-    this.listeners();
+  public ngOnInit(): void {
+    this.closeDialogListener();
   }
 
-  listeners() {
-    this.uploadService.closeUpload.pipe(untilDestroyed(this)).subscribe(() => {
-      this.dialogRef.close();
-    });
-  }
-
-  onSelectRefObject(refObject: RefObject): void {
+  public onSelectRefObject(refObject: RefObject): void {
     this.selectedRefObject = refObject;
     if (!refObject) {
       this.clearPaymentIds();
     }
   }
 
-  onSelectCategory(category: Category): void {
+  public onSelectCategory(category: Category): void {
     this.selectedCategory = category;
   }
 
-  onSelectSubCategory(subCategory: string): void {
+  public onSelectSubCategory(subCategory: string): void {
     this.selectedSubCategoryName = subCategory;
   }
 
-  onSelectFiles(files: File[]): void {
+  public onSelectFiles(files: File[]): void {
     this.filesState = [];
     this.files = files;
   }
 
-  changePaid(paid: boolean): void {
+  public changePaid(paid: boolean): void {
     this.paid = paid;
   }
 
-  onSelectPaymentAccount(account: CashBook | BankAccount): void {
+  public onSelectPaymentAccount(account: CashBook | BankAccount): void {
     this.checkAccount(account);
   }
 
-  checkAccount(account: CashBook | BankAccount): void {
+  public checkAccount(account: CashBook | BankAccount): void {
     if (account) {
       this.paymentAccountId = account.id;
       this.paymentAccountType = account.accountType;
@@ -88,12 +87,7 @@ export class UploadDialogComponent implements OnInit {
     }
   }
 
-  clearPaymentIds(): void {
-    this.paymentAccountId = null;
-    this.paymentAccountType = null;
-  }
-
-  uploadFiles(): void {
+  public uploadFiles(): void {
     this.filesState = this.uploadService.uploadFiles({
       files: this.files,
       infoUnitCreateDTO: {
@@ -105,5 +99,16 @@ export class UploadDialogComponent implements OnInit {
         paymentAccountType: this.paymentAccountType,
       },
     });
+  }
+
+  private closeDialogListener(): void {
+    this.uploadService.closeUpload.pipe(untilDestroyed(this)).subscribe(() => {
+      this.dialogRef.close();
+    });
+  }
+
+  private clearPaymentIds(): void {
+    this.paymentAccountId = null;
+    this.paymentAccountType = null;
   }
 }
