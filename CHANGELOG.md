@@ -23,6 +23,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - apply a tax quota to a journal entry [DWA-284]
 - internalTaxID for UST [DWA-329]
 - booking review reverse charge taxation [DWA-161]
+- finis important documents on workflow page [DWA-16]
 
 ### Removed
 - manual booking journal entries multiple positions [DWA-302]
