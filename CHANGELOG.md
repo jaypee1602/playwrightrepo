@@ -54,7 +54,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - upgraded `@ngneat/until-destroy` to `9.2.1`
 - upgraded `@angular/animations, @angular/common, @angular/compiler, @angular/core, @angular/forms, @angular/platform-browser, @angular/platform-browser-dynamic, @angular/router` to `14.2.0`
 - upgraded `jest` to `28.1.6`
-- upgraded `jest-environment-jsdom` to `29.0.0`
+- upgraded `jest-environment-jsdom` to `29.0.1`
 - upgraded `jest-marbles` to `3.0.3`
 - upgraded `jest-preset-angular` to `12.2.0`
 - upgraded `lint-staged` to `13.0.3`
@@ -79,6 +79,9 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - upgraded `angular-resizable-element` to `6.0.0`
 - upgraded `mobile-drag-drop` to `3.0.0-beta.0`
 - upgraded `@storybook/addon-links` to `^6.5.10`
+- upgraded `@babel/core` to `^7.18.13`
+- upgraded `@ngneat/spectator` to `^11.1.3`
+- upgraded `webpack-bundle-analyzer` to `^4.6.1`
 
 ## [3.4.4] - 2022-07-15
 
