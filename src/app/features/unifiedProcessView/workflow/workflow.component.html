@@ -86,6 +86,15 @@
           (buttonClickHandler)="stepper.previous()">
         </teal-button>
         <teal-button
+          *ngIf="isImportantDocument"
+          type="button"
+          size="medium"
+          buttonClass="secondary"
+          [disabled]="infoUnit?.category !== categories.IMPORTANT_DOCUMENT || (isUpdating$ | async)"
+          [text]="'actions.store2' | translate"
+          (buttonClickHandler)="hideInfoUnit()">
+      </teal-button>
+        <teal-button
           type="button"
           size="medium"
           buttonClass="secondary"
@@ -200,7 +209,6 @@
           [text]="'actions.back' | translate"
           (buttonClickHandler)="stepper.previous()">
         </teal-button>
-
         <teal-button
           *ngIf="isImportantDocument"
           type="button"
