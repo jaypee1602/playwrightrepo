@@ -44,7 +44,7 @@ Any bug fixes based on user/tester tickets should be referenced as such. The fol
 - upgraded `@types/node` to `18.7.14`
 - upgraded `@swimlane/ngx-graph` to `8.0.1`
 - upgraded `luxon` to `3.0.1`
-- upgraded `@types/luxon` to `2.4.0`
+- upgraded `@types/luxon` to `3.0.1`
 - upgraded `rxjs` to `7.5.6`
 - upgraded `@storybook` to `6.5.9`
 - upgraded `uuid` to `3.4`
